@@ -65,6 +65,7 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/items/parts/spell-subschool.hbs",
   "systems/pf1/templates/items/parts/item-action-summary.hbs",
   "systems/pf1/templates/items/parts/item-resistances.hbs",
+  "systems/pf1/templates/items/parts/item-summary.hbs",
 
   "systems/pf1/templates/internal/content-source-view.hbs",
 

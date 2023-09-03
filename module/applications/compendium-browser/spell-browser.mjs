@@ -30,6 +30,16 @@ export class SpellBrowser extends CompendiumBrowser {
   };
 
   /** @override */
+  static _prepareIndexing() {
+    super._prepareIndexing();
+
+    const summaryPath = "system.description.summary";
+    if (!CONFIG.Item.compendiumIndexFields.includes(summaryPath)) {
+      CONFIG.Item.compendiumIndexFields.push(summaryPath);
+    }
+  }
+
+  /** @override */
   static _mapEntry(entry, pack) {
     const result = super._mapEntry(entry, pack);
 
@@ -41,9 +51,12 @@ export class SpellBrowser extends CompendiumBrowser {
 
     const splitExp = new RegExp(`,|\\b${or}\\b|\\b${and}\\b`, "i");
 
+    const propMap = {};
+
     const prepareTrait = (systemPath, configPath) => {
       const entries = pf1.config[configPath];
-      const inverted = foundry.utils.invertObject(entries);
+      propMap[configPath] ??= foundry.utils.invertObject(entries);
+      const inverted = propMap[configPath];
 
       const prop = foundry.utils.getProperty(result.system, systemPath) ?? [];
 

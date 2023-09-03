@@ -1,0 +1,5 @@
+{
+  "message": "Summary field added to spells and feats for describing their basic functionality, with option of only displaying summary in chat for spells. This is also displayed in compendium browser.",
+  "type": "Changelog",
+  "issue": "2169"
+}

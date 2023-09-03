@@ -1247,6 +1247,8 @@ export class ActionUse {
       identified,
       name,
       description: identified ? itemChatData.identifiedDescription : itemChatData.unidentifiedDescription,
+      summaryOnly: itemChatData.summaryOnly,
+      summary: itemChatData.summary,
       actionDescription: itemChatData.actionDescription,
       headerDescription: itemChatData.headerDescription,
       footerDescription: itemChatData.footerDescription,

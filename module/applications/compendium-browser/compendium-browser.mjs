@@ -271,6 +271,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
+   * Prepare indexing
+   *
+   * @abstract
+   */
+  static _prepareIndexing() {}
+
+  /**
    * Map an entry from a compendium to the format used by the browser.
    *
    * @param {object} entry - The entry to map
@@ -452,6 +459,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.#setup = false;
     this.entries?.clear();
 
+    this.constructor._prepareIndexing();
     await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
 
     let entries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));

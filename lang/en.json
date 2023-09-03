@@ -2396,6 +2396,7 @@
     "Defenses": "Defenses",
     "Description": "Description",
     "NoDescription": "No description.",
+    "NoSummary": "No summary.",
     "Instructions": "Instructions",
     "NoInstrutions": "No instructions provided.",
     "Descriptor": "Descriptor",
@@ -3709,7 +3710,9 @@
         "Private": "Private",
         "Self": "Self",
         "Blind": "Blind"
-      }
+      },
+      "SummaryReplacement": "Display only summary in chat",
+      "SummaryReplacementHint": "Display only summary in chat when action is used instead of the entire description."
     },
 
     "Calendar": {

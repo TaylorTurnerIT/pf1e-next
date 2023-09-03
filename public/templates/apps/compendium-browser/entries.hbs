@@ -1,12 +1,17 @@
 {{#each entries}}
-<li class="directory-item draggable flexrow {{#if __hidden}}hidden{{/if}}" data-uuid="{{uuid}}">
+<li class="directory-item draggable {{#if __hidden}}hidden{{/if}}" data-uuid="{{uuid}}">
   <img class="profile" src="{{img}}" loading="lazy">
-  <div class="flexcol">
+  <div class="entry-details">
     <h4 class="entry-name"><a>{{name}}</a></h4>
     <span class="entry-source">
       <i class="fa-solid {{__packTypeIcon}}" data-tooltip aria-label="{{__packTypeLabel}}"></i>
       {{localize __packLabel}}
     </span>
   </div>
+  {{#if system.description.summary}}
+  <p class="entry-summary">
+    {{system.description.summary}}
+  </p>
+  {{/if)}}
 </li>
 {{/each}}

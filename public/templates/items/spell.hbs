@@ -12,6 +12,9 @@
       {{! Content Source }}
       {{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
 
+      {{! Summary }}
+      {{> "systems/pf1/templates/items/parts/item-summary.hbs"}}
+
       <ul class="summary">
       </ul>
     </div>
@@ -380,6 +383,13 @@
 
       {{!-- Advanced --}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+      <div class="form-group stacked summary">
+        <label class="checkbox">
+          <input type="checkbox" name="system.description.chatSummary" {{checked system.description.chatSummary}}>
+          {{localize "PF1.SummaryChatReplacement"}}
+        </label>
+      </div>
 
       {{! Tags }}
       {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}

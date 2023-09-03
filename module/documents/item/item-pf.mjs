@@ -1670,10 +1670,10 @@ export class ItemPF extends ItemBasePF {
    * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for,
    *                                      defaults to {@link ItemPF.defaultAction}
    * @param {object} [options.rollData] - Defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
-   * @param {boolean} [options.interactive=false]
-   * @param options.body
-   * @param options.header
-   * @param options.footer
+   * @param {boolean} [options.interactive=false] - Was this from user interaction (allowing farther interactions)
+   * @param {boolean} [options.body] - Include main description
+   * @param {boolean} [options.header] - Include header if it exists
+   * @param {boolean} [options.footer] - Include footer if it exists
    * @returns {Promise<ChatData>} The chat data for this item (+action)
    */
   async getChatData({
@@ -1721,33 +1721,40 @@ export class ItemPF extends ItemBasePF {
       identified: true,
     };
 
-    // Rich text descriptions
-    if (body) {
-      context.identifiedDescription = await this.getDescription({
-        ...descriptionOptions,
-        rollData,
-        body: true,
-        header: false,
-        footer: false,
-      });
-      context.unidentifiedDescription = this.system.description.unidentified;
-    }
+    context.summaryOnly = chatcard === true && this.system.config?.chatSummary === true && extended !== true;
+    // TODO: Enrich?
+    context.summary = this.system.description?.summary;
 
-    if (header) {
-      context.headerDescription = await this.getDescription({
-        ...descriptionOptions,
-        rollData,
-        header: true,
-        body: false,
-      });
-    }
-    if (footer) {
-      context.footerDescription = await this.getDescription({
-        ...descriptionOptions,
-        rollData,
-        footer: true,
-        body: false,
-      });
+    // Normal description
+    if (!context.summaryOnly) {
+      // Rich text descriptions
+      if (body) {
+        context.identifiedDescription = await this.getDescription({
+          ...descriptionOptions,
+          rollData,
+          body: true,
+          header: false,
+          footer: false,
+        });
+        context.unidentifiedDescription = this.system.description.unidentified;
+      }
+
+      if (header) {
+        context.headerDescription = await this.getDescription({
+          ...descriptionOptions,
+          rollData,
+          header: true,
+          body: false,
+        });
+      }
+      if (footer) {
+        context.footerDescription = await this.getDescription({
+          ...descriptionOptions,
+          rollData,
+          footer: true,
+          body: false,
+        });
+      }
     }
 
     context.isIdentified = this.system.identified ?? true;
