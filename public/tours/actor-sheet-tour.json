@@ -278,7 +278,7 @@
     },
     {
       "id": "spells-tab",
-      "selector": ".sheet.pf1 .tab.spellbook[data-tab='spellbook']",
+      "selector": ".sheet.pf1 .tab.spells[data-tab='spells']",
       "title": "PF1.Tours.ActorSheet.SpellsTab.Title",
       "content": "PF1.Tours.ActorSheet.SpellsTab.Content",
       "tabs": {
@@ -287,17 +287,17 @@
       }
     },
     {
-      "id": "spellbooks-tab",
-      "selector": ".sheet.pf1 .tab.spellbook nav.tabs.spellbooks",
-      "title": "PF1.Tours.ActorSheet.SpellbooksTab.Title",
-      "content": "PF1.Tours.ActorSheet.SpellbooksTab.Content",
+      "id": "spellcasting-profile-tab",
+      "selector": ".sheet.pf1 .tab.spells nav.tabs.spellcasting",
+      "title": "PF1.Tours.ActorSheet.SpellcastingTab.Title",
+      "content": "PF1.Tours.ActorSheet.SpellcastingTab.Content",
       "tabs": {
         "id": "spellbook",
         "group": "primary"
       }
     },
     {
-      "id": "spellbooks-configuration",
+      "id": "spellcasting-configuration",
       "selector": ".sheet.pf1 .tab.spellbook a[data-for='spellbook-info_primary']",
       "title": "PF1.Tours.ActorSheet.SpellbooksConfiguration.Title",
       "content": "PF1.Tours.ActorSheet.SpellbooksConfiguration.Content",

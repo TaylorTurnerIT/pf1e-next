@@ -1226,44 +1226,56 @@
     "Adept": "Adept",
     "Psychic": "Psychic",
     "Spellcasting": {
-      "Progression": {
-        "Label": "Progression",
-        "Hint": "High goes up to level 9.<br>Medium goes up to level 6.<br>Low goes up to level 4."
+      "Label": "Spellcasting",
+      "Class": "Spellcasting Class",
+      "Ability": "Spellcasting Ability",
+      "Kind": {
+        "Label": "Spell Kind",
+        "arcane": "Arcane",
+        "divine": "Divine",
+        "psychic": "Psychic",
+        "alchemy": "Alchemical"
       },
-      "Type": {
-        "Label": "Spell Type",
-        "Arcane": "Arcane",
-        "Divine": "Divine",
-        "Psychic": "Psychic",
-        "Alchemy": "Alchemical"
-      },
-      "EmbeddedNote": "Spell casting is configured in the spells tab when class has already been added to a character. This only covers initial setup when the class is added to a character."
-    },
-    "AutoSpellClassLevelOffset": {
-      "Formula": "Class Level Modification",
-      "InfoBox": "If you have a prestige class that alters your class level, add that here (e.g. @classes.mysticTheurge.level)"
-    },
-    "Spellbook": {
       "Known": "Known",
       "OpenSlots": "Open Slots",
-      "LimitedCantrips": "Limited Cantrips",
       "InsufficientAbility": "Insufficient Ability Score",
       "InsufficientLevel": "Insufficient Level",
-      "one": "Spellbook",
-      "Name": "Spellbook Name",
-      "Usage": "Spellbook Usage",
       "Config": {
+        "CLOffsetHint": "Caster level offset, primarily used by tertiary casters like Paladin and Ranger, adjusting CL only but not slots or other features.",
+        "EmbeddedNote": "Spell casting is configured in the spellcasting profile class has already been added to a character. This part of class sheet only covers setup when the class is initially added to a character.",
         "AbilitySlots": "Ability Score Bonus Slots",
         "AutoSlotsConflict": "Requires auto spell slots to be disabled.",
+        "LimitedCantrips": {
+          "Label": "Limited Cantrips",
+          "Hint": "Cantrips can not be cast infinite number of times."
+        },
+        "Scale": {
+          "Label": "Scale",
+          "Hint": "High goes up to level 9 (e.g. wizard, cleric), medium goes up to level 6 (e.g. bard, hunter), and low goes up to level 4 (e.g. paladin, ranger)."
+        },
         "Cantrips": "Has Cantrips/Orisons",
+        "Slots": "Spell Slots",
+        "SlotsPerLevel": "Slots per Level",
         "Auto": "Auto Calculate Spell Slots",
-        "NoAbilityLimit": "Ignore Ability Limit",
+        "NoAbilityLimit": {
+          "Label": "Ignore Ability Limit",
+          "Hint": "Casting ability score does not limit maximum allowed spell level."
+        },
         "SpellPoints": "Use Spell Points",
-        "DomainSlots": "Domain/School Slots",
-        "DomainSlotsHint": "Number of bonus spell slots Domain/School spells have for each spell level.",
+        "DomainSlots": {
+          "Label": "Domain/School Slots",
+          "Hint": "Number of bonus spell slots Domain/School spells have for each spell level."
+        },
         "CustomAllLevels": "Custom Bonus (All Levels)",
         "RestrictedSchools": "Restricted Schools",
-        "AbilityBonus": "Spell Slot Ability Bonus"
+        "AbilityBonus": {
+          "Label": "Spell Slot Ability Bonus",
+          "Hint": "Modifier to ability score for determining bonus slots from ability score."
+        },
+        "ClassLevelOffset": {
+          "Label": "Class Level Offset",
+          "Hint": "If you have a prestige class that alters your class level, add that here (e.g. @classes.mysticTheurge.level)"
+        }
       }
     },
     "CompendiumBrowser": {
@@ -1623,7 +1635,7 @@
       "ItemNoOwner": "This item has no owner",
       "NoSelfContainment": "Can not place item inside itself.",
       "NoTokenForTargetSelection": "No token on the current scene to measure from; range and line of sight will not be checked.",
-      "SpellbookExists": "Spellbook \"{book}\" already exists",
+      "IdentifierTaken": "Identifier \"{id}\" already exists",
       "InvalidIdentifier": "Identifier \"{id}\" is not valid.",
       "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",
       "NoInitOnDuplicateCombatant": "Could not determine which combatant to roll initiative for.",
@@ -1637,7 +1649,6 @@
       "CantIdentify": "You are not allowed to identify items",
       "FeatDisabled": "This feat is disabled",
       "CommandParse": "Failed to parse chat command.",
-      "NoMacroID": "No macro with id '{id}' was found",
       "EmptySkillTag": "Skill tag cannot be empty",
       "SkillTagAlreadyExists": "Skill tag '{tag}' already exists"
     },
@@ -2652,11 +2663,11 @@
     "SellValue": "Sell Value",
     "Filter": {
       "component": {
-        "verbal": "Filter by excluding verbal component.",
-        "somatic": "Filter by excluding somatic component.",
-        "material": "Filter by excluding material component.",
-        "emotion": "Filter by excluding emotion component.",
-        "thought": "Filter by excluding thought component."
+        "verbal": "Exclude spells with verbal component.",
+        "somatic": "Exclude spells with somatic component.",
+        "material": "Exclude spells with material component.",
+        "emotion": "Exclude spells with emotion component.",
+        "thought": "Exclude spells with thought component."
       },
       "Empty": "Filter out empty sections.",
       "Prepared": "Filter out unprepared.",
@@ -2795,6 +2806,9 @@
       },
       "Warnings": {
         "NeedCommit": "Need Migration! Fragile soft migrations detected, please run proper migration to commit them."
+      },
+      "Extracted": {
+        "Casting": "Casting Information"
       }
     },
     "ContentSource": {
@@ -2903,8 +2917,8 @@
           "skill": "Roll {skill}",
           "defenses": "Display Defenses",
           "cmb": "Roll Combat Maneuver Bonus",
-          "cl": "Roll Caster Level ({book})",
-          "concentration": "Roll Concentration ({book})",
+          "cl": "Roll Caster Level ({profile})",
+          "concentration": "Roll Concentration ({profile})",
           "bab": "Roll BAB",
           "save": "Roll {type} Save",
           "initiative": "Roll Initiative",
@@ -3271,13 +3285,13 @@
         "Title": "Input number",
         "Confirm": "Confirm"
       },
-      "SpellbookManager": {
-        "Title": "Spellbook Manager",
+      "SpellcastingManager": {
+        "Title": "Spellcasting Profile Manager",
         "SpellCount": "{count} spell(s)",
-        "DeleteBook": "Delete Book: {name}",
-        "DeleteConfirm": "Are you sure you want to delete this spellbook?",
+        "DeleteProfile": "Delete Profile: {name}",
+        "DeleteConfirm": "Are you sure you want to delete this profile?",
         "DeleteSideEffects": "This will also delete {count} spell(s).",
-        "NoSpellbooks": "No spellbooks."
+        "NoProfiles": "No spellcasting profiles."
       },
       "PointBuy": {
         "Title": "Point Buy Calculator",
@@ -3515,13 +3529,13 @@
           "Title": "Spells tab",
           "Content": "If your class is a caster or you have configured Spell-like abilities they will be shown here.<br>As usual you can find the <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options."
         },
-        "SpellbooksTab": {
-          "Title": "Spellbooks",
-          "Content": "Depending on where do your spells come from or how have you configured the spellbooks you'll see multiple tabs in here. You can switch between them in order to add/modify/delete spells."
+        "SpellcastingTab": {
+          "Title": "Spellcasting Profiles",
+          "Content": "Depending on where do your spells come from or how have you configured the casting profiles you'll see multiple tabs in here. You can switch between them in order to add/modify/delete spells."
         },
-        "SpellbooksConfiguration": {
-          "Title": "Spellbooks configuration",
-          "Content": "You can configure the spellbooks here by clicking on the <i class='fas fa-cogs'></i> icon. Here you'll be able to tweak at need the many options of the spellbooks.<br><br>If your spellbook comes from caster from the <code>CompendiumBrowser</code> it's already configured except for some minor tweaks (such as extra spells for Sorcerer)."
+        "SpellcastingConfiguration": {
+          "Title": "Spellcasting configuration",
+          "Content": "You can configure the casting profiles here by clicking on the <i class='fas fa-cogs'></i> icon. Here you'll be able to tweak the many options of the profile.<br><br>If your profile comes from caster from the <em>Compendium Browser</em> it's already configured except for some minor tweaks (such as bloodline spells for Sorcerer)."
         },
         "BiographyTab": {
           "Title": "Biography tab",
@@ -3537,7 +3551,7 @@
         },
         "SettingsTab": {
           "Title": "Settings",
-          "Content": "Here you'll be able to configure which abilities to use for specific calculations (for example <em>Charisma</em> instead of <em>Constitution</em> for Undead) as well as the spellbooks.<br><br>Additionally you can make use of the <code>Point Buy Calculator</code> at any time, not only on character creation."
+          "Content": "Here you'll be able to configure which abilities to use for specific calculations (for example <em>Charisma</em> instead of <em>Constitution</em> for Undead) as well as the spellcasting profiles.<br><br>Additionally you can make use of the <code>Point Buy Calculator</code> at any time, not only on character creation."
         }
       }
     },
@@ -4165,8 +4179,8 @@
       "Attack": {
         "Verb": "Create Attack"
       },
-      "Spellbook": {
-        "Verb": "Create Spellbook"
+      "spellcasting": {
+        "Verb": "Create Spellcasting Profile"
       }
     },
     "Delete": {
@@ -4319,11 +4333,6 @@
         "medium": "30 m + 3 m/level"
       }
     },
-    "SpellCasting": {
-      "Label": "Spell Casting",
-      "Class": "Spellcasting Class",
-      "Ability": "Spellcasting Ability"
-    },
     "ASF": {
       "Label": "Arcane Spell Failure",
       "Abbr": "ASF"
@@ -4423,7 +4432,8 @@
       "Max": "Maximum Spell Points",
       "MaxFormula": "Maximum Formula",
       "Cost": "Spell Point Cost",
-      "Restore": "Restored on Rest"
+      "Restore": "Restored on Rest",
+      "RestoreHint": "Spell points are set to the value this formula resolves to."
     },
     "Rest": {
       "Verb": "Rest",
@@ -4486,10 +4496,8 @@
       "Abbr": "CR",
       "Offset": "Challenge Rating Offset"
     },
-    "Mac": {
-      "Label": "Maximum"
-    },
     "Max": {
+      "Label": "Maximum",
       "Short": "Max"
     },
     "XP": {
@@ -4616,6 +4624,7 @@
       "loot": "Loot",
       "class": "Class",
       "spell": "Spell",
+      "spellcasting": "Spellcasting Profile",
       "feat": "Feature",
       "buff": "Buff",
       "attack": "Attack",

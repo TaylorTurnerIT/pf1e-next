@@ -71,3 +71,9 @@
     }
   }
 }
+
+@supports (flex-wrap: balance) {
+  .pf1.application .inventory-filters .filter-list {
+    flex-wrap: balance;
+  }
+}

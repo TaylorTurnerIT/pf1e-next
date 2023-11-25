@@ -1001,8 +1001,8 @@
       },
       "MacroWizard": {
         "Name": {
-          "cl": "Tirar nivel de lanzador ({book})",
-          "concentration": "Tirar concentración ({book})",
+          "cl": "Tirar nivel de lanzador ({profile})",
+          "concentration": "Tirar concentración ({profile})",
           "bab": "Tirar At. Base",
           "save": "Tirar salvación de {type}",
           "initiative": "Tirar iniciativa",
@@ -1032,13 +1032,13 @@
           "toggle": "Conmutar"
         }
       },
-      "SpellbookManager": {
+      "SpellcastingManager": {
         "Title": "Gestor de libro de conjuros",
         "SpellCount": "{count} conjuro(s)",
-        "DeleteBook": "Borrar libro: {name}",
+        "DeleteProfile": "Borrar libro: {name}",
         "DeleteConfirm": "¿Estás seguro de que quieres borrar este libro de conjuros?",
         "DeleteSideEffects": "Esto también borrará {count} conjuro(s).",
-        "NoSpellbooks": "No hay libros de conjuros."
+        "NoProfiles": "No hay libros de conjuros."
       },
       "AlignmentChangeEditor": {
         "Title": "Editar cambio de alineamiento",
@@ -1214,20 +1214,6 @@
     "Identify": "Identificar",
     "Bonus": "Bonificador",
     "Properties": "Propiedades",
-    "Spellcasting": {
-      "Type": {
-        "Divine": "Divino",
-        "Alchemy": "Alquímico",
-        "Psychic": "Psíquico",
-        "Label": "Tipo de Hechizo",
-        "Arcane": "Arcano"
-      },
-      "Progression": {
-        "Label": "Progresión",
-        "Hint": "Alto va hasta nivel 9.<br>Intermedio va hasta nivel 6.<br>Bajo va hasta nivel 4."
-      },
-      "EmbeddedNote": "El lanzamiento de conjuros se configura en la pestaña Conjuros cuando ya se ha añadido la clase a un personaje. Esto solo cubre la configuración inicial cuando se añade la clase a un personaje."
-    },
     "CompendiumBrowser": {
       "HidePack": "Ocultar en navegadores de compendio",
       "ShowPack": "Mostrar en navegadores de compendio",
@@ -1937,7 +1923,17 @@
       }
     },
     "AssociatedClass": "Clase asociada",
-    "Spellbook": {
+    "Spellcasting": {
+      "Label": "Lanzamiento de Conjuros",
+      "Class": "Clase Lanzadora de Conjuros",
+      "Ability": "Característica de Conjuros",
+      "Kind": {
+        "divine": "Divino",
+        "alchemy": "Alquímico",
+        "psychic": "Psíquico",
+        "Label": "Tipo de Hechizo",
+        "arcane": "Arcano"
+      },
       "Known": "Conocido",
       "OpenSlots": "Espacios libres",
       "InsufficientAbility": "Puntuación de característica insuficiente",
@@ -1947,16 +1943,27 @@
       "Name": "Nombre del Libro de Conjuros",
       "Usage": "Uso de Libro de Conjuros",
       "Config": {
+        "Scale": {
+          "Label": "Progresión",
+          "Hint": "Alto va hasta nivel 9.<br>Intermedio va hasta nivel 6.<br>Bajo va hasta nivel 4."
+        },
+        "EmbeddedNote": "El lanzamiento de conjuros se configura en la pestaña Conjuros cuando ya se ha añadido la clase a un personaje. Esto solo cubre la configuración inicial cuando se añade la clase a un personaje.",
         "AbilitySlots": "Espacios de Conjuros Automáticos",
         "AutoSlotsRequired": "Requiere que el cálculo automático de espacios de conjuro esté activado.",
         "AutoSlotsConflict": "Requiere que el cálculo automático de espacios de conjuro esté desactivado.",
         "Cantrips": "Posee Trucos/Oraciones",
         "Auto": "Autocalcular Espacios de Conjuro",
-        "NoAbilityLimit": "Ignorar límite de característica",
+        "NoAbilityLimit": {
+          "Label": "Ignorar límite de característica"
+        },
         "SpellPoints": "Usar Puntos de Conjuro",
-        "DomainSlots": "Espacios de dominio/escuela",
-        "DomainSlotsHint": "Número de espacios de conjuros de bonificación que tienen los conjuros de Dominio/Escuela para cada nivel de conjuro.",
-        "AbilityBonus": "Mod. de Característica de Espacios de Conjuros",
+        "DomainSlots": {
+          "Label": "Espacios de dominio/escuela",
+          "Hint": "Número de espacios de conjuros de bonificación que tienen los conjuros de Dominio/Escuela para cada nivel de conjuro."
+        },
+        "AbilityBonus": {
+          "Label": "Mod. de Característica de Espacios de Conjuros"
+        },
         "RestrictedSchools": "Escuelas restringidas",
         "CustomAllLevels": "Bonificador personalizado (Todos los niveles)"
       }
@@ -2164,14 +2171,12 @@
       "NoItemPermission": "No estás autorizado/a para modificar este objeto.",
       "TooManyConditionSources": "Demasiadas fuentes del estado a editar.",
       "ItemNoOwner": "Este objeto no tiene propietario",
-      "SpellbookExists": "El libro de conjuro \"{book}\" ya existe",
       "NoGiftTargets": "No hay objetivos válidos a los que dar algo.",
       "InsufficientCharges": "No quedan suficientes cargas en {name}",
       "InsufficientPreparation": "{name} no ha sido preparado o no se conoce.",
       "NoQuantity": "No te queda más de ese objeto",
       "CantIdentify": "No estás autorizado/a para identificar objetos",
       "FeatDisabled": "Esta dote/rasgo está desactivada",
-      "NoMacroID": "No se ha encontrado el marco con ID '{id}'",
       "EmptySkillTag": "La etiqueta de habilidad no puede estar vacía",
       "SkillTagAlreadyExists": "La etiqueta de habilidad '{tag}' ya existe",
       "InvalidContentLinkDrop": "No se ha podido crear un enlace de contenido al soltar el objeto.",
@@ -4154,11 +4159,6 @@
         "short": "7.5 m + 1.5 m/2 niveles",
         "medium": "30 m + 3 m/nivel"
       }
-    },
-    "SpellCasting": {
-      "Label": "Lanzamiento de Conjuros",
-      "Class": "Clase Lanzadora de Conjuros",
-      "Ability": "Característica de Conjuros"
     },
     "ASF": {
       "Label": "Fallo de Conjuro Arcano",

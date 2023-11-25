@@ -1,18 +1,24 @@
-.pf1.sheet.actor .tab.spellbook {
+.pf1.sheet.actor .tab.spells {
   overflow: hidden;
 
-  .spellbooks-body {
-    overflow: hidden;
+  &.active {
+    display: grid;
   }
 
-  .item-list {
-    &.invalid {
-      background: rgba(255, 200, 100, 0.15); /* Ugly but this should never be seen in normal circumstances */
-    }
-  }
+  grid:
+    "spellcasting-nav"
+    "spellcasting-profile"
+    / 1fr;
+  grid-template-rows: min-content 1fr;
 
-  nav.spellbooks {
+  > nav.tabs {
+    grid-area: spellcasting-nav;
+
     .caster-level {
+      font-size: var(--font-size-14);
+      vertical-align: top;
+      font-weight: normal;
+
       &::before {
         content: "(";
       }
@@ -23,13 +29,28 @@
     }
   }
 
-  .summary {
+  > .spellcasting-profile {
+    grid-area: spellcasting-profile;
+  }
+
+  .item-list {
+    &.invalid {
+      background: rgba(255, 200, 100, 0.15); /* Ugly but this should never be seen in normal circumstances */
+    }
+  }
+
+  header {
     display: flex;
     flex-flow: row nowrap;
-    gap: 3px;
+    gap: var(--spacer-4);
 
     .ranges {
       flex: 3;
+    }
+
+    .controls {
+      flex: 0;
+      margin-left: 3px;
     }
   }
 
@@ -42,101 +63,7 @@
     margin: 2px;
   }
 
-  .spellbook-configuration {
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 2px;
-
-    .form-group {
-      margin: 0; /* Overrie Foundry's style */
-    }
-
-    .spellbook-config {
-      &.collapsed {
-        display: none;
-      }
-
-      .form-group {
-        display: flex;
-        flex-flow: row wrap;
-        gap: 0.5rem;
-
-        label {
-          flex: 2;
-        }
-        .form-fields {
-          display: flex;
-          flex-flow: row wrap;
-          justify-content: flex-end;
-
-          flex: 1;
-          width: 100%;
-
-          > :is(input, select) {
-            flex: none;
-          }
-        }
-      }
-    }
-
-    .spellbook-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-
-      h3 {
-        border-bottom: unset;
-      }
-
-      .spell-settings {
-        display: flex;
-        flex-flow: column nowrap;
-        gap: 1px;
-
-        .stacked {
-          > label {
-            flex: 1;
-          }
-        }
-      }
-
-      .spell-level-mod-container {
-        gap: 1px 0.3em;
-        display: grid;
-        grid-auto-rows: auto;
-        grid-template-columns: min-content 1fr;
-        flex: 0 fit-content;
-
-        > h3 {
-          white-space: nowrap;
-        }
-
-        .spell-mod-formulas {
-          display: flex;
-          flex-direction: row;
-          gap: 3px;
-
-          .ppdoffset,
-          .cpdoffset {
-            overflow: none;
-            width: 50%;
-          }
-        }
-
-        &.hide-cpd {
-          .ppdoffset {
-            width: 100%;
-          }
-
-          .cpdoffset {
-            display: none;
-          }
-        }
-      }
-    }
-  }
-
-  .spellbook-group {
+  .spellcasting-profile {
     overflow: hidden;
 
     label {
@@ -271,18 +198,6 @@
       flex: 0 0 80px;
     }
 
-    /* Empty spellbook controls */
-    .spellbook-empty .item-controls {
-      flex: 1;
-    }
-
-    .alt-name,
-    .spell-failure {
-      input[type="text"] {
-        flex: 1;
-      }
-    }
-
     .spell-level-message {
       font-style: italic;
       font-weight: bold;
@@ -293,31 +208,6 @@
       flex: 2;
       margin-right: 1px;
       border-right: 1px solid var(--color-border);
-    }
-
-    .spellcasting-config {
-      flex: 0;
-      margin-left: 3px;
-    }
-
-    .spell-range {
-      flex: 2;
-      border-right: 1px solid var(--color-border);
-
-      label {
-        flex: 1 1 48px;
-        text-align: right;
-        margin-right: 8px;
-        white-space: nowrap;
-      }
-
-      input[type="text"] {
-        flex: 1 1 48px;
-      }
-
-      table {
-        margin-bottom: 4px;
-      }
     }
   }
 }

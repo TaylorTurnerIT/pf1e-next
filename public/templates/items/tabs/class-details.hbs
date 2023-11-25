@@ -118,12 +118,12 @@
   {{/each}}
 
   {{! Spellcasting Configuration }}
-  <h3 class="form-header">{{localize "PF1.SpellCasting.Label"}}</h3>
+  <h3 class="form-header">{{localize "PF1.Spellcasting.Label"}}</h3>
 
   {{#if @root.embedded}}
   <p class="info">
     <i class="fa-solid fa-circle-info" inert></i>
-    {{localize "PF1.Spellcasting.EmbeddedNote"}}
+    {{localize "PF1.Spellcasting.Config.EmbeddedNote"}}
   </p>
   {{/if}}
 
@@ -132,24 +132,24 @@
     <div class="form-fields">
       <select name="system.casting.type" {{disabled @root.embedded}}>
         <option value="">{{localize "PF1.None"}}</option>
-        {{selectOptions casting.types selected=system.casting.type}}
+        {{selectOptions choices.casting.types selected=system.casting.type}}
       </select>
     </div>
   </div>
 
   {{#if system.casting.type}}
   <div class="form-group spellcasting-progression">
-    <label>{{localize "PF1.Spellcasting.Progression.Label"}}</label>
+    <label>{{localize "PF1.Spellcasting.Config.Scale.Label"}}</label>
     <div class="form-fields">
       <select name="system.casting.progression" {{disabled @root.embedded}}>
         <option value="">{{localize "PF1.None"}}</option>
-        {{selectOptions casting.progression selected=system.casting.progression localize=true}}
+        {{selectOptions choices.casting.scale selected=system.casting.progression localize=true}}
       </select>
     </div>
   </div>
 
   <div class="form-group spellcasting-ability">
-    <label>{{localize "PF1.SpellCasting.Ability"}}</label>
+    <label>{{localize "PF1.Spellcasting.Ability"}}</label>
     <div class="form-fields">
       <select name="system.casting.ability" {{disabled @root.embedded}}>
         {{selectOptions config.abilities selected=system.casting.ability}}
@@ -158,24 +158,24 @@
   </div>
 
   <div class="form-group spellcasting-spells">
-    <label>{{localize "PF1.Spellcasting.Type.Label"}}</label>
+    <label>{{localize "PF1.Spellcasting.Kind.Label"}}</label>
     <div class="form-fields">
       <select name="system.casting.spells" {{disabled @root.embedded}}>
         <option value="">{{localize "PF1.None"}}</option>
-        {{selectOptions casting.spells selected=system.casting.spells}}
+        {{selectOptions choices.casting.spells selected=system.casting.spells}}
       </select>
     </div>
   </div>
 
   <div class="form-group spellcasting-domain">
-    <label>{{localize "PF1.Spellbook.Config.DomainSlots"}}</label>
+    <label>{{localize "PF1.Spellcasting.Config.DomainSlots.Label"}}</label>
     <div class="form-fields">
       <input type="number" name="system.casting.domain" value="{{system.casting.domain}}" min="0" step="1" placeholder="0" {{disabled @root.embedded}}>
     </div>
   </div>
 
   <div class="form-group spellcasting-offset">
-    <label>{{localize "PF1.LevelOffset"}}</label>
+    <label>{{localize "PF1.CasterLevel.Offset"}}</label>
     <div class="form-fields">
       <input type="number" name="system.casting.offset" value="{{system.casting.offset}}" step="1" placeholder="0" {{disabled @root.embedded}}>
     </div>
@@ -184,18 +184,26 @@
   <div class="form-group stacked spellcasting-cantrips">
     <label class="checkbox">
       <input type="checkbox" name="system.casting.cantrips" {{checked system.casting.cantrips}} {{disabled @root.embedded}}>
-      {{localize "PF1.Spellbook.Config.Cantrips"}}
+      {{localize "PF1.Spellcasting.Config.Cantrips"}}
     </label>
   </div>
-
   {{/if}}
 
+  {{#if spellcasting}}
+    <div class="form-group spellcasting-profile">
+      <label>{{localize "TYPES.Item.spellcasting"}}</label>
+      <div class="form-fields" data-action="openDocumentContext" data-item-id="{{spellcasting.id}}">
+        <img src="{{spellcasting.img}}">
+        <span class="item-name">{{spellcasting.name}}</span>
+      </div>
+    </div>
+  {{/if}}
 
   <div class="utility-buttons">
-    {{~#if missingSpellbook}}
-    <button class="create-spellbook" data-action="createSpellbook" type="button">
+    {{~#if allowCreateProfile}}
+    <button class="create-spellcasting-profile" data-action="createProfile" type="button">
       <i class="fa-solid fa-book fa-fw" inert></i>
-      {{localize "PF1.Create.Spellbook.Verb"}}
+      {{localize "PF1.Create.spellcasting.Verb"}}
     </button>
     {{/if~}}
   </div>

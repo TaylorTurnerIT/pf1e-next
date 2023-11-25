@@ -1,0 +1,198 @@
+<section class="main-content {{cssClass}}" data-tooltip-class="pf1">
+  <header class="sheet-header">
+    <img src="{{item.img}}" data-edit="img" class="profile" data-action="editImage">
+    <div class="details flexcol">
+      <h1 class="item-name"><input type="text" name="name" value="{{item.name}}"></h1>
+
+      <ul class="summary">
+        <li class="identifier" data-tooltip="@spells.{{system.identifier}}">
+          <label>{{localize "PF1.Identifier"}}:</label>
+          {{formInput fields.identifier value=system.identifier required=true}}
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="info">
+    {{! Concentration }}
+    <div class="info-box spellcasting-concentration draggable" data-action="rollConcentration" data-drag="concentration" data-tooltip-extended="concentration">
+      <h5><a class="rollable">{{localize "PF1.Concentration.Label"}}</a></h5>
+      <span class="value">{{numberFormat system.concentration.total sign=true decimals=0}}</span>
+    </div>
+
+    {{! Caster Level }}
+    <div class="info-box spellcasting-cl draggable" data-action="rollCasterLevel" data-drag="cl" data-tooltip-extended="level">
+      <h5 class="rollable">{{localize "PF1.CasterLevel.Label"}}</h5>
+      <span class="value">{{numberFormat system.cl.total sign=true decimals=0}}</span>
+    </div>
+
+    {{! ASF }}
+    {{#if system.asf.enabled}}
+    <div class="info-box asf" data-tooltip-extended="asf">
+      <h5>{{localize "PF1.ASF.Abbr"}}</h5>
+      <span class="value">{{system.asf.total}} %</span>
+    </div>
+    {{/if}}
+
+    {{! Spell Ranges }}
+    <div class="info-box-joined ranges">
+      {{! Close }}
+      <div class="info-box range close" data-tooltip-extended="range.close">
+        <h5>{{localize "PF1.Distance.close"}}</h5>
+        <span class="value">{{system.range.close}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
+      </div>
+
+      {{! Medium }}
+      <div class="info-box range medium" data-tooltip-extended="range.medium">
+        <h5>{{localize "PF1.Distance.medium"}}</h5>
+        <span class="value">{{system.range.medium}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
+      </div>
+
+      {{! Long }}
+      <div class="info-box range long" data-tooltip-extended="range.long">
+        <h5>{{localize "PF1.Distance.long"}}</h5>
+        <span class="value">{{system.range.long}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <fieldset>
+      {{! Kind (arcane, divine, psychic, alchemy) }}
+      {{formGroup fields.kind value=system.kind blank=false rootId=@root.id}}
+
+      {{! Type }}
+      {{formGroup fields.type value=system.type rootId=@root.id}}
+
+      {{! Progression }}
+      {{formGroup fields.scale value=system.scale blank=false disabled=disabled.scale rootId=@root.id}}
+
+      {{! Options }}
+      <div class="form-group stacked">
+        <label class="checkbox">
+          {{formInput fields.asf.fields.enabled value=system.asf.enabled}}
+          {{fields.asf.fields.enabled.label}}
+        </label>
+        <label class="checkbox">
+          {{formInput fields.cantrips.fields.enabled value=system.cantrips.enabled}}
+          {{localize fields.cantrips.fields.enabled.label}}
+        </label>
+
+        <label class="checkbox" {{#if system.slots.auto}}data-tooltip="PF1.Spellcasting.Config.AutoSlotsConflict"{{/if}}>
+          {{formInput fields.spellPoints.fields.enabled value=system.spellPoints.enabled disabled=system.slots.auto rootId=@root.id}}
+          {{localize fields.spellPoints.fields.enabled.label}}
+        </label>
+      </div>
+
+      {{! Ability }}
+      {{formGroup fields.ability value=system.ability options=choices.abilities blank=(localize "PF1.NonApplicable") dataset=datasets.ability rootId=@root.id}}
+
+      {{! Base DC }}
+      {{formGroup fields.dc.fields.formula value=system.dc.formula placeholder="10 + @sl + @ablMod" rootId=@root.id}}
+
+      {{! Associated Class  }}
+      {{! TODO: Allow defining arbitrary value outside of actors? }}
+      {{formGroup fields.class value=system.class options=choices.classes blank=(localize "PF1.NonApplicable") rootId=@root.id}}
+
+      {{! Class Level Modification }}
+      <div class="form-group">
+        <label for="{{@root.id}}-{{fields.classOffset.name}}">{{fields.classOffset.label}}</label>
+        <div class="form-fields">
+          {{formInput fields.classOffset value=system.classOffset placeholder=(localize "PF1.Formula") id=(concat @root.id "-" fields.classOffset.name)}}
+
+          {{#if results.classOffset}}
+          <output>
+            {{results.classOffset}}
+          </output>
+          {{/if}}
+        </div>
+        <p class="hint">
+          {{localize "PF1.Spellcasting.Config.ClassLevelOffset.Hint"}}
+        </p>
+      </div>
+
+      {{formGroup fields.cl.fields.formula value=system.cl.formula placeholder=(localize "PF1.Formula") localize=true rootId=@root.id}}
+
+      {{! Restricted Schools }}
+      {{formGroup fields.restrictions value=system.restrictions options=@root.choices.schoolRestrictions type="checkbox" classes="restricted-schools" rootId=@root.id}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "PF1.Options"}}</legend>
+
+      {{formGroup fields.noAbilityLimit value=system.noAbilityLimit rootId=@root.id classes="slim" disabled=(not system.ability)}}
+
+      {{formGroup fields.cantrips.fields.limited value=system.cantrips.limited disabled=(or (not system.cantrips.enabled) system.spontaneous) rootId=@root.id classes="slim"}}
+    </fieldset>
+
+    {{! Spell Points }}
+    {{#if system.spellPoints.enabled}}
+    <fieldset>
+      <legend class="form-header">{{localize "PF1.SpellPoints.Label"}}</legend>
+
+      {{! - Max Formula }}
+      {{formGroup fields.spellPoints.fields.maxFormula value=system.spellPoints.maxFormula placeholder=(localize "PF1.SpellPoints.MaxFormula") rootId=@root.id}}
+
+      {{! - Restoration }}
+      {{formGroup fields.spellPoints.fields.restore value=system.spellPoints.restore placeholder="@sp.max" rootId=@root.id}}
+    </fieldset>
+    {{/if}}
+
+    {{! Spell Slots }}
+    <fieldset>
+      <legend class="form-header">{{localize "PF1.Spellcasting.Config.Slots"}}</legend>
+      {{! Use standard spell slot progression tables }}
+      {{formGroup fields.slots.fields.auto value=system.slots.auto rootId=@root.id classes="slim"}}
+
+      {{! Automatically Add Bonus Slots from Ability Score }}
+      {{formGroup fields.slots.fields.ability.fields.auto value=system.slots.ability.auto rootId=@root.id classes="slim"}}
+
+      {{! Bonus to Ability Score affecting slots }}
+      {{formGroup fields.slots.fields.ability.fields.formula value=system.ability.formula placeholder=(localize "PF1.Formula") disabled=(not system.slots.ability.auto) rootId=@root.id}}
+
+      {{! Domain Slots }}
+      {{formGroup fields.slots.fields.domain.fields.formula value=system.slots.domain.formula rootId=@root.id}}
+    </fieldset>
+
+    {{! Slots Per Level }}
+    {{#if system.slots.auto}}
+    <fieldset class="per-level-slots">
+      <legend class="form-header">{{localize "PF1.Spellcasting.Config.SlotsPerLevel"}}</legend>
+
+      <ol class="level-table {{#if hasCasts}}has-casts{{/if}}">
+        <li class="header">
+          <h4>{{localize "PF1.Level"}}</h4>
+          <h4>
+            {{#if system.prepared}}
+            {{localize "PF1.PreparePerDay"}}
+            {{else}}
+            {{localize "PF1.SpellsKnown"}}
+            {{/if}}
+          </h4>
+          {{#if hasCasts}}
+          <h4>{{localize "PF1.CastPerDay"}}</h4>
+          {{/if}}
+        </li>
+
+        <li class="all-levels" data-level="any">
+          <label>{{localize "PF1.All"}}</label>
+          {{formInput fields.preparation.fields.formula value=system.preparation.formula placeholder=(localize "PF1.Formula") classes="formula prepare-offset"}}
+          {{#if @root.hasCasts}}
+          {{formInput fields.casts.fields.formula value=system.casts.formula placeholder=(localize "PF1.Formula") classes="formula casts-offset"}}
+          {{/if}}
+        </li>
+
+        {{#each spellLevels}}
+        <li class="spell-level" data-level="{{level}}">
+          <label>{{localize label}}</label>
+          {{formInput fields.preparedFormula value=source.preparedFormula placeholder="0" name=(concat prefix ".preparedFormula")}}
+          {{#if @root.hasCasts}}
+          {{formInput fields.castsFormula value=source.castsFormula placeholder="0" name=(concat prefix ".castsFormula")}}
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+    </fieldset>
+    {{/if}}
+  </section>
+</section>

@@ -52,6 +52,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       race: { toggle: false, use: false },
       spell: { toggle: false },
       weapon: { toggle: false },
+      spellcasting: { toggle: false, use: false, card: false },
     },
     Actor: {
       base: { roll: true },
@@ -511,17 +512,23 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         break;
       }
       case "cl": {
-        const { bookId } = this.options.dropData;
-        params.push(this._getSafeString(bookId));
+        const { profileId } = this.options.dropData;
         generateOptionsString({ skip: true, newParam: true });
-        script.push(`actor.rollCL(${params.join(", ")});`);
+        script.push(
+          "actor.itemTypes.spellcasting",
+          `  .find(scp => scp.system.identifier === "${profileId}")`,
+          `  .system.rollCasterLevel(${params.join(", ")});`,
+        );
         break;
       }
       case "concentration": {
-        const { bookId } = this.options.dropData;
-        params.push(this._getSafeString(bookId));
+        const { profileId } = this.options.dropData;
         generateOptionsString({ skip: true, newParam: true });
-        script.push(`actor.rollConcentration(${params.join(", ")});`);
+        script.push(
+          "actor.itemTypes.spellcasting",
+          `  .find(scp => scp.system.identifier === "${profileId}")`,
+          `  .system.rollConcentration(${params.join(", ")});`,
+        );
         break;
       }
       case "bab":
@@ -579,7 +586,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   _generateName() {
     const doc = this.document;
     if (doc instanceof Actor) {
-      const getBookLabel = (bookId) => doc.system.spells?.[bookId]?.label;
+      const getProfileName = (profileId) => doc.system.spells?.[profileId]?.parent.name;
 
       switch (this.options.type) {
         case "abilityScore": {
@@ -603,12 +610,12 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
           return name;
         }
         case "cl": {
-          const { bookId } = this.options.dropData;
-          return _loc("PF1.Application.MacroWizard.Name.cl", { book: getBookLabel(bookId) });
+          const { profileId } = this.options.dropData;
+          return _loc("PF1.Application.MacroWizard.Name.cl", { profile: getProfileName(profileId) });
         }
         case "concentration": {
-          const { bookId } = this.options.dropData;
-          return _loc("PF1.Application.MacroWizard.Name.concentration", { book: getBookLabel(bookId) });
+          const { profileId } = this.options.dropData;
+          return _loc("PF1.Application.MacroWizard.Name.concentration", { profile: getProfileName(profileId) });
         }
         case "bab":
           return _loc("PF1.Application.MacroWizard.Name.bab");

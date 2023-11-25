@@ -55,7 +55,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         },
       ],
     },
-    scrollY: [".tab", ".buff-flags", ".editor-content"],
     form: {
       submitOnChange: true,
     },

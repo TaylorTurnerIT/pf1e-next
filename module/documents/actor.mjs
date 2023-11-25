@@ -389,8 +389,7 @@ export class ActorPF extends foundry.documents.Actor {
       this.skills.set(skl.system.fullIdentifier, skl);
     }
 
-    // Establish resource structure
-    this.system._prepareResources?.();
+    this.system._prepareDependentData?.();
 
     // Update data dependant on other items
     for (const item of this.items) {
@@ -435,7 +434,7 @@ export class ActorPF extends foundry.documents.Actor {
     // From embedded items
     for (const item of this.items) {
       if (item.isActive) {
-        item.system._prepareChanges?.();
+        item.system._prepareChanges?.(changes);
         if (item.changes?.size) {
           changes.push(...item.changes);
         }
@@ -547,7 +546,7 @@ export class ActorPF extends foundry.documents.Actor {
 
   /**
    * Called just before the first change is applied, and after every change is applied.
-   * Sets additional variables (such as spellbook range)
+   * Sets additional variables (such as spell range)
    *
    * @internal
    * @category Internal
@@ -1628,7 +1627,6 @@ export class ActorPF extends foundry.documents.Actor {
     super.prepareDerivedData();
 
     pf1.utils.changes.applyChanges(this);
-    this._refreshDerivedData();
 
     const hookId = "pf1.actor.prepareDerivedData";
     pf1.utils.internal.callOldHook("pf1PrepareDerivedActorData", hookId, false, this);
@@ -2542,28 +2540,33 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {RechargeActorItemsOptions} [options] - Additional options
-   * @returns {Promise<pf1.documents.ItemPF[] | object[]>} - Result of an update or the update data.
+   * @returns {Promise<pf1.documents.ItemPF[] | object> | void} - Result of an update or the update operation data, or void if no updates were to be done.
    */
   async rechargeItems({ commit = true, ...rechargeOptions } = {}) {
-    const itemUpdates = [];
+    const updates = [];
 
-    // Update charged items
-    // TODO: Await all item recharges in one go.
+    const operation = {
+      action: "update",
+      documentName: "Item",
+      parent: this,
+      updates,
+    };
+
     for (const item of this.items) {
       const itemUpdate = await item.recharge({ ...rechargeOptions, commit: false });
 
-      // Append update to queue
       if (itemUpdate?.system && !foundry.utils.isEmpty(itemUpdate.system)) {
         itemUpdate._id = item.id;
-        itemUpdates.push(itemUpdate);
+        updates.push(itemUpdate);
       }
     }
 
-    if (commit) {
-      if (itemUpdates.length) return this.updateEmbeddedDocuments("Item", itemUpdates);
+    if (updates.length) {
+      if (commit) {
+        return foundry.documents.modifyBatch([operation]);
+      }
+      else return operation;
     }
-    else return itemUpdates;
-    return [];
   }
 
   /**
@@ -2579,7 +2582,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @remarks
-   * - Calls {@link system.onRestUpdate}, {@link resetSpellbookUsage} and {@link rechargeItems} to perform actual modifications functions.
+   * - Calls {@link system.onRestUpdate}, {@link resetSpellcasting} and {@link rechargeItems} to perform actual modifications functions.
    *
    * @hooks
    * - `pf1PreActorRest` - Called just before committing changes.
@@ -2587,54 +2590,64 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {Partial<ActorRestOptions>} options - Options affecting an actor's resting
-   * @returns {Promise<ActorRestData | void>} Updates applied to the actor, if resting was completed
+   * @returns {Promise<object | void>} Updates applied to the actor, if resting was completed
    */
   async performRest(options = {}) {
     const { restoreHealth = true, longTermCare = false, restoreDailyUses = true, hours = 8, verbose = false } = options;
     // Ensure options exist
     options = { ...options, restoreHealth, longTermCare, restoreDailyUses, hours, verbose };
 
-    const updateData = {};
+    const operations = [];
+
     // Restore health and ability damage
     if (restoreHealth === true) {
       const healUpdate = this.system.onRestUpdate?.(options);
       if (healUpdate) {
-        foundry.utils.mergeObject(updateData, healUpdate);
+        healUpdate._id = this.id;
+        operations.push({
+          action: "update",
+          documentName: "Actor",
+          updates: [healUpdate],
+          pack: this.pack,
+        });
       }
     }
 
-    let itemUpdates = [];
     // Restore daily uses of spells, feats, etc.
     if (restoreDailyUses === true) {
-      const spellbookUpdates = await this.resetSpellbookUsage({ commit: false });
-      if (spellbookUpdates) {
-        foundry.utils.mergeObject(updateData, spellbookUpdates);
-      }
+      const profileUpdates = await this.resetSpellcasting({ commit: false });
+      if (profileUpdates) operations.push(profileUpdates);
 
-      // Recharge all items (including spells for prepared spellbooks)
-      itemUpdates = await this.rechargeItems({ commit: false, updateData, period: "day" });
+      // Recharge all items (including spells for prepared spellcasting profiles)
+      const rechargeOp = await this.rechargeItems({ commit: false, period: "day" });
+      if (rechargeOp) operations.push(rechargeOp);
     }
 
-    const updates = []; // FIXME: Update operations for modifyBatch()
-
     options = { restoreHealth, restoreDailyUses, longTermCare, hours };
-    if (pf1.utils.internal.callOldHook("pf1PreActorRest", "pf1.rest.configure", true, this, options, updateData, itemUpdates) === false) return;
-    if (Hooks.call("pf1.rest", this, options, updates) === false) return;
+    if (Hooks.call("pf1.rest.configure", this, options, operations) === false) return;
+
+    if (operations.length === 0) return;
 
     const context = { pf1: { action: "rest", restOptions: options } };
+    for (const op of operations) {
+      foundry.utils.mergeObject(op, context);
+      op.dryRun = true;
+    }
 
-    if (itemUpdates.length) await this.updateEmbeddedDocuments("Item", itemUpdates, foundry.utils.deepClone(context));
-    if (!foundry.utils.isEmpty(updateData.system)) await this.update(updateData, foundry.utils.deepClone(context));
+    // Dry-run
+    await foundry.documents.modifyBatch(operations);
+    for (const op of operations) delete op.dryRun;
 
-    pf1.utils.internal.callOldHook("pf1ActorRest", "pf1.rest", false, this, options, updateData, itemUpdates);
-    Hooks.callAll("pf1.rest", this, options, updates);
+    await foundry.documents.modifyBatch(operations);
+
+    Hooks.callAll("pf1.rest", this, options, operations);
 
     if (verbose) {
       const message = restoreDailyUses ? "PF1.Rest.Message.FullRestore" : "PF1.Rest.Message.Basic";
       ui.notifications.info(message, { format: { name: this.token?.name ?? this.name, hours } });
     }
 
-    return { options, updateData, itemUpdates };
+    return { options, operations };
   }
 
   /**
@@ -2771,17 +2784,6 @@ export class ActorPF extends foundry.documents.Actor {
 
         return qi;
       });
-  }
-
-  /**
-   * @override
-   * @hidden
-   * @category Foundry API
-   */
-  static migrateData(source, ...args) {
-    pf1.migrations.actor._softMigrate(source);
-
-    return super.migrateData(source, ...args);
   }
 
   /**
@@ -2995,18 +2997,12 @@ export class ActorPF extends foundry.documents.Actor {
         switch (subId) {
           // spell.concentration.*
           case "concentration": {
-            const bookId = parts.shift();
+            const profileId = parts.shift();
             const targets = ["concentration"];
-            if (bookId) targets.push(`concentration.book.${bookId}`);
+            if (profileId) targets.push(`concentration.profile.${profileId}`);
 
             for (const noteSource of result) {
               noteSource.notes = noteSource.notes.filter((n) => targets.includes(n.target)).map((n) => n.text);
-            }
-
-            /** @type {string} */
-            const spellbookNotes = this.system.spells?.[bookId]?.concentrationNotes;
-            if (spellbookNotes?.length) {
-              result.push({ notes: formatTextNotes(spellbookNotes), item: null });
             }
 
             return result;
@@ -3014,17 +3010,11 @@ export class ActorPF extends foundry.documents.Actor {
           // spell.cl.*
           case "cl": {
             const targets = ["cl"];
-            const bookId = parts.pop();
-            if (bookId) targets.push(`cl.book.${bookId}`);
+            const profileId = parts.pop();
+            if (profileId) targets.push(`cl.profile.${profileId}`);
 
             for (const noteSource of result) {
               noteSource.notes = noteSource.notes.filter((n) => targets.includes(n.target)).map((n) => n.text);
-            }
-
-            /** @type {string} */
-            const spellbookNotes = this.system.spells?.[bookId]?.clNotes;
-            if (spellbookNotes?.length) {
-              result.push({ notes: formatTextNotes(spellbookNotes), item: null });
             }
 
             return result;
@@ -3184,7 +3174,7 @@ export class ActorPF extends foundry.documents.Actor {
     else {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
-        if (fk === "cl") continue; // HACK: Handle CL change in spellbook update
+        if (fk === "cl") continue; // HACK: Handle CL change in spellcasting
         const flats = getChangeFlat(this, fk, "untyped", -penalty);
         for (const k of flats) {
           if (!k) continue;
@@ -3414,178 +3404,47 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Roll a Caster Level check using a particular spellbook of this actor
+   * Roll a Caster Level check using a particular spellcasting profile of this actor
    *
    * @example
-   * Roll caster level check for primary spellbook.
+   * Roll caster level check for wizard spellcasting
    * ```js
-   * await actor.rollCL("primary");
+   * await actor.rollCL("wizard");
    * ```
    *
-   * @todo Move most functionality to datamodels
-   *
+   * @deprecated - Use {@link pf1.models.item.SpellcastingModel#rollCasterLevel()} instead.
    * @category User
-   * @param {string} bookId Spellbook identifier
+   * @param {string} profileId Spellcasting profile identifier
    * @param {pf1.documents.ActorRollOptions} [options={}] Roll options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
-  async rollCL(bookId, options = {}) {
-    const spellbook = this.system.spells[bookId];
-    const rollData = options.rollData ?? this.getRollData();
-    rollData.cl = spellbook.cl.total;
-
-    // Set up roll parts
-    const parts = [];
-
-    const sources = this.getSourceDetails(`system.spells.${bookId}.cl.total`);
-
-    for (const src of sources) {
-      const label = pf1.utils.formula.safeFlair(src.name);
-      if (src.id === "woundThreshold") {
-        // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
-        const wt = spellbook.cl.woundPenalty || 0;
-        if (wt) parts.push(`${wt}[${label}]`);
-        continue;
-      }
-      parts.push(`${src.value}[${label}]`);
-    }
-
-    // Add contextual caster level string
-    const genericNotes = await this.getContextNotesParsed(`spell.cl.${bookId}`, { rollData });
-
-    // Wound Threshold penalty
-    const wT = this.getWoundThresholdData();
-    if (wT.valid) genericNotes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
-
-    const notes = {
-      generic: genericNotes,
-    };
-
-    const token = options.token ?? this.token;
-
-    const rollOptions = {
-      ...options,
-      parts,
-      rollData,
-      subject: { core: "cl", spellbook: bookId },
-      flavor: _loc("PF1.CasterLevel.Check"),
-      notes,
-      speaker: ChatMessage.getSpeaker({ actor: this, token }),
-    };
-
-    if (pf1.utils.internal.callOldHook("pf1PreActorRollCl", "pf1.roll.cl.configure", true, this, rollOptions, bookId) === false) return;
-    if (Hooks.callAll("pf1.roll.cl", this, bookId, rollOptions) === false) return;
-
-    if (!rollOptions.skipDialog) {
-      const formData = await pf1.dice.dialog.prompt({
-        ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
-        rollTermFormula: rollOptions.dice,
-      });
-
-      if (formData === null) return;
-      rollOptions.formData = formData;
-    }
-
-    const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) {
-      pf1.utils.internal.callOldHook("pf1ActorRollCl", "pf1.roll.cl", false, this, result.message, bookId);
-      Hooks.callAll("pf1.roll.cl", this, bookId, result);
-    }
-
-    return result;
+  async rollCL(profileId, options = {}) {
+    foundry.utils.logCompatibilityWarning("ActorPF#rollCL() is deprecated in favor of pf1.models.item.SpellcastingModel#rollCasterLevel()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    /** @type {pf1.models.item.SpellcastingModel} */
+    const profile = this.system.spells[profileId];
+    return profile.rollCasterLevel(options);
   }
 
   /**
-   * Roll a concentration check using a particular spellbook of this actor
+   * Roll a concentration check using a particular profile of this actor
    *
-   * @todo
-   * - Add support for concentration check type, e.g. defensive casting
-   * - Move most functionality to data models
-   *
+   * @deprecated - Use {@link pf1.models.item.SpellcastingModel#rollConcentration()} instead.
    * @category User
-   * @param {string} bookId Spellbook identifier
+   * @param {string} profileId Spellcasting Profile identifier
    * @param {pf1.documents.ActorRollOptions} [options={}] Roll options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
-  async rollConcentration(bookId, options = {}) {
-    const spellbook = this.system.spells[bookId];
-    const rollData = options.rollData ?? this.getRollData();
-    rollData.cl = spellbook.cl.total;
-    rollData.mod = this.system.abilities[spellbook.ability]?.mod ?? 0;
-    rollData.sl = options?.sl ?? options.item?.spellLevel;
-    rollData.damage = options?.damage ?? 0;
-
-    // Set up roll parts
-    const parts = [];
-
-    const describePart = (value, label) => parts.push(`${value}[${pf1.utils.formula.safeFlair(label)}]`);
-    const srcDetails = (/** @type {SourceInfo[]} */ s) => {
-      for (const d of s) describePart(d.value, d.name);
-    };
-    srcDetails(this.getSourceDetails(`system.spells.${bookId}.concentration.total`));
-
-    // Add contextual concentration string
-    const genericNotes = await this.getContextNotesParsed(`spell.concentration.${bookId}`, { rollData });
-
-    // Wound Threshold penalty
-    const wT = this.getWoundThresholdData();
-    if (wT.valid) genericNotes.push({ text: _loc(pf1.config.woundThresholdConditions[wT.level]) });
-    // TODO: Make the penalty show separate of the CL.total.
-
-    const notes = {
-      generic: genericNotes,
-    };
-
-    const token = options.token ?? this.token;
-
-    const rollOptions = {
-      ...options,
-      parts,
-      rollData,
-      subject: { core: "concentration", spellbook: bookId },
-      flavor: _loc("PF1.Concentration.Check.Label"),
-      notes,
-      actions: pf1.registry.actions.concentration.contents,
-      speaker: ChatMessage.getSpeaker({ actor: this, token }),
-    };
-
-    if (pf1.utils.internal.callOldHook("pf1PreActorRollConcentration", "pf1.roll.concentration.configure", true, this, rollOptions, bookId) === false) return;
-    if (Hooks.call("pf1.roll.concentration.configure", this, bookId, rollOptions) === false) return;
-
-    if (!rollOptions.skipDialog) {
-      const formData = await pf1.dice.dialog.prompt({
-        ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
-        rollTermFormula: rollOptions.dice,
-      });
-
-      if (formData === null) return;
-      rollOptions.formData = formData;
-
-      if (formData.action) {
-        // Action Changes
-        srcDetails(this.getSourceDetails(`system.magic.concentration.${formData.action}`));
-
-        // Action Context Notes
-        notes.push({
-          id: "action",
-          value: await this.getContextNotesParsed(`concentration.action.${formData.action}`, {
-            rollData,
-          }),
-        });
-      }
-    }
-
-    const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) {
-      pf1.utils.internal.callOldHook("pf1ActorRollConcentration", "pf1.roll.concentration", false, this, result.message, bookId);
-      Hooks.callAll("pf1.roll.concentration", this, bookId, result);
-    }
-
-    return result;
+  async rollConcentration(profileId, options = {}) {
+    foundry.utils.logCompatibilityWarning("ActorPF#rollConcentration() is deprecated in favor of pf1.models.item.SpellcastingModel#rollConcentration()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    /** @type {pf1.models.item.SpellcastingModel} */
+    const profile = this.system.spells[profileId];
+    return profile.rollConccentration(options);
   }
 
   /**
@@ -4299,25 +4158,6 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Change target paths for spellbooks on the actor.
-   *
-   * @todo Move to base character model
-   *
-   * @deprecated - Should be moved to actor model.
-   * @internal
-   * @category Deprecated
-   * @type {Array<string>}
-   */
-  get _spellbookTargets() {
-    const spellTargets = [];
-    // Add caster level and concentration to targets
-    for (const bookId of Object.keys(this._source.system.spells ?? {})) {
-      spellTargets.push(`cl.book.${bookId}`, `concentration.book.${bookId}`, `asf.${bookId}`);
-    }
-    return spellTargets;
-  }
-
-  /**
    * Return increased amount of spell slots by ability score modifier.
    *
    * @example
@@ -4327,7 +4167,7 @@ export class ActorPF extends foundry.documents.Actor {
    * pf1.documents.ActorPF.getSpellSlotIncrease(6, 7); // => 0
    * ```
    *
-   * @deprecated - Use {@link pf1.models.actor.components.SpellbookModel.getAbilitySlotMod()} instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.item.SpellcastingModel.getAbilitySlotMod()} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {number} mod - The associated ability modifier.
    * @param {number} level - Spell level.
@@ -4335,14 +4175,14 @@ export class ActorPF extends foundry.documents.Actor {
    */
   static getSpellSlotIncrease(mod, level) {
     foundry.utils.logCompatibilityWarning(
-      "ActorPF.getSpellSlotIncrease() is deprecated in favor of pf1.models.actor.components.SpellbookModel.getAbilitySlotMod()",
+      "ActorPF.getSpellSlotIncrease() is deprecated in favor of pf1.models.item.SpellcastingModel.getAbilitySlotMod()",
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
       },
     );
 
-    return pf1.models.actor.components.SpellbookModel.getAbilitySlotMod(mod, level);
+    return pf1.models.item.SpellcastingModel.getAbilitySlotMod(mod, level);
   }
 
   /* ----- MUST REFACTOR: This category must not survive to release  ----- */
@@ -4366,14 +4206,15 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Enable and configure a new spellbook.
+   * Enable and configure a new spellcasting profile.
    *
    * @example
    * Create spellbook for inquisitor
    * ```js
    * actor.createSpellbook({
+   *   name: "Inquisitor",
    *   type: "spontaneous",
-   *   progression: "med",
+   *   scale: "med",
    *   ability: "wis",
    *   spells: "divine",
    *   class: "inquisitor",
@@ -4382,85 +4223,40 @@ export class ActorPF extends foundry.documents.Actor {
    * });
    * ```
    *
-   * @todo Move to base character model
-   *
-   * @deprecated - Will be moved to actor model.
+   * @deprecated  - Use {@link pf1.models.item.SpellcastingModel.fromClassData()} instead.
    * @category Deprecated
    * @param {object} [casting] - Book casting configuration
-   * @param {"prepared" | "spontaneous" | "hybrid"} [casting.type="prepared"] - Spellbook type
+   * @param {keyof typeof pf1.config.spellcasting.type} [casting.type="prepared"] - Spellbook type
    * @param {"high" | "med" | "low"} [casting.progression="high"] - Casting progression type
    * @param {string} [casting.ability="int"] - Spellcasting ability score ID
-   * @param {"arcane" | "divine" | "psychic" | "alchemy"} [casting.spells="arcane"] - Spell/spellcasting type
+   * @param {keyof typeof pf1.config.spellcasting.kind} [casting.spells="arcane"] - Spell/spellcasting type
    * @param {string} [casting.class="_hd"] - Class tag
    * @param {boolean} [casting.cantrips=true] - Has cantrips?
    * @param {number} [casting.domain=1] - Domain/School slots
    * @param {number} [casting.offset] - Level offset
    * @param {object} [options] - Additional options
    * @param {boolean} [options.commit=true] - Commit modifications. If false, update data is returned instead of committing.
-   * @returns {Promise<this>} - Promise to updated document
+   * @returns {Promise<object | void>} - Promise to updated document, or item data if `commit` is set to false
    */
   createSpellbook(casting = {}, { commit = true } = {}) {
-    const books = this.system.spells ?? {};
+    foundry.utils.logCompatibilityWarning("ActorPF#createSpellbook() is deprecated in favor of pf1.models.item.SpellcastingModel.fromClassData()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
 
-    const oldBook = casting.class
-      ? Object.entries(books).find(([, book]) => !!book.class && book.class === casting.class)
+    const profiles = this.actor.itemTypes.spellcasting;
+    const existingIds = new Set(profiles.map((i) => i.system.identifier));
+
+    const itemData = pf1.models.item.SpellcastingModel.fromClassData({ ...casting }, existingIds);
+
+    const profile = itemData.system.class
+      ? profiles.find((book) => book.system.class === itemData.system.class)
       : null;
 
-    let [bookId, book] = oldBook ?? [];
+    if (profile) return;
 
-    if (book) {
-      // Reuse old book
-      return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { book: bookId } });
-    }
-
-    // Clone to avoid mutation of source data
-    casting = foundry.utils.deepClone(casting);
-
-    // Add defaults when unconfigured
-    // `class` causes problems if destructured, hence why it is here.
-    casting.type ??= "prepared";
-    casting.class ??= "_hd";
-    casting.progression ??= "high";
-    casting.spells ??= "arcane";
-    casting.ability ??= "int";
-    casting.cantrips ??= true;
-    casting.domain ??= 1;
-    casting.offset ??= 0;
-    if (casting.offset !== 0) casting.offset = String(casting.offset);
-
-    // Determine new book ID
-    let newId = casting.class;
-    if (newId === "_hd") newId = "sl"; // Transition _hd to sl
-
-    let i = 2;
-    while (newId in books) {
-      // Invent new ID
-      newId = `${casting.class}${i++}`;
-    }
-    bookId = newId;
-
-    const updateData = {
-      system: {
-        spells: {
-          [bookId]: {
-            kind: casting.spells,
-            class: casting.class,
-            mode: casting.type,
-            casterType: casting.progression,
-            ability: casting.ability,
-            asf: casting.spells === "arcane",
-            hasCantrips: casting.cantrips,
-            domainSlotValue: casting.domain,
-            cl: {
-              formula: casting.offset ? String(casting.offset) : "",
-            },
-          },
-        },
-      },
-    };
-
-    if (commit) return this.update(updateData);
-    else return updateData;
+    if (commit) return Item.create(itemData, { parent: this });
+    else return itemData;
   }
 
   /**
@@ -4515,52 +4311,45 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Restore spellbook used slots and spellpoints.
+   * @deprecated - Use {@link resetSpellcasting()} instead.
+   * @param root0
+   * @param root0.commit
+   */
+  async resetSpellbookUsage({ commit = true } = {}) {
+    foundry.utils.logCompatibilityWarning("ActorPF#resetSpellbookUsage() is deprecated in favor of ActorPF#resetSpellcasting()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.resetSpellcasting({ commit });
+  }
+
+  /**
+   * Restore spellcasting slots and spellpoints.
    *
-   * @deprecated - Will be moved to character model.
    * @category Deprecated
    * @param {object} [options] Additional options
    * @param {boolean} [options.commit=true] If false, return update data object instead of directly updating the actor.
-   * @param {object} [options.rollData] Roll data
-   * @returns {Promise<ReturnType<typeof this.update> | object | void>} Result of update or the update data.
+   * @returns {Promise<Array<pf1.documents.ItemPF> | object | void>} - Result of update or the update data, void if there was nothing to update.
    */
-  async resetSpellbookUsage({ commit = true, rollData } = {}) {
-    if (!this.system.spells) return;
+  async resetSpellcasting({ commit = true } = {}) {
+    if (this.itemTypes.spellcasting.length === 0) return;
 
-    const updateData = {};
+    const updates = [];
 
-    rollData ??= this.getRollData();
+    const operation = {
+      action: "update",
+      documentName: "Item",
+      parent: this,
+      updates,
+    };
 
-    // Update spellbooks
-    for (const [bookId, spellbook] of Object.entries(this.system.spells)) {
-      // Restore spellbooks using spell points
-      if (spellbook.spellPoints.useSystem) {
-        // Try to roll restoreFormula, fall back to restoring max spell points
-        let restorePoints = spellbook.spellPoints.max;
-        if (spellbook.spellPoints.restoreFormula) {
-          const restoreRoll = await RollPF.safeRoll(
-            spellbook.spellPoints.restoreFormula,
-            rollData,
-            undefined,
-            undefined,
-            { allowInteractive: false },
-          );
-          if (restoreRoll.err) console.error(restoreRoll.err, spellbook.spellPoints.restoreFormula);
-          else restorePoints = Math.min(spellbook.spellPoints.value + restoreRoll.total, spellbook.spellPoints.max);
-        }
-        updateData[`system.spells.${bookId}.spellPoints.value`] = restorePoints;
-      }
-      // Restore spell slots
-      else {
-        for (let level = 0; level < 10; level++) {
-          let max = spellbook.levels[level]?.max ?? 0;
-          if (!Number.isFinite(max)) max = null;
-          updateData[`system.spells.${bookId}.levels.${level}.value`] = max;
-        }
-      }
+    for (const profile of this.itemTypes.spellcasting) {
+      const updateData = await profile.system.resetUsage({ commit: false });
+      updateData._id = profile.id;
+      updates.push(updateData);
     }
 
-    if (commit) return this.update(updateData);
-    return updateData;
+    if (commit) return foundry.documents.modifyBatch([operation]);
+    return operation;
   }
 }

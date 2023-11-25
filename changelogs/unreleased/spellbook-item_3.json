@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActorPF#resetSpellbookUsage()` is deprecated in favor of `ActorPF#resetSpellcasting()`"
+}

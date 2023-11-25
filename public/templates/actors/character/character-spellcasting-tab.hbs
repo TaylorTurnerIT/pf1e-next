@@ -1,0 +1,16 @@
+<section class="tab spells {{@root.tabs.primary.spells.cssClass}}" data-group="primary" data-tab="spells">
+  <nav class="sheet-navigation tabs spellcasting-profiles" data-group="spellcasting">
+    {{#each spellcasting}}
+      <a class="item {{tab.cssClass}}" data-tab="{{@key}}" data-group="spellcasting" data-action="tab">
+        <span class="label">{{name}}</span>
+        <span class="caster-level">{{cl.total}}</span>
+      </a>
+    {{/each}}
+  </nav>
+
+  {{#each spellcasting}}
+    <section class="tab spellcasting-profile flexcol {{tab.cssClass}}" data-group="spellcasting" data-tab="{{@key}}" data-profile-id="{{@key}}">
+      {{~> "systems/pf1/templates/actors/character/character-spellcasting-profile.hbs"}}
+    </section>
+  {{/each}}
+</section>

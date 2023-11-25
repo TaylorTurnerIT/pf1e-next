@@ -147,14 +147,14 @@ export function getBuffTargets(type, { actor, item } = {}) {
   const allowSpells = isValidChangeTarget(pf1.config.buffTargetCategories.spell, { actor, item }).valid;
 
   // Get actor specific spell targets
-  const spellTargets = actor?._spellbookTargets ?? [];
+  const spellTargets = actor?.system.getChangeTargets?.() ?? [];
 
   // Add spell school DCs and CLs
   for (const schoolId of Object.keys(pf1.config.spellSchools)) {
     spellTargets.push(`dc.school.${schoolId}`, `cl.school.${schoolId}`);
   }
 
-  const books = actor?.system.spells ?? {};
+  const spellcastingProfiles = actor?.itemTypes.spellcasting;
 
   for (const s of spellTargets) {
     const re = /^(?<key>\w+)(?:\.(?<category>\w+))?\.(?<subKey>\w+)$/.exec(s);
@@ -166,15 +166,18 @@ export function getBuffTargets(type, { actor, item } = {}) {
     else if (category === "action") {
       subLabel = pf1.registry.actions.concentration.get(subKey)?.name ?? subKey;
     }
-    else subLabel = books[subKey]?.label || subKey;
+    else {
+      const profile = spellcastingProfiles.find((sc) => sc.system.identifier === subKey);
+      subLabel = profile?.name || subKey;
+    }
 
     const fullKey = category ? `${key}.${category}` : key;
     const mainLabel = _loc(
       {
         "dc.school": "PF1.DC.Abbr",
-        "concentration.book": "PF1.Concentration.Label",
+        "concentration.profile": "PF1.Concentration.Label",
         "concentration.action": "PF1.Concentration.Label",
-        "cl.book": "PF1.CasterLevel.Label",
+        "cl.profile": "PF1.CasterLevel.Label",
         "cl.school": "PF1.CasterLevel.Abbr",
         asf: "PF1.ASF.Label",
       }[fullKey],

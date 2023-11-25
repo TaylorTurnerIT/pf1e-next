@@ -435,4 +435,13 @@ export class BuffModel extends ActionItemModel {
       }
     }
   }
+
+  /** @inheritDoc */
+  _updateIndirect(subject, value) {
+    if (subject.length === 1 && subject[0] === "level") {
+      return this.parent.update({ "system.level": value });
+    }
+
+    return super._updateIndirect(subject, value);
+  }
 }

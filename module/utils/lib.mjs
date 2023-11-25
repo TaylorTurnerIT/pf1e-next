@@ -1242,7 +1242,7 @@ export function limitPrecision(number, decimals = 2, method = "floor") {
 /**
  * Tests if two items are in same sub-group.
  *
- * Generally categorizes items by subtype though spells are categorized by same spellbook (if on actor) and level.
+ * Generally categorizes items by subtype though spells are categorized by same spellcasting profile (if on actor) and level.
  *
  * @param {pf1.documents.ItemPF | object} item0 - First item to test
  * @param {pf1.documents.ItemPF | object} item1 - Second item to test
@@ -1252,8 +1252,8 @@ export function isItemSameSubGroup(item0, item1) {
   if (item0.type !== item1.type) return false;
 
   if (item0.type === "spell") {
-    // Compare spellbooks only for documents with actor
-    if (item0.actor && item0.system.spellbook !== item1.system.spellbook) return false;
+    // Compare spellcasting entries only for documents with actor
+    if (item0.actor && item0.system.profile !== item1.system.profile) return false;
 
     // Otherwise check level
     return item0.system.level === item1.system.level;
@@ -1285,11 +1285,12 @@ export function isItemSameSubGroup(item0, item1) {
  * @param {object} [options] - Additional options
  * @param {boolean} [options.strict=false] - Throw an error if a reference would be returned.
  * @param {boolean} [options.source=false] - Return source data instead for supporting data.
+ * @param {string[]} [options.skip] - Skip keys
  * @throws {Error} - With strict mode if reference would be returned.
  * @returns {T} - Cloned data
  */
-export function deepClone(original, { strict = false, source = false } = {}) {
-  return _deepClone(original, strict, source);
+export function deepClone(original, { strict = false, source = false, skip = [] } = {}) {
+  return _deepClone(original, strict, source, skip);
 }
 
 /**
@@ -1349,6 +1350,7 @@ function _deepClone(original, strict = false, source = false, _depth = 0) {
   // DataModels and other plain objects
   const clone = {};
   for (const [key, data] of Object.entries(original)) {
+    if (key.startsWith("_")) continue;
     clone[key] = _deepClone(data, strict, source, _depth);
   }
 

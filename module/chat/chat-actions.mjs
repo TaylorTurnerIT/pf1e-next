@@ -288,7 +288,7 @@ export class Actions {
     const item = Actions._getLinkedItem(cm);
 
     // TODO: Apply bonuses on card if any
-    return item.actor.rollConcentration(item.system.spellbook, {
+    return item.actor.rollConcentration(item.system.profile, {
       item,
       reference: cm.uuid,
       action: "defensive",
@@ -308,7 +308,7 @@ export class Actions {
     const item = Actions._getLinkedItem(cm);
 
     // TODO: Apply bonuses on card (e.g. CL increase in dialog, conditional modifiers, etc.)
-    return item.actor.rollCL(item.system.spellbook, { item, reference: cm.uuid });
+    return item.actor.rollCL(item.system.profile, { item, reference: cm.uuid });
   }
 
   /**

@@ -100,10 +100,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       scrollable: [".skills-list.adventure", ".skills-list.background"],
     },
     spells: {
-      template: "systems/pf1/templates/actors/character/character-spellbooks.hbs",
+      template: "systems/pf1/templates/actors/character/character-spellcasting-tab.hbs",
       templates: [
-        "systems/pf1/templates/actors/character/character-spellbook.hbs",
-        "systems/pf1/templates/actors/parts/actor-spellbook-issues.hbs",
+        "systems/pf1/templates/actors/character/character-spellcasting-profile.hbs",
+        "systems/pf1/templates/actors/parts/actor-spellcasting-issues.hbs",
       ],
       scrollable: [],
     },
@@ -139,7 +139,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         { id: "inventory", label: "PF1.Inventory.Label" },
         { id: "feats", label: "PF1.Feature.many" },
         { id: "skills", label: "PF1.Skill.many" },
-        { id: "spellbook", label: "PF1.Spells" },
+        { id: "spells", label: "PF1.Spells" },
         { id: "buffs", label: "PF1.Buffs" },
         { id: "biography", label: "PF1.Biography" },
         { id: "notes", label: "PF1.Notes" },
@@ -149,7 +149,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     skills: {
       tabs: [],
     },
-    spellbooks: {
+    spellcasting: {
       tabs: [],
     },
   };
@@ -163,22 +163,26 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     switch (group) {
       case "primary": {
-        const noBooks = foundry.utils.isEmpty(this.actor.system._source.spells);
-        if (noBooks) config.tabs.findSplice((t) => t.id === "spellbook");
+        const noProfiles = this.actor.itemTypes.spellcasting.length === 0;
+        if (noProfiles) config.tabs.findSplice((t) => t.id === "spells");
         break;
       }
-      case "spellbooks": {
+      case "spellcasting": {
         let best;
-        for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
-          const book = this.actor.system.spells[bookId];
-          best ??= book;
-          if (book.cl.total > best?.cl?.total) best = book;
+        const profiles = this.actor.itemTypes.spellcasting
+          .sort((a, b) => a.sort - b.sort);
+
+        for (const profile of profiles) {
+          best ??= profile;
+          if (profile.system.cl.total > best.system.cl.total) best = profile;
           config.tabs.push({
-            id: bookId,
-            label: book.label,
+            id: profile.system.identifier,
+            label: profile.name,
+            sort: profile.sort,
           });
+          config.tabs.sort((a, b) => a.sort - b.sort);
         }
-        config.initial = best?.id;
+        config.initial = best?.system.identifier;
         break;
       }
       case "skills":
@@ -220,8 +224,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const parts = super._configureRenderParts(options);
 
     if (parts.spells) {
-      for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
-        parts.spells.scrollable.push(`.tab.spellbook-group[data-tab="${bookId}"] .item-groups-list`);
+      for (const profileId of Object.keys(this.actor.system.spells)) {
+        parts.spells.scrollable.push(`.tab.spellcasting-profile[data-tab="${profileId}"] .item-groups-list`);
       }
     }
 
@@ -458,98 +462,46 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSpells(context) {
-    context.usesAnySpellbook = !foundry.utils.isEmpty(this.actor.system.spells);
-
-    context.choices.casterProgression = Object.fromEntries(
-      Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label]),
-    );
-    context.choices.casterPreparation = Object.fromEntries(
-      Object.entries(pf1.config.caster.type).map(([key, data]) => [key, data.label]),
-    );
-
-    if (context.editable) {
-      const restrictions = [];
-      const labelSchool = _loc("PF1.School");
-      const labelSubschool = _loc("PF1.Subschool");
-      const labelDescriptor = _loc("PF1.Descriptor");
-      for (const [key, label] of Object.entries(pf1.config.spellSchools)) {
-        restrictions.push({ value: key, label, group: labelSchool });
-      }
-      for (const [key, label] of Object.entries(pf1.config.spellSubschools)) {
-        restrictions.push({ value: key, label, group: labelSubschool });
-      }
-      for (const [key, label] of Object.entries(pf1.config.spellDescriptors)) {
-        restrictions.push({ value: key, label, group: labelDescriptor });
-      }
-      context.choices.schoolRestrictions = restrictions;
-    }
+    const profiles = this.actor.itemTypes.spellcasting;
+    profiles.sort((a, b) => a.sort - b.sort);
 
     /** @type {ReturnType<typeof this.constructor._prepareItem>[]} */
     const spells = context.items.filter((i) => i.type === "spell");
 
-    // Hide spellbook info
-    const spellbookIds = Object.keys(this.actor.system._source.spells ?? {});
-    for (const bookId of spellbookIds) {
-      const key = `spellbook-info_${bookId}`;
-      if (this._hiddenElems[key] == null) {
-        this._hiddenElems[key] = true;
-      }
-    }
+    // Organize spellcasting profiles
+    context.spellcasting = {};
 
-    // Organize spellbooks
-    context.spellbooks = {};
-    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
-    /** @type {Record<string, pf1.models.actor.components.SpellbookModel>} */
-    const spellbooks = context.system.spells;
+    for (const item of profiles) {
+      const scc = item.system;
+      const profileId = scc.identifier;
 
-    for (const bookId of spellbooksIds) {
-      const spellbook = spellbooks[bookId];
+      const tabConfig = context.tabs.spellcasting[profileId];
 
-      const tabConfig = context.tabs.spellbooks[bookId];
+      const associatedSpells = spells.filter((spl) => spl.system.profile === profileId);
 
-      const bookSpells = spells.filter((obj) => obj.system.spellbook === bookId);
+      const { cl, class: classId } = scc;
 
-      const bookData = {
-        ...spellbook, // FIXME: Have more specific data instead of everything
-        model: spellbook,
-        fields: spellbook.schema.fields,
-        label: spellbook.label,
+      const profileData = {
+        ...scc, // FIXME: Have more specific data instead of everything
+        isSpellcasting: true,
+        profileId,
+        name: item.name,
+        cl,
+        model: scc,
         tab: tabConfig,
-        rollData: context.rollData.spells[bookId], // FIXME: What is this for?
-        classId: spellbook.class,
-        class: context.rollData.classes[spellbook.class],
-        paths: {
-          restrictions: `system.spells.${bookId}.restrictions`,
-        },
-        sections: this._prepareSpellbookLevels(context, bookSpells, bookId),
-        range: spellbook.range,
-        hiddenConfig: this._hiddenElems[`spellbook-info_${bookId}`],
+        classId,
+        class: context.rollData.classes[classId],
+        sections: this._prepareSpellcastingProfileLevels(context, associatedSpells, scc),
+        range: scc.range,
         levelConfig: [],
+        itemId: item.id,
       };
 
-      for (let level = bookData.minSpellLevel; level <= bookData.maxSpellLevel; level++) {
-        bookData.levelConfig.push({
-          label: `PF1.SpellLevels.${level}`,
-          path: `system.spells.${bookId}.levels.${level}`,
-          source: bookData.levels[level],
-        });
-      }
-
-      context.spellbooks[bookId] = bookData;
+      context.spellcasting[profileId] = profileData;
     }
 
-    // Class selection list, only used by spellbooks
-    if (spellbooksIds.length) {
-      const collator = pf1.utils.i18n.sortCollator;
-      const allClasses = this.actor.itemTypes.class
-        .map((cls) => [cls.system.tag, cls.name])
-        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
-      allClasses.unshift(["_hd", _loc("PF1.HitDie.one")]);
-      context.classList = Object.fromEntries(allClasses);
-    }
-
-    for (const [bookId, sb] of Object.entries(context.spellbooks)) {
-      const key = `spellbook-${bookId}`;
+    for (const [profileId, sb] of Object.entries(context.spellcasting)) {
+      const key = `spellcasting-${profileId}`;
       this._applyItemSectionFilters(key, sb.sections);
     }
   }
@@ -668,41 +620,37 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   /* --- SPELLS --- */
 
   /**
-   * Insert a spell into the spellbook object when rendering the character sheet
+   * Insert a spell into the spellcasting profile object when rendering the character sheet
    *
    * @internal
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - The Actor data being prepared
    * @param {Array<pf1.documents.ItemPF<pf1.models.item.SpellModel>>} spells - The spell data being prepared
-   * @param {string} bookId - The key of the spellbook being prepared
+   * @param {pf1.models.item.SpellcastingModel} profile - Spellcasting Profile
    * @returns {Array<object> | void} - Level data
    */
-  _prepareSpellbookLevels(context, spells, bookId) {
-    /** @type {pf1.models.actor.components.SpellbookModel} */
-    const book = this.actor.system.spells?.[bookId];
-    if (!book) return;
-
-    const min = book.hasCantrips ? 0 : 1;
+  _prepareSpellcastingProfileLevels(context, spells, profile) {
+    const min = profile.cantrips.enabled ? 0 : 1;
     let max = 9;
-    if (book.autoSlots) {
-      const cl = book.cl.class;
+    if (profile.slots.auto) {
+      const cl = profile.classLevel;
 
-      const castsPerDay = pf1.config.casterProgression.castsPerDay[book.mode]?.[book.casterType]?.[cl - 1];
+      const castsPerDay = profile.castsTable?.[cl - 1];
       // Check against undefined protects against bad CL modifications.
       max = castsPerDay === undefined ? 0 : castsPerDay.length - 1;
     }
     else {
-      if (book.casterType === "low") max = 4;
-      else if (book.casterType === "med") max = 6;
+      if (profile.scale === "low") max = 4;
+      else if (profile.scale === "med") max = 6;
     }
 
-    // Reduce spells to the nested spellbook structure
+    // Reduce spells to the nested structure
     const levels = [];
     for (let level = 0; level < 10; level++) {
-      const levelData = book.levels[level];
+      const levelData = profile.levels[level];
       if (!levelData) continue; // Not valid spell level for this character
 
       const { valid } = levelData;
-      const inValidRange = level <= max && level >= min; // TODO: Move to spellbook validation?
+      const inValidRange = level <= max && level >= min; // TODO: Move to spellcasting validation?
 
       levels[level] = {
         ...pf1.config.sheetSections.spells.spell,
@@ -711,8 +659,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         valid: valid && inValidRange,
         inValidRange,
         usesSlots: true,
-        spontaneous: book.spontaneous,
-        prepared: book.prepared,
+        spontaneous: profile.spontaneous,
+        prepared: profile.prepared,
         canPrepare: context.actor.type === "character",
         label: pf1.config.spellLevels[level],
         items: [],
@@ -722,14 +670,14 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         known: levelData.known,
         preparation: levelData.preparation,
         domain: levelData.domain,
-        isSchool: book.isSchool,
-        unlimitedCasts: levelData.max === Infinity,
+        isSchool: profile.isSchool,
+        unlimitedCasts: levelData.casts.max === Infinity,
         problems: null,
       };
 
       // Check for problems if valid spell level
       if (valid) {
-        const issues = book._getIssues(level);
+        const issues = profile._getIssues(level);
         if (issues.any) levels[level].issues = issues;
       }
     }
@@ -1044,8 +992,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         break;
       case "spell":
         // Focus also the subtab
-        this.changeTab(item.system.spellbook, "spellbooks");
-        tabId = "spellbook";
+        this.changeTab(item.system.profile, "spellcasting");
+        tabId = "spells";
         break;
       case "buff":
         tabId = "buffs";
@@ -1067,14 +1015,14 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
   /** @inheritDoc */
   _getExistingEquivalentItem(event, item) {
-    if (this.tabGroups.primary !== "spellbook") return super._getExistingEquivalentItem(event, item);
+    if (this.tabGroups.primary !== "spells") return super._getExistingEquivalentItem(event, item);
 
     // Special handling for spells
-    const bookId = this.tabGroups.spellbooks;
+    const profileId = this.tabGroups.spellcasting;
 
     const priorItems = this.actor.itemTypes.spell.filter(
       (i) =>
-        i.system.spellbook === bookId
+        i.system.profile === profileId
         && i.name === item.name
         && i._stats.compendiumSource === item._stats.compendiumSource,
     );
@@ -1861,33 +1809,33 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         if (grouping) notes.push(...(await getNotes(`skill.${grouping}`, false)));
         break;
       }
-      case "spellbook": {
-        const [bookId, target, subTarget] = detail.split(".");
-        /** @type {pf1.models.actor.components.SpellbookModel} */
-        const spellbook = system.spells?.[bookId];
+      case "spellcasting": {
+        const [profileId, target, subTarget] = detail.split(".");
+        const scc = system.spells?.[profileId];
+
         switch (target) {
           case "class": {
             paths.push(
-              { path: "@cl", value: spellbook.cl.total },
-              { path: `@spells.${bookId}.cl.total`, value: spellbook.cl.total },
+              { path: "@cl", value: scc.cl.total },
+              { path: `@spells.${profileId}.cl.total`, value: scc.cl.total },
             );
 
             let cls;
-            // TODO: get proper spellbook roll data
-            if (spellbook.class === "_hd") cls = { level: system.attributes.hd.total };
-            else cls = actor.classes[spellbook.class];
+            // TODO: get proper roll data
+            if (scc.class === "_hd") cls = { level: system.attributes.hd.total };
+            else cls = actor.classes[scc.class];
             if (cls) paths.push({ path: "@class.level", value: cls.level });
 
             sources.push({
-              sources: actor.getSourceDetails(`system.spells.${bookId}.cl.total`),
+              sources: actor.getSourceDetails(`system.spells.${profileId}.cl.total`),
             });
             break;
           }
           case "ability": {
-            const ablMod = system.abilities[spellbook.ability]?.mod;
+            const ablMod = system.abilities[scc.ability]?.mod;
             paths.push(
               {
-                path: `@spells.${bookId}.abilityMod`,
+                path: `@spells.${profileId}.abilityMod`,
                 value: ablMod,
               },
               {
@@ -1905,60 +1853,62 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
                 unit: "%",
               },
               {
-                path: `@spells.${bookId}.asf.total`,
-                value: spellbook.asf.total,
+                path: `@spells.${profileId}.asf.total`,
+                value: scc.asf.total,
                 unit: "%",
               },
             );
             sources.push({
-              sources: actor.getSourceDetails(`system.spells.${bookId}.asf.total`),
+              sources: actor.getSourceDetails(`system.spells.${profileId}.asf.total`),
               untyped: true,
             });
-            notes = await getNotes(`spell.asf.${bookId}`);
+            notes = await getNotes(`spell.asf.${profileId}`);
             break;
           case "level":
             paths.push({
-              path: `@spells.${bookId}.cl.total`,
-              value: spellbook.cl?.total,
+              path: `@spells.${profileId}.cl.total`,
+              value: scc.cl?.total,
             });
             sources.push({
-              sources: actor.getSourceDetails(`system.spells.${bookId}.cl.total`),
+              sources: actor.getSourceDetails(`system.spells.${profileId}.cl.total`),
               untyped: true,
             });
 
-            notes = await getNotes(`spell.cl.${bookId}`);
+            notes = await getNotes(`spell.cl.${profileId}`);
             break;
           case "concentration":
             paths.push({
-              path: `@spells.${bookId}.concentration.total`,
-              value: spellbook.concentration?.total,
+              path: `@spells.${profileId}.concentration.total`,
+              value: scc.concentration?.total,
             });
             sources.push({
-              sources: actor.getSourceDetails(`system.spells.${bookId}.concentration.total`),
+              sources: actor.getSourceDetails(`system.spells.${profileId}.concentration.total`),
               untyped: true,
             });
-            notes = await getNotes(`spell.concentration.${bookId}`);
+            notes = await getNotes(`spell.concentration.${profileId}`);
             break;
           case "range": {
             const unit = subTarget;
             paths.push({
-              path: `@spells.${bookId}.range.${unit}`,
-              value: spellbook.range?.[unit],
+              path: `@spells.${profileId}.range.${unit}`,
+              value: scc.range?.[unit],
               unit: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
             });
             break;
           }
           case "spellPoints":
             paths.push(
-              { path: `@spells.${bookId}.spellPoints.value`, value: spellbook.spellPoints.value },
-              { path: `@spells.${bookId}.spellPoints.max`, value: spellbook.spellPoints.max },
+              { path: "@sp.value", value: scc.spellPoints.value },
+              { path: "@sp.max", value: scc.spellPoints.max },
+              { path: `@spells.${profileId}.spellPoints.value`, value: scc.spellPoints.value },
+              { path: `@spells.${profileId}.spellPoints.max`, value: scc.spellPoints.max },
             );
             break;
           case "slots": {
             // hint = _loc("PF1.SpellsTotalEachDay");
             header = _loc("PF1.SpellsTotalEachDay");
 
-            const levelData = spellbook.levels[subTarget];
+            const levelData = scc.levels[subTarget];
 
             details.push(
               {
@@ -1966,7 +1916,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
                 value: pf1.utils.internal.toInfinity(levelData.slots.base),
               },
               {
-                key: spellbook.isSchool ? _loc("PF1.School") : _loc("PF1.Domain"),
+                key: scc.isSchool ? _loc("PF1.School") : _loc("PF1.Domain"),
                 value: levelData.domain.max,
               },
             );
@@ -1974,11 +1924,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             const slotSources = [
               {
                 name: _loc("PF1.Base"),
-                value: pf1.utils.internal.toInfinity(spellbook.isSpontaneous ? levelData.casts.base : levelData.preparation.base),
+                value: pf1.utils.internal.toInfinity(scc.isSpontaneous ? levelData.casts.base : levelData.preparation.base),
               },
             ];
 
-            if (spellbook.abilityScoreBonusSlots) {
+            if (scc.abilityScoreBonusSlots) {
               slotSources.push({
                 name: _loc("PF1.AbilityScore.Bonus"),
                 value: levelData.slots.ability,
@@ -1991,10 +1941,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
                 value: levelData.offset,
               });
             }
-            if (spellbook.castPerDayAllOffset) {
+            if (scc.castsPerDayAllOffset) {
               slotSources.push({
-                name: _loc("PF1.Spellbook.Config.CustomAllLevels"),
-                value: spellbook.castPerDayAllOffset,
+                name: _loc("PF1.Spellcasting.Config.CustomAllLevels"),
+                value: scc.castsPerDayAllOffset,
               });
             }
 

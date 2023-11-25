@@ -1,5 +1,4 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
-import { SpellbookModel } from "../components/spellbook-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
@@ -30,6 +29,10 @@ export class BaseCharacterModel extends BaseActorModel {
           damage: new fields.NumberField({ integer, nullable, ...optional, min: 0 }),
           drain: new fields.NumberField({ integer, nullable, ...optional, min: 0 }),
           userPenalty: new fields.NumberField({ integer, nullable, ...optional, min: 0 }),
+          total: new fields.NumberField({ integer, persisted: false, initial: 0 }),
+          undrained: new fields.NumberField({ integer, persisted: false, initial: 0 }),
+          penalty: new fields.NumberField({ integer, persisted: false, initial: 0 }),
+          checkMod: new fields.NumberField({ integer, persisted: false, initial: 0 }),
         }),
         {
           required: true,
@@ -175,15 +178,7 @@ export class BaseCharacterModel extends BaseActorModel {
           ),
         }),
       }),
-      spells: new fields.TypedObjectField(new fields.EmbeddedDataField(SpellbookModel), {
-        initial: undefined,
-        required: false,
-        validateKey: (key) => {
-          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
-            throw new Error("Spellbook ID can only have alphanumeric symbols.");
-          }
-        },
-      }),
+      spells: new fields.ObjectField({ persisted: false }),
       details: new fields.SchemaField({
         notes: new fields.SchemaField({
           value: new fields.HTMLField({ ...optional }),
@@ -604,14 +599,14 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
-    // Move .attributes.spells.spellbooks to .spells
+    // Move .attributes.spells.spellbooks to items
     // @since PF1 vNEXT
     // BUG: This causes bad state until `==` update is run since server doesn't know any of this.
     if (source.attributes?.spells?.spellbooks) {
-      source.spells ??= source.attributes?.spells?.spellbooks;
-      if (options.partial === false) {
-        foundry.utils.setProperty(source, "_pending.spells", true);
-      }
+      foundry.utils.setProperty(source, "_pending.spells", source.attributes?.spells?.spellbooks);
+    }
+    else if (source.spells) {
+      foundry.utils.setProperty(source, "_pending.spells", source.spells);
     }
 
     // Move .skills to items
@@ -662,6 +657,18 @@ export class BaseCharacterModel extends BaseActorModel {
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
     if (context.pf1?.action === "migration") return;
 
+    // These mitigate corrupt _pending update data generation
+    // @deprecated - Deny old spell location updates
+    if (system.attributes?.spells) {
+      console.warn("PF1 | system.attributes.spells update denied");
+      delete system.attributes.spells;
+    }
+    // @deprecated - Deny old skill location updates
+    if (system.skills) {
+      console.warn("PF1 | system.skills update denied");
+      delete system.skills;
+    }
+
     // .value to .offset transformation
     const { attributes } = system;
     if (attributes) {
@@ -696,24 +703,6 @@ export class BaseCharacterModel extends BaseActorModel {
       const quadRace = this.race?.system.quadruped ?? false;
       // Null if setting quadruped to same as race (no override)
       if (quad === quadRace) changed.system.attributes.quadruped = null;
-    }
-
-    // Adjust spellbook data
-    const books = changed.system.spells;
-    if (books) {
-      const oldBooks = this.spells;
-      for (const [bookId, bookData] of Object.entries(books)) {
-        const oldBook = oldBooks[bookId];
-        if (!oldBook) continue;
-        if (!bookData.mode) continue;
-        // Mode swap
-        if (bookData.mode !== oldBook.mode) {
-          const prog = bookData.casterType || oldBook.casterType;
-          const progs = pf1.config.casterProgression.castsPerDay[bookData.mode] ?? {};
-          // Reset invalid progression to first choice
-          if (!progs[prog]) bookData.casterType = Object.keys(progs)[0];
-        }
-      }
     }
   }
 
@@ -793,12 +782,6 @@ export class BaseCharacterModel extends BaseActorModel {
               delete source.attributes.speed.fly.maneuverability;
             }
           }
-        }
-      }
-
-      if (source.spells) {
-        for (const book of Object.values(source.spells)) {
-          pf1.models.actor.components.SpellbookModel.pruneData(book);
         }
       }
 
@@ -893,7 +876,7 @@ export class BaseCharacterModel extends BaseActorModel {
     this._prepareTraits();
     this._prepareSenses();
 
-    this._prepareBooks();
+    this._prepareSpellcasting();
 
     this.asf = {
       base: 0,
@@ -911,6 +894,14 @@ export class BaseCharacterModel extends BaseActorModel {
         return this.spells;
       },
     });
+  }
+
+  _prepareDependentData() {
+    super._prepareDependentData();
+
+    for (const spell of this.parent.itemTypes.spellcasting) {
+      this.spells[spell.system.identifier] = spell.system;
+    }
   }
 
   /**
@@ -958,8 +949,6 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.speed.fly ??= {};
     this.attributes.speed.fly.base ??= 0;
     this.attributes.speed.fly.maneuverability ??= "average";
-
-    this.spells ??= {};
 
     this.attributes.sr ??= {};
     this.attributes.sr.total = 0;
@@ -1059,19 +1048,10 @@ export class BaseCharacterModel extends BaseActorModel {
     this.traits.aura ??= {};
 
     for (const abl of Object.values(this.abilities)) {
-      abl.checkMod = 0;
-      abl.total = 0;
-      abl.undrained = 0;
-
       abl.damage ??= 0;
       abl.drain ??= 0;
       abl.userPenalty ??= 0;
-      abl.penalty ??= 0;
-    }
-
-    for (const ability of Object.values(this.abilities)) {
-      ability.base = ability.value;
-      ability.penalty = 0;
+      abl.base = abl.value;
     }
 
     this.attributes.bab ??= {};
@@ -1223,38 +1203,12 @@ export class BaseCharacterModel extends BaseActorModel {
     this.details.level.value = level;
     this.details.mythicTier = mythic;
 
-    // Refresh ability scores
-    for (const ability of Object.values(this.abilities)) {
-      const value = ability.value;
-      if (value === null) {
-        ability.total = null;
-        ability.base = null;
-        ability.undrained = null;
-      }
-      else {
-        // ability.undrained = value;
-        // ability.total = value;
-        ability.penalty -= ability.userPenalty;
-        // ability.base = ability.total;
-
-        // Refresh modifier
-        const penalty = ability.penalty || 0;
-        const damage = ability.damage || 0;
-        ability.mod = pf1.utils.getAbilityModifier(ability.total, { penalty, damage });
-      }
-    }
-
     // Reset BAB
     let babTotal = 0;
     for (const cls of classes) {
       babTotal += cls.system.babBase;
     }
-
     this.attributes.bab.total = Math.floor(babTotal);
-
-    for (const book of Object.values(this.spells)) {
-      book._prepareDependentData();
-    }
   }
 
   /** @override */
@@ -1263,8 +1217,6 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Set quadruped state
     this.attributes.quadruped ??= this.parent.race?.system.quadruped ?? false;
-
-    this._prepareNaturalReach();
 
     this._finalizeTraits();
 
@@ -1345,35 +1297,35 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * Prepare spellbook data
+   * Prepare spellcasting entries
    *
    * @internal
    */
-  _prepareBooks() {
-    const books = this.spells;
-    if (!books) return;
+  _prepareSpellcasting() {
+    const profiles = this.spells;
+    if (!profiles) return;
 
-    for (const [key, book] of Object.entries(books)) {
-      book.prepareBaseData(key);
+    for (const profile of Object.values(profiles)) {
+      profile.prepareBaseData();
     }
   }
 
   /**
-   * Finalize data in spellbooks
+   * Finalize spellcasting info
    *
    * @internal
    */
 
-  _finalizeBooks() {
+  _finalizeSpellcasting() {
+    const profiles = this.parent.itemTypes.spellcasting;
+    if (!profiles?.length) return;
+
     let rollData = this.parent.getRollData({ refresh: true });
 
-    const books = this.spells;
-    if (!books) return;
-
-    // Set spellbook info
-    for (const book of Object.values(books)) {
+    // Set spellcasting info
+    for (const profile of profiles) {
       rollData = { ...rollData }; // Shallow top-level copy to remove need for clean-up.
-      book.finalizeData(rollData);
+      profile.system.finalizeData(rollData);
     }
   }
 
@@ -1486,6 +1438,27 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /** ̣{@inheritDoc pf1.documents.ActorPF} */
   _refreshDerivedData() {
+    // Refresh ability scores
+    for (const ability of Object.values(this.abilities)) {
+      const value = ability.value;
+      if (value === null) {
+        ability.total = null;
+        ability.base = null;
+        ability.undrained = null;
+      }
+      else {
+        // ability.undrained = value;
+        // ability.total = value;
+        ability.penalty -= ability.userPenalty;
+        // ability.base = ability.total;
+
+        // Refresh modifier
+        const penalty = ability.penalty || 0;
+        const damage = ability.damage || 0;
+        ability.mod = pf1.utils.getAbilityModifier(ability.total, { penalty, damage });
+      }
+    }
+
     // Reset maximum dexterity bonus
     this.attributes.maxDexBonus = null;
     this.abilities.dex.maxBonus = this.abilities.dex.mod;
@@ -2265,11 +2238,6 @@ export class BaseCharacterModel extends BaseActorModel {
         }),
       );
     }
-
-    // Spellbooks
-    for (const book of Object.values(this.spells)) {
-      book._prepareChanges(changes);
-    }
   }
 
   /**
@@ -2446,6 +2414,19 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /** @inheritDoc */
   _preparePostChanges() {
+    const profiles = this.parent.itemTypes.spellcasting;
+    if (profiles.length) {
+      const rollData = this.parent.getRollData({ refresh: true });
+
+      // Set spellcasting info
+      for (const profile of profiles) {
+        const _rollData = { ...rollData }; // Shallow top-level copy to remove need for clean-up.
+        profile.system.finalizeData(_rollData);
+      }
+    }
+
+    this._prepareNaturalReach();
+
     /** @type {pf1.documents.ActorPF["changeFlags"]} */
     const chFlags = this.parent.changeFlags;
 
@@ -2602,9 +2583,6 @@ export class BaseCharacterModel extends BaseActorModel {
    */
   _finalizeData() {
     this._prepareOverlandSpeeds();
-
-    // Spellbooks depend on everything else being done
-    this._finalizeBooks();
 
     const natReach = this.traits.reach.total;
     // Ensure reach never becomes negative value
@@ -3227,7 +3205,7 @@ export class BaseCharacterModel extends BaseActorModel {
   /* ----- Change System ----- */
 
   /**
-   * Change target paths for spellbooks on the actor.
+   * Get additional change targets
    *
    * @protected
    * @type {Array<string>}
@@ -3236,8 +3214,15 @@ export class BaseCharacterModel extends BaseActorModel {
     const spellTargets = [];
 
     // Add caster level and concentration to targets
-    for (const bookId of Object.keys(this._source.spells ?? {})) {
-      spellTargets.push(`cl.book.${bookId}`, `concentration.book.${bookId}`);
+    // @todo move to spellcasting model
+    for (const profile of this.parent.itemTypes.spellcasting) {
+      const profileId = profile.system.identifier;
+
+      spellTargets.push(
+        `cl.profile.${profileId}`,
+        `concentration.profile.${profileId}`,
+        `asf.${profileId}`,
+      );
     }
 
     return spellTargets;
@@ -3294,11 +3279,9 @@ export class BaseCharacterModel extends BaseActorModel {
       mental: Math.clamp(ageCategory?.mental, 0, maxAgeOffset),
     };
 
-    // Add spellbook info
-    for (const book of Object.values(result.spells)) {
-      book.abilityMod = result.abilities[book.ability]?.mod ?? 0;
-      // Add alias
-      if (book.class && book.class !== "_hd") result.spells[book.class] ??= book;
+    // Add spellcasting profile info
+    for (const profile of Object.values(result.spells)) {
+      profile.abilityMod = result.abilities[profile.ability]?.mod ?? 0;
     }
 
     result.range = this.traits?.reach?.total ?? { melee: NaN, reach: NaN };

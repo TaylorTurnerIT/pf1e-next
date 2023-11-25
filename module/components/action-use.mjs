@@ -863,8 +863,8 @@ export class ActionUse {
     if (cost > 0 && !this.action.alwaysUsable) {
       const uses = this.item.charges;
       if (isSpell) {
-        const book = this.item.system.getSpellbook();
-        if (book?.spontaneous && !this.item.system.preparation?.value) {
+        const profile = this.item.system.getProfile()?.system;
+        if (profile?.spontaneous && !this.item.system.preparation?.value) {
           cost = Infinity;
         }
       }
@@ -1643,7 +1643,7 @@ export class ActionUse {
 
     // Add CL notes
     if (this.item.type === "spell" && actor) {
-      const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system.spellbook}`, { rollData });
+      const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system.profile}`, { rollData });
 
       if (clNotes.length) {
         properties.push({
@@ -1749,14 +1749,14 @@ export class ActionUse {
     if (this.item.type === "spell" && actor) {
       // Spell failure
       if (this.item.system.components.somatic) {
-        /** @type {pf1.models.actor.components.SpellbookModel} */
-        const book = this.item.system.getSpellbook();
-        if (book?.asf?.enabled && book?.asf?.total > 0) {
+        /** @type {pf1.documents.ItemPF<pf1.models.item.SpellcastingModel>} */
+        const profile = this.item.system.getProfile()?.system;
+        if (profile?.asf?.enabled && profile?.asf?.total > 0) {
           const roll = await RollPF.safeRoll("1d100");
           templateData.spellFailureRate = actor.spellFailure;
           templateData.spellFailure = roll.total;
           templateData.spellFailureRoll = roll;
-          templateData.spellFailureSuccess = roll.total > book.asf.total;
+          templateData.spellFailureSuccess = roll.total > profile.asf.total;
         }
       }
       // Caster Level Check

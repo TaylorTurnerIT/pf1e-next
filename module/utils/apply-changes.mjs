@@ -526,32 +526,22 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "bonusSkillRanks":
       result.push("system.details.skills.bonus");
       break;
-    case "concentration": {
-      const books = actor.system.spells;
-      const bookIds = Object.keys(actor.system._source.spells ?? {});
-      for (const bookId of bookIds) {
-        const book = books[bookId];
-        if (!book) continue;
-        result.push(`system.spells.${bookId}.concentration.total`);
+    case "concentration":
+      for (const profileId in actor.system.spells) {
+        result.push(`system.spells.${profileId}.concentration.total`);
       }
       break;
-    }
     case "asf":
       result.push("system.asf.base");
-      for (const book in actor.system.spells) {
-        result.push(`system.spells.${book}.asf.total`);
+      for (const profileId in actor.system.spells) {
+        result.push(`system.spells.${profileId}.asf.total`);
       }
       break;
-    case "cl": {
-      const books = actor.system.spells;
-      const bookIds = Object.keys(actor.system._source.spells ?? {});
-      for (const bookId of bookIds) {
-        const book = books[bookId];
-        if (!book) continue;
-        result.push(`system.spells.${bookId}.cl.total`);
+    case "cl":
+      for (const profileId in actor.system.spells) {
+        result.push(`system.spells.${profileId}.cl.total`);
       }
       break;
-    }
     case "dc":
       result.push("system.magic.school.all.dc");
       break;
@@ -604,10 +594,10 @@ export function getChangeFlat(actor, target, modifierType, value) {
         if (schoolId) result.push(`system.magic.school.${schoolId}.cl`);
       }
       // Per book caster level target
-      // Format: cl.book.ID
-      else if (parts[0] === "book") {
-        const bookId = parts[1];
-        if (bookId) result.push(`system.spells.${bookId}.cl.total`);
+      // Format: cl.profile.ID
+      else if (parts[0] === "profile") {
+        const profileId = parts[1];
+        if (profileId) result.push(`system.spells.${profileId}.cl.total`);
       }
       break;
     case "concentration":
@@ -618,11 +608,11 @@ export function getChangeFlat(actor, target, modifierType, value) {
           if (actionId) result.push(`system.magic.concentration.${actionId}`);
           break;
         }
-        case "book": {
+        case "profile": {
           // Per book concentration target
-          // Format: concentration.book.ID
-          const bookId = parts[1];
-          if (bookId && bookId in actor.system.spells) result.push(`system.spells.${bookId}.concentration.total`);
+          // Format: concentration.profile.ID
+          const profileId = parts[1];
+          if (profileId) result.push(`system.spells.${profileId}.concentration.total`);
           break;
         }
       }
@@ -630,10 +620,10 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "asf": {
       // Per book arcane spell failure target
       // Format: asf.ID
-      const bookId = parts[0];
-      if (bookId && "spells" in actor.system) {
-        if (bookId in actor.system.spells) {
-          result.push(`system.spells.${bookId}.asf.total`);
+      const profileId = parts[0];
+      if (profileId && "spells" in actor.system) {
+        if (profileId in actor.system.spells) {
+          result.push(`system.spells.${profileId}.asf.total`);
         }
       }
       break;

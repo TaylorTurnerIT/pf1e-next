@@ -178,20 +178,6 @@
     "Arcanist": "Arkanist",
     "RedMantisAssassin": "Assassine der Roten Mantis",
     "Psychic": "Mentalist",
-    "Spellcasting": {
-      "Progression": {
-        "Label": "Progression",
-        "Hint": "Hoch geht bis Level 9.<br>Mittel geht bis Level 6.<br>Niedrig geht bis Level 4."
-      },
-      "Type": {
-        "Label": "Zauberart",
-        "Arcane": "Arkan",
-        "Divine": "Göttlich",
-        "Psychic": "Mental",
-        "Alchemy": "Alchemisch"
-      },
-      "EmbeddedNote": "Zauberwirken wird im Zauber-Tab konfiguriert, nachdem eine Klasse einem Charakter hinzugefügt wurde. Dies betrifft nur die Ersteinrichtung, wenn die Klasse dem Charakter hinzugefügt wird."
-    },
     "AutoSpellClassLevelOffset": {
       "Formula": "Änderung an der Klassenstufe",
       "InfoBox": "Wenn du eine Prestigeklasse hast, die deine Klassenstufe modifiziert, füge sie hier hinzu (z.B. @classes.mysticTheurge.level)"
@@ -1300,7 +1286,17 @@
       "one": "Aura",
       "many": "Auren"
     },
-    "Spellbook": {
+    "Spellcasting": {
+      "Label": "Zaubern",
+      "Class": "Zauberklasse",
+      "Ability": "Zauberattribut",
+      "Kind": {
+        "Label": "Zauberart",
+        "arcane": "Arkan",
+        "divine": "Göttlich",
+        "psychic": "Mental",
+        "alchemy": "Alchemisch"
+      },
       "Known": "Bekannt",
       "OpenSlots": "Offene Plätze",
       "InsufficientAbility": "Eigenschaftswert zu niedrig",
@@ -1309,16 +1305,27 @@
       "Name": "Zauberbuchname",
       "Usage": "Zauberbücher",
       "Config": {
+        "EmbeddedNote": "Zauberwirken wird im Zauber-Tab konfiguriert, nachdem eine Klasse einem Charakter hinzugefügt wurde. Dies betrifft nur die Ersteinrichtung, wenn die Klasse dem Charakter hinzugefügt wird.",
+        "Scale": {
+          "Label": "Progression",
+          "Hint": "Hoch geht bis Level 9.<br>Mittel geht bis Level 6.<br>Niedrig geht bis Level 4."
+        },
         "AbilitySlots": "Bonuszauberplätze durch Attributswerte",
         "AutoSlotsRequired": "Automatische Zauberplatzberechnung muss dafür aktiviert sein.",
         "AutoSlotsConflict": "Automatische Zauberplatzberechnung muss dafür deaktiviert sein.",
         "Cantrips": "Hat Zaubertricks/Gebete",
         "Auto": "Berechne Zauberplätze automatisch",
-        "NoAbilityLimit": "Ignoriere Attributslimit",
+        "NoAbilityLimit": {
+          "Label": "Ignoriere Attributslimit"
+        },
         "SpellPoints": "Benutze Zauberpunkte",
-        "DomainSlots": "Domänen- und Schulzauberplätze",
-        "DomainSlotsHint": "Wie viele Bonus-Zauberplätze für Domänen- und Schulenzauber für jeden Grad zu Verfügung stehen.",
-        "AbilityBonus": "Zauberplatzeigenschaftenbonus"
+        "DomainSlots": {
+          "Label": "Domänen- und Schulzauberplätze",
+          "Hint": "Wie viele Bonus-Zauberplätze für Domänen- und Schulenzauber für jeden Grad zu Verfügung stehen."
+        },
+        "AbilityBonus": {
+          "Label": "Zauberplatzeigenschaftenbonus"
+        }
       }
     },
     "Select": "Wähle",
@@ -2210,7 +2217,6 @@
       "NoQuantity": "Du hast davon keine weiteren Gegenstände mehr",
       "CantIdentify": "Du bist nicht befugt Gegenstände zu identifizieren",
       "FeatDisabled": "Dieses Talent ist deaktiviert",
-      "NoMacroID": "Kein Makro mit ID '{id}' gefunden",
       "EmptySkillTag": "Fertigkeits-Tag darf nicht leer sein",
       "SkillTagAlreadyExists": "Fertigkeits-Tag '{tag}' existiert schon",
       "NoItemPermission": "Du bist nicht authorisiert dieses Gegenstand zu verändern.",
@@ -3219,11 +3225,6 @@
         "short": "7.5 m + 1.5 m/2 Stufen",
         "medium": "30 m + 3 m/Stufen"
       }
-    },
-    "SpellCasting": {
-      "Label": "Zaubern",
-      "Class": "Zauberklasse",
-      "Ability": "Zauberattribut"
     },
     "ASF": {
       "Label": "Chance für arkanen Zauberpatzer",

@@ -17,6 +17,7 @@ const LOG_TYPES = {
   Compendium: { description: "Compendium additions, improvements and removals." },
   Localization: { description: "Significant localization change." },
   API: { description: "New not user visible API feature or breaking change." },
+  "Known Issues": { description: "New problem users mght face that is not a resolvable bug." },
 };
 
 async function importJSON(path) {

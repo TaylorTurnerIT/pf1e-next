@@ -514,16 +514,28 @@ function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
 
     let target = change.target;
 
-    // concn.bookId -> concentration.book.bookId
+    // concn.ID -> concentration.profile.ID
+    // @since PF1 vNEXT
     if (change.target?.startsWith("concn.")) {
-      const target = change.target.split(".");
-      const newTarget = ["concentration", "book", target.at(-1)].join(".");
+      const parts = change.target.split(".");
+      const newTarget = ["concentration", "profile", parts.at(-1)].join(".");
       foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, newTarget);
+      target = newTarget;
     }
     // Replace targets with .subSkills. for ones without
     // @since PF1 v10
     else if (change.target?.includes(".subSkills.")) {
       const newTarget = change.target.replace(".subSkills.", ".");
+      foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, newTarget);
+      target = newTarget;
+    }
+    // cl.book.* -> cl.profile.*
+    // concentration.book.* -> concentration.profile.*
+    // @since PF1 vNEXT
+    else if (change.target?.startsWith("cl.book.") || change.target?.startsWith("concentration.book.")) {
+      const parts = change.target.split(".");
+      parts[1] = "profile";
+      const newTarget = parts.join(".");
       foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, newTarget);
       target = newTarget;
     }

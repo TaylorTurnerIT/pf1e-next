@@ -90,7 +90,9 @@
           <div class="item-detail item-level">
             <span class="text-box allow-relative wheel-adjust" data-dtype="Number"
               data-wheel-step="1" data-min="0"
-              data-for="item.{{id}}.level">{{#if system.level}}{{system.level}}{{/if}}</span>
+              data-for="item.{{id}}" data-path="system.level">
+              {{#if system.level}}{{system.level}}{{/if}}
+            </span>
           </div>
 
           {{#if ../interface.actions}}

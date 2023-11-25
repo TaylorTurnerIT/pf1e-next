@@ -169,7 +169,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (context.pf1?.action === "migration") return;
 
     if (changed.system && !foundry.utils.isEmpty(this._pending)) {
-      if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
+      // Disallow update if _pending exists and either it's not being deleted, or system isn't being force replaced
+      if (!(changed.system._pending instanceof foundry.data.operators.ForcedDeletion) && !(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
@@ -1663,4 +1664,18 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {Record<string, object>} results - Key to target mapping.
    */
   getConditionalTargets(results) {}
+
+  /**
+   * @experimental
+   * @param {string[]} subject - Subject
+   * @param {number | string} value - New value
+   * @returns {ReturnType<pf1.documents.ItemPF["update"]> | null} - Result of an update or null if subject was not matched
+   */
+  _updateIndirect(subject, value) {
+    if (subject.length === 1 && subject[0] === "uses") {
+      return this.addCharges(value - this.charges);
+    }
+
+    return null;
+  }
 }

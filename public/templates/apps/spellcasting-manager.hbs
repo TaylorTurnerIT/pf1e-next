@@ -1,0 +1,45 @@
+<section>
+  <ul class="spellcasting-profile-list">
+  {{#each profiles}}
+    <li data-item-id="{{itemId}}" data-profile-id="{{profileId}}" class="profile">
+      <span class="draggable drag-handle">
+        <i class="fa-solid fa-grip-vertical" inert></i>
+      </span>
+
+      <div class="profile-header">
+        <h4 class="label">
+          <span class="name">{{label}}</span>
+          <span class="caster-level">{{localize "PF1.CasterLevel.Abbr"}} {{cl}}</span>
+        </h4>
+      </div>
+
+      <div class="profile-details">
+        <code class="identifier">{{profileId}}</code>
+        <span class="spell-count">
+          {{localize "PF1.Application.SpellcastingManager.SpellCount" count=spells}}
+        </span>
+      </div>
+
+      <div class="controls">
+        <a data-action="editProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Edit.Verb">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </a>
+        <a data-action="deleteProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Delete.Verb">
+          <i class="fa-solid fa-trash fa-fw" inert></i>
+        </a>
+      </div>
+    </li>
+  {{else}}
+    <p class="hint">{{localize "PF1.Application.SpellcastingManager.NoProfiles"}}</p>
+  {{/each}}
+  </ul>
+
+  <hr>
+
+  <footer>
+    <a data-action="createProfile">
+      <i class="fa-solid fa-plus fa-fw" inert></i>
+      {{localize "PF1.Create.spellcasting.Verb"}}
+    </a>
+  </footer>
+</section>

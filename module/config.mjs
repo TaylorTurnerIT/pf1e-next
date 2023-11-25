@@ -1801,13 +1801,33 @@ export const durationEndEvents = /** @type {const} */ ({
 /* -------------------------------------------- */
 
 /**
- * Caster types.
- *
- * Keys match options in {@link casterProgression}
+ * @deprecated - Use {@link pf1.config.spellcasting} instead.
  */
 export const caster = /** @type {const} */ ({
+  get type() {
+    foundry.utils.logCompatibilityWarning("pf1.config.caster.type is deprecated in favor of pf1.config.spellcasting.type", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return Object.fromEntries(Object.entries(pf1.config.spellcasting.type).map(([key, { label }]) => [key, label]));
+  },
+  get progression() {
+    foundry.utils.logCompatibilityWarning("pf1.config.caster.progression is deprecated in favor of pf1.config.spellcasting.scale", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return Object.fromEntries(Object.entries(pf1.config.spellcasting.scale).map(([key, { label }]) => [key, label]));
+  },
+});
+
+/**
+ * Spellcasting
+ */
+export const spellcasting = /** @type {const} */ ({
   /**
    * Preparation types.
+   *
+   * Keys match options in {@link casterProgression}
    */
   type: {
     prepared: {
@@ -1837,9 +1857,9 @@ export const caster = /** @type {const} */ ({
     },
   },
   /**
-   * Progression choices.
+   * Scaling choices.
    */
-  progression: {
+  scale: {
     high: {
       label: "PF1.High",
     },
@@ -1848,6 +1868,23 @@ export const caster = /** @type {const} */ ({
     },
     low: {
       label: "PF1.Low",
+    },
+  },
+  /**
+   * Spell kind
+   */
+  kind: {
+    arcane: {
+      label: "PF1.Spellcasting.Kind.arcane",
+    },
+    divine: {
+      label: "PF1.Spellcasting.Kind.divine",
+    },
+    psychic: {
+      label: "PF1.Spellcasting.Kind.psychic",
+    },
+    alchemy: {
+      label: "PF1.Spellcasting.Kind.alchemy",
     },
   },
 });
@@ -2468,7 +2505,7 @@ export const hitDieProgression = /** @type {const} */ ({
 /* -------------------------------------------- */
 
 /**
- * Class Caster Progression
+ * Class Caster Scale
  *
  * This is a static cache of compendium content and thus may be out of sync with customizations.
  *
@@ -2502,25 +2539,6 @@ export const classCasterType = /** @type {const} */ ({
   medium: "low",
   paladin: "low",
   ranger: "low",
-});
-
-/**
- * Spellcasting
- *
- * Caster types and kinds of spells
- */
-export const spellcasting = /** @type {const} */ ({
-  type: {
-    spontaneous: "PF1.SpellPrepSpontaneous",
-    prepared: "PF1.SpellPrepPrepared",
-    hybrid: "PF1.Arcanist",
-  },
-  spells: {
-    arcane: "PF1.Spellcasting.Type.Arcane",
-    divine: "PF1.Spellcasting.Type.Divine",
-    psychic: "PF1.Spellcasting.Type.Psychic",
-    alchemy: "PF1.Spellcasting.Type.Alchemy",
-  },
 });
 
 /**
@@ -3987,6 +4005,7 @@ export const defaultIcons = /** @type {const} */ ({
     loot: "icons/svg/item-bag.svg",
     race: "icons/svg/wing.svg",
     spell: "icons/svg/daze.svg",
+    spellcasting: "icons/svg/book.svg",
     weapon: "icons/svg/sword.svg",
     skill: "icons/svg/light.svg",
   },

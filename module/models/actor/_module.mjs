@@ -1,4 +1,3 @@
-export * as components from "./components/_module.mjs";
 export * as abstract from "./abstract/_module.mjs";
 
 export * from "./character-model.mjs";

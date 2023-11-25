@@ -8,5 +8,4 @@ export * from "./region.mjs";
 export * from "./actor.mjs";
 export * from "./item.mjs";
 
-export * as macros from "./macros.mjs";
 export * as collections from "./collections/_module.mjs";

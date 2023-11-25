@@ -152,7 +152,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
         sl: new fields.NumberField({ min: 0, integer: true }),
         cl: new fields.NumberField({ min: 1, integer: true }),
         uses: new fields.NumberField({ min: 0, max: 50, integer: true }),
-        spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
+        spellType: new fields.StringField({ choices: pf1.config.spellcasting.kind }),
         identified: new fields.BooleanField(),
         unidentifiedName: new fields.StringField(),
         materialPrice: new fields.NumberField({

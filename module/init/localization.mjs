@@ -58,6 +58,8 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     }
   }
 
+  localizeDataModel(pf1.models.item.SpellcastingModel);
+
   const collator = pf1.utils.i18n.sortCollator;
 
   // Localize pf1.config objects once up-front
@@ -249,9 +251,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
   // Point buy data
   doLocalizeKeys(pf1.config.pointBuy, ["label"]);
 
-  // Caster type labels
-  doLocalizeKeys(pf1.config.caster.type, ["label"]);
-  doLocalizeKeys(pf1.config.caster.progression, ["label", "hint"]);
+  doLocalizeKeys(pf1.config.spellcasting, ["label"]);
 
   // Localize registry data
   for (const registry of Object.values({ ...pf1.registry, ...pf1.registry.actions })) {

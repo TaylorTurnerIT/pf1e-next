@@ -36,7 +36,8 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
     if (context.pf1?.action === "migration") return;
 
     if (changed.system && !foundry.utils.isEmpty(this._pending)) {
-      if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
+      // Disallow update if _pending exists and either it's not being deleted, or system isn't being force replaced
+      if (!(changed.system._pending instanceof foundry.data.operators.ForcedDeletion) && !(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
@@ -48,15 +49,17 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
-   * Prepare resource structure.
+   * Prepare data dependent on items being ready.
    *
    * Called after embedded data is ready but before any other preparation is done to them.
+   *
+   * Called before {@link _preparePostEmbedded}
    *
    * @experimental
    * @internal
    * @category Extension API
    */
-  _prepareResources() {
+  _prepareDependentData() {
     this.resources = Object.create(null);
 
     for (const item of this.parent.items) {
@@ -67,9 +70,9 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
-   * Prepare data post embedded documents have been prepared.
+   * Prepare data after item dependent data is prepared.
    *
-   * This is before changes and before prepareDerivedData()
+   * This is before changes are applied and before prepareDerivedData()
    *
    * @experimental
    * @abstract

@@ -35,7 +35,7 @@ declare module "./spell-model.mjs" {
       focus?: FreeText;
       gpValue?: number;
     };
-    spellbook: Slug;
+    profile: Slug;
     preparation: {
       value: number;
       max: number;
@@ -58,6 +58,11 @@ declare module "./spell-model.mjs" {
      * Does this spell count as restricted? Opposition school or similar.
      */
     restricted: boolean;
+
+    /**
+     * @hidden
+     */
+    parent: pf1.documents.ItemPF<SpellModel>;
   }
 
   type SpellData = {
@@ -89,7 +94,7 @@ declare module "./spell-model.mjs" {
       focus?: FreeText;
       gpValue?: number;
     };
-    spellbook: Slug;
+    profile: Slug;
     preparation: {
       value: number;
       max: number;

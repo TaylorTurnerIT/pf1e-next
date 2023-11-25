@@ -148,7 +148,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       // Tools
       rest: this._onRest,
       pointBuy: this._onPointBuyCalculator,
-      manageSpellbooks: this._onManageSpellbooks,
+      manageSpellcasting: this._onManageSpellcasting,
       journal: this._onOpenJournal,
       browse: this._onCompendiumBrowser,
 
@@ -1698,42 +1698,30 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Direct update
     if (target.name) {
       value = this._preCommitSpanTextValue(target.name, value, str, target);
-      console.debug("PF1 | Updating", target.name, "to", value, `[${str}]`);
+      // console.debug("PF1 | Updating", target.name, "to", value, `[${str}]`);
       return this.actor.update({ [target.name]: value });
     }
 
     // Indirect update
-    const [scope, id, subject] = target.dataset.for.split(".");
-    if (scope !== "item") throw new Error(`Unsupported update scope: ${scope}`);
+    const [scope, id, ...subject] = target.dataset.for.split(".");
+    if (scope !== "item") throw new Error(`Unsupported indirect update scope: ${scope}`);
 
     /** @type {pf1.documents.ItemPF} */
     const item = this.actor.items.get(id);
 
-    // Shortcut for charges
-    if (subject === "uses") {
-      return item.addCharges(value - item.charges);
+    if (subject?.length) {
+      if (typeof item.system._updateIndirect !== "function") {
+        throw new Error(`Item type "${item.type}" does not support indirect updates.`);
+      }
+
+      return item.system._updateIndirect(subject, value);
     }
-
-    // Handle other indirections
-    const name = this.constructor.INDIRECT_INPUT_PATHS[item.type]?.[subject];
-    if (!name) throw new Error(`Invalid indirect update subject: ${subject}`);
-
-    // console.debug("PF1 | Indirect update to", item.name, "at", name, value);
-    return item.update({ [name]: value });
+    else {
+      const { path } = target.dataset;
+      if (!path) throw new Error("Indirect update is lacking an update path");
+      return item.update({ [path]: value });
+    }
   }
-
-  static INDIRECT_INPUT_PATHS = {
-    buff: {
-      level: "system.level",
-    },
-    spell: {
-      casts: "system.preparation.value",
-      prepared: "system.preparation.max",
-    },
-    skill: {
-      rank: "system.rank",
-    },
-  };
 
   /**
    * Alter span text value before committing.
@@ -1802,8 +1790,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         break;
       case "concentration":
       case "cl": {
-        const elem = event.currentTarget.closest(".tab.spellbook-group");
-        result.bookId = elem.dataset.tab;
+        const elem = event.currentTarget.closest(".tab[data-group='spellcasting']");
+        const profileId = elem.dataset.tab;
+        result.profileId = profileId;
         break;
       }
       case "abilityScore":
@@ -2089,12 +2078,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Special handling for level
     if (cfg.level && target.dataset.level) {
       filters.level = target.dataset.level;
-      const bookId = target.closest("[data-group][data-tab]")?.dataset.tab;
-      if (bookId) {
-        const clsId = this.actor.system.spells?.[bookId]?.class;
-        if (clsId && clsId !== "_hd") {
-          filters.class = clsId;
-        }
+      const profileId = target.closest("[data-group][data-tab]")?.dataset.tab;
+      const profile = profileId ? this.actor.itemTypes.spellcasting.find((sc) => sc.system.identifier === profileId) : null;
+      if (profile && profile.system.class && profile.system.class !== "_hd") {
+        filters.class = profile.system.class;
       }
     }
 
@@ -2126,11 +2113,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onRollConcentration(event, target) {
     event.preventDefault();
 
-    const bookId = target.closest("[data-tab]").dataset.tab;
+    const profileId = target.closest("[data-tab]").dataset.tab;
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollConcentration(bookId, { token: this.activeToken, skipDialog });
+    this.actor.rollConcentration(profileId, { token: this.activeToken, skipDialog });
   }
 
   /**
@@ -2142,11 +2129,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onRollCasterLevel(event, target) {
     event.preventDefault();
 
-    const bookId = target.closest("[data-tab]").dataset.tab;
+    const profileId = target.closest("[data-tab]").dataset.tab;
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollCL(bookId, { token: this.activeToken, skipDialog });
+    this.actor.rollCL(profileId, { token: this.activeToken, skipDialog });
   }
 
   /**
@@ -2281,10 +2268,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {Event} event
    * @param {HTMLElement} target
    */
-  static _onManageSpellbooks(event, target) {
+  static _onManageSpellcasting(event, target) {
     event.preventDefault();
 
-    const app = new pf1.applications.SpellbookManager({ document: this.actor });
+    const app = new pf1.applications.SpellcastingManager({ document: this.actor });
     app.render(true);
   }
 
@@ -2675,7 +2662,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         newItem.updateSource({
           system: {
             level: parseInt(target.dataset.level),
-            spellbook: target.dataset.book,
+            profile: target.dataset.profile,
           },
         });
         break;
@@ -3167,7 +3154,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
     });
 
-    // Categorize items as inventory, spellbook, features, and classes
     context.inventory = Object.values(pf1.config.sheetSections.inventory)
       .map(this._cloneSection)
       .sort((a, b) => a.sort - b.sort);
@@ -3664,10 +3650,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /**
    * @internal
-   * @param {object} data - Item data
+   * @param {object} itemData - Item data
    * @param {pf1.documents.ItemPF} source - Source item
    */
-  _alterDropItemData(data, source) {
+  _alterDropItemData(itemData, source) {
     // Identify source location
     const fromCompendium = !!source.pack;
     const fromActor = !!source.parent;
@@ -3680,17 +3666,17 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       && this.actor.type !== "character" // It's an NPC actor
       && source.isPhysical // Physical item
       && fromCompendium // From compendium, dragging between actors should be ignored
-      && data.system.identified !== false // Is not already unidentifed
+      && itemData.system.identified !== false // Is not already unidentifed
       // We need to check if the item either have Caster Level beyond 0 or it's a drug or poison
       && (source.system?.cl > 0 || ["drug", "poison"].includes(source.system.subType))
     ) {
-      console.debug("PF1 | Force unidentifying magical/drug/poison item:", data.name);
-      data.system.identified = false;
+      console.debug("PF1 | Force unidentifying magical/drug/poison item:", itemData.name);
+      itemData.system.identified = false;
     }
 
-    // Set spellbook to currently viewed one
-    if (data.type === "spell") {
-      data.system.spellbook = this.tabGroups.spellbooks;
+    // Set profile to currently viewed one
+    if (itemData.type === "spell") {
+      itemData.system.profile = this.tabGroups.spellcasting;
     }
 
     // Apply actor size to physical items, assuming they're appropriately sized for them
@@ -3699,7 +3685,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       if (fromCompendium || fromItemsDir) {
         // We don't update item size to match actor size for vehicles
         if (this.actor.type !== "vehicle") {
-          data.system.size = this.actor.system.traits?.size?.base || "med";
+          itemData.system.size = this.actor.system.traits?.size?.base || "med";
         }
       }
     }
@@ -3771,9 +3757,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       itemData.system.level = sourceItem.system.level;
     }
 
-    // Linked spellbook
-    if (sourceItem.system.spellbook) {
-      itemData.system.spellBook = sourceItem.system.spellBook;
+    // Linked spellcasting profile
+    if (sourceItem.system.profile) {
+      itemData.system.profile = sourceItem.system.profile;
     }
 
     // Spell preparation
@@ -3846,14 +3832,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
 
       // Import spell as consumable
-      if (itemData.type === "spell" && this.tabGroups.primary !== "spellbook") {
-        const spells = this.actor.system.spells ?? {};
-        const spellType = spells[this.tabGroups.spellbooks]?.kind || "arcane";
+      if (itemData.type === "spell" && this.tabGroups.primary !== "spells") {
+        const profiles = this.actor.system.spells;
+        const spellType = profiles[this.tabGroups.spellcasting]?.kind || "arcane";
 
         const resultData = await pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
           spellType,
           actor: this.actor,
-          allowSpell: !foundry.utils.isEmpty(spells),
+          allowSpell: !foundry.utils.isEmpty(profiles),
           identified: this.actor.type !== "npc",
           item: source,
         });

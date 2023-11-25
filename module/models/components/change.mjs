@@ -510,7 +510,13 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
             }
 
-            foundry.utils.setProperty(actor, t, newValue);
+            try {
+              foundry.utils.setProperty(actor, t, newValue);
+            }
+            catch (err) {
+              console.error("PF1 | Error |", t, newValue);
+              throw err;
+            }
             current.value ??= 0;
             current.value += value;
           }

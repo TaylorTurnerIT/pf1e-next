@@ -5,7 +5,6 @@
   .attacks-body,
   .feats-body,
   .skillset-body,
-  .spellbooks-body,
   .buffs-body {
     display: flex;
     flex-flow: column nowrap;

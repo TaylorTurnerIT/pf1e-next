@@ -123,20 +123,6 @@
     "Arcanist": "Arcaniste",
     "RedMantisAssassin": "Assassin des mantes rouges",
     "Psychic": "Psychiste",
-    "Spellcasting": {
-      "Progression": {
-        "Label": "Progression",
-        "Hint": "Haut va jusqu'au niveau 9.<br>Moyen va jusqu'au niveau 6.<br>Bas va jusqu'au niveau 4."
-      },
-      "Type": {
-        "Label": "Type de magie",
-        "Arcane": "Profane",
-        "Divine": "Divine",
-        "Psychic": "Psychique",
-        "Alchemy": "Alchimique"
-      },
-      "EmbeddedNote": "Les sorts sont configurés dans l'onglet Sorts lorsque la classe a déjà été ajoutée au caractère. Ceci ne couvre seulement la configuration initiale lorsque la classe est ajoutée à un caractère."
-    },
     "AutoSpellClassLevelOffset": {
       "Formula": "Modification du niveau de classe",
       "InfoBox": "Si vous avez une classe de prestige qui altère votre niveau de classe (par ex. @classes.mysticTheurge.level)"
@@ -817,8 +803,8 @@
           "skill": "Jet de {skill}",
           "defenses": "Afficher les Défenses",
           "cmb": "Jet de Bonus de Manœuvre Offensive",
-          "cl": "Jet de Niveau de Lanceur de Sort ({book})",
-          "concentration": "Jet de Concentration ({book})",
+          "cl": "Jet de Niveau de Lanceur de Sort ({profile})",
+          "concentration": "Jet de Concentration ({profile})",
           "bab": "Jet de BBA",
           "save": "Jet de Sauvegarde de {type}",
           "initiative": "Jet d'Initiative",
@@ -1473,7 +1459,17 @@
       "ce": "Chaotique Mauvais"
     },
     "AssociatedClass": "Classe associée",
-    "Spellbook": {
+    "Spellcasting": {
+      "Label": "Lancement de sort",
+      "Class": "Classe utilisant la magie",
+      "Ability": "Caractéristique d'incantation",
+      "Kind": {
+        "Label": "Type de magie",
+        "arcane": "Profane",
+        "divine": "Divine",
+        "psychic": "Psychique",
+        "alchemy": "Alchimique"
+      },
       "Known": "Connu",
       "OpenSlots": "Emplacements Libres",
       "InsufficientAbility": "Caractéristique insuffisante",
@@ -1483,16 +1479,27 @@
       "Name": "Nom du grimoire",
       "Usage": "Usage du grimoire",
       "Config": {
+        "Scale": {
+          "Label": "Progression",
+          "Hint": "Haut va jusqu'au niveau 9.<br>Moyen va jusqu'au niveau 6.<br>Bas va jusqu'au niveau 4."
+        },
+        "EmbeddedNote": "Les sorts sont configurés dans l'onglet Sorts lorsque la classe a déjà été ajoutée au caractère. Ceci ne couvre seulement la configuration initiale lorsque la classe est ajoutée à un caractère.",
         "AbilitySlots": "Emplacement de sort automatique",
         "AutoSlotsRequired": "Requiert les emplacements de sorts automatiques activés.",
         "AutoSlotsConflict": "Requiert les emplacements de sorts automatiques désactivés.",
         "Cantrips": "a des tours/oraisons",
         "Auto": "Calcul automatique des emplacements de sort",
-        "NoAbilityLimit": "Ignorer la Limite de Caractéristique",
+        "NoAbilityLimit": {
+          "Label": "Ignorer la Limite de Caractéristique"
+        },
         "SpellPoints": "Utiliser des points de sort",
-        "DomainSlots": "Nombre d'emplacements de domaine/d'école",
-        "DomainSlotsHint": "Nombre d’emplacements 'libres' un domaine/une école offre pour chaque niveau de sort.",
-        "AbilityBonus": "Emplacement bonus dû à une caractéristique élevée"
+        "DomainSlots": {
+          "Label": "Nombre d'emplacements de domaine/d'école",
+          "Hint": "Nombre d’emplacements 'libres' un domaine/une école offre pour chaque niveau de sort."
+        },
+        "AbilityBonus": {
+          "Label": "Emplacement bonus dû à une caractéristique élevée"
+        }
       }
     },
     "Hands": "Mains nécessaires",
@@ -1746,7 +1753,6 @@
       "CantIdentify": "Vous n'êtes pas autorisé d'identifier des objets",
       "FeatDisabled": "Ce don est désactivé",
       "CommandParse": "Cette commande ne peut pas être exécutée.",
-      "NoMacroID": "Aucune macro avec l'ID {id} trouvé",
       "EmptySkillTag": "L'étiquette d'une compétence ne peut pas être vide",
       "SkillTagAlreadyExists": "L'étiquette de compétence {tag} existe déjà",
       "SpellbookExists": "Ce grimoire existe déjà",
@@ -2398,7 +2404,7 @@
           "Content": "Ici se trouvent toutes les compétences Pathfinder.<br>Si vous survolez l'une d'elles, une icône <i class='fas fa-book'></i> apparaîtra qui permet d'ouvrir l'entrée correspondante dans un compendium.<br><br>De plus, vous pouvez ajouter des compétences personnalisées en cliquant sur <code><i class='fas fa-plus'></i> Ajouter une compétence</code> en bas de la liste.",
           "Title": "Onglet Compétences"
         },
-        "SpellbooksConfiguration": {
+        "SpellcastingConfiguration": {
           "Content": "Vous pouvez configurer les grimoires ici en cliquant sur l'icône <i class='fas fa-cogs'></i>. Vous pourrez y ajuster de nombreuses options selon vos besoins.<br><br>Si votre grimoire provient d'un lanceur de sorts du <code>CompendiumBrowser</code>, il est déjà configuré, sauf pour quelques ajustements mineurs (comme les sorts supplémentaires de l'Ensorceleur).",
           "Title": "Configuration des Grimoires"
         },
@@ -2464,7 +2470,7 @@
           "Content": "Si votre classe est un lanceur de sorts ou si vous avez configuré des pouvoirs magiques, ils s'afficheront ici.<br>Comme d'habitude, vous trouverez les options <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> et <i class='fas fa-copy'></i>.",
           "Title": "Onglet Sorts"
         },
-        "SpellbooksTab": {
+        "SpellcastingTab": {
           "Title": "Grimoires",
           "Content": "Selon l'origine de vos sorts ou la configuration de vos grimoires, plusieurs onglets s'afficheront ici. Vous pouvez passer de l'un à l'autre pour ajouter, modifier ou supprimer des sorts."
         },
@@ -3857,11 +3863,6 @@
         "short": "7.5 m + 1.5 m/2 niveaux",
         "medium": "30 m + 3 m/niveau"
       }
-    },
-    "SpellCasting": {
-      "Label": "Lancement de sort",
-      "Class": "Classe utilisant la magie",
-      "Ability": "Caractéristique d'incantation"
     },
     "ASF": {
       "Label": "Risque d’échec (profane)",

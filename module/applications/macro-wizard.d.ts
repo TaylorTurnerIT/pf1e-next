@@ -7,9 +7,9 @@ export type MacroDropData = {
    */
   skill?: string;
   /**
-   * Spellbook ID
+   * Spellcasting Profile ID
    */
-  bookId?: string;
+  profileId?: string;
   /**
    * Attack type
    */

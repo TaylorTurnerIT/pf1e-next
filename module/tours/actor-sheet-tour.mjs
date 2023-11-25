@@ -105,7 +105,7 @@ export class PF1ActorSheetTour extends PF1Tour {
         break;
       case this.StepsEnum.SPELLBOOKS_CONFIGURATION:
         // Expand the Configuration section
-        this._debug("(_preStep) Opening primary spellbook configuration");
+        this._debug("(_preStep) Opening primary spellcasting configuration");
         // At this point we don't have a targetElement so we need to find it by selector
         document.querySelector(this.currentStep?.selector)?.click();
         break;
@@ -131,7 +131,7 @@ export class PF1ActorSheetTour extends PF1Tour {
         this.closeCompendium(); // TODO: Make this more general and controlled by base tours
         break;
       case this.StepsEnum.SPELLBOOKS_CONFIGURATION:
-        this._debug("(_postStep) Closing primary spellbook configuration");
+        this._debug("(_postStep) Closing primary spellcasting configuration");
         this.targetElement?.click();
         break;
       default:

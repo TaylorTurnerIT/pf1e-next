@@ -9,5 +9,17 @@ form.pf1.sheet.item.type-class {
         flex: 0;
       }
     }
+
+    .spellcasting-profile {
+      .form-fields {
+        justify-content: left;
+      }
+
+      img {
+        flex: 0 24px;
+        width: 24px;
+        height: 24px;
+      }
+    }
   }
 }

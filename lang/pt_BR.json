@@ -396,18 +396,6 @@
     "ConsumableType": "Tipo de Consumível",
     "ReducedMovementSpeed": "Velocidade de movimento reduzida",
     "SpellsKnown": "Magias Conhecidas",
-    "Spellcasting": {
-      "Type": {
-        "Alchemy": "Alquímica",
-        "Label": "Tipo de Magia",
-        "Arcane": "Arcana",
-        "Divine": "Divina",
-        "Psychic": "Psíquica"
-      },
-      "Progression": {
-        "Label": "Progressão"
-      }
-    },
     "AutoSpellClassLevelOffset": {
       "Formula": "Modificação de Nível de Classe",
       "InfoBox": "Se você tiver uma classe de prestígio que altere seu nível de classe, adicione-a aqui (por exemplo, @classes.mysticTheurge.level)"
@@ -1187,7 +1175,17 @@
       "lifesense": "Sentir Vida",
       "thoughtsense": "Sentir Pensamentos"
     },
-    "Spellbook": {
+    "Spellcasting": {
+      "Label": "Conjurador",
+      "Class": "Classe de Conjurador",
+      "Ability": "Atributo de Conjurador",
+      "Kind": {
+        "alchemy": "Alquímica",
+        "Label": "Tipo de Magia",
+        "arcane": "Arcana",
+        "divine": "Divina",
+        "psychic": "Psíquica"
+      },
       "OpenSlots": "Espaços Abertos",
       "InsufficientAbility": "Pontuação de Atributos Insuficiente",
       "InsufficientLevel": "Nível Insuficiente",
@@ -1196,12 +1194,17 @@
       "Name": "Nome do Livro de Magia",
       "Usage": "Uso do livro de magia",
       "Config": {
+        "Scale": {
+          "Label": "Progressão"
+        } ,
         "AbilitySlots": "Espaços Bônus de Ponto de Atributo",
         "Cantrips": "Tem Truques/Orações",
         "Auto": "Cálculo Automático de Espaços de Magia",
         "SpellPoints": "Usar Pontos de Magia",
-        "DomainSlots": "Espaços de Domínio/Escola",
-        "DomainSlotsHint": "Número de espaços adicionais de magias que as magias de Domínio/Escola têm para cada nível de magia.",
+        "DomainSlots": {
+          "Label": "Espaços de Domínio/Escola",
+          "Hint": "Número de espaços adicionais de magias que as magias de Domínio/Escola têm para cada nível de magia."
+        },
         "AbilityBonus": "Bônus de atributo do espaço de magia"
       }
     },
@@ -1950,11 +1953,6 @@
         "short": "7,5 m + 1,5 m/2 níveis",
         "medium": "30 m + 3 m/nível"
       }
-    },
-    "SpellCasting": {
-      "Label": "Conjurador",
-      "Class": "Classe de Conjurador",
-      "Ability": "Atributo de Conjurador"
     },
     "ASF": {
       "Label": "Falha na Magia Arcano",

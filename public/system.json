@@ -413,7 +413,8 @@
       "ammo": {
         "htmlFields": ["description.value", "description.unidentified", "description.instructions"]
       },
-      "skill": {}
+      "skill": {},
+      "spellcasting": {}
     },
     "ActiveEffect": {
       "buff": {}

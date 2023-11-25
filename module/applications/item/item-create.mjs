@@ -221,7 +221,10 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
         .map(([key, label]) => [key, _loc(label)])
         .sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1)),
     );
+
     delete types.base; // base is Foundry's unusable default
+    delete types.spellcasting; // spellcasting profiles are largerly meaningless to create outside of actors
+
     if (this.options.types) {
       for (const type of Object.keys(types)) {
         if (!this.options.types.has(type)) delete types[type];
@@ -256,6 +259,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
     switch (partId) {
       case "footer":
         // Footer buttons
@@ -268,7 +273,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
         ];
         break;
       case "form":
-        return this._prepareFormContext(context, options);
+        this._prepareFormContext(context, options);
+        break;
     }
 
     return context;
@@ -312,6 +318,11 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
     const subtypes = this.getSubtypes(this.createData.type);
     if (!subtypes) delete this.createData.system.subType;
+
+    // HACK: Allows creating spellcasting config with invalid data
+    if (data.type === "spellcasting") {
+      this.createData.system.tag = "placeholder";
+    }
 
     return this.createData;
   }

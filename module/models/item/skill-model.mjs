@@ -387,4 +387,13 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
   get untrained() {
     return this.rank === 0;
   }
+
+  /** @inheritDoc */
+  _updateIndirect(subject, value) {
+    if (subject.length === 1 && subject[0] === "rank") {
+      return this.parent.update({ "system.rank": value });
+    }
+
+    return super._updateIndirect(subject, value);
+  }
 }
