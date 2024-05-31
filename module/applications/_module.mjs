@@ -39,6 +39,7 @@ export { Troubleshooter } from "./troubleshooter.mjs";
 
 export { ActorSelector } from "./actor-selector.mjs";
 export { SplitStack } from "./split-stack.mjs";
+export { HTMLEditor } from "./html-editor.mjs";
 
 /**
  * {@link CompendiumBrowser}s for the various compendiums.

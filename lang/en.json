@@ -1835,6 +1835,8 @@
     "Defenses": "Defenses",
     "Description": "Description",
     "NoDescription": "No description.",
+    "Instructions": "Instructions",
+    "NoInstrutions": "No instructions provided.",
     "Descriptor": "Descriptor",
     "DescriptorPlural": "Descriptors",
     "Details": "Details",
