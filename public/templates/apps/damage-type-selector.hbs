@@ -15,11 +15,11 @@
 <section class="form-body">
   <div class="damage-type-container">
     <div class="damage-type-categories">
-      {{#each damageCategories as |category categoryKey|}}
-        <div class="damage-types" data-category="{{categoryKey}}">
-          <label>{{localize category.label}}</label>
+      {{#each categories}}
+        <div class="damage-types" data-category="{{@key}}">
+          <label>{{localize label}}</label>
           <div class="icon-row">
-            {{#each category.types}}
+            {{#each types}}
               {{> "damagetype"}}
             {{/each}}
           </div>
@@ -30,7 +30,7 @@
     <div class="damage-modifiers">
       <label>{{localize "PF1.DamageModifiers"}}</label>
       <div class="icon-row">
-        {{#each damageModifiers}}
+        {{#each modifiers}}
           {{> "damagetype"}}
         {{/each}}
       </div>
@@ -40,7 +40,7 @@
   <div class="misc-container">
     <div class="form-group custom">
       <label>{{localize "PF1.Custom"}}</label>
-      <input type="text" name="custom" value="{{@root.damage.custom}}">
+      <input type="text" name="custom" value="{{@root.customTypes}}">
     </div>
   </div>
 </section>

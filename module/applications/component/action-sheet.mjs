@@ -180,6 +180,9 @@ export class ItemActionSheet extends FormApplication {
           modifier.subTargets = action.getConditionalSubTargets(modifier.target);
           modifier.conditionalModifierTypes = action.getConditionalModifierTypes(modifier.target);
           modifier.conditionalCritical = action.getConditionalCritical(modifier.target);
+
+          // Damage type supporting data
+          modifier.damage = new pf1.models.action.DamagePartModel({ types: modifier.damageType });
         }
       }
     }
@@ -452,17 +455,10 @@ export class ItemActionSheet extends FormApplication {
 
     // Add new damage component
     if (a.classList.contains("add-damage")) {
-      // Get initial data
-      const damageTypeBase = pf1.components.ItemAction.defaultDamageType;
-      const initialData = {
-        formula: "",
-        type: damageTypeBase,
-      };
-
       // Add data
       const damage = foundry.utils.getProperty(this.action.toObject(), k2);
       const damageParts = foundry.utils.getProperty(damage, k3) ?? [];
-      damageParts.push(initialData);
+      damageParts.push({});
       const updateData = { [path]: damageParts };
       return this._updateObject(event, this._getSubmitData(updateData));
     }
@@ -479,6 +475,10 @@ export class ItemActionSheet extends FormApplication {
     }
   }
 
+  /**
+   * @internal
+   * @param {Event} event
+   */
   async _onClickDamageType(event) {
     event.preventDefault();
     const clickedElement = event.currentTarget;
@@ -489,12 +489,12 @@ export class ItemActionSheet extends FormApplication {
     if (damageIndex >= 0 && damagePart) {
       const app = new pf1.applications.DamageTypeSelector(
         this.action,
-        `${damagePart}.${damageIndex}.type`,
-        foundry.utils.getProperty(this.action, damagePart)[damageIndex].type,
+        `${damagePart}.${damageIndex}.types`,
+        foundry.utils.getProperty(this.action, damagePart)[damageIndex].types,
         {
           updateCallback: (update) => {
             const damageArray = foundry.utils.getProperty(this.action.toObject(), damagePart) ?? [];
-            damageArray[damageIndex].type = update;
+            damageArray[damageIndex].types = update;
             this.action.update({ [damagePart]: damageArray });
           },
         }
@@ -506,10 +506,13 @@ export class ItemActionSheet extends FormApplication {
     const conditionalElement = clickedElement.closest(".conditional");
     const modifierElement = clickedElement.closest(".conditional-modifier");
     if (conditionalElement && modifierElement) {
+      /** @type {ItemConditional} */
       const conditional = this.action.conditionals.get(conditionalElement.dataset.conditional);
+      /** @type {ItemConditionalModifier} */
       const modifier = conditional.modifiers.get(modifierElement.dataset.modifier);
       const app = new pf1.applications.DamageTypeSelector(modifier, "damageType", modifier.damageType, {
         updateCallback: (update) => {
+          console.log(update, modifier);
           modifier.update({ damageType: update });
         },
       });

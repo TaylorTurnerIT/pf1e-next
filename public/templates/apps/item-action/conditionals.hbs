@@ -42,7 +42,7 @@
 
           {{#if (eq modifier.target "damage")}}
           <div class="conditional-damage-type">
-              {{> "systems/pf1/templates/internal/damage-type-visual.hbs" data=damageType name=(concat "conditionals." a ".modifiers." m ".damageType") damageTypes=@root.damageTypes}}
+            {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage name=(concat "conditionals." a ".modifiers." m ".damageType")}}
           </div>
           {{/if}}
 

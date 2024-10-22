@@ -4,7 +4,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: DamageTypeSelector._updateObject,
+      handler: this._updateObject,
       closeOnSubmit: true,
     },
     classes: ["pf1-v2", "damage-type-selector"],
@@ -17,7 +17,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
       width: 720,
     },
     actions: {
-      toggleDamageType: DamageTypeSelector._toggleDamageType,
+      toggleDamageType: this._toggleDamageType,
     },
     sheetConfig: false,
   };
@@ -49,9 +49,22 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
     options.object = object;
     options.path = path;
     super(options);
-    this.damage = foundry.utils.deepClone(data) || { values: [] };
-    this.damage.values ??= [];
-    this.damage.custom ??= "";
+
+    // Prepare types
+    const customTypes = new Set();
+    const allTypes = data ? [...data] : [];
+    const types = new Set();
+
+    for (const type of allTypes) {
+      if (!type) continue;
+
+      const d = pf1.registry.damageTypes.get(type);
+      if (d) types.add(type);
+      else customTypes.add(type);
+    }
+
+    this.types = types;
+    this.customTypes = customTypes;
   }
 
   /* -------------------------------------------- */
@@ -72,7 +85,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
 
   /* -------------------------------------------- */
 
-  get damageCategorySortOrder() {
+  get categoryOrder() {
     return ["physical", "energy", "misc"];
   }
 
@@ -84,20 +97,20 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
    * @async
    */
   async _prepareContext() {
-    const damageTypes = pf1.registry.damageTypes
+    const types = pf1.registry.damageTypes
       .filter((damageType) => !damageType.isModifier)
-      .map((dt) => ({ ...dt, id: dt.id, enabled: this.damage.values.includes(dt.id) }));
+      .map((dt) => ({ ...dt, id: dt.id, enabled: this.types.has(dt.id) }));
 
-    const sortOrder = this.damageCategorySortOrder;
+    const sortOrder = this.categoryOrder;
 
     return {
-      damage: this.damage,
-      damageTypes,
-      damageModifiers: pf1.registry.damageTypes
+      types: this.types,
+      customTypes: [...this.customTypes].join(";"), // HACK
+      modifiers: pf1.registry.damageTypes
         .filter((o) => o.isModifier)
-        .map((dm) => ({ ...dm, id: dm.id, enabled: this.damage.values.includes(dm.id) })),
+        .map((dm) => ({ ...dm, id: dm.id, enabled: this.types.has(dm.id) })),
       // Damage type categories
-      damageCategories: damageTypes
+      categories: types
         .reduce((cur, o) => {
           let categoryObj = cur.find((o2) => o2.key === o.category);
           if (!categoryObj) {
@@ -135,21 +148,16 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
   async _onChangeForm(formConfig, event) {
     event.preventDefault();
     const elem = event.target;
-    const dataPath = elem.name;
 
-    let value = elem.value;
-    if (elem.type === "checkbox") value = elem.checked;
+    // Only handle custom types here
+    if (elem.name !== "custom") return;
 
-    switch (elem.dataset.dtype) {
-      case "Boolean":
-        value = Boolean(value);
-        break;
-      case "Number":
-        value = Number(value);
-        break;
-    }
+    const types = elem.value
+      .split(";")
+      .map((t) => t.trim())
+      .filter((t) => !!t);
 
-    foundry.utils.setProperty(this.damage, dataPath, value);
+    this.customTypes = new Set(types);
   }
 
   /* -------------------------------------------- */
@@ -163,8 +171,9 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
     const a = event.target.closest("[data-action]");
     const dt = a.dataset.id;
 
-    if (this.damage.values.includes(dt)) this.damage.values.splice(this.damage.values.indexOf(dt), 1);
-    else this.damage.values.push(dt);
+    if (this.types.has(dt)) this.types.add(dt);
+    else this.types.add(dt);
+
     this.render();
   }
 
@@ -176,7 +185,8 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
    * @param {object} formData
    */
   static async _updateObject(event, formData) {
-    return this.options.updateCallback(this.damage);
+    const allTypes = [...this.types.union(this.customTypes)];
+    return this.options.updateCallback(allTypes);
   }
 }
 

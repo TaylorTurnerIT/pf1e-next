@@ -5,11 +5,40 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
     const fields = foundry.data.fields;
     return {
       formula: new fields.StringField(),
-      type: new fields.SchemaField({
-        values: new fields.ArrayField(new fields.StringField()),
-        custom: new fields.StringField(),
-      }),
+      types: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
     };
+  }
+
+  static migrateData(source) {
+    // Merge standard and custom type IDs into single array.
+    if (!source.types && source.type) {
+      source.types = source.type?.values ?? [];
+
+      if (typeof source.type?.custom === "string" && source.type.custom.length) {
+        source.types.push(source.type.custom.split(";").map((t) => t.trim()));
+      }
+    }
+
+    return super.migrateData(source);
+  }
+
+  _initialize(options) {
+    super._initialize(options);
+
+    Object.defineProperty(this, "type", {
+      get() {
+        foundry.utils.logCompatibilityWarning("DamagePartModel.type is deprecated in favor of DamagePartModel.types", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+
+        const full = this.parsed;
+        return {
+          values: [...full.standard].map((d) => d.id),
+          custom: [...full.custom].join(";"),
+        };
+      },
+    });
   }
 
   /**
@@ -19,13 +48,44 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
    */
   static pruneData(data) {
     if (!data.formula) delete data.formula;
-    if (data.type) {
-      if (!data.type.custom) delete data.type?.custom;
-      if (data.type.values?.length) {
-        data.type.values = data.type.values.map((v) => v.trim()).filter((v) => !!v);
+    data.types = data.types?.map((t) => t.trim()).filter((t) => !!t);
+    if (!data.types?.length) delete data.types;
+  }
+
+  /** @type {{standard:Set<pf1.registry.DamageType>,custom:Set<string>}} - Parsed types */
+  get parsed() {
+    // TODO: Cache this?
+
+    const result = {
+      standard: new Set(),
+      custom: new Set(),
+      get all() {
+        return [...this.standard, ...this.custom];
+      },
+    };
+    for (const type of this.types) {
+      const d = pf1.registry.damageTypes.get(type);
+      if (d) {
+        result.standard.add(d);
+      } else {
+        result.custom.add(type);
       }
-      if (!(data.type.values?.length > 0)) delete data.type.values;
-      if (Object.keys(data.type).length == 0) delete data.type;
     }
+    return result;
+  }
+
+  /** @type {Array<string>} - Parsed names of all types */
+  get names() {
+    return this.parsed.all.map((dt) => dt.name || dt);
+  }
+
+  /** @type {Set<pf1.registry.DamageType>} - Standard types */
+  get standard() {
+    return this.parsed.standard;
+  }
+
+  /** @type {Set<string>} - Custom types */
+  get custom() {
+    return this.parsed.custom;
   }
 }

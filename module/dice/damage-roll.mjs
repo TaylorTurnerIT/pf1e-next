@@ -13,7 +13,8 @@ export class DamageRoll extends RollPF {
   constructor(formula, data, options = {}) {
     super(formula, data, options);
 
-    this.options.damageType ??= { values: ["untyped"], custom: "" };
+    this.options.damageType ??= ["untyped"];
+    if (this.options.damageType instanceof Set) this.options.damageType = [...this.options.damageType];
   }
 
   /**
@@ -28,12 +29,14 @@ export class DamageRoll extends RollPF {
   };
 
   /**
-   * The damage type of this damage roll.
+   * The damage type info of this damage roll.
    *
-   * @type {{values: string[], custom: string}}
+   * Returns damage part model to benefit from its auxillary functionality.
+   *
+   * @type {pf1.models.action.DamagePartModel}
    */
   get damageType() {
-    return this.options.damageType;
+    return new pf1.models.action.DamagePartModel({ types: this.options.damageType });
   }
 
   /**

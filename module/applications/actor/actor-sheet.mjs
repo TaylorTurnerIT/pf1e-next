@@ -1266,16 +1266,6 @@ export class ActorSheetPF extends ActorSheet {
     const getNotes = async (context, all = true) =>
       (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false })).map((n) => n.text);
 
-    const damageTypes = (d) => {
-      const values = d.values?.map((dv) => pf1.registry.damageTypes.get(dv)?.name || dv) ?? [];
-      const custom =
-        d.custom
-          ?.split(";")
-          .map((dv) => dv?.trim())
-          .filter((dv) => !!dv) ?? [];
-      return [...values, ...custom];
-    };
-
     let header, subHeader;
     const details = [];
     const paths = [];
@@ -1801,8 +1791,6 @@ export class ActorSheetPF extends ActorSheet {
 
             const rollData = action.getRollData();
 
-            const dmgformula = pf1.utils.formula.actionDamage(action, { strict: false });
-
             //header = dmgformula; // No different than on sheet
 
             const dmgSources = [];
@@ -1810,19 +1798,19 @@ export class ActorSheetPF extends ActorSheet {
             subHeader = game.i18n.localize("PF1.Details");
 
             const damage = action.damage;
-            for (const { formula, type } of damage.parts ?? []) {
+            for (const dmg of damage.parts ?? []) {
               dmgSources.push({
-                name: formula,
-                value: pf1.utils.formula.simplify(formula, rollData, { strict: false }),
-                type: pf1.utils.i18n.join(damageTypes(type)),
+                name: dmg.formula,
+                value: pf1.utils.formula.simplify(dmg.formula, rollData, { strict: false }),
+                type: pf1.utils.i18n.join(dmg.names),
                 //unvalued: true,
               });
             }
-            for (const { formula, type } of damage.nonCritParts ?? []) {
+            for (const dmg of damage.nonCritParts ?? []) {
               dmgSources.push({
-                name: formula,
-                value: pf1.utils.formula.simplify(formula, rollData, { strict: false }),
-                type: pf1.utils.i18n.join(damageTypes(type)),
+                name: dmg.formula,
+                value: pf1.utils.formula.simplify(dmg.formula, rollData, { strict: false }),
+                type: pf1.utils.i18n.join(dmg.names),
                 //unvalued: true,
               });
             }
@@ -2222,11 +2210,7 @@ export class ActorSheetPF extends ActorSheet {
             const action = item.defaultAction;
 
             if (action?.hasDamage) {
-              const types =
-                action.damage?.parts
-                  ?.map((d) => d.type)
-                  .map(damageTypes)
-                  .flat() ?? [];
+              const types = action.damage?.parts?.map((d) => d.names).flat() ?? [];
 
               if (types.length) {
                 details.push({

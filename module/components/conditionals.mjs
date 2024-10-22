@@ -127,10 +127,11 @@ export class ItemConditional extends CompactingMixin(PreparedModel) {
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
 
+    console.log(foundry.utils.deepClone(updateData));
+
     this.updateSource(updateData);
 
     const conditionals = this.parent.conditionals.map((t) => t.toObject());
-
     await this.parent.update({ conditionals });
   }
 
@@ -189,9 +190,23 @@ export class ItemConditionalModifier extends CompactingMixin(foundry.abstract.Da
       target: new fields.StringField(), // modifier on what?
       subTarget: new fields.StringField(), // which attack is this targeting?
       type: new fields.StringField({ initial: "untyped" }), // Bonus type
-      damageType: new fields.ObjectField(), // { values: [], custom: "" },
+      damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
       critical: new fields.StringField({ initial: "normal" }), // Does this target normal or critical confirm? or which kind of damage is this in relation to crits?
     };
+  }
+
+  static migrateData(source) {
+    if (source.damageType && !Array.isArray(source.damageType)) {
+      const custom =
+        source.damageType.custom
+          ?.split(";")
+          .map((t) => t?.trim())
+          .filter((t) => !!t) ?? [];
+      const standard = source.damageType.values ?? [];
+      source.damageType = [...standard, ...custom];
+    }
+
+    return super.migrateData(source);
   }
 
   static get defaultData() {
@@ -249,6 +264,8 @@ export class ItemConditionalModifier extends CompactingMixin(foundry.abstract.Da
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
 
+    console.log(foundry.utils.deepClone(updateData));
+
     this.updateSource(updateData);
 
     const modifiers = this.parent.modifiers.map((m) => m.toObject());
@@ -287,7 +304,10 @@ export class ItemConditionalModifier extends CompactingMixin(foundry.abstract.Da
     // Damage type is only meaningful with damage target
     if (data.target !== "damage") delete data.damageType;
     else {
-      // TODO: clean damage type contents otherwise
+      if (data.damageType?.length) {
+        data.damageType = [...new Set(data.damageType)].filter((t) => !!t);
+      }
+      if (!(data.damageType?.length > 0)) delete data.damageType;
     }
   }
 }

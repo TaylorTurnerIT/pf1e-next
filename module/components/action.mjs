@@ -1382,7 +1382,7 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
         ...(this.damage[property]?.map((damage) => ({
           base: damage.formula,
           extra: [],
-          damageType: damage.type,
+          damageType: damage.types,
           type,
         })) ?? [])
       );
