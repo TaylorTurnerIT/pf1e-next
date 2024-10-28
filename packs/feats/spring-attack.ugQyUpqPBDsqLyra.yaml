@@ -3,6 +3,20 @@ _key: '!items!ugQyUpqPBDsqLyra'
 img: systems/pf1/icons/feats/spring-attack.jpg
 name: Spring Attack
 system:
+  actions:
+    - _id: 9ilekjpdPWfwe7eo
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: seeText
+      target:
+        value: One Target
   description:
     value: >-
       <p><em>You can deftly move up to a foe, strike, and withdraw before he can
