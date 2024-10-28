@@ -2778,6 +2778,7 @@ const _migrateActorHP = function (ent, updateData) {
 
 const _migrateActorSenses = function (ent, updateData, token) {
   const oldSenses = ent.system.traits?.senses;
+
   if (typeof oldSenses === "string") {
     const tokenData = token ?? ent.prototypeToken;
 
@@ -2800,6 +2801,8 @@ const _migrateActorSenses = function (ent, updateData, token) {
       custom: oldSenses,
     };
   }
+
+  if (!oldSenses) return;
 
   // Migrate boolean Scent sense to number
   if (typeof oldSenses?.sc === "boolean") {

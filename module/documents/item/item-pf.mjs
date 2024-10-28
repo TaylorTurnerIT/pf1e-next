@@ -1113,15 +1113,12 @@ export class ItemPF extends ItemBasePF {
    * @private
    */
   get adjustsVision() {
-    if (
-      this.system.changeFlags.lowLightVision ||
-      this.system.changeFlags.seeInvisibility ||
-      this.system.changeFlags.seeInDarkness
-    ) {
+    const flags = this.system.changeFlags;
+    if (flags && (flags?.lowLightVision || flags?.seeInvisibility || flags?.seeInDarkness)) {
       return true;
     }
 
-    return this.system.changes.some((change) => pf1.config.buffTargets[change.target]?.category === "senses");
+    return this.system.changes?.some((change) => pf1.config.buffTargets[change.target]?.category === "senses") ?? false;
   }
 
   /**

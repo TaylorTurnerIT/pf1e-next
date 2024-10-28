@@ -544,6 +544,15 @@ export class ActorPF extends ActorBasePF {
       if (this.system.attributes.bab.value) this.system.attributes.bab.total += this.system.attributes.bab.value ?? 0;
     }
 
+    this._prepareSenses();
+
+    this._prepareClassSkills();
+
+    // Reset HD
+    foundry.utils.setProperty(this.system, "attributes.hd.total", levels.hd);
+  }
+
+  _prepareSenses() {
     // Refresh senses
     for (const [senseId, sense] of Object.entries(this.system.traits.senses)) {
       if (typeof sense !== "object") continue;
@@ -559,11 +568,6 @@ export class ActorPF extends ActorBasePF {
           break;
       }
     }
-
-    this._prepareClassSkills();
-
-    // Reset HD
-    foundry.utils.setProperty(this.system, "attributes.hd.total", levels.hd);
   }
 
   /**
