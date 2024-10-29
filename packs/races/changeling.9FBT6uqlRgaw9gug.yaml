@@ -21,6 +21,10 @@ system:
       formula: '1'
       target: nac
       type: base
+  creatureSubtypes:
+    custom: []
+    value:
+      - changeling
   description:
     value: >-
       <h2>Starting
@@ -94,8 +98,6 @@ system:
       pages: '240'
   speeds:
     land: 30
-  subTypes:
-    - Changeling
   tags:
     - Rare
 type: race

@@ -24,6 +24,10 @@ system:
       text: +[[2]] Racial in Jungles and Forests
     - target: skill.han
       text: +[[4]] Racial vs. Apes and Monkeys
+  creatureSubtypes:
+    custom:
+      - Orang-Pendak
+    value: []
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -67,8 +71,6 @@ system:
       pages: '186'
   speeds:
     land: 30
-  subTypes:
-    - Orang-Pendak
   tags:
     - Bestiary
 type: race

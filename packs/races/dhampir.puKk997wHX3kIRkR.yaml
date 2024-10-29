@@ -25,6 +25,10 @@ system:
       formula: '2'
       target: skill.per
       type: racial
+  creatureSubtypes:
+    custom:
+      - Dhampir
+    value: []
   description:
     value: >-
       <h2>Starting
@@ -97,8 +101,6 @@ system:
       pages: '240'
   speeds:
     land: 30
-  subTypes:
-    - Dhampir
   tags:
     - Rare
 type: race

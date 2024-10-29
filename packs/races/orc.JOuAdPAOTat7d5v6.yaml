@@ -21,6 +21,10 @@ system:
       formula: '-2'
       target: cha
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - orc
   description:
     value: >-
       <h2>Starting
@@ -80,8 +84,6 @@ system:
       pages: '222'
   speeds:
     land: 30
-  subTypes:
-    - Orc
   tags:
     - Uncommon
   weaponProf:

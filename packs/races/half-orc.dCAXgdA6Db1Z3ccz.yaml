@@ -9,6 +9,11 @@ system:
       formula: '2'
       target: skill.int
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - human
+      - orc
   description:
     value: >-
       <h2>Starting
@@ -71,9 +76,6 @@ system:
       pages: '25'
   speeds:
     land: 30
-  subTypes:
-    - Human
-    - Orc
   tags:
     - Core
   weaponProf:

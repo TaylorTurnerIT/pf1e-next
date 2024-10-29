@@ -17,6 +17,10 @@ system:
       formula: '2'
       target: nac
       type: base
+  creatureSubtypes:
+    custom:
+      - Gnoll
+    value: []
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -42,8 +46,6 @@ system:
       pages: '155'
   speeds:
     land: 30
-  subTypes:
-    - Gnoll
   tags:
     - Race Builder Example
     - Bestiary

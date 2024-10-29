@@ -22,6 +22,10 @@ system:
       text: +[[2]] Racial to Stealth in Dim Light or Darkness
     - target: allSavingThrows
       text: +[[2]] Racial vs. Illusions
+  creatureSubtypes:
+    custom:
+      - Strix
+    value: []
   description:
     value: >-
       <h2>Starting
@@ -80,8 +84,6 @@ system:
   speeds:
     fly: 60
     land: 30
-  subTypes:
-    - Strix
   tags:
     - Rare
     - Western (Arcadia)

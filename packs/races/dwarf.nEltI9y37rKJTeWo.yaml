@@ -35,6 +35,10 @@ system:
       text: +[[2]] to Notice Unusual Stonework
     - target: attack
       text: +[[1]] Racial vs Humanoids (Orc, Goblinoid)
+  creatureSubtypes:
+    custom: []
+    value:
+      - dwarf
   description:
     value: >-
       <h2>Starting
@@ -106,8 +110,6 @@ system:
       pages: '21'
   speeds:
     land: 20
-  subTypes:
-    - Dwarf
   tags:
     - Core
     - Northern (Crown of the World)

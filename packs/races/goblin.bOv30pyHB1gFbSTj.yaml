@@ -25,6 +25,10 @@ system:
       formula: '4'
       target: skill.ste
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - goblinoid
   description:
     value: >-
       <h2>Starting
@@ -79,8 +83,6 @@ system:
       pages: '244'
   speeds:
     land: 30
-  subTypes:
-    - Goblinoid
   tags:
     - Uncommon
 type: race

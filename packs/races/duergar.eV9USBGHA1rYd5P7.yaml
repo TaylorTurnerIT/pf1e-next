@@ -25,6 +25,10 @@ system:
   contextNotes:
     - target: cmd
       text: +[[4]] Racial vs Bull Rush and Trip while on ground
+  creatureSubtypes:
+    custom: []
+    value:
+      - dwarf
   description:
     value: >-
       <h2>Starting
@@ -87,8 +91,6 @@ system:
       pages: '241'
   speeds:
     land: 20
-  subTypes:
-    - Dwarf
   tags:
     - Darklands
 type: race

@@ -19,7 +19,13 @@ system:
       type: racial
   classSkills:
     swm: true
-  creatureType: outsider
+  creatureSubtypes:
+    custom: []
+    value:
+      - native
+  creatureTypes:
+    value:
+      - outsider
   description:
     value: >-
       <h2>Starting
@@ -81,8 +87,6 @@ system:
   speeds:
     land: 30
     swim: 30
-  subTypes:
-    - Native
   tags:
     - Uncommon
     - Planetouched

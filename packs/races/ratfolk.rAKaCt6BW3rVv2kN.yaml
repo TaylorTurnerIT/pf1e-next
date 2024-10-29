@@ -28,6 +28,10 @@ system:
   contextNotes:
     - target: skill.han
       text: +[[4]] to Influence Rodents
+  creatureSubtypes:
+    custom: []
+    value:
+      - ratfolk
   description:
     value: >-
       <h2>Starting
@@ -90,8 +94,6 @@ system:
       pages: '247'
   speeds:
     land: 20
-  subTypes:
-    - Ratfolk
   tags:
     - Rare
 type: race

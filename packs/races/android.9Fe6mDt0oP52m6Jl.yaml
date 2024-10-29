@@ -30,6 +30,10 @@ system:
       text: |-
         +[[4]] Racial vs Mind Affecting, Paralysis, Poison, Stun
         Immune to Disease, Sleep and Emotion-based Effects
+  creatureSubtypes:
+    custom: []
+    value:
+      - android
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -82,8 +86,6 @@ system:
       pages: '19'
   speeds:
     land: 30
-  subTypes:
-    - Android
   tags:
     - Rare
     - Alien

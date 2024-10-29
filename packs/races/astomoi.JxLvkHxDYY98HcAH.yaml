@@ -20,6 +20,10 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: '-[[2]] vs Disease and Inhaled Poisons'
+  creatureSubtypes:
+    custom: []
+    value:
+      - astomoi
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -65,8 +69,6 @@ system:
       pages: '37'
   speeds:
     land: 30
-  subTypes:
-    - Astomoi
   tags:
     - Bestiary
 type: race

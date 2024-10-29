@@ -24,7 +24,13 @@ system:
     kno: true
     kpl: true
     kre: true
-  creatureType: outsider
+  creatureSubtypes:
+    custom: []
+    value:
+      - native
+  creatureTypes:
+    value:
+      - outsider
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -74,8 +80,6 @@ system:
       pages: '227'
   speeds:
     land: 30
-  subTypes:
-    - Native
   tags:
     - Planetouched
 type: race

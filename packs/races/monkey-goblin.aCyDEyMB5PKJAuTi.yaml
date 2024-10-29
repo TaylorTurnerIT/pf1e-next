@@ -28,6 +28,10 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: +[[2]] Racial vs. Fear Effects
+  creatureSubtypes:
+    custom: []
+    value:
+      - goblinoid
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -69,8 +73,6 @@ system:
   speeds:
     climb: 30
     land: 20
-  subTypes:
-    - Goblinoid
   tags:
     - Bestiary
 type: race

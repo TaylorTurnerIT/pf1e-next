@@ -30,6 +30,11 @@ system:
         Immune to Magic Sleep
     - target: skill.spl
       text: +[[2]] to Identify Magic Items
+  creatureSubtypes:
+    custom: []
+    value:
+      - elf
+      - aquatic
   description:
     value: >-
       <h2>Starting
@@ -98,9 +103,6 @@ system:
   speeds:
     land: 30
     swim: 30
-  subTypes:
-    - Elf
-    - Aquatic
   tags:
     - Rare
     - Azlant

@@ -20,6 +20,10 @@ system:
   contextNotes:
     - target: skill.ste
       text: +[[4]] Racial in Marshes and Forested Areas
+  creatureSubtypes:
+    custom: []
+    value:
+      - grippli
   description:
     value: >-
       <h2>Starting
@@ -75,8 +79,6 @@ system:
   speeds:
     climb: 20
     land: 30
-  subTypes:
-    - Grippli
   tags:
     - Rare
     - Southern (Garund)

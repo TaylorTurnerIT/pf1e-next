@@ -30,6 +30,10 @@ system:
       text: +[[2]] to Identify Magic Items
     - target: cl
       text: +[[2]] to overcome Spell Resistance
+  creatureSubtypes:
+    custom: []
+    value:
+      - elf
   description:
     value: >-
       <h2>Starting
@@ -95,8 +99,6 @@ system:
       pages: '22'
   speeds:
     land: 30
-  subTypes:
-    - Elf
   tags:
     - Core
     - Northern (Crown of the World)

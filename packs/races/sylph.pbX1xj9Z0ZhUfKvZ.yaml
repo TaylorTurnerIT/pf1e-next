@@ -17,7 +17,13 @@ system:
       formula: '-2'
       target: con
       type: racial
-  creatureType: outsider
+  creatureSubtypes:
+    custom: []
+    value:
+      - native
+  creatureTypes:
+    value:
+      - outsider
   description:
     value: >-
       <h2>Starting
@@ -74,8 +80,6 @@ system:
       pages: '250'
   speeds:
     land: 30
-  subTypes:
-    - Native
   tags:
     - Uncommon
     - Planetouched

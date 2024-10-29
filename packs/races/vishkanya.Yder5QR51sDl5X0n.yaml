@@ -32,6 +32,10 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: +[[@attributes.hd.total]] Racial vs Poison
+  creatureSubtypes:
+    custom: []
+    value:
+      - vishkanya
   description:
     value: >-
       <h2>Starting
@@ -99,8 +103,6 @@ system:
       pages: '253'
   speeds:
     land: 30
-  subTypes:
-    - Vishkanya
   tags:
     - Rare
     - Eastern (Casmaron)

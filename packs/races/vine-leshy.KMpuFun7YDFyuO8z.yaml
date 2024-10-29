@@ -24,7 +24,13 @@ system:
   contextNotes:
     - target: skill.ste
       text: +[[4]] Racial in Forests
-  creatureType: plant
+  creatureSubtypes:
+    custom:
+      - Plant
+    value: []
+  creatureTypes:
+    value:
+      - plant
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -83,6 +89,4 @@ system:
       pages: '20'
   speeds:
     land: 20
-  subTypes:
-    - Plant
 type: race

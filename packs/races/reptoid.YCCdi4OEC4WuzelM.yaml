@@ -20,6 +20,11 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: +[[2]] Racial bonus against mind-affecting effects and poison.
+  creatureSubtypes:
+    custom:
+      - Reptoid
+    value:
+      - shapechanger
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -73,9 +78,6 @@ system:
       pages: '202'
   speeds:
     land: 30
-  subTypes:
-    - Reptoid
-    - Shapechanger
   tags:
     - Alien
     - Bestiary

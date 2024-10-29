@@ -28,6 +28,10 @@ system:
       text: +[[2]] Racial vs Illusion Effects
     - target: attack
       text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
+  creatureSubtypes:
+    custom: []
+    value:
+      - gnome
   description:
     value: >-
       <h2>Starting
@@ -108,8 +112,6 @@ system:
       pages: '23'
   speeds:
     land: 20
-  subTypes:
-    - Gnome
   tags:
     - Core
 type: race

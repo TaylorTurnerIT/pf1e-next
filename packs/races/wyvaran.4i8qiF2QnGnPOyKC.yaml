@@ -19,7 +19,9 @@ system:
       type: racial
   classSkills:
     fly: true
-  creatureType: dragon
+  creatureTypes:
+    value:
+      - dragon
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score

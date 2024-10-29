@@ -25,6 +25,10 @@ system:
       formula: '2'
       target: skill.ste
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - vanara
   description:
     value: >-
       <h2>Starting
@@ -79,8 +83,6 @@ system:
   speeds:
     climb: 20
     land: 30
-  subTypes:
-    - Vanara
   tags:
     - Rare
     - Eastern (Casmaron)

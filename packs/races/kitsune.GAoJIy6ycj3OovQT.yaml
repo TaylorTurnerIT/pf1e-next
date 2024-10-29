@@ -21,6 +21,11 @@ system:
       formula: '2'
       target: skill.acr
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - shapechanger
+      - kitsune
   description:
     value: >-
       <h2>Starting
@@ -87,9 +92,6 @@ system:
       pages: '245'
   speeds:
     land: 30
-  subTypes:
-    - Shapechanger
-    - Kitsune
   tags:
     - Rare
     - Eastern (Tian Xia)

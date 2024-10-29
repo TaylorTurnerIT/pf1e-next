@@ -17,6 +17,10 @@ system:
       formula: '-2'
       target: int
       type: racial
+  creatureSubtypes:
+    custom:
+      - Dark folk
+    value: []
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -47,8 +51,6 @@ system:
       pages: '66'
   speeds:
     land: 30
-  subTypes:
-    - Dark folk
   tags:
     - Bestiary
 type: race

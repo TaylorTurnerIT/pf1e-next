@@ -23,7 +23,9 @@ system:
       type: base
   classSkills:
     fly: true
-  creatureType: fey
+  creatureTypes:
+    value:
+      - fey
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score

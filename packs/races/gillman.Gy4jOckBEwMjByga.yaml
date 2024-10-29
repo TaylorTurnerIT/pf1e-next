@@ -24,6 +24,10 @@ system:
       text: |-
         +[[2]] Racial vs Enchantment Effects (non-aboleths)
         -[[2]] Racial vs Enchantment Effects (aboleths)
+  creatureSubtypes:
+    custom: []
+    value:
+      - aquatic
   description:
     value: >-
       <h2>Starting
@@ -80,8 +84,6 @@ system:
   speeds:
     land: 30
     swim: 30
-  subTypes:
-    - Aquatic
   tags:
     - Rare
     - Azlant

@@ -29,6 +29,10 @@ system:
       formula: '2'
       target: cha
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - munavri
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>–2 Strength, +4 Dexterity,
@@ -71,8 +75,6 @@ system:
       pages: '197'
   speeds:
     land: 30
-  subTypes:
-    - Munavri
   tags:
     - Bestiary
     - Darklands

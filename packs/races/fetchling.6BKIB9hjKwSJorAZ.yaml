@@ -25,7 +25,13 @@ system:
       formula: '2'
       target: skill.ste
       type: racial
-  creatureType: outsider
+  creatureSubtypes:
+    custom: []
+    value:
+      - native
+  creatureTypes:
+    value:
+      - outsider
   description:
     value: >-
       <h2>Starting
@@ -97,8 +103,6 @@ system:
       pages: '242'
   speeds:
     land: 30
-  subTypes:
-    - Native
   tags:
     - Rare
     - Planetouched

@@ -26,6 +26,10 @@ system:
       text: |-
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep
+  creatureSubtypes:
+    custom: []
+    value:
+      - elf
   description:
     value: >-
       <h2>Starting
@@ -99,8 +103,6 @@ system:
       pages: '241'
   speeds:
     land: 30
-  subTypes:
-    - Elf
   tags:
     - Uncommon
     - Darklands

@@ -22,6 +22,10 @@ system:
       text: +[[2]] Racial at Night
     - target: allSavingThrows
       text: +[[2]] Racial vs. Mind-Affecting Effects
+  creatureSubtypes:
+    custom:
+      - Syrinx
+    value: []
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -61,8 +65,6 @@ system:
   speeds:
     fly: 60
     land: 30
-  subTypes:
-    - Syrinx
   tags:
     - Western (Arcadia)
     - Bestiary

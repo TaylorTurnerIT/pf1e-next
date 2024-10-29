@@ -23,7 +23,13 @@ system:
       type: base
   classSkills:
     swm: true
-  creatureType: monstrousHumanoid
+  creatureSubtypes:
+    custom: []
+    value:
+      - aquatic
+  creatureTypes:
+    value:
+      - monstrousHumanoid
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Scores
@@ -71,8 +77,6 @@ system:
   speeds:
     land: 30
     swim: 60
-  subTypes:
-    - Aquatic
   tags:
     - Bestiary
 type: race

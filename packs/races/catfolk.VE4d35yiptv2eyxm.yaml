@@ -29,6 +29,10 @@ system:
       formula: '2'
       target: skill.sur
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - catfolk
   description:
     value: >-
       <h2>Starting
@@ -87,8 +91,6 @@ system:
       pages: '239'
   speeds:
     land: 30
-  subTypes:
-    - Catfolk
   tags:
     - Rare
     - Southern (Garund)

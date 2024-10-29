@@ -29,6 +29,10 @@ system:
       formula: '4'
       target: skill.lin
       type: racial
+  creatureSubtypes:
+    custom:
+      - Tengu
+    value: []
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -83,8 +87,6 @@ system:
       pages: '251'
   speeds:
     land: 30
-  subTypes:
-    - Tengu
   tags:
     - Rare
     - Eastern (Tian Xia)

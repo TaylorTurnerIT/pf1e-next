@@ -28,6 +28,10 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: +[[2]] Racial vs. Shadow Subschool
+  creatureSubtypes:
+    custom: []
+    value:
+      - wayang
   description:
     value: >-
       <h2>Starting
@@ -96,8 +100,6 @@ system:
       pages: '253'
   speeds:
     land: 20
-  subTypes:
-    - Wayang
   tags:
     - Rare
     - Eastern (Tian Xia)

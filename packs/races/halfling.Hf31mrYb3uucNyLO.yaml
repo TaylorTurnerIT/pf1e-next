@@ -36,6 +36,10 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: +[[2]] Racial vs Fear
+  creatureSubtypes:
+    custom: []
+    value:
+      - halfling
   description:
     value: >-
       <h2>Starting
@@ -98,8 +102,6 @@ system:
       pages: '26'
   speeds:
     land: 20
-  subTypes:
-    - Halfling
   tags:
     - Core
     - Western (Arcadia)

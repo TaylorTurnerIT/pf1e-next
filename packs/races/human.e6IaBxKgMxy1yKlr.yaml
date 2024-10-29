@@ -13,6 +13,10 @@ system:
       formula: '@attributes.hd.total'
       target: bonusSkillRanks
       type: untyped
+  creatureSubtypes:
+    custom: []
+    value:
+      - human
   description:
     value: >-
       <h2>Starting
@@ -58,8 +62,6 @@ system:
       pages: '27'
   speeds:
     land: 30
-  subTypes:
-    - Human
   tags:
     - Core
     - Western (Arcadia)

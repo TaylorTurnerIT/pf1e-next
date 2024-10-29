@@ -17,6 +17,10 @@ system:
       formula: '-2'
       target: con
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - samsaran
   description:
     value: >-
       <h2>Starting
@@ -79,8 +83,6 @@ system:
       pages: '247'
   speeds:
     land: 30
-  subTypes:
-    - Samsaran
   tags:
     - Rare
     - Eastern (Tian Xia)

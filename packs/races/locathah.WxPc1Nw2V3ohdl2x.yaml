@@ -23,6 +23,10 @@ system:
       type: base
   classSkills:
     swm: true
+  creatureSubtypes:
+    custom: []
+    value:
+      - aquatic
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Scores</strong>: +2
@@ -56,6 +60,4 @@ system:
   speeds:
     land: 10
     swim: 60
-  subTypes:
-    - Aquatic
 type: race

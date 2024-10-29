@@ -27,6 +27,10 @@ system:
       type: base
   classSkills:
     ste: true
+  creatureSubtypes:
+    custom:
+      - Reptillian
+    value: []
   description:
     value: >-
       <h2>Starting
@@ -88,8 +92,6 @@ system:
       pages: '245'
   speeds:
     land: 30
-  subTypes:
-    - Reptillian
   tags:
     - Uncommon
 type: race

@@ -21,6 +21,11 @@ system:
       formula: '1'
       target: nac
       type: base
+  creatureSubtypes:
+    custom: []
+    value:
+      - human
+      - deepOne
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -70,9 +75,6 @@ system:
   speeds:
     land: 20
     swim: 30
-  subTypes:
-    - Human
-    - Deep One
   tags:
     - Bestiary
 type: race

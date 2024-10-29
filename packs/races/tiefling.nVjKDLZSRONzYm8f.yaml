@@ -25,7 +25,13 @@ system:
       formula: '2'
       target: skill.ste
       type: racial
-  creatureType: outsider
+  creatureSubtypes:
+    custom: []
+    value:
+      - native
+  creatureTypes:
+    value:
+      - outsider
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -70,8 +76,6 @@ system:
       pages: '251'
   speeds:
     land: 30
-  subTypes:
-    - Native
   tags:
     - Uncommon
     - Planetouched

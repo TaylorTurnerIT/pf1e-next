@@ -23,7 +23,13 @@ system:
       type: base
   classSkills:
     swm: true
-  creatureType: outsider
+  creatureSubtypes:
+    custom: []
+    value:
+      - water
+  creatureTypes:
+    value:
+      - outsider
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Scores</strong>: +2
@@ -59,8 +65,6 @@ system:
   speeds:
     land: 5
     swim: 40
-  subTypes:
-    - Water
   tags:
     - Planetouched
 type: race

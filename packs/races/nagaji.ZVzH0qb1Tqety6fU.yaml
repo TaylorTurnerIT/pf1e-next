@@ -30,6 +30,10 @@ system:
       text: +[[2]] Racial vs. Mind-Affecting Effects and Poison
     - target: skill.han
       text: +[[2]] Racial vs. Reptiles
+  creatureSubtypes:
+    custom:
+      - Nagaji
+    value: []
   description:
     value: >-
       <h2>Starting
@@ -84,8 +88,6 @@ system:
       pages: '246'
   speeds:
     land: 30
-  subTypes:
-    - Nagaji
   tags:
     - Rare
     - Eastern (Tian Xia)

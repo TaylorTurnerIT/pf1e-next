@@ -44,6 +44,10 @@ system:
   contextNotes:
     - target: attack
       text: +[[1]] vs. Reptilian and Dwarf
+  creatureSubtypes:
+    custom: []
+    value:
+      - gnome
   description:
     value: >-
       <h2>Starting
@@ -121,8 +125,6 @@ system:
       pages: '250'
   speeds:
     land: 20
-  subTypes:
-    - Gnome
   tags:
     - Darklands
 type: race

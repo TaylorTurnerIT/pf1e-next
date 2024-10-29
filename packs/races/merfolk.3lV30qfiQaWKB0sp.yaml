@@ -23,6 +23,10 @@ system:
       type: base
   classSkills:
     swm: true
+  creatureSubtypes:
+    custom: []
+    value:
+      - aquatic
   description:
     value: >-
       <h2>Starting
@@ -75,8 +79,6 @@ system:
   speeds:
     land: 5
     swim: 50
-  subTypes:
-    - Aquatic
   tags:
     - Rare
     - Azlant

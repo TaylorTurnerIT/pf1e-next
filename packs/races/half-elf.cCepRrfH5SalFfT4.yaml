@@ -18,6 +18,11 @@ system:
       text: |-
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep
+  creatureSubtypes:
+    custom: []
+    value:
+      - human
+      - elf
   description:
     value: >-
       <h2>Starting
@@ -78,9 +83,6 @@ system:
       pages: '24'
   speeds:
     land: 30
-  subTypes:
-    - Human
-    - Elf
   tags:
     - Core
 type: race

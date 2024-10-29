@@ -25,6 +25,10 @@ system:
       formula: '2'
       target: nac
       type: base
+  creatureSubtypes:
+    custom: []
+    value:
+      - giant
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -57,8 +61,6 @@ system:
       pages: '229'
   speeds:
     land: 40
-  subTypes:
-    - Giant
   tags:
     - Race Builder Example
     - Bestiary

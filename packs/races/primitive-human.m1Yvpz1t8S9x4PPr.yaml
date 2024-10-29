@@ -21,6 +21,10 @@ system:
       formula: '2'
       target: skill.swm
       type: racial
+  creatureSubtypes:
+    custom: []
+    value:
+      - human
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -59,6 +63,4 @@ system:
       title: 'Paizo Blog: The Gauntlet Will Be Ours!'
   speeds:
     land: 30
-  subTypes:
-    - Human
 type: race
