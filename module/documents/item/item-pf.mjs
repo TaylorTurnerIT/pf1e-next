@@ -1114,7 +1114,7 @@ export class ItemPF extends ItemBasePF {
    * @private
    */
   get adjustsSize() {
-    return this.changes.some((change) => change.target === "size");
+    return this.changes?.some((change) => change.target === "size") ?? false;
   }
 
   /**
@@ -1196,7 +1196,7 @@ export class ItemPF extends ItemBasePF {
       // Item contained a size change that was removed
       (context.adjustedSize && !this.adjustsSize)
     ) {
-      this.actor.updateTokenSize();
+      this.actor?.updateTokenSize();
     }
 
     if (this._memoryVariables) this._onMemorizedUpdate(changed, context);
