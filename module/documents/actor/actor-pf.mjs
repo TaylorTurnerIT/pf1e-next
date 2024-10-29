@@ -4527,6 +4527,14 @@ export class ActorPF extends ActorBasePF {
     const sizeChart = Object.keys(pf1.config.sizeChart);
     result.size = sizeChart.indexOf(result.traits.size);
 
+    // Set age category index
+    const ageCategories = Object.keys(pf1.config.ageCategories);
+    result.ageCategory = {
+      value: Math.clamp(result.traits?.ageCategory?.value, 0, ageCategories.length - 1),
+      physical: Math.clamp(result.traits?.ageCategory?.physical, 0, ageCategories.length - 1),
+      mental: Math.clamp(result.traits?.ageCategory?.mental, 0, ageCategories.length - 1),
+    };
+
     // Add more info for formulas
     result.armor = { type: 0, total: 0, ac: 0, enh: 0 };
     result.shield = { type: 0, total: 0, ac: 0, enh: 0 };

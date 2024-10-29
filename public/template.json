@@ -672,6 +672,7 @@
         },
         "traits": {
           "size": "med",
+          "ageCategory": "adult",
           "senses": {
             "dv": {
               "value": 0

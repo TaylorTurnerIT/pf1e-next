@@ -1771,6 +1771,11 @@
     "Senses": "Senses",
     "Save": "Save",
     "Size": "Size",
+    "AgeCategory": {
+      "Base": "Age Category",
+      "Mental": "Mental Age Category",
+      "Physical": "Physical Age Category"
+    },
     "Resizing": "Resizing",
     "Special": "Special",
     "Movement": {
@@ -1806,6 +1811,13 @@
       "huge": "Huge",
       "grg": "Gargantuan",
       "col": "Colossal"
+    },
+    "AgeCategories": {
+      "young": "Young",
+      "adult": "Adult",
+      "middleAge": "Middle Age",
+      "old": "Old",
+      "venerable": "Venerable"
     },
     "Spells": "Spells",
     "Stature": "Stature",
