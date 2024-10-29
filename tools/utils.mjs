@@ -58,9 +58,11 @@ export function setProperty(object, path, value) {
  * @returns {boolean} Whether the object has a property at the given path
  */
 export function hasProperty(object, path) {
+  if (typeof object !== "object") return false;
   const parts = path.split(".");
   const last = parts.pop();
   const parent = parts.reduce((o, p) => o[p] || (o[p] = {}), object);
+  if (typeof parent !== "object") return false;
   return last in parent;
 }
 
