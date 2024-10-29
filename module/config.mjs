@@ -2351,6 +2351,7 @@ export const buffTargets = /** @type {const} */ ({
   },
   carryStr: { label: "PF1.CarryStrength", category: "misc", sort: 60000, filters: { ...baseActorFilters() } },
   carryMult: { label: "PF1.CarryMultiplier", category: "misc", sort: 61000, filters: { ...baseActorFilters() } },
+  size: { label: "PF1.Size", category: "misc", sort: 63000, filters: { ...baseActorFilters() } },
   ageCategory: { label: "PF1.AgeCategory.Base", category: "misc", sort: 62000, filters: { ...baseActorFilters() } },
   ageCategoryPhysical: {
     label: "PF1.AgeCategory.Physical",

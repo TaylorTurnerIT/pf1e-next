@@ -130,6 +130,15 @@ export class ActorCharacterPF extends ActorPF {
     const actorData = this.system;
 
     actorData.traits ??= {};
+
+    // Prepare size data
+    actorData.traits.size = { base: actorData.traits.size || "med" };
+    const sizeCategoryChart = Object.keys(pf1.config.sizeChart);
+    const sizeValue = sizeCategoryChart.indexOf(actorData.traits.size.base);
+    Object.assign(actorData.traits.size, {
+      value: sizeValue,
+    });
+
     // Prepare age category data
     actorData.traits.ageCategory = { base: actorData.traits.ageCategory || "adult" };
     const ageCategoryChart = Object.keys(pf1.config.ageCategories);
