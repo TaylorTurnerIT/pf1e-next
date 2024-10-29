@@ -17,7 +17,7 @@ system:
       target: carryStr
       type: untyped
     - _id: LgrZLyFq
-      formula: '-.5'
+      formula: '-0.5'
       target: carryMult
       type: untyped
     - _id: MnTVtnTS
