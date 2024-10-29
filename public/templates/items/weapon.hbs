@@ -187,6 +187,9 @@
       {{!-- Alignment Types --}}
       {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
 
+      {{!-- Creature Type --}}
+      {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+
       {{!-- Advanced --}}
       {{#unless showUnidentifiedData}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
