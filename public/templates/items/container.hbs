@@ -23,12 +23,12 @@
       <h5>{{localize "PF1.WeightReduction.Label"}}</h5>
       <label class="percentage">
         <span>{{localize "PF1.WeightReduction.Percentage"}}</span>
-        <input type="number" class="select-on-click" value="{{system.weight.reduction.percent}}" name="system.weight.reduction.percent" placeholder="0">%
+        <input type="text" class="select-on-click relative" value="{{system.weight.reduction.percent}}" name="system.weight.reduction.percent" placeholder="0">%
       </label>
 
       <label class="flat">
         <span>{{localize "PF1.WeightReduction.Flat"}}</span>
-        <input data-action="input-text" type="number" class="select-on-click"
+        <input data-action="input-text" type="text" class="select-on-click relative"
           value="{{system.weight.converted.reduction}}"
           data-input-value="{{system.weight.converted.reduction}}"
           name="system.weight.reduction.value" placeholder="0" readonly>

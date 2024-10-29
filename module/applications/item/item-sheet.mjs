@@ -1115,9 +1115,12 @@ export class ItemSheetPF extends ItemSheet {
 
     // Target for relative input handling
     const targetName = event.target?.name;
+    const targetIsRelative = event.target?.classList.contains("relative");
 
     // Handle relative input
     function relativeInput(key, { min = -Infinity, max = Infinity, current, quantity = false, decimals = 0 } = {}) {
+      if (!targetIsRelative) return;
+
       let value = foundry.utils.getProperty(system, key);
       if (value === undefined) return null;
 
@@ -1200,6 +1203,8 @@ export class ItemSheetPF extends ItemSheet {
       relativeInput("hp.value", { min: 0 });
       relativeInput("hp.max", { min: 1 });
       relativeInput("hardness", { min: 0 });
+
+      relativeInput("weight.reduction.percent", { min: 0, max: 100, decimals: 0 });
 
       // Adjust current or max HP if adjusting the other would break logical constraints
       const nHpVal = system.hp?.value;
