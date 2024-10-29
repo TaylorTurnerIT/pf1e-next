@@ -18,7 +18,7 @@
         {{localize "PF1.Application.Settings.Experience.Track.Label"}}
       </label>
       <div class="form-fields">
-        <select name="track" id="xp-track">
+        <select name="track" id="xp-track" data-hide="#experience-custom" data-show-on="custom">
           {{selectOptions progressionOptions selected=settings.track localize=true}}
         </select>
       </div>
@@ -27,7 +27,7 @@
       </p>
     </div>
 
-    {{#if hasCustomFormula}}
+    <div class="{{#if (not hasCustomFormula)}}hidden{{/if}}" id="experience-custom">
       <div class="form-group">
         <label for="xp-custom-formula">
           {{localize "PF1.Formula"}}
@@ -42,7 +42,7 @@
         <i class="fa-solid fa-circle-info"></i>
         {{{localize "PF1.Application.Settings.Experience.Track.CustomUsage"}}}
       </p>
-    {{/if}}
+    </div>
 
     <div class="form-group">
       <label for="open-xp-distributor">

@@ -148,15 +148,21 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
    * @private
    */
   _updateHiddenElements(event) {
-    const hidingElements = this.element.querySelectorAll("input[data-hide]");
+    const hidingElements = this.element.querySelectorAll("[data-hide]");
     for (const element of hidingElements) {
-      const value = element.matches('input[type="checkbox"') ? +element.checked : element.value;
-      const hideOnValue = element.dataset.hideOn || 0;
+      const value = element.matches('input[type="checkbox"]') ? +element.checked : element.value;
+      const hideOnValue = element.dataset.hideOn?.split(",") || [];
+      const showOnValue = element.dataset.showOn?.split(",") || [];
 
       const hideSelector = element.dataset.hide;
       const hideElement = this.element.querySelector(hideSelector);
 
-      hideElement.classList[value == hideOnValue ? "add" : "remove"]("hidden");
+      const shouldShow =
+        (hideOnValue.length ? !hideOnValue.includes(`${value}`) : true) &&
+        (showOnValue.length ? showOnValue.includes(`${value}`) : true) &&
+        (hideOnValue.length && showOnValue.length ? `${value}` !== "0" : true);
+
+      hideElement.classList[!shouldShow ? "add" : "remove"]("hidden");
     }
   }
 
