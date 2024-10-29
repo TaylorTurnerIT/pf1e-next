@@ -904,16 +904,6 @@
       "scriptCalls": {
         "scriptCalls": []
       },
-      "creatureType": {
-        "creatureTypes": {
-          "value": ["humanoid"],
-          "custom": []
-        },
-        "creatureSubtypes": {
-          "value": [],
-          "custom": []
-        }
-      },
       "resource": {
         "uses": {
           "value": null,
@@ -1079,8 +1069,7 @@
         "links",
         "tagged",
         "flags",
-        "scriptCalls",
-        "creatureType"
+        "scriptCalls"
       ],
       "subType": "temp",
       "active": false,
@@ -1132,8 +1121,7 @@
         "scriptCalls",
         "enhancable",
         "hasAttack",
-        "ammo",
-        "creatureType"
+        "ammo"
       ],
       "subType": "armor",
       "slot": "slotless",
@@ -1173,8 +1161,7 @@
         "tagged",
         "proficiencies",
         "flags",
-        "scriptCalls",
-        "creatureType"
+        "scriptCalls"
       ],
       "subType": "feat",
       "traitType": "",
@@ -1275,8 +1262,7 @@
         "scriptCalls",
         "enhancable",
         "hasAttack",
-        "ammo",
-        "creatureType"
+        "ammo"
       ],
       "subType": "simple",
       "weaponSubtype": "light",
@@ -1325,16 +1311,7 @@
       "showInQuickbar": true
     },
     "race": {
-      "templates": [
-        "description",
-        "changes",
-        "contextNotes",
-        "links",
-        "proficiencies",
-        "flags",
-        "scriptCalls",
-        "creatureType"
-      ],
+      "templates": ["description", "changes", "contextNotes", "links", "proficiencies", "flags", "scriptCalls"],
       "size": "med",
       "speeds": {
         "land": null,

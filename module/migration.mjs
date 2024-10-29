@@ -1666,6 +1666,8 @@ const _migrateItemDefaultAmmo = (itemData, updateData) => {
 };
 
 const _migrateCreatureType = (itemData, updateData) => {
+  if (itemData.type !== "race") return;
+
   if (itemData.system.creatureType) {
     updateData["system.creatureTypes"] = { value: [itemData.system.creatureType] };
     updateData["system.-=creatureType"] = null;

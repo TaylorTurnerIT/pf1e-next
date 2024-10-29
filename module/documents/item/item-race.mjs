@@ -133,6 +133,13 @@ export class ItemRacePF extends ItemPF {
     }
   }
 
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.system.creatureTypes ??= {};
+    this.system.creatureTypes.value ||= ["humanoid"];
+  }
+
   /**
    * @remarks This item type can not be recharged.
    * @override

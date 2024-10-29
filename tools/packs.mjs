@@ -33,6 +33,8 @@ const TEMPLATE_EXCEPTION_PATHS = {
     "items",
     "ammo",
     "recoverChance",
+    "creatureTypes",
+    "creatureSubtypes",
   ],
   Component: [],
   Token: [],

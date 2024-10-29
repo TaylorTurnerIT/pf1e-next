@@ -21,9 +21,9 @@
 
       <h4 class="size">{{lookup config.actorSizes system.size}}</h4>
 
-      {{#if system.creatureType}}
-      <h4 class="creature-type">{{lookup config.creatureTypes system.creatureType}}</h4>
-      {{/if}}
+      {{#each raceCreatureTypes}}
+      <h4 class="creature-type">{{this}}</h4>
+      {{/each}}
     </header>
 
     <ul class="property-list subtypes">
@@ -74,28 +74,8 @@
     {{!-- Details Tab --}}
     <div class="tab details" data-group="primary" data-tab="details">
 
-      {{!-- Racial Type --}}
-      <div class="form-group">
-        <label>{{localize "PF1.CreatureType"}}</label>
-        <div class="form-fields">
-          <select name="system.creatureType">
-            {{selectOptions config.creatureTypes selected=system.creatureType}}
-          </select>
-        </div>
-      </div>
-
-      {{!-- Subtypes --}}
-      <div class="form-group subtypes">
-        <label>{{localize "PF1.RaceSubtypePlural"}}</label>
-        <div class="form-fields">
-          <ul class="subtype-list traits-list tag-list">
-            {{#each system.subTypes as |v k|}}
-              <li class="tag {{k}}">{{v}}</li>
-            {{/each}}
-          </ul>
-          <a class="entry-selector" data-for="system.subTypes" data-fields="PF1.RaceSubtypePlural" data-dtypes="String" data-flat="true" data-title="PF1.RaceSubtypePlural"><i class="fas fa-edit"></i></a>
-        </div>
-      </div>
+      {{!-- Creature Type --}}
+      {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
 
       {{!-- Race Size --}}
       {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=false}}
@@ -126,9 +106,6 @@
 
       {{!-- Class Skills --}}
       {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}
-
-      {{!-- Creature Type --}}
-      {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
 
       {{!-- Advanced --}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>

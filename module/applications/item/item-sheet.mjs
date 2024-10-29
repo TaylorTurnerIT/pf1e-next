@@ -813,6 +813,14 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare speeds
     if (item.type === "race") {
+      // Creature types
+      context.raceCreatureTypes = naturalSort(
+        [...(itemData.creatureTypes?.value ?? []), ...(itemData.creatureTypes?.custom ?? [])].map(
+          (type) => pf1.config.creatureTypes[type] || type
+        )
+      );
+
+      // Speeds
       context.speeds = [];
       for (const key of ["land", "fly", "swim", "climb", "burrow"]) {
         const value = item.system.speeds?.[key] ?? 0;
