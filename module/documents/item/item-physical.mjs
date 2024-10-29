@@ -443,6 +443,9 @@ export class ItemPhysicalPF extends ItemPF {
   getRollData() {
     const result = super.getRollData();
 
+    // Convert size string to number
+    result.item.size = Object.keys(pf1.config.actorSizes).indexOf(result.item.size);
+
     // Overwrite broken state
     result.item.broken = this.isBroken;
 

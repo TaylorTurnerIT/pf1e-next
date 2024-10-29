@@ -452,73 +452,79 @@ export class ActionUse {
   }
 
   async handleConditionals() {
-    if (this.shared.conditionals) {
-      const conditionalData = {};
-      for (const condId of this.shared.conditionals) {
-        const conditional = this.shared.action.conditionals.get(condId);
-        const tag = pf1.utils.createTag(conditional.name);
-        for (const [i, modifier] of conditional.modifiers.entries()) {
-          // Adds a formula's result to rollData to allow referencing it.
-          // Due to being its own roll, this will only correctly work for static formulae.
-          const conditionalRoll = await RollPF.safeRoll(modifier.formula, this.shared.rollData);
-          if (conditionalRoll.err) {
-            ui.notifications.warn(
-              game.i18n.format("PF1.Warning.ConditionalRoll", { number: i + 1, name: conditional.name })
-            );
-            // Skip modifier to avoid multiple errors from one non-evaluating entry
-            continue;
-          } else {
-            conditionalData[[tag, i].join(".")] = conditionalRoll.total;
-          }
+    if (!this.shared.conditionals) return;
 
-          // Create a key string for the formula array
-          const partString = `${modifier.target}.${modifier.subTarget}${
-            modifier.critical ? "." + modifier.critical : ""
-          }`;
-          // Add formula in simple format
-          if (["attack", "effect", "misc"].includes(modifier.target)) {
-            const hasFlavor = /\[.*\]/.test(modifier.formula);
-            const flavoredFormula = hasFlavor ? modifier.formula : `(${modifier.formula})[${conditional.name}]`;
-            this.shared.conditionalPartsCommon[partString] = [
-              ...(this.shared.conditionalPartsCommon[partString] ?? []),
-              flavoredFormula,
-            ];
+    const rollDataConds = {};
+
+    for (const condId of this.shared.conditionals) {
+      const conditional = this.shared.action.conditionals.get(condId);
+      const tag = pf1.utils.createTag(conditional.name);
+      for (const [modKey, modifier] of conditional.modifiers.entries()) {
+        // Adds a formula's result to rollData to allow referencing it.
+        // Due to being its own roll, this will only correctly work for static formulae.
+        const conditionalRoll = await RollPF.safeRoll(modifier.formula, this.shared.rollData);
+        if (conditionalRoll.err) {
+          ui.notifications.warn(
+            game.i18n.format("PF1.Warning.ConditionalRoll", { number: modKey + 1, name: conditional.name })
+          );
+          // Skip modifier to avoid multiple errors from one non-evaluating entry
+          continue;
+        }
+
+        rollDataConds[tag] ??= {};
+        rollDataConds[tag][modKey] = conditionalRoll.total;
+
+        // Create a key string for the formula array
+        const partString = `${modifier.target}.${modifier.subTarget}${
+          modifier.critical ? "." + modifier.critical : ""
+        }`;
+
+        // Add formula in simple format
+        if (["attack", "effect", "misc"].includes(modifier.target)) {
+          const hasFlavor = /\[.*\]/.test(modifier.formula);
+          const flavoredFormula = hasFlavor ? modifier.formula : `(${modifier.formula})[${conditional.name}]`;
+          this.shared.conditionalPartsCommon[partString] = [
+            ...(this.shared.conditionalPartsCommon[partString] ?? []),
+            flavoredFormula,
+          ];
+        }
+        // Add formula as array for damage
+        else if (modifier.target === "damage") {
+          this.shared.conditionalPartsCommon[partString] = [
+            ...(this.shared.conditionalPartsCommon[partString] ?? []),
+            [modifier.formula, modifier.damageType, false],
+          ];
+        }
+        // Add formula to the size property
+        else if (modifier.target === "size") {
+          this.shared.rollData.size += conditionalRoll.total;
+          if (this.shared.rollData.item) {
+            this.shared.rollData.item.size += conditionalRoll.total;
           }
-          // Add formula as array for damage
-          else if (modifier.target === "damage") {
-            this.shared.conditionalPartsCommon[partString] = [
-              ...(this.shared.conditionalPartsCommon[partString] ?? []),
-              [modifier.formula, modifier.damageType, false],
-            ];
-          }
-          // Add formula to the size property
-          else if (modifier.target === "size") {
-            this.shared.rollData.size += conditionalRoll.total;
-          } else if (modifier.target === "critMult") {
-            this.shared.rollData.critMultBonus += conditionalRoll.total;
-          }
+        } else if (modifier.target === "critMult") {
+          this.shared.rollData.critMultBonus += conditionalRoll.total;
         }
       }
+    }
 
-      // Expand data into rollData to enable referencing in formulae
-      this.shared.rollData.conditionals = foundry.utils.expandObject(conditionalData, 5);
+    // Expand data into rollData to enable referencing in formulae
+    this.shared.rollData.conditionals = rollDataConds;
 
-      // Add specific pre-rolled rollData entries
-      for (const target of ["effect.cl", "effect.dc", "misc.charges"]) {
-        if (this.shared.conditionalPartsCommon[target] != null) {
-          const formula = this.shared.conditionalPartsCommon[target].join("+");
-          const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
-          switch (target) {
-            case "effect.cl":
-              this.shared.rollData.cl += roll.total;
-              break;
-            case "effect.dc":
-              this.shared.rollData.dcBonus += roll.total;
-              break;
-            case "misc.charges":
-              this.shared.rollData.chargeCostBonus += roll.total;
-              break;
-          }
+    // Add specific pre-rolled rollData entries
+    for (const target of ["effect.cl", "effect.dc", "misc.charges"]) {
+      if (this.shared.conditionalPartsCommon[target] != null) {
+        const formula = this.shared.conditionalPartsCommon[target].join("+");
+        const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
+        switch (target) {
+          case "effect.cl":
+            this.shared.rollData.cl += roll.total;
+            break;
+          case "effect.dc":
+            this.shared.rollData.dcBonus += roll.total;
+            break;
+          case "misc.charges":
+            this.shared.rollData.chargeCostBonus += roll.total;
+            break;
         }
       }
     }
