@@ -16,9 +16,6 @@ system:
       damage:
         parts:
           - formula: (max(1, floor(@class.level / 2)))d6
-            type:
-              custom: ''
-              values: []
       measureTemplate:
         size: '30'
         type: cone
@@ -38,9 +35,6 @@ system:
       damage:
         parts:
           - formula: (max(1, floor(@class.level / 2)))d6
-            type:
-              custom: ''
-              values: []
       measureTemplate:
         size: '60'
         type: ray

@@ -26,7 +26,6 @@ system:
         parts:
           - formula: 1d10
             type:
-              custom: ''
               values:
                 - untyped
       name: Violent Sleep

@@ -14,7 +14,6 @@ system:
         parts:
           - formula: max(1, floor(@class.level / 2))
             type:
-              custom: ''
               values:
                 - fire
       name: Fire Damage

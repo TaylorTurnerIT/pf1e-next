@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (3 + if(gte(@class.level, 15), 1))d8 + min(20, @class.level)
             type:
-              custom: ''
               values:
                 - positive
       duration:

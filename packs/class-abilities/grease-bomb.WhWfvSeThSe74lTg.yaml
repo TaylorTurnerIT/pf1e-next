@@ -19,13 +19,11 @@ system:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
             type:
-              custom: ''
               values:
                 - fire
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - fire
       description: >-

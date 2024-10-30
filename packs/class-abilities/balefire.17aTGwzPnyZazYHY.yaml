@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (@class.level)d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

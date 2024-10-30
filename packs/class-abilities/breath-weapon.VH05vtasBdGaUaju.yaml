@@ -14,9 +14,6 @@ system:
       damage:
         parts:
           - formula: (@class.level)d6
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Use

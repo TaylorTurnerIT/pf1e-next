@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (@abilities.cha.mod)d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:

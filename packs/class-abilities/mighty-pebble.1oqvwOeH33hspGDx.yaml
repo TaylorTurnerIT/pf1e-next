@@ -19,7 +19,6 @@ system:
         parts:
           - formula: (floor(@class.level / 2))d6 + floor(@class.level / 4)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:

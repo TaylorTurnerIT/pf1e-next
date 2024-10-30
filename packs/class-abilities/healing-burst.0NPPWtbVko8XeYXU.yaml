@@ -19,7 +19,6 @@ system:
               + min(@resources.classFeat_burn.value, floor(@class.level / 3) ) *
               2) / 2)
             type:
-              custom: ''
               values:
                 - untyped
       duration:

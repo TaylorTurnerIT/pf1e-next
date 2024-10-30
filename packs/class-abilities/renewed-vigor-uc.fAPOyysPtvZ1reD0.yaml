@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (floor(@class.level / 4))d8 + @abilities.con.mod
             type:
-              custom: ''
               values:
                 - untyped
       duration:

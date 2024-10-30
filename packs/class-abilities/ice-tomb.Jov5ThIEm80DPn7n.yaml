@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 3d8
             type:
-              custom: ''
               values:
                 - cold
       duration:

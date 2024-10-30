@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (floor((@class.level + 1) / 3))d6
             type:
-              custom: ''
               values:
                 - positive
       duration:

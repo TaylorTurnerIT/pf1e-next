@@ -30,7 +30,6 @@ system:
         parts:
           - formula: 5d8 + @class.level
             type:
-              custom: ''
               values:
                 - positive
       duration:

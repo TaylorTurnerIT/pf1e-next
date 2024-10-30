@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (floor(@class.level / 2))d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

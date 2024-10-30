@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (ceil(@class.level / 2))d8 + @abilities.cha.mod
             type:
-              custom: ''
               values:
                 - untyped
       duration:

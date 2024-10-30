@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 1d6 + floor(@class.level / 2)
             type:
-              custom: ''
               values:
                 - acid
       duration:

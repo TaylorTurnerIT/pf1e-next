@@ -18,7 +18,6 @@ system:
         parts:
           - formula: (1 + floor((@class.level - 3) / 4))d8 + @class.level
             type:
-              custom: ''
               values:
                 - untyped
       duration:

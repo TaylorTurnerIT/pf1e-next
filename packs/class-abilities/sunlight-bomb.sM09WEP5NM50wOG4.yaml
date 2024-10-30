@@ -22,13 +22,11 @@ system:
               (ceil(@class.level / 2) - 1)d6 + (2 * (Ceil(@class.level / 2) -
               1))
             type:
-              custom: ''
               values:
                 - fire
         parts:
           - formula: 1d6 + 2
             type:
-              custom: ''
               values:
                 - fire
       duration:

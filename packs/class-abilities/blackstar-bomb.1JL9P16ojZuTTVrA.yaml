@@ -20,13 +20,11 @@ system:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d4
             type:
-              custom: ''
               values:
                 - bludgeoning
         parts:
           - formula: 1d4
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:

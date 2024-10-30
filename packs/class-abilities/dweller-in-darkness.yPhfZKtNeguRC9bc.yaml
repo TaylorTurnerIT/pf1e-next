@@ -15,7 +15,6 @@ system:
         parts:
           - formula: 3d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:

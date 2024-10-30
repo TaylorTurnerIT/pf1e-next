@@ -19,13 +19,11 @@ system:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d4
             type:
-              custom: ''
               values:
                 - fire
         parts:
           - formula: 1d4 - floor(@abilities.int.mod / 2)
             type:
-              custom: ''
               values:
                 - fire
       duration:

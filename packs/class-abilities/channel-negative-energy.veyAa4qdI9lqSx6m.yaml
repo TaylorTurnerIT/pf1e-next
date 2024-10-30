@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (ceil(@class.level / 2))d6
             type:
-              custom: ''
               values:
                 - negative
       duration:
@@ -47,7 +46,6 @@ system:
         parts:
           - formula: (ceil(@class.level / 2))d6
             type:
-              custom: ''
               values:
                 - negative
       duration:

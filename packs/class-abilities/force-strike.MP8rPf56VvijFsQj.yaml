@@ -15,7 +15,6 @@ system:
         parts:
           - formula: 1d6 + @class.level
             type:
-              custom: ''
               values:
                 - force
       duration:

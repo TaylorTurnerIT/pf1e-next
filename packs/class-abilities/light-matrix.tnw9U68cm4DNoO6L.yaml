@@ -14,8 +14,6 @@ system:
       duration:
         units: inst
       name: Use
-      range:
-        units: none
     - _id: mpWwHrQMyBWL41F7
       activation:
         type: move
@@ -24,8 +22,6 @@ system:
       duration:
         units: inst
       name: Direct light
-      range:
-        units: none
     - _id: NoAwaWGqMgjrZ3dN
       ability:
         attack: str

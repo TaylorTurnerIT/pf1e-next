@@ -15,7 +15,6 @@ system:
         parts:
           - formula: (ceil((@class.level - 3) / 2))d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:

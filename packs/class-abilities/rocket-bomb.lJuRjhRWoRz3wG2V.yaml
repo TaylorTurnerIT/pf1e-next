@@ -20,7 +20,6 @@ system:
         parts:
           - formula: ceil(@class.level / 2) + @abilities.int.mod
             type:
-              custom: ''
               values:
                 - fire
       duration:

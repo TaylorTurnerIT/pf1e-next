@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 1d6 + (floor(@class.level / 4))d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:

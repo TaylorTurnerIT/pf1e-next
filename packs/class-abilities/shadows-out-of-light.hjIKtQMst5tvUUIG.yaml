@@ -31,7 +31,6 @@ system:
         parts:
           - formula: 1d6 + @abilities.cha.mod
             type:
-              custom: ''
               values:
                 - cold
       duration:

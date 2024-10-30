@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (5 + floor((@class.level - 5) / 2))d6
             type:
-              custom: ''
               values:
                 - cold
       duration:
@@ -48,7 +47,6 @@ system:
         parts:
           - formula: (5 + floor((@class.level - 5) / 2))d6
             type:
-              custom: ''
               values:
                 - acid
       duration:
@@ -81,7 +79,6 @@ system:
         parts:
           - formula: (5 + floor((@class.level - 5) / 2))d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -114,7 +111,6 @@ system:
         parts:
           - formula: (5 + floor((@class.level - 5) / 2))d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

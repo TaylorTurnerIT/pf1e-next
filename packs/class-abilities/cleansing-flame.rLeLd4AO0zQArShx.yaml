@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 2d8 + @attributes.hd.total
             type:
-              custom: ''
               values:
                 - untyped
       duration:

@@ -15,7 +15,6 @@ system:
         parts:
           - formula: (max((floor(@class.level / 2)), 1))d4
             type:
-              custom: ''
               values:
                 - fire
       duration:

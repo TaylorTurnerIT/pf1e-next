@@ -21,13 +21,11 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size) + floor(@class.level / 6)[Enhancement]
             type:
-              custom: ''
               values:
                 - piercing
           - formula: 1 + floor(@class.level / 6)
             type:
               custom: Bleed
-              values: []
       duration:
         units: inst
       name: Use

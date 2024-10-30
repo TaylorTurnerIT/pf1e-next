@@ -19,13 +19,11 @@ system:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
             type:
-              custom: ''
               values:
                 - fire
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -55,7 +53,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - fire
       img: icons/magic/fire/flame-burning-creature-skeleton.webp

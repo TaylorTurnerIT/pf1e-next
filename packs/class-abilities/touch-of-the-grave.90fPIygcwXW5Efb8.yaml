@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 1d4 + floor(@class.level / 2)
             type:
-              custom: ''
               values:
                 - negative
       duration:
