@@ -96,9 +96,18 @@
   {{/if}}
 
   <div class="saving-throws flexrow">
-    <button data-action="defense-save" data-save="fort">{{localize "PF1.SavingThrowFort"}}</button>
-    <button data-action="defense-save" data-save="ref">{{localize "PF1.SavingThrowRef"}}</button>
-    <button data-action="defense-save" data-save="will">{{localize "PF1.SavingThrowWill"}}</button>
+    <button data-action="defense-save" data-save="fort">
+      <label>{{localize "PF1.SavingThrowFort"}}</label>
+      <span>{{numberFormat saves.fort sign=true}}</span>
+    </button>
+    <button data-action="defense-save" data-save="ref">
+      <label>{{localize "PF1.SavingThrowRef"}}</label>
+      <span>{{numberFormat saves.ref sign=true}}</span>
+    </button>
+    <button data-action="defense-save" data-save="will">
+      <label>{{localize "PF1.SavingThrowWill"}}</label>
+      <span>{{numberFormat saves.will sign=true}}</span>
+    </button>
   </div>
 
   {{#with saves}}

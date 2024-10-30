@@ -3420,6 +3420,9 @@ export class ActorPF extends ActorBasePF {
         conditions: conditions,
       },
       saves: {
+        fort: rollData.attributes?.savingThrows?.fort?.total,
+        ref: rollData.attributes?.savingThrows?.ref?.total,
+        will: rollData.attributes?.savingThrows?.will?.total,
         notes: saveNotes,
       },
     };
