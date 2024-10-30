@@ -253,25 +253,57 @@ export class ItemPhysicalPF extends ItemPF {
 
   /**
    * Prepare hardness and hit points
+   *
+   * @internal
    */
   prepareDurability() {
-    const itemData = this.system;
+    const system = this.system;
 
-    const enh = itemData.enh || 0;
+    const enh = system.enh || 0;
     const hardness = this._source.system.hardness || 0;
 
-    itemData.hardness = {
+    system.hardness = {
       base: hardness,
       total: hardness + pf1.config.itemEnhancementMods.hardness * enh,
     };
 
-    itemData.hp ??= {};
-    itemData.hp.base ??= 10;
-    itemData.hp.offset ||= 0;
-    itemData.hp.max = itemData.hp.base + pf1.config.itemEnhancementMods.hp * enh;
-    itemData.hp.value = Math.max(0, itemData.hp.max + itemData.hp.offset);
+    // Establish HP structure
+    system.hp ??= {};
+    system.hp.base ??= 10;
+    system.hp.offset ||= 0;
+    system.hp.max = this._sizeAdjustedHealth() + pf1.config.itemEnhancementMods.hp * enh;
+    system.hp.value = Math.max(0, system.hp.max + system.hp.offset);
 
     // TODO: Adjust HP based on item size
+  }
+
+  /**
+   * Adjust HP value by item size.
+   *
+   * In reference to rules established at Table 7-12 of CRB p. 175
+   *
+   * @see {@link https://aonprd.com/Rules.aspx?ID=126}
+   *
+   * @internal
+   * @returns {number} - Size adjusted health
+   */
+  _sizeAdjustedHealth() {
+    let hp = this.system.hp?.base || 10;
+
+    // Adjust HP per size
+    let itemSize = Object.keys(pf1.config.actorSizes).indexOf(this.system.size || "med");
+    if (itemSize < 0) itemSize = 4;
+    while (itemSize !== 4) {
+      if (itemSize > 4) {
+        hp *= 2;
+        itemSize--;
+      } else if (itemSize < 4) {
+        hp /= 2;
+        itemSize++;
+      }
+    }
+
+    return Math.max(1, Math.floor(hp));
   }
 
   /**

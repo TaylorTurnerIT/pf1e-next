@@ -1,0 +1,5 @@
+{
+  "message": "Item hit points are now automatically adjusted with item size.",
+  "type": "Changelog",
+  "issue": "3744"
+}
