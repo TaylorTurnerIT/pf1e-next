@@ -24,6 +24,8 @@ system:
       <strong>Cost</strong> 1,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>
+  hp:
+    base: 10
   implant: 1
   install: 30
   price: 2000

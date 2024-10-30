@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 1d4+7
             type:
-              custom: ''
               values:
                 - bludgeoning
       name: Attack
@@ -41,6 +40,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, production lab</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9272

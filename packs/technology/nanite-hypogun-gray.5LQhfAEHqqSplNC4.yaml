@@ -15,9 +15,6 @@ system:
       damage:
         parts:
           - formula: 4d8+7
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Primary Effect
@@ -38,7 +35,6 @@ system:
           - formula: d20+7
             type:
               custom: caster level check
-              values: []
       duration:
         units: inst
       name: Neutralize Poison
@@ -108,6 +104,8 @@ system:
       DC 30; <strong>Cost</strong> 14,000 gp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
+  hp:
+    base: 10
   price: 28000
   sources:
     - id: PZO9272

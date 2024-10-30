@@ -59,6 +59,8 @@ system:
       <em>destruction</em>.</p><h2>Destruction</h2><p>Once Unity is destroyed,
       the <em>Arms of the Iron God</em> can be destroyed as a normal item
       (hardness 15, hp 120).</p>
+  hp:
+    base: 10
   implant: 4
   install: 38
   slot: arm

@@ -17,7 +17,6 @@ system:
         parts:
           - formula: sizeRoll(3, 6, @size)
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -48,7 +47,6 @@ system:
         parts:
           - formula: 6d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -105,6 +103,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
   hardness: 10
+  hp:
+    base: 10
   price: 40000
   properties:
     ato: true

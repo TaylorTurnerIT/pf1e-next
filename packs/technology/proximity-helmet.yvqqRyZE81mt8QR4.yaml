@@ -36,6 +36,8 @@ system:
       <strong>Cost</strong> 2,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, production lab</p>
+  hp:
+    base: 10
   price: 4000
   slot: head
   sources:

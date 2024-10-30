@@ -27,6 +27,8 @@ system:
       <strong>Cost</strong> 5,625
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, medical lab</p>
+  hp:
+    base: 10
   price: 11250
   scriptCalls:
     - _id: K937Pth3E6MZKlf9

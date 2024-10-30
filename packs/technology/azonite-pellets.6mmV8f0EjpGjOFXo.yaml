@@ -35,6 +35,8 @@ system:
       Taking 5 pellets at once instantly cures all Strength damage caused by
       radiation poisoning, but doesn't cure Strength damage caused by any other
       effect.
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9089

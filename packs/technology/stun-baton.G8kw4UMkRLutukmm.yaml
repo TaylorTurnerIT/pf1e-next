@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - nonlethal
@@ -46,7 +45,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - nonlethal
                 - electric
@@ -91,6 +89,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
   hardness: 10
+  hp:
+    base: 10
   price: 5000
   showInQuickbar: false
   sources:

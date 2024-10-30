@@ -85,7 +85,7 @@ system:
       damage and double the radius.</p>
   hardness: 20
   hp:
-    max: 1200
+    base: 1200
   sources:
     - id: PZO9090
       pages: '60'

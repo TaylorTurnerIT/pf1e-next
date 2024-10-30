@@ -43,6 +43,8 @@ system:
       rolls, weapon damage rolls, and Will saving throws. The AI can target an
       aggregate (<em>Technology Guide</em> 59) under its control with this
       effect.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9089
       pages: '63'

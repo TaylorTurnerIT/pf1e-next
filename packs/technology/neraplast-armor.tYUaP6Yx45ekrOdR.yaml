@@ -35,6 +35,8 @@ system:
       <strong>Cost</strong> 600
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, production lab</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.commonbuffs.Item.AclErIDcanB7Kd8D

@@ -15,9 +15,6 @@ system:
       damage:
         parts:
           - formula: 3d8+5
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Primary Effect
@@ -38,7 +35,6 @@ system:
           - formula: d20+5
             type:
               custom: caster level check
-              values: []
       duration:
         units: inst
       name: Remove Disease
@@ -104,6 +100,8 @@ system:
       DC 29; <strong>Cost</strong> 7,500 gp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
+  hp:
+    base: 10
   price: 15000
   sources:
     - id: PZO9272

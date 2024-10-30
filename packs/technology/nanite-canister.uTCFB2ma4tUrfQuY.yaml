@@ -27,6 +27,8 @@ system:
       Technological Item}, nanotech lab</p>
   effectNotes:
     - Grants 10 charges.
+  hp:
+    base: 10
   price: 500
   sources:
     - id: PZO9272

@@ -41,6 +41,8 @@ system:
   effectNotes:
     - disposable once all charges are consumed
   equipmentSubtype: mediumArmor
+  hp:
+    base: 10
   price: 2000
   slot: armor
   sources:

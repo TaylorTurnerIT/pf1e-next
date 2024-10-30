@@ -25,6 +25,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, at least 10 ranks in skill to be encoded, cybernetics
       lab</p>
+  hp:
+    base: 10
   price: 400
   sources:
     - id: PZO9272

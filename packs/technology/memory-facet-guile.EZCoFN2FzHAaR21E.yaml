@@ -33,6 +33,8 @@ system:
       controlling a robot, it gains Improved Feint and Greater Improved Feint as
       bonus feats; it does not need to meet the prerequisites for those
       feats.</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.0VM8AdwP25nHWnV8

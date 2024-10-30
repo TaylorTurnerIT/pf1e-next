@@ -68,6 +68,8 @@ system:
       20; <strong>Cost</strong> 1,650
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
+  hp:
+    base: 10
   price: 3300
   sources:
     - id: PZO9272

@@ -15,7 +15,6 @@ system:
         parts:
           - formula: 3d8+15
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -50,6 +49,8 @@ system:
       facet given the AI the ability to repair 3d8+15 points of damage to any
       robot it can touch (including itself) as a full-round action at will, but
       only once per day for any given robot.</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk

@@ -73,8 +73,7 @@ system:
       of Divinity.</p>
   hardness: 20
   hp:
-    max: 80
-    value: 80
+    base: 80
   sources:
     - id: PZO9088
       pages: '62'

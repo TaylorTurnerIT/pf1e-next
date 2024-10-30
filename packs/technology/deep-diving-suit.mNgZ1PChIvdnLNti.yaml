@@ -43,6 +43,8 @@ system:
       <strong>Cost</strong> 13,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, production lab</p>
+  hp:
+    base: 10
   price: 26000
   slot: armor
   sources:

@@ -14,12 +14,10 @@ system:
         parts:
           - formula: 6d6
             type:
-              custom: ''
               values:
                 - bludgeoning
           - formula: 6d6
             type:
-              custom: ''
               values:
                 - fire
       img: icons/commodities/materials/liquid-green.webp
@@ -53,6 +51,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
   equipped: false
+  hp:
+    base: 10
   price: 3600
   sources:
     - id: PZO9272

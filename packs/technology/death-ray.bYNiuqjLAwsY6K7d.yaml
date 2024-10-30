@@ -69,6 +69,8 @@ system:
   effectNotes:
     - See text for charge costs
   hardness: 10
+  hp:
+    base: 10
   price: 140000
   properties:
     slf: true

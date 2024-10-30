@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 5d6
             type:
-              custom: ''
               values:
                 - force
       measureTemplate:
@@ -79,6 +78,8 @@ system:
       20; <strong>Cost</strong> 1,125
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
+  hp:
+    base: 10
   price: 2250
   sources:
     - id: PZO9272

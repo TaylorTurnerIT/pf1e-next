@@ -53,6 +53,8 @@ system:
       on attack rolls and weapon damage rolls while controlling a robot and
       making attacks against a creature the AI has witnessed harming one of its
       bonded creatures within the last hour.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9088
       pages: '62'

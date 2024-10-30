@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(1, 10, @size)
             type:
-              custom: ''
               values:
                 - fire
                 - electric
@@ -53,6 +52,8 @@ system:
       magical weapon.</p><h3>Construction</h3><p><strong>Craft</strong> DC 0;
       <strong>Cost</strong>  gp</p><p>N/A</p>
   hardness: 10
+  hp:
+    base: 10
   price: 12000
   showInQuickbar: false
   sources:

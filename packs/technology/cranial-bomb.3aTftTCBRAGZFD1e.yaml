@@ -14,12 +14,10 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - fire
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       name: Detonate (implanted)
@@ -35,12 +33,10 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - fire
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       measureTemplate:
@@ -69,6 +65,8 @@ system:
       <strong>Cost</strong> 2,250
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>
+  hp:
+    base: 10
   implant: 1
   install: 25
   price: 4500

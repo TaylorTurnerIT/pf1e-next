@@ -42,6 +42,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, production lab</p>
   equipmentSubtype: mediumArmor
+  hp:
+    base: 10
   price: 61000
   slot: armor
   sources:

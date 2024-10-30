@@ -17,7 +17,6 @@ system:
         parts:
           - formula: sizeRoll(2, 6, @size)
             type:
-              custom: ''
               values:
                 - force
       duration:
@@ -54,6 +53,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, graviton lab</p>
   hardness: 10
+  hp:
+    base: 10
   price: 165000
   properties:
     ato: true

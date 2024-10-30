@@ -22,6 +22,8 @@ system:
       controls an aggregate<sup>TG</sup>, the facet grants the aggregate a
       rogue's sneak attack ability (+2d6) and bleeding strike talent.</p><hr
       /><p><strong>Usage</strong>: Adjust sneak attack damage formula to 2d6</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.iGo5EQHzwfFmyJ0w

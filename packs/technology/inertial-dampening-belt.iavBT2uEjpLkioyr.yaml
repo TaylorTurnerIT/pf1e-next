@@ -31,6 +31,8 @@ system:
       Technological Item}, graviton lab</p>
   effectNotes:
     - Calculated charge cost base on height
+  hp:
+    base: 10
   price: 10000
   sources:
     - id: PZO9272

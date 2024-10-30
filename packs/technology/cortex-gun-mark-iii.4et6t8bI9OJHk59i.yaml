@@ -58,6 +58,8 @@ system:
       Technological Item}, nanotech lab</p>
   effectNotes:
     - Disposable after first use.
+  hp:
+    base: 10
   price: 90750
   sources:
     - id: PZO9272

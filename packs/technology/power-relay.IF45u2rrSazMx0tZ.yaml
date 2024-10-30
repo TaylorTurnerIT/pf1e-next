@@ -78,6 +78,8 @@ system:
       built-in signal boosters, and thus the range of its transmissions cannot
       be further increased through the use of additional signal
       boosters<sup>TG</sup>.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9085
       pages: '60'

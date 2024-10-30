@@ -38,6 +38,8 @@ system:
       destroyed robot to activity, as
       @UUID[Compendium.pf1.spells.snrnhiwqet5dmas0]{Memory of Function} , using
       the AI's CR as the effective caster level.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9090
       pages: '61'

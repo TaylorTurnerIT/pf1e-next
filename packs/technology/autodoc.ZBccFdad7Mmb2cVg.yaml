@@ -78,6 +78,8 @@ system:
       installed.</li><li><strong>Treat Toxin</strong> (DC = 10 + the save DC of
       disease or poison): The patient has one disease or poison currently
       afflicting him removed. <em>Operation Time</em>: 10 minutes.</li></ul>
+  hp:
+    base: 10
   sources:
     - id: PZO9272
       pages: '60'

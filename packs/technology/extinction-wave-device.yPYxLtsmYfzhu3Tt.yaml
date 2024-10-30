@@ -28,6 +28,8 @@ system:
       larger extinction wave devices exist. For example, a portable wave
       extinction device delivers a 1,000-foot-radius effect and weighs 50
       pounds.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9272
       pages: '60'

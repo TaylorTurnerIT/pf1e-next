@@ -47,6 +47,8 @@ system:
       DC 23; <strong>Cost</strong> 250
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, medical lab</p>
+  hp:
+    base: 10
   price: 500
   sources:
     - id: PZO9272

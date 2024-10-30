@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -51,6 +50,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, nanotech lab</p>
   hardness: 10
+  hp:
+    base: 10
   price: 3000
   showInQuickbar: false
   sources:

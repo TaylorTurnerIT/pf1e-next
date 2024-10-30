@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(3, 10, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -66,6 +65,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, graviton lab</p>
   hardness: 10
+  hp:
+    base: 10
   price: 30000
   properties:
     slf: true

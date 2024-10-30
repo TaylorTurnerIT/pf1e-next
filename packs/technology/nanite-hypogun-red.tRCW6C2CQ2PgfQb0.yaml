@@ -15,9 +15,6 @@ system:
       damage:
         parts:
           - formula: 6d8+11
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Primary Effect
@@ -36,9 +33,6 @@ system:
       damage:
         parts:
           - formula: 10*11
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Heal
@@ -106,6 +100,8 @@ system:
       DC 32; <strong>Cost</strong> 33,000 gp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
+  hp:
+    base: 10
   price: 66000
   sources:
     - id: PZO9272

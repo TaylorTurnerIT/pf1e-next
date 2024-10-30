@@ -25,6 +25,8 @@ system:
       <strong>Cost</strong> 5,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab, weapon to be implanted</p>
+  hp:
+    base: 10
   implant: 2
   install: 26
   price: 10000

@@ -15,7 +15,6 @@ system:
         parts:
           - formula: 4d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -60,6 +59,8 @@ system:
       Technological Item}, production lab</p>
   effectNotes:
     - Only applies to creatures of fire subtype
+  hp:
+    base: 10
   price: 6000
   sources:
     - id: PZO9272

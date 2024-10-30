@@ -77,6 +77,8 @@ system:
       by 4 and imposes a -4 penalty on all skill checks, saving throws,
       initiative checks, and attack rolls. The effects of multiple inhibitor
       facets do not stack.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9086
       pages: '62'

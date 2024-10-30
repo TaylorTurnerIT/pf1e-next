@@ -40,7 +40,6 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -61,7 +60,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -138,7 +136,6 @@ system:
         parts:
           - formula: 4d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -266,8 +263,7 @@ system:
   equipmentSubtype: heavyArmor
   hardness: 20
   hp:
-    max: 300
-    value: 300
+    base: 300
   links:
     supplements:
       - uuid: Compendium.pf1.commonbuffs.Item.iy10UP3d0lEgwy2i

@@ -60,6 +60,8 @@ system:
       DC 35; <strong>Cost</strong> 110,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, graviton lab</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.commonbuffs.Item.EDreDkg4ESQIwmEd

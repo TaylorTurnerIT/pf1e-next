@@ -17,7 +17,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -59,6 +58,8 @@ system:
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
   hardness: 10
+  hp:
+    base: 10
   price: 10000
   properties:
     sma: true

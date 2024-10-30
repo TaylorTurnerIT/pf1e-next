@@ -15,9 +15,6 @@ system:
       damage:
         parts:
           - formula: 7d8+13
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Primary Effect
@@ -36,9 +33,6 @@ system:
       damage:
         parts:
           - formula: 4d8+13
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Regenerate
@@ -106,6 +100,8 @@ system:
       DC 33; <strong>Cost</strong> 45,500 gp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
+  hp:
+    base: 10
   price: 91000
   sources:
     - id: PZO9272

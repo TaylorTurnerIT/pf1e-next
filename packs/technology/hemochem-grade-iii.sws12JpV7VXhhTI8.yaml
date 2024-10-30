@@ -29,6 +29,8 @@ system:
       DC 25; <strong>Cost</strong> 375
       gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
+  hp:
+    base: 10
   price: 750
   sources:
     - id: PZO9272

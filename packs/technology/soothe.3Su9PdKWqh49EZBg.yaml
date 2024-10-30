@@ -42,6 +42,8 @@ system:
       20; <strong>Cost</strong> 100
       gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
+  hp:
+    base: 10
   price: 200
   sources:
     - id: PZO9086

@@ -15,9 +15,6 @@ system:
       damage:
         parts:
           - formula: 9d8+17
-            type:
-              custom: ''
-              values: []
       duration:
         units: inst
       name: Primary Effect
@@ -97,6 +94,8 @@ system:
       DC 35; <strong>Cost</strong> 89,000 gp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
+  hp:
+    base: 10
   price: 178000
   sources:
     - id: PZO9272

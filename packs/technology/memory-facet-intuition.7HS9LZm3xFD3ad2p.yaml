@@ -26,6 +26,8 @@ system:
       decisions. The facet grants a +2 bonus on all Reflex saving throws and
       Initiative checks, as well as granting Dodge and Mobility as bonus feats
       when the AI is in an aggregate.</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb

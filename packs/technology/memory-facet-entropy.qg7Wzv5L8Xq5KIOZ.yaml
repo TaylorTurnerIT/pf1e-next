@@ -37,6 +37,8 @@ system:
       addition, up to three times per day when the AI rolls a d20, it can roll
       twice and take either result as an immediate action. This ability must be
       used after the first roll but before the results are revealed.</p>
+  hp:
+    base: 10
   sources:
     - id: PZO9089
       pages: '63'

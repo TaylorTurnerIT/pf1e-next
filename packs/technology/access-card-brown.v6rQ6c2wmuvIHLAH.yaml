@@ -27,6 +27,8 @@ system:
       <strong>Cost</strong> 1 gp, 5 sp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, production lab</p>
+  hp:
+    base: 10
   price: 3
   sources:
     - id: PZO9272

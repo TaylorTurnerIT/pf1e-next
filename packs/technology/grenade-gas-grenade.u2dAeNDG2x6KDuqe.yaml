@@ -49,6 +49,8 @@ system:
       grenade); <strong>Cost</strong> 375
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
+  hp:
+    base: 10
   price: 750
   sources:
     - id: PZO9086

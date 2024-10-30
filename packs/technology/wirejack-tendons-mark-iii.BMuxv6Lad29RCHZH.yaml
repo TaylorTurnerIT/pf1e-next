@@ -28,6 +28,8 @@ system:
       DC 32; <strong>Cost</strong> 36,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>
+  hp:
+    base: 10
   implant: 36
   install: 8
   price: 72000

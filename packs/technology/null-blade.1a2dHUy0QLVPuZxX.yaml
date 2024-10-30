@@ -86,7 +86,6 @@ system:
         parts:
           - formula: sizeRoll(1, 10, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -172,6 +171,8 @@ system:
       <em>dispel magic</em>, <em>summon monster I</em></p>
   enh: 1
   hardness: 10
+  hp:
+    base: 10
   masterwork: true
   material:
     normal:

@@ -37,6 +37,8 @@ system:
       <strong>Cost</strong> 9,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, military lab</p>
+  hp:
+    base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.commonbuffs.Item.aRpdBq0hSvter9wi
