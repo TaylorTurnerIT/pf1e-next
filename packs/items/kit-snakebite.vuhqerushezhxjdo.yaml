@@ -16,6 +16,8 @@ system:
       <em>Fortitude</em> saving throws against that <em>poison</em>. A snakebite
       kit is <em>exhausted</em> after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   subType: gear
   weight:

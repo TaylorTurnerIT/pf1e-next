@@ -28,7 +28,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -62,6 +61,8 @@ system:
       <em>blinded</em>.</p><h3>Construction</h3><p><strong>Craft
       (Alchemy)</strong> DC 20</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1121

@@ -14,6 +14,8 @@ system:
       for roasting small game animals. All the component pieces (except the
       skillet) fit within the <em>pot</em> for easy storage and transport.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   subType: gear
   weight:

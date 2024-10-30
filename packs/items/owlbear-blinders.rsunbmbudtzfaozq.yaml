@@ -12,6 +12,8 @@ system:
       checks made to control the <em>owlbear</em>, but gives the
       <em>owlbear</em> a -2 penalty to <em>Perception</em> checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO9210

@@ -16,6 +16,8 @@ system:
       at camp or on a mount reduces the weight by 12 pounds for Medium creatures
       and by 3 pounds for Small creatures.</p>
   equipped: false
+  hp:
+    base: 10
   price: 12
   subType: gear
   weight:

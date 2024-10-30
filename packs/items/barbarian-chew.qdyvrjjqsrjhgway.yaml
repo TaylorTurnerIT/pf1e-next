@@ -10,6 +10,8 @@ system:
       duration of <em>barbarian rage</em> entered into during the next hour by 1
       round.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9410

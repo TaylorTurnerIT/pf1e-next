@@ -85,7 +85,6 @@ system:
         parts:
           - formula: 4d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -117,7 +116,6 @@ system:
         parts:
           - formula: 3d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -149,7 +147,6 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -181,7 +178,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -209,12 +205,10 @@ system:
         parts:
           - formula: '12'
             type:
-              custom: ''
               values:
                 - untyped
           - formula: '24'
             type:
-              custom: ''
               values:
                 - fire
       description: >-
@@ -276,7 +270,6 @@ system:
         parts:
           - formula: 2d8
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -351,6 +344,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9]{light},
       @UUID[Compendium.pf1.spells.Item.m84969gni5iu4bdt]{lightning bolt};
       <strong>Cost</strong> 25,000 gp</p>
+  hp:
+    base: 10
   price: 50000
   slot: ring
   sources:

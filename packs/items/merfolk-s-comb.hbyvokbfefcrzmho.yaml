@@ -25,6 +25,8 @@ system:
       <p><b>Use</b> Anyone who eats a dose of <em>merfolk's</em> comb gains the
       ability to breathe water as well as air for 8 hours.</p>
   equipped: false
+  hp:
+    base: 10
   price: 750
   sources:
     - id: PZO1140

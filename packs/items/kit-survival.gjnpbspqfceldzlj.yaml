@@ -59,5 +59,7 @@ system:
       from getting lost, avoid natural hazards such as quicksand, and predict
       the weather.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

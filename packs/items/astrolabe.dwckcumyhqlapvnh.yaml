@@ -26,6 +26,8 @@ system:
       using your <em>Intelligence</em> modifier instead of your Wisdom modifier
       to avoid becoming lost.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1000
   sources:
     - id: PZO1123

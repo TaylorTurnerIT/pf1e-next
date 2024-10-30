@@ -4,6 +4,8 @@ img: icons/containers/kitchenware/bowl-clay-brown.webp
 name: Bowl
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

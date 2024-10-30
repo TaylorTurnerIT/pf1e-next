@@ -14,6 +14,8 @@ system:
       fear they attempt, as long as that saving throw is made in the next 24
       hours.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1129

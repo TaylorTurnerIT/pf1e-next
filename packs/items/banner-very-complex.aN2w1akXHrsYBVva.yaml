@@ -11,6 +11,8 @@ system:
       or more field colors and a very complex insignia, such as a heraldic
       device with eight or more sections, costs 20 gp.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1123

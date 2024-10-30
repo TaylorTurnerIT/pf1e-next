@@ -13,6 +13,8 @@ system:
       Guide 32). This is the alchemist equivalent of a spellbook for wizards (a
       spellbook and a formula book are essentially the same item).</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1123

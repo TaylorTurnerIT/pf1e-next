@@ -19,6 +19,8 @@ system:
       though it can be used to ignite a larger explosive such as a fuse grenade
       or pot of oil.</p>
   equipped: false
+  hp:
+    base: 10
   price: 45
   sources:
     - id: PZO9430

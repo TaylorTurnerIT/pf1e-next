@@ -17,6 +17,8 @@ system:
       can write with it for about 24 hours before it is expended. Chalk also
       comes in other colors, but these are rarer and can be more expensive.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.01
   sources:
     - id: PZO1123

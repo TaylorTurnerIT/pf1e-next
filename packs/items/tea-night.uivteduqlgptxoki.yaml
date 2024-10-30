@@ -9,6 +9,8 @@ system:
       night tea plant renders a <em>humanoid</em> female sterile if drunk every
       day. In high doses, it may be able to end a pregnancy.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

@@ -12,6 +12,8 @@ system:
       not waterproof but can be treated with <em>oil</em>, wax, or resin to make
       it water-resistant.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
   weight:

@@ -19,6 +19,8 @@ system:
       undisturbed for several weeks in a dank, lightless setting, shrieking
       paste might eventually grow into a colony of shrieker mushrooms.</p>
   equipped: false
+  hp:
+    base: 10
   price: 35
   sources:
     - id: PZO9430

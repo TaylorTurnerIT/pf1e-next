@@ -13,6 +13,8 @@ system:
       bonus also applies on Bluff and Disguise checks to convince others that
       you hail from that city.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9460

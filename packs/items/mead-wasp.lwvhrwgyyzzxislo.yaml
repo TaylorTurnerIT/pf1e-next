@@ -13,6 +13,8 @@ system:
       does not stack with itself. A typical <em>bottle</em> holds four glasses'
       worth of wasp mead.</p>
   equipped: false
+  hp:
+    base: 10
   price: 400
   sources:
     - id: PZO9440

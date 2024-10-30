@@ -16,6 +16,8 @@ system:
       moving at half speed or slower can pick its way through a square of
       marbles with no trouble.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

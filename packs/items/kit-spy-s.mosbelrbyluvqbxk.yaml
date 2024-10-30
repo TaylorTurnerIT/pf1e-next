@@ -13,6 +13,8 @@ system:
       (<em>signet ring</em>), <em>sealing wax</em>, simple <em>invisible
       ink</em> (3 vials), and a wrist sheath.</p>
   equipped: false
+  hp:
+    base: 10
   price: 140
   subType: gear
   weight:

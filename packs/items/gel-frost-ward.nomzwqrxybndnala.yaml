@@ -18,6 +18,8 @@ system:
       a dose is active merely resets the potential amount of cold damage
       absorbed to 20 points.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   subType: gear
   weight:

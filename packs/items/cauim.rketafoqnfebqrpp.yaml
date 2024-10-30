@@ -8,6 +8,8 @@ system:
       <p>This beer-like drink, made from manioc root or corn, requires extensive
       chewing as part of its production.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
   weight:

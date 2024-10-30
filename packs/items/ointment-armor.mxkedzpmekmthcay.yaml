@@ -11,6 +11,8 @@ system:
       Applying the ointment takes 1 minute and reduces your armor's armor check
       penalty by 1 (to a minimum of -1) for 8 hours.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   subType: gear
   weight:

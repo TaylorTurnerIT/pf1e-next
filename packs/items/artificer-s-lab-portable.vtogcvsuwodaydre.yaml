@@ -16,6 +16,8 @@ system:
       magic item that had any of its work done using a portable lab takes a -5
       penalty.</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   sources:
     - id: PZO1121

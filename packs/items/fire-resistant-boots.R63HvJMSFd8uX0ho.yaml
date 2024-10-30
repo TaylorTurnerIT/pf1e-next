@@ -12,6 +12,8 @@ system:
       damage eventually burns the outer leather of the boots, ruining them
       (typically after about 1d10+20 rounds of exposure).</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1123

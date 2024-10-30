@@ -20,6 +20,8 @@ system:
       condition.</p><p>The price listed is for a <em>bottle</em>, which contains
       six glasses' worth of sangwine.</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   sources:
     - id: PZO9440

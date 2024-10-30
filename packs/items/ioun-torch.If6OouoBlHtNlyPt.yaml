@@ -15,6 +15,8 @@ system:
       and so on).</p><h3>Construction</h3><p>Requirements Craft Wondrous Item,
       continual flame, creator must be 12th level; Cost 62 gp, 5 SP</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   sources:
     - id: PZO1123

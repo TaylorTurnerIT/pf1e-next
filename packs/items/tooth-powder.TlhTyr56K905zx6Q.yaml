@@ -4,6 +4,8 @@ img: icons/commodities/materials/powder-grey.webp
 name: Tooth Powder
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

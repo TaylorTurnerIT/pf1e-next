@@ -20,6 +20,8 @@ system:
       usually turns your tongue black for about a day, though this is a harmless
       side effect.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   subType: gear
 type: loot

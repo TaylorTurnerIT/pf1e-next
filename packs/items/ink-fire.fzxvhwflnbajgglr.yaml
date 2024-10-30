@@ -20,6 +20,8 @@ system:
       ink costs 10 times as much and can be used to make permanently glowing
       tattoos.</p>
   equipped: false
+  hp:
+    base: 10
   price: 8
   sources:
     - id: PZO1121

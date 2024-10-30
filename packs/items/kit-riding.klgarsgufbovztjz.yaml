@@ -51,5 +51,7 @@ system:
       saddlebags, and 2 days' worth of feed for a mount. The weight can be
       lightened 10 pounds by discarding the feed.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

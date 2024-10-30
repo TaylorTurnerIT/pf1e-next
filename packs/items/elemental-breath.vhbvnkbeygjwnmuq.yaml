@@ -12,6 +12,8 @@ system:
       be inhaled on the round it was opened to gain this effect. If it is not,
       the item is wasted.</p>
   equipped: false
+  hp:
+    base: 10
   price: 80
   sources:
     - id: PZO1121

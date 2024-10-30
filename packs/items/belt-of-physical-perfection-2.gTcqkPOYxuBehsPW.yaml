@@ -33,6 +33,8 @@ system:
       @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bull's strength},
       @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace};
       <strong>Cost</strong> 8,000 gp</p>
+  hp:
+    base: 10
   price: 16000
   slot: belt
   sources:

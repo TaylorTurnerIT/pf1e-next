@@ -122,6 +122,8 @@ system:
       material (such as adamantine) can have a different material blanch (such
       as silver), and counts as both materials for the first successful hit.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1115

@@ -11,6 +11,8 @@ system:
       bridle includes both the headstall that holds a bit that goes in the mouth
       of a <em>horse</em>, and the reins that are attached to the bit.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   subType: gear
   weight:

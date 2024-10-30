@@ -16,6 +16,8 @@ system:
       <em>Sleight of Hand</em> checks made to conceal the ring's nature from
       anyone searching her.</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   sources:
     - id: PZO9430

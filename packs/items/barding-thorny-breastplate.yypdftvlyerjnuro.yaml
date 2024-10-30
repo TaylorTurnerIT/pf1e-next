@@ -11,6 +11,8 @@ system:
       bonus</em> to AC, reduces the <em>owlbear's</em> speed to 20 feet, and
       adds +1d8 piercing damage to its <em>grapple</em> attacks.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9210
       pages: '36'

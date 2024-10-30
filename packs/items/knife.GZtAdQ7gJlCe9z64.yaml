@@ -4,6 +4,8 @@ img: icons/tools/cooking/knife-chef-steel-brown.webp
 name: Knife
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

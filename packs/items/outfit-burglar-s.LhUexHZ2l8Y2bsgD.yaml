@@ -17,6 +17,8 @@ system:
       dark cloth to avoid jingling or reflecting light. A number of loops and
       shallow pockets are also worked into the outfit, providing ample spaces
       for stashing small tools or weapons.</p>
+  hp:
+    base: 10
   price: 5
   slot: clothing
   sources:

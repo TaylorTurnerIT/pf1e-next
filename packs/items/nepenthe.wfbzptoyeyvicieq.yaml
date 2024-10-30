@@ -29,6 +29,8 @@ system:
       opportunity</em>. A creature can be affected by a dose of nepenthe only
       once in a single 24-hour period. This is a <em>poison</em> effect.</p>
   equipped: false
+  hp:
+    base: 10
   price: 400
   sources:
     - id: PZO1140

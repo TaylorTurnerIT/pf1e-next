@@ -14,6 +14,8 @@ system:
       requires a successful DC 25 Craft (alchemy)
       check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 25</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   sources:
     - id: PZO9444

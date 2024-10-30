@@ -24,6 +24,8 @@ system:
       granting any protection, the right armor for the situation is crucial to a
       successful melee combatant's preparation.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9455

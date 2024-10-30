@@ -20,6 +20,8 @@ system:
       to improve a later check with a different wooden <em>trap</em>. A PC
       cannot gain more than one bonus from a dungeon guide at a time.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
   weight:

@@ -10,6 +10,8 @@ system:
       <p>Bellows are useful for starting fires, providing a +1 <em>circumstance
       bonus</em> on <em>Survival</em> checks to start or maintain fires.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
   weight:

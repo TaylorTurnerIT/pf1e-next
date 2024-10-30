@@ -13,6 +13,8 @@ system:
       through a <em>vampire</em> or <em>dhampir's</em> disguise
       (<em>Perception</em> +4)</li></ul>
   equipped: false
+  hp:
+    base: 10
   price: 4600
   sources:
     - id: PZO9430

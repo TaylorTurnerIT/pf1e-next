@@ -11,6 +11,8 @@ system:
       components that have a specific cost, divine focuses, and focuses that
       wouldn’t fit in a pouch. Most spell component pouches are waterproof and
       can be strung onto a belt or bandolier.</p>
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

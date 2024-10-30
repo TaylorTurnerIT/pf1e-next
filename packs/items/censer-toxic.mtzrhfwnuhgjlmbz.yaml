@@ -13,6 +13,8 @@ system:
       poison's type changes to inhaled, and it is effective for 5 minutes before
       it is entirely burned off.</p>
   equipped: false
+  hp:
+    base: 10
   price: 115
   sources:
     - id: PZO9487

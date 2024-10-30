@@ -13,6 +13,8 @@ system:
       time.</p><p><strong>Note</strong>: Non-<em>halflings</em> do not receive
       any bonuses from this drink.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9415
   subType: gear

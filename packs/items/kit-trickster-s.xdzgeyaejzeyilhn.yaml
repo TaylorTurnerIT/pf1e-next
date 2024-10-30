@@ -18,6 +18,8 @@ system:
       <em>smokestick</em>, a dose of sneezing powder, five tindertwigs, and 50
       feet of twine.</p>
   equipped: false
+  hp:
+    base: 10
   price: 474
   sources:
     - id: PZO9434

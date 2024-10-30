@@ -12,6 +12,8 @@ system:
       feet of hemp <em>rope</em>, a crowbar, and a wooden <em>holy
       symbol</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 120
   sources:
     - id: PZO9444

@@ -14,6 +14,8 @@ system:
 
       <h3>Bodywear</h3>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9410

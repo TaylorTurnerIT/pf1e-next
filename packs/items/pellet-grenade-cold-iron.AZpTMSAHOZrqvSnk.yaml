@@ -15,6 +15,8 @@ system:
       pellet grenade is a DC 25 Craft (alchemy)
       check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 25</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1123

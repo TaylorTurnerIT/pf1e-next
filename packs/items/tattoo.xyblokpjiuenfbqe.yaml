@@ -14,6 +14,8 @@ system:
       baseline, tattoos—like any other artwork—can be worth far more depending
       on the prestige of the artist.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.01
   sources:
     - id: PZO1123

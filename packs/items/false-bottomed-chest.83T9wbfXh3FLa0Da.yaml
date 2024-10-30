@@ -11,8 +11,7 @@ system:
       open from the inside, from the underside, or through the back. Detecting
       the compartment requires a DC 20 Perception check.</p>
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 52
   sources:
     - id: PZO1123

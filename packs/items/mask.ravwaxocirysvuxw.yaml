@@ -10,6 +10,8 @@ system:
       range from small bits of fabric that cover only a portion of the face to
       elaborate constructions that cover the entire face or head.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

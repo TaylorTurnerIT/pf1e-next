@@ -10,6 +10,8 @@ system:
       holy symbol creates a secret compartment large enough to hold a potion
       vial. Detecting the compartment requires a DC 20 Perception check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

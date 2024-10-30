@@ -17,6 +17,8 @@ system:
       worn the same way, still includes a space for a portrait or keepsake, and
       adds the same bonus for hypnotism, but it also functions as a
       timepiece.</p>
+  hp:
+    base: 10
   price: 250
   sources:
     - id: PZO1132

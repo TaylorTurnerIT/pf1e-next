@@ -14,6 +14,8 @@ system:
       mere silver pieces, while the most expensive feature silk brocade and are
       decorated with pearls or other costly adornments.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9481

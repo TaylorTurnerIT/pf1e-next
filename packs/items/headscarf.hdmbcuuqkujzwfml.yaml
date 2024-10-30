@@ -11,6 +11,8 @@ system:
       throughout Golarion. Headscarves of bright colors or ornate embroidery can
       fetch a substantially higher price.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9481

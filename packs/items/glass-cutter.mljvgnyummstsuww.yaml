@@ -14,6 +14,8 @@ system:
       thieves use <em>glue paper</em> with a <em>glass cutter</em> to reduce
       noise and capture glass fragments.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
 type: loot

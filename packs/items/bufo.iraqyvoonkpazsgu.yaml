@@ -14,6 +14,8 @@ system:
       has the dazzled condition in addition to the normal intoxication
       effect.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
   weight:

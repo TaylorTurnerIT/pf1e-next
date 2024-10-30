@@ -13,6 +13,8 @@ system:
       center from which to say their daily prayers, perform minor rituals, or
       preach to an assembled crowd.</p>
   equipped: false
+  hp:
+    base: 10
   price: 250
   sources:
     - id: PZO9437

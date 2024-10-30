@@ -32,6 +32,8 @@ system:
       rounds</p><p><strong>Initial Effect</strong> 1 Con; <strong>Secondary
       Effect</strong> unconscious 1d3 hours</p><p><strong>Cure</strong> 1
       save</p>
+  hp:
+    base: 10
   price: 120
   sources:
     - id: PZO1110

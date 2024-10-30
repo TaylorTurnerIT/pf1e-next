@@ -10,6 +10,8 @@ system:
 
       <p><b>Price (per sheet)</b> 5 cp; <b>Weight</b> -</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
 type: loot

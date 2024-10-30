@@ -8,6 +8,8 @@ system:
       <p><b>Price</b> 2 gp; <b>Weight</b> 1 lb.</p>
       <p>This glass bottle holds about a pint and includes a cork.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   subType: gear
   weight:

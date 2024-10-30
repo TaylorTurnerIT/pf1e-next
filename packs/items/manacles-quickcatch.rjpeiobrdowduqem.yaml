@@ -26,6 +26,8 @@ system:
       constructed for creatures of different sizes using the same multipliers as
       ordinary <em>manacles</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 180
   sources:
     - id: PZO9455

@@ -13,6 +13,8 @@ system:
       equipment.</p><p>The sash buckles at the shoulder, and in an emergency can
       be freed with a sharp tug as a <em>move action</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9481

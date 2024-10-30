@@ -14,6 +14,8 @@ system:
       spiritual symbols on the hands or feet.</p><h3>Construction</h3><p>Craft
       (Alchemy) DC 20</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1121

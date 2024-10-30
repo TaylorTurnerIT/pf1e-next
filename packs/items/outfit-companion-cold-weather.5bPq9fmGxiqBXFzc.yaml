@@ -20,6 +20,8 @@ system:
       companion</em>. The added cost represents custom tailoring to ensure that
       the furs used don't cause unwanted reactions from the <em>animal</em>
       wearing the outfit.</p>
+  hp:
+    base: 10
   price: 15
   slot: clothing
   subType: clothing

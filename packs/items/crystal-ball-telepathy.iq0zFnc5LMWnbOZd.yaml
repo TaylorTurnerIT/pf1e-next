@@ -43,6 +43,8 @@ system:
       implant a @Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion} in the
       subject once per day (Will DC [[10[Base] + 2[SL] + 2[CAM]]] negates) on
       the subject.</p>
+  hp:
+    base: 10
   price: 70000
   subType: misc
   unidentified:

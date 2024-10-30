@@ -13,6 +13,8 @@ system:
       (sing) checks and a +2 <em>circumstance bonus</em> on <em>Knowledge</em>
       (nobility) checks pertaining to heroic lineages.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1129

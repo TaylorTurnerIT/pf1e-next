@@ -10,6 +10,8 @@ system:
       cold with chili <em>powder</em>. It is sweet and pleasant but common only
       in warmer climates.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
   weight:

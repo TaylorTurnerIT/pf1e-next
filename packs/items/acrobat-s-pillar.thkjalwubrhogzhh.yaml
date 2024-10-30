@@ -32,6 +32,8 @@ system:
       area. This bonus lasts for 24 hours or until you fail an
       <em>Acrobatics</em> check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9455

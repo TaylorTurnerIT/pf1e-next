@@ -8,6 +8,8 @@ system:
       <p>Scarves of colorful cloth or transparent silk, often embroidered with
       elaborate scenes, are favorite accessories.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

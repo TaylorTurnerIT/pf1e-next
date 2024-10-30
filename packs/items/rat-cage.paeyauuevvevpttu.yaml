@@ -17,6 +17,8 @@ system:
       20 Escape Artist check, though some of the voracious vermin may continue
       their consumption in subsequent rounds.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1135

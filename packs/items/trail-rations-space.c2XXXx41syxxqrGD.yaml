@@ -20,6 +20,8 @@ system:
       weight of water is added to the rations, the character eating them becomes
       fatigued until she drinks enough water.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9449

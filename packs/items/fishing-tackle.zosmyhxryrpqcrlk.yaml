@@ -12,6 +12,8 @@ system:
 
       <p><b>Price</b>: 20 gp; <b>Weight</b>: 5 lb.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1110

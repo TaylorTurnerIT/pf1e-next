@@ -14,6 +14,8 @@ system:
       benefits of a full 8 hours of uninterrupted sleep in only 6 hours. One
       dose of Dreamer's star makes enough tea to serve six.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9456

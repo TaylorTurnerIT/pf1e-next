@@ -11,6 +11,8 @@ system:
       eaters, fans of haggis consider it a hearty meal with a wonderful texture.
       It is usually served with turnips, potatoes, and whiskey.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

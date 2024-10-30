@@ -33,6 +33,8 @@ system:
       round. A thrown shadowcloy flask has no effect on adjacent creatures or if
       it misses.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
       20</p>
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1121

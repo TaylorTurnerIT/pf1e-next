@@ -15,6 +15,8 @@ system:
       you have a +2 bonus on Perception checks to locate it. Mixing glowing ink
       with marker dye makes the dye glow in the dark until it fades.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
 type: loot

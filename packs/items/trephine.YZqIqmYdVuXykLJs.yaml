@@ -19,6 +19,8 @@ system:
       user fails the check by 5 or more, the subject instead takes 10 points of
       piercing damage and 1 point of damage each to its Intelligence, Wisdom,
       and Charisma scores.</p>
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1135

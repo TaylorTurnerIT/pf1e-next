@@ -11,6 +11,8 @@ system:
       grants the creature a +1 bonus on its next damage roll the first time it
       hits with a bite attack. This only works on nonmagical bite attacks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9429

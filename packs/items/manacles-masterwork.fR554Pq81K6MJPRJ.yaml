@@ -48,6 +48,8 @@ system:
       its turn during combat to mimic the other manacled creature's movements,
       allowing that creature to act as if unrestrained.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9293

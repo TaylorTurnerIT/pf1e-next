@@ -18,6 +18,8 @@ system:
       saving throws against inhaled poisons and other airborne effects that
       require breathing.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
 type: loot

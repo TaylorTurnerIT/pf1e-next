@@ -35,6 +35,8 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.xsecnbuvc3rbrefu]{invisibility purge};
       <strong>Cost</strong> 15,000 gp</p>
+  hp:
+    base: 10
   price: 30000
   scriptCalls:
     - _id: OdBwULcXLKhoIN1q

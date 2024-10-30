@@ -9,6 +9,8 @@ system:
       design remains the same, they vary wildly in cut, color, and function. The
       difference between court vests and dancing vests is quite striking.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

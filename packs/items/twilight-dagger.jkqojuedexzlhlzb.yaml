@@ -22,6 +22,8 @@ system:
       bonus</em> on <em>caster level</em> checks to overcome <em>spell
       resistance</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9456

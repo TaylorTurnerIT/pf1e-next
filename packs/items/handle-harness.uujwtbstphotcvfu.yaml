@@ -16,6 +16,8 @@ system:
       A handle <em>harness's</em> ungainly construction gives you a -2 penalty
       on <em>Escape Artist</em> checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO9455

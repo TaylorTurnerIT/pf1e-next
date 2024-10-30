@@ -4,6 +4,8 @@ folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Spiritualist's
 system:
+  hp:
+    base: 10
   items:
     1yrz5fBludeDIVzZ:
       _id: 1yrz5fBludeDIVzZ
@@ -36,12 +38,10 @@ system:
               parts:
                 - formula: sizeRoll(1, 3, @size)
                   type:
-                    custom: ''
                     values:
                       - bludgeoning
                 - formula: '1'
                   type:
-                    custom: ''
                     values:
                       - fire
             extraAttacks:
@@ -60,6 +60,8 @@ system:
             equal to that of a gauntlet of its size, plus 1 point of fire
             damage.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.01
         quantity: 10
         sources:
@@ -120,6 +122,8 @@ system:
             effect.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong>
             DC 25</p>
         equipped: false
+        hp:
+          base: 10
         material:
           base:
             value: steel
@@ -154,6 +158,8 @@ system:
             carry one-quarter the normal amount when made for Small
             characters.</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -187,6 +193,8 @@ system:
             it. As long as it stays dry, it can go for months without
             spoiling.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.5
         quantity: 5
         sources:
@@ -217,6 +225,8 @@ system:
             transport. Most people use a <em>blanket</em> with the bedroll to
             stay warm or provide a ground cushion.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.1
         sources:
           - id: PZO1123
@@ -251,6 +261,8 @@ system:
             sticks, cones, or balls. It’s often burned in religious ceremonies
             or during meditation. A piece of incense burns for 1 hour.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.7
         quantity: 10
         sources:
@@ -275,6 +287,8 @@ system:
             <p>A typical leather or cloth belt pouch has a leather cord to cinch
             it shut and another to tie it to your belt. It is large enough to
             hold 100–200 coins or two apples.</p>
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -296,6 +310,8 @@ system:
             a small crucible in which to burn incense. Used in religious
             ceremonies or rituals, a censer can hold up to 10 pieces of incense,
             and burns 1 piece per hour when lit.</p>
+        hp:
+          base: 10
         price: 5
         sources:
           - id: PZO1132
@@ -318,6 +334,8 @@ system:
             a rounded handle. It can hold enough stew to feed one hungry human
             for one meal.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.8
         sources:
           - id: PZO1123
@@ -348,6 +366,8 @@ system:
             This use consumes one sheet of the paper, and only one sheet can be
             used per attempt.</p><h3>Construction</h3><p><strong>Craft
             (Alchemy)</strong> DC 15</p>
+        hp:
+          base: 10
         price: 11
         sources:
           - id: PZO1132
@@ -378,6 +398,8 @@ system:
             full-round action. Lighting any other fire with them takes at least
             that long.</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -399,6 +421,8 @@ system:
             <p>This leather knapsack has one large pocket that closes with a
             buckled strap and holds about 2 cubic feet of material. Some may
             have one or more smaller pockets on the sides.</p>
+        hp:
+          base: 10
         price: 2
         sources:
           - id: PZO1123

@@ -4,6 +4,8 @@ img: icons/tools/cooking/fork-steel-tan.webp
 name: Fork
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

@@ -10,6 +10,8 @@ system:
       hours after smoking flayleaf, but during this time they take a -5 penalty
       on saves against mind-altering effects.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9410

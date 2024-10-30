@@ -27,7 +27,6 @@ system:
         parts:
           - formula: 2d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -53,6 +52,8 @@ system:
       including saves to remove <em>negative levels</em>. Ambrosia affects
       <em>undead</em> and evil <em>outsiders</em> as holy water.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1121

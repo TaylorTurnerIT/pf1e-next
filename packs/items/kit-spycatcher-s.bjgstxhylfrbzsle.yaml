@@ -10,6 +10,8 @@ system:
       <p>This kit includes an <em>antidote kit</em>, a cryptography book (see
       above), litmus strips (5), and a portrait book.</p>
   equipped: false
+  hp:
+    base: 10
   price: 260
   subType: gear
   weight:

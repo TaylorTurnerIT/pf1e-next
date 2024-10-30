@@ -14,6 +14,8 @@ system:
 
       <p><b>Create</b>: <em>Craft</em> (alchemy) DC 15</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1115

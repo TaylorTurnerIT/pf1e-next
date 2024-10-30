@@ -14,6 +14,8 @@ system:
       can still use a hand with a weapon cord, though a dangling weapon may
       interfere with finer actions.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

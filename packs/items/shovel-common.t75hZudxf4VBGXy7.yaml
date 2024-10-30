@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       name: Attack
@@ -31,6 +30,8 @@ system:
       improvised weapon that deals bludgeoning damage equal to that of a club of
       its size.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1123

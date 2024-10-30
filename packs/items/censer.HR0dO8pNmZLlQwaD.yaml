@@ -10,6 +10,8 @@ system:
       small crucible in which to burn incense. Used in religious ceremonies or
       rituals, a censer can hold up to 10 pieces of incense, and burns 1 piece
       per hour when lit.</p>
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1132

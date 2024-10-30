@@ -15,6 +15,8 @@ system:
       handed down through generations and treated with utmost care by their
       users as a result.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1123

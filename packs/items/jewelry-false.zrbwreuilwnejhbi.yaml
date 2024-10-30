@@ -13,6 +13,8 @@ system:
       receive when frisking you. False jewelry costs 20 gp in addition to the
       value of the ornament being fitted with the secret compartment.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   subType: gear
 type: loot

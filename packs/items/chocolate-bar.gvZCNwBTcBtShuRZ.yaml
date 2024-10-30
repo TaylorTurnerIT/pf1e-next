@@ -9,6 +9,8 @@ system:
       to a beverage such as milk. In some lands it is mixed with sugar or
       chilies.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

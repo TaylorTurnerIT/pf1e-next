@@ -17,6 +17,8 @@ system:
       the mending paste is consumed but you may try again with another flask or
       conventional repair methods.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   subType: gear
   weight:

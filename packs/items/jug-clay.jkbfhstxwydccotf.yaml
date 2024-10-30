@@ -10,6 +10,8 @@ system:
 
       <p><b>Empty Weight</b>: 1 lb.; <b>Capacity</b>: 1 gallon/8 lb.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1110
       pages: 156, 158

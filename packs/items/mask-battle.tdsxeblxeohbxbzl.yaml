@@ -11,6 +11,8 @@ system:
       exquisite details, the wearer gains a +1 bonus on Intimidate checks made
       to demoralize an opponent.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1121

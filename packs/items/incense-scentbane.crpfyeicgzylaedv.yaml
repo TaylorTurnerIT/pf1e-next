@@ -14,6 +14,8 @@ system:
       round after it leaves, making it similarly difficult to find by
       <em>scent</em> during that time.</p>
   equipped: false
+  hp:
+    base: 10
   price: 80
   sources:
     - id: PZO1121

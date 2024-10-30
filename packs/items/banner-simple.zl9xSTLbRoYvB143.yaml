@@ -11,6 +11,8 @@ system:
       field color and a simple insignia such as a weapon or shield costs 1
       gp.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

@@ -12,6 +12,8 @@ system:
       crowbar, a <em>hammer</em> and 10 nails, two vials of <em>antiplague</em>,
       and a wooden <em>holy symbol</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 170
   sources:
     - id: PZO9444

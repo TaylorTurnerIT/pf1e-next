@@ -12,6 +12,8 @@ system:
       a second saving throw (without the +5 bonus). Goblins often use stillgut
       so they can choke down meat or other foods in stages of rot or decay.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1121

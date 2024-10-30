@@ -17,7 +17,6 @@ system:
         parts:
           - formula: '1'
             type:
-              custom: ''
               values:
                 - untyped
       name: Attack
@@ -60,6 +59,8 @@ system:
       through a bed of caltrops with no trouble.</p><p>Caltrops may not work
       against unusual opponents.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

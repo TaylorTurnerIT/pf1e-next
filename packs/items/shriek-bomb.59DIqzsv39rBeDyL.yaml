@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - sonic
       duration:
@@ -50,6 +49,8 @@ system:
       <strong>Tools</strong> alchemist's lab; <strong>Type</strong> alchemical
       weapon</p>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

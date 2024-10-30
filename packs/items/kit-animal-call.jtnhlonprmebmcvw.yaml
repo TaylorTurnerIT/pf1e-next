@@ -14,6 +14,8 @@ system:
       <em>Survival</em> checks to track animals of the specific animal type or
       to get along in the wild.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
 type: loot

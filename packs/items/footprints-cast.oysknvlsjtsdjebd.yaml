@@ -12,6 +12,8 @@ system:
       <em>Survival</em> check to analyze them from increasing because of time or
       weather.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1129

@@ -3,6 +3,8 @@ _key: '!items!6yfwD4QhSsmXaCUX'
 img: icons/containers/chest/chest-simple-box-blue.webp
 name: Grooming Kit
 system:
+  hp:
+    base: 10
   items:
     3s4FpfbsGQnlQZI3:
       _id: 3s4FpfbsGQnlQZI3
@@ -13,6 +15,8 @@ system:
       name: Sponge
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -27,6 +31,8 @@ system:
       name: Comb
       system:
         equipped: false
+        hp:
+          base: 10
         subType: tradeGoods
         tags:
           - Mundane
@@ -43,6 +49,8 @@ system:
         description:
           value: <p>A tiny steel mirror.</p>
         equipped: false
+        hp:
+          base: 10
         sources:
           - id: PZO1110
         subType: tradeGoods
@@ -61,6 +69,8 @@ system:
       name: Chewing Stick
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -86,6 +96,8 @@ system:
             <p>You can use this thick block of soap to scrub clothes, pots,
             linens, or anything else that might be dirty. A bar of soap has
             approximately 50 uses.</p>
+        hp:
+          base: 10
         price: 0.01
         sources:
           - id: PZO1123
@@ -111,6 +123,8 @@ system:
       name: Hairbrush
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -125,6 +139,8 @@ system:
       name: Tooth Powder
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -139,6 +155,8 @@ system:
       name: Nail File
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -153,6 +171,8 @@ system:
       name: Scissors
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane

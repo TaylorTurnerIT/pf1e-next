@@ -10,6 +10,8 @@ system:
       <em>Fortitude</em> saves to resist cold weather. This does not stack with
       any bonuses gained from the <em>Survival</em> skill.</p>
   equipped: false
+  hp:
+    base: 10
   price: 12
   sources:
     - id: PZO1115

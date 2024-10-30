@@ -12,8 +12,7 @@ system:
       <em>Bestiary 2</em>.</p>
   equipped: false
   hp:
-    max: 22
-    value: 22
+    base: 22
   price: 5000
   size: lg
   sources:

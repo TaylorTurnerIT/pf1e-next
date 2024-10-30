@@ -14,6 +14,8 @@ system:
       general usefulness, when displayed, a vampire slayer's kit grants its
       owner a +2 bonus on all <em>Charisma</em>-based skill checks made to
       investigate or seek out vampires.</p>
+  hp:
+    base: 10
   items:
     110cWpBoK3oSO9WM:
       _id: 110cWpBoK3oSO9WM
@@ -37,7 +39,6 @@ system:
               parts:
                 - formula: sizeRoll(1, 4, @size)
                   type:
-                    custom: ''
                     values:
                       - piercing
             duration:
@@ -56,8 +57,7 @@ system:
             spikes that are used as weapons deal damage as wooden stakes.</p>
         hardness: 10
         hp:
-          max: 2
-          value: 2
+          base: 2
         material:
           base:
             value: steel
@@ -86,6 +86,8 @@ system:
             higher-quality glass mirrors, this one is made out of polished steel
             and sturdy enough that you can drop it without risk of breakage.</p>
         equipped: false
+        hp:
+          base: 10
         price: 10
         sources:
           - id: PZO1123
@@ -112,6 +114,8 @@ system:
             improvised weapon that deals bludgeoning damage equal to that of a
             spiked gauntlet of its size.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.5
         subType: gear
         weight:
@@ -138,7 +142,6 @@ system:
               parts:
                 - formula: 2d4
                   type:
-                    custom: ''
                     values:
                       - untyped
             duration:
@@ -176,6 +179,8 @@ system:
             @UUID[Compendium.pf1.spells.Item.cyzbticmitktat5v]{bless water}
             spell.</p>
         equipped: false
+        hp:
+          base: 10
         price: 25
         proficient: true
         sources:
@@ -210,6 +215,8 @@ system:
             clerics (or by neutral clerics who want to cast evil spells or
             channel negative energy).</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -235,6 +242,8 @@ system:
             any other special material it might have. One vial coats a single
             melee weapon or 20 units of ammunition.</p>
         equipped: false
+        hp:
+          base: 10
         price: 250
         subType: gear
       type: loot
@@ -254,6 +263,8 @@ system:
             (<em>vampires</em> cannot tolerate the strong odor of garlic and
             will not enter an area laced with it.)</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.1
         sources:
           - id: PZO9410

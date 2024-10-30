@@ -12,6 +12,8 @@ system:
       <em>hardness</em> 10 and 4 <em>hit points</em>. It can be burst with a DC
       24 <em>Strength</em> check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO9410

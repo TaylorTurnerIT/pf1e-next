@@ -20,6 +20,8 @@ system:
       gains a +1 circumstance bonus on Stealth checks. Furthermore, the DC to
       notice or follow the tracks of a catfolk wearing softpaw boots increases
       by +2.</p>
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1121

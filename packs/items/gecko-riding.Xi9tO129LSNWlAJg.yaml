@@ -14,8 +14,7 @@ system:
       template (see <em>Bestiary 3</em>).</p>
   equipped: false
   hp:
-    max: 11
-    value: 11
+    base: 11
   price: 300
   size: lg
   sources:

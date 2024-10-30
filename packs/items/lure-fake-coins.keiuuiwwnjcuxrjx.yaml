@@ -20,6 +20,8 @@ system:
       embellishment on either side, any creature within 5 feet can clearly
       identify them as spurious.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9432

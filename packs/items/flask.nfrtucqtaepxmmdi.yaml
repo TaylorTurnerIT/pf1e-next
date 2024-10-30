@@ -8,6 +8,8 @@ system:
       <p>A flask holds 1 pint of liquid and weighs 1 lb. when full.</p>
       <p><b>Empty Weight</b>: – (1 lb. full); <b>Capacity</b>: 1 pint/1 lb.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.03
   sources:
     - id: PZO1110

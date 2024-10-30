@@ -11,6 +11,8 @@ system:
       <em>Perception</em> and <em>Knowledge</em> checks and a -2 penalty on all
       <em>Charisma</em>-based checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO9410

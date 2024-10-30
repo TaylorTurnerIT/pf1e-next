@@ -20,6 +20,8 @@ system:
       continues to rise until it reaches a height of 600 feet, or until 10
       minutes have passed, after which it pops or deflates and is destroyed.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

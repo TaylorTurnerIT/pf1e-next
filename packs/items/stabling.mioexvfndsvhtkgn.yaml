@@ -12,6 +12,8 @@ system:
       stables may cost more, and larger or more exotic creatures cost
       double.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
 type: loot

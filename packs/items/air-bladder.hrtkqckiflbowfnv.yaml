@@ -11,6 +11,8 @@ system:
       enough air to sustain a Medium creature for 1 round or a Small creature
       for 2 rounds.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

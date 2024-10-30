@@ -12,6 +12,8 @@ system:
       <em>DR</em> 10/- against <em>swarms</em> of Fine creatures and <em>DR</em>
       5/- against <em>swarms</em> of Diminutive creatures.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1115

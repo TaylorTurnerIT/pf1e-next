@@ -11,6 +11,8 @@ system:
       kit's bonus to a +3 <em>circumstance bonus</em> on <em>Heal</em> checks to
       treat wounds or deadly wounds.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   subType: gear
   weight:

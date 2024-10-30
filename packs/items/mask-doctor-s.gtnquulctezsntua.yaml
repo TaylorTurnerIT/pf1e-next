@@ -10,6 +10,8 @@ system:
       effects. It is sometimes a crime to wear a doctor's mask in public if you
       are not a healer or physician.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9410

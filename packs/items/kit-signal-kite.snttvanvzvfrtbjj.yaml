@@ -18,6 +18,8 @@ system:
       but the sender and anyone trying to understand the message must also know
       Tengu.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

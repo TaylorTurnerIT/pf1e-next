@@ -27,6 +27,8 @@ system:
       <em>full-round action</em> that provokes <em>attacks of
       opportunity</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1140

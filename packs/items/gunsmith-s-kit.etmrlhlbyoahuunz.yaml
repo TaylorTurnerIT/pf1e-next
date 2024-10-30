@@ -10,8 +10,7 @@ system:
       kit, you cannot properly construct or provide upkeep for firearms.</p>
   equipped: false
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 15
   sources:
     - id: PZO1118

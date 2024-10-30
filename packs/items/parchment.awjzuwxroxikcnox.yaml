@@ -11,6 +11,8 @@ system:
       and is suitable for making magic scrolls. It has hardness 0, 2 hit points,
       and a break DC of 5.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
 type: loot

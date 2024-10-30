@@ -28,6 +28,8 @@ system:
       Alternatively, the user automatically succeeds at a saving throw to remove
       a temporary <em>negative level</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2000
   sources:
     - id: PZO1140

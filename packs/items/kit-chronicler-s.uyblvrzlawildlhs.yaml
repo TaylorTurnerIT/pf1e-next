@@ -13,6 +13,8 @@ system:
       supplies usually suffice for chronicling a single expedition of not more
       than 2 months' duration.</p>
   equipped: false
+  hp:
+    base: 10
   price: 40
   subType: gear
   weight:

@@ -25,6 +25,8 @@ system:
       active heatstone does not give off enough heat to cook food or cause
       damage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   subType: gear
   weight:

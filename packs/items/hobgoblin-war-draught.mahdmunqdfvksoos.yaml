@@ -20,6 +20,8 @@ system:
 
       <p><b>Create</b>: <em>Craft</em> (alchemy) DC 20* (15 for hobgoblins)</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1121

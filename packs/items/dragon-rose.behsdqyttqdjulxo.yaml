@@ -25,6 +25,8 @@ system:
       <em>DR</em>/magic, although it doesn't gain any bonus on attack or damage
       rolls.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1140

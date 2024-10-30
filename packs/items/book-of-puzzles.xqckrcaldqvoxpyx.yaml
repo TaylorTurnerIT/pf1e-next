@@ -17,6 +17,8 @@ system:
       though you can purchase another puzzle <em>book</em> with different
       puzzles.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1129

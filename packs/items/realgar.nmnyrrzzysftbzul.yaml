@@ -14,6 +14,8 @@ system:
       poison descriptor</p><p>The DC to identify or neutralize spells with the
       [poison] descriptor is increased by +2.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   sources:
     - id: PZO9445

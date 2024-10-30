@@ -14,6 +14,8 @@ system:
       belt as <em>swift action</em> if she needs to remove it to decrease her
       weight load.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

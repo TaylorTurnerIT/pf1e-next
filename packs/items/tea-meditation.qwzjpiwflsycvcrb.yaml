@@ -15,6 +15,8 @@ system:
       against the effect; you may gain this particular benefit only once per
       day.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   subType: gear
 type: loot

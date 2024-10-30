@@ -11,6 +11,8 @@ system:
       sheets), a <em>grappling hook</em>, a masterwork <em>backpack</em>, and
       silk <em>rope</em> (50 feet).</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   subType: gear
   weight:

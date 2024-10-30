@@ -19,5 +19,7 @@ system:
       <p><b>Trigger</b> touch; <b>Reset</b> repair; <b>Effect</b> scent mark;
       never miss; <b>onset</b> delayed (1 round)</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

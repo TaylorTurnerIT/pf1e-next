@@ -11,6 +11,8 @@ system:
       pervasive type of riding equipment. If the rider is knocked unconscious
       while in a riding saddle, he has a 50% chance to stay in the saddle.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1123

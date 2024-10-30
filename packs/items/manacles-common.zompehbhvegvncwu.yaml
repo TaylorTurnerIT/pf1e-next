@@ -49,6 +49,8 @@ system:
       allowing that creature to act as if unrestrained.</p>
   equipped: false
   hardness: 10
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO9293

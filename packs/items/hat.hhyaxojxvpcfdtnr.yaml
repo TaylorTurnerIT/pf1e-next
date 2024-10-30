@@ -13,6 +13,8 @@ system:
       either "fore-and-aft" (with the points in front of and behind them) or
       "athwart" (sideways.)</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

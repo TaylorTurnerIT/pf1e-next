@@ -15,6 +15,8 @@ system:
       at a time, though you can continue to take a dose every 12 hours to stave
       off the <em>negative level's</em> effects.</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   subType: gear
 type: loot

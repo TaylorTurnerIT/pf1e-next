@@ -13,6 +13,8 @@ system:
       <em>vial</em> of smelling salts, and 2 doses each of alchemist's kindness,
       antiplague, antitoxin, bloodblock, and soothe syrup.</p>
   equipped: false
+  hp:
+    base: 10
   price: 400
   subType: gear
   weight:

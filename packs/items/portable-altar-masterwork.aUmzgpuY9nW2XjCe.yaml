@@ -69,6 +69,8 @@ system:
       (alchemy)</td><td>Disguise</td></tr><tr><td>Zon-Kuthon</td><td>Craft
       (locks)</td><td>Stealth</td></tr></tbody></table>
   equipped: false
+  hp:
+    base: 10
   price: 400
   sources:
     - id: PZO9437

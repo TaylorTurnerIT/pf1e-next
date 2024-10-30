@@ -50,6 +50,8 @@ system:
       fever.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
       25</p>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

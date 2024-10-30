@@ -13,6 +13,8 @@ system:
       and harrow decks) use their normal item entries instead of this
       catchall.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1132

@@ -9,6 +9,8 @@ system:
       normal chains (<em>Perception</em> DC 25 to notice the difference). A DC
       10 <em>Strength</em> check breaks them instantly.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

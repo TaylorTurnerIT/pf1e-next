@@ -28,6 +28,8 @@ system:
       <em>adamantine</em> shears provides a +10 bonus on your <em>Strength</em>
       check to break or burst it.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
   weight:

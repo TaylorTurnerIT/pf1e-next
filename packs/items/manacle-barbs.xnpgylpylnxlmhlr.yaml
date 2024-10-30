@@ -31,6 +31,8 @@ system:
       purchasing these items as a group. Items in a kit that are used up,
       destroyed, or lost cost the full price to replace.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

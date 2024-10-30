@@ -13,6 +13,8 @@ system:
       use a <em>blanket</em> with the bedroll to stay warm or provide a ground
       cushion.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

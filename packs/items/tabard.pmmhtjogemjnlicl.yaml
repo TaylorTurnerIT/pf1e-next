@@ -12,6 +12,8 @@ system:
       <em>canvas</em> for insignias and coats of arms, making a wearer's
       membership in an order readily apparent.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

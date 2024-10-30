@@ -11,6 +11,8 @@ system:
       cannot tolerate the strong odor of garlic and will not enter an area laced
       with it.)</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

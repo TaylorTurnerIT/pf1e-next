@@ -10,6 +10,8 @@ system:
       In a pinch, they can even be burned to stay warm. A good-quality rubbing
       generally takes 1 minute per sheet of paper.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO9481

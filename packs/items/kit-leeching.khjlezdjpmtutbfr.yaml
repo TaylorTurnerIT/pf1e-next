@@ -14,6 +14,8 @@ system:
       <em>poison</em>. Used for medicinal bloodletting, a <em>leech</em> can
       survive for 6 months between feedings.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

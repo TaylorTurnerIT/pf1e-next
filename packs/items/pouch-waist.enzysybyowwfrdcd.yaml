@@ -12,6 +12,8 @@ system:
       its wearer's waist. The pack can store up to 1/2 cubic foot of
       material.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
   weight:

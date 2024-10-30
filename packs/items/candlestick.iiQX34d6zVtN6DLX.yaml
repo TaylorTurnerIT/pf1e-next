@@ -13,6 +13,8 @@ system:
       about the candle falling over and extinguishing itself. A typical
       candlestick is crafted from baked clay or a cheap metal such as copper,
       but elaborate and expensive ones exist.</p>
+  hp:
+    base: 10
   price: 0.01
   sources:
     - id: PZO1123

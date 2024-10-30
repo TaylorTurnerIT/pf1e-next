@@ -11,6 +11,8 @@ system:
       of Kortos, but the massive brewery now imports from Andoran and
       Taldor.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.05
   sources:
     - id: PZO9410

@@ -14,6 +14,8 @@ system:
       can't identify your smell as something unique. Washing for 1 full round
       removes the scent cloak.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   subType: gear
   weight:

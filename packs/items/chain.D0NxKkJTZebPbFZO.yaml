@@ -13,6 +13,8 @@ system:
       and thick enough to bear large amounts of weight. It has hardness 10 and 5
       hit points. It can be burst with a DC 26 Strength check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1123

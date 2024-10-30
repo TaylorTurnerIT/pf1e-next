@@ -11,6 +11,8 @@ system:
       design or pattern that represents allegiance to a particular clan or other
       social group.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.2
   subType: gear
   weight:

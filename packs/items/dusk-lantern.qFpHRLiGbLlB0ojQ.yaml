@@ -33,6 +33,8 @@ system:
       light in a 60-foot cone. A dusk lantern's red light is imperceptible to
       creatures relying on darkvision as their sole form of sight.</p>
   equipped: false
+  hp:
+    base: 10
   price: 35
   scriptCalls:
     - _id: IORRaBi4vFxCGnJN

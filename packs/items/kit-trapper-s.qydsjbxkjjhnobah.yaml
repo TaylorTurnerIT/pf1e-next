@@ -13,6 +13,8 @@ system:
       a Small cage, a set of manacles, a bag of marbles, 50 feet of silk rope,
       two <em>tanglefoot bags</em>, 50 feet of twine, and a wire</p>
   equipped: false
+  hp:
+    base: 10
   price: 263
   sources:
     - id: PZO9430

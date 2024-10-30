@@ -23,6 +23,8 @@ system:
       a branding iron. A hot branding iron loses its heat quickly. It can mark
       only one creature within 5 minutes of being removed from a fire before it
       needs to be reheated.</p>
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1138

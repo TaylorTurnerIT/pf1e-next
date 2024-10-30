@@ -12,6 +12,8 @@ system:
       impression surreptitiously requires a DC 25 <em>Sleight of Hand</em>
       check.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

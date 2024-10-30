@@ -13,6 +13,8 @@ system:
       creatures' coats and stimulating the skin so it produces the natural oils
       that keep them healthy and clean.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.2
   sources:
     - id: PZO9410

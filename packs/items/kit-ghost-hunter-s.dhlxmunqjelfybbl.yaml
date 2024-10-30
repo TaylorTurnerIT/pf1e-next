@@ -11,6 +11,8 @@ system:
       restoration</em>, a crowbar, a folding shovel, four sunrods, one
       spiritbane spike, and a wooden <em>holy symbol</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 670
   sources:
     - id: PZO9444

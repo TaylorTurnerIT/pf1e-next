@@ -14,6 +14,8 @@ system:
       arrows. String or twine has hardness 0, 1 hit point, and a break DC of
       14.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.01
   subType: gear
   weight:

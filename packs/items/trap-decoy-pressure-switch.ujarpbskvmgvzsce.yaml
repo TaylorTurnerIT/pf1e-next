@@ -14,6 +14,8 @@ system:
 
       <p><b>Notice</b> <em>Perception</em> DC +6, <b>CR Modifier</b>: +2</p>
   equipped: false
+  hp:
+    base: 10
   price: 60
   subType: gear
 type: loot

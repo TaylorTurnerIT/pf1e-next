@@ -37,6 +37,8 @@ system:
 
       </ul>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9449

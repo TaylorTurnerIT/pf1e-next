@@ -13,6 +13,8 @@ system:
       round. If it fails the check by 5 or more, the creature falls
       <em>prone</em>.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

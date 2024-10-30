@@ -18,6 +18,8 @@ system:
       smaller copies to be made, or multiple copies to be made at the same
       time.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9481

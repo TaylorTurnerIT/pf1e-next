@@ -18,6 +18,8 @@ system:
       prongs without using his arms, though the heretic’s fork remains strapped
       to his neck.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1135

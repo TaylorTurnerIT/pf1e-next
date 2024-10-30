@@ -12,6 +12,8 @@ system:
       2 for leather or 5 for wood, 2 <em>hit points</em>, Break DC 15). A scroll
       case is not water-tight.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1115

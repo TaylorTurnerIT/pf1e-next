@@ -16,8 +16,7 @@ system:
       daredevil knights.</p>
   equipped: false
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 110
   size: lg
   sources:

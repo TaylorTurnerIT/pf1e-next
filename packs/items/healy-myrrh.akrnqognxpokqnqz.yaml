@@ -14,6 +14,8 @@ system:
       <p><b>Create</b>: <em>Craft</em> (alchemy) 5 ranks, <em>Heal</em> 5 ranks;
       <b>Cost</b> 25 gp</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9406

@@ -10,6 +10,8 @@ system:
       creativity, which makes it a favored beverage of artists and
       eccentrics.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   sources:
     - id: PZO1123

@@ -13,6 +13,8 @@ system:
       <em>cover</em> against attackers from below and are considered mounted for
       the purposes of making attacks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 500
   sources:
     - id: PZO9276

@@ -59,6 +59,8 @@ system:
       there.</li><li>@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}
       (M): Creatures that fail their saves against a blast glyph are also
       deafened as if by a thunderstone.</li></ul>
+  hp:
+    base: 10
   material:
     base:
       value: steel

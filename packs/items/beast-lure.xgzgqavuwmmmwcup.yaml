@@ -10,6 +10,8 @@ system:
 
       <p><b>Create</b>: <em>Craft</em> (alchemy) DC 20</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO9410

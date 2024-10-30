@@ -72,6 +72,8 @@ system:
       locking plates over the spring mechanisms to prevent tampering by
       intelligent victims.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   subType: gear
   weight:

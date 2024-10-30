@@ -13,6 +13,8 @@ system:
       fire-resistant boots, a <em>potion of resist energy</em>, three sacks, a
       shield sconce, a simple lock, and a weapon cord.</p>
   equipped: false
+  hp:
+    base: 10
   price: 751
   sources:
     - id: PZO9434

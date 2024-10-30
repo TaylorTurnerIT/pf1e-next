@@ -23,6 +23,8 @@ system:
       hit point), and any damage that gets through the tube’s hardness applies
       to the tube and the mirrors.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1123

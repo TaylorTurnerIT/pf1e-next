@@ -8,6 +8,8 @@ system:
       <p>A ring with a family symbol or crest on it. It is often pressed into
       hot wax on objects when they are sealed, leaving a family imprint.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1110

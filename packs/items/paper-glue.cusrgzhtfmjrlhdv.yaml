@@ -13,6 +13,8 @@ system:
 
       <p><b>Price</b> 1 sp; <b>Weight</b> -</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
 type: loot

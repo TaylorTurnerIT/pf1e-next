@@ -18,6 +18,8 @@ system:
       contents vary from region to region and the race of those creating it. As
       long as it stays dry, it can go for months without spoiling.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO1123

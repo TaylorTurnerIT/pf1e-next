@@ -14,6 +14,8 @@ system:
       older adults, while more chaotic games like Wyvern’s Race and Doppel are
       tavern favorites.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

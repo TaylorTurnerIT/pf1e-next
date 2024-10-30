@@ -14,6 +14,8 @@ system:
       15). A scroll case is not watertight, and must still be protected from the
       elements.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
   weight:

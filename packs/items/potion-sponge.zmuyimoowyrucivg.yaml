@@ -18,6 +18,8 @@ system:
       porcelain, such as <em>shatter</em>. It otherwise works like a
       <em>potion</em> vial.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1121

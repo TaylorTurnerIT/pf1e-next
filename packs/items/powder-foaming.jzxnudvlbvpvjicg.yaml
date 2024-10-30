@@ -20,6 +20,8 @@ system:
       it into a soft, pumice-like stone (hardness 2, 5 hit points per inch of
       thickness).</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

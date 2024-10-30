@@ -33,6 +33,8 @@ system:
       case. Whether or not it is prepared, a fairy cap is quite chewy, and
       eating it is a <em>full-round action</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 250
   sources:
     - id: PZO1140

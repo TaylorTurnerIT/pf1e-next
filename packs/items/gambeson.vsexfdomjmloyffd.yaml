@@ -11,6 +11,8 @@ system:
       an arming doublet. Although sufficient to protect you against casual
       scrapes, it is not as thick as padded armor.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9481

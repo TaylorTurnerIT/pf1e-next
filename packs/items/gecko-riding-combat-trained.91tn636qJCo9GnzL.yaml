@@ -13,6 +13,8 @@ system:
       A riding gecko has the same statistics as a giant gecko with the giant
       template (see <em>Bestiary 3</em>).</p>
   equipped: false
+  hp:
+    base: 10
   price: 400
   size: lg
   sources:

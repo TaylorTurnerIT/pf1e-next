@@ -12,6 +12,8 @@ system:
       skills, but does not grant this benefit when worn with armor or other
       concealing clothing.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9481

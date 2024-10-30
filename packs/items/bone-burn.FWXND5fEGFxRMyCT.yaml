@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - acid
       duration:
@@ -49,7 +48,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - acid
       duration:
@@ -80,6 +78,8 @@ system:
       check.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
       20</p>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

@@ -11,6 +11,8 @@ system:
       <em>Craft</em> or <em>Profession</em> check she makes, as long as that
       skill was the one chosen for her obsessive racial trait.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1121

@@ -24,6 +24,8 @@ system:
       jittery and unable to focus; they suffer a -2 penalty on all skill checks
       until its effects wear off.</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   sources:
     - id: PZO9410

@@ -13,6 +13,8 @@ system:
       on creatures without <em>darkvision</em>.</p><p>The DC to create a
       darkflare with <em>Craft</em> (alchemy) is 20.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9481
   subType: gear

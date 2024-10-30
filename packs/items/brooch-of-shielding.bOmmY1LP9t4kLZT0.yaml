@@ -24,6 +24,8 @@ system:
       to 101 points of damage from
       @UUID[Compendium.pf1.spells.Item.49yc9dpr4kvgki2s]{magic missiles} before
       it melts and becomes useless.</p>
+  hp:
+    base: 10
   identified: false
   price: 1500
   scriptCalls:

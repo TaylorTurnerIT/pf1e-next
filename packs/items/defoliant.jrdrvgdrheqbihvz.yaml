@@ -23,6 +23,8 @@ system:
       <em>Constitution</em> damage); plant creatures within 5 feet of the target
       take 1 hit point of damage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   subType: gear
 type: loot

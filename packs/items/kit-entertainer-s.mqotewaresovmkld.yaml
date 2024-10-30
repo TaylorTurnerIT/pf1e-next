@@ -11,6 +11,8 @@ system:
       clownish makeup, and other simple props for stage magicians and other
       street entertainers.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
   weight:

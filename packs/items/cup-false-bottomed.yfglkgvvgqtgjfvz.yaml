@@ -12,6 +12,8 @@ system:
       secret compartment in an empty cup is a DC 15 <em>Perception</em>
       check.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

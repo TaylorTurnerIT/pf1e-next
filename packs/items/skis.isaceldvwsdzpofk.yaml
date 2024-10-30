@@ -19,6 +19,8 @@ system:
       laces can be cut as a <em>move action</em> (which requires repairing or
       replacing the laces if you want to use the skis again).</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

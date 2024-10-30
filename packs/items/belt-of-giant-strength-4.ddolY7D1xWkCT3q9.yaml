@@ -31,6 +31,8 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull's strength};
       <strong>Cost</strong> 8,000 gp</p>
+  hp:
+    base: 10
   price: 16000
   resizing: true
   slot: belt

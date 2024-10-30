@@ -25,6 +25,8 @@ system:
       rounds and sheds light as a candle. Tindertwigs are waterproof, but must
       be dried before you can strike them.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   scriptCalls:
     - _id: wLzBdJpm4zse89Wn

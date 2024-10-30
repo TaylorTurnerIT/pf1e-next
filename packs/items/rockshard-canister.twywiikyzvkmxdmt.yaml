@@ -29,6 +29,8 @@ system:
       your hands and feet, which requires 5 minutes of work, prior to smashing
       the canister.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9468
   subType: gear

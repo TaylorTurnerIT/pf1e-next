@@ -8,6 +8,8 @@ system:
       <p>A glass bottle holds 1/2 pint and weighs 1.5 lb. when full.</p>
       <p><b>Empty Weight</b>: -; <b>Capacity</b>: 1/2 pint / 1/5 lb.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1110
   subType: gear

@@ -21,6 +21,8 @@ system:
       after 1 hour; 1d2 hours of <em>fatigue</em> <b>Damage</b> 1d2 <em>Con</em>
       and 1d2 <em>Wis</em> damage</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9410

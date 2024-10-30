@@ -23,6 +23,8 @@ system:
       individual’s body to provide this effect. An ounce of golden cardamom
       seeds sells for 30 gp and seasons nine meals.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1138

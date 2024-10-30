@@ -31,6 +31,8 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{Eagle's Splendor};
       <strong>Cost</strong> 2,000 gp</p>
+  hp:
+    base: 10
   price: 4000
   resizing: true
   slot: headband

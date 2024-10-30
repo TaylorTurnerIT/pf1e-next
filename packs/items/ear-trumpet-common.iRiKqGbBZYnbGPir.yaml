@@ -13,6 +13,8 @@ system:
       order to gain the benefit. A masterwork ear trumpet’s exquisite acoustic
       properties grant the listener a +4 circumstance bonus instead.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO9452

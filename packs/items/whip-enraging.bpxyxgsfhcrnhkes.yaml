@@ -13,6 +13,8 @@ system:
       Anyone who attacks an <em>owlbear</em> with such a whip draws its attack
       in preference to all other targets.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO9210

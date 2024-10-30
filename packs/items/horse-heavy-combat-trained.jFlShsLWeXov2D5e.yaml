@@ -16,8 +16,7 @@ system:
       but fight just as fiercely even without the armor.</p>
   equipped: false
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 300
   size: lg
   sources:

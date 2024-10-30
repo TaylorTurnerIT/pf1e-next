@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 5d6
             type:
-              custom: ''
               values:
                 - sonic
       duration:
@@ -54,6 +53,8 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.bacuzpculp9tld48]{shout};
       <strong>Cost</strong> 10,000 gp</p>
+  hp:
+    base: 10
   price: 20000
   sources:
     - id: PZO1123

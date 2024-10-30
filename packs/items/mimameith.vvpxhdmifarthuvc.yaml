@@ -27,6 +27,8 @@ system:
       gains <em>damage reduction</em> 2/bludgeoning, <em>fire resistance</em> 5,
       and <em>immunity</em> to <em>bleed</em> effects for 1 hour.</p>
   equipped: false
+  hp:
+    base: 10
   price: 600
   sources:
     - id: PZO1140

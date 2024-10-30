@@ -15,6 +15,8 @@ system:
       energy and is used by evil clerics (or by neutral clerics who want to cast
       evil spells or channel negative energy).</p>
   equipped: false
+  hp:
+    base: 10
   price: 500
   sources:
     - id: PZO1123

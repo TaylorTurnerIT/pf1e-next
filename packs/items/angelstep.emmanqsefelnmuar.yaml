@@ -35,6 +35,8 @@ system:
       footsteps of an <em>angel</em>, though some claim it instead comes from
       the footsteps of a <em>djinni</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1140

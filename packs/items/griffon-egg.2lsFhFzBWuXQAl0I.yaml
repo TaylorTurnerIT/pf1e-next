@@ -10,6 +10,8 @@ system:
       griffon nests, as trainers find it easier to raise a griffon from a
       hatchling than trying to train a spirited adult.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3500
   sources:
     - id: PZO1123

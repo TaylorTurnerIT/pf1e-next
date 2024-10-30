@@ -16,6 +16,8 @@ system:
       circumstances bonus on <em>Disguise</em> checks made for the purpose of
       simulating illness. A symptom kit is exhausted after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   subType: gear
   weight:

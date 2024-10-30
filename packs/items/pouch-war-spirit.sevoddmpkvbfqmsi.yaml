@@ -13,6 +13,8 @@ system:
       only benefit from 1 spirit pouch at a time. Once used, the spirit pouch is
       destroyed.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1121

@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 2d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -51,6 +50,8 @@ system:
       point of damage from the splash.</p><p>Unholy water is made using the
       @UUID[Compendium.pf1.spells.Item.c0hvjnqzry149ugs]{curse water} spell.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   proficient: true
   sources:

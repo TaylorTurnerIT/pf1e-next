@@ -23,6 +23,8 @@ system:
       on.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, haste, mark of justice; <strong>Cost</strong> 7,500 gp</p>
   equipped: false
+  hp:
+    base: 10
   price: 13000
   sources:
     - id: PZO9445

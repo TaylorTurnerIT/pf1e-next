@@ -16,8 +16,7 @@ system:
       steeds often serve Small riders that expect to face battle.</p>
   equipped: false
   hp:
-    max: 13
-    value: 13
+    base: 13
   price: 45
   sources:
     - id: PZO1123

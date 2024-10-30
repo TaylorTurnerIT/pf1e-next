@@ -18,5 +18,7 @@ system:
       <p><b>Trigger</b> touch; <b>Reset</b> none <b>Effect</b> <em>poison</em>
       gas (Ungol dust)</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

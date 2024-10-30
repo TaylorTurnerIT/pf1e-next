@@ -13,6 +13,8 @@ system:
       healing subschool</p><p>Spells of the healing subschool heal +1 hit point
       if they heal hit points.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9445

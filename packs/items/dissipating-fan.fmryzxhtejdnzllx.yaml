@@ -24,6 +24,8 @@ system:
       <p>Some dissipating fans are decorated with paint or elaborate embroidery,
       and have a higher price to reflect their adornment.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO9481

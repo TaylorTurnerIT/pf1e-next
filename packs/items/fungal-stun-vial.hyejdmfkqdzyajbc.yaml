@@ -17,6 +17,8 @@ system:
 
       <p><b>Create</b>: <em>Craft</em> (alchemy) DC 30</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   subType: gear
   weight:

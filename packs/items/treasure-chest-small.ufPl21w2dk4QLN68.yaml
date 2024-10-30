@@ -16,8 +16,7 @@ system:
       chests are waterproof and withstand being buried better than ordinary
       chests</p>
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 3
   sources:
     - id: PZO9481

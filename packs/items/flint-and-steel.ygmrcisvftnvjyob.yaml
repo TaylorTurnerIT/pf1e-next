@@ -18,6 +18,8 @@ system:
       full-round action. Lighting any other fire with them takes at least that
       long.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

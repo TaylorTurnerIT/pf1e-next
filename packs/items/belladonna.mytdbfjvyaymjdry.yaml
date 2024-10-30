@@ -12,6 +12,8 @@ system:
       dealing with flight. Herbalists and others trained to use it safely
       believe it has numerous applications, including pain relief.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO9410

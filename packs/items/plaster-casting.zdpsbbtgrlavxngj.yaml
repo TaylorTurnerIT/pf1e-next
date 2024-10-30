@@ -17,6 +17,8 @@ system:
       full-arm or full-leg casts, or twice as many casts for a Small
       creature.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
   weight:

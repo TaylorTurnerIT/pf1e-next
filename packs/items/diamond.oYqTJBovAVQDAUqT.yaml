@@ -8,6 +8,8 @@ system:
     value: >-
       <p>This rare gemstone acts as a material component for various spells and
       trade good.</p>
+  hp:
+    base: 10
   price: 5000
   subType: tradeGoods
 type: loot

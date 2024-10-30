@@ -12,6 +12,8 @@ system:
       cloth over the slate erases anything scribed with chalk on its
       surface.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1115

@@ -21,6 +21,8 @@ system:
       eliminates the effects of a hangover within 10 minutes of drinking
       it.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC 20</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1115

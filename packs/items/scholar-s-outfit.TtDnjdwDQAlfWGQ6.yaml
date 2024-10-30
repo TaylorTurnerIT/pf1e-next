@@ -13,6 +13,8 @@ system:
     value: >-
       <p>Perfect for a scholar, this outfit includes a robe, a belt, a cap, soft
       shoes, and possibly a cloak.</p>
+  hp:
+    base: 10
   price: 5
   slot: clothing
   sources:

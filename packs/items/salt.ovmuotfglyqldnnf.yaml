@@ -12,6 +12,8 @@ system:
       <strong>Spells</strong> necromancy school</p><p>Spells of the necromancy
       school are cast at +1 caster level for the purpose of effects.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO9445

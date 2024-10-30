@@ -6,6 +6,8 @@ system:
   description:
     value: <p>A vial is made out of glass or steel and holds 1 ounce of liquid.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1110

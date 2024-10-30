@@ -9,6 +9,8 @@ system:
       potent, and is often regarded as an acquired taste due to its corrosive
       flavor.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

@@ -12,6 +12,8 @@ system:
       that they have an attack bonus of +4, do 1d2 points of damage, and require
       a DC 20 Heal check to fully treat.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9419

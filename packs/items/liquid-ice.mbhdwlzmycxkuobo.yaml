@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - cold
       duration:
@@ -79,6 +78,8 @@ system:
       component.;<br />(F): the item is used as a focus and is not
       expend.</sup></p>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

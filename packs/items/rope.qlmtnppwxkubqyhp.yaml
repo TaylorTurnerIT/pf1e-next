@@ -10,8 +10,7 @@ system:
       a DC 23 Strength check.</p>
   equipped: false
   hp:
-    max: 2
-    value: 2
+    base: 2
   price: 1
   sources:
     - id: PZO1123

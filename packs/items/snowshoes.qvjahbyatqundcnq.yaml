@@ -14,6 +14,8 @@ system:
       snowshoes reduce this cost to 1.5 squares per square
       traveled.</p><p>Snowshoes may supplement another outfit.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

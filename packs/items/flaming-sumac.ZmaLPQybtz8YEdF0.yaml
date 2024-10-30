@@ -21,6 +21,8 @@ system:
       gain its effects, which last for 24 hours after the last dose is consumed.
       An ounce of flaming sumac sells for 20 gp and seasons six meals.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1138

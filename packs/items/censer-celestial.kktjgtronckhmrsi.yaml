@@ -13,6 +13,8 @@ system:
       <em>dazzled</em> for as long as they remain within the area of the
       resulting smoke.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

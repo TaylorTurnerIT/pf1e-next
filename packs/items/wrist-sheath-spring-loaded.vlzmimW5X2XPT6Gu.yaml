@@ -12,6 +12,8 @@ system:
       into place (a full-round action that provokes an attack of
       opportunity).</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9410

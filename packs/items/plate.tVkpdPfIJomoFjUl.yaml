@@ -4,6 +4,8 @@ img: icons/consumables/meat/plate-hock-bone-pink.webp
 name: Plate
 system:
   equipped: false
+  hp:
+    base: 10
   subType: tradeGoods
   tags:
     - Mundane

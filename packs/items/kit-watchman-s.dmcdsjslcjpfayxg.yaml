@@ -11,6 +11,8 @@ system:
       and steel</em>, a shield sconce, a <em>signal whistle</em>, and torches
       (10).</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   subType: gear
   weight:

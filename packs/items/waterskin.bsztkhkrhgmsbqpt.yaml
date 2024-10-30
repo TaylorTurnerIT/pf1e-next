@@ -14,6 +14,8 @@ system:
       characters. Containers carry one-quarter the normal amount when made for
       Small characters.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

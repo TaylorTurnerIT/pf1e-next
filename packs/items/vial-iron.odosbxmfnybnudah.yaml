@@ -8,6 +8,8 @@ system:
       <p>This metal <em>potion</em> bottle has <em>hardness</em> 5, 3 <em>hit
       points</em>, and break DC 14.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

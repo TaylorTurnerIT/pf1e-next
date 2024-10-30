@@ -14,6 +14,8 @@ system:
 
       <p>Common (70 gp; 3 lbs.), Mithral (820 gp; 1-1/2 lbs.)</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9430
   subType: gear

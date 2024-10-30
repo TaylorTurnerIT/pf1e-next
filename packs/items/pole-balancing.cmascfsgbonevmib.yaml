@@ -21,6 +21,8 @@ system:
       closed, serve as a place to hang a lantern or secure a bound foe, or be
       used as a lever to lift a heavy object up to 5 feet away.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.8
   subType: gear
   weight:

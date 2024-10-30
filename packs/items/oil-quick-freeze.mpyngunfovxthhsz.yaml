@@ -20,6 +20,8 @@ system:
       because of the chemical's volatile nature, but the oil is ineffective as a
       <em>splash weapon</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9430

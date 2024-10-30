@@ -12,5 +12,7 @@ system:
       <em>Constitution</em> checks to continue running and to avoid
       <em>nonlethal damage</em> from a forced march.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

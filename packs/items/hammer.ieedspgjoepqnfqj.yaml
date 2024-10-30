@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -32,6 +31,8 @@ system:
       improvised weapon that deals bludgeoning damage equal to that of a spiked
       gauntlet of its size.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO1110

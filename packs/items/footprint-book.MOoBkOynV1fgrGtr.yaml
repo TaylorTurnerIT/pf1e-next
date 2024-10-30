@@ -19,6 +19,8 @@ system:
       orc’s. Books sold in different areas may have different footprints,
       depending on what creatures are common to that location.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1123

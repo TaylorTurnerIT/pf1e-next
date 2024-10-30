@@ -73,6 +73,8 @@ system:
       <em>Constitution</em> checks for a subsequent forced march. You can
       benefit from this coffee only once per day.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9410

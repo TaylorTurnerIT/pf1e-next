@@ -16,6 +16,8 @@ system:
       area. The plate is sold wrapped in a thick black cloth to prevent
       accidental light exposure from ruining the plate.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
 type: loot

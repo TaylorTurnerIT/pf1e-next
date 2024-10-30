@@ -11,6 +11,8 @@ system:
       for displaying their dead, and include upholstered cloth liners and a
       hinged lid.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1123

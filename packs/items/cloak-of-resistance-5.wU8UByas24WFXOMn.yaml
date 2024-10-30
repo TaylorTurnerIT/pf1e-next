@@ -28,6 +28,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's
       caster level must be at least three times the cloak's bonus;
       <strong>Cost</strong> 12,500 gp</p>
+  hp:
+    base: 10
   price: 25000
   resizing: true
   slot: shoulders

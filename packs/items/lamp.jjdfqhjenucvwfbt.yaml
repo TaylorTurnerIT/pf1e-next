@@ -33,6 +33,8 @@ system:
       normal light or bright light. A lamp burns for 6 hours on 1 pint of
       <em>oil</em>. You can carry a lamp in one hand.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   scriptCalls:
     - _id: 0BYGlX6CLII8GjkN

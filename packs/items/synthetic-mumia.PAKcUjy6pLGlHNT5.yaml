@@ -21,6 +21,8 @@ system:
       fatigue<br><strong>Damage</strong> 1d2 Wis
       damage</p><h3>Construction</h3><p>Craft (Alchemy) DC 14</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO9444

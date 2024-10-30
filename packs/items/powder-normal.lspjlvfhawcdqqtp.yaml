@@ -12,6 +12,8 @@ system:
       much more effective method is to spread powder on a surface (which takes 1
       full round) and look for footprints.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.01
   sources:
     - id: PZO1115

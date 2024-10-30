@@ -13,6 +13,8 @@ system:
       must make a DC 10 <em>caster level</em> check to restore any <em>hit
       points</em> to the target.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1121

@@ -10,6 +10,8 @@ system:
       <p>This ornate hairnet, fashioned from silk, cloth of gold, and jewels, is
       most commonly worn by royal or aristocratic women.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
 type: loot

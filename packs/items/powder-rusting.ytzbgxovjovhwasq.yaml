@@ -24,6 +24,8 @@ system:
       powder does not affect gold, silver, copper, bronze, brass, or mithral,
       but easily affects iron, steel, and adamantine.</p>
   equipped: false
+  hp:
+    base: 10
   price: 60
   subType: gear
 type: loot

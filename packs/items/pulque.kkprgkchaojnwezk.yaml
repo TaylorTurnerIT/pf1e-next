@@ -9,6 +9,8 @@ system:
       lbs.</p><p>This nutritious milk-colored alcoholic beverage is fermented
       from the heart of the agave or century plant.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
   weight:

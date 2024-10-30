@@ -13,6 +13,8 @@ system:
       goldsmith anvils (10 pounds). Many metalworking tasks are impossible
       without the proper anvil.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

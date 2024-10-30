@@ -12,6 +12,8 @@ system:
       hunt. The gauntlet also has a tassel and a ring attached to the falcon's
       tether.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

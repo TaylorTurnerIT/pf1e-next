@@ -8,6 +8,8 @@ system:
     value: >-
       <p>This net measures 5 feet by 5 feet, and can be used to cover a pit or
       to block Tiny or larger creatures from entering an area.</p>
+  hp:
+    base: 10
   price: 4
   sources:
     - id: PZO1123

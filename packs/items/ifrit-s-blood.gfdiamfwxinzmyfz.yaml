@@ -18,6 +18,8 @@ system:
       takes 1 point of fire damage each round (though its fire <em>immunity</em>
       or <em>resistance</em> still applies).</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1121

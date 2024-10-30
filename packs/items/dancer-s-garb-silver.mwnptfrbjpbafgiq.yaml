@@ -15,6 +15,8 @@ system:
       the bonus on Perform (dance) checks, this benefit functions only when no
       other armor or concealing clothing is worn.</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   sources:
     - id: PZO9481

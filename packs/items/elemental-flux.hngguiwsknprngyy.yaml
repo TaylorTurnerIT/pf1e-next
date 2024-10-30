@@ -14,6 +14,8 @@ system:
       power for 24 hours before becoming inert material. The <em>Craft</em>
       (alchemy) DC to create this is 20.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1121

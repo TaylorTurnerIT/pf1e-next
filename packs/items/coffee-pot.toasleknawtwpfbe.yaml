@@ -14,6 +14,8 @@ system:
       cups of coffee at a time. It can also be used to make <em>tea</em>, steep
       medicinal herbs, or just boil water.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   sources:
     - id: PZO1123

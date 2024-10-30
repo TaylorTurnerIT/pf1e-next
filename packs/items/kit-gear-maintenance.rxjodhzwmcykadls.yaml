@@ -11,6 +11,8 @@ system:
       conditioning <em>oil</em> for leather, two soft cloths, extra leather
       straps, a <em>sewing needle</em>, and a few buttons.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

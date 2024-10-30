@@ -23,6 +23,8 @@ system:
       powder can be countered by <em>sleep</em>, <em>neutralize poison</em>, or
       similar effects.</p>
   equipped: false
+  hp:
+    base: 10
   price: 60
   sources:
     - id: PZO9430

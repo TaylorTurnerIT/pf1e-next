@@ -9,6 +9,8 @@ system:
       trees. Druids harvest mistletoe with specially prepared tools and during
       sacred times of the year.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

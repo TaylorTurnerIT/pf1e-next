@@ -12,6 +12,8 @@ system:
       right temperature, else the eggs get cooked rather than incubated. Some
       variations have a spring- or crank-turned device that turns the eggs.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO9210

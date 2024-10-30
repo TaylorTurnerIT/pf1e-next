@@ -22,6 +22,8 @@ system:
       burning creature or object into a body of water or magically extinguishing
       the flames automatically smothers the fire.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO9422

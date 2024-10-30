@@ -12,6 +12,8 @@ system:
       cover, chapter illustrations, quality paper; it costs 25 gp and weighs 2
       pounds.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1123

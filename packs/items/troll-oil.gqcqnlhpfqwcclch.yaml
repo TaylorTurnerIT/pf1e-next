@@ -14,6 +14,8 @@ system:
       If you take fire or acid damage, the benefits of <em>troll</em> oil are
       suspended for 1 round.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
   weight:

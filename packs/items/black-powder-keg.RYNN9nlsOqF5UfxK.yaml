@@ -15,7 +15,6 @@ system:
         parts:
           - formula: 5d6
             type:
-              custom: ''
               values:
                 - fire
       measureTemplate:
@@ -37,6 +36,8 @@ system:
       a @UUID[Compendium.pf1.items.Item.PtMcbl9zBVnwn0mA]{powder horn} protects
       the powder from explosion.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1000
   sources:
     - id: PZO1123

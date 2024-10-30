@@ -12,6 +12,8 @@ system:
       only affects <em>hardness</em>, not <em>damage reduction</em> or similar
       defenses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO1121

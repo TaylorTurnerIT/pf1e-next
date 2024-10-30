@@ -17,6 +17,8 @@ system:
       decipher the message do so automatically if they consult a copy of the
       same book.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9460

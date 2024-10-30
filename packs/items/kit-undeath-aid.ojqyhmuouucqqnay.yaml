@@ -11,6 +11,8 @@ system:
       <em>antiplague</em>, <em>antitoxin</em>, padzahr, soul stimulant, and
       twitch tonic.</p>
   equipped: false
+  hp:
+    base: 10
   price: 500
   sources:
     - id: PZO9444

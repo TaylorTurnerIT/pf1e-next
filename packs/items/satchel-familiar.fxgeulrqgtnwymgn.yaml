@@ -10,6 +10,8 @@ system:
       stoppers if you need to go underwater) and two receptacles for food and
       water.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1123

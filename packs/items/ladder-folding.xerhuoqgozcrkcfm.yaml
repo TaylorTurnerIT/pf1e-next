@@ -13,6 +13,8 @@ system:
       you to fold it into a 3-foot-by-1-foot-by-1-foot bundle. Folding or
       unfolding it is a standard action.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   subType: gear
   weight:

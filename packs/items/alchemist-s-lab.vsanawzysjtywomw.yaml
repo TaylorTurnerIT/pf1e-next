@@ -17,6 +17,8 @@ system:
       with the Craft (alchemy) skill is assumed to have enough tools to use the
       skill but not enough to get the +2 bonus that the lab provides.</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   sources:
     - id: PZO1123

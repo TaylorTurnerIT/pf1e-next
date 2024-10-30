@@ -12,6 +12,8 @@ system:
       likeness of a specific person- for example, an inquisitor making wanted
       posters of a half-elven witch.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1115

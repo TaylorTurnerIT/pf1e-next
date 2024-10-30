@@ -18,6 +18,8 @@ system:
       victim’s body, dealing lethal damage rather than nonlethal damage.
       Escaping from a rack requires a successful DC 30 Escape Artist check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   sources:
     - id: PZO1135

@@ -12,6 +12,8 @@ system:
       merchant's a few gold pieces, while nobles rarely wear jewelry worth less
       than 100 gp.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

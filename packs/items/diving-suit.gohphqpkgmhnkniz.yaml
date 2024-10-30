@@ -15,5 +15,7 @@ system:
       Damage to the suit (such as from several rounds of combat against slashing
       and piercing attacks) negates the suit's bonus until it is repaired.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

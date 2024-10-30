@@ -9,6 +9,8 @@ system:
       <p>This is a blank, lightweight book with an oilskin cover. It has 50
       paper pages.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1123

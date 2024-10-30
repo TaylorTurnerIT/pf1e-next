@@ -15,8 +15,7 @@ system:
       ridden, but often serve as porters or carriage horses.</p>
   equipped: false
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 75
   size: lg
   sources:

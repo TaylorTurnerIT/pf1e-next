@@ -11,6 +11,8 @@ system:
       them operate as easily as locals. This kit includes a blue book, a city
       <em>map</em> (see above), and fashionable accessories (see above).</p>
   equipped: false
+  hp:
+    base: 10
   price: 55
   subType: gear
   weight:

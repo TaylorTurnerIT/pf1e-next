@@ -17,6 +17,8 @@ system:
       rather than magical in nature, these goggles take up the magic item eye
       slot.</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   sources:
     - id: PZO1121

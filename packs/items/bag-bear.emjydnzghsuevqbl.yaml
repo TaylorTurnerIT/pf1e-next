@@ -11,6 +11,8 @@ system:
       basic precaution when camping in the wild, to prevent <em>bears</em> and
       other predators from rooting through the sack's contents.</p>
   equipped: false
+  hp:
+    base: 10
   price: 80
   sources:
     - id: PZO1121

@@ -12,6 +12,8 @@ system:
       <em>scent</em> for locating creatures do not gain the benefit of this
       ability against a creature affected by a dose of deodorizing agent.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO9410

@@ -39,6 +39,8 @@ system:
       readers who possess ranks in the skill associated with the text can
       benefit from the guide's skill bonuses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
   weight:

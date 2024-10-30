@@ -12,6 +12,8 @@ system:
       grooming tools to keep their enormous mounts and pack <em>animals</em>
       healthy and clean.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9410

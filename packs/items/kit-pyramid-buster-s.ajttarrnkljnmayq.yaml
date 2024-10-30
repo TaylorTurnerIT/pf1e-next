@@ -11,6 +11,8 @@ system:
       synthetic mumia, a <em>flask</em> of <em>alchemist's fire</em>, a
       tangleburn bag, and a pair of sunrods.</p>
   equipped: false
+  hp:
+    base: 10
   price: 310
   sources:
     - id: PZO9444

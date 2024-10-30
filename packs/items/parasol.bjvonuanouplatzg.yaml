@@ -68,5 +68,7 @@ system:
 
       </ul>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

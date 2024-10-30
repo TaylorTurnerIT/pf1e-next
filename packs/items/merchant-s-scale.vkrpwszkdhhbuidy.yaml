@@ -13,6 +13,8 @@ system:
       checks involving items that are valued by weight, including anything made
       of precious metals.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1110

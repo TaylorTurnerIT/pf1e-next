@@ -28,6 +28,8 @@ system:
       on the <em>Heal</em> check. This increases to a +2 <em>alchemical
       bonus</em> on <em>Heal</em> checks to staunch bleeding.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1140

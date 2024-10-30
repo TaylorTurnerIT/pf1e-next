@@ -20,6 +20,8 @@ system:
       the actual necessities of wilderness survival are left to the servants to
       handle.</p>
   equipped: false
+  hp:
+    base: 10
   price: 371
   subType: gear
   weight:

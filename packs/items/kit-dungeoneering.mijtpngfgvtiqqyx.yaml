@@ -55,5 +55,7 @@ system:
       <em>hammer</em> and four pitons, 50 feet of <em>silk rope</em>, two sacks,
       three sunrods, four tindertwigs, and an <em>everburning torch</em>.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

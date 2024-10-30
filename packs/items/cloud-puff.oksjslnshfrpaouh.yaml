@@ -25,6 +25,8 @@ system:
       bonus</em> on saving throws against <em>mind-affecting</em> effects but
       takes a -2 penalty on <em>Wisdom</em>-based skill checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1140

@@ -16,6 +16,8 @@ system:
       or sigil of a noble house or organization. Many organizations provide new
       squires this outfit for free, with the expectation they wear it during
       their duties.</p>
+  hp:
+    base: 10
   price: 5
   slot: clothing
   sources:

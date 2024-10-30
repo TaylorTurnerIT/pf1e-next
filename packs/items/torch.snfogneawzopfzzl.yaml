@@ -28,12 +28,10 @@ system:
         parts:
           - formula: sizeRoll(1, 3, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
           - formula: '1'
             type:
-              custom: ''
               values:
                 - fire
       extraAttacks:
@@ -58,6 +56,8 @@ system:
       that deals bludgeoning damage equal to that of a gauntlet of its size,
       plus 1 point of fire damage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.01
   scriptCalls:
     - _id: X6fUtOgays06HuzF

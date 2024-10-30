@@ -13,6 +13,8 @@ system:
       clan, and family rivalries over the best brew may date back for hundreds
       of years.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.04
   sources:
     - id: PZO9410

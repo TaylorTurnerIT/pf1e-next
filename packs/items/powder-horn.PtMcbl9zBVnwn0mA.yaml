@@ -22,6 +22,8 @@ system:
       end of the horn is useful in funneling the expensive powder carefully into
       the barrel of a firearm.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   sources:
     - id: PZO1123

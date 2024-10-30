@@ -32,6 +32,8 @@ system:
       <em>Acrobatics</em> checks to traverse a narrow surface or the magnifying
       glass's bonus on <em>Appraise</em> checks for detailed items).</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1110

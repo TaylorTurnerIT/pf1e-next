@@ -17,6 +17,8 @@ system:
       30</p>
   equipped: false
   hardness: 5
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1115

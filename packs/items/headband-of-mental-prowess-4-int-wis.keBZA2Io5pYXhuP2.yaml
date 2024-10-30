@@ -44,6 +44,8 @@ system:
       @UUID[Compendium.pf1.spells.743anqr1ahefv8zd]{fox's cunning},
       @UUID[Compendium.pf1.spells.b9ggsagifzk4fwut]{owl's wisdom};
       <strong>Cost</strong> 20,000 gp</p>
+  hp:
+    base: 10
   price: 40000
   resizing: true
   slot: headband

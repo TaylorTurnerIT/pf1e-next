@@ -21,6 +21,8 @@ system:
       ground. This bonus lasts for 24 hours or until you fail a <em>Climb</em>
       or <em>Acrobatics</em> check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9455

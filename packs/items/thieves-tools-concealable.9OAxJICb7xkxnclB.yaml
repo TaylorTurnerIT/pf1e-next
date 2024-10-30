@@ -25,6 +25,8 @@ system:
       function as masterwork thieves tools (granting a +2 <em>circumstance
       bonus</em> on Disable Device checks).</p>
   equipped: false
+  hp:
+    base: 10
   price: 190
   sources:
     - id: PZO1134

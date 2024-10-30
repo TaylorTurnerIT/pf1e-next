@@ -10,6 +10,8 @@ system:
       hard cider to freeze during the winter cold, then removing the ice to
       extract much of the water from the cider and concentrate the alcohol.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.4
   sources:
     - id: PZO1123

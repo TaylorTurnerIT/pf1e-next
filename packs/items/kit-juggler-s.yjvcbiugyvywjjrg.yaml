@@ -11,6 +11,8 @@ system:
       balls, clubs, knives, rings, and torches. It provides a +1 bonus on
       <em>Perform</em> (act or comedy) checks and checks involving juggling.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   subType: gear
   weight:

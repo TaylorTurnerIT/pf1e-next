@@ -26,6 +26,8 @@ system:
       <em>teleportation</em> spell in or teleporting to a cavern with blightburn
       in its walls must succeed at a DC 30 <em>caster level</em> check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5000
   sources:
     - id: PZO9432

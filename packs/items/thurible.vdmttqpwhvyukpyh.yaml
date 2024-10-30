@@ -10,6 +10,8 @@ system:
       creature in the area of this smoke gains a +2 circumstance bonus on
       <em>Fortitude</em> saves to resist inhaled diseases.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
   weight:

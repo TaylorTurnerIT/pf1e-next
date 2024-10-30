@@ -13,6 +13,8 @@ system:
       <em>acid</em>, two flasks of <em>alchemist's fire</em>, and two flasks of
       <em>holy water</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO9455

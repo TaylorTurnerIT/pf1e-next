@@ -11,6 +11,8 @@ system:
       bonus</em> on saves against effects that require hearing, but also cause a
       -5 penalty on hearing-based <em>Perception</em> checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.03
   subType: gear
 type: loot

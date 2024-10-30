@@ -16,6 +16,8 @@ system:
       submersion in large amounts of water, such as swimming, immediately ends
       the effect of the oil.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9487

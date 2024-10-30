@@ -11,6 +11,8 @@ system:
       action</em> but also increasing the caster's effective <em>caster
       level</em> by +1 for that spell.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1121

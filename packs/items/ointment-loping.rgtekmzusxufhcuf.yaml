@@ -18,6 +18,8 @@ system:
       itchy. Crafting this item requires a successful DC 25 <em>Craft</em>
       (alchemy) check.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO90115
   subType: gear

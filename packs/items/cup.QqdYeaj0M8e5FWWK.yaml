@@ -3,6 +3,8 @@ _key: '!items!QqdYeaj0M8e5FWWK'
 img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
 name: Cup
 system:
+  hp:
+    base: 10
   subType: tradeGoods
   tags:
     - Mundane

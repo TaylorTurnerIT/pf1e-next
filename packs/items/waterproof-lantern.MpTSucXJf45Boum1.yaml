@@ -12,6 +12,8 @@ system:
       extinguish its flame. It holds enough air to burn underwater for 5 rounds
       before going dark.</p><hr /><p><strong>Usage</strong>: This is an addon to
       an existing lantern similar to shield spikes to shields.</p>
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

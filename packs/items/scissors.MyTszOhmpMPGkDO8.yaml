@@ -4,6 +4,8 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Scissors
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

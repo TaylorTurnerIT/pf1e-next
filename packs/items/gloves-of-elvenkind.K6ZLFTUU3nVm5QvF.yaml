@@ -24,6 +24,8 @@ system:
       @UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat Casting},
       @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}, creator
       must be an elf; <strong>Cost</strong> 3,750 gp</p>
+  hp:
+    base: 10
   price: 7500
   slot: hands
   sources:

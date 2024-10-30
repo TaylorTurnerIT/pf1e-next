@@ -16,6 +16,8 @@ system:
       musk can be created with a successful DC 20 Craft (alchemy)
       check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 20</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9425

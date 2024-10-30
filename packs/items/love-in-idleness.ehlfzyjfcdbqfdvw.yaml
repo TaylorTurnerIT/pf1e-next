@@ -27,6 +27,8 @@ system:
       <em>mind-affecting</em> effects for the next 2d4 hours. This is a
       <em>poison</em> effect.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO1140

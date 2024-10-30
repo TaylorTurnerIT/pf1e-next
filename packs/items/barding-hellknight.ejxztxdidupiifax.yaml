@@ -20,5 +20,7 @@ system:
       moves at only triple its normal speed when running instead of
       quadruple.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

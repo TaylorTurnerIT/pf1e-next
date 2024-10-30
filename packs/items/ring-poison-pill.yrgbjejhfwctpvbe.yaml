@@ -10,6 +10,8 @@ system:
       action</em>; doing so unseen requires a DC 20 <em>Sleight of Hand</em>
       check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1115

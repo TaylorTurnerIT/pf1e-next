@@ -12,6 +12,8 @@ system:
       schools often customize their sparring gear to feature prestigious colors
       or symbols.</p>
   equipped: false
+  hp:
+    base: 10
   price: 35
   sources:
     - id: PZO9481

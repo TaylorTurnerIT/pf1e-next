@@ -13,6 +13,8 @@ system:
       although the bag is not impervious and can only be completely immersed for
       10 rounds before enough water seeps in to ruin such items.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
   weight:

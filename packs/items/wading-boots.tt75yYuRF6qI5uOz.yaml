@@ -11,6 +11,8 @@ system:
       over clothing or exposed skin. These boots assist in prolonged hikes
       through deep mud or shallow pools, granting the wearer a +1 circumstance
       bonus on Profession (fisher) checks while fishing in shallow water.</p>
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1140

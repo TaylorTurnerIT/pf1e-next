@@ -17,6 +17,8 @@ system:
       focus, tinder to ignite, and at least a fullround action. A magnifying
       glass grants a +2 circumstance bonus on Appraise checks involving any item
       that is small or highly detailed. </p>
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1110

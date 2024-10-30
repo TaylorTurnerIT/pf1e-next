@@ -12,8 +12,7 @@ system:
       <em>Bestiary 3</em>.</p>
   equipped: false
   hp:
-    max: 22
-    value: 22
+    base: 22
   price: 1500
   size: lg
   sources:

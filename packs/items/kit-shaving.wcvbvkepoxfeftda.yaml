@@ -11,6 +11,8 @@ system:
       mirror, a brush, a cup, and enough shaving powder to last a Medium
       humanoid 50 shaves.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   subType: gear
   weight:

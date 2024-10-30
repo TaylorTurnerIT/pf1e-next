@@ -12,6 +12,8 @@ system:
       this kit to draw a map as you travel, you receive a +2 <em>circumstance
       bonus</em> on <em>Survival</em> skill checks to avoid becoming lost.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

@@ -25,6 +25,8 @@ system:
       and conditions or that provide a <em>morale bonus</em>. Doing so grants a
       +1 bonus to the spell's effective <em>caster level</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1140

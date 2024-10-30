@@ -62,5 +62,7 @@ system:
       copper), a length of <em>chain</em> rather than twine, and a metal anchor
       rather than a weight.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

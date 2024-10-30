@@ -20,6 +20,8 @@ system:
       they lose their usefulness until readjusted (a <em>full-round action</em>
       that provokes <em>attacks of opportunity</em>).</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   sources:
     - id: PZO9430

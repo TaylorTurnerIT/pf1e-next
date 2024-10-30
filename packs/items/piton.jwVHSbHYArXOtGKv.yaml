@@ -16,6 +16,8 @@ system:
       <p>A piton is an iron spike with a loop or ring on the end so you can tie
       a rope to it.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

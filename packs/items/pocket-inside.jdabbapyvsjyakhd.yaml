@@ -16,6 +16,8 @@ system:
       <p>The inside pocket is 1 inch deep. Different styles open from the top or
       from the side, and some have button flaps to secure the contents.</p>
   equipped: false
+  hp:
+    base: 10
   price: 4
   subType: gear
 type: loot

@@ -11,6 +11,8 @@ system:
       spellbook contains no spells. A wizard character begins play with a
       spellbook containing the spells he knows.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1123

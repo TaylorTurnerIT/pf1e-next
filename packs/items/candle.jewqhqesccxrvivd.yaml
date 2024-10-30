@@ -31,6 +31,8 @@ system:
       becomes normal light). A candle cannot increase the light level above
       normal light. A candle burns for 1 hour.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.01
   scriptCalls:
     - _id: H62XLSB8fS11kyM9

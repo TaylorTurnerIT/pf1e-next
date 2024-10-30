@@ -24,6 +24,8 @@ system:
       any masterwork tools you possess for the same skill. A perfume kit is
       <em>exhausted</em> after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 40
   sources:
     - id: PZO1134

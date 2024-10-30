@@ -29,6 +29,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{barkskin}, creator's
       caster level must be at least three times the amulet's bonus;
       <strong>Cost</strong> 25,000 gp</p>
+  hp:
+    base: 10
   price: 50000
   resizing: true
   slot: neck

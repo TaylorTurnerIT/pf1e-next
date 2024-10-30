@@ -13,6 +13,8 @@ system:
       of the <em>transmutation</em> school are cast at +1 caster level for the
       purpose of determining duration.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9445

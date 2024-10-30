@@ -24,6 +24,8 @@ system:
       after being applied, crumbling away into harmless powder. This item only
       works on <em>oreads</em> and other creatures with rock-like bodies.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1121

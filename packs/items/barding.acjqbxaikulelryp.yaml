@@ -79,6 +79,8 @@ system:
 
       </table>
   equipped: false
+  hp:
+    base: 10
   price: 80
   subType: gear
   weight:

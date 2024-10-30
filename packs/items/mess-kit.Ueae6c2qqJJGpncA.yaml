@@ -8,6 +8,8 @@ system:
       <p>This kit includes a plate, bowl, cup, fork, knife, and spoon, made of
       wood, horn, or tin. Each item has a handle or small hole, and can be tied
       together using the included leather cord.</p>
+  hp:
+    base: 10
   items:
     75V6g53wDWtG50uT:
       _id: 75V6g53wDWtG50uT
@@ -18,6 +20,8 @@ system:
       name: Fork
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -34,6 +38,8 @@ system:
       name: Bowl
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -50,6 +56,8 @@ system:
       name: Knife
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane
@@ -68,6 +76,8 @@ system:
       name: Plate
       system:
         equipped: false
+        hp:
+          base: 10
         subType: tradeGoods
         tags:
           - Mundane
@@ -83,6 +93,8 @@ system:
       img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
       name: Cup
       system:
+        hp:
+          base: 10
         subType: tradeGoods
         tags:
           - Mundane
@@ -99,6 +111,8 @@ system:
       name: Spoon
       system:
         equipped: false
+        hp:
+          base: 10
         subType: gear
         tags:
           - Mundane

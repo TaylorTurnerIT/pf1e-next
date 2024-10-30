@@ -41,6 +41,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item};
       <strong>Cost</strong> 350 gp</p>
   equipped: false
+  hp:
+    base: 10
   price: 700
   sources:
     - id: PZO9445

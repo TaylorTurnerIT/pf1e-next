@@ -25,6 +25,8 @@ system:
       creature in a goblin mask at best looks like a deformed
       <em>hobgoblin</em>).</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

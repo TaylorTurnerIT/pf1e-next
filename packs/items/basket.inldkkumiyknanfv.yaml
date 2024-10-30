@@ -7,6 +7,8 @@ system:
   description:
     value: <p>This large basket has a lid and holds about 2 cubic feet.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.4
   sources:
     - id: PZO1123

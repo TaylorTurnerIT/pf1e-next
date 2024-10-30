@@ -12,6 +12,8 @@ system:
       +2. The tonic lasts for 10 minutes or until the next time a creature must
       save against the drinker's <em>disease</em> DC, whichever comes first.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO1121

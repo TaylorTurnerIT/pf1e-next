@@ -12,6 +12,8 @@ system:
       is a move action. A scroll box has hardness 5, 5 hit points, a break DC of
       20. A scroll box is water-tight.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

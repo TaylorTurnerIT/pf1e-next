@@ -20,6 +20,8 @@ system:
       bludgeoning damage and 1d6 fire damage); Reflex DC 15 half; multiple
       targets (all targets within 10 feet)</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO9462

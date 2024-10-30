@@ -13,6 +13,8 @@ system:
       eligibility, and give the silk part of the headpiece as a token to suitors
       they favor.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

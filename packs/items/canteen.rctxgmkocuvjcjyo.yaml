@@ -11,6 +11,8 @@ system:
       liquid like a <em>waterskin</em>, but is more resistant to punctures and
       cuts.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   subType: gear
   weight:

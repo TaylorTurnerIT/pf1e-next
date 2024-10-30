@@ -13,6 +13,8 @@ system:
       sunrods, a waterproof bag, and a waterproof hooded lantern with 3 flasks
       of oil.</p>
   equipped: false
+  hp:
+    base: 10
   price: 121
   sources:
     - id: PZO9430

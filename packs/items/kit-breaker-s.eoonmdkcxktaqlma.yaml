@@ -14,6 +14,8 @@ system:
       pints of oil, a portable ram, a dose of rusting powder, 5 tindertwigs, and
       a wire</p>
   equipped: false
+  hp:
+    base: 10
   price: 353
   sources:
     - id: PZO9430

@@ -11,5 +11,7 @@ system:
       cloak or cape, in place. Many organizations provide special brooches as a
       symbol of membership or to honor a special achievement.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

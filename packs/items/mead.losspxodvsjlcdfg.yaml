@@ -9,6 +9,8 @@ system:
       lbs.</p><p>This alcoholic beverage is made by fermenting honey and water.
       It may be flavored with spices, fruit, or hops.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.05
   subType: gear
   weight:

@@ -58,5 +58,7 @@ system:
       25 <em>Perception</em> or DC 20 <em>Profession</em> (gambler) check
       exposes the ruse.</p>
   equipped: false
+  hp:
+    base: 10
   subType: gear
 type: loot

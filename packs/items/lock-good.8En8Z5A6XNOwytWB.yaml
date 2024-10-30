@@ -10,6 +10,8 @@ system:
       type of keyed lock. The DC to open a lock with the Disable Device skill
       depends on the lock’s quality: good (DC 30).</p>
   equipped: false
+  hp:
+    base: 10
   price: 80
   sources:
     - id: PZO1123

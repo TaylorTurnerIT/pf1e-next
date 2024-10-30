@@ -13,6 +13,8 @@ system:
       saw can cut through items with hardness 10 or less. After five uses, the
       abrasive wire is worn smooth and must be replaced (costing 25 gp).</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1123

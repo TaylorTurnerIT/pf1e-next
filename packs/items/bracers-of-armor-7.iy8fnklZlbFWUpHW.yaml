@@ -35,6 +35,8 @@ system:
       caster level must be at least two times that of the bonus placed on the
       bracers, plus any requirements of the armor special abilities;
       <strong>Cost</strong> 24,500 gp</p>
+  hp:
+    base: 10
   price: 49000
   slot: wrists
   sources:

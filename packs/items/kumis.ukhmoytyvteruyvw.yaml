@@ -8,6 +8,8 @@ system:
       <p>This alcoholic beverage, made from fermented horse milk, has
       approximately the same potency as typical beer. It is served cold.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   subType: gear
   weight:

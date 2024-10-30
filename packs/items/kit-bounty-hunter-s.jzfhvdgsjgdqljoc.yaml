@@ -21,6 +21,8 @@ system:
       and includes a footprint <em>book</em>, a <em>tanglefoot bag</em>, and
       masterwork <em>thieves' tools</em>.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9455
   subType: gear

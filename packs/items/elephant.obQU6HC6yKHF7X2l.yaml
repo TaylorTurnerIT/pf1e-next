@@ -14,8 +14,7 @@ system:
       elephants can be found in the <em>Bestiary</em>.</p>
   equipped: false
   hp:
-    max: 93
-    value: 93
+    base: 93
   price: 1000
   size: huge
   sources:

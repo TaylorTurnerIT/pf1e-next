@@ -21,6 +21,8 @@ system:
       nonlethal damage. Escaping from a thumbscrew requires a successful DC 28
       Escape Artist check (DC 30 for a masterwork thumbscrew).</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1135

@@ -13,6 +13,8 @@ system:
       roll for any particular lock. If the roll fails, the key is unable to open
       or close that lock. Inferior skeleton keys may only have a +5 bonus.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

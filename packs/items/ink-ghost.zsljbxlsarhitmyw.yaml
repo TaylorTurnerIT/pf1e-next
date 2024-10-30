@@ -13,6 +13,8 @@ system:
       sufficient for writing a page’s worth of
       characters.</p><h4>Construction</h4><p>Craft (Alchemy) DC 25</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO9481

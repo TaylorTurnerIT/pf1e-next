@@ -18,6 +18,8 @@ system:
       humanoids</em>), but it only gives a +2 bonus on such <em>Heal</em>
       checks. A midwife's kit is exhausted after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

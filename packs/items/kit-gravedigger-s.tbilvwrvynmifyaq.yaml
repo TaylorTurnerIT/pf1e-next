@@ -11,6 +11,8 @@ system:
       cement</em>, a folding shovel, a <em>stubborn nail</em>, and a
       leather-bound copy of a <em>holy text</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 265
   sources:
     - id: PZO9444

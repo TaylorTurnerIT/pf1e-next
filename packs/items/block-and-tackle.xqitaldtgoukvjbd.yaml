@@ -12,6 +12,8 @@ system:
       circumstance bonus on Strength checks to lift heavy objects. Securing the
       pulley requires 1 minute.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

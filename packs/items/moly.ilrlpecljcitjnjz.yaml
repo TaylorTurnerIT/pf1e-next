@@ -28,6 +28,8 @@ system:
       to end a spell as if with <em>dispel magic</em> (<em>caster level</em>
       6th).</p>
   equipped: false
+  hp:
+    base: 10
   price: 1200
   sources:
     - id: PZO1140

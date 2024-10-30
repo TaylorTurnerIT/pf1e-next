@@ -13,6 +13,8 @@ system:
       60-foot radius. It glows for 6 hours, after which the silver tip is burned
       out and worthless.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

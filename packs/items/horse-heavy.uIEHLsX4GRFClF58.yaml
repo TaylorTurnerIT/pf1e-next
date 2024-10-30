@@ -16,8 +16,7 @@ system:
       distances.</p>
   equipped: false
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 200
   size: lg
   sources:

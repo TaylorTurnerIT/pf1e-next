@@ -11,6 +11,8 @@ system:
       used for potion-making and similar activities. A mithral cauldron is
       lighter, and food rarely sticks to it.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2501
   sources:
     - id: PZO1123

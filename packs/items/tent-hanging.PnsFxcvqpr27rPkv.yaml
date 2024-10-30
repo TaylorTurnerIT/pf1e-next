@@ -20,6 +20,8 @@ system:
       Medium creature. Packing up a tent takes half as long as assembling
       it.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1121

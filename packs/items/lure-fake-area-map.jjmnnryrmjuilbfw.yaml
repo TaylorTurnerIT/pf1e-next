@@ -22,6 +22,8 @@ system:
       requires a successful DC 25 Sense Motive check to identify it as
       phony.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9432

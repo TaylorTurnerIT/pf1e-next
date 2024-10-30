@@ -12,6 +12,8 @@ system:
       snuff tend to develop a slight, but still noticeable, gilded tinge to
       their teeth and nails.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9410

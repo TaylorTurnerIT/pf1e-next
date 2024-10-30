@@ -11,6 +11,8 @@ system:
       time, at a rate of about five pages per minute. A stationer then needs to
       cut and trim the pages and bind the book.</p>
   equipped: false
+  hp:
+    base: 10
   price: 250
   sources:
     - id: PZO9410

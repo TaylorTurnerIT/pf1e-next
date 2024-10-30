@@ -14,6 +14,8 @@ system:
       <em>competence bonus</em> on her <em>Handle Animal</em> check to
       successfully combat train an <em>animal</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9410

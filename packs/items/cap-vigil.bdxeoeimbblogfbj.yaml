@@ -29,6 +29,8 @@ system:
       <em>circumstance bonus</em> on saving throws against effects that
       <em>blind</em> or dazzle.</p>
   equipped: false
+  hp:
+    base: 10
   price: 400
   sources:
     - id: PZO9430

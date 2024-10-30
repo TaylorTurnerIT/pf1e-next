@@ -13,6 +13,8 @@ system:
       break easily, making it a simple matter (a <em>standard action</em>) to
       remove these items and walk away with none the wiser.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9410

@@ -14,6 +14,8 @@ system:
       <p>This set of clothes consists of boots, a wool skirt or breeches, a
       sturdy belt, a shirt (perhaps with a vest or jacket), and an ample cloak
       with a hood.</p>
+  hp:
+    base: 10
   price: 1
   slot: clothing
   sources:

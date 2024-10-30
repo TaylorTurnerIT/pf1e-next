@@ -11,6 +11,8 @@ system:
       easily and fits in a handy carrying bag. The chair can support up to 250
       pounds with ease.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1123

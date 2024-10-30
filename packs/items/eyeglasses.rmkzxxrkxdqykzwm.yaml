@@ -8,6 +8,8 @@ system:
       <p>Also known as spectacles, eyeglasses compensate for poor vision or
       magnify small details.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9410

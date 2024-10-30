@@ -24,6 +24,8 @@ system:
       <strong>Spells</strong> <em>cure light wounds</em>, <em>polypurpose
       panacea</em>; <strong>Cost</strong> 4,500 gp</p>
   equipped: false
+  hp:
+    base: 10
   price: 7000
   sources:
     - id: PZO9445

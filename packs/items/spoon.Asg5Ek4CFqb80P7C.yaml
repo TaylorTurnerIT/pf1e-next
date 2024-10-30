@@ -4,6 +4,8 @@ img: icons/tools/cooking/soup-ladle.webp
 name: Spoon
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

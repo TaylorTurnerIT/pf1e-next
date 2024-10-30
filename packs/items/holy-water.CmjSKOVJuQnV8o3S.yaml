@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 2d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -54,6 +53,8 @@ system:
       (making no profit). Holy water is made using the
       @UUID[Compendium.pf1.spells.Item.cyzbticmitktat5v]{bless water} spell.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   proficient: true
   sources:

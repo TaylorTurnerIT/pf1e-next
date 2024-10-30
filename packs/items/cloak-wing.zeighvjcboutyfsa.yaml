@@ -20,6 +20,8 @@ system:
       and 5 <em>hit points</em>. If the wing cloak is <em>broken</em>, the
       <em>Fly</em> DCs to use it increase by +10.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1200
   sources:
     - id: PZO1121

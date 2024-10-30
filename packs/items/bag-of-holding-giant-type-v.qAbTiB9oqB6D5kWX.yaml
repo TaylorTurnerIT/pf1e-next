@@ -29,6 +29,8 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest};
       <strong>Cost</strong> 6,250 gp</p>
+  hp:
+    base: 10
   price: 12500
   sources:
     - id: PZO9093

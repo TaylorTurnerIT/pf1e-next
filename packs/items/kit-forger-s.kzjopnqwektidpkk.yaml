@@ -12,6 +12,8 @@ system:
       counterfeit documents. It grants a +2 <em>circumstance bonus</em> on
       Linguistic checks made for the purpose of making forgeries.</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   subType: gear
   weight:

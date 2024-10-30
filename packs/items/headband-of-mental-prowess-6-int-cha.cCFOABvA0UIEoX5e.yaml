@@ -44,6 +44,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},
       @UUID[Compendium.pf1.spells.743anqr1ahefv8zd]{fox's cunning};
       <strong>Cost</strong> 45,000 gp</p>
+  hp:
+    base: 10
   price: 90000
   resizing: true
   slot: headband

@@ -13,8 +13,7 @@ system:
       2</em>.</p>
   equipped: false
   hp:
-    max: 13
-    value: 13
+    base: 13
   price: 150
   size: lg
   sources:

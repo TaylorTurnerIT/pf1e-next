@@ -31,6 +31,8 @@ system:
       Unlike when shadowcloy is thrown at a single target, this haze does not
       decrease natural darkness to supernatural darkness. One flask of
       shadowcloy fuels a darklight lantern for 1 minute.</p>
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO1121

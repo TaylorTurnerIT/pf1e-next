@@ -20,6 +20,8 @@ system:
       next 24 hours. A dose of violet salt sells for 5 gp and seasons one
       meal.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1138

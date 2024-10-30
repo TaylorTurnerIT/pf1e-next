@@ -11,6 +11,8 @@ system:
       <em>flash powder</em>, a pair of sunrods, four torches, and six
       tindertwigs.</p>
   equipped: false
+  hp:
+    base: 10
   price: 170
   sources:
     - id: PZO9444

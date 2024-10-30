@@ -19,6 +19,8 @@ system:
       half).</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Magic Arms and Armor, true seeing; <strong>Price</strong> 186 gp</p>
   equipped: false
+  hp:
+    base: 10
   price: 266
   sources:
     - id: PZO9091

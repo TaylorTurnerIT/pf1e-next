@@ -23,8 +23,7 @@ system:
       to the surface. These creatures require exotic saddles to ride.</p>
   equipped: false
   hp:
-    max: 22
-    value: 22
+    base: 22
   price: 300
   size: lg
   sources:

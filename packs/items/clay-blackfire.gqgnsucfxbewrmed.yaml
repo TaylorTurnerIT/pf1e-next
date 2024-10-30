@@ -18,6 +18,8 @@ system:
       clay emits warmth for 1 hour before hardening into an unusable lump. A
       newly created brick of blackfire clay is composed of 10 blocks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   subType: gear
   weight:

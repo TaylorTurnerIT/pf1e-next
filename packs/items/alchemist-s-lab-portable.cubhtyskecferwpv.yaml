@@ -16,6 +16,8 @@ system:
       lab} provides a +1 <em>circumstance bonus</em> on <em>Craft</em> (alchemy)
       checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   sources:
     - id: PZO9410

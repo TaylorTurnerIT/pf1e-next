@@ -9,6 +9,8 @@ system:
       Characters using a spyglass take a -1 penalty on Perception skill checks
       per 20 feet of distance to the target, if the target is visible.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1000
   sources:
     - id: PZO1110

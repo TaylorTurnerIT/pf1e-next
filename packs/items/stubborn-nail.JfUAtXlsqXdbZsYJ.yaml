@@ -23,6 +23,8 @@ system:
       piton.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, arcane lock, mending; <strong>Cost</strong> 50 gp</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1123

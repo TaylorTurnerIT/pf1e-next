@@ -13,6 +13,8 @@ system:
       incense, one <em>scroll of augury</em>, and two <em>scrolls of
       prestidigitation</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 290
   sources:
     - id: PZO9444

@@ -13,6 +13,8 @@ system:
       new wardrobe. A traveling noble keeps extra sets for use by temporary
       staff and loaned guards.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   subType: gear
 type: loot

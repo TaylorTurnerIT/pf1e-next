@@ -28,6 +28,8 @@ system:
       <em>alchemical bonus</em> on <em>scent</em>-based <em>Perception</em>
       checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1140

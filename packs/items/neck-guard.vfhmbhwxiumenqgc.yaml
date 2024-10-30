@@ -13,6 +13,8 @@ system:
       stacks with the <em>armor bonus</em> of light or medium <em>armor</em>,
       but it provides no additional bonus when worn with heavy armor.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1121

@@ -12,6 +12,8 @@ system:
       acid descriptor</p><p>Spells with the [acid] descriptor deal +1 acid
       damage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO9445

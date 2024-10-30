@@ -20,6 +20,8 @@ system:
       <p>All of the items in this section are meant to be ingested or applied to
       a wound.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   subType: gear
   weight:

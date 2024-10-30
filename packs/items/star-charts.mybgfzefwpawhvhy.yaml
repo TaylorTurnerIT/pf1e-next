@@ -16,6 +16,8 @@ system:
       <em>Survival</em> checks made to avoid getting lost at night with a clear
       sky.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

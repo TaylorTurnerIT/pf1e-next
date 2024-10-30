@@ -17,6 +17,8 @@ system:
       properly. Larger billow capes take all the penalties resulting from high
       winds, but grant none of the benefits when the wearer falls.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1121

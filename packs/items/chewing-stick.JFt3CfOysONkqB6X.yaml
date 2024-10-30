@@ -4,6 +4,8 @@ img: icons/commodities/wood/kindling-sticks-brown.webp
 name: Chewing Stick
 system:
   equipped: false
+  hp:
+    base: 10
   subType: gear
   tags:
     - Mundane

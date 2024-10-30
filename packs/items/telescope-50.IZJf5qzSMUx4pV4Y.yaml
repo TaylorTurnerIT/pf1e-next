@@ -32,6 +32,8 @@ system:
       minute.</p><table><thead><tr><th>Magnification</th><th>Circumstance
       Bonus</th></tr></thead><tbody><tr><td>×10</td><td>+2</td></tr><tr><td>×50</td><td>+4</td></tr><tr><td>×250</td><td>+6</td></tr></tbody></table>
   equipped: false
+  hp:
+    base: 10
   price: 4000
   sources:
     - id: PZO9449

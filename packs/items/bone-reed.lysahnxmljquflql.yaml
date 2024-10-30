@@ -23,6 +23,8 @@ system:
       rest). A bone reed loses its effectiveness after use. <em>Binding</em> a
       bone reed to a limb requires 1 minute of work.</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   sources:
     - id: PZO1140

@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       name: Attack
@@ -41,6 +40,8 @@ system:
       shovel from its folded state to usable (or vice versa) is 2 full-round
       actions.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1123

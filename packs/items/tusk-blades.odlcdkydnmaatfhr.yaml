@@ -13,6 +13,8 @@ system:
       effects).</p><p>Tusk blades can be enhanced as melee weapons; the
       enhancement is applied to the creature’s gore attack.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9276

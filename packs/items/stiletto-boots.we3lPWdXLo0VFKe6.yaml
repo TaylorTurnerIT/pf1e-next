@@ -13,6 +13,8 @@ system:
       weapon, dealing damage as a
       @UUID[Compendium.pf1.weapons-and-ammo.Item.05NnBuNnkMsaNoXf]{punching
       dagger}.</p>
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO9481

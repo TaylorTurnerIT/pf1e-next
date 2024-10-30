@@ -16,6 +16,8 @@ system:
       masterwork artisan's tools are the perfect tools for the job, so you get a
       +2 circumstance bonus on Craft checks made with them.</p>
   equipped: false
+  hp:
+    base: 10
   price: 55
   sources:
     - id: PZO1110

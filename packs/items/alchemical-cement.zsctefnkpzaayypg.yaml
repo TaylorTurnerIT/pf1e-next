@@ -25,6 +25,8 @@ system:
       stone.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
       15</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

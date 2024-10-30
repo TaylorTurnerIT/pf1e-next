@@ -15,6 +15,8 @@ system:
       <em>leather armor</em>. A kit contains enough tanning solution to create a
       total of 150 pounds of leather items.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
   weight:

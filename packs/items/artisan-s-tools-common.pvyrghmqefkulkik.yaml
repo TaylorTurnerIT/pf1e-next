@@ -10,6 +10,8 @@ system:
       craft. Without them, you have to use improvised tools (–2 penalty on Craft
       checks), if you can do the job at all. </p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1110

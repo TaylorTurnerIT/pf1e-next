@@ -13,6 +13,8 @@ system:
       ink to inscribe a spell or formula into a book costs +10% of the normal
       amount.</p>
   equipped: false
+  hp:
+    base: 10
   price: 40
   sources:
     - id: PZO1121

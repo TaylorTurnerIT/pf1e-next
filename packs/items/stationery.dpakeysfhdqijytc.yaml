@@ -10,6 +10,8 @@ system:
       9-inch-by-6-inch paper, often embossed or engraved with the owner's
       personal seal.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

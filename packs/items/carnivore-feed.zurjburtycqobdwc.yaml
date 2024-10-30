@@ -12,6 +12,8 @@ system:
       <em>tiger</em>, <em>bear</em>, or <em>dog</em>. Larger carnivores might
       require up to 2 to 4 days' worth of carnivore feed per day.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.05
   sources:
     - id: PZO9429

@@ -46,6 +46,8 @@ system:
       relatively fragile, it makes for a very poor substitute for
       <em>rope</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1140

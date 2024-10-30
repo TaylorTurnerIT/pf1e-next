@@ -40,6 +40,8 @@ system:
 
       <p>While looking through the crystal ball, you see things as if affected
       by @Compendium[pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}.</p>
+  hp:
+    base: 10
   price: 80000
   subType: misc
   unidentified:

@@ -15,8 +15,7 @@ system:
       information on griffons can be found in the <em>Bestiary</em>.</p>
   equipped: false
   hp:
-    max: 42
-    value: 42
+    base: 42
   price: 8000
   size: lg
   sources:

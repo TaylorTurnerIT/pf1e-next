@@ -8,6 +8,8 @@ system:
       <p>This ball may be an inflated animal bladder, carved from light wood,
       fabric stuffed with cloth or plant fiber and sewn shut.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.08
   sources:
     - id: PZO1123

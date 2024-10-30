@@ -23,6 +23,8 @@ system:
       crumpling. It does not protect the wearer from injury to other parts of
       her body.</p>
   equipped: false
+  hp:
+    base: 10
   price: 120
   sources:
     - id: PZO9430

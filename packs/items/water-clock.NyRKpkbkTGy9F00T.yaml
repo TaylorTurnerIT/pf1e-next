@@ -11,6 +11,8 @@ system:
       it must be kept still because it marks time by the regulated flow of
       droplets of water.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1000
   sources:
     - id: PZO1110

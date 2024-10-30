@@ -17,6 +17,8 @@ system:
 
       <p>Light fire ink can be created with a DC 25 Craft (alchemy) check.</p>
   equipped: false
+  hp:
+    base: 10
   price: 40
   sources:
     - id: PZO1129

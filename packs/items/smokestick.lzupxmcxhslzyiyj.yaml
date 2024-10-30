@@ -39,6 +39,8 @@ system:
       (M): Increase the radius of the cloud by 5 feet and the duration by 2
       rounds.</li></ul>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9445

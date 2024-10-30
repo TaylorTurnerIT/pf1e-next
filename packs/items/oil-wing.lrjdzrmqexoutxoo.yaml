@@ -12,6 +12,8 @@ system:
 
       <h3>Tools, Devices and Kits</h3>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1121

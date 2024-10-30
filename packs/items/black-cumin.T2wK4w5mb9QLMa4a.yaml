@@ -19,6 +19,8 @@ system:
       resist disease for the following 24 hours. An ounce of black cumin sells
       for 15 gp and seasons 14 meals.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1138

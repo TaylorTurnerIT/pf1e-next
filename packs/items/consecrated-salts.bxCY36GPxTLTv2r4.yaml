@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 2d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -51,6 +50,8 @@ system:
       haunt.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
       30</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   proficient: true
   sources:

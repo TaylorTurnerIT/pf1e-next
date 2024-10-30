@@ -17,6 +17,8 @@ system:
       bonus on Linguistics checks to decipher the cryptic messages. These
       benefits do not stack with those of other items that confer similar
       benefits (such as a talking board).</p>
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1132

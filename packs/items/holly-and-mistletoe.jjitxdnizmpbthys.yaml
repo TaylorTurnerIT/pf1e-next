@@ -8,6 +8,8 @@ system:
       <p>Druids commonly use these plants as divine focuses when casting
       spells.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1110
       pages: 158, 161

@@ -12,8 +12,7 @@ system:
       cubic feet, 50 hit points, break DC 35). Most include a simple inset
       lock.</p>
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 5
   sources:
     - id: PZO1123

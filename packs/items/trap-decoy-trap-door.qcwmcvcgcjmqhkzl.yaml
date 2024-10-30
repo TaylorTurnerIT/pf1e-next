@@ -14,6 +14,8 @@ system:
 
       <p><b>Trap</b> <em>Perception</em> DC +9, <b>CR Modifier</b>: +3</p>
   equipped: false
+  hp:
+    base: 10
   price: 120
   subType: gear
 type: loot

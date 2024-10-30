@@ -34,6 +34,8 @@ system:
       creator's caster level must be at least three times the amulet's bonus,
       plus any requirements of the melee weapon special abilities;
       <strong>Cost</strong> 18,000 gp</p>
+  hp:
+    base: 10
   price: 36000
   slot: neck
   sources:

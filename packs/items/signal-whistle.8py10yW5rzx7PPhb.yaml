@@ -12,6 +12,8 @@ system:
       up to a quarter-mile away. For each quarter-mile beyond,
       <em>Perception</em> checks to hear a whistle take a -2 penalty.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.8
   sources:
     - id: PZO1123

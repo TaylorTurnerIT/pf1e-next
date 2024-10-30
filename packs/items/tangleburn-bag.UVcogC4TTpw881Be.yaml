@@ -16,6 +16,8 @@ system:
       flames may be extinguished as normal. Crafting this item is a DC 30 Craft
       (alchemy) check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 30</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   sources:
     - id: PZO1123

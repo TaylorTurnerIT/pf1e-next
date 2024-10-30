@@ -13,6 +13,8 @@ system:
     value: >-
       <p>Outfitted with concealed pockets, this clothing gives you a +2 bonus on
       hiding small objects on your person.</p>
+  hp:
+    base: 10
   price: 5
   slot: clothing
   sources:

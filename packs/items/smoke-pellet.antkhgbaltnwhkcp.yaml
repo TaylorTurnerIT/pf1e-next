@@ -37,6 +37,8 @@ system:
 
       <p><b>Price</b> 40 gp; <b>Weight</b> -</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   subType: gear
 type: loot

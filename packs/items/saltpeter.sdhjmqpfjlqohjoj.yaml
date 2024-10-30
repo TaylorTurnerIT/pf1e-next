@@ -12,6 +12,8 @@ system:
       fire descriptor</p><p>Spells with the [fire] descriptor deal +1 fire
       damage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 3
   sources:
     - id: PZO9445

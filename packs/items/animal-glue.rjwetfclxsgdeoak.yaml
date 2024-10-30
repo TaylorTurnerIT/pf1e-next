@@ -44,6 +44,8 @@ system:
       it by 1 per 10 minutes. It softens if heated, even with steam, reducing
       the Strength DC needed to break it by 1 per minute.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO1123

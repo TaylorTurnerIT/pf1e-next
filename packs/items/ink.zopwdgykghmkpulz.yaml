@@ -9,6 +9,8 @@ system:
       <p>This vial contains 1 ounce of ink. Ink in colors other than black costs
       twice as much.</p>
   equipped: false
+  hp:
+    base: 10
   price: 8
   sources:
     - id: PZO1123

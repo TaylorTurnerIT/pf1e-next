@@ -16,6 +16,8 @@ system:
       if the other creature is patient enough to wait for the translation.
       <b>Price</b> 50 gp; <b>Weight</b> 2 lbs.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
   weight:

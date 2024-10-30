@@ -10,6 +10,8 @@ system:
       <p>This kit includes a falconry gauntlet, Tiny cage, training whip, and 2
       days' worth of bird feed.</p>
   equipped: false
+  hp:
+    base: 10
   price: 17
   sources:
     - id: PZO9410

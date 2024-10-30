@@ -45,6 +45,8 @@ system:
       being amorphous for 1 round. Crafting a vial of slime slow requires a
       successful DC 20 Craft (alchemy) check.</p>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

@@ -25,6 +25,8 @@ system:
       effects and DCs. Loading a jetcaster with unstable compounds such as acid
       or alchemist’s fire destroys the device.</p>
   equipped: false
+  hp:
+    base: 10
   price: 80
   sources:
     - id: PZO9430

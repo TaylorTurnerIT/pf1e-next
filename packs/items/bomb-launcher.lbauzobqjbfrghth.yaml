@@ -13,6 +13,8 @@ system:
       rocket bomb discovery to 70 feet). Bomb launchers are destroyed when
       used.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1121

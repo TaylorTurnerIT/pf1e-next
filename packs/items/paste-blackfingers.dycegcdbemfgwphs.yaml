@@ -12,6 +12,8 @@ system:
       hours, but the black stains the stuff creates on the user's fingers lasts
       for days. A single dose of this alchemical item costs 50 gp.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9232

@@ -13,6 +13,8 @@ system:
       a hypnotist’s locket can be attached to a belt or worn as a pendant. When
       hanging from a metal chain, a hypnotist’s locket grants a +2 circumstance
       bonus on Diplomacy checks for the hypnotism occult skill unlock.</p>
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1132

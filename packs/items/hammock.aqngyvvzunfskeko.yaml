@@ -12,6 +12,8 @@ system:
       into or out of a hammock is a <em>full-round action</em>. A successful DC
       5 <em>Dexterity</em> check reduces this to a <em>move action</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9410

@@ -12,6 +12,8 @@ system:
       costs only 1.5 squares for every square. Cleats cause damage to any type
       of finished flooring.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1115

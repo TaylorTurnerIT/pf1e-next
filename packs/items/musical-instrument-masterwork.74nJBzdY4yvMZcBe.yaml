@@ -24,6 +24,8 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u]{Perform}
       checks made to perform with the instrument.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1123

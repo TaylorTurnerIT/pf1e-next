@@ -21,6 +21,8 @@ system:
       spoil more quickly, while the citrus juice masks the taste of spoilage and
       also prevents scurvy.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

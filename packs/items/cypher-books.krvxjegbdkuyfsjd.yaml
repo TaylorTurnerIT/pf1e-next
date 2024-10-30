@@ -16,6 +16,8 @@ system:
       it with the cipher book takes as much time as writing the original coded
       message. <b>Price</b> 150 gp; <b>Weight</b> 2 lbs.</p>
   equipped: false
+  hp:
+    base: 10
   price: 150
   subType: gear
   weight:

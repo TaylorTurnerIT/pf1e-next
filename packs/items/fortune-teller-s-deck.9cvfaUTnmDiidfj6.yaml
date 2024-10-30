@@ -22,6 +22,8 @@ system:
       has all the benefits of a quality deck, except it provides a +2
       circumstance bonus on the listed skill checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

@@ -17,6 +17,8 @@ system:
       1d3 points of damage and deliver its contained poison. However, because of
       the fragility of the nib, using the quill in this way destroys it.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO9487

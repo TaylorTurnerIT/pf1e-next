@@ -12,6 +12,8 @@ system:
       illusion school</p><p>The DC of Will saves made to disbelieve a spell of
       the illusion school is increased by +1.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9445

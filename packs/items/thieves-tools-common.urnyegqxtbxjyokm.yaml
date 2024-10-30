@@ -11,6 +11,8 @@ system:
       Device} skill. Without these tools, you must use improvised tools, and you
       take a -2 circumstance penalty on Disable Device checks.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1123

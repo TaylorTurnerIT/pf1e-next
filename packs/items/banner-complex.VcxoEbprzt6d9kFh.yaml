@@ -11,6 +11,8 @@ system:
       field colors and a complex insignia such as a lion or dragon costs 5
       gp.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

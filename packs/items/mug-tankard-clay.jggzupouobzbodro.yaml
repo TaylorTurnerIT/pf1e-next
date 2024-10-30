@@ -8,6 +8,8 @@ system:
       <p>A clay mug or tankard.</p>
       <p><b>Empty Weight</b>: -; <b>Capacity</b>: 1 pint/1 lb.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.02
   sources:
     - id: PZO1110

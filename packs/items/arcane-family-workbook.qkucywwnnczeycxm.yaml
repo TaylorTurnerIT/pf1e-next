@@ -26,6 +26,8 @@ system:
       This bonus increases to +4 if 1d4 hours are spent referencing the
       book.</p>
   equipped: false
+  hp:
+    base: 10
   price: 300
   sources:
     - id: PZO1121

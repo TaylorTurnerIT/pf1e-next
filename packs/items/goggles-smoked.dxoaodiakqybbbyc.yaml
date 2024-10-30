@@ -23,6 +23,8 @@ system:
       penalty on <em>Perception</em> checks while wearing the goggles, and all
       opponents are treated as having concealment (20% miss chance).</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   subType: gear
 type: loot

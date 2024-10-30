@@ -23,6 +23,8 @@ system:
       penalties stack). These penalties persist for as long as the creature is
       equipped with barding stitches.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9410

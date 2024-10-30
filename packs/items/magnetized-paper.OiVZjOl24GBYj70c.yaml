@@ -13,6 +13,8 @@ system:
       only one sheet can be used per
       attempt.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
       15</p>
+  hp:
+    base: 10
   price: 11
   sources:
     - id: PZO1132

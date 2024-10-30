@@ -4,6 +4,8 @@ folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Paladin's
 system:
+  hp:
+    base: 10
   items:
     7wPPgImAuUueCLNr:
       _id: 7wPPgImAuUueCLNr
@@ -21,6 +23,8 @@ system:
             written on thin paper, and with a cover made of <em>canvas</em> or
             thin leather.</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -52,6 +56,8 @@ system:
             it. As long as it stays dry, it can go for months without
             spoiling.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.5
         quantity: 5
         sources:
@@ -85,6 +91,8 @@ system:
             clerics (or by neutral clerics who want to cast evil spells or
             channel negative energy).</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -110,6 +118,8 @@ system:
             carry one-quarter the normal amount when made for Small
             characters.</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -142,6 +152,8 @@ system:
             full-round action. Lighting any other fire with them takes at least
             that long.</p>
         equipped: false
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -167,6 +179,8 @@ system:
             transport. Most people use a <em>blanket</em> with the bedroll to
             stay warm or provide a ground cushion.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.1
         sources:
           - id: PZO1123
@@ -197,6 +211,8 @@ system:
             <p>You can use this thick block of soap to scrub clothes, pots,
             linens, or anything else that might be dirty. A bar of soap has
             approximately 50 uses.</p>
+        hp:
+          base: 10
         price: 0.01
         sources:
           - id: PZO1123
@@ -244,12 +260,10 @@ system:
               parts:
                 - formula: sizeRoll(1, 3, @size)
                   type:
-                    custom: ''
                     values:
                       - bludgeoning
                 - formula: '1'
                   type:
-                    custom: ''
                     values:
                       - fire
             extraAttacks:
@@ -268,6 +282,8 @@ system:
             equal to that of a gauntlet of its size, plus 1 point of fire
             damage.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.01
         quantity: 10
         sources:
@@ -294,6 +310,8 @@ system:
             <p>A typical leather or cloth belt pouch has a leather cord to cinch
             it shut and another to tie it to your belt. It is large enough to
             hold 100–200 coins or two apples.</p>
+        hp:
+          base: 10
         price: 1
         sources:
           - id: PZO1123
@@ -314,6 +332,8 @@ system:
             <p>This kit includes a plate, bowl, cup, fork, knife, and spoon,
             made of wood, horn, or tin. Each item has a handle or small hole,
             and can be tied together using the included leather cord.</p>
+        hp:
+          base: 10
         items:
           75V6g53wDWtG50uT:
             _id: 75V6g53wDWtG50uT
@@ -324,6 +344,8 @@ system:
             name: Fork
             system:
               equipped: false
+              hp:
+                base: 10
               subType: gear
               tags:
                 - Mundane
@@ -340,6 +362,8 @@ system:
             name: Bowl
             system:
               equipped: false
+              hp:
+                base: 10
               subType: gear
               tags:
                 - Mundane
@@ -356,6 +380,8 @@ system:
             name: Knife
             system:
               equipped: false
+              hp:
+                base: 10
               subType: gear
               tags:
                 - Mundane
@@ -374,6 +400,8 @@ system:
             name: Plate
             system:
               equipped: false
+              hp:
+                base: 10
               subType: tradeGoods
               tags:
                 - Mundane
@@ -390,6 +418,8 @@ system:
             name: Cup
             system:
               equipped: false
+              hp:
+                base: 10
               subType: tradeGoods
               tags:
                 - Mundane
@@ -406,6 +436,8 @@ system:
             name: Spoon
             system:
               equipped: false
+              hp:
+                base: 10
               subType: gear
               tags:
                 - Mundane
@@ -432,6 +464,8 @@ system:
             a rounded handle. It can hold enough stew to feed one hungry human
             for one meal.</p>
         equipped: false
+        hp:
+          base: 10
         price: 0.8
         sources:
           - id: PZO1123
@@ -458,8 +492,7 @@ system:
             burst with a DC 23 Strength check.</p>
         equipped: false
         hp:
-          max: 2
-          value: 2
+          base: 2
         price: 1
         sources:
           - id: PZO1123
@@ -483,6 +516,8 @@ system:
             <p>This leather knapsack has one large pocket that closes with a
             buckled strap and holds about 2 cubic feet of material. Some may
             have one or more smaller pockets on the sides.</p>
+        hp:
+          base: 10
         price: 2
         sources:
           - id: PZO1123

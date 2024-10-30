@@ -40,6 +40,8 @@ system:
 
       <p>While looking through the crystal ball, you see things as if affected
       by @Compendium[pf1.spells.nokru6mxk9p3r513]{See Invisibility}.</p>
+  hp:
+    base: 10
   price: 50000
   subType: misc
   unidentified:

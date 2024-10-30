@@ -11,6 +11,8 @@ system:
       their night vision when transitioning from the relative darkness
       belowdecks to the sunlight above.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO9422

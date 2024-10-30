@@ -9,6 +9,8 @@ system:
       <p>A typical bucket has a rope handle and can hold 1–2 gallons of
       liquid.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO1123

@@ -18,6 +18,8 @@ system:
       thick pants or skirt, and boots. This outfit grants a +5 <em>circumstance
       bonus</em> on <em>Fortitude saving throws</em> against exposure to cold
       weather.</p>
+  hp:
+    base: 10
   price: 8
   slot: clothing
   sources:

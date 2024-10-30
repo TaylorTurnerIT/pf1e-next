@@ -17,6 +17,8 @@ system:
       arrows, bolts, or similar ammunition can be enhanced by a single
       application.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9455
   subType: gear

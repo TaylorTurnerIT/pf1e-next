@@ -20,6 +20,8 @@ system:
       instead. The unguent's effects (either beneficial or harmful) last for 1
       minute.</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   sources:
     - id: PZO1121

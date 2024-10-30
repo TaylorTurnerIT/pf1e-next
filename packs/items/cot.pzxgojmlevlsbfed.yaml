@@ -10,6 +10,8 @@ system:
       full-grown human, but folds down into a 4-foot-by-9-inch cylindrical
       bag.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
   weight:

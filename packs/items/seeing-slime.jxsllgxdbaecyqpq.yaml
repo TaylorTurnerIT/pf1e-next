@@ -27,6 +27,8 @@ system:
       herb causes permanent purple blotches on the skin around the user's
       eyes.</p>
   equipped: false
+  hp:
+    base: 10
   price: 160
   sources:
     - id: PZO1140

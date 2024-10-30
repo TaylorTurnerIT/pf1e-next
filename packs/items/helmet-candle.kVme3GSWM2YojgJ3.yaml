@@ -9,6 +9,8 @@ system:
       <p>This device consists of a helmet with a short, thin spike on top upon
       which a @UUID[Compendium.pf1.items.Item.jewqhqesccxrvivd]{candle} is
       stuck, freeing your hands for other tasks.</p>
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1123

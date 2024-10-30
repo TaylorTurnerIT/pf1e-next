@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 3d8 + min(15, @cl)
             type:
-              custom: ''
               values:
                 - positive
       duration:
@@ -44,7 +43,6 @@ system:
         parts:
           - formula: 1d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -126,6 +124,8 @@ system:
       /><p><strong>Usage</strong>: Spells cast via staves can use characters
       caster level. Adjust saving throws and other caster level dependend
       variables in that case.</p>
+  hp:
+    base: 10
   price: 29600
   sources:
     - id: PZO1123

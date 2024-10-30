@@ -10,6 +10,8 @@ system:
       they are made of cold iron, and affect creatures with DR/cold iron
       accordingly.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO9437

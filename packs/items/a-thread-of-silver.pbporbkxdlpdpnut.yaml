@@ -17,6 +17,8 @@ system:
       +4)</li><li>Identify <em>construct</em> creature (<em>Knowledge</em>
       [arcana] +4)</li></ul>
   equipped: false
+  hp:
+    base: 10
   price: 6700
   sources:
     - id: PZO9430

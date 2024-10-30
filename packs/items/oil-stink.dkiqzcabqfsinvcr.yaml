@@ -16,6 +16,8 @@ system:
       <em>Fortitude</em> save or be <em>sickened</em> for 1 round. Creatures
       without the <em>scent</em> ability are not affected by stink oil.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

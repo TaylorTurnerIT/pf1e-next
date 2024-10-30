@@ -16,6 +16,8 @@ system:
 
       <h3>Foods</h3>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

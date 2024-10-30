@@ -11,6 +11,8 @@ system:
       spare pen nibs, a small container of pigment for making <em>ink</em>, a
       tiny knife for cutting quills into pens, a blotter, and a small ruler.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   subType: gear
   weight:

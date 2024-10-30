@@ -8,6 +8,8 @@ system:
       <p><b>Price</b> 1 sp; <b>Weight</b> -</p>
       <p>This metal hook is little more than a stiff, bent needle.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1110

@@ -34,6 +34,8 @@ system:
       while carrying out their commands. A moderate or stronger wind
       extinguishes a burning stick of nightsage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1140

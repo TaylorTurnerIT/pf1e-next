@@ -20,6 +20,8 @@ system:
       sticks, cones, or balls. It’s often burned in religious ceremonies or
       during meditation. A piece of incense burns for 1 hour.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.7
   sources:
     - id: PZO1132

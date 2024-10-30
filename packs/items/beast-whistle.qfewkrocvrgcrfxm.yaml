@@ -22,6 +22,8 @@ system:
       may hear a beast whistle sounded from above the surface if they are close
       enough.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO9454

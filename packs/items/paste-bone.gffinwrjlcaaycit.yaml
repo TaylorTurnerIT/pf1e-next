@@ -26,6 +26,8 @@ system:
       (because of waste and spills) up to 20 smaller applications of
       approximately 2 square inches each.</p>
   equipped: false
+  hp:
+    base: 10
   price: 75
   sources:
     - id: PZO9430

@@ -20,6 +20,8 @@ system:
       provide this effect. An ounce of ground striped nutmeg sells for 100 gp
       and seasons 12 meals.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO1138

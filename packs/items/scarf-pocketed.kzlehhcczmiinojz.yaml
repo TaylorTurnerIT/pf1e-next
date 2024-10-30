@@ -11,6 +11,8 @@ system:
       bonus wearing heavy clothing provides but does stack with bonuses for
       attempting to hide small objects.</p>
   equipped: false
+  hp:
+    base: 10
   price: 8
   sources:
     - id: PZO9410

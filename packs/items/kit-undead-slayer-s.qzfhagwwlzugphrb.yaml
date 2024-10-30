@@ -11,6 +11,8 @@ system:
       hammer, a wooden stake, 2 flasks of holy water, one sunrod, a potion of
       lesser restoration, and a potion of protection from evil.</p>
   equipped: false
+  hp:
+    base: 10
   price: 402
   subType: gear
   weight:

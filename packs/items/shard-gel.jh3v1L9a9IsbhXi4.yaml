@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 1d4
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -47,6 +46,8 @@ system:
       area.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
       20</p>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

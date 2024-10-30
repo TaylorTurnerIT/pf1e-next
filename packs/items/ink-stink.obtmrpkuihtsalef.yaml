@@ -14,6 +14,8 @@ system:
       with stink ink takes twice as long as going through the same amount of
       information written in normal ink.</p>
   equipped: false
+  hp:
+    base: 10
   price: 40
   sources:
     - id: PZO1121

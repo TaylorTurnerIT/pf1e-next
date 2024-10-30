@@ -13,6 +13,8 @@ system:
       loops or rings for tying pouches, a <em>waterskin</em>, a scabbard, and
       similar things a traveling soldier requires.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   subType: gear
   weight:

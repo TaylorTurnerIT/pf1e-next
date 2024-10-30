@@ -41,6 +41,8 @@ system:
       <p>While looking through the crystal ball, you can use
       @Compendium[pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts} (Will DC
       [[10[Base] + 1[SL] + 2[CAM]]] negates) on the subject.</p>
+  hp:
+    base: 10
   price: 51000
   subType: misc
   unidentified:

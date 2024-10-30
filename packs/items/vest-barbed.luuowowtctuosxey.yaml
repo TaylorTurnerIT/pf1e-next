@@ -14,6 +14,8 @@ system:
       sustained enough damage to no longer serve as a threat). The vest can only
       be worn over light armor or no armor.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1115

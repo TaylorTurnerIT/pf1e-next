@@ -21,6 +21,8 @@ system:
       a +2 <em>circumstance bonus</em> on <em>Disguise</em> checks. A disguise
       kit is exhausted after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO1110

@@ -12,6 +12,8 @@ system:
       shut, the creature is impaled on all sides by the iron spikes, immediately
       taking 3d6 points of piercing damage.</p>
   equipped: false
+  hp:
+    base: 10
   price: 500
   sources:
     - id: PZO1135

@@ -11,6 +11,8 @@ system:
       Tobacco is addictive (<em>Fort</em> DC 10 to resist), and long-term users
       suffer <em>Constitution damage</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO9410

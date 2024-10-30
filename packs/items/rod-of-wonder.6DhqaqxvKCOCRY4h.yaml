@@ -70,6 +70,8 @@ system:
       negates).</td></tr></tbody></table><h3>Construction</h3><p><strong>Requirements</strong>
       @UUID[Compendium.pf1.feats.Item.rt2cBQvEU0ANE3z4]{Craft Rod}, confusion,
       creator must be chaotic; <strong>Cost</strong> 6,000 gp</p>
+  hp:
+    base: 10
   price: 12000
   sources:
     - id: PZO1123

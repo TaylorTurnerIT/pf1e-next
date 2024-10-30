@@ -22,6 +22,8 @@ system:
       most plants can live in a portable terrarium indefinitely so long as they
       are properly tended.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   sources:
     - id: PZO9481

@@ -10,6 +10,8 @@ system:
       Blankets are often used in conjunction with bedrolls to provide additional
       warmth or a ground cushion.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO1123

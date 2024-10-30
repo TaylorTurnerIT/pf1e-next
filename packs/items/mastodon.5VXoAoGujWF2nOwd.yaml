@@ -13,8 +13,7 @@ system:
       primarily as mounts. For more information, see the <em>Bestiary</em>.</p>
   equipped: false
   hp:
-    max: 133
-    value: 133
+    base: 133
   price: 2000
   size: huge
   sources:

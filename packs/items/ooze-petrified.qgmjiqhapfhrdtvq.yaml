@@ -23,6 +23,8 @@ system:
       creature that comes in contact with the <em>ooze</em> must succeed at a DC
       12 <em>Reflex</em> save to avoid taking acid damage from it.</p>
   equipped: false
+  hp:
+    base: 10
   price: 80
   sources:
     - id: PZO9430

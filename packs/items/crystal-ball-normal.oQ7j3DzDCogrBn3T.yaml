@@ -37,6 +37,8 @@ system:
       resist its power decreases by 1 for each additional use. Certain crystal
       balls have additional powers that can be used through the crystal ball on
       the target viewed.</p>
+  hp:
+    base: 10
   price: 42000
   subType: misc
   unidentified:

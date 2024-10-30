@@ -20,6 +20,8 @@ system:
   flags:
     dictionary:
       Category: Adventuring Gear
+  hp:
+    base: 10
   price: 40
   sources:
     - id: PZO1140

@@ -13,6 +13,8 @@ system:
       already present and has no effect on the time limit for raising creatures
       from the dead.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
 type: loot

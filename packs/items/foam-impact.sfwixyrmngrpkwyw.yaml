@@ -17,6 +17,8 @@ system:
       impact foam dissolves after 10 minutes or when exposed to at least a
       gallon of water.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   subType: gear
   weight:

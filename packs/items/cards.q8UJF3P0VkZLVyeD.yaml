@@ -10,6 +10,8 @@ system:
       block-printed symbols on thick paper to elaborate, hand-painted works of
       art on waxed vellum, ivory, wood, or even metal.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.1
   sources:
     - id: PZO1123

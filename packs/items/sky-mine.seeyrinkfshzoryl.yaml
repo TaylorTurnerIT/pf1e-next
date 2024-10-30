@@ -20,6 +20,8 @@ system:
       sky mine creates a 50-foot-radius burst of flame that deals 10d6 points of
       fire damage to anything in the area.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9257
   subType: gear

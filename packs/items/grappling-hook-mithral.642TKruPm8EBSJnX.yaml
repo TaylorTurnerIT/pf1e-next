@@ -21,6 +21,8 @@ system:
       hook as a thrown weapon with a range increment of 10 feet. Objects with
       ample places to catch the hook have an AC of 5.</p>
   equipped: false
+  hp:
+    base: 10
   price: 1001
   sources:
     - id: PZO1123

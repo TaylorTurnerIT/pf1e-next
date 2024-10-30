@@ -21,6 +21,8 @@ system:
       until you eat a meal other than the rations or go for a full day without
       eating a day's worth.</p>
   equipped: false
+  hp:
+    base: 10
   price: 2
   sources:
     - id: PZO1123

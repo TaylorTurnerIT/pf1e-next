@@ -33,6 +33,8 @@ system:
       burns for 6 hours on 1 pint of oil. A miner's lantern comes with straps
       for attachment to a helmet or other piece of sturdy headgear, but it can
       also be carried in one hand.</p>
+  hp:
+    base: 10
   price: 15
   scriptCalls:
     - _id: NE8eCx54Y5Ts0gBC

@@ -20,6 +20,8 @@ system:
       resist the effects of hot environments. An ounce of ground sunrise
       cinnamon sells for 15 gp and seasons 10 meals.</p>
   equipped: false
+  hp:
+    base: 10
   price: 15
   sources:
     - id: PZO1138

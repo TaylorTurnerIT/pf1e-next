@@ -18,6 +18,8 @@ system:
       <em>paralyzed</em> creature as a <em>full-round action</em>, similar to
       administering a <em>potion</em>.</p>
   equipped: false
+  hp:
+    base: 10
   price: 45
   subType: gear
 type: loot

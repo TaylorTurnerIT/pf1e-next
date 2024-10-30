@@ -16,6 +16,8 @@ system:
       <p>You can use this thick block of soap to scrub clothes, pots, linens, or
       anything else that might be dirty. A bar of soap has approximately 50
       uses.</p>
+  hp:
+    base: 10
   price: 0.01
   sources:
     - id: PZO1123

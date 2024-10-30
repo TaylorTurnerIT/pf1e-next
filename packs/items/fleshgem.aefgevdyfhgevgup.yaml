@@ -26,6 +26,8 @@ system:
       (<em>hardness</em> 1, 5 hp), but unless the embedded root of the fleshgem
       is removed, the shards grow back 1 week later.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

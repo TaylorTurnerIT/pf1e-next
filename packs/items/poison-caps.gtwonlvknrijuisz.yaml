@@ -19,6 +19,8 @@ system:
       successful bite attack. The cost of the <em>poison</em> is not included in
       the cost of the poison caps.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO9410

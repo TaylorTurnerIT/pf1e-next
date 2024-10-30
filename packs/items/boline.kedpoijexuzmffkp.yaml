@@ -14,6 +14,8 @@ system:
       kit</em>, so you can treat <em>deadly</em> wounds with only a single use
       from a <em>healer's kit</em> rather than two uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO9481

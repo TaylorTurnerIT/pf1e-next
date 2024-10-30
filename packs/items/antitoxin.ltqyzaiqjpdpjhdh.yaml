@@ -32,6 +32,8 @@ system:
       spell on an object.</li></ul><p><sup>(M): the alchemical item is expend as
       a material component.</sup></p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   sources:
     - id: PZO9445

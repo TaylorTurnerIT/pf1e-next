@@ -14,6 +14,8 @@ system:
       require larger portions of meat, and cannot survive on bird feed
       alone.</p>
   equipped: false
+  hp:
+    base: 10
   price: 0.05
   sources:
     - id: PZO9429

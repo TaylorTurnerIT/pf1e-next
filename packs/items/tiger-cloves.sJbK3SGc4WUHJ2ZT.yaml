@@ -22,6 +22,8 @@ system:
       hours after the meal is eaten. A single dose of tiger cloves sells for 25
       gp and seasons one meal.</p>
   equipped: false
+  hp:
+    base: 10
   price: 25
   sources:
     - id: PZO1138

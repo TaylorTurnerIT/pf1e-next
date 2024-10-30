@@ -13,6 +13,8 @@ system:
       key, and a wrist sheath. For Small creatures, the weight of an
       infiltration kit is 9 pounds.</p>
   equipped: false
+  hp:
+    base: 10
   price: 140
   subType: gear
   weight:

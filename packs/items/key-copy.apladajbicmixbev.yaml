@@ -9,6 +9,8 @@ system:
       duplicate that looks exactly like the original requires a skilled smith, a
       DC 25 <em>Craft</em> check, and one day).</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO9410
   subType: gear

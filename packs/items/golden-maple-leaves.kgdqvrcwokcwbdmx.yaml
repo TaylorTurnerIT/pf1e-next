@@ -22,6 +22,8 @@ system:
       single dose of golden maple leaf powder is sufficient to augment the
       crafting of three alchemical items.</p>
   equipped: false
+  hp:
+    base: 10
   sources:
     - id: PZO1121
   subType: gear

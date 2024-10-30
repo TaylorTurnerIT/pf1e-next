@@ -14,6 +14,8 @@ system:
       made to treat <em>poison</em>. An antidote kit is exhausted after 10
       uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 100
   subType: gear
   weight:

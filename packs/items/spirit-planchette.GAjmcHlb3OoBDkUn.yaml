@@ -64,6 +64,8 @@ system:
       <strong>Cost</strong> 2,000 gp (brass spirit planchette), 5,000 gp (cold
       iron spirit planchette), 9,000 gp (silver spirit planchette)</p>
   equipped: false
+  hp:
+    base: 10
   price: 4000
   sources:
     - id: PZO9043

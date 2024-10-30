@@ -40,6 +40,8 @@ system:
       (+5 to <em>Climb</em> DCs).</li></ul><p><sup>(M): the alchemical item is
       expend as a material component.</sup></p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

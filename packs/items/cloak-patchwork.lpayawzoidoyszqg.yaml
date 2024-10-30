@@ -13,6 +13,8 @@ system:
       his repertoire. When a <em>bard</em> retires or dies, he often bequeaths
       his cloak to a young entertainer he mentored or admired.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   subType: gear
   weight:

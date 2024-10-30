@@ -59,6 +59,8 @@ system:
       effect.</li><li>@UUID[Compendium.pf1.spells.Item.vxi9c3xwa83xthka]{Summon
       Swarm} (M): Increase the <em>swarm's</em> distraction DC by 2.</li></ul>
   equipped: false
+  hp:
+    base: 10
   material:
     base:
       value: steel

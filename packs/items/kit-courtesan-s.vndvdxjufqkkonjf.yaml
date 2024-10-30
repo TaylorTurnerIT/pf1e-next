@@ -13,6 +13,8 @@ system:
       poetry, literature, and plays-often focusing on salacious topics and full
       of double entendres-entertain the mind.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1129

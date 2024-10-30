@@ -16,6 +16,8 @@ system:
       viewing you, and an additional check each time a creature interacts with
       you. This kit is <em>exhausted</em> after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 50
   subType: gear
   weight:

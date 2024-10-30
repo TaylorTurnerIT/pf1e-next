@@ -13,6 +13,8 @@ system:
       the GM's discretion, you can use it in settlements near that city for a +1
       bonus.</p>
   equipped: false
+  hp:
+    base: 10
   price: 5
   sources:
     - id: PZO1123

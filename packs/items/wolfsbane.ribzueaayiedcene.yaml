@@ -11,6 +11,8 @@ system:
 
       <h3>Hunting Aids</h3>
   equipped: false
+  hp:
+    base: 10
   price: 0.5
   sources:
     - id: PZO9410

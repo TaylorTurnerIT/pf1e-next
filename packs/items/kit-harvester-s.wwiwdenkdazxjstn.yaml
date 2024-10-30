@@ -18,6 +18,8 @@ system:
 
       <p>A harvester's kit is <em>exhausted</em> after 10 uses.</p>
   equipped: false
+  hp:
+    base: 10
   price: 65
   sources:
     - id: PZO9487

@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 3, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       extraAttacks:
@@ -35,6 +34,8 @@ system:
       ordinary torch, but it does not emit heat or deal fire damage if used as a
       weapon.</p>
   equipped: false
+  hp:
+    base: 10
   price: 110
   scriptCalls:
     - _id: W08BUriKQTZ6gTqH

@@ -13,6 +13,8 @@ system:
       back or by a pack animal. Convincing an animal to cross a portable bridge
       requires the come or heel trick.</p>
   equipped: false
+  hp:
+    base: 10
   price: 200
   subType: gear
   weight:

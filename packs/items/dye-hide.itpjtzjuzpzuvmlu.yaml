@@ -27,6 +27,8 @@ system:
       waterproof and can't be rubbed or burned away. It fades after 1d4+1 days
       unless it's removed earlier by magical means.</p>
   equipped: false
+  hp:
+    base: 10
   price: 20
   sources:
     - id: PZO9454

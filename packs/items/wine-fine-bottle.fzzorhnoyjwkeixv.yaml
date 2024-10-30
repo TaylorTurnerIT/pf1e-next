@@ -12,6 +12,8 @@ system:
       mulled with fruit, spices, honey, and almonds and served as a warming
       beverage during the winter.</p>
   equipped: false
+  hp:
+    base: 10
   price: 10
   sources:
     - id: PZO1123

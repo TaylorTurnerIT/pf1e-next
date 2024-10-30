@@ -27,6 +27,8 @@ system:
       @UUID[Compendium.pf1.spells.usdv1eqvibmxun6x]{bear's endurance},
       @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace};
       <strong>Cost</strong> 5,000 gp</p>
+  hp:
+    base: 10
   price: 10000
   slot: belt
   sources:

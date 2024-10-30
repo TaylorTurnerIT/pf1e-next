@@ -20,6 +20,8 @@ system:
       a DC 24 <em>Strength</em> check to burst. A spider sac is a single-use
       item.</p>
   equipped: false
+  hp:
+    base: 10
   price: 30
   sources:
     - id: PZO1121

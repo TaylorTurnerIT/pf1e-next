@@ -11,6 +11,8 @@ system:
       lantern with 4 flasks of oil, a hammer and 8 pitons, 100 feet of silk
       rope, a grappling hook, and a climber's kit.</p>
   equipped: false
+  hp:
+    base: 10
   price: 174
   subType: gear
   weight:
