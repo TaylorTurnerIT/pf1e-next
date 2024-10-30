@@ -566,11 +566,15 @@
       flex: 3;
     }
 
-    .filter-item {
+    .filter-rule {
       text-align: center;
       font-size: var(--font-size-12);
       border-bottom: 3px solid var(--color-border-light-secondary);
       white-space: nowrap;
+
+      &.special {
+        flex: 0 1.25em;
+      }
 
       &:hover {
         text-shadow: 0 0 4px red;

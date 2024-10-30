@@ -641,7 +641,6 @@ export class ActorSheetPF extends ActorSheet {
    * @private
    */
   _prepareSpellbook(data, spells, bookKey) {
-    const editable = this.isEditable;
     const book = this.actor.system.attributes.spells.spellbooks[bookKey];
 
     const min = book.hasCantrips ? 0 : 1;
@@ -882,7 +881,7 @@ export class ActorSheetPF extends ActorSheet {
     // Activate Item Filters
     const filterLists = html.find(".filter-list");
     filterLists.each(this._initializeFilterItemList.bind(this));
-    filterLists.on("click", ".filter-item", this._onToggleFilter.bind(this));
+    filterLists.on("click", ".filter-rule", this._onToggleFilter.bind(this));
 
     // Search boxes
     {
@@ -2491,7 +2490,7 @@ export class ActorSheetPF extends ActorSheet {
    * @param {Element} ul
    */
   _initializeFilterItemList(_i, ul) {
-    const filters = ul.querySelectorAll(".filter-item");
+    const filters = ul.querySelectorAll(".filter-rule");
     for (const li of filters) {
       const set = (this._filters.sections[li.dataset.category] ??= new Set());
       if (set.has(li.dataset.filter)) li.classList.add("active");
@@ -3734,11 +3733,32 @@ export class ActorSheetPF extends ActorSheet {
       categories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
     }
 
+    // Apply section filters
     for (const { key, sections } of categories) {
       const set = this._filters.sections[key];
+      if (!set) continue;
       for (const section of sections) {
         if (!section) continue;
-        section._hidden = set?.size > 0 && !set.has(section.id);
+
+        // Prepare special filters
+        let min = 0;
+        section._preparedOnly = set.has("prepared");
+        section._hideEmpty = set.has("empty");
+        if (section._preparedOnly) min += 1;
+        if (section._hideEmpty) min += 1;
+
+        const inSet = set.has(section.id);
+
+        section._hidden = set.size > min && !inSet;
+
+        // Special handling for prepared filter
+        if (section._preparedOnly) {
+          section.items = section.items.filter((i) => i.maxCharges > 0);
+        }
+        // Hide empty section if filtered for it
+        if (section._hideEmpty && !inSet && !(section.items?.length > 0)) {
+          section._hidden = true;
+        }
       }
     }
 
@@ -3782,7 +3802,6 @@ export class ActorSheetPF extends ActorSheet {
     const li = event.currentTarget;
     const { category, filter } = li.dataset;
     const set = (this._filters.sections[category] ??= new Set());
-    const filterCount = set.size;
 
     const tabLikeFilters = game.settings.get("pf1", "invertSectionFilterShiftBehaviour")
       ? !event.shiftKey

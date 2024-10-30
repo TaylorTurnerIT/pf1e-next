@@ -311,15 +311,7 @@
 </div>
 
 {{!-- Spellbook Navigation --}}
-<div class="inventory-filters flexrow">
-  {{~> "systems/pf1/templates/internal/item-search.hbs" category=(concat "spells-" bookId)}}
-
-  <ul class="filter-list flexrow" data-category="spellbook-{{bookId}}">
-    {{#each spellbook.sections as |section sid|}}
-    <li class="filter-item" data-category="spellbook-{{../bookId}}" data-filter="level-{{section.level}}">{{section.label}}</li>
-    {{/each}}
-  </ul>
-</div>
+{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spells-" bookId) sections=spellbook.sections prepared=true}}
 
 {{#if spellbook.spellPoints.useSystem}}
 <div class="spell-points-current" data-tooltip-extended="spellbook.{{bookId}}.spellPoints">

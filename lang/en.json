@@ -2342,6 +2342,8 @@
     "TotalItems": "{count} Total Items",
     "FilteredItems": "{count} Filtered Items",
     "SearchFilterPlaceholder": "Search filter…",
+    "FilterPrepared": "Filter out unprepared.",
+    "FilterEmpty": "Filter out empty sections.",
     "QuickInfo": "Quick Info",
     "QuickActions": "Quick Actions",
     "ConvertCurrency": "Convert Currency",

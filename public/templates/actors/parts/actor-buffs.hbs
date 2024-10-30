@@ -28,15 +28,8 @@
 </div>
 
 <hr>
-<div class="inventory-filters flexrow">
-  {{~> "systems/pf1/templates/internal/item-search.hbs" category="buffs"}}
 
-  <ul class="filter-list flexrow" data-category="buffs">
-    {{#each sections as |section sid|}}
-    <li class="filter-item" data-category="buffs" data-filter="{{section.id}}">{{section.label}}</li>
-    {{/each}}
-  </ul>
-</div>
+{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="buffs" sections=sections}}
 
 <section class="buffs-body">
   <ol class="item-groups-list" data-type="buff">

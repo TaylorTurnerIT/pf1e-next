@@ -28,14 +28,7 @@
 {{!-- Inventory Navigation --}}
 <hr>
 
-<div class="inventory-filters flexrow">
-  {{~> "systems/pf1/templates/internal/item-search.hbs" category="inventory"}}
-  <ul class="filter-list flexrow" data-category="inventory">
-    {{#each sections}}
-    <li class="filter-item" data-category="inventory" data-filter="{{id}}">{{label}}</li>
-    {{/each}}
-  </ul>
-</div>
+{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="inventory" sections=sections}}
 
 <section class="inventory-body">
   <ol class="item-groups-list">
