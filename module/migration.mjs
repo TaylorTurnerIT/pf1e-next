@@ -1696,7 +1696,7 @@ const _migrateItemDurability = (itemData, updateData) => {
   const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
   if (!isPhysical) return;
 
-  const max = itemData.system?.hp?.max;
+  const max = itemData.system?.hp?.max ?? 10;
   if (max !== undefined) {
     if (itemData.system?.hp?.base === undefined) {
       updateData["system.hp.base"] = Number(max);

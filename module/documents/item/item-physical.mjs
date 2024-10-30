@@ -18,7 +18,7 @@ export class ItemPhysicalPF extends ItemPF {
     // Convert .hp.value into .hp.offset
     const hp = changed.system?.hp;
     if (hp?.value !== undefined) {
-      let max = this.system.hp.max ?? 0;
+      let max = this.system.hp?.max ?? 0;
       const oldBase = this.system.hp?.base;
       if (hp.base !== undefined && hp.base !== oldBase) {
         max += hp.base - oldBase;
@@ -66,9 +66,20 @@ export class ItemPhysicalPF extends ItemPF {
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
 
+    const extraData = {};
+
     // Items for NPC should be unidentified by default
     if (this.actor?.type === "npc" && data.system?.identified === undefined) {
-      this.updateSource({ "system.identified": false });
+      extraData["system.identified"] = false;
+    }
+
+    // No HP defined, old or new
+    if (data.system.hp?.base === undefined && data.system.hp?.max === undefined) {
+      extraData["system.hp.base"] = 10;
+    }
+
+    if (!foundry.utils.isEmpty(extraData)) {
+      this.updateSource(extraData);
     }
   }
 
@@ -254,7 +265,8 @@ export class ItemPhysicalPF extends ItemPF {
       total: hardness + pf1.config.itemEnhancementMods.hardness * enh,
     };
 
-    itemData.hp.base ||= 0;
+    itemData.hp ??= {};
+    itemData.hp.base ??= 10;
     itemData.hp.offset ||= 0;
     itemData.hp.max = itemData.hp.base + pf1.config.itemEnhancementMods.hp * enh;
     itemData.hp.value = Math.max(0, itemData.hp.max + itemData.hp.offset);

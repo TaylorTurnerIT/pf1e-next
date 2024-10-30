@@ -35,6 +35,7 @@ const TEMPLATE_EXCEPTION_PATHS = {
     "recoverChance",
     "creatureTypes",
     "creatureSubtypes",
+    "hp.base",
   ],
   Component: [],
   Token: [],
