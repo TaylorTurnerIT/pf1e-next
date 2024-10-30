@@ -743,8 +743,8 @@ export class LevelUpForm extends FormApplication {
    * @param {string} formula
    * @returns {Roll}
    */
-  _getHealthRoll(type, formula) {
-    const roll = Roll.defaultImplementation.safeRoll(formula);
+  async _getHealthRoll(type, formula) {
+    const roll = await Roll.defaultImplementation.safeRoll(formula);
     switch (type) {
       case "auto":
       case "max":
@@ -781,7 +781,7 @@ export class LevelUpForm extends FormApplication {
     };
 
     const formula = this._getHealthFormula(cfg.health.type);
-    const roll = this._getHealthRoll(cfg.health.type, formula);
+    const roll = await this._getHealthRoll(cfg.health.type, formula);
 
     const labels = {
       manual: "PF1.LevelUp.Chat.Health.Manual",
@@ -793,7 +793,7 @@ export class LevelUpForm extends FormApplication {
 
     cardData.hp = {
       label: labels[cfg.health.type],
-      roll: roll,
+      roll,
       add: roll.toAnchor().outerHTML,
     };
 
