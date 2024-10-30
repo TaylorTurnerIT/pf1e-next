@@ -623,6 +623,27 @@ declare global {
       pf1PreD20Roll: (roll: D20RollPF, options: Partial<D20ActorRollOptions>) => boolean;
 
       // ------------------------- //
+      //          Party            //
+      // ------------------------- //
+
+      /**
+       * Party rest hook fired just before the configuration is used to rest the actors and pass time.
+       *
+       * @group Party
+       * @param {object} config - Rest configuration object
+       * @returns Explicitly return `false` to prevent party resting.
+       */
+      pf1PrePartyRest: (config: object) => void;
+
+      /**
+       * Party rest hook fired after all actors have rested and time has been passed.
+       *
+       * @group Party
+       * @param {object} config - Rest configuration object
+       */
+      pf1PartyRest: (config: object) => void;
+
+      // ------------------------- //
       //          Combat           //
       // ------------------------- //
 
@@ -752,6 +773,10 @@ export declare const pf1GetRollData: Hooks.StaticCallbacks["pf1GetRollData"];
 
 // D20 Rolls
 export declare const pf1PreD20Roll: Hooks.StaticCallbacks["pf1PreD20Roll"];
+
+// Party
+export declare const pf1PrePartyRest: Hooks.StaticCallbacks["pf1PrePartyRest"];
+export declare const pf1PartyRest: Hooks.StaticCallbacks["pf1PartyRest"];
 
 // Combat
 export declare const pf1CombatTurnSkip: Hooks.StaticCallbacks["pf1CombatTurnSkip"];

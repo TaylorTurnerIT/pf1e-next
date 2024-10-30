@@ -1,0 +1,12 @@
+_id: GQ30ZGJG5IbGqP7F
+_key: '!macros!GQ30ZGJG5IbGqP7F'
+author: HWD3pBdjsmSFiaFZ
+command: |-
+  // Rest All Player Owned Actors
+
+  pf1.utils.party.rest({ actors: game.actors.filter(a => a.hasPlayerOwner) });
+img: icons/svg/sleep.svg
+name: Rest Player Actors
+scope: global
+sort: 0
+type: script

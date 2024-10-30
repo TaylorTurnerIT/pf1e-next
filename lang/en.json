@@ -2561,6 +2561,22 @@
         "Major": "Major",
         "Legacy": "Legacy"
       },
+      "PartyRest": {
+        "Title": "Party Rest",
+        "Watch": "Watch",
+        "Rested": "Party of {people} has fully rested! {hours} hour(s) passed.",
+        "Watches": {
+          "Label": "Watches",
+          "PerShift": "Hours per Shift",
+          "None": "No watches",
+          "Length": "Watch Length",
+          "NoneHint": "No-one is keeping watch.",
+          "Solo": "Solo",
+          "SoloHint": "Singular person stands watch.",
+          "Duo": "Duo",
+          "DuoHint": "Two people stand watch simultaneously.<br>Requires at least 4 people."
+        }
+      },
       "ActionSelector": {
         "Title": "{actor} using {item}"
       },
