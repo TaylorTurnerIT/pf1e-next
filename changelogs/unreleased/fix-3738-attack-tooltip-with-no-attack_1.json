@@ -1,0 +1,5 @@
+{
+  "message": "Combat tab attack column no longer displays tooltip for items that have no attack rolls.",
+  "type": "Bug Fixes",
+  "issue": "3738"
+}
