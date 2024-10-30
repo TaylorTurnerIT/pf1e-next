@@ -2313,7 +2313,7 @@ export class ActorPF extends ActorBasePF {
       this.updateVision(initializeVision, refreshLighting);
     }
 
-    if (sourceUser && changed?.system?.traits?.size?.base) {
+    if (sourceUser && changed?.system?.traits?.size) {
       this.updateTokenSize();
     }
   }
@@ -4359,7 +4359,7 @@ export class ActorPF extends ActorBasePF {
     const carryCapacity = this.system.details?.carryCapacity ?? {};
     const carryStr = this.system.abilities.str.total + carryCapacity.bonus?.total;
     let carryMultiplier = carryCapacity.multiplier?.total;
-    const size = this.system.traits.size.base;
+    const size = Object.keys(pf1.config.sizeChart)[this.system.traits.size.value];
     if (this.system.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
     const table = pf1.config.encumbranceLoads;

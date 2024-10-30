@@ -2473,9 +2473,7 @@ export class ItemPF extends ItemBasePF {
     const isManeuver = action.isCombatManeuver;
 
     // Unreliable melee/ranged identification
-    const sizeBonus = !isManeuver
-      ? pf1.config.sizeMods[rollData.traits.size]
-      : pf1.config.sizeSpecialMods[rollData.traits.size];
+    const sizeBonus = Object.values(!isManeuver ? pf1.config.sizeMods : pf1.config.sizeSpecialMods)[rollData.size] || 0;
 
     // Add size bonus
     if (sizeBonus != 0) describePart(sizeBonus, game.i18n.localize("PF1.Size"), "size", -20);

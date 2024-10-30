@@ -97,13 +97,13 @@ export const registerActorItemAttackTests = () => {
               let prevSize;
               before(async () => {
                 prevSize = actor.system.traits.size.base;
-                await actor.update({ "system.traits.size.base": "tiny" });
+                await actor.update({ "system.traits.size": "tiny" });
                 roll = await items.aLongsword.use({ skipDialog: true });
                 messages.push(roll);
                 rolls = roll.systemRolls.attacks[0];
               });
               after(async () => {
-                await actor.update({ "system.traits.size.base": prevSize });
+                await actor.update({ "system.traits.size": prevSize });
               });
 
               it("should have the correct attack formula", function () {
@@ -121,13 +121,13 @@ export const registerActorItemAttackTests = () => {
               let prevSize;
               before(async () => {
                 prevSize = actor.system.traits.size;
-                await actor.update({ "system.traits.size.base": "huge" });
+                await actor.update({ "system.traits.size": "huge" });
                 roll = await items.aLongsword.use({ skipDialog: true });
                 messages.push(roll);
                 rolls = roll.systemRolls.attacks[0];
               });
               after(async () => {
-                await actor.update({ "system.traits.size.base": prevSize });
+                await actor.update({ "system.traits.size": prevSize });
               });
 
               it("should have the correct attack formula", function () {
