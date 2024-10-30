@@ -698,7 +698,7 @@ export class ItemPF extends ItemBasePF {
         const getTypes = (t) =>
           [
             ...(t.type?.values.map((dt) => pf1.registry.damageTypes.get(dt)?.name || dt) ?? []),
-            ...(t.type?.custom.split(";") ?? []),
+            ...(t.type?.custom ?? []),
           ].filter((t) => !!t);
 
         const types = fullInfo ? action.damage?.parts?.map(getTypes).flat() : getTypes(action.damage?.parts?.[0]);
