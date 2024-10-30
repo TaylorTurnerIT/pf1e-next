@@ -117,6 +117,11 @@ export class CombatPF extends Combat {
         // Mimic core Foundry data
         foundry.utils.setProperty(chatData, "flags.core.initiativeRoll", true);
 
+        // Hide initiative rolls for hidden combatants
+        if (combatant.hidden && ["roll", "publicroll"].includes(rollMode)) {
+          rollMode = "gmroll";
+        }
+
         // Generate message proper via D20RollPF
         chatData = await roll.toMessage(chatData, {
           create: false,

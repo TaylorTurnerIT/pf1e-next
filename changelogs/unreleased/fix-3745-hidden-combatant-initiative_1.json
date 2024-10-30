@@ -1,0 +1,5 @@
+{
+  "message": "Initiative roll for hidden combatants was visible if default roll mode was set to visible, now they're always hidden.",
+  "type": "Bug Fixes",
+  "issue": "3745"
+}
