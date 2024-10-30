@@ -119,7 +119,7 @@ export class ItemSheetPF extends ItemSheet {
 
     /** @type {ItemPF} */
     const item = this.item,
-      itemData = item.system;
+      system = item.system;
 
     const actor = item.actor,
       actorData = actor?.system;
@@ -133,7 +133,7 @@ export class ItemSheetPF extends ItemSheet {
       item,
       document: item, // Reference used by unknown data
       name: item.name,
-      system: itemData,
+      system,
       itemType: game.i18n.localize(CONFIG.Item.typeLabels[item.type]),
       rollData,
       config: pf1.config,
@@ -153,7 +153,7 @@ export class ItemSheetPF extends ItemSheet {
     const isWeapon = item.type === "weapon";
     const isAttack = item.type === "attack";
     const isWeaponLike = isAttack && item.subType === "weapon";
-    const isNaturalAttack = isAttack && itemData.subType === "natural";
+    const isNaturalAttack = isAttack && system.subType === "natural";
     const isClass = item.type === "class";
     const isSpell = item.type === "spell";
     const isImplant = item.type === "implant";
@@ -205,12 +205,12 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     if (item.links.charges) context.inheritCharges = item.links.charges;
-    context.isCharged = !["single", "", undefined].includes(itemData.uses?.per);
+    context.isCharged = !["single", "", undefined].includes(system.uses?.per);
     context.defaultChargeFormula = item.getDefaultChargeFormula();
 
     context.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
     if (!item.isPhysical) delete context.limitedUsePeriods.single;
-    context.isRechargeable = pf1.config.limitedUsePeriodOrder.includes(itemData.uses?.per);
+    context.isRechargeable = pf1.config.limitedUsePeriodOrder.includes(system.uses?.per);
 
     context.isActivatable = !["race", "class", "container", "loot"].includes(item.type);
     context.hasAction = item.hasAction;
@@ -231,8 +231,7 @@ export class ItemSheetPF extends ItemSheet {
       context.aura = {
         strength: auraStrength,
         strengthLabel: pf1.config.auraStrengths[auraStrength],
-        school:
-          pf1.config.spellSchools[itemData.aura.school] || itemData.aura.school || game.i18n.localize("PF1.Unknown"),
+        school: pf1.config.spellSchools[system.aura.school] || system.aura.school || game.i18n.localize("PF1.Unknown"),
       };
 
       context.identify.dc = 15 + rollData.item.cl;
@@ -254,7 +253,7 @@ export class ItemSheetPF extends ItemSheet {
       if (!item.actor) context.hasSpellbook = true; // Not true, but avoids unwanted behaviour.
       else {
         context.hasSpellbook = Object.values(rollData.spells ?? {}).find(
-          (book) => !!book.class && book.class === itemData.tag && book.inUse
+          (book) => !!book.class && book.class === system.tag && book.inUse
         );
       }
     }
@@ -266,11 +265,11 @@ export class ItemSheetPF extends ItemSheet {
     if (context.isPhysical) {
       // Add quantity
       context.descriptionAttributes.push({
-        isNumber: false,
+        isNumber: true,
         isRelative: true,
         name: "system.quantity",
         label: game.i18n.localize("PF1.Quantity"),
-        value: itemData.quantity || 0,
+        value: system.quantity || 0,
         decimals: 0,
         id: "data-quantity",
         constraints: {
@@ -281,13 +280,13 @@ export class ItemSheetPF extends ItemSheet {
 
       // Add weight
       context.descriptionAttributes.push({
-        isNumber: false,
+        isNumber: true,
         isRelative: true,
         name: "system.weight.value",
         label: game.i18n.localize("PF1.Weight"),
-        value: itemData.weight.converted.total,
+        value: system.weight.converted.total,
         fakeValue: true,
-        inputValue: itemData.weight.converted.value,
+        inputValue: system.weight.converted.value,
         decimals: 2,
         tooltip: "weight",
         id: "data-weight-value",
@@ -301,7 +300,7 @@ export class ItemSheetPF extends ItemSheet {
       if (context.isGM) {
         context.descriptionAttributes.push(
           {
-            isNumber: false,
+            isNumber: true,
             isRelative: true,
             name: "system.price",
             label: game.i18n.localize("PF1.Price"),
@@ -315,7 +314,7 @@ export class ItemSheetPF extends ItemSheet {
             },
           },
           {
-            isNumber: false,
+            isNumber: true,
             isRelative: true,
             name: "system.unidentified.price",
             label: game.i18n.localize("PF1.UnidentifiedPriceShort"),
@@ -363,23 +362,25 @@ export class ItemSheetPF extends ItemSheet {
       // Add hit points
       if (!context.isImplant) {
         context.descriptionAttributes.push({
-          isNumber: false,
-          isRelative: true,
           isRange: true,
           label: game.i18n.localize("PF1.HPShort"),
           current: {
+            isNumber: true,
+            isRelative: true,
             name: "system.hp.value",
-            value: itemData.hp?.value || 0,
+            value: system.hp?.value || 0,
             constraints: {
               step: 1,
-              max: itemData.hp?.max || 0,
+              max: system.hp?.max || 0,
             },
           },
           max: {
+            isNumber: true,
+            isRelative: true,
             name: "system.hp.base",
             fakeValue: true,
-            inputValue: itemData.hp.base,
-            value: itemData.hp?.max || 0,
+            inputValue: system.hp.base,
+            value: system.hp?.max || 0,
             constraints: {
               min: 0,
               step: 1,
@@ -389,14 +390,14 @@ export class ItemSheetPF extends ItemSheet {
 
         // Add hardness
         context.descriptionAttributes.push({
-          isNumber: false,
+          isNumber: true,
           isRelative: true,
           label: game.i18n.localize("PF1.Hardness"),
           name: "system.hardness",
           decimals: 0,
-          value: itemData.hardness.total || 0,
+          value: system.hardness.total || 0,
           fakeValue: true,
-          inputValue: itemData.hardness.base,
+          inputValue: this.item._source.system.hardness || 0,
           constraints: {
             min: 0,
             step: 1,
@@ -416,7 +417,7 @@ export class ItemSheetPF extends ItemSheet {
           isBoolean: true,
           name: "system.implanted",
           label: game.i18n.localize("PF1.Implanted"),
-          value: itemData.implanted,
+          value: system.implanted,
           disabled: disableEquipping,
         });
       } else {
@@ -427,7 +428,7 @@ export class ItemSheetPF extends ItemSheet {
           isBoolean: true,
           name: "system.equipped",
           label: game.i18n.localize("PF1.Equipped"),
-          value: itemData.equipped,
+          value: system.equipped,
           disabled: disableEquipping,
         });
       }
@@ -437,7 +438,7 @@ export class ItemSheetPF extends ItemSheet {
         isBoolean: true,
         name: "system.carried",
         label: game.i18n.localize("PF1.Carried"),
-        value: itemData.carried || item.system.implanted || false,
+        value: system.carried || item.system.implanted || false,
         disabled: item.inContainer || item.system.implanted || false,
       });
     }
@@ -449,7 +450,7 @@ export class ItemSheetPF extends ItemSheet {
           isBoolean: true,
           name: "system.broken",
           label: game.i18n.localize("PF1.Broken"),
-          value: itemData.broken,
+          value: system.broken,
           disabled: context.isNaturalAttack,
         });
       }
@@ -460,7 +461,7 @@ export class ItemSheetPF extends ItemSheet {
           isBoolean: true,
           name: "system.masterwork",
           label: game.i18n.localize("PF1.Masterwork"),
-          value: itemData.masterwork,
+          value: system.masterwork,
           disabled: context.isNaturalAttack,
         });
       }
@@ -473,7 +474,7 @@ export class ItemSheetPF extends ItemSheet {
           isBoolean: true,
           name: "system.identified",
           label: game.i18n.localize("PF1.Identified"),
-          value: itemData.identified ?? true,
+          value: system.identified ?? true,
           disabled: !game.user.isGM,
         });
       }
@@ -481,8 +482,8 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare feat specific stuff
     if (item.type === "feat") {
-      context.isClassFeature = itemData.subType === "classFeat";
-      context.isTemplate = itemData.subType === "template";
+      context.isClassFeature = system.subType === "classFeat";
+      context.isTemplate = system.subType === "template";
 
       context.abilityTypes = Object.fromEntries(
         Object.entries(pf1.config.abilityTypes).map(([key, { short, long }]) => [key, `${long} (${short})`])
@@ -491,8 +492,8 @@ export class ItemSheetPF extends ItemSheet {
 
     // Add skill list to items that support them
     // TODO: Make this ask the item itself if they have class skills
-    if (itemData.classSkills || ["class", "feat", "race"].includes(item.type)) {
-      const classSkills = itemData.classSkills ?? {};
+    if (system.classSkills || ["class", "feat", "race"].includes(item.type)) {
+      const classSkills = system.classSkills ?? {};
       // Get all skills
       const skills = foundry.utils.mergeObject(pf1.config.skills, actorData?.skills ?? {}, { inplace: false });
       // Build skill context
@@ -510,7 +511,7 @@ export class ItemSheetPF extends ItemSheet {
     if (isAttack) {
       context.materialCategories = this._prepareMaterialsAndAddons(item);
 
-      context.alignmentTypes = this._prepareAlignments(itemData.alignments);
+      context.alignmentTypes = this._prepareAlignments(system.alignments);
     }
 
     const material = isEquipment ? this.item.system.armor?.material : this.item.system.material;
@@ -524,15 +525,15 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare categories for weapons
     if (isWeaponLike) {
-      itemData.weapon ??= {};
-      itemData.weapon.category ||= "simple";
-      itemData.weapon.type ||= "1h";
+      system.weapon ??= {};
+      system.weapon.category ||= "simple";
+      system.weapon.type ||= "1h";
     }
 
     // Prepare weapon specific stuff
     if (isWeapon || isWeaponLike) {
-      const category = isWeapon ? itemData.subType : itemData.weapon.category;
-      const wsubtype = isWeapon ? itemData.weaponSubtype : itemData.weapon.type;
+      const category = isWeapon ? system.subType : system.weapon.category;
+      const wsubtype = isWeapon ? system.weaponSubtype : system.weapon.type;
 
       switch (category) {
         case "siege":
@@ -543,7 +544,7 @@ export class ItemSheetPF extends ItemSheet {
           context.isRanged = true;
           break;
         default:
-          context.isRanged = wsubtype === "ranged" || itemData.properties?.["thr"] === true;
+          context.isRanged = wsubtype === "ranged" || system.properties?.["thr"] === true;
           break;
       }
     }
@@ -554,8 +555,8 @@ export class ItemSheetPF extends ItemSheet {
         context.weaponCategories.types[k] = v._label;
       }
       let type;
-      if (isWeapon) type = itemData.subType;
-      else if (isWeaponLike) type = itemData.weapon?.category;
+      if (isWeapon) type = system.subType;
+      else if (isWeaponLike) type = system.weapon?.category;
 
       if (type in pf1.config.weaponTypes) {
         for (const [k, v] of Object.entries(pf1.config.weaponTypes[type])) {
@@ -568,7 +569,7 @@ export class ItemSheetPF extends ItemSheet {
     if (isWeapon) {
       context.materialCategories = this._prepareMaterialsAndAddons(item);
 
-      context.alignmentTypes = this._prepareAlignments(itemData.alignments);
+      context.alignmentTypes = this._prepareAlignments(system.alignments);
     }
 
     // Prepare equipment specific stuff
@@ -578,7 +579,7 @@ export class ItemSheetPF extends ItemSheet {
       for (const [k, v] of Object.entries(pf1.config.equipmentTypes)) {
         context.equipmentCategories.types[k] = v._label;
       }
-      const subType = itemData.subType;
+      const subType = system.subType;
       if (subType in pf1.config.equipmentTypes) {
         for (const [k, v] of Object.entries(pf1.config.equipmentTypes[subType])) {
           // Add static targets
@@ -613,14 +614,14 @@ export class ItemSheetPF extends ItemSheet {
     if (context.isSpell) {
       let spellbook = null;
       if (actor) {
-        const bookId = itemData.spellbook;
+        const bookId = system.spellbook;
         spellbook = actorData?.attributes.spells?.spellbooks[bookId];
       }
 
       context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
       context.isPreparedSpell = !context.isSpontaneousLike;
       context.usesSpellpoints = spellbook != null ? spellbook.spellPoints?.useSystem ?? false : false;
-      context.isAtWill = itemData.atWill;
+      context.isAtWill = system.atWill;
       context.spellbooks = actorData?.attributes.spells.spellbooks ?? {};
       context.spellbookChoices = Object.fromEntries(
         Object.entries(context.spellbooks)
@@ -636,14 +637,14 @@ export class ItemSheetPF extends ItemSheet {
 
       // Reverse mapping of pf1.config.divineFocus for readability
       const dfVariants = { DF: 1, MDF: 2, FDF: 3 };
-      itemData.components ??= {};
-      const df = itemData.components.divineFocus;
+      system.components ??= {};
+      const df = system.components.divineFocus;
       // Force intrinsic DF components
-      if (df === dfVariants.MDF) itemData.components.material = true;
-      if (df === dfVariants.FDF) itemData.components.focus = true;
+      if (df === dfVariants.MDF) system.components.material = true;
+      if (df === dfVariants.FDF) system.components.focus = true;
 
       // Generate component list according to spellbook
-      const c = { ...itemData.components };
+      const c = { ...system.components };
       context.components = c;
       if (spellbook) {
         const isDivine = spellbook.kind === "divine";
@@ -658,27 +659,27 @@ export class ItemSheetPF extends ItemSheet {
       // Material for spells to emulate
       context.materialCategories = this._prepareMaterialsAndAddons(item);
 
-      context.alignmentTypes = this._prepareAlignments(itemData.alignments);
+      context.alignmentTypes = this._prepareAlignments(system.alignments);
     }
 
     if (this.item.type === "buff") {
-      context.noDurationTiming = !itemData.duration.units || itemData.duration.units === "turn";
+      context.noDurationTiming = !system.duration.units || system.duration.units === "turn";
     }
 
     // Prepare class specific stuff
     if (isClass) {
-      context.isMythicPath = itemData.subType === "mythic";
+      context.isMythicPath = system.subType === "mythic";
 
-      for (const [a, s] of Object.entries(itemData.savingThrows)) {
+      for (const [a, s] of Object.entries(system.savingThrows)) {
         s.label = pf1.config.savingThrows[a];
       }
-      for (const [a, s] of Object.entries(itemData.fc)) {
+      for (const [a, s] of Object.entries(system.fc)) {
         s.label = pf1.config.favouredClassBonuses[a];
       }
 
-      context.isBaselikeClass = pf1.config.favoredClassTypes.includes(itemData.subType);
-      context.isRacialHD = itemData.subType === "racial";
-      context.isNPCClass = itemData.subType === "npc";
+      context.isBaselikeClass = pf1.config.favoredClassTypes.includes(system.subType);
+      context.isRacialHD = system.subType === "racial";
+      context.isNPCClass = system.subType === "npc";
       context.isPCClass = !context.isNPCClass && !context.isRacialHD;
 
       const healthConfig = game.settings.get("pf1", "healthConfig");
@@ -711,9 +712,9 @@ export class ItemSheetPF extends ItemSheet {
     };
 
     for (const [t, choices] of Object.entries(profs)) {
-      if (!itemData[t]) continue;
+      if (!system[t]) continue;
 
-      const trait = foundry.utils.deepClone(itemData[t]);
+      const trait = foundry.utils.deepClone(system[t]);
       context[t] = trait;
 
       let values = [];
@@ -761,9 +762,9 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     // Prepare stuff for items with context notes
-    if (itemData.contextNotes) {
+    if (system.contextNotes) {
       // TODO: Remove .toObject() and move the supporting data to the datamodel
-      context.contextNotes = itemData.contextNotes.map((cn) => cn.toObject());
+      context.contextNotes = system.contextNotes.map((cn) => cn.toObject());
       const noteTargets = getBuffTargets("contextNotes", { actor, item });
       context.contextNotes.forEach((n) => {
         const target = noteTargets[n.target];
@@ -798,8 +799,8 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     // Parse notes
-    if (itemData.attackNotes) {
-      const value = itemData.attackNotes;
+    if (system.attackNotes) {
+      const value = system.attackNotes;
       foundry.utils.setProperty(context, "notes.attack", value);
     }
 
@@ -817,7 +818,7 @@ export class ItemSheetPF extends ItemSheet {
     if (item.type === "race") {
       // Creature types
       context.raceCreatureTypes = naturalSort(
-        [...(itemData.creatureTypes?.value ?? []), ...(itemData.creatureTypes?.custom ?? [])].map(
+        [...(system.creatureTypes?.value ?? []), ...(system.creatureTypes?.custom ?? [])].map(
           (type) => pf1.config.creatureTypes[type] || type
         )
       );
@@ -862,7 +863,7 @@ export class ItemSheetPF extends ItemSheet {
     };
     const pIdentDesc = description ? enrichHTMLUnrolled(description, enrichOptions) : Promise.resolve();
     pIdentDesc.then((html) => (context.descriptionHTML.identified = html));
-    const unidentDesc = itemData.description?.unidentified;
+    const unidentDesc = system.description?.unidentified;
     const pUnidentDesc = unidentDesc ? enrichHTMLUnrolled(unidentDesc, enrichOptions) : Promise.resolve();
     pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html));
 
@@ -1117,12 +1118,9 @@ export class ItemSheetPF extends ItemSheet {
 
     // Target for relative input handling
     const targetName = event.target?.name;
-    const targetIsRelative = event.target?.classList.contains("relative");
 
     // Handle relative input
     function relativeInput(key, { min = -Infinity, max = Infinity, current, quantity = false, decimals = 0 } = {}) {
-      if (!targetIsRelative) return;
-
       let value = foundry.utils.getProperty(system, key);
       if (value === undefined) return null;
 

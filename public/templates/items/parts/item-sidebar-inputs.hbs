@@ -9,7 +9,7 @@
       min="{{min}}" step="{{step}}" max="{{max}}"
       {{/with}}
       {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
-      {{#if isNumber}}
+      {{#if (and isNumber (not isRelative))}}
       value="{{numberFormat value decimals=decimals}}"
       {{else}}
       type="text" value="{{value}}"

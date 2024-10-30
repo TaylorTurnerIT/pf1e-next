@@ -212,6 +212,8 @@ export class ItemPhysicalPF extends ItemPF {
     itemData.weight.value ??= 0;
     itemData.weight.total = 0;
     itemData.weight.converted ??= {};
+
+    this.prepareDurability();
   }
 
   /** @override */
@@ -219,8 +221,6 @@ export class ItemPhysicalPF extends ItemPF {
     super.prepareDerivedData();
 
     this.prepareWeight();
-
-    this.prepareDurability();
 
     // Physical items
     if (this.isPhysical && this.showUnidentifiedData) {
@@ -258,7 +258,7 @@ export class ItemPhysicalPF extends ItemPF {
     const itemData = this.system;
 
     const enh = itemData.enh || 0;
-    const hardness = itemData.hardness || 0;
+    const hardness = this._source.system.hardness || 0;
 
     itemData.hardness = {
       base: hardness,
