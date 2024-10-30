@@ -428,7 +428,9 @@ export class ActorSheetPF extends ActorSheet {
     result.isSingleUse = item.isSingleUse;
     result.isCharged = item.isCharged;
     result.hasResource = result.isCharged && !result.isSingleUse;
-    result.hasUses = result.uses?.max > 0;
+    result.charges = item.charges;
+    result.maxCharges = item.maxCharges;
+    result.hasUses = result.maxCharges > 0;
 
     const defaultAction = item.defaultAction;
     const rollData = defaultAction?.getRollData() ?? item.getRollData();
@@ -1058,17 +1060,17 @@ export class ActorSheetPF extends ActorSheet {
     // Set item charges
     html
       .find(".inventory-body .item-uses span.text-box.value")
-      .on("wheel", this._setFeatUses.bind(this))
+      .on("wheel", this._setItemUses.bind(this))
       .on("click", (event) => {
-        this._onSpanTextInput(event, this._setFeatUses.bind(this));
+        this._onSpanTextInput(event, this._setItemUses.bind(this));
       });
 
     // Set attack charges
     html
       .find(".attacks-body .item-uses span.text-box.value")
-      .on("wheel", this._setFeatUses.bind(this))
+      .on("wheel", this._setItemUses.bind(this))
       .on("click", (event) => {
-        this._onSpanTextInput(event, this._setFeatUses.bind(this));
+        this._onSpanTextInput(event, this._setItemUses.bind(this));
       });
 
     // Dynamic tooltips
@@ -1113,9 +1115,9 @@ export class ActorSheetPF extends ActorSheet {
 
     html
       .find(".feats-body .item-uses span.text-box.value")
-      .on("wheel", this._setFeatUses.bind(this))
+      .on("wheel", this._setItemUses.bind(this))
       .on("click", (event) => {
-        this._onSpanTextInput(event, this._setFeatUses.bind(this));
+        this._onSpanTextInput(event, this._setItemUses.bind(this));
       });
 
     /* -------------------------------------------- */
@@ -2562,22 +2564,37 @@ export class ActorSheetPF extends ActorSheet {
     }
   }
 
-  _setFeatUses(event) {
+  _setItemUses(event) {
     if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
+    const el = event.currentTarget;
+
+    this._mouseWheelAdd(event, el);
+
+    // Update on lose focus
+    if (event.originalEvent instanceof MouseEvent) {
+      el.addEventListener("pointerleave", this._commitItemUsesBound, { passive: true, once: true });
+    } else {
+      this._commitItemUses(event);
+    }
+  }
+
+  /**
+   * Commit changes from {@link _setItemUses}
+   *
+   * @internal
+   * @param {Event} event
+   * @returns {Promise}
+   */
+  async _commitItemUses(event) {
     const el = event.currentTarget;
     const itemId = el.closest(".item").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    this._mouseWheelAdd(event, el);
-
     const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
-    this.setItemUpdate(item.id, "system.uses.value", value);
 
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", () => this._updateItems(), { passive: true, once: true });
-    } else this._updateItems();
+    return item.addCharges(value - item.charges);
   }
+  _commitItemUsesBound = this._commitItemUses.bind(this); // To avoid multiple anonymous function registrations
 
   _setSpellUses(event) {
     if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
@@ -2589,6 +2606,7 @@ export class ActorSheetPF extends ActorSheet {
 
     const prevValue = item.system.preparation?.value ?? 0;
     const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
+
     this.setItemUpdate(item.id, "system.preparation.value", value);
     if (prevValue < value) {
       const maxValue = item.system.preparation.max ?? 0;
@@ -2600,6 +2618,7 @@ export class ActorSheetPF extends ActorSheet {
       el.addEventListener("pointerleave", () => this._updateItems(), { passive: true, once: true });
     } else this._updateItems();
   }
+
   _setMaxSpellUses(event) {
     if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
     const el = event.currentTarget;
@@ -3513,7 +3532,7 @@ export class ActorSheetPF extends ActorSheet {
    * @returns {boolean}
    */
   _applySectionFilter(item, section) {
-    if (!section.filters) throw new Error(`Section "${section.path}" lacks filters`);
+    if (!section.filters) return false;
     return section.filters.some((filter) => {
       if (filter.type === item.type) {
         return filter.subTypes?.includes(item.subType) ?? true;
@@ -3660,7 +3679,7 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     // Attacks
-    const attackSections = Object.values(pf1.config.sheetSections.combat)
+    let attackSections = Object.values(pf1.config.sheetSections.combat)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
 
@@ -3672,6 +3691,22 @@ export class ActorSheetPF extends ActorSheet {
         section.items.push(i);
       }
     }
+
+    // Add secondary references to items in certain sections
+    const cweapons = attackSections.find((c) => c.id === "weapon");
+    if (cweapons) cweapons.items = items.filter((i) => i.type === "weapon" && i.document.system.showInCombat);
+    const cspells = attackSections.find((c) => c.id === "spell");
+    if (cspells) cspells.items = spells.filter((i) => i.document.system.showInCombat);
+    const feats = other.filter((i) => i.type === "feat" && i.document.system.showInCombat);
+    const cfeat = attackSections.find((c) => c.id === "feat");
+    if (cfeat) cfeat.items = feats.filter((i) => i.subType === "feat");
+    const classfeat = attackSections.find((c) => c.id === "classFeat");
+    if (classfeat) classfeat.items = feats.filter((i) => i.subType === "classFeat");
+    const racefeat = attackSections.find((c) => c.id === "racial");
+    if (racefeat) racefeat.items = feats.filter((i) => i.subType === "racial");
+
+    // Hide empty sections if they're marked to be hidden
+    attackSections = attackSections.filter((i) => !(i.hideEmpty && !(i.items?.length > 0)));
 
     // Classes
     const classSections = Object.values(pf1.config.sheetSections.classes)

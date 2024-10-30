@@ -58,3 +58,11 @@
   {{localize "PF1.Quickbar"}}
 </label>
 {{/if}}
+
+{{! Combat Tab }}
+{{#if showInCombat}}
+<label class="descriptor checkbox quick-combat" data-tooltip="PF1.QuickCombatHint">
+  <input type="checkbox" name="system.showInCombat" {{checked system.showInCombat}}>
+  {{localize "PF1.QuickCombat"}}
+</label>
+{{/if}}

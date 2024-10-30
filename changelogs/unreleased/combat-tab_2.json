@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.config.sheetSections.combat.weapon` id was changed to `weaponLike` to accommodate including actual weapons.",
+  "type": "API",
+  "issue": ""
+}

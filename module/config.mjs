@@ -2942,13 +2942,18 @@ export const sheetSections = {
   },
   combat: {
     weapon: {
+      label: "PF1.InventoryWeapons",
+      hideEmpty: true,
+      sort: 1_000,
+    },
+    weaponLike: {
       label: "PF1.Subtypes.Item.attack.weapon.Plural",
       filters: [{ type: "attack", subTypes: ["weapon"] }],
       interface: {
         create: true,
       },
       create: { type: "attack", system: { subType: "weapon", proficient: true } },
-      sort: 1_000,
+      sort: 1_100,
     },
     natural: {
       label: "PF1.Subtypes.Item.attack.natural.Plural",
@@ -2959,6 +2964,11 @@ export const sheetSections = {
       create: { type: "attack", system: { subType: "natural" } },
       sort: 2_000,
     },
+    classFeat: {
+      label: "PF1.Subtypes.Item.feat.classFeat.Plural",
+      hideEmpty: true,
+      sort: 3_000,
+    },
     ability: {
       label: "PF1.Subtypes.Item.attack.ability.Plural",
       filters: [{ type: "attack", subTypes: ["ability"] }],
@@ -2966,7 +2976,17 @@ export const sheetSections = {
         create: true,
       },
       create: { type: "attack", system: { subType: "ability" } },
-      sort: 3_000,
+      sort: 3_100,
+    },
+    feat: {
+      label: "PF1.Subtypes.Item.feat.feat.Plural",
+      hideEmpty: true,
+      sort: 3_200,
+    },
+    racial: {
+      label: "PF1.Subtypes.Item.feat.racial.Plural",
+      hideEmpty: true,
+      sort: 4_000,
     },
     racialAbility: {
       label: "PF1.Subtypes.Item.attack.racialAbility.Plural",
@@ -2975,7 +2995,12 @@ export const sheetSections = {
         create: true,
       },
       create: { type: "attack", system: { subType: "racialAbility" } },
-      sort: 4_000,
+      sort: 4_100,
+    },
+    spell: {
+      label: "PF1.Spells",
+      hideEmpty: true,
+      sort: 8_000,
     },
     item: {
       label: "PF1.Subtypes.Item.attack.item.Plural",
@@ -2984,7 +3009,7 @@ export const sheetSections = {
         create: true,
       },
       create: { type: "attack", system: { subType: "item" } },
-      sort: 5_000,
+      sort: 10_000,
     },
     misc: {
       label: "PF1.Subtypes.Item.attack.misc.Plural",
@@ -2993,7 +3018,7 @@ export const sheetSections = {
         create: true,
       },
       create: { type: "attack", system: { subType: "misc" } },
-      sort: 6_000,
+      sort: 16_000,
     },
   },
   inventory: {
