@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -59,6 +58,8 @@ system:
       powder, along with either pellets or a bullet, or it can hold a single
       alchemical cartridge.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

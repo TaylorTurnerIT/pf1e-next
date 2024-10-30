@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -53,8 +52,7 @@ system:
       prickly edge on one of its sides.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

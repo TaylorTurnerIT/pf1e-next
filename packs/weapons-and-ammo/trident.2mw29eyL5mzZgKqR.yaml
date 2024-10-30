@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -44,7 +43,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -62,8 +60,7 @@ system:
       weapon can be thrown.</p>
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

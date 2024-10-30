@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(3, 10, @size)
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -59,6 +58,8 @@ system:
       explosion destroys the rocket springal. One use of rocket springal
       ammunition costs 500 gp and weighs 30 pounds.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

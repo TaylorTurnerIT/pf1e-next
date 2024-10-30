@@ -18,8 +18,7 @@ system:
   extraType: siege
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 500
   sources:
     - id: PZO9434

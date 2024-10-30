@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -39,6 +38,8 @@ system:
       creature you threaten.</p>
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel

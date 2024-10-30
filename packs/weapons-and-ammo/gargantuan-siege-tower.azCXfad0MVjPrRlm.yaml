@@ -51,8 +51,7 @@ system:
       Complement</h3><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Soldiers</strong></p></td></tr><tr><td><p>Large</p></td><td><p>5</p></td></tr><tr><td><p>Huge</p></td><td><p>10</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>50</p></td></tr><tr><td><p>Colossal</p></td><td><p>200</p></td></tr></tbody></table>
   hardness: 5
   hp:
-    max: 640
-    value: 640
+    base: 640
   material:
     base:
       value: steel

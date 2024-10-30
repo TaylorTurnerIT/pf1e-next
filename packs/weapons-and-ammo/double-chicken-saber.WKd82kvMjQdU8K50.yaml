@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -39,8 +38,7 @@ system:
       an opponent's hands.</p>
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

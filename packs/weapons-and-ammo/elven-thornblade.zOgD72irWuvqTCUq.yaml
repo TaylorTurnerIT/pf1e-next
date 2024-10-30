@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -44,8 +43,7 @@ system:
       hits.</p>
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

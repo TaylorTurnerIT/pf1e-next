@@ -45,8 +45,7 @@ system:
       ft.</td></tr></tbody></table>
   hardness: 10
   hp:
-    max: 240
-    value: 240
+    base: 240
   material:
     base:
       value: steel

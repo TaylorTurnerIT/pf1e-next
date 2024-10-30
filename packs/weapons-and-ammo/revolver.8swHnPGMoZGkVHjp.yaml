@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -50,6 +49,8 @@ system:
       required), readying the next chamber for firing. A revolver uses metal
       cartridges as ammunition.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

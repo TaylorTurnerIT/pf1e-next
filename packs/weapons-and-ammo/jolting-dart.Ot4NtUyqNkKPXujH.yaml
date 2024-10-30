@@ -19,12 +19,10 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -44,8 +42,7 @@ system:
       jolting dart. Once thrown, the dart is destroyed.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

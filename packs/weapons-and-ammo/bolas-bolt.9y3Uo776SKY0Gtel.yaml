@@ -24,8 +24,7 @@ system:
   extraType: bolt
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 20
   sources:
     - id: PZO1130

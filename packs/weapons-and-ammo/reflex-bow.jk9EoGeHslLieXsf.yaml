@@ -23,7 +23,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -53,8 +52,7 @@ system:
       apply to both longbows and shortbows also apply to reflex bows.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: wood

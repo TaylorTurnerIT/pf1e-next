@@ -22,7 +22,6 @@ system:
         parts:
           - formula: sizeRoll(3, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -54,8 +53,7 @@ system:
       pounds.</p>
   hardness: 5
   hp:
-    max: 100
-    value: 100
+    base: 100
   material:
     base:
       value: steel

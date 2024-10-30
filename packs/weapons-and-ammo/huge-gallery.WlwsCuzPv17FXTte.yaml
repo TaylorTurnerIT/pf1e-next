@@ -51,8 +51,7 @@ system:
       one has 625 hit points.</p>
   hardness: 5
   hp:
-    max: 120
-    value: 120
+    base: 120
   material:
     base:
       value: steel

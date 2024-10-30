@@ -15,8 +15,7 @@ system:
   extraType: slingBullet
   hardness: 1
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 10
   subType: ammo
   unidentified:

@@ -17,8 +17,7 @@ system:
   extraType: slingBullet
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 0.005
   quantity: 10
   sources:

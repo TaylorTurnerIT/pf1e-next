@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -46,7 +45,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -68,8 +66,7 @@ system:
       made to conceal a dagger on your body.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

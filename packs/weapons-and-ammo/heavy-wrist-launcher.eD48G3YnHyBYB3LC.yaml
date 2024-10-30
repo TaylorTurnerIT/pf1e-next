@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -41,8 +40,7 @@ system:
       hand crossbows, you are also proficient with heavy wrist launchers.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

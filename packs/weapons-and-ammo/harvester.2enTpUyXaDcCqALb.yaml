@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(2, 8, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -50,8 +49,7 @@ system:
       of 5 and 50 hit points.</p><p>A harvester is a Large siege engine.</p>
   hardness: 5
   hp:
-    max: 50
-    value: 50
+    base: 50
   material:
     base:
       value: steel

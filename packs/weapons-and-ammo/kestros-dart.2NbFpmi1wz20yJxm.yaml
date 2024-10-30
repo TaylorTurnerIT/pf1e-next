@@ -16,8 +16,7 @@ system:
   extraType: dart
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 0.5
   quantity: 10
   sources:

@@ -37,7 +37,6 @@ system:
         parts:
           - formula: '1'
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -60,8 +59,7 @@ system:
       spell's level. The Escape Artist DC to escape a snag net is 22.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

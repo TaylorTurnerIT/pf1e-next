@@ -30,8 +30,7 @@ system:
   extraType: gunBullet
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 10
   recoverChance: 0
   sources:

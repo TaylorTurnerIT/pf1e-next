@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -60,6 +59,8 @@ system:
       awkward construction, a buckler gun is always considered an off-handed
       weapon.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

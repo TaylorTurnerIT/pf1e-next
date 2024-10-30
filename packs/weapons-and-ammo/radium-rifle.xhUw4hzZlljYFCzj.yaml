@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 10, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -66,6 +65,8 @@ system:
       cartridge.</p>
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel

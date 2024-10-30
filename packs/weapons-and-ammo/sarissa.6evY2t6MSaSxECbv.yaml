@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -48,6 +47,8 @@ system:
       sarissa's reach in a cone pointed upward.</p>
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel

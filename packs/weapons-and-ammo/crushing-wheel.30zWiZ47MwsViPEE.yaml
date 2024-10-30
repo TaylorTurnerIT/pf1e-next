@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(4, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -48,6 +47,8 @@ system:
       of 10 and 100 hit points.</p><p>A crushing wheel is a Large siege
       engine.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

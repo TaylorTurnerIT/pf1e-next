@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(8, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -53,8 +52,7 @@ system:
       balls cost 45 gp and weigh 30 pounds each.</p>
   hardness: 10
   hp:
-    max: 140
-    value: 140
+    base: 140
   material:
     base:
       value: steel

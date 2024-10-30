@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(8, 6, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -51,6 +50,8 @@ system:
       Hotchkiss 6 pounder is a Medium weapon and has hardness 10 and 70 hit
       points. Hotchkiss HE shells cost 25 gp each and weigh 6 pounds each."</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -53,8 +52,7 @@ system:
       sharp point.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

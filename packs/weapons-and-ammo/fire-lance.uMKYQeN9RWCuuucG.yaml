@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -51,6 +50,8 @@ system:
       javelin and 2 doses of black powder as ammunition.</p>
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel

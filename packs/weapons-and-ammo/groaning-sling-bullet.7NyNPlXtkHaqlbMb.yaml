@@ -13,8 +13,7 @@ system:
   extraType: slingBullet
   hardness: 10
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 0.2
   sources:
     - id: PZO9410

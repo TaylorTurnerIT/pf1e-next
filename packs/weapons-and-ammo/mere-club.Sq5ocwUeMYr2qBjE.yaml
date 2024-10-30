@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -38,8 +37,7 @@ system:
       is a short, flat-sided, sharp-pointed club.</p>
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: stone

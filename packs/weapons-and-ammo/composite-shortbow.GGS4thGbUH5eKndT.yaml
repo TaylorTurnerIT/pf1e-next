@@ -23,7 +23,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -59,8 +58,7 @@ system:
       were a shortbow.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: wood

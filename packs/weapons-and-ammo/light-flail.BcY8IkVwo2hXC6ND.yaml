@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -41,8 +40,7 @@ system:
       stacks of grains to separate the useful grains from their husks.</p>
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

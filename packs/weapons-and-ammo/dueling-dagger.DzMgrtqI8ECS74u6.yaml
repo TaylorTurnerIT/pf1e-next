@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -46,7 +45,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -70,8 +68,7 @@ system:
       that apply to daggers apply to dueling daggers.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

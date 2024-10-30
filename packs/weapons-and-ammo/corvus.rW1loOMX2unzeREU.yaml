@@ -63,6 +63,8 @@ system:
       throw allows them to move to the nearest area of safe ground, but such
       movement provokes attacks of opportunity. A corvus cannot be armored.</p>
   hardness: 5
+  hp:
+    base: 10
   material:
     base:
       value: steel

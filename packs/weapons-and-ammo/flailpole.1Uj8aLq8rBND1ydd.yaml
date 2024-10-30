@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -37,6 +36,8 @@ system:
       has the reach and trip weapon qualities.</p>
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel

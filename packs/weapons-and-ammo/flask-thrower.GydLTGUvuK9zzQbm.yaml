@@ -31,8 +31,7 @@ system:
       thunderstones, or caltrops.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

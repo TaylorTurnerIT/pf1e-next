@@ -20,8 +20,7 @@ system:
   extraType: arrow
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 360
   sources:
     - id: PZO9445

@@ -19,13 +19,11 @@ system:
         nonCritParts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - cold
         parts:
           - formula: sizeRoll(2, 6, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -77,6 +75,8 @@ system:
   enh: 3
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   masterwork: true
   material:
     base:

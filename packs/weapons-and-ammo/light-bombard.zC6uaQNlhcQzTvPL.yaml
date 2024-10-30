@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(5, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -64,8 +63,7 @@ system:
       weigh 25 pounds.</p>
   hardness: 10
   hp:
-    max: 70
-    value: 70
+    base: 70
   material:
     base:
       value: steel

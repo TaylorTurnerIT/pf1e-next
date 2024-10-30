@@ -17,7 +17,6 @@ system:
         parts:
           - formula: sizeRoll(4, 6, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -49,6 +48,8 @@ system:
       the grenade instead deals 4d6 bludgeoning, piercing, and slashing damage
       (Reflex DC 15 for half ).</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

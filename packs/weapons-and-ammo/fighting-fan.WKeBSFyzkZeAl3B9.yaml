@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -41,8 +40,7 @@ system:
       appropriate poisons, see Poisons on page 110.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

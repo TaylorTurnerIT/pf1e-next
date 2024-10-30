@@ -23,7 +23,6 @@ system:
         parts:
           - formula: sizeRoll(2, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -49,8 +48,7 @@ system:
       applies to both longbows and shortbows also applies to hornbows.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: bone

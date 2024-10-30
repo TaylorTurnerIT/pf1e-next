@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(3, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -64,8 +63,7 @@ system:
       bolts cost 50 gp and weigh 30 pounds each.</p>
   hardness: 5
   hp:
-    max: 50
-    value: 50
+    base: 50
   material:
     base:
       value: steel

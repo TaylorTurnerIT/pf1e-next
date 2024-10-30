@@ -17,7 +17,6 @@ system:
         parts:
           - formula: sizeRoll(3, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -51,6 +50,8 @@ system:
       creatures within a 20-foot radius take 3d6 points of bludgeoning damage
       (Reflex DC 15 for half ).</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

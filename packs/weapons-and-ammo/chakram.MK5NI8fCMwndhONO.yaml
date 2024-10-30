@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -44,7 +43,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -71,8 +69,7 @@ system:
       modifier). You do not need to make this save if wearing heavy armor.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

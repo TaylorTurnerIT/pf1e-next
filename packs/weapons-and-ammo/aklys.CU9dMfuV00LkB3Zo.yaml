@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -44,7 +43,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -64,8 +62,7 @@ system:
       have holes drilled through them and whistle when flung.</p>
   hardness: 5
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

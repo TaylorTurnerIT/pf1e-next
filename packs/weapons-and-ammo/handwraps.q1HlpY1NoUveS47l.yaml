@@ -38,8 +38,7 @@ system:
       according to your unarmed attack</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: cloth

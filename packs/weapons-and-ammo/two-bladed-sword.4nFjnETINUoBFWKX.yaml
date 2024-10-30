@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -39,6 +38,8 @@ system:
       graceful but deadly flourishes.</p>
   hardness: 10
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel

@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(3, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -67,8 +66,7 @@ system:
       rams have half the normal hit points.</p>
   hardness: 5
   hp:
-    max: 120
-    value: 120
+    base: 120
   material:
     base:
       value: steel

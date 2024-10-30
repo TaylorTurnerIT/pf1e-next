@@ -12,6 +12,8 @@ system:
       item exists for crossbows.</p>
   equipped: false
   extraType: arrow
+  hp:
+    base: 10
   price: 1
   sources:
     - id: PZO1123

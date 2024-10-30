@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -40,8 +39,7 @@ system:
       war hatchets, and other such names usually refer to hand axes.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

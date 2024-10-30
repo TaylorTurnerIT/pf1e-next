@@ -17,7 +17,6 @@ system:
         parts:
           - formula: sizeRoll(8, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -62,8 +61,7 @@ system:
       stones cost 25 gp and weigh 90 pounds each.</p>
   hardness: 5
   hp:
-    max: 200
-    value: 200
+    base: 200
   material:
     base:
       value: steel

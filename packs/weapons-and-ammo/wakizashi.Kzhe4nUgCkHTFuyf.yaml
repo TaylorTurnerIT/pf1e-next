@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -42,8 +41,7 @@ system:
       Together, this set of blades is referred to as a daisho.</p>
   hardness: 10
   hp:
-    max: 2
-    value: 2
+    base: 2
   material:
     base:
       value: steel

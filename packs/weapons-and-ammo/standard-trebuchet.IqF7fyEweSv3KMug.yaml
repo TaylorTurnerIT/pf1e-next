@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 6d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -72,8 +71,7 @@ system:
       One use of heavy trebuchet stones costs 40 gp and weighs 120 pounds.</p>
   hardness: 5
   hp:
-    max: 100
-    value: 100
+    base: 100
   material:
     base:
       value: steel

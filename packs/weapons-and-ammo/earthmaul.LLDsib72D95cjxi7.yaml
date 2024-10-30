@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(6, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -48,8 +47,7 @@ system:
       points.</p><p>An earthmaul is a Huge siege engine.</p>
   hardness: 5
   hp:
-    max: 100
-    value: 100
+    base: 100
   material:
     base:
       value: steel

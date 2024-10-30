@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(10, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -68,8 +67,7 @@ system:
       Improvised rams have half the normal hit points.</p>
   hardness: 5
   hp:
-    max: 625
-    value: 625
+    base: 625
   material:
     base:
       value: steel

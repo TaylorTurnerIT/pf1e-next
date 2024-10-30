@@ -37,6 +37,8 @@ system:
       disperses naturally after 4 rounds; a strong wind (21+ mph) disperses the
       cloud in 1 round.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

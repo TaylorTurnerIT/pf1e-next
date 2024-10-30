@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -48,8 +47,7 @@ system:
       penalty for one-handed firing.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: wood

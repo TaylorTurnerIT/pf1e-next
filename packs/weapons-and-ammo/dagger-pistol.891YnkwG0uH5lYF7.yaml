@@ -22,7 +22,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -48,7 +47,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -91,6 +89,8 @@ system:
       either a bullet and 1 dose of black powder or a single alchemical
       cartridge as ammunition.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

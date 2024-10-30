@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(4, 6, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -63,8 +62,7 @@ system:
       trebuchet stones costs 15 gp and weighs 60 pounds.</p>
   hardness: 5
   hp:
-    max: 50
-    value: 50
+    base: 50
   material:
     base:
       value: steel

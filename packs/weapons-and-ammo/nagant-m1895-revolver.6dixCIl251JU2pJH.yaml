@@ -21,7 +21,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -48,6 +47,8 @@ system:
       @UUID[Compendium.pf1.weapons-and-ammo.Item.8swHnPGMoZGkVHjp]{revolver},
       though it has a capacity of 7 instead of 6.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

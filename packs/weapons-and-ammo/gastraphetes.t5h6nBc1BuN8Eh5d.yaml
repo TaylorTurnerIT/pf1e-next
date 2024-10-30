@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 12, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -51,8 +50,7 @@ system:
       inappropriately sized weapon.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

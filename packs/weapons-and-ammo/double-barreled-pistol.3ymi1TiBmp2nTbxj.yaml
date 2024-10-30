@@ -34,7 +34,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
                 - piercing
@@ -71,6 +70,8 @@ system:
       creature or object, and the pistol becomes wildly inaccurate, imposing a
       -4 penalty on each shot.</p>
   hardness: 10
+  hp:
+    base: 10
   material:
     base:
       value: steel

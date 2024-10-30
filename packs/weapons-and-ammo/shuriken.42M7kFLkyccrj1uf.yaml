@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 2, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -43,8 +42,7 @@ system:
       them, and of what happens to them after they are thrown.</p>
   hardness: 10
   hp:
-    max: 1
-    value: 1
+    base: 1
   material:
     base:
       value: steel

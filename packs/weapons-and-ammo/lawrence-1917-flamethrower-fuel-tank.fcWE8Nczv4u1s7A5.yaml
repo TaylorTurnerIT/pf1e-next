@@ -11,8 +11,7 @@ system:
   equipped: false
   hardness: 5
   hp:
-    max: 1
-    value: 1
+    base: 1
   price: 50
   sources:
     - id: PZO9071

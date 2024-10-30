@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - slashing
       duration:
@@ -44,8 +43,7 @@ system:
       fingers.</p>
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

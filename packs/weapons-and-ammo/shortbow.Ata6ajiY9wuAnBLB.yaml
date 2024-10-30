@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size) + min(@abilities.str.mod, 0)[Strength]
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -46,8 +45,7 @@ system:
       shortbow, but not a regular shortbow. A shortbow fires arrows.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: wood

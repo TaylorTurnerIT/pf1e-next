@@ -46,8 +46,7 @@ system:
       that long for a nonproficient one to do so.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: steel

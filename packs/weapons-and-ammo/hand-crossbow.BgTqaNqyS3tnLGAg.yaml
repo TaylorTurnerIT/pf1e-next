@@ -20,7 +20,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -46,8 +45,7 @@ system:
       take a penalty on attack rolls as if attacking with two light weapons.</p>
   hardness: 5
   hp:
-    max: 5
-    value: 5
+    base: 5
   material:
     base:
       value: wood

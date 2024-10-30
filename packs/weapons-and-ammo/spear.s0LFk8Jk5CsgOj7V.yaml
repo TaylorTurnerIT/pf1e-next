@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -46,7 +45,6 @@ system:
         parts:
           - formula: sizeRoll(1, 8, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -62,6 +60,8 @@ system:
     value: <p>A spear is 5 feet in length and can be thrown.</p>
   hardness: 5
   held: 2h
+  hp:
+    base: 10
   material:
     base:
       value: steel
