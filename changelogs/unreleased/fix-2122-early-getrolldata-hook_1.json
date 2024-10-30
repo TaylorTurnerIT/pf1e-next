@@ -1,0 +1,5 @@
+{
+  "message": "`pf1GetRollData` hook is no longer fired off too early.",
+  "type": "API",
+  "issue": "2122"
+}

@@ -1,6 +1,5 @@
 import { ItemPF } from "./item-pf.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { calculateRangeFormula } from "@utils";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
@@ -153,10 +152,8 @@ export class ItemSpellPF extends ItemPF {
     }
   }
 
-  /** @override */
-  getRollData() {
-    const result = super.getRollData();
-
+  /** @inheritDoc */
+  _addTypeRollData(result) {
     result.sl = this.spellLevel || 0;
 
     const spellbook = this.spellbook;
@@ -182,8 +179,6 @@ export class ItemSpellPF extends ItemPF {
       result.cl = cl;
       result.ablMod = Math.floor(sl / 2);
     }
-
-    return result;
   }
 
   /** @override */

@@ -504,16 +504,12 @@ export class ItemPhysicalPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  getRollData() {
-    const result = super.getRollData();
-
+  _addTypeRollData(result) {
     // Convert size string to number
     result.item.size = Object.keys(pf1.config.actorSizes).indexOf(result.item.size);
 
     // Overwrite broken state
     result.item.broken = this.isBroken;
-
-    return result;
   }
 }
 
