@@ -15,7 +15,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - positive
       name: Use

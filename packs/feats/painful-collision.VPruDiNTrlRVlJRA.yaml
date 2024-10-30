@@ -13,7 +13,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       name: Use
