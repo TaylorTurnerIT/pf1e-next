@@ -19,7 +19,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
       name: Attack
