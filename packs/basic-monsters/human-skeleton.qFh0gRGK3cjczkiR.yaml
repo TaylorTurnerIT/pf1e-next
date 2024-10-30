@@ -134,7 +134,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - slashing
           duration:
@@ -155,8 +154,7 @@ items:
           the blade a triangular cross-section.</p>
       hardness: 10
       hp:
-        max: 5
-        value: 2
+        base: 5
       links:
         children:
           - uuid: .Item.9HY0xVDApcd9aIAt
@@ -202,7 +200,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - bludgeoning
                     - slashing
@@ -229,7 +226,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - bludgeoning
                     - slashing
@@ -300,7 +296,7 @@ items:
           interlocking metal rings.</p>
       hardness: 10
       hp:
-        max: 20
+        base: 20
       price: 100
       slot: armor
       sources:
@@ -392,7 +388,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - slashing
           duration:
@@ -469,5 +464,6 @@ system:
             - bludgeoning
             - ''
     senses:
-      dv: 60
+      dv:
+        value: 60
 type: npc

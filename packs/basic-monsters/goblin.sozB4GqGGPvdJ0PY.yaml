@@ -31,6 +31,10 @@ items:
           formula: '4'
           target: skill.ste
           type: racial
+      creatureSubtypes:
+        custom: []
+        value:
+          - goblinoid
       description:
         value: >-
           <h2>Starting
@@ -87,8 +91,6 @@ items:
           pages: '244'
       speeds:
         land: 30
-      subTypes:
-        - Goblinoid
       tags:
         - Uncommon
     type: race
@@ -185,6 +187,8 @@ items:
           flexibility it allows wearers makes it among the most widely used
           types of armor.</p>
       hardness: 2
+      hp:
+        base: 10
       price: 10
       size: sm
       slot: armor
@@ -218,8 +222,7 @@ items:
       equipmentSubtype: lightShield
       hardness: 5
       hp:
-        max: 7
-        value: 7
+        base: 7
       price: 3
       size: sm
       slot: shield
@@ -254,7 +257,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -279,8 +281,7 @@ items:
           or longer sword.</p>
       hardness: 10
       hp:
-        max: 2
-        value: 2
+        base: 2
       links:
         children:
           - uuid: .Item.sSAycXieP9c2Anz4
@@ -328,7 +329,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size) + min(@abilities.str.mod, 0)[Strength]
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -355,8 +355,7 @@ items:
           arrows.</p>
       hardness: 5
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.qkgFSbIdpzUUr0cl
@@ -398,8 +397,7 @@ items:
       extraType: arrow
       hardness: 5
       hp:
-        max: 1
-        value: 1
+        base: 1
       price: 0.05
       quantity: 20
       size: sm
@@ -460,7 +458,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -501,7 +498,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size) + min(@abilities.str.mod, 0)[Strength]
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -586,6 +582,7 @@ system:
       rank: 1
   traits:
     senses:
-      dv: 60
+      dv:
+        value: 60
     size: sm
 type: npc

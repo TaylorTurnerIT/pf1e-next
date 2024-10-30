@@ -235,7 +235,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size, 2)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - bludgeoning
@@ -513,7 +512,8 @@ system:
       value:
         - common
     senses:
-      dv: 60
+      dv:
+        value: 60
       ll:
         enabled: true
     size: tiny

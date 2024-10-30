@@ -23,6 +23,10 @@ items:
           formula: '2'
           target: dex
           type: untyped
+      creatureSubtypes:
+        custom: []
+        value:
+          - human
       description:
         value: >-
           <h2>Starting
@@ -68,8 +72,6 @@ items:
           pages: '27'
       speeds:
         land: 30
-      subTypes:
-        - Human
       tags:
         - Core
         - Western (Arcadia)
@@ -208,8 +210,7 @@ items:
           leather armor.</p>
       hardness: 2
       hp:
-        max: 15
-        value: 15
+        base: 15
       price: 25
       slot: armor
       sources:
@@ -249,8 +250,7 @@ items:
       equipmentSubtype: other
       hardness: 10
       hp:
-        max: 5
-        value: 5
+        base: 5
       price: 5
       slot: shield
       sources:
@@ -280,8 +280,7 @@ items:
       extraType: arrow
       hardness: 5
       hp:
-        max: 1
-        value: 1
+        base: 1
       price: 0.05
       quantity: 20
       sources:
@@ -335,7 +334,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -357,8 +355,7 @@ items:
           Strength modifier to its damage.</p>
       hardness: 10
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.dTXjvGjF8Z7jSbQd
@@ -404,7 +401,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - bludgeoning
           duration:
@@ -425,8 +421,7 @@ items:
           less likely to draw blood or break bones.</p>
       hardness: 10
       hp:
-        max: 2
-        value: 2
+        base: 2
       links:
         children:
           - uuid: .Item.0GX0zPSk3BC97U8z
@@ -455,8 +450,6 @@ items:
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.msTiRxZVnecbPCA8
-      pf1:
-        defaultAmmo: 336nhRjQZSskjZWJ
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Composite Longbow (+1 Str)
     system:
@@ -477,7 +470,6 @@ items:
             parts:
               - formula: sizeRoll(1, 8, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -490,6 +482,7 @@ items:
             units: ft
             value: '110'
       ammo:
+        default: 336nhRjQZSskjZWJ
         type: arrow
       baseTypes:
         - Longbow
@@ -513,8 +506,7 @@ items:
           feats, a composite longbow is treated as if it were a longbow.</p>
       hardness: 5
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.RB2Fd6DGkB9J4jb1
@@ -558,7 +550,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -597,7 +588,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - bludgeoning
           duration:
@@ -619,9 +609,6 @@ items:
     type: attack
   - _id: RB2Fd6DGkB9J4jb1
     _key: '!actors.items!1bVX2NlPu6sxQxpg.RB2Fd6DGkB9J4jb1'
-    flags:
-      pf1:
-        defaultAmmo: 336nhRjQZSskjZWJ
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Composite Longbow
     system:
@@ -642,7 +629,6 @@ items:
             parts:
               - formula: sizeRoll(1, 8, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -655,6 +641,7 @@ items:
             units: ft
             value: '110'
       ammo:
+        default: 336nhRjQZSskjZWJ
         type: arrow
       baseTypes:
         - Longbow
@@ -686,8 +673,7 @@ items:
           cavalry, scouts, and daredevil knights.</p>
       equipped: false
       hp:
-        max: 15
-        value: 15
+        base: 15
       price: 110
       sources:
         - id: PZO1123

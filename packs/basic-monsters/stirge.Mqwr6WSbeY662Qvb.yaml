@@ -297,9 +297,11 @@ system:
       rank: 1
   traits:
     senses:
-      dv: 60
+      dv:
+        value: 60
       ll:
         enabled: true
-      sc: 30
+      sc:
+        value: 30
     size: tiny
 type: npc

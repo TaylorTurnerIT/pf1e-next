@@ -31,6 +31,10 @@ items:
           formula: '4'
           target: skill.ste
           type: racial
+      creatureSubtypes:
+        custom: []
+        value:
+          - goblinoid
       description:
         value: >-
           <h2>Starting
@@ -87,8 +91,6 @@ items:
           pages: '244'
       speeds:
         land: 30
-      subTypes:
-        - Goblinoid
       tags:
         - Uncommon
     type: race
@@ -344,13 +346,11 @@ items:
             nonCritParts:
               - formula: (ceil(@class.level / 2) - 1)d6
                 type:
-                  custom: ''
                   values:
                     - fire
             parts:
               - formula: 1d6
                 type:
-                  custom: ''
                   values:
                     - fire
           duration:
@@ -598,6 +598,8 @@ items:
           of a spellbook for wizards (a spellbook and a formula book are
           essentially the same item).</p>
       equipped: false
+      hp:
+        base: 10
       price: 15
       sources:
         - id: PZO1123
@@ -715,7 +717,6 @@ items:
             parts:
               - formula: sizeRoll(1, 8, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -743,8 +744,7 @@ items:
           cumulative with the penalty for one-handed firing.</p>
       hardness: 5
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.UtbDIEnXCHkZjdYb
@@ -786,8 +786,7 @@ items:
       extraType: bolt
       hardness: 5
       hp:
-        max: 1
-        value: 1
+        base: 1
       price: 0.1
       quantity: 10
       size: sm
@@ -825,7 +824,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -852,7 +850,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -874,8 +871,7 @@ items:
           of Hand skill checks made to conceal a dagger on your body.</p>
       hardness: 10
       hp:
-        max: 2
-        value: 2
+        base: 2
       links:
         children:
           - uuid: .Item.qhpEkipKw5ktio2n
@@ -923,7 +919,6 @@ items:
             parts:
               - formula: 1d8 + min(5, @cl)
                 type:
-                  custom: ''
                   values:
                     - positive
           duration:
@@ -1092,6 +1087,8 @@ items:
           flexibility it allows wearers makes it among the most widely used
           types of armor.</p>
       hardness: 2
+      hp:
+        base: 10
       price: 10
       size: sm
       slot: armor
@@ -1119,7 +1116,6 @@ items:
             parts:
               - formula: 1d8 + min(5, @item.cl)
                 type:
-                  custom: ''
                   values:
                     - positive
           duration:
@@ -1141,8 +1137,7 @@ items:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(healing); <strong>Level</strong>\_adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>\_Healing 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>Instantaneous</span><br />\n  </p>\n</div>\n<p>When laying your hand upon a living creature, you channel positive energy that cures 1d8 points of damage + 1 point per caster level (maximum +5). Since undead are powered by negative energy, this spell deals damage to them instead of curing their wounds. An undead creature can apply spell resistance, and can attempt a Will save to take half damage.</p>"
       hardness: 1
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 50
       unidentified:
@@ -1171,7 +1166,6 @@ items:
             parts:
               - formula: 1d6
                 type:
-                  custom: ''
                   values:
                     - acid
           duration:
@@ -1227,6 +1221,8 @@ items:
           damage.</li></ul><p><sup>(M): the alchemical item is expend as a
           material component.;<br />(F): the item is used as a focus and is not
           expend.</sup></p>
+      hp:
+        base: 10
       material:
         base:
           value: steel
@@ -1272,7 +1268,6 @@ items:
             parts:
               - formula: 1d6
                 type:
-                  custom: ''
                   values:
                     - fire
           duration:
@@ -1339,6 +1334,8 @@ items:
           fire.</li></ul><p><sup>(M): the alchemical item is expend as a
           material component.;<br />(F): the item is used as a focus and is not
           expend.</sup></p>
+      hp:
+        base: 10
       material:
         base:
           value: steel
@@ -1408,6 +1405,8 @@ items:
           minute.</li><li>@UUID[Compendium.pf1.spells.Item.0d756xyqhinsstas]{Pyrotechnics}
           (M): Increase the radius of the cloud by 5 feet and the duration by 2
           rounds.</li></ul>
+      hp:
+        base: 10
       price: 20
       quantity: 2
       size: sm
@@ -1598,7 +1597,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -1625,7 +1623,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -1667,7 +1664,6 @@ items:
             parts:
               - formula: sizeRoll(1, 8, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -1764,6 +1760,7 @@ system:
         - common
         - orc
     senses:
-      dv: 60
+      dv:
+        value: 60
     size: sm
 type: npc

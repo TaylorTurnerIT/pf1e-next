@@ -34,6 +34,10 @@ items:
           text: +[[2]] Racial vs Illusion Effects
         - target: attack
           text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
+      creatureSubtypes:
+        custom: []
+        value:
+          - gnome
       description:
         value: >-
           <h2>Starting
@@ -116,8 +120,6 @@ items:
           pages: '23'
       speeds:
         land: 20
-      subTypes:
-        - Gnome
       tags:
         - Core
     type: race
@@ -498,6 +500,8 @@ items:
           page per spell level (one page each for 0-level spells). A newly
           purchased spellbook contains no spells. A wizard character begins play
           with a spellbook containing the spells he knows.</p>
+      hp:
+        base: 10
       price: 15
       sources:
         - id: PZO1123
@@ -525,7 +529,6 @@ items:
             parts:
               - formula: 1d8 + min(5, @item.cl)
                 type:
-                  custom: ''
                   values:
                     - positive
           duration:
@@ -547,8 +550,7 @@ items:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(healing); <strong>Level</strong>\_adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>\_Healing 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>Instantaneous</span><br />\n  </p>\n</div>\n<p>When laying your hand upon a living creature, you channel positive energy that cures 1d8 points of damage + 1 point per caster level (maximum +5). Since undead are powered by negative energy, this spell deals damage to them instead of curing their wounds. An undead creature can apply spell resistance, and can attempt a Will save to take half damage.</p>"
       hardness: 1
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 50
       quantity: 2
@@ -583,8 +585,7 @@ items:
       description:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Illusion\_(glamer); <strong>Level</strong>\_alchemist 1, antipaladin 1, arcanist 1, bard 1, inquisitor 1, investigator 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, wizard 1; <strong>Domain</strong>\_Trickery 1; <strong>Bloodline</strong>\_Div 1, Nanite 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you<br />\n  \n  <strong>Duration</strong>\_<span>10 min./level</span><br />\n  </p>\n</div>\n<p>You make yourself--including clothing, armor, weapons, and equipmen--look different. You can seem 1 foot shorter or taller, thin, fat, or in between. You cannot change your creature type (although you can appear as another subtype). Otherwise, the extent of the apparent change is up to you. You could add or obscure a minor feature or look like an entirely different person or gender.</p><p>The spell does not provide the abilities or mannerisms of the chosen form, nor does it alter the perceived tactile (touch) or audible (sound) properties of you or your equipment. If you use this spell to create a disguise, you get a +10 bonus on the Disguise check. A creature that interacts with the glamer gets a Will save to recognize it as an illusion.</p>"
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 25
       quantity: 2
@@ -621,8 +622,7 @@ items:
       description:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Transmutation; <strong>Level</strong>\_alchemist 1, arcanist 1, bard 1, bloodrager 1, inquisitor 1, investigator 1, magus 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, wizard 1; <strong>Subdomain</strong>\_Azata 1, Exploration 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>This spell increases your base land speed by 30 feet. This adjustment is treated as an enhancement bonus. There is no effect on other modes of movement, such as burrow, climb, fly, or swim. As with any effect that increases your speed, this spell affects your jumping distance (see the Acrobatics skill).</p>"
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 25
       quantity: 2
@@ -665,8 +665,7 @@ items:
       description:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Illusion\_(glamer); <strong>Level</strong>\_adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>\_Trickery 2; <strong>Bloodline</strong>\_Arcane 2, Djinni 2, Oni 2, Rakshasa 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, M/DF (an eyelash encased in gum arabic)<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you or a creature or object weighing no more than 100 lbs./level<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>The creature or object touched becomes invisible. If the recipient is a creature carrying gear, that vanishes, too. If you cast the spell on someone else, neither you nor your allies can see the subject, unless you can normally see invisible things or you employ magic to do so.</p><p>Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. Light, however, never becomes invisible, although a source of light can become so (thus, the effect is that of a light with no visible source). Any part of an item that the subject carries but that extends more than 10 feet from it becomes visible.</p><p>Of course, the subject is not magically silenced, and certain other conditions can render the recipient detectable (such as swimming in water or stepping in a puddle). If a check is required, a stationary invisible creature has a +40 bonus on its Stealth checks. This bonus is reduced to +20 if the creature is moving. The spell ends if the subject attacks any creature. For purposes of this spell, an attack includes any spell targeting a foe or whose area or effect includes a foe. Exactly who is a foe depends on the invisible character's perceptions. Actions directed at unattended objects do not break the spell. Causing harm indirectly is not an attack. Thus, an invisible being can open doors, talk, eat, climb stairs, summon monsters and have them attack, cut the ropes holding a rope bridge while enemies are on the bridge, remotely trigger traps, open a portcullis to release attack dogs, and so forth. If the subject attacks directly, however, it immediately becomes visible along with all its gear.</p><p>Spells such as <i>bless</i> that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area.</p><p><i>Invisibility</i> can be made permanent (on objects only) with a <i>permanency</i> spell.</p>"
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 150
       subType: scroll
@@ -701,8 +700,7 @@ items:
       description:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(creation); <strong>Level</strong>\_adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>\_Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>\_Ectoplasm 1, Marid 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_20 ft<br />\n  \n  \n  <strong>Effect</strong>\_cloud spreads in 20-ft. radius from you, 20 ft. high<br />\n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_None;\n    <strong>Spell Resistance</strong>\_no\n    <br />\n  </p>\n</div>\n<p>A misty vapor arises around you. It is stationary. The vapor obscures all sight, including darkvision, beyond 5 feet. A creature 5 feet away has concealment (attacks have a 20% miss chance). Creatures farther away have total concealment (50% miss chance, and the attacker cannot use sight to locate the target).</p><p>A moderate wind (11+ mph), such as from a <i>gust of wind</i> spell, disperses the fog in 4 rounds. A strong wind (21+ mph) disperses the fog in 1 round. A <i>fireball, flame strike</i>, or similar spell burns away the fog in the explosive or fiery spell's area. A <i>Wall of Fire</i> burns away the fog in the area into which it deals damage.</p><p>This spell does not function underwater.</p>"
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 25
       quantity: 2
@@ -733,7 +731,6 @@ items:
             parts:
               - formula: 1d6
                 type:
-                  custom: ''
                   values:
                     - fire
           duration:
@@ -800,6 +797,8 @@ items:
           fire.</li></ul><p><sup>(M): the alchemical item is expend as a
           material component.;<br />(F): the item is used as a focus and is not
           expend.</sup></p>
+      hp:
+        base: 10
       material:
         base:
           value: steel
@@ -889,6 +888,8 @@ items:
           there.</li><li>@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph of
           Warding} (M): Creatures that fail their saves against a blast glyph
           are also deafened as if by a thunderstone.</li></ul>
+      hp:
+        base: 10
       material:
         base:
           value: steel
@@ -937,7 +938,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -964,7 +964,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -986,8 +985,7 @@ items:
           of Hand skill checks made to conceal a dagger on your body.</p>
       hardness: 10
       hp:
-        max: 2
-        value: 2
+        base: 2
       links:
         children:
           - uuid: .Item.FEorOf1vJlPNjpZs
@@ -1019,8 +1017,6 @@ items:
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      pf1:
-        defaultAmmo: ubUUwGCkAmuoyjOH
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -1038,7 +1034,6 @@ items:
             parts:
               - formula: sizeRoll(1, 8, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -1051,6 +1046,7 @@ items:
             units: ft
             value: '80'
       ammo:
+        default: ubUUwGCkAmuoyjOH
         type: bolt
       baseTypes:
         - Light Crossbow
@@ -1066,8 +1062,7 @@ items:
           cumulative with the penalty for one-handed firing.</p>
       hardness: 5
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.uJzs8AYyFGT5jja0
@@ -1109,8 +1104,7 @@ items:
       extraType: bolt
       hardness: 5
       hp:
-        max: 1
-        value: 1
+        base: 1
       price: 6.1
       quantity: 10
       size: sm
@@ -1169,6 +1163,8 @@ items:
           minute.</li><li>@UUID[Compendium.pf1.spells.Item.0d756xyqhinsstas]{Pyrotechnics}
           (M): Increase the radius of the cloud by 5 feet and the duration by 2
           rounds.</li></ul>
+      hp:
+        base: 10
       price: 20
       quantity: 2
       size: sm
@@ -2134,6 +2130,8 @@ items:
           absorb up to 101 points of damage from
           @UUID[Compendium.pf1.spells.Item.49yc9dpr4kvgki2s]{magic missiles}
           before it melts and becomes useless.</p>
+      hp:
+        base: 10
       identified: false
       price: 1500
       scriptCalls:
@@ -2192,7 +2190,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -2219,7 +2216,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - slashing
@@ -2258,7 +2254,6 @@ items:
             parts:
               - formula: sizeRoll(1, 8, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:

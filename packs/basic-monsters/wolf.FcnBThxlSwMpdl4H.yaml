@@ -139,7 +139,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
                     - bludgeoning
@@ -337,6 +336,7 @@ system:
     senses:
       ll:
         enabled: true
-      sc: 30
+      sc:
+        value: 30
     stature: long
 type: npc

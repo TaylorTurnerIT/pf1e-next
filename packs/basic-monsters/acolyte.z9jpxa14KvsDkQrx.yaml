@@ -23,6 +23,10 @@ items:
           formula: '2'
           target: str
           type: untyped
+      creatureSubtypes:
+        custom: []
+        value:
+          - human
       description:
         value: >-
           <h2>Starting
@@ -68,8 +72,6 @@ items:
           pages: '27'
       speeds:
         land: 30
-      subTypes:
-        - Human
       tags:
         - Core
         - Western (Arcadia)
@@ -215,7 +217,6 @@ items:
             parts:
               - formula: (ceil(@class.level / 2))d6
                 type:
-                  custom: ''
                   values:
                     - positive
           duration:
@@ -240,7 +241,6 @@ items:
             parts:
               - formula: (ceil(@class.level / 2))d6
                 type:
-                  custom: ''
                   values:
                     - positive
           duration:
@@ -270,7 +270,6 @@ items:
             parts:
               - formula: (ceil(@class.level / 2))d6
                 type:
-                  custom: ''
                   values:
                     - negative
           duration:
@@ -296,7 +295,6 @@ items:
             parts:
               - formula: (ceil(@class.level / 2))d6
                 type:
-                  custom: ''
                   values:
                     - negative
           duration:
@@ -567,7 +565,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -593,7 +590,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -611,8 +607,7 @@ items:
           weapon.</p>
       hardness: 10
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.4QgFCDnydaIIwroU
@@ -657,7 +652,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -683,7 +677,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -779,8 +772,7 @@ items:
       equipmentSubtype: heavyShield
       hardness: 5
       hp:
-        max: 15
-        value: 15
+        base: 15
       price: 7
       slot: shield
       sources:
@@ -820,8 +812,7 @@ items:
       equipmentSubtype: mediumArmor
       hardness: 10
       hp:
-        max: 25
-        value: 25
+        base: 25
       price: 50
       slot: armor
       sources:
@@ -851,6 +842,8 @@ items:
           by neutral clerics who want to cast evil spells or channel negative
           energy).</p>
       equipped: false
+      hp:
+        base: 10
       price: 25
       sources:
         - id: PZO1123
@@ -887,6 +880,8 @@ items:
           <em>circumstance bonus</em> on <em>Heal</em> checks. A healer's kit is
           exhausted after 10 uses.</p>
       equipped: false
+      hp:
+        base: 10
       price: 50
       sources:
         - id: PZO1123
@@ -934,8 +929,7 @@ items:
       description:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Abjuration\_[lawful]; <strong>Level</strong>\_adept 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, medium 1, oracle 1, paladin 1, shaman 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, warpriest 1, wizard 1; <strong>Domain</strong>\_Law 1; <strong>Subdomain</strong>\_Purity 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_Will negates;\n    <strong>Spell Resistance</strong>\_no; <strong>Harmless</strong>\_yes\n    <br />\n  </p>\n</div>\n<p>This spell functions like <i>Protection from Evil</i>, except that the deflection and resistance bonuses apply to attacks made by chaotic creatures. The target receives a new saving throw against control by chaotic creatures and chaotic summoned creatures cannot touch the target.</p>"
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 25
       subType: scroll
@@ -975,8 +969,7 @@ items:
       description:
         value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Abjuration; <strong>Level</strong>\_cleric 1, inquisitor 1, oracle 1, spiritualist 1, warpriest 1; <strong>Domain</strong>\_Protection 1; <strong>Subdomain</strong>\_Aeon 1, Freedom 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, DF<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 round/level</span><br />\n    <strong>Saving Throw</strong>\_Will negates;\n    <strong>Spell Resistance</strong>\_no\n    <br />\n  </p>\n</div>\n<p>Any opponent attempting to directly attack the warded creature, even with a targeted spell, must attempt a Will save. If the save succeeds, the opponent can attack normally and is unaffected by that casting of the spell. If the save fails, the opponent can't follow through with the attack, that part of its action is lost, and it can't directly attack the warded creature for the duration of the spell.</p><p>Those not attempting to attack the subject remain unaffected. This spell does not prevent the warded creature from being attacked or affected by area of effect spells. The subject cannot attack without breaking the spell but may use nonattack spells or otherwise act.</p>"
       hp:
-        max: 1
-        value: 1
+        base: 1
       identified: false
       price: 25
       subType: scroll
@@ -1065,7 +1058,6 @@ items:
             parts:
               - formula: 1d4 + floor(@class.level / 2)
                 type:
-                  custom: ''
                   values:
                     - untyped
           duration:
@@ -1383,7 +1375,6 @@ items:
             parts:
               - formula: 1d8 + min(5, @cl)
                 type:
-                  custom: ''
                   values:
                     - positive
           duration:

@@ -3,10 +3,6 @@ _key: '!actors!7X9KWumsW8j6mN9s'
 effects:
   - _id: 7AODaqBgSrqmNPlI
     _key: '!actors.effects!7X9KWumsW8j6mN9s.7AODaqBgSrqmNPlI'
-    _stats:
-      coreVersion: '12.331'
-      systemId: pf1
-      systemVersion: '10.8'
     duration:
       startTime: 0
     flags:
@@ -181,7 +177,6 @@ items:
             parts:
               - formula: sizeRoll(1, 4, @size + 1)
                 type:
-                  custom: ''
                   values:
                     - bludgeoning
           name: Attack
@@ -347,5 +342,6 @@ system:
             - slashing
             - ''
     senses:
-      dv: 60
+      dv:
+        value: 60
 type: npc

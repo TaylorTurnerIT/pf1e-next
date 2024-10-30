@@ -140,7 +140,6 @@ items:
             parts:
               - formula: (ceil(@attributes.hd.total / 5))d6
                 type:
-                  custom: ''
                   values:
                     - untyped
           name: Attack
@@ -356,7 +355,8 @@ system:
         - Weapon Damage
         - Critical Hits
     senses:
-      dv: 60
+      dv:
+        value: 60
     size: dim
     stature: long
 type: npc

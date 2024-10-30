@@ -72,6 +72,10 @@ items:
           formula: '-2'
           target: cha
           type: racial
+      creatureSubtypes:
+        custom: []
+        value:
+          - orc
       description:
         value: >-
           <h2>Starting
@@ -131,8 +135,6 @@ items:
           pages: '246'
       speeds:
         land: 30
-      subTypes:
-        - Orc
       tags:
         - Uncommon
       weaponProf:
@@ -190,7 +192,6 @@ items:
             parts:
               - formula: sizeRoll(2, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - slashing
           duration:
@@ -211,6 +212,8 @@ items:
           stabbing.</p>
       hardness: 10
       held: 2h
+      hp:
+        base: 10
       links:
         children:
           - uuid: .Item.7ajsA8lQ44Djx5H9
@@ -255,7 +258,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -280,7 +282,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -304,8 +305,7 @@ items:
           on attack rolls if you use a javelin as a melee weapon.</p>
       hardness: 5
       hp:
-        max: 5
-        value: 5
+        base: 5
       links:
         children:
           - uuid: .Item.5OKigWb4jEE3tpol
@@ -359,8 +359,7 @@ items:
           leather armor.</p>
       hardness: 2
       hp:
-        max: 15
-        value: 15
+        base: 15
       price: 25
       slot: armor
       sources:
@@ -442,7 +441,6 @@ items:
             parts:
               - formula: sizeRoll(2, 4, @size)
                 type:
-                  custom: ''
                   values:
                     - slashing
           duration:
@@ -481,7 +479,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -506,7 +503,6 @@ items:
             parts:
               - formula: sizeRoll(1, 6, @size)
                 type:
-                  custom: ''
                   values:
                     - piercing
           duration:
@@ -589,5 +585,6 @@ system:
       rank: 1
   traits:
     senses:
-      dv: 60
+      dv:
+        value: 60
 type: npc
