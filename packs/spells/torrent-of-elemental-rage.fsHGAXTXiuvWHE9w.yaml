@@ -16,17 +16,14 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - fire
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - cold
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - sonic
           - formula: 2d6

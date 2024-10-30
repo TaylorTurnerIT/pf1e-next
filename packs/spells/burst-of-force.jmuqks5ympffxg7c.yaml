@@ -17,7 +17,6 @@ system:
         parts:
           - formula: (min(15, @cl))d6
             type:
-              custom: ''
               values:
                 - force
       duration:

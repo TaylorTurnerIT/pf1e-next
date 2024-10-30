@@ -18,7 +18,6 @@ system:
         parts:
           - formula: 1d4
             type:
-              custom: ''
               values:
                 - untyped
       duration:

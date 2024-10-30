@@ -17,12 +17,10 @@ system:
         parts:
           - formula: 3d6
             type:
-              custom: ''
               values:
                 - bludgeoning
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

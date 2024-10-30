@@ -33,7 +33,6 @@ system:
         parts:
           - formula: (floor(@cl / 2))d6
             type:
-              custom: ''
               values:
                 - acid
       name: Object First Touched

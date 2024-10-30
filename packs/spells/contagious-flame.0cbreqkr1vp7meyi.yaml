@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 4d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

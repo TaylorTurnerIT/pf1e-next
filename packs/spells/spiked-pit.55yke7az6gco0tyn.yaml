@@ -16,12 +16,10 @@ system:
         parts:
           - formula: (min(5, floor(@cl / 2)))d6
             type:
-              custom: ''
               values:
                 - untyped
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - piercing
       duration:

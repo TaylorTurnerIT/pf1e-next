@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (min(20, @cl))d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

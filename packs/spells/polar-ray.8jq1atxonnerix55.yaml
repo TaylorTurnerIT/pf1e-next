@@ -18,7 +18,6 @@ system:
         parts:
           - formula: (min(25, @cl))d6
             type:
-              custom: ''
               values:
                 - cold
       duration:

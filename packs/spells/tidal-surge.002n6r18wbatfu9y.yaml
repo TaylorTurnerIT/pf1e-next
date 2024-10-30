@@ -17,7 +17,6 @@ system:
         parts:
           - formula: (min(10, floor(@cl / 2)))d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -44,7 +43,6 @@ system:
         parts:
           - formula: (min(10, floor(@cl / 2)))d10
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -71,7 +69,6 @@ system:
         parts:
           - formula: (min(10, floor(@cl / 2)))d10
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:

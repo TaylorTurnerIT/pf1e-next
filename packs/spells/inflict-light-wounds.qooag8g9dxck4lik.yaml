@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 1d8 + min(@cl, 5)
             type:
-              custom: ''
               values:
                 - negative
       duration:

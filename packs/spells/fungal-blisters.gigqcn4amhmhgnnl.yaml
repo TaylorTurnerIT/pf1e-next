@@ -31,7 +31,6 @@ system:
         parts:
           - formula: (floor(@cl / 2))d2 + floor(@cl / 2)
             type:
-              custom: ''
               values:
                 - untyped
       duration:

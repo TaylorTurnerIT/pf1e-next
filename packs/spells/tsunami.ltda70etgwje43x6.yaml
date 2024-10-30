@@ -30,7 +30,6 @@ system:
         parts:
           - formula: 8d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       name: Damage

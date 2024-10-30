@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 5d6
             type:
-              custom: ''
               values:
                 - cold
       duration:

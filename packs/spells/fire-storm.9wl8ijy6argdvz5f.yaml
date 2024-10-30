@@ -17,7 +17,6 @@ system:
         parts:
           - formula: (@cl)d6
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -37,7 +36,6 @@ system:
         parts:
           - formula: 4d6
             type:
-              custom: ''
               values:
                 - fire
       name: Caught Fire

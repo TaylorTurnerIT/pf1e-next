@@ -16,22 +16,18 @@ system:
         parts:
           - formula: (min(@cl, 10))d6
             type:
-              custom: ''
               values:
                 - fire
           - formula: (min(floor(@cl / 2), 5))d6
             type:
-              custom: ''
               values:
                 - fire
           - formula: (min(floor(@cl / 4), 5))d6
             type:
-              custom: ''
               values:
                 - fire
           - formula: (min(floor(@cl / 8), 5))d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

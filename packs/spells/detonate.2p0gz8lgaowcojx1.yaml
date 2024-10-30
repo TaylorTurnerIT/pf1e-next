@@ -16,9 +16,6 @@ system:
       damage:
         parts:
           - formula: (min(10, @cl))d8
-            type:
-              custom: ''
-              values: []
       duration:
         units: spec
         value: 1 round, then instantaneous

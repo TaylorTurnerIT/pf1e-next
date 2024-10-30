@@ -17,7 +17,6 @@ system:
           - formula: 1d2
             type:
               custom: Constitution damage
-              values: []
       duration:
         units: round
         value: '@cl'

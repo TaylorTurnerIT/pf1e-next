@@ -20,12 +20,10 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - piercing
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - cold
       duration:

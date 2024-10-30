@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 12d6 + @cl
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -43,7 +42,6 @@ system:
         parts:
           - formula: 3d6 + @cl
             type:
-              custom: ''
               values:
                 - untyped
       name: Damage on Save

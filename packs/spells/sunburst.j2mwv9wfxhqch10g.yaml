@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 6d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:
@@ -43,7 +42,6 @@ system:
         parts:
           - formula: (@cl)d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:

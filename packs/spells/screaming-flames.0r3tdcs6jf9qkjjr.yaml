@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (min(5, floor(@cl / 2)))d8
             type:
-              custom: ''
               values:
                 - fire
       duration:

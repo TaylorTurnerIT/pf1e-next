@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 3d8 + min(@cl, 15)
             type:
-              custom: ''
               values:
                 - negative
       duration:

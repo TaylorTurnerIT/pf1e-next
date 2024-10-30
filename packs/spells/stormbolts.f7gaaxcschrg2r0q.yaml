@@ -17,7 +17,6 @@ system:
         parts:
           - formula: (@cl)d8
             type:
-              custom: ''
               values:
                 - electric
       duration:

@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (min(10, @cl))d6 + min(10, @cl)
             type:
-              custom: ''
               values:
                 - untyped
       duration:

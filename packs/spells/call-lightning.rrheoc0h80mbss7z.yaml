@@ -32,7 +32,6 @@ system:
         parts:
           - formula: 3d6
             type:
-              custom: ''
               values:
                 - electric
       duration:
@@ -57,7 +56,6 @@ system:
         parts:
           - formula: 3d10
             type:
-              custom: ''
               values:
                 - electric
       duration:

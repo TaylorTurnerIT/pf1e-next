@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 5d10 + min(@cl, 20)
             type:
-              custom: ''
               values:
                 - untyped
       duration:

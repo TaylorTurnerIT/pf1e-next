@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 4d8 + min(@cl, 40)
             type:
-              custom: ''
               values:
                 - negative
       duration:

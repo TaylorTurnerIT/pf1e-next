@@ -32,7 +32,6 @@ system:
         parts:
           - formula: 1d8 + 11[Strength]
             type:
-              custom: ''
               values:
                 - untyped
       name: Strike

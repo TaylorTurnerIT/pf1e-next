@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 7d6 + @cl
             type:
-              custom: ''
               values:
                 - untyped
       duration:

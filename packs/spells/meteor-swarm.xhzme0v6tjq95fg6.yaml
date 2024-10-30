@@ -33,7 +33,6 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -60,7 +59,6 @@ system:
         parts:
           - formula: 6d6
             type:
-              custom: ''
               values:
                 - fire
       duration:

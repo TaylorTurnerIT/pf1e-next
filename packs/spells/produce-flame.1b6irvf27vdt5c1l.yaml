@@ -31,7 +31,6 @@ system:
         parts:
           - formula: 1d6 + min(5, @cl)
             type:
-              custom: ''
               values:
                 - fire
       name: Hurl
@@ -53,7 +52,6 @@ system:
         parts:
           - formula: 1d6 + min(5, @cl)
             type:
-              custom: ''
               values:
                 - fire
       name: Melee

@@ -17,7 +17,6 @@ system:
         parts:
           - formula: 10d6
             type:
-              custom: ''
               values:
                 - sonic
       duration:
@@ -44,7 +43,6 @@ system:
         parts:
           - formula: (min(20, @cl))d6
             type:
-              custom: ''
               values:
                 - sonic
       duration:

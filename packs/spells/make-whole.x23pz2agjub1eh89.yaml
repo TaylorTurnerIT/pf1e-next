@@ -17,7 +17,6 @@ system:
         parts:
           - formula: (min(5, @cl))d6
             type:
-              custom: ''
               values:
                 - untyped
       duration:

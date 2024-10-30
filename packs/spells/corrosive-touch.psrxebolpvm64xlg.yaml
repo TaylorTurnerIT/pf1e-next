@@ -15,7 +15,6 @@ system:
         parts:
           - formula: (min(5, @cl))d4
             type:
-              custom: ''
               values:
                 - acid
       duration:

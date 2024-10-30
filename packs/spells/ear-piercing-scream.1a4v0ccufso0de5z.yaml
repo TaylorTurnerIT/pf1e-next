@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (clamp(floor(@cl / 2), 1, 5))d6
             type:
-              custom: ''
               values:
                 - sonic
       duration:

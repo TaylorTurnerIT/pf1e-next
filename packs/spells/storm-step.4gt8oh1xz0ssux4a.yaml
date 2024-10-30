@@ -16,7 +16,6 @@ system:
         parts:
           - formula: (min(floor(@cl / 2), 5))d8
             type:
-              custom: ''
               values:
                 - electric
       duration:

@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 1d8 + min(10, @cl)
             type:
-              custom: ''
               values:
                 - untyped
       duration:

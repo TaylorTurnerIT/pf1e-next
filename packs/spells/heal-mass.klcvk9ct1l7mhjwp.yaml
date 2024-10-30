@@ -16,7 +16,6 @@ system:
         parts:
           - formula: min(250, @cl * 10)
             type:
-              custom: ''
               values:
                 - positive
       duration:

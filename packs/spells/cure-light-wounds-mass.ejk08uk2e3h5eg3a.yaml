@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 1d8 + min(25, @cl)
             type:
-              custom: ''
               values:
                 - positive
       duration:

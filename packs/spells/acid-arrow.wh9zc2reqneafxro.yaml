@@ -18,7 +18,6 @@ system:
         parts:
           - formula: 2d4
             type:
-              custom: ''
               values:
                 - acid
       duration:

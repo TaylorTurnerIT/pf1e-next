@@ -16,7 +16,6 @@ system:
         parts:
           - formula: 2d6
             type:
-              custom: ''
               values:
                 - fire
       duration:
@@ -37,7 +36,6 @@ system:
         parts:
           - formula: 1d6
             type:
-              custom: ''
               values:
                 - fire
       name: Splash damage
