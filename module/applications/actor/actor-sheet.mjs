@@ -1777,7 +1777,7 @@ export class ActorSheetPF extends ActorSheet {
           }
           case "attacks": {
             const action = item.defaultAction;
-            if (!action.hasAttack) return;
+            if (!action?.hasAttack) return;
             const attacks =
               action
                 ?.getAttacks({ full: true, resolve: true, conditionals: true, bonuses: true })
