@@ -1,12 +1,15 @@
 _id: q479ojN4dcCzbWrc
 _key: '!journal!q479ojN4dcCzbWrc'
 folder: lsaNV8atO4d9xVZK
-name: Magical Melee Weapon Abilities
+name: Magical Weapon Abilities
 pages:
   - _id: fSAbFmYVgsXFTVtq
     _key: '!journal.pages!q479ojN4dcCzbWrc.fSAbFmYVgsXFTVtq'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Advancing
-    sort: 100000
+    sort: 200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 134</em><br
@@ -26,13 +29,16 @@ pages:
         Guide</em>); <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: t0K1BvlqtLolVhSA
     _key: '!journal.pages!q479ojN4dcCzbWrc.t0K1BvlqtLolVhSA'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Agile
-    sort: 200000
+    sort: 300000
     text:
       content: >-
         <p><strong>Source</strong><em> Pathfinder #100: A Song of Silver pg.
@@ -49,13 +55,16 @@ pages:
         Magic Arms and Armor, <em>cat's grace</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Tl2MkYbKk8MGY5j3
     _key: '!journal.pages!q479ojN4dcCzbWrc.Tl2MkYbKk8MGY5j3'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Allying
-    sort: 300000
+    sort: 10800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 135</em>,
@@ -75,13 +84,16 @@ pages:
         Magic Arms and Armor, <em>magic weapon</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: b534sDpix7HCeFWX
     _key: '!journal.pages!q479ojN4dcCzbWrc.b534sDpix7HCeFWX'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Anarchic
-    sort: 400000
+    sort: 10900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 135</em>, <em>PRPG
@@ -103,13 +115,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: cysiWIV27nHzfXyG
     _key: '!journal.pages!q479ojN4dcCzbWrc.cysiWIV27nHzfXyG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Anchoring
-    sort: 500000
+    sort: 11000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 135</em><br
@@ -135,13 +150,16 @@ pages:
         Magic Arms and Armor, <em>levitate</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 7IXGwaduWbMw1zmU
     _key: '!journal.pages!q479ojN4dcCzbWrc.7IXGwaduWbMw1zmU'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Answering
-    sort: 600000
+    sort: 400000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 212</em><br
@@ -155,13 +173,16 @@ pages:
         opportune parry and riposte deed; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: AGbvNtBxDnqPcFfa
     _key: '!journal.pages!q479ojN4dcCzbWrc.AGbvNtBxDnqPcFfa'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Axiomatic
-    sort: 700000
+    sort: 11100000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 136</em>, <em>PRPG
@@ -182,13 +203,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: LUaRIA6gJhsSiQxi
     _key: '!journal.pages!q479ojN4dcCzbWrc.LUaRIA6gJhsSiQxi'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Bane
-    sort: 800000
+    sort: 11200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 136</em>, <em>PRPG
@@ -210,13 +234,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: pri1xg8iHDhZZwjX
     _key: '!journal.pages!q479ojN4dcCzbWrc.pri1xg8iHDhZZwjX'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Benevolent
-    sort: 900000
+    sort: 11300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 136</em><br
@@ -230,13 +257,16 @@ pages:
         Magic Arms and Armor, <em>aid</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: AXdq63vvSHdLdZYu
     _key: '!journal.pages!q479ojN4dcCzbWrc.AXdq63vvSHdLdZYu'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Bewildering
-    sort: 1000000
+    sort: 11400000
     text:
       content: >-
         <p><strong>Source</strong><em> Dirty Tactics Toolbox pg. 24</em><br
@@ -252,13 +282,16 @@ pages:
         Magic Arms and Armor, <em>confusion</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 46JNw68N5TynqZZU
     _key: '!journal.pages!q479ojN4dcCzbWrc.46JNw68N5TynqZZU'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Blood-Hunting
-    sort: 1100000
+    sort: 11500000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 212</em><br
@@ -284,13 +317,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 9BwlN0tV3H1TtsPm
     _key: '!journal.pages!q479ojN4dcCzbWrc.9BwlN0tV3H1TtsPm'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Bloodsong
-    sort: 1200000
+    sort: 500000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 212</em><br
@@ -312,13 +348,16 @@ pages:
         song class feature; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ao6H4oy9zVZiWfxn
     _key: '!journal.pages!q479ojN4dcCzbWrc.ao6H4oy9zVZiWfxn'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Brawling
-    sort: 1300000
+    sort: 600000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 212</em><br
@@ -334,13 +373,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: DIIBdZdhajNIQcr0
     _key: '!journal.pages!q479ojN4dcCzbWrc.DIIBdZdhajNIQcr0'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Breaking
-    sort: 1400000
+    sort: 11600000
     text:
       content: >-
         <p><strong>Source</strong><em> Dungeoneer's Handbook pg. 28</em><br
@@ -358,13 +400,16 @@ pages:
         <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: zKOBpY4CTwIH7vzQ
     _key: '!journal.pages!q479ojN4dcCzbWrc.zKOBpY4CTwIH7vzQ'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Brilliant Energy
-    sort: 1500000
+    sort: 11700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 136</em>, <em>PRPG
@@ -384,13 +429,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 9GJGbLtC4vKvpCYf
     _key: '!journal.pages!q479ojN4dcCzbWrc.9GJGbLtC4vKvpCYf'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Burning
-    sort: 1600000
+    sort: 11800000
     text:
       content: >-
         <p><strong>Source</strong><em> Monster Codex pg. 57</em><br
@@ -417,13 +465,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: c48McsGfYowesAoi
     _key: '!journal.pages!q479ojN4dcCzbWrc.c48McsGfYowesAoi'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Called
-    sort: 1700000
+    sort: 11900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 137</em><br
@@ -440,13 +491,16 @@ pages:
         Magic Arms and Armor, <em>teleport</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: oGnqpNwRWMrBwbXz
     _key: '!journal.pages!q479ojN4dcCzbWrc.oGnqpNwRWMrBwbXz'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Catalystic
-    sort: 1800000
+    sort: 12000000
     text:
       content: >-
         <p><strong>Source</strong><em> Monster Codex pg. 177</em><br
@@ -469,13 +523,16 @@ pages:
         Magic Arms and Armor, <em>acid arrow</em>; <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: uTYR3eeKiFa1z98O
     _key: '!journal.pages!q479ojN4dcCzbWrc.uTYR3eeKiFa1z98O'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Compassionate
-    sort: 1900000
+    sort: 12100000
     text:
       content: >-
         <p><strong>Source</strong><em> Champions of Purity pg. 30</em><br
@@ -490,13 +547,16 @@ pages:
         Magic Arms and Armor, <em>stabilize</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ULyFPTxCMjdKB1qq
     _key: '!journal.pages!q479ojN4dcCzbWrc.ULyFPTxCMjdKB1qq'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Concealed, Lesser
-    sort: 2000000
+    sort: 700000
     text:
       content: >-
         <p><strong>Source</strong><em> Spymaster's Handbook pg. 30</em><br
@@ -514,13 +574,16 @@ pages:
         1,500 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 2FD5WQe9NClbxmCZ
     _key: '!journal.pages!q479ojN4dcCzbWrc.2FD5WQe9NClbxmCZ'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Concealed
-    sort: 2100000
+    sort: 800000
     text:
       content: >-
         <p><strong>Source</strong><em> Spymaster's Handbook pg. 30</em><br
@@ -555,13 +618,16 @@ pages:
         3,750 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: vz2TdLAArADIckEV
     _key: '!journal.pages!q479ojN4dcCzbWrc.vz2TdLAArADIckEV'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Conductive
-    sort: 2200000
+    sort: 12200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 137</em>,
@@ -589,13 +655,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: qgpgPcfQ1QsXEWjm
     _key: '!journal.pages!q479ojN4dcCzbWrc.qgpgPcfQ1QsXEWjm'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Confounding
-    sort: 2300000
+    sort: 12300000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 212</em><br
@@ -614,13 +683,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: tsKA8y0rJzsKThz6
     _key: '!journal.pages!q479ojN4dcCzbWrc.tsKA8y0rJzsKThz6'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Corrosive Burst
-    sort: 2400000
+    sort: 12400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em>,
@@ -641,13 +713,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: rwcgVhbSilznrfZD
     _key: '!journal.pages!q479ojN4dcCzbWrc.rwcgVhbSilznrfZD'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Corrosive
-    sort: 2500000
+    sort: 12500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em>,
@@ -661,13 +736,16 @@ pages:
         Magic Arms and Armor, <em>acid arrow</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: hUNeYY2jiKqGlIWY
     _key: '!journal.pages!q479ojN4dcCzbWrc.hUNeYY2jiKqGlIWY'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Countering
-    sort: 2600000
+    sort: 900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em><br
@@ -687,13 +765,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: puw9TlvYap2Gwktw
     _key: '!journal.pages!q479ojN4dcCzbWrc.puw9TlvYap2Gwktw'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Courageous
-    sort: 2700000
+    sort: 1000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em><br
@@ -711,13 +792,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: mrTcAFLB9ykHwSca
     _key: '!journal.pages!q479ojN4dcCzbWrc.mrTcAFLB9ykHwSca'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Cruel
-    sort: 2800000
+    sort: 12600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em>,
@@ -733,13 +817,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 9zo7C2sgV2ONes4V
     _key: '!journal.pages!q479ojN4dcCzbWrc.9zo7C2sgV2ONes4V'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Culling
-    sort: 2900000
+    sort: 1100000
     text:
       content: >-
         <p><strong>Source</strong><em> Melee Tactics Toolbox pg. 26</em><br
@@ -763,13 +850,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: RUmYGL7sX6nDzgkB
     _key: '!journal.pages!q479ojN4dcCzbWrc.RUmYGL7sX6nDzgkB'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Cunning
-    sort: 3000000
+    sort: 12700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em>,
@@ -786,13 +876,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 4IUaWwinZXoExnSM
     _key: '!journal.pages!q479ojN4dcCzbWrc.4IUaWwinZXoExnSM'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Dancing
-    sort: 3100000
+    sort: 12800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 138</em>, <em>PRPG
@@ -818,13 +911,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: bl0dBOL0VmVkQB1B
     _key: '!journal.pages!q479ojN4dcCzbWrc.bl0dBOL0VmVkQB1B'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Dazzling Radiance
-    sort: 3200000
+    sort: 1200000
     text:
       content: >-
         <p><strong>Source</strong><em> Dirty Tactics Toolbox pg. 24</em><br
@@ -841,13 +937,16 @@ pages:
         Magic Arms and Armor, <em>color spray</em>; <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ZJm52mpOxlH6DloV
     _key: '!journal.pages!q479ojN4dcCzbWrc.ZJm52mpOxlH6DloV'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Deadly
-    sort: 3300000
+    sort: 1300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 139</em>,
@@ -866,13 +965,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ExPW5wN9LqtP1TQb
     _key: '!journal.pages!q479ojN4dcCzbWrc.ExPW5wN9LqtP1TQb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Debilitating
-    sort: 3400000
+    sort: 12900000
     text:
       content: >-
         <p><strong>Source</strong><em> Spymaster's Handbook pg. 30</em><br
@@ -897,13 +999,16 @@ pages:
         Heal; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: KYoawW8PYbkt95ir
     _key: '!journal.pages!q479ojN4dcCzbWrc.KYoawW8PYbkt95ir'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Deceptive
-    sort: 3500000
+    sort: 13000000
     text:
       content: >-
         <p><strong>Source</strong><em> Pathfinder Society Primer pg. 14</em><br
@@ -921,13 +1026,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: kuRRMDhftsOMtitl
     _key: '!journal.pages!q479ojN4dcCzbWrc.kuRRMDhftsOMtitl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Defending
-    sort: 3600000
+    sort: 1400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 139</em>, <em>PRPG
@@ -945,13 +1053,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: jhY3asaixBVWbARn
     _key: '!journal.pages!q479ojN4dcCzbWrc.jhY3asaixBVWbARn'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Defiant
-    sort: 3700000
+    sort: 1500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em><br
@@ -972,13 +1083,16 @@ pages:
         <em>stabilize</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: MV7q9rpJvlCBKxGX
     _key: '!journal.pages!q479ojN4dcCzbWrc.MV7q9rpJvlCBKxGX'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Disjoining
-    sort: 3800000
+    sort: 1600000
     text:
       content: >-
         <p><strong>Source</strong><em> Mythic Adventures pg. 143</em><br
@@ -996,13 +1110,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: l3xlplANHVzaYpRR
     _key: '!journal.pages!q479ojN4dcCzbWrc.l3xlplANHVzaYpRR'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Dispelling Burst
-    sort: 3900000
+    sort: 1700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em><br
@@ -1028,13 +1145,16 @@ pages:
         caster of at least 12th level; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: NcAsUgUDGsVYJf8w
     _key: '!journal.pages!q479ojN4dcCzbWrc.NcAsUgUDGsVYJf8w'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Dispelling
-    sort: 4000000
+    sort: 1800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em><br
@@ -1051,13 +1171,16 @@ pages:
         at least 10th level; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 5uI1Nbu9XatCxEeK
     _key: '!journal.pages!q479ojN4dcCzbWrc.5uI1Nbu9XatCxEeK'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Disruption
-    sort: 4100000
+    sort: 1900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em>, <em>PRPG
@@ -1071,13 +1194,16 @@ pages:
         Magic Arms and Armor, <em>heal</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: d46cce95ejcXGyZw
     _key: '!journal.pages!q479ojN4dcCzbWrc.d46cce95ejcXGyZw'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Distracting, Greater
-    sort: 4200000
+    sort: 13100000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 213</em><br
@@ -1101,13 +1227,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: hhtBCw9id6pzvLVP
     _key: '!journal.pages!q479ojN4dcCzbWrc.hhtBCw9id6pzvLVP'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Distracting
-    sort: 4300000
+    sort: 13200000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 213</em><br
@@ -1127,13 +1256,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: SOdkNuwqHbofwb2K
     _key: '!journal.pages!q479ojN4dcCzbWrc.SOdkNuwqHbofwb2K'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Drowscourge
-    sort: 4400000
+    sort: 13300000
     text:
       content: >-
         <p><strong>Source</strong><em> Faction Guide pg. 59</em><br
@@ -1144,19 +1276,22 @@ pages:
         least a +1 bonus. Against driders and creatures with the drow subtype,
         the weapon’s enhancement bonus is +1 better. The bearer is able to
         detect drow once per day (similar to <em>detect animals or plants</em>)
-        and gain <em>darkvision</em>(as the spell) once per
+        and gain <em>darkvision </em>(as the spell) once per
         day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
         Magic Arms and Armor, <em>darkvision</em>, <em>detect evil</em>,
         <em>summon monster I</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: wJd2oJDSBJ2DA59J
     _key: '!journal.pages!q479ojN4dcCzbWrc.wJd2oJDSBJ2DA59J'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Dueling (PSFG)
-    sort: 4500000
+    sort: 13400000
     text:
       content: >-
         <p><strong>Source</strong><em> Pathfinder Society Field Guide pg.
@@ -1181,13 +1316,16 @@ pages:
         Magic Arms and Armor, <em>cat’s grace</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: nXwzg9FeLCiZdtAd
     _key: '!journal.pages!q479ojN4dcCzbWrc.nXwzg9FeLCiZdtAd'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Dueling
-    sort: 4600000
+    sort: 2000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 141</em>,
@@ -1206,13 +1344,16 @@ pages:
         +7,000 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: NCshuMqd9KKhiPzk
     _key: '!journal.pages!q479ojN4dcCzbWrc.NCshuMqd9KKhiPzk'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Exclusionary
-    sort: 4700000
+    sort: 13500000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 213</em><br
@@ -1232,13 +1373,16 @@ pages:
         <strong>Price</strong> 1,875 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: kuUF7EvTs43oKG7I
     _key: '!journal.pages!q479ojN4dcCzbWrc.kuUF7EvTs43oKG7I'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Exhausting
-    sort: 4800000
+    sort: 2100000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 213</em><br
@@ -1257,13 +1401,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 8J2kJOoV1vIxX271
     _key: '!journal.pages!q479ojN4dcCzbWrc.8J2kJOoV1vIxX271'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Fate-Stealing
-    sort: 4900000
+    sort: 2200000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 214</em><br
@@ -1285,13 +1432,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: EBPND4FuvMkzyAVM
     _key: '!journal.pages!q479ojN4dcCzbWrc.EBPND4FuvMkzyAVM'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Fervent
-    sort: 5000000
+    sort: 13600000
     text:
       content: >-
         <p><strong>Source</strong><em> Quests and Campaigns pg. 30</em><br
@@ -1314,13 +1464,16 @@ pages:
         <em>align weapon</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: QNh8PuSXVNa1zgfK
     _key: '!journal.pages!q479ojN4dcCzbWrc.QNh8PuSXVNa1zgfK'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Flamboyant, Greater
-    sort: 5100000
+    sort: 2300000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 214</em><br
@@ -1337,13 +1490,16 @@ pages:
         panache user; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: aKcgKFvlO1uu8xSQ
     _key: '!journal.pages!q479ojN4dcCzbWrc.aKcgKFvlO1uu8xSQ'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Flamboyant
-    sort: 5200000
+    sort: 2400000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 214</em><br
@@ -1364,13 +1520,16 @@ pages:
         user; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: SvCRrh3hMZJGGiC1
     _key: '!journal.pages!q479ojN4dcCzbWrc.SvCRrh3hMZJGGiC1'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Flaming Burst
-    sort: 5300000
+    sort: 13700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 141</em>, <em>PRPG
@@ -1392,13 +1551,16 @@ pages:
         <em>flame strike</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: LD0x1yGsxuiKcmLB
     _key: '!journal.pages!q479ojN4dcCzbWrc.LD0x1yGsxuiKcmLB'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Flaming
-    sort: 5400000
+    sort: 13800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 141</em>, <em>PRPG
@@ -1413,13 +1575,16 @@ pages:
         <em>flame strike</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: QGDkkS0zHYah8T3R
     _key: '!journal.pages!q479ojN4dcCzbWrc.QGDkkS0zHYah8T3R'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Flying
-    sort: 5500000
+    sort: 2500000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 214</em><br
@@ -1443,13 +1608,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 4ahBOQm56DFLhcbD
     _key: '!journal.pages!q479ojN4dcCzbWrc.4ahBOQm56DFLhcbD'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Fortuitous
-    sort: 5600000
+    sort: 2600000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 214</em><br
@@ -1465,13 +1633,16 @@ pages:
         Magic Arms and Armor, <em>haste</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: fFac1jCc9PjenzWB
     _key: '!journal.pages!q479ojN4dcCzbWrc.fFac1jCc9PjenzWB'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Frost
-    sort: 5700000
+    sort: 13900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em>, <em>PRPG
@@ -1486,13 +1657,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 5I36J5kIxcjTQqpc
     _key: '!journal.pages!q479ojN4dcCzbWrc.5I36J5kIxcjTQqpc'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Furious
-    sort: 5800000
+    sort: 2700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em>,
@@ -1512,13 +1686,16 @@ pages:
         Magic Arms and Armor, <em>rage</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Q7DxsFVgtKJTVlIb
     _key: '!journal.pages!q479ojN4dcCzbWrc.Q7DxsFVgtKJTVlIb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Furyborn
-    sort: 5900000
+    sort: 2800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em><br
@@ -1536,13 +1713,16 @@ pages:
         Magic Arms and Armor, <em>rage</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: THcYNR5JsVsq4oBp
     _key: '!journal.pages!q479ojN4dcCzbWrc.THcYNR5JsVsq4oBp'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Fury-Born
-    sort: 6000000
+    sort: 14000000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Race Guide pg. 142</em><br
@@ -1560,13 +1740,16 @@ pages:
         Magic Arms and Armor, <em>rage</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: zrbvGK72X8ZdQZw9
     _key: '!journal.pages!q479ojN4dcCzbWrc.zrbvGK72X8ZdQZw9'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Ghost Touch
-    sort: 6100000
+    sort: 14100000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em>, <em>PRPG
@@ -1586,13 +1769,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: NHul99DaK0IYpRs2
     _key: '!journal.pages!q479ojN4dcCzbWrc.NHul99DaK0IYpRs2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Glamered
-    sort: 6200000
+    sort: 14200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em><br
@@ -1611,13 +1797,16 @@ pages:
         <strong>Price</strong> +2,000 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: b2hANc9lRPicaA4t
     _key: '!journal.pages!q479ojN4dcCzbWrc.b2hANc9lRPicaA4t'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Glorious
-    sort: 6300000
+    sort: 14300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em><br
@@ -1640,13 +1829,16 @@ pages:
         <em>flare</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ORpjO7NTfq0iEP76
     _key: '!journal.pages!q479ojN4dcCzbWrc.ORpjO7NTfq0iEP76'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Gory
-    sort: 6400000
+    sort: 2900000
     text:
       content: >-
         <p><strong>Source</strong><em> Dirty Tactics Toolbox pg. 24</em><br
@@ -1664,13 +1856,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: AWHhVS3y4iba5JUr
     _key: '!journal.pages!q479ojN4dcCzbWrc.AWHhVS3y4iba5JUr'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Grayflame
-    sort: 6500000
+    sort: 3000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 142</em>,
@@ -1697,13 +1892,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: AAVAzykvfq03f67b
     _key: '!journal.pages!q479ojN4dcCzbWrc.AAVAzykvfq03f67b'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Grounding
-    sort: 6600000
+    sort: 3100000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em><br
@@ -1721,13 +1919,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: N4QDU0A0BNFs6UOL
     _key: '!journal.pages!q479ojN4dcCzbWrc.N4QDU0A0BNFs6UOL'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Growing
-    sort: 6700000
+    sort: 3200000
     text:
       content: >-
         <p><strong>Source</strong><em> Melee Tactics Toolbox pg. 26</em><br
@@ -1745,13 +1946,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 6YOM4oSMsZsmDM6k
     _key: '!journal.pages!q479ojN4dcCzbWrc.6YOM4oSMsZsmDM6k'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Guardian
-    sort: 6800000
+    sort: 3300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em>,
@@ -1775,13 +1979,16 @@ pages:
         Magic Arms and Armor, <em>resistance</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: FpoahNsq3512zNYb
     _key: '!journal.pages!q479ojN4dcCzbWrc.FpoahNsq3512zNYb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Guided
-    sort: 6900000
+    sort: 14400000
     text:
       content: >-
         <p><strong>Source</strong><em> Pathfinder #10: A History of Ashes pg.
@@ -1804,13 +2011,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: heErG1a1l4fsaalR
     _key: '!journal.pages!q479ojN4dcCzbWrc.heErG1a1l4fsaalR'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Harvesting
-    sort: 7000000
+    sort: 3400000
     text:
       content: >-
         <p><strong>Source</strong><em> Mythic Adventures pg. 143</em><br
@@ -1833,13 +2043,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: t9ltWIcgtjaWYcnb
     _key: '!journal.pages!q479ojN4dcCzbWrc.t9ltWIcgtjaWYcnb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Heartseeker
-    sort: 7100000
+    sort: 3500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em><br
@@ -1856,37 +2069,43 @@ pages:
         Magic Arms and Armor, <em>death knell</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: hIjL1JGFkMBhGviA
     _key: '!journal.pages!q479ojN4dcCzbWrc.hIjL1JGFkMBhGviA'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Heretical
-    sort: 7200000
+    sort: 14500000
     text:
       content: >-
         <p><strong>Source</strong><em> Quests and Campaigns pg. 30</em><br
         /><strong>Aura</strong> moderate evocation <strong>CL</strong> 9th<br
         /><strong>Price</strong> +2 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>A <em>heretical</em>
-        weapon functions as a fervent weapon, but when wielded against a member
-        of the religion to which it is attuned, the weapon’s enhancement bonus
-        is +2 better than its actual bonus. It also deals an extra 2d6 points of
-        damage against followers of the designated religion. This extra damage
-        is not multiplied on a critical
+        weapon functions as a @UUID[.EBPND4FuvMkzyAVM]{fervent} weapon, but when
+        wielded against a member of the religion to which it is attuned, the
+        weapon’s enhancement bonus is +2 better than its actual bonus. It also
+        deals an extra 2d6 points of damage against followers of the designated
+        religion. This extra damage is not multiplied on a critical
         hit.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
         Magic Arms and Armor, <em>align weapon</em>, <em>weapon of
         awe</em><sup>APG</sup>, creator must be a member of the attuned
         religion; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: r4FGivlxRpGAfwQx
     _key: '!journal.pages!q479ojN4dcCzbWrc.r4FGivlxRpGAfwQx'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Holy
-    sort: 7300000
+    sort: 14600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em>, <em>PRPG
@@ -1906,13 +2125,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: NWBUcbYPD0eZxJwl
     _key: '!journal.pages!q479ojN4dcCzbWrc.NWBUcbYPD0eZxJwl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Huntsman
-    sort: 7400000
+    sort: 14700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em>,
@@ -1929,64 +2151,73 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: wMAEWOB4AKgpdwSc
     _key: '!journal.pages!q479ojN4dcCzbWrc.wMAEWOB4AKgpdwSc'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Icy Burst
-    sort: 7500000
+    sort: 14800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em>, <em>PRPG
         Core Rulebook pg. 469</em><br /><strong>Aura</strong> moderate evocation
         <strong>CL</strong> 10th<br /><strong>Price</strong> +2 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>An <em>icy burst</em>
-        weapon functions as a <em>frost</em> weapon that also explodes with
-        frost upon striking a successful critical hit. The frost does not harm
-        the wielder. In addition to the extra damage from the <em>frost</em>
-        ability, an <em>icy burst</em> weapon deals an extra 1d10 points of cold
-        damage on a successful critical hit. If the weapon’s critical multiplier
-        is ×3, add an extra 2d10 points of cold damage instead, and if the
-        multiplier is ×4, add an extra 3d10 points.<br /><br />Even if the
-        <em>frost</em> ability is not active, the weapon still deals its extra
-        cold damage on a successful critical
+        weapon functions as a @UUID[.fFac1jCc9PjenzWB]{frost} weapon that also
+        explodes with frost upon striking a successful critical hit. The frost
+        does not harm the wielder. In addition to the extra damage from the
+        <em>frost</em> ability, an <em>icy burst</em> weapon deals an extra 1d10
+        points of cold damage on a successful critical hit. If the weapon’s
+        critical multiplier is ×3, add an extra 2d10 points of cold damage
+        instead, and if the multiplier is ×4, add an extra 3d10 points.<br /><br
+        />Even if the <em>frost</em> ability is not active, the weapon still
+        deals its extra cold damage on a successful critical
         hit.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
         Magic Arms and Armor, <em>chill metal</em> or <em>ice storm</em>;
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: L7VRdiklXGCMAke3
     _key: '!journal.pages!q479ojN4dcCzbWrc.L7VRdiklXGCMAke3'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Igniting
-    sort: 7600000
+    sort: 14900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em><br
         /><strong>Aura</strong> strong evocation <strong>CL</strong> 12th<br
         /><strong>Price</strong> +2 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>An <em>igniting</em>
-        weapon functions as a <em>flaming</em> weapon that also causes the
-        target to catch fire (<em>Core Rulebook</em> 444) upon striking it with
-        a successful critical hit. The target does not get a saving throw to
-        avoid catching fire, but can make a save each round on its turn to put
-        out the fire. The <em>flaming</em> ability must be active for the weapon
-        to set enemies on
+        weapon functions as a fla@UUID[.LD0x1yGsxuiKcmLB]{flaming} weapon that
+        also causes the target to catch fire (<em>Core Rulebook</em> 444) upon
+        striking it with a successful critical hit. The target does not get a
+        saving throw to avoid catching fire, but can make a save each round on
+        its turn to put out the fire. The <em>flaming</em> ability must be
+        active for the weapon to set enemies on
         fire.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
         Magic Arms and Armor, <em>flame blade</em>, <em>flame strike</em>, or
         <em>fireball</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: RLV17fUdqVxTZHqI
     _key: '!journal.pages!q479ojN4dcCzbWrc.RLV17fUdqVxTZHqI'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Impact
-    sort: 7700000
+    sort: 3600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 143</em><br
@@ -2006,13 +2237,16 @@ pages:
         <em>giant form I</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: hajAwQ4Y3HyPPCsP
     _key: '!journal.pages!q479ojN4dcCzbWrc.hajAwQ4Y3HyPPCsP'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Impervious
-    sort: 7800000
+    sort: 15000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em><br
@@ -2032,13 +2266,16 @@ pages:
         <strong>Price</strong> +1,500 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: lTteOckkSQHIWiBB
     _key: '!journal.pages!q479ojN4dcCzbWrc.lTteOckkSQHIWiBB'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Injecting
-    sort: 7900000
+    sort: 15100000
     text:
       content: >-
         <p><strong>Source</strong><em> Agents of Evil pg. 26</em><br
@@ -2056,13 +2293,16 @@ pages:
         Magic Arms and Armor, <em>delay poison</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: LKLeLZDgmuhudNF8
     _key: '!journal.pages!q479ojN4dcCzbWrc.LKLeLZDgmuhudNF8'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Inspired
-    sort: 8000000
+    sort: 15200000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 214</em><br
@@ -2070,8 +2310,8 @@ pages:
         /><strong>Price</strong> +1 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
         can be placed only on simple weapons, hand crossbows, rapiers,
-        shortbows, short swords, and sword canes<sup>UE</sup>. In the hands of
-        an investigator, an <em>inspired</em> weapon reduces the cost of using
+        shortbows, short swords, and sword canes. In the hands of an
+        investigator, an <em>inspired</em> weapon reduces the cost of using
         inspiration on attack rolls made with the weapon. The weapon’s wielder
         needs to expend only one use of inspiration to augment his attack rolls
         with this weapon, as with the combat inspiration investigator talent. If
@@ -2083,13 +2323,16 @@ pages:
         Magic Arms and Armor, <em>good hope</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: TP8vUO5rUV09Xdn8
     _key: '!journal.pages!q479ojN4dcCzbWrc.TP8vUO5rUV09Xdn8'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Invigorating
-    sort: 8100000
+    sort: 3700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em><br
@@ -2107,13 +2350,16 @@ pages:
         Magic Arms and Armor, <em>good hope</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: uBDm2ZzxgHOD1pXD
     _key: '!journal.pages!q479ojN4dcCzbWrc.uBDm2ZzxgHOD1pXD'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Jurist
-    sort: 8200000
+    sort: 15300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em>,
@@ -2129,13 +2375,16 @@ pages:
         Magic Arms and Armor, <em>owl’s wisdom</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 92O28LXrM0PUWjxb
     _key: '!journal.pages!q479ojN4dcCzbWrc.92O28LXrM0PUWjxb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Keen
-    sort: 8300000
+    sort: 15400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em>, <em>PRPG
@@ -2151,13 +2400,16 @@ pages:
         Magic Arms and Armor, <em>keen edge</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 0twJeJGIAQy7JELD
     _key: '!journal.pages!q479ojN4dcCzbWrc.0twJeJGIAQy7JELD'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Ki Focus
-    sort: 8400000
+    sort: 3800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em>, <em>PRPG
@@ -2175,13 +2427,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: vU3Uxt7nxQLI9AZ4
     _key: '!journal.pages!q479ojN4dcCzbWrc.vU3Uxt7nxQLI9AZ4'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Ki Intensifying
-    sort: 8500000
+    sort: 3900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em><br
@@ -2208,13 +2463,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 2bh3DQZbWcwkK3qj
     _key: '!journal.pages!q479ojN4dcCzbWrc.2bh3DQZbWcwkK3qj'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Kinslayer
-    sort: 8600000
+    sort: 15500000
     text:
       content: >-
         <p><strong>Source</strong><em> Quests and Campaigns pg. 30</em><br
@@ -2231,13 +2489,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: MvZHg23Vy1D0ziNb
     _key: '!journal.pages!q479ojN4dcCzbWrc.MvZHg23Vy1D0ziNb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Legbreaker
-    sort: 8700000
+    sort: 4000000
     text:
       content: >-
         <p><strong>Source</strong><em> Magical Marketplace pg. 15</em><br
@@ -2257,13 +2518,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Gd71HyBWP5enY3Vb
     _key: '!journal.pages!q479ojN4dcCzbWrc.Gd71HyBWP5enY3Vb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Leveraging
-    sort: 8800000
+    sort: 15600000
     text:
       content: >-
         <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
@@ -2282,13 +2546,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: UL4rpPfEigjhxsTl
     _key: '!journal.pages!q479ojN4dcCzbWrc.UL4rpPfEigjhxsTl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Liberating (UI)
-    sort: 8900000
+    sort: 4100000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 238</em><br
@@ -2316,13 +2583,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: r1pkKRkkyku8qZwf
     _key: '!journal.pages!q479ojN4dcCzbWrc.r1pkKRkkyku8qZwf'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Liberating (WMH)
-    sort: 9000000
+    sort: 15700000
     text:
       content: >-
         <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
@@ -2340,13 +2610,16 @@ pages:
         movement</em>; <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: uJlKN6Qa523njPnE
     _key: '!journal.pages!q479ojN4dcCzbWrc.uJlKN6Qa523njPnE'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Lifesurge
-    sort: 9100000
+    sort: 4200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em><br
@@ -2376,13 +2649,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: A7v0bdQpdM6s3YYS
     _key: '!journal.pages!q479ojN4dcCzbWrc.A7v0bdQpdM6s3YYS'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Limning
-    sort: 9200000
+    sort: 15800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em><br
@@ -2403,13 +2679,16 @@ pages:
         Magic Arms and Armor, <em>faerie fire</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: mAYHgrbiDPnbelcr
     _key: '!journal.pages!q479ojN4dcCzbWrc.mAYHgrbiDPnbelcr'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Menacing
-    sort: 9300000
+    sort: 4300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em>,
@@ -2426,13 +2705,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 7Gb0bOk6So0TOS3i
     _key: '!journal.pages!q479ojN4dcCzbWrc.7Gb0bOk6So0TOS3i'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Merciful
-    sort: 9400000
+    sort: 15900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em>, <em>PRPG
@@ -2448,13 +2730,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: TexyamLu8COZb3bu
     _key: '!journal.pages!q479ojN4dcCzbWrc.TexyamLu8COZb3bu'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Mighty Cleaving
-    sort: 9500000
+    sort: 4400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em>, <em>PRPG
@@ -2471,13 +2756,16 @@ pages:
         Magic Arms and Armor, <em>divine power</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: neT1ZHKxVbGU5Us2
     _key: '!journal.pages!q479ojN4dcCzbWrc.neT1ZHKxVbGU5Us2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Mimetic
-    sort: 9600000
+    sort: 16000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em><br
@@ -2497,13 +2785,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Tc9roNM2J4dUgZvO
     _key: '!journal.pages!q479ojN4dcCzbWrc.Tc9roNM2J4dUgZvO'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Miserable
-    sort: 9700000
+    sort: 16100000
     text:
       content: >-
         <p><strong>Source</strong><em> Agents of Evil pg. 26</em><br
@@ -2520,13 +2811,16 @@ pages:
         <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: svJma5QLNAqvc7H1
     _key: '!journal.pages!q479ojN4dcCzbWrc.svJma5QLNAqvc7H1'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Mythic Bane
-    sort: 9800000
+    sort: 16200000
     text:
       content: >-
         <p><strong>Source</strong><em> Mythic Adventures pg. 143</em><br
@@ -2542,13 +2836,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: eHS7FGmIMJOzF0Rz
     _key: '!journal.pages!q479ojN4dcCzbWrc.eHS7FGmIMJOzF0Rz'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Negating
-    sort: 9900000
+    sort: 4500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em><br
@@ -2572,13 +2869,16 @@ pages:
         <em>good</em>, or <em>law</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: lzWu13ZfKs8ycddl
     _key: '!journal.pages!q479ojN4dcCzbWrc.lzWu13ZfKs8ycddl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Neutralizing
-    sort: 10000000
+    sort: 4600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
@@ -2597,13 +2897,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ioUouKPY3DY17QFq
     _key: '!journal.pages!q479ojN4dcCzbWrc.ioUouKPY3DY17QFq'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Nullifying
-    sort: 10100000
+    sort: 4700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
@@ -2622,13 +2925,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: LgeJh89fw0E4Qzdj
     _key: '!journal.pages!q479ojN4dcCzbWrc.LgeJh89fw0E4Qzdj'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Obliviating
-    sort: 10200000
+    sort: 4800000
     text:
       content: >-
         <p><strong>Source</strong><em> Inner Sea Intrigue pg. 52</em><br
@@ -2645,13 +2951,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: fjQ461C4M7uHzp2c
     _key: '!journal.pages!q479ojN4dcCzbWrc.fjQ461C4M7uHzp2c'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Ominous
-    sort: 10300000
+    sort: 4900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
@@ -2672,13 +2981,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Fm0EhrX9o7QjPvcl
     _key: '!journal.pages!q479ojN4dcCzbWrc.Fm0EhrX9o7QjPvcl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Patriotic
-    sort: 10400000
+    sort: 16300000
     text:
       content: >-
         <p><strong>Source</strong><em> Quests and Campaigns pg. 30</em><br
@@ -2702,13 +3014,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: pGEqLHuQydEBhCQG
     _key: '!journal.pages!q479ojN4dcCzbWrc.pGEqLHuQydEBhCQG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Peaceful
-    sort: 10500000
+    sort: 16400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 238</em><br
@@ -2728,13 +3043,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ZrkypIRXKdHLB2nQ
     _key: '!journal.pages!q479ojN4dcCzbWrc.ZrkypIRXKdHLB2nQ'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Phase Locking
-    sort: 10600000
+    sort: 16500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
@@ -2749,13 +3067,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ykt2aXIferCRtU9l
     _key: '!journal.pages!q479ojN4dcCzbWrc.ykt2aXIferCRtU9l'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Pitfall
-    sort: 10700000
+    sort: 5000000
     text:
       content: >-
         <p><strong>Source</strong><em> Taldor, Echoes of Glory pg. 27</em><br
@@ -2775,13 +3096,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: kTVat7aKv2LibpAI
     _key: '!journal.pages!q479ojN4dcCzbWrc.kTVat7aKv2LibpAI'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Planar
-    sort: 10800000
+    sort: 16600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
@@ -2796,13 +3120,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: rIVJfBhxLjldbrQr
     _key: '!journal.pages!q479ojN4dcCzbWrc.rIVJfBhxLjldbrQr'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Planestriking
-    sort: 10900000
+    sort: 16700000
     text:
       content: >-
         <p><strong>Source</strong><em> Planar Adventures pg. 48</em><br
@@ -2819,13 +3146,16 @@ pages:
         Magic Arms and Armor, <em>dismissal</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Sc7NshD2y4ad0Def
     _key: '!journal.pages!q479ojN4dcCzbWrc.Sc7NshD2y4ad0Def'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Potent
-    sort: 11000000
+    sort: 16800000
     text:
       content: >-
         <p><strong>Source</strong><em> Mythic Adventures pg. 143</em><br
@@ -2842,13 +3172,16 @@ pages:
         <em>greater magic weapon</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: c043osNt7QSCetaQ
     _key: '!journal.pages!q479ojN4dcCzbWrc.c043osNt7QSCetaQ'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Prehensile
-    sort: 11100000
+    sort: 5100000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 215</em><br
@@ -2867,13 +3200,16 @@ pages:
         gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: b0tLXEXvvU33UZoE
     _key: '!journal.pages!q479ojN4dcCzbWrc.b0tLXEXvvU33UZoE'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Quaking
-    sort: 11200000
+    sort: 5200000
     text:
       content: >-
         <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
@@ -2893,13 +3229,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: DlHlNJvkI2mrFMUi
     _key: '!journal.pages!q479ojN4dcCzbWrc.DlHlNJvkI2mrFMUi'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Quenching
-    sort: 11300000
+    sort: 5300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
@@ -2916,42 +3255,49 @@ pages:
         Magic Arms and Armor, <em>chill metal</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: vOluEFgXegXYMA1d
     _key: '!journal.pages!q479ojN4dcCzbWrc.vOluEFgXegXYMA1d'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Redeemed
-    sort: 11400000
+    sort: 16900000
     text:
       content: >-
         <p><strong>Source</strong><em> Champions of Purity pg. 30</em><br
-        /><strong>Aura</strong> strong abjuration and evocation
-        [good]<strong>CL</strong> 12th<br /><strong>Price</strong> +3 bonus;
+        /><strong>Aura</strong> strong abjuration and evocation [good]
+        <strong>CL</strong> 12th<br /><strong>Price</strong> +3 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>A <em>redeemed</em>
-        weapon was once a corrupt <em>unholy</em> weapon. The taint of evil has
-        been purged from it, however, and the weapon is now in all ways a
-        <em>holy</em> weapon, dealing an additional 2d6 points of damage against
-        all creatures of evil alignment. In addition, the wielder gains a sacred
-        bonus on saving throws equal to the weapon’s enhancement bonus against
-        the spells and abilities of evil outsiders and a +5 competence bonus on
-        Knowledge (planes) checks to identify evil outsiders and their special
-        powers or vulnerabilities. When the <em>redeemed</em> weapon special
-        ability is added to an <em>unholy</em> weapon, the weapon loses the
-        <em>unholy</em> property and gains the <em>redeemed</em> property, and
-        the crafter must pay the price of adding a +1 enhancement bonus to the
+        weapon was once a corrupt @UUID[.p9VNGAMwHRbmRsHB]{unholy} weapon. The
+        taint of evil has been purged from it, however, and the weapon is now in
+        all ways a @UUID[.r4FGivlxRpGAfwQx]{holy} weapon, dealing an additional
+        2d6 points of damage against all creatures of evil alignment. In
+        addition, the wielder gains a sacred bonus on saving throws equal to the
+        weapon’s enhancement bonus against the spells and abilities of evil
+        outsiders and a +5 competence bonus on Knowledge (planes) checks to
+        identify evil outsiders and their special powers or vulnerabilities.
+        When the <em>redeemed</em> weapon special ability is added to an
+        <em>unholy</em> weapon, the weapon loses the <em>unholy</em> property
+        and gains the <em>redeemed</em> property, and the crafter must pay the
+        price of adding a +1 enhancement bonus to the
         weapon.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
         Magic Arms and Armor, <em>consecrate</em>, <em>holy smite</em>, creator
         must be good; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: eXkSRiah0iHhuczD
     _key: '!journal.pages!q479ojN4dcCzbWrc.eXkSRiah0iHhuczD'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Repositioning
-    sort: 11500000
+    sort: 5400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em><br
@@ -2970,13 +3316,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 186xBLtb42p3W7Y7
     _key: '!journal.pages!q479ojN4dcCzbWrc.186xBLtb42p3W7Y7'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Resizing
-    sort: 11600000
+    sort: 17000000
     text:
       content: >-
         <p><strong>Source</strong><em> Giant Hunter's Handbook pg. 33</em><br
@@ -2991,13 +3340,16 @@ pages:
         2,000 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: nraAJzjlVEm4uHoG
     _key: '!journal.pages!q479ojN4dcCzbWrc.nraAJzjlVEm4uHoG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Runeforged
-    sort: 11700000
+    sort: 17200000
     text:
       content: >-
         <p><strong>Source</strong><em> Rise of the Runelords Anniversary Edition
@@ -3090,13 +3442,16 @@ pages:
         sourcebook; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: IC6a0HCOr2395sdv
     _key: '!journal.pages!q479ojN4dcCzbWrc.IC6a0HCOr2395sdv'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Rusting
-    sort: 11800000
+    sort: 17300000
     text:
       content: >-
         <p><strong>Source</strong><em> Magical Marketplace pg. 15</em><br
@@ -3117,13 +3472,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 2gZ6DhPrQtEhB6il
     _key: '!journal.pages!q479ojN4dcCzbWrc.2gZ6DhPrQtEhB6il'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Sacred
-    sort: 11900000
+    sort: 17400000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 215</em><br
@@ -3143,13 +3501,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: yJdOdPJvaeuGLVAE
     _key: '!journal.pages!q479ojN4dcCzbWrc.yJdOdPJvaeuGLVAE'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Sacrosanct
-    sort: 12000000
+    sort: 17500000
     text:
       content: >-
         <p><strong>Source</strong><em> Mythic Adventures pg. 143</em><br
@@ -3169,13 +3530,16 @@ pages:
         channel energy; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 4TYJkKa4eoJ4x8UR
     _key: '!journal.pages!q479ojN4dcCzbWrc.4TYJkKa4eoJ4x8UR'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Sapping
-    sort: 12100000
+    sort: 17600000
     text:
       content: >-
         <p><strong>Source</strong><em> Dirty Tactics Toolbox pg. 24</em><br
@@ -3191,13 +3555,16 @@ pages:
         fatigue</em>; <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 5XwsdvMZ2sK4gOw2
     _key: '!journal.pages!q479ojN4dcCzbWrc.5XwsdvMZ2sK4gOw2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Seaborne
-    sort: 12200000
+    sort: 5500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em><br
@@ -3216,13 +3583,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Z93ijKzXqXJbK0gY
     _key: '!journal.pages!q479ojN4dcCzbWrc.Z93ijKzXqXJbK0gY'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Sharding
-    sort: 12300000
+    sort: 17700000
     text:
       content: >-
         <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
@@ -3243,31 +3613,34 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: EEYI2GqdhsYYskqu
     _key: '!journal.pages!q479ojN4dcCzbWrc.EEYI2GqdhsYYskqu'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Shattering
-    sort: 12400000
+    sort: 17800000
     text:
       content: >-
         <p><strong>Source</strong><em> Dungeoneer's Handbook pg. 28</em><br
         /><strong>Aura</strong> moderate evocation <strong>CL</strong> 8th<br
         /><strong>Price</strong> +2 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>A <em>shattering</em>
-        weapon functions as a <em>breaking</em> weapon that also explodes with a
-        resounding crash upon striking a successful critical hit. In addition to
-        the extra damage from the <em>breaking</em> ability, a
-        <em>shattering</em> weapon deals an extra 1d10 points of damage to
-        objects and crystalline creatures on a successful critical hit. If the
-        weapon’s critical multiplier is ×3, it deals an extra 2d10 points of
-        damage instead, and if the multiplier is ×4, it deals an extra 3d10
-        points instead. When used against a crystalline creature, this damage
-        stacks with <em>bane</em> and similar weapon special abilities (though
-        the damage from the <em>breaking</em> ability still doesn’t).<br /><br
-        />Even if the <em>breaking</em> ability is not active, the weapon still
-        deals its extra damage on a successful critical hit. A
+        weapon functions as a @UUID[.DIIBdZdhajNIQcr0]{breaking} weapon that
+        also explodes with a resounding crash upon striking a successful
+        critical hit. In addition to the extra damage from the <em>breaking</em>
+        ability, a <em>shattering</em> weapon deals an extra 1d10 points of
+        damage to objects and crystalline creatures on a successful critical
+        hit. If the weapon’s critical multiplier is ×3, it deals an extra 2d10
+        points of damage instead, and if the multiplier is ×4, it deals an extra
+        3d10 points instead. When used against a crystalline creature, this
+        damage stacks with <em>bane</em> and similar weapon special abilities
+        (though the damage from the <em>breaking</em> ability still doesn’t).<br
+        /><br />Even if the <em>breaking</em> ability is not active, the weapon
+        still deals its extra damage on a successful critical hit. A
         <em>shattering</em> weapon ignores the hardness of objects with a
         hardness of 10 or
         lower.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
@@ -3275,13 +3648,16 @@ pages:
         <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: U6POeHYOTZVIKt7S
     _key: '!journal.pages!q479ojN4dcCzbWrc.U6POeHYOTZVIKt7S'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Shock
-    sort: 12500000
+    sort: 17900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em>, <em>PRPG
@@ -3297,41 +3673,47 @@ pages:
         bolt</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: D7uAMtvFTXP95wOy
     _key: '!journal.pages!q479ojN4dcCzbWrc.D7uAMtvFTXP95wOy'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Shocking Burst
-    sort: 12600000
+    sort: 18000000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em>, <em>PRPG
         Core Rulebook pg. 469</em><br /><strong>Aura</strong> moderate evocation
         <strong>CL</strong> 10th<br /><strong>Price</strong> +2 bonus;
         <strong>Weight</strong>—</p><h3>Description</h3><p>A <em>shocking
-        burst</em> weapon functions as a shock weapon that explodes with
-        electricity upon striking a successful critical hit. The electricity
-        does not harm the wielder. In addition to the extra electricity damage
-        from the shock ability, a <em>shocking burst</em> weapon deals an extra
-        1d10 points of electricity damage on a successful critical hit. If the
-        weapon’s critical multiplier is ×3, add an extra 2d10 points of
-        electricity damage instead, and if the multiplier is ×4, add an extra
-        3d10 points.<br /><br />Even if the <em>shock</em> ability is not
-        active, the weapon still deals its extra electricity damage on a
+        burst</em> weapon functions as a @UUID[.U6POeHYOTZVIKt7S]{shock} weapon
+        that explodes with electricity upon striking a successful critical hit.
+        The electricity does not harm the wielder. In addition to the extra
+        electricity damage from the shock ability, a <em>shocking burst</em>
+        weapon deals an extra 1d10 points of electricity damage on a successful
+        critical hit. If the weapon’s critical multiplier is ×3, add an extra
+        2d10 points of electricity damage instead, and if the multiplier is ×4,
+        add an extra 3d10 points.<br /><br />Even if the <em>shock</em> ability
+        is not active, the weapon still deals its extra electricity damage on a
         successful critical
         hit.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
         Magic Arms and Armor, <em>call lightning</em> or <em>lightning
         bolt</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: mDAijG5DAl49KffK
     _key: '!journal.pages!q479ojN4dcCzbWrc.mDAijG5DAl49KffK'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Shrinking
-    sort: 12700000
+    sort: 5600000
     text:
       content: >-
         <p><strong>Source</strong><em> Melee Tactics Toolbox pg. 27</em><br
@@ -3348,13 +3730,16 @@ pages:
         gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Lk2Zk5smpME1AQ2K
     _key: '!journal.pages!q479ojN4dcCzbWrc.Lk2Zk5smpME1AQ2K'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Silencing
-    sort: 12800000
+    sort: 18100000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 238</em><br
@@ -3371,22 +3756,25 @@ pages:
         wielder of the <em>silencing</em> weapon and targets affected by the
         weapon’s muffling ability.<br /><br />If the wielder confirms a critical
         hit with a <em>silencing</em> weapon, the target is also encased in a
-        mobile aura of magical <em>silence</em>(Will DC 13 negates), which lasts
-        a number of rounds equal to the critical multiplier of the weapon. The
-        save DC increases by 2 for each critical multiplier of the weapon higher
-        than ×2. This <em>silence</em> fills the target’s space but doesn’t
-        extend beyond
+        mobile aura of magical <em>silence </em>(Will DC 13 negates), which
+        lasts a number of rounds equal to the critical multiplier of the weapon.
+        The save DC increases by 2 for each critical multiplier of the weapon
+        higher than ×2. This <em>silence</em> fills the target’s space but
+        doesn’t extend beyond
         it.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
         Arms and Armor, <em>silence</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: zkexZzsT6dCpstIW
     _key: '!journal.pages!q479ojN4dcCzbWrc.zkexZzsT6dCpstIW'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Skewering
-    sort: 12900000
+    sort: 5700000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Origins pg. 28</em><br
@@ -3405,13 +3793,16 @@ pages:
         Wondrous Item, <em>true strike</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ckRO9gcka39dkgdT
     _key: '!journal.pages!q479ojN4dcCzbWrc.ckRO9gcka39dkgdT'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Slithering
-    sort: 13000000
+    sort: 5800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 238</em><br
@@ -3432,13 +3823,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: nTtYjYOVTotiGjSu
     _key: '!journal.pages!q479ojN4dcCzbWrc.nTtYjYOVTotiGjSu'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Smashing
-    sort: 13100000
+    sort: 5900000
     text:
       content: >-
         <p><strong>Source</strong><em> Melee Tactics Toolbox pg. 27</em><br
@@ -3453,13 +3847,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: hvCM2L11QrpGbwc2
     _key: '!journal.pages!q479ojN4dcCzbWrc.hvCM2L11QrpGbwc2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Sneaky
-    sort: 13200000
+    sort: 6000000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 215</em><br
@@ -3479,13 +3876,16 @@ pages:
         Magic Arms and Armor, <em>doom</em>; <strong>Price</strong> 2,500 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: fJ91ZWwY1SuE06hO
     _key: '!journal.pages!q479ojN4dcCzbWrc.fJ91ZWwY1SuE06hO'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Speed
-    sort: 13300000
+    sort: 18200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em>, <em>PRPG
@@ -3500,13 +3900,16 @@ pages:
         Magic Arms and Armor, <em>haste</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: yFYfBVXeFvoy9rc2
     _key: '!journal.pages!q479ojN4dcCzbWrc.yFYfBVXeFvoy9rc2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Spell Siphon
-    sort: 13400000
+    sort: 6100000
     text:
       content: >-
         <p><strong>Source</strong><em> Melee Tactics Toolbox pg. 27</em><br
@@ -3536,13 +3939,16 @@ pages:
         wish</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 0cuWy5AdKNd121Jf
     _key: '!journal.pages!q479ojN4dcCzbWrc.0cuWy5AdKNd121Jf'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Spell Storing
-    sort: 13500000
+    sort: 6200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em>, <em>PRPG
@@ -3569,13 +3975,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: chkRNe4AAffYPk3j
     _key: '!journal.pages!q479ojN4dcCzbWrc.chkRNe4AAffYPk3j'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Spellstealing
-    sort: 13600000
+    sort: 6300000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em><br
@@ -3601,13 +4010,16 @@ pages:
         wish</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 0i2rKmcp1k859d4y
     _key: '!journal.pages!q479ojN4dcCzbWrc.0i2rKmcp1k859d4y'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Spirit-Hunting
-    sort: 13700000
+    sort: 18300000
     text:
       content: >-
         <p><strong>Source</strong><em> Advanced Class Guide pg. 215</em><br
@@ -3636,13 +4048,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 6rAdPz73U4NmkqJY
     _key: '!journal.pages!q479ojN4dcCzbWrc.6rAdPz73U4NmkqJY'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Stalking
-    sort: 13800000
+    sort: 18400000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em><br
@@ -3668,13 +4083,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Cq1pH3GUfdhWfM47
     _key: '!journal.pages!q479ojN4dcCzbWrc.Cq1pH3GUfdhWfM47'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Sticky
-    sort: 13900000
+    sort: 6400000
     text:
       content: >-
         <p><strong>Source</strong><em> Melee Tactics Toolbox pg. 27</em><br
@@ -3693,13 +4111,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 5TkOlS8hILvpvfjG
     _key: '!journal.pages!q479ojN4dcCzbWrc.5TkOlS8hILvpvfjG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Summon Bane
-    sort: 14000000
+    sort: 18500000
     text:
       content: >-
         <p><strong>Source</strong><em> Monster Summoner's Handbook pg.
@@ -3718,13 +4139,16 @@ pages:
         ally IV</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: drmCOQRkagYI6nVj
     _key: '!journal.pages!q479ojN4dcCzbWrc.drmCOQRkagYI6nVj'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Thawing
-    sort: 14100000
+    sort: 6500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em><br
@@ -3741,13 +4165,16 @@ pages:
         Magic Arms and Armor, <em>heat metal</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: K0R8gkPt0tOXFoun
     _key: '!journal.pages!q479ojN4dcCzbWrc.K0R8gkPt0tOXFoun'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Throwing
-    sort: 14200000
+    sort: 6600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em>, <em>PRPG
@@ -3761,13 +4188,16 @@ pages:
         Magic Arms and Armor, <em>magic stone</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: NAjwBwFoPyRLWr4H
     _key: '!journal.pages!q479ojN4dcCzbWrc.NAjwBwFoPyRLWr4H'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Thundering
-    sort: 14300000
+    sort: 18600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 148</em>, <em>PRPG
@@ -3787,13 +4217,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: TQA6isWlAurR7Tz4
     _key: '!journal.pages!q479ojN4dcCzbWrc.TQA6isWlAurR7Tz4'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Toxic
-    sort: 14400000
+    sort: 18700000
     text:
       content: >-
         <p><strong>Source</strong><em> Agents of Evil pg. 26</em><br
@@ -3811,13 +4244,16 @@ pages:
         <em>pernicious poison</em><sup>UM</sup>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Y09EmJGXNj15B2qP
     _key: '!journal.pages!q479ojN4dcCzbWrc.Y09EmJGXNj15B2qP'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Training
-    sort: 14500000
+    sort: 18800000
     text:
       content: >-
         <p><strong>Source</strong><em> Inner Sea Intrigue pg. 52</em><br
@@ -3835,13 +4271,16 @@ pages:
         chosen combat feat and its prerequisites; <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Vgf5iibf3yZZws1E
     _key: '!journal.pages!q479ojN4dcCzbWrc.Vgf5iibf3yZZws1E'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Transformative, Greater
-    sort: 14600000
+    sort: 18900000
     text:
       content: >-
         <p><strong>Source</strong><em> Inner Sea Intrigue pg. 52</em><br
@@ -3866,13 +4305,16 @@ pages:
         <strong>Price</strong> 7,500 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: XvOdG1OFJ0wMDPrG
     _key: '!journal.pages!q479ojN4dcCzbWrc.XvOdG1OFJ0wMDPrG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Transformative
-    sort: 14700000
+    sort: 6700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 149</em>,
@@ -3905,13 +4347,16 @@ pages:
         +5,000 gp</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: m5mcrJf4B67IWNWA
     _key: '!journal.pages!q479ojN4dcCzbWrc.m5mcrJf4B67IWNWA'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Treasonous
-    sort: 14800000
+    sort: 19000000
     text:
       content: >-
         <p><strong>Source</strong><em> Quests and Campaigns pg. 30</em><br
@@ -3929,13 +4374,16 @@ pages:
         nationality; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 7LaXFMyh2xBcEBYl
     _key: '!journal.pages!q479ojN4dcCzbWrc.7LaXFMyh2xBcEBYl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Truthful
-    sort: 14900000
+    sort: 6800000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 239</em><br
@@ -3967,13 +4415,16 @@ pages:
         <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: hrRUWQ4HanQbWnUu
     _key: '!journal.pages!q479ojN4dcCzbWrc.hrRUWQ4HanQbWnUu'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Umbral
-    sort: 15000000
+    sort: 6900000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 239</em><br
@@ -4004,13 +4455,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: JrVQTF21VGsrmxUk
     _key: '!journal.pages!q479ojN4dcCzbWrc.JrVQTF21VGsrmxUk'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Unaligned
-    sort: 15100000
+    sort: 19100000
     text:
       content: >-
         <p><strong>Source</strong><em> Planar Adventures pg. 48</em><br
@@ -4036,13 +4490,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: piTnyQOY4hEarOVv
     _key: '!journal.pages!q479ojN4dcCzbWrc.piTnyQOY4hEarOVv'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Underwater
-    sort: 15200000
+    sort: 7000000
     text:
       content: >-
         <p><strong>Source</strong><em> Aquatic Adventures pg. 63</em><br
@@ -4057,13 +4514,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: p9VNGAMwHRbmRsHB
     _key: '!journal.pages!q479ojN4dcCzbWrc.p9VNGAMwHRbmRsHB'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Unholy
-    sort: 15300000
+    sort: 19200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 149</em>, <em>PRPG
@@ -4083,13 +4543,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: Nrs5Wkv3cLSj3gV6
     _key: '!journal.pages!q479ojN4dcCzbWrc.Nrs5Wkv3cLSj3gV6'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Unseen
-    sort: 15400000
+    sort: 7100000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Intrigue pg. 239</em><br
@@ -4115,13 +4578,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: ZzbzUBCtzevJovvT
     _key: '!journal.pages!q479ojN4dcCzbWrc.ZzbzUBCtzevJovvT'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Valiant
-    sort: 15500000
+    sort: 7200000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 149</em><br
@@ -4138,13 +4604,16 @@ pages:
         Magic Arms and Armor, <em>true strike</em>; <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: OZA8khUx8TsVYTfF
     _key: '!journal.pages!q479ojN4dcCzbWrc.OZA8khUx8TsVYTfF'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Vampiric, Greater
-    sort: 15600000
+    sort: 7400000
     text:
       content: >-
         <p><strong>Source</strong><em> Horror Adventures pg. 214</em><br
@@ -4161,13 +4630,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 41efq78yaCQd5NH0
     _key: '!journal.pages!q479ojN4dcCzbWrc.41efq78yaCQd5NH0'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Vampiric
-    sort: 15700000
+    sort: 7300000
     text:
       content: >-
         <p><strong>Source</strong><em> Horror Adventures pg. 214</em>,
@@ -4197,13 +4669,16 @@ pages:
         <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: suG0Ky0F83sCf1fN
     _key: '!journal.pages!q479ojN4dcCzbWrc.suG0Ky0F83sCf1fN'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Vicious
-    sort: 15800000
+    sort: 7500000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 149</em>, <em>PRPG
@@ -4219,13 +4694,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: gIM7nEN7fMXVX5bE
     _key: '!journal.pages!q479ojN4dcCzbWrc.gIM7nEN7fMXVX5bE'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Virulent
-    sort: 15900000
+    sort: 19300000
     text:
       content: >-
         <p><strong>Source</strong><em> Monster Codex pg. 177</em><br
@@ -4242,13 +4720,16 @@ pages:
         <strong>Price</strong></p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: mqw1naHAK8bfb9w8
     _key: '!journal.pages!q479ojN4dcCzbWrc.mqw1naHAK8bfb9w8'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Vorpal
-    sort: 16000000
+    sort: 7600000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 149</em>, <em>PRPG
@@ -4269,13 +4750,16 @@ pages:
         <strong>Price</strong>—</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: pzyexDFu4XjutjdA
     _key: '!journal.pages!q479ojN4dcCzbWrc.pzyexDFu4XjutjdA'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
     name: Wounding
-    sort: 16100000
+    sort: 7700000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 149</em>, <em>PRPG
@@ -4294,7 +4778,1086 @@ pages:
         Magic Arms and Armor, <em>bleed</em>; <strong>Price</strong>—</p>
       format: 1
     title:
+      level: 2
+      show: true
+    type: text
+  - _id: KYCDehSaD4EyhQnb
+    _key: '!journal.pages!q479ojN4dcCzbWrc.KYCDehSaD4EyhQnb'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Melee Weapon Abilities
+    sort: 100000
+    text:
+      format: 1
+    title:
       level: 1
+      show: true
+    type: text
+  - _id: iWQnuIZCr22ubBL0
+    _key: '!journal.pages!q479ojN4dcCzbWrc.iWQnuIZCr22ubBL0'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Universal Weapon Abilities
+    sort: 10700000
+    text:
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: XV2egbuBVuccyRyq
+    _key: '!journal.pages!q479ojN4dcCzbWrc.XV2egbuBVuccyRyq'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Ranged Weapon Abilities
+    sort: 7800000
+    text:
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: OwFdWZnk07YwuBI9
+    _key: '!journal.pages!q479ojN4dcCzbWrc.OwFdWZnk07YwuBI9'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Adaptive
+    sort: 7900000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 134</em><br
+        /><strong>Aura</strong> faint transmutation <strong>CL</strong> 1st<br
+        /><strong>Price</strong> +1,000 gp;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This ability can only
+        be placed on composite bows. An <em>adaptive</em> bow responds to the
+        strength of its wielder, acting as a bow with a strength rating equal to
+        its wielder’s Strength bonus. The wielder can fire it with a lesser
+        Strength bonus (and cause less damage) if
+        desired.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>warp wood</em>; <strong>Price</strong> +500
+        gp</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: ul3wGukpWwFXxhf5
+    _key: '!journal.pages!q479ojN4dcCzbWrc.ul3wGukpWwFXxhf5'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Ambushing
+    sort: 8000000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Wilderness pg. 246</em><br
+        /><strong>Aura</strong> moderate transmutation <strong>CL</strong>
+        7th<br /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons. If the wielder spends at least 1
+        minute preparing a hiding place or when she uses the sniping rules
+        (<em>Core Rulebook 106</em>), she adds the weapon’s enhancement bonus as
+        a competence bonus on Stealth checks. An <em>ambushing</em> weapon deals
+        an additional 1d6 points of damage on a successful hit during a surprise
+        round or against a creature that is unaware of the wielder’s presence.
+        This extra damage is precision damage; it is not multiplied on a
+        critical hit but does stack with other forms of precision
+        damage.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>cat’s grace</em>, <em>invisibility</em>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 2dYO2NflxedOX9GC
+    _key: '!journal.pages!q479ojN4dcCzbWrc.2dYO2NflxedOX9GC'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Beaming
+    sort: 8100000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Blood of Shadows pg. 21</em><br
+        /><strong>Aura</strong> faint evocation <strong>CL</strong> 10th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>Only ranged weapons
+        can have the <em>beaming</em> ability. Once per day, as a swift action,
+        a <em>beaming</em> weapon creates a number of glowing orbs equal to the
+        weapon’s enhancement bonus. The orbs float around the wielder’s head
+        like a halo and fire rays of light at the wielder’s foes. Once per round
+        when the wielder makes an attack or full-attack with the
+        <em>beaming</em> weapon, the wielder can expend one orb as a free action
+        to fire a beam of <em>searing light</em> at any target within range. The
+        orbs remain until expended or until the wielder
+        sleeps.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>searing light</em>; <strong>Price</strong></p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: IC0GRT1jEMAoNYSz
+    _key: '!journal.pages!q479ojN4dcCzbWrc.IC0GRT1jEMAoNYSz'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Clustershot
+    sort: 8200000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Elves of Golarion pg. 23</em><br
+        /><strong>Aura</strong> weak transmutation <strong>CL</strong> 5th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>These arrows are
+        inscribed with a spiral groove down the length of the haft and an
+        eye-glyph on the head. They are designed to maintain accuracy when
+        firing multiple arrows at the same time (such as with the
+        @UUID[Compendium.pf1.feats.Item.w23dO02t0poRrno0]{Manyshot} feat) by
+        steering their paths toward the impact point of the first arrow. For a
+        <em>clustershot arrow</em> to function, all arrows fired in the attack
+        must have this property. If the first arrow can deal sneak attack damage
+        or is a critical hit, the remaining arrows from that shot can deal half
+        normal sneak attack damage, and if they critically hit deal half normal
+        critical hit
+        damage.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>magic weapon</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: zN0CD7OBgdiwGx2k
+    _key: '!journal.pages!q479ojN4dcCzbWrc.zN0CD7OBgdiwGx2k'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Conserving
+    sort: 8300000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 137</em><br
+        /><strong>Aura</strong> moderate conjuration <strong>CL</strong> 7th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This ability cannot
+        be placed on firearms. Only projectile weapons can be made
+        <em>conserving</em>. When the wielder misses with a ranged attack, the
+        fired ammunition teleports unharmed to its quiver, case, or pouch. If
+        the ammunition in question would be destroyed for other reasons than
+        merely being launched, such as an arrow that breaks apart in flight,
+        this special ability does not function and the ammunition is destroyed
+        as normal. Effects that block teleportation prevent this special ability
+        from working.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>abundant ammunition</em>, <em>dimension
+        door</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: exad2uD4rWyt1arK
+    _key: '!journal.pages!q479ojN4dcCzbWrc.exad2uD4rWyt1arK'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Cyclonic
+    sort: 8400000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 26</em><br
+        /><strong>Aura</strong> faint conjuration <strong>CL</strong> 12th<br
+        /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons or ammunition. A <em>cyclonic</em>
+        weapon or piece of ammunition feels as though it were surrounded by
+        gentle winds pulling it in all directions. When the wielder makes a
+        ranged attack with a <em>cyclonic</em> weapon, a sheath of whirling air
+        surrounds the weapon or the ammunition fired and prevents the attack
+        from being impaired by wind, water, and other liquid or gaseous
+        environmental
+        factors.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>air bubble</em><sup>UC</sup>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: LNbloUMXS7o7doQE
+    _key: '!journal.pages!q479ojN4dcCzbWrc.LNbloUMXS7o7doQE'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Dazzling
+    sort: 8500000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 26</em><br
+        /><strong>Aura</strong> faint evocation <strong>CL</strong> 8th<br
+        /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on firearms or firearm ammunition. Whenever a
+        <em>dazzling</em> weapon is fired, it emits an explosive flash that
+        dazzles all foes adjacent to the bullet’s path or within or adjacent to
+        the cone of a scatter shot. This condition lasts a number of rounds
+        equal to the weapon’s enhancement
+        bonus.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>flare burst</em><sup>APG</sup>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: vrZaHusfFJd9XEDj
+    _key: '!journal.pages!q479ojN4dcCzbWrc.vrZaHusfFJd9XEDj'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Designating, lesser
+    sort: 8600000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em><br
+        /><strong>Aura</strong> moderate enchantment <strong>CL</strong> 7th<br
+        /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on ranged weapons or ammunition. Each time a ranged
+        weapon or ammunition with this ability hits a creature, its magic
+        designates the target. Allies gain a +2 morale bonus on melee attack and
+        melee damage rolls against the designated target for 1 round. Multiple
+        successful shots fired at the same target do not increase the bonuses or
+        their duration.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>instant enemy</em>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: wjHjlQBTtrQCnYAc
+    _key: '!journal.pages!q479ojN4dcCzbWrc.wjHjlQBTtrQCnYAc'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Designating, greater
+    sort: 8700000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em><br
+        /><strong>Aura</strong> moderate enchantment <strong>CL</strong> 12th<br
+        /><strong>Price</strong> +4 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on ranged weapons or ammunition. Each time a ranged
+        weapon or ammunition with this ability hits a creature, its magic
+        designates the target. Allies gain a +4 morale bonus on melee attack
+        rolls and a +6 morale bonus on melee damage rolls against the designated
+        target for 1 round. Multiple successful shots fired at the same target
+        do not increase the bonuses or their
+        duration.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>instant enemy</em>(<em>Advanced Player’s
+        Guide</em>); <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: oqQFxGtRRa2s0ic6
+    _key: '!journal.pages!q479ojN4dcCzbWrc.oqQFxGtRRa2s0ic6'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Distance
+    sort: 8800000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em>, <em>PRPG
+        Core Rulebook pg. 469</em><br /><strong>Aura</strong> moderate
+        divination <strong>CL</strong> 6th<br /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on a ranged weapon. A distance weapon has double the
+        range increment of other weapons of its
+        kind.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>clairaudience/clairvoyance</em>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: ymxOcXpwaCPKrjZ5
+    _key: '!journal.pages!q479ojN4dcCzbWrc.ymxOcXpwaCPKrjZ5'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Driving
+    sort: 8900000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
+        /><strong>Aura</strong> moderate evocation <strong>CL</strong> 10th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons. A <em>driving</em> weapon can be
+        used to perform bull rush and trip combat maneuvers in its first range
+        increment. A successful ranged bull rush does not require the wielder to
+        move to push the target farther than 5 feet. A ranged trip that fails by
+        10 or more cannot result in the attacker being knocked
+        prone.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>telekinetic charge</em><sup>UC</sup>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 54b3QPjVX03Cx1Uk
+    _key: '!journal.pages!q479ojN4dcCzbWrc.54b3QPjVX03Cx1Uk'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Dry Load
+    sort: 9000000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 140</em>,
+        <em>Ultimate Combat pg. 141</em><br /><strong>Aura</strong> faint
+        abjuration <strong>CL</strong> 3rd<br /><strong>Price</strong> +1,500
+        gp; <strong>Weight</strong>—</p><h3>Description</h3><p>This weapon
+        special ability can only be applied to alchemical or metal firearm
+        cartridges.<em>Dry load</em> cartridges can be used to load guns
+        underwater or in other airless environments, such as a vacuum. This
+        special ability protects the cartridge’s contents as it is being loaded
+        into a firearm and creates a residual bubble of air that surrounds that
+        firearm, further protecting the ammunition and allowing the firearm with
+        this ammunition loaded in it to be fired in an airless environment.
+        After the cartridge is loaded, the bubble of air lasts for 3 abilities
+        minutes or until the firearm is fired, whichever occurs first.<br /><br
+        />A firearm loaded with this ammunition still takes the –2 penalty on
+        attack rolls when fired underwater for every 5 feet of water the bullet
+        passes through, in addition to the normal penalties to range. When
+        firing a dry load cartridge underwater or in an airless environment, a
+        misfire that results in a firearm explosion occurs normally.<br /><br
+        />The listed price is for 50<em>dry load</em>
+        cartridges.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>air bubble</em>(<em>Ultimate
+        Combat</em>); <strong>Price</strong> +750 gp</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: j1aK4nQUH79GosFU
+    _key: '!journal.pages!q479ojN4dcCzbWrc.j1aK4nQUH79GosFU'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Endless Ammunition
+    sort: 9100000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 141</em><br
+        /><strong>Aura</strong> moderate conjuration <strong>CL</strong> 9th<br
+        /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>Only bows and
+        crossbows can be made into <em>endless ammunition</em> weapons—firearms
+        and other projectile weapons cannot. Each time an <em>endless
+        ammunition</em> weapon is nocked, a single nonmagical arrow or bolt is
+        spontaneously created by the magic, so the weapon’s wielder never needs
+        to load the weapon with ammunition.<br /><br />If the wielder attempts
+        to load the weapon with other ammunition, the created arrow or bolt
+        immediately vanishes and the wielder can load the weapon as normal. This
+        ability does not reduce the amount of time required to load or fire the
+        weapon. The created arrow or bolt vanishes if removed from the weapon;
+        it persists only if fired. Unlike normal bow and crossbow ammunition,
+        these arrows and bolts are always destroyed when
+        fired.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>minor creation</em>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: JpKormeLGB8QWhKO
+    _key: '!journal.pages!q479ojN4dcCzbWrc.JpKormeLGB8QWhKO'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Glitterwake
+    sort: 9200000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 26</em><br
+        /><strong>Aura</strong> strong conjuration <strong>CL</strong> 12th<br
+        /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons. Three times per day as a swift
+        action, the wielder can activate a <em>glitterwake</em> weapon to cause
+        her next ranged attack with the weapon to scatter a wake of glittering
+        dust. The dust clings to the target struck and all creatures within 10
+        feet of the attack’s trajectory, and all creatures affected by the dust
+        take a –20 penalty on Stealth checks while the dust persists. The dust
+        also outlines invisible creatures and objects as <em>glitterdust</em>.
+        Creatures in the area of glittering dust when the attack is made are
+        dazzled unless they succeed at a DC 13 Will save. The dust lasts a
+        number of minutes equal to the weapon’s enhancement
+        bonus.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>glitterdust</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: yO4H0CRwvlCKSTay
+    _key: '!journal.pages!q479ojN4dcCzbWrc.yO4H0CRwvlCKSTay'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Healer's Sorrow
+    sort: 9300000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Elves of Golarion pg. 23</em><br
+        /><strong>Aura</strong> weak necromancy <strong>CL</strong> 5th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>The sickly gray wood
+        of this arrow seems quite fragile and delicate. Created from pale
+        necromantic bone or casket wood, this arrow splinters when it impacts,
+        embedding pieces of itself in the target and making the wound resistant
+        to magical healing. Removing the splinters requires 10 minutes and a DC
+        25 Heal check. Until the splinters are removed, all magical healing
+        effects used on the target restore only half as many hit points as
+        normal. This applies whether the target requires positive or negative
+        energy for
+        healing.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>death knell</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 1R9RgMqlaq4SLrp8
+    _key: '!journal.pages!q479ojN4dcCzbWrc.1R9RgMqlaq4SLrp8'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Heart-Piercing
+    sort: 9400000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
+        /><strong>Aura</strong> moderate evocation <strong>CL</strong> 10th<br
+        /><strong>Price</strong> +5 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on piercing ranged weapons. It functions as
+        <em>vorpal</em> except that a <em>heart-piercing</em> weapon can pierce
+        the target’s heart (if it has one), killing it
+        instantly.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>finger of death</em>, <em>keen
+        edge</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: f1wMJPOloD7xwSex
+    _key: '!journal.pages!q479ojN4dcCzbWrc.f1wMJPOloD7xwSex'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Interfering
+    sort: 9500000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 26</em><br
+        /><strong>Aura</strong> strong transmutation <strong>CL</strong> 18th<br
+        /><strong>Price</strong> +5 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons. The wielder can make attacks of
+        opportunity with an <em>interfering</em> weapon as if he threatened all
+        spaces within the weapon’s first range increment or 30 feet, whichever
+        is closer. However, the wielder cannot make multiple ranged attacks of
+        opportunity with an interfering weapon against a creature that moves out
+        of multiple threatened spaces within range using a single move action,
+        even if the wielder has Combat Reflexes or other effects that allow
+        multiple attacks of
+        opportunity.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>litany of warding</em><sup>UC</sup>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: Z9qT9wMhMP03sbMl
+    _key: '!journal.pages!q479ojN4dcCzbWrc.Z9qT9wMhMP03sbMl'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Lucky
+    sort: 9600000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em>,
+        <em>Ultimate Combat pg. 142</em><br /><strong>Aura</strong> moderate
+        transmutation <strong>CL</strong> 8th<br /><strong>Price</strong> +1
+        bonus; <strong>Weight</strong>—</p><h3>Description</h3><p>This special
+        ability can only be placed on one-handed or two-handed firearms. A
+        <em>lucky</em> firearm has its own magical reservoir of grit (see
+        <em>Ultimate Combat</em>). Usually this grit is stored within the marks
+        of an engraving or in a trinket that hangs from the firearm. Often these
+        marks take the form of holy symbols or fetishes, but such a reservoir
+        can take just about any form. This reservoir holds 1 grit point, which
+        is refreshed at the start of each day. Whether or not the wielder of a
+        <em>lucky</em> firearm has any deeds (see <em>Ultimate Combat</em>), she
+        can always spend 1 grit point from the lucky firearm to reroll an attack
+        from it that would result in a misfire. When the wielder does so, she
+        must take the second result, even if that attack roll also results in a
+        misfire.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>heroism</em>, creator must be a grit user;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: dps8ZYXBGnlwL6J2
+    _key: '!journal.pages!q479ojN4dcCzbWrc.dps8ZYXBGnlwL6J2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Lucky, Greater
+    sort: 9700000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em>,
+        <em>Ultimate Combat pg. 142</em><br /><strong>Aura</strong> strong
+        enchantment <strong>CL</strong> 12th<br /><strong>Price</strong> +3
+        bonus; <strong>Weight</strong>—</p><h3>Description</h3><p>This special
+        ability can only be placed on one-handed or two-handed firearms. A
+        <em>greater lucky</em> firearm is nearly identical to a <em>lucky</em>
+        firearm, but its reservoir holds 3 grit points instead of 1. A firearm
+        cannot have both this special ability and the <em>lucky</em> special
+        ability.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>greater heroism</em>, creator must be a grit
+        user; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: EtqnrFdwgugpkyV3
+    _key: '!journal.pages!q479ojN4dcCzbWrc.EtqnrFdwgugpkyV3'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Nimble Shot
+    sort: 9800000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em><br
+        /><strong>Aura</strong> moderate abjuration <strong>CL</strong> 11th<br
+        /><strong>Price</strong> +4 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on ranged weapons. A <em>nimble shot</em> weapon
+        doesn’t provoke attacks of opportunity when
+        fired.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>bow spirit</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: VdtRPiMQmHsZBY6L
+    _key: '!journal.pages!q479ojN4dcCzbWrc.VdtRPiMQmHsZBY6L'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Penetrating
+    sort: 9900000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Magical Marketplace pg. 23</em><br
+        /><strong>Aura</strong> moderate evocation <strong>CL</strong> 9th<br
+        /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This weapon special
+        ability can only be placed on ammunition. A creature struck by a piece
+        of <em>penetrating</em> ammunition must succeed at a DC 17 Fortitude
+        save or the ammunition proceeds to travel into another creature in line.
+        The attacker must be able to trace a line starting at her space and
+        passing through both targets to make this additional attack. The second
+        attack is made at a –4 penalty, in addition to any modifiers for added
+        range.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Wondrous Item, <em>mirror strike</em><sup>UC</sup>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: RTgpsKJL4pCYDPqs
+    _key: '!journal.pages!q479ojN4dcCzbWrc.RTgpsKJL4pCYDPqs'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Phantom Ammunition
+    sort: 10000000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Advanced Class Guide pg. 215</em><br
+        /><strong>Aura</strong> moderate transmutation <strong>CL</strong>
+        7th<br /><strong>Price</strong> +2,000 gp;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ammunition. Ammunition with this weapon special
+        ability dissolves 1 round after it is fired. Additionally, if the
+        projectile strikes true, the wound closes after the ammunition
+        disintegrates. The weapon deals normal damage, but leaves behind no
+        visible trace of foul play.<br /><br />The listed price is for 50 pieces
+        of phantom
+        ammunition.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>disintegrate</em>, <em>make whole</em>;
+        <strong>Price</strong> 1,000 gp</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 6YoqPSPlpoz5Eut2
+    _key: '!journal.pages!q479ojN4dcCzbWrc.6YoqPSPlpoz5Eut2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Plummeting
+    sort: 10100000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Wilderness pg. 247</em><br
+        /><strong>Aura</strong> moderate transmutation <strong>CL</strong>
+        7th<br /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons. A flying creature hit with a
+        <em>plummeting</em> weapon must immediately attempt a DC 20 Fly check
+        with a penalty equal to twice the weapon’s enhancement bonus; if it
+        fails, it loses 10 feet of altitude. On a confirmed critical hit, the
+        creature loses 10 feet of altitude if it succeeds at its Fly check, and
+        it falls 1d4×10 feet on a failed check. If a flying creature’s loss of
+        altitude results in it striking the ground or another solid surface, it
+        takes falling damage as appropriate and is no longer
+        flying.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>bestow curse</em>, <em>fly</em>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: exjnRGj4heDlxcBc
+    _key: '!journal.pages!q479ojN4dcCzbWrc.exjnRGj4heDlxcBc'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Reliable
+    sort: 10200000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 146</em>,
+        <em>Ultimate Combat pg. 142</em><br /><strong>Aura</strong> moderate
+        transmutation <strong>CL</strong> 8th<br /><strong>Price</strong> +1
+        bonus; <strong>Weight</strong>—</p><h3>Description</h3><p>This special
+        ability can only be placed on firearms. A reliable firearm is enchanted
+        so that it is less likely to jam than other firearms. This enchantment
+        reduces the misfire value of the affected firearm by 1 (minimum 0). This
+        reduction occurs after any increases are calculated for firing with the
+        broken condition, or for any other effect that might increase the
+        misfire value of a
+        firearm.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>mending</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: BNBvv1X6C6XJNMXp
+    _key: '!journal.pages!q479ojN4dcCzbWrc.BNBvv1X6C6XJNMXp'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Reliable, Greater
+    sort: 10300000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em>,
+        <em>Ultimate Combat pg. 142</em><br /><strong>Aura</strong> strong
+        enchantment <strong>CL</strong> 12th<br /><strong>Price</strong> +3
+        bonus; <strong>Weight</strong>—</p><h3>Description</h3><p>This special
+        ability can only be placed on firearms. A <em>greater reliable</em>
+        firearm is enchanted so as to be less likely to jam than other firearms.
+        The <em>greater reliable</em> special ability reduces the misfire value
+        of the affected firearm by 4 (minimum 0). This reduction occurs after
+        any increases are calculated for firing with the broken condition, or
+        for any other effect that might increase the misfire value of a firearm.
+        A firearm with the <em>greater reliable</em> special ability cannot have
+        the <em>reliable</em> special
+        ability.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>make whole</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: m8DwH68Sek5Ytr7b
+    _key: '!journal.pages!q479ojN4dcCzbWrc.m8DwH68Sek5Ytr7b'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Returning
+    sort: 17100000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em>, <em>PRPG
+        Core Rulebook pg. 469</em><br /><strong>Aura</strong> moderate
+        transmutation <strong>CL</strong> 7th<br /><strong>Price</strong> +1
+        bonus; <strong>Weight</strong>—</p><h3>Description</h3><p>This special
+        ability can only be placed on a weapon that can be thrown. A
+        <em>returning</em> weapon flies through the air back to the creature
+        that threw it. It returns to the thrower just before the creature’s next
+        turn (and is therefore ready to use again in that turn). Catching a
+        <em>returning</em> weapon when it comes back is a free action. If the
+        character can’t catch it, or if the character has moved since throwing
+        it, the weapon drops to the ground in the square from which it was
+        thrown.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>telekinesis</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: tmUEDjLfvC4mtYdG
+    _key: '!journal.pages!q479ojN4dcCzbWrc.tmUEDjLfvC4mtYdG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Second Chance
+    sort: 10400000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em><br
+        /><strong>Aura</strong> moderate abjuration <strong>CL</strong> 11th<br
+        /><strong>Price</strong> +4 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on bows. Once per round, when a shot made with this
+        weapon misses its target, as a free action the weapon’s wielder can
+        cause that shot to swerve and try to hit the target again. The arrow
+        fired gets a second attack at the same attack bonus as the first attack
+        it made.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>ricochet shot</em>(<em>Ultimate Combat</em>);
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: CVWJK33NI540GMHJ
+    _key: '!journal.pages!q479ojN4dcCzbWrc.CVWJK33NI540GMHJ'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Seeking
+    sort: 10500000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ultimate Equipment pg. 147</em>, <em>PRPG
+        Core Rulebook pg. 469</em><br /><strong>Aura</strong> strong divination
+        <strong>CL</strong> 12th<br /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on ranged weapons. A <em>seeking</em> weapon veers
+        toward its target, negating any miss chances that would otherwise apply,
+        such as from concealment. The wielder still has to aim the weapon at the
+        right square. Arrows mistakenly shot into an empty space, for example,
+        do not veer and hit invisible enemies, even if they are
+        nearby.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>true seeing</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: Khty4CEy3b5vXXeI
+    _key: '!journal.pages!q479ojN4dcCzbWrc.Khty4CEy3b5vXXeI'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Shadowshooting
+    sort: 10550000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Blood of Shadows pg. 26</em><br
+        /><strong>Aura</strong> moderate conjuration <strong>CL</strong> 8th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be added to ranged projectile weapons (including slings and
+        sling-like weapons). Black smoke constantly wafts from the firing
+        mechanism of a <em>shadowshooting</em> weapon. A <em>shadowshooting</em>
+        weapon never needs to be reloaded; after a shot is fired, this smoke
+        immediately coalesces into the ammunition required to fire the weapon
+        again. This doesn’t prevent a <em>shadowshooting</em> weapon from firing
+        ordinary projectiles appropriate to the weapon.<br /><br />Ammunition
+        created by this ability is only quasi-real, and the first time each
+        round an opponent is hit by a piece of ammunition that this ability has
+        created, it can attempt a Will saving throw to disbelieve (DC = 15 + the
+        weapon’s enhancement bonus). A failed Will saving throw means the weapon
+        deals damage normally, while success means the weapon deals minimum
+        damage against that opponent for 1
+        round.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>reloading hands</em><sup>UC</sup>, <em>shadow
+        weapon</em><sup>UM</sup>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: iU7cQvlTHkDAQwM2
+    _key: '!journal.pages!q479ojN4dcCzbWrc.iU7cQvlTHkDAQwM2'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Sniping, Normal
+    sort: 10600000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 26</em><br
+        /><strong>Aura</strong> faint illusion <strong>CL</strong> 5th<br
+        /><strong>Price</strong> +1,875 gp;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on projectile weapons. Most <em>sniping</em> weapons
+        are dull-colored and marked with symbols of death. The wielder of a
+        <em>sniping</em> weapon gains a +5 competence bonus on Stealth checks to
+        remain hidden after sniping with
+        it.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
+        Arms and Armor, <em>invisibility</em>, <em>silence</em>;
+        <strong>Price</strong> 937 gp</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: noGrsYUhHWogVBOi
+    _key: '!journal.pages!q479ojN4dcCzbWrc.noGrsYUhHWogVBOi'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Sniping, Greater
+    sort: 10687500
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 27</em><br
+        /><strong>Aura</strong> strong illusion <strong>CL</strong> 15th<br
+        /><strong>Price</strong> +16,875 gp;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        functions as <em>sniping</em>, except the wielder gains a +15 competence
+        bonus on Stealth checks to remain hidden after sniping with the
+        weapon.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>invisibility</em>, <em>silence</em>;
+        <strong>Price</strong> 8,437 gp</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: oYFKpvSXYTBwyyYG
+    _key: '!journal.pages!q479ojN4dcCzbWrc.oYFKpvSXYTBwyyYG'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Sniping, Improved
+    sort: 10675000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 27</em><br
+        /><strong>Aura</strong> moderate illusion <strong>CL</strong> 10th<br
+        /><strong>Price</strong> +7,500 gp;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        functions as <em>sniping</em>, except the wielder gains a +10 competence
+        bonus on Stealth checks to remain hidden after sniping with the
+        weapon.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>invisibility</em>, <em>silence</em>;
+        <strong>Price</strong> 3,750 gp</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: SDFPL0rg9ZGdOkUh
+    _key: '!journal.pages!q479ojN4dcCzbWrc.SDFPL0rg9ZGdOkUh'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Sniping
+    sort: 10575000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Magical Marketplace pg. 25</em><br
+        /><strong>Aura</strong> moderate transmutation <strong>CL</strong>
+        7th<br /><strong>Price</strong> +2 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can only be placed on ranged weapons. Whenever the wielder attempts to
+        make a sneak attack with a <em>sniping</em> weapon, the maximum distance
+        she can be from her target increases to 45 feet. This ability does not
+        stack with other abilities that increase the distance at which a ranged
+        sneak attack may be
+        made.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>longshot</em><sup>UC</sup>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: jkCUCewjE5MaPzHq
+    _key: '!journal.pages!q479ojN4dcCzbWrc.jkCUCewjE5MaPzHq'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Sonic Boom
+    sort: 10693750
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 27</em><br
+        /><strong>Aura</strong> moderate evocation <strong>CL</strong> 8th<br
+        /><strong>Price</strong> +3 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on firearms and firearm ammunition. Attacks with a
+        <em>sonic boom</em> weapon deal an additional 1d6 points of sonic damage
+        to the target and 1d6 points of sonic damage to all creatures adjacent
+        to the bullet’s path within one range increment of the wielder, or
+        adjacent to the cone of a scatter shot. Creatures that take sonic damage
+        from the boom must succeed at a DC 16 Fortitude save or be deafened for
+        1 minute.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>shout</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: ODAMUS1Yli78ij8O
+    _key: '!journal.pages!q479ojN4dcCzbWrc.ODAMUS1Yli78ij8O'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Sparkfly Crystal Arrow
+    sort: 10696875
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Elves of Golarion pg. 23</em><br
+        /><strong>Aura</strong> weak evocation <strong>CL</strong> 3rd<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>The fat crystal head
+        of this arrow contains tiny motes of light; on closer scrutiny, they are
+        actually tiny glowing insects similar to fireflies, held in stasis. When
+        the arrow hits a target, it shatters the crystal and releases the
+        insects, which distract the target with their aggressive flight. The
+        creature takes a –1 penalty on attacks and checks for the next minute or
+        until they rid themselves of the flying pests (such as by diving into
+        water, suffering a damaging area attack, and so on). The lights reduce a
+        target’s concealment by one step (turning a 50% miss chance from total
+        concealment into a 20% miss chance from concealment, and concealment
+        into no concealment at
+        all).</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>faerie fire</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 1SoGkc2rb3ZeKy82
+    _key: '!journal.pages!q479ojN4dcCzbWrc.1SoGkc2rb3ZeKy82'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Spell Hurling
+    sort: 6050000
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 27</em><br
+        /><strong>Aura</strong> moderate evocation <strong>CL</strong> 8th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on melee weapons that are designed to be thrown. If
+        the wielder has the spellstrike class feature (such as from levels in
+        the magus class), he can throw a <em>spell hurling</em> weapon to
+        deliver a touch spell. If the <em>spell hurling</em> weapon hits, the
+        touch spell targets the creature or object struck (if possible).
+        Regardless of whether the weapon hits, any remaining touches with that
+        spell are harmlessly
+        discharged.</p><h3>Construction</h3><p><strong>Requirements</strong>
+        Craft Magic Arms and Armor, <em>spectral hand</em>, creator must have
+        the spellstrike class feature; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: BsQZNFZxLvVcO1Cq
+    _key: '!journal.pages!q479ojN4dcCzbWrc.BsQZNFZxLvVcO1Cq'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Tailwind
+    sort: 10698438
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 27</em><br
+        /><strong>Aura</strong> moderate evocation <strong>CL</strong> 12th<br
+        /><strong>Price</strong> +3 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons. Whenever a <em>tailwind</em>
+        weapon is used to make a ranged attack, the weapon or its projectile is
+        pushed along by a powerful tailwind that fills its space. This tailwind
+        acts similarly to the <em>gust of wind</em> spell, except it has an
+        instantaneous duration and doesn’t affect creatures. However, it can
+        still extinguish unprotected flames and accomplish anything a sudden
+        burst of wind could. The tailwind negates range penalties to the
+        weapon’s attack until it reaches the end of the wind’s range (60 feet);
+        each whole range increment beyond 60 feet applies a penalty to the
+        attack as
+        normal.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>gust of wind</em>; <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: EGkrgXS5FSdPXHBI
+    _key: '!journal.pages!q479ojN4dcCzbWrc.EGkrgXS5FSdPXHBI'
+    flags:
+      core:
+        sheetClass: pf1.JournalTextPageSheetPF1
+    name: Veering
+    sort: 10699219
+    text:
+      content: >-
+        <p><strong>Source</strong><em> Ranged Tactics Toolbox pg. 27</em><br
+        /><strong>Aura</strong> faint evocation <strong>CL</strong> 5th<br
+        /><strong>Price</strong> +1 bonus;
+        <strong>Weight</strong>—</p><h3>Description</h3><p>This special ability
+        can be placed only on ranged weapons.<em>Veering</em> weapons feature
+        feathers or carved images of wings or winged creatures in their
+        construction. Attacks with a <em>veering</em> weapon ignore a target’s
+        bonus to AC from partial cover and reduce the target’s bonus to AC from
+        cover and soft cover by 2. A <em>veering</em> weapon bestows no benefit
+        against targets with total
+        cover.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+        Magic Arms and Armor, <em>magic missile</em>;
+        <strong>Price</strong>—</p>
+      format: 1
+    title:
+      level: 2
       show: true
     type: text
 sort: 100000
