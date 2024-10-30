@@ -932,8 +932,8 @@
       },
       "fragile": {
         "hp": {
-          "max": 10,
-          "value": 10
+          "base": 10,
+          "offset": 0
         },
         "broken": false,
         "hardness": 0

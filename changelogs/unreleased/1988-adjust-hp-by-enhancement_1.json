@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Item health is now offset-based, `value` and `max` are now derived from `base` and `offset`.",
+  "type": "API",
+  "issue": "1988"
+}

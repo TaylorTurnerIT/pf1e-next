@@ -376,7 +376,9 @@ export class ItemSheetPF extends ItemSheet {
             },
           },
           max: {
-            name: "system.hp.max",
+            name: "system.hp.base",
+            fakeValue: true,
+            inputValue: itemData.hp.base,
             value: itemData.hp?.max || 0,
             constraints: {
               min: 0,
@@ -1200,8 +1202,8 @@ export class ItemSheetPF extends ItemSheet {
       relativeInput("unidentified.price", { min: 0, quantity: true, decimals: 2 });
 
       // Adjust current and max HP relatively
-      relativeInput("hp.value", { min: 0 });
-      relativeInput("hp.max", { min: 1 });
+      relativeInput("hp.value", { min: 0, current: this.item.system.hp?.value });
+      relativeInput("hp.base", { min: 1 });
       relativeInput("hardness", { min: 0 });
 
       relativeInput("weight.reduction.percent", { min: 0, max: 100, decimals: 0 });
@@ -1209,14 +1211,15 @@ export class ItemSheetPF extends ItemSheet {
       // Adjust current or max HP if adjusting the other would break logical constraints
       const nHpVal = system.hp?.value;
       const hpVal = nHpVal ?? oldData.system.hp?.value ?? 0;
-      const nHpMax = system.hp?.max;
-      const hpMax = Math.max(1, nHpMax ?? oldData.system.hp?.max ?? 1);
+      const nHpBase = system.hp?.base;
+      const hpBase = Math.max(1, nHpBase ?? oldData.system.hp?.base ?? 1);
 
       // Adjust only if the relevant field was edited
       if (targetName === "system.hp.value") {
-        if (Number.isFinite(nHpVal) && hpVal > hpMax) foundry.utils.setProperty(system, "hp.max", hpVal);
-      } else if (targetName === "system.hp.max") {
-        if (Number.isFinite(nHpMax) && hpMax < hpVal) foundry.utils.setProperty(system, "hp.value", hpMax);
+        const realMax = this.item.system.hp?.max || 0;
+        if (Number.isFinite(nHpVal) && hpVal > realMax) {
+          foundry.utils.setProperty(system, "hp.base", hpBase + (hpVal - realMax));
+        }
       }
     }
 

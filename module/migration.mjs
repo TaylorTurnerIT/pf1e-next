@@ -916,6 +916,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateSpellSubschool(itemData, updateData);
   _migrateItemDefaultAmmo(itemData, updateData);
   _migrateCreatureType(itemData, updateData);
+  _migrateItemDurability(itemData, updateData);
 
   // Migrate action data
   const alreadyHasActions = itemData.system.actions instanceof Array && itemData.system.actions.length > 0;
@@ -1687,6 +1688,26 @@ const _migrateCreatureType = (itemData, updateData) => {
     }
     updateData["system.creatureSubtypes"] = subTypeData;
     updateData["system.-=subTypes"] = null;
+  }
+};
+
+const _migrateItemDurability = (itemData, updateData) => {
+  const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
+  if (!isPhysical) return;
+
+  const max = itemData.system?.hp?.max;
+  if (max !== undefined) {
+    if (itemData.system?.hp?.base === undefined) {
+      updateData["system.hp.base"] = Number(max);
+    }
+    updateData["system.hp.-=max"] = null;
+  }
+  const value = itemData.system?.hp?.value;
+  if (value !== undefined) {
+    if (itemData.system?.hp?.offset === undefined) {
+      updateData["system.hp.offset"] = value - (max || 0);
+    }
+    updateData["system.hp.-=value"] = null;
   }
 };
 

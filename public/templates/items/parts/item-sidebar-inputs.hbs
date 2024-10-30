@@ -1,53 +1,54 @@
-{{#each descriptionAttributes}}
+{{#*inline "input"}}
+  {{#if isBoolean}}
+    <input type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
+  {{else}}
+    <input data-action="input-text" name="{{name}}"
+      class="select-on-click{{#if tooltip}} details-tooptip{{/if}}{{#if isRelative}} relative{{/if}}"
+      {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
+      {{#with constraints}}
+      min="{{min}}" step="{{step}}" max="{{max}}"
+      {{/with}}
+      {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
+      {{#if isNumber}}
+      value="{{numberFormat value decimals=decimals}}"
+      {{else}}
+      type="text" value="{{value}}"
+      {{/if}}
+      {{disabled disabled}} readonly>
+  {{/if}}
+{{/inline}}
+
+{{#*inline "inputGroup"}}
   {{#if isBoolean}}
   <label class="descriptor checkbox">
-    <input type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
+    {{> "input"}}
     <span>{{label}}</span>
   </label>
   {{else if isRange}}
   <div class="descriptor range-value">
     <label>
       <span>{{label}}</span>
-
-      {{!-- Value --}}
-      <input data-action="input-text" class="select-on-click{{#if isRelative}} relative{{/if}}" name="{{current.name}}"
-        {{#with current.constraints}}
-        min="{{min}}" step="{{step}}" max="{{max}}"
-        {{/with}}
-        {{#if isNumber}}type="number"{{else}}type="text"{{/if}}
-        value="{{current.value}}" {{disabled disabled}} readonly>
+      {{> "input" current}}
     </label>
     <span class="separator">/</span>
     {{!-- Max --}}
-    <input data-action="input-text" class="select-on-click{{#if isRelative}} relative{{/if}}" name="{{max.name}}"
-        {{#with max.constraints}}
-        min="{{min}}" step="{{step}}" max="{{max}}"
-        {{/with}}
-        {{#if isNumber}}type="number"{{else}}type="text"{{/if}}
-        value="{{max.value}}" {{disabled disabled}} readonly>
+    {{> "input" max}}
   </div>
   {{else if isNumber}}
-  <label class="descriptor">
+  <label class="descriptor number">
     <span>{{label}}</span>
-    <input data-action="input-text" name="{{name}}"
-      class="select-on-click{{#if tooltip}} details-tooptip{{/if}}{{#if isRelative}} relative{{/if}}"
-      {{#with constraints}}
-      min="{{min}}" step="{{step}}" max="{{max}}"
-      {{/with}}
-      value="{{numberFormat value decimals=decimals}}"{{#if tooltip}} data-tooltip-type="{{tooltip}}"{{/if}}
-      {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
-      type="number" {{disabled disabled}} readonly>
+    {{> "input"}}
   </label>
   {{else}}
-  <label class="descriptor">
+  <label class="descriptor text">
     <span>{{label}}</span>
-    <input data-action="input-text" name="{{name}}"
-      class="select-on-click{{#if tooltip}} details-tooptip{{/if}}{{#if isRelative}} relative{{/if}}"
-      {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
-      {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
-      type="text" value="{{value}}" {{disabled disabled}} readonly>
+    {{> "input"}}
   </label>
   {{/if}}
+{{/inline}}
+
+{{#each descriptionAttributes}}
+{{> "inputGroup"}}
 {{/each}}
 
 {{! Quick Action }}

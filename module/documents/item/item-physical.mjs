@@ -15,6 +15,18 @@ export class ItemPhysicalPF extends ItemPF {
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return;
 
+    // Convert .hp.value into .hp.offset
+    const hp = changed.system?.hp;
+    if (hp?.value !== undefined) {
+      let max = this.system.hp.max ?? 0;
+      const oldBase = this.system.hp?.base;
+      if (hp.base !== undefined && hp.base !== oldBase) {
+        max += hp.base - oldBase;
+      }
+      hp.offset ??= hp.value - max;
+      delete hp.value;
+    }
+
     await this._resetChargesOnQuantityUpdate(changed);
   }
 
@@ -197,14 +209,13 @@ export class ItemPhysicalPF extends ItemPF {
 
     this.prepareWeight();
 
+    this.prepareDurability();
+
     // Physical items
     if (this.isPhysical && this.showUnidentifiedData) {
       // Set unidentified description for players
       this.system.description.value = this.system.description.unidentified;
     }
-
-    // Calculate and set total hardness
-    this.prepareHardness();
   }
 
   /** @inheritDoc */
@@ -230,16 +241,25 @@ export class ItemPhysicalPF extends ItemPF {
   }
 
   /**
-   * Prepare item's hardness base and total (including enhancement bonus modification).
+   * Prepare hardness and hit points
    */
-  prepareHardness() {
-    // Calculate hardness based on enhancement bonus
+  prepareDurability() {
     const itemData = this.system;
 
+    const enh = itemData.enh || 0;
+    const hardness = itemData.hardness || 0;
+
     itemData.hardness = {
-      base: itemData.hardness || 0,
-      total: (itemData.hardness || 0) + pf1.config.itemEnhancementMods.hardness * (itemData.enh || 0),
+      base: hardness,
+      total: hardness + pf1.config.itemEnhancementMods.hardness * enh,
     };
+
+    itemData.hp.base ||= 0;
+    itemData.hp.offset ||= 0;
+    itemData.hp.max = itemData.hp.base + pf1.config.itemEnhancementMods.hp * enh;
+    itemData.hp.value = Math.max(0, itemData.hp.max + itemData.hp.offset);
+
+    // TODO: Adjust HP based on item size
   }
 
   /**
