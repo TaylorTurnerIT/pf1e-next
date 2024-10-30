@@ -1854,6 +1854,12 @@ export class ActorPF extends ActorBasePF {
           value: -Math.floor(Math.abs(abl.damage) / 2),
         });
       }
+      if (abl.userPenalty > 0) {
+        sourceDetails[`system.abilities.${a}.mod`].push({
+          name: game.i18n.localize("PF1.AbilityPenalty"),
+          value: -Math.floor(Math.abs(abl.userPenalty) / 2),
+        });
+      }
       if (abl.drain > 0) {
         sourceDetails[`system.abilities.${a}.total`].push({
           name: game.i18n.localize("PF1.AbilityDrain"),
