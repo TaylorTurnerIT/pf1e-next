@@ -528,6 +528,7 @@ export async function migrateCompendium(pack, { unlock = false, noHooks = false,
       await getDocumentClass(docType).updateDocuments(updates, { pack: pack.collection, ...marker() });
     } catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection} | Error:`, err);
+      tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
   } else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | No updates needed`);
