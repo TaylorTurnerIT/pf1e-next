@@ -630,12 +630,12 @@ export async function migrateToken(token) {
 export async function migrateActor(actor) {
   console.debug("PF1 | Migration | Starting |", actor.name, actor.uuid);
 
-  await migrateActiveEffectsToItems(actor);
-
   const updateData = await migrateActorData(actor.toObject(), actor.token, { actor });
   if (!foundry.utils.isEmpty(updateData)) {
     await actor.update(updateData, marker());
   }
+
+  await migrateActiveEffectsToItems(actor);
 
   console.debug("PF1 | Migration | Finished |", actor.name, actor.uuid);
 }
@@ -649,23 +649,36 @@ export async function migrateActor(actor) {
  */
 export async function migrateActiveEffectsToItems(actor) {
   const p = [];
-  for (const buff of actor.itemTypes.buff) {
-    if (!buff.isActive) continue;
-    try {
-      const ae = buff.effect;
-      if (!ae) continue;
-      if (ae.parent === buff) continue; // Already migrated
 
+  for (const ae of actor.effects) {
+    // Ignore all cases that would indicate this is not the old tracker AE
+    // Essentially verify the AE does absolutely nothing on its own, as the old AEs had no good markers.
+    if (ae.statuses.size > 0) continue;
+    if (ae.transfer) continue;
+    if (ae.disabled) continue;
+    if (ae.type !== "base") continue;
+    if (!ae.origin) continue;
+    if (ae.changes.length !== 0) continue;
+    if (ae.description.length > 0) continue;
+    if (Object.keys(ae.flags).some((k) => !["pf1"].includes(k))) continue; // Non-PF1 flags
+
+    const item = await fromUuid(ae.origin, { relative: actor });
+    if (!item) continue;
+    if (item.name !== ae.name) continue;
+
+    // Transfer tracker AE to item
+    if (item.effect?.type !== "buff") {
       const aeData = ae.toObject();
-      foundry.utils.setProperty(aeData, "flags.pf1.tracker", true);
       aeData.transfer = true;
+      aeData.type = "buff";
 
-      const p0 = ActiveEffect.implementation.create(aeData, { parent: buff });
-      const p1 = ae.delete();
-      p.push(p0, p1);
-    } catch (err) {
-      console.error("PF1 | Migration | Failed to transition buff tracker to origin", err);
+      const p0 = ActiveEffect.implementation.create(aeData, { parent: item });
+      p.push(p0);
     }
+
+    // Delete old in all cases.
+    // CAUTION: This is technically destructive as the above criteria is NOT foolproof.
+    p.push(ae.delete());
   }
 
   await Promise.all(p);
