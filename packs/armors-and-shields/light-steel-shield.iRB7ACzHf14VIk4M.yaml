@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 3, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -52,6 +51,8 @@ system:
       it, but the shield can be made into a magic weapon in its own right.</p>
   equipmentSubtype: lightShield
   hardness: 10
+  hp:
+    base: 10
   price: 9
   slot: shield
   sources:

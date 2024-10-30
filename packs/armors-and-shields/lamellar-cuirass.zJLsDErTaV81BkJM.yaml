@@ -18,6 +18,8 @@ system:
       from lacquered leather plates bound together and fitted over a silk
       shirt.</p>
   hardness: 2
+  hp:
+    base: 10
   price: 15
   slot: armor
   spellFailure: 5

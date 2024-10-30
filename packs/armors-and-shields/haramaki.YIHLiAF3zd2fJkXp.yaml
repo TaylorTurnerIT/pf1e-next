@@ -17,8 +17,7 @@ system:
       with chainmail or articulated metal plates and tied about the stomach to
       protect it.</p>
   hp:
-    max: 5
-    value: 5
+    base: 5
   price: 3
   slot: armor
   weight:

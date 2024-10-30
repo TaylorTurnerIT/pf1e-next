@@ -27,8 +27,7 @@ system:
       armor may be crafted from leather, metal, or a mixture of both.</p>
   hardness: 10
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 25
   slot: armor
   spellFailure: 15

@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 4, @size)
             type:
-              custom: ''
               values:
                 - piercing
       duration:
@@ -51,6 +50,8 @@ system:
       druid can use a leather madu, but not a steel madu.</p>
   equipmentSubtype: lightShield
   hardness: 10
+  hp:
+    base: 10
   price: 50
   slot: shield
   sources:

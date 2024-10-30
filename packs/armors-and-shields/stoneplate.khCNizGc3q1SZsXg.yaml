@@ -22,8 +22,7 @@ system:
   equipmentSubtype: heavyArmor
   hardness: 8
   hp:
-    max: 45
-    value: 45
+    base: 45
   price: 1800
   slot: armor
   spellFailure: 35

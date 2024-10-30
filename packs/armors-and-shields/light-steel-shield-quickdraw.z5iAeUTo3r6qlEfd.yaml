@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 3, @size)
             type:
-              custom: ''
               values:
                 - bludgeoning
       duration:
@@ -47,6 +46,8 @@ system:
       free action.</p>
   equipmentSubtype: lightShield
   hardness: 10
+  hp:
+    base: 10
   price: 59
   slot: shield
   sources:

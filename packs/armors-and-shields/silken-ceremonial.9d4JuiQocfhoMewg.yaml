@@ -18,8 +18,7 @@ system:
       layers of cloth and an outer layer of silk intricately woven with gold
       brocade designs and covered with metal studs.</p>
   hp:
-    max: 5
-    value: 5
+    base: 5
   price: 30
   slot: armor
   weight:

@@ -23,8 +23,7 @@ system:
   equipmentSubtype: mediumArmor
   hardness: 10
   hp:
-    max: 30
-    value: 30
+    base: 30
   price: 400
   slot: armor
   spellFailure: 25

@@ -26,8 +26,7 @@ system:
   equipmentSubtype: heavyArmor
   hardness: 10
   hp:
-    max: 45
-    value: 45
+    base: 45
   price: 1500
   slot: armor
   sources:

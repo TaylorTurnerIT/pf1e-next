@@ -24,8 +24,7 @@ system:
   equipmentSubtype: other
   hardness: 10
   hp:
-    max: 5
-    value: 5
+    base: 5
   masterwork: true
   price: 1505
   slot: shield

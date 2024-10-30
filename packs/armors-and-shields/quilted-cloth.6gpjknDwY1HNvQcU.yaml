@@ -21,8 +21,7 @@ system:
       quilted cloth armor gives you DR 3/— against attacks of this kind. The
       special layers of the armor have no effect on other kinds of weapons.</p>
   hp:
-    max: 5
-    value: 5
+    base: 5
   price: 100
   slot: armor
   spellFailure: 10

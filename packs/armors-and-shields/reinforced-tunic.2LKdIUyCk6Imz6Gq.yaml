@@ -19,8 +19,7 @@ system:
       increased by 2 against attack rolls made to confirm critical hits against
       the wearer.</p>
   hp:
-    max: 5
-    value: 5
+    base: 5
   price: 1
   slot: armor
   spellFailure: 5

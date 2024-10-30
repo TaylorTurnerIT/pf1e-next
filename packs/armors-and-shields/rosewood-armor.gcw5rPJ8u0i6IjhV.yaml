@@ -19,6 +19,8 @@ system:
       least 1 gallon of water each day or they wither and die, turning the armor
       into normal leather armor.</p>
   hardness: 2
+  hp:
+    base: 10
   price: 50
   slot: armor
   spellFailure: 10

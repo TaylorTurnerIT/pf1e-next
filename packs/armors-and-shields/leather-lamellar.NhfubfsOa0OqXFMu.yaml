@@ -24,8 +24,7 @@ system:
       suits and pieces of lamellar armor are determined by their material.</p>
   hardness: 2
   hp:
-    max: 20
-    value: 20
+    base: 20
   price: 60
   slot: armor
   spellFailure: 20

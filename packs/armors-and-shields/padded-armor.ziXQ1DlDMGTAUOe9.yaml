@@ -20,8 +20,7 @@ system:
       combat or those who wish their maneuverability to be impacted as little as
       possible.</p>
   hp:
-    max: 5
-    value: 5
+    base: 5
   price: 5
   slot: armor
   sources:

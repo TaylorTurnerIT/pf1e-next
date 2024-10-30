@@ -18,7 +18,6 @@ system:
         parts:
           - formula: sizeRoll(1, 6, @size)
             type:
-              custom: ''
               values:
                 - piercing
                 - slashing
@@ -50,6 +49,8 @@ system:
       else. A dwarven war-shield gains no benefit from shield spikes.</p>
   equipmentSubtype: other
   hardness: 10
+  hp:
+    base: 10
   price: 50
   slot: shield
   sources:

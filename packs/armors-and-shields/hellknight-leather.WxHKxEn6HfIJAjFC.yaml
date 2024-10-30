@@ -23,8 +23,7 @@ system:
       studded leather, except it costs 5 gp more and weighs 5 pounds more.</p>
   hardness: 2
   hp:
-    max: 15
-    value: 15
+    base: 15
   price: 30
   slot: armor
   spellFailure: 15
