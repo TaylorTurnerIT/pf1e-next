@@ -12,16 +12,15 @@ pages:
 
         <p><strong>Source</strong>: CRB p. 183</p>
 
-        <table>
+        <table class="pf1 center-second-column">
 
         <thead>
 
         <tr>
 
-        <th id="standard_action" style="text-align:left">Standard Action</th>
+        <th id="standard-action">Standard Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -31,207 +30,197 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Attack (melee)</td>
+        <td>Attack (melee)</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Attack (ranged)</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Attack (unarmed)</td>
+        <td>Attack (ranged)</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Activate a magic item other than a potion or
-        oil</td>
-
-        <td style="text-align:center">No</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Aid another</td>
+        <td>Attack (unarmed)</td>
 
-        <td style="text-align:center">Maybe<sup>2</sup></td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Cast a spell (1 standard action casting
-        time)</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Channel energy</td>
+        <td>Activate a magic item other than a potion or oil</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Concentration to maintain an active
-        spell</td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Dismiss a spell</td>
+        <td>Aid another</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Draw a hidden weapon (see Sleight of Hand
-        skill)</td>
-
-        <td style="text-align:center">No</td>
+        <td>Maybe<sup>2</sup></td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Drink a potion or apply an oil</td>
+        <td>Cast a spell (1 standard action casting time)</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Escape a grapple</td>
-
-        <td style="text-align:center">No</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Feint</td>
+        <td>Channel energy</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Light a torch with a tindertwig</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Lower spell resistance</td>
+        <td>Concentration to maintain an active spell</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Read a scroll</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Ready (triggers a standard action)</td>
+        <td>Dismiss a spell</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Stabilize a dying friend (see Heal
-        skill)</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Total defense</td>
+        <td>Draw a hidden weapon (see Sleight of Hand skill)</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Use extraordinary ability</td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Use skill that takes 1 action</td>
+        <td>Drink a potion or apply an oil</td>
 
-        <td style="text-align:center">Usually</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Use spell-like ability</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Use supernatural ability</td>
+        <td>Escape a grapple</td>
 
-        <td style="text-align:center">No</td>
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Feint</td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Light a torch with a tindertwig</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Lower spell resistance</td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Read a scroll</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Ready (triggers a standard action)</td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Stabilize a dying friend (see Heal skill)</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Total defense</td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Use extraordinary ability</td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Use skill that takes 1 action</td>
+
+        <td>Usually</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Use spell-like ability</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Use supernatural ability</td>
+
+        <td>No</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="move_action" style="text-align:left">Move Action</th>
+        <th id="move-action">Move Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -241,123 +230,117 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Move</td>
+        <td>Move</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Control a frightened mount</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Direct or redirect an active spell</td>
+        <td>Control a frightened mount</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Draw a weapon<sup>3</sup></td>
-
-        <td style="text-align:center">No</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Load a hand crossbow or light crossbow</td>
+        <td>Direct or redirect an active spell</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Open or close a door</td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Mount/dismount a steed</td>
+        <td>Draw a weapon<sup>3</sup></td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Move a heavy object</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Pick up an item</td>
+        <td>Load a hand crossbow or light crossbow</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Sheathe a weapon</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Stand up from prone</td>
+        <td>Open or close a door</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Ready or drop a shield<sup>3</sup></td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Retrieve a stored item</td>
+        <td>Mount/dismount a steed</td>
 
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Move a heavy object</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Pick up an item</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Sheathe a weapon</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Stand up from prone</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Ready or drop a shield<sup>3</sup></td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Retrieve a stored item</td>
+
+        <td>Yes</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="full-round_action" style="text-align:left">Full-Round
-        Action</th>
+        <th id="full-action">Full-Round Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -367,123 +350,117 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Full attack</td>
+        <td>Full attack</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Charge<sup>4</sup></td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Deliver coup de grace</td>
+        <td>Charge<sup>4</sup></td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Escape from a net</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Extinguish flames</td>
+        <td>Deliver coup de grace</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Light a torch</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Load a heavy or repeating crossbow</td>
+        <td>Escape from a net</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Lock or unlock weapon in locked
-        gauntlet</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Prepare to throw splash weapon</td>
+        <td>Extinguish flames</td>
 
-        <td style="text-align:center">Yes</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Run</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Use skill that takes 1 round</td>
+        <td>Light a torch</td>
 
-        <td style="text-align:center">Usually</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Use a touch spell on up to six friends</td>
-
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Withdraw<sup>4</sup></td>
+        <td>Load a heavy or repeating crossbow</td>
 
-        <td style="text-align:center">No</td>
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Lock or unlock weapon in locked gauntlet</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Prepare to throw splash weapon</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Run</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Use skill that takes 1 round</td>
+
+        <td>Usually</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Use a touch spell on up to six friends</td>
+
+        <td>Yes</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Withdraw<sup>4</sup></td>
+
+        <td>No</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="free_action" style="text-align:left">Free Action</th>
+        <th id="free-action">Free Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -493,59 +470,53 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Cease concentration on a spell</td>
+        <td>Cease concentration on a spell</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Drop an item</td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Drop to the floor</td>
+        <td>Drop an item</td>
 
-        <td style="text-align:center">No</td>
-
-        </tr>
-
-        <tr>
-
-        <td style="text-align:left">Prepare spell components to cast
-        spell<sup>5</sup></td>
-
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Speak</td>
+        <td>Drop to the floor</td>
 
-        <td style="text-align:center">No</td>
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Prepare spell components to cast spell<sup>5</sup></td>
+
+        <td>No</td>
+
+        </tr>
+
+        <tr>
+
+        <td>Speak</td>
+
+        <td>No</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="swift_action" style="text-align:left">Swift Action</th>
+        <th id="swift-action">Swift Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -555,26 +526,21 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Cast a quickened spell</td>
+        <td>Cast a quickened spell</td>
 
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="immediate_action" style="text-align:left">Immediate Action</th>
+        <th id="immediate-action">Immediate Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -584,26 +550,21 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Cast feather fall</td>
+        <td>Cast feather fall</td>
 
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="no_action" style="text-align:left">No Action</th>
+        <th id="no-action">No Action</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -613,35 +574,29 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Delay</td>
+        <td>Delay</td>
 
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">5-foot step</td>
+        <td>5-foot step</td>
 
-        <td style="text-align:center">No</td>
+        <td>No</td>
 
         </tr>
 
         </tbody>
 
-        </table>
-
-        <table>
-
         <thead>
 
         <tr>
 
-        <th id="action_type_varies" style="text-align:left">Action Type
-        Varies</th>
+        <th id="varied-action">Action Type Varies</th>
 
-        <th id="aoo&lt;sup&gt;1&lt;/sup&gt;"
-        style="text-align:center">AoO<sup>1</sup></th>
+        <th>AoO<sup>1</sup></th>
 
         </tr>
 
@@ -651,17 +606,17 @@ pages:
 
         <tr>
 
-        <td style="text-align:left">Perform a combat maneuver<sup>6</sup></td>
+        <td>Perform a combat maneuver<sup>6</sup></td>
 
-        <td style="text-align:center">Yes</td>
+        <td>Yes</td>
 
         </tr>
 
         <tr>
 
-        <td style="text-align:left">Use feat<sup>7</sup></td>
+        <td>Use feat<sup>7</sup></td>
 
-        <td style="text-align:center">Varies</td>
+        <td>Varies</td>
 
         </tr>
 

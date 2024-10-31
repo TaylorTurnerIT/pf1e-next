@@ -3,7 +3,7 @@
 
   table {
     th {
-      padding: 0.3rem 0.5rem;
+      padding: 0.2rem 0.5rem;
     }
 
     td {
@@ -11,9 +11,12 @@
     }
   }
 
-  .pf1 {
-    .column-center {
-      text-align: center;
+  .pf1.center-second-column {
+    :is(td, th) {
+      text-align: left;
+      &:nth-child(2) {
+        text-align: center;
+      }
     }
   }
 }
