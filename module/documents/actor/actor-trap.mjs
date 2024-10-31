@@ -121,7 +121,7 @@ export class ActorTrapPF extends ActorNPCPF {
    */
   _setSourceDetails() {}
 
-  /** @override */
+  /** @inheritDoc */
   _prepareTypeChanges(changes) {}
 
   getRollData(options = { refresh: false }) {

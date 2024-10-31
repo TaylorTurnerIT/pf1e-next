@@ -801,24 +801,29 @@ function calculateHealth(actor, allClasses, changes) {
   computeHealth(npcClasses, healthConfig.hitdice.NPC, state);
 }
 
-export function addDefaultChanges(changes) {
-  const actorData = this.system;
+/**
+ *
+ * @param {Actor} actor
+ * @param {ItemChange[]} changes
+ */
+export function addDefaultChanges(actor, changes) {
+  const system = actor.system;
   // Call hook
   const tempChanges = [];
   if (Hooks.events.pf1AddDefaultChanges?.length) {
-    Hooks.callAll("pf1AddDefaultChanges", this, tempChanges);
+    Hooks.callAll("pf1AddDefaultChanges", actor, tempChanges);
   }
   changes.push(...tempChanges.filter((c) => c instanceof pf1.components.ItemChange));
 
-  const allClasses = this.itemTypes.class.sort((a, b) => a.sort - b.sort);
+  const allClasses = actor.itemTypes.class.sort((a, b) => a.sort - b.sort);
 
-  calculateHealth(this, allClasses, changes);
+  calculateHealth(actor, allClasses, changes);
 
   // Add class data to saving throws
   const useFractional = game.settings.get("pf1", "useFractionalBaseBonuses") === true;
-  for (const a of Object.keys(actorData.attributes.savingThrows)) {
+  for (const a of Object.keys(system.attributes.savingThrows)) {
     let hasGoodSave = false;
-    actorData.attributes.savingThrows[a].total = actorData.attributes.savingThrows[a]?.base ?? 0;
+    system.attributes.savingThrows[a].total = system.attributes.savingThrows[a]?.base ?? 0;
 
     const total = allClasses.reduce((cur, cls) => {
       const base = cls.system.savingThrows[a].base;
@@ -867,7 +872,7 @@ export function addDefaultChanges(changes) {
   }
 
   // Add Constitution to HP
-  const hpAbility = actorData.attributes.hpAbility;
+  const hpAbility = system.attributes.hpAbility;
   if (hpAbility) {
     changes.push(
       new pf1.components.ItemChange({
@@ -879,7 +884,7 @@ export function addDefaultChanges(changes) {
       })
     );
 
-    if (!this.system.attributes.wounds?.base) {
+    if (!system.attributes.wounds?.base) {
       // > a creature has a number of wound points equal to twice its Constitution score.
       changes.push(
         new pf1.components.ItemChange({
@@ -935,7 +940,7 @@ export function addDefaultChanges(changes) {
   }
 
   // Add movement speed(s)
-  for (const [k, s] of Object.entries(actorData.attributes.speed)) {
+  for (const [k, s] of Object.entries(system.attributes.speed)) {
     let base = s.base;
     if (!base) base = 0;
     changes.push(
@@ -998,7 +1003,7 @@ export function addDefaultChanges(changes) {
       })
     );
     // Strength or substitute to CMD
-    const strAbl = actorData.attributes.cmd.strAbility;
+    const strAbl = system.attributes.cmd.strAbility;
     if (strAbl in pf1.config.abilities) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1023,7 +1028,7 @@ export function addDefaultChanges(changes) {
 
   // Add Dexterity Modifier to Initiative
   {
-    const abl = actorData.attributes.init.ability;
+    const abl = system.attributes.init.ability;
     if (abl) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1055,7 +1060,7 @@ export function addDefaultChanges(changes) {
   // Add Ability modifiers and negative levels to saving throws
   {
     // Ability Mod to Fortitude
-    let abl = actorData.attributes.savingThrows.fort.ability;
+    let abl = system.attributes.savingThrows.fort.ability;
     if (abl) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1068,7 +1073,7 @@ export function addDefaultChanges(changes) {
       );
     }
     // Ability Mod to Reflex
-    abl = actorData.attributes.savingThrows.ref.ability;
+    abl = system.attributes.savingThrows.ref.ability;
     if (abl) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1081,7 +1086,7 @@ export function addDefaultChanges(changes) {
       );
     }
     // Ability Mod to Will
-    abl = actorData.attributes.savingThrows.will.ability;
+    abl = system.attributes.savingThrows.will.ability;
     if (abl) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1106,7 +1111,7 @@ export function addDefaultChanges(changes) {
   }
   // Spell Resistance
   {
-    const sr = actorData.attributes.sr.formula || 0;
+    const sr = system.attributes.sr.formula || 0;
     changes.push(
       new pf1.components.ItemChange({
         formula: sr,
@@ -1119,7 +1124,7 @@ export function addDefaultChanges(changes) {
   }
   {
     // Carry capacity strength bonus
-    const cStr = actorData.details.carryCapacity.bonus.user || 0;
+    const cStr = system.details.carryCapacity.bonus.user || 0;
     changes.push(
       new pf1.components.ItemChange({
         formula: cStr,
@@ -1130,7 +1135,7 @@ export function addDefaultChanges(changes) {
       })
     );
     // Carry capacity multiplier
-    const cMultBase = actorData.details.carryCapacity.multiplier.base ?? 1;
+    const cMultBase = system.details.carryCapacity.multiplier.base ?? 1;
     changes.push(
       new pf1.components.ItemChange({
         formula: cMultBase,
@@ -1140,7 +1145,7 @@ export function addDefaultChanges(changes) {
         flavor: game.i18n.localize("PF1.Base"),
       })
     );
-    const cMult = actorData.details.carryCapacity.multiplier.user || 0;
+    const cMult = system.details.carryCapacity.multiplier.user || 0;
     changes.push(
       new pf1.components.ItemChange({
         formula: cMult,
@@ -1162,7 +1167,7 @@ export function addDefaultChanges(changes) {
     };
 
     for (const [key, valfn] of Object.entries(liteValues)) {
-      let value = actorData.attributes[key];
+      let value = system.attributes[key];
       if (typeof valfn === "function") value = valfn(value);
       value = value.value;
 
@@ -1182,7 +1187,7 @@ export function addDefaultChanges(changes) {
 
   // Natural armor
   {
-    const ac = actorData.attributes.naturalAC || 0;
+    const ac = system.attributes.naturalAC || 0;
     changes.push(
       new pf1.components.ItemChange({
         formula: ac,
@@ -1193,7 +1198,7 @@ export function addDefaultChanges(changes) {
     );
   }
   // Add armor bonuses from equipment
-  this.itemTypes.equipment
+  actor.itemTypes.equipment
     .filter((item) => item.system.equipped)
     .forEach((item) => {
       let armorTarget = "aac";
@@ -1227,7 +1232,7 @@ export function addDefaultChanges(changes) {
 
   // Add fly bonuses or penalties based on maneuverability
   {
-    const flyKey = actorData.attributes.speed.fly.maneuverability;
+    const flyKey = system.attributes.speed.fly.maneuverability;
     let flyValue = 0;
     if (flyKey != null) flyValue = pf1.config.flyManeuverabilityValues[flyKey];
     if (flyValue !== 0) {
@@ -1341,10 +1346,10 @@ export function addDefaultChanges(changes) {
   }
 
   // Custom skill rank bonus from sheet
-  if (this.system.details?.bonusSkillRankFormula) {
+  if (system.details?.bonusSkillRankFormula) {
     changes.push(
       new pf1.components.ItemChange({
-        formula: this.system.details.bonusSkillRankFormula,
+        formula: system.details.bonusSkillRankFormula,
         target: "bonusSkillRanks",
         type: "untyped",
         flavor: game.i18n.localize("PF1.SkillBonusRankFormula"),
@@ -1353,7 +1358,7 @@ export function addDefaultChanges(changes) {
   }
 
   // Add conditions
-  for (const [con, v] of Object.entries(actorData.conditions)) {
+  for (const [con, v] of Object.entries(system.conditions)) {
     if (!v) continue;
     const condition = pf1.registry.conditions.get(con);
     if (!condition) continue;
@@ -1373,12 +1378,12 @@ export function addDefaultChanges(changes) {
 
     // Set flags
     for (const flag of mechanic.flags ?? []) {
-      this.changeFlags[flag] = true;
+      actor.changeFlags[flag] = true;
     }
   }
 
   // Negative level to hit points and init
-  if (actorData.attributes.energyDrain > 0) {
+  if (system.attributes.energyDrain > 0) {
     changes.push(
       new pf1.components.ItemChange({
         formula: "-(@attributes.energyDrain * 5)",

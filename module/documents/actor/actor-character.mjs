@@ -113,12 +113,9 @@ export class ActorCharacterPF extends ActorPF {
     return totalXP;
   }
 
-  /**
-   * @protected
-   * @override
-   */
+  /** @inheritDoc  */
   _prepareTypeChanges(changes) {
-    addDefaultChanges.call(this, changes);
+    addDefaultChanges(this, changes);
   }
 
   /**

@@ -297,6 +297,7 @@ export class ActorPF extends ActorBasePF {
    * @internal
    */
   _prepareChanges() {
+    /** @type {ItemChange[]} */
     const changes = [];
     for (const item of this.items) {
       if (item.isActive && item.hasChanges && item.changes.size) {
@@ -320,7 +321,9 @@ export class ActorPF extends ActorBasePF {
   /**
    * Add actor type specific changes.
    *
+   * @internal
    * @abstract
+   * @protected
    * @param {ItemChange[]} changes
    */
   _prepareTypeChanges(changes) {}

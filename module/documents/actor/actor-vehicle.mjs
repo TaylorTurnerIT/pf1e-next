@@ -161,6 +161,7 @@ export class ActorVehiclePF extends ActorPF {
    */
   refreshDerivedData() {}
 
+  /** @inheritDoc */
   _prepareTypeChanges(changes) {
     changes.push(
       // CMB

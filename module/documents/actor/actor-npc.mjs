@@ -45,12 +45,9 @@ export class ActorNPCPF extends ActorPF {
     this.system.details.cr.total = this.getCR();
   }
 
-  /**
-   * @protected
-   * @override
-   */
+  /** @inheritDoc */
   _prepareTypeChanges(changes) {
-    addDefaultChanges.call(this, changes);
+    addDefaultChanges(this, changes);
   }
 
   prepareSpecificDerivedData() {
