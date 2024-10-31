@@ -115,8 +115,8 @@ pages:
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.YvycF7bsU1hPm4pX]{Dead}
         or out of sight.</p><p>Roll on the following table at the beginning of
         each confused subject’s turn each round to see what the subject does in
-        that round.</p><table
-        border="1"><thead><tr><th>d%</th><th>Behavior</th></tr></thead><tbody><tr><td>01–25</td><td>Act
+        that round.</p><table border="1"><colgroup><col class="pf1
+        column-center"></col><col></col></colgroup><thead><tr><th>d%</th><th>Behavior</th></tr></thead><tbody><tr><td>01–25</td><td>Act
         normally.</td></tr><tr><td>26–50</td><td>Do nothing but babble
         incoherently.</td></tr><tr><td>51–75</td><td>Deal 1d8 points of damage +
         Str modifier to self with item in
@@ -842,4 +842,4 @@ pages:
       level: 1
       show: true
     type: text
-sort: 0
+sort: 200000
