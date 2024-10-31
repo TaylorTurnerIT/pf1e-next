@@ -54,7 +54,7 @@ export function applyChanges() {
   // Determine continuous changes
   const continuousChanges = changes.filter((o) => o.continuous === true);
 
-  resetSkills.call(this);
+  resetSkills(this);
 
   // Apply all changes
   for (const change of changes) {
@@ -86,7 +86,7 @@ export function applyChanges() {
     change.applySourceInfo(this);
   }
 
-  finalizeSkills.call(this);
+  finalizeSkills(this);
 }
 
 function createOverride() {
@@ -1405,10 +1405,12 @@ export function addDefaultChanges(changes) {
 
 /**
  * Set actor skill baseline values.
+ *
+ * @param actor
  */
-function resetSkills() {
-  const actorData = this.system;
-  const skills = actorData.skills;
+function resetSkills(actor) {
+  const system = actor.system;
+  const skills = system.skills;
 
   const csBonus = pf1.config.classSkillBonus;
 
@@ -1419,7 +1421,7 @@ function resetSkills() {
 
   for (const [skillKey, skill] of Object.entries(skills)) {
     if (!skill) {
-      console.warn(`Bad skill data for "${skillKey}"`, this);
+      console.warn(`Bad skill data for "${skillKey}"`, actor);
       continue;
     }
 
@@ -1427,7 +1429,7 @@ function resetSkills() {
 
     for (const [subSkillKey, subSkill] of Object.entries(skill.subSkills || {})) {
       if (!subSkill) {
-        console.warn(`Bad subskill data for "${skillKey}.${subSkillKey}"`, this);
+        console.warn(`Bad subskill data for "${skillKey}.${subSkillKey}"`, actor);
       } else {
         resetSkill(subSkill);
       }
@@ -1437,15 +1439,17 @@ function resetSkills() {
 
 /**
  * Finalize actor skill values.
+ *
+ * @param actor
  */
-function finalizeSkills() {
-  const actorData = this.system;
-  const skills = actorData.skills;
+function finalizeSkills(actor) {
+  const system = actor.system;
+  const skills = system.skills;
   if (!skills) return; // Vehicles, Traps and Haunts have no skills
 
-  const abilities = actorData.abilities;
+  const abilities = system.abilities;
 
-  const acpPenaltyValue = actorData.attributes?.acp?.skill ?? 0;
+  const acpPenaltyValue = system.attributes?.acp?.skill ?? 0;
 
   const finalizeSkill = (skill) => {
     const acpPenalty = skill.acp ? acpPenaltyValue : 0;
