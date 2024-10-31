@@ -166,7 +166,7 @@ export class ItemChange extends foundry.abstract.DataModel {
     }
 
     // Return default targets
-    return getChangeFlat.call(actor, this.target, this.type);
+    return getChangeFlat(actor, this.target, this.type);
   }
 
   _preUpdate(data) {
@@ -484,7 +484,7 @@ export class ItemChange extends foundry.abstract.DataModel {
    * @returns {Array<string>} - Valid targets for this change on specified actor
    */
   getTargets(actor) {
-    return getChangeFlat.call(actor, this.target, this.type, this.value);
+    return getChangeFlat(actor, this.target, this.type, this.value);
   }
 
   toObject(...options) {

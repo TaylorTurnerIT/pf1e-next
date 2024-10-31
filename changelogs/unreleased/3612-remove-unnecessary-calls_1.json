@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `getChangeFlat.call(actor, ...)` is now `getChangeFlat(actor, ...)`",
+  "type": "API",
+  "issue": "3612"
+}

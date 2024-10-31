@@ -134,7 +134,7 @@ export class ChatAttack {
         else extraParts.push(`${critConfirm}[${game.i18n.localize("PF1.CriticalConfirmation")}]`);
       }
 
-      const ccKeys = pf1.documents.actor.changes.getChangeFlat.call(actor, "critConfirm");
+      const ccKeys = pf1.documents.actor.changes.getChangeFlat(actor, "critConfirm");
       for (const ccKey of ccKeys) {
         actor?.sourceDetails[ccKey]?.forEach((c) => extraParts.push(`(${c.value})[${c.name}]`));
       }

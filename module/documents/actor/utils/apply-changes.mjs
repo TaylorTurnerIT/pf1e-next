@@ -118,16 +118,16 @@ function getSortChangePriority() {
 }
 
 /**
- * @this {ActorPF}
+ * @param {Actor} actor
  * @param {BuffTarget} target Target (e.g. "ac" or "skills")
  * @param {ModifierType} modifierType Type (e.g. "profane", "untyped", or "dodge"). If undefined, all valid targets will be returned.
  * @param {number} [value]  Value, if known
  * @returns {Array<string>} Array of target paths to modify
  */
-export function getChangeFlat(target, modifierType, value) {
+export function getChangeFlat(actor, target, modifierType, value) {
   if (target == null) return [];
 
-  const curData = this.system;
+  const system = actor.system;
   /** @type {string[]} */
   const result = [];
 
@@ -324,7 +324,7 @@ export function getChangeFlat(target, modifierType, value) {
       result.push("system.attributes.savingThrows.will.total");
       break;
     case "skills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         result.push(`system.skills.${a}.mod`);
 
@@ -337,7 +337,7 @@ export function getChangeFlat(target, modifierType, value) {
       break;
     case "unskills":
       // Untrained skills
-      for (const [skillId, skill] of Object.entries(curData.skills)) {
+      for (const [skillId, skill] of Object.entries(system.skills)) {
         if (skill == null) continue;
         for (const [subSkillId, subskill] of Object.entries(skill.subSkills ?? {})) {
           if (subskill.rank > 0) continue;
@@ -353,7 +353,7 @@ export function getChangeFlat(target, modifierType, value) {
       result.push("system.traits.reach.total.reach");
       break;
     case "strSkills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "str") result.push(`system.skills.${a}.mod`);
 
@@ -365,7 +365,7 @@ export function getChangeFlat(target, modifierType, value) {
       }
       break;
     case "dexSkills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "dex") result.push(`system.skills.${a}.mod`);
 
@@ -377,7 +377,7 @@ export function getChangeFlat(target, modifierType, value) {
       }
       break;
     case "conSkills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "con") result.push(`system.skills.${a}.mod`);
 
@@ -389,7 +389,7 @@ export function getChangeFlat(target, modifierType, value) {
       }
       break;
     case "intSkills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "int") result.push(`system.skills.${a}.mod`);
 
@@ -401,7 +401,7 @@ export function getChangeFlat(target, modifierType, value) {
       }
       break;
     case "wisSkills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "wis") result.push(`system.skills.${a}.mod`);
 
@@ -413,7 +413,7 @@ export function getChangeFlat(target, modifierType, value) {
       }
       break;
     case "chaSkills":
-      for (const [a, skl] of Object.entries(curData.skills)) {
+      for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "cha") result.push(`system.skills.${a}.mod`);
 
@@ -432,47 +432,47 @@ export function getChangeFlat(target, modifierType, value) {
         "system.abilities.int.checkMod",
         "system.abilities.wis.checkMod",
         "system.abilities.cha.checkMod",
-        ...(this.system.attributes.init.ability ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability ? ["system.attributes.init.total"] : [])
       );
       break;
     case "strChecks":
       result.push(
         "system.abilities.str.checkMod",
-        ...(this.system.attributes.init.ability === "str" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability === "str" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "dexChecks":
       result.push(
         "system.abilities.dex.checkMod",
-        ...(this.system.attributes.init.ability === "dex" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability === "dex" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "conChecks":
       result.push(
         "system.abilities.con.checkMod",
-        ...(this.system.attributes.init.ability === "con" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability === "con" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "intChecks":
       result.push(
         "system.abilities.int.checkMod",
-        ...(this.system.attributes.init.ability === "int" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability === "int" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "wisChecks":
       result.push(
         "system.abilities.wis.checkMod",
-        ...(this.system.attributes.init.ability === "wis" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability === "wis" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "chaChecks":
       result.push(
         "system.abilities.cha.checkMod",
-        ...(this.system.attributes.init.ability === "cha" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes.init.ability === "cha" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "allSpeeds":
-      for (const speedKey of Object.keys(curData.attributes.speed)) {
+      for (const speedKey of Object.keys(system.attributes.speed)) {
         result.push(`system.attributes.speed.${speedKey}.total`);
       }
       break;
@@ -625,11 +625,11 @@ export function getChangeFlat(target, modifierType, value) {
     const subSklKey = parts.pop();
 
     if (subSklKey) {
-      if (curData.skills[sklKey]?.subSkills?.[subSklKey] != null) {
+      if (system.skills[sklKey]?.subSkills?.[subSklKey] != null) {
         result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
       }
     } else {
-      const skillData = curData.skills[sklKey];
+      const skillData = system.skills[sklKey];
       if (skillData != null) {
         result.push(`system.skills.${sklKey}.mod`);
         // Apply to subskills also

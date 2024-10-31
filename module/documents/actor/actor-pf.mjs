@@ -1829,7 +1829,7 @@ export class ActorPF extends ActorBasePF {
     const sourceDetails = {};
     // Get empty source arrays
     for (const b of Object.keys(pf1.config.buffTargets)) {
-      const buffTargets = getChangeFlat.call(this, b, null);
+      const buffTargets = getChangeFlat(this, b, null);
       for (const bt of buffTargets) {
         if (!sourceDetails[bt]) sourceDetails[bt] = [];
       }
@@ -1878,7 +1878,7 @@ export class ActorPF extends ActorBasePF {
       if (wtData.level > 0) {
         const penalty = -wtData.penalty;
         for (const fk of pf1.config.woundThresholdChangeTargets) {
-          const flats = getChangeFlat.call(this, fk, "untyped", penalty);
+          const flats = getChangeFlat(this, fk, "untyped", penalty);
           for (const k of flats) {
             if (!k) continue;
             sourceDetails[k].push({
@@ -2040,7 +2040,7 @@ export class ActorPF extends ActorBasePF {
 
     // Determine skill keys
     try {
-      const skillKeys = getChangeFlat.call(this, "skills");
+      const skillKeys = getChangeFlat(this, "skills");
       for (const k of skillKeys) {
         keys[k.replace(/^system\./, "")] = 0;
       }
@@ -4078,7 +4078,7 @@ export class ActorPF extends ActorBasePF {
     if (penalty != 0) {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
-        const flats = getChangeFlat.call(this, fk, "untyped", -penalty);
+        const flats = getChangeFlat(this, fk, "untyped", -penalty);
         for (const k of flats) {
           if (!k) continue;
           const curValue = foundry.utils.getProperty(this, k) ?? 0;
