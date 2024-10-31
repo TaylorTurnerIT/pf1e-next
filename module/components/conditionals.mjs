@@ -127,8 +127,6 @@ export class ItemConditional extends CompactingMixin(PreparedModel) {
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
 
-    console.log(foundry.utils.deepClone(updateData));
-
     this.updateSource(updateData);
 
     const conditionals = this.parent.conditionals.map((t) => t.toObject());
@@ -263,8 +261,6 @@ export class ItemConditionalModifier extends CompactingMixin(foundry.abstract.Da
    */
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
-
-    console.log(foundry.utils.deepClone(updateData));
 
     this.updateSource(updateData);
 
