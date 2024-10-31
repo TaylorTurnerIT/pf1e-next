@@ -1,8 +1,8 @@
-import { ActorPF } from "./actor-pf.mjs";
+import { BaseCharacterPF } from "./abstract/base-character.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { addDefaultChanges } from "./utils/apply-changes.mjs";
 
-export class ActorNPCPF extends ActorPF {
+export class ActorNPCPF extends BaseCharacterPF {
   /**
    * @internal
    * @override

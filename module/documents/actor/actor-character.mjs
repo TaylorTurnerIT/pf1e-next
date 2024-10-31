@@ -1,8 +1,8 @@
-import { ActorPF } from "./actor-pf.mjs";
+import { BaseCharacterPF } from "./abstract/base-character.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { addDefaultChanges } from "./utils/apply-changes.mjs";
 
-export class ActorCharacterPF extends ActorPF {
+export class ActorCharacterPF extends BaseCharacterPF {
   /**
    * @internal
    * @override
@@ -116,35 +116,6 @@ export class ActorCharacterPF extends ActorPF {
   /** @inheritDoc  */
   _prepareTypeChanges(changes) {
     addDefaultChanges(this, changes);
-  }
-
-  /**
-   * @protected
-   * @override
-   */
-  prepareBaseData() {
-    super.prepareBaseData();
-    const actorData = this.system;
-
-    actorData.traits ??= {};
-
-    // Prepare size data
-    actorData.traits.size = { base: actorData.traits.size || "med" };
-    const sizeCategoryChart = Object.keys(pf1.config.sizeChart);
-    const sizeValue = sizeCategoryChart.indexOf(actorData.traits.size.base);
-    Object.assign(actorData.traits.size, {
-      value: sizeValue,
-    });
-
-    // Prepare age category data
-    actorData.traits.ageCategory = { base: actorData.traits.ageCategory || "adult" };
-    const ageCategoryChart = Object.keys(pf1.config.ageCategories);
-    const ageCategoryValue = ageCategoryChart.indexOf(actorData.traits.ageCategory.base);
-    Object.assign(actorData.traits.ageCategory, {
-      value: ageCategoryValue,
-      physical: ageCategoryValue,
-      mental: ageCategoryValue,
-    });
   }
 
   /**
