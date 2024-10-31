@@ -64,9 +64,9 @@ export class ActorNPCPF extends BaseCharacterPF {
     let newXP = 0;
     try {
       const crTotal = this.system.details?.cr?.total || 0;
-      newXP = this.getCRExp(crTotal);
+      newXP = pf1.utils.CR.getXP(crTotal);
     } catch (e) {
-      newXP = this.getCRExp(1);
+      newXP = pf1.utils.CR.getXP(1);
     }
     foundry.utils.setProperty(this.system, "details.xp.value", newXP);
   }
@@ -113,11 +113,16 @@ export class ActorNPCPF extends BaseCharacterPF {
   /**
    * Return the amount of experience granted by killing a creature of a certain CR.
    *
+   * @deprecated
    * @param {number} cr - The creature's challenge rating
    * @returns {number|null} - The amount of experience granted per kill. Or null if the CR was invalid.
    */
   getCRExp(cr) {
-    if (cr < 1.0) return Math.floor(Math.max(400 * cr, 0));
-    return pf1.config.CR_EXP_LEVELS[cr] || null;
+    foundry.utils.logCompatibilityWarning("ActorPF.getCRExp() is deprecated in favor of pf1.utils.CR.getXP()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return pf1.utils.CR.getXP(cr);
   }
 }

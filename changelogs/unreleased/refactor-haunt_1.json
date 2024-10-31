@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `Actor.getCRExp()` deprecated in favor of `pf1.utils.CR.getXP()`",
+  "type": "API",
+  "issue": ""
+}

@@ -1,7 +1,7 @@
-import { ActorNPCPF } from "./actor-npc.mjs";
+import { ActorPF } from "./actor-pf.mjs";
 import { applyChanges } from "./utils/apply-changes.mjs";
 
-export class ActorHauntPF extends ActorNPCPF {
+export class ActorHauntPF extends ActorPF {
   prepareBaseData() {
     this.changeFlags = {};
 
@@ -168,5 +168,20 @@ export class ActorHauntPF extends ActorNPCPF {
 
     this._rollData = result;
     return result;
+  }
+
+  _prepareCR() {
+    // Reset CR
+    foundry.utils.setProperty(this.system, "details.cr.total", this.system.details?.cr?.base ?? 0);
+
+    // Reset experience value
+    let newXP = 0;
+    try {
+      const crTotal = this.system.details?.cr?.total || 0;
+      newXP = pf1.utils.CR.getXP(crTotal);
+    } catch (e) {
+      newXP = pf1.utils.CR.getXP(1);
+    }
+    foundry.utils.setProperty(this.system, "details.xp.value", newXP);
   }
 }
