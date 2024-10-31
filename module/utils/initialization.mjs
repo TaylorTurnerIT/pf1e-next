@@ -1,7 +1,7 @@
 /**
  * Condition/ status effects section
  */
-export const getConditions = function () {
+export function getConditions() {
   const core = CONFIG.statusEffects.filter((c) => c.id !== "dead");
   let sys = pf1.registry.conditions.map((condition) => {
     const status = condition.toStatusEffect();
@@ -34,4 +34,4 @@ export const getConditions = function () {
   sys = [deadCond, ...sys];
 
   return sys;
-};
+}

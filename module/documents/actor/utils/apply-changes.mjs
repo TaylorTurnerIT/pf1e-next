@@ -8,7 +8,7 @@ export function applyChanges() {
   const changes = Array.from(this.changes);
 
   const { targets, types } = getSortChangePriority.call(this);
-  const _sortChanges = function (a, b) {
+  function _sortChanges(a, b) {
     const targetA = targets.indexOf(a.target);
     const targetB = targets.indexOf(b.target);
     const typeA = types.indexOf(a.type);
@@ -17,7 +17,7 @@ export function applyChanges() {
     const prioB = b.priority ?? 0;
 
     return prioB - prioA || targetA - targetB || typeA - typeB;
-  };
+  }
 
   // Organize changes by priority
   changes.sort((a, b) => _sortChanges.call(this, a, b));
@@ -89,7 +89,7 @@ export function applyChanges() {
   finalizeSkills.call(this);
 }
 
-const createOverride = function () {
+function createOverride() {
   const result = {
     add: {},
     set: {},
@@ -101,9 +101,9 @@ const createOverride = function () {
   }
 
   return result;
-};
+}
 
-const getSortChangePriority = function () {
+function getSortChangePriority() {
   /** @type {[string, {sort: number}][]}*/
   const skillTargets = this._skillTargets.map((target, index) => [target, { sort: 76000 + index * 10 }]);
   const buffTargets = Object.entries(pf1.config.buffTargets);
@@ -115,7 +115,7 @@ const getSortChangePriority = function () {
     targets,
     types: Object.keys(pf1.config.bonusTypes),
   };
-};
+}
 
 /**
  * @this {ActorPF}
@@ -124,7 +124,7 @@ const getSortChangePriority = function () {
  * @param {number} [value]  Value, if known
  * @returns {Array<string>} Array of target paths to modify
  */
-export const getChangeFlat = function (target, modifierType, value) {
+export function getChangeFlat(target, modifierType, value) {
   if (target == null) return [];
 
   const curData = this.system;
@@ -647,7 +647,7 @@ export const getChangeFlat = function (target, modifierType, value) {
 
   // Return results directly when deprecation is removed
   return result;
-};
+}
 
 /**
  * Calculate actor health
@@ -801,7 +801,7 @@ function calculateHealth(actor, allClasses, changes) {
   computeHealth(npcClasses, healthConfig.hitdice.NPC, state);
 }
 
-export const addDefaultChanges = function (changes) {
+export function addDefaultChanges(changes) {
   const actorData = this.system;
   // Call hook
   const tempChanges = [];
@@ -1401,7 +1401,7 @@ export const addDefaultChanges = function (changes) {
       })
     );
   }
-};
+}
 
 /**
  * Set actor skill baseline values.
@@ -1463,12 +1463,12 @@ function finalizeSkills() {
   }
 }
 
-export const getSourceInfo = function (obj, key) {
+export function getSourceInfo(obj, key) {
   obj[key] ??= { negative: [], positive: [] };
   return obj[key];
-};
+}
 
-export const setSourceInfoByName = function (obj, key, name, value, positive = true) {
+export function setSourceInfoByName(obj, key, name, value, positive = true) {
   const target = positive ? "positive" : "negative";
   const sourceInfo = getSourceInfo(obj, key)[target];
   const data = sourceInfo.find((o) => o.name === name);
@@ -1479,7 +1479,7 @@ export const setSourceInfoByName = function (obj, key, name, value, positive = t
       value: value,
     });
   }
-};
+}
 
 /**
  * @param {ItemChange[]} changes - An array containing all changes to check. Must be called after they received a value (by ItemChange.applyChange)
@@ -1487,7 +1487,7 @@ export const setSourceInfoByName = function (obj, key, name, value, positive = t
  * @param {boolean} [options.ignoreTarget] - Whether to only check for modifiers such as enhancement, insight (true) or whether the target (AC, weapon damage) is also important (false)
  * @returns {ItemChange[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */
-export const getHighestChanges = function (changes, options = { ignoreTarget: false }) {
+export function getHighestChanges(changes, options = { ignoreTarget: false }) {
   const highestTemplate = {
     value: 0,
     ids: [],
@@ -1514,7 +1514,7 @@ export const getHighestChanges = function (changes, options = { ignoreTarget: fa
 
   {
     let mod, h;
-    const filterFunc = function (c) {
+    const filterFunc = (c) => {
       if (h.highestID === c._id) return true;
       if (pf1.config.stackingBonusTypes.indexOf(mod) === -1 && h.ids.includes(c._id)) return false;
       return true;
@@ -1534,4 +1534,4 @@ export const getHighestChanges = function (changes, options = { ignoreTarget: fa
   }
 
   return changes;
-};
+}

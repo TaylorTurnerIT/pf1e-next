@@ -4,7 +4,7 @@
  * @param {AmbientLightConfig} app - The LightConfig app
  * @param {Element} html - The application HTML element
  */
-export const addLowLightVisionToLightConfig = function (app, html) {
+export function addLowLightVisionToLightConfig(app, html) {
   /** @type {AmbientLightDocument} */
   const light = app.document;
 
@@ -31,7 +31,7 @@ export const addLowLightVisionToLightConfig = function (app, html) {
 
   // Insert new checkbox
   html.querySelector('section.tab[data-tab="advanced"]').append(field);
-};
+}
 
 /**
  * LLV support mixin for AmbientLight and Token

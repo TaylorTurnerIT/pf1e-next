@@ -3,7 +3,7 @@ import { convertDistance, calculateRange, fractionalToString } from "@utils";
 /**
  * @internal
  */
-export const registerHandlebarsHelpers = function () {
+export function registerHandlebarsHelpers() {
   Handlebars.registerHelper("convertDistance", (value, type) =>
     Number.isFinite(value) ? convertDistance(value, typeof type === "string" ? type : undefined)[0] : value
   );
@@ -46,4 +46,4 @@ export const registerHandlebarsHelpers = function () {
     if (hash.fraction) return fractionalToString(number);
     else return pf1.utils.limitPrecision(number, hash.decimals);
   });
-};
+}

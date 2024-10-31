@@ -55,22 +55,6 @@ export function createTag(
 }
 
 /**
- * @deprecated
- * @param {string} version - The minimum core version to compare to. Must be something like '0.5.1'.
- * @returns {boolean} Whether the current core version is at least the given version.
- */
-export const isMinimumCoreVersion = function (version) {
-  foundry.utils.logCompatibilityWarning("pf1.utils.isMinimumCoreVersion is deprecated with no replacement", {
-    since: "PF1 v10",
-    until: "PF1 v11",
-  });
-  const coreVersion = SemanticVersion.fromString(game.version);
-  const compareVersion = SemanticVersion.fromString(version);
-
-  return !coreVersion.isLowerThan(compareVersion);
-};
-
-/**
  * Turn some fractional numbers into pretty strings.
  *
  * @param {number} v
@@ -139,7 +123,7 @@ export class CR {
  * @param {"ft"|"mi"} type - The original type to convert from. Either 'ft' (feet, default) or 'mi' (miles, in which case the result is in km (metric))
  * @returns {Array.<number, string>} An array containing the converted value in index 0 and the new unit key in index 1 (for use in PF1.measureUnits, for example)
  */
-export const convertDistance = function (value, type = "ft") {
+export const convertDistance = (value, type = "ft") => {
   const system = getDistanceSystem();
   switch (system) {
     case "metric":
@@ -162,7 +146,7 @@ export const convertDistance = function (value, type = "ft") {
  * @param {string} type - The target type to convert back to. Either 'ft' (feet, default) or 'mi' (miles, in which case the expected given value should be in km (metric))
  * @returns {number} The resulting value.
  */
-export const convertDistanceBack = function (value, type = "ft") {
+export const convertDistanceBack = (value, type = "ft") => {
   const system = getDistanceSystem();
   switch (system) {
     case "metric":
@@ -295,11 +279,11 @@ export const getWeightSystem = () => {
  * @param {MeasureState} [options.state] - Optional state tracking across multiple measures.
  * @returns {number} - Grid distance between the two points.
  */
-export const measureDistance = function (
+export const measureDistance = (
   p0,
   p1,
   { ray = null, diagonalRule = "5105", state = { diagonals: 0, cells: 0 } } = {}
-) {
+) => {
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.measureDistance() is deprecated in favor of canvas.grid.measurePath()",
     {
@@ -339,7 +323,7 @@ export const measureDistance = function (
  * @param {number} value - The value (in lbs) to convert.
  * @returns {number} The converted value. In the case of the metric system, converts to kg.
  */
-export const convertWeight = function (value) {
+export const convertWeight = (value) => {
   const system = getWeightSystem();
   switch (system) {
     case "metric":
@@ -362,7 +346,7 @@ export const convertWeight = function (value) {
  * @param {number} value - The value to convert back to lbs.
  * @returns {number} The converted value. In the case of the metric system, converts from kg.
  */
-export const convertWeightBack = function (value) {
+export const convertWeightBack = (value) => {
   const system = getWeightSystem();
   switch (system) {
     case "metric":
@@ -384,7 +368,7 @@ export const convertWeightBack = function (value) {
  * @param {boolean} sortOptions.ignorePunctuation - Whether punctuation should be ignored.
  * @returns {T[]} The sorted array
  */
-export const naturalSort = function (arr, propertyKey = "", { numeric = true, ignorePunctuation = false } = {}) {
+export const naturalSort = (arr, propertyKey = "", { numeric = true, ignorePunctuation = false } = {}) => {
   const collator = new Intl.Collator(game.settings.get("core", "language"), { numeric, ignorePunctuation });
   return arr.sort((a, b) => {
     const propA = propertyKey ? (propertyKey in a ? a[propertyKey] : foundry.utils.getProperty(a, propertyKey)) : a;
@@ -402,7 +386,7 @@ export const naturalSort = function (arr, propertyKey = "", { numeric = true, ig
  * @param {number} [clearValue=null] - What to change the variable to if the user simply erased the value.
  * @returns {number} The resulting new value.
  */
-export const adjustNumberByStringCommand = function (initialValue, cmdStr, maxValue = null, clearValue = null) {
+export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue = null, clearValue = null) => {
   let result = initialValue;
   const re = cmdStr.match(/(?<abs>=)?(?<op>[+-]+)?(?<value>\d+)/);
   if (re) {
@@ -639,7 +623,7 @@ export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
  * @param {Array.<T & {name: string}>} inputArr - Array to be sorted. Each element must have a name property set
  * @returns {T[]} - New sorted Array
  */
-export const sortArrayByName = function (inputArr) {
+export const sortArrayByName = (inputArr) => {
   inputArr = foundry.utils.deepClone(inputArr);
   for (const elem of inputArr) {
     elem.name = elem.name.toLocaleLowerCase();
@@ -656,7 +640,7 @@ export const sortArrayByName = function (inputArr) {
  * @param {function(T, T): number} compare_fn - Comparison function to be apply el to every element in ar. Should return an positive/ negative integer or 0 if matching.
  * @returns {number} Index where search is found or negative index indicating where it would be inserted
  */
-export const binarySearch = function (searchArr, el, compare_fn) {
+export const binarySearch = (searchArr, el, compare_fn) => {
   let m = 0,
     n = searchArr.length - 1;
   while (m <= n) {
@@ -717,7 +701,7 @@ function uniquePermutations(perm) {
  * @param {boolean} [options.disabled=false] - Include packs disabled for compendium browser.
  * @returns {{pack: CompendiumCollection, index: object}|false} The index and pack containing it or undefined if no match is found
  */
-export const findInCompendia = function (searchTerm, { packs = [], type, docType, disabled = false } = {}) {
+export const findInCompendia = (searchTerm, { packs = [], type, docType, disabled = false } = {}) => {
   if (packs?.length) packs = packs.flatMap((o) => game.packs.get(o) ?? []);
   else packs = game.packs.filter((o) => !type || o.metadata.type == type);
   if (!disabled) packs = packs.filter((o) => o.config?.pf1?.disabled !== true);
@@ -1014,7 +998,7 @@ export function keepUpdateArray(sourceObj, targetObj, keepPath) {
  * @param {boolean} [options.keepLength=false]  Keep array length intact, possibly having to insert empty objects
  * @returns {object}               An object of the data in other which differs from that in original
  */
-export const diffObjectAndArray = function (original, other, { inner = false, keepLength = false } = {}) {
+export const diffObjectAndArray = (original, other, { inner = false, keepLength = false } = {}) => {
   /**
    *
    * @param v0

@@ -6,7 +6,7 @@
  * @param segments
  * @param options
  */
-export const measureDistances = function (segments, options = {}) {
+export function measureDistances(segments, options = {}) {
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.canvas.measureDistances() is deprecated in favor of canvas.grid.measureDistances() and canvas.grid.measurePath()",
     {
@@ -15,4 +15,4 @@ export const measureDistances = function (segments, options = {}) {
     }
   );
   return canvas.grid.measureDistances(segments, options);
-};
+}

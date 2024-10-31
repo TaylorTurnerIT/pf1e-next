@@ -19,10 +19,11 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
     return [new foundry.dice.terms.NumericTerm({ number: NaN })];
   }
 
-  const _getSizeIndex = function (size) {
+  const _getSizeIndex = (size) => {
     if (typeof size === "string") return Object.values(pf1.config.sizeChart).indexOf(size.toUpperCase());
     return size;
   };
+
   targetSize = _getSizeIndex(targetSize);
   initialSize = _getSizeIndex(initialSize);
 
@@ -147,7 +148,7 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
  * @param {"tall"|"long"} [stature="tall"] Character stature
  * @returns {NumericTerm[]}
  */
-export const sizeReach = function (size = "M", reach = false, stature = "tall") {
+export const sizeReach = (size = "M", reach = false, stature = "tall") => {
   if (typeof size === "number") size = Object.values(pf1.config.sizeChart)[size];
   size = Object.entries(pf1.config.sizeChart).find((o) => o[1] === size)[0];
 

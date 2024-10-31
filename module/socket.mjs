@@ -2,8 +2,8 @@ export function initializeSocket() {
   game.socket.on("system.pf1", runSocketFunction);
 }
 
-const runSocketFunction = async function (args, senderId) {
-  const isFirstGM = game.users.activeGM.isSelf;
+async function runSocketFunction(args, senderId) {
+  const isFirstGM = game.users.activeGM?.isSelf;
   const sender = game.users.get(senderId);
   try {
     switch (args.eventType) {
@@ -42,9 +42,9 @@ const runSocketFunction = async function (args, senderId) {
   } catch (err) {
     console.log("PF1 | Socket Error:", err);
   }
-};
+}
 
-export const alterChatTargetAttribute = function (args) {
+export function alterChatTargetAttribute(args) {
   const message = game.messages.get(args.message);
   const contentHTML = $(message.data.content);
 
@@ -66,4 +66,4 @@ export const alterChatTargetAttribute = function (args) {
       content: contentHTML.prop("outerHTML"),
     });
   }
-};
+}

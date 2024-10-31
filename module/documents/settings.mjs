@@ -3,7 +3,7 @@ import { ExperienceConfig, ExperienceConfigModel } from "../applications/setting
 import { IntegrationConfig, IntegrationModel } from "module/applications/settings/integration.mjs";
 import { PerformanceConfig, PerformanceModel } from "module/applications/settings/performance.mjs";
 
-export const registerSystemSettings = function () {
+export function registerSystemSettings() {
   /**
    * Track the system version upon which point a migration was last applied
    */
@@ -581,25 +581,25 @@ export const registerSystemSettings = function () {
     default: false,
     type: Boolean,
   });
-};
+}
 
-export const registerClientSettings = function () {};
+export function registerClientSettings() {}
 
-export const migrateSystemSettings = async function () {
+export function migrateSystemSettings() {
   // Delete now unused compendium browser cache
   game.settings.storage.get("client").removeItem("pf1.compendiumItems");
 
   if (!game.user.isGM) return;
 
   // Currently empty, since the last option was removed (2022-06-06)
-};
+}
 
 /**
  * Returns whether the user's settings and key presses signal that dialogs should be skipped.
  *
  * @returns {boolean}
  */
-export const getSkipActionPrompt = function () {
+export const getSkipActionPrompt = () => {
   return (
     (game.settings.get("pf1", "skipActionDialogs") && !pf1.skipConfirmPrompt) ||
     (!game.settings.get("pf1", "skipActionDialogs") && pf1.skipConfirmPrompt)

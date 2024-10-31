@@ -318,7 +318,7 @@ class SquareGridHighlight extends AttackHighlightBase {
     ];
 
     // Create function to determine closest token square
-    const getClosestTokenSquare = function (pos) {
+    const getClosestTokenSquare = (pos) => {
       const lowest = { square: null, dist: null };
       for (const s of tokenSquares) {
         const dist = Math.sqrt((s[0] - pos[0]) ** 2 + (s[1] - pos[1]) ** 2);

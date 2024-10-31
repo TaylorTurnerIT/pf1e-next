@@ -239,24 +239,6 @@ export function panToToken(token, duration = 250) {
 export function addTargetCallbacks(cm, jq) {
   const targetElems = jq[0].querySelectorAll(".attack-targets .target[data-uuid]");
 
-  // Define getter functions
-  /**
-   * @param {HTMLElement} elem
-   * @returns {TokenPF|undefined}
-   */
-  function _getTokenByElem(elem) {
-    return fromUuidSync(elem?.dataset.uuid ?? "")?.object;
-  }
-
-  /**
-   * @param {HTMLElement} elem
-   * @returns {HTMLElement}
-   */
-  const _getRootTargetElement = function (elem) {
-    if (elem.dataset.uuid) return elem;
-    return elem.closest("[data-uuid]");
-  };
-
   function _mouseEnterCallback(event, uuid) {
     getTokenByUuid(uuid)?._onHoverIn(event, { hoverOutOthers: false });
   }
