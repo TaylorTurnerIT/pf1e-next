@@ -18,14 +18,12 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 2)d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
         parts:
           - formula: 1d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: hour
         value: '@class.level'

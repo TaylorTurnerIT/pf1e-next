@@ -15,9 +15,8 @@ system:
       damage:
         parts:
           - formula: (min(20, @cl))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       name: Cast
@@ -38,9 +37,8 @@ system:
       damage:
         parts:
           - formula: (min(20, @cl))d8
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       description: >-
         <p>Damage to Water Elementals & Plant Creatures.</p><p><em>Note: This
         action does not cast the spell.</em></p>

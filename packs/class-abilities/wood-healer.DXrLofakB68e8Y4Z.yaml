@@ -17,9 +17,8 @@ system:
           - formula: >-
               (ceil(@class.level / 2))d6 + floor(@abilities.con.mod / 2) +
               min(@resources.classFeat_burn.value, floor(@class.level / 3)) * 2
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: inst
       name: Use

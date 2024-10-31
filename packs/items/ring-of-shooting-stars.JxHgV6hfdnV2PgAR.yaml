@@ -84,9 +84,8 @@ system:
       damage:
         parts:
           - formula: 4d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: round
         value: '4'
@@ -115,9 +114,8 @@ system:
       damage:
         parts:
           - formula: 3d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: round
         value: '4'
@@ -146,9 +144,8 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: round
         value: '4'
@@ -177,9 +174,8 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: round
         value: '4'
@@ -204,13 +200,11 @@ system:
       damage:
         parts:
           - formula: '12'
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
           - formula: '24'
-            type:
-              values:
-                - fire
+            types:
+              - fire
       description: >-
         <p><strong>Usage</strong>: click up to 3 time to release all 3 shooting
         stars at once</p>
@@ -269,9 +263,8 @@ system:
       damage:
         parts:
           - formula: 2d8
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp

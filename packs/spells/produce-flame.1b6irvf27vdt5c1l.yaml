@@ -30,9 +30,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + min(5, @cl)
-            type:
-              values:
-                - fire
+            types:
+              - fire
       name: Hurl
       range:
         units: ft
@@ -51,9 +50,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + min(5, @cl)
-            type:
-              values:
-                - fire
+            types:
+              - fire
       name: Melee
       touch: true
       uses:

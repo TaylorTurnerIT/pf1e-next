@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: 2d4
-            type:
-              values:
-                - acid
+            types:
+              - acid
       duration:
         units: spec
         value: 1 round + 1 round/3 levels

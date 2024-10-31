@@ -15,22 +15,18 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: 2d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
           - formula: 2d6
-            type:
-              values:
-                - sonic
+            types:
+              - sonic
           - formula: 2d6
-            type:
-              custom: Adamantine
-              values:
-                - slashing
+            types:
+              - slashing
+              - Adamantine
       duration:
         units: spec
         value: concentration, 1 round/3 levels (see below)

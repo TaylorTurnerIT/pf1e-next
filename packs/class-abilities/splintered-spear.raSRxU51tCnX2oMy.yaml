@@ -20,12 +20,11 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size) + floor(@class.level / 6)[Enhancement]
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
           - formula: 1 + floor(@class.level / 6)
-            type:
-              custom: Bleed
+            types:
+              - Bleed
       duration:
         units: inst
       name: Use

@@ -35,10 +35,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 4, @size) + min(floor(@cl / 2), 10)[CL/2]
-            type:
-              values:
-                - bludgeoning
-                - piercing
+            types:
+              - bludgeoning
+              - piercing
       extraAttacks:
         formula:
           bonus: '@formulaicAttack * -5'
@@ -64,10 +63,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size) + min(floor(@cl / 2), 10)[CL/2]
-            type:
-              values:
-                - bludgeoning
-                - piercing
+            types:
+              - bludgeoning
+              - piercing
       extraAttacks:
         formula:
           bonus: '@formulaicAttack * -5'
@@ -99,10 +97,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 8, @size) + min(floor(@cl / 2), 10)[CL/2]
-            type:
-              values:
-                - bludgeoning
-                - piercing
+            types:
+              - bludgeoning
+              - piercing
       extraAttacks:
         formula:
           bonus: '@formulaicAttack * -5'
@@ -129,10 +126,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 10, @size) + min(floor(@cl / 2), 10)[CL/2]
-            type:
-              values:
-                - bludgeoning
-                - piercing
+            types:
+              - bludgeoning
+              - piercing
       extraAttacks:
         formula:
           bonus: '@formulaicAttack * -5'

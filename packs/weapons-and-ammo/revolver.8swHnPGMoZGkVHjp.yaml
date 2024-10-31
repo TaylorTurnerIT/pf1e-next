@@ -17,10 +17,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 8, @size)
-            type:
-              values:
-                - bludgeoning
-                - piercing
+            types:
+              - bludgeoning
+              - piercing
       duration:
         units: inst
       extraAttacks:

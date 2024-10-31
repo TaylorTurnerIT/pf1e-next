@@ -32,9 +32,8 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       duration:
         units: inst
       name: Target one Meteor
@@ -58,9 +57,8 @@ system:
       damage:
         parts:
           - formula: 6d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       measureTemplate:

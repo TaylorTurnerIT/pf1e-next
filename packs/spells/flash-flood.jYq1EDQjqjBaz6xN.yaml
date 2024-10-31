@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (floor(@cl / 2))d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       duration:
         units: spec
         value: instantaneous and 1 round per level; see text

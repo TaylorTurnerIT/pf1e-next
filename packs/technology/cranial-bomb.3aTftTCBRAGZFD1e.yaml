@@ -13,13 +13,11 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: 2d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       name: Detonate (implanted)
       save:
         description: Fortitude; see text
@@ -32,13 +30,11 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: 2d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       measureTemplate:
         size: '5'
         type: circle

@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 3d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: round
         value: '@cl'
@@ -53,9 +52,8 @@ system:
       damage:
         parts:
           - formula: 3d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       name: Damage Only
       save:
         description: Reflex half

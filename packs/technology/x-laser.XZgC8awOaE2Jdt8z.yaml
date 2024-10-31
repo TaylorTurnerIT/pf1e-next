@@ -19,9 +19,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(5, 6, @size)
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       measureTemplate:

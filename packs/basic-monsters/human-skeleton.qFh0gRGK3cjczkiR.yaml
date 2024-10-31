@@ -133,9 +133,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - slashing
+                types:
+                  - slashing
           duration:
             units: inst
           extraAttacks:
@@ -199,10 +198,9 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size)
-                type:
-                  values:
-                    - bludgeoning
-                    - slashing
+                types:
+                  - bludgeoning
+                  - slashing
           extraAttacks:
             formula:
               count: '1'
@@ -225,10 +223,9 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size)
-                type:
-                  values:
-                    - bludgeoning
-                    - slashing
+                types:
+                  - bludgeoning
+                  - slashing
           name: Secondary
           naturalAttack:
             primary: false
@@ -387,9 +384,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - slashing
+                types:
+                  - slashing
           duration:
             units: inst
           extraAttacks:

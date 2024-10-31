@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: '@class.level'
-            type:
-              values:
-                - precision
+            types:
+              - precision
       duration:
         units: inst
       name: Use
@@ -33,9 +32,8 @@ system:
       damage:
         parts:
           - formula: '@class.level * 2'
-            type:
-              values:
-                - precision
+            types:
+              - precision
       name: Double damage
   associations:
     classes:

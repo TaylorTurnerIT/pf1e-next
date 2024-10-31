@@ -230,13 +230,11 @@ system:
             damage:
               parts:
                 - formula: sizeRoll(1, 3, @size)
-                  type:
-                    values:
-                      - bludgeoning
+                  types:
+                    - bludgeoning
                 - formula: '1'
-                  type:
-                    values:
-                      - fire
+                  types:
+                    - fire
             extraAttacks:
               type: standard
             name: Attack

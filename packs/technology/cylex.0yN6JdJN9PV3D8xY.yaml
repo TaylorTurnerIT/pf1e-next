@@ -13,13 +13,11 @@ system:
       damage:
         parts:
           - formula: 6d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
           - formula: 6d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       img: icons/commodities/materials/liquid-green.webp
       measureTemplate:
         size: '40'

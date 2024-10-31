@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: (min(5, @cl))d4
-            type:
-              values:
-                - acid
+            types:
+              - acid
       duration:
         units: inst
       name: Use

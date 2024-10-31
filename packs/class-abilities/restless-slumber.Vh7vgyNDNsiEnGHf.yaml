@@ -25,9 +25,8 @@ system:
       damage:
         parts:
           - formula: 1d10
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       name: Violent Sleep
   associations:
     classes:

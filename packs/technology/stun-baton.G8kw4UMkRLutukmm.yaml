@@ -18,10 +18,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size)
-            type:
-              values:
-                - bludgeoning
-                - nonlethal
+            types:
+              - bludgeoning
+              - nonlethal
       duration:
         units: inst
       name: Attack (bludgeoning)
@@ -44,10 +43,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size)
-            type:
-              values:
-                - nonlethal
-                - electric
+            types:
+              - nonlethal
+              - electric
       duration:
         units: inst
       name: Attack (electrical)

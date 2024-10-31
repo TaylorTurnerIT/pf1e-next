@@ -38,9 +38,8 @@ system:
             damage:
               parts:
                 - formula: sizeRoll(1, 4, @size)
-                  type:
-                    values:
-                      - piercing
+                  types:
+                    - piercing
             duration:
               units: inst
             extraAttacks:
@@ -141,9 +140,8 @@ system:
             damage:
               parts:
                 - formula: 2d4
-                  type:
-                    values:
-                      - untyped
+                  types:
+                    - untyped
             duration:
               units: inst
             measureTemplate:

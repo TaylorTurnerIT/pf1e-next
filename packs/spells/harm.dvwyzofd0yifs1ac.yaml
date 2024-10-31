@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: min(150, 10 * @cl)
-            type:
-              values:
-                - negative
+            types:
+              - negative
       duration:
         units: inst
       name: Use

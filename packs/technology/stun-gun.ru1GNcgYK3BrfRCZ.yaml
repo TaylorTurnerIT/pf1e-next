@@ -16,8 +16,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 8, @size)
-            type:
-              custom: nonlethal
+            types:
+              - nonlethal
       duration:
         units: inst
       extraAttacks:

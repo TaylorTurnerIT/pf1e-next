@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 6d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       measureTemplate:
@@ -41,9 +40,8 @@ system:
       damage:
         parts:
           - formula: (@cl)d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       name: Damage against vulnerable creatures

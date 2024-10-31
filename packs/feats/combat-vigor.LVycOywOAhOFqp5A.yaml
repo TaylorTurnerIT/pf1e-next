@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              values:
-                - positive
+            types:
+              - positive
       name: Use
       range:
         units: personal

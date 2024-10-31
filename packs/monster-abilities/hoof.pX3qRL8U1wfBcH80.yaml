@@ -18,9 +18,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 4, @size)
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       img: icons/commodities/bones/hooves-cloven-brown.webp
       name: Attack
       naturalAttack:

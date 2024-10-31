@@ -87,11 +87,10 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
-                    - bludgeoning
-                    - slashing
+                types:
+                  - piercing
+                  - bludgeoning
+                  - slashing
           img: systems/pf1/icons/skills/red_29.jpg
           name: Attack
           range:

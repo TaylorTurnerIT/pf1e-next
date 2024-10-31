@@ -16,8 +16,8 @@ system:
       damage:
         parts:
           - formula: '1'
-            type:
-              custom: negative level
+            types:
+              - negative level
       name: Use
       notes:
         effect:

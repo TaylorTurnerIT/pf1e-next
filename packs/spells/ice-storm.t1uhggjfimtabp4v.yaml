@@ -16,13 +16,11 @@ system:
       damage:
         parts:
           - formula: 3d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
           - formula: 2d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         dismiss: true
         units: round

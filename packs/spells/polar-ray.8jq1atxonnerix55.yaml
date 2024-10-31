@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: (min(25, @cl))d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       effect: ray

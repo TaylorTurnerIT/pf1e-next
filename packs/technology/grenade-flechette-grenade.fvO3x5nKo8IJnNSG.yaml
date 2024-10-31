@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: 5d6
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       measureTemplate:
         size: '20'
         type: circle

@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - acid
+            types:
+              - acid
       duration:
         units: inst
       measureTemplate:
@@ -47,9 +46,8 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              values:
-                - acid
+            types:
+              - acid
       duration:
         units: inst
       measureTemplate:

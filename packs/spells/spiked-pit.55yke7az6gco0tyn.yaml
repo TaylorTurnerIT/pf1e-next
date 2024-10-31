@@ -15,13 +15,11 @@ system:
       damage:
         parts:
           - formula: (min(5, floor(@cl / 2)))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
           - formula: 2d6
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       duration:
         units: spec
         value: 1 round + 1 round/level

@@ -18,10 +18,9 @@ system:
       damage:
         parts:
           - formula: 4d6
-            type:
-              values:
-                - bludgeoning
-                - slashing
+            types:
+              - bludgeoning
+              - slashing
       duration:
         units: inst
       effect: one or more stone discuses

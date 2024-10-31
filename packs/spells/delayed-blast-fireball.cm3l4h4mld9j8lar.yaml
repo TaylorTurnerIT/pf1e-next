@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (min(20, @cl))d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: spec
         value: 5 rounds or less; see text

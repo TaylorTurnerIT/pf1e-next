@@ -19,13 +19,11 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
           - formula: 2d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       effect: 1 ice spear/4 levels

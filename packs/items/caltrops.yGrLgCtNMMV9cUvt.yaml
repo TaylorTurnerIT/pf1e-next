@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: '1'
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       name: Attack
       notes:
         footer:

@@ -20,10 +20,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 10, @size)
-            type:
-              values:
-                - fire
-                - electric
+            types:
+              - fire
+              - electric
       duration:
         units: inst
       name: Attack

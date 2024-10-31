@@ -15,9 +15,8 @@ system:
       damage:
         parts:
           - formula: (@abilities.cha.mod)d4
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

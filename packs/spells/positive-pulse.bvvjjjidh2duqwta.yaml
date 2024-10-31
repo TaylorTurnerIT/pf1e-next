@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + min(5, floor(@cl / 2))
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: spec
         value: instantaneous plus 1 round (see text)

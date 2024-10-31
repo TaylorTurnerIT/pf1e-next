@@ -14,13 +14,11 @@ system:
       damage:
         parts:
           - formula: 4d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: 4d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       measureTemplate:
         size: '20'
         type: circle

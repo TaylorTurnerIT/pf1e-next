@@ -33,14 +33,12 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              values:
-                - nonlethal
+            types:
+              - nonlethal
         parts:
           - formula: 1d6
-            type:
-              values:
-                - nonlethal
+            types:
+              - nonlethal
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg

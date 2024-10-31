@@ -27,9 +27,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + @class.level
-            type:
-              values:
-                - positive
+            types:
+              - positive
       name: Repel undead
       target:
         value: Undead creature attacking in melee
@@ -44,9 +43,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + @class.level
-            type:
-              values:
-                - positive
+            types:
+              - positive
       name: Heal self
       range:
         units: personal
@@ -61,9 +59,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + @class.level
-            type:
-              values:
-                - positive
+            types:
+              - positive
       name: Heal creature passing through
       notes:
         effect:

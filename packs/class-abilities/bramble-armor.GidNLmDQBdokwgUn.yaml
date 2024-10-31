@@ -26,9 +26,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + floor(@class.level / 2)
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       duration:
         units: inst
       name: Apply damage to enemy

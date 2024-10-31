@@ -18,14 +18,12 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              values:
-                - sonic
+            types:
+              - sonic
         parts:
           - formula: 1d6
-            type:
-              values:
-                - sonic
+            types:
+              - sonic
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg

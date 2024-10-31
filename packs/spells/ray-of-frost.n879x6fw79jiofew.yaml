@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: 1d3
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       effect: ray

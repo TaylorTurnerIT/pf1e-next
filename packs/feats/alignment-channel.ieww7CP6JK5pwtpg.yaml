@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@classes.cleric.level / 2))d6
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: inst
       img: systems/pf1/icons/feats/alignment-channel.jpg

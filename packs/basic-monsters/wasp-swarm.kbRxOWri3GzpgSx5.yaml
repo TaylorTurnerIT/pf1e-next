@@ -139,9 +139,8 @@ items:
           damage:
             parts:
               - formula: (ceil(@attributes.hd.total / 5))d6
-                type:
-                  values:
-                    - untyped
+                types:
+                  - untyped
           name: Attack
           save:
             dc: 10 + floor(@attributes.hd.total /2) + @abilities.con.mod

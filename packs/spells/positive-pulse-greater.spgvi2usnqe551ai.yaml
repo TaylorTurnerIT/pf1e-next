@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 3d6 + @cl
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: spec
         value: instantaneous plus 1 round (see text)

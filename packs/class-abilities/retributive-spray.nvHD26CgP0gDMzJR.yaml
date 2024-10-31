@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: 1d8 + floor(@class.level / 2)
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       name: Use

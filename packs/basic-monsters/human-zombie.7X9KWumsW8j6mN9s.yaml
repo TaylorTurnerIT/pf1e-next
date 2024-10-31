@@ -176,9 +176,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size + 1)
-                type:
-                  values:
-                    - bludgeoning
+                types:
+                  - bludgeoning
           name: Attack
           range:
             units: melee

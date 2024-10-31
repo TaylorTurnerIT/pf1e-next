@@ -15,9 +15,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + (floor(@class.level / 4))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

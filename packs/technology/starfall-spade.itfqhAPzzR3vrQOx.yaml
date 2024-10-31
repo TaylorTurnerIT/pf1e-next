@@ -18,10 +18,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size)
-            type:
-              values:
-                - piercing
-                - bludgeoning
+            types:
+              - piercing
+              - bludgeoning
       duration:
         units: inst
       extraAttacks:
@@ -49,10 +48,9 @@ system:
       damage:
         parts:
           - formula: 4d6
-            type:
-              values:
-                - fire
-                - electric
+            types:
+              - fire
+              - electric
       name: Plasma beam
       range:
         units: ft

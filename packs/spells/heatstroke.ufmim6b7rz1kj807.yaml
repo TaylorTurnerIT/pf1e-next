@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: 1d4
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: minute
         value: '@cl'

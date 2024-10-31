@@ -15,21 +15,17 @@ system:
       damage:
         parts:
           - formula: (min(@cl, 10))d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: (min(floor(@cl / 2), 5))d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: (min(floor(@cl / 4), 5))d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
           - formula: (min(floor(@cl / 8), 5))d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       name: Use

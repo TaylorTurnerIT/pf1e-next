@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(4, 6, @size)
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: inst
       extraAttacks:
@@ -49,9 +48,8 @@ system:
       damage:
         parts:
           - formula: 8d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: inst
       measureTemplate:

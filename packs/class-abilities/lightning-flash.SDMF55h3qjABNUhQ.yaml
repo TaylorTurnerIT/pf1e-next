@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + floor(@class.level / 2)
-            type:
-              values:
-                - electric
+            types:
+              - electric
       measureTemplate:
         size: '5'
         type: circle

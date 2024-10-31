@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (min(10, @cl))d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: inst
       measureTemplate:

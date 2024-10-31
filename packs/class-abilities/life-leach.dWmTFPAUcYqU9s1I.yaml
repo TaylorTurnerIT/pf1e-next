@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: (min(floor(@class.level / 2),10))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: hour
         value: max(@abilities.cha.mod, 0)

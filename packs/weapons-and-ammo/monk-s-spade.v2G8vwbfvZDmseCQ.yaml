@@ -17,11 +17,10 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size)
-            type:
-              values:
-                - bludgeoning
-                - piercing
-                - slashing
+            types:
+              - bludgeoning
+              - piercing
+              - slashing
       duration:
         units: inst
       extraAttacks:

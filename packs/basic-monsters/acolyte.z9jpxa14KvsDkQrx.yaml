@@ -216,9 +216,8 @@ items:
           damage:
             parts:
               - formula: (ceil(@class.level / 2))d6
-                type:
-                  values:
-                    - positive
+                types:
+                  - positive
           duration:
             units: inst
           measureTemplate:
@@ -240,9 +239,8 @@ items:
           damage:
             parts:
               - formula: (ceil(@class.level / 2))d6
-                type:
-                  values:
-                    - positive
+                types:
+                  - positive
           duration:
             units: inst
           img: icons/magic/death/projectile-skull-fire-orange.webp
@@ -269,9 +267,8 @@ items:
           damage:
             parts:
               - formula: (ceil(@class.level / 2))d6
-                type:
-                  values:
-                    - negative
+                types:
+                  - negative
           duration:
             units: inst
           img: icons/magic/death/undead-skeleton-fire-green.webp
@@ -294,9 +291,8 @@ items:
           damage:
             parts:
               - formula: (ceil(@class.level / 2))d6
-                type:
-                  values:
-                    - negative
+                types:
+                  - negative
           duration:
             units: inst
           img: icons/magic/unholy/strike-body-explode-disintegrate.webp
@@ -564,9 +560,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -589,9 +584,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           name: Throw
@@ -651,9 +645,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -676,9 +669,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           name: Throw
@@ -1057,9 +1049,8 @@ items:
           damage:
             parts:
               - formula: 1d4 + floor(@class.level / 2)
-                type:
-                  values:
-                    - untyped
+                types:
+                  - untyped
           duration:
             units: inst
           name: Use
@@ -1374,9 +1365,8 @@ items:
           damage:
             parts:
               - formula: 1d8 + min(5, @cl)
-                type:
-                  values:
-                    - positive
+                types:
+                  - positive
           duration:
             units: inst
           name: Use

@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 10d6
-            type:
-              values:
-                - sonic
+            types:
+              - sonic
       duration:
         units: inst
       measureTemplate:
@@ -42,9 +41,8 @@ system:
       damage:
         parts:
           - formula: (min(20, @cl))d6
-            type:
-              values:
-                - sonic
+            types:
+              - sonic
       duration:
         units: inst
       measureTemplate:

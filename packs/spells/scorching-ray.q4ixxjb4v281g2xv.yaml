@@ -18,9 +18,8 @@ system:
       damage:
         parts:
           - formula: 4d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       effect: one or more rays

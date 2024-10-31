@@ -75,9 +75,8 @@ system:
       damage:
         parts:
           - formula: 2d4
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       img: icons/magic/life/crosses-trio-red.webp
@@ -108,9 +107,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size) + 2[Enhancement]
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       duration:
         units: inst
       extraAttacks:
@@ -133,14 +131,12 @@ system:
       damage:
         nonCritParts:
           - formula: 1d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
         parts:
           - formula: sizeRoll(1, 8, @size) + 1[Enhancement]
-            type:
-              values:
-                - slashing
+            types:
+              - slashing
       duration:
         units: inst
       extraAttacks:
@@ -164,9 +160,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 8, @size) + 4[Enhancement]
-            type:
-              values:
-                - slashing
+            types:
+              - slashing
       duration:
         units: inst
       extraAttacks:
@@ -189,9 +184,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size) + 3[Enhancement]
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       duration:
         units: inst
       extraAttacks:
@@ -215,9 +209,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 8, @size) + 3[Enhancement]
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       duration:
         units: inst
       extraAttacks:

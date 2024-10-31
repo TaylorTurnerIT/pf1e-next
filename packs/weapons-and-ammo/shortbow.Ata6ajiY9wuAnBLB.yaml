@@ -19,9 +19,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size) + min(@abilities.str.mod, 0)[Strength]
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       duration:
         units: inst
       extraAttacks:

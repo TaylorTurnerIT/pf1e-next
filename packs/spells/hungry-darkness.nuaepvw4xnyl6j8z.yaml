@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 3d6
-            type:
-              values:
-                - force
+            types:
+              - force
       duration:
         dismiss: true
         units: round

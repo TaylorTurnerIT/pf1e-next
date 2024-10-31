@@ -18,10 +18,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 4, @size)
-            type:
-              values:
-                - bludgeoning
-                - slashing
+            types:
+              - bludgeoning
+              - slashing
       name: Attack
       range:
         units: melee

@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (@cl)d8
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: inst
       measureTemplate:

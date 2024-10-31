@@ -18,14 +18,12 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
         parts:
           - formula: 1d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       description: '<p>Direct hit dazzled rounds: [[1d4]]</p>'
       duration:
         units: inst

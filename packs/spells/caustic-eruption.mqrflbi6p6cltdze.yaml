@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (min(20, @cl))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: spec
         value: instantaneous and 2 rounds; see text
@@ -44,9 +43,8 @@ system:
       damage:
         parts:
           - formula: (min(10, floor(@cl / 2)))d6
-            type:
-              values:
-                - acid
+            types:
+              - acid
       duration:
         units: inst
       name: Followup Damage

@@ -21,14 +21,12 @@ system:
           - formula: >-
               (ceil(@class.level / 2) - 1)d6 + (2 * (Ceil(@class.level / 2) -
               1))
-            type:
-              values:
-                - fire
+            types:
+              - fire
         parts:
           - formula: 1d6 + 2
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg

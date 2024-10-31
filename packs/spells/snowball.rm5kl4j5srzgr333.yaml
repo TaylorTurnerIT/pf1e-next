@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: (min(5, @cl))d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       effect: one ball of ice and snow

@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: (min(20, @cl))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: spec
         value: instantaneous and 1 round/level (see text)

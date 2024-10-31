@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: (max(1, floor(@class.level / 2)))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       measureTemplate:

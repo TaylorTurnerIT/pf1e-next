@@ -599,9 +599,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           name: Use
@@ -657,9 +656,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -728,9 +726,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -822,9 +819,8 @@ items:
           damage:
             parts:
               - formula: 2d8 + min(10, @item.cl)
-                type:
-                  values:
-                    - positive
+                types:
+                  - positive
           duration:
             units: inst
           name: Drink
@@ -1113,9 +1109,8 @@ items:
           damage:
             parts:
               - formula: 4d6
-                type:
-                  values:
-                    - fire
+                types:
+                  - fire
           duration:
             units: inst
           effect: one or more rays
@@ -1346,9 +1341,8 @@ items:
           damage:
             parts:
               - formula: 4d6
-                type:
-                  values:
-                    - fire
+                types:
+                  - fire
           duration:
             units: inst
           effect: one or more rays
@@ -1421,9 +1415,8 @@ items:
           damage:
             parts:
               - formula: 1d4+1
-                type:
-                  values:
-                    - force
+                types:
+                  - force
           duration:
             units: inst
           extraAttacks:
@@ -1556,9 +1549,8 @@ items:
           damage:
             parts:
               - formula: (min(5, @cl))d6
-                type:
-                  values:
-                    - electric
+                types:
+                  - electric
           duration:
             units: inst
           name: Use
@@ -1945,9 +1937,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -1985,9 +1976,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:

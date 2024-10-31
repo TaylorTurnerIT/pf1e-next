@@ -35,9 +35,8 @@ system:
       damage:
         parts:
           - formula: '1'
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
       duration:
         units: inst
       name: Trip

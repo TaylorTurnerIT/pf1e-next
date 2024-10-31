@@ -345,14 +345,12 @@ items:
           damage:
             nonCritParts:
               - formula: (ceil(@class.level / 2) - 1)d6
-                type:
-                  values:
-                    - fire
+                types:
+                  - fire
             parts:
               - formula: 1d6
-                type:
-                  values:
-                    - fire
+                types:
+                  - fire
           duration:
             units: inst
           measureTemplate:
@@ -716,9 +714,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -823,10 +820,9 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size)
-                type:
-                  values:
-                    - piercing
-                    - slashing
+                types:
+                  - piercing
+                  - slashing
           duration:
             units: inst
           extraAttacks:
@@ -849,10 +845,9 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size)
-                type:
-                  values:
-                    - piercing
-                    - slashing
+                types:
+                  - piercing
+                  - slashing
           duration:
             units: inst
           name: Throw
@@ -918,9 +913,8 @@ items:
           damage:
             parts:
               - formula: 1d8 + min(5, @cl)
-                type:
-                  values:
-                    - positive
+                types:
+                  - positive
           duration:
             units: inst
           name: Use
@@ -1115,9 +1109,8 @@ items:
           damage:
             parts:
               - formula: 1d8 + min(5, @item.cl)
-                type:
-                  values:
-                    - positive
+                types:
+                  - positive
           duration:
             units: inst
           name: Drink
@@ -1165,9 +1158,8 @@ items:
           damage:
             parts:
               - formula: 1d6
-                type:
-                  values:
-                    - acid
+                types:
+                  - acid
           duration:
             units: inst
           measureTemplate:
@@ -1267,9 +1259,8 @@ items:
           damage:
             parts:
               - formula: 1d6
-                type:
-                  values:
-                    - fire
+                types:
+                  - fire
           duration:
             units: inst
           measureTemplate:
@@ -1596,10 +1587,9 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size)
-                type:
-                  values:
-                    - piercing
-                    - slashing
+                types:
+                  - piercing
+                  - slashing
           duration:
             units: inst
           extraAttacks:
@@ -1622,10 +1612,9 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 4, @size)
-                type:
-                  values:
-                    - piercing
-                    - slashing
+                types:
+                  - piercing
+                  - slashing
           duration:
             units: inst
           name: Throw
@@ -1663,9 +1652,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:

@@ -17,9 +17,8 @@ system:
       damage:
         parts:
           - formula: 1d10
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       description: >-
         <p>You send a hideous and unsettling phantasmal vision to a specific
         creature that you name or otherwise specifically designate.</p><p>The

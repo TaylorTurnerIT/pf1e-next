@@ -29,9 +29,8 @@ system:
       damage:
         parts:
           - formula: 8d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       name: Damage
       save:
         description: Fortitude halfes

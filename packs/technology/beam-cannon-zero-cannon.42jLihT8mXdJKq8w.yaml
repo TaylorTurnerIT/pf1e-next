@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: sizeRoll(3, 6, @size)
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       extraAttacks:
@@ -46,9 +45,8 @@ system:
       damage:
         parts:
           - formula: 6d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       measureTemplate:

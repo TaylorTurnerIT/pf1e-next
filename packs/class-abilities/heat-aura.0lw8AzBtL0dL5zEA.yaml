@@ -14,9 +14,8 @@ system:
       damage:
         parts:
           - formula: (max((floor(@class.level / 2)), 1))d4
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       name: Use

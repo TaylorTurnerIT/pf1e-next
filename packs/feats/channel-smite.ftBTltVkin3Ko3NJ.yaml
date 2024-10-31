@@ -12,9 +12,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: inst
       name: Positive channel
@@ -34,9 +33,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
-            type:
-              values:
-                - negative
+            types:
+              - negative
       duration:
         units: inst
       img: icons/skills/melee/sword-engraved-glow-purple.webp

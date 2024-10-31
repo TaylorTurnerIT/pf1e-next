@@ -23,9 +23,8 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       measureTemplate:

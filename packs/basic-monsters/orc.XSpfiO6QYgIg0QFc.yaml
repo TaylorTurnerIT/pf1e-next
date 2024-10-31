@@ -191,9 +191,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(2, 4, @size)
-                type:
-                  values:
-                    - slashing
+                types:
+                  - slashing
           duration:
             units: inst
           extraAttacks:
@@ -257,9 +256,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           name: Throw
@@ -281,9 +279,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:
@@ -440,9 +437,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(2, 4, @size)
-                type:
-                  values:
-                    - slashing
+                types:
+                  - slashing
           duration:
             units: inst
           extraAttacks:
@@ -478,9 +474,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           name: Throw
@@ -502,9 +497,8 @@ items:
           damage:
             parts:
               - formula: sizeRoll(1, 6, @size)
-                type:
-                  values:
-                    - piercing
+                types:
+                  - piercing
           duration:
             units: inst
           extraAttacks:

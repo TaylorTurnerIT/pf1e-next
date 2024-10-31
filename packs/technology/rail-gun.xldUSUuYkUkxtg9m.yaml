@@ -20,10 +20,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(3, 10, @size)
-            type:
-              values:
-                - bludgeoning
-                - piercing
+            types:
+              - bludgeoning
+              - piercing
       duration:
         units: inst
       measureTemplate:

@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: '1'
-            type:
-              values:
-                - nonlethal
+            types:
+              - nonlethal
       name: Use
       range:
         units: melee

@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: 1d6 + floor(@class.level / 2)
-            type:
-              values:
-                - fire
+            types:
+              - fire
       measureTemplate:
         size: '20'
         type: ray

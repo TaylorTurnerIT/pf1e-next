@@ -18,14 +18,12 @@ system:
       damage:
         nonCritParts:
           - formula: 1d6
-            type:
-              values:
-                - cold
+            types:
+              - cold
         parts:
           - formula: sizeRoll(2, 6, @size)
-            type:
-              values:
-                - slashing
+            types:
+              - slashing
       duration:
         units: inst
       extraAttacks:

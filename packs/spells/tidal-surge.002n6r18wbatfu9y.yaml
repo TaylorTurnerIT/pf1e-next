@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (min(10, floor(@cl / 2)))d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       duration:
         units: inst
       measureTemplate:
@@ -42,9 +41,8 @@ system:
       damage:
         parts:
           - formula: (min(10, floor(@cl / 2)))d10
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       duration:
         units: inst
       measureTemplate:
@@ -68,9 +66,8 @@ system:
       damage:
         parts:
           - formula: (min(10, floor(@cl / 2)))d10
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       duration:
         units: inst
       measureTemplate:

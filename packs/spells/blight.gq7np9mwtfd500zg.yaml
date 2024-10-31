@@ -15,9 +15,8 @@ system:
       damage:
         parts:
           - formula: (min(15, @cl))d6
-            type:
-              values:
-                - untyped
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

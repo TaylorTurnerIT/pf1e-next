@@ -34,9 +34,8 @@ system:
       damage:
         parts:
           - formula: 4d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       measureTemplate:
@@ -59,9 +58,8 @@ system:
       damage:
         parts:
           - formula: 2d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       measureTemplate:

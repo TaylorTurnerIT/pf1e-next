@@ -16,9 +16,8 @@ system:
       damage:
         parts:
           - formula: (min(15, @cl))d6
-            type:
-              values:
-                - force
+            types:
+              - force
       duration:
         units: inst
       measureTemplate:

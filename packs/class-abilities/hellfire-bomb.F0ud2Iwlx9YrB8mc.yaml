@@ -18,16 +18,14 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              custom: Unholy
-              values:
-                - fire
+            types:
+              - fire
+              - Unholy
         parts:
           - formula: 1d6
-            type:
-              custom: Unholy
-              values:
-                - fire
+            types:
+              - fire
+              - Unholy
       duration:
         units: inst
       measureTemplate:
@@ -54,10 +52,9 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              custom: Unholy
-              values:
-                - fire
+            types:
+              - fire
+              - Unholy
       img: icons/magic/fire/flame-burning-creature-skeleton.webp
       name: Burning Damage
       uses:

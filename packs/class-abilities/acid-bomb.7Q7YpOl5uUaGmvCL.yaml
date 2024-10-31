@@ -18,14 +18,12 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              values:
-                - acid
+            types:
+              - acid
         parts:
           - formula: 1d6
-            type:
-              values:
-                - acid
+            types:
+              - acid
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
@@ -53,9 +51,8 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              values:
-                - acid
+            types:
+              - acid
       img: icons/magic/acid/dissolve-arm-flesh.webp
       name: Continuous damage
       uses:

@@ -18,14 +18,12 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
         parts:
           - formula: 1d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
@@ -54,9 +52,8 @@ system:
       damage:
         parts:
           - formula: 6d6
-            type:
-              values:
-                - fire
+            types:
+              - fire
       duration:
         units: round
         value: '@class.level'

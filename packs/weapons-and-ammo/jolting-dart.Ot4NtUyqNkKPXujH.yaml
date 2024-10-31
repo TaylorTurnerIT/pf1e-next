@@ -18,13 +18,11 @@ system:
       damage:
         parts:
           - formula: sizeRoll(1, 4, @size)
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
           - formula: 1d6
-            type:
-              values:
-                - electric
+            types:
+              - electric
       duration:
         units: inst
       name: Throw

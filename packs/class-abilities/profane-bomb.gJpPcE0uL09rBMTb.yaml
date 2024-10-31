@@ -20,16 +20,14 @@ system:
       damage:
         nonCritParts:
           - formula: (ceil(@class.level / 2) - 1)d6
-            type:
-              custom: /Divine
-              values:
-                - untyped
+            types:
+              - untyped
+              - /Divine
         parts:
           - formula: 1d6
-            type:
-              custom: /Divine
-              values:
-                - untyped
+            types:
+              - untyped
+              - /Divine
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg

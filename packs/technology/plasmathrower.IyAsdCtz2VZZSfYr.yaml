@@ -19,10 +19,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(4, 6, @size)
-            type:
-              values:
-                - fire
-                - electric
+            types:
+              - fire
+              - electric
       duration:
         units: inst
       measureTemplate:
@@ -57,10 +56,9 @@ system:
       damage:
         parts:
           - formula: sizeRoll(4, 6, @size)
-            type:
-              values:
-                - fire
-                - electric
+            types:
+              - fire
+              - electric
       duration:
         units: inst
       measureTemplate:

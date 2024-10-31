@@ -13,9 +13,8 @@ system:
       damage:
         parts:
           - formula: floor((@class.level - 2) / 2)
-            type:
-              values:
-                - precision
+            types:
+              - precision
       duration:
         units: inst
       name: Use
@@ -29,10 +28,9 @@ system:
       damage:
         parts:
           - formula: floor((@class.level - 2) / 2)
-            type:
-              values:
-                - nonlethal
-                - precision
+            types:
+              - nonlethal
+              - precision
       duration:
         units: inst
       name: Use nonlethal

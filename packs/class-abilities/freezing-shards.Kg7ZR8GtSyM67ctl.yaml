@@ -16,13 +16,11 @@ system:
       damage:
         parts:
           - formula: 1d4
-            type:
-              values:
-                - piercing
+            types:
+              - piercing
           - formula: 1d6 + floor(@class.level / 2)
-            type:
-              values:
-                - cold
+            types:
+              - cold
       duration:
         units: inst
       measureTemplate:

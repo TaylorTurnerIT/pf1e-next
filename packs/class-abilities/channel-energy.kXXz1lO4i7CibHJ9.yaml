@@ -15,9 +15,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: inst
       measureTemplate:
@@ -39,9 +38,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
-            type:
-              values:
-                - positive
+            types:
+              - positive
       duration:
         units: inst
       img: icons/magic/death/projectile-skull-fire-orange.webp
@@ -68,9 +66,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
-            type:
-              values:
-                - negative
+            types:
+              - negative
       duration:
         units: inst
       img: icons/magic/death/undead-skeleton-fire-green.webp
@@ -93,9 +90,8 @@ system:
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
-            type:
-              values:
-                - negative
+            types:
+              - negative
       duration:
         units: inst
       img: icons/magic/unholy/strike-body-explode-disintegrate.webp

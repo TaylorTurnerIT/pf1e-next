@@ -12,9 +12,8 @@ system:
       damage:
         parts:
           - formula: 1d6
-            type:
-              values:
-                - bludgeoning
+            types:
+              - bludgeoning
       name: Use
   description:
     value: >-
