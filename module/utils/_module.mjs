@@ -29,7 +29,6 @@ export {
   getDistanceSystem,
   getWeightSystem,
   isItemSameSubGroup,
-  isMinimumCoreVersion,
   limitPrecision,
   measureDistance,
   overlandSpeed,
