@@ -44,7 +44,7 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
       const result = this.rolls.at(-1);
       result.options.flavor ||= this.flavor;
       result.propagateFlavor(this.flavor);
-      result.evaluateSync(options);
+      if (!result._evaluated) result.evaluateSync(options);
       this.result = result.total;
     }
     return this;
@@ -57,7 +57,7 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
       const result = this.rolls.at(-1);
       result.options.flavor ||= this.flavor;
       result.propagateFlavor(this.flavor);
-      await result.evaluate(options);
+      if (!result._evaluated) await result.evaluate(options);
       this.result = result.total;
     }
     return this;
