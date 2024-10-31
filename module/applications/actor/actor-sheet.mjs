@@ -2379,7 +2379,7 @@ export class ActorSheetPF extends ActorSheet {
         // Pass it to callback
         else {
           newEl.readOnly = true;
-          callback.call(this, event, el);
+          callback(event, el);
         }
       },
       { once: true }
@@ -2985,7 +2985,7 @@ export class ActorSheetPF extends ActorSheet {
     const keyHandler = (event) => {
       if (event.key === "Enter") {
         changed = true;
-        handler.call(this, event);
+        handler(event);
       }
     };
 

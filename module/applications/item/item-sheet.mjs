@@ -1539,7 +1539,7 @@ export class ItemSheetPF extends ItemSheet {
       if (newEl.value.toString() === prevValue.toString()) {
         this.render();
       } else if (typeof callback === "function") {
-        callback.call(this, event);
+        callback(event);
       }
     });
     newEl.addEventListener("focusout", (event) => {
@@ -1553,7 +1553,7 @@ export class ItemSheetPF extends ItemSheet {
         if (newEl.value.toString() === prevValue.toString()) {
           this.render();
         } else if (typeof callback === "function") {
-          callback.call(this, event);
+          callback(event);
         }
       }
     });
