@@ -1,8 +1,10 @@
 {{#if data.title.show}}
 {{#with pf1}}
 <span class='pf1 page-nesting'>
-{{#if h1}}<span class='parent h1'>{{h1.name}}</span>{{/if}}
-{{#if h2}}<span class='page-nesting-separator'>&gt;</span> <span class='parent h2'>{{h2.name}}</span>{{/if}}
+  {{#each headers}}
+    <span class='parent h{{@key}}'>{{name}}</span>
+    {{#if (not @last)}}<span class='page-nesting-separator'>&gt;</span>{{/if}}
+  {{/each}}
 </span>
 {{/with}}
 <header class="journal-page-header">

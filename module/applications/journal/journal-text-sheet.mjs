@@ -12,27 +12,25 @@ export class JournalTextPageSheetPF1 extends JournalTextPageSheet {
 
     // Find parent pages if deeper than level 1 heading
     const current = this.document;
-    const level = current.title.level;
-    if (level > 1 && current.parent instanceof JournalEntry) {
+    let maxLevel = current.title.level - 1;
+    if (maxLevel > 0 && current.parent instanceof JournalEntry) {
       /** @type {JournalEntryPage[]} */
       const pages = current.parent.pages.contents.sort((a, b) => a.sort - b.sort);
 
-      // Find headers
-      let h1, h2;
-      for (const page of pages) {
-        if (page === current) break;
-        if (page.title.level === 1) {
-          h1 = page;
-          h2 = undefined;
-        } else if (level > 2 && page.title.level === 2) {
-          h2 = page;
+      const idx = pages.indexOf(current);
+      const headers = [];
+      // Traverse backwards
+      for (let i = idx - 1; i >= 0; i--) {
+        const npage = pages[i];
+        const nlevel = npage.title.level;
+        if (nlevel <= maxLevel) {
+          maxLevel = nlevel - 1;
+          headers[maxLevel] = npage;
+          if (maxLevel < 1) break;
         }
       }
 
-      context.pf1 = {
-        h1,
-        h2,
-      };
+      context.pf1 = { headers };
     }
 
     return context;
