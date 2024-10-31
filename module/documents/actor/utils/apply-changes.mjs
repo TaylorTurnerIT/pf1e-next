@@ -1,14 +1,14 @@
 import { RollPF } from "@dice/roll.mjs";
 
 /**
- * @this {pf1.documents.actor.ActorPF}
+ * @param {pf1.documents.actor.ActorPF} actor
  */
-export function applyChanges() {
-  this.changeOverrides = {};
-  const changes = Array.from(this.changes);
+export const applyChanges = (actor) => {
+  actor.changeOverrides = {};
+  const changes = Array.from(actor.changes);
 
-  const { targets, types } = getSortChangePriority.call(this);
-  function _sortChanges(a, b) {
+  const { targets, types } = getSortChangePriority(actor);
+  const _sortChanges = (a, b) => {
     const targetA = targets.indexOf(a.target);
     const targetB = targets.indexOf(b.target);
     const typeA = types.indexOf(a.type);
@@ -17,77 +17,77 @@ export function applyChanges() {
     const prioB = b.priority ?? 0;
 
     return prioB - prioA || targetA - targetB || typeA - typeB;
-  }
+  };
 
   // Organize changes by priority
-  changes.sort((a, b) => _sortChanges.call(this, a, b));
+  changes.sort((a, b) => _sortChanges(a, b));
 
-  this.changeFlags.immuneToMorale = this.system.traits?.ci?.value?.includes("moraleEffects") || false;
+  actor.changeFlags.immuneToMorale = actor.system.traits?.ci?.value?.includes("moraleEffects") || false;
 
   // Get items with change flags
-  const chflagItems = this.items.filter((i) => i.isActive && i.hasChanges && i.system.changeFlags);
+  const chflagItems = actor.items.filter((i) => i.isActive && i.hasChanges && i.system.changeFlags);
 
   // Parse change flags
   for (const i of chflagItems) {
     if (!i.system.changeFlags) continue;
     for (const [k, v] of Object.entries(i.system.changeFlags)) {
       if (v !== true) continue;
-      this.changeFlags[k] = true;
+      actor.changeFlags[k] = true;
       if (k !== "loseDexToAC") continue;
 
       for (const k2 of ["normal", "touch"]) {
-        getSourceInfo(this.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push({
+        getSourceInfo(actor.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push({
           value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
           name: i.name,
           type: i.type,
         });
       }
-      getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").negative.push({
+      getSourceInfo(actor.sourceInfo, "system.attributes.cmd.total").negative.push({
         value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
         name: i.name,
         type: i.type,
       });
     }
   }
-  this.refreshDerivedData();
+  actor.refreshDerivedData();
 
   // Determine continuous changes
   const continuousChanges = changes.filter((o) => o.continuous === true);
 
-  resetSkills(this);
+  resetSkills(actor);
 
   // Apply all changes
   for (const change of changes) {
-    if (this.changeFlags.immuneToMorale && change.type === "morale") continue;
+    if (actor.changeFlags.immuneToMorale && change.type === "morale") continue;
 
-    const flats = change.getTargets(this);
+    const flats = change.getTargets(actor);
     for (const f of flats) {
-      if (!this.changeOverrides[f]) this.changeOverrides[f] = createOverride();
+      if (!actor.changeOverrides[f]) actor.changeOverrides[f] = createOverride();
     }
 
-    change._safeApplyChange(this, flats, { applySourceInfo: false });
+    change._safeApplyChange(actor, flats, { applySourceInfo: false });
 
     // Apply continuous changes
     for (const cc of continuousChanges) {
       if (cc === change) continue;
-      const flats = cc.getTargets(this);
+      const flats = cc.getTargets(actor);
       for (const f of flats) {
-        if (!this.changeOverrides[f]) this.changeOverrides[f] = createOverride();
+        if (!actor.changeOverrides[f]) actor.changeOverrides[f] = createOverride();
       }
 
-      cc._safeApplyChange(this, flats, { applySourceInfo: false });
+      cc._safeApplyChange(actor, flats, { applySourceInfo: false });
     }
 
-    this.refreshDerivedData();
+    actor.refreshDerivedData();
   }
 
   // Apply source info for changes
   for (const change of changes) {
-    change.applySourceInfo(this);
+    change.applySourceInfo(actor);
   }
 
-  finalizeSkills(this);
-}
+  finalizeSkills(actor);
+};
 
 function createOverride() {
   const result = {
@@ -103,9 +103,9 @@ function createOverride() {
   return result;
 }
 
-function getSortChangePriority() {
+const getSortChangePriority = (actor) => {
   /** @type {[string, {sort: number}][]}*/
-  const skillTargets = this._skillTargets.map((target, index) => [target, { sort: 76000 + index * 10 }]);
+  const skillTargets = actor._skillTargets.map((target, index) => [target, { sort: 76000 + index * 10 }]);
   const buffTargets = Object.entries(pf1.config.buffTargets);
   const targets = [...skillTargets, ...buffTargets]
     .sort(([, { sort: aSort }], [, { sort: bSort }]) => aSort - bSort)
@@ -115,7 +115,7 @@ function getSortChangePriority() {
     targets,
     types: Object.keys(pf1.config.bonusTypes),
   };
-}
+};
 
 /**
  * @param {Actor} actor

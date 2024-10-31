@@ -1,5 +1,5 @@
 {
-  "message": "⚠️ `getChangeFlat.call(actor, ...)` is now `getChangeFlat(actor, ...)`",
+  "message": "⚠️ `getChangeFlat`, `addDefaultChanges`, and `applyChanges` must now be used without `.call()`",
   "type": "API",
   "issue": "3612"
 }

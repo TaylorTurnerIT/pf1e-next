@@ -82,7 +82,7 @@ export class ActorTrapPF extends ActorNPCPF {
       this.updateItemResources(item);
     });
 
-    applyChanges.call(this);
+    applyChanges(this);
 
     this._prepareCR();
 

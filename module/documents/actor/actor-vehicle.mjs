@@ -113,7 +113,7 @@ export class ActorVehiclePF extends ActorPF {
       this.updateItemResources(item);
     });
 
-    applyChanges.call(this);
+    applyChanges(this);
 
     this.prepareHealth();
     this._computeEncumbrance();

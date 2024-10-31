@@ -80,7 +80,7 @@ export class ActorHauntPF extends ActorNPCPF {
       this.updateItemResources(item);
     });
 
-    applyChanges.call(this);
+    applyChanges(this);
 
     this._prepareCR();
 

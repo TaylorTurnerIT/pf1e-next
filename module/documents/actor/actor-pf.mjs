@@ -1259,7 +1259,7 @@ export class ActorPF extends ActorBasePF {
       this.updateItemResources(item);
     });
 
-    applyChanges.call(this);
+    applyChanges(this);
 
     const natReach = this.system.traits.reach.total;
     // Ensure reach never becomes negative value
