@@ -11,6 +11,8 @@ module.exports = {
     sourceType: "module",
   },
   rules: {
+    // Suboptimal coding
+    "no-useless-call": "error",
     // Required for Foundry compatibility
     "no-underscore-dangle": "off",
     "import/extensions": "off",
