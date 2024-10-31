@@ -60,7 +60,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: 1d6 +
+          - formula: 1d6 + @class.level
             type:
               values:
                 - positive
