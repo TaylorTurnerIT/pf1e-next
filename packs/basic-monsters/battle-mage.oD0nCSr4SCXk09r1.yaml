@@ -1121,7 +1121,7 @@ items:
           effect: one or more rays
           extraAttacks:
             formula:
-              count: clamped(floor((@item.cl - 3) / 4), 0, 2)
+              count: clamp(floor((@item.cl - 3) / 4), 0, 2)
               label: 'Ray #{0}'
             type: custom
           name: Use
@@ -1354,7 +1354,7 @@ items:
           effect: one or more rays
           extraAttacks:
             formula:
-              count: clamped(floor((@cl - 3) / 4), 0, 2)
+              count: clamp(floor((@cl - 3) / 4), 0, 2)
               label: 'Ray #{0}'
             type: custom
           name: Use
