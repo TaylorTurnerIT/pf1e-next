@@ -38,7 +38,7 @@
     "yargs": "^17.7.2"
   },
   "lint-staged": {
-    "*.{mjs,js}": "eslint --cache --fix",
+    "*.{mjs,js}": "eslint --cache --quiet --fix",
     "*.d.ts": "prettier --write --cache",
     "*.{json,yaml}": "prettier --write --cache",
     "*.less": "prettier --write --cache",
