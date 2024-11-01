@@ -4543,10 +4543,11 @@ export class ActorPF extends ActorBasePF {
 
     // Set age category index
     const ageCategories = Object.keys(pf1.config.ageCategories);
+    const maxAgeOffset = ageCategories.length - 1;
     result.ageCategory = {
-      value: Math.clamp(result.traits?.ageCategory?.value, 0, ageCategories.length - 1),
-      physical: Math.clamp(result.traits?.ageCategory?.physical, 0, ageCategories.length - 1),
-      mental: Math.clamp(result.traits?.ageCategory?.mental, 0, ageCategories.length - 1),
+      value: Math.clamp(result.traits?.ageCategory?.value, 0, maxAgeOffset),
+      physical: Math.clamp(result.traits?.ageCategory?.physical, 0, maxAgeOffset),
+      mental: Math.clamp(result.traits?.ageCategory?.mental, 0, maxAgeOffset),
     };
 
     // Add more info for formulas

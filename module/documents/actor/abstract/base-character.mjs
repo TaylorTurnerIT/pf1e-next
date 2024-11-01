@@ -29,7 +29,7 @@ export class BaseCharacterPF extends ActorPF {
 
     // Prepare age category data
     const baseAge = system.traits.ageCategory || "adult";
-    const ageValue = Object.keys(pf1.config.ageCategories).indexOf(system.traits.ageCategory.base);
+    const ageValue = Object.keys(pf1.config.ageCategories).indexOf(baseAge);
     system.traits.ageCategory = {
       base: baseAge,
       value: ageValue,
