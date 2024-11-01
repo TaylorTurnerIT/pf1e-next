@@ -329,9 +329,10 @@ function sanitizeActiveEffect(ae) {
  * @param {string} [documentType] The document type of the entry, determining which data is scrubbed.
  * @param {object} [options] - Additional options
  * @param {boolean} [options.childDocument] - Is this document within another?
+ * @param {object} [options.parent] - Parent entry for child documents
  * @returns {object} The sanitized content.
  */
-function sanitizePackEntry(entry, documentType = "", { childDocument = false } = {}) {
+function sanitizePackEntry(entry, documentType = "", { childDocument = false, parent } = {}) {
   // Delete unwanted fields
   delete entry.ownership;
 
@@ -408,7 +409,9 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
       }
 
       if (entry.pages?.length > 0) {
-        entry.pages = entry.pages.map((i) => sanitizePackEntry(i, "JournalEntryPage", { childDocument: true }));
+        entry.pages = entry.pages.map((i) =>
+          sanitizePackEntry(i, "JournalEntryPage", { childDocument: true, parent: entry })
+        );
       }
 
       break;
@@ -419,6 +422,16 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
       if (entry.src === null) delete entry.src;
       if (!entry.text?.markdown) delete entry.text?.markdown;
       if (!entry.text?.content) delete entry.text?.content;
+      break;
+    }
+    case "RollTable": {
+      for (const result of entry.results) {
+        sanitizePackEntry(result, "TableResult", { childDocument: true, parent: entry });
+      }
+      break;
+    }
+    case "TableResult": {
+      delete entry.drawn; // Drawn state should never be saved
       break;
     }
   }
@@ -440,10 +453,10 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
     if (documentType === "Actor") {
       if (entry.items?.length > 0) {
         // Treat embedded items like normal items for sanitization
-        entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true }));
+        entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true, parent: entry }));
       }
       if (entry.prototypeToken) {
-        entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", { childDocument: true });
+        entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", { childDocument: true, parent: entry });
       }
     }
     if (["Actor", "Item"].includes(documentType)) {
@@ -454,14 +467,14 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
     if (documentType === "Item" && entry.system.items && Object.keys(entry.system.items).length > 0) {
       // Treat embedded items like normal items for sanitization
       for (const [itemId, itemData] of Object.entries(entry.system.items)) {
-        entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true });
+        entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true, parent: entry });
       }
     }
   }
 
   if (documentType === "Token") {
     const defaultData = getTokenDefaultData();
-    return enforceTemplate(entry, defaultData, { documentName: "Token", childDocument: true });
+    return enforceTemplate(entry, defaultData, { documentName: "Token", childDocument: true, parent: entry });
   }
 
   return entry;
