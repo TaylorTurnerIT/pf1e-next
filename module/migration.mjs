@@ -115,8 +115,13 @@ export async function migrateWorld({ unlock = false, systemPacks = false, state,
   // Migrate World Items
   const itemMigration = migrateItems({ state, noHooks: true });
 
-  let packMigration = Promise.resolve();
+  let packMigration = Promise.resolve(),
+    chatMigration = Promise.resolve();
+
   if (isGM) {
+    // Migrate chat messages
+    chatMigration = migrateMessages({ state, noHooks: true });
+
     // Migrate Compendium Packs
     const packs = game.packs.filter((p) => {
       const source = p.metadata.packageType;
@@ -136,7 +141,7 @@ export async function migrateWorld({ unlock = false, systemPacks = false, state,
   const sceneMigration = migrateScenes({ state, noHooks: true });
 
   // Wait for migrations to finish
-  await Promise.allSettled([itemMigration, packMigration, sceneMigration]);
+  await Promise.allSettled([itemMigration, packMigration, sceneMigration, chatMigration]);
 
   // Remove start message
   ui.notifications.remove(smsgId);
@@ -3370,3 +3375,135 @@ const migrateActiveEffectData = async (ae, actor) => {
 
   return updateData;
 };
+
+/**
+ * Migrate Chat Message data
+ *
+ * @param {object} cmData - Chat message data (such as result of msg.toObject())
+ * @returns {object} - Update data
+ */
+export function migrateMessageData(cmData) {
+  const updateData = {};
+
+  const flags = cmData.flags?.pf1;
+
+  const metadata = flags?.metadata;
+  if (metadata) {
+    updateData.type = "action";
+
+    updateData.flags ??= {};
+    updateData.flags.pf1 ??= {};
+    updateData.flags.pf1["-=metadata"] = null;
+    updateData.system = metadata;
+
+    if (typeof updateData.system.item !== "object") updateData.system.item = { id: updateData.system.item };
+    if (typeof updateData.system.action !== "object") updateData.system.action = { id: updateData.system.action };
+  }
+
+  const ident = flags?.identifiedInfo;
+  if (ident) {
+    updateData.system ??= {};
+    updateData.system.item ??= {};
+    updateData.system.item.identified = ident.identified ?? true;
+    updateData.system.item.name = ident.name;
+    updateData.system.item.description = ident.description;
+    updateData.system.action ??= {};
+    updateData.system.action.name = ident.actionName;
+    updateData.system.action.description = ident.actionDescription;
+
+    updateData.flags.pf1["-=identifiedInfo"] = null;
+  }
+
+  // Speed is moved to config
+  if (metadata?.speed) {
+    updateData.system ??= {};
+    updateData.system.config ??= {};
+    updateData.system.config.speed = metadata.speed;
+  }
+
+  // Skill rank reference is moved to config
+  if (metadata?.skill) {
+    updateData.system ??= {};
+    updateData.system.config ??= {};
+    updateData.system.config.rank = metadata.skill.rank;
+  }
+
+  if (flags?.subject) {
+    updateData.system ??= {};
+    updateData.system.subject = flags.subject;
+    updateData.flags.pf1["-=subject"] = null;
+  }
+
+  if (typeof updateData.system?.subject === "string") {
+    updateData.system.subject = { info: updateData.system.subject };
+  }
+
+  return updateData;
+}
+
+/**
+ *
+ * @param {ChatMessage} cm - Chat Message document
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
+ * @param {MigrationState} [options.state] - State tragger. Internal use only.
+ * @returns {Promise<ChatMessage|object|null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
+ */
+export async function migrateMessage(cm, { commit = true, state } = {}) {
+  const updateData = migrateMessageData(cm.toObject());
+
+  if (updateData.type !== cm.type) {
+    if (state) state.typeChanges = true;
+    else console.warn("Document type changed! Refresh required!");
+  }
+
+  if (foundry.utils.isEmpty(updateData)) return null;
+
+  if (commit) return cm.update(updateData);
+  return updateData;
+}
+
+/**
+ * Migrate chat messages.
+ *
+ * @param {object} options
+ * @param {MigrationState} options.state
+ * @param options.dialog
+ * @param {boolean} options.noHooks
+ */
+export async function migrateMessages({ state, dialog = null, noHooks = false } = {}) {
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
+
+  // Locally generated state tracker
+  const localState = !state;
+  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Chat", dialog);
+
+  if (localState) state.start();
+
+  const tracker = state.createCategory("chat", "PF1.Migration.Category.Chat", true);
+
+  console.log("PF1 | Migration | Chat log starting...");
+  tracker.start();
+
+  tracker.setTotal(game.messages.size);
+  tracker.setInvalid(game.messages.invalidDocumentIds.size);
+
+  // Do actual migration
+  for (const msg of game.messages) {
+    tracker.startEntry(msg);
+    try {
+      await migrateMessage(msg, { state });
+    } catch (err) {
+      console.error(err, msg);
+      tracker.recordError(msg, err);
+    }
+    tracker.finishEntry(msg);
+  }
+
+  // Migration complete
+  console.log("PF1 | Migration | Chat log complete!");
+  tracker.finish();
+  if (localState) state.finish();
+
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "chat" });
+}

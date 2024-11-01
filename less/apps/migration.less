@@ -78,7 +78,7 @@
       }
     }
 
-    > :is(.migration-info, .error-info) {
+    > :is(.migration-info, .error-info, .refresh-required) {
       text-align: center;
     }
 
@@ -89,6 +89,22 @@
         &:after {
           content: ", ";
         }
+      }
+    }
+
+    > .refresh-required {
+      border: 1px solid black;
+      border-radius: 0.5rem;
+      padding: 0.3rem;
+
+      background-color: rgba(255, 166, 0, 0.2);
+
+      > .info {
+        font-weight: bold;
+      }
+
+      > button {
+        border-radius: 0.5rem;
       }
     }
   }

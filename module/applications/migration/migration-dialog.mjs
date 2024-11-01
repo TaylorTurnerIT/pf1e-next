@@ -42,9 +42,7 @@ export class MigrationDialog extends Application {
   }
 
   getData() {
-    return {
-      state: this.state,
-    };
+    return this.state;
   }
 
   /**
@@ -54,14 +52,21 @@ export class MigrationDialog extends Application {
   activateListeners(jq) {
     super.activateListeners(jq);
 
-    if (this.state.completed && this.autoClose) {
+    if (this.state.completed && this.state.typeChanges !== true && this.autoClose) {
       setTimeout(() => this.close(), 2_000);
     }
 
-    const html = jq[0];
+    const html = this.element[0].querySelector(".window-content");
 
     html.querySelectorAll(".value.has-details").forEach((el) => {
       el.addEventListener("click", this._onClickForDetails.bind(this));
+    });
+
+    html.querySelector("button[data-action='reload-all']")?.addEventListener("click", (ev) => {
+      ev.preventDefault();
+
+      game.socket.emit("reload");
+      foundry.utils.debouncedReload();
     });
   }
 

@@ -1,4 +1,50 @@
 export class ChatMessagePF extends ChatMessage {
+  /** @override */
+  async _preCreate(data, context, user) {
+    await super._preCreate(data, context, user);
+
+    const flags = data.flags?.pf1;
+    if (!flags) return;
+
+    // Print warnings, leave changes to migration
+    if (flags.metadata) {
+      foundry.utils.logCompatibilityWarning(
+        "message.flags.pf1.metadata has been deprecated in favor of message.system",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      // Migration required
+    }
+
+    if (flags.identifiedInfo) {
+      foundry.utils.logCompatibilityWarning(
+        "message.flags.pf1.identifiedInfo has been deprecated in favor of message.system",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      // Migration required
+    }
+
+    if (flags.subject) {
+      foundry.utils.logCompatibilityWarning(
+        "message.flags.pf1.subject has been deprecated in favor of message.system.subject",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      // Move data to new location
+      this.updateSource({
+        flags: { pf1: { "-=subject": null } },
+        system: { subject: flags.subject },
+      });
+    }
+  }
+
   /**
    * Replaces all roll data object in a given object with {@link Roll} instances
    *
@@ -37,7 +83,7 @@ export class ChatMessagePF extends ChatMessage {
    * @type {ItemAction|undefined|null}
    */
   get actionSource() {
-    const id = this.flags?.pf1?.metadata?.action;
+    const id = this.system.action;
     return id ? this.itemSource?.actions.get(id) : null;
   }
 
@@ -51,7 +97,7 @@ export class ChatMessagePF extends ChatMessage {
    * @type {ItemPF|undefined|null}
    */
   get itemSource() {
-    const itemId = this.flags?.pf1?.metadata?.item;
+    const itemId = this.system.item;
     if (itemId) {
       const actor = this.constructor.getSpeakerActor(this.speaker);
       return actor?.items.get(itemId);
@@ -73,7 +119,7 @@ export class ChatMessagePF extends ChatMessage {
         until: "PF1 vNEXT+1",
       }
     );
-    return this.flags?.pf1?.metadata?.item !== undefined;
+    return this.system.item !== undefined;
   }
 
   /**
@@ -82,7 +128,7 @@ export class ChatMessagePF extends ChatMessage {
    * @type {MeasuredTemplatePF|null}
    */
   get measureTemplate() {
-    const templateId = this.flags?.pf1?.metadata?.template;
+    const templateId = this.system.template;
     if (!templateId) return null;
 
     return fromUuidSync(templateId) ?? canvas.templates.get(templateId) ?? null;
@@ -94,7 +140,7 @@ export class ChatMessagePF extends ChatMessage {
    * @type {Array<TokenPF>}
    */
   get targets() {
-    const targetIds = this.flags?.pf1?.metadata?.targets ?? [];
+    const targetIds = this.system.targets ?? [];
     if (targetIds.length === 0) return targetIds;
 
     // Legacy IDs from old messages
@@ -113,6 +159,81 @@ export class ChatMessagePF extends ChatMessage {
      *
      * @type {object}
      */
-    this.systemRolls = this.constructor._initRollObject(this.flags?.pf1?.metadata?.rolls ?? {});
+    this.systemRolls = this.constructor._initRollObject(this.system.rolls ?? {});
+
+    // Compatibility shims
+    this.flags.pf1 ??= {};
+
+    const msg = this;
+
+    if (!("subject" in this.flags.pf1)) {
+      Object.defineProperty(this.flags.pf1, "subject", {
+        get() {
+          foundry.utils.logCompatibilityWarning(
+            "ChatMessagePF.flags.pf1.subject has been deprecated in favor of ChatMessagePF.system.subject",
+            {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            }
+          );
+
+          return msg.system?.subject;
+        },
+      });
+    }
+
+    if (!("metadata" in this.flags.pf1)) {
+      Object.defineProperty(this.flags.pf1, "metadata", {
+        get() {
+          foundry.utils.logCompatibilityWarning(
+            "ChatMessagePF.flags.pf1.metadata has been deprecated in favor of ChatMessagePF.system",
+            {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            }
+          );
+
+          return msg.system;
+        },
+      });
+    }
+
+    if (!["item", "action"].includes(this.type)) return;
+
+    if (!("identifiedInfo" in this.flags.pf1)) {
+      Object.defineProperty(this.flags.pf1, "identifiedInfo", {
+        get() {
+          foundry.utils.logCompatibilityWarning(
+            "ChatMessagePF.flags.pf1.identifiedInfo has been deprecated in favor of ChatMessagePF.system",
+            {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            }
+          );
+
+          return {
+            identified: msg.system.item?.identified ?? true,
+            name: msg.system.item?.name,
+            description: msg.system.item?.description,
+            actionName: msg.system.action?.name,
+            actionDescription: msg.system.action?.description,
+          };
+        },
+      });
+    }
+  }
+
+  /**
+   * @override
+   * @param {boolean} source
+   * @param {boolean} clean
+   * @returns {object}
+   */
+  toObject(source = true, clean = true) {
+    const data = super.toObject(source);
+
+    if (clean && data.system) this.system.constructor.pruneData?.(data.system);
+
+    return data;
   }
 }

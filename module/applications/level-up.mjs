@@ -999,10 +999,8 @@ export class LevelUpForm extends FormApplication {
       style: CONST.CHAT_MESSAGE_STYLES.OOC,
       speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.token }),
       rolls,
-      flags: {
-        pf1: {
-          subject: { class: "levelUp" },
-        },
+      system: {
+        subject: { class: "levelUp" },
       },
     };
 

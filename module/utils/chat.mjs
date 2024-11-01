@@ -17,6 +17,7 @@ export function hideRollInfo(cm, jq, data) {
 }
 
 /**
+ * @deprecated
  * @typedef {object} ChatMessagePFIdentifiedInfo
  * @property {boolean} identified - True if item was identified when rolled.
  * @property {string} name - Name of the identified item.
@@ -34,10 +35,10 @@ export function hideRollInfo(cm, jq, data) {
  * @returns {string} HTML string containing the info block
  */
 function getIdentifiedBlock(info) {
-  const hasCombinedName = info.actionName && !info.actionDescription;
+  const hasUniqueActionName = info.action.name && info.item.name !== info.action.name;
   return (
     Handlebars.partials["systems/pf1/templates/chat/parts/gm-description.hbs"]?.(
-      { ...info, hasCombinedName },
+      { ...info, hasUniqueActionName },
       { allowProtoMethodsByDefault: true, allowProtoPropertiesByDefault: true }
     ) ?? ""
   );
@@ -52,13 +53,13 @@ function getIdentifiedBlock(info) {
  */
 export function hideGMSensitiveInfo(cm, html, data) {
   // Handle adding of GM-sensitive info
-  if (game.user.isGM) {
+  if (game.user.isGM && ["item", "action"].includes(cm.type)) {
     // Show identified info box for GM if item was unidentified when rolled
-    const identifiedInfo = cm.flags.pf1?.identifiedInfo ?? {};
-    const { identified = true } = identifiedInfo;
-    if (!identified && cm.itemSource !== null) {
+    const metadata = cm.system;
+    const { identified, id: itemId } = metadata.item;
+    if (!identified && !!itemId) {
       const cardContent = html.find(".card-content");
-      cardContent.append(getIdentifiedBlock(identifiedInfo));
+      cardContent.append(getIdentifiedBlock(metadata));
     }
     // Return early, as the rest of the function handles removing already existing info
     return;

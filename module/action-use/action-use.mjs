@@ -970,6 +970,7 @@ export class ActionUse {
 
     // Set chat data
     this.shared.chatData = {
+      type: "action",
       speaker: ChatMessage.implementation.getSpeaker({ actor, token, alias: token?.name }),
       rollMode: this.shared.rollMode,
     };
@@ -1120,16 +1121,15 @@ export class ActionUse {
       }));
     }
 
-    this.shared.chatData["flags.pf1.metadata"] = metadata;
+    if (!identified) {
+      metadata.item.identified = identified;
+      metadata.item.name = this.item._source.name || this.item.name;
+      metadata.item.description = itemChatData.identifiedDescription;
+      metadata.action.name = this.shared.action.name;
+      metadata.action.description = itemChatData.actionDescription;
+    }
+    this.shared.chatData.system = metadata;
     this.shared.chatData["flags.core.canPopout"] = true;
-    if (!identified)
-      this.shared.chatData["flags.pf1.identifiedInfo"] = {
-        identified,
-        name: this.item._source.name || this.item.name,
-        description: itemChatData.identifiedDescription,
-        actionName: this.shared.action.name,
-        actionDescription: itemChatData.actionDescription,
-      };
   }
 
   /**
@@ -1322,8 +1322,8 @@ export class ActionUse {
   generateChatMetadata() {
     const metadata = {
       actor: this.actor.uuid,
-      item: this.item.id,
-      action: this.action.id,
+      item: { id: this.item.id },
+      action: { id: this.action.id },
       combat: undefined,
       template: this.shared.template?.uuid ?? null,
       rolls: {
@@ -1437,12 +1437,13 @@ export class ActionUse {
       const content = await renderTemplate(this.shared.chatTemplate, this.shared.templateData);
       this.shared.chatData.content = await TextEditor.enrichHTML(content, enrichOptions);
 
-      const hiddenData = this.shared.chatData["flags.pf1.identifiedInfo"];
-      if (hiddenData?.description) {
-        hiddenData.description = await TextEditor.enrichHTML(hiddenData.description, enrichOptions);
+      // TODO: Enrich only on render
+      const metadata = this.shared.chatData.system;
+      if (metadata.item?.description) {
+        metadata.item.description = await TextEditor.enrichHTML(metadata.item.description, enrichOptions);
       }
-      if (hiddenData?.actionDescription) {
-        hiddenData.actionDescription = await TextEditor.enrichHTML(hiddenData.actionDescription, enrichOptions);
+      if (metadata.action?.description) {
+        metadata.action.description = await TextEditor.enrichHTML(metadata.action.description, enrichOptions);
       }
 
       // Apply roll mode

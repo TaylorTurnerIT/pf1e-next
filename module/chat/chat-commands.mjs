@@ -46,7 +46,9 @@ export async function command(command, message, comment, options) {
         speaker: speaker,
         rollMode: game.settings.get("core", "rollMode"),
         content,
-        flags: { pf1: { subject: { health: isHealing ? "healing" : "damage" } } },
+        system: {
+          subject: { health: isHealing ? "healing" : "damage" },
+        },
       };
 
       ChatMessage.implementation.create(chatOptions);

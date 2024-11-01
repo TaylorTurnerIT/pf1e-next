@@ -205,8 +205,6 @@ export class D20RollPF extends RollPF {
     dialogOptions.classes ??= [];
     dialogOptions.classes.push(...Dialog.defaultOptions.classes, "pf1", "roll-prompt");
 
-    const renderOptions = options.renderOptions || {};
-
     const html = await renderTemplate(template, renderData);
 
     return Dialog.wait(
@@ -346,12 +344,14 @@ export class D20RollPF extends RollPF {
       messageData
     );
     messageData.rolls = [this]; // merge/expandObject would otherwise destroy the `Roll` instance
-    if (options.subject) foundry.utils.setProperty(messageData, "flags.pf1.subject", options.subject);
+
+    messageData.system ??= {};
+    if (options.subject) messageData.system.subject = options.subject;
 
     // Add combat reference if such exists
     const actor = ChatMessage.getSpeakerActor(messageData.speaker);
     if (actor && game.combat?.combatants.some((c) => c.actor === actor)) {
-      foundry.utils.setProperty(messageData, "flags.pf1.metadata.combat", game.combat.id);
+      foundry.utils.setProperty(messageData, "system.combat", game.combat.id);
     }
 
     const message = new ChatMessage.implementation(messageData);

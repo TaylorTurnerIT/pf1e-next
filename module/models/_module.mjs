@@ -3,3 +3,4 @@ export * as abstract from "./abstract/_module.mjs";
 export * as ae from "./ae/_module.mjs";
 export * as action from "./action/_module.mjs";
 export * as mixin from "./mixins/_module.mjs";
+export * as chat from "./chat/_module.mjs";

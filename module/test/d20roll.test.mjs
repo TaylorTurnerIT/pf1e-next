@@ -175,7 +175,7 @@ export function registerD20RollTests() {
             expect(message.rolls[0].formula).to.equal("1d20 + 3 + 2");
             expect(message.rolls[0].total).to.equal(17);
             expect(message.whisper).to.include(game.user.id);
-            expect(message.flags.pf1.subject).to.deep.equal({ test: true });
+            expect(message.system.subject).to.deep.equal({ test: true });
             expect(message.sound).to.equal(undefined);
 
             // HTML

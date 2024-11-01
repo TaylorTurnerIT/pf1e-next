@@ -282,6 +282,10 @@
   "documentTypes": {
     "ActiveEffect": {
       "buff": {}
+    },
+    "ChatMessage": {
+      "item": {},
+      "action": {}
     }
   },
   "compatibility": {

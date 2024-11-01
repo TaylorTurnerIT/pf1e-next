@@ -129,6 +129,7 @@ export class MigrationCategory {
     const current = this.current;
     if (!current) return null;
 
+    if (current instanceof ChatMessage) return `${current.timestamp} [${current.id}]`;
     if (current instanceof foundry.abstract.Document) return current.name;
     if (current instanceof CompendiumCollection) {
       if (game.i18n.has(current.metadata.label)) return game.i18n.localize(current.metadata.label);

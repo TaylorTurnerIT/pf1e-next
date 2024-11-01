@@ -1,4 +1,3 @@
-{{#with state}}
 <div class="categories">
   <div class="category header">
     <span class="label">{{localize "PF1.Migration.Dialog.Category"}}</span>
@@ -73,4 +72,17 @@
   {{localize "PF1.Migration.Dialog.Ongoing"}}
   {{/if}}
 </h3>
-{{/with}}
+
+{{#if (and completed typeChanges)}}
+<div class="refresh-required">
+  <p class="info">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    {{localize "PF1.Migration.Dialog.RefreshRequired"}}
+    <i class="fa-solid fa-triangle-exclamation"></i>
+  </p>
+  <button type="button" data-action="reload-all">
+    <i class="fa-solid fa-arrows-rotate"></i>
+    {{localize "PF1.Migration.Dialog.ReloadAll"}}
+  </button>
+</div>
+{{/if}}

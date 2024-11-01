@@ -1385,8 +1385,6 @@ export class ItemPF extends ItemBasePF {
       extraProperties: [],
     };
 
-    const pfFlags = {};
-
     const enrichOptions = {
       rollData,
       secrets: this.isOwner,
@@ -1394,9 +1392,11 @@ export class ItemPF extends ItemBasePF {
     };
 
     // If the item is unidentified, store data for GM info box containing identified info
+    const system = {};
     if (identified === false) {
-      pfFlags.identifiedInfo = {
+      system.item = {
         identified,
+        id: this.id,
         name: this._source.name,
         description: await TextEditor.enrichHTML(itemChatData.identifiedDescription, enrichOptions),
       };
@@ -1404,6 +1404,8 @@ export class ItemPF extends ItemBasePF {
 
     // Add combat info
     if (game.combat) {
+      system.combat = game.combat.id;
+
       const combatProps = [];
       // Add round info
       combatProps.push(game.i18n.format("PF1.CombatInfo_Round", { round: game.combat.round }));
@@ -1418,20 +1420,17 @@ export class ItemPF extends ItemBasePF {
       }
     }
 
-    // Determine metadata
-    pfFlags.metadata = {};
-    pfFlags.metadata.item = this.id;
-
     // Basic chat message data
     const chatData = foundry.utils.mergeObject(
       {
+        type: "item",
+        system,
         style: CONST.CHAT_MESSAGE_STYLES.OTHER,
         speaker: ChatMessage.implementation.getSpeaker({ actor, token, alias: token?.name }),
         flags: {
           core: {
             canPopout: true,
           },
-          pf1: pfFlags,
         },
       },
       altChatData

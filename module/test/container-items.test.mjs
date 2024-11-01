@@ -120,17 +120,17 @@ export const registerContainerItemTests = () => {
             });
 
             describe("should be usable from inside the container and", function () {
-              let roll;
+              let msg;
               before(async () => {
-                roll = await items.alchemistsFire.use({ skipDialog: true, options: { measureTemplate: false } });
-                messages.push(roll);
+                msg = await items.alchemistsFire.use({ skipDialog: true, options: { measureTemplate: false } });
+                messages.push(msg);
               });
 
               it("create a message", function () {
-                expect(roll instanceof ChatMessage.implementation).to.be.true;
+                expect(msg instanceof ChatMessage.implementation).to.be.true;
               });
               it("have the right formula", function () {
-                expect(roll.flags.pf1.metadata.rolls.attacks[0].attack.formula).to.equal("1d20 + 2[Dexterity]");
+                expect(msg.system.rolls.attacks[0].attack.formula).to.equal("1d20 + 2[Dexterity]");
               });
               it("reduce its quantity by 1", function () {
                 expect(items.alchemistsFire.system.quantity).to.equal(9);

@@ -52,7 +52,7 @@ export const registerActorBasicTests = () => {
           });
 
           it("should have the correct subject", function () {
-            expect(msg?.flags.pf1?.subject?.core === "bab");
+            expect(msg?.system?.subject === "bab");
           });
         });
 
@@ -182,7 +182,8 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", function () {
-              expect(msg?.flags.pf1?.subject?.skill).to.equal("per");
+              expect(msg?.system?.category).to.equal("skill");
+              expect(msg?.system?.subject).to.equal("per");
             });
           });
 
@@ -204,7 +205,8 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", function () {
-              expect(msg?.flags.pf1?.subject?.skill).to.equal("crf.crf1");
+              expect(msg?.system?.category).to.equal("skill");
+              expect(msg?.system?.subject).to.equal("crf.crf1");
             });
           });
 
@@ -239,7 +241,8 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", function () {
-              expect(roll?.flags.pf1?.subject?.skill).to.equal("clm");
+              expect(roll?.system?.category).to.equal("skill");
+              expect(roll?.system?.subject).to.equal("clm");
             });
           });
         });
@@ -259,7 +262,7 @@ export const registerActorBasicTests = () => {
             await combat.activate();
             await actor.rollInitiative({ createCombatants: true, skipDialog: true });
             const latestMessage = game.messages.contents.pop();
-            if (latestMessage.flags.pf1.subject.core === "init") messages.push(latestMessage);
+            if (latestMessage.system.subject === "init") messages.push(latestMessage);
             roll = latestMessage;
             combatant = combat.combatants.find((o) => o.actor.id === actor.id);
           });

@@ -2764,7 +2764,7 @@ export class ActorPF extends ActorBasePF {
     const token = options.token ?? this.token;
 
     // Add metadata about the skill
-    const metadata = { skill: { rank: skl.rank ?? 0 } };
+    const metadata = { rank: skl.rank ?? 0 };
     if (["acr", "swm", "clm"].includes(skillId)) {
       const speeds = this.system.attributes?.speed ?? {};
       metadata.speed = { base: speeds.land?.total ?? 0 };
@@ -2782,10 +2782,9 @@ export class ActorPF extends ActorBasePF {
       subject: { skill: skillId },
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
       messageData: {
-        flags: {
-          pf1: {
-            metadata,
-          },
+        system: {
+          subject: { skill: skillId },
+          config: metadata,
         },
       },
     };
@@ -3425,12 +3424,12 @@ export class ActorPF extends ActorBasePF {
       content: await renderTemplate("systems/pf1/templates/chat/defenses.hbs", templateData),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
       rollMode,
+      system: {
+        subject: { info: "defenses" },
+      },
       flags: {
         core: {
           canPopout: true,
-        },
-        pf1: {
-          subject: "defenses",
         },
       },
     };

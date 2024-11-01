@@ -142,6 +142,10 @@ Hooks.once("init", function () {
   // Chat
   CONFIG.ChatMessage.documentClass = documents.ChatMessagePF;
 
+  CONFIG.ChatMessage.dataModels.base = models.chat.BaseMessageModel;
+  CONFIG.ChatMessage.dataModels.item = models.chat.ItemMessageModel;
+  CONFIG.ChatMessage.dataModels.action = models.chat.ActionMessageModel;
+
   // UI classes
   CONFIG.ui.items = applications.ItemDirectoryPF;
 

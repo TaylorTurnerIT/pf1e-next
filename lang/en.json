@@ -2494,6 +2494,8 @@
         "Completed": "Migration Completed!",
         "IgnoreLocked": "Ignoring Locked Compendiums",
         "ProcessLocked": "Processing Locked Compendiums",
+        "RefreshRequired": "Refresh required to finalize migration!",
+        "ReloadAll": "Reload All Clients",
         "Category": "Category",
         "Issues": "Migration Issues",
         "InvalidDocuments": "Invalid Documents",
@@ -2514,6 +2516,7 @@
         "System": "System",
         "Actors": "Actors Directory",
         "Items": "Items Directory",
+        "Chat": "Chat Messages",
         "Scenes": "Scenes",
         "Packs": "Compendiums"
       },

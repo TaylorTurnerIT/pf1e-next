@@ -305,10 +305,10 @@ export const registerActorItemAttackTests = () => {
             expect(roll).to.be.an("object");
           });
           it("should have the correct attack formula", function () {
-            expect(roll.chatData["flags.pf1.metadata"].rolls.attacks[0].attack.formula).to.equal("1d20 + 2[Dexterity]");
+            expect(roll.chatData.system.rolls.attacks[0].attack.formula).to.equal("1d20 + 2[Dexterity]");
           });
           it("should have the correct damage formula", function () {
-            expect(roll.chatData["flags.pf1.metadata"].rolls.attacks[0].damage[0].formula).to.equal(
+            expect(roll.chatData.system.rolls.attacks[0].damage[0].formula).to.equal(
               "sizeRoll(1, 8, 4) + min(4,0)[Strength]"
             );
           });
@@ -355,6 +355,6 @@ const ROLL_TYPES = {
   DAMAGE: "damage",
 };
 const getMessageRoll = (message, { type = ROLL_TYPES.ATTACK, attack = 0, index = 0 } = {}) => {
-  const roll = message.flags.pf1.metadata.rolls.attacks[attack][type][index];
+  const roll = message.system.rolls.attacks[attack][type][index];
   return Roll.fromJSON(roll);
 };
