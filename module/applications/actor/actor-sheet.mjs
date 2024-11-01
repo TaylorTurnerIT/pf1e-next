@@ -255,7 +255,7 @@ export class ActorSheetPF extends ActorSheet {
     for (const [a, abl] of Object.entries(context.system.abilities)) {
       abl.label = pf1.config.abilities[a];
       abl.enabled = abl.value !== null;
-      abl.totalLabel = abl.isNull ? "—" : abl.total;
+      abl.totalLabel = abl.enabled ? abl.total : "—";
     }
 
     // Armor Class
