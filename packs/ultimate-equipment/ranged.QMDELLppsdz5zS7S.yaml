@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.6q6EnYmZ1TZbdAjn'
     documentCollection: pf1.weapons-and-ammo
     documentId: CUFJ4SDh7TKSrjx0
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/blowgun.PNG
     range:
       - 1
@@ -24,8 +22,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.hoGlJJtsAICDFiet'
     documentCollection: pf1.weapons-and-ammo
     documentId: mCwwHo32SU7kjGyu
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/dart.png
     range:
       - 2
@@ -37,8 +33,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.OBQ5bDI8p4QtqaXl'
     documentCollection: pf1.weapons-and-ammo
     documentId: vqF4kshibBDN624D
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     range:
       - 3
@@ -50,8 +44,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.49dEd4Tu6Ida3oU6'
     documentCollection: pf1.weapons-and-ammo
     documentId: KmbhZ4Z674Yk9yIh
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/javelin.PNG
     range:
       - 4
@@ -63,8 +55,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.qBVImwu66J30uG6L'
     documentCollection: pf1.weapons-and-ammo
     documentId: RWbjRwSPsuPAUDhw
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     range:
       - 5
@@ -76,8 +66,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.tKSCnbIvnSQOH6yI'
     documentCollection: pf1.weapons-and-ammo
     documentId: cJV7OBm9KiF2WWiu
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sling.png
     range:
       - 6
@@ -89,8 +77,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.9zvK5nRpHnNQdLGC'
     documentCollection: pf1.weapons-and-ammo
     documentId: 3wDmT1GpNgUNTgDv
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     range:
       - 7
@@ -102,8 +88,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.3GIXnshaXA53QYXR'
     documentCollection: pf1.weapons-and-ammo
     documentId: I6Ktb02Aj0En0D4F
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     range:
       - 8
@@ -115,8 +99,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.exjgU0YKiF9m4JB5'
     documentCollection: pf1.weapons-and-ammo
     documentId: AzvaEePCpHBoKWnw
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/ammentum.PNG
     range:
       - 9
@@ -128,8 +110,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.rChKznlK9NAXpRVK'
     documentCollection: pf1.weapons-and-ammo
     documentId: IuMbrWJqt6pLLmbz
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/dart-feathered.webp
     range:
       - 10
@@ -141,8 +121,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.0JC2x1EGLJudbQSa'
     documentCollection: pf1.weapons-and-ammo
     documentId: MK5NI8fCMwndhONO
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/chakram.png
     range:
       - 11
@@ -154,8 +132,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.pIzl5U21vS0761v3'
     documentCollection: pf1.weapons-and-ammo
     documentId: msTiRxZVnecbPCA8
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/longbow.PNG
     range:
       - 12
@@ -167,8 +143,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.QFdE8lFKvf5JeLo3'
     documentCollection: pf1.weapons-and-ammo
     documentId: msTiRxZVnecbPCA8
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/longbow.PNG
     range:
       - 13
@@ -180,8 +154,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.HrhIOZWcXhaiOTTv'
     documentCollection: pf1.weapons-and-ammo
     documentId: 0TcB4dJHX1TDYslC
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/hunga-munga.PNG
     range:
       - 14
@@ -193,8 +165,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.qk2I1lFMfLNfhRaj'
     documentCollection: pf1.weapons-and-ammo
     documentId: PqJih70EG2A1XNGf
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/longbow.PNG
     range:
       - 15
@@ -206,8 +176,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.XI4Ra79od48qwtK5'
     documentCollection: pf1.weapons-and-ammo
     documentId: F5ZLN44A3QWL8S7k
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/pilum.PNG
     range:
       - 16
@@ -219,8 +187,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.6Arix3jMa04F2fdM'
     documentCollection: pf1.weapons-and-ammo
     documentId: 9meWuDhxKqBDil51
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/blowgun.PNG
     range:
       - 17
@@ -231,9 +197,6 @@ results:
   - _id: 5ALfptg8topLodK6
     _key: '!tables.results!QMDELLppsdz5zS7S.5ALfptg8topLodK6'
     documentCollection: pf1.weapons-and-ammo
-    documentId: null
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/shortbow.PNG
     range:
       - 18
@@ -245,8 +208,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.JK56ly0rpLcZZE57'
     documentCollection: pf1.weapons-and-ammo
     documentId: rXxv6Q9b6Px3qhFE
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/dagger-simple-wood.webp
     range:
       - 19
@@ -258,8 +219,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.E6Nw3uM4e3VAH2bB'
     documentCollection: pf1.weapons-and-ammo
     documentId: kBfgnl7ccM6QLCcH
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/bolas-stone.webp
     range:
       - 20
@@ -271,8 +230,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.52piFfucrD6zQyJ9'
     documentCollection: pf1.weapons-and-ammo
     documentId: Q0lPhlUtRuqoWfyI
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/boomerang.png
     range:
       - 21
@@ -284,8 +241,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.3SrWikgHAB3rM7st'
     documentCollection: pf1.weapons-and-ammo
     documentId: vyRDu111njgEV8xw
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-double.PNG
     range:
       - 22
@@ -297,8 +252,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.v02Ur77JXvNYvkFa'
     documentCollection: pf1.weapons-and-ammo
     documentId: ZBnZt4RlEg7ckoKE
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sling-staff.png
     range:
       - 23
@@ -310,8 +263,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.SBL34S2e69eEq9ol'
     documentCollection: pf1.weapons-and-ammo
     documentId: BgTqaNqyS3tnLGAg
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-hand.PNG
     range:
       - 24
@@ -323,8 +274,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.RxduJ3Cc9ryXXEFa'
     documentCollection: pf1.weapons-and-ammo
     documentId: hPkTX7pOJ5shyv1n
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/arrow-special.PNG
     range:
       - 25
@@ -336,8 +285,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.ZWGwtIpY4l25Tdt6'
     documentCollection: pf1.weapons-and-ammo
     documentId: P1zlk4ivL3jjyvp2
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/lasso.png
     range:
       - 26
@@ -349,8 +296,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.nQq5FbbNkju3nm5G'
     documentCollection: pf1.weapons-and-ammo
     documentId: 6oevs2mE3QqqQEAK
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/net.png
     range:
       - 27
@@ -362,8 +307,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.y1yJBcFFSl65EQHi'
     documentCollection: pf1.weapons-and-ammo
     documentId: 6jcpvbj0JtD3PMc1
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-repeating.PNG
     range:
       - 28
@@ -375,8 +318,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.05VdIq0ifKTFzrpY'
     documentCollection: pf1.weapons-and-ammo
     documentId: mMFuhvE1DOjWH3Xa
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-repeating.PNG
     range:
       - 29
@@ -388,8 +329,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.gqorWOu63ENfw2PI'
     documentCollection: pf1.weapons-and-ammo
     documentId: tSvbLpTfOIUnoGd0
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/crossbow-repeating.PNG
     range:
       - 30
@@ -401,8 +340,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.BS2BBZndDqbneIbW'
     documentCollection: pf1.weapons-and-ammo
     documentId: xRAy5aBcjRvvbz8z
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/dart-feathered.webp
     range:
       - 31
@@ -414,8 +351,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.Im7hPT70DRFxjwCl'
     documentCollection: pf1.weapons-and-ammo
     documentId: 42M7kFLkyccrj1uf
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/shuriken.png
     range:
       - 32
@@ -427,8 +362,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.eFs5HRX4y0FpbG3R'
     documentCollection: pf1.weapons-and-ammo
     documentId: o4vWDCKqxbn9Gelq
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/net.png
     range:
       - 33
@@ -440,8 +373,6 @@ results:
     _key: '!tables.results!QMDELLppsdz5zS7S.irHOhBgRKLmyRNhJ'
     documentCollection: pf1.weapons-and-ammo
     documentId: lhRflc0WUdsF1s4h
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/shield-throwing.PNG
     range:
       - 34

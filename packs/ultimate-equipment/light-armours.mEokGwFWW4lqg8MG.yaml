@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.xnSy7QVd9YRiMZiJ'
     documentCollection: pf1.armors-and-shields
     documentId: YIHLiAF3zd2fJkXp
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/haramaki.png
     range:
       - 1
@@ -24,8 +22,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.f2QRmAQVkfSLKWjH'
     documentCollection: pf1.armors-and-shields
     documentId: ziXQ1DlDMGTAUOe9
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/padded.png
     range:
       - 2
@@ -37,8 +33,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.BTw9snd81jbCQNvl'
     documentCollection: pf1.armors-and-shields
     documentId: 6gpjknDwY1HNvQcU
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/quilted-cloth.PNG
     range:
       - 3
@@ -50,8 +44,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.UIV8MpUoUjlFQO8x'
     documentCollection: pf1.armors-and-shields
     documentId: 9d4JuiQocfhoMewg
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/silken-ceremonial.png
     range:
       - 4
@@ -63,8 +55,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.gI1jUGIGCndbBXl3'
     documentCollection: pf1.armors-and-shields
     documentId: zJLsDErTaV81BkJM
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/lamellar-cuirass.png
     range:
       - 5
@@ -76,8 +66,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.nrXAu0QiHz2MLaOK'
     documentCollection: pf1.armors-and-shields
     documentId: 6YCQkebsf4vR508H
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/leather.PNG
     range:
       - 6
@@ -89,8 +77,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.tRaatu147wUtoB0T'
     documentCollection: pf1.armors-and-shields
     documentId: 9UAJTH51u59M1tau
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/parade-armor.png
     range:
       - 7
@@ -102,8 +88,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.hOYe0MLi2GEcSWQc'
     documentCollection: pf1.armors-and-shields
     documentId: xeuREriTfdZR1yCD
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     range:
       - 8
@@ -115,8 +99,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.hiPvpVzXJihWAv6B'
     documentCollection: pf1.armors-and-shields
     documentId: yLlOfnD759pfPms8
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/wooden.png
     range:
       - 9
@@ -128,8 +110,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.jzFFwhOtn8gQipc7'
     documentCollection: pf1.armors-and-shields
     documentId: iGu21zy6QtroUZ4O
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/chain-shirt.png
     range:
       - 10
@@ -141,8 +121,6 @@ results:
     _key: '!tables.results!mEokGwFWW4lqg8MG.D7EBqmyX0IuMnS3S'
     documentCollection: pf1.armors-and-shields
     documentId: NhfubfsOa0OqXFMu
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/lamellar-leather.PNG
     range:
       - 11

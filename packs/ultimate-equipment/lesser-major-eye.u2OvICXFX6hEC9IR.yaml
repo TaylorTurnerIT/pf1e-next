@@ -10,9 +10,6 @@ results:
   - _id: Fu7k5QlbOHl2544n
     _key: '!tables.results!u2OvICXFX6hEC9IR.Fu7k5QlbOHl2544n'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: null
     range:
       - 1
@@ -23,9 +20,6 @@ results:
   - _id: dBCAM2mUBfCiA9UD
     _key: '!tables.results!u2OvICXFX6hEC9IR.dBCAM2mUBfCiA9UD'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: null
     range:
       - 61

@@ -9,9 +9,6 @@ replacement: true
 results:
   - _id: dSKs0n7of4dFp1Hz
     _key: '!tables.results!22MUNz9Ll4VJVuMt.dSKs0n7of4dFp1Hz'
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -21,9 +18,6 @@ results:
     weight: 50
   - _id: 9AvxnLWbGrzO71KT
     _key: '!tables.results!22MUNz9Ll4VJVuMt.9AvxnLWbGrzO71KT'
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 51

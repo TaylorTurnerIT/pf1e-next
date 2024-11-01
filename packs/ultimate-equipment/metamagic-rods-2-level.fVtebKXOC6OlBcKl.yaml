@@ -10,9 +10,6 @@ results:
   - _id: q1iRIuHX09W0IbQz
     _key: '!tables.results!fVtebKXOC6OlBcKl.q1iRIuHX09W0IbQz'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -23,9 +20,6 @@ results:
   - _id: VuumQ51a111G19uV
     _key: '!tables.results!fVtebKXOC6OlBcKl.VuumQ51a111G19uV'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 12
@@ -36,9 +30,6 @@ results:
   - _id: jTameqCtmzGhg3Fh
     _key: '!tables.results!fVtebKXOC6OlBcKl.jTameqCtmzGhg3Fh'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 23
@@ -49,9 +40,6 @@ results:
   - _id: 8MkGE5UUprLqeyT6
     _key: '!tables.results!fVtebKXOC6OlBcKl.8MkGE5UUprLqeyT6'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 41
@@ -62,9 +50,6 @@ results:
   - _id: 01iA8HAH32fjcfm5
     _key: '!tables.results!fVtebKXOC6OlBcKl.01iA8HAH32fjcfm5'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 52
@@ -75,9 +60,6 @@ results:
   - _id: kqcVkE8Y5Qz5XY8f
     _key: '!tables.results!fVtebKXOC6OlBcKl.kqcVkE8Y5Qz5XY8f'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 63
@@ -88,9 +70,6 @@ results:
   - _id: 4BU6ZAgHyTzJvJq6
     _key: '!tables.results!fVtebKXOC6OlBcKl.4BU6ZAgHyTzJvJq6'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 76
@@ -101,9 +80,6 @@ results:
   - _id: wJY69PmTS5Tg8A71
     _key: '!tables.results!fVtebKXOC6OlBcKl.wJY69PmTS5Tg8A71'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 89

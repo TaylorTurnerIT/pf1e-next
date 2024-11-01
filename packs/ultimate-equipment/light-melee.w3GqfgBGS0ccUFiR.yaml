@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.tR58GIK2GL7bDLs9'
     documentCollection: pf1.weapons-and-ammo
     documentId: EIBbk25EwcmJqoKC
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/battle-aspergillum.png
     range:
       - 1
@@ -24,8 +22,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.ofYLFSW0JZr2zjEs'
     documentCollection: pf1.weapons-and-ammo
     documentId: b5FfLdVhbcxQrNdU
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/brass-knuckles.PNG
     range:
       - 2
@@ -37,8 +33,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.4avBCQiNMbj1ZCBh'
     documentCollection: pf1.weapons-and-ammo
     documentId: sSvnAbXKDOSrMvGc
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/cestus.png
     range:
       - 3
@@ -50,8 +44,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.8YryUCbLPL8BgumL'
     documentCollection: pf1.weapons-and-ammo
     documentId: fOSuWwRSZLTrROch
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/dagger.PNG
     range:
       - 4
@@ -63,8 +55,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Ulj2r6IDtR6wYezB'
     documentCollection: pf1.weapons-and-ammo
     documentId: IdkQOHJcRMq1Rm1r
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/gauntlet.png
     range:
       - 5
@@ -76,8 +66,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.oPZRNzRPxRVhWXub'
     documentCollection: pf1.weapons-and-ammo
     documentId: Yeli1JRCgnmVyhWT
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/mace-light.png
     range:
       - 6
@@ -89,8 +77,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.7BHCWSCYowoUO36p'
     documentCollection: pf1.weapons-and-ammo
     documentId: 05NnBuNnkMsaNoXf
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/dagger-punching.PNG
     range:
       - 7
@@ -102,8 +88,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.cpuSIX90svf3tF6p'
     documentCollection: pf1.weapons-and-ammo
     documentId: oAb9EXEzaLRGfYxL
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sickle.png
     range:
       - 8
@@ -115,8 +99,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.4DyUaE3nlcQ9IAJi'
     documentCollection: pf1.weapons-and-ammo
     documentId: RSvRoQyG8GpS8vhH
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/spiked-gauntlet.png
     range:
       - 9
@@ -128,8 +110,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.oWLzqFlzGqPI0CyR'
     documentCollection: pf1.weapons-and-ammo
     documentId: 7zvBqNNlc5i5EtFd
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/wooden-stake.png
     range:
       - 10
@@ -141,8 +121,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.KYTRNhNEFjrWHwMV'
     documentCollection: pf1.weapons-and-ammo
     documentId: GbstglnVnDh9wzuA
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
     range:
       - 11
@@ -154,8 +132,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.re3Q0HoQFO1o5VCk'
     documentCollection: pf1.weapons-and-ammo
     documentId: igwRYyXsVoDgIPSi
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/dogslicer.png
     range:
       - 12
@@ -167,8 +143,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Gao7iYo7LMkTTMdM'
     documentCollection: pf1.weapons-and-ammo
     documentId: EC7p0d1z4wtFhThr
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sword-short.PNG
     range:
       - 13
@@ -180,8 +154,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.bhadzA3dx0tDitPV'
     documentCollection: pf1.weapons-and-ammo
     documentId: F9GR4mUpehjkNdMj
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/handaxe.png
     range:
       - 14
@@ -193,8 +165,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.REqkI1mtbCQfln5t'
     documentCollection: pf1.weapons-and-ammo
     documentId: 2fmoFtdX5zsAyAwo
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/boar-spear.png
     range:
       - 15
@@ -206,8 +176,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.BcSSD0y2wI9q5jzl'
     documentCollection: pf1.weapons-and-ammo
     documentId: LHIAhoMnq1tv9axA
-    drawn: false
-    flags: {}
     img: icons/weapons/staves/staff-simple-gold.webp
     range:
       - 16
@@ -219,8 +187,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.TTT8xSY5WGOkUWTa'
     documentCollection: pf1.weapons-and-ammo
     documentId: saoOrjayCdgPmTqk
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/dagger-ringed-guard.webp
     range:
       - 17
@@ -232,8 +198,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.31pNpdf03BLHqmlq'
     documentCollection: pf1.weapons-and-ammo
     documentId: Uw42p33QKEUhlSMi
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/kukri.PNG
     range:
       - 18
@@ -245,8 +209,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.oI7LEdYb67u3N7tF'
     documentCollection: pf1.weapons-and-ammo
     documentId: Dwk80eD0rB93lPnN
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/hammer-light.PNG
     range:
       - 19
@@ -258,8 +220,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.2RpKYTaaVoY007z2'
     documentCollection: pf1.weapons-and-ammo
     documentId: dSvOrS64ClyN9isO
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/pick-light.PNG
     range:
       - 20
@@ -270,9 +230,6 @@ results:
   - _id: 8agAgMmBXWjXQ03X
     _key: '!tables.results!w3GqfgBGS0ccUFiR.8agAgMmBXWjXQ03X'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: null
     range:
       - 21
@@ -284,8 +241,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.YTKnlooIjnDFCfz4'
     documentCollection: pf1.weapons-and-ammo
     documentId: chRnSkihSh4stCRq
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/dagger-simple.webp
     range:
       - 22
@@ -297,8 +252,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.kBBvLrC99KAwqMh2'
     documentCollection: pf1.weapons-and-ammo
     documentId: mkwz0g7RwRwWkFkN
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sap.png
     range:
       - 23
@@ -310,8 +263,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Xl0yMTVNVUZZmz57'
     documentCollection: pf1.weapons-and-ammo
     documentId: YLHECG6xMoqBUpmN
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/gandasa.png
     range:
       - 24
@@ -323,8 +274,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.nhSDYmFUIXmuQucG'
     documentCollection: pf1.weapons-and-ammo
     documentId: 05rD6YP5sVSrKY28
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sword-short.PNG
     range:
       - 25
@@ -336,8 +285,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.SAT9cd7FCoNpjFuf'
     documentCollection: pf1.weapons-and-ammo
     documentId: aZ4tLZL0LIZAHnQ1
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/spiked-armor.png
     range:
       - 26
@@ -349,8 +296,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.CVfHzM1MdMlOqT42'
     documentCollection: pf1.weapons-and-ammo
     documentId: hIKoJ07Ykvh9IWQU
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/shield-spikes.PNG
     range:
       - 27
@@ -362,8 +307,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.rrmoYLPMKl7oSans'
     documentCollection: pf1.weapons-and-ammo
     documentId: tjuTlbdI85ClQhf6
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/starknife.png
     range:
       - 28
@@ -375,8 +318,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.CNHMQlUmPvR8wOFL'
     documentCollection: pf1.weapons-and-ammo
     documentId: gAs85NM90mIR4O4Z
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/axe-throwing.png
     range:
       - 29
@@ -388,8 +329,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.ZQWUBMcv7fBp0n6P'
     documentCollection: pf1.weapons-and-ammo
     documentId: bfIz1vVKGX9p8MHT
-    drawn: false
-    flags: {}
     img: icons/weapons/staves/staff-simple.webp
     range:
       - 30
@@ -401,8 +340,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.2pvL91kQbcmsO7Cs'
     documentCollection: pf1.weapons-and-ammo
     documentId: Y4zuC6CQxCFXcojX
-    drawn: false
-    flags: {}
     img: icons/weapons/thrown/dart-feathered.webp
     range:
       - 31
@@ -414,8 +351,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.wWifhXMzS33lqNA9'
     documentCollection: pf1.weapons-and-ammo
     documentId: CU9dMfuV00LkB3Zo
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/aklys.png
     range:
       - 32
@@ -427,8 +362,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.BwplroGbiVSv2Fm9'
     documentCollection: pf1.weapons-and-ammo
     documentId: DGp5B70pcMEfcnqx
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/blowgun.PNG
     range:
       - 33
@@ -440,8 +373,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.HPLf7N7OPELsZxnR'
     documentCollection: pf1.weapons-and-ammo
     documentId: aBSCa5u1Xa3GIRCU
-    drawn: false
-    flags: {}
     img: icons/weapons/fist/fist-knuckles-spiked-blue.webp
     range:
       - 34
@@ -453,8 +384,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.rEEDZPMJAla8Zoob'
     documentCollection: pf1.weapons-and-ammo
     documentId: WKeBSFyzkZeAl3B9
-    drawn: false
-    flags: {}
     img: icons/weapons/fist/glove-spiked.webp
     range:
       - 35
@@ -466,8 +395,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.cpBV2ZkkuLaxHqen'
     documentCollection: pf1.weapons-and-ammo
     documentId: ik99jFlELGHbSryg
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/kama.png
     range:
       - 36
@@ -479,8 +406,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.dApORZIduUiZawdt'
     documentCollection: pf1.weapons-and-ammo
     documentId: abv8SSqPMJW1jrIM
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/axe-knuckle.PNG
     range:
       - 37
@@ -492,8 +417,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.FAHA7VVFeCuquo54'
     documentCollection: pf1.weapons-and-ammo
     documentId: OykQBPCefkZToR7s
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/madu.png
     range:
       - 38
@@ -505,8 +428,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.fmCLOiapDYTiBtnk'
     documentCollection: pf1.weapons-and-ammo
     documentId: Uo2NObe1FcoXsm3h
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/madu.png
     range:
       - 39
@@ -518,8 +439,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.qHlXgwKEekC4jqnh'
     documentCollection: pf1.weapons-and-ammo
     documentId: Kn9rGMb1KReqJhc1
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/nunchaku.png
     range:
       - 40
@@ -531,8 +450,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.81ziAFPrt3Q6E0sG'
     documentCollection: pf1.weapons-and-ammo
     documentId: hBB8NF2FxK4WRIAS
-    drawn: false
-    flags: {}
     img: icons/weapons/fist/punch-dagger-flared-brown.webp
     range:
       - 41
@@ -544,8 +461,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.sr56wcWWg7XBFx02'
     documentCollection: pf1.weapons-and-ammo
     documentId: JIB2GKFRf0FLPUCN
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/quadrens.png
     range:
       - 42
@@ -557,8 +472,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Kws5peXQvCC3V1As'
     documentCollection: pf1.weapons-and-ammo
     documentId: 2aof2pUTrlWL3F5d
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sai.png
     range:
       - 43
@@ -570,8 +483,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.uR8azBCBcG5OcJes'
     documentCollection: pf1.weapons-and-ammo
     documentId: 7mqv5v3G0yN4tsi4
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/scorpion-whip.png
     range:
       - 44
@@ -583,8 +494,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.7MXs95WnyR9ltuns'
     documentCollection: pf1.weapons-and-ammo
     documentId: L4KYkvLrUYAQJcdl
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/siangham.PNG
     range:
       - 45
@@ -596,8 +505,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.LXLLKewL0yj2Z1UL'
     documentCollection: pf1.weapons-and-ammo
     documentId: P3gUxPKX72ZnojXx
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/sica.png
     range:
       - 46
@@ -609,8 +516,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Y1As1T2IkobAXg1S'
     documentCollection: pf1.weapons-and-ammo
     documentId: 3CB7btXEdhNgCWGn
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/dagger-swordbreaker.PNG
     range:
       - 47
@@ -622,8 +527,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.rePhmIlD8FovonfV'
     documentCollection: pf1.weapons-and-ammo
     documentId: kRFQLnjgl2cTlTrc
-    drawn: false
-    flags: {}
     img: icons/weapons/fist/fist-katar-triple-engraved.webp
     range:
       - 48
@@ -635,8 +538,6 @@ results:
     _key: '!tables.results!w3GqfgBGS0ccUFiR.TzCepjfUTxeB8Pi6'
     documentCollection: pf1.weapons-and-ammo
     documentId: Kzhe4nUgCkHTFuyf
-    drawn: false
-    flags: {}
     img: icons/weapons/swords/sword-katana.webp
     range:
       - 49

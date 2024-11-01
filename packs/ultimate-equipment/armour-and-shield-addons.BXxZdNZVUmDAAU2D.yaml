@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!BXxZdNZVUmDAAU2D.RXACpfbkRsOJW7Hu'
     documentCollection: pf1.weapons-and-ammo
     documentId: aZ4tLZL0LIZAHnQ1
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/spiked-armor.png
     range:
       - 1
@@ -23,9 +21,6 @@ results:
   - _id: CYydzOVQ0PqLytxO
     _key: '!tables.results!BXxZdNZVUmDAAU2D.CYydzOVQ0PqLytxO'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 2
@@ -36,9 +31,6 @@ results:
   - _id: ApIbgxtd9lhdsP65
     _key: '!tables.results!BXxZdNZVUmDAAU2D.ApIbgxtd9lhdsP65'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 3

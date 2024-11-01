@@ -10,9 +10,6 @@ results:
   - _id: 5C9vtQFqmFyvKeBG
     _key: '!tables.results!h9UWUgzqrUn5XTMO.5C9vtQFqmFyvKeBG'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -23,9 +20,6 @@ results:
   - _id: DmhC9OQNigylc6Je
     _key: '!tables.results!h9UWUgzqrUn5XTMO.DmhC9OQNigylc6Je'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 5
@@ -36,9 +30,6 @@ results:
   - _id: LJum9vFP4p7K0Bjq
     _key: '!tables.results!h9UWUgzqrUn5XTMO.LJum9vFP4p7K0Bjq'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 10
@@ -49,9 +40,6 @@ results:
   - _id: jJ0IXDrMsgh8tH3G
     _key: '!tables.results!h9UWUgzqrUn5XTMO.jJ0IXDrMsgh8tH3G'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 15
@@ -62,9 +50,6 @@ results:
   - _id: 9dcGJhnbK5Oz1LZs
     _key: '!tables.results!h9UWUgzqrUn5XTMO.9dcGJhnbK5Oz1LZs'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 20
@@ -75,9 +60,6 @@ results:
   - _id: hto7WbwMNqEwfUQU
     _key: '!tables.results!h9UWUgzqrUn5XTMO.hto7WbwMNqEwfUQU'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 32
@@ -88,9 +70,6 @@ results:
   - _id: QSu1liVNpUZvkb1Q
     _key: '!tables.results!h9UWUgzqrUn5XTMO.QSu1liVNpUZvkb1Q'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 44
@@ -101,9 +80,6 @@ results:
   - _id: 1mF5KOruq211vN9v
     _key: '!tables.results!h9UWUgzqrUn5XTMO.1mF5KOruq211vN9v'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 49
@@ -114,9 +90,6 @@ results:
   - _id: mmxPzZd0mi9b6vbP
     _key: '!tables.results!h9UWUgzqrUn5XTMO.mmxPzZd0mi9b6vbP'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 54
@@ -127,9 +100,6 @@ results:
   - _id: jlLoicWdmEIfTzOv
     _key: '!tables.results!h9UWUgzqrUn5XTMO.jlLoicWdmEIfTzOv'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 59
@@ -140,9 +110,6 @@ results:
   - _id: bHAC5rOh7nqC3l5l
     _key: '!tables.results!h9UWUgzqrUn5XTMO.bHAC5rOh7nqC3l5l'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 64
@@ -153,9 +120,6 @@ results:
   - _id: uAynK2fXc3dsB9sl
     _key: '!tables.results!h9UWUgzqrUn5XTMO.uAynK2fXc3dsB9sl'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 69
@@ -166,9 +130,6 @@ results:
   - _id: SJh5bgtg5WDsDQts
     _key: '!tables.results!h9UWUgzqrUn5XTMO.SJh5bgtg5WDsDQts'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 74
@@ -179,9 +140,6 @@ results:
   - _id: xAantpJEEzsAdX05
     _key: '!tables.results!h9UWUgzqrUn5XTMO.xAantpJEEzsAdX05'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 79
@@ -192,9 +150,6 @@ results:
   - _id: 4vMHncL4deQqOrs1
     _key: '!tables.results!h9UWUgzqrUn5XTMO.4vMHncL4deQqOrs1'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 84
@@ -205,9 +160,6 @@ results:
   - _id: t4WWgXk8JodBvEzx
     _key: '!tables.results!h9UWUgzqrUn5XTMO.t4WWgXk8JodBvEzx'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 96

@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!6n8ZEZaiwRPzQ0p4.uwQc7yolwwfWhKKW'
     documentCollection: pf1.ultimate-equipment
     documentId: 4K2GxrliYpHJs3tT
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -24,8 +22,6 @@ results:
     _key: '!tables.results!6n8ZEZaiwRPzQ0p4.ZcrmPfmdxTiL3KLR'
     documentCollection: pf1.ultimate-equipment
     documentId: haj5Z1NTEPbRQWtH
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 11
@@ -37,8 +33,6 @@ results:
     _key: '!tables.results!6n8ZEZaiwRPzQ0p4.yHbwbazCdZpUqMbM'
     documentCollection: pf1.ultimate-equipment
     documentId: RNrVll5rxHRbCQR3
-    drawn: false
-    flags: {}
     img: null
     range:
       - 56

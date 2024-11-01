@@ -10,9 +10,6 @@ results:
   - _id: NT6I2s3i3obhOioG
     _key: '!tables.results!UZPaNBBXrNuar3MU.NT6I2s3i3obhOioG'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: null
     range:
       - 1
@@ -23,9 +20,6 @@ results:
   - _id: 6D4vhsEDNBfEreIE
     _key: '!tables.results!UZPaNBBXrNuar3MU.6D4vhsEDNBfEreIE'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: null
     range:
       - 41
@@ -36,9 +30,6 @@ results:
   - _id: pFGgDeZ02uhT2pyZ
     _key: '!tables.results!UZPaNBBXrNuar3MU.pFGgDeZ02uhT2pyZ'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: null
     range:
       - 81

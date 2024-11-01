@@ -10,9 +10,6 @@ results:
   - _id: mZ7qanSLLYKocL98
     _key: '!tables.results!GwJr1v7M6hkIlYHR.mZ7qanSLLYKocL98'
     documentCollection: ''
-    documentId: null
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -24,8 +21,6 @@ results:
     _key: '!tables.results!GwJr1v7M6hkIlYHR.TrSK9OvuUDI1RteB'
     documentCollection: pf1.ultimate-equipment
     documentId: RwcA3WdbaYSp3xze
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -37,8 +32,6 @@ results:
     _key: '!tables.results!GwJr1v7M6hkIlYHR.spOW7JJDZKMTI80u'
     documentCollection: pf1.ultimate-equipment
     documentId: QMDELLppsdz5zS7S
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 51
@@ -50,8 +43,6 @@ results:
     _key: '!tables.results!GwJr1v7M6hkIlYHR.Zo648ASO3t4t0MCW'
     documentCollection: pf1.ultimate-equipment
     documentId: HIi7oxxt0rIhvNA6
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 71
@@ -63,8 +54,6 @@ results:
     _key: '!tables.results!GwJr1v7M6hkIlYHR.qFTo5NaeU6NQ5u0o'
     documentCollection: pf1.ultimate-equipment
     documentId: g95u0EKJ4nNqKi9j
-    drawn: false
-    flags: {}
     img: icons/svg/d20-black.svg
     range:
       - 81

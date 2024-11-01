@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.cPupg7Dq70zxrfQQ'
     documentCollection: pf1.weapons-and-ammo
     documentId: 23HXFjpPnuLFOylm
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/arrow.PNG
     range:
       - 1
@@ -24,8 +22,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.bvbRVXxMM8OiYIms'
     documentCollection: pf1.weapons-and-ammo
     documentId: FWSxNZMxtRX1Ygqx
-    drawn: false
-    flags: {}
     img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
     range:
       - 2
@@ -37,8 +33,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.kKInVE21TyvWV01B'
     documentCollection: pf1.weapons-and-ammo
     documentId: ln9q7FY8sB7HxMVz
-    drawn: false
-    flags: {}
     img: icons/weapons/ammunition/arrow-simple-grey.webp
     range:
       - 3
@@ -50,8 +44,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.iQqwgf3lSbKxrUxX'
     documentCollection: pf1.weapons-and-ammo
     documentId: 4g9phD8MC9sTtsNF
-    drawn: false
-    flags: {}
     img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
     range:
       - 4
@@ -63,8 +55,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.MSXC7jhjbeP8YJ9Z'
     documentCollection: pf1.weapons-and-ammo
     documentId: TaRfSanfIvyJeCdm
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/arrow.PNG
     range:
       - 5
@@ -76,8 +66,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.KxDshg6UA3wCA1kO'
     documentCollection: pf1.weapons-and-ammo
     documentId: v04yeRzoqrhYx0G7
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/bolt.PNG
     range:
       - 6
@@ -89,8 +77,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.arDEg2A7aKGoooPF'
     documentCollection: pf1.weapons-and-ammo
     documentId: TY2OYrSQi0lcKT3x
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/arrow.PNG
     range:
       - 7
@@ -102,8 +88,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.hJo1ZHNE8WpeMApk'
     documentCollection: pf1.weapons-and-ammo
     documentId: 2NbFpmi1wz20yJxm
-    drawn: false
-    flags: {}
     img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
     range:
       - 8
@@ -115,8 +99,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.b1P0mj5GQj2r82QE'
     documentCollection: pf1.weapons-and-ammo
     documentId: mEOR0Hj86mCU1hwm
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/bolt.PNG
     range:
       - 9
@@ -128,8 +110,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.Z4uzJpHiR3eREZPe'
     documentCollection: pf1.weapons-and-ammo
     documentId: UWVXKSouid1jDJSm
-    drawn: false
-    flags: {}
     img: icons/weapons/ammunition/shot-round-blue.webp
     range:
       - 10
@@ -141,8 +121,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.CnZ7q18deKkbBRft'
     documentCollection: pf1.weapons-and-ammo
     documentId: Q17sFaNmXr2habPl
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/arrow-special.PNG
     range:
       - 11
@@ -154,8 +132,6 @@ results:
     _key: '!tables.results!HIi7oxxt0rIhvNA6.jncedpTpNp5CeHSo'
     documentCollection: pf1.weapons-and-ammo
     documentId: AGATY0QneZ4gvvSc
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/weapons/arrow.PNG
     range:
       - 12

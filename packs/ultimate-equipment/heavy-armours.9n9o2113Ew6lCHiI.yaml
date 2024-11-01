@@ -11,8 +11,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.YwgCwGybYgloCFXh'
     documentCollection: pf1.armors-and-shields
     documentId: HpPFigQKr6C6Dej4
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/banded-mail.PNG
     range:
       - 1
@@ -24,8 +22,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.IOOM1QBgUbzcy5pk'
     documentCollection: pf1.armors-and-shields
     documentId: KwwDSMKGF5P9vrQr
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/kusari-gusoku.png
     range:
       - 2
@@ -37,8 +33,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.1APpJ1b5X5qVCw0o'
     documentCollection: pf1.armors-and-shields
     documentId: mPopnW9RhIm8Qv1C
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/lamellar-iron.png
     range:
       - 3
@@ -50,8 +44,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.JJJzowYj8xMID5dk'
     documentCollection: pf1.armors-and-shields
     documentId: CRtBIIyBtNCsxztO
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/splint-mail.png
     range:
       - 4
@@ -63,8 +55,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.EDadX4Eo13UBgSih'
     documentCollection: pf1.armors-and-shields
     documentId: tmCIvphURV00VhY2
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/tatami-do.png
     range:
       - 5
@@ -76,8 +66,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.G41Q00oB1joOnRam'
     documentCollection: pf1.armors-and-shields
     documentId: YSkIxGaVmW9pAi2m
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/half-plate.png
     range:
       - 6
@@ -89,8 +77,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.8xde2M3ptC0W9Xp4'
     documentCollection: pf1.armors-and-shields
     documentId: Y10QTnY9wVXg5VCm
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/half-plate.png
     range:
       - 7
@@ -102,8 +88,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.OwPwjXcRtc9Olsbh'
     documentCollection: pf1.armors-and-shields
     documentId: f8Gm8CXYhEqCCNIR
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/lamellar-stone-coat.png
     range:
       - 8
@@ -115,8 +99,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.JhIvm883L7cUqrDi'
     documentCollection: pf1.armors-and-shields
     documentId: XILfVRciS611ZJvm
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/o-yoroi.png
     range:
       - 9
@@ -128,8 +110,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.0ppeES5eCbwNGeAh'
     documentCollection: pf1.armors-and-shields
     documentId: h65qEp22nsyRoeRa
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/fullplate.PNG
     range:
       - 10
@@ -141,8 +121,6 @@ results:
     _key: '!tables.results!9n9o2113Ew6lCHiI.oqoCVdYXo9SoWR6n'
     documentCollection: pf1.armors-and-shields
     documentId: khCNizGc3q1SZsXg
-    drawn: false
-    flags: {}
     img: systems/pf1/icons/items/armor/stone-plate.png
     range:
       - 11
