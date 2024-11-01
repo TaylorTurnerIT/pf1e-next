@@ -751,8 +751,10 @@
       overflow: hidden;
 
       &.ability-table {
-        input[type="text"] {
-          height: 20px;
+        :is(.text-box.direct, input[type="text"]) {
+          padding: 1px 3px; // match <input> padding
+          height: unset; // Undo input explicit height given by Foundry
+          line-height: 1.5; // match line-height for both
         }
       }
 
