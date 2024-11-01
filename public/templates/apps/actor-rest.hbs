@@ -15,6 +15,8 @@
 
   <div class="form-group">
     <label>{{localize "PF1.Duration"}}</label>
-    <input type="number" data-dtype="Number" name="hours" value="8"> {{localize "PF1.Time.Period.hour.Label"}}
+    <div class="form-fields">
+      <input type="number" name="hours" value="8" min="0" step="1" placeholder="0"> {{localize "PF1.Time.Period.hour.Label"}}
+    </div>
   </div>
 </section>

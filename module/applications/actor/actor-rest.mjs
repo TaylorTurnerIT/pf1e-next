@@ -43,7 +43,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    */
   async _prepareContext() {
     return {
-      buttons: [{ type: "submit", label: "PF1.Rest" }],
+      buttons: [{ type: "submit", label: "PF1.Rest", icon: "fa-solid fa-bed" }],
     };
   }
 

@@ -1,4 +1,4 @@
-.pf1-v2 {
+.application.pf1-v2 {
   :is(input, select) {
     &:disabled {
       &:after {
@@ -20,10 +20,21 @@
   .form-footer {
     display: flex;
   }
+
+  label.checkbox {
+    > input {
+      all: initial; // Remove Foundry's overrides that cause misalignment
+    }
+
+    &:hover {
+      background-color: var(--pf1-checkbox-hover-bg);
+      border-radius: 3px;
+    }
+  }
 }
 
 .theme-dark {
-  .pf1-v2 {
+  .application.pf1-v2 {
     table {
       thead {
         background-color: rgba(255, 255, 255, 0.15);
@@ -32,6 +43,18 @@
       tr:nth-child(even) {
         background-color: rgba(255, 255, 255, 0.1);
       }
+    }
+
+    label.checkbox {
+      --pf1-checkbox-hover-bg: var(--pf1-bg-light-0);
+    }
+  }
+}
+
+.theme-light {
+  .application.pf1-v2 {
+    label.checkbox {
+      --pf1-checkbox-hover-bg: var(--pf1-bg-dark-0);
     }
   }
 }
