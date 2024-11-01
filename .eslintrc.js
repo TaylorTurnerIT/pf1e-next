@@ -93,6 +93,7 @@ module.exports = {
     AmbientLight: "readonly",
     MeasuredTemplate: "readonly",
     MeasuredTemplateDocument: "readonly",
+    TemplateLayer: "readonly",
     Tile: "readonly",
     Token: "readonly",
     Wall: "readonly",
