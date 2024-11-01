@@ -1,6 +1,5 @@
 _id: q479ojN4dcCzbWrc
 _key: '!journal!q479ojN4dcCzbWrc'
-folder: lsaNV8atO4d9xVZK
 name: Magical Weapon Abilities
 pages:
   - _id: fSAbFmYVgsXFTVtq
@@ -5860,4 +5859,4 @@ pages:
       level: 2
       show: true
     type: text
-sort: 100000
+sort: 350000
