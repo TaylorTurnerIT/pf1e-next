@@ -1,11 +1,14 @@
+import { MigrationState } from "./migration-state.mjs";
+
 /**
  * Migation category tracker for @see {MigrationState}
  */
 export class MigrationCategory {
-  state = null;
+  /** @type {MigrationState} */
+  state;
 
-  id = null;
-  label = null;
+  id;
+  label;
   isNumber = false;
   processed = null;
   invalid = 0;
@@ -15,6 +18,13 @@ export class MigrationCategory {
   ignored = 0;
   completed = false;
 
+  /**
+   *
+   * @param {string} id
+   * @param {string} label
+   * @param {boolean} isNumber
+   * @param {MigrationState} state
+   */
   constructor(id, label, isNumber, state) {
     this.state = state;
     this.id = id;
@@ -33,7 +43,7 @@ export class MigrationCategory {
    */
   startEntry(entry) {
     this.current = entry;
-    this.state.call(this, { entry, action: "process", actionState: "start", processing: this.processed + 1 });
+    this.state.emit(this, { entry, action: "process", actionState: "start", processing: this.processed + 1 });
   }
 
   /**
@@ -44,7 +54,7 @@ export class MigrationCategory {
   finishEntry(entry) {
     this.current = null;
     this.processed += 1;
-    this.state.call(this, { entry, action: "process", actionState: "finish", processed: this.processed });
+    this.state.emit(this, { entry, action: "process", actionState: "finish", processed: this.processed });
   }
 
   recordError(entry, error) {
@@ -58,7 +68,7 @@ export class MigrationCategory {
    */
   ignoreEntry(entry) {
     this.ignored += 1;
-    this.state.call(this, { entry, action: "ignore" });
+    this.state.emit(this, { entry, action: "ignore" });
   }
 
   /**
@@ -68,7 +78,7 @@ export class MigrationCategory {
    */
   addIgnored(ignored) {
     this.ignored += ignored;
-    this.state.call(this, { action: "info", ignored, total: this.total, invalid: this.invalid });
+    this.state.emit(this, { action: "info", ignored, total: this.total, invalid: this.invalid });
   }
 
   /**
@@ -78,7 +88,7 @@ export class MigrationCategory {
    */
   setTotal(total) {
     this.total = total;
-    this.state.call(this, { action: "info", total, ignored: this.ignored, invalid: this.invalid });
+    this.state.emit(this, { action: "info", total, ignored: this.ignored, invalid: this.invalid });
   }
 
   /**
@@ -88,7 +98,7 @@ export class MigrationCategory {
    */
   setInvalid(total) {
     this.invalid = total;
-    this.state.call(this, { action: "info", total: this.total, ignored: this.ignored, invalid: this.invalid });
+    this.state.emit(this, { action: "info", total: this.total, ignored: this.ignored, invalid: this.invalid });
   }
 
   /**
@@ -96,7 +106,7 @@ export class MigrationCategory {
    */
   start() {
     this.completed = false;
-    this.state.call(this, { action: "start" });
+    this.state.emit(this, { action: "start" });
   }
 
   /**
@@ -104,7 +114,7 @@ export class MigrationCategory {
    */
   finish() {
     this.completed = true;
-    this.state.call(this, { action: "finish" });
+    this.state.emit(this, { action: "finish" });
   }
 
   /**

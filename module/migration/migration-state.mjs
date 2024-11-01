@@ -38,7 +38,7 @@ export class MigrationState {
   createCategory(category, label, isNumber) {
     const mc = new MigrationCategory(category, label, isNumber, this);
     this.categories[category] = mc;
-    this.call(mc, { action: "new" });
+    this.emit(mc, { action: "new" });
     return mc;
   }
 
@@ -46,7 +46,7 @@ export class MigrationState {
    * @param {MigrationCategory|MigrationState} category - Category or the overall state
    * @param {object} info - Category or state specific data
    */
-  call(category, info) {
+  emit(category, info) {
     for (const callback of Object.values(this.callbacks)) {
       try {
         callback(this, category, info);
@@ -58,12 +58,12 @@ export class MigrationState {
 
   start() {
     this.completed = false;
-    this.call(this, { action: "start" });
+    this.emit(this, { action: "start" });
   }
 
   finish() {
     this.completed = true;
-    this.call(this, { action: "finish" });
+    this.emit(this, { action: "finish" });
   }
 
   get errors() {
