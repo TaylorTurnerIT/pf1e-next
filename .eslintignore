@@ -12,3 +12,10 @@ module/semver.js
 # Built files
 dist/
 docs/
+packs/
+help/
+
+# Non-scripts
+templates/
+lang/
+less/

@@ -385,7 +385,8 @@ export class D20RollPF extends RollPF {
   _applyBonus() {
     if (this.options.bonus) {
       const bonusTerms = this.constructor.parse(`${this.options.bonus}`, this.data);
-      if (!(bonusTerms[0] instanceof OperatorTerm)) bonusTerms.unshift(new OperatorTerm({ operator: "+" }));
+      if (!(bonusTerms[0] instanceof foundry.dice.terms.OperatorTerm))
+        bonusTerms.unshift(new foundry.dice.terms.OperatorTerm({ operator: "+" }));
       this.terms.push(...bonusTerms);
       this._formula = this.constructor.getFormula(this.terms);
     }

@@ -69,6 +69,8 @@ export function initializeModuleIntegration() {
           ];
         }
       }
+
+      /* global dragRuler */
       dragRuler.registerSystem("pf1", Pf1SpeedProvider);
     });
   }

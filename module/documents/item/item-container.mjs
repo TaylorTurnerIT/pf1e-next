@@ -232,7 +232,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
       let allowed = (await item._preCreate(itemData, options, game.user)) ?? true;
       allowed &&= options.noHook || Hooks.call("preCreateItem", item, itemData, itemOptions, user.id);
       if (allowed === false) {
-        console.debug(`${vtt} | Item creation prevented during pre-create`);
+        console.debug(`PF1 | Item creation prevented during pre-create`);
         continue;
       }
 
@@ -276,7 +276,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
       let allowed = (await item._preDelete(context, user)) ?? true;
       allowed &&= context.noHook || Hooks.call(`preDelete${embeddedName}`, item, context, user.id);
       if (allowed === false) {
-        console.debug(`${vtt} | ${embeddedName} deletion prevented during pre-delete`);
+        console.debug(`PF1 | ${embeddedName} deletion prevented during pre-delete`);
         continue;
       }
 
@@ -315,7 +315,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
       let allowed = (await item._preUpdate(diff, options, user)) ?? true;
       allowed &&= options.noHook || Hooks.call(`preUpdate${embeddedName}`, item, diff, options, user.id);
       if (allowed === false) {
-        console.debug(`${vtt} | ${embeddedName} update prevented during pre-update`);
+        console.debug(`PF1 | ${embeddedName} update prevented during pre-update`);
         continue;
       }
 
