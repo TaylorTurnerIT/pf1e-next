@@ -516,6 +516,7 @@ export class ActorPF extends ActorBasePF {
       if (value === null) {
         ability.total = null;
         ability.base = null;
+        ability.undrained = null;
       } else {
         ability.undrained = value;
         ability.total = value - ability.drain;

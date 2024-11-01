@@ -254,7 +254,8 @@ export class ActorSheetPF extends ActorSheet {
     // Ability Scores
     for (const [a, abl] of Object.entries(context.system.abilities)) {
       abl.label = pf1.config.abilities[a];
-      abl.totalLabel = abl.total == null ? "-" : abl.total;
+      abl.enabled = abl.value !== null;
+      abl.totalLabel = abl.isNull ? "—" : abl.total;
     }
 
     // Armor Class
@@ -1520,30 +1521,40 @@ export class ActorSheetPF extends ActorSheet {
       case "abilityScore": {
         const abl = detail;
         const ability = system.abilities[detail] ?? {};
+
+        const hasAbility = ability.base !== null;
+
         paths.push(
           { path: `@abilities.${abl}.total`, value: ability.total, sign: false },
           { path: `@abilities.${abl}.value`, value: ability.value, sign: false },
-          { path: `@abilities.${abl}.mod`, value: ability.mod },
-          { path: `@abilities.${abl}.damage`, value: ability.damage, sign: false },
-          { path: `@abilities.${abl}.drain`, value: ability.drain, sign: false },
-          { path: `@abilities.${abl}.undrained`, value: ability.undrained, sign: false },
-          { path: `@abilities.${abl}.penalty`, value: ability.penalty, sign: false },
-          { path: `@abilities.${abl}.base`, value: ability.base, sign: false },
-          { path: `@abilities.${abl}.baseMod`, value: ability.baseMod }
+          { path: `@abilities.${abl}.mod`, value: ability.mod }
         );
 
-        sources.push(
-          { sources: getSource(`system.abilities.${abl}.total`) },
-          { sources: getSource(`system.abilities.${abl}.penalty`) },
-          {
-            label: game.i18n.localize("PF1.ModifierOnly"),
-            sources: getSource(`system.abilities.${abl}.mod`),
-          },
-          {
-            label: game.i18n.localize("PF1.CheckOnly"),
-            sources: getSource(`system.abilities.${abl}.checkMod`),
-          }
-        );
+        if (hasAbility) {
+          paths.push(
+            { path: `@abilities.${abl}.damage`, value: ability.damage, sign: false },
+            { path: `@abilities.${abl}.drain`, value: ability.drain, sign: false },
+            { path: `@abilities.${abl}.undrained`, value: ability.undrained, sign: false },
+            { path: `@abilities.${abl}.penalty`, value: ability.penalty, sign: false },
+            { path: `@abilities.${abl}.base`, value: ability.base, sign: false },
+            { path: `@abilities.${abl}.baseMod`, value: ability.baseMod }
+          );
+        }
+
+        if (hasAbility) {
+          sources.push(
+            { sources: getSource(`system.abilities.${abl}.total`) },
+            { sources: getSource(`system.abilities.${abl}.penalty`) },
+            {
+              label: game.i18n.localize("PF1.ModifierOnly"),
+              sources: getSource(`system.abilities.${abl}.mod`),
+            },
+            {
+              label: game.i18n.localize("PF1.CheckOnly"),
+              sources: getSource(`system.abilities.${abl}.checkMod`),
+            }
+          );
+        }
 
         notes = await getNotes(`abilityChecks.${abl}`);
         break;
