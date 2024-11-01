@@ -20,8 +20,28 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
    * @type {string}
    */
   get simplify() {
-    if (this.fn === "sizeRoll") {
-      return this.terms.at(-1);
+    switch (this.fn) {
+      case "sizeRoll":
+        return this.terms.at(-1).expression;
+      case "if": {
+        const cond = this.rolls[0];
+        if (!cond.isDeterministic) return this.expression;
+        if (cond.total !== 0) return this.terms[1];
+        return "0";
+      }
+      case "ifelse": {
+        const cond = this.rolls[0];
+        if (!cond.isDeterministic) return this.expression;
+        if (cond.total !== 0) return this.terms[1];
+        return this.terms[2];
+      }
+      case "lookup": {
+        const search = this.rolls[0];
+        if (!search.isDeterministic) return this.expression;
+        const offset = search.total;
+        const result = this.terms[offset + 1] ?? this.terms[1];
+        return result;
+      }
     }
     return this.expression;
   }
