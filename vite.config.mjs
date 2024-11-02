@@ -77,7 +77,7 @@ const config = defineConfig(({ command, mode }) => {
         // but the dev server would resolve them from the root instead of relative to the file
         less: {
           rootpath: command === "serve" ? "systems/pf1/" : "",
-          rewriteUrls: command === "serve" ? "all" : "off",
+          rewriteUrls: "off", // causes CSS paths to be malformed if set to anything else
         },
       },
     },
