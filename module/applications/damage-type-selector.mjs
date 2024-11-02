@@ -171,7 +171,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2
     const a = event.target.closest("[data-action]");
     const dt = a.dataset.id;
 
-    if (this.types.has(dt)) this.types.add(dt);
+    if (this.types.has(dt)) this.types.delete(dt);
     else this.types.add(dt);
 
     this.render();
