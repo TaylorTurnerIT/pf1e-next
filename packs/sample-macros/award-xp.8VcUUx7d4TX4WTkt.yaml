@@ -1,40 +1,28 @@
 _id: 8VcUUx7d4TX4WTkt
 _key: '!macros!8VcUUx7d4TX4WTkt'
 command: >-
-  // CONFIGURATION
+  /**
+   * Award XP to selected actors, or to preconfigured actors.
+   */
 
-  // If one or more tokens are selected, those will be used instead of the
-  listed actors
+  // Enter actor names here, e.g. ["Bob", "Sneazel", "Karen the Destroyer"]
 
-  // Leave the actorNames array empty to guess the players
-
-  // Example actorNames: `actorNames: ["Bob", "John"],`
-
-  const c = {
-    actorNames: [],
-  };
-
-  // END CONFIGURATION
+  let actors = [];
 
 
-  const tokens = canvas.tokens.controlled;
-
-  let actors = tokens.map(o => o.actor);
-
-  if (!actors.length && c.actorNames.length) actors = game.actors.filter(o =>
-  c.actorNames.includes(o.name));
-
-  if (!actors.length) actors = game.actors.filter(o => o.isPC);
-
-  actors = actors.filter(o => o.testUserPermission(game.user, 'OWNER'));
+  // END CONFIG
 
 
-  if (!actors.length) ui.notifications.warn('No applicable actor(s) found');
+  if (actors.length) actors = actors.map(actor =>
+  game.actors.getName(actor)).filter(a => !!a);
 
-  else {
-    const appCls = pf1.applications.ExperienceDistributor;
-    new appCls(actors).render(true);
-  }
+  if (!actors.length) actors = canvas.tokens.controlled.map((t) =>
+  t.actor).filter((a) => !!a);
+
+  if (!actors.length)
+    return ui.notifications.warn("No applicable actor(s) found");
+
+  new pf1.applications.ExperienceDistributor({ actors }).render(true);
 img: icons/svg/book.svg
 name: Award XP
 scope: global

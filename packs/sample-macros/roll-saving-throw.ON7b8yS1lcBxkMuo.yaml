@@ -2,63 +2,55 @@ _id: ON7b8yS1lcBxkMuo
 _key: '!macros!ON7b8yS1lcBxkMuo'
 author: T9i9xVjdkHeFZC72
 command: >-
-  // CONFIGURATION
+  /**
+   * Prompt for Saving Throw to roll.
+   * 
+   * If no predefined actors are set, actors to roll are chosen first by selected tokens.
+   * If no tokens are selected, configured character is used instead.
+   */
 
-  // Leave the actorNames array empty to guess the players
+  // Enter actor names here, e.g. ["Bob", "Sneazel", "Karen the Destroyer"]
 
-  // Example actorNames: `actorNames: ["Bob", "John"],`
+  let actors = [];
 
-  const c = {
-    actorNames: [],
-  };
-
-  // END CONFIGURATION
-
-
-  const tokens = canvas.tokens.controlled;
-
-  let actors = tokens.map(o => o.actor);
-
-  if (!actors.length && c.actorNames.length) actors = game.actors.filter(o =>
-  c.actorNames.includes(o.name));
-
-  if (!actors.length) actors = game.actors.filter(o => o.isPC &&
-  o.testUserPermission(game.user, "OWNER"));
-
-  actors = actors.filter(o => o.testUserPermission(game.user, "OWNER"));
+  const skipDialog = true;
 
 
-  if (!actors.length) ui.notifications.warn("No applicable actor(s) found");
+  // END CONFIG
 
-  else {
-    const _roll = async function(type) {
-      for (let a = 0; a < actors.length; a++) {
-        const o = actors[a];
-        await o.rollSavingThrow(type, { event: new MouseEvent({}), noSound: a > 0, });
-      }
-    };
 
-    const msg = `Choose a saving throw to roll for the following actor(s): <b>${actors.map(o => o.name).join("</b>, <b>")}</b>`;
+  if (actors.length) actors = actors.map(actor =>
+  game.actors.getName(actor)).filter(a => !!a);
 
-    new Dialog({
-      title: "Roll saving throw",
-      content: `<p>${msg}</p>`,
-      buttons: {
-        fort: {
-          label: "Fortitude",
-          callback: () => _roll("fort"),
-        },
-        ref: {
-          label: "Reflex",
-          callback: () => _roll("ref"),
-        },
-        will: {
-          label: "Will",
-          callback: () => _roll("will"),
-        },
-      },
-    }).render(true);
-  }
+  if (!actors.length) actors = canvas.tokens.controlled.map(t =>
+  t.actor).filter(a => !!a);
+
+  if (!actors.length && game.user.character) actors.push(game.user.character);
+
+  if (!actors.length) return ui.notifications.warn("No applicable actor(s)
+  found");
+
+
+  const msg = `Choose a saving throw to roll for the following actor(s):
+  <b>${actors.map(o => o.name).join("</b>, <b>")}</b>`;
+
+
+  const rollSaves = (type) => actors.forEach((actor, i) =>
+  actor.rollSavingThrow(type, { skipDialog, noSound: i > 0 }));
+
+
+  const save = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Roll saving throw" },
+    content: `<p>${msg}</p>`,
+    buttons: [
+      { label: "Fortitude", action: "fort", icon: "fa-solid fa-heart-pulse" },
+      { label: "Reflex", action: "ref", icon: "fa-solid fa-person-running" },
+      { label: "Will", action: "will", icon: "fa-solid fa-brain" },
+    ]
+  });
+
+
+  if (save) rollSaves(save);
 img: systems/pf1/icons/feats/diehard.jpg
 name: Roll Saving Throw
 scope: global
