@@ -1,0 +1,25 @@
+_id: TN4EcG5WwQQPzl51
+_key: '!items!TN4EcG5WwQQPzl51'
+img: icons/skills/melee/hand-grip-staff-teal.webp
+name: Extra Focus Power
+system:
+  description:
+    value: >-
+      <p><em>You gain an additional focus power from your
+      implements.</em></p><p><strong>Prerequisites</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.F7PCKVItCxiXoBi6]{Focus power}
+      class feature.</p><p><strong>Benefit</strong>: You gain one additional
+      focus power from among those available from your chosen implement schools.
+      You must select a power for which you normally
+      qualify.</p><p><strong>Special</strong>: You can choose this feat once for
+      every implement school you know, up to a maximum of seven times at 18th
+      level. Each time you do, you must choose a different focus power. If you
+      have selected the same implement school more than once, you can select a
+      focus power from that school once for each time you selected that
+      school.</p>
+  sources:
+    - id: PZO1132
+      pages: '133'
+  tags:
+    - General
+type: feat

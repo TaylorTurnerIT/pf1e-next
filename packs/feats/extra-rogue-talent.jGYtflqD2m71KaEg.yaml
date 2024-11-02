@@ -15,4 +15,6 @@ system:
   sources:
     - id: PZO1115
       pages: '160'
+  tags:
+    - General
 type: feat

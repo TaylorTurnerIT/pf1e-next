@@ -1,0 +1,21 @@
+_id: 3KKtUz4ayCMaHeXQ
+_key: '!items!3KKtUz4ayCMaHeXQ'
+img: icons/creatures/claws/claw-straight-brown.webp
+name: Extra Feature
+system:
+  description:
+    value: >-
+      <p>You are an exceptional
+      shapechanger.</p><p><strong>Prerequisites</strong>: Con 13,
+      @UUID[Compendium.pf1.races.Item.apWl6JIJ8U8p0azq]{skinwalker}.</p><p><strong>Benefit</strong>:
+      When you change shape to your bestial form, you may choose one additional
+      feature from those listed in your shapechange ability and gain that
+      benefit while in bestial form.</p><p><strong>Special</strong>: You can
+      gain this feat multiple times. Its effects stack.</p>
+  sources:
+    - id: PZO9439
+      pages: '7'
+  tags:
+    - General
+    - Skinwalker
+type: feat
