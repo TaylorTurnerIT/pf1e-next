@@ -1,7 +1,13 @@
-import { HealthConfig, HealthConfigModel } from "../applications/settings/health.mjs";
-import { ExperienceConfig, ExperienceConfigModel } from "../applications/settings/experience.mjs";
-import { IntegrationConfig, IntegrationModel } from "module/applications/settings/integration.mjs";
-import { PerformanceConfig, PerformanceModel } from "module/applications/settings/performance.mjs";
+import {
+  ExperienceConfig,
+  ExperienceConfigModel,
+  HealthConfig,
+  HealthConfigModel,
+  IntegrationConfig,
+  IntegrationConfigModel,
+  PerformanceConfig,
+  PerformanceConfigModel,
+} from "@app/settings/_module.mjs";
 
 export function registerSystemSettings() {
   /**
@@ -78,8 +84,8 @@ export function registerSystemSettings() {
   });
 
   game.settings.register("pf1", "integration", {
-    type: IntegrationModel,
-    default: new IntegrationModel(),
+    type: IntegrationConfigModel,
+    default: new IntegrationConfigModel(),
     scope: "world",
     config: false,
     requiresReload: true,
@@ -96,8 +102,8 @@ export function registerSystemSettings() {
 
   game.settings.register("pf1", "performance", {
     scope: "client",
-    default: new PerformanceModel(),
-    type: PerformanceModel,
+    default: new PerformanceConfigModel(),
+    type: PerformanceConfigModel,
     config: false,
   });
 

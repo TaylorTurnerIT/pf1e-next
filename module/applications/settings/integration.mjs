@@ -1,6 +1,6 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
-export class IntegrationModel extends foundry.abstract.DataModel {
+export class IntegrationConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -18,11 +18,10 @@ export class IntegrationModel extends foundry.abstract.DataModel {
 export class IntegrationConfig extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {
     configKey: "integration",
-    position: {
-      width: 460,
-    },
+    phraseKey: "PF1.Application.Settings.Integration",
+    model: IntegrationConfigModel,
     window: {
-      title: "PF1.Application.Settings.Integration.Title",
+      icon: "fa-solid fa-check-to-slot",
     },
   };
 
@@ -40,14 +39,19 @@ export class IntegrationConfig extends AbstractSettingsApplication {
   /**
    * @inheritDoc
    * @internal
-   * @async
+   * @param {string} partId
+   * @param {ApplicationRenderContext} context
+   * @returns {Promise<ApplicationRenderContext>}
    */
-  async _prepareContext() {
-    return {
-      ...(await super._prepareContext()),
-      settings: game.settings.get("pf1", "integration"),
+  async _preparePartContext(partId, context) {
+    context = await super._preparePartContext(partId, context);
+    if (partId !== "form") return context;
+
+    Object.assign(context, {
       dsnFound: game.modules.get("dice-so-nice")?.active,
       drFound: game.modules.get("drag-ruler")?.active,
-    };
+    });
+
+    return context;
   }
 }

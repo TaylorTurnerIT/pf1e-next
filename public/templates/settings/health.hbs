@@ -1,6 +1,6 @@
 <section class="form-body">
   {{! Base Tab }}
-  <section class="tab active" data-group="primary" data-tab="base">
+  <section class="tab {{tabs.base.cssClass}}" data-group="{{tabs.base.group}}" data-tab="{{tabs.base.id}}">
     <p class="hint">
       {{localize 'PF1.Application.Settings.Health.Instructions'}}
     </p>
@@ -18,7 +18,7 @@
         {{localize "PF1.Application.Settings.Health.CanMaximize"}}
       </label>
 
-      {{#each hitdice}}
+      {{#each settings.hitdice}}
         <label class="index">
           {{localize label}}
         </label>
@@ -53,7 +53,7 @@
         {{localize "PF1.Application.Settings.Health.MaximizedLimit"}}
       </label>
       <div class="form-fields">
-        <input id="maximize-hd-limit" type="number" data-dtype="Number" value="{{maximized}}" min="0" step="1">
+        <input id="maximize-hd-limit" type="number" data-dtype="Number" value="{{settings.maximized}}" min="0" step="1">
       </div>
     </div>
 
@@ -62,7 +62,7 @@
         {{localize 'PF1.Application.Settings.Health.Rounding'}}
       </label>
       <select id="health-rounding" name="rounding">
-        {{selectOptions healthRounding selected=rounding localize=true}}
+        {{selectOptions model.healthRoundingOptions selected=settings.rounding localize=true}}
       </select>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.RoundingHint'}}
@@ -74,7 +74,7 @@
         {{localize 'PF1.Application.Settings.Health.Continuity'}}
       </label>
       <select id="health-continuity" name="continuous" data-dtype="Boolean">
-        {{selectOptions healthContinuity selected=continuous localize=true}}
+        {{selectOptions model.healthContinuityOptions selected=settings.continuous localize=true}}
       </select>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.ContinuityHint'}}
@@ -83,13 +83,13 @@
   </section>
 
   {{! Variant Rules Tab }}
-  <section class="tab" data-group="primary" data-tab="variants">
+  <section class="tab {{tabs.variant.cssClass}}" data-group="{{tabs.variant.group}}" data-tab="{{tabs.variant.id}}">
     {{! Wounds & Vigor }}
     <div class="form-group">
       <label for="pc-use-wounds-and-vigor">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.PC'}}
       </label>
-      <input id="pc-use-wounds-and-vigor" type="checkbox" {{checked variants.pc.useWoundsAndVigor}}
+      <input id="pc-use-wounds-and-vigor" type="checkbox" {{checked settings.variants.pc.useWoundsAndVigor}}
              name="variants.pc.useWoundsAndVigor" data-conflict="#pc-use-wound-thresholds">
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.PCHint'}}
@@ -100,7 +100,7 @@
       <label for="npc-use-wounds-and-vigor">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.NPC'}}
       </label>
-      <input id="npc-use-wounds-and-vigor" type="checkbox" {{checked variants.npc.useWoundsAndVigor}}
+      <input id="npc-use-wounds-and-vigor" type="checkbox" {{checked settings.variants.npc.useWoundsAndVigor}}
              name="variants.npc.useWoundsAndVigor" data-conflict="#npc-use-wound-thresholds">
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.NPCHint'}}
@@ -116,7 +116,7 @@
       </label>
       <select id="pc-use-wound-thresholds" data-dtype="Number"
               name="variants.pc.useWoundThresholds" data-conflict="#pc-use-wounds-and-vigor">
-        {{selectOptions woundThesholdOptions selected=variants.pc.useWoundThresholds}}
+        {{selectOptions model.woundThresholdOptions selected=settings.variants.pc.useWoundThresholds}}
       </select>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundThresholds.PCHint'}}
@@ -133,7 +133,7 @@
       </label>
       <select id="npc-use-wound-thresholds" data-dtype="Number"
               name="variants.npc.useWoundThresholds" data-conflict="#npc-use-wounds-and-vigor">
-        {{selectOptions woundThesholdOptions selected=variants.npc.useWoundThresholds}}
+        {{selectOptions model.woundThresholdOptions selected=settings.variants.npc.useWoundThresholds}}
       </select>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundThresholds.NPCHint'}}

@@ -4,8 +4,8 @@
       {{localize "PF1.Application.Settings.Experience.Disable"}}
     </label>
     <div class="form-fields">
-      <input type="checkbox" id="disable-experience-tracking" name="disable" data-hide-on="1"
-             data-dtype="Boolean" {{checked settings.disable}} data-hide="#experience-details">
+      <input type="checkbox" id="disable-experience-tracking" name="disable"
+             data-dtype="Boolean" {{checked settings.disable}}>
     </div>
     <p class="hint">
       {{localize "PF1.Application.Settings.Experience.DisableHint"}}
@@ -18,8 +18,8 @@
         {{localize "PF1.Application.Settings.Experience.Track.Label"}}
       </label>
       <div class="form-fields">
-        <select name="track" id="xp-track" data-hide="#experience-custom" data-show-on="custom">
-          {{selectOptions progressionOptions selected=settings.track localize=true}}
+        <select name="track" id="xp-track">
+          {{selectOptions model.progressionOptions selected=settings.track localize=true}}
         </select>
       </div>
       <p class="hint">

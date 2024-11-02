@@ -10,7 +10,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: AbstractSettingsApplication._save,
+      handler: this._save,
       submitOnChange: false,
       closeOnSubmit: true,
       submitOnClose: false,
@@ -20,8 +20,24 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
       minimizable: false,
       resizable: false,
     },
+    actions: {
+      resetForm: this._onFormReset,
+    },
+    position: {
+      width: 520,
+    },
     sheetConfig: false,
   };
+
+  /* -------------------------------------------- */
+
+  /**
+   *
+   * @return {string}
+   */
+  get title() {
+    return game.i18n.localize(this.options.phraseKey + ".Title");
+  }
 
   /* -------------------------------------------- */
 
@@ -43,18 +59,73 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
     return options;
   }
 
+  /* -------------------------------------------- */
+
   /**
    * @inheritDoc
    * @internal
-   * @async
+   * @param {RenderOptions} options
    */
-  async _prepareContext() {
-    return {
-      buttons: [
-        { type: "submit", label: "PF1.Save", icon: "far fa-save" },
-        { type: "reset", action: "reset", label: "PF1.Reset", icon: "far fa-undo" },
-      ],
-    };
+  async _prepareContext(options) {
+    if (!this.settings) {
+      const settings = game.settings.get("pf1", this.options.configKey);
+      this.settings = new this.options.model(settings.toObject());
+    }
+
+    return {};
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @inheritDoc
+   * @internal
+   * @param {string} partId
+   * @param {ApplicationRenderContext} context
+   * @returns {Promise<ApplicationRenderContext>}
+   */
+  async _preparePartContext(partId, context) {
+    switch (partId) {
+      case "form":
+        {
+          Object.assign(context, {
+            activeTab: this.tabGroups.primary,
+            settings: this.settings,
+            model: this.options.model,
+            schema: this.options.model?.defineSchema(),
+            config: pf1.config,
+            const: pf1.const,
+          });
+        }
+        break;
+
+      case "footer":
+        {
+          context.buttons = [
+            { type: "button", label: "SETTINGS.Reset", icon: "fa-solid fa-sync", action: "resetForm" },
+            { type: "submit", label: "SETTINGS.Save", icon: "fa-solid fa-save" },
+          ];
+        }
+        break;
+
+      default:
+        break;
+    }
+
+    if (["form", "tabs"].includes(partId)) {
+      context.tabs = this.tabs?.primary || {};
+      for (const [id, tab] of Object.entries(context.tabs)) {
+        const active = this.tabGroups.primary === id;
+        Object.assign(tab, {
+          id,
+          group: "primary",
+          active,
+          cssClass: active ? "active" : "",
+        });
+      }
+    }
+
+    return context;
   }
 
   /* -------------------------------------------- */
@@ -68,22 +139,9 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
    * @returns {void}
    */
   _onChangeForm(formConfig, event) {
-    this._updateSliderInputs(event);
-    this._updateConflicts(event);
-    this._updateHiddenElements(event);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Attach hooks to rendered HTML.
-   *
-   * @param {ApplicationRenderContext} context      Prepared context data
-   * @param {RenderOptions} options                 Provided render options
-   * @protected
-   */
-  _onRender(context, options) {
-    this.element.addEventListener("reset", this._onFormReset.bind(this));
+    const input = event.target.closest("input, select, textarea");
+    this.settings.updateSource({ [input.name]: input.type === "checkbox" ? input.checked : input.value });
+    this.render({ parts: ["form"] });
   }
 
   /* -------------------------------------------- */
@@ -92,95 +150,13 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
    * The event handler that is fired when the form is reset to its original values
    *
    * @internal
-   * @param {Event} event                               The triggering event
-   * @returns {void}
+   * @param {Event} event - The triggering event
+   * @returns {Promise<void>}
    */
-  _onFormReset(event) {
-    // Delay execution to fire _after_ form has been reset
-    setTimeout(() => {
-      this._updateSliderInputs(event);
-      this._updateConflicts(event);
-      this._updateHiddenElements(event);
-    }, 1);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Display conflic warnings based on the value of inputs.
-   *
-   * @param {Event} event
-   * @private
-   */
-  _updateConflicts(event) {
-    const conflictElements = this.element.querySelectorAll("[data-conflict]");
-    const seenElements = [];
-
-    for (const element of conflictElements) {
-      if (seenElements.includes(element)) continue;
-
-      const conflictSelector = element.getAttribute("data-conflict");
-      const conflictElement = this.element.querySelector(conflictSelector);
-
-      let value = element.matches('input[type="checkbox"') ? +element.checked : element.value;
-      let conflictValue = conflictElement.matches('input[type="checkbox"')
-        ? +conflictElement.checked
-        : conflictElement.value;
-
-      [value, conflictValue] = [value, conflictValue].map((v) => (isNaN(v) ? v : parseInt(v)));
-
-      const warningContainer =
-        element.closest(".form-group").querySelector(".conflict-warning") ||
-        conflictElement.closest(".form-group").querySelector(".conflict-warning");
-
-      warningContainer.classList[!!value && !!conflictValue ? "remove" : "add"]("hidden");
-
-      seenElements.push(element, conflictElement);
-    }
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Hide form components based on the value of inputs.
-   *
-   * @param {Event} event
-   * @private
-   */
-  _updateHiddenElements(event) {
-    const hidingElements = this.element.querySelectorAll("[data-hide]");
-    for (const element of hidingElements) {
-      const value = element.matches('input[type="checkbox"]') ? +element.checked : element.value;
-      const hideOnValue = element.dataset.hideOn?.split(",") || [];
-      const showOnValue = element.dataset.showOn?.split(",") || [];
-
-      const hideSelector = element.dataset.hide;
-      const hideElement = this.element.querySelector(hideSelector);
-
-      const shouldShow =
-        (hideOnValue.length ? !hideOnValue.includes(`${value}`) : true) &&
-        (showOnValue.length ? showOnValue.includes(`${value}`) : true) &&
-        (hideOnValue.length && showOnValue.length ? `${value}` !== "0" : true);
-
-      hideElement.classList[!shouldShow ? "add" : "remove"]("hidden");
-    }
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Re-renders all slider input values
-   *
-   * @param {Event} event
-   * @private
-   */
-  _updateSliderInputs(event) {
-    const sliders = this.element.querySelectorAll("input[type=range]");
-    for (const slider of sliders) {
-      const value = slider.value;
-      const valueSpan = slider.closest(".form-slider")?.querySelector(".range-value");
-      if (valueSpan) valueSpan.innerText = value;
-    }
+  static async _onFormReset(event) {
+    this.settings = new this.options.model();
+    ui.notifications.info(game.i18n.localize(this.options.phraseKey + ".Reset"));
+    this.render({ parts: ["form"] });
   }
 
   /* -------------------------------------------- */
@@ -198,7 +174,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
    */
   static async _save(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
-    game.settings.set("pf1", this.options.configKey, formData);
+    await game.settings.set("pf1", this.options.configKey, formData);
   }
 }
 
@@ -210,42 +186,109 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
  */
 export class AbstractSplitSettingsApplication extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {
-    ...AbstractSettingsApplication.DEFAULT_OPTIONS,
     form: {
-      handler: AbstractSplitSettingsApplication._save,
-      submitOnChange: false,
-      closeOnSubmit: true,
-      submitOnClose: false,
+      handler: this._save,
+    },
+    actions: {
+      resetForm: this._onFormReset,
     },
   };
 
+  tabGroups = { primary: "player" };
+
+  tabs = {
+    primary: {
+      player: {
+        icon: "fas fa-user",
+        label: "PF1.Application.Settings.Player",
+      },
+      world: {
+        icon: "fas fa-globe",
+        label: "PF1.Application.Settings.World",
+      },
+    },
+  };
+
+  /* -------------------------------------------- */
+
+  /**
+   * @inheritDoc
+   * @internal
+   */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
     if (!game.user.isGM) {
+      // If we're not a GM, remove the tabs part
       options.parts.shift();
     }
   }
 
-  _prepareContext() {
-    return {
-      ...super._prepareContext(),
+  /* -------------------------------------------- */
+
+  /**
+   * @inheritDoc
+   * @internal
+   * @param {string} partId
+   * @param {ApplicationRenderContext} context
+   * @returns {Promise<ApplicationRenderContext>}
+   */
+  async _preparePartContext(partId, context) {
+    context = await super._preparePartContext(partId, context);
+    if (partId !== "form") return context;
+
+    delete context.settings;
+    delete context.model;
+    delete context.fields;
+
+    Object.assign(context, {
+      player: this.playerSettings,
+      playerModel: this.options.playerModel,
+      playerSchema: this.options.playerModel.defineSchema(),
+      world: this.worldSettings,
+      worldModel: this.options.worldModel,
+      worldSchema: this.options.worldModel.defineSchema(),
       isGM: game.user.isGM,
-      tabs: [
-        {
-          id: "player",
-          icon: "fas fa-user",
-          label: "PF1.Application.Settings.Player",
-          group: "primary",
-          cssClass: "active",
-        },
-        {
-          id: "world",
-          icon: "fas fa-globe",
-          label: "PF1.Application.Settings.World",
-          group: "primary",
-        },
-      ],
-    };
+    });
+
+    return context;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @inheritDoc
+   * @internal
+   */
+  async _prepareContext(options) {
+    if (!this.settings) {
+      const playerSettings = game.settings.get("pf1", this.options.configKey);
+      this.playerSettings = new this.options.playerModel(playerSettings.toObject());
+      if (game.user.isGM) {
+        const worldSettings = game.settings.get("pf1", this.options.worldConfigKey);
+        this.worldSettings = new this.options.worldModel(worldSettings.toObject());
+      }
+      this.settings = true;
+    }
+
+    return super._prepareContext(options);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * The event handler that is fired when the form is reset to its original values
+   *
+   * @internal
+   * @param {Event} event - The triggering event
+   * @returns {Promise<void>}
+   */
+  async _onFormReset(event) {
+    this.playerSettings = new this.options.playerModel();
+    if (game.user.isGM) {
+      this.worldSettings = new this.options.worldModel();
+    }
+    ui.notifications.info(game.i18n.localize(this.options.phraseKey + ".Reset"));
+    this.render({ parts: ["form"] });
   }
 
   /* -------------------------------------------- */
@@ -264,9 +307,9 @@ export class AbstractSplitSettingsApplication extends AbstractSettingsApplicatio
   static async _save(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
 
-    game.settings.set("pf1", this.options.configKey, formData.player);
+    await game.settings.set("pf1", this.options.configKey, formData.player);
     if (game.user.isGM) {
-      game.settings.set("pf1", this.options.worldConfigKey, formData.world);
+      await game.settings.set("pf1", this.options.worldConfigKey, formData.world);
     }
   }
 }

@@ -2660,6 +2660,7 @@
           "Title": "Module Integration",
           "Label": "Configure Integration",
           "Hint": "Alter which modules the system adds special functionality for.",
+          "Reset": "Reset Integration configuration to default values.",
           "Modules": {
             "dice-so-nice": {
               "Label": "Dice So Nice",
@@ -2679,6 +2680,7 @@
           "Title": "Performance Configuration",
           "Button": "Performance Settings",
           "Hint": "Adjust performance impacting settings.",
+          "Reset": "Reset Performance configuration to default values.",
           "Options": {
             "reachLimit": {
               "Label": "Reach highlight limit",
@@ -2690,6 +2692,7 @@
           "Title": "Health Configuration",
           "Label": "Configure Health",
           "Hint": "Configure health computations for actors.",
+          "Reset": "Reset Health configuration to default values.",
 
           "TabBase": "Base",
           "TabVariant": "Variant Rules",
@@ -2743,6 +2746,7 @@
           "Name": "Experience Configuration",
           "Label": "Configure Experience",
           "Hint": "Configure aspects about leveling up.",
+          "Reset": "Reset Experience configuration to default values.",
 
           "Track": {
             "Label": "Experience Track",
@@ -2760,47 +2764,6 @@
           "DisableHint": "Disables experience tracking features from the system, such as experience bars, level up detection, XP thresholds, etc.",
           "Distributor": "Open XP Distributor",
           "DistributorHint": "Opens the XP distributor on combat end unless Shift is held when the combat's deletion is confirmed"
-        },
-        "Tooltip": {
-          "Title": "Token Tooltip Configuration",
-          "Label": "Token Tooltip",
-          "Name": "Token Tooltip Configuration",
-          "Hint": "Change tooltip settings",
-          "Anchor": "Tooltip Anchor",
-          "Offset": "Tooltip Offset",
-          "MaxPortraitSize": "Maximum Portrait Size",
-          "Disable": "Disable Tooltips",
-          "HideWithoutKey": "Hide unless {key} is held",
-          "Hide": {
-            "Portraits": "Hide Portraits"
-          }
-        },
-        "TooltipWorld": {
-          "Title": "Token Tooltip World Configuration",
-          "Name": "Token Tooltip World Configuration",
-          "Label": "World Configuration",
-          "Hint": "Change tooltip settings for all users",
-          "Disable": "Disable Tooltips",
-          "Hide": {
-            "Portraits": "Hide Portraits",
-            "Held": "Hide Held items",
-            "HeldHint": "Hide Held items from all players",
-            "Armor": "Hide Armor",
-            "ArmorHint": "Hide Armor from all players",
-            "Buffs": "Hide Buffs",
-            "BuffsHint": "Hide Buffs from all players",
-            "Conditions": "Hide Conditions",
-            "ConditionsHint": "Hide Conditions from all players",
-            "Clothing": "Hide Clothing",
-            "ClothingHint": "Hide Clothing from all players",
-            "ActorName": {
-              "ByDisposition": "Hide name by disposition",
-              "ByDispositionHint": "Hide name from all players when token disposition is worse than configured.",
-              "MinimumPermission": "Name minimum permission",
-              "MinimumPermissionHint": "Minimum ownership level needed to see real token name.",
-              "Replacement": "Hidden Replacement Name"
-            }
-          }
         }
       },
       "GetNumber": {

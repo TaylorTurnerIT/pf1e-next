@@ -1,6 +1,6 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
-export class PerformanceModel extends foundry.abstract.DataModel {
+export class PerformanceConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -18,11 +18,10 @@ export class PerformanceModel extends foundry.abstract.DataModel {
 export class PerformanceConfig extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {
     configKey: "performance",
-    position: {
-      width: 520,
-    },
+    phraseKey: "PF1.Application.Settings.Performance",
+    model: PerformanceConfigModel,
     window: {
-      title: "PF1.Application.Settings.Performance.Title",
+      icon: "fa-solid fa-gauge",
     },
   };
 
@@ -34,20 +33,4 @@ export class PerformanceConfig extends AbstractSettingsApplication {
       template: "templates/generic/form-footer.hbs",
     },
   };
-
-  /* -------------------------------------------- */
-
-  /**
-   * @inheritDoc
-   * @internal
-   * @async
-   */
-  async _prepareContext() {
-    const settings = game.settings.get("pf1", "performance");
-    return {
-      ...(await super._prepareContext()),
-      settings,
-      model: settings.constructor.defineSchema(),
-    };
-  }
 }

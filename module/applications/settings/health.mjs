@@ -44,7 +44,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    * @returns {object} -
    */
   getClassHD(item) {
-    const subtype = item.system.subType;
     switch (item.system.subType) {
       case "npc":
         return this.hitdice.NPC;
@@ -63,11 +62,26 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
     return super.migrateData(source);
   }
 
-  static get woundThesholdOptions() {
+  static get woundThresholdOptions() {
     return {
       0: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Disabled"),
       1: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Normal"),
       2: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Gritty"),
+    };
+  }
+
+  static get healthRoundingOptions() {
+    return {
+      up: "PF1.Application.Settings.Health.RoundingUp",
+      nearest: "PF1.Application.Settings.Health.RoundingNearest",
+      down: "PF1.Application.Settings.Health.RoundingDown",
+    };
+  }
+
+  static get healthContinuityOptions() {
+    return {
+      true: "PF1.Application.Settings.Health.Continuous",
+      false: "PF1.Application.Settings.Health.Discrete",
     };
   }
 }
@@ -75,11 +89,10 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
 export class HealthConfig extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {
     configKey: "healthConfig",
-    position: {
-      width: 480,
-    },
+    phraseKey: "PF1.Application.Settings.Health",
+    model: HealthConfigModel,
     window: {
-      title: "PF1.Application.Settings.Health.Title",
+      icon: "fas fa-heartbeat",
     },
   };
 
@@ -95,58 +108,45 @@ export class HealthConfig extends AbstractSettingsApplication {
     },
   };
 
+  tabGroups = { primary: "base" };
+
+  tabs = {
+    primary: {
+      base: {
+        icon: "fas fa-heartbeat",
+        label: "PF1.Application.Settings.Health.TabBase",
+      },
+      variant: {
+        icon: "fas fa-prescription-bottle-alt",
+        label: "PF1.Application.Settings.Health.TabVariant",
+      },
+    },
+  };
+
   /* -------------------------------------------- */
 
   /**
    * @inheritDoc
    * @internal
-   * @async
+   * @param {string} partId
+   * @param {ApplicationRenderContext} context
+   * @returns {Promise<ApplicationRenderContext>}
    */
-  async _prepareContext() {
-    this.healthConfig ??= new HealthConfigModel(game.settings.get("pf1", "healthConfig").toObject());
+  async _preparePartContext(partId, context) {
+    context = await super._preparePartContext(partId, context);
+    if (partId !== "form") return context;
 
-    const context = {
-      ...this.healthConfig,
-      woundThesholdOptions: HealthConfigModel.woundThesholdOptions,
-      healthRounding: {
-        up: "PF1.Application.Settings.Health.RoundingUp",
-        nearest: "PF1.Application.Settings.Health.RoundingNearest",
-        down: "PF1.Application.Settings.Health.RoundingDown",
+    Object.assign(context, {
+      showWoundsVigorWarning: {
+        pc: this.settings.variants.pc.useWoundsAndVigor && this.settings.variants.pc.useWoundThresholds !== 0,
+        npc: this.settings.variants.npc.useWoundsAndVigor && this.settings.variants.npc.useWoundThresholds !== 0,
       },
-      healthContinuity: {
-        true: "PF1.Application.Settings.Health.Continuous",
-        false: "PF1.Application.Settings.Health.Discrete",
-      },
-    };
+    });
 
-    for (const [hdId, hdData] of Object.entries(context.hitdice)) {
+    for (const [hdId, hdData] of Object.entries(context.settings.hitdice)) {
       hdData.label = `PF1.Application.Settings.Health.Class.${hdId.toLowerCase()}`;
     }
 
-    return {
-      ...(await super._prepareContext()),
-      ...context,
-      showWoundsVigorWarning: {
-        pc: this.healthConfig.variants.pc.useWoundsAndVigor && this.healthConfig.variants.pc.useWoundThresholds !== 0,
-        npc:
-          this.healthConfig.variants.npc.useWoundsAndVigor && this.healthConfig.variants.npc.useWoundThresholds !== 0,
-      },
-      model: this.healthConfig.constructor.defineSchema(),
-      tabs: [
-        {
-          id: "base",
-          icon: "fas fa-heartbeat",
-          label: "PF1.Application.Settings.Health.TabBase",
-          group: "primary",
-          cssClass: "active",
-        },
-        {
-          id: "variants",
-          icon: "fas fa-prescription-bottle-alt",
-          label: "PF1.Application.Settings.Health.TabVariant",
-          group: "primary",
-        },
-      ],
-    };
+    return context;
   }
 }
