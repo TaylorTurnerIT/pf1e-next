@@ -3313,7 +3313,7 @@ export class ActorPF extends ActorBasePF {
     }
     const rollData = this.getRollData();
 
-    const formatTextNotes = (notes) => acNotes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
+    const formatTextNotes = (notes) => notes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
 
     // Add contextual AC notes
     const acNotes = await this.getContextNotesParsed("ac", { rollData });
