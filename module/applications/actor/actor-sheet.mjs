@@ -15,59 +15,60 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * This sheet is an Abstract layer which is not used.
  */
 export class ActorSheetPF extends ActorSheet {
-  constructor(...args) {
-    super(...args);
+  /**
+   * Track the set of item filters which are applied
+   *
+   * @protected
+   * @internal
+   * @type {Record<string, Record<string, Set<string>>>}
+   */
+  _filters = {
+    sections: {},
+    search: {},
+  };
 
-    /**
-     * Track the set of item filters which are applied
-     *
-     * @type {Set}
-     */
-    this._filters = {
-      sections: {},
-      search: {},
-    };
+  /** Item search */
+  searchCompositioning = false; // for IME
+  searchRefresh = true; // Lock out same term search unless sheet also refreshes
+  searchDelay = 250; // arbitrary ?ms for arbitrarily decent reactivity; MMke this configurable?
+  searchDelayEvent = null; // setTimeout id
+  effectiveSearch = {}; // prevent searching the same thing
 
-    /** Item search */
-    this.searchCompositioning = false; // for IME
-    this.searchRefresh = true; // Lock out same term search unless sheet also refreshes
-    this.searchDelay = 250; // arbitrary ?ms for arbitrarily decent reactivity; MMke this configurable?
-    this.searchDelayEvent = null; // setTimeout id
-    this.effectiveSearch = {}; // prevent searching the same thing
+  /**
+   * Track item updates from the actor sheet.
+   *
+   * @internal
+   * @private
+   * @type {object[]}
+   */
+  _itemUpdates = [];
 
-    /**
-     * Track item updates from the actor sheet.
-     *
-     * @property
-     * @private
-     * @type {object[]}
-     */
-    this._itemUpdates = [];
+  /**
+   * Track hidden elements of the sheet.
+   *
+   * @internal
+   * @private
+   * @type {Record<string, boolean>}
+   */
+  _hiddenElems = {};
 
-    /**
-     * Track hidden elements of the sheet.
-     *
-     * @property
-     */
-    this._hiddenElems = {};
+  /**
+   * Whether the skills are currently locked.
+   *
+   * @private
+   * @internal
+   * @type {boolean}
+   */
+  _skillsLocked = true;
 
-    /**
-     * Whether the skills are currently locked.
-     *
-     * @property
-     * @private
-     * @type {boolean}
-     */
-    this._skillsLocked = true;
-
-    /**
-     * IDs of expanded items.
-     *
-     * @private
-     * @type {string[]}
-     */
-    this._expandedItems = [];
-  }
+  /**
+   * IDs of expanded items.
+   *
+   * @internal
+   * @private
+   * @type {Array<string>}
+   */
+  _expandedItems = [];
 
   /** @override */
   static get defaultOptions() {
@@ -993,6 +994,7 @@ export class ActorSheetPF extends ActorSheet {
 
     // Display defenses
     html.find(".generic-defenses .rollable").click((ev) => {
+      ev.preventDefault();
       this.actor.displayDefenseCard({ token: this.token });
     });
 
