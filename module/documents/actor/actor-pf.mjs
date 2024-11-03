@@ -64,36 +64,6 @@ export class ActorPF extends ActorBasePF {
     this.containerItems ??= [];
   }
 
-  /**
-   * @internal
-   * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {User} user
-   */
-  async _preCreate(data, context, user) {
-    await super._preCreate(data, context, user);
-
-    const updates = this.preCreateData(data, context, user);
-
-    if (Object.keys(updates).length) this.updateSource(updates);
-  }
-
-  /**
-   * Meant to be overridden.
-   *
-   * @abstract
-   * @protected
-   * @augments _preCreate
-   * @param data
-   * @param options
-   * @param userId
-   * @returns {object} Update data to replace with.
-   */
-  preCreateData(data, options, userId) {
-    return {};
-  }
-
   /* -------------------------------------------- */
 
   /**

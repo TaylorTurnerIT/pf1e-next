@@ -85,10 +85,6 @@ export class ItemPF extends ItemBasePF {
       for (const c of changes) c._id = ids.pop();
       this.updateSource({ "system.changes": changes });
     }
-
-    const updates = this.preCreateData(data, context, user);
-
-    if (Object.keys(updates).length) this.updateSource(updates);
   }
 
   /**
@@ -103,20 +99,6 @@ export class ItemPF extends ItemBasePF {
   static _adjustNewItem(item, data, override = false) {}
 
   /**
-   * Meant to be overridden.
-   *
-   * {@inheritDoc _preCreate}
-   *
-   * @param data
-   * @param options
-   * @param user
-   * @returns {object} Update data to replace with.
-   */
-  preCreateData(data, options, user) {
-    return {};
-  }
-
-  /**
    * @override
    * @param {object} data - Creation data
    * @param {object} context - Creation context options
@@ -125,7 +107,6 @@ export class ItemPF extends ItemBasePF {
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
-    const actor = this.actor;
     if (userId !== game.user.id) return;
 
     if (this.isActive) {

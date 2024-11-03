@@ -54,6 +54,18 @@ export class ItemSpellPF extends ItemPF {
         foundry.utils.setProperty(item._source, "system.preparation.max", 1);
       }
     }
+
+    // Swap non-psychic components for psychic ones
+    if (this.spellbook?.psychic === true) {
+      if (this.system.components?.verbal === true) {
+        foundry.utils.setProperty(item._source, "components.verbal", false);
+        foundry.utils.setProperty(item._source, "components.thought", true);
+      }
+      if (this.system.components?.somatic === true) {
+        foundry.utils.setProperty(item._source, "components.somatic", false);
+        foundry.utils.setProperty(item._source, "components.emotion", true);
+      }
+    }
   }
 
   /**
@@ -110,27 +122,6 @@ export class ItemSpellPF extends ItemPF {
     labels.components = this.getSpellComponents({ compact: true }).join(" ");
 
     return labels;
-  }
-
-  preCreateData(data, options, user) {
-    const updates = super.preCreateData(data, options, user);
-
-    const actor = this.actor;
-    if (actor) {
-      // Swap non-psychic components for psychic ones
-      if (this.spellbook?.psychic === true) {
-        if (this.system.components?.verbal === true) {
-          updates["system.components.verbal"] = false;
-          updates["system.components.thought"] = true;
-        }
-        if (this.system.components?.somatic === true) {
-          updates["system.components.somatic"] = false;
-          updates["system.components.emotion"] = true;
-        }
-      }
-    }
-
-    return updates;
   }
 
   /** @override */
