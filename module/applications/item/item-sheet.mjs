@@ -1608,8 +1608,6 @@ export class ItemSheetPF extends ItemSheet {
   }
 
   async _updateActions() {
-    const promises = [];
-
     const updates = this._actionUpdates;
     this._actionUpdates = [];
 
@@ -1714,7 +1712,7 @@ export class ItemSheetPF extends ItemSheet {
 
       const elem = event.currentTarget;
       const category = elem.dataset.category;
-      const list = this.item.system.scriptCalls ?? [];
+
       return pf1.components.ItemScriptCall.create([{ type: "macro", value: uuid, category, name: "", img: "" }], {
         parent: this.item,
       });

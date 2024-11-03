@@ -582,7 +582,6 @@ export class ActorSheetPF extends ActorSheet {
         return obj;
       }, {});
 
-      const custom = new Set();
       // Prefer total over value for dynamically collected proficiencies
       const customSource = trait.customTotal ? trait.customTotal : trait.custom;
       if (customSource?.length) {
@@ -3987,8 +3986,6 @@ export class ActorSheetPF extends ActorSheet {
   }
 
   async _updateItems() {
-    const promises = [];
-
     const updates = this._itemUpdates;
     this._itemUpdates = [];
 

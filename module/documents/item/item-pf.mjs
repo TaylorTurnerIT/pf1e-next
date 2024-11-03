@@ -563,8 +563,6 @@ export class ItemPF extends ItemBasePF {
     // Clamp charge value to
     value = Math.clamp(value, 0, uses.max);
 
-    const updateData = { system: {} };
-
     if (value !== uses.value) {
       return { system: { uses: { value } } };
     }

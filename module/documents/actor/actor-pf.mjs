@@ -3572,7 +3572,7 @@ export class ActorPF extends ActorBasePF {
     }
     if (toCreate.length) {
       const createContext = foundry.utils.deepClone(context);
-      await this.createEmbeddedDocuments("ActiveEffect", toCreate, context);
+      await this.createEmbeddedDocuments("ActiveEffect", toCreate, createContext);
     }
 
     this._conditionToggleNotify(conditions);
@@ -3738,8 +3738,7 @@ export class ActorPF extends ActorBasePF {
 
     const healthConfig = game.settings.get("pf1", "healthConfig");
 
-    const numReg = /(\d+)/g,
-      sliceReg = /[^,;\n]+/g;
+    const numReg = /(\d+)/g;
 
     const _submit = async function (form, multiplier) {
       if (form) {
@@ -3907,7 +3906,7 @@ export class ActorPF extends ActorBasePF {
             },
           },
           default: "normal",
-          close: (html) => false,
+          close: () => false,
           render: (inp) => {
             function swapSelected() {
               const checked = [...inp[0].querySelectorAll('.selected-tokens input[type="checkbox"]')];
@@ -4538,7 +4537,7 @@ export class ActorPF extends ActorBasePF {
 
     // Add spellbook info
     result.spells = result.attributes.spells.spellbooks;
-    for (const [k, book] of Object.entries(result.spells)) {
+    for (const book of Object.values(result.spells)) {
       book.abilityMod = result.abilities[book.ability]?.mod ?? 0;
       // Add alias
       if (book.class && book.class !== "_hd") result.spells[book.class] ??= book;
@@ -4854,7 +4853,6 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<Item[]|object[]>} - Result of an update or the update data.
    */
   async rechargeItems({ commit = true, ...rechargeOptions } = {}) {
-    const actorData = this.system;
     const itemUpdates = [];
 
     // Update charged items
@@ -4948,7 +4946,6 @@ export class ActorPF extends ActorBasePF {
    */
   async performRest(options = {}) {
     const { restoreHealth = true, longTermCare = false, restoreDailyUses = true, hours = 8, verbose = false } = options;
-    const actorData = this.system;
 
     const updateData = {};
     // Restore health and ability damage
@@ -4999,7 +4996,6 @@ export class ActorPF extends ActorBasePF {
     if (isResource) doc = current.item;
 
     if (!doc) return;
-    const updateData = {};
 
     // Hit points
     if (attribute === "attributes.hp") {
