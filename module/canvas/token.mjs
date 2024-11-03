@@ -236,7 +236,9 @@ export class TokenPF extends Token {
   }
 
   /**
-   * @type {boolean} - Is this token a square?
+   * Is this token a square?
+   *
+   * @type {boolean}
    */
   get isSquare() {
     return this.document.width === this.document.height;

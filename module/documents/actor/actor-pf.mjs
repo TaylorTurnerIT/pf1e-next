@@ -146,7 +146,9 @@ export class ActorPF extends ActorBasePF {
   /* -------------------------------------------- */
 
   /**
-   * @type {number} - Effective spell failure percentage as number from 0 to 100.
+   * Spell Failure Percentage as number from 0 to 100.
+   *
+   * @type {number}
    */
   get spellFailure() {
     return this.itemTypes.equipment
@@ -203,10 +205,10 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Change targets for spellbooks on the actor.
+   * Change target paths for spellbooks on the actor.
    *
    * @internal
-   * @type {Array[]} Target paths
+   * @type {Array<string>}
    */
   get _spellbookTargets() {
     const spellTargets = [];
@@ -4106,7 +4108,9 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @type {Array<string>} - Array of all skill IDs relevant to this actor.
+   * All skill IDs relevant to this actor
+   *
+   * @type {Array<string>}
    */
   get allSkills() {
     const result = [];

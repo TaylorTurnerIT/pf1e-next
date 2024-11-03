@@ -45,12 +45,16 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
   };
 
   /**
-   * @type {number} - Bonus XP granted
+   * Bonus XP granted
+   *
+   * @type {number}
    */
   _bonusXP = 0;
 
   /**
-   * @type {ExperienceDistributorActor[]} - Special actor data array
+   * Special actor data array
+   *
+   * @type {ExperienceDistributorActor[]}
    */
   _actors = [];
 

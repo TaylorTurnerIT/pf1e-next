@@ -134,14 +134,18 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * @type {boolean} - Is static roll (e.g. Take 20)
+   * Is static roll (e.g. Take 20)
+   *
+   * @type {boolean}
    */
   get isStatic() {
     return this.options.staticRoll !== null;
   }
 
   /**
-   * @type {boolean} - Is normal d20 roll
+   * Is  a normal d20
+   *
+   * @type {boolean}
    */
   get isNormal() {
     return this.terms[0].formula === this.constructor.standardRoll;

@@ -4,7 +4,11 @@ import { MigrationCategory } from "./migration-category.mjs";
  * State object for tracking migration progress.
  */
 export class MigrationState {
-  /** @type {string} Display label */
+  /**
+   * Display label
+   *
+   * @type {string}
+   */
   label;
 
   /**
@@ -20,7 +24,9 @@ export class MigrationState {
   completed = false;
 
   /**
-   * @type {boolean} Compendium unlocking state.
+   * Compendium unlocking state
+   *
+   * @type {boolean}
    */
   unlock = false;
 

@@ -13,7 +13,14 @@ export class AEBuff extends AEBase {
     };
   }
 
-  /** @type {boolean} - Is this buff tracking AE? */
+  /**
+   * Is this item tracking AE
+   *
+   * @remarks
+   * - There should be only one AE with this true per item.
+   *
+   * @type {boolean}
+   */
   get isTracker() {
     // This being false is an error of some kind.
     return this.parent?.parent instanceof Item;

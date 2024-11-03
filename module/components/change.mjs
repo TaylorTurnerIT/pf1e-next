@@ -133,12 +133,22 @@ export class ItemChange extends foundry.abstract.DataModel {
     return item.update({ "system.changes": changes });
   }
 
-  /** @type {string} - Change ID */
+  /**
+   * Change ID
+   *
+   * @type {string}
+   */
   get id() {
     return this._id;
   }
 
-  /** @type {boolean} */
+  /**
+   * Is deferred?
+   *
+   * Deferred changes are evaluated only when rolled.
+   *
+   * @type {boolean}
+   */
   get isDeferred() {
     const targetData = pf1.config.buffTargets[this.target];
     if (targetData) return targetData.deferred ?? false;
@@ -147,7 +157,13 @@ export class ItemChange extends foundry.abstract.DataModel {
     return /^skill\./.test(this.target);
   }
 
-  /** @type {boolean} - Does this change refer to a distance? */
+  /**
+   * Does this change distance of something?
+   *
+   * Affects mostly presentation.
+   *
+   * @type {boolean}
+   */
   get isDistance() {
     return /speed|sense/i.test(this.target);
   }
@@ -198,6 +214,7 @@ export class ItemChange extends foundry.abstract.DataModel {
   }
 
   /**
+   * Update this change.
    *
    * @param {object} data - Update data
    * @param {object} options - Additional options
@@ -368,7 +385,11 @@ export class ItemChange extends foundry.abstract.DataModel {
     }
   }
 
-  /** @type {boolean} - Does this target any kind of AC? */
+  /**
+   * Does this target any kind of AC?
+   *
+   * @type {boolean}
+   */
   get isAC() {
     return ["ac", "aac", "sac", "nac", "tac", "ffac"].includes(this.target);
   }

@@ -24,13 +24,22 @@ export class ItemAttackPF extends ItemPF {
     }
   }
 
-  /** @type {boolean} - This attack pretends to be physical item. */
+  /**
+   * Pretend-physical item.
+   *
+   * Used in action handling only.
+   *
+   * @type {boolean}
+   */
   get isQuasiPhysical() {
     return ["weapon", "item"].includes(this.subType);
   }
 
   /**
-   * {@inheritDoc ItemPhysicalPF.isBroken}
+   * Is pretend broken?
+   *
+   * @see {@link pf1.documents.item.ItemPhysicalPF.isBroken}
+   * @type {boolean}
    */
   get isBroken() {
     if (!this.isQuasiPhysical) return false;

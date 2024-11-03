@@ -30,7 +30,11 @@ export class ChatMessagePF extends ChatMessage {
   /**
    * Linked action.
    *
-   * @type {ItemAction|undefined|null} - Null is returned if no action is linked and ItemAction otherwise.
+   * @remarks
+   * - Null is returned if no action is linked.
+   * - Undefined is returned if the linked action is not found.
+   *
+   * @type {ItemAction|undefined|null}
    */
   get actionSource() {
     const id = this.flags?.pf1?.metadata?.action;
@@ -40,7 +44,11 @@ export class ChatMessagePF extends ChatMessage {
   /**
    * Linked item.
    *
-   * @type {ItemPF|undefined|null} - Null is returned if no item is linked, undefined if item is not found, and ItemPF otherwise.
+   * @remarks
+   * - Null is returned if no item is linked
+   * - Undefined if item is not found
+   *
+   * @type {ItemPF|undefined|null}
    */
   get itemSource() {
     const itemId = this.flags?.pf1?.metadata?.item;
@@ -52,8 +60,10 @@ export class ChatMessagePF extends ChatMessage {
   }
 
   /**
+   * Has linked item.
+   *
    * @deprecated
-   * @type {boolean} True if item source is defined, regardless if that item source still exists.
+   * @type {boolean}
    */
   get hasItemSource() {
     foundry.utils.logCompatibilityWarning(
@@ -66,7 +76,11 @@ export class ChatMessagePF extends ChatMessage {
     return this.flags?.pf1?.metadata?.item !== undefined;
   }
 
-  /** @type {MeasuredTemplatePF|null} - Associated measured template */
+  /**
+   * Associated measured template
+   *
+   * @type {MeasuredTemplatePF|null}
+   */
   get measureTemplate() {
     const templateId = this.flags?.pf1?.metadata?.template;
     if (!templateId) return null;
@@ -75,7 +89,9 @@ export class ChatMessagePF extends ChatMessage {
   }
 
   /**
-   * @returns {TokenPF[]} The tokens which were targeted with this chat card.
+   * Targeted tokens.
+   *
+   * @type {Array<TokenPF>}
    */
   get targets() {
     const targetIds = this.flags?.pf1?.metadata?.targets ?? [];

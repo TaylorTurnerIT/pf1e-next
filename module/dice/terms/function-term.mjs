@@ -46,7 +46,11 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
     return this.expression;
   }
 
-  /** @type {string} - Flavor text if any. */
+  /**
+   * Flavor text
+   *
+   * @type {string}
+   */
   get flavor() {
     return this.options.flavor || "";
   }

@@ -72,22 +72,37 @@ export class Source extends RegistryEntry {
    * comic: Comic
    * pfs: Pathfinder Society
    * module: Module
+   *
+   * @internal
    */
   static TYPES = /** @type {const} */ (["core", "setting", "ap", "module", "companion", "pg", "comic", "pfs"]);
 }
 
+/**
+ * The singleton registry of sources.
+ *
+ * At runtime this registry is accessible as `pf1.registry.sources`.
+ *
+ * @group Conditions
+ * @see {@link Registry}
+ * @see {@link Source}
+ * @augments {Registry<Source>}
+ */
 export class Sources extends Registry {
-  /** @inheritdoc */
+  /** @inheritDoc */
   static model = Source;
 
   /**
    * Book type prefix
+   *
+   * @internal
    */
-  static PREFIXES = {
+  static PREFIXES = /** @type {const} */ ({
     companion: "PPC", // Pathfinder Player Companion
-  };
+  });
 
-  static _defaultData = [
+  /** @inheritDoc */
+  static _defaultData = /** @type {const} */ ([
     {
       _id: "PZO1110",
       name: "Core Rulebook",
@@ -4064,7 +4079,7 @@ export class Sources extends Registry {
       pages: 44,
       type: "pfs",
     },
-  ];
+  ]);
 }
 
 /**

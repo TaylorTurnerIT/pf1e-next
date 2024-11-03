@@ -27,6 +27,7 @@ export class DamageType extends RegistryEntry {
 }
 /**
  * The singleton registry of damage types.
+ *
  * At runtime this registry is accessible as `pf1.registry.damageTypes`.
  *
  * @group Damage Types
@@ -44,7 +45,7 @@ export class DamageTypes extends Registry {
   static CATEGORIES = /** @type {const} */ (["physical", "energy", "misc"]);
 
   /** @inheritdoc */
-  static _defaultData = [
+  static _defaultData = /** @type {const} */ ([
     {
       _id: "untyped",
       name: "PF1.DamageTypes.untyped.Label",
@@ -149,7 +150,7 @@ export class DamageTypes extends Registry {
       icon: "ra ra-bomb-explosion",
       isModifier: true,
     },
-  ];
+  ]);
 }
 
 /**

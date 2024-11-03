@@ -272,12 +272,12 @@ export class ItemSpellPF extends ItemPF {
     return this.getDefaultChargeCost() > 0;
   }
 
-  /** @type {number} - Remaining charges */
+  /** @inheritDoc */
   get charges() {
     return this.getSpellUses();
   }
 
-  /** @type {number} - Maximum possible charges */
+  /** @inheritDoc */
   get maxCharges() {
     return this.getSpellUses(true);
   }
@@ -355,12 +355,27 @@ export class ItemSpellPF extends ItemPF {
     return updateData;
   }
 
-  /** @type {number} - Effective spell level with offset taken into account. */
+  /**
+   * Effective spell level
+   *
+   * @remarks
+   * - Accounts for offset
+   *
+   * @type {number}
+   */
   get spellLevel() {
     return this.system.level + (this.system.slOffset || 0);
   }
 
-  /** @type {numbe|null} - EFfective caster level with CL offset taken into account. Null if not linked to valid spellbook */
+  /**
+   * Effective caster level
+   *
+   * @remarks
+   * - Accounts for offset
+   * - Returns null if not linked to a valid spellbook.
+   *
+   * @type {number|null}
+   */
   get casterLevel() {
     const spellbook = this.spellbook;
     if (!spellbook) return null;
@@ -368,12 +383,22 @@ export class ItemSpellPF extends ItemPF {
     return spellbook.cl.total + (this.system.clOffset || 0);
   }
 
-  /** @type {object|undefined} - Actor's linked spellbook data */
+  /**
+   * Linked spellbook
+   *
+   * @type {object|undefined}
+   */
   get spellbook() {
     const bookId = this.system.spellbook;
     return this.actor?.system.attributes?.spells.spellbooks[bookId];
   }
 
+  /**
+   * Number of remaining uses, or max.
+   *
+   * @param {boolean} max - Return max uses.
+   * @returns {number}
+   */
   getSpellUses(max = false) {
     const itemData = this.system;
     if (itemData.atWill) return Number.POSITIVE_INFINITY;

@@ -23,7 +23,11 @@ export class DocumentLikeModel extends PreparedModel {
     };
   }
 
-  /** @type {string} - Internal ID */
+  /**
+   * Internal ID
+   *
+   * @type {string}
+   */
   get id() {
     return this._id;
   }

@@ -3,14 +3,14 @@
  *
  * @see {@link pf1.documents.item.ItemPF.prototype.getContextChanges}
  */
-export const actionTypeToContext = {
+export const actionTypeToContext = /** @type {const} */ ({
   mwak: "mwdamage",
   twak: "twdamage",
   rwak: "rwdamage",
   msak: "sdamage",
   rsak: "sdamage",
   spellsave: "sdamage",
-};
+});
 
 /**
  * Message visibility
@@ -19,9 +19,9 @@ export const actionTypeToContext = {
  *
  * This will be obsoleted by Foundry ~v13
  */
-export const messageVisibility = {
+export const messageVisibility = /** @type {const} */ ({
   publicroll: "PF1.Chat.Visibility.Public",
   gmroll: "PF1.Chat.Visibility.Private",
   blindroll: "PF1.Chat.Visibility.Blind",
   selfroll: "PF1.Chat.Visibility.Self",
-};
+});

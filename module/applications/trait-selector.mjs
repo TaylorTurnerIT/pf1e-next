@@ -44,7 +44,11 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
   _searchFilter = "";
 
-  /** @type {boolean} - Include language agnostic ID in search. */
+  /**
+   * Include language agnostic ID in search.
+   *
+   * @type {boolean}
+   */
   static SEARCH_INCLUDE_ID = true;
 
   constructor(options) {

@@ -15,11 +15,6 @@ export class ItemConsumablePF extends ItemPhysicalPF {
     this.system.carried = true;
   }
 
-  /** @type {boolean} - If the item can be equipped currently */
-  get canEquip() {
-    return !this.inContainer;
-  }
-
   /**
    * @inheritDoc
    */

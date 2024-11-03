@@ -5,10 +5,14 @@
  * translation keys, and other configuration values. Translations keys are
  * assumed to get replaced by their proper translation when the system is loaded.
  *
- * The PF1 object may be adjusted to influence the system's behaviour during runtime.
+ * These may be adjusted to influence the system's behaviour during runtime.
  * It is available as `pf1.config` as well as through `CONFIG.PF1`.
  *
  * @module
+ */
+
+/**
+ * @internal
  */
 export const re = {
   traitSeparator: /\s*[;]\s*/g,
@@ -19,31 +23,31 @@ export const re = {
  *
  * @enum {string}
  */
-export const abilities = {
+export const abilities = /** @type {const} */ ({
   str: "PF1.AbilityStr",
   dex: "PF1.AbilityDex",
   con: "PF1.AbilityCon",
   int: "PF1.AbilityInt",
   wis: "PF1.AbilityWis",
   cha: "PF1.AbilityCha",
-};
+});
 
 /**
  * The set of Ability Scores used within the system in short form
  */
-export const abilitiesShort = {
+export const abilitiesShort = /** @type {const} */ ({
   str: "PF1.AbilityShortStr",
   dex: "PF1.AbilityShortDex",
   con: "PF1.AbilityShortCon",
   int: "PF1.AbilityShortInt",
   wis: "PF1.AbilityShortWis",
   cha: "PF1.AbilityShortCha",
-};
+});
 
 /**
  * The point cost to increase an ability score using Point Buy
  */
-export const abilityCost = {
+export const abilityCost = /** @type {const} */ ({
   7: -4,
   8: -2,
   9: -1,
@@ -56,61 +60,65 @@ export const abilityCost = {
   16: 10,
   17: 13,
   18: 17,
-};
+});
 
 /**
  * Point buy calculator.
  */
-export const pointBuy = {
+export const pointBuy = /** @type {const} */ ({
   low: { label: "PF1.Application.PointBuy.Type.low", points: 10 },
   standard: { label: "PF1.Application.PointBuy.Type.standard", points: 15 },
   high: { label: "PF1.Application.PointBuy.Type.high", points: 20 },
   epic: { label: "PF1.Application.PointBuy.Type.epic", points: 25 },
-};
+});
 
 /**
  * At which levels you receive how many new ability points.
  */
-export const levelAbilityScores = {
+export const levelAbilityScores = /** @type {const} */ ({
   4: 1,
   8: 1,
   12: 1,
   16: 1,
   20: 1,
-};
+});
 
 /**
  * How many points are assigned per choice.
  *
  * For homebrew support.
+ *
+ * @type {number}
  */
 export const levelAbilityScoreMult = 1;
 
 /**
  * At which mythic tiers you receive how many new ability points.
  */
-export const tierAbilityScores = {
+export const tierAbilityScores = /** @type {const} */ ({
   2: 2,
   4: 2,
   6: 2,
   8: 2,
   10: 2,
-};
+});
 
 /**
  * How many points are assigned per choice.
+ *
+ * @type {number}
  */
 export const tierAbilityScoreMult = 2;
 
 /**
  * Valid hit die sizes.
  */
-export const hitDieSizes = [6, 8, 10, 12];
+export const hitDieSizes = /** @type {const} */ ([6, 8, 10, 12]);
 
 /**
- * Data for the feature associated with ability scores gained from leveling.
+ * Item data for the feature associated with ability scores gained from leveling.
  */
-export const levelAbilityScoreFeature = {
+export const levelAbilityScoreFeature = /** @type {const} */ ({
   img: "systems/pf1/icons/skills/affliction_10.jpg",
   name: "PF1.LevelUp.AbilityScore.Item.Name",
   system: {
@@ -120,68 +128,68 @@ export const levelAbilityScoreFeature = {
     subType: "misc",
   },
   type: "feat",
-};
+});
 
 /**
  * The set of Saving Throws
  */
-export const savingThrows = {
+export const savingThrows = /** @type {const} */ ({
   fort: "PF1.SavingThrowFort",
   ref: "PF1.SavingThrowRef",
   will: "PF1.SavingThrowWill",
-};
+});
 
 /**
  * The types of classes
  */
-export const classTypes = {
+export const classTypes = /** @type {const} */ ({
   base: "PF1.Subtypes.Item.class.base.Single",
   prestige: "PF1.Subtypes.Item.class.prestige.Single",
   npc: "PF1.Subtypes.Item.class.npc.Single",
   racial: "PF1.Subtypes.Item.class.racial.Single",
   mythic: "PF1.Subtypes.Item.class.mythic.Single",
-};
+});
 
 /**
  * Valid options for a class's BAB progression
  */
-export const classBAB = {
+export const classBAB = /** @type {const} */ ({
   low: "PF1.Low",
   med: "PF1.Medium",
   high: "PF1.High",
   custom: "PF1.Custom",
-};
+});
 
 /**
  * Valid options for a class's saving throw bonus progression
  */
-export const classSavingThrows = {
+export const classSavingThrows = /** @type {const} */ ({
   low: "PF1.Poor",
   high: "PF1.Good",
   custom: "PF1.Custom",
-};
+});
 
 /**
  * The formulae for BAB progressions
  */
-export const classBABFormulas = {
+export const classBABFormulas = /** @type {const} */ ({
   low: "floor(@hitDice * 0.5)",
   med: "floor(@hitDice * 0.75)",
   high: "@hitDice",
   custom: "0",
-};
+});
 
-export const classFractionalBABFormulas = {
+export const classFractionalBABFormulas = /** @type {const} */ ({
   low: "@hitDice * 0.5", // 1/2
   med: "@hitDice * 0.75", // 3/4
   high: "@hitDice", // 1/1
   custom: "0",
-};
+});
 
 /**
  * The formulae for saving throw progressions by class type
  */
-export const classSavingThrowFormulas = {
+export const classSavingThrowFormulas = /** @type {const} */ ({
   base: {
     low: "floor(@hitDice / 3)",
     high: "2 + floor(@hitDice / 2)",
@@ -206,8 +214,9 @@ export const classSavingThrowFormulas = {
     low: "0",
     high: "0",
   },
-};
-export const classFractionalSavingThrowFormulas = {
+});
+
+export const classFractionalSavingThrowFormulas = /** @type {const} */ ({
   goodSaveBonus: "2",
   base: {
     low: "@hitDice / 3",
@@ -237,48 +246,49 @@ export const classFractionalSavingThrowFormulas = {
     low: "0",
     high: "0",
   },
-};
+});
 
 /**
  * Item types that can have class associations.
  *
- * TODO: Move this to item metadata.
+ * @todo
+ * - Move this to item metadata.
  */
-export const classAssociations = ["feat", "attack"];
+export const classAssociations = /** @type {const} */ (["feat", "attack"]);
 
 /**
  * The choices available for favoured class bonuses
  */
-export const favouredClassBonuses = {
+export const favouredClassBonuses = /** @type {const} */ ({
   hp: "PF1.FavouredClass.Bonuses.hp",
   skill: "PF1.FavouredClass.Bonuses.skill",
   alt: "PF1.FavouredClass.Bonuses.alt",
-};
+});
 
 /**
  * Icons used for favoured class bonus choices
  */
-export const favouredClassBonusIcons = {
+export const favouredClassBonusIcons = /** @type {const} */ ({
   hp: "fa-heartbeat",
   skill: "fa-wrench",
   alt: "fa-tag",
-};
+});
 
 /**
  * The set of Armor Classes
  */
-export const ac = {
+export const ac = /** @type {const} */ ({
   normal: "PF1.ACNormal",
   touch: "PF1.ACTouch",
   flatFooted: "PF1.ACFlatFooted",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Character alignment options
  */
-export const alignments = {
+export const alignments = /** @type {const} */ ({
   lg: "PF1.Alignments.lg",
   ng: "PF1.Alignments.ng",
   cg: "PF1.Alignments.cg",
@@ -288,12 +298,12 @@ export const alignments = {
   le: "PF1.Alignments.le",
   ne: "PF1.Alignments.ne",
   ce: "PF1.Alignments.ce",
-};
+});
 
 /**
  * Character alignment options in their short form
  */
-export const alignmentsShort = {
+export const alignmentsShort = /** @type {const} */ ({
   lg: "PF1.Alignments.Short.lg",
   ng: "PF1.Alignments.Short.ng",
   cg: "PF1.Alignments.Short.cg",
@@ -303,50 +313,50 @@ export const alignmentsShort = {
   le: "PF1.Alignments.Short.le",
   ne: "PF1.Alignments.Short.ne",
   ce: "PF1.Alignments.Short.ce",
-};
+});
 
 /**
  * Extra damage reduction types
  *
  * @alpha
  */
-export const damageResistances = {
+export const damageResistances = /** @type {const} */ ({
   lawful: "PF1.Alignments.l",
   chaotic: "PF1.Alignments.c",
   good: "PF1.Alignments.g",
   evil: "PF1.Alignments.e",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * The set of Armor Proficiencies which a character may have
  */
-export const armorProficiencies = {
+export const armorProficiencies = /** @type {const} */ ({
   lgt: "PF1.Proficiency.Armor.light",
   med: "PF1.Proficiency.Armor.medium",
   hvy: "PF1.Proficiency.Armor.heavy",
   shl: "PF1.Proficiency.Armor.shield",
   twr: "PF1.Proficiency.Armor.tower",
-};
+});
 
 /**
  * The set of broad Weapon Proficiencies a character may have
  */
-export const weaponProficiencies = {
+export const weaponProficiencies = /** @type {const} */ ({
   simple: "PF1.Proficiency.Weapon.simple",
   martial: "PF1.Proficiency.Weapon.martial",
   firearm: "PF1.Proficiency.Weapon.firearm",
   siege: "PF1.Proficiency.Weapon.siege",
   heavy: "PF1.Proficiency.Weapon.heavy",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * This describes the ways that an ability can be activated.
  */
-export const abilityActivationTypes = {
+export const abilityActivationTypes = /** @type {const} */ ({
   nonaction: "PF1.Activation.nonaction.Single",
   passive: "PF1.Activation.passive.Single",
   free: "PF1.Activation.free.Single",
@@ -361,12 +371,12 @@ export const abilityActivationTypes = {
   minute: "PF1.Activation.minute.Single",
   hour: "PF1.Activation.hour.Single",
   special: "PF1.Activation.special.Single",
-};
+});
 
 /**
  * This describes plurals for activation types.
  */
-export const abilityActivationTypesPlurals = {
+export const abilityActivationTypesPlurals = /** @type {const} */ ({
   free: "PF1.Activation.free.Plural",
   swift: "PF1.Activation.swift.Plural",
   immediate: "PF1.Activation.immediate.Plural",
@@ -377,13 +387,13 @@ export const abilityActivationTypesPlurals = {
   round: "PF1.Activation.round.Plural",
   minute: "PF1.Activation.minute.Plural",
   hour: "PF1.Activation.hour.Plural",
-};
+});
 
 /**
  * This describes the ways that an ability can be activated when using
  * Unchained rules.
  */
-export const abilityActivationTypes_unchained = {
+export const abilityActivationTypes_unchained = /** @type {const} */ ({
   nonaction: "PF1.Activation.nonaction.Single",
   passive: "PF1.Activation.passive.Single",
   free: "PF1.Activation.free.Single",
@@ -394,13 +404,13 @@ export const abilityActivationTypes_unchained = {
   minute: "PF1.Activation.minute.Single",
   hour: "PF1.Activation.hour.Single",
   special: "PF1.Activation.special.Single",
-};
+});
 
 /**
  * This describes plurals for the ways that an ability can be activated when
  * using Unchained rules.
  */
-export const abilityActivationTypesPlurals_unchained = {
+export const abilityActivationTypesPlurals_unchained = /** @type {const} */ ({
   passive: "PF1.Activation.passive.Plural",
   free: "PF1.Activation.free.Plural",
   reaction: "PF1.Activation.reaction.Plural",
@@ -408,22 +418,22 @@ export const abilityActivationTypesPlurals_unchained = {
   minute: "PF1.Activation.minute.Plural",
   hour: "PF1.Activation.hour.Plural",
   special: "PF1.Activation.special.Plural",
-};
+});
 
 /**
  * The possible conditions when using Wound Threshold rules
  */
-export const woundThresholdConditions = {
+export const woundThresholdConditions = /** @type {const} */ ({
   0: "PF1.WoundLevel.healthy",
   1: "PF1.WoundLevel.grazed",
   2: "PF1.WoundLevel.wounded",
   3: "PF1.WoundLevel.critical",
-};
+});
 
 /**
  * Change targets affected by Wound Thresholds.
  */
-export const woundThresholdChangeTargets = [
+export const woundThresholdChangeTargets = /** @type {const} */ ([
   "~attackCore",
   "cl",
   "allSavingThrows",
@@ -433,14 +443,14 @@ export const woundThresholdChangeTargets = [
   "allChecks",
   //"init", // inherited from allChecks
   //"abilityChecks", // inherited from allChecks
-];
+]);
 
-export const divineFocus = {
+export const divineFocus = /** @type {const} */ ({
   0: "",
   1: "PF1.SpellComponents.DFVariants.DF",
   2: "PF1.SpellComponents.DFVariants.MDF",
   3: "PF1.SpellComponents.DFVariants.FDF",
-};
+});
 
 /**
  * The measure template types available for actions.
@@ -449,14 +459,14 @@ export const divineFocus = {
  *
  * @deprecated - Use `CONFIG.MeasuredTemplate.types` instead.
  */
-export const measureTemplateTypes = CONFIG.MeasuredTemplate.types;
+export const measureTemplateTypes = /** @type {const} */ (CONFIG.MeasuredTemplate.types);
 
 /* -------------------------------------------- */
 
 /**
  * The possible creature sizes
  */
-export const actorSizes = {
+export const actorSizes = /** @type {const} */ ({
   fine: "PF1.ActorSize.fine",
   dim: "PF1.ActorSize.dim",
   tiny: "PF1.ActorSize.tiny",
@@ -466,12 +476,12 @@ export const actorSizes = {
   huge: "PF1.ActorSize.huge",
   grg: "PF1.ActorSize.grg",
   col: "PF1.ActorSize.col",
-};
+});
 
 /**
  * Possible creature age categories
  */
-export const ageCategories = {
+export const ageCategories = /** @type {const} */ ({
   young: {
     label: "PF1.AgeCategories.young",
     modifiers: { str: -2, dex: 2, con: -2, int: 0, wis: -2, cha: 0 },
@@ -492,14 +502,14 @@ export const ageCategories = {
     label: "PF1.AgeCategories.venerable",
     modifiers: { str: -6, dex: -6, con: -6, int: 3, wis: 3, cha: 3 },
   },
-};
+});
 
 /**
  * Armor & shield cost multipliers for different creature sizes.
  *
  * @see https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor
  */
-export const armorCost = {
+export const armorCost = /** @type {const} */ ({
   humanoid: {
     fine: 0.5,
     dim: 0.5,
@@ -522,7 +532,7 @@ export const armorCost = {
     grg: 16,
     col: 32,
   },
-};
+});
 
 /**
  * Armor weight multipliers for different creature sizes.
@@ -531,7 +541,7 @@ export const armorCost = {
  *
  * @see https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor
  */
-export const armorWeight = {
+export const armorWeight = /** @type {const} */ ({
   fine: 0.1,
   dim: 0.1,
   tiny: 0.1,
@@ -541,12 +551,12 @@ export const armorWeight = {
   huge: 5,
   grg: 8,
   col: 12,
-};
+});
 
 /**
  * The possible creature sizes in their one-letter form
  */
-export const sizeChart = {
+export const sizeChart = /** @type {const} */ ({
   fine: "F",
   dim: "D",
   tiny: "T",
@@ -556,7 +566,7 @@ export const sizeChart = {
   huge: "H",
   grg: "G",
   col: "C",
-};
+});
 
 /**
  * @typedef {object} TokenSize
@@ -570,7 +580,7 @@ export const sizeChart = {
  *
  * @type {Record<string,TokenSize>}
  */
-export const tokenSizes = {
+export const tokenSizes = /** @type {const} */ ({
   fine: { w: 1, h: 1, scale: 0.45 },
   dim: { w: 1, h: 1, scale: 0.6 },
   tiny: { w: 1, h: 1, scale: 0.75 },
@@ -580,12 +590,12 @@ export const tokenSizes = {
   huge: { w: 3, h: 3, scale: 1 },
   grg: { w: 4, h: 4, scale: 1 },
   col: { w: 6, h: 6, scale: 1 },
-};
+});
 
 /**
  * The size modifier applied to creatures not of medium size
  */
-export const sizeMods = {
+export const sizeMods = /** @type {const} */ ({
   fine: 8,
   dim: 4,
   tiny: 2,
@@ -595,12 +605,12 @@ export const sizeMods = {
   huge: -2,
   grg: -4,
   col: -8,
-};
+});
 
 /**
  * The size modifier applied to creatures not of medium size
  */
-export const sizeSpecialMods = {
+export const sizeSpecialMods = /** @type {const} */ ({
   fine: -8,
   dim: -4,
   tiny: -2,
@@ -610,12 +620,12 @@ export const sizeSpecialMods = {
   huge: 2,
   grg: 4,
   col: 8,
-};
+});
 
 /**
  * The size modifier applied to fly checks of creatures not of medium size
  */
-export const sizeFlyMods = {
+export const sizeFlyMods = /** @type {const} */ ({
   fine: 8,
   dim: 6,
   tiny: 4,
@@ -625,12 +635,12 @@ export const sizeFlyMods = {
   huge: -4,
   grg: -6,
   col: -8,
-};
+});
 
 /**
  * The size modifier applied to stealth checks of creatures not of medium size
  */
-export const sizeStealthMods = {
+export const sizeStealthMods = /** @type {const} */ ({
   fine: 16,
   dim: 12,
   tiny: 8,
@@ -640,12 +650,12 @@ export const sizeStealthMods = {
   huge: -8,
   grg: -12,
   col: -16,
-};
+});
 
 /**
  * Vehicle properties based on size and type
  */
-export const vehicles = {
+export const vehicles = /** @type {const} */ ({
   size: {
     lg: {
       label: "PF1.ActorSize.lg",
@@ -669,7 +679,7 @@ export const vehicles = {
     sea: "PF1.Vehicles.Types.Sea",
     air: "PF1.Vehicles.Types.Air",
   },
-};
+});
 
 /**
  * The possible options for a creature's maneuverability
@@ -685,18 +695,18 @@ export const flyManeuverabilities = {
 /**
  * The bonus values for a creature's maneuverability
  */
-export const flyManeuverabilityValues = {
+export const flyManeuverabilityValues = /** @type {const} */ ({
   clumsy: -8,
   poor: -4,
   average: 0,
   good: 4,
   perfect: 8,
-};
+});
 
 /**
  * Overland speeds
  */
-export const overlandSpeed = {
+export const overlandSpeed = /** @type {const} */ ({
   imperial: {
     // Default
     // 1 mi per 10 ft
@@ -722,7 +732,7 @@ export const overlandSpeed = {
       unit: "km",
     },
   },
-};
+});
 
 /* -------------------------------------------- */
 
@@ -730,7 +740,7 @@ export const overlandSpeed = {
  * An array of maximum carry capacities, where the index is the ability/strength score.
  */
 // prettier-ignore
-export const encumbranceLoads = [
+export const encumbranceLoads = /** @type {const} */ ([
   0,
   10,
   20,
@@ -762,7 +772,7 @@ export const encumbranceLoads = [
   1200,
   1400,
   1600,
-];
+]);
 
 /**
  * Encumbrance levels for light, medium, and heavy loads.
@@ -771,17 +781,17 @@ export const encumbranceLoads = [
  * @readonly
  * @enum {number}
  */
-export const encumbranceLevels = {
+export const encumbranceLevels = /** @type {const} */ ({
   light: 0,
   medium: 1,
   heavy: 2,
-};
+});
 
 /**
  * Encumbrance multipliers applied due to a creature's size for bi- and
  * quadrupedal creatures.
  */
-export const encumbranceMultipliers = {
+export const encumbranceMultipliers = /** @type {const} */ ({
   normal: {
     fine: 0.125,
     dim: 0.25,
@@ -804,15 +814,15 @@ export const encumbranceMultipliers = {
     grg: 12,
     col: 24,
   },
-};
+});
 
 /**
  * Item Modifiers based on their enhancement bonus
  */
-export const itemEnhancementMods = {
+export const itemEnhancementMods = /** @type {const} */ ({
   hp: 10,
   hardness: 2,
-};
+});
 
 /**
  * Group Resting information
@@ -821,7 +831,7 @@ export const itemEnhancementMods = {
  *
  * Double is for same as hours, but with two people watching at the same time.
  */
-export const partyRest = {
+export const partyRest = /** @type {const} */ ({
   1: {
     hours: 8, // No watches
     double: null,
@@ -855,34 +865,34 @@ export const partyRest = {
     double: 10.667,
   },
   // Higher party numbers do not reduce total rest time but can reduce watch time or allow more people to watch
-};
+});
 
 /**
  * Damage multipliers from ability score.
  */
-export const abilityDamageMultipliers = [
+export const abilityDamageMultipliers = /** @type {const} */ ([
   { value: 0.5, label: "×0.5" },
   { value: 1, label: "×1" },
   { value: 1.5, label: "×1.5" },
   { value: 2, label: "×2" },
   { value: 2.5, label: "×2.5" },
-];
+]);
 
 /**
  * Ability damage multipliers inherited from held options
  */
-export const abilityDamageHeldMultipliers = {
+export const abilityDamageHeldMultipliers = /** @type {const} */ ({
   oh: 0.5,
   normal: 1,
   "2h": 1.5,
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Classification types for item action types
  */
-export const itemActionTypes = {
+export const itemActionTypes = /** @type {const} */ ({
   mwak: "PF1.ActionTypes.mwak",
   rwak: "PF1.ActionTypes.rwak",
   twak: "PF1.ActionTypes.twak",
@@ -894,14 +904,14 @@ export const itemActionTypes = {
   save: "PF1.ActionTypes.save",
   heal: "PF1.ActionTypes.heal",
   other: "PF1.ActionTypes.other",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Enumerate the lengths of time over which an item can have limited use ability
  */
-export const limitedUsePeriods = {
+export const limitedUsePeriods = /** @type {const} */ ({
   single: "PF1.LimitedUses.Periods.single",
   round: "PF1.LimitedUses.Periods.round",
   minute: "PF1.LimitedUses.Periods.minute",
@@ -909,19 +919,19 @@ export const limitedUsePeriods = {
   day: "PF1.LimitedUses.Periods.day",
   week: "PF1.LimitedUses.Periods.week",
   charges: "PF1.LimitedUses.Periods.charges",
-};
+});
 
 /**
  * Order of limited use periods from smallest to biggest, omitting periods with no relation to time.
  */
-export const limitedUsePeriodOrder = ["round", "minute", "hour", "day", "week"];
+export const limitedUsePeriodOrder = /** @type {const} */ (["round", "minute", "hour", "day", "week"]);
 
 /* -------------------------------------------- */
 
 /**
  * The various equipment types and their subtypes
  */
-export const equipmentTypes = {
+export const equipmentTypes = /** @type {const} */ ({
   armor: {
     _label: "PF1.Subtypes.Item.equipment.armor.Single",
     lightArmor: "PF1.Subtypes.Item.equipment.armor.Types.light",
@@ -944,12 +954,12 @@ export const equipmentTypes = {
   other: {
     _label: "PF1.Other",
   },
-};
+});
 
 /**
  * The slots equipment can occupy, sorted by category
  */
-export const equipmentSlots = {
+export const equipmentSlots = /** @type {const} */ ({
   armor: {
     armor: "PF1.EquipSlots.armor",
   },
@@ -977,16 +987,16 @@ export const equipmentSlots = {
   other: {
     other: "PF1.Other",
   },
-};
+});
 
-export const implantTypes = {
+export const implantTypes = /** @type {const} */ ({
   cybertech: "PF1.Subtypes.Item.implant.cybertech.Single",
-};
+});
 
 /**
  * The slots implants can occupy.
  */
-export const implantSlots = {
+export const implantSlots = /** @type {const} */ ({
   cybertech: {
     none: "PF1.Cybertech.Slots.none",
     arm: "PF1.Cybertech.Slots.arm",
@@ -997,12 +1007,12 @@ export const implantSlots = {
     head: "PF1.Cybertech.Slots.head",
     legs: "PF1.Cybertech.Slots.legs",
   },
-};
+});
 
 /**
  * The subtypes for loot items
  */
-export const lootTypes = {
+export const lootTypes = /** @type {const} */ ({
   gear: "PF1.Subtypes.Item.loot.gear.Plural",
   tool: "PF1.Subtypes.Item.loot.tool.Plural",
   ammo: "PF1.Subtypes.Item.loot.ammo.Plural",
@@ -1018,12 +1028,12 @@ export const lootTypes = {
   vehicle: "PF1.Subtypes.Item.loot.vehicle.Plural",
   entertainment: "PF1.Subtypes.Item.loot.entertainment.Plural",
   misc: "PF1.Subtypes.Item.loot.misc.Plural",
-};
+});
 
 /**
- * Loot types that should not be equippable.
+ * Loot subtypes that should not be equippable.
  */
-export const unequippableLoot = [
+export const unequippableLoot = /** @type {const} */ ([
   "food",
   "herb",
   "reagent",
@@ -1032,12 +1042,12 @@ export const unequippableLoot = [
   "vehicle",
   "entertainment",
   "ammo",
-];
+]);
 
 /**
  * The subtypes for ammo type loot items
  */
-export const ammoTypes = {
+export const ammoTypes = /** @type {const} */ ({
   arrow: "PF1.AmmoType.arrow",
   bolt: "PF1.AmmoType.bolt",
   repeatingBolt: "PF1.AmmoType.repeatingBolt",
@@ -1046,14 +1056,14 @@ export const ammoTypes = {
   dragoonBullet: "PF1.AmmoType.dragoonBullet",
   dart: "PF1.AmmoType.dart",
   siege: "PF1.AmmoType.siege",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Enumerate the valid consumable types which are recognized by the system
  */
-export const consumableTypes = {
+export const consumableTypes = /** @type {const} */ ({
   potion: "PF1.Subtypes.Item.consumable.potion.Single",
   poison: "PF1.Subtypes.Item.consumable.poison.Single",
   drug: "PF1.Subtypes.Item.consumable.drug.Single",
@@ -1063,35 +1073,35 @@ export const consumableTypes = {
   staff: "PF1.Subtypes.Item.consumable.staff.Single",
   pharmaceutical: "PF1.Subtypes.Item.consumable.pharmaceutical.Single",
   misc: "PF1.Misc",
-};
+});
 
-export const attackTypes = {
+export const attackTypes = /** @type {const} */ ({
   weapon: "PF1.Subtypes.Item.attack.weapon.Single",
   natural: "PF1.Subtypes.Item.attack.natural.Single",
   ability: "PF1.Subtypes.Item.attack.ability.Single",
   racialAbility: "PF1.Subtypes.Item.attack.racialAbility.Single",
   item: "PF1.Item",
   misc: "PF1.Misc",
-};
+});
 
-export const featTypes = {
+export const featTypes = /** @type {const} */ ({
   feat: "PF1.Subtypes.Item.feat.feat.Single",
   classFeat: "PF1.Subtypes.Item.feat.classFeat.Single",
   trait: "PF1.Subtypes.Item.feat.trait.Single",
   racial: "PF1.Subtypes.Item.feat.racial.Single",
   misc: "PF1.Misc",
   template: "PF1.Subtypes.Item.feat.template.Single",
-};
+});
 
-export const featTypesPlurals = {
+export const featTypesPlurals = /** @type {const} */ ({
   feat: "PF1.Subtypes.Item.feat.feat.Plural",
   classFeat: "PF1.Subtypes.Item.feat.classFeat.Plural",
   trait: "PF1.Subtypes.Item.feat.trait.Plural",
   racial: "PF1.Subtypes.Item.feat.racial.Plural",
   template: "PF1.Subtypes.Item.feat.template.Plural",
-};
+});
 
-export const traitTypes = {
+export const traitTypes = /** @type {const} */ ({
   combat: "PF1.Trait.combat",
   magic: "PF1.Trait.magic",
   faith: "PF1.Trait.faith",
@@ -1107,9 +1117,9 @@ export const traitTypes = {
   region: "PF1.Trait.region",
   religion: "PF1.Trait.religion",
   drawback: "PF1.Trait.drawback",
-};
+});
 
-export const racialTraitCategories = {
+export const racialTraitCategories = /** @type {const} */ ({
   defense: "PF1.RacialTraitCategories.defense",
   featSkills: "PF1.RacialTraitCategories.featSkills",
   magical: "PF1.RacialTraitCategories.magical",
@@ -1118,18 +1128,18 @@ export const racialTraitCategories = {
   offense: "PF1.RacialTraitCategories.offense",
   other: "PF1.RacialTraitCategories.other",
   weakness: "PF1.RacialTraitCategories.weakness",
-};
+});
 
-export const raceTypes = {
+export const raceTypes = /** @type {const} */ ({
   standard: "PF1.RaceTypes.standard",
   advanced: "PF1.RaceTypes.advanced",
   monstrous: "PF1.RaceTypes.monstrous",
-};
+});
 
 /**
  * Ability types, each with their short and their long form
  */
-export const abilityTypes = {
+export const abilityTypes = /** @type {const} */ ({
   na: {
     long: "PF1.AbilityTypes.na.Label",
     short: "PF1.AbilityTypes.na.Short",
@@ -1146,19 +1156,19 @@ export const abilityTypes = {
     long: "PF1.AbilityTypes.sp.Label",
     short: "PF1.AbilityTypes.sp.Short",
   },
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * The valid currency denominations supported by the game system
  */
-export const currencies = {
+export const currencies = /** @type {const} */ ({
   pp: "PF1.Currency.Abbr.pp",
   gp: "PF1.Currency.Abbr.gp",
   sp: "PF1.Currency.Abbr.sp",
   cp: "PF1.Currency.Abbr.cp",
-};
+});
 
 /**
  * Currency
@@ -1191,12 +1201,12 @@ export const currency = /** @type {const} */ ({
  * @readonly
  * @enum {number}
  */
-export const armorTypes = {
+export const armorTypes = /** @type {const} */ ({
   none: 0,
   light: 1,
   medium: 2,
   heavy: 3,
-};
+});
 
 /**
  * Resultant shield types for an actor's worn shield
@@ -1205,18 +1215,18 @@ export const armorTypes = {
  * @readonly
  * @enum {number}
  */
-export const shieldTypes = {
+export const shieldTypes = /** @type {const} */ ({
   none: 0,
   other: 1, // buckler
   light: 2,
   heavy: 3,
   tower: 4,
-};
+});
 
 /**
  * The types of bonus modifiers
  */
-export const bonusTypes = {
+export const bonusTypes = /** @type {const} */ ({
   untyped: "PF1.ModifierType.untyped",
   untypedPerm: "PF1.ModifierType.untypedPerm",
   base: "PF1.ModifierType.base",
@@ -1237,12 +1247,12 @@ export const bonusTypes = {
   competence: "PF1.ModifierType.competence",
   circumstance: "PF1.ModifierType.circumstance",
   alchemical: "PF1.ModifierType.alchemical",
-};
+});
 
 /**
  * An array of stacking bonus types by their keys for {@link bonusTypes}
  */
-export const stackingBonusTypes = ["untyped", "untypedPerm", "dodge", "racial", "circumstance"];
+export const stackingBonusTypes = /** @type {const} */ (["untyped", "untypedPerm", "dodge", "racial", "circumstance"]);
 
 /* -------------------------------------------- */
 
@@ -1251,7 +1261,7 @@ export const stackingBonusTypes = ["untyped", "untypedPerm", "dodge", "racial", 
 /**
  * Valid options for the range of abilities and spells
  */
-export const distanceUnits = {
+export const distanceUnits = /** @type {const} */ ({
   none: "PF1.None",
   personal: "PF1.Distance.personal",
   touch: "PF1.Distance.touch",
@@ -1265,33 +1275,33 @@ export const distanceUnits = {
   spec: "PF1.Special",
   seeText: "PF1.SeeText",
   unlimited: "PF1.Unlimited",
-};
+});
 
-export const measureUnits = {
+export const measureUnits = /** @type {const} */ ({
   ft: "PF1.Distance.ft",
   mi: "PF1.Distance.mi",
   m: "PF1.Distance.m",
   km: "PF1.Distance.km",
-};
+});
 
-export const measureUnitsShort = {
+export const measureUnitsShort = /** @type {const} */ ({
   ft: "PF1.Distance.ftShort",
   mi: "PF1.Distance.miShort",
   m: "PF1.Distance.mShort",
   km: "PF1.Distance.kmShort",
-};
+});
 
-export const actorStatures = {
+export const actorStatures = /** @type {const} */ ({
   tall: "PF1.StatureTall",
   long: "PF1.StatureLong",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * This Object defines the various lengths of time which can occur in PF1
  */
-export const timePeriods = {
+export const timePeriods = /** @type {const} */ ({
   inst: "PF1.Time.Period.inst.Label",
   turn: "PF1.Time.Period.turn.Label",
   round: "PF1.Time.Period.round.Label",
@@ -1303,28 +1313,28 @@ export const timePeriods = {
   perm: "PF1.Time.Period.perm.Label",
   seeText: "PF1.SeeText",
   spec: "PF1.Special",
-};
+});
 
 /**
  * Short form labels for time periods, and valid options for buff durations.
  */
-export const timePeriodsShort = {
+export const timePeriodsShort = /** @type {const} */ ({
   turn: "PF1.Time.Period.turn.Short",
   round: "PF1.Time.Period.round.Short",
   minute: "PF1.Time.Period.minute.Short",
   hour: "PF1.Time.Period.hour.Short",
-};
+});
 
 /**
  * Duration end events
  *
  * Used by buffs to decide when exactly their duration ends.
  */
-export const durationEndEvents = {
+export const durationEndEvents = /** @type {const} */ ({
   turnStart: "PF1.Time.Turn.Start",
   initiative: "PF1.Initiative",
   turnEnd: "PF1.Time.Turn.End",
-};
+});
 
 /* -------------------------------------------- */
 
@@ -1333,7 +1343,7 @@ export const durationEndEvents = {
  *
  * Keys match options in {@link casterProgression}
  */
-export const caster = {
+export const caster = /** @type {const} */ ({
   /**
    * Preparation types.
    */
@@ -1373,12 +1383,12 @@ export const caster = {
       label: "PF1.Low",
     },
   },
-};
+});
 
 /**
  * This Object determines spells gained and cast per level
  */
-export const casterProgression = {
+export const casterProgression = /** @type {const} */ ({
   castsPerDay: {
     prepared: {
       low: [
@@ -1751,14 +1761,14 @@ export const casterProgression = {
       ],
     },
   },
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Character senses options
  */
-export const senses = {
+export const senses = /** @type {const} */ ({
   bs: "PF1.Sense.blindsight",
   bse: "PF1.Sense.blindsense",
   dv: "PF1.Sense.darkvision",
@@ -1768,14 +1778,14 @@ export const senses = {
   si: "PF1.Sense.seeInvis",
   sid: "PF1.Sense.seeInDark",
   sc: "PF1.Sense.scent",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * The set of skill which can be trained in PF1
  */
-export const skills = {
+export const skills = /** @type {const} */ ({
   acr: "PF1.SkillAcr",
   apr: "PF1.SkillApr",
   art: "PF1.SkillArt",
@@ -1813,12 +1823,12 @@ export const skills = {
   sur: "PF1.SkillSur",
   swm: "PF1.SkillSwm",
   umd: "PF1.SkillUMD",
-};
+});
 
 /**
  * Compendium journal entries containing details about {@link skills}
  */
-export const skillCompendiumEntries = {
+export const skillCompendiumEntries = /** @type {const} */ ({
   acr: "Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.gGfJO90ZuRT4sZ9X",
   apr: "Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.QGxoGsSIAOoe5dTW",
   art: "Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.vH2PLto0QPzkG4io",
@@ -1856,17 +1866,17 @@ export const skillCompendiumEntries = {
   sur: "Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV",
   swm: "Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q",
   umd: "Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E",
-};
+});
 
 /**
  * An array of {@link skills} that can have arbitrary subskills
  */
-export const arbitrarySkills = ["art", "crf", "lor", "prf", "pro"];
+export const arbitrarySkills = /** @type {const} */ (["art", "crf", "lor", "prf", "pro"]);
 
 /**
  * An array of {@link skills} that are considered background skills.
  */
-export const backgroundSkills = [
+export const backgroundSkills = /** @type {const} */ ([
   "apr",
   "art",
   "crf",
@@ -1880,22 +1890,24 @@ export const backgroundSkills = [
   "prf",
   "pro",
   "slt",
-];
+]);
 
 /**
  * Array of skills that are only shown with background skills optional rule enabled.
  */
-export const backgroundOnlySkills = ["lor", "art"];
+export const backgroundOnlySkills = /** @type {const} */ (["lor", "art"]);
 
-/*
+/**
  * Number of background skills per level gained from valid classes.
+ *
+ * @type {number}
  */
 export const backgroundSkillsPerLevel = 2;
 
 /**
  * Valid class types to grant background skills.
  */
-export const backgroundSkillClasses = ["base", "prestige"];
+export const backgroundSkillClasses = /** @type {const} */ (["base", "prestige"]);
 
 /**
  * Valid class types to grant favored class bonuses.
@@ -1906,16 +1918,18 @@ export const backgroundSkillClasses = ["base", "prestige"];
  * - Only mythic paths and racial HD are omitted.
  * @see https://www.aonprd.com/Rules.aspx?ID=344
  */
-export const favoredClassTypes = ["base", "prestige", "npc"];
+export const favoredClassTypes = /** @type {const} */ (["base", "prestige", "npc"]);
 
 /**
  * Bonus modifier granted to class skills.
+ *
+ * @type {number}
  */
 export const classSkillBonus = 3;
 
 /* -------------------------------------------- */
 
-export const classCasterType = {
+export const classCasterType = /** @type {const} */ ({
   sorcerer: "high",
   wizard: "high",
   cleric: "high",
@@ -1941,9 +1955,9 @@ export const classCasterType = {
   medium: "low",
   paladin: "low",
   ranger: "low",
-};
+});
 
-export const spellcasting = {
+export const spellcasting = /** @type {const} */ ({
   type: {
     spontaneous: "PF1.SpellPrepSpontaneous",
     prepared: "PF1.SpellPrepPrepared",
@@ -1955,9 +1969,9 @@ export const spellcasting = {
     psychic: "PF1.Spellcasting.Type.Psychic",
     alchemy: "PF1.Spellcasting.Type.Alchemy",
   },
-};
+});
 
-export const spellDescriptors = {
+export const spellDescriptors = /** @type {const} */ ({
   acid: "PF1.SpellDescriptors.acid",
   air: "PF1.SpellDescriptors.air",
   chaotic: "PF1.SpellDescriptors.chaotic",
@@ -1986,9 +2000,9 @@ export const spellDescriptors = {
   shadow: "PF1.SpellDescriptors.shadow",
   sonic: "PF1.SpellDescriptors.sonic",
   water: "PF1.SpellDescriptors.water",
-};
+});
 
-export const magicAuraByLevel = {
+export const magicAuraByLevel = /** @type {const} */ ({
   spell: [
     { power: "faint", level: 1 },
     { power: "moderate", level: 4 },
@@ -2001,21 +2015,21 @@ export const magicAuraByLevel = {
     { power: "strong", level: 12 },
     { power: "overwhelming", level: 21 },
   ],
-};
+});
 
-export const auraStrengths = {
+export const auraStrengths = /** @type {const} */ ({
   1: "PF1.Aura.Strength.faint",
   2: "PF1.Aura.Strength.moderate",
   3: "PF1.Aura.Strength.strong",
   4: "PF1.Aura.Strength.overwhelming",
-};
+});
 
 /* -------------------------------------------- */
 
 /* -------------------------------------------- */
 
 // Weapon Types
-export const weaponTypes = {
+export const weaponTypes = /** @type {const} */ ({
   simple: {
     _label: "PF1.Subtypes.Item.weapon.simple.Single",
     light: "PF1.WeaponSubtypeLight",
@@ -2056,19 +2070,19 @@ export const weaponTypes = {
     splash: "PF1.WeaponTypeSplash",
     other: "PF1.Other",
   },
-};
+});
 
 // Weapon hold types
-export const weaponHoldTypes = {
+export const weaponHoldTypes = /** @type {const} */ ({
   normal: "PF1.WeaponHoldTypeNormal",
   "2h": "PF1.WeaponHoldTypeTwoHanded",
   oh: "PF1.WeaponHoldTypeOffhand",
-};
+});
 
 /**
  * Weapon groups that a weapon can belong to
  */
-export const weaponGroups = {
+export const weaponGroups = /** @type {const} */ ({
   axes: "PF1.WeaponGroup.axes",
   bladesHeavy: "PF1.WeaponGroup.bladesHeavy",
   bladesLight: "PF1.WeaponGroup.bladesLight",
@@ -2086,14 +2100,14 @@ export const weaponGroups = {
   spears: "PF1.WeaponGroup.spears",
   thrown: "PF1.WeaponGroup.thrown",
   tribal: "PF1.WeaponGroup.tribal",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Define the set of weapon property flags which can exist on a weapon
  */
-export const weaponProperties = {
+export const weaponProperties = /** @type {const} */ ({
   ato: "PF1.WeaponProperty.Automatic",
   blc: "PF1.WeaponProperty.Blocking",
   brc: "PF1.WeaponProperty.Brace",
@@ -2116,12 +2130,12 @@ export const weaponProperties = {
   spc: "PF1.WeaponProperty.Special",
   thr: "PF1.WeaponProperty.Thrown",
   trp: "PF1.WeaponProperty.Trip",
-};
+});
 
 /**
  * The components required for casting a spell
  */
-export const spellComponents = {
+export const spellComponents = /** @type {const} */ ({
   verbal: "PF1.SpellComponents.Type.verbal.Abbr",
   somatic: "PF1.SpellComponents.Type.somatic.Abbr",
   thought: "PF1.SpellComponents.Type.thought.Abbr",
@@ -2129,12 +2143,12 @@ export const spellComponents = {
   material: "PF1.SpellComponents.Type.material.Abbr",
   focus: "PF1.SpellComponents.Type.focus.Abbr",
   divineFocus: "PF1.SpellComponents.Type.divineFocus.Abbr",
-};
+});
 
 /**
  * Spell schools
  */
-export const spellSchools = {
+export const spellSchools = /** @type {const} */ ({
   abj: "PF1.SpellSchools.abj",
   con: "PF1.SpellSchools.con",
   div: "PF1.SpellSchools.div",
@@ -2145,7 +2159,7 @@ export const spellSchools = {
   trs: "PF1.SpellSchools.tra",
   uni: "PF1.SpellSchools.uni",
   misc: "PF1.Misc",
-};
+});
 
 /**
  * Spell subschools
@@ -2171,10 +2185,7 @@ export const spellSubschools = {
 /**
  * Dictionary of subschools per shool
  *
- * @template {keyof typeof spellSchools} school
- * @template {keyof typeof spellSubschools} subschool
- *
- * @type {Record<school, subschool[]>}
+ * @satisfies {Record<keyof typeof spellSchools, Array<keyof typeof spellSubschools>>}
  */
 export const spellSubschoolsMap = /** @type {const} */ ({
   abj: [],
@@ -2192,7 +2203,7 @@ export const spellSubschoolsMap = /** @type {const} */ ({
 /**
  * Spell levels
  */
-export const spellLevels = {
+export const spellLevels = /** @type {const} */ ({
   0: "PF1.SpellLevels.0",
   1: "PF1.SpellLevels.1",
   2: "PF1.SpellLevels.2",
@@ -2203,14 +2214,14 @@ export const spellLevels = {
   7: "PF1.SpellLevels.7",
   8: "PF1.SpellLevels.8",
   9: "PF1.SpellLevels.9",
-};
+});
 
 /* -------------------------------------------- */
 
 /**
  * Condition types for condition immunities and resistances selection
  */
-export const conditionTypes = {
+export const conditionTypes = /** @type {const} */ ({
   bleed: "PF1.Condition.bleed",
   blind: "PF1.Condition.blind",
   confuse: "PF1.Condition.confused",
@@ -2232,24 +2243,28 @@ export const conditionTypes = {
   polymorph: "PF1.Condition.polymorph",
   stun: "PF1.Condition.stunned",
   sleep: "PF1.Condition.sleep",
-};
+});
 
-export const buffTypes = {
+export const buffTypes = /** @type {const} */ ({
   temp: "PF1.Subtypes.Item.buff.temp.Single",
   spell: "PF1.Subtypes.Item.buff.spell.Single",
   feat: "PF1.Subtypes.Item.buff.feat.Single",
   perm: "PF1.Subtypes.Item.buff.perm.Single",
   item: "PF1.Subtypes.Item.buff.item.Single",
   misc: "PF1.Subtypes.Item.buff.misc.Single",
-};
+});
 
 /**
  * Formula for determining extra attacks for BAB iteratives
+ *
+ * @type {string}
  */
 export const iterativeExtraAttacks = "min(3, ceil(@bab / 5) - 1)";
 
 /**
  * Formula for determining attack modifier for BAB iteratives
+ *
+ * @type {string}
  */
 export const iterativeAttackModifier = "@attackCount * -5";
 
@@ -2259,16 +2274,16 @@ export const iterativeAttackModifier = "@attackCount * -5";
  * @example
  * Custom additional option
  * ```js
- * turboMonk: {
+ * pf1.config.extraAttacks.turboMonk = {
  *   label: "Turbo Monk",
  *   iteratives: true,
  *   count: "floor(@bab / 3)",
  *   bonus: "@attackCount * -2",
  *   manual: true,
- * }
+ * };
  * ```
  */
-export const extraAttacks = {
+export const extraAttacks = /** @type {const} */ ({
   // Standard: BAB iteratives
   standard: {
     label: "PF1.ExtraAttacks.Standard",
@@ -2315,12 +2330,14 @@ export const extraAttacks = {
     manual: true,
     formula: true,
   },
-};
+});
 
 /**
+ * Conditional modifier targets
+ *
  * Dictionaries of conditional modifier targets, each with a label and sub-categories
  */
-export const conditionalTargets = {
+export const conditionalTargets = /** @type {const} */ ({
   attack: {
     _label: "PF1.AttackRollPlural",
     allAttack: "PF1.All",
@@ -2345,12 +2362,14 @@ export const conditionalTargets = {
   misc: {
     _label: "PF1.MiscShort",
   },
-};
+});
 
 // Default filters to exclude secondary actors
 const baseActorFilters = () => ({ actor: { exclude: ["haunt", "vehicle", "trap"] } });
 
 /**
+ * Change targets
+ *
  * Dictionaries of change/buff targets, each with a label and a category it belongs to,
  * as well as a sort value that determines this buffTarget's priority when Changes are applied.
  */
@@ -2489,6 +2508,8 @@ export const buffTargets = /** @type {const} */ ({
 });
 
 /**
+ * Change target categories
+ *
  * Categories grouping related {@link BuffTarget change targets} in the selector UI.
  */
 export const buffTargetCategories = /** @type {const} */ ({
@@ -2507,7 +2528,10 @@ export const buffTargetCategories = /** @type {const} */ ({
   senses: { label: "PF1.Senses" },
 });
 
-export const contextNoteTargets = {
+/**
+ * Context Note targets
+ */
+export const contextNoteTargets = /** @type {const} */ ({
   attack: { label: "PF1.AttackRollPlural", category: "attacks" },
   critical: { label: "PF1.CriticalHitPlural", category: "attacks" },
   effect: { label: "PF1.Effects", category: "attacks" },
@@ -2550,9 +2574,12 @@ export const contextNoteTargets = {
   burrowSpeed: { label: "PF1.Movement.Mode.burrow", category: "speed" },
   flySpeed: { label: "PF1.Movement.Mode.fly", category: "speed" },
   allSpeeds: { label: "PF1.BuffTarAllSpeeds", category: "speed" },
-};
+});
 
-export const contextNoteCategories = {
+/**
+ * Context Note categories
+ */
+export const contextNoteCategories = /** @type {const} */ ({
   attacks: { label: "PF1.Attacks" },
   savingThrows: { label: "PF1.SavingThrowPlural" },
   skills: { label: "PF1.Skills", filters: { ...baseActorFilters() } },
@@ -2562,9 +2589,12 @@ export const contextNoteCategories = {
   defense: { label: "PF1.Defense" },
   speed: { label: "PF1.Movement.Speed" },
   misc: { label: "PF1.Misc" },
-};
+});
 
-export const changeFlags = {
+/**
+ * Change Flag labels
+ */
+export const changeFlags = /** @type {const} */ ({
   lowLightVision: "PF1.ChangeFlags.LowLightVision",
   seeInDarkness: "PF1.ChangeFlags.SeeInDarkness",
   seeInvisibility: "PF1.ChangeFlags.SeeInvisibility",
@@ -2574,12 +2604,12 @@ export const changeFlags = {
   noHeavyEncumbrance: "PF1.ChangeFlags.NoHeavyEncumbrance",
   mediumArmorFullSpeed: "PF1.ChangeFlags.MediumArmorFullSpeed",
   heavyArmorFullSpeed: "PF1.ChangeFlags.HeavyArmorFullSpeed",
-};
+});
 
 /**
  * A list of Golarion's languages
  */
-export const languages = {
+export const languages = /** @type {const} */ ({
   aboleth: "PF1.Language.aboleth",
   abyssal: "PF1.Language.abyssal",
   aklo: "PF1.Language.aklo",
@@ -2646,14 +2676,14 @@ export const languages = {
   vishkanya: "PF1.Language.vishkanya",
   vudrani: "PF1.Language.vudrani",
   yaddithian: "PF1.Language.yaddithian",
-};
+});
 
 /**
  * Creature types
  *
  * @type {Record<type, string>}
  */
-export const creatureTypes = {
+export const creatureTypes = /** @type {const} */ ({
   aberration: "PF1.CreatureTypes.aberration",
   animal: "PF1.CreatureTypes.animal",
   construct: "PF1.CreatureTypes.construct",
@@ -2667,14 +2697,14 @@ export const creatureTypes = {
   plant: "PF1.CreatureTypes.plant",
   undead: "PF1.CreatureTypes.undead",
   vermin: "PF1.CreatureTypes.vermin",
-};
+});
 
 /**
  * Creature subtypes
  *
  * @type {Record<subtype, string>}
  */
-export const creatureSubtypes = {
+export const creatureSubtypes = /** @type {const} */ ({
   adlet: "PF1.CreatureSubTypes.adlet",
   aeon: "PF1.CreatureSubTypes.aeon",
   aether: "PF1.CreatureSubTypes.aether",
@@ -2759,18 +2789,20 @@ export const creatureSubtypes = {
   water: "PF1.CreatureSubTypes.water",
   wayang: "PF1.CreatureSubTypes.wayang",
   wildHunt: "PF1.CreatureSubTypes.wildHunt",
-};
+});
 
-export const spellRangeFormulas = {
+export const spellRangeFormulas = /** @type {const} */ ({
   close: "25 + floor(@cl / 2) * 5",
   medium: "100 + @cl * 10",
   long: "400 + @cl * 40",
-};
+});
 
 /**
  * An array containing the damage dice progression for size adjustments
+ *
+ * @see {@link pf1.utils.roll.sizeRoll sizeRoll} function.
  */
-export const sizeDie = [
+export const sizeDie = /** @type {const} */ ([
   "1",
   "1d2",
   "1d3",
@@ -2792,13 +2824,13 @@ export const sizeDie = [
   "12d8",
   "16d6",
   "16d8",
-];
+]);
 
 /**
  * Arrays of Character Level XP Requirements by XP track
  */
 // prettier-ignore
-export const CHARACTER_EXP_LEVELS = {
+export const CHARACTER_EXP_LEVELS = /** @type {const} */ ({
   slow: [
     0,
     3000,
@@ -2865,13 +2897,13 @@ export const CHARACTER_EXP_LEVELS = {
     1700000,
     2400000,
   ],
-};
+});
 
 /**
  * An array of Challenge Rating XP Levels
  */
 // prettier-ignore
-export const CR_EXP_LEVELS = [
+export const CR_EXP_LEVELS = /** @type {const} */ ([
   200,
   400,
   600,
@@ -2903,9 +2935,9 @@ export const CR_EXP_LEVELS = [
   4915200,
   6553600,
   9830400,
-];
+]);
 
-export const temporaryRollDataFields = {
+export const temporaryRollDataFields = /** @type {const} */ ({
   actor: [
     "d20",
     "attackBonus",
@@ -2936,13 +2968,18 @@ export const temporaryRollDataFields = {
     "level",
     "mod",
   ],
-};
+});
 
-export const traitSelector = {
+export const traitSelector = /** @type {const} */ ({
   minChoicesForSearch: 6,
-};
+});
 
-export const defaultIcons = {
+/**
+ * Default Item and Actor icons
+ *
+ * These are returned by `Document.getDefaultArtwork()`
+ */
+export const defaultIcons = /** @type {const} */ ({
   items: {
     attack: "icons/svg/explosion.svg",
     buff: "icons/svg/ice-aura.svg",
@@ -2964,12 +3001,12 @@ export const defaultIcons = {
     trap: "icons/svg/net.svg",
     vehicle: "icons/svg/stone-path.svg",
   },
-};
+});
 
 /**
  * Sheet item section configuration.
  */
-export const sheetSections = {
+export const sheetSections = /** @type {const} */ ({
   classes: {
     class: {
       label: "PF1.ClassPlural",
@@ -3343,7 +3380,7 @@ export const sheetSections = {
       create: { type: "race" },
     },
   },
-};
+});
 
 // Prepare sheet sections with data available later
 // ... allowing module modification also.

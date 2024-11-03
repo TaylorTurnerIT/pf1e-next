@@ -95,7 +95,6 @@ export class ItemSheetPF extends ItemSheet {
   /**
    * Return a dynamic reference to the HTML template path used to render this Item Sheet
    *
-   * @returns {string}
    */
   get template() {
     const path = "systems/pf1/templates/items";

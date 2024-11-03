@@ -52,7 +52,11 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
     if (!data.types?.length) delete data.types;
   }
 
-  /** @type {{standard:Set<pf1.registry.DamageType>,custom:Set<string>}} - Parsed types */
+  /**
+   * Parsed types
+   *
+   * @type {{standard:Set<pf1.registry.DamageType>,custom:Set<string>}}
+   */
   get parsed() {
     // TODO: Cache this?
 
@@ -74,17 +78,29 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
     return result;
   }
 
-  /** @type {Array<string>} - Parsed names of all types */
+  /**
+   * Parsed names of alll types
+   *
+   * @type {Array<string>}
+   */
   get names() {
     return this.parsed.all.map((dt) => dt.name || dt);
   }
 
-  /** @type {Set<pf1.registry.DamageType>} - Standard types */
+  /**
+   * Standard types
+   *
+   * @type {Set<pf1.registry.DamageType>}
+   */
   get standard() {
     return this.parsed.standard;
   }
 
-  /** @type {Set<string>} - Custom types */
+  /**
+   * Custom types
+   *
+   * @type {Set<string>}
+   */
   get custom() {
     return this.parsed.custom;
   }

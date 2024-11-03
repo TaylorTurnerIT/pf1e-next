@@ -7,8 +7,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     super(...args);
 
     /**
-     * @type {string[]} IDs of expanded items.
+     * IDs of expanded items.
+     *
      * @private
+     * @type {string[]}
      */
     this._expandedItems = [];
 

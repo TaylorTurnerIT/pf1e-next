@@ -83,7 +83,12 @@ export class ActiveEffectPF extends ActiveEffect {
   }
 
   /**
-   * @type {Actor|null} Parent actor or null.
+   * Parent actor
+   *
+   * @remarks
+   * - Null if no parent exists.
+   *
+   * @type {Actor|null}
    */
   get actor() {
     const parent = this.parent;
@@ -126,16 +131,30 @@ export class ActiveEffectPF extends ActiveEffect {
     return Number.isFinite(duration) && duration >= 0;
   }
 
-  /** @type {number|undefined} - Initiative counter if this effect started during combat */
+  /**
+   * Initiative counter
+   *
+   * Present only if the AE was started during combat
+   *
+   * @type {number|undefined}
+   */
   get initiative() {
     return this.system.initiative;
   }
 
-  /** @type {boolean} - Is this tracking buff active state and duration? */
+  /**
+   * Tracking a buff
+   *
+   * @remarks
+   * - There should be only one tracker per item.
+   *
+   * @type {boolean}
+   */
   get isTracker() {
     return this.system.isTracker ?? false;
   }
 
+  /** @override */
   get isSuppressed() {
     if (this.parent instanceof Item) return this.parent?.isActive === false;
     return false;

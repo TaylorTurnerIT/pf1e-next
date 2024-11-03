@@ -429,7 +429,11 @@ export class ItemPhysicalPF extends ItemPF {
   }
 
   /**
-   * @type {boolean} - Broken state
+   * Broken state
+   *
+   * Tests both explicit broken override and current health.
+   *
+   * @type {boolean}
    */
   get isBroken() {
     if (this.system.broken) return true;
@@ -439,7 +443,7 @@ export class ItemPhysicalPF extends ItemPF {
     if (hpMax > 0) {
       const hpCur = hp.value ?? 0;
       const brokenThreshold = Math.floor(hpMax / 2);
-      return hpCur <= Math.floor(hpMax / 2);
+      return hpCur <= brokenThreshold;
     }
 
     return false;
@@ -481,7 +485,11 @@ export class ItemPhysicalPF extends ItemPF {
     if (!this.canEquip) this.system.equipped = false;
   }
 
-  /** @type {boolean} - If the item can be equipped currently */
+  /**
+   * Can equip currently?
+   *
+   * @type {boolean}
+   */
   get canEquip() {
     return !this.inContainer;
   }

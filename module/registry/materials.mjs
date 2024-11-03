@@ -82,7 +82,7 @@ export class Material extends RegistryEntry {
   }
 
   /**
-   * Getter for whether this material is a basic material.
+   * Is this a basic material that items without special materials are made of?
    *
    * @type {boolean}
    */
@@ -185,6 +185,7 @@ export class Material extends RegistryEntry {
 
 /**
  * The singleton registry of materials.
+ *
  * At runtime this registry is accessible as `pf1.registry.materials`.
  *
  * @group Materials
@@ -197,7 +198,7 @@ export class Materials extends Registry {
   static model = Material;
 
   /** @inheritdoc */
-  static _defaultData = [
+  static _defaultData = /** @type {const} */ ([
     {
       _id: "cloth",
       hardness: 0,
@@ -1268,7 +1269,7 @@ export class Materials extends Registry {
       },
       dr: true,
     },
-  ];
+  ]);
 }
 
 /**

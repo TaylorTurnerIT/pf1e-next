@@ -24,7 +24,14 @@ export class StatusHudModel extends foundry.abstract.DataModel {
     };
   }
 
-  /** @type {Array<string>|undefined} - Allowed actor types or undefined if no limitations are present */
+  /**
+   * Allowed actor types.
+   *
+   * @remarks
+   * - Undefined if no limitations are prsent.
+   *
+   * @type {Array<string>|undefined}
+   */
   get actorTypes() {
     if (this.include.size) return [...this.include];
     if (this.exclude.size) return Object.keys(game.model.Actor).filter((type) => !this.exclude.has(type));
@@ -112,17 +119,20 @@ export class Conditions extends Registry {
   /**
    * @internal
    */
-  static SET_TO_ZERO = {
+  static SET_TO_ZERO = /** @type {const} */ ({
     formula: 0,
     type: "untypedPerm",
     operator: "set",
     priority: 1001,
     continuous: true,
-  };
+  });
 
-  static HUD_EXCLUDE_INANIMATE = {
+  /**
+   * @internal
+   */
+  static HUD_EXCLUDE_INANIMATE = /** @type {const} */ ({
     exclude: ["haunt", "trap", "vehicle"],
-  };
+  });
 
   /** @inheritdoc */
   static _defaultData = [
@@ -805,7 +815,9 @@ export class Conditions extends Registry {
   }
 
   /**
-   * The condition tracks
+   * The allowed tracks.
+   *
+   * @see {@link Conditions.TRACKS}
    *
    * @type {string[]}
    */

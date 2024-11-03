@@ -31,7 +31,7 @@ export class ScriptCalls extends Registry {
   static model = ScriptCallCategory;
 
   /** @inheritdoc */
-  static _defaultData = [
+  static _defaultData = /** @type {const} */ ([
     // Use
     {
       _id: "use",
@@ -81,7 +81,7 @@ export class ScriptCalls extends Registry {
       name: "PF1.ScriptCalls.ChangeLevel.Name",
       info: "PF1.ScriptCalls.ChangeLevel.Info",
     },
-  ];
+  ]);
 }
 
 /**

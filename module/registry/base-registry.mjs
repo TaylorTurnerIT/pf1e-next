@@ -19,8 +19,8 @@ export class Registry extends foundry.utils.Collection {
   /**
    * An array of data used to initialise this registry.
    *
-   * @type {object[]} An array of data used to initialise this registry.
-   * @private
+   * @protected
+   * @type {Array<object>}
    */
   static _defaultData = [];
 
@@ -30,7 +30,7 @@ export class Registry extends foundry.utils.Collection {
    * @see {@link Registry.model}
    * @type {Model}
    */
-  model = null;
+  model;
 
   constructor() {
     super();

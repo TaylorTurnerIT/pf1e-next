@@ -355,12 +355,22 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     }
   }
 
-  /** @type {string|null} - Normal material */
+  /**
+   * Normal material
+   *
+   * @remarks - Null if no material is configured in action or item.
+   *
+   * @type {string|null}
+   */
   get normalMaterial() {
     return this.material.normal.value || this.item.normalMaterial || null;
   }
 
-  /** @type {string[]} - Addon materials */
+  /**
+   * Addon materials
+   *
+   * @type {Array<string>}
+   */
   get addonMaterial() {
     const addons = this.material.addon || this.item.addonMaterial || [];
     return addons.filter((o) => !!o);
@@ -410,17 +420,29 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     return { values: [], custom: "" };
   }
 
-  /** @type {ItemPF|undefined} - Parent item */
+  /**
+   * Parent item
+   *
+   * @type {ItemPF|undefined}
+   */
   get item() {
     return this.parent;
   }
 
-  /** @type {ActorPF|undefined} - Parent actor of the parent item. */
+  /**
+   * Parent actor of the parent item
+   *
+   * @type {ActorPF|undefined}
+   */
   get actor() {
     return this.parent?.actor;
   }
 
-  /** @type {string} - Action ID */
+  /**
+   * Action ID
+   *
+   * @type {string}
+   */
   get id() {
     return this._id;
   }
@@ -468,29 +490,49 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     return true;
   }
 
-  /** @type {boolean} - Is some type of attack action. */
+  /**
+   * Includes attack roll?
+   *
+   * @type {boolean}
+   */
   get hasAttack() {
     return ["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"].includes(this.actionType);
   }
 
-  /** @type {boolean} - Has multiple attacks */
+  /**
+   * Has potentially multiple attacks
+   *
+   * @type {boolean}
+   */
   get hasMultiAttack() {
     if (!this.hasAttack) return false;
     const exAtk = this.extraAttacks ?? {};
     return exAtk.manual?.length > 0 || !!exAtk.type;
   }
 
-  /** @type {boolean} - Consumes charges on use */
+  /**
+   * Consumes charges on use?
+   *
+   * @type {boolean}
+   */
   get autoDeductCharges() {
     return this.getChargeCostSync({ maximize: true })?.total > 0;
   }
 
-  /** @type {boolean} - Does parent item have charges */
+  /**
+   * Does parent item have charges?
+   *
+   * @type {boolean}
+   */
   get isCharged() {
     return this.item.isCharged ?? false;
   }
 
-  /** @type {boolean} - Action has charges of its own */
+  /**
+   * Action has charges of its own?
+   *
+   * @type {boolean}
+   */
   get isSelfCharged() {
     return !!this.uses?.self?.per;
   }
@@ -559,19 +601,27 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   }
 
   /**
-   * @type {number} The action's first increment range (in system configured units)
+   * The action's first increment range (in system configured units)
+   *
+   * @type {number}
    */
   get rangeIncrement() {
     return this.getRange({ type: "single" });
   }
 
-  /** @type {number} - The action's exclusive minimum range. */
+  /**
+   * The action's exclusive minimum range.
+   *
+   * @type {number}
+   */
   get minRange() {
     return this.getRange({ type: "min" });
   }
 
   /**
-   * @type {number} The action's maximum range (range multiplied by range increments).
+   * The action's maximum range (range multiplied by maximum range increments).
+   *
+   * @type {number}
    */
   get maxRange() {
     return this.getRange({ type: "max" });
@@ -605,7 +655,11 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     return singleIncrementRange * this.range.maxIncrements;
   }
 
-  /** @type {boolean} - Has measured template */
+  /**
+   * Has measured template?
+   *
+   * @type {boolean}
+   */
   get hasTemplate() {
     const { type, size } = this.measureTemplate;
     return !!type && !!size;
@@ -633,7 +687,9 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   /**
    * Misfire threshold
    *
-   * @type {number} Misfire threshold. Zero if action does not misfire.
+   * @remarks - Zero if action does not misfire.
+   *
+   * @type {number}
    */
   get misfire() {
     const misfire = this.ammo?.misfire ?? null;
@@ -750,8 +806,10 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   }
 
   /**
-   * @deprecated
-   * @type {boolean} - Is sound effect defined?
+   * Has sound effect?
+   *
+   * @deprecated - Test `!!action.soundEffect` instead.
+   * @type {boolean}
    */
   get hasSound() {
     foundry.utils.logCompatibilityWarning(
@@ -764,19 +822,39 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     return !!this.soundEffect;
   }
 
-  /** @type {number|null} - Effective enhancement bonus */
+  /**
+   * Effective enhancement bonus
+   *
+   * Action's enhancement override or what is inherited from item.
+   *
+   * @remarks
+   * - Null if not enhanced.
+   *
+   * @type {number|null}
+   */
   get enhancementBonus() {
-    return this.enh?.value ?? this.item.system.enh;
+    return this.enh?.value ?? this.item.system.enh ?? null;
   }
 
-  /** @type {boolean} - Is ranged action */
+  /**
+   * Is ranged rather than melee.
+   *
+   * @type {boolean}
+   */
   get isRanged() {
     return ["rwak", "twak", "rsak", "rcman"].includes(this.actionType);
   }
 
-  /** @type {boolean} - Is spell action? */
+  /**
+   * Is spell-like action
+   *
+   * @remarks
+   * - Action type is set to melee/ranged spell attack or spell save.
+   *
+   * @type {boolean}
+   */
   get isSpell() {
-    return ["rsak", "msak"].includes(this.actionType);
+    return ["rsak", "msak", "spellsave"].includes(this.actionType);
   }
 
   /**
@@ -797,7 +875,9 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   }
 
   /**
-   * @type {ItemChange[]} All relevant Changes for this action's damage.
+   * All relevant Changes the action's damage.
+   *
+   * @type {ItemChange[]}
    */
   get allDamageSources() {
     const conds = this.conditionals
@@ -1401,7 +1481,7 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     /**
      * Initialize changes to empty array so mods can still add changes for healing "attacks" via the pre-roll hook below
      *
-     *  @type {ItemChange[]}
+     * @type {ItemChange[]}
      */
     let changes = [];
     if (!this.isHealing) {
@@ -1786,8 +1866,8 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   /**
    * Effective ammo type.
    *
-   * @deprecated
-   * @type {string|null} - Ammo type string or null if this doesn't use ammo.
+   * @deprecated - Use `action.ammo.type` instead.
+   * @type {string|null}
    */
   get ammoType() {
     foundry.utils.logCompatibilityWarning("ItemAction.ammoType is deprecated in favor of ItemAction.ammo.type", {
@@ -1800,8 +1880,8 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   /**
    * Effective per-attack ammo cost.
    *
-   * @deprecated
-   * @type {number} - Number of ammo each attack consumes. Defaults to 1 if using ammo, 0 if not.
+   * @deprecated - Use `action.ammo.cost` instead.
+   * @type {number}
    */
   get ammoCost() {
     foundry.utils.logCompatibilityWarning("ItemAction.ammoCost is deprecated in favor of ItemAction.ammo.cost", {
@@ -1903,7 +1983,12 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
   }
 
   /**
-   * @type {pf1.applications.component.ItemActionSheet} - Returns current sheet for this action or creates one if it doesn't exist.
+   * Current sheet.
+   *
+   * @remarks
+   * - Initializes a new sheet if one doesn't exist yet.
+   *
+   * @type {pf1.applications.component.ItemActionSheet}
    */
   get sheet() {
     this._sheet ??= new pf1.applications.component.ItemActionSheet(this);

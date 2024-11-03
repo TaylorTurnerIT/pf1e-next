@@ -266,7 +266,11 @@ export class ItemPF extends ItemBasePF {
     return ["quantity", "level"];
   }
 
-  /** @type {boolean} - Whether this item is physical. */
+  /**
+   * Whether the item is tangible physical object in reality.
+   *
+   * @type {boolean}
+   */
   static get isPhysical() {
     return this.system.isPhysical;
   }
@@ -276,6 +280,7 @@ export class ItemPF extends ItemBasePF {
     return this.constructor.isPhysical;
   }
 
+  /** @type {boolean} */
   static get hasChanges() {
     return this.system.hasChanges;
   }
@@ -303,13 +308,17 @@ export class ItemPF extends ItemBasePF {
     return this.system.subType ?? null;
   }
 
-  /** @type {string|null} - Base material this item has. */
+  /**
+   * Base material
+   *
+   * @type {string|null}
+   */
   get baseMaterial() {
     return this.system.armor?.material?.base?.value || this.system.material?.base?.value || null;
   }
 
   /**
-   * The item's material.
+   * The item's actual material.
    *
    * @type {string|null}
    */
@@ -389,8 +398,10 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
+   * Is the owning actor proficiency at using this as weapon.
+   *
    * @abstract
-   * @type {boolean} - Is proficient using this as weapon.
+   * @type {boolean}
    * @since PF1 v10
    */
   get isProficient() {
@@ -412,12 +423,20 @@ export class ItemPF extends ItemBasePF {
     return this.isSingleUse || !!this.system.uses?.per;
   }
 
-  /** @type {boolean} Does the item has finite number of charges */
+  /**
+   * Finite charges
+   *
+   * @type {boolean}
+   */
   get hasFiniteCharges() {
     return this.isSingleUse || ["charges"].includes(this.system.uses?.per);
   }
 
-  /** @type {number} Remaining charges */
+  /**
+   * Remaining charges
+   *
+   * @type {number}
+   */
   get charges() {
     // Get linked charges
     const link = this.links?.charges;
@@ -431,7 +450,9 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * @type {boolean} True if default charge cost is non-zero
+   * Consumes are adds charges by default.
+   *
+   * @type {boolean}
    */
   get autoDeductCharges() {
     return this.getDefaultChargeCost() != 0;
@@ -461,7 +482,9 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * @type {number} Maximum charges the item can have.
+   * Maximum possible charges this item can have.
+   *
+   * @type {number}
    */
   get maxCharges() {
     // Get linked charges
@@ -613,7 +636,11 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * @type {number} Number from 0 to 4. 0 for no aura and 1-4 matching PF1.auraStrengths.
+   * Aura strength as number from 0 to 4.
+   *
+   * @see {@link pf1.config.auraStrengths}
+   *
+   * @type {number}
    */
   get auraStrength() {
     const cl = this.system.cl || 0;
@@ -2580,14 +2607,22 @@ export class ItemPF extends ItemBasePF {
     return this.getAllDamageSources(this.defaultAction.id);
   }
 
-  /** @type {boolean} - Is this item in a container? */
+  /**
+   * Is this item inside a container?
+   *
+   * @type {boolean}
+   */
   get inContainer() {
     return !!this.parentItem;
   }
 
   /**
+   * Root item.
+   *
+   * Specifically the item at bottom of the container tree.
+   *
    * @internal
-   * @type {Item} - Root item. The item at bottom of the container tree.
+   * @type {Item}
    */
   get rootItem() {
     return this.parentItem?.rootItem ?? this;

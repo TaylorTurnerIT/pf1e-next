@@ -120,7 +120,10 @@ export class MigrationCategory {
   /**
    * Return name of currently processed entry.
    *
-   * @type {string|null} - Name of the entry, or null if no entry is being processed.
+   * @remarks
+   * - Null if no entry is being prcocessed currently.
+   *
+   * @type {string|null}
    */
   get currentName() {
     const current = this.current;

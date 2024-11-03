@@ -331,7 +331,11 @@ export class ItemClassPF extends ItemPF {
     };
   }
 
-  /** @type {number} - Number of hit dice */
+  /**
+   * Hit Dice
+   *
+   * @type {number}
+   */
   get hitDice() {
     const itemData = this.system;
     if (itemData.hitDice === undefined) {
@@ -348,7 +352,11 @@ export class ItemClassPF extends ItemPF {
     return itemData.hitDice;
   }
 
-  /** @type {number} - Mythic tier */
+  /**
+   * Mythic Tier
+   *
+   * @type {number}
+   */
   get mythicTier() {
     this.system.mythicTier ??= this.subType === "mythic" ? this.system.level : 0;
     return this.system.mythicTier;

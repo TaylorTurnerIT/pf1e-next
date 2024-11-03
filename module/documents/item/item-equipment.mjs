@@ -106,7 +106,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     return labels;
   }
 
-  /** @type {boolean} - If the item can be equipped currently */
+  /** @inheritDoc */
   get canEquip() {
     // Always true if not in container
     if (!this.inContainer) return true;
@@ -210,7 +210,12 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
   }
 
   /**
-   * @type {string} - Matching base proficiency for the armor or shield type.
+   * Retrieve profiency type required by this tem.
+   *
+   * @remarks
+   * - Null if no relevant proficiency found. Possibly an error.
+   *
+   * @type {keyof typeof pf1.config.armorProficiencies | null}
    * @since PF1 v10
    */
   get baseArmorProficiency() {

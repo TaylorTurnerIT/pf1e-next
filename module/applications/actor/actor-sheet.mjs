@@ -13,8 +13,6 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 /**
  * Extend the basic ActorSheet class to do all the PF things!
  * This sheet is an Abstract layer which is not used.
- *
- * @type {ActorSheet}
  */
 export class ActorSheetPF extends ActorSheet {
   constructor(...args) {
@@ -54,19 +52,24 @@ export class ActorSheetPF extends ActorSheet {
     this._hiddenElems = {};
 
     /**
-     * @type {boolean} Whether the skills are currently locked.
+     * Whether the skills are currently locked.
+     *
      * @property
      * @private
+     * @type {boolean}
      */
     this._skillsLocked = true;
 
     /**
-     * @type {string[]} IDs of expanded items.
+     * IDs of expanded items.
+     *
      * @private
+     * @type {string[]}
      */
     this._expandedItems = [];
   }
 
+  /** @override */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -319,7 +322,7 @@ export class ActorSheetPF extends ActorSheet {
     // Prepare skillsets
     this._prepareSkillsets(context);
 
-    this._prepareSkills(context, rollData);
+    this._prepareSkills(context);
 
     // Fetch the game settings relevant to sheet rendering.
     {
@@ -636,10 +639,11 @@ export class ActorSheetPF extends ActorSheet {
   /**
    * Insert a spell into the spellbook object when rendering the character sheet
    *
-   * @param {object} data     The Actor data being prepared
-   * @param {Array} spells    The spell data being prepared
-   * @param {string} bookKey  The key of the spellbook being prepared
-   * @private
+   * @internal
+   * @param {object} data - The Actor data being prepared
+   * @param {Array} spells - The spell data being prepared
+   * @param {string} bookKey - The key of the spellbook being prepared
+   * @returns {object} - Spellbook data
    */
   _prepareSpellbook(data, spells, bookKey) {
     const book = this.actor.system.attributes.spells.spellbooks[bookKey];
@@ -747,10 +751,9 @@ export class ActorSheetPF extends ActorSheet {
    * Calculate used and available skill ranks.
    *
    * @internal
-   * @param {object} context
-   * @param {object} rollData
+   * @param {object} context - HBS context
    */
-  _prepareSkills(context, rollData) {
+  _prepareSkills(context) {
     context.useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
 
     const abilities = context.system.abilities;
@@ -2431,7 +2434,7 @@ export class ActorSheetPF extends ActorSheet {
   }
 
   /**
-   * @param {DragEvent} event
+   * @param {DragEvent} event - Drag start event
    * @param {"bab"|"cmb"|"defenses"|"concentration"|"cl"|"initiative"|"abilityScore"|"attack"} type
    * @param {string} [subType] Type specific subtype
    */

@@ -117,7 +117,9 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * @type {boolean} - Whether current user can see through this actor.
+   * Whether current user can see through this actor.
+   *
+   * @type {boolean}
    */
   get sharesVision() {
     const visionFlag = this.getFlag("pf1", "visionSharing");
@@ -172,8 +174,10 @@ export class ActorBasePF extends Actor {
   }
 
   /**
+   * Condition immunities
+   *
    * @internal
-   * @returns {Set<string>}
+   * @returns {Set<string>} - Set of immunity IDs.
    */
   getConditionImmunities() {
     const list = new Set(this.system.traits?.ci?.value ?? []);

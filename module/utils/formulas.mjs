@@ -175,11 +175,11 @@ function triTermOps(terms, operators, simpleOnly = false) {
  * Ternary wrapper
  */
 class TernaryTerm {
-  /** @type {RollTerm|FormulaPart}  */
+  /** @type {RollTerm|FormulaPart} */
   condition;
-  /** @type {RollTerm|FormulaPart}  */
+  /** @type {RollTerm|FormulaPart} */
   ifTrue;
-  /** @type {RollTerm|FormulaPart}  */
+  /** @type {RollTerm|FormulaPart} */
   ifFalse;
 
   constructor(condition, ifTrue, ifFalse) {
