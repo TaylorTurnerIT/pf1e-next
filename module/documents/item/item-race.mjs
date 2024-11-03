@@ -16,9 +16,9 @@ export class ItemRacePF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {User} user
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
@@ -43,9 +43,9 @@ export class ItemRacePF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -93,9 +93,9 @@ export class ItemRacePF extends ItemPF {
 
   /**
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} data - Update data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onUpdate(data, context, userId) {
     super._onUpdate(data, context, userId);
@@ -109,8 +109,8 @@ export class ItemRacePF extends ItemPF {
 
   /**
    * @override
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onDelete(context, userId) {
     super._onDelete(context, userId);

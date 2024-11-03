@@ -71,9 +71,9 @@ export class ItemSpellPF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -276,9 +276,9 @@ export class ItemSpellPF extends ItemPF {
   /**
    * Get default charge cost for spell actions.
    *
-   * @param options
-   * @param options.rollData
-   * @returns {number} Number for default cost.
+   * @param {object} [options] - Additional options
+   * @param {object} [options.rollData] - Roll data instance
+   * @returns {number} - Default cost.
    */
   getDefaultChargeCost({ rollData } = {}) {
     if (this.system.atWill) return 0;
@@ -307,6 +307,7 @@ export class ItemSpellPF extends ItemPF {
    * @override
    * @inheritDoc
    */
+  // eslint-disable-next-line no-unused-vars
   async recharge({ value, period = "day", exact = false, maximize = true, commit = true, rollData, context } = {}) {
     const spellbook = this.spellbook,
       mode = spellbook?.spellPreparationMode || "prepared";
@@ -388,7 +389,7 @@ export class ItemSpellPF extends ItemPF {
    * Number of remaining uses, or max.
    *
    * @param {boolean} max - Return max uses.
-   * @returns {number}
+   * @returns {number} - Uses
    */
   getSpellUses(max = false) {
     const itemData = this.system;
@@ -519,8 +520,9 @@ export class ItemSpellPF extends ItemPF {
    * Used in consumable creation
    *
    * @internal
-   * @param string
-   * @param rollData
+   * @param {string} string - String to convert
+   * @param {object} rollData - Roll data instance
+   * @returns {string} - Converted string
    */
   static _replaceConsumableConversionString(string, rollData) {
     return string

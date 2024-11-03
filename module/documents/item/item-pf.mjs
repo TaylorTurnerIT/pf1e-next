@@ -13,7 +13,7 @@ export class ItemPF extends ItemBasePF {
    * Configure item before data preparation.
    *
    * @override
-   * @param {object} options
+   * @param {object} options - Data model options
    */
   _configure(options = {}) {
     super._configure(options);
@@ -67,9 +67,9 @@ export class ItemPF extends ItemBasePF {
   /**
    * @internal
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {User} user
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
@@ -96,6 +96,7 @@ export class ItemPF extends ItemBasePF {
    * @param {object} [data] - Creation data
    * @param {boolean} [override=false] - Override values even if defined
    */
+  // eslint-disable-next-line no-unused-vars
   static _adjustNewItem(item, data, override = false) {}
 
   /**
@@ -135,9 +136,9 @@ export class ItemPF extends ItemBasePF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     context.adjustedSize = this.adjustsSize;
@@ -186,19 +187,25 @@ export class ItemPF extends ItemBasePF {
     await this._chargePreUpdate(changed, context);
   }
 
-  // Fake DataModel-like behaviour
-  // Ensure numeric bits remain numbers
-  _preUpdateNumericValueGuard(system) {
-    // Nothing to do here
-  }
+  /**
+   * Fake DataModel-like behaviour
+   *
+   * Ensure numeric bits remain numbers
+   *
+   * @internal
+   * @abstract
+   * @param {object} system - System data
+   */
+  // eslint-disable-next-line no-unused-vars
+  _preUpdateNumericValueGuard(system) {}
 
   /**
    * Handle charge update sanity checking, constraining them to reasonable values,
    *   and propagating to parent items if charges are shared.
    *
    * @private
-   * @param {object} changed
-   * @param {object} context
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
    */
   async _chargePreUpdate(changed, context) {
     // Make sure charges doesn't exceed max charges
@@ -374,6 +381,7 @@ export class ItemPF extends ItemBasePF {
    * @throws {Error} - If item type does not support proficiency.
    * @since PF1 v10
    */
+  // eslint-disable-next-line no-unused-vars
   getProficiency(weapon = true) {
     throw new Error(`Item type ${this.type} has no concept of proficiency`);
   }
@@ -511,12 +519,12 @@ export class ItemPF extends ItemBasePF {
    * {@inheritDoc recharge}
    *
    * @internal
-   * @param options
-   * @param options.value
-   * @param options.period
-   * @param options.exact
-   * @param options.maximize
-   * @param options.rollData
+   * @param {object} options - Options
+   * @param {number} [options.value] - Set charges to specific value
+   * @param {string} [options.period] - Recharge only if it matches this time period
+   * @param {boolean} [options.exact] - Match only exact time period
+   * @param {boolean} [options.maximize] - Maximize instead of using recharge formula
+   * @param {object} [options.rollData] - Roll data instance
    * @returns {Promise<object | undefined>} - Update data or undefined if no update is necessary.
    */
   async _rechargeUses({ value, period, exact, maximize, rollData } = {}) {
@@ -574,12 +582,13 @@ export class ItemPF extends ItemBasePF {
    * {@inheritDoc ItemPF.recharge}
    *
    * @internal
-   * @param {object} options
-   * @param options.period
-   * @param options.exact
-   * @param options.rollData
+   * @param {object} options - Options
+   * @param {string} [options.period] - Recharge only if matching this time period
+   * @param {boolean} options.exact - Exact time period only
+   * @param {object} [options.rollData] - Roll data
    * @returns {object|undefined} - Update data or undefined if no update is needed.
    */
+  // eslint-disable-next-line no-unused-vars
   _rechargeActions({ period, exact, rollData } = {}) {
     if (!(this.system.actions?.length > 0)) return;
 
@@ -647,6 +656,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Get full description.
    *
+   * @abstract
    * @param {object} options - Item type dependant options for rendering the description.
    * @param {boolean} [options.chatcard=false] - Instruct template to render chat card in mind.
    * @param {object} [options.data={}] - Template data for rendering
@@ -656,6 +666,7 @@ export class ItemPF extends ItemBasePF {
    * @param {boolean} [options.isolated] - Passed to {@link getDescriptionData}
    * @returns {string} - Full description.
    */
+  // eslint-disable-next-line no-unused-vars
   async getDescription({ chatcard = false, data = {}, rollData, header = true, body = true, isolated = false } = {}) {
     if (body) return this.system.description.value;
     return "";
@@ -669,6 +680,7 @@ export class ItemPF extends ItemBasePF {
    * @param {boolean} [options.isolated] - Include extra data to reflect it not being so easily available in context.
    * @returns {object} - Description context data
    */
+  // eslint-disable-next-line no-unused-vars
   async getDescriptionData({ rollData, isolated = false } = {}) {
     const context = {};
 
@@ -1005,7 +1017,7 @@ export class ItemPF extends ItemBasePF {
    * Executes all script calls on this item of a specified category.
    *
    * @param {string} category - The category of script calls to call.
-   * @param {Object<string, object>} [extraParams={}] - A dictionary of extra parameters to pass as variables for use in the script.
+   * @param {Record<string, *>} [extraParams={}] - A dictionary of extra parameters to pass as variables for use in the script.
    * @param {object} [shared={}] - Shared data object
    * @returns {Promise.<object>} The shared object between calls which may have been given data.
    */
@@ -1030,9 +1042,9 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @returns {Promise<Item>}
+   * @param {object} data - Update data
+   * @param {object} context - Context
+   * @returns {Promise<Item>} - Updated item
    */
   async update(data, context = {}) {
     // Avoid regular update flow for explicitly non-recursive update calls
@@ -1122,13 +1134,12 @@ export class ItemPF extends ItemBasePF {
   /**
    * Determine whether a given change set affects size
    *
-   * @static
-   * @param {object} base
-   * @returns {boolean}
    * @internal
+   * @param {object} data - Item data
+   * @returns {boolean} - Contains size targeting change
    */
-  static _hasSizeUpdate(base) {
-    return base.system?.changes?.some((change) => change.target === "size") || false;
+  static _hasSizeUpdate(data) {
+    return data.system?.changes?.some((change) => change.target === "size") || false;
   }
 
   /**
@@ -1150,10 +1161,9 @@ export class ItemPF extends ItemBasePF {
   /**
    * Determine whether a given change set affect senses
    *
-   * @static
-   * @param {object} changes - An object containing changeFlags and changes to be inspected.
-   * @returns {boolean}
    * @internal
+   * @param {object} changes - An object containing changeFlags and changes to be inspected.
+   * @returns {boolean} - Vision alteration detected
    */
   static _hasVisionUpdate(changes) {
     if (
@@ -1171,9 +1181,9 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
@@ -1307,8 +1317,13 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * Determines the starting data for an ActiveEffect based off this item.
+   *
+   * @param {object} options - Additional options
+   * @param {object} options.rollData - Roll data
+   * @returns {object} - Active Effect creation data
    */
-  async getRawEffectData() {
+  // eslint-disable-next-line no-unused-vars
+  async getRawEffectData({ rollData } = {}) {
     return {
       name: this.name,
       img: this.img,
@@ -1324,8 +1339,8 @@ export class ItemPF extends ItemBasePF {
    * Fetches all this item's script calls of a specified category
    *
    * @internal
-   * @param {string} category
-   * @returns {pf1.components.ItemScriptCall[]}
+   * @param {string} category - Category
+   * @returns {pf1.components.ItemScriptCall[]} - Script calls within the category.
    */
   getScriptCalls(category) {
     return this.scriptCalls?.filter((s) => s.category === category) ?? [];
@@ -1444,10 +1459,9 @@ export class ItemPF extends ItemBasePF {
   /**
    * Generates {@link ChatData} for this item, either in a default configuration or for a specific action.
    *
-   * @param {EnrichmentOptions} [enrichOptions] - Options affecting how descriptions are enriched.
+   * @param {EnrichmentOptions} [options] - Options affecting how descriptions are enriched.
    *                                              `rollData` defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
    *                                              `secrets` defaults to {@link Item#isOwner}.
-   * @param {object} [options] - Additional options affecting the chat data generation
    * @param {boolean} [options.chatcard=false] - Is this actually for chat card.
    * @param {boolean} [options.extended=false] - Include extended information that may not be useful in all circumstances.
    * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for,
@@ -1534,13 +1548,14 @@ export class ItemPF extends ItemBasePF {
    * Per item type chat data.
    *
    * @param {ChatData} data - A partial of a chat data object that can be modified to add per item type data.
-   * @param {Object<string, string>} labels - The labels for this item.
+   * @param {Record<string, *>} labels - The labels for this item.
    * @param {string[]} props - Additional property strings
    * @param {object} rollData - A rollData object to be used for checks
    * @param {object} [options] - Additional options
    * @param {string} [options.actionId=null] - Action this pertains to, if any.
    * @param {boolean} [options.chatcard=false] - Is this for a chat card?
    */
+  // eslint-disable-next-line no-unused-vars
   getTypeChatData(data, labels, props, rollData, { actionId = null, chatcard = false } = {}) {
     // Charges as used by most item types, except spells
     if (this.isCharged) {
@@ -1558,15 +1573,16 @@ export class ItemPF extends ItemBasePF {
    * Use an attack, using {@link SharedActionData}
    *
    * @see {@link SharedActionData}
-   * @param {string} [actionId=""] - The ID of the action to use, defaults to the first action
-   * @param {number} [cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
-   * @param {Event | null} [ev=null] - The event that triggered the use, if any
-   * @param {boolean} [skipDialog=getSkipActionPrompt()] - Whether to skip the dialog for this action
-   * @param {boolean} [chatMessage=true] - Whether to send a chat message for this action
-   * @param {string} [dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
-   * @param {string} [rollMode] - The roll mode to use for the chat message
-   * @param {TokenDocument} [token] Token this action is for, if any.
-   * @param {UseOptions} [options={}] Additional use options
+   * @param {object} options - Options
+   * @param {string} [options.actionId=""] - The ID of the action to use, defaults to the first action
+   * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
+   * @param {Event | null} [options.ev=null] - The event that triggered the use, if any
+   * @param {boolean} [options.skipDialog=getSkipActionPrompt()] - Whether to skip the dialog for this action
+   * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
+   * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
+   * @param {string} [options.rollMode] - The roll mode to use for the chat message
+   * @param {TokenDocument} [options.token] Token this action is for, if any.
+   * @param {UseOptions} [options.options={}] Additional use options.
    * @throws {Error} - On some invalid inputs.
    * @returns {Promise<ActionUse | SharedActionData | void>} - Action use, shared data, or nothing.
    */
@@ -1725,6 +1741,7 @@ export class ItemPF extends ItemBasePF {
    * @param {string} target - Conditional target
    * @param {Record<string, string>} result - Result key to label mapping.
    */
+  // eslint-disable-next-line no-unused-vars
   getConditionalTargets(target, result) {}
 
   /**
@@ -1829,6 +1846,7 @@ export class ItemPF extends ItemBasePF {
    * @internal
    * @param {object} result - Roll data
    */
+  // eslint-disable-next-line no-unused-vars
   _addTypeRollData(result) {}
 
   /* -------------------------------------------- */
@@ -1878,12 +1896,12 @@ export class ItemPF extends ItemBasePF {
    * Chat card actions
    *
    * @internal
-   * @param {string} action
-   * @param {object} options
+   * @param {string} action - Button action ID
+   * @param {object} options - Additional options
    * @param {Element} [options.button] - Button element
    * @param {ItemPF} [options.item] - Item associated with card
    * @param {Event} [options.event] - Triggering event
-   * @returns
+   * @returns {*} - ???
    */
   static async _onChatCardAction(action, { button = null, item = null, event } = {}) {
     const message = game.messages.get(button.closest(".chat-message").dataset.messageId);
@@ -2017,7 +2035,6 @@ export class ItemPF extends ItemBasePF {
    * @internal
    * @param {string} type - The type of link.
    * @param {Item} item - The target item to link to.
-   * @param {string} uuid - The link identifier for the item.
    * @returns {boolean} Whether a link to the item is possible here.
    */
   async _canCreateItemLink(type, item) {
@@ -2108,10 +2125,8 @@ export class ItemPF extends ItemBasePF {
   /**
    * @internal
    * @param {string} type - The type of link.
-   * @param {string} sourceType - Either "compendium", "data" or "world".
    * @param {object} item - The target item to link to.
    * @param {string} uuid - The link identifier for the item.
-   * @param {object} extraData - Additional data
    * @returns {Array} An array to insert into this item's link data.
    */
   _generateLinkData(type, item, uuid) {
@@ -2146,7 +2161,6 @@ export class ItemPF extends ItemBasePF {
    *
    * @param {"children"|"charges"|"supplement"|"classAssociatons"} type - The type of link.
    * @param {Item} item - The target item to link into this.
-   * @param {string} uuid - UUID for the new item.
    * @param {object} [extraData] - Additional data to store int he link
    * @returns {boolean} - Whether a link was created.
    */
@@ -2257,7 +2271,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Get all items linked by any means.
    *
-   * @returns {Item[]}
+   * @returns {Item[]} - Linked items
    */
   async getAllLinkedItems() {
     const result = [];
@@ -2279,7 +2293,7 @@ export class ItemPF extends ItemBasePF {
    * @param {string} uuid - The UUID of the item to remove links to.
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.commit=true] - Commit changes to database. If false, resulting update data is returned instead.
-   * @returns {Promise<Item|object|undefined>}
+   * @returns {Promise<Item|object|undefined>} - Updated document, update data, or undefined
    */
   async removeItemLink(uuid, { commit = true } = {}) {
     const updateData = {};
@@ -2302,7 +2316,7 @@ export class ItemPF extends ItemBasePF {
    * Generates lists of change targets this item can have.
    *
    * @param {string} target - The target key, as defined in PF1.buffTargets.
-   * @returns {Object<string, string>} A list of changes
+   * @returns {Record<string, string>} A list of changes
    */
   getChangeTargets(target) {
     const result = {};
@@ -2389,7 +2403,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Get all item boolean flags as array.
    *
-   * @returns {string[]}
+   * @returns {string[]} - Flag keys
    */
   getItemBooleanFlags() {
     const flags = this.system.flags?.boolean ?? {};
@@ -2448,7 +2462,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Get all item dictionary flags as array of objects.
    *
-   * @returns {object[]}
+   * @returns {Record<string, *>} - All dictionary flags
    */
   getItemDictionaryFlags() {
     const flags = this.system.flags?.dictionary || {};
@@ -2634,11 +2648,11 @@ export class ItemPF extends ItemBasePF {
  * @property {pf1.actionUse.ChatAttack[]} chatAttacks - Array of chat attacks for this action's use
  * @property {string} rollMode - The roll mode to be used for the creation of the chat message. Defaults to the `core.rollMode` setting.
  * @property {boolean} useMeasureTemplate - Whether to use a measure template
- * @property {object[] | null} conditionals
- * @property {object} conditionalPartsCommon
- * @property {boolean} casterLevelCheck
- * @property {boolean} concentrationCheck
- * @property {object} scriptData
+ * @property {object[] | null} conditionals - Conditionals
+ * @property {object} conditionalPartsCommon - Common conditionals
+ * @property {boolean} casterLevelCheck - Will caster level check be needed?
+ * @property {boolean} concentrationCheck - Will concentration check be needed?
+ * @property {object} scriptData - Return data from script calls
  * @property {ItemAction} action - The {@link ItemAction} this use is based on
  * @property {ItemPF} item - The {@link ItemPF} this use is based on
  * @property {object} chatData - Data to be passed to {@link ChatMessage.create}, excluding `content` rendered using {@link templateData} and {@link template}.

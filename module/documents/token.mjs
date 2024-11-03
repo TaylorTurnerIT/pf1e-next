@@ -2,9 +2,9 @@ export class TokenDocumentPF extends TokenDocument {
   /**
    * @internal
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {User} user
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
@@ -15,9 +15,9 @@ export class TokenDocumentPF extends TokenDocument {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -83,14 +83,17 @@ export class TokenDocumentPF extends TokenDocument {
   /**
    * Hijack Token health bar rendering to include temporary and temp-max health in the bar display
    *
-   * @param barName
-   * @param root0
-   * @param root0.alternative
+   * @override
+   * @param {string} barName - Bar name
+   * @param {object} [options] - Additional options
+   * @param {string} [options.alternative] - Alt bar path to use
+   * @returns {object|null} - Attribute to be displayed if any
+   * Synced with Foundry v12.331
    */
   getBarAttribute(barName, { alternative = null } = {}) {
     let data;
     try {
-      data = super.getBarAttribute(barName, { alternative: alternative });
+      data = super.getBarAttribute(barName, { alternative });
     } catch (e) {
       data = null;
     }

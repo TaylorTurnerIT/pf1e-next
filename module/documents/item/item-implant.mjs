@@ -19,8 +19,8 @@ export class ItemImplantPF extends ItemPhysicalPF {
   /**
    * @internal
    * @override
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onDelete(context, userId) {
     super._onDelete(context, userId);
@@ -34,9 +34,9 @@ export class ItemImplantPF extends ItemPhysicalPF {
 
   /**
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Trigering user ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);

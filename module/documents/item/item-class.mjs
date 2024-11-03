@@ -16,9 +16,9 @@ export class ItemClassPF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -42,9 +42,9 @@ export class ItemClassPF extends ItemPF {
 
   /**
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
@@ -68,8 +68,8 @@ export class ItemClassPF extends ItemPF {
 
   /**
    * @override
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onDelete(context, userId) {
     super._onDelete(context, userId);
@@ -88,7 +88,7 @@ export class ItemClassPF extends ItemPF {
     const tag = this.system.tag;
     if (!tag || !this.system.casting?.type) return;
     const books = actor.system.attributes.spells.spellbooks ?? {};
-    const usedBook = Object.entries(books).find(([bookId, book]) => !!book.class && book.class === tag);
+    const usedBook = Object.entries(books).find(([_, book]) => !!book.class && book.class === tag);
     if (usedBook === undefined) return;
     const [bookId, book] = usedBook;
     if (book.inUse) {
@@ -98,9 +98,9 @@ export class ItemClassPF extends ItemPF {
 
   /**
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
@@ -287,13 +287,13 @@ export class ItemClassPF extends ItemPF {
    * Register this item on actor in relevant places.
    *
    * @internal
+   * @returns {void}
    */
   _registerOnActor() {
     const actor = this.actor;
     if (!actor.classes) return; // actor prep has not run for some reason (unlinked actor)
 
-    const actorData = actor.system,
-      itemData = this.system;
+    const itemData = this.system;
 
     // Don't record a link of tag is missing or empty.
     if (!itemData.tag) return void console.error("Class doesn't have a tag", this);

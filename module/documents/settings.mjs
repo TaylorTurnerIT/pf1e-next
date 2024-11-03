@@ -9,6 +9,9 @@ import {
   PerformanceConfigModel,
 } from "@app/settings/_module.mjs";
 
+/**
+ * Register System Settings
+ */
 export function registerSystemSettings() {
   /**
    * Track the system version upon which point a migration was last applied

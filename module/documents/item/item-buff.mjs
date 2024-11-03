@@ -10,9 +10,9 @@ export class ItemBuffPF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -109,9 +109,8 @@ export class ItemBuffPF extends ItemPF {
    * Toggle active effect icon as necessary.
    *
    * @param {object} changed Update data
-   * @param {string} userId  User ID
    */
-  async _updateTrackingEffect(changed, userId) {
+  async _updateTrackingEffect(changed) {
     // Toggle icon if active state has changed
     const isActive = changed.system.active;
     if (isActive === undefined) return;
@@ -139,8 +138,8 @@ export class ItemBuffPF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} context
-   * @param {User} user
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preDelete(context, user) {
     const effect = this.effect;
@@ -219,8 +218,8 @@ export class ItemBuffPF extends ItemPF {
    * Duration of the buff in seconds.
    *
    * @internal
-   * @param {object} [options]
-   * @param {object} [options.rollData]
+   * @param {object} [options] - Aditional options
+   * @param {object} [options.rollData] - Roll data
    * @returns {number|null} Duration in seconds or null if if it has no duration.
    */
   async getDuration({ rollData } = {}) {
@@ -255,14 +254,7 @@ export class ItemBuffPF extends ItemPF {
     return seconds;
   }
 
-  /**
-   * Create basic Active Effect data based on the item.
-   *
-   * @internal
-   * @param {object} options
-   * @param {object} options.rollData
-   * @returns {object}
-   */
+  /** @inheritDoc */
   async getRawEffectData({ rollData } = {}) {
     const createData = await super.getRawEffectData();
 

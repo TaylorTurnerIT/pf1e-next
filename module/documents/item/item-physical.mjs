@@ -6,9 +6,9 @@ import { ItemPF } from "./item-pf.mjs";
 export class ItemPhysicalPF extends ItemPF {
   /**
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -38,7 +38,7 @@ export class ItemPhysicalPF extends ItemPF {
 
   /**
    * @internal
-   * @param system
+   * @param {object} system - System data
    */
   _preUpdateNumericValueGuard(system) {
     super._preUpdateNumericValueGuard(system);
@@ -85,9 +85,9 @@ export class ItemPhysicalPF extends ItemPF {
 
   /**
    * @override
-   * @param {*} data
-   * @param {*} context
-   * @param {*} userId
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
@@ -106,9 +106,9 @@ export class ItemPhysicalPF extends ItemPF {
 
   /**
    * @override
-   * @param {*} changed
-   * @param {*} context
-   * @param {*} userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
@@ -141,8 +141,8 @@ export class ItemPhysicalPF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
   _onDelete(context, userId) {
     super._onDelete(context, userId);
@@ -164,7 +164,7 @@ export class ItemPhysicalPF extends ItemPF {
    * - If charges are 0
    * - ... and quantity is reduced, reset to max
    *
-   * @param {object} changed
+   * @param {object} changed - Changed data
    */
   async _resetChargesOnQuantityUpdate(changed) {
     // Don't care if charges are linked
@@ -342,7 +342,7 @@ export class ItemPhysicalPF extends ItemPF {
    * For use with {@link getWeightMultiplier()} across item types
    *
    * @internal
-   * @returns {number}
+   * @returns {number} - Weight multiplier
    */
   _getArmorWeightMultiplier() {
     // Scale weight for weapons, armor and shields

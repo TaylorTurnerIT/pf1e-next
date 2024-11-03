@@ -70,7 +70,7 @@ export class ActorPF extends ActorBasePF {
    * Generic chatlog listener
    *
    * @internal
-   * @param {JQuery<HTMLElement>} html
+   * @param {JQuery<HTMLElement>} html - HTML element
    */
   static chatListeners(html) {
     html.on("click", "button[data-action], a[data-action]", this._onChatCardButtonAction.bind(this));
@@ -78,7 +78,7 @@ export class ActorPF extends ActorBasePF {
 
   /**
    * @internal
-   * @param {Event} event
+   * @param {Event} event - Button event
    */
   static async _onChatCardButtonAction(event) {
     event.preventDefault();
@@ -138,6 +138,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * @internal
    * @param {SourceInfo} src - Source info
+   * @returns {string} - Label for source
    */
   static _getSourceLabel(src) {
     const item = src.change?.parent;
@@ -159,6 +160,7 @@ export class ActorPF extends ActorBasePF {
    * Retrieve valid skill change targets for this actor.
    *
    * @internal
+   * @returns {Array<string>} - Skill target array
    */
   get _skillTargets() {
     const skills = [];
@@ -198,7 +200,7 @@ export class ActorPF extends ActorBasePF {
     const collection = [];
 
     /**
-     * @param {Item} item
+     * @param {Item} item - Item doc
      */
     function getContainerContents(item) {
       if (item.type !== "container") return;
@@ -296,7 +298,7 @@ export class ActorPF extends ActorBasePF {
    * @internal
    * @abstract
    * @protected
-   * @param {ItemChange[]} changes
+   * @param {ItemChange[]} changes - Array of changes
    */
   _prepareTypeChanges(changes) {}
 
@@ -1597,7 +1599,7 @@ export class ActorPF extends ActorBasePF {
    * Returns this actor's labels for use with sheets.
    *
    * @protected
-   * @returns {Record<string, string>}
+   * @returns {Record<string, string>} - Label object
    */
   getLabels() {
     const labels = {};
@@ -1912,6 +1914,7 @@ export class ActorPF extends ActorBasePF {
 
   /**
    * @internal
+   * @returns {Record<string,*>} - Path to value mapping
    */
   _getInherentTotalsKeys() {
     // Determine base keys
@@ -2032,7 +2035,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @private
    * @see {@link _resetInherentTotals}
-   * @returns {Record<string,number>}
+   * @returns {Record<string,number>} - Base fill keys
    */
   _getBaseValueFillKeys() {
     return [
@@ -2145,9 +2148,9 @@ export class ActorPF extends ActorBasePF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -2237,8 +2240,8 @@ export class ActorPF extends ActorBasePF {
    * Synchronize actor and token vision
    *
    * @internal
-   * @param {boolean} initializeVision
-   * @param {boolean} refreshLighting
+   * @param {boolean} initializeVision - Initialize vision
+   * @param {boolean} refreshLighting - Refresh lightning
    */
   updateVision(initializeVision = false, refreshLighting = false) {
     if (this.testUserPermission(game.user, "OBSERVER")) {
@@ -2266,9 +2269,9 @@ export class ActorPF extends ActorBasePF {
 
   /**
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {string} userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - User ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
@@ -2379,8 +2382,8 @@ export class ActorPF extends ActorBasePF {
    * Handle condition track toggling post active effect creation if there's still some issues.
    *
    * @internal
-   * @param {ActiveEffect[]} documents Updated active effect documents
-   * @returns {Promise}
+   * @param {ActiveEffect[]} documents - Updated active effect documents
+   * @returns {Promise<object>} - Result from {@link ActorPF.setConditions}
    */
   async _handleConditionTracks(documents) {
     // Record of previously update conditions that didn't get notified about
@@ -2419,11 +2422,11 @@ export class ActorPF extends ActorBasePF {
    * @internal
    * @override
    * @param {*} parent
-   * @param {"items"|"effects"} collection
-   * @param {Item|ActiveEffect[]} documents
-   * @param {string[]} ids
+   * @param {"items"|"effects"} collection - Collection name
+   * @param {Item|ActiveEffect[]} documents - Document array
+   * @param {string[]} ids - Document ID array
    * @param {object} context - Delete context
-   * @param {string} userId
+   * @param {string} userId - User ID
    */
   _onDeleteDescendantDocuments(parent, collection, documents, ids, context, userId) {
     super._onDeleteDescendantDocuments(parent, collection, documents, ids, context, userId);
@@ -2479,6 +2482,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * @internal
    * @param {pf1.documents.item.ItemPF[]} items - Item documents to clean links to.
+   * @returns {Promise<Document[]>} - Updated documents
    */
   async _cleanItemLinksTo(items) {
     const updates = [];
@@ -2503,7 +2507,7 @@ export class ActorPF extends ActorBasePF {
    * @todo - The condition notification needs to be smarter.
    *
    * @internal
-   * @param conditions
+   * @param {Record<string,boolean>} conditions - Condition toggle state
    */
   _conditionToggleNotify(conditions = {}) {
     for (const [conditionId, state] of Object.entries(conditions)) {
@@ -2579,7 +2583,7 @@ export class ActorPF extends ActorBasePF {
       if (oldBook[1].inUse) return void ui.notifications.warn(game.i18n.localize("PF1.Error.SpellbookExists"));
       bookId = oldBook[0]; // Reuse old book
     } else {
-      const available = Object.entries(books).find(([bookId, bookData]) => bookData.inUse !== true);
+      const available = Object.entries(books).find(([_, bookData]) => bookData.inUse !== true);
       if (available === undefined) return void ui.notifications.warn(game.i18n.localize("PF1.Error.NoFreeSpellbooks"));
       bookId = available[0];
     }
@@ -2629,7 +2633,7 @@ export class ActorPF extends ActorBasePF {
    * @param {object} [options] - Additional options
    * @param {{ skills: {[key: string]: SkillData}}} [options.rollData] - Roll data instance to use.
    * @throws {Error} - If defined skill is not found.
-   * @returns {SkillInfo}
+   * @returns {SkillInfo} - Skill information
    */
   getSkillInfo(skillId, { rollData } = {}) {
     const skillIdParts = skillId.split(".");
@@ -2822,7 +2826,7 @@ export class ActorPF extends ActorBasePF {
    * await actor.rollAttack({ ranged: true }); // Basic ranged attack
    * await actor.rollAttack({ maneuver: true }); // Basic melee maneuver
    *
-   * @param {ActorRollOptions} [options={}]
+   * @param {ActorRollOptions} [options={}] - Roll options
    * @param {boolean} [options.maneuver=false] - Whether this is weapon or maneuver check.
    * @param {boolean} [options.ranged=false] - Melee or ranged.
    * @param {boolean} [options.ability=null] - Attack ability. If not defined, appropriate one is chosen based on the ranged option.
@@ -2832,11 +2836,6 @@ export class ActorPF extends ActorBasePF {
     if (!this.isOwner) {
       return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
     }
-
-    const rangeLabel = {
-      melee: "PF1.Melee",
-      ranged: "PF1.Ranged",
-    };
 
     let actionType;
     if (!maneuver) actionType = ranged ? "rwak" : "mwak";
@@ -2982,9 +2981,10 @@ export class ActorPF extends ActorBasePF {
    * @param {object} [options] Additional options
    * @param {boolean} [options.damageResistances=true] If false, damage resistances (DR, ER) are omitted.
    * @param {boolean} [options.damageVulnerabilities=true] If false, damage vulnerabilities are omitted.
+   * @returns {*} - Header data
    */
   getDefenseHeaders({ damageResistances = true, damageVulnerabilities = true } = {}) {
-    const actorData = this.system;
+    const system = this.system;
     const headers = [];
 
     const reSplit = pf1.config.re.traitSeparator;
@@ -2993,46 +2993,43 @@ export class ActorPF extends ActorBasePF {
 
     if (damageResistances) {
       // Damage reduction
-      if (actorData.traits.dr.length) {
-        headers.push({ header: game.i18n.localize("PF1.DamRed"), value: actorData.traits.dr.split(reSplit) });
+      if (system.traits.dr.length) {
+        headers.push({ header: game.i18n.localize("PF1.DamRed"), value: system.traits.dr.split(reSplit) });
       }
       // Energy resistance
-      if (actorData.traits.eres.length) {
-        headers.push({ header: game.i18n.localize("PF1.EnRes"), value: actorData.traits.eres.split(reSplit) });
+      if (system.traits.eres.length) {
+        headers.push({ header: game.i18n.localize("PF1.EnRes"), value: system.traits.eres.split(reSplit) });
       }
     }
     if (damageVulnerabilities) {
       // Damage vulnerabilities
-      if (actorData.traits.dv.value.length || actorData.traits.dv.custom.length) {
-        const value = [
-          ...actorData.traits.dv.value.map((obj) => damageTypes[obj]),
-          ...(actorData.traits.dv.custom || []),
-        ];
+      if (system.traits.dv.value.length || system.traits.dv.custom.length) {
+        const value = [...system.traits.dv.value.map((obj) => damageTypes[obj]), ...(system.traits.dv.custom || [])];
         headers.push({ header: game.i18n.localize("PF1.DamVuln"), value: value });
       }
     }
     // Condition resistance
-    if (actorData.traits.cres.length) {
-      headers.push({ header: game.i18n.localize("PF1.ConRes"), value: actorData.traits.cres.split(reSplit) });
+    if (system.traits.cres.length) {
+      headers.push({ header: game.i18n.localize("PF1.ConRes"), value: system.traits.cres.split(reSplit) });
     }
     // Immunities
     if (
-      actorData.traits.di.value.length ||
-      actorData.traits.di.custom.length ||
-      actorData.traits.ci.value.length ||
-      actorData.traits.ci.custom.length
+      system.traits.di.value.length ||
+      system.traits.di.custom.length ||
+      system.traits.ci.value.length ||
+      system.traits.ci.custom.length
     ) {
       const value = [
-        ...actorData.traits.di.value.map((obj) => damageTypes[obj]),
-        ...(actorData.traits.di.custom || []),
-        ...actorData.traits.ci.value.map((obj) => pf1.config.conditionTypes[obj]),
-        ...(actorData.traits.ci.custom || []),
+        ...system.traits.di.value.map((obj) => damageTypes[obj]),
+        ...(system.traits.di.custom || []),
+        ...system.traits.ci.value.map((obj) => pf1.config.conditionTypes[obj]),
+        ...(system.traits.ci.custom || []),
       ];
       headers.push({ header: game.i18n.localize("PF1.ImmunityPlural"), value: value });
     }
     // Spell Resistance
-    if (actorData.attributes.sr.total > 0) {
-      misc.push(game.i18n.format("PF1.SpellResistanceNote", { value: actorData.attributes.sr.total }));
+    if (system.attributes.sr.total > 0) {
+      misc.push(game.i18n.format("PF1.SpellResistanceNote", { value: system.attributes.sr.total }));
     }
 
     if (misc.length > 0) {
@@ -3044,7 +3041,7 @@ export class ActorPF extends ActorBasePF {
 
   /**
    * @protected
-   * @returns
+   * @returns {Array}
    */
   getInitiativeContextNotes() {
     const notes = this.getContextNotes("init").reduce((arr, o) => {
@@ -3082,6 +3079,7 @@ export class ActorPF extends ActorBasePF {
    * @param {object} [options={}] Options which configure how initiative is rolled
    * @param {boolean} [options.createCombatants=false] - Create new Combatant entries for tokens associated with this actor.
    * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
+   * @param {object} [options.initiativeOptions] - Options to pass to {@link CombatPF.rollInitiative()}
    * @param {string|null} [options.dice=null] - Formula override for dice to roll
    * @param {string|null} [options.bonus=null] - Formula for bonus to initiative
    * @param {boolean} [options.skipDialog] - Skip roll dialog
@@ -3306,6 +3304,7 @@ export class ActorPF extends ActorBasePF {
    * @param {object} [options={}] Additional options
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
    * @param {TokenDocument} [options.token] Relevant token if any.
+   * @returns {ChatMessage|undefined} - Created message
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
     if (!this.isOwner) {
@@ -3908,19 +3907,19 @@ export class ActorPF extends ActorBasePF {
           default: "normal",
           close: () => false,
           render: (inp) => {
-            function swapSelected() {
+            const swapSelected = () => {
               const checked = [...inp[0].querySelectorAll('.selected-tokens input[type="checkbox"]')];
               checked.forEach((chk) => (chk.checked = !chk.checked));
-            }
+            };
             /**
-             * @param {Element} e
+             * @param {Element} e - Element
              */
             function setReduction(e) {
               inp[0].querySelector('input[name="damage-reduction"]').value =
                 e.currentTarget.innerText.match(numReg) ?? "";
             }
             /**
-             * @param {WheelEvent} event
+             * @param {WheelEvent} event - Wheel event
              */
             function mouseWheelAdd(event) {
               const el = event.currentTarget;
@@ -3979,7 +3978,7 @@ export class ActorPF extends ActorBasePF {
    * Returns effective Wound Threshold multiplier with rules and overrides applied.
    *
    * @protected
-   * @param {object} [options]
+   * @param {object} [options] - Additional options
    * @param {object} [options.healthConfig] - PC/NPC health config variant data
    * @returns {number} Multiplier
    */
@@ -3993,9 +3992,9 @@ export class ActorPF extends ActorBasePF {
    * Returns Wound Threshold relevant data.
    *
    * @protected
-   * @param {object} [options]
+   * @param {object} [options] - Additional options
    * @param {object} [options.healthConfig] - PC/NPC health config variant data
-   * @returns {{level:number,penalty:number,multiplier:number,valid:boolean}}
+   * @returns {{level:number,penalty:number,multiplier:number,valid:boolean}} - Wound threshold info
    */
   getWoundThresholdData({ healthConfig } = {}) {
     healthConfig ??= game.settings.get("pf1", "healthConfig").variants[this.type === "npc" ? "npc" : "pc"];
@@ -4116,7 +4115,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @param {string} context - The context to draw from.
    * @param {boolean} [all=true] - Retrieve notes meant for all, such as notes targeting all skills.
-   * @returns {Array<ItemContextNotes>}
+   * @returns {Array<ItemContextNotes>} - Context notes
    */
   getContextNotes(context, all = true) {
     if (context.string) {
@@ -4246,7 +4245,7 @@ export class ActorPF extends ActorBasePF {
    *
    * Adds `enriched` array to each note object.
    *
-   * @param {ItemContextNotes} notes
+   * @param {ItemContextNotes} notes - Context notes
    * @param {object} [rollData] - Roll data instance
    * @param {object} [options] - Additional options
    * @param {boolean} [options.roll=true] - Handle rolls
@@ -4338,7 +4337,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * Calculate current carry capacity limits.
    *
-   * @returns {{light:number,medium:number,heavy:number}}
+   * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
   getCarryCapacity() {
     // Determine carrying capacity
@@ -4460,7 +4459,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @override
    * @param {object} [options] - Additional options
-   * @returns {object}
+   * @returns {object} - Roll data object
    */
   getRollData(options = { refresh: false }) {
     // Return cached data, if applicable
@@ -4618,7 +4617,7 @@ export class ActorPF extends ActorBasePF {
 
   /**
    * @protected
-   * @returns
+   * @returns {Array<object>} - Array of item defining objects
    */
   getQuickActions() {
     return this.items

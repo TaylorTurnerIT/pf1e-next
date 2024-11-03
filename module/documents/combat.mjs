@@ -5,6 +5,7 @@ import { getSkipActionPrompt } from "./settings.mjs";
 /**
  * @internal
  * @param {string} combatantId - Combatant ID
+ * @returns {Promise<Combatant>} - Result of {@link CombatantPF.duplicateWithData}
  */
 async function duplicateCombatantInitiativeDialog(combatantId) {
   /** @type {CombatantPF} */
@@ -36,8 +37,12 @@ export class CombatPF extends Combat {
    * @override
    * @param {string[]} ids Combatant IDs to roll initiative for.
    * @param {object} [options={}] - Additional options
+   * @param {string} [options.formula] - Formula override. Passed to {@link Combatant.getInitiativeRoll}
+   * @param {string} [options.d20] - d20 override. Passed to {@link Combatant.getInitiativeRoll}
    * @param {string} [options.bonus=null] - Formula for bonus to initiative
    * @param {string} [options.rollMode] - Roll mode override
+   * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
+   * @param {object} [options.messageOptions={}] - Additional data for created chat message
    * @param {boolean} [options.skipDialog=null] - Skip roll dialog
    */
   async rollInitiative(
@@ -91,6 +96,7 @@ export class CombatPF extends Combat {
 
         if (roll.err) ui.notifications.warn(roll.err.message);
 
+        // TODO: Use normal context note mechanism
         const [notes, notesHTML] = combatant.actor?.getInitiativeContextNotes?.() ?? [];
 
         // Create card template data
@@ -152,11 +158,11 @@ export class CombatPF extends Combat {
   }
 
   /**
-   * @param {object} options
-   * @param {string} options.d20 Formula override
-   * @param {string} options.bonus Bonus formula override
+   * @param {object} [options] - Additional options
+   * @param {string} [options.d20] Formula override
+   * @param {string} [options.bonus] Bonus formula override
    * @param {string} options.name Name of the roller
-   * @returns {object}
+   * @returns {object} - Result
    */
   static async showInitiativeDialog({ d20 = null, bonus = null, name } = {}) {
     const rollMode = game.settings.get("core", "rollMode");
@@ -177,7 +183,7 @@ export class CombatPF extends Combat {
           },
         },
         default: "normal",
-        close: (html) => ({ stop: true }),
+        close: () => ({ stop: true }),
       },
       {
         subject: { core: "init" },
@@ -192,9 +198,9 @@ export class CombatPF extends Combat {
 
   /**
    * @override
-   * @param {object} data Update data
-   * @param {options} options Context options
-   * @param {string} userId Triggering user ID
+   * @param {object} changed - Update data
+   * @param {options} context - Context options
+   * @param {string} userId - Triggering user ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
@@ -210,9 +216,9 @@ export class CombatPF extends Combat {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -228,15 +234,13 @@ export class CombatPF extends Combat {
   /**
    * New turn handling.
    *
-   * @param changed
-   * @param context
-   * @param userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    * @private
    */
   async _onNewTurn(changed, context, userId) {
     if (!this._isForwardTime(changed, context)) return;
-
-    const timeOffset = context.advanceTime ?? 0;
 
     if (context.pf1?.from) {
       const skipped = this._detectSkippedTurns(context.pf1.from, context);
@@ -272,9 +276,9 @@ export class CombatPF extends Combat {
    * Determine skipped turns
    *
    * @internal
-   * @param {object} from
-   * @param {number} from.turn From turn
-   * @param {number} from.round From round
+   * @param {object} from - Origin combat time frame
+   * @param {number} from.turn - From turn
+   * @param {number} from.round - From round
    * @param {object} context - Update context
    * @returns {Set<Combatant>} - Set of combatant IDs whose turn was skipped
    */
@@ -332,10 +336,10 @@ export class CombatPF extends Combat {
    * Handle end of turn
    *
    * @internal
-   * @param {object} originTime
+   * @param {object} originTime - Origin time frame
    * @param {number} originTime.turn - Turn that ended
    * @param {number} originTime.round - Round on which the turn ended
-   * @param {object} context
+   * @param {object} context - Context
    */
   async _processEndTurn({ turn, round } = {}, context = {}) {
     const previous = this.turns.at(turn);
@@ -365,9 +369,8 @@ export class CombatPF extends Combat {
    *
    * @param {object} changed Update data
    * @param {options} context Context options
-   * @param {string} userId Triggering user ID
    */
-  async _processTurnStart(changed, context, userId) {
+  async _processTurnStart(changed, context) {
     const actor = this.combatant?.actor;
     if (!actor) return;
 

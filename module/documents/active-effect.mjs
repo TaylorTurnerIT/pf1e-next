@@ -124,6 +124,7 @@ export class ActiveEffectPF extends ActiveEffect {
    * Temporary solution until Foundry v12 to deal with problems of isTemporary.
    *
    * @internal
+   * @returns {boolean} - Has duration
    */
   get _hasDuration() {
     const duration = this.duration.seconds ?? (this.duration.rounds || this.duration.turns);

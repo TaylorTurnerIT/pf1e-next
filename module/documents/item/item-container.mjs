@@ -22,9 +22,9 @@ export class ItemContainerPF extends ItemPhysicalPF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -46,8 +46,8 @@ export class ItemContainerPF extends ItemPhysicalPF {
    * @internal
    * @param {string} itemId - Item ID
    * @param {object|null} itemData - Item's update data
-   * @param context
    * @param {object} items - Parent's items update object
+   * @param {object} context - Context
    */
   async _containedItemUpdate(itemId, itemData, items, context) {
     // Deletion
@@ -86,11 +86,11 @@ export class ItemContainerPF extends ItemPhysicalPF {
 
   /**
    * @override
-   * @param {object} changed
-   * @param {object} options
-   * @param {string} userId
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
    */
-  _onUpdate(changed, options, userId) {
+  _onUpdate(changed, context, userId) {
     // Call various document workflows for changed items
     const items = changed.system?.items;
     if (items) {
@@ -101,9 +101,9 @@ export class ItemContainerPF extends ItemPhysicalPF {
             // TODO: Item reference is no longer available for _onDelete workflow
             // item._onDelete(options, userId);
           } else if (itemData._id) {
-            item._onCreate(itemData, options, userId);
+            item._onCreate(itemData, context, userId);
           } else {
-            item._onUpdate(itemData, options, userId);
+            item._onUpdate(itemData, context, userId);
           }
         } catch (err) {
           console.error(err, { parent: this, item });
@@ -113,7 +113,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
       }
     }
 
-    super._onUpdate(changed, options, userId);
+    super._onUpdate(changed, context, userId);
   }
 
   /** @override */
@@ -204,8 +204,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
 
   /**
    * @protected
-   * @param {object[]} itemData Item creation data
-   * @param itemsData
+   * @param {object[]} itemsData Item creation data
    * @param {object} [options={}] Additional options
    * @returns {Promise<this>} Promise to the updated document.
    */

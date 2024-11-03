@@ -11,8 +11,8 @@ export class ItemBasePF extends Item {
    *
    * @internal
    * @override
-   * @param {object} [itemData]
-   * @returns {object}
+   * @param {object} [itemData] - Item data
+   * @returns {{img:string}} - Default image
    */
   static getDefaultArtwork(itemData) {
     const result = super.getDefaultArtwork(itemData);
@@ -29,10 +29,11 @@ export class ItemBasePF extends Item {
    * @param {object} [context] Additional options.
    * @param {Actor|null} [context.parent=null] Parent parameter passed to Item.create() options
    * @param {string|null} [context.pack=null] Pack ID parameter passed to Item.create() options
+   * @param {Array<string>} [context.types] Item types to limit creation choices to.
    * @param {object} [context.options] Dialog context options.
    * @returns {Promise<Item|null>}
    *
-   * Synchronized with Foundry VTT v11.315
+   * Synchronized with Foundry VTT v12.331
    */
   static async createDialog(data = {}, { parent = null, pack = null, types, ...options } = {}) {
     return pf1.applications.item.CreateDialog.waitPrompt(data, { parent, pack, types, options });
@@ -49,7 +50,7 @@ export class ItemBasePF extends Item {
 
     let supplements;
     if (inActor) {
-      supplements = await this._collectItemSupplements(data, context);
+      supplements = await this._collectItemSupplements(data);
     }
 
     const created = await super.createDocuments(data, context);
@@ -64,14 +65,10 @@ export class ItemBasePF extends Item {
   /**
    * @internal
    * @param {Array<object>} items - Array of item data
-   * @param {object} context
-   * @returns {Map<string, *>}
+   * @returns {Map<string, object>} - UUID to metadata mapping of items to add additionally
    */
-  static async _collectItemSupplements(items, context) {
+  static async _collectItemSupplements(items) {
     const allSupplements = new Collection();
-
-    const depth = 0;
-    const unnotified = 0;
 
     const collect = async (item, { depth = 0 } = {}) => {
       const supplements = item.system.links?.supplements ?? [];
@@ -150,9 +147,10 @@ export class ItemBasePF extends Item {
    * Update item child links with supplements.
    *
    * @internal
-   * @param {Array<Item>} items
-   * @param context
-   * @param {Map<string,object>} supplements
+   * @param {Array<Item>} items - Items
+   * @param {Map<string,object>} supplements - Supplement metadata
+   * @param {object} context - Creation context
+   * @returns {Promise<Item[]>} - Array of updated documents
    */
   static async _addSupplementChildLinks(items, supplements, context) {
     const updates = new Collection();
@@ -183,11 +181,12 @@ export class ItemBasePF extends Item {
   }
 
   /**
-   * Fetch item name
+   * Item name
    *
    * @param {boolean} [forcePlayerPerspective=false] - If true, return value players see.
-   * @returns {string}
+   * @returns {string} - Item name
    */
+  // eslint-disable-next-line no-unused-vars
   getName(forcePlayerPerspective = false) {
     return this.name;
   }
@@ -228,6 +227,7 @@ export class ItemBasePF extends Item {
    * @returns {Promise<this>} - Update promise if item type supports the operation.
    * @throws {Error} - If item does not support the operation.
    */
+  // eslint-disable-next-line no-unused-vars
   async setActive(active, context) {
     throw new Error(`Item type ${this.type} does not support ItemBasePF#setActive`);
   }

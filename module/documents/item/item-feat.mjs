@@ -9,8 +9,8 @@ export class ItemFeatPF extends ItemPF {
   /**
    * @internal
    * @override
-   * @param {object} context
-   * @param {User} userId
+   * @param {object} context - Context
+   * @param {User} userId - Triggering user ID
    */
   _onDelete(context, userId) {
     super._onDelete(context, userId);

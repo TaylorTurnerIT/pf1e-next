@@ -1,9 +1,9 @@
 /**
  * Finds old macro with same name and command that user can execute and see.
  *
- * @param {string} name
- * @param {string} command
- * @returns {Macro|undefined}
+ * @param {string} name - Macro name
+ * @param {string} command - Macro command
+ * @returns {Macro|undefined} - Old macro
  */
 function findOldMacro(name, command) {
   return game.macros.find((m) => m.name === name && m.command === command && m.canExecute && m.visible && m.isAuthor);
@@ -18,9 +18,7 @@ function findOldMacro(name, command) {
 /**
  * Create a Macro from an Item drop, or get an existing one.
  *
- * @param {object} item The item data
- * @param {string} actor The actor ID
- * @param {object} uuid
+ * @param {object} uuid - UUID
  * @param {number} slot The hotbar slot to use
  * @returns {Promise<User>} The updated User
  */
