@@ -1344,9 +1344,6 @@ export class ItemSheetPF extends ItemSheet {
       });
     }
 
-    // Tooltips
-    html.mousemove((ev) => this._moveTooltips(ev));
-
     // Action interactions
     html
       .find(".actions .item-list .item .item-name")
@@ -1676,23 +1673,6 @@ export class ItemSheetPF extends ItemSheet {
     /** @type {pf1.components.ItemScriptCall} */
     const script = this.item.scriptCalls?.get(el.dataset.itemId);
     script?.edit({ editable: this.isEditable });
-  }
-
-  /**
-   * @protected
-   * @param {Event} event
-   */
-  _moveTooltips(event) {
-    let elem = event.target;
-    if (!elem.matches(".tooltip")) elem = elem.closest(".tooltip");
-    if (elem) {
-      const tip = elem.querySelector(".tooltipcontent");
-      if (tip) {
-        const x = event.clientX;
-        const y = event.clientY + 24;
-        tip.style.cssText += `left:${x}px;top:${y}px;`;
-      }
-    }
   }
 
   /**

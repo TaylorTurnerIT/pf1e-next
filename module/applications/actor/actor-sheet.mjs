@@ -879,9 +879,6 @@ export class ActorSheetPF extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
-    // Tooltips
-    html[0].addEventListener("pointermove", (ev) => this._moveTooltips(ev), { passive: true });
-
     // Activate Item Filters
     const filterLists = html.find(".filter-list");
     filterLists.each(this._initializeFilterItemList.bind(this));
@@ -2402,22 +2399,9 @@ export class ActorSheetPF extends ActorSheet {
   }
 
   /**
-   * @protected
-   * @param {Event} event
+   * @internal
+   * @param {DragEvent} event - Drag start event
    */
-  _moveTooltips(event) {
-    let elem = event.target;
-    if (!elem.matches(".tooltip")) elem = elem.closest(".tooltip");
-    if (elem) {
-      const tip = elem.querySelector(".tooltipcontent");
-      if (tip) {
-        const x = event.clientX;
-        const y = event.clientY + 24;
-        tip.style.cssText += `left:${x}px;top:${y}px;`;
-      }
-    }
-  }
-
   _onDragSkillStart(event) {
     const elem = event.currentTarget;
     const skillElem = elem.closest(".skill");
