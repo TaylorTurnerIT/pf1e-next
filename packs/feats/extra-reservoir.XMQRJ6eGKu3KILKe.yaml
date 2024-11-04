@@ -1,0 +1,19 @@
+_id: XMQRJ6eGKu3KILKe
+_key: '!items!XMQRJ6eGKu3KILKe'
+img: icons/magic/symbols/runes-star-pentagon-orange-purple.webp
+name: Extra Reservoir
+system:
+  description:
+    value: >-
+      <p><em>Your reservoir of arcane energy is greater than
+      others’.</em></p><p><strong>Prerequisites</strong>: Arcane reservoir class
+      feature.</p><p><strong>Benefit</strong>: You gain three more points in
+      your arcane reservoir, and the maximum number of points in your arcane
+      reservoir increases by that amount.</p><p><strong>Special</strong>: You
+      can take this feat multiple times. Its effects stack.</p>
+  sources:
+    - id: PZO1129
+      pages: '147'
+  tags:
+    - General
+type: feat

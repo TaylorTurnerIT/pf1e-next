@@ -1,0 +1,19 @@
+_id: VHsCghfyT6J43b5G
+_key: '!items!VHsCghfyT6J43b5G'
+img: icons/creatures/eyes/humanoid-single-blue.webp
+name: Extra Revelation
+system:
+  description:
+    value: >-
+      <p><em>You have discovered a new aspect of your
+      mystery.</em></p><p><strong>Prerequisites</strong>: Revelation class
+      feature.</p><p><strong>Benefit</strong>: You gain one additional
+      revelation. You must meet all of the prerequisites for this
+      revelation.</p><p><strong>Special</strong>: You can gain Extra Revelation
+      multiple times.</p>
+  sources:
+    - id: PZO1115
+      pages: '160'
+  tags:
+    - General
+type: feat

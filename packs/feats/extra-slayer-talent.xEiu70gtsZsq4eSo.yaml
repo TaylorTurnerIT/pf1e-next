@@ -1,0 +1,19 @@
+_id: xEiu70gtsZsq4eSo
+_key: '!items!xEiu70gtsZsq4eSo'
+img: icons/skills/melee/strike-sword-dagger-runes-red.webp
+name: Extra Slayer Talent
+system:
+  description:
+    value: >-
+      <p><em>Through long practice, you have learned how to perform a special
+      talent.</em></p><p><strong>Prerequisites</strong>: Slayer talent class
+      feature.</p><p><strong>Benefit</strong>: You gain one additional slayer
+      talent. You must meet the prerequisites for this slayer
+      talent.</p><p><strong>Special</strong>: You can take this feat multiple
+      times. Each time you do, you gain another slayer talent.</p><p></p>
+  sources:
+    - id: PZO1129
+      pages: '147'
+  tags:
+    - General
+type: feat
