@@ -75,6 +75,7 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
         value: new fields.StringField(),
         units: new fields.StringField(),
         dismiss: new fields.BooleanField({ initial: false }),
+        concentration: new fields.BooleanField({ initial: false }),
       }),
       // Refactor into just .target string?
       target: new fields.SchemaField({
@@ -1937,6 +1938,7 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
     }
     if (!data.duration?.units) delete data.duration;
     if (data.duration?.dismiss === false) delete data.duration.dismiss;
+    if (data.duration?.concentration === false) delete data.duration.concentration;
     if (!data.target?.value) delete data.target;
     if (!data.uses?.autoDeductChargesCost) delete data.uses?.autoDeductChargesCost;
     if (data.uses?.perAttack === false) delete data.uses.perAttack;
