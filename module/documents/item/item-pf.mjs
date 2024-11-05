@@ -701,7 +701,7 @@ export class ItemPF extends ItemBasePF {
         // Spoof sizeRoll() to work based on weapon size insteead of actor size
         const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
         const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
-        context.action.damage = pf1.utils.formula.simplify(firstDamage, {
+        context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
           ...rollData,
           size: sizeIndex,
         });

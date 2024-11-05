@@ -1144,8 +1144,8 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
               roll.evaluateSync();
               value = roll.total;
             } else {
-              let formula = pf1.utils.formula.unflair(duration.value);
-              formula = RollPF.replaceFormulaData(formula, rollData);
+              let formula = pf1.utils.formula.unflair(duration.value || "0");
+              formula = RollPF.replaceFormulaData(formula || "0", rollData);
               value = pf1.utils.formula.compress(pf1.utils.formula.simplify(formula));
             }
             labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });

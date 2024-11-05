@@ -1813,7 +1813,7 @@ export class ActorSheetPF extends ActorSheet {
             for (const dmg of damage.parts ?? []) {
               dmgSources.push({
                 name: dmg.formula,
-                value: pf1.utils.formula.simplify(dmg.formula, rollData, { strict: false }),
+                value: pf1.utils.formula.simplify(dmg.formula || "0", rollData, { strict: false }),
                 type: pf1.utils.i18n.join(dmg.names),
                 //unvalued: true,
               });
@@ -1821,7 +1821,7 @@ export class ActorSheetPF extends ActorSheet {
             for (const dmg of damage.nonCritParts ?? []) {
               dmgSources.push({
                 name: dmg.formula,
-                value: pf1.utils.formula.simplify(dmg.formula, rollData, { strict: false }),
+                value: pf1.utils.formula.simplify(dmg.formula || "0", rollData, { strict: false }),
                 type: pf1.utils.i18n.join(dmg.names),
                 //unvalued: true,
               });
