@@ -3359,10 +3359,11 @@ export class ActorSheetPF extends ActorSheet {
   /**
    * Handle deleting an existing Owned Item for the Actor
    *
-   * @param {Event} event   The originating click event
    * @private
+   * @param {Event} event   The originating click event
+   * @returns {Promise<*>} - Promise for when the interaction completes
    */
-  _onItemDelete(event) {
+  async _onItemDelete(event) {
     event.preventDefault();
 
     const button = event.currentTarget;
@@ -3371,23 +3372,41 @@ export class ActorSheetPF extends ActorSheet {
     const li = event.currentTarget.closest(".item");
     const item = this.actor.items.get(li.dataset.itemId);
 
-    if (getSkipActionPrompt()) {
-      item.delete();
-    } else {
-      button.disabled = true;
+    button.disabled = true;
 
-      const msg = `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`;
-      Dialog.confirm({
-        title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
-        content: msg,
-        yes: () => {
-          item.delete();
-          button.disabled = false;
-        },
-        no: () => (button.disabled = false),
-        rejectClose: true,
-      }).then(null, () => (button.disabled = false));
-    }
+    if (getSkipActionPrompt()) return item.delete();
+
+    const linked = new Set();
+    const findAllLinks = (item) => {
+      linked.add(item);
+      const links = item.getLinkedItemsSync("children");
+      for (const i of links) {
+        if (linked.has(i)) continue;
+        findAllLinks(i);
+      }
+    };
+    findAllLinks(item);
+    linked.delete(item); // Don't notify about self
+
+    const templateData = {
+      linked: [...linked].map((i) => ({
+        name: i.name,
+        uuid: i.uuid,
+        type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
+      })),
+    };
+
+    const msg = await renderTemplate("systems/pf1/templates/internal/delete-item.hbs", templateData);
+
+    await Dialog.confirm({
+      title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
+      content: msg,
+      yes: () => item.delete(),
+      no: () => null,
+      rejectClose: false,
+    });
+
+    button.disabled = false;
   }
 
   async _onItemGive(event) {
