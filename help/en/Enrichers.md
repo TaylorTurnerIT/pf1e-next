@@ -237,6 +237,26 @@ Examples outputs are with imperial unit system enabled.
 | `metric`   | Treats provided distance as meters.          |
 | `imperial` | Treats provided distance as feet.            |
 
+### `@Source`
+
+Source book display.
+
+Format: `@Source[ID;options]`
+
+#### Examples
+
+| Input                        | Explanation                            | Output                     |
+| :--------------------------- | :------------------------------------- | :------------------------- |
+| `@Source[CRB]`               | Book abbreviation.                     | `Core Rulebook`            |
+| `@Source[CRB;pages=198-201]` | Book abbreviation with page reference. | `Core Rulebook p. 198-201` |
+| `@Source[PZO1135;pages=182]` | Book ID with page reference.           | `Horror Adventures p. 182` |
+
+#### Special Options
+
+| Options | Description                                                        |
+| :------ | :----------------------------------------------------------------- |
+| `pages` | Display pages alongside source name. Has no special functionality. |
+
 ### `@Weight`
 
 Informational weight conversion and display.

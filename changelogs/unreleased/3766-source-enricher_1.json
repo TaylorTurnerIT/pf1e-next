@@ -1,0 +1,5 @@
+{
+  "message": "Added `@Source` text enricher for displaying minimal book source info.",
+  "type": "Changelog",
+  "issue": "3766"
+}

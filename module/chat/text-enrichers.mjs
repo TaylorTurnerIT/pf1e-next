@@ -1036,6 +1036,33 @@ export const enrichers = [
       click: onDraw,
     }
   ),
+  // Source
+  new PF1TextEnricher("source", /@Source\[(?<ident>\w+)(?:;(?<options>.*?))?]/g, async (match, _options) => {
+    const { ident, options } = match.groups;
+
+    let source = pf1.registry.sources.get(ident);
+    if (!source) source = pf1.registry.sources.find((s) => s.abbr.toLowerCase() === ident.toLowerCase());
+
+    const a = createElement({ handler: "source", options, broken: !source });
+
+    if (source) {
+      a.append(source.name);
+      const pages = a.dataset.pages;
+      if (pages) a.append(" ", game.i18n.format("PF1.ContentSource.Pages", { pages }));
+
+      // Tooltip
+      const tips = [game.i18n.localize("PF1.ContentSource.Info.ID") + ": " + source.id];
+      if (source.date) tips.push(game.i18n.localize("PF1.ContentSource.Info.Release") + ": " + source.date);
+      if (source.publisher) tips.push(game.i18n.localize("PF1.ContentSource.Info.Publisher") + ": " + source.publisher);
+      a.dataset.tooltip = tips.join("<br>");
+    } else {
+      a.replaceChildren(ident);
+    }
+
+    setIcon(a, "fas fa-bookmark");
+
+    return a;
+  }),
 ];
 
 /**
