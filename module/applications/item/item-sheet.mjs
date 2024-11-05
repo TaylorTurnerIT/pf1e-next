@@ -749,6 +749,8 @@ export class ItemSheetPF extends ItemSheet {
             isValid: !!target,
             label: target?.label ?? ch.target,
             isDeferred: ch.isDeferred,
+            isSimple: ch.isSimple,
+            cssClass: ch.cssClass,
             isAdd: ch.operator === "add",
             isSet: ch.operator === "set",
             ...ch,
@@ -1305,8 +1307,15 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     // Formulas not meant for checks or other rolls must be deterministic
+    if (el.classList.contains("simple")) {
+      if (!roll.isDeterministic || formula.includes("@")) {
+        el.dataset.tooltip = "PF1.Warning.FormulaMustBeSimple";
+        el.classList.add("invalid");
+        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeSimple"));
+      }
+    }
     // TODO: Make this selection better
-    if (!el.classList.contains("roll")) {
+    else if (!el.classList.contains("roll")) {
       if (!roll.isDeterministic) {
         el.dataset.tooltip = "PF1.Warning.FormulaMustBeDeterministic";
         el.classList.add("invalid");

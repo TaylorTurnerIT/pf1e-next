@@ -143,6 +143,29 @@ export class ItemChange extends foundry.abstract.DataModel {
   }
 
   /**
+   * CSS Template Class
+   *
+   * @type {string}
+   */
+  get cssClass() {
+    if (this.isSimple) return "simple";
+    if (this.isDeferred) return "roll";
+    return "deterministic";
+  }
+
+  /**
+   * Is simple?
+   *
+   * Simple changes are evaluated before roll data becomes available.
+   *
+   * @type {boolean}
+   */
+  get isSimple() {
+    const targetData = pf1.config.buffTargets[this.target];
+    return targetData?.simple ?? false;
+  }
+
+  /**
    * Is deferred?
    *
    * Deferred changes are evaluated only when rolled.

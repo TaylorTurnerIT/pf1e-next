@@ -38,7 +38,7 @@
 
   <ol class="item-list changes">
   {{#each changes}}
-    <li class="change flexrow {{#if isDeferred}}roll{{else}}deterministic{{/if}}" data-change-id="{{id}}">
+    <li class="change flexrow {{cssClass}}" data-change-id="{{id}}">
       <span class="operator"
         {{#if isAdd}}
         data-tooltip="PF1.Application.ChangeEditor.Operator.AddHint">
@@ -92,7 +92,7 @@
       </div>
 
       <div class="value">
-        <input class="formula {{#if isDeferred}}roll{{else}}deterministic{{/if}}"
+        <input class="formula {{cssClass}}"
           type="text" value="{{formula}}" placeholder="0" readonly>
       </div>
 

@@ -315,6 +315,7 @@ export class ActorPF extends ActorBasePF {
     this._prepareContainerItems();
     this._prepareItemFlags();
     this._prepareChanges();
+    applyChanges(this, { simple: true });
   }
 
   /**

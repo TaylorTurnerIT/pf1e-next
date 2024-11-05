@@ -131,6 +131,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       isValid: !!target,
       isValidType: !!pf1.config.bonusTypes[change.type],
       isValidOp: ["add", "set"].includes(change.operator),
+      isSimple: change.isSimple,
       isDeferred: change.isDeferred,
       label: target?.label || change.target,
     };
@@ -210,11 +211,17 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       return;
     }
 
+    if (el.classList.contains("simple")) {
+      if (!roll.isDeterministic || formula.includes("@")) {
+        el.dataset.tooltip = "PF1.Warning.FormulaMustBeSimple";
+        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeSimple"));
+      }
+    }
     // Deterministic formulas must be deterministic
-    if (el.classList.contains("deterministic")) {
+    else if (el.classList.contains("deterministic")) {
       if (!roll.isDeterministic) {
-        el.dataset.tooltip = "PF1.WarningFormulaMustBeDeterministic";
-        el.setCustomValidity(game.i18n.localize("PF1.WarningFormulaMustBeDeterministic"));
+        el.dataset.tooltip = "PF1.Warning.FormulaMustBeDeterministic";
+        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeDeterministic"));
       }
     }
   }
@@ -238,7 +245,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.element.querySelector("a.help-browser[data-url]").addEventListener("click", this._openHelpBrowser.bind(this));
 
     // Add warning about formulas
-    this.element.querySelectorAll("input.formula").forEach(async (_, el) => this._validateFormula(el));
+    this.element.querySelectorAll("input.formula").forEach(async (el) => this._validateFormula(el));
 
     this.element.reportValidity();
   }

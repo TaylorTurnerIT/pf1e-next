@@ -220,13 +220,21 @@ export class ItemPhysicalPF extends ItemPF {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    this.prepareWeight();
-
     // Physical items
     if (this.isPhysical && this.showUnidentifiedData) {
       // Set unidentified description for players
       this.system.description.value = this.system.description.unidentified;
     }
+  }
+
+  /**
+   * Prepare dependent data for contained items.
+   *
+   * @inheritDoc
+   */
+  _prepareDependentData(final = false) {
+    super._prepareDependentData(final);
+    if (!final) this.prepareWeight();
   }
 
   /** @inheritDoc */
@@ -346,7 +354,7 @@ export class ItemPhysicalPF extends ItemPF {
    */
   _getArmorWeightMultiplier() {
     // Scale weight for weapons, armor and shields
-    const actorSize = this.actor?.system.traits?.size?.base;
+    const actorSize = Object.keys(pf1.config.sizeChart)[this.actor?.system.traits?.size?.value];
     const itemSize = this.system.size || "med";
     const size = this.system.resizing ? actorSize || itemSize : itemSize;
     const mult = pf1.config.armorWeight[size];

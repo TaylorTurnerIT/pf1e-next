@@ -2,10 +2,15 @@ import { RollPF } from "@dice/roll.mjs";
 
 /**
  * @param {pf1.documents.actor.ActorPF} actor
+ * @param {object} [options]
+ * @param {boolean} [options.simple]
  */
-export const applyChanges = (actor) => {
+export const applyChanges = (actor, { simple = false } = {}) => {
   actor.changeOverrides = {};
-  const changes = Array.from(actor.changes);
+  const changes = Array.from(actor.changes).filter((change) => {
+    const changeTargetData = pf1.config.buffTargets[change.target];
+    return !!changeTargetData?.simple === simple;
+  });
 
   const { targets, types } = getSortChangePriority(actor);
   const _sortChanges = (a, b) => {
@@ -49,12 +54,12 @@ export const applyChanges = (actor) => {
       });
     }
   }
-  actor.refreshDerivedData();
+  if (!simple) actor.refreshDerivedData();
 
   // Determine continuous changes
   const continuousChanges = changes.filter((o) => o.continuous === true);
 
-  resetSkills(actor);
+  if (!simple) resetSkills(actor);
 
   // Apply all changes
   for (const change of changes) {
@@ -78,7 +83,7 @@ export const applyChanges = (actor) => {
       cc._safeApplyChange(actor, flats, { applySourceInfo: false });
     }
 
-    actor.refreshDerivedData();
+    if (!simple) actor.refreshDerivedData();
   }
 
   // Apply source info for changes
@@ -86,7 +91,7 @@ export const applyChanges = (actor) => {
     change.applySourceInfo(actor);
   }
 
-  finalizeSkills(actor);
+  if (!simple) finalizeSkills(actor);
 };
 
 function createOverride() {
