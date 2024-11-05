@@ -854,14 +854,13 @@ export class ItemSpellPF extends ItemPF {
     result.learnedAt = {};
     if (system.learnedAt) {
       const classNames = await pf1.utils.packs.getClassIDMap();
-      ["class", "domain", "subDomain", "elementalSchool", "bloodline"].forEach((category) =>
-        pf1.utils.i18n.join(
-          (result.learnedAt[category] = Object.entries(system.learnedAt[category]).map(([classId, level]) => {
-            classId = classNames[classId] || classId;
-            return `${classId} ${level}`;
-          }))
-        )
-      );
+      for (const category of ["class", "domain", "subDomain", "elementalSchool", "bloodline"]) {
+        result.learnedAt[category] = pf1.utils.i18n.join(
+          Object.entries(system.learnedAt[category]).map(
+            ([classId, level]) => `${classNames[classId] || classId} ${level}`
+          )
+        );
+      }
     }
 
     // Set components label
