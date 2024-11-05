@@ -6,7 +6,9 @@ name: Shackle
 system:
   actions:
     - _id: 515h803zjzpt85xo
-      actionType: spellsave
+      ability:
+        attack: str
+      actionType: msak
       activation:
         type: standard
         unchained:
@@ -16,12 +18,58 @@ system:
         units: hour
         value: '@cl'
       effect: one set of restraints; see text
-      name: Use
+      name: Use (1 Target)
+      notes:
+        effect:
+          - 'Disable Device DC: [[15 + @cl + @ablMod]]'
       range:
         units: touch
       save:
         description: Reflex negates; see text
         type: ref
+      touch: true
+    - _id: LjaVfmdq9t0P86xf
+      ability:
+        attack: str
+      actionType: msak
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: hour
+        value: '@cl'
+      effect: two sets of restraints; see text
+      extraAttacks:
+        formula:
+          count: '1'
+        type: custom
+      name: Use (2 Targets)
+      notes:
+        effect:
+          - 'Disable Device DC: [[15 + @cl + @ablMod]]'
+      range:
+        units: touch
+      save:
+        description: Reflex negates; see text
+        type: ref
+      touch: true
+    - _id: 95iK0lsOsWQS5DWP
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '@cl'
+      effect: Shackled Target is affects by dimensional anchor
+      name: Activate Dimensional Anchor
+      range:
+        units: medium
+      uses:
+        autoDeductChargesCost: '0'
   components:
     somatic: true
     verbal: true

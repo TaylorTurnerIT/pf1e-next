@@ -1,7 +1,7 @@
 _id: ojeb2bik1bcl9z0g
 _key: '!items!ojeb2bik1bcl9z0g'
 folder: Ix6Dc5gXEobiIHKD
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/tools/fasteners/chain-hook-grey.webp
 name: Barbed Chains
 system:
   actions:
@@ -14,13 +14,54 @@ system:
           type: action
       duration:
         units: inst
-      effect: a chain sharpened at one end
+      effect: '[[min(4, 1 + floor((@cl - 1) / 3))]] chain/s sharpened at one end'
       name: Use
       range:
         units: close
       save:
         description: Will partial (see text)
         type: will
+    - _id: SdIIBDlPJLfuPrnW
+      ability:
+        attack: _key
+      actionType: mwak
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - slashing
+      duration:
+        units: inst
+      effect: One Attack with the chain
+      name: Attack
+      range:
+        units: close
+      target:
+        value: One Target
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: 83KH56FqL4OchAZ5
+      ability:
+        attack: _key
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      effect: Trip Combat Maneuver
+      name: Trip
+      range:
+        units: close
+      target:
+        value: One Target
+      uses:
+        autoDeductChargesCost: '0'
   components:
     material: true
     somatic: true
