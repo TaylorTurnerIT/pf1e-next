@@ -335,6 +335,20 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
 
     const rollData = this.getRollData();
 
+    if (this.item.type === "spell") {
+      // Early transform key ability reference to spellbook ability
+      // TODO: Support key ability via class-association
+      const keyAbility = this.item.spellbook?.ability;
+      if (keyAbility) {
+        if (this.ability?.damage === "_key") {
+          this.ability.damage = keyAbility;
+        }
+        if (this.ability?.attack === "_key") {
+          this.ability.attack = keyAbility;
+        }
+      }
+    }
+
     // Prepare max personal charges
     if (this.uses.self?.per) {
       const maxFormula = this.uses.self.per === "single" ? "1" : this.uses.self.maxFormula;

@@ -1995,6 +1995,8 @@
     "CriticalHitPlural": "Critical Hits",
     "AbilityScore": "Ability Score",
     "AbilityScoreLinks": "Ability Score Links",
+    "KeyAbility": "Key Ability",
+    "KeyAbilityRef": "Key Ability ({ability})",
     "BaseSetup": "Base Setup",
     "UtilityFunctions": "Utility Functions",
     "SavingThrow": "Saving Throw",

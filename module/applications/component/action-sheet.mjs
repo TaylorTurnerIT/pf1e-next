@@ -73,8 +73,8 @@ export class ItemActionSheet extends FormApplication {
       editable,
       cssClass: editable ? "editable" : "locked",
       user: game.user,
-      data: action.toObject(false, false),
-      action,
+      action, // Derived data
+      data: action.toObject(true, false), // Source data
       item,
       actor,
       img: action.img,
@@ -211,6 +211,19 @@ export class ItemActionSheet extends FormApplication {
     // Ability damage multiplier from held
     const held = context.rollData.action.held || context.rollData.item.held || "normal";
     context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
+
+    // Key ability score
+    // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
+    context.choices ??= {};
+    context.hasKeyAbility = this.item?.type === "spell";
+    const keyAbility = this.item?.spellbook?.ability;
+    const keyAbilityLabel = pf1.config.abilities[keyAbility];
+    context.choices.ability = context.hasKeyAbility
+      ? {
+          _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+          ...pf1.config.abilities,
+        }
+      : pf1.config.abilities;
 
     // Power attack multiplier if inherited
     context.paMultiplier = action.getPowerAttackMult({ rollData: context.rollData });

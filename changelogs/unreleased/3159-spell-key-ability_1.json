@@ -1,0 +1,5 @@
+{
+  "message": "Spells can now link \"key ability\" to ability to attack and ability to damage, allowing simple reference to casting ability regardless which caster is in question.",
+  "type": "Changelog",
+  "issue": "3159"
+}

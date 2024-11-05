@@ -128,7 +128,7 @@ export class AttackDialog extends Application {
       rollModes: CONFIG.Dice.rollModes,
       hasAttack: action.hasAttack,
       hasDamage: action.hasDamage,
-      hasDamageAbility: action.ability?.damage ?? "" !== "",
+      hasDamageAbility: !!action.ability?.damage,
       isNaturalAttack: item.system.subType === "natural",
       isWeaponAttack: item.system.subType === "weapon",
       isRanged: action.isRanged,
