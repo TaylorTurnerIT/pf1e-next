@@ -7,8 +7,14 @@ if (import.meta.hot) {
     console.log(`PF1 | Compiled template ${file}`);
 
     // Rerender opened applications to make use of updated templates
-    for (const appId in ui.windows) {
-      ui.windows[Number(appId)].render(true);
+    for (const app of Object.values(ui.windows)) {
+      if (!app.options.classes.includes("pf1")) continue;
+      app.render(true);
+    }
+
+    for (const app of foundry.applications.instances.values()) {
+      if (!app.options.classes.includes("pf1-v2")) continue;
+      app.render(true);
     }
   });
 
