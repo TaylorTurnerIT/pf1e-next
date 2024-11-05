@@ -1,0 +1,37 @@
+_id: 7McdLINwwFaUzVsa
+_key: '!items!7McdLINwwFaUzVsa'
+img: systems/pf1/icons/spells/enchant-sky-3.jpg
+name: Battle Lust
+system:
+  actions:
+    - _id: d2thjjbe54pd91ys
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: touch
+      target:
+        value: ally touched
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 10th level, you can touch an ally and grant it a thirst for battle.
+      All of the ally’s melee attacks are treated as if they had the vicious
+      weapon special ability, but the additional damage dealt to the ally from
+      that special ability is nonlethal. In addition, the ally receives a +4
+      insight bonus on attack rolls made to confirm critical hits.</p>
+
+      <p>These benefits last for 1 minute.</p>
+  subType: classFeat
+  tags:
+    - War Domain
+    - Major Blessing
+type: feat

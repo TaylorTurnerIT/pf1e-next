@@ -1,0 +1,34 @@
+_id: Oj7qKvoFYnNGLID9
+_key: '!items!Oj7qKvoFYnNGLID9'
+img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
+name: Command Obedience
+system:
+  actions:
+    - _id: wcgzghor6tqqu8a2
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: touch
+      target:
+        value: ally touched
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>You can touch an ally and say a quick word to remind her of her
+      obligations, granting her a new saving throw against each enchantment
+      effect that currently affects her. If the saving throw is successful, the
+      enchantment effect immediately ends. This power affects only effects that
+      allow a saving throw.</p>
+  subType: classFeat
+  tags:
+    - Godclaw Domain
+    - Minor Blessing
+type: feat

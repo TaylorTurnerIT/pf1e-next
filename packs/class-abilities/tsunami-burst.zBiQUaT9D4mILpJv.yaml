@@ -1,0 +1,30 @@
+_id: zBiQUaT9D4mILpJv
+_key: '!items!zBiQUaT9D4mILpJv'
+img: systems/pf1/icons/spells/beam-blue-3.jpg
+name: Tsunami Burst
+system:
+  actions:
+    - _id: xuubko1c2bdmuba5
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Use
+      target:
+        value: attacking creature
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 10th level, when you are hit by a melee attack, you can invoke this
+      blessing as an immediate action. A wave of water blasts out from you at
+      your attacker, attempting a bull rush combat maneuver check using your CMB
+      but adding your Wisdom modifier instead of your Strength modifier.</p>
+  subType: classFeat
+  tags:
+    - Flood Domain
+    - Major Blessing
+type: feat

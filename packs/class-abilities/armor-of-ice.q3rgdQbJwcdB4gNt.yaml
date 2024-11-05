@@ -1,0 +1,33 @@
+_id: q3rgdQbJwcdB4gNt
+_key: '!items!q3rgdQbJwcdB4gNt'
+img: systems/pf1/icons/spells/ice-blue-2.jpg
+name: Armor of Ice
+system:
+  actions:
+    - _id: wy9n1ypjrmqnsi0c
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: touch
+      target:
+        value: ally touched
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 10th level, you can touch any one ally and wreath it in freezing
+      mist. This works as @Compendium[pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield}
+      (chill shield only) with a duration 1 minute.</p>
+  subType: classFeat
+  tags:
+    - Water Domain
+    - Major Blessing
+type: feat

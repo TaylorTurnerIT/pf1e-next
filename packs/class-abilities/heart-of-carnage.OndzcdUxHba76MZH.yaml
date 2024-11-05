@@ -1,0 +1,34 @@
+_id: OndzcdUxHba76MZH
+_key: '!items!OndzcdUxHba76MZH'
+img: systems/pf1/icons/spells/slice-orange-3.jpg
+name: Heart of Carnage
+system:
+  actions:
+    - _id: q7fgxbbyhrmfrxm2
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: touch
+      target:
+        value: ally touched
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 10th level, you can touch an ally and bless it with even greater
+      destructive power. For 1 minute, the ally gains a +4 insight bonus on
+      attack rolls made to confirm critical hits and has a 50% chance to treat
+      any critical hit or sneak attack against it as a normal hit.</p>
+  subType: classFeat
+  tags:
+    - Destruction Domain
+    - Major Blessing
+type: feat

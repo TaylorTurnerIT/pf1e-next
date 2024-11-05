@@ -1,0 +1,40 @@
+_id: ajuhqc4J3BaFoAlS
+_key: '!items!ajuhqc4J3BaFoAlS'
+img: systems/pf1/icons/spells/evil-eye-eerie-3.jpg
+name: Dominance Aura
+system:
+  actions:
+    - _id: xd7kbg4svmfvre6d
+      actionType: save
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: personal
+      save:
+        description: Will negates
+        type: will
+      target:
+        value: self
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 10th level, you can surround yourself with a tangible aura of
+      majesty for 1 minute. While this aura is active, once per round as a swift
+      action you can issue a command (as the
+      @Compendium[pf1.spells.2p6fzj5t03oivndd]{Command} spell) to one creature
+      within 30 feet; the creature must succeed at a Will saving throw or submit
+      for 1 round.</p>
+  subType: classFeat
+  tags:
+    - Charm Domain
+    - Major Blessing
+type: feat

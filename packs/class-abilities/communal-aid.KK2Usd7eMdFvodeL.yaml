@@ -1,0 +1,34 @@
+_id: KK2Usd7eMdFvodeL
+_key: '!items!KK2Usd7eMdFvodeL'
+img: systems/pf1/icons/spells/link-blue-1.jpg
+name: Communal Aid
+system:
+  actions:
+    - _id: zwqjc4q91ulhdr5l
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: touch
+      target:
+        value: creature tiouched
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 1st level, you can touch an ally and grant it the blessing of
+      community. For the next minute, whenever that ally uses the aid another
+      action, the bonus granted increases to +4. You can instead use this
+      ability on yourself as a swift action.</p>
+  subType: classFeat
+  tags:
+    - Community Domain
+    - Minor Blessing
+type: feat
