@@ -714,8 +714,8 @@ export class ItemPF extends ItemBasePF {
         context.action.size = Object.values(pf1.config.actorSizes)[sizeIndex] || pf1.config.actorSizes.med;
 
         const types = fullInfo
-          ? action.damage?.parts?.map((part) => part.fullTypes.all.map((t) => t.name || t)).flat()
-          : action.damage?.parts?.[0].fullTypes.all.map((t) => t.name || t) ?? [];
+          ? action.damage?.parts?.map((part) => part.parsed.all.map((t) => t.name || t)).flat()
+          : action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? [];
 
         context.action.type = types.join(", ");
       }
