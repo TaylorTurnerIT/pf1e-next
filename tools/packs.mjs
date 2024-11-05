@@ -432,6 +432,9 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     }
     case "TableResult": {
       delete entry.drawn; // Drawn state should never be saved
+      if (!entry.documentCollection) delete entry.documentCollection;
+      if (!entry.img) delete entry.img;
+      if (!entry.documentId) delete entry.documentId;
       break;
     }
   }
