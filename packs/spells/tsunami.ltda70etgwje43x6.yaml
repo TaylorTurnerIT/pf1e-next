@@ -39,7 +39,7 @@ system:
         autoDeductChargesCost: '0'
     - _id: sz7EGH6lEwUz0Xwn
       ability:
-        attack: int
+        attack: _key
       actionType: mcman
       activation:
         type: nonaction

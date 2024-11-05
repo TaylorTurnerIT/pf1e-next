@@ -6,12 +6,25 @@ name: Incorporeal Chains
 system:
   actions:
     - _id: xe0quxzvemlq5jmo
+      ability:
+        attack: int
+        damage: _key
+        damageMult: 0.5
+      actionType: rcman
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
+      attackBonus: "-@sizeBonus[Caster's Size]"
+      bab: '@cl'
+      damage:
+        parts:
+          - formula: 1d8
+            types:
+              - untyped
       duration:
+        concentration: true
         units: spec
         value: concentration
       name: Use

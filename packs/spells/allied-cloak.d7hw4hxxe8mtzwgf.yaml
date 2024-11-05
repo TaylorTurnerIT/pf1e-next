@@ -19,6 +19,17 @@ system:
         units: personal
       target:
         value: you
+    - _id: 79KiK8NDx2JFPBDe
+      ability:
+        attack: _key
+      actionType: mwak
+      activation:
+        type: free
+        unchained:
+          type: nonaction
+      attackBonus: "-@sizeBonus[Caster's Size]"
+      bab: '@cl'
+      name: Aid Another
   components:
     focus: true
     somatic: true

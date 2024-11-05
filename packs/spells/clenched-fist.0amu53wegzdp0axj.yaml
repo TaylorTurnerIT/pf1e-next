@@ -20,13 +20,13 @@ system:
         units: medium
     - _id: aZCrEsL6CUaeBo3f
       ability:
-        attack: int
+        attack: _key
       actionType: msak
       activation:
         type: nonaction
         unchained:
           type: nonaction
-      attackBonus: 11[Hand's Strength] - 1[Large] - @sizeBonus[Caster Sizebonus]
+      attackBonus: 11[Hand's Strength] - 1[Large] - @sizeBonus[Caster's Size]
       bab: '@cl'
       damage:
         parts:
@@ -51,7 +51,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      attackBonus: 11[Hand's Strength] + 1[Large] - @sizeBonus[Caster Sizebonus]
+      attackBonus: 11[Hand's Strength] + 1[Large] - @sizeBonus[Caster's Size]
       bab: '@cl'
       duration:
         units: inst
