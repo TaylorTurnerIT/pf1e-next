@@ -1,7 +1,7 @@
 _id: 0KEzOqgQiWjt7m1E
 _key: '!items!0KEzOqgQiWjt7m1E'
 img: systems/pf1/icons/spells/rock-plain-2.jpg
-name: "Earthquake Blessing: Stone's Base"
+name: Stone's Base
 system:
   actions:
     - _id: gjazf4n21u8efh4p
@@ -27,4 +27,7 @@ system:
       stone. For 1 minute, the creature gains a +4 bonus to its CMD against
       maneuvers that would move the ally or knock it prone.</p>
   subType: classFeat
+  tags:
+    - Earthquake Domain
+    - Minor Blessing
 type: feat

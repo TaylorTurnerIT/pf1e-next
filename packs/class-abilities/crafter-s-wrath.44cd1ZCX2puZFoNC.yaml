@@ -1,7 +1,7 @@
 _id: 44cd1ZCX2puZFoNC
 _key: '!items!44cd1ZCX2puZFoNC'
 img: systems/pf1/icons/spells/enchant-eerie-2.jpg
-name: "Artifice Blessing: Crafter's Wrath"
+name: Crafter's Wrath
 system:
   actions:
     - _id: 21ubt9x7ui7slupo
@@ -28,4 +28,7 @@ system:
       deals damage to constructs or objects, it bypasses hardness and damage
       reduction.</p>
   subType: classFeat
+  tags:
+    - Artifice Domain
+    - Minor Blessing
 type: feat

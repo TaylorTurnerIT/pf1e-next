@@ -1,7 +1,7 @@
 _id: azFolTaFreo2QCdu
 _key: '!items!azFolTaFreo2QCdu'
 img: systems/pf1/icons/spells/protect-royal-3.jpg
-name: Protection Blessing; Aura of Protection
+name: Aura of Protection
 system:
   actions:
     - _id: 8ussvse4hjd2wnvi
@@ -26,8 +26,10 @@ system:
     value: >-
       <p>At 10th level, you can emit a 30-foot aura of protection for 1 minute.
       You and your allies within this aura gain resistance 10 against acid,
-      cold, electricity, fire, and sonic.</p>
-
-      <p>At 15th level, the energy resistance increases to 20.</p>
+      cold, electricity, fire, and sonic.</p><p>At 15th level, the energy 
+      resistance increases to 20.</p>
   subType: classFeat
+  tags:
+    - Protection Domain
+    - Major Blessing
 type: feat
