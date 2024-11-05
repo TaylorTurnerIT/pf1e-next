@@ -2116,7 +2116,10 @@ export class ItemPF extends ItemBasePF {
         // Must NOT be on actor
         if (!item.actor) return true;
         else ui.notifications.error("PF1.Warning.LinkOnlyUnowned", { localize: true });
+        break;
       }
+      case "children":
+        return true;
     }
 
     return false;
@@ -2165,7 +2168,10 @@ export class ItemPF extends ItemBasePF {
    * @returns {boolean} - Whether a link was created.
    */
   async createItemLink(type, item, extraData) {
-    if (!(await this._canCreateItemLink(type, item))) return false;
+    if (!(await this._canCreateItemLink(type, item))) {
+      console.warn(`Can not create "${type}" link for ${item.name} [${item.uuid}] in ${this.name}`);
+      return false;
+    }
 
     const links = this.toObject().system.links?.[type] ?? [];
 

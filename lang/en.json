@@ -1269,6 +1269,7 @@
       "NoItemOnActor": "Actor \"{actor}\" has no item \"{item}\"",
       "NoActionInItem": "Item \"{item}\" has no action \"{action}\"",
       "InvalidUUID": "Invalid UUID \"{uuid}\"",
+      "InvalidItemSheetDrop": "Invalid drop type \"{type}\" received.",
       "ImmuneToCondition": "{name} is immune to {condition} condition.",
       "CannotCreateChargeLink": "Could not make {target} inherit Charges from {source}, because {target} is sharing its charges already.",
       "CannotCreateChargeLink2": "Could not make {target} inherit Charges from {source}, because {target} is already inheriting from {deeptarget}",

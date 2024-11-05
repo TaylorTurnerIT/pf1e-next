@@ -1891,6 +1891,9 @@ export class ItemSheetPF extends ItemSheet {
         }
         break;
       }
+      default:
+        ui.notifications.warn(game.i18n.format("PF1.Warning.InvalidItemSheetDrop", { type }));
+        break;
     }
   }
 
