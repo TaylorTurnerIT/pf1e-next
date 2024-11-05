@@ -2993,7 +2993,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         break;
       case "attack":
         result.attack = dataset.type;
-        result.ranged = dataset.ranged === "true";
+        result.range = dataset.range;
         break;
       default:
         throw new Error(`Unrecognized drag source: ${type}`);

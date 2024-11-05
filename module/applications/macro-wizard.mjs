@@ -1,0 +1,645 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
+  #resolve;
+  #promise;
+  get promise() {
+    return this.#promise;
+  }
+
+  /**
+   * Drag & Drop Event Data
+   *
+   * @type {MacroDropData}
+   */
+  get dropData() {
+    return this.options.dropData;
+  }
+
+  /**
+   * Supported document types
+   */
+  static DOCUMENT_TYPES = ["Item", "Action"];
+
+  /**
+   * Supported drop data types.
+   */
+  static DROP_TYPES = [
+    "skill",
+    "concentration",
+    "cl",
+    "save",
+    "abilityScore",
+    "initiative",
+    "bab",
+    "attack",
+    "defenses",
+    "pf1Action",
+  ];
+
+  static MACRO_TYPES = ["use", "toggle", "card", "sheet"];
+  #MACRO_TYPES = this.constructor.MACRO_TYPES.reduce((types, type) => {
+    types[type] = false;
+    return types;
+  }, {});
+
+  static DOCUMENT_DEFAULTS = /** @type {const}*/ ({
+    Item: {
+      base: { toggle: true, use: true, card: true, sheet: true },
+      class: { toggle: false, use: false },
+      race: { toggle: false, use: false },
+      spell: { toggle: false },
+      weapon: { toggle: false },
+    },
+    Actor: {
+      base: { roll: true },
+    },
+    Action: {
+      base: { use: true, sheet: true, toggle: false, card: false },
+    },
+  });
+
+  /**
+   * Available options to actor rolls
+   */
+  static ACTOR_ROLL_OPTIONS = {
+    defaults: { skip: true },
+  };
+
+  /**
+   * Default script type priority
+   */
+  static DEFAULT_TYPE = ["use", "toggle", "card", "sheet"];
+
+  static IMAGES = /** @type {const} */ ({
+    defenses: "systems/pf1/icons/items/armor/shield-light-metal.png",
+    cmb: "systems/pf1/icons/feats/improved-grapple.jpg",
+    save: "systems/pf1/icons/items/inventory/dice.jpg", // TODO: Replace
+    skill: "systems/pf1/icons/items/inventory/dice.jpg", // TODO: Replace
+    cl: "systems/pf1/icons/spells/wind-grasp-eerie-3.jpg",
+    concentration: "systems/pf1/icons/skills/light_01.jpg",
+    bab: "systems/pf1/icons/skills/yellow_08.jpg",
+    initiative: "systems/pf1/icons/skills/weapon_41.jpg",
+    abilityScore: "systems/pf1/icons/skills/blue_35.jpg",
+    "attack.melee": "systems/pf1/icons/skills/weapon_23.jpg",
+    "attack.ranged": "systems/pf1/icons/skills/arrow_07.jpg",
+    "attack.cmb": "systems/pf1/icons/feats/improved-grapple.jpg",
+  });
+
+  /**
+   * Generated JS
+   */
+  #script = "";
+
+  /**
+   * Script configuration
+   */
+  #config = { type: null, skipDialog: false, generic: false };
+
+  /** @override */
+  constructor(options) {
+    super(options);
+
+    const { resolve, promise } = Promise.withResolvers();
+    this.#resolve = resolve;
+    this.#promise = promise;
+  }
+
+  _initializeApplicationOptions(options) {
+    switch (options.type) {
+      case "attack": {
+        const { attack, range } = options.dropData;
+        let subType;
+        if (attack === "cmb") subType = "attack.cmb";
+        if (range === "ranged") subType = "attack.ranged";
+        else subType = "attack.melee";
+        options.img ||= this.constructor.IMAGES[subType];
+        break;
+      }
+      default:
+        options.img ||= this.constructor.IMAGES[options.type] || options.document?.img;
+        break;
+    }
+
+    return super._initializeApplicationOptions(options);
+  }
+
+  /** @type {foundry.abstract.Document} */
+  get document() {
+    return this.options.document;
+  }
+
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["pf1-v2", "macro-wizard"],
+    window: {
+      icon: "fa-solid fa-code",
+      title: "PF1.Application.MacroWizard.Title",
+      resizable: true,
+    },
+    form: {
+      handler: this._onSubmit,
+      submitOnChange: true,
+      submitOnClose: false,
+      closeOnSubmit: false,
+    },
+    position: {
+      width: 520,
+      height: 380,
+    },
+    actions: {
+      create: this._onCreate,
+    },
+  };
+
+  static PARTS = {
+    main: {
+      template: "systems/pf1/templates/apps/macro-wizard.hbs",
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
+
+  get title() {
+    const parts = [super.title];
+    if (this.document instanceof Actor) {
+      const name = this._generateName();
+      parts.push(name);
+    }
+    return parts.join(" – ");
+  }
+
+  /** @override */
+  _prepareContext(options) {
+    const doc = this.document;
+
+    return {
+      img: this.options.img,
+      source: {
+        document: doc,
+        type: doc.documentName,
+        uuid: doc.uuid,
+      },
+    };
+  }
+
+  _preparePartContext(partId, context, options) {
+    switch (partId) {
+      case "main":
+        this._prepareMainContext(context);
+        break;
+      case "footer":
+        this._prepareFooterContext(context);
+        break;
+    }
+
+    return context;
+  }
+
+  _prepareMainContext(context) {
+    const document = this.document;
+
+    context.isActor = document instanceof Actor;
+
+    // TODO: Make this less of a mess.
+    const macroTypes = this.#MACRO_TYPES;
+    const defaultMacroTypeOptions = this.constructor.DOCUMENT_DEFAULTS[document?.documentName];
+    let macroTypeOptions;
+    if (defaultMacroTypeOptions) {
+      macroTypeOptions = foundry.utils.mergeObject(macroTypes, defaultMacroTypeOptions?.base ?? {}, { inplace: false });
+      macroTypeOptions = foundry.utils.mergeObject(macroTypeOptions, defaultMacroTypeOptions?.[document?.type] ?? {});
+    } else {
+      macroTypeOptions = foundry.utils.deepClone(defaultMacroTypeOptions);
+    }
+
+    const isAction = document instanceof pf1.components.ItemAction;
+
+    // Disable options that are impossible
+    if (document) {
+      if (!("displayCard" in document)) macroTypeOptions.card = false;
+      if (!("setActive" in document)) macroTypeOptions.toggle = false;
+      if (!document.hasAction && !isAction) macroTypeOptions.use = false;
+    }
+
+    context.options = macroTypeOptions;
+
+    context.choices = { scriptTypes: {} };
+    for (const key of Object.keys(macroTypes)) {
+      if (macroTypeOptions[key] === false) continue;
+      context.choices.scriptTypes[key] = game.i18n.localize(`PF1.Application.MacroWizard.Type.${key}`);
+    }
+
+    context.hasTypeChoices = !foundry.utils.isEmpty(context.choices.scriptTypes);
+
+    context.config = this.#config;
+
+    // Ensure script type is valid
+    if (!context.config.type) {
+      for (const type of this.constructor.DEFAULT_TYPE) {
+        if (macroTypeOptions[type]) {
+          context.config.type = type;
+          break;
+        }
+      }
+    }
+
+    context.placeholder = this._generateName();
+
+    const macroType = this.options.type;
+
+    const actorOptions = {};
+    if (context.isActor) {
+      foundry.utils.mergeObject(actorOptions, this.constructor.ACTOR_ROLL_OPTIONS.defaults);
+      foundry.utils.mergeObject(actorOptions, this.constructor.ACTOR_ROLL_OPTIONS[macroType] ?? {});
+    }
+
+    context.disabled = {
+      skipDialog: context.isActor ? !actorOptions.skip : !["use"].includes(context.config.type),
+      selected: !context.config.generic,
+    };
+
+    if (!context.config.generic) context.config.selected = false;
+
+    const fields = foundry.data.fields;
+    context.fields = {
+      boolean: new fields.BooleanField(),
+      js: new fields.JavaScriptField({ language: "javascript", indent: 2 }),
+    };
+
+    this.#generateScript();
+
+    context.script = this.#script;
+  }
+
+  /**
+   * Prepare Footer Context
+   *
+   * @param {object} context
+   * @param options
+   */
+  _prepareFooterContext(context) {
+    context.buttons = [
+      {
+        action: "create",
+        label: "Create",
+        icon: "fa-solid fa-save",
+      },
+    ];
+  }
+
+  /**
+   * Create Macro
+   *
+   * @private
+   * @this {MacroWizard}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onCreate(event, target) {
+    this.#resolve({
+      name: this.#config.name || this._generateName(),
+      img: this.options.img,
+      script: this.#script,
+      scriptType: this.#config.type,
+      type: this.options.type,
+    });
+
+    this.close({ force: true });
+  }
+
+  /**
+   * Generate Script
+   */
+  #generateScript() {
+    const script = this._generateScript();
+
+    this.#script = script.join("\n");
+  }
+
+  /**
+   * Generate JS-safe string
+   *
+   * Attempts to produce easier to read string than JSON.stringify() would create.
+   *
+   * @param {string} name
+   * @returns {string}
+   */
+  _getSafeString(name) {
+    const hasSingle = name.includes("'");
+    const hasDouble = name.includes('"');
+
+    if (hasSingle && hasDouble) {
+      return `"${name.replace(/"/g, '\\"')}"`;
+    } else if (hasDouble) {
+      return `'${name}'`;
+    } else {
+      return `"${name}"`;
+    }
+  }
+
+  /**
+   * Simplified Object Serialization for Script Generation
+   *
+   * @private
+   * @param {object} obj
+   * @returns {string}
+   */
+  _serializeObject(obj) {
+    const opts = Object.entries(obj)
+      .map(([key, value]) => `${key}: ${value}`)
+      .join(", ");
+    if (!opts) return "{}";
+    else return `{ ${opts} }`;
+  }
+
+  /**
+   * Generate Script Lines
+   *
+   * @returns {string[]}
+   */
+  _generateScript() {
+    if (this.document instanceof Actor) {
+      return this._generateActorScript();
+    } else {
+      return this._generateDocumentScript();
+    }
+  }
+
+  /**
+   * Generate either item or action script.
+   *
+   * @returns {string[]}
+   */
+  _generateDocumentScript() {
+    const document = this.document;
+
+    const config = this.#config;
+    const script = [];
+
+    const baseVar = this.document.documentName.toLowerCase();
+
+    // Applicable to any actor
+    if (config.generic) {
+      let typeGet = `.${document.type}`;
+      if (!/^[a-z]+$/i.test(document.type)) typeGet = `[${document.type}]`;
+      script.push(`const ${baseVar} = actor.itemTypes${typeGet}.getName(${this._getSafeString(document.name)});`, "");
+    }
+    // Selected actors
+    else {
+      const actor = document.actor;
+      const item = document instanceof Item ? document : document.item;
+      const action = document instanceof pf1.components.ItemAction ? document : null;
+
+      if (actor) script.push(`// Actor: ${actor.name} [${actor.id}]`);
+      if (item) script.push(`// Item: ${item.name} [${item.id}]`);
+      if (action) script.push(`// Action: ${action.name} [${action.id}]`);
+      if (actor || item || action) script.push("");
+
+      script.push(`const ${baseVar} = await fromUuid("${document.uuid}");`, "");
+    }
+
+    // TODO: Make the output handling prettier
+    const options = {},
+      params = [];
+    const generateOptionsString = ({ skip = false } = {}) => {
+      if (skip && config.skipDialog) options.skipDialog = true;
+      if (!foundry.utils.isEmpty(options)) {
+        params.push("options");
+        script.push(`const options = ${this._serializeObject(options)};`);
+      }
+    };
+
+    switch (config.type) {
+      case "use": {
+        generateOptionsString({ skip: true });
+        script.push(`${baseVar}.use(${params.join(", ")});`);
+        break;
+      }
+      case "toggle":
+        script.push(`${baseVar}.setActive(!${baseVar}.activeState);`);
+        break;
+      case "card":
+        script.push(`${baseVar}.displayCard();`);
+        break;
+      case "sheet":
+        script.push(`${baseVar}.sheet.render(true);`);
+        break;
+    }
+
+    this._generalizeScript(script);
+
+    return script;
+  }
+
+  _generateActorScript() {
+    const document = this.document;
+
+    const config = this.#config;
+    const script = [];
+
+    const baseVar = this.document.documentName.toLowerCase();
+
+    if (!config.generic) {
+      if (document instanceof Actor) {
+        script.push(`// Actor: ${document.name} [${document.id}]`, "");
+      }
+      script.push(`const ${baseVar} = await fromUuid("${document.uuid}");`, "");
+    }
+
+    // TODO: Make the output handling prettier
+    const options = {},
+      params = [];
+    const generateOptionsString = ({ skip = false } = {}) => {
+      if (skip && config.skipDialog) options.skipDialog = true;
+      if (!foundry.utils.isEmpty(options)) {
+        params.push("options");
+        script.push(`const options = ${this._serializeObject(options)};`);
+      }
+    };
+
+    switch (this.options.type) {
+      case "abilityScore": {
+        const { ability } = this.options.dropData;
+        params.push(this._getSafeString(ability));
+        generateOptionsString({ skip: true });
+        script.push(`actor.rollAbilityTest(${params.join(", ")});`);
+        break;
+      }
+      case "skill": {
+        const { skill: skillId } = this.options.dropData;
+        params.push(this._getSafeString(skillId));
+        generateOptionsString({ skip: true });
+        script.push(`actor.rollSkill(${params.join(", ")});`);
+        break;
+      }
+      case "save": {
+        const { save: saveId } = this.options.dropData;
+        params.push(this._getSafeString(saveId));
+        generateOptionsString({ skip: true, newParam: true });
+        script.push(`actor.rollSavingThrow(${params.join(", ")});`);
+        break;
+      }
+      case "cl": {
+        const { bookId } = this.options.dropData;
+        params.push(this._getSafeString(bookId));
+        generateOptionsString({ skip: true, newParam: true });
+        script.push(`actor.rollCL(${params.join(", ")});`);
+        break;
+      }
+      case "concentration": {
+        const { bookId } = this.options.dropData;
+        params.push(this._getSafeString(bookId));
+        generateOptionsString({ skip: true, newParam: true });
+        script.push(`actor.rollConcentration(${params.join(", ")});`);
+        break;
+      }
+      case "bab":
+        generateOptionsString({ skip: true });
+        script.push(`actor.rollBAB(${params.join(", ")});`);
+        break;
+      case "initiative":
+        options.createCombatants = true;
+        generateOptionsString({ skip: true });
+        script.push(`actor.rollInitiative(${params.join(", ")});`);
+        break;
+      case "attack": {
+        const { attack, range } = this.options.dropData;
+        options.ranged = range === "ranged";
+        if (attack === "cmb") options.maneuver = true;
+        generateOptionsString({ skip: true });
+        script.push(`actor.rollAttack(${params.join(", ")});`);
+        break;
+      }
+      case "defenses":
+        script.push("actor.displayDefenseCard();");
+        break;
+      default:
+        console.warn(`Unhandled script type: ${this.options.type}`);
+        break;
+    }
+
+    this._generalizeScript(script);
+
+    return script;
+  }
+
+  _generalizeScript(script) {
+    // Wrap macro targeting selected actors
+    if (this.#config.selected) {
+      for (let i = 0; i < script.length; i++) {
+        script[i] = "  " + script[i];
+      }
+      script.unshift(
+        "const actors = canvas.tokens.controlled.map(t => t.actor).filter(a => a?.isOwner)",
+        "",
+        "for (const actor of actors) {"
+      );
+      script.push("}");
+    }
+  }
+
+  /**
+   * Generate Default Name
+   *
+   * @returns {string}
+   */
+  _generateName() {
+    const doc = this.document;
+    if (doc instanceof Actor) {
+      const getBookLabel = (bookId) => doc.system.attributes?.spells?.spellbooks?.[bookId]?.label;
+
+      switch (this.options.type) {
+        case "abilityScore": {
+          const { ability } = this.options.dropData;
+          return game.i18n.format("PF1.Application.MacroWizard.Name.ability", {
+            ability: pf1.config.abilities[ability],
+          });
+        }
+        case "save": {
+          const { save: saveId } = this.options.dropData;
+          const saveName = game.i18n.localize("PF1.SavingThrow" + saveId.capitalize());
+          return game.i18n.format("PF1.Application.MacroWizard.Name.save", { type: saveName });
+        }
+        case "skill": {
+          const { skill: skillId } = this.options.dropData;
+          const skillInfo = doc.getSkillInfo(skillId);
+          return game.i18n.format("PF1.Application.MacroWizard.Name.skill", {
+            skill: skillInfo?.fullName || game.i18n.localize("PF1.Unknown"),
+          });
+        }
+        case "cl": {
+          const { bookId } = this.options.dropData;
+          return game.i18n.format("PF1.Application.MacroWizard.Name.cl", { book: getBookLabel(bookId) });
+        }
+        case "concentration": {
+          const { bookId } = this.options.dropData;
+          return game.i18n.format("PF1.Application.MacroWizard.Name.concentration", { book: getBookLabel(bookId) });
+        }
+        case "bab":
+          return game.i18n.localize("PF1.Application.MacroWizard.Name.bab");
+        case "initiative":
+          return game.i18n.localize("PF1.Application.MacroWizard.Name.initiative");
+        case "attack":
+        case "cmb": {
+          const { attack, range } = this.options.dropData;
+          const isMelee = range ? range === "melee" : true;
+          return game.i18n.localize(
+            attack === "cmb"
+              ? "PF1.Application.MacroWizard.Name.cmb"
+              : isMelee
+                ? "PF1.Application.MacroWizard.Name.meleeAttack"
+                : "PF1.Application.MacroWizard.Name.rangedAttack"
+          );
+        }
+        case "defenses":
+          return game.i18n.format("PF1.Application.MacroWizard.Name.defenses");
+        default:
+          throw new Error(`Failed to generate a name for "${this.options.type}" macro.`);
+      }
+    } else {
+      let name = doc.name;
+      if (doc.documentName === "Action") {
+        name = game.i18n.format("PF1.Application.MacroWizard.ActionName", { item: doc.item.name, action: name });
+      }
+
+      return game.i18n.format(`PF1.Application.MacroWizard.Name.${this.#config.type}`, { name });
+    }
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#resolve(null);
+  }
+
+  /**
+   * @private
+   * @this {MacroWizard}
+   * @param {Event} event
+   * @param {HTMLFormElement} form
+   * @param {foundry.applications.ux.FormDataExtended} formData
+   */
+  static _onSubmit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
+
+    foundry.utils.mergeObject(this.#config, formData.config);
+
+    this.render({ parts: ["main"] });
+  }
+
+  /**
+   * Initialize, render, and wait for
+   *
+   * @public
+   * @param {object} options - App options
+   * @param {object} [renderOptions] - Render options
+   * @returns {object|null}
+   */
+  static wait(options = {}) {
+    const app = new this(options);
+    app.render({ force: true, focus: true });
+    return app.promise;
+  }
+}

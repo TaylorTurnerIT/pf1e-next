@@ -22,6 +22,15 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   static FALLBACK_IMAGE = /** @type {const} */ ("systems/pf1/icons/skills/gray_04.jpg");
 
+  /** @type {string} */
+  get documentName() {
+    return this.constructor.documentName;
+  }
+
+  static get documentName() {
+    return this.metadata.name;
+  }
+
   /**
    * Metadata mimicking Foundry documents
    *

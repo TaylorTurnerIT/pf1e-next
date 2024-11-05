@@ -2008,18 +2008,6 @@
       }
     },
 
-    "RollSkillMacroName": "{actor}: Roll {skill}",
-    "DisplayDefensesMacroName": "{actor}: Display Defenses",
-    "RollCMBMacroName": "{actor}: Roll Combat Maneuver Bonus",
-    "RollCLMacroName": "{actor}: Roll Caster Level ({book})",
-    "RollConcentrationMacroName": "{actor}: Roll Concentration ({book})",
-    "RollBABMacroName": "{actor}: Roll Base Attack Bonus",
-    "RollSaveMacroName": "{actor}: Roll {type} Save",
-    "RollInitiativeMacroName": "{actor}: Roll Initiative",
-    "RollAbilityMacroName": "{actor}: Roll {ability}",
-    "RollMeleeMacroName": "{actor}: Roll Melee Attack",
-    "RollRangedMacroName": "{actor}: Roll Ranged Attack",
-
     "DamageTypes": {
       "untyped": {
         "Label": "Untyped"
@@ -3140,6 +3128,40 @@
         "DualHeal": "Dual Heal",
         "DualHealHint": "Heal both normal health and nonlethal.",
         "AsWounds": "As Wounds"
+      },
+      "MacroWizard": {
+        "Title": "Macro Wizard",
+        "ActionName": "{item} ({action})",
+        "Type": {
+          "use": "Use",
+          "card": "Display Card",
+          "sheet": "Open Sheet",
+          "roll": "Roll",
+          "toggle": "Toggle"
+        },
+        "Name": {
+          "use": "Use {name}",
+          "card": "Display {name} Card",
+          "sheet": "Open {name} Sheet",
+          "toggle": "Toggle {name}",
+
+          "skill": "Roll {skill}",
+          "defenses": "Display Defenses",
+          "cmb": "Roll Combat Maneuver Bonus",
+          "cl": "Roll Caster Level ({book})",
+          "concentration": "Roll Concentration ({book})",
+          "bab": "Roll BAB",
+          "save": "Roll {type} Save",
+          "initiative": "Roll Initiative",
+          "ability": "Roll {ability}",
+          "meleeAttack": "Roll Melee Attack",
+          "rangedAttack": "Roll Ranged Attack"
+        },
+        "Options": {
+          "SkipDialog": "Skip Dialog",
+          "AnyActor": "Generic (any actor)",
+          "SelectedTokens": "All Selected"
+        }
       },
       "Changelog": {
         "Title": "Changelog",

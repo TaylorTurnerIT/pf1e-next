@@ -19,7 +19,6 @@ import "./module/chatlog.mjs";
 import { moduleToObject } from "./module/utils/internal.mjs";
 import { initializeSocket } from "./module/socket.mjs";
 import { SemanticVersion } from "./module/utils/semver.mjs";
-import * as macros from "./module/documents/macros.mjs";
 import * as chatUtils from "./module/utils/chat.mjs";
 import { initializeModuleIntegration } from "./module/modules.mjs";
 import { ActorPFProxy } from "@actor/actor-proxy.mjs";
@@ -42,6 +41,9 @@ import * as ux from "./module/ux/_module.mjs";
 import * as utils from "./module/utils/_module.mjs";
 import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
+
+// Other
+import "./module/hotbar.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
@@ -721,46 +723,6 @@ Hooks.on("dropActorSheetData", (act, sheet, data) => {
     sheet._onDropCurrency(undefined, data);
     return false;
   }
-});
-
-/* -------------------------------------------- */
-/*  Hotbar Macros                               */
-/* -------------------------------------------- */
-
-// Delay hotbarDrop handler registration to allow modules to override it.
-Hooks.once("ready", () => {
-  Hooks.on("hotbarDrop", (bar, data, slot) => {
-    let macro;
-    const { type, uuid } = data;
-    switch (type) {
-      case "Item":
-        macro = macros.createItemMacro(uuid, slot);
-        break;
-      case "pf1Action":
-        macro = macros.createActionMacro(uuid, slot);
-        break;
-      case "skill":
-        macro = macros.createSkillMacro(data.skill, uuid, slot);
-        break;
-      case "save":
-        macro = macros.createSaveMacro(data.save, uuid, slot);
-        break;
-      case "defenses":
-      case "cmb":
-      case "concentration":
-      case "cl":
-      case "attack":
-      case "abilityScore":
-      case "initiative":
-      case "bab":
-        macro = macros.createMiscActorMacro(type, uuid, slot, data);
-        break;
-      default:
-        return true;
-    }
-
-    if (macro == null || macro instanceof Promise) return false;
-  });
 });
 
 /**

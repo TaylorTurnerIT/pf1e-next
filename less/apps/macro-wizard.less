@@ -1,0 +1,94 @@
+form.application.pf1-v2.macro-wizard {
+  .window-content {
+    display: flex;
+    flex-flow: column nowrap;
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-flow: column nowrap;
+
+      gap: 0.5rem;
+
+      .document {
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+
+        gap: 0.5rem;
+
+        > img {
+          flex: 0 32px;
+          width: 32px;
+          height: 32px;
+        }
+
+        > .name {
+          flex: 1;
+          border: none;
+          margin: 0;
+
+          font-family: inherit;
+          font-weight: normal;
+          font-variant: normal;
+        }
+      }
+
+      .options {
+        padding: 0.3rem;
+
+        display: flex;
+        flex-flow: row wrap;
+        gap: 0.3rem;
+
+        > .checkbox {
+          flex: 1;
+        }
+      }
+
+      .radios {
+        display: flex;
+        flex-flow: row wrap;
+        align-items: center;
+
+        h5 {
+          flex: 1 100%;
+          color: var(--color-text-primary);
+
+          font-size: var(--font-size-14);
+          font-family: inherit;
+          font-weight: normal;
+          border-width: 1px;
+        }
+      }
+
+      code-mirror {
+        flex: 1;
+      }
+
+      .preview {
+        flex: 1;
+
+        .theme-light & {
+          --editor-background: var(--input-background-color);
+        }
+        .theme-dark & {
+          --editor-background: var(--input-background-color);
+        }
+
+        font-size: var(--font-size-12);
+        color: var(--color-text-emphatic, black);
+        background: var(--editor-background);
+      }
+    }
+
+    footer {
+      display: flex;
+      flex-flow: row nowrap;
+
+      > button {
+        flex: 1;
+      }
+    }
+  }
+}

@@ -50,6 +50,8 @@ export { ApplyDamage } from "./apply-damage.mjs";
 
 export { MaterialSelector } from "./material-selector.mjs";
 
+export { MacroWizard } from "./macro-wizard.mjs";
+
 /**
  * {@link CompendiumBrowser}s for the various compendiums.
  *

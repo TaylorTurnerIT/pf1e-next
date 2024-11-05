@@ -1,0 +1,36 @@
+<section class="main-content">
+  <header class="document">
+    <img src="{{img}}">
+    <h3 class="name"><input type="text" name="config.name" name="{{@root.config.name}}" placeholder="{{@root.placeholder}}"></h3>
+  </header>
+
+  {{#if hasTypeChoices}}
+  <div class="radios type">
+    <h5>{{localize "PF1.Type"}}</h5>
+    {{radioBoxes "config.type" choices.scriptTypes checked=config.type localize=true}}
+  </div>
+  {{/if}}
+
+  <fieldset class="options">
+    {{! Skip Dialog }}
+    <label class="checkbox">
+      {{formInput fields.boolean name="config.skipDialog" value=config.skipDialog disabled=disabled.skipDialog}}
+      {{localize "PF1.Application.MacroWizard.Options.SkipDialog"}}
+    </label>
+
+    {{! Generic }}
+    <label class="checkbox">
+      {{formInput fields.boolean name="config.generic" value=config.generic disabled=disabled.generic}}
+      {{localize "PF1.Application.MacroWizard.Options.AnyActor"}}
+    </label>
+
+    {{! Selected }}
+    <label class="checkbox">
+      {{formInput fields.boolean name="config.selected" value=config.selected disabled=disabled.selected}}
+      {{localize "PF1.Application.MacroWizard.Options.SelectedTokens"}}
+    </label>
+  </fieldset>
+
+  {{! Macro Example }}
+  <textarea class="preview" readonly>{{script}}</textarea>
+</section>
