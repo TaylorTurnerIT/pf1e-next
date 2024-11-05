@@ -13,6 +13,7 @@ system:
           cost: 3
           type: action
       duration:
+        concentration: true
         dismiss: true
         units: spec
         value: concentration (maximum 10 rounds)

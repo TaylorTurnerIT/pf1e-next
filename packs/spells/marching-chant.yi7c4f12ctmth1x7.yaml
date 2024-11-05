@@ -12,6 +12,7 @@ system:
         unchained:
           type: minute
       duration:
+        concentration: true
         units: spec
         value: concentration
       name: Use

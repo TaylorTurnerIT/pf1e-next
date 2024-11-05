@@ -13,6 +13,7 @@ system:
           type: action
       area: cone-shaped emanation
       duration:
+        concentration: true
         units: spec
         value: concentration, up to 10 min./level
       name: Use

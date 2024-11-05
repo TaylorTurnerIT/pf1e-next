@@ -12,6 +12,7 @@ system:
         unchained:
           type: minute
       duration:
+        concentration: true
         units: spec
         value: concentration plus 1 round/level, up to 1 hour/level
       name: Use

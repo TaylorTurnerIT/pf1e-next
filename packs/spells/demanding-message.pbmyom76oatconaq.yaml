@@ -13,6 +13,7 @@ system:
           cost: 2
           type: action
       duration:
+        dismiss: true
         units: spec
         value: 10 minutes/level, then 1 hour/level or until completed (D); see text
       name: Use

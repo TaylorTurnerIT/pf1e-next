@@ -12,6 +12,7 @@ system:
           cost: 2
           type: action
       duration:
+        concentration: true
         dismiss: true
         units: spec
         value: concentration, up to 1 round/level

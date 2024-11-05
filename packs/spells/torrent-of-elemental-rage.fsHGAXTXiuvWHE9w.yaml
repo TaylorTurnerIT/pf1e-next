@@ -28,6 +28,7 @@ system:
               - slashing
               - Adamantine
       duration:
+        concentration: true
         units: spec
         value: concentration, 1 round/3 levels (see below)
       effect: persistent line of elements 30 ft. long

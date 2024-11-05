@@ -13,6 +13,7 @@ system:
           cost: 2
           type: action
       duration:
+        concentration: true
         units: spec
         value: concentration + 1 round/level
       effect: wall up to 10 ft./level long and 5 ft./level high (S)

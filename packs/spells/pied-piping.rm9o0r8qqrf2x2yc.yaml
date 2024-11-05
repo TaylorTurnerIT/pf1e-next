@@ -14,6 +14,7 @@ system:
           type: action
       area: 90-ft.-radius emanation, centered on you
       duration:
+        concentration: true
         units: spec
         value: concentration + 1 round/level
       measureTemplate:

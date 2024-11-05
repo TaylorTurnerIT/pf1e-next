@@ -13,6 +13,7 @@ system:
           cost: 2
           type: action
       duration:
+        concentration: true
         dismiss: true
         units: spec
         value: 1 round/level (D) and concentration + 3 rounds; see text

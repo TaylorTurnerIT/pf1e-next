@@ -12,6 +12,7 @@ system:
           cost: 3
           type: action
       duration:
+        concentration: true
         units: spec
         value: concentration
       name: Use

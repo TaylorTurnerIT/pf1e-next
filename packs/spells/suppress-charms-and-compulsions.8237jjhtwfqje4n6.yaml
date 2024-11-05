@@ -13,6 +13,7 @@ system:
           cost: 2
           type: action
       duration:
+        concentration: true
         units: spec
         value: 10 minutes or concentration (up to 1 round/level); see text
       name: Use
