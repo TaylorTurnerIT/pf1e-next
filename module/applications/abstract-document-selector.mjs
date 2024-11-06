@@ -114,7 +114,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    */
   _onRender(context, options) {
     const searchInput = this.element.querySelector("input[type='search']");
-    searchInput.addEventListener("keyup", this._onSearch.bind(this));
+    searchInput.addEventListener("input", this._onSearch.bind(this));
     searchInput.addEventListener("change", this._onSearch.bind(this));
     searchInput.addEventListener("compositionstart", this._onSearchComposition.bind(this));
     searchInput.addEventListener("compositionend", this._onSearchComposition.bind(this));
@@ -174,7 +174,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     //if (unchanged) return; // nothing changed
     this.options.search.value = searchTerm;
 
-    if (event.type === "keyup") {
+    if (event.type === "input") {
       // Delay search
       if (changed)
         this.options.search.event = setTimeout(() => this._searchFilterCommit(event), this.options.search.delay);
