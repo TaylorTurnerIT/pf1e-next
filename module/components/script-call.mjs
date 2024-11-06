@@ -1,7 +1,10 @@
+import { PreparedModel } from "@models/abstract/prepared-model.mjs";
+import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
+
 /**
  * Script Call
  */
-export class ItemScriptCall extends foundry.abstract.DataModel {
+export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
   constructor(data, options) {
     if (options instanceof foundry.abstract.DataModel) {
       foundry.utils.logCompatibilityWarning("ItemScriptCall second constructor parameter is no longer plain parent.", {
@@ -65,26 +68,6 @@ export class ItemScriptCall extends foundry.abstract.DataModel {
       until: "PF1 vNEXT+1",
     });
     return new this().toObject();
-  }
-
-  /** @override */
-  _initialize(options = {}) {
-    super._initialize(options);
-
-    this._safePrepareData();
-  }
-
-  /**
-   * Safely prepare data
-   *
-   * @internal
-   */
-  _safePrepareData() {
-    try {
-      this.prepareData();
-    } catch (err) {
-      console.error(err, this, { parent: this.parent });
-    }
   }
 
   prepareData() {

@@ -1,11 +1,13 @@
-import { CompactingMixin } from "@models/abstract/compacting-mixin.mjs";
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 import { PreparedModel } from "@models/abstract/prepared-model.mjs";
 import { IDField } from "@datafields/id-field.mjs";
+
+import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
  * Conditional modifier bundle.
  */
-export class ItemConditional extends CompactingMixin(PreparedModel) {
+export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   constructor(data, options) {
     if (options instanceof pf1.components.ItemAction) {
       foundry.utils.logCompatibilityWarning(
@@ -64,7 +66,7 @@ export class ItemConditional extends CompactingMixin(PreparedModel) {
       let modifier = null;
       if (prior && prior.has(modData._id)) {
         modifier = prior.get(modData._id);
-        modifier.updateSource(modData, { recursive: false });
+        modifier.replaceSource(modData);
       } else {
         modifier = new pf1.components.ItemConditionalModifier(modData, { parent: this });
       }
@@ -160,7 +162,7 @@ export class ItemConditional extends CompactingMixin(PreparedModel) {
 /**
  * Individual modifier in a conditional bundle.
  */
-export class ItemConditionalModifier extends CompactingMixin(foundry.abstract.DataModel) {
+export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
   /**
    * @param {object} data
    * @param {object} options

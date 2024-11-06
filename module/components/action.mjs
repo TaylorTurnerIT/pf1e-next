@@ -4,14 +4,16 @@ import { RollPF } from "../dice/roll.mjs";
 import { DamageRoll } from "../dice/damage-roll.mjs";
 
 import { DocumentLikeModel } from "@models/abstract/document-like-model.mjs";
-import { CompactingMixin } from "@models/abstract/compacting-mixin.mjs";
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 import { DamagePartModel } from "@models/action/damage-part-model.mjs";
 import { ExtraAttackModel } from "@models/action/extra-attack-mode.mjs";
+
+import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
  * Action pseudo-document
  */
-export class ItemAction extends CompactingMixin(DocumentLikeModel) {
+export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   static FALLBACK_IMAGE = "systems/pf1/icons/skills/gray_04.jpg";
 
   constructor(data, options) {
@@ -998,14 +1000,16 @@ export class ItemAction extends CompactingMixin(DocumentLikeModel) {
    */
   _prepareConditionals() {
     const collection = this._conditionals;
+    /** @type {Collection<pf1.components.ItemConditional>} */
     const prior = new Collection(collection.entries());
     collection.clear(); // TODO: Remove specific entries after the loop instead of full clear here
 
-    for (const condData of this.conditionals) {
-      let conditional = null;
+    for (const condData of this._source.conditionals) {
+      /** @type {pf1.components.ItemConditional} */
+      let conditional;
       if (prior && prior.has(condData._id)) {
         conditional = prior.get(condData._id);
-        conditional.updateSource(condData, { recursive: false });
+        conditional.replaceSource(condData);
       } else {
         conditional = new pf1.components.ItemConditional(condData, { parent: this });
       }

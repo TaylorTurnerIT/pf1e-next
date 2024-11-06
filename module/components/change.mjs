@@ -1,6 +1,9 @@
 import { getChangeFlat, getSourceInfo } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
+import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
+
 /**
  * Change datamodel
  *
@@ -14,7 +17,7 @@ import { RollPF } from "@dice/roll.mjs";
  * @property {boolean} continuous
  * @property {ItemPF|ActorPF} parent
  */
-export class ItemChange extends foundry.abstract.DataModel {
+export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -531,9 +534,7 @@ export class ItemChange extends foundry.abstract.DataModel {
     return getChangeFlat(actor, this.target, this.type, this.value);
   }
 
-  toObject(...options) {
-    const data = super.toObject(...options);
-
+  static pruneData(data) {
     // Cleanup: Following are never meant to be stored
     delete data.value;
     delete data.continuous;
@@ -545,7 +546,5 @@ export class ItemChange extends foundry.abstract.DataModel {
     for (const [key, value] of Object.entries(data)) {
       if (value === undefined) delete data[key];
     }
-
-    return data;
   }
 }

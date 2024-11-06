@@ -1,4 +1,4 @@
-import { CompactingMixin } from "@models/abstract/compacting-mixin.mjs";
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 /**
  * Manual Extra Attack data model

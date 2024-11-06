@@ -940,12 +940,11 @@ export class ItemPF extends ItemBasePF {
     const prior = this.changes;
     const collection = new Collection();
     for (const c of this.system.changes ?? []) {
-      let change = null;
+      /** @type {pf1.components.ItemChange} */
+      let change;
       if (prior && prior.has(c._id)) {
         change = prior.get(c._id);
-        const updateData = { ...c };
-        change.updateSource(updateData, { recursive: false });
-        change.prepareData();
+        change.replaceSource(c);
       } else change = new pf1.components.ItemChange(c, { parent: this });
       collection.set(c._id || change.data._id, change);
     }
@@ -967,7 +966,7 @@ export class ItemPF extends ItemBasePF {
       let action = null;
       if (prior && prior.has(actionData._id)) {
         action = prior.get(actionData._id);
-        action.updateSource(actionData, { recursive: false });
+        action.replaceSource(actionData);
       } else {
         action = new pf1.components.ItemAction(actionData, { parent: this });
       }
@@ -1005,9 +1004,8 @@ export class ItemPF extends ItemBasePF {
       let script = null;
       if (prior && prior.has(sid)) {
         script = prior.get(sid);
-        const updateData = { ...s };
-        script.updateSource(updateData, { recursive: false });
-        script.prepareData();
+        const scriptData = { ...s };
+        script.replaceSource(scriptData);
       } else script = new pf1.components.ItemScriptCall(s, { parent: this });
       this.scriptCalls.set(sid, script);
     }
