@@ -873,7 +873,7 @@ export class ItemSheetPF extends ItemSheet {
     pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html));
 
     const pTopDesc = topDescription
-      ? TextEditor.enrichHTML(topDescription, {
+      ? enrichHTMLUnrolled(topDescription, {
           rollData,
           relativeTo: this.actor,
         })
@@ -2029,7 +2029,7 @@ export class ItemSheetPF extends ItemSheet {
         properties,
       };
       let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
-      content = await TextEditor.enrichHTML(content, { rollData, secrets: this.item.isOwner });
+      content = await enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
 
       const div = $(content);
       div.hide();

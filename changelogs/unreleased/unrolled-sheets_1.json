@@ -1,0 +1,5 @@
+{
+  "message": "Item and action sheets displayed inline rolls in rolled state, causing the values to shift with every render.",
+  "type": "Bug Fixes",
+  "issue": "3761,3784"
+}
