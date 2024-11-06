@@ -1080,9 +1080,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    *
    * @param {object} [options]
    * @param {object} [options.rollData] - Pre-determined roll data. If not provided, finds the action's own roll data.
+   * @param {boolean} [options.isolated] - Are these labels generated for isolated information (that is, need more details)
    * @returns {Record<string, string>} This action's labels
    */
-  getLabels({ rollData } = {}) {
+  getLabels({ rollData, isolated = false } = {}) {
     const labels = {};
     rollData ??= this.getRollData();
 
@@ -1144,14 +1145,34 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           const roll = new RollPF(duration.value, rollData);
           let value;
           try {
-            if (roll.isDeterministic) {
-              roll.evaluateSync();
-              value = roll.total;
-            } else {
-              let formula = pf1.utils.formula.unflair(duration.value || "0");
-              formula = RollPF.replaceFormulaData(formula || "0", rollData);
-              value = pf1.utils.formula.compress(pf1.utils.formula.simplify(formula));
+            // Outside of actor
+            if (isolated) {
+              const _rollData = foundry.utils.deepClone(rollData);
+              const minroll = new RollPF(duration.value, _rollData);
+              minroll.evaluateSync({ minimize: true });
+              // Spoof level 20
+              _rollData.cl = 20;
+              foundry.utils.setProperty(_rollData, "attributes.hd.total", 20);
+              foundry.utils.setProperty(_rollData, "attributes.bab.total", 20);
+              _rollData.bab = 20;
+              foundry.utils.setProperty(_rollData, "class.level", 20);
+              const maxroll = new RollPF(duration.value, _rollData);
+              maxroll.evaluateSync({ maximize: true });
+              if (minroll.total !== maxroll.total) value = `${minroll.total} - ${maxroll.total}`;
+              else value = `${minroll.total}`;
             }
+            // On actor
+            else {
+              if (roll.isDeterministic) {
+                roll.evaluateSync();
+                value = roll.total;
+              } else {
+                let formula = pf1.utils.formula.unflair(duration.value || "0");
+                formula = RollPF.replaceFormulaData(formula || "0", rollData);
+                value = pf1.utils.formula.compress(pf1.utils.formula.simplify(formula));
+              }
+            }
+
             labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
           } catch (err) {
             console.error("Error in duration formula:", { formula: duration.value, rollData, roll }, roll.err, this);

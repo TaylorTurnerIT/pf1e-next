@@ -124,6 +124,8 @@ export class ItemSheetPF extends ItemSheet {
     const actor = item.actor,
       actorData = actor?.system;
 
+    const isolated = !actor;
+
     const defaultAction = item.defaultAction;
 
     const rollData = defaultAction?.getRollData() ?? item.getRollData();
@@ -141,7 +143,7 @@ export class ItemSheetPF extends ItemSheet {
       owner: item.isOwner,
       editable: this.isEditable,
       isGM: game.user.isGM,
-      labels: item.getLabels({ rollData }),
+      labels: item.getLabels({ rollData, isolated }),
       canClassLink: pf1.config.classAssociations.includes(item.type) && !!rollData.classes,
       inContainer: item.inContainer ?? false,
       // Include raw tag data (from source to not get autofilled tag)
@@ -635,7 +637,7 @@ export class ItemSheetPF extends ItemSheet {
 
       topDescription = renderCachedTemplate(
         "systems/pf1/templates/items/headers/spell-header.hbs",
-        await item.getDescriptionData({ rollData })
+        await item.getDescriptionData({ rollData, isolated })
       );
 
       // Reverse mapping of pf1.config.divineFocus for readability
@@ -855,7 +857,9 @@ export class ItemSheetPF extends ItemSheet {
     // Trailing async awaits to ensure they're all awaited in one go instead of sequentially
 
     // Add descriptions
-    const description = context.showIdentified ? await this.item.getDescription({ rollData, header: false }) : null;
+    const description = context.showIdentified
+      ? await this.item.getDescription({ rollData, header: false, isolated })
+      : null;
 
     context.descriptionHTML = {
       identified: null,

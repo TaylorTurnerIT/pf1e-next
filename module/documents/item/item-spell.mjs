@@ -112,8 +112,8 @@ export class ItemSpellPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  getLabels({ actionId, rollData } = {}) {
-    const labels = super.getLabels({ actionId, rollData });
+  getLabels({ actionId, rollData, isolated } = {}) {
+    const labels = super.getLabels({ actionId, rollData, isolated });
     const itemData = this.system;
 
     // Spell Level, School, and Components
@@ -843,7 +843,7 @@ export class ItemSpellPF extends ItemPF {
 
     rollData ??= defaultAction?.getRollData() ?? this.getRollData();
 
-    const labels = this.getLabels({ rollData });
+    const labels = this.getLabels({ rollData, isolated });
     result.labels = labels;
 
     labels.school = pf1.config.spellSchools[system.school];

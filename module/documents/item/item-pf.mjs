@@ -687,7 +687,7 @@ export class ItemPF extends ItemBasePF {
     const action = this.defaultAction;
     rollData ??= action?.getRollData() ?? this.getRollData();
     context.rollData = rollData;
-    context.labels = action?.getLabels({ rollData }) ?? this.getLabels({ rollData });
+    context.labels = action?.getLabels({ rollData, isolated }) ?? this.getLabels({ rollData, isolated });
 
     const fullInfo = game.user.isGM ? true : this.system.identified ?? true;
 
@@ -894,11 +894,12 @@ export class ItemPF extends ItemBasePF {
    * @param {object} [options={}] - Additional options
    * @param {string} [options.actionId] - ID of one of this item's actions to get labels for; defaults to first action
    * @param {object} [options.rollData] - Roll data to use.
+   * @param options.isolated
    * @returns {Record<string, string>} This item's labels
    */
-  getLabels({ actionId, rollData } = {}) {
+  getLabels({ actionId, rollData, isolated } = {}) {
     const action = actionId ? this.actions.get(actionId) : this.defaultAction;
-    const labels = action?.getLabels({ rollData }) ?? {};
+    const labels = action?.getLabels({ rollData, isolated }) ?? {};
     labels.activation ||= pf1.config.abilityActivationTypes.passive; // Default passive if no action is present
     if (!action) labels.noAction = true;
     if (!action || action.activation.type === "passive") labels.isPassive = true;
