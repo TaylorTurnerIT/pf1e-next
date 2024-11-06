@@ -9,8 +9,6 @@ replacement: true
 results:
   - _id: 0YTKDoExCTF7TuQO
     _key: '!tables.results!ugUepReDkcqrlpI8.0YTKDoExCTF7TuQO'
-    documentCollection: ''
-    img: null
     range:
       - 1
       - 38
@@ -19,8 +17,6 @@ results:
     weight: 38
   - _id: kV9u9Zf6SEUq3AUN
     _key: '!tables.results!ugUepReDkcqrlpI8.kV9u9Zf6SEUq3AUN'
-    documentCollection: ''
-    img: null
     range:
       - 39
       - 72
@@ -29,8 +25,6 @@ results:
     weight: 34
   - _id: iMaljBZPEfotraRV
     _key: '!tables.results!ugUepReDkcqrlpI8.iMaljBZPEfotraRV'
-    documentCollection: ''
-    img: null
     range:
       - 73
       - 100

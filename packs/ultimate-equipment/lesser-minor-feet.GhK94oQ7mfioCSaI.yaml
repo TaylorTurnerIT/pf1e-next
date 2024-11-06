@@ -9,8 +9,6 @@ replacement: true
 results:
   - _id: FHJb96Syu15i3s99
     _key: '!tables.results!GhK94oQ7mfioCSaI.FHJb96Syu15i3s99'
-    documentCollection: ''
-    img: null
     range:
       - 1
       - 11
@@ -19,8 +17,6 @@ results:
     weight: 11
   - _id: 0BRM2mHtgUwBlcbJ
     _key: '!tables.results!GhK94oQ7mfioCSaI.0BRM2mHtgUwBlcbJ'
-    documentCollection: ''
-    img: null
     range:
       - 12
       - 22
@@ -29,8 +25,6 @@ results:
     weight: 11
   - _id: FDGk1hPpxV1pKFuZ
     _key: '!tables.results!GhK94oQ7mfioCSaI.FDGk1hPpxV1pKFuZ'
-    documentCollection: ''
-    img: null
     range:
       - 23
       - 31
@@ -39,8 +33,6 @@ results:
     weight: 9
   - _id: dXIcK3Sm1ufutpyd
     _key: '!tables.results!GhK94oQ7mfioCSaI.dXIcK3Sm1ufutpyd'
-    documentCollection: ''
-    img: null
     range:
       - 32
       - 41
@@ -49,8 +41,6 @@ results:
     weight: 10
   - _id: kiwQwsG2IhJ8dSOt
     _key: '!tables.results!GhK94oQ7mfioCSaI.kiwQwsG2IhJ8dSOt'
-    documentCollection: ''
-    img: null
     range:
       - 42
       - 50
@@ -59,8 +49,6 @@ results:
     weight: 9
   - _id: GBPmaJXyjEQiiq5u
     _key: '!tables.results!GhK94oQ7mfioCSaI.GBPmaJXyjEQiiq5u'
-    documentCollection: ''
-    img: null
     range:
       - 51
       - 60
@@ -69,8 +57,6 @@ results:
     weight: 10
   - _id: FzyC9vkes0uhayK3
     _key: '!tables.results!GhK94oQ7mfioCSaI.FzyC9vkes0uhayK3'
-    documentCollection: ''
-    img: null
     range:
       - 61
       - 76
@@ -79,8 +65,6 @@ results:
     weight: 16
   - _id: 4KyO0cgN2LsCmzFV
     _key: '!tables.results!GhK94oQ7mfioCSaI.4KyO0cgN2LsCmzFV'
-    documentCollection: ''
-    img: null
     range:
       - 77
       - 85
@@ -89,8 +73,6 @@ results:
     weight: 9
   - _id: HW1WMykIZUMB1tWO
     _key: '!tables.results!GhK94oQ7mfioCSaI.HW1WMykIZUMB1tWO'
-    documentCollection: ''
-    img: null
     range:
       - 86
       - 92
@@ -99,8 +81,6 @@ results:
     weight: 7
   - _id: jqRs3aeBYi2pzcYc
     _key: '!tables.results!GhK94oQ7mfioCSaI.jqRs3aeBYi2pzcYc'
-    documentCollection: ''
-    img: null
     range:
       - 93
       - 100

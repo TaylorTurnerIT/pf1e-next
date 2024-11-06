@@ -9,8 +9,6 @@ replacement: true
 results:
   - _id: mHu7GOq8asFMrt9s
     _key: '!tables.results!T4z08jHo5bXw69iQ.mHu7GOq8asFMrt9s'
-    documentCollection: ''
-    img: null
     range:
       - 1
       - 1
@@ -19,8 +17,6 @@ results:
     weight: 1
   - _id: yqffuZ9KMlCH9PdM
     _key: '!tables.results!T4z08jHo5bXw69iQ.yqffuZ9KMlCH9PdM'
-    documentCollection: ''
-    img: null
     range:
       - 2
       - 34
@@ -29,8 +25,6 @@ results:
     weight: 33
   - _id: rJilRWErjJYOqwXa
     _key: '!tables.results!T4z08jHo5bXw69iQ.rJilRWErjJYOqwXa'
-    documentCollection: ''
-    img: null
     range:
       - 35
       - 49
@@ -39,8 +33,6 @@ results:
     weight: 15
   - _id: Bk7ddWqINEtVwLk1
     _key: '!tables.results!T4z08jHo5bXw69iQ.Bk7ddWqINEtVwLk1'
-    documentCollection: ''
-    img: null
     range:
       - 50
       - 59
@@ -49,8 +41,6 @@ results:
     weight: 10
   - _id: XtoDrr6CAn2Q5jEc
     _key: '!tables.results!T4z08jHo5bXw69iQ.XtoDrr6CAn2Q5jEc'
-    documentCollection: ''
-    img: null
     range:
       - 60
       - 60
@@ -59,8 +49,6 @@ results:
     weight: 1
   - _id: DrBH4EZ6MT2ox7aV
     _key: '!tables.results!T4z08jHo5bXw69iQ.DrBH4EZ6MT2ox7aV'
-    documentCollection: ''
-    img: null
     range:
       - 61
       - 61
@@ -69,8 +57,6 @@ results:
     weight: 1
   - _id: UkRRC6Wl3XQTSTJz
     _key: '!tables.results!T4z08jHo5bXw69iQ.UkRRC6Wl3XQTSTJz'
-    documentCollection: ''
-    img: null
     range:
       - 62
       - 71
@@ -79,8 +65,6 @@ results:
     weight: 10
   - _id: rnN6u9gOO0q2OnLG
     _key: '!tables.results!T4z08jHo5bXw69iQ.rnN6u9gOO0q2OnLG'
-    documentCollection: ''
-    img: null
     range:
       - 72
       - 81
@@ -89,8 +73,6 @@ results:
     weight: 10
   - _id: ZWqeCzAwbXmDR8du
     _key: '!tables.results!T4z08jHo5bXw69iQ.ZWqeCzAwbXmDR8du'
-    documentCollection: ''
-    img: null
     range:
       - 82
       - 86
@@ -99,8 +81,6 @@ results:
     weight: 5
   - _id: gOY7Pwbs2ZO7QYfM
     _key: '!tables.results!T4z08jHo5bXw69iQ.gOY7Pwbs2ZO7QYfM'
-    documentCollection: ''
-    img: null
     range:
       - 87
       - 100

@@ -9,8 +9,6 @@ replacement: true
 results:
   - _id: DOMatAx7puFh1sV0
     _key: '!tables.results!YIIbCw05vQw7rBpu.DOMatAx7puFh1sV0'
-    documentCollection: ''
-    img: null
     range:
       - 1
       - 50
@@ -19,8 +17,6 @@ results:
     weight: 50
   - _id: JfIxoSuGIDTOJkgn
     _key: '!tables.results!YIIbCw05vQw7rBpu.JfIxoSuGIDTOJkgn'
-    documentCollection: ''
-    img: null
     range:
       - 51
       - 100

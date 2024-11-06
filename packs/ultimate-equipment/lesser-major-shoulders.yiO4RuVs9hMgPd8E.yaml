@@ -9,8 +9,6 @@ replacement: true
 results:
   - _id: xfF2SmKgZwZgaIQL
     _key: '!tables.results!yiO4RuVs9hMgPd8E.xfF2SmKgZwZgaIQL'
-    documentCollection: ''
-    img: null
     range:
       - 1
       - 40
@@ -19,8 +17,6 @@ results:
     weight: 40
   - _id: AveYiGpfvpDv8KgO
     _key: '!tables.results!yiO4RuVs9hMgPd8E.AveYiGpfvpDv8KgO'
-    documentCollection: ''
-    img: null
     range:
       - 41
       - 60
@@ -29,8 +25,6 @@ results:
     weight: 20
   - _id: jamfodulciNOYOIb
     _key: '!tables.results!yiO4RuVs9hMgPd8E.jamfodulciNOYOIb'
-    documentCollection: ''
-    img: null
     range:
       - 61
       - 100

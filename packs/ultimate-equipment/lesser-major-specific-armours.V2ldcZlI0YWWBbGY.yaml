@@ -9,8 +9,6 @@ replacement: true
 results:
   - _id: fYP2g5cl5RQyShtO
     _key: '!tables.results!V2ldcZlI0YWWBbGY.fYP2g5cl5RQyShtO'
-    documentCollection: ''
-    img: null
     range:
       - 1
       - 13
@@ -19,8 +17,6 @@ results:
     weight: 13
   - _id: Iwuuafj9EB9gMjSJ
     _key: '!tables.results!V2ldcZlI0YWWBbGY.Iwuuafj9EB9gMjSJ'
-    documentCollection: ''
-    img: null
     range:
       - 14
       - 29
@@ -29,8 +25,6 @@ results:
     weight: 16
   - _id: bVkMJN2yMRg2QbFq
     _key: '!tables.results!V2ldcZlI0YWWBbGY.bVkMJN2yMRg2QbFq'
-    documentCollection: ''
-    img: null
     range:
       - 30
       - 45
@@ -39,8 +33,6 @@ results:
     weight: 16
   - _id: SMd9yOIlaq23Yetu
     _key: '!tables.results!V2ldcZlI0YWWBbGY.SMd9yOIlaq23Yetu'
-    documentCollection: ''
-    img: null
     range:
       - 46
       - 58
@@ -49,8 +41,6 @@ results:
     weight: 13
   - _id: 79kbBXIvGTra0hez
     _key: '!tables.results!V2ldcZlI0YWWBbGY.79kbBXIvGTra0hez'
-    documentCollection: ''
-    img: null
     range:
       - 59
       - 71
@@ -59,8 +49,6 @@ results:
     weight: 13
   - _id: Lk5PksiAhbQlaw2x
     _key: '!tables.results!V2ldcZlI0YWWBbGY.Lk5PksiAhbQlaw2x'
-    documentCollection: ''
-    img: null
     range:
       - 72
       - 84
@@ -69,8 +57,6 @@ results:
     weight: 13
   - _id: n3oYgpKapO7FzuRL
     _key: '!tables.results!V2ldcZlI0YWWBbGY.n3oYgpKapO7FzuRL'
-    documentCollection: ''
-    img: null
     range:
       - 85
       - 100

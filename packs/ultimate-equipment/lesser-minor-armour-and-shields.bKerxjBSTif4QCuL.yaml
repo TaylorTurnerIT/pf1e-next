@@ -9,7 +9,6 @@ replacement: true
 results:
   - _id: SeQvzcGSlqFUQyPp
     _key: '!tables.results!bKerxjBSTif4QCuL.SeQvzcGSlqFUQyPp'
-    documentCollection: ''
     documentId: yRH2la53YVYSnYET
     img: icons/svg/d20-black.svg
     range:
@@ -55,7 +54,6 @@ results:
     _key: '!tables.results!bKerxjBSTif4QCuL.ZELP9CTVe9M5cvJM'
     documentCollection: pf1.ultimate-equipment
     documentId: ssyKTRimRMVHtM0H
-    img: null
     range:
       - 61
       - 80

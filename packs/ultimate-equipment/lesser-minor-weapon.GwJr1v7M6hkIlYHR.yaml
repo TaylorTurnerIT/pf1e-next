@@ -9,7 +9,6 @@ replacement: true
 results:
   - _id: mZ7qanSLLYKocL98
     _key: '!tables.results!GwJr1v7M6hkIlYHR.mZ7qanSLLYKocL98'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 1

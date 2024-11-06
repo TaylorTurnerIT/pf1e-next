@@ -20,7 +20,6 @@ results:
     weight: 1
   - _id: CYydzOVQ0PqLytxO
     _key: '!tables.results!BXxZdNZVUmDAAU2D.CYydzOVQ0PqLytxO'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 2
@@ -30,7 +29,6 @@ results:
     weight: 1
   - _id: ApIbgxtd9lhdsP65
     _key: '!tables.results!BXxZdNZVUmDAAU2D.ApIbgxtd9lhdsP65'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 3

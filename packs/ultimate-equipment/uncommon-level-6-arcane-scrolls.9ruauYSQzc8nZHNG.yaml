@@ -9,7 +9,6 @@ replacement: true
 results:
   - _id: qVsBCQv7Z9hbK4uG
     _key: '!tables.results!9ruauYSQzc8nZHNG.qVsBCQv7Z9hbK4uG'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 1
@@ -19,7 +18,6 @@ results:
     weight: 4
   - _id: 0KvBsXyFtssrRFvO
     _key: '!tables.results!9ruauYSQzc8nZHNG.0KvBsXyFtssrRFvO'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 5
@@ -29,7 +27,6 @@ results:
     weight: 4
   - _id: CUIHHH6Lpa4z6AqV
     _key: '!tables.results!9ruauYSQzc8nZHNG.CUIHHH6Lpa4z6AqV'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 9
@@ -39,7 +36,6 @@ results:
     weight: 4
   - _id: 2EhQI0uNcHgqs7Xh
     _key: '!tables.results!9ruauYSQzc8nZHNG.2EhQI0uNcHgqs7Xh'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 13
@@ -49,7 +45,6 @@ results:
     weight: 3
   - _id: 3B4SOCXwOIhtf9AV
     _key: '!tables.results!9ruauYSQzc8nZHNG.3B4SOCXwOIhtf9AV'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 16
@@ -59,7 +54,6 @@ results:
     weight: 5
   - _id: fKLdZGcAppxzUStT
     _key: '!tables.results!9ruauYSQzc8nZHNG.fKLdZGcAppxzUStT'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 21
@@ -69,7 +63,6 @@ results:
     weight: 6
   - _id: E8HSBSfhvf2aqv8x
     _key: '!tables.results!9ruauYSQzc8nZHNG.E8HSBSfhvf2aqv8x'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 27
@@ -79,7 +72,6 @@ results:
     weight: 4
   - _id: PJSXUU5IAHvD7jcw
     _key: '!tables.results!9ruauYSQzc8nZHNG.PJSXUU5IAHvD7jcw'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 31
@@ -89,7 +81,6 @@ results:
     weight: 5
   - _id: zHdO2jNAHcgagLvC
     _key: '!tables.results!9ruauYSQzc8nZHNG.zHdO2jNAHcgagLvC'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 36
@@ -99,7 +90,6 @@ results:
     weight: 4
   - _id: EtrvELCzCeilnNfG
     _key: '!tables.results!9ruauYSQzc8nZHNG.EtrvELCzCeilnNfG'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 40
@@ -109,7 +99,6 @@ results:
     weight: 6
   - _id: 3XdwhNevTJPS2ftE
     _key: '!tables.results!9ruauYSQzc8nZHNG.3XdwhNevTJPS2ftE'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 46
@@ -119,7 +108,6 @@ results:
     weight: 3
   - _id: OPjYo3xr09lJtOZy
     _key: '!tables.results!9ruauYSQzc8nZHNG.OPjYo3xr09lJtOZy'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 49
@@ -129,7 +117,6 @@ results:
     weight: 5
   - _id: I6IEvlTQyjGOmE0Q
     _key: '!tables.results!9ruauYSQzc8nZHNG.I6IEvlTQyjGOmE0Q'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 54
@@ -139,7 +126,6 @@ results:
     weight: 4
   - _id: h4z1zevtDkBOGjou
     _key: '!tables.results!9ruauYSQzc8nZHNG.h4z1zevtDkBOGjou'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 58
@@ -149,7 +135,6 @@ results:
     weight: 2
   - _id: 2JKBZkV9rcfGbHV9
     _key: '!tables.results!9ruauYSQzc8nZHNG.2JKBZkV9rcfGbHV9'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 60
@@ -159,7 +144,6 @@ results:
     weight: 2
   - _id: 2kDEmzkR047G6IoW
     _key: '!tables.results!9ruauYSQzc8nZHNG.2kDEmzkR047G6IoW'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 62
@@ -169,7 +153,6 @@ results:
     weight: 5
   - _id: H3kKFmnxxOhVsxpM
     _key: '!tables.results!9ruauYSQzc8nZHNG.H3kKFmnxxOhVsxpM'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 67
@@ -179,7 +162,6 @@ results:
     weight: 2
   - _id: 69w26p3AkQFLS0tl
     _key: '!tables.results!9ruauYSQzc8nZHNG.69w26p3AkQFLS0tl'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 69
@@ -189,7 +171,6 @@ results:
     weight: 3
   - _id: KMcSULchq0dGoXSM
     _key: '!tables.results!9ruauYSQzc8nZHNG.KMcSULchq0dGoXSM'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 72
@@ -199,7 +180,6 @@ results:
     weight: 5
   - _id: yiNDchnZ3fwKgn6o
     _key: '!tables.results!9ruauYSQzc8nZHNG.yiNDchnZ3fwKgn6o'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 77
@@ -209,7 +189,6 @@ results:
     weight: 4
   - _id: DNTQx3YJ5KYy2SKt
     _key: '!tables.results!9ruauYSQzc8nZHNG.DNTQx3YJ5KYy2SKt'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 81
@@ -219,7 +198,6 @@ results:
     weight: 4
   - _id: L7B9qArAsO7oR16l
     _key: '!tables.results!9ruauYSQzc8nZHNG.L7B9qArAsO7oR16l'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 85
@@ -229,7 +207,6 @@ results:
     weight: 3
   - _id: SmJn7EOjLFGOBDtt
     _key: '!tables.results!9ruauYSQzc8nZHNG.SmJn7EOjLFGOBDtt'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 88
@@ -239,7 +216,6 @@ results:
     weight: 5
   - _id: xdzJxdwvmCdJIb9a
     _key: '!tables.results!9ruauYSQzc8nZHNG.xdzJxdwvmCdJIb9a'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 93
@@ -249,7 +225,6 @@ results:
     weight: 3
   - _id: q7cL9Wis25Nex5eF
     _key: '!tables.results!9ruauYSQzc8nZHNG.q7cL9Wis25Nex5eF'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 96
@@ -259,7 +234,6 @@ results:
     weight: 3
   - _id: yE1Pqt01j1Ge5XGU
     _key: '!tables.results!9ruauYSQzc8nZHNG.yE1Pqt01j1Ge5XGU'
-    documentCollection: ''
     img: icons/svg/d20-black.svg
     range:
       - 99
