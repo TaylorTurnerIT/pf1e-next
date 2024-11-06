@@ -78,13 +78,6 @@ globalThis.pf1 = moduleToObject({
 Hooks.once("init", function () {
   console.log(`PF1 | Initializing Pathfinder 1 System`);
 
-  // Redirect notifications to console before Notifications is ready
-  ui.notifications = {
-    info: (msg, opts = {}) => (opts.console !== false ? console.log(msg) : undefined),
-    warn: (msg, opts = {}) => (opts.console !== false ? console.warn(msg) : undefined),
-    error: (msg, opts = {}) => (opts.console !== false ? console.error(msg) : undefined),
-  };
-
   // Temp store
   Object.defineProperty(pf1, "_temp", {
     value: {},
