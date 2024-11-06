@@ -1,7 +1,7 @@
 _id: 8msuK0gdOUVJvD4X
 _key: '!items!8msuK0gdOUVJvD4X'
 img: systems/pf1/icons/spells/beam-sky-3.jpg
-name: Battle Companion
+name: Battle Companion (Battle)
 system:
   actions:
     - _id: hrsjrqa5atkzvdau

@@ -48,7 +48,9 @@ system:
   tag: classFeat_stormBurst
   tags:
     - Domain Power
-    - Storm Domain
+    - Weather Domain
+    - Monsoon Subdomain
+    - Storms Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day
