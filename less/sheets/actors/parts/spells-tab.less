@@ -1,5 +1,16 @@
 .pf1.sheet.actor {
   .tab.spellbook {
+    nav.spellbooks {
+      .caster-level {
+        &::before {
+          content: "(";
+        }
+        &::after {
+          content: ")";
+        }
+      }
+    }
+
     .summary {
       display: flex;
       flex-flow: row nowrap;
