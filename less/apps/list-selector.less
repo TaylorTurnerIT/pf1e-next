@@ -7,6 +7,34 @@
     }
   }
 
+  colgroup {
+    > col.grip {
+      width: 2.5rem;
+    }
+    > col.key {
+      width: 50%; // 50% of total
+      &.no-value {
+        width: 80%;
+      }
+    }
+    > col.value {
+      width: auto; // 30% of total
+    }
+    > col.controls {
+      width: 3rem;
+    }
+  }
+
+  // Ensure delete button doesn't stretch weirdly
+  .entry-control {
+    display: flex;
+    flex-flow: row nowrap;
+
+    button {
+      flex: 0;
+    }
+  }
+
   table {
     margin: 0 0 0.5rem 0;
     border-radius: unset;

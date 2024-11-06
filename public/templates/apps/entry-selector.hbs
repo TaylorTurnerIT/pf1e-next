@@ -1,5 +1,15 @@
 <section class="form-body">
   <table>
+    <colgroup>
+      <col class="grip">
+      {{#if @root.isBoolean}}
+      <col class="key no-value">
+      {{else}}
+      <col class="key">
+      <col class="value">
+      {{/if}}
+      <col class="controls">
+    </colgroup>
     {{#if (gt fields.length 1)}}
       <thead>
       <tr data-drop="true" data-index="0">

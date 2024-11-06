@@ -52,6 +52,15 @@ export class EntrySelector extends AbstractListSelector {
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
     options.id = `EntrySelector-${options.name}-${options.document.uuid.replaceAll(".", "-")}`;
+
+    const isBoolean = options.boolean === true;
+    // Increase width for non-boolean selector
+    // TODO: Needs better solution
+    if (!isBoolean) {
+      options.position ??= {};
+      options.position.width = Math.max(options.position?.width ?? 0, 360);
+    }
+
     return options;
   }
 
@@ -98,6 +107,7 @@ export class EntrySelector extends AbstractListSelector {
       ...(await super._prepareContext()),
       entries,
       isFlat: this.isFlat,
+      isBoolean: this.isBoolean,
     };
   }
 
