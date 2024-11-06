@@ -311,7 +311,7 @@
 </div>
 
 {{!-- Spellbook Navigation --}}
-{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spells-" bookId) sections=spellbook.sections prepared=true}}
+{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellbook-" bookId) sections=spellbook.sections prepared=true}}
 
 {{#if spellbook.spellPoints.useSystem}}
 <div class="spell-points-current" data-tooltip-extended="spellbook.{{bookId}}.spellPoints">
