@@ -20,12 +20,15 @@ export class TokenQuickActions {
       actions: quickActions,
     };
 
-    const div = document.createElement("div");
-    div.innerHTML = renderCachedTemplate("systems/pf1/templates/hud/quick-actions.hbs", templateData);
+    const template = document.createElement("template");
+    template.innerHTML = renderCachedTemplate("systems/pf1/templates/hud/quick-actions.hbs", templateData);
+    const fragment = template.content;
 
-    this.activateElementListeners(div.firstChild, actor, token);
+    this.activateElementListeners(fragment, actor, token);
 
-    html[0].querySelector(".col.middle").after(div.firstChild);
+    Hooks.callAll("pf1RenderQuickActions", app, token, fragment);
+
+    html[0].querySelector(".col.middle").after(fragment);
   }
 
   /**

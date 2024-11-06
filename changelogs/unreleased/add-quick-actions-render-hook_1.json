@@ -1,0 +1,5 @@
+{
+  "message": "Added `pf1RenderQuickActions` hook for when token HUD quick actions are rendered.",
+  "type": "API",
+  "issue": ""
+}

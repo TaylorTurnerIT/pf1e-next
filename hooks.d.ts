@@ -109,6 +109,16 @@ declare global {
       renderPF1ExtendedTooltip: (sheet: ActorSheet, id: string, template: DocumentFragment) => void;
 
       /**
+       * Token HUD quick action render.
+       *
+       * @param hud - Token HUD
+       * @param token - Token placeable
+       * @param template - HTML document fragment before being added to DOM.
+       * @since PF1 vNEXT
+       */
+      pf1RenderQuickActions: (hud: TokenHUD, token: Token, template: DocumentFragment) => void;
+
+      /**
        * A hook event fired by the system when an {@link ActorPF} gains XP.
        *
        * @group Actor
@@ -780,6 +790,9 @@ export declare const pf1PartyRest: Hooks.StaticCallbacks["pf1PartyRest"];
 
 // Combat
 export declare const pf1CombatTurnSkip: Hooks.StaticCallbacks["pf1CombatTurnSkip"];
+
+// Canvas
+export declare const pf1RenderQuickActions: Hooks.StaticCallbacks["pf1RenderQuickActions"];
 
 // Dynamic hooks
 
