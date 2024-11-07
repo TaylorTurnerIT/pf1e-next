@@ -179,6 +179,7 @@ export class ActionUse {
     }
 
     this.shared.fullAttack = formData.fullAttack;
+    this.shared.rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Many-shot
     if (this.shared.fullAttack && formData["manyshot"]) {
@@ -300,7 +301,7 @@ export class ActionUse {
 
     /** @type {Array<ActionUseAttack>} */
     const allAttacks = this.action
-      .getAttacks({ full, rollData, conditionals: false, bonuses: false })
+      .getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false })
       .map((atk) => new ActionUseAttack(atk.label, atk.bonus));
 
     // Set default ammo usage

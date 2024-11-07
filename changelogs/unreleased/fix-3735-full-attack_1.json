@@ -1,0 +1,5 @@
+{
+  "message": "`@fullAttack` was always true, resulting in for example chained flurry to have -2 penalty even for single attacks.",
+  "type": "Bug Fixes",
+  "issue": "3735"
+}
