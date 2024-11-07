@@ -3,7 +3,6 @@ export * as attackReach from "./attack-reach.mjs";
 export * as lowLightVision from "./low-light-vision.mjs";
 export { MeasuredTemplatePF, TemplateLayerPF } from "./measure.mjs";
 export { TokenPF } from "./token.mjs";
-export { TokenQuickActions } from "./token-quick-actions.mjs";
 export * as detectionModes from "./detection-modes.mjs";
 export * as visionModes from "./vision-modes.mjs";
 export { TokenHUDPF } from "./token-hud.mjs";
