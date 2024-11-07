@@ -1,0 +1,5 @@
+{
+  "message": "Haunts no longer roll initiative but rather have static one as per rules.",
+  "type": "Bug Fixes",
+  "issue": "3785"
+}

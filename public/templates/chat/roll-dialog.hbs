@@ -1,4 +1,5 @@
 <form autocomplete="off" data-tooltip-class="pf1">
+  {{#unless noRoll}}
   <div class="form-group">
       <label>{{localize "PF1.Rolls.Check.Override"}}</label>
       <div class="form-fields">
@@ -6,6 +7,7 @@
         <input class="attribute" type="text" name="d20" value="{{d20}}" placeholder="{{localize "PF1.Rolls.Check.OverrideHint"}}">
       </div>
   </div>
+  {{/unless}}
 
   <div class="form-group">
     <label>{{localize "PF1.SituationalBonus"}}</label>

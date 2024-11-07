@@ -39,6 +39,7 @@ export class CombatPF extends Combat {
    * @param {object} [options={}] - Additional options
    * @param {string} [options.formula] - Formula override. Passed to {@link Combatant.getInitiativeRoll}
    * @param {string} [options.d20] - d20 override. Passed to {@link Combatant.getInitiativeRoll}
+   * @param {boolean} [options.noRoll=false] - If true, base d20 check is omitted.
    * @param {string} [options.bonus=null] - Formula for bonus to initiative
    * @param {string} [options.rollMode] - Roll mode override
    * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
@@ -47,7 +48,16 @@ export class CombatPF extends Combat {
    */
   async rollInitiative(
     ids,
-    { formula = null, d20, bonus = null, rollMode, updateTurn = true, messageOptions = {}, skipDialog = null } = {}
+    {
+      formula = null,
+      d20,
+      noRoll = false,
+      bonus = null,
+      rollMode,
+      updateTurn = true,
+      messageOptions = {},
+      skipDialog = null,
+    } = {}
   ) {
     skipDialog ??= getSkipActionPrompt();
     // Structure input data
@@ -61,8 +71,9 @@ export class CombatPF extends Combat {
 
     // Show initiative dialog
     if (!skipDialog) {
-      const dialogData = await Combat.implementation.showInitiativeDialog({
+      const dialogData = await this.constructor.showInitiativeDialog({
         d20,
+        noRoll,
         bonus,
         rollMode,
         name: rollerName,
@@ -84,9 +95,14 @@ export class CombatPF extends Combat {
         const combatant = this.combatants.get(id);
         if (!combatant?.isOwner) return results;
 
+        if (noRoll) d20 = null;
+
         // Produce an initiative roll for the Combatant
-        const roll = combatant.getInitiativeRoll(formula, d20, bonus);
+        const options = {};
+        if (noRoll) options.noRoll = true;
+        const roll = combatant.getInitiativeRoll(formula, d20, bonus, options);
         roll.options.flavor = game.i18n.localize("PF1.Initiative");
+
         await roll.evaluate();
         updates.push({ _id: id, initiative: roll.total });
 
@@ -160,15 +176,16 @@ export class CombatPF extends Combat {
   /**
    * @param {object} [options] - Additional options
    * @param {string} [options.d20] Formula override
+   * @param {boolean} [options.noRoll=false] - If true, no base d20 check is provided
    * @param {string} [options.bonus] Bonus formula override
    * @param {string} options.name Name of the roller
    * @returns {object} - Result
    */
-  static async showInitiativeDialog({ d20 = null, bonus = null, name } = {}) {
+  static async showInitiativeDialog({ d20 = null, noRoll = false, bonus = null, name } = {}) {
     const rollMode = game.settings.get("core", "rollMode");
 
     const template = "systems/pf1/templates/chat/roll-dialog.hbs";
-    const dialogData = { d20, bonus, rollMode, rollModes: CONFIG.Dice.rollModes };
+    const dialogData = { d20, noRoll, bonus, rollMode, rollModes: CONFIG.Dice.rollModes };
 
     // Show dialog
     // TODO: Use D20RollPF's prompt instead
@@ -178,6 +195,7 @@ export class CombatPF extends Combat {
         content: await renderTemplate(template, dialogData),
         buttons: {
           normal: {
+            icon: "<i class='fa-solid fa-dice-d20'></i>",
             label: game.i18n.localize("PF1.Roll"),
             callback: (html) => new FormDataExtended(html.querySelector("form")).object,
           },

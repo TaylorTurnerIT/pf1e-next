@@ -200,4 +200,86 @@ export class ActorHauntPF extends ActorPF {
     }
     foundry.utils.setProperty(this.system, "details.xp.value", newXP);
   }
+
+  /**
+   * @remarks
+   * - Haunts do not roll initiative, but have static one.
+   * - See: {@link https://aonprd.com/Rules.aspx?ID=908}
+   *
+   * @inheritDoc
+   */
+  async rollInitiative({
+    createCombatants = false,
+    rerollInitiative = false,
+    initiativeOptions = {},
+    bonus = null,
+    rollMode = null,
+    skipDialog,
+    token,
+  } = {}) {
+    token ||= this.token;
+
+    // Obtain (or create) a combat encounter
+    let combat = game.combat;
+    if (!combat) {
+      if (game.user.isGM) {
+        const cls = getDocumentClass("Combat");
+        combat = await cls.create({ scene: canvas.scene?.id, active: true });
+      } else {
+        ui.notifications.warn("COMBAT.NoneActive", { localize: true });
+        return null;
+      }
+    }
+
+    // Create new combatants
+    if (createCombatants) {
+      const tokens = this.isToken ? [this.token] : this.getActiveTokens().map((t) => t.document);
+      const toCreate = [];
+      if (tokens.length) {
+        for (const t of tokens) {
+          if (t.inCombat) continue;
+          toCreate.push({ tokenId: t.id, sceneId: t.parent.id, actorId: this.id, hidden: t.hidden });
+        }
+      }
+      // No tokens on scene
+      else {
+        const existing = combat.combatants.filter((t) => t.actor == this && !t.token);
+        if (!existing.length) {
+          toCreate.push({ actorId: this.id, hidden: false });
+        }
+      }
+
+      if (toCreate.length) await combat.createEmbeddedDocuments("Combatant", toCreate);
+    }
+
+    let untokened = 0;
+    // Roll initiative for combatants
+    let combatants = combat.combatants.filter((c) => {
+      if (c.actor?.id !== this.id) return false;
+      if (token && c.token?.id !== token.id) return false;
+      if (!c.token) untokened += 1;
+      return rerollInitiative || c.initiative === null;
+    });
+
+    // If more than one relevant combatants with no token present, prune list of valid combatants.
+    if (untokened > 1) {
+      combatants = combatants.filter((c) => !!c.token || c.initiative === null);
+      if (combatants.length == 0) ui.notifications.warn(game.i18n.localize("PF1.Error.NoInitOnDuplicateCombatant"));
+    }
+
+    // No combatants. Possibly from reroll being disabled.
+    if (combatants.length == 0) return combat;
+
+    const formula = `${this.system.attributes.init.total}`;
+
+    // Special handling of haunt initiative
+    foundry.utils.mergeObject(initiativeOptions, { noRoll: true, formula, bonus, rollMode, skipDialog });
+
+    await combat.rollInitiative(
+      combatants.map((c) => c.id),
+      initiativeOptions
+    );
+
+    return combat;
+  }
 }

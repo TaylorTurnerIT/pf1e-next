@@ -40,7 +40,7 @@ export class CombatantPF extends Combatant {
    *
    * Synchronized with Foundry VTT 10.291
    */
-  getInitiativeRoll(formula, d20 = null, bonus = null) {
+  getInitiativeRoll(formula, d20 = null, bonus = null, options) {
     formula ||= this._getInitiativeFormula(d20);
     const rollData = this.actor?.getRollData() || {};
     if (bonus) {
@@ -48,7 +48,7 @@ export class CombatantPF extends Combatant {
       formula += " + @bonus";
     }
 
-    return new pf1.dice.D20RollPF(formula, rollData);
+    return new pf1.dice.D20RollPF(formula, rollData, options);
   }
 
   /**

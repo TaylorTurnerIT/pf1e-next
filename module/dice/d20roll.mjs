@@ -27,6 +27,8 @@ export class D20RollPF extends RollPF {
 
     // No dice in the formula
     if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
+      if (this.options.noRoll) return; // Don't spoof if noRoll is set
+
       // If the first term is a number, use it as the static roll
       if (this.terms[0] instanceof foundry.dice.terms.NumericTerm && this.options.staticRoll === null) {
         this.options.staticRoll = this.terms[0].total;
@@ -143,7 +145,16 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Is  a normal d20
+   * Is not an actual roll.
+   *
+   * @type {boolean}
+   */
+  get isNonRoll() {
+    return this.terms[0].constructor.name !== "Die" && this.options.noRoll;
+  }
+
+  /**
+   * Is a normal d20
    *
    * @type {boolean}
    */
@@ -318,7 +329,9 @@ export class D20RollPF extends RollPF {
         options: this.options,
         isStatic: this.isStatic,
         isNormal: this.isNormal,
+        isNonRoll: this.isNonRoll,
         get isAbnormal() {
+          if (this.isNonRoll) return false; // Technically abnormal but not override
           return this.isStatic || !this.isNormal;
         },
         get abnormalTooltip() {
