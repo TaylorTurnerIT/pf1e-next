@@ -607,21 +607,24 @@ export class ActorPF extends ActorBasePF {
    * @protected
    */
   _prepareClassSkills() {
+    const skills = this.system.skills;
+    if (!skills) return;
+
     const skillSet = new Set();
     this.items
-      .filter((actorItems) => ["class", "race", "feat"].includes(actorItems.type))
-      .forEach((relevantActorItems) => {
-        for (const [classSkillName, isClassSkill] of Object.entries(relevantActorItems.system.classSkills || {})) {
+      .filter((item) => ["class", "race", "feat"].includes(item.type))
+      .forEach((item) => {
+        for (const [classSkillName, isClassSkill] of Object.entries(item.system.classSkills || {})) {
           if (isClassSkill === true) skillSet.add(classSkillName);
         }
       });
 
-    for (const [skillKey, skillData] of Object.entries(this.system.skills)) {
+    for (const [skillKey, skillData] of Object.entries(skills)) {
       if (!skillData) {
         console.warn(`Bad skill data for "${skillKey}"`, this);
         continue;
       }
-      this.system.skills[skillKey].cs = skillSet.has(skillKey);
+      skills[skillKey].cs = skillSet.has(skillKey);
       for (const k2 of Object.keys(skillData.subSkills ?? {})) {
         foundry.utils.setProperty(skillData, `subSkills.${k2}.cs`, skillSet.has(skillKey));
       }
