@@ -5,6 +5,7 @@ export class ActorVehiclePF extends ActorPF {
   prepareBaseData() {
     this._resetInherentTotals();
 
+    /** @type {Record<string, SourceInfo>} */
     this.sourceInfo = {};
     this.changeFlags = {};
     this.system.resources ??= {};
@@ -164,6 +165,15 @@ export class ActorVehiclePF extends ActorPF {
   /** @inheritDoc */
   _prepareTypeChanges(changes) {
     changes.push(
+      // BAB
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      }),
       // CMB
       new pf1.components.ItemChange({
         formula: "@abilities.str.value",

@@ -1,0 +1,5 @@
+{
+  "message": "BAB override did not work on traps, haunts nor vehicles.",
+  "type": "Bug Fixes",
+  "issue": "3768"
+}

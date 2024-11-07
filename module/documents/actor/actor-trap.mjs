@@ -4,6 +4,8 @@ import { applyChanges } from "./utils/apply-changes.mjs";
 export class ActorTrapPF extends ActorNPCPF {
   prepareBaseData() {
     this.changeFlags = {};
+    /** @type {Record<string, SourceInfo>} */
+    this.sourceInfo = {};
 
     // Everything below this is needed for getRollData and ActorPF, but useless for the actor
     this.system.traits = { size: "med" };
@@ -61,6 +63,7 @@ export class ActorTrapPF extends ActorNPCPF {
 
     this.system.attributes = {
       attack: { general: 0, shared: 0 },
+      bab: { total: 0 },
       woundThresholds: {},
     };
 
@@ -122,7 +125,19 @@ export class ActorTrapPF extends ActorNPCPF {
   _setSourceDetails() {}
 
   /** @inheritDoc */
-  _prepareTypeChanges(changes) {}
+  _prepareTypeChanges(changes) {
+    // BAB
+    changes.push(
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+  }
 
   getRollData(options = { refresh: false }) {
     // Return cached data, if applicable

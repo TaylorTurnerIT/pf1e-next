@@ -4,6 +4,8 @@ import { applyChanges } from "./utils/apply-changes.mjs";
 export class ActorHauntPF extends ActorPF {
   prepareBaseData() {
     this.changeFlags = {};
+    /** @type {Record<string, SourceInfo>} */
+    this.sourceInfo = {};
 
     // Needed for getRollData and ActorPF, but useless for the actor
     this.system.abilities = {
@@ -113,6 +115,20 @@ export class ActorHauntPF extends ActorPF {
    * @override
    */
   refreshDerivedData() {}
+
+  _prepareTypeChanges(changes) {
+    // BAB
+    changes.push(
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+  }
 
   getRollData(options = { refresh: false }) {
     // Return cached data, if applicable
