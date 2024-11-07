@@ -2902,7 +2902,7 @@ export class ActorSheetPF extends ActorSheet {
         properties,
       };
       let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
-      content = await TextEditor.enrichHTML(content, { rollData, secrets: this.actor.isOwner });
+      content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
 
       const div = $(content);
 
