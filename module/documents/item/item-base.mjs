@@ -40,29 +40,6 @@ export class ItemBasePF extends Item {
   }
 
   /**
-   * @override
-   */
-  static async createDocuments(data = [], context = {}) {
-    if (!Array.isArray(data)) data = [data]; // Match Foundry API
-
-    const origContext = foundry.utils.deepClone(context);
-    const inActor = context.parent instanceof Actor;
-
-    let supplements;
-    if (inActor) {
-      supplements = await this._collectItemSupplements(data);
-    }
-
-    const created = await super.createDocuments(data, context);
-
-    if (supplements?.size) {
-      await this._addSupplementChildLinks(created, supplements, origContext);
-    }
-
-    return created;
-  }
-
-  /**
    * On-Create Operation
    *
    * Post-create processing so awaiting the original operation has all secondary updates completed when it returns.
@@ -130,7 +107,13 @@ export class ItemBasePF extends Item {
       }
     }
 
-    await Promise.allSettled(promises);
+    // Supplements
+    if (operation._pf1NoSupplements !== true) {
+      const p = this._createSupplements(documents, actor);
+      promises.push(p);
+    }
+
+    await Promise.all(promises);
   }
 
   /**
@@ -183,7 +166,7 @@ export class ItemBasePF extends Item {
       }
     }
 
-    await Promise.allSettled(promises);
+    await Promise.all(promises);
   }
 
   /**
@@ -251,125 +234,124 @@ export class ItemBasePF extends Item {
       }
     }
 
-    await Promise.allSettled(promises);
+    await Promise.all(promises);
   }
 
   /**
+   * Collect Data on supplements
+   *
    * @internal
-   * @param {Array<object>} items - Array of item data
-   * @returns {Map<string, object>} - UUID to metadata mapping of items to add additionally
+   * @param {Array<Item>} items - Array of items to draw supplemental data from
+   * @param {Actor} actor - Owner
    */
-  static async _collectItemSupplements(items) {
+  static async _createSupplements(items, actor) {
     const allSupplements = new Collection();
 
-    const collect = async (item, { depth = 0 } = {}) => {
+    let t0 = performance.now();
+    const collect = async (item, classLink, _depth = 0) => {
       const supplements = item.system.links?.supplements ?? [];
-      const classLink = item.system.class;
-      // Log larger fetches.
-      // Fails if there's multiple small fetches
-      if (supplements.length > 5) console.debug("Fetching", supplements.length, "supplements for", item.name);
+      classLink ??= item.system.class;
+
+      // Log slow fetches occasinally
+      const t1 = performance.now();
+      if (t1 - t0 >= 2_000) {
+        console.debug("Fetching", supplements.length, "supplements for", item.name);
+        t0 = t1;
+      }
+
       // Collect supplements
-      const newItems = [];
+      const newItemData = [];
       for (const supplement of supplements) {
         const { uuid } = supplement;
         if (!uuid) continue; // Erroneous supplement data
         const extraItem = await fromUuid(uuid);
         if (!extraItem) {
           // TODO: Display notification instead when this is from UI interaction.
-          console.warn("Supplement", uuid, "not found for", item.uuid ?? item._stats?.compendiumSource ?? item);
+          console.warn("Supplement", uuid, "not found for", item.name, item);
           continue;
         }
+
+        const itemData = game.items.fromCompendium(extraItem, { clearFolder: true });
+        foundry.utils.setProperty(itemData, "flags.pf1.source", uuid);
+
         const old = allSupplements.get(uuid);
         if (old) old.count += 1;
         else {
-          allSupplements.set(uuid, { parent: item, item: extraItem, count: 1, classLink });
-          newItems.push(extraItem);
+          allSupplements.set(uuid, { parent: item, item: extraItem, data: itemData, count: 1, classLink, uuid });
+          newItemData.push(itemData);
         }
       }
 
+      if (!newItemData.length) return;
+
       // TODO: Make the limits here configurable?
-      if (newItems.length) {
-        if (depth > 3) {
-          return void console.warn("Stopping collecting supplements deeper than 3 layers");
-        }
-        if (allSupplements.size > 100 && newItems.length) {
-          return void console.warn(`Too many supplements (${allSupplements.size}), stopping collecting more`);
-        }
+      if (_depth > 3) {
+        return void console.warn("Stopping collecting supplements deeper than 3 layers");
+      }
+      if (allSupplements.size > 100 && newItemData.length) {
+        return void console.warn(`Too many supplements (${allSupplements.size}), stopping collecting more`);
+      }
 
-        for (const newItem of newItems) {
-          if (!newItem.system) continue; // No system data in creation data
-
-          // TODO: Somehow add child relation to the children
-          await collect(newItem, { depth: depth + 1 });
-        }
+      for (const newItem of newItemData) {
+        // TODO: Somehow add child relation to the children
+        await collect(newItem, classLink, _depth + 1);
       }
     };
 
     // Collect supplements for all items
     for (const item of items) {
-      if (!item.system) continue; // Creation data lacks .system
       await collect(item);
     }
 
-    if (allSupplements.size) {
-      // Add to items array
-      for (const supplement of allSupplements) {
-        const { item, count, parent } = supplement;
-        const parentUuid = parent?.uuid ?? parent?._stats?.compendiumSource;
-        const itemData = game.items.fromCompendium(item, { clearFolder: true });
-        if (parentUuid) {
-          foundry.utils.setProperty(itemData, "flags.pf1.source", parentUuid);
-        }
-        // Adjust quantity of physical items if more than one was added of the same item
-        if (item.isPhysical && itemData.system.quantity > 0) {
-          itemData.system.quantity *= count;
-        }
-        // Inherit class link
-        if (supplement.classLink && item.type === "feat" && item.system.subType === "classFeat") {
-          itemData.system.class = supplement.classLink;
-        }
-        items.push(itemData);
+    // Do additional preparation on collected data
+    const createData = [];
+    for (const supplement of allSupplements) {
+      const { item, data: itemData, count } = supplement;
+
+      // Adjust quantity of physical items if more than one was added of the same item
+      if (item.isPhysical && itemData.system.quantity > 0) {
+        itemData.system.quantity *= count;
       }
+      // Inherit class link
+      if (supplement.classLink && item.type === "feat" && item.system.subType === "classFeat") {
+        itemData.system.class = supplement.classLink;
+      }
+
+      // Create item
+      createData.push(itemData);
     }
 
-    return allSupplements;
-  }
+    // Create supplements
+    const newItems = await actor.createEmbeddedDocuments("Item", createData, {
+      _pf1NoSupplements: true,
+      render: false, // Following child link creation causes render again
+    });
 
-  /**
-   * Update item child links with supplements.
-   *
-   * @internal
-   * @param {Array<Item>} items - Items
-   * @param {Map<string,object>} supplements - Supplement metadata
-   * @param {object} context - Creation context
-   * @returns {Promise<Item[]>} - Array of updated documents
-   */
-  static async _addSupplementChildLinks(items, supplements, context) {
+    // Add child links
     const updates = new Collection();
-    const collection = new Collection();
-    for (const item of items) {
-      const source = item._stats?.compendiumSource;
-      if (source) collection.set(source, item);
-    }
+    const allItems = [...items, ...newItems];
 
-    for (const item of items) {
+    /** @type {Collection<Item>} */
+    for (const item of newItems) {
       const source = item.getFlag("pf1", "source");
-      if (source) {
-        const parent = collection.get(source);
-        let update = updates.get(parent.id);
-        if (!update) {
-          update = { system: { links: { children: [] } } };
-          update._id = parent.id;
-          updates.set(parent.id, update);
-        }
-
-        update.system.links.children.push({ uuid: item.getRelativeUUID(context.parent) });
+      const parent = allItems.find((i) =>
+        i.system.links?.supplements?.some((si) => foundry.utils.parseUuid(si.uuid).uuid === source)
+      );
+      if (!parent) {
+        console.warn(item.name, "parent not found!", source, allItems);
+        continue;
       }
+
+      let update = updates.get(parent.id);
+      if (!update) {
+        update = { system: { links: { children: [] } } };
+        update._id = parent.id;
+        updates.set(parent.id, update);
+      }
+      update.system.links.children.push({ uuid: item.getRelativeUUID(actor) });
     }
 
-    if (updates.size) {
-      return this.updateDocuments(Array.from(updates), context);
-    }
+    await actor.updateEmbeddedDocuments("Item", Array.from(updates));
   }
 
   /**
