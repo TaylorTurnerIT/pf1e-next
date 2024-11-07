@@ -3,26 +3,26 @@
   {{localize "PF1.Conditionals"}}
 </h4>
 <ol class="conditionals form-group">
-  {{#each data.conditionals as |conditional cidx|}}
-  <li class="conditional" data-conditional="{{conditional.id}}">
-    <div class="flexrow" data-conditional="{{conditional.id}}">
-      <input class="conditional-default" type="checkbox" data-tooltip="PF1.Default" name="conditionals.{{cidx}}.default" {{checked this.default}}>
-      <input class="conditional-name" type="text" name="conditionals.{{cidx}}.name" value="{{name}}"
+  {{#each data.conditionals}}
+  <li class="conditional" data-conditional="{{_id}}">
+    <div class="flexrow" data-conditional="{{_id}}">
+      <input class="conditional-default" type="checkbox" data-tooltip="PF1.Default" name="conditionals.{{@key}}.default" {{checked this.default}}>
+      <input class="conditional-name" type="text" name="conditionals.{{@key}}.name" value="{{name}}"
       placeholder="{{localize "PF1.Name"}}">
       <a class="delete-conditional conditional-control delete-conditional"><i class="fas fa-trash"></i></a>
     </div>
     <ol class="conditionals form-group">
-      {{#each this.modifiers as |modifier midx|}}
-      <li class="conditional-modifier flexrow" data-conditional="{{../id}}" data-modifier="{{modifier._id}}">
-        <input class="conditional-formula formula" type="text" name="conditionals.{{cidx}}.modifiers.{{midx}}.formula" value="{{formula}}"
+      {{#each modifiers}}
+      <li class="conditional-modifier flexrow" data-conditional="{{../_id}}" data-modifier="{{_id}}">
+        <input class="conditional-formula formula" type="text" name="conditionals.{{@../key}}.modifiers.{{@key}}.formula" value="{{formula}}"
         placeholder="{{localize "PF1.Formula"}}" required>
 
-        <select class="conditional-target" name="conditionals.{{cidx}}.modifiers.{{midx}}.target" required>
+        <select class="conditional-target" name="conditionals.{{@../key}}.modifiers.{{@key}}.target" required>
           {{selectOptions targets selected=target blank=""}}
         </select>
 
-        {{#unless (or (eq modifier.target "size") (eq modifier.target "critMult"))}}
-          <select class="conditional-sub-target" name="conditionals.{{cidx}}.modifiers.{{midx}}.subTarget">
+        {{#unless (or (eq target "size") (eq target "critMult"))}}
+          <select class="conditional-sub-target" name="conditionals.{{@../key}}.modifiers.{{@key}}.subTarget">
             {{#if target}}
             {{selectOptions subTargets selected=subTarget}}
             {{else}}
@@ -30,8 +30,8 @@
             {{/if}}
           </select>
 
-          {{#if (eq modifier.target "attack")}}
-          <select class="conditional-type" name="conditionals.{{cidx}}.modifiers.{{midx}}.type">
+          {{#if (eq target "attack")}}
+          <select class="conditional-type" name="conditionals.{{@../key}}.modifiers.{{@key}}.type">
             {{#if target}}
             {{selectOptions conditionalModifierTypes selected=type}}
             {{else}}
@@ -40,14 +40,14 @@
           </select>
           {{/if}}
 
-          {{#if (eq modifier.target "damage")}}
+          {{#if (eq target "damage")}}
           <div class="conditional-damage-type">
             {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage name=(concat "conditionals." a ".modifiers." m ".damageType")}}
           </div>
           {{/if}}
 
-          {{#if (or (eq modifier.target "attack") (eq modifier.target "damage"))}}
-          <select class="conditional-critical" name="conditionals.{{cidx}}.modifiers.{{midx}}.critical">
+          {{#if (or (eq target "attack") (eq target "damage"))}}
+          <select class="conditional-critical" name="conditionals.{{@../key}}.modifiers.{{@key}}.critical">
             {{#if target}}
             {{selectOptions conditionalCritical selected=critical localize=true}}
             {{else}}

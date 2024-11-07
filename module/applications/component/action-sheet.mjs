@@ -175,6 +175,7 @@ export class ItemActionSheet extends FormApplication {
     // Prepare stuff for actions with conditionals
     if (context.data.conditionals) {
       for (const conditional of context.data.conditionals) {
+        if (!conditional.modifiers?.length) continue;
         for (const modifier of conditional.modifiers) {
           modifier.targets = action.getConditionalTargets();
           modifier.subTargets = action.getConditionalSubTargets(modifier.target);
