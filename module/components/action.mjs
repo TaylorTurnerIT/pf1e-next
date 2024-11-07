@@ -1873,7 +1873,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       let totalBonus = 0;
       if (bonuses) {
         const sources = this.item.getAttackSources(this.id, { rollData });
-        totalBonus = sources.reduce((f, s) => f + s.value, 0);
+        totalBonus = sources.reduce((total, src) => {
+          let value = src.value;
+          if (typeof value === "string") {
+            const roll = RollPF.safeRollSync(value, rollData, undefined, undefined, { minimize: true });
+            value = roll.total;
+          }
+          return total + value;
+        }, 0);
       }
 
       attacks.forEach((atk, i) => {

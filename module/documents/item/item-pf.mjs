@@ -2573,9 +2573,12 @@ export class ItemPF extends ItemBasePF {
       .forEach((c) => {
         c.modifiers.forEach((cc) => {
           if (cc.subTarget === "allAttack") {
-            const bonusRoll = RollPF.safeRoll(cc.formula, rollData);
-            if (bonusRoll.total == 0) return;
-            describePart(bonusRoll.total, c.name, cc.type, -5000);
+            const bonusRoll = new RollPF(cc.formula, rollData);
+            bonusRoll.evaluateSync({ minimize: true });
+            const isRng = !bonusRoll.isDeterministic;
+            if (bonusRoll.total == 0 && !isRng) return;
+            const value = isRng ? bonusRoll.formula : bonusRoll.total;
+            describePart(value, c.name, cc.type, -5000);
           }
         });
       });
