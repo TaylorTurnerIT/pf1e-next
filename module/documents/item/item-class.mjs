@@ -371,8 +371,8 @@ export class ItemClassPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  getLabels({ rollData } = {}) {
-    const labels = super.getLabels({ rollData });
+  getLabels({ rollData, isolated } = {}) {
+    const labels = super.getLabels({ rollData, isolated });
 
     const itemData = this.system;
     labels.subType = pf1.config.classTypes[itemData.subType];
@@ -388,6 +388,9 @@ export class ItemClassPF extends ItemPF {
     if (itemData.subType !== "mythic") labels.hitDie = game.i18n.format("PF1.DieSize", { size: itemData.hd });
 
     labels.hasFCB = itemData.fc?.hp > 0 || itemData.fc?.skill > 0 || itemData.fc?.alt > 0;
+
+    // Remove labels that are meaningless for classes
+    delete labels.activation;
 
     return labels;
   }
