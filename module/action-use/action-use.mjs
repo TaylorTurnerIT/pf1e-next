@@ -453,14 +453,25 @@ export class ActionUse {
   }
 
   async handleConditionals() {
-    if (!this.shared.conditionals) return;
+    if (!this.shared.conditionals?.length) return;
 
     const rollDataConds = {};
 
     for (const condId of this.shared.conditionals) {
       const conditional = this.shared.action.conditionals.get(condId);
+      if (!conditional.name) {
+        console.warn("Ignored unnamed conditional", { conditional, actionUse: this });
+        continue;
+      }
+
       const tag = pf1.utils.createTag(conditional.name);
       for (const [modKey, modifier] of conditional.modifiers.entries()) {
+        // Ignore modifiers with nonexisting formula or formulas that equal to zero
+        if (modifier.formula == 0) {
+          console.warn("Ignored ineffective conditional modifier", { modifier, actionUse: this });
+          continue;
+        }
+
         // Adds a formula's result to rollData to allow referencing it.
         // Due to being its own roll, this will only correctly work for static formulae.
         const conditionalRoll = await RollPF.safeRoll(modifier.formula, this.shared.rollData);
