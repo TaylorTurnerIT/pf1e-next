@@ -1,0 +1,5 @@
+{
+  "message": "Card roll breakdowns could have strange `+0 undefined` bonus if the action received no ability bonus to attack.",
+  "type": "Bug Fixes",
+  "issue": "3787"
+}

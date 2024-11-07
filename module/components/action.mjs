@@ -1330,7 +1330,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     const ability = rollData.abilities?.[abl];
     // Add ability modifier
-    if (ability?.mod !== 0) {
+    if (ability && ability?.mod !== 0) {
       parts.push(`@abilities.${abl}.mod[${pf1.config.abilities[abl]}]`);
     }
 

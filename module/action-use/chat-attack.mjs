@@ -168,8 +168,8 @@ export class ChatAttack {
     if (!noAttack) {
       const roll = await this.action.rollAttack({
         data: this.rollData,
-        bonus: bonus,
-        extraParts: extraParts,
+        bonus,
+        extraParts,
       });
 
       if (critical === true) this.critConfirm = roll;
@@ -182,7 +182,7 @@ export class ChatAttack {
         this.rollData.critMult = Math.max(1, baseCritMult + (this.rollData.critMultBonus ?? 0));
         if (broken) this.rollData.critMult = 1;
 
-        await this.addAttack({ bonus: bonus, extraParts: extraParts, critical: true, conditionalParts });
+        await this.addAttack({ bonus, extraParts, critical: true, conditionalParts });
       }
 
       // Add tooltip
