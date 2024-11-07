@@ -51,11 +51,6 @@ export class ItemBuffPF extends ItemPF {
     if (isActive !== undefined) {
       Hooks.callAll("pf1ToggleActorBuff", actor, this, isActive);
     }
-
-    // Following should only run on triggering user
-    if (game.user.id !== userId) return;
-
-    this._updateTrackingEffect(changed);
   }
 
   /**
@@ -71,12 +66,6 @@ export class ItemBuffPF extends ItemPF {
     const isActive = this.isActive;
     if (actor && isActive) {
       Hooks.callAll("pf1ToggleActorBuff", actor, this, true);
-    }
-
-    if (game.user.id !== userId) return;
-
-    if (isActive) {
-      this._updateTrackingEffect(data);
     }
   }
 

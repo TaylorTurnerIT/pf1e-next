@@ -28,8 +28,9 @@ export class ItemClassPF extends ItemPF {
     // Set level marker
     if (changed.system.level !== undefined && changed.system.level !== this.system.level) {
       context.pf1 ??= {};
-      context.pf1.level ??= {};
-      context.pf1.level.old = this.system.level;
+      context.pf1.item ??= {};
+      context.pf1.item[this.id] ??= {};
+      context.pf1.item[this.id].oldLevel = this.system.level;
     }
 
     // Ensure class associations remain in level order
@@ -37,82 +38,6 @@ export class ItemClassPF extends ItemPF {
     if (classLinks?.length) {
       classLinks.forEach((link) => (link.level ||= 1));
       classLinks.sort((a, b) => a.level - b.level);
-    }
-  }
-
-  /**
-   * @override
-   * @param {object} data - Creation data
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onCreate(data, context, userId) {
-    super._onCreate(data, context, userId);
-
-    if (userId !== game.user.id) return;
-    const actor = this.actor;
-    if (!actor) return;
-
-    // Adjust associations if any exist
-    const level = this.system.level ?? 0;
-    if (level > 0) {
-      this._onLevelChange(0, level, { event: "create" });
-    }
-
-    // Create spellbook if the class has spellcasting defined
-    if (this.system.casting?.type) {
-      const bookData = { ...this.system.casting, class: this.system.tag };
-      actor.createSpellbook(bookData);
-    }
-  }
-
-  /**
-   * @override
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onDelete(context, userId) {
-    super._onDelete(context, userId);
-
-    if (userId !== game.user.id) return;
-    const actor = this.actor;
-    if (!actor) return;
-
-    // Adjust associations if any exist
-    const prevLevel = this.system.level;
-    if (prevLevel > 0) {
-      this._onLevelChange(prevLevel, 0, { event: "delete" });
-    }
-
-    // Disable book associated with this class, if it has spellcasting defined
-    const tag = this.system.tag;
-    if (!tag || !this.system.casting?.type) return;
-    const books = actor.system.attributes.spells.spellbooks ?? {};
-    const usedBook = Object.entries(books).find(([_, book]) => !!book.class && book.class === tag);
-    if (usedBook === undefined) return;
-    const [bookId, book] = usedBook;
-    if (book.inUse) {
-      actor.update({ [`system.attributes.spells.spellbooks.${bookId}.inUse`]: false });
-    }
-  }
-
-  /**
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onUpdate(changed, context, userId) {
-    super._onUpdate(changed, context, userId);
-
-    // Do following processing only on the triggering user
-    if (game.user.id !== userId) return;
-
-    // Update class associations if level changed
-    const newLevel = changed.system?.level;
-    if (newLevel !== undefined) {
-      const prevLevel = context.pf1?.level?.old ?? 0;
-      this._onLevelChange(prevLevel, newLevel ?? 0, { event: "update" });
     }
   }
 

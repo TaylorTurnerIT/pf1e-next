@@ -63,6 +63,198 @@ export class ItemBasePF extends Item {
   }
 
   /**
+   * On-Create Operation
+   *
+   * Post-create processing so awaiting the original operation has all secondary updates completed when it returns.
+   *
+   * @override
+   * @param {Document[]} documents - Documents
+   * @param {*} operation  - Operations and context data
+   * @param {User} user - Triggering user
+   */
+  static async _onCreateOperation(documents, operation, user) {
+    await super._onCreateOperation(documents, operation, user);
+
+    if (!user.isSelf) return;
+    const actor = operation.parent;
+    if (!(actor instanceof Actor)) return;
+
+    // Create spellbook if the class has spellcasting defined
+    const promises = [];
+    for (const item of documents) {
+      // Creation data
+      const data = operation.data.find((i) => i._id === item.id);
+
+      // Class added
+      switch (item.type) {
+        case "class": {
+          // Has casting
+          if (item.system.casting?.type) {
+            // Create spellbook entry
+            const bookData = { ...item.system.casting, class: item.system.tag };
+            const p = actor.createSpellbook(bookData);
+            promises.push(p);
+          }
+
+          // Adjust associations if any exist
+          const level = item.system.level ?? 0;
+          if (level > 0) {
+            const p = item._onLevelChange(0, level, { event: "create" });
+            promises.push(p);
+          }
+          break;
+        }
+        case "buff": {
+          if (item.isActive) {
+            const p = item._updateTrackingEffect(data);
+            promises.push(p);
+          }
+          break;
+        }
+        case "race": {
+          // Update owning actor speed to match racial speed.
+          // TODO: Make this derived data on the actor instead, eliminating the update.
+          if (item.system.speeds) {
+            const speedUpdates = {};
+            for (const [key, value] of Object.entries(item.system.speeds ?? {})) {
+              speedUpdates[key] = { base: value };
+            }
+            if (item.system.speeds?.fly > 0) {
+              speedUpdates.fly.maneuverability = item.system.speeds.flyManeuverability || "average";
+            }
+            const p = actor.update({ "system.attributes.speed": speedUpdates });
+            promises.push(p);
+          }
+          break;
+        }
+      }
+    }
+
+    await Promise.allSettled(promises);
+  }
+
+  /**
+   * On-Update Operation
+   *
+   * Post-update processing so awaiting the original operation has all secondary updates completed when it returns.
+   *
+   * @override
+   * @param {Document[]} documents - Documents
+   * @param {*} operation  - Operations and context data
+   * @param {User} user - Triggering user
+   */
+  static async _onUpdateOperation(documents, operation, user) {
+    await super._onUpdateOperation(documents, operation, user);
+
+    if (!user.isSelf) return;
+    const actor = operation.parent;
+    if (!(actor instanceof Actor)) return;
+
+    const promises = [];
+
+    for (const item of documents) {
+      const changed = operation.updates.find((i) => i._id === item.id);
+      if (!changed) continue;
+
+      switch (item.type) {
+        case "class": {
+          // Update class associations if level changed
+          const oldLevel = operation.pf1?.item?.[item.id]?.oldLevel ?? 0;
+          const newLevel = changed.system?.level ?? 0;
+          if (newLevel !== oldLevel) {
+            const p = item._onLevelChange(oldLevel, newLevel, { event: "update" });
+            promises.push(p);
+          }
+          break;
+        }
+        case "buff": {
+          const p = item._updateTrackingEffect(changed);
+          promises.push(p);
+          break;
+        }
+        case "race": {
+          // Change actor size if the old size is same as old race size.
+          if (operation._pf1SizeChanged) {
+            const p = actor.update({ "system.traits.size": item.system.size });
+            promises.push(p);
+          }
+          break;
+        }
+      }
+    }
+
+    await Promise.allSettled(promises);
+  }
+
+  /**
+   * On-Delete Operation
+   *
+   * Post-delete processing so awaiting the original operation has all secondary updates completed when it returns.
+   *
+   * @override
+   * @param {Document[]} documents - Documents
+   * @param {*} operation  - Operations and context data
+   * @param {User} user - Triggering user
+   */
+  static async _onDeleteOperation(documents, operation, user) {
+    await super._onDeleteOperation(documents, operation, user);
+
+    if (!user.isSelf) return;
+    const actor = operation.parent;
+    if (!(actor instanceof Actor)) return;
+
+    const promises = [];
+
+    for (const item of documents) {
+      switch (item.type) {
+        case "class": {
+          // Adjust associations if any exist
+          const prevLevel = item.system.level ?? 0;
+          if (prevLevel > 0) {
+            const p = item._onLevelChange(prevLevel, 0, { event: "delete" });
+            promises.push(p);
+          }
+
+          // Disable spellbook associated with this class, if it has spellcasting defined
+          const tag = item.system.tag;
+          if (!tag || !item.system.casting?.type) continue;
+
+          const books = actor.system.attributes.spells.spellbooks ?? {};
+          const usedBook = Object.entries(books).find(([_, book]) => !!book.class && book.class === tag);
+          if (usedBook === undefined) continue;
+
+          const [bookId, book] = usedBook;
+          if (!book.inUse) continue;
+
+          const p = actor.update({ [`system.attributes.spells.spellbooks.${bookId}.inUse`]: false });
+          promises.push(p);
+          break;
+        }
+        case "race": {
+          if (actor.itemTypes.race.length === 0) {
+            // Reset some race dependant details
+            // TODO: Make this derived data
+            const p = actor.update({
+              "system.attributes.speed": {
+                "land.base": 30,
+                "fly.base": 0,
+                "fly.maneuverability": "average",
+                "swim.base": 0,
+                "climb.base": 0,
+                "burrow.base": 0,
+              },
+            });
+            promises.push(p);
+          }
+          break;
+        }
+      }
+    }
+
+    await Promise.allSettled(promises);
+  }
+
+  /**
    * @internal
    * @param {Array<object>} items - Array of item data
    * @returns {Map<string, object>} - UUID to metadata mapping of items to add additionally
@@ -75,7 +267,7 @@ export class ItemBasePF extends Item {
       const classLink = item.system.class;
       // Log larger fetches.
       // Fails if there's multiple small fetches
-      if (supplements.length > 5) console.log("Fetching", supplements.length, "supplements for", item.name);
+      if (supplements.length > 5) console.debug("Fetching", supplements.length, "supplements for", item.name);
       // Collect supplements
       const newItems = [];
       for (const supplement of supplements) {
