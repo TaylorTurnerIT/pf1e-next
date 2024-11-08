@@ -867,7 +867,7 @@ export class ItemSheetPF extends ItemSheet {
     };
     const enrichOptions = {
       secrets: context.owner,
-      rollData: rollData,
+      rollData,
       relativeTo: this.actor,
     };
     const pIdentDesc = description ? enrichHTMLUnrolled(description, enrichOptions) : Promise.resolve();

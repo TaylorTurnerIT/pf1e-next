@@ -51,7 +51,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
 
     this.abilities = Object.entries(pf1.config.abilities).map(([k, name]) => ({
       key: k,
-      name: name,
+      name,
       value: this.actor.system.abilities[k]?.value ?? 10,
     }));
     this.min = Math.min(...ablValues);

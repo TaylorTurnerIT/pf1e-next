@@ -15,7 +15,7 @@ export class CreatureCRFilter extends CheckboxFilter {
       .sort((a, b) => a - b)
       .map((cr) => {
         const label = CR.fromNumber(cr);
-        return [cr.toString(), { key: cr, label: label }];
+        return [cr.toString(), { key: cr, label }];
       });
     this.choices = new foundry.utils.Collection(choices);
   }

@@ -861,7 +861,7 @@ export class ActorSheetPF extends ActorSheet {
       offGround: system.attributes.encumbrance.levels.heavy * 2,
       dragPush: system.attributes.encumbrance.levels.heavy * 5,
       value: system.attributes.encumbrance.carriedWeight,
-      carryLabel: carryLabel,
+      carryLabel,
     };
 
     return enc;
@@ -2425,7 +2425,7 @@ export class ActorSheetPF extends ActorSheet {
    */
   _onDragMiscStart(event, type, subType) {
     const result = {
-      type: type,
+      type,
       uuid: this.actor.uuid,
     };
 

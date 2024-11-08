@@ -237,9 +237,9 @@ export class CurrencyTransfer extends FormApplication {
           destActor: destDoc.actor?.uuid ?? destDoc.uuid,
           sourceContainer: sourceDoc.type === "container" ? sourceDoc.id : "",
           destContainer: destDoc.type === "container" ? destDoc.id : "",
-          sourceAlt: sourceAlt,
-          destAlt: destAlt,
-          amount: amount,
+          sourceAlt,
+          destAlt,
+          amount,
         },
       });
       return amount;

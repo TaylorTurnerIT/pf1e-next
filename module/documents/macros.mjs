@@ -99,7 +99,7 @@ export const createSkillMacro = async (skillId, uuid, slot) => {
   if (!macro) {
     macro = await Macro.create(
       {
-        name: name,
+        name,
         type: "script",
         img: "systems/pf1/icons/items/inventory/dice.jpg",
         command,
@@ -133,10 +133,10 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
   if (!macro) {
     macro = await Macro.create(
       {
-        name: name,
+        name,
         type: "script",
         img: "systems/pf1/icons/items/inventory/dice.jpg",
-        command: command,
+        command,
         flags: { "pf1.saveMacro": true },
       },
       { displaySheet: false }

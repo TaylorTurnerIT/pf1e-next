@@ -155,7 +155,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const scrollTop = elem?.scrollTop ?? 0;
     return {
       url: this.currentUrl,
-      scrollTop: scrollTop,
+      scrollTop,
     };
   }
 

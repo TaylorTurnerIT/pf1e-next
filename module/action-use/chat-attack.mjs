@@ -209,8 +209,8 @@ export class ChatAttack {
       data.rolls.push(
         ...(await this.action.rollDamage({
           data: rollData,
-          extraParts: extraParts,
-          critical: critical,
+          extraParts,
+          critical,
           conditionalParts,
         }))
       );

@@ -43,7 +43,7 @@ export async function command(command, message, comment, options) {
         rolls: [roll],
         flavor: comment,
         sound: CONFIG.sounds.dice,
-        speaker: speaker,
+        speaker,
         rollMode: game.settings.get("core", "rollMode"),
         content,
         system: {

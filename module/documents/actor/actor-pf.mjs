@@ -3008,7 +3008,7 @@ export class ActorPF extends ActorBasePF {
       // Damage vulnerabilities
       if (system.traits.dv.value.length || system.traits.dv.custom.length) {
         const value = [...system.traits.dv.value.map((obj) => damageTypes[obj]), ...(system.traits.dv.custom || [])];
-        headers.push({ header: game.i18n.localize("PF1.DamVuln"), value: value });
+        headers.push({ header: game.i18n.localize("PF1.DamVuln"), value });
       }
     }
     // Condition resistance
@@ -3028,7 +3028,7 @@ export class ActorPF extends ActorBasePF {
         ...system.traits.ci.value.map((obj) => pf1.config.conditionTypes[obj]),
         ...(system.traits.ci.custom || []),
       ];
-      headers.push({ header: game.i18n.localize("PF1.ImmunityPlural"), value: value });
+      headers.push({ header: game.i18n.localize("PF1.ImmunityPlural"), value });
     }
     // Spell Resistance
     if (system.attributes.sr.total > 0) {
@@ -3398,10 +3398,10 @@ export class ActorPF extends ActorBasePF {
       misc: {
         hardness: actorData.traits.hardness,
         sr: actorData.attributes.sr.total,
-        srNotes: srNotes,
-        drNotes: drNotes,
-        energyResistance: energyResistance,
-        conditions: conditions,
+        srNotes,
+        drNotes,
+        energyResistance,
+        conditions,
       },
       saves: {
         fort: rollData.attributes?.savingThrows?.fort?.total,
@@ -3614,7 +3614,7 @@ export class ActorPF extends ActorBasePF {
             // Combine with AND
             translatedType = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedAnd", {
               type1: type,
-              type2: type2,
+              type2,
             });
             break;
           }
@@ -3623,7 +3623,7 @@ export class ActorPF extends ActorBasePF {
             // Combine with OR
             translatedType = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedOr", {
               type1: type,
-              type2: type2,
+              type2,
             });
             break;
           }
@@ -4363,7 +4363,7 @@ export class ActorPF extends ActorBasePF {
     return {
       light: Math.floor(heavy / 3),
       medium: Math.floor((heavy / 3) * 2),
-      heavy: heavy,
+      heavy,
     };
   }
 

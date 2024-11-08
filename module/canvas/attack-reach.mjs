@@ -21,7 +21,7 @@ class SquareHighlight {
   }
 
   addSquare(x, y) {
-    this._squares.push({ x: x, y: y });
+    this._squares.push({ x, y });
   }
 
   clear() {

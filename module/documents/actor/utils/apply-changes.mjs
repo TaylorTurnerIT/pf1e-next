@@ -1489,8 +1489,8 @@ export function setSourceInfoByName(obj, key, name, value, positive = true) {
   if (data) data.value = value;
   else {
     sourceInfo.push({
-      name: name,
-      value: value,
+      name,
+      value,
     });
   }
 }

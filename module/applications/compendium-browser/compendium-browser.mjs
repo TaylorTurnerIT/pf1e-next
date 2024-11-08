@@ -508,7 +508,7 @@ export class CompendiumBrowser extends Application {
       "text/plain",
       JSON.stringify({
         type: this.constructor.documentName,
-        uuid: uuid,
+        uuid,
       })
     );
 

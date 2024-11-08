@@ -137,7 +137,7 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
   if (!faces || (number === 1 && faces === 1)) {
     return [new foundry.dice.terms.NumericTerm({ number })];
   }
-  return [new foundry.dice.terms.Die({ number: number, faces: faces })];
+  return [new foundry.dice.terms.Die({ number, faces })];
 }
 
 /**

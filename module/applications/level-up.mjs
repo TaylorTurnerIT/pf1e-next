@@ -934,7 +934,7 @@ export class LevelUpForm extends FormApplication {
           system: {
             changes: Object.entries(choices).reduce((cur, [target, formula]) => {
               const change = new pf1.components.ItemChange({
-                target: target,
+                target,
                 formula: `${formula}`,
                 type: "untypedPerm",
               }).toObject();
@@ -973,7 +973,7 @@ export class LevelUpForm extends FormApplication {
         // Add new change
         changes.push(
           new pf1.components.ItemChange({
-            target: target,
+            target,
             formula: `${formula}`,
             type: "untypedPerm",
           }).toObject()

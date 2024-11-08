@@ -39,7 +39,7 @@ export default function langReload() {
           language = path.basename(file, ".json");
         }
 
-        const reloadedLanguage = await buildLanguageFile(language, { logger: logger });
+        const reloadedLanguage = await buildLanguageFile(language, { logger });
 
         if ("content" in reloadedLanguage) {
           // Trigger hot reload within dev server/Foundry
