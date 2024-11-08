@@ -377,7 +377,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     elem.classList.toggle("expanded");
   }
 
-  _onItemDelete(event) {
+  async _onItemDelete(event) {
     event.preventDefault();
 
     const button = event.currentTarget;
@@ -391,17 +391,17 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
       const item = this.document.items.get(li.dataset.itemId);
 
-      const msg = `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`;
-      Dialog.confirm({
-        title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
-        content: msg,
-        yes: () => {
-          this.item.deleteContainerContent(li.dataset.itemId);
-          button.disabled = false;
-        },
-        no: () => (button.disabled = false),
-        rejectClose: true,
-      }).then(null, () => (button.disabled = false));
+      const confirm = await foundry.applications.api.DialogV2.confirm({
+        window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }) },
+        classes: ["pf1-v2", "delete-item"],
+        content: `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`,
+        rejectClose: false,
+        modal: true, // Require dialog to be resolved
+      });
+
+      if (confirm) this.item.deleteContainerContent(li.dataset.itemId);
+
+      button.disabled = false;
     }
   }
 
