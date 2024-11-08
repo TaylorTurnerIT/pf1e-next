@@ -8,20 +8,20 @@ import { MigrationState } from "./migration/migration-state.mjs";
  */
 export const moved = {
   // Trapfinding (v10)
-  "Compendium.pf1.class-abilities.OhHKCLQXoMlYNodk": "Compendium.pf1.class-abilities.Item.pEODJDoTk7uhCZY7",
+  "Compendium.pf1.class-abilities.Item.OhHKCLQXoMlYNodk": "Compendium.pf1.class-abilities.Item.pEODJDoTk7uhCZY7",
   // Trap Sense (v10)
-  "Compendium.pf1.class-abilities.fb00TzBa32sSisGb": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
+  "Compendium.pf1.class-abilities.Item.fb00TzBa32sSisGb": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
   // Danger Sense (v10)
-  "Compendium.pf1.class-abilities.4bcGnKYf9beV0nfa": "Compendium.pf1.class-abilities.Item.sTlu3zgAEDdJnER5",
+  "Compendium.pf1.class-abilities.Item.4bcGnKYf9beV0nfa": "Compendium.pf1.class-abilities.Item.sTlu3zgAEDdJnER5",
   // Fast Movement (v10)
-  "Compendium.pf1.class-abilities.dvQdP8QfrDA9Lxzk": "Compendium.pf1.class-abilities.Item.9EX00obqhGHcrOdp",
+  "Compendium.pf1.class-abilities.Item.dvQdP8QfrDA9Lxzk": "Compendium.pf1.class-abilities.Item.9EX00obqhGHcrOdp",
   // A Thousand Faces (v11)
-  "Compendium.pf1.class-abilities.cBwQdqQ4KmVBck3t": "Compendium.pf1.class-abilities.Item.MXj2WoyW7vLxiVYw",
+  "Compendium.pf1.class-abilities.Item.cBwQdqQ4KmVBck3t": "Compendium.pf1.class-abilities.Item.MXj2WoyW7vLxiVYw",
   // Poison Use (v11)
-  "Compendium.pf1.class-abilities.kKaz5A6XbuxgVvhO": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
-  "Compendium.pf1.class-abilities.AmsnoKelAxLttUbj": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
+  "Compendium.pf1.class-abilities.Item.kKaz5A6XbuxgVvhO": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
+  "Compendium.pf1.class-abilities.Item.AmsnoKelAxLttUbj": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
   // Trap Sense (V11)
-  "Compendium.pf1.class-abilities.KbhRBQE5ZyYedJo6": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
+  "Compendium.pf1.class-abilities.Item.KbhRBQE5ZyYedJo6": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
 };
 
 /**
@@ -561,8 +561,9 @@ async function _migrateWorldSettings() {}
  * @param {object} tokenData Token data
  * @param {object} [options] - Additional options
  * @param {TokenDocument} [options.token] - Token document
+ * @param {boolean} [options.marker=true] - Add migration marker
  */
-export async function migrateTokenData(tokenData, { token }) {
+export async function migrateTokenData(tokenData, { token, marker = true }) {
   const flags = tokenData.flags?.pf1 ?? {};
 
   const updateData = {};
@@ -605,7 +606,7 @@ export async function migrateTokenData(tokenData, { token }) {
   }
 
   // Record migrated version
-  if (!foundry.utils.isEmpty(updateData)) {
+  if (marker && !foundry.utils.isEmpty(updateData)) {
     updateData["flags.pf1.migration"] = game.system.version;
   }
 
@@ -697,9 +698,10 @@ export async function migrateActiveEffectsToItems(actor) {
  * @param {TokenDocument} token
  * @param {object} [options] - Additional options
  * @param {Actor} [options.actor] - Associated actor document
+ * @param {boolean} [options.marker=true] - Add migration marker
  * @returns {object} - The updateData to apply
  */
-export async function migrateActorData(actorData, token, { actor } = {}) {
+export async function migrateActorData(actorData, token, { actor, marker = true } = {}) {
   // Ignore module introduced types
   if (actorData.type.indexOf(".") !== -1) return {};
 
@@ -772,7 +774,7 @@ export async function migrateActorData(actorData, token, { actor } = {}) {
   await _migrateActorActiveEffects(actorData, updateData, actor);
 
   // Record migrated version
-  if (!foundry.utils.isEmpty(updateData)) {
+  if (marker && !foundry.utils.isEmpty(updateData)) {
     updateData["flags.pf1.migration"] = game.system.version;
   }
 
@@ -863,7 +865,9 @@ async function migrateItemDataActiveEffects(itemData, updateData) {
     }
   }
 
-  updateData.effects = updates;
+  if (updates.length) {
+    updateData.effects = updates;
+  }
 }
 
 /**
@@ -874,9 +878,10 @@ async function migrateItemDataActiveEffects(itemData, updateData) {
  * @param {object} [options] - Additional options
  * @param {number} [options._depth=0] - Internal only. Recursion depth tracking.
  * @param {Item} [options.item] - Item document
+ * @param {boolean} [options.marker=true] - Add migration marker
  * @returns {object} - The updateData to apply
  */
-export async function migrateItemData(itemData, actor = null, { item, _depth = 0 } = {}) {
+export async function migrateItemData(itemData, actor = null, { item, _depth = 0, marker = true } = {}) {
   const updateData = {};
 
   // Migrate data to system
@@ -1008,7 +1013,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   await migrateItemDataActiveEffects(itemData, updateData);
 
   // Record migrated version
-  if (!foundry.utils.isEmpty(updateData)) {
+  if (marker && !foundry.utils.isEmpty(updateData)) {
     updateData["flags.pf1.migration"] = game.system.version;
   }
 
@@ -1715,17 +1720,18 @@ function _migrateItemDurability(itemData, updateData) {
   const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
   if (!isPhysical) return;
 
-  const max = itemData.system?.hp?.max ?? 10;
+  const max = itemData.system?.hp?.max;
   if (max !== undefined) {
     if (itemData.system?.hp?.base === undefined) {
-      updateData["system.hp.base"] = Number(max);
+      updateData["system.hp.base"] = Number(max ?? 10);
     }
     updateData["system.hp.-=max"] = null;
   }
   const value = itemData.system?.hp?.value;
   if (value !== undefined) {
     if (itemData.system?.hp?.offset === undefined) {
-      updateData["system.hp.offset"] = value - (max || 0);
+      // Attempt to provide offset from old data
+      updateData["system.hp.offset"] = max > 0 ? value - max : 0;
     }
     updateData["system.hp.-=value"] = null;
   }
@@ -2098,6 +2104,15 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
             link.uuid = newLink;
             updated = true;
           }
+        }
+      }
+
+      // Transform non-relative UUIDs to new format
+      if (link.uuid[0] !== ".") {
+        const uuidd = foundry.utils.parseUuid(link.uuid, { relative: actor });
+        if (link.uuid !== uuidd.uuid) {
+          link.uuid = uuidd.uuid;
+          updated = true;
         }
       }
 
