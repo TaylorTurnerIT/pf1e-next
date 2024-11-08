@@ -3398,13 +3398,15 @@ export class ActorSheetPF extends ActorSheet {
 
     const msg = await renderTemplate("systems/pf1/templates/internal/delete-item.hbs", templateData);
 
-    await Dialog.confirm({
-      title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
+    const confirm = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }) },
+      classes: ["pf1-v2", "delete-item"],
       content: msg,
-      yes: () => item.delete(),
-      no: () => null,
       rejectClose: false,
+      modal: true, // Require dialog to be resolved
     });
+
+    if (confirm) item.delete();
 
     button.disabled = false;
   }
