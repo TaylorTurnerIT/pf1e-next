@@ -3426,6 +3426,8 @@ export function migrateMessageData(cmData) {
     updateData.system.action.name = ident.actionName;
     updateData.system.action.description = ident.actionDescription;
 
+    updateData.flags ??= {};
+    updateData.flags.pf1 ??= {};
     updateData.flags.pf1["-=identifiedInfo"] = null;
   }
 
@@ -3446,6 +3448,8 @@ export function migrateMessageData(cmData) {
   if (flags?.subject) {
     updateData.system ??= {};
     updateData.system.subject = flags.subject;
+    updateData.flags ??= {};
+    updateData.flags.pf1 ??= {};
     updateData.flags.pf1["-=subject"] = null;
   }
 
