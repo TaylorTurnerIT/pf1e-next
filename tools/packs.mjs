@@ -296,6 +296,25 @@ async function extractPack(packName, options = {}) {
   return { packName, addedFiles, removedFiles, conflicts };
 }
 
+/**
+ * Clean up Foundry's _stats entry to contain only the bare minimum.
+ *
+ * @param {object} entry - Document object
+ * @param {Array<string>} keep - Extra keys to keep
+ */
+function sanitizeStats(entry, keep = []) {
+  if (!entry?._stats) return;
+
+  keep.push("coreVersion"); // Ensure Foundry migration plays nice
+
+  for (const key of Object.keys(entry._stats)) {
+    if (keep.includes(key) && entry._stats[key]) continue;
+    delete entry._stats[key];
+  }
+
+  if (Object.keys(entry._stats).length === 0) delete entry._stats;
+}
+
 function sanitizeActiveEffects(effects) {
   for (const ae of effects) {
     delete ae.changes;
@@ -315,7 +334,7 @@ function sanitizeFolder(folder) {
 }
 
 function sanitizeActiveEffect(ae) {
-  delete ae._stats;
+  sanitizeStats(ae);
 
   return ae;
 }
@@ -336,18 +355,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Delete unwanted fields
   delete entry.ownership;
 
-  // Prune _stats
-  if (childDocument && entry._stats) {
-    Object.keys(entry._stats).forEach((key) => {
-      if (key !== "compendiumSource") delete entry._stats[key];
-    });
-
-    if (Object.keys(entry._stats).length === 0) {
-      delete entry._stats;
-    }
-  } else {
-    delete entry._stats;
-  }
+  sanitizeStats(entry, ["compendiumSource"]);
 
   if ("effects" in entry) {
     if (entry.effects.length === 0) delete entry.effects;
@@ -401,19 +409,11 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       break;
     }
     case "JournalEntry": {
-      const disallowedPageFields = ["_stats", "ownership", "video"];
-      for (const page of entry.pages) {
-        for (const key of Object.keys(page)) {
-          if (disallowedPageFields.includes(key)) delete page[key];
+      if (entry.pages?.length > 0) {
+        for (const page of entry.pages) {
+          sanitizePackEntry(page, "JournalEntryPage", { childDocument: true, parent: entry });
         }
       }
-
-      if (entry.pages?.length > 0) {
-        entry.pages = entry.pages.map((i) =>
-          sanitizePackEntry(i, "JournalEntryPage", { childDocument: true, parent: entry })
-        );
-      }
-
       break;
     }
     case "JournalEntryPage": {
@@ -422,6 +422,8 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (entry.src === null) delete entry.src;
       if (!entry.text?.markdown) delete entry.text?.markdown;
       if (!entry.text?.content) delete entry.text?.content;
+
+      delete entry.video; // System doesn't include video
       break;
     }
     case "RollTable": {
@@ -464,7 +466,9 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     }
     if (["Actor", "Item"].includes(documentType)) {
       if (entry.effects?.length > 0) {
-        entry.effects = entry.effects.map((ae) => sanitizeActiveEffect(ae));
+        for (const effect of entry.effects) {
+          sanitizePackEntry(effect, "ActiveEffect", { childDocument: true, parent: entry });
+        }
       }
     }
     if (documentType === "Item" && entry.system.items && Object.keys(entry.system.items).length > 0) {
