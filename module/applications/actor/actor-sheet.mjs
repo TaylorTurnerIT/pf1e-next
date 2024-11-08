@@ -3067,7 +3067,7 @@ export class ActorSheetPF extends ActorSheet {
     return this._editSkill(mainSkillId, subSkillId);
   }
 
-  _onSkillDelete(event) {
+  async _onSkillDelete(event) {
     event.preventDefault();
     const el = event.target.closest(".skill");
     const mainSkillId = el.dataset.skill;
@@ -3085,16 +3085,16 @@ export class ActorSheetPF extends ActorSheet {
       this.actor.update(updateData);
     };
 
-    if (getSkipActionPrompt()) {
-      deleteSkill();
-    } else {
-      Dialog.confirm({
-        title: game.i18n.format("PF1.DeleteSkillTitle", { name: info.fullName }),
+    let confirm = true;
+    if (!getSkipActionPrompt()) {
+      confirm = await foundry.applications.api.DialogV2.confirm({
+        window: { title: game.i18n.format("PF1.DeleteSkillTitle", { name: info.fullName }) },
         content: `<p>${game.i18n.localize("PF1.DeleteSkillConfirmation")}</p>`,
-        yes: () => deleteSkill(),
-        rejectClose: true,
+        rejectClose: false,
+        modal: true, // Prevent other interactions until this dialog is resolved,
       });
     }
+    if (confirm) deleteSkill();
   }
 
   async _onPointBuyCalculator(event) {
