@@ -30,6 +30,10 @@
       <input type="checkbox" name="unlock" {{checked unlockPacks}} {{disabled (not isGM)}}>
       {{localize "PF1.Troubleshooter.Actions.UnlockPacks"}}
     </label>
+    <label class="checkbox">
+      <input type="checkbox" name="reprocess" {{checked reprocess}}>
+      {{localize "PF1.Troubleshooter.Actions.Reprocess"}}
+    </label>
   </div>
 
 	<button type="button" data-action="migrate" data-target="world" {{disabled migrating.world}}>

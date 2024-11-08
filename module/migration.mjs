@@ -3,6 +3,8 @@ import { ItemChange } from "./components/change.mjs";
 import { MigrationDialog } from "@app/migration/migration-dialog.mjs";
 import { MigrationState } from "./migration/migration-state.mjs";
 
+import { SemanticVersion } from "@utils/semver.mjs";
+
 /**
  * Moved compendium content.
  */
@@ -45,7 +47,7 @@ const materialChanges = {
   spiresteel: "spireSteel",
 };
 
-const marker = () => ({ pf1: { action: "migration" } });
+const contextMarker = () => ({ pf1: { action: "migration" } });
 
 /**
  * An indicator for whether the system is currently migrating the world.
@@ -55,6 +57,24 @@ const marker = () => ({ pf1: { action: "migration" } });
 // As the `pf1` global does not use this ES module but a cloned copy, this value
 // only exists for the documentation. Always use `pf1.migrations.isMigrating` instead!
 export let isMigrating = false; // eslint-disable-line prefer-const -- pf1.migrations.isMigrating is changed at runtime
+
+/**
+ * Test if provided document has been migrated to current version.
+ *
+ * @remarks
+ * - This only tests migration flag. If the document has been updated with outdated data since, this will return false positive.
+ *
+ * @param {foundry.abstract.Document} doc - Any document to test
+ * @returns {boolean} - Migration matches current version
+ */
+export function isMigrated(doc) {
+  const migration = doc.flags?.pf1?.migration; // No getFlag() to support pack index entries
+  if (migration) {
+    const v = SemanticVersion.fromString(migration);
+    return !v.isLowerThan(SemanticVersion.fromString(game.system.version));
+  }
+  return false;
+}
 
 /**
  * Initialize {@link MigrationState} and {@link MigrationDialog}
@@ -79,10 +99,21 @@ function initializeStateAndDialog(state, label, dialog = null) {
  * @param {boolean} [options.systemPacks=false] - Migrate system packs.
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog={}] - Progress dialog options. Set to falsy to disable the dialog.
+ * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @returns {Promise<void>} - A Promise which resolves once the migration is completed
  */
-export async function migrateWorld({ unlock = false, systemPacks = false, state, dialog = {} } = {}) {
+export async function migrateWorld({ unlock = false, fast = true, systemPacks = false, state, dialog = {} } = {}) {
   const isGM = game.user.isGM;
+
+  if (systemPacks) {
+    foundry.utils.logCompatibilityWarning(
+      "pf1.migrations.migrateWorld() systemPacks parameter is deprecated in favor of pf1.migrations.migrateSystem()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+  }
 
   // Deny migration if migration is in progress and there's an active GM,
   // otherwise assume it's an error and allow migration to start anew.
@@ -98,6 +129,7 @@ export async function migrateWorld({ unlock = false, systemPacks = false, state,
 
   state = initializeStateAndDialog(state, "PF1.Migration.Category.World", dialog);
   state.unlock = unlock;
+  state.fast = fast;
 
   state.start();
 
@@ -110,17 +142,17 @@ export async function migrateWorld({ unlock = false, systemPacks = false, state,
   }
 
   // Migrate World Actors
-  const actorMigration = migrateActors({ state, noHooks: true });
+  const actorMigration = migrateActors({ state, fast, noHooks: true });
 
   // Migrate World Items
-  const itemMigration = migrateItems({ state, noHooks: true });
+  const itemMigration = migrateItems({ state, fast, noHooks: true });
 
   let packMigration = Promise.resolve(),
     chatMigration = Promise.resolve();
 
   if (isGM) {
     // Migrate chat messages
-    chatMigration = migrateMessages({ state, noHooks: true });
+    chatMigration = migrateMessages({ state, fast, noHooks: true });
 
     // Migrate Compendium Packs
     const packs = game.packs.filter((p) => {
@@ -133,12 +165,12 @@ export async function migrateWorld({ unlock = false, systemPacks = false, state,
       return ["Actor", "Item", "Scene"].includes(p.metadata.type);
     });
 
-    packMigration = migrateCompendiums(packs, { unlock, state, noHooks: true });
+    packMigration = migrateCompendiums(packs, { unlock, fast, state, noHooks: true });
   }
 
   // Migrate Unlinked Actors
   await actorMigration; // Base actors must be migrated before unlinked actors are migrated
-  const sceneMigration = migrateScenes({ state, noHooks: true });
+  const sceneMigration = migrateScenes({ state, fast, noHooks: true });
 
   // Wait for migrations to finish
   await Promise.allSettled([itemMigration, packMigration, sceneMigration, chatMigration]);
@@ -165,13 +197,14 @@ export async function migrateWorld({ unlock = false, systemPacks = false, state,
 /**
  * Migrate actors directory.
  *
- * @param {object} [options={}]
- * @param {MigrationState} [options.state]
- * @param {object} [options.dialog=null]
- * @param options.noHooks
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.fast] - If true, skip already migrated documents.
+ * @param {MigrationState} [options.state] - Internal only. State tracker.
+ * @param {object} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @returns {Promise<void>}
  */
-export async function migrateActors({ state, dialog = null, noHooks = false } = {}) {
+export async function migrateActors({ fast, state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "actors" });
 
   // Locally generated state tracker
@@ -189,7 +222,7 @@ export async function migrateActors({ state, dialog = null, noHooks = false } = 
   tracker.setInvalid(game.actors.invalidDocumentIds.size);
 
   for (const actor of game.actors) {
-    if (!actor.isOwner) {
+    if (!actor.isOwner || (fast && isMigrated(actor))) {
       tracker.ignoreEntry(actor);
       continue;
     }
@@ -200,7 +233,7 @@ export async function migrateActors({ state, dialog = null, noHooks = false } = 
       const updateData = await migrateActorData(actor.toObject(), undefined, { actor });
       if (!foundry.utils.isEmpty(updateData)) {
         console.log(`PF1 | Migration | Actor: ${actor.name} | Applying updates`);
-        await actor.update(updateData, marker());
+        await actor.update(updateData, contextMarker());
       }
     } catch (err) {
       tracker.recordError(actor, err);
@@ -219,13 +252,14 @@ export async function migrateActors({ state, dialog = null, noHooks = false } = 
 /**
  * Migrate items directory.
  *
- * @param {object} [options={}]
- * @param {MigrationState} [options.state]
- * @param {object} [options.dialog=null]
- * @param options.noHooks
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.fast=true] - Ignore already migrated documents.
+ * @param {MigrationState} [options.state] - Internal only.
+ * @param {object} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @returns {Promise<void>}
  */
-export async function migrateItems({ state, dialog = null, noHooks = false } = {}) {
+export async function migrateItems({ fast = true, state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "items" });
 
   // Locally generated state tracker
@@ -243,7 +277,7 @@ export async function migrateItems({ state, dialog = null, noHooks = false } = {
   tracker.setInvalid(game.items.invalidDocumentIds.size);
 
   for (const item of game.items) {
-    if (!item.isOwner) {
+    if (!item.isOwner || (fast && isMigrated(item))) {
       tracker.ignoreEntry(item);
       continue;
     }
@@ -254,7 +288,7 @@ export async function migrateItems({ state, dialog = null, noHooks = false } = {
       const updateData = await migrateItemData(item.toObject());
       if (!foundry.utils.isEmpty(updateData)) {
         console.log(`PF1 | Migration | Item: ${item.name} | Applying updates`);
-        await item.update(updateData, marker());
+        await item.update(updateData, contextMarker());
       }
     } catch (err) {
       tracker.recordError(item, err);
@@ -275,14 +309,14 @@ export async function migrateItems({ state, dialog = null, noHooks = false } = {
  *
  * @see {@link migrateScene}
  *
- * @param {object} [options={}]
- * @param {MigrationState} [options.state]
- * @param options.noHooks
- * @param {object} [options.dialog=null]
- *
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.fast=true] - Skip already migrated documents.
+ * @param {MigrationState} [options.state] - Internal only. State tracker.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
+ * @param {object} [options.dialog=null] - Dialog configuration.
  * @returns {Promise<void>}
  */
-export async function migrateScenes({ state, noHooks = false, dialog = null } = {}) {
+export async function migrateScenes({ fast, state, noHooks = false, dialog = null } = {}) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "scenes" });
 
   // Locally generated state tracker
@@ -301,7 +335,7 @@ export async function migrateScenes({ state, noHooks = false, dialog = null } = 
 
   for (const scene of game.scenes) {
     tracker.startEntry(scene);
-    await migrateScene(scene, { state, tracker });
+    await migrateScene(scene, { fast, state, tracker });
     tracker.finishEntry(scene);
   }
 
@@ -318,43 +352,51 @@ export async function migrateScenes({ state, noHooks = false, dialog = null } = 
  *
  * @see {@link migrateCompendium}
  *
- * @param {Array<string|WorldCollection>|null} [packIds=null] - Array of pack IDs or packs to migrate. If null, all packs will be migrated.
+ * @param {Array<string|WorldCollection>|null} [packs=null] - Array of pack IDs or packs to migrate. If null, all packs will be migrated.
  * @param {object} [options={}] - Additional options to pass along.
  * @param {boolean} [options.unlock=false] - If false, locked compendiums are ignored.
- * @param options.noHooks
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
+ * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog=null] - Display migration dialog. Falsy disables.
  * @returns {Promise<void>} - Promise that resolves once all migrations are complete.
  * @throws {Error} - If defined pack is not found.
  */
 export async function migrateCompendiums(
-  packIds = null,
-  { unlock = false, state, noHooks = false, dialog = null } = {}
+  packs = null,
+  { unlock = false, fast = true, state, noHooks = false, dialog = null } = {}
 ) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "packs", packs: foundry.utils.deepClone(packIds) });
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "packs", packs: foundry.utils.deepClone(packs) });
 
-  if (packIds === null) packIds = [...game.packs];
+  if (packs === null) packs = [...game.packs];
 
   // Locally generated state tracker
   const localState = !state;
   if (dialog) state = initializeStateAndDialog(state, "PF1.Migration.Category.Packs", dialog);
-  if (state) state.unlock = unlock;
+  if (state) {
+    state.unlock = unlock;
+    state.fast = fast;
+  }
 
   if (localState) state?.start();
 
   const tracker = state?.createCategory("packs", "PF1.Migration.Category.Packs", true);
   tracker?.start();
-  tracker?.setTotal(packIds.length);
+  tracker?.setTotal(packs.length);
 
-  for (const pack of packIds) {
+  for (const pack of packs) {
+    if (!unlock && pack.locked) {
+      tracker?.ignoreEntry(pack);
+      continue;
+    }
+
     tracker?.startEntry(pack);
 
-    if (!unlock && pack.locked) tracker?.ignoreEntry(pack);
-
     try {
-      await migrateCompendium(pack, { unlock, noHooks: true, tracker });
-    } catch (error) {
-      console.error(`PF1 | Migration | Pack: ${pack.collection} | Error`, error);
+      await migrateCompendium(pack, { unlock, fast, noHooks: true, tracker });
+    } catch (err) {
+      console.error(`PF1 | Migration | Pack: ${pack.collection} | Error\n`, err);
+      tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
 
     tracker?.finishEntry(pack);
@@ -363,7 +405,7 @@ export async function migrateCompendiums(
   tracker?.finish();
   if (localState) state?.finish();
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "packs", packs: foundry.utils.deepClone(packIds) });
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "packs", packs: foundry.utils.deepClone(packs) });
 }
 
 /**
@@ -375,20 +417,22 @@ export async function migrateCompendiums(
  *
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.unlock] - Unlock compendiums
- * @param {MigrationState} [options.state]
+ * @param {boolean} [options.fast=false] - Skip unmigrated documents.
+ * @param {MigrationState} [options.state] - Internal only. State tracker.
  * @param {object} [options.dialog={}] - Migration dialog options. Falsy disables the dialog.
  * @returns {Promise<void>}
  */
-export async function migrateSystem({ unlock = true, state, dialog = {} } = {}) {
+export async function migrateSystem({ unlock = true, fast = false, state, dialog = {} } = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "system" });
 
   state ??= initializeStateAndDialog(state, "PF1.Migration.Category.System", dialog);
   state.unlock = unlock;
+  state.fast = fast;
 
   state.start();
 
   const packs = game.packs.filter((p) => p.metadata.packageType === "system");
-  await migrateCompendiums(packs, { unlock, state, dialog: false, noHooks: true });
+  await migrateCompendiums(packs, { unlock, fast, state, dialog: false, noHooks: true });
 
   state.finish();
 
@@ -404,20 +448,22 @@ export async function migrateSystem({ unlock = true, state, dialog = {} } = {}) 
  *
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.unlock] - Unlock compendiums
+ * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {object} [options.dialog={}] - Dialog options. Falsy disables the dialog.
- * @param {MigrationState} [options.state]
+ * @param {MigrationState} [options.state] - Internal only. State tracker instance.
  * @returns {Promise<void>}
  */
-export async function migrateModules({ unlock = true, state, dialog = {} } = {}) {
+export async function migrateModules({ unlock = true, fast = true, state, dialog = {} } = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "modules" });
 
   state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Modules", dialog);
   state.unlock = unlock;
+  state.fast = fast;
 
   state.start();
 
   const packs = game.packs.filter((p) => p.metadata.packageType === "module");
-  await migrateCompendiums(packs, { unlock, state, noHooks: true });
+  await migrateCompendiums(packs, { unlock, fast, state, noHooks: true });
 
   state.finish();
 
@@ -462,12 +508,17 @@ function clearCoreMessages(marker) {
  * @param {CompendiumCollection|string} pack - Compendium (or its ID) to migrate
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.unlock=false] - If false, locked compendium will be ignored.
- * @param options.noHooks
- * @param options.tracker
+ * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
+ * @param {MigrationCategory} [options.tracker] - Internal only. Tracker instance.
+ * @param {boolean} [options.marker=true] - Add migration marker to migrated documents.
  * @returns {Promise<void>} - Promise that resolves once migration is complete.
  * @throws {Error} - If defined pack is not found.
  */
-export async function migrateCompendium(pack, { unlock = false, noHooks = false, tracker } = {}) {
+export async function migrateCompendium(
+  pack,
+  { unlock = false, fast = true, marker = true, noHooks = false, tracker } = {}
+) {
   if (typeof pack === "string") {
     pack = game.packs.get(pack);
     if (!pack) throw new Error(`Compendium "${pack}" not found.`);
@@ -480,9 +531,6 @@ export async function migrateCompendium(pack, { unlock = false, noHooks = false,
 
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "pack", collection: pack });
 
-  const wasLocked = pack.locked;
-  if (wasLocked) await pack.configure({ locked: false });
-
   // Begin by requesting server-side data model migration and get the migrated content
   await pack.migrate();
   clearCoreMessages(`Compendium pack ${pack.collection}`);
@@ -491,16 +539,19 @@ export async function migrateCompendium(pack, { unlock = false, noHooks = false,
   console.log(`PF1 | Migration | Pack: ${pack.collection} | Starting...`);
 
   /** @type {Actor[]|Scene[]|Item[]} */
-  console.debug(`PF1 | Migration | Pack: ${pack.collection} | Requesting documents from server`);
-  const documents = await pack.getDocuments();
+  console.debug(`PF1 | Migration | Pack: ${pack.collection} | Requesting index...`);
 
+  await pack.getIndex({ fields: ["flags.pf1.migration"] });
+
+  console.debug(`PF1 | Migration | Pack: ${pack.collection} | Building update data for ${pack.index.size} document(s)`);
+
+  // Collect updates
   const updates = [];
 
-  console.debug(
-    `PF1 | Migration | Pack: ${pack.collection} | Building update data for ${documents.length} document(s)`
-  );
-  // Collect updates
-  for (const document of documents) {
+  for (const entry of pack.index) {
+    if (fast && isMigrated(entry)) continue;
+    const document = await fromUuid(entry.uuid);
+
     try {
       let updateData;
       switch (docType) {
@@ -526,24 +577,28 @@ export async function migrateCompendium(pack, { unlock = false, noHooks = false,
     }
   }
 
+  const wasLocked = pack.locked;
   if (updates.length) {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Applying update(s) to ${updates.length} document(s)`);
+
+    if (wasLocked) await pack.configure({ locked: false });
+
     // Commit updates
     try {
-      await getDocumentClass(docType).updateDocuments(updates, { pack: pack.collection, ...marker() });
+      await getDocumentClass(docType).updateDocuments(updates, { pack: pack.collection, ...contextMarker() });
     } catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection} | Error:`, err);
       tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
+
+    if (wasLocked) await pack.configure({ locked: true });
   } else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | No updates needed`);
   }
 
-  if (wasLocked) await pack.configure({ locked: true });
-
   if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "pack", collection: pack });
 
-  console.log(`PF1 | Migration | Pack: ${pack.collection} | Migration complete!`);
+  console.log(`PF1 | Migration | Pack: ${pack.collection} | Complete!`);
 }
 
 /**
@@ -623,7 +678,7 @@ export async function migrateToken(token) {
   const tokenData = token.toObject();
   const updateData = await migrateTokenData(tokenData, { token });
   if (!foundry.utils.isEmpty(updateData)) {
-    return token.update(foundry.utils.expandObject(updateData), marker());
+    return token.update(foundry.utils.expandObject(updateData), contextMarker());
   }
 }
 
@@ -638,7 +693,7 @@ export async function migrateActor(actor) {
 
   const updateData = await migrateActorData(actor.toObject(), actor.token, { actor });
   if (!foundry.utils.isEmpty(updateData)) {
-    await actor.update(updateData, marker());
+    await actor.update(updateData, contextMarker());
   }
 
   await migrateActiveEffectsToItems(actor);
@@ -794,7 +849,7 @@ export async function migrateItem(item) {
   const updateData = await migrateItemData(item.toObject(), item.actor, { item });
   if (!foundry.utils.isEmpty(updateData)) {
     updated = true;
-    await item.update(updateData, marker());
+    await item.update(updateData, contextMarker());
   }
 
   await migrateItemActiveEffects(item);
@@ -1094,12 +1149,15 @@ export async function migrateScene(scene, { state, tracker } = {}) {
  *
  * @param {Scene} scene - The Scene to Update
  * @param {object} [options] - Additional options
+ * @param {boolean} [options.fast=true] - Ignore already migrated documents.
  * @param {MigrationState} [options.state=null]
  * @param {MigrationCategory} [options.tracker=null]
  */
-export async function migrateSceneTokens(scene, { state = null, tracker = null } = {}) {
+export async function migrateSceneTokens(scene, { fast = true, state = null, tracker = null } = {}) {
   for (const token of scene.tokens) {
     if (!token.isOwner) continue;
+
+    if (fast && isMigrated(token)) continue;
 
     try {
       await migrateToken(token);
@@ -1115,15 +1173,18 @@ export async function migrateSceneTokens(scene, { state = null, tracker = null }
  *
  * @param {Scene} scene - Scene to migrate actors in.
  * @param {object} [options] - Additional options
+ * @param {boolean} [options.fast=true] - Ignore already migrated documents.
  * @param {MigrationState} [options.state=null]
  * @param {MigrationCategory} [options.tracker=null]
  * @returns {Promise<void>}
  */
-export async function migrateSceneActors(scene, { state = null, tracker = null } = {}) {
+export async function migrateSceneActors(scene, { fast = true, state = null, tracker = null } = {}) {
   for (const token of scene.tokens) {
     if (token.isLinked) continue;
     const actor = token.actor;
     if (!actor?.isOwner) continue;
+
+    if (fast && isMigrated(actor)) continue;
 
     try {
       const updateData = await migrateActorData(actor.toObject(), token, { actor });
@@ -1132,9 +1193,9 @@ export async function migrateSceneActors(scene, { state = null, tracker = null }
         delete updateData.items;
         const effects = updateData.effects;
         delete updateData.effects;
-        if (!foundry.utils.isEmpty(updateData)) await actor.update(updateData, marker());
-        if (items?.length) await actor.updateEmbeddedDocuments("Item", items, marker());
-        if (effects?.length) await actor.updateEmbeddedDocuments("ActiveEffect", effects, marker());
+        if (!foundry.utils.isEmpty(updateData)) await actor.update(updateData, contextMarker());
+        if (items?.length) await actor.updateEmbeddedDocuments("Item", items, contextMarker());
+        if (effects?.length) await actor.updateEmbeddedDocuments("ActiveEffect", effects, contextMarker());
       }
     } catch (err) {
       tracker?.recordError(token, err);
@@ -3485,12 +3546,13 @@ export async function migrateMessage(cm, { commit = true, state } = {}) {
 /**
  * Migrate chat messages.
  *
- * @param {object} options
- * @param {MigrationState} options.state
- * @param options.dialog
- * @param {boolean} options.noHooks
+ * @param {object} options - Additional options
+ * @param {boolean} [options.fast=true] - Skip already migrated documents.
+ * @param {MigrationState} [options.state] - Internal only. State tracker.
+ * @param {*} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false]
  */
-export async function migrateMessages({ state, dialog = null, noHooks = false } = {}) {
+export async function migrateMessages({ fast, state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
 
   // Locally generated state tracker
@@ -3509,6 +3571,11 @@ export async function migrateMessages({ state, dialog = null, noHooks = false } 
 
   // Do actual migration
   for (const msg of game.messages) {
+    if (fast && isMigrated(msg)) {
+      tracker.ignoreEntry(msg);
+      continue;
+    }
+
     tracker.startEntry(msg);
     try {
       await migrateMessage(msg, { state });

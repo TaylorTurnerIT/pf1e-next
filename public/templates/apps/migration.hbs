@@ -40,6 +40,7 @@
 </div>
 
 <div class="migration-info">
+  <p>
   {{#if unlock}}
   <i class="fa-solid fa-unlock-keyhole"></i>
   {{localize "PF1.Migration.Dialog.ProcessLocked"}}
@@ -47,6 +48,16 @@
   <i class="fa-solid fa-lock"></i>
   {{localize "PF1.Migration.Dialog.IgnoreLocked"}}
   {{/if}}
+  </p>
+  <p>
+  {{#if fast}}
+  <i class="fa-solid fa-forward-fast"></i>
+  {{localize "PF1.Migration.Dialog.FastMode"}}
+  {{else}}
+  <i class="fa-solid fa-snowplow"></i>
+  {{localize "PF1.Migration.Dialog.SlowMode"}}
+  {{/if}}
+  </p>
 </div>
 
 {{#if (or errors invalid)}}

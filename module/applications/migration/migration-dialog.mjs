@@ -15,6 +15,7 @@ export class MigrationDialog extends Application {
     this.state = state;
 
     this.autoClose = options.autoClose ?? false;
+    this.fastMigration = options.fast ?? true;
 
     state.callbacks[this.appId] = this._onMigration.bind(this);
   }

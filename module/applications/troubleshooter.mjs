@@ -3,6 +3,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "pf1-troubleshooter",
+    tag: "form",
     classes: ["pf1-v2", "troubleshooter"],
     window: {
       title: "PF1.Troubleshooter.Title",
@@ -13,8 +14,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
       width: 460,
     },
     actions: {
-      migrate: Troubleshooter._runMigration,
-      help: Troubleshooter._openHelp,
+      migrate: this._runMigration,
+      help: this._openHelp,
     },
   };
 
@@ -26,6 +27,9 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   // Are packs to be unlocked?
   unlock = false;
+
+  // Are already migrated documents to be reprocessed?
+  reprocess = false;
 
   // Migration state
   migrating = { world: false, modules: false };
@@ -41,6 +45,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       isGM: game.user.isGM,
       unlockPacks: this.unlock,
+      reprocess: this.reprocess,
       migrating: this.migrating,
       links: {
         help: `<a data-action='help'>${game.i18n.localize("PF1.Troubleshooter.Steps.HelpLink")}</a>`,
@@ -66,6 +71,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static async _runMigration(event) {
     const unlock = this.unlock ?? false;
+    const fast = !this.reprocess;
 
     /** @type {Element} */
     const el = event.target.closest("[data-action]");
@@ -81,13 +87,13 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     switch (target) {
       case "world":
         this.migrating.world = true;
-        await pf1.migrations.migrateWorld({ unlock, dialog: { top } });
+        await pf1.migrations.migrateWorld({ unlock, fast, dialog: { top } });
         this.migrating.world = false;
         break;
 
       case "modules":
         this.migrating.modules = true;
-        await pf1.migrations.migrateModules({ unlock, dialog: { top } });
+        await pf1.migrations.migrateModules({ unlock, fast, dialog: { top } });
         this.migrating.modules = false;
         break;
 
@@ -116,15 +122,20 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
    * The event handler for changes to form input elements
    *
    * @internal
-   * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
-   * @param {Event} event                               The triggering event
-   * @returns {void}
+   * @override
+   * @param {ApplicationFormConfiguration} formConfig - The configuration of the form being changed
+   * @param {Event} event - The triggering event
    */
   _onChangeForm(formConfig, event) {
     const target = event.target;
 
-    if (target.matches("input[name='unlock']")) {
-      this.unlock = target.checked;
+    switch (target.name) {
+      case "unlock":
+        this.unlock = target.checked;
+        break;
+      case "reprocess":
+        this.reprocess = target.checked;
+        break;
     }
   }
 
