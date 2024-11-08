@@ -44,4 +44,8 @@ system:
     - id: PZO9090
       pages: '61'
   subType: other
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: equipment

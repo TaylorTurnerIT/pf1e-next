@@ -14,6 +14,10 @@ system:
       formula: '2'
       target: wdamage
       type: untyped
+    - _id: vNuAjVAq
+      formula: '2'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>A memory facet is a length of crystal about the size of a human thumb

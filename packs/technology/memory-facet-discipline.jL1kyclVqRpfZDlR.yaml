@@ -41,12 +41,14 @@ system:
       robot within 30 feet as a swift action for a number of rounds per day
       equal to its CR. A bolstered robot gains a +2 circumstance bonus on attack
       rolls, weapon damage rolls, and Will saving throws. The AI can target an
-      aggregate (<em>Technology Guide</em> 59) under its control with this
-      effect.</p>
+      aggregate under its control with this effect.</p>
   hp:
     base: 10
   sources:
     - id: PZO9089
       pages: '63'
   subType: other
+  uses:
+    maxFormula: '@details.cr.total'
+    per: day
 type: equipment

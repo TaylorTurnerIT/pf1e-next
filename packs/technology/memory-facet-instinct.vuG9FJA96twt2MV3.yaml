@@ -10,6 +10,10 @@ system:
       formula: '6'
       target: wis
       type: untyped
+    - _id: Xd1M8576
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>A memory facet is a length of crystal about the size of a human thumb.
@@ -18,10 +22,11 @@ system:
       <em>Pathfinder Adventure Path #86: Lords of Rust</em>. The memory facets
       detailed below can be found in this adventure.</p><p><strong>Instinct
       Facet</strong>: This memory facet enhances the AI's ability to act on
-      instinct. It grants a +6 bonus to the AI's Wisdom score and grants Combat
-      Reflexes as a bonus feat. The AI can use either its Wisdom modifier or its
-      aggregate's Dexterity modifier (its choice) to determine the number of
-      attacks of opportunity this bonus feat grants.</p>
+      instinct. It grants a +6 bonus to the AI's Wisdom score and grants
+      @UUID[Compendium.pf1.feats.Item.h9nHYLxXvIXBTmup]{Combat Reflexes} as a
+      bonus feat. The AI can use either its Wisdom modifier or its aggregate's
+      Dexterity modifier (its choice) to determine the number of attacks of
+      opportunity this bonus feat grants.</p>
   hp:
     base: 10
   links:

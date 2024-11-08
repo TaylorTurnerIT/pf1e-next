@@ -10,6 +10,10 @@ system:
       formula: '4'
       target: skill.blf
       type: untyped
+    - _id: iVeXBDIp
+      formula: '2'
+      target: bonusFeats
+      type: untyped
   contextNotes:
     - target: skill.blf
       text: >-

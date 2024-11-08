@@ -19,9 +19,12 @@ system:
       detailed below can be found in this adventure.</p><p><strong>Cruelty
       Facet</strong>: This memory facet bolsters an AI's ability to do harm,
       granting a +4 bonus on all damage rolls. In addition, while the AI
-      controls an aggregate<sup>TG</sup>, the facet grants the aggregate a
-      rogue's sneak attack ability (+2d6) and bleeding strike talent.</p><hr
-      /><p><strong>Usage</strong>: Adjust sneak attack damage formula to 2d6</p>
+      controls an aggregate, the facet grants the aggregate a rogue's
+      @UUID[Compendium.pf1.class-abilities.Item.6pjr8jMFSKqXkBKk]{sneak attack}
+      ability (+2d6) and
+      @UUID[Compendium.pf1.class-abilities.Item.iGo5EQHzwfFmyJ0w]{bleeding
+      strike} talent.</p><hr /><p><strong>Usage</strong>: Adjust sneak attack
+      damage formula to 2d6</p>
   hp:
     base: 10
   links:
