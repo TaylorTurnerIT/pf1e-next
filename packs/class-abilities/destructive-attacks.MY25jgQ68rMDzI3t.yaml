@@ -3,6 +3,7 @@ _key: '!items!MY25jgQ68rMDzI3t'
 img: systems/pf1/icons/spells/slice-orange-2.jpg
 name: Destructive Attacks
 system:
+  abilityType: su
   actions:
     - _id: 3kx8iyfxrphkkn8i
       activation:
@@ -26,6 +27,9 @@ system:
       <p>At 1st level, you can touch an ally and bless it with the power of
       destruction. For 1 minute, the ally gains a morale bonus on weapon damage
       rolls equal to half your level (minimum 1).</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Destruction Domain

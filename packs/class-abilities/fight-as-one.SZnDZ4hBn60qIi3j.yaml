@@ -1,8 +1,9 @@
 _id: SZnDZ4hBn60qIi3j
 _key: '!items!SZnDZ4hBn60qIi3j'
-img: systems/pf1/icons/spells/link-blue-2.jpg
+img: icons/environment/people/charge.webp
 name: Fight as One
 system:
+  abilityType: su
   associations:
     classes:
       - Warpriest
@@ -15,8 +16,12 @@ system:
       attack, or ranged attacks if you made a ranged attack. If you score a
       critical hit, this bonus increases to +4 until the start of your next
       turn.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Community Domain
+    - Cooperation Subdomain
     - Major Blessing
 type: feat

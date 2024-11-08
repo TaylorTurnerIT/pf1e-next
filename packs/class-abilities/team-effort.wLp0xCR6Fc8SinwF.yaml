@@ -1,0 +1,43 @@
+_id: wLp0xCR6Fc8SinwF
+_key: '!items!wLp0xCR6Fc8SinwF'
+img: icons/magic/control/energy-stream-link-white.webp
+name: Team Effort
+system:
+  abilityType: su
+  actions:
+    - _id: uQRhiXFArr27nDoG
+      ability:
+        attack: str
+      actionType: mwak
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      duration:
+        units: round
+        value: floor(@class.level / 2)
+      name: Use
+      range:
+        units: touch
+      target:
+        value: one ally
+      touch: true
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p><span style="font-family:Signika, sans-serif">At 1st level, you can
+      touch an ally and grant it the blessing of cooperation. Choose one
+      teamwork feat that you have. The touched ally gains the benefit of the
+      chosen teamwork feat for a number of rounds equal to 1/2 your warpriest
+      level (minimum 1). Alternatively, you can choose one teamwork feat that a
+      touched ally has and gain the benefit of the chosen feat for a number of
+      rounds equal to 1/2 your warpriest level (minimum 1).</span></p>
+  sources:
+    - id: PZO9475
+      pages: '13'
+  subType: classFeat
+  tags:
+    - Cooperation Subdomain
+type: feat

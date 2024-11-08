@@ -1,0 +1,32 @@
+_id: x2jkOLobFrGoEwu9
+_key: '!items!x2jkOLobFrGoEwu9'
+folder: J8razEenJOrdGmdK
+img: icons/magic/air/wind-swirl-gray-blue.webp
+name: Air Blessing
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p><strong>Deities</strong>: Gozreh,
+      Shelyn.</p><p>@UUID[Compendium.pf1.class-abilities.Item.9A2NQvvqF4Vte7sf]{Zephyr's
+      Gift} (minor): At 1st level, you can touch any one ranged weapon and
+      enhance it with the quality of air. For 1 minute, any attacks made with
+      the weapon take no penalties due to range. In addition, making a ranged
+      attack with this weapon doesn’t provoke an attack of
+      opportunity.</p><p>@UUID[Compendium.pf1.class-abilities.Item.sQDpNPThgP383cbs]{Soaring
+      Assault} (major): At 10th level, you can touch an ally and give her the
+      gift of flight for 1 minute (as fly). The ally gains a fly speed of 60
+      feet with average maneuverability. She gains a bonus on Fly skill checks
+      equal to your level. Whenever the ally succeeds at a charge attack while
+      flying, that attack deals an amount of additional electricity damage equal
+      to your level.</p>
+  sources:
+    - id: PZO1129
+      pages: '63'
+  subType: classFeat
+  tags:
+    - Air Domain
+type: feat

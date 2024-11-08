@@ -3,6 +3,7 @@ _key: '!items!sQDpNPThgP383cbs'
 img: systems/pf1/icons/spells/wind-blue-3.jpg
 name: Soaring Assault
 system:
+  abilityType: su
   actions:
     - _id: nsxmpr4lsdbvwldm
       activation:
@@ -29,6 +30,9 @@ system:
       level. Whenever the ally succeeds at a charge attack while flying, that
       attack deals an amount of additional electricity damage equal to your
       level.</p>
+  sources:
+    - id: PZO1129
+      pages: '63'
   subType: classFeat
   tags:
     - Air Domain

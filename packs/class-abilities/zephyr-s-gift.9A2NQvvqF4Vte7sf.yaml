@@ -3,6 +3,7 @@ _key: '!items!9A2NQvvqF4Vte7sf'
 img: systems/pf1/icons/spells/wind-blue-2.jpg
 name: Zephyr's Gift
 system:
+  abilityType: su
   actions:
     - _id: 30rbmeu3voo57pk8
       activation:
@@ -27,6 +28,9 @@ system:
       the quality of air. For 1 minute, any attacks made with the weapon take no
       penalties due to range. In addition, making a ranged attack with this
       weapon doesn’t provoke an attack of opportunity.</p>
+  sources:
+    - id: PZO1129
+      pages: '63'
   subType: classFeat
   tags:
     - Air Domain

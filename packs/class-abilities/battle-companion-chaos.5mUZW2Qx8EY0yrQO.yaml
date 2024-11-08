@@ -3,6 +3,7 @@ _key: '!items!5mUZW2Qx8EY0yrQO'
 img: systems/pf1/icons/spells/rip-water-2.jpg
 name: Battle Companion (Chaos)
 system:
+  abilityType: su
   actions:
     - _id: pffukvmcgztmotld
       activation:
@@ -27,6 +28,9 @@ system:
       increases by 1 (to a maximum of
       @Compendium[pf1.spells.mi52crelhwuy6bmp]{Summon Monster IX} at 20th
       level).</p>
+  sources:
+    - id: PZO1129
+      pages: '64'
   subType: classFeat
   tags:
     - Chaos Domain

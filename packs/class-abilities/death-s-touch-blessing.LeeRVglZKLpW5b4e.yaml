@@ -1,8 +1,9 @@
 _id: LeeRVglZKLpW5b4e
 _key: '!items!LeeRVglZKLpW5b4e'
-img: systems/pf1/icons/spells/horror-red-3.jpg
-name: Death's Touch
+img: icons/magic/death/hand-undead-skeleton-fire-green.webp
+name: Death's Touch (Blessing)
 system:
+  abilityType: su
   actions:
     - _id: eeab8sf1y6heq5tr
       activation:
@@ -30,6 +31,9 @@ system:
       These temporary negative levels stack. You gain no benefit from imposing
       these negative levels (such as the temporary hit points undead gain from
       enervation).</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Death Domain

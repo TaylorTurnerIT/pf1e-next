@@ -3,6 +3,7 @@ _key: '!items!qb43PPkr3e3oi5fO'
 img: systems/pf1/icons/spells/evil-eye-red-2.jpg
 name: Retributive Curse
 system:
+  abilityType: su
   actions:
     - _id: s4kzlx8kox6q2go9
       actionType: save
@@ -39,6 +40,9 @@ system:
 
       <p>A creature can be subjected to only one instance of retributive curse
       at a time. This otherwise functions as bestow curse.</p>
+  sources:
+    - id: PZO9468
+      pages: '22'
   subType: classFeat
   tags:
     - Curse Domain

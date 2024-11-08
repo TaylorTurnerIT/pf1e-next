@@ -3,6 +3,7 @@ _key: '!items!9Wu80Rctsy9xODct'
 img: systems/pf1/icons/spells/enchant-red-2.jpg
 name: Unholy Strike
 system:
+  abilityType: su
   actions:
     - _id: lmylrfitysyiag5k
       activation:
@@ -29,6 +30,9 @@ system:
       this time, it’s treated as evil for the purposes of overcoming damage
       reduction. This additional damage doesn’t stack with the additional damage
       from the unholy weapon special ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Evil Domain

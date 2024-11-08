@@ -3,6 +3,7 @@ _key: '!items!44cd1ZCX2puZFoNC'
 img: systems/pf1/icons/spells/enchant-eerie-2.jpg
 name: Crafter's Wrath
 system:
+  abilityType: su
   actions:
     - _id: 21ubt9x7ui7slupo
       activation:
@@ -27,6 +28,9 @@ system:
       to harm and destroy crafted objects. For 1 minute, whenever this weapon
       deals damage to constructs or objects, it bypasses hardness and damage
       reduction.</p>
+  sources:
+    - id: PZO1129
+      pages: '64'
   subType: classFeat
   tags:
     - Artifice Domain

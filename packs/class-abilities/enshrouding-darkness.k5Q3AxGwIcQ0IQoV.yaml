@@ -3,6 +3,7 @@ _key: '!items!k5Q3AxGwIcQ0IQoV'
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Enshrouding Darkness
 system:
+  abilityType: su
   actions:
     - _id: t8fty3q58a2nmq08
       activation:
@@ -27,6 +28,9 @@ system:
       1 minute, the ally becomes enshrouded in shadows while in combat, granting
       it concealment (20%). Creatures that are normally able to see in
       supernatural darkness ignore this concealment.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Darkness Domain

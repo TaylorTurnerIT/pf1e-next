@@ -1,8 +1,9 @@
 _id: y41LnSjkiIqKFhMX
 _key: '!items!y41LnSjkiIqKFhMX'
-img: systems/pf1/icons/spells/horror-red-2.jpg
+img: icons/magic/death/skull-horned-worn-fire-blue.webp
 name: From the Grave
 system:
+  abilityType: su
   actions:
     - _id: 1fkfyxja4vwhmnno
       activation:
@@ -28,6 +29,9 @@ system:
       gain a +4 bonus on Disguise checks to resemble an undead creature and on
       Intimidate checks, as well as a +2 profane bonus on saving throws against
       disease, mindaffecting effects, paralysis, poison, and stun.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Death Domain

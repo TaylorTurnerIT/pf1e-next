@@ -1,8 +1,9 @@
 _id: Xz2br9Yl6vZcVLda
 _key: '!items!Xz2br9Yl6vZcVLda'
 img: systems/pf1/icons/spells/wild-jade-2.jpg
-name: Animal Fury
+name: Animal Fury (Blessing)
 system:
+  abilityType: su
   actions:
     - _id: y9u17kq9tis7agh4
       activation:
@@ -29,6 +30,9 @@ system:
       damage if the ally is Medium or 1d6 if it’s Small. These are primary
       natural attacks that replace any similar primary natural attacks the ally
       might have. This effect lasts for 1 minute.</p>
+  sources:
+    - id: PZO1129
+      pages: '63'
   subType: classFeat
   tags:
     - Animal Domain

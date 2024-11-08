@@ -1,6 +1,6 @@
 _id: lQdbofjqgE2deCEv
 _key: '!items!lQdbofjqgE2deCEv'
-img: systems/pf1/icons/spells/rock-acid-2.jpg
+img: icons/skills/melee/blade-tip-acid-poison-green.webp
 name: Acid Strike
 system:
   actions:
@@ -29,6 +29,9 @@ system:
 
       <p>This additional damage doesn’t stack with the additional damage from
       the corrosive weapon special ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Earth Domain

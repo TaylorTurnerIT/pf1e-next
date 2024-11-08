@@ -3,6 +3,7 @@ _key: '!items!OndzcdUxHba76MZH'
 img: systems/pf1/icons/spells/slice-orange-3.jpg
 name: Heart of Carnage
 system:
+  abilityType: su
   actions:
     - _id: q7fgxbbyhrmfrxm2
       activation:
@@ -27,6 +28,9 @@ system:
       destructive power. For 1 minute, the ally gains a +4 insight bonus on
       attack rolls made to confirm critical hits and has a 50% chance to treat
       any critical hit or sneak attack against it as a normal hit.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Destruction Domain

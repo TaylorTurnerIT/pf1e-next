@@ -3,6 +3,7 @@ _key: '!items!W1ZvxlOB0jG2FLAq'
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Charming Presence
 system:
+  abilityType: su
   actions:
     - _id: sczt2vyso5otpk8f
       activation:
@@ -29,6 +30,9 @@ system:
       @Compendium[pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}, except if the ally
       attacks an opponent, the effect ends with respect to only that opponent.
       This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO1129
+      pages: '64'
   subType: classFeat
   tags:
     - Charm Domain

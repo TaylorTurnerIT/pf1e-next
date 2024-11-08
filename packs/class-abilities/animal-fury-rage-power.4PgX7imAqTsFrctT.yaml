@@ -1,7 +1,7 @@
 _id: 4PgX7imAqTsFrctT
 _key: '!items!4PgX7imAqTsFrctT'
 img: systems/pf1/icons/feats/deafening-critical.jpg
-name: Animal Fury
+name: Animal Fury (Rage Power)
 system:
   abilityType: ex
   associations:
@@ -20,7 +20,7 @@ system:
       grapple checks made by the barbarian against the target this round are at
       a +2 bonus.</p>
   sources:
-    - id: PZO110
+    - id: PZO1110
       pages: '32'
   subType: classFeat
   tags:

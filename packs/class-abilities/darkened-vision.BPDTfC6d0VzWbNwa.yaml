@@ -3,6 +3,7 @@ _key: '!items!BPDTfC6d0VzWbNwa'
 img: systems/pf1/icons/spells/rip-sky-2.jpg
 name: Darkened Vision
 system:
+  abilityType: su
   actions:
     - _id: 1cv3n1uzp0e2odig
       actionType: save
@@ -33,6 +34,9 @@ system:
       one foe within 30 feet. The target must succeed at a Will saving throw or
       be blinded for 1 minute (as
       @Compendium[pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}).</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Darkness Domain

@@ -3,6 +3,7 @@ _key: '!items!Tk4oz6QNg20unqIM'
 img: systems/pf1/icons/spells/evil-eye-red-1.jpg
 name: Hexing Attack
 system:
+  abilityType: su
   actions:
     - _id: qbdaong64ggmf2yv
       activation:
@@ -24,6 +25,9 @@ system:
       next target it strikes. The struck target must succeed at a Will saving
       throw or take a –2 penalty on attack rolls, saving throws, skill checks,
       or ability checks (warpriest’s choice) for 1 minute.</p>
+  sources:
+    - id: PZO9468
+      pages: '22'
   subType: classFeat
   tags:
     - Curse Domain
