@@ -13,14 +13,11 @@ system:
           cost: 2
           type: action
       area: 120 foot radius
-      description: >-
-        <p>Creatures within 120 feet of the fire source to become blinded for
-        [[1d4+1]] rounds (Will negates).</p>
       duration:
         units: spec
         value: >-
-          1d4+1 rounds, or 1d4+1 rounds after creatures leave the smoke cloud;
-          see text
+          [[1d4+1]] rounds, or [[1d4+1]] rounds after creatures leave the smoke
+          cloud; see text
       measureTemplate:
         size: '120'
         type: circle
