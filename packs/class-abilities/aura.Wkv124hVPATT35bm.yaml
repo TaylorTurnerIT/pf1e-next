@@ -7,10 +7,11 @@ system:
   associations:
     classes:
       - Cleric
+      - Warpriest
   description:
     value: >-
-      <p>A cleric of a chaotic, evil, good, or lawful deity has a particularly
-      powerful aura corresponding to the deity's alignment (see
+      <p>A cleric / warpriest of a chaotic, evil, good, or lawful deity has a
+      particularly powerful aura corresponding to the deity's alignment (see
       @Compendium[pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for details).</p>
   sources:
     - id: PZO1110
