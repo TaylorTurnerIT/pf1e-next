@@ -1,5 +1,7 @@
 _id: SZ74R8m0aFSxrp26
 _key: '!tables!SZ74R8m0aFSxrp26'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

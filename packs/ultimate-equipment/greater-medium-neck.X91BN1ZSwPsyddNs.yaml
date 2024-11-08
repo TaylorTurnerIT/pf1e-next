@@ -1,5 +1,7 @@
 _id: X91BN1ZSwPsyddNs
 _key: '!tables!X91BN1ZSwPsyddNs'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

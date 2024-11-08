@@ -1,9 +1,13 @@
 _id: nBnUY0koBzXqoEft
 _key: '!journal!nBnUY0koBzXqoEft'
+_stats:
+  coreVersion: '12.331'
 name: Universal Monster Rules (UMR)
 pages:
   - _id: 8zivKFrhTVkbtjm3
     _key: '!journal.pages!nBnUY0koBzXqoEft.8zivKFrhTVkbtjm3'
+    _stats:
+      coreVersion: '12.331'
     name: Natural Attacks
     sort: 100000
     text:
@@ -64,6 +68,8 @@ pages:
     type: text
   - _id: h1gqvYDCkf55qdvb
     _key: '!journal.pages!nBnUY0koBzXqoEft.h1gqvYDCkf55qdvb'
+    _stats:
+      coreVersion: '12.331'
     name: Incorporeal
     sort: 50000
     text:
@@ -118,6 +124,8 @@ pages:
     type: text
   - _id: vqYFgzcecFf5UliQ
     _key: '!journal.pages!nBnUY0koBzXqoEft.vqYFgzcecFf5UliQ'
+    _stats:
+      coreVersion: '12.331'
     name: Greensight
     sort: 0
     text:
@@ -136,6 +144,8 @@ pages:
     type: text
   - _id: 8QmI6rtxS2vcdd3M
     _key: '!journal.pages!nBnUY0koBzXqoEft.8QmI6rtxS2vcdd3M'
+    _stats:
+      coreVersion: '12.331'
     name: Trample (Ex)
     sort: 200000
     text:
@@ -167,6 +177,8 @@ pages:
     type: text
   - _id: 2ds2JxE2v9kqY9KE
     _key: '!journal.pages!nBnUY0koBzXqoEft.2ds2JxE2v9kqY9KE'
+    _stats:
+      coreVersion: '12.331'
     name: Grab (Ex)
     sort: -100000
     text:

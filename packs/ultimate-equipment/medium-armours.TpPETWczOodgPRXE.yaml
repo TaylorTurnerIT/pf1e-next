@@ -1,5 +1,7 @@
 _id: TpPETWczOodgPRXE
 _key: '!tables!TpPETWczOodgPRXE'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d12

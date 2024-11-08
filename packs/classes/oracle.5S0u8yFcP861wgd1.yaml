@@ -52,17 +52,17 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.ZhQM4K4dqStS6qRn
+        uuid: Compendium.pf1.class-abilities.Item.ZhQM4K4dqStS6qRn
       - level: 1
-        uuid: Compendium.pf1.class-abilities.kkVnlOkjhww8MoHc
+        uuid: Compendium.pf1.class-abilities.Item.kkVnlOkjhww8MoHc
       - level: 1
-        uuid: Compendium.pf1.class-abilities.adu4NROFqgwv70sw
+        uuid: Compendium.pf1.class-abilities.Item.adu4NROFqgwv70sw
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk
       - level: 4
         uuid: Compendium.pf1.class-abilities.Item.dopWa3n4mgTGpTYi
       - level: 20
-        uuid: Compendium.pf1.class-abilities.8vF0UoXribL1DOG2
+        uuid: Compendium.pf1.class-abilities.Item.8vF0UoXribL1DOG2
   savingThrows:
     will:
       value: high

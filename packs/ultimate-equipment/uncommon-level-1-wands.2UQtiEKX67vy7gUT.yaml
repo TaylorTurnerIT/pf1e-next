@@ -1,5 +1,7 @@
 _id: 2UQtiEKX67vy7gUT
 _key: '!tables!2UQtiEKX67vy7gUT'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d201

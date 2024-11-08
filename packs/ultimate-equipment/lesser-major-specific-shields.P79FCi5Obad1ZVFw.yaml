@@ -1,5 +1,7 @@
 _id: P79FCi5Obad1ZVFw
 _key: '!tables!P79FCi5Obad1ZVFw'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

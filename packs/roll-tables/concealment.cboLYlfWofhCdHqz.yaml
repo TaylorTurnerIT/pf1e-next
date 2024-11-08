@@ -1,5 +1,7 @@
 _id: cboLYlfWofhCdHqz
 _key: '!tables!cboLYlfWofhCdHqz'
+_stats:
+  coreVersion: '12.331'
 description: <p>20% miss chance</p>
 displayRoll: true
 formula: 1d100

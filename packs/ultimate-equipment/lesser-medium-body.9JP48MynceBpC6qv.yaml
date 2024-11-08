@@ -1,5 +1,7 @@
 _id: 9JP48MynceBpC6qv
 _key: '!tables!9JP48MynceBpC6qv'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

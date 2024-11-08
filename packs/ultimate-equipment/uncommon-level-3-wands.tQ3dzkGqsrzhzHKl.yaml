@@ -1,5 +1,7 @@
 _id: tQ3dzkGqsrzhzHKl
 _key: '!tables!tQ3dzkGqsrzhzHKl'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

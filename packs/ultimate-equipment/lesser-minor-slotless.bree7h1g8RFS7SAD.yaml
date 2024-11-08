@@ -1,5 +1,7 @@
 _id: bree7h1g8RFS7SAD
 _key: '!tables!bree7h1g8RFS7SAD'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d200

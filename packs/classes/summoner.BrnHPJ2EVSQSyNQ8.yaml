@@ -57,35 +57,35 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.YmWKyC6bPUqHf9iQ
+        uuid: Compendium.pf1.class-abilities.Item.YmWKyC6bPUqHf9iQ
       - level: 1
-        uuid: Compendium.pf1.class-abilities.xYuyemfGIFp0a97P
+        uuid: Compendium.pf1.class-abilities.Item.xYuyemfGIFp0a97P
       - level: 1
-        uuid: Compendium.pf1.class-abilities.caNEmbCtoHA7NYtZ
+        uuid: Compendium.pf1.class-abilities.Item.caNEmbCtoHA7NYtZ
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
       - level: 2
-        uuid: Compendium.pf1.class-abilities.Aj7SwIo94HfcpR9R
+        uuid: Compendium.pf1.class-abilities.Item.Aj7SwIo94HfcpR9R
       - level: 4
-        uuid: Compendium.pf1.class-abilities.AaZ3OdpKFsMC6dFg
+        uuid: Compendium.pf1.class-abilities.Item.AaZ3OdpKFsMC6dFg
       - level: 5
         uuid: Compendium.pf1.class-abilities.Item.5lDEyC6WejFyTEho
       - level: 6
-        uuid: Compendium.pf1.class-abilities.Jw6BEoNMBxfSN4cu
+        uuid: Compendium.pf1.class-abilities.Item.Jw6BEoNMBxfSN4cu
       - level: 8
-        uuid: Compendium.pf1.class-abilities.NAso2tQYl5bBfL1O
+        uuid: Compendium.pf1.class-abilities.Item.NAso2tQYl5bBfL1O
       - level: 10
-        uuid: Compendium.pf1.class-abilities.r5dE8fMdwjLVCHma
+        uuid: Compendium.pf1.class-abilities.Item.r5dE8fMdwjLVCHma
       - level: 12
-        uuid: Compendium.pf1.class-abilities.81XUmdEI8Yr0UXeG
+        uuid: Compendium.pf1.class-abilities.Item.81XUmdEI8Yr0UXeG
       - level: 14
-        uuid: Compendium.pf1.class-abilities.ZF6FlGlFJRaiO4OH
+        uuid: Compendium.pf1.class-abilities.Item.ZF6FlGlFJRaiO4OH
       - level: 16
-        uuid: Compendium.pf1.class-abilities.CW99G919xJkrIWAu
+        uuid: Compendium.pf1.class-abilities.Item.CW99G919xJkrIWAu
       - level: 18
-        uuid: Compendium.pf1.class-abilities.ew7BBQtX2HrVhxOu
+        uuid: Compendium.pf1.class-abilities.Item.ew7BBQtX2HrVhxOu
       - level: 20
-        uuid: Compendium.pf1.class-abilities.jXEgYhQCj2o1fAVZ
+        uuid: Compendium.pf1.class-abilities.Item.jXEgYhQCj2o1fAVZ
   savingThrows:
     will:
       value: high

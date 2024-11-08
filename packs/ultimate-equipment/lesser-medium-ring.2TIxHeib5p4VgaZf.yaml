@@ -1,5 +1,7 @@
 _id: 2TIxHeib5p4VgaZf
 _key: '!tables!2TIxHeib5p4VgaZf'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

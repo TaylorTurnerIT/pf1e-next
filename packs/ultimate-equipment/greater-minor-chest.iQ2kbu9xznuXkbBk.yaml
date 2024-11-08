@@ -1,5 +1,7 @@
 _id: iQ2kbu9xznuXkbBk
 _key: '!tables!iQ2kbu9xznuXkbBk'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

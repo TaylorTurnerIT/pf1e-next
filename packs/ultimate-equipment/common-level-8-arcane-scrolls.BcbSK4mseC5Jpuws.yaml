@@ -1,5 +1,7 @@
 _id: BcbSK4mseC5Jpuws
 _key: '!tables!BcbSK4mseC5Jpuws'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

@@ -1,5 +1,7 @@
 _id: MXcM0LRMBPbUSR6I
 _key: '!tables!MXcM0LRMBPbUSR6I'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

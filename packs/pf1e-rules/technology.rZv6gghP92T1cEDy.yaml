@@ -1,9 +1,13 @@
 _id: rZv6gghP92T1cEDy
 _key: '!journal!rZv6gghP92T1cEDy'
+_stats:
+  coreVersion: '12.331'
 name: Technology
 pages:
   - _id: mTkj156p3HIRVBEd
     _key: '!journal.pages!rZv6gghP92T1cEDy.mTkj156p3HIRVBEd'
+    _stats:
+      coreVersion: '12.331'
     name: Technological Hazards
     sort: 100000
     text:
@@ -136,6 +140,8 @@ pages:
     type: text
   - _id: 605z6x691P00ERMn
     _key: '!journal.pages!rZv6gghP92T1cEDy.605z6x691P00ERMn'
+    _stats:
+      coreVersion: '12.331'
     name: Technological Equipment
     sort: 400000
     text:

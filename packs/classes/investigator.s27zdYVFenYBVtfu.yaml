@@ -75,31 +75,31 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.nKbyztRQCU5XMbbs
+        uuid: Compendium.pf1.class-abilities.Item.nKbyztRQCU5XMbbs
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.gotW1ETzGrrwVtk2
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.pEODJDoTk7uhCZY7
       - level: 2
-        uuid: Compendium.pf1.class-abilities.C7UgLJt7yRHnAqyG
+        uuid: Compendium.pf1.class-abilities.Item.C7UgLJt7yRHnAqyG
       - level: 2
-        uuid: Compendium.pf1.class-abilities.2qcz39w9O2Qlms0Q
+        uuid: Compendium.pf1.class-abilities.Item.2qcz39w9O2Qlms0Q
       - level: 3
-        uuid: Compendium.pf1.class-abilities.AOnFqb1h3gXbFUup
+        uuid: Compendium.pf1.class-abilities.Item.AOnFqb1h3gXbFUup
       - level: 3
-        uuid: Compendium.pf1.class-abilities.rJBdkI8mlJBNWcU2
+        uuid: Compendium.pf1.class-abilities.Item.rJBdkI8mlJBNWcU2
       - level: 3
-        uuid: Compendium.pf1.class-abilities.BoEkMviJrW0PKmhj
+        uuid: Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj
       - level: 4
-        uuid: Compendium.pf1.class-abilities.nVwveeNV71Bg7YnY
+        uuid: Compendium.pf1.class-abilities.Item.nVwveeNV71Bg7YnY
       - level: 4
-        uuid: Compendium.pf1.class-abilities.3WsfpUeW7oe4GOuh
+        uuid: Compendium.pf1.class-abilities.Item.3WsfpUeW7oe4GOuh
       - level: 4
-        uuid: Compendium.pf1.class-abilities.kEVqxs23oyNDxbc1
+        uuid: Compendium.pf1.class-abilities.Item.kEVqxs23oyNDxbc1
       - level: 11
-        uuid: Compendium.pf1.class-abilities.tflIOhX6ukxtwXLx
+        uuid: Compendium.pf1.class-abilities.Item.tflIOhX6ukxtwXLx
       - level: 20
-        uuid: Compendium.pf1.class-abilities.H2Iac6ELVKBU6Ayu
+        uuid: Compendium.pf1.class-abilities.Item.H2Iac6ELVKBU6Ayu
     supplements: []
   savingThrows:
     ref:

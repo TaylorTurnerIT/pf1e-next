@@ -39,17 +39,17 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.CV8BsY3ciUb9TA1Y
+        uuid: Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y
       - level: 2
-        uuid: Compendium.pf1.class-abilities.h0Brxw6khcjlEf1T
+        uuid: Compendium.pf1.class-abilities.Item.h0Brxw6khcjlEf1T
       - level: 3
-        uuid: Compendium.pf1.class-abilities.5JFfSqLMCpbRmERa
+        uuid: Compendium.pf1.class-abilities.Item.5JFfSqLMCpbRmERa
       - level: 5
-        uuid: Compendium.pf1.class-abilities.RzEzudurxQFirFoF
+        uuid: Compendium.pf1.class-abilities.Item.RzEzudurxQFirFoF
       - level: 7
         uuid: Compendium.pf1.class-abilities.Item.iqeyCQIIVnNt0p3h
       - level: 20
-        uuid: Compendium.pf1.class-abilities.McXAM1BoPHZLO1n4
+        uuid: Compendium.pf1.class-abilities.Item.McXAM1BoPHZLO1n4
   savingThrows:
     fort:
       value: high

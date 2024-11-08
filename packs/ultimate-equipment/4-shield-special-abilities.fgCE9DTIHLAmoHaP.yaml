@@ -1,5 +1,7 @@
 _id: fgCE9DTIHLAmoHaP
 _key: '!tables!fgCE9DTIHLAmoHaP'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

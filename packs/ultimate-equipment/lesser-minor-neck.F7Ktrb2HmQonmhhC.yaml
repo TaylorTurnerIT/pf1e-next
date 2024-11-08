@@ -1,5 +1,7 @@
 _id: F7Ktrb2HmQonmhhC
 _key: '!tables!F7Ktrb2HmQonmhhC'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

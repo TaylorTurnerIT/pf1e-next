@@ -63,33 +63,33 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.F7PCKVItCxiXoBi6
+        uuid: Compendium.pf1.class-abilities.Item.F7PCKVItCxiXoBi6
       - level: 1
-        uuid: Compendium.pf1.class-abilities.Zpd2gNTIy9U84n79
+        uuid: Compendium.pf1.class-abilities.Item.Zpd2gNTIy9U84n79
       - level: 1
-        uuid: Compendium.pf1.class-abilities.dv8TDGs9c7h4awY2
+        uuid: Compendium.pf1.class-abilities.Item.dv8TDGs9c7h4awY2
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.9gvFwUkOjHBEPxB7
       - level: 2
-        uuid: Compendium.pf1.class-abilities.mMVzwNJo1A7g7TO4
+        uuid: Compendium.pf1.class-abilities.Item.mMVzwNJo1A7g7TO4
       - level: 2
-        uuid: Compendium.pf1.class-abilities.oI2zqavECPLFkIHv
+        uuid: Compendium.pf1.class-abilities.Item.oI2zqavECPLFkIHv
       - level: 4
-        uuid: Compendium.pf1.class-abilities.lkVGkpsywFpdtoIs
+        uuid: Compendium.pf1.class-abilities.Item.lkVGkpsywFpdtoIs
       - level: 5
         uuid: Compendium.pf1.class-abilities.Item.5lDEyC6WejFyTEho
       - level: 5
-        uuid: Compendium.pf1.class-abilities.kVqL3rw5mcAMhiEq
+        uuid: Compendium.pf1.class-abilities.Item.kVqL3rw5mcAMhiEq
       - level: 8
-        uuid: Compendium.pf1.class-abilities.GH57XmJVGC97z6hM
+        uuid: Compendium.pf1.class-abilities.Item.GH57XmJVGC97z6hM
       - level: 8
-        uuid: Compendium.pf1.class-abilities.FE7Ab3fEPntAwdNw
+        uuid: Compendium.pf1.class-abilities.Item.FE7Ab3fEPntAwdNw
       - level: 12
-        uuid: Compendium.pf1.class-abilities.y5VEa0kjV1UKYnZW
+        uuid: Compendium.pf1.class-abilities.Item.y5VEa0kjV1UKYnZW
       - level: 16
-        uuid: Compendium.pf1.class-abilities.OpfGzOdY5kGrK3fA
+        uuid: Compendium.pf1.class-abilities.Item.OpfGzOdY5kGrK3fA
       - level: 20
-        uuid: Compendium.pf1.class-abilities.0R8c0js1gWlCtbCY
+        uuid: Compendium.pf1.class-abilities.Item.0R8c0js1gWlCtbCY
   savingThrows:
     fort:
       value: high

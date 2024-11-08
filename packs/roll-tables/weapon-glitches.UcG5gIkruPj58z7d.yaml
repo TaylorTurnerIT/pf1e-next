@@ -1,5 +1,7 @@
 _id: UcG5gIkruPj58z7d
 _key: '!tables!UcG5gIkruPj58z7d'
+_stats:
+  coreVersion: '12.331'
 description: >-
   <p>Weapons used to make more than one attack in a turn might glitch multiple
   times during that turn.</p>

@@ -1,9 +1,13 @@
 _id: pq1DpUWzXjWih8g2
 _key: '!journal!pq1DpUWzXjWih8g2'
+_stats:
+  coreVersion: '12.331'
 name: Combat
 pages:
   - _id: BCVeQKP4LwBz6rCq
     _key: '!journal.pages!pq1DpUWzXjWih8g2.BCVeQKP4LwBz6rCq'
+    _stats:
+      coreVersion: '12.331'
     name: Attacks of Opportunity
     sort: 100000
     text:

@@ -53,9 +53,9 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.vVkKDPniD09W5JgO
+        uuid: Compendium.pf1.class-abilities.Item.vVkKDPniD09W5JgO
       - level: 1
-        uuid: Compendium.pf1.class-abilities.F5mCXQR9VZfKfpTH
+        uuid: Compendium.pf1.class-abilities.Item.F5mCXQR9VZfKfpTH
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
       - level: 3

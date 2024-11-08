@@ -54,19 +54,19 @@ system:
   links:
     classAssociations:
       - level: 1
-        uuid: Compendium.pf1.class-abilities.CtDtLshBC8pc64JV
+        uuid: Compendium.pf1.class-abilities.Item.CtDtLshBC8pc64JV
       - level: 1
-        uuid: Compendium.pf1.class-abilities.A1QrvmpPlh7SuixM
+        uuid: Compendium.pf1.class-abilities.Item.A1QrvmpPlh7SuixM
       - level: 1
-        uuid: Compendium.pf1.class-abilities.jkigrVeg3TUKg0Gy
+        uuid: Compendium.pf1.class-abilities.Item.jkigrVeg3TUKg0Gy
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.WyrFeMHvGdFsFQKU
       - level: 11
-        uuid: Compendium.pf1.class-abilities.US5ZPnvMTejXFcBZ
+        uuid: Compendium.pf1.class-abilities.Item.US5ZPnvMTejXFcBZ
       - level: 20
-        uuid: Compendium.pf1.class-abilities.KUwXUOcHG054iBHQ
+        uuid: Compendium.pf1.class-abilities.Item.KUwXUOcHG054iBHQ
     supplements: []
   savingThrows:
     will:

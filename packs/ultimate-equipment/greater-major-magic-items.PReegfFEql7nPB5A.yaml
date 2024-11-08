@@ -1,5 +1,7 @@
 _id: PReegfFEql7nPB5A
 _key: '!tables!PReegfFEql7nPB5A'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

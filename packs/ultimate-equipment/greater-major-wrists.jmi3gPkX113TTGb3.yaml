@@ -1,5 +1,7 @@
 _id: jmi3gPkX113TTGb3
 _key: '!tables!jmi3gPkX113TTGb3'
+_stats:
+  coreVersion: '12.331'
 description: ''
 displayRoll: true
 formula: 1d100

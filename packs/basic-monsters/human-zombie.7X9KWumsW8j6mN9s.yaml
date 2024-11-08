@@ -3,6 +3,8 @@ _key: '!actors!7X9KWumsW8j6mN9s'
 effects:
   - _id: 7AODaqBgSrqmNPlI
     _key: '!actors.effects!7X9KWumsW8j6mN9s.7AODaqBgSrqmNPlI'
+    _stats:
+      coreVersion: '12.331'
     duration:
       startTime: 0
     flags:

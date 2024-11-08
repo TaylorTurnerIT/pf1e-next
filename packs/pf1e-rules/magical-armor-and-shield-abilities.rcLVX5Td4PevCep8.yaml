@@ -1,9 +1,13 @@
 _id: rcLVX5Td4PevCep8
 _key: '!journal!rcLVX5Td4PevCep8'
+_stats:
+  coreVersion: '12.331'
 name: Magical Armor and Shield Abilities
 pages:
   - _id: uOn5hVm1sjlXeVNc
     _key: '!journal.pages!rcLVX5Td4PevCep8.uOn5hVm1sjlXeVNc'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -28,6 +32,8 @@ pages:
     type: text
   - _id: hJxmKwd5P3f6XxTW
     _key: '!journal.pages!rcLVX5Td4PevCep8.hJxmKwd5P3f6XxTW'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -58,6 +64,8 @@ pages:
     type: text
   - _id: 5SnTy03gzNQM5OIj
     _key: '!journal.pages!rcLVX5Td4PevCep8.5SnTy03gzNQM5OIj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -88,6 +96,8 @@ pages:
     type: text
   - _id: FiMsGoQiPmiSD7FM
     _key: '!journal.pages!rcLVX5Td4PevCep8.FiMsGoQiPmiSD7FM'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -118,6 +128,8 @@ pages:
     type: text
   - _id: aVifnAzTPskgeFLf
     _key: '!journal.pages!rcLVX5Td4PevCep8.aVifnAzTPskgeFLf'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -141,6 +153,8 @@ pages:
     type: text
   - _id: vkHZD4DKTYp9bxq3
     _key: '!journal.pages!rcLVX5Td4PevCep8.vkHZD4DKTYp9bxq3'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -164,6 +178,8 @@ pages:
     type: text
   - _id: ukccdHr6ve1ZTMpm
     _key: '!journal.pages!rcLVX5Td4PevCep8.ukccdHr6ve1ZTMpm'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -187,6 +203,8 @@ pages:
     type: text
   - _id: EomrOsyrImZr89GT
     _key: '!journal.pages!rcLVX5Td4PevCep8.EomrOsyrImZr89GT'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -224,6 +242,8 @@ pages:
     type: text
   - _id: L36xdNQngSVDErlU
     _key: '!journal.pages!rcLVX5Td4PevCep8.L36xdNQngSVDErlU'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -250,6 +270,8 @@ pages:
     type: text
   - _id: q5yCUIFVSc83rkHj
     _key: '!journal.pages!rcLVX5Td4PevCep8.q5yCUIFVSc83rkHj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -277,6 +299,8 @@ pages:
     type: text
   - _id: oZBIMQBbxrpvyZWB
     _key: '!journal.pages!rcLVX5Td4PevCep8.oZBIMQBbxrpvyZWB'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -290,6 +314,8 @@ pages:
     type: text
   - _id: K1K1HDKfqJtZ9SDj
     _key: '!journal.pages!rcLVX5Td4PevCep8.K1K1HDKfqJtZ9SDj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -316,6 +342,8 @@ pages:
     type: text
   - _id: KBzpHPQL8NyHuT3w
     _key: '!journal.pages!rcLVX5Td4PevCep8.KBzpHPQL8NyHuT3w'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -346,6 +374,8 @@ pages:
     type: text
   - _id: IidWkh5BoJqkkIAL
     _key: '!journal.pages!rcLVX5Td4PevCep8.IidWkh5BoJqkkIAL'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -374,6 +404,8 @@ pages:
     type: text
   - _id: iZ7dTm9s5HWJua3x
     _key: '!journal.pages!rcLVX5Td4PevCep8.iZ7dTm9s5HWJua3x'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -400,6 +432,8 @@ pages:
     type: text
   - _id: FM3R9xL7vfEM9qvL
     _key: '!journal.pages!rcLVX5Td4PevCep8.FM3R9xL7vfEM9qvL'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -428,6 +462,8 @@ pages:
     type: text
   - _id: kTRejoF1yOosQ2Fw
     _key: '!journal.pages!rcLVX5Td4PevCep8.kTRejoF1yOosQ2Fw'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -451,6 +487,8 @@ pages:
     type: text
   - _id: ieea9sGFvak9SYKb
     _key: '!journal.pages!rcLVX5Td4PevCep8.ieea9sGFvak9SYKb'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -474,6 +512,8 @@ pages:
     type: text
   - _id: jqb6qV5wfJTBIpgr
     _key: '!journal.pages!rcLVX5Td4PevCep8.jqb6qV5wfJTBIpgr'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -499,6 +539,8 @@ pages:
     type: text
   - _id: 5m5CM1cY0hbMoXmi
     _key: '!journal.pages!rcLVX5Td4PevCep8.5m5CM1cY0hbMoXmi'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -527,6 +569,8 @@ pages:
     type: text
   - _id: gUlCd7zP3sDwZ7HE
     _key: '!journal.pages!rcLVX5Td4PevCep8.gUlCd7zP3sDwZ7HE'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -553,6 +597,8 @@ pages:
     type: text
   - _id: AjwHFadgYryjLExA
     _key: '!journal.pages!rcLVX5Td4PevCep8.AjwHFadgYryjLExA'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -585,6 +631,8 @@ pages:
     type: text
   - _id: UvI4gVb90U4CUngD
     _key: '!journal.pages!rcLVX5Td4PevCep8.UvI4gVb90U4CUngD'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -612,6 +660,8 @@ pages:
     type: text
   - _id: V8F4HBzr97cCLkUp
     _key: '!journal.pages!rcLVX5Td4PevCep8.V8F4HBzr97cCLkUp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -641,6 +691,8 @@ pages:
     type: text
   - _id: IfcjhmZNJyvhXXsB
     _key: '!journal.pages!rcLVX5Td4PevCep8.IfcjhmZNJyvhXXsB'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -665,6 +717,8 @@ pages:
     type: text
   - _id: iKh8hrOoGUxPRsMD
     _key: '!journal.pages!rcLVX5Td4PevCep8.iKh8hrOoGUxPRsMD'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -701,6 +755,8 @@ pages:
     type: text
   - _id: KUdK3cT3jJlT7xvX
     _key: '!journal.pages!rcLVX5Td4PevCep8.KUdK3cT3jJlT7xvX'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -726,6 +782,8 @@ pages:
     type: text
   - _id: RGJLByPx7h43KaSv
     _key: '!journal.pages!rcLVX5Td4PevCep8.RGJLByPx7h43KaSv'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -753,6 +811,8 @@ pages:
     type: text
   - _id: ZQLKAUENbLwodHEk
     _key: '!journal.pages!rcLVX5Td4PevCep8.ZQLKAUENbLwodHEk'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -778,6 +838,8 @@ pages:
     type: text
   - _id: UoPXcszGfj9sERVX
     _key: '!journal.pages!rcLVX5Td4PevCep8.UoPXcszGfj9sERVX'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -804,6 +866,8 @@ pages:
     type: text
   - _id: T0HYGe406MCLN1sX
     _key: '!journal.pages!rcLVX5Td4PevCep8.T0HYGe406MCLN1sX'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -833,6 +897,8 @@ pages:
     type: text
   - _id: bJ3mJkXwY6QyXHCC
     _key: '!journal.pages!rcLVX5Td4PevCep8.bJ3mJkXwY6QyXHCC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -867,6 +933,8 @@ pages:
     type: text
   - _id: YYLwf30pNAbVZa8A
     _key: '!journal.pages!rcLVX5Td4PevCep8.YYLwf30pNAbVZa8A'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -897,6 +965,8 @@ pages:
     type: text
   - _id: ev11gaumuT3qeUMX
     _key: '!journal.pages!rcLVX5Td4PevCep8.ev11gaumuT3qeUMX'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -925,6 +995,8 @@ pages:
     type: text
   - _id: ZnS6bMpjXTqwh1eF
     _key: '!journal.pages!rcLVX5Td4PevCep8.ZnS6bMpjXTqwh1eF'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -956,6 +1028,8 @@ pages:
     type: text
   - _id: m797phOLayW08sG7
     _key: '!journal.pages!rcLVX5Td4PevCep8.m797phOLayW08sG7'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -982,6 +1056,8 @@ pages:
     type: text
   - _id: Eow9p5leTc6bqr1Y
     _key: '!journal.pages!rcLVX5Td4PevCep8.Eow9p5leTc6bqr1Y'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1014,6 +1090,8 @@ pages:
     type: text
   - _id: s3lywLQE8eHhM2JW
     _key: '!journal.pages!rcLVX5Td4PevCep8.s3lywLQE8eHhM2JW'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1037,6 +1115,8 @@ pages:
     type: text
   - _id: Ag1VGu2UbHMVT3uY
     _key: '!journal.pages!rcLVX5Td4PevCep8.Ag1VGu2UbHMVT3uY'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1063,6 +1143,8 @@ pages:
     type: text
   - _id: H2Gw1RjD3BXUvykD
     _key: '!journal.pages!rcLVX5Td4PevCep8.H2Gw1RjD3BXUvykD'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1085,6 +1167,8 @@ pages:
     type: text
   - _id: nqFphYPhqb6Rb17h
     _key: '!journal.pages!rcLVX5Td4PevCep8.nqFphYPhqb6Rb17h'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1110,6 +1194,8 @@ pages:
     type: text
   - _id: odZA1rCtz9YIQ1uX
     _key: '!journal.pages!rcLVX5Td4PevCep8.odZA1rCtz9YIQ1uX'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1141,6 +1227,8 @@ pages:
     type: text
   - _id: 6qpJZajTO6MB364K
     _key: '!journal.pages!rcLVX5Td4PevCep8.6qpJZajTO6MB364K'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1166,6 +1254,8 @@ pages:
     type: text
   - _id: 4fBYi9JBhVEH2k1S
     _key: '!journal.pages!rcLVX5Td4PevCep8.4fBYi9JBhVEH2k1S'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1191,6 +1281,8 @@ pages:
     type: text
   - _id: HOVo0mjjjHssBzTr
     _key: '!journal.pages!rcLVX5Td4PevCep8.HOVo0mjjjHssBzTr'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1216,6 +1308,8 @@ pages:
     type: text
   - _id: 05Vumz4U5MFIYJFI
     _key: '!journal.pages!rcLVX5Td4PevCep8.05Vumz4U5MFIYJFI'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1241,6 +1335,8 @@ pages:
     type: text
   - _id: 4bhAO6ws6wdvh937
     _key: '!journal.pages!rcLVX5Td4PevCep8.4bhAO6ws6wdvh937'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1266,6 +1362,8 @@ pages:
     type: text
   - _id: 94J5ZX2huC0Bq2sN
     _key: '!journal.pages!rcLVX5Td4PevCep8.94J5ZX2huC0Bq2sN'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1292,6 +1390,8 @@ pages:
     type: text
   - _id: pHP0xbOMXhlU6RW0
     _key: '!journal.pages!rcLVX5Td4PevCep8.pHP0xbOMXhlU6RW0'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1321,6 +1421,8 @@ pages:
     type: text
   - _id: dJwdpRWqXZgHWCOC
     _key: '!journal.pages!rcLVX5Td4PevCep8.dJwdpRWqXZgHWCOC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1348,6 +1450,8 @@ pages:
     type: text
   - _id: yiNYO6EyQCKQZWHC
     _key: '!journal.pages!rcLVX5Td4PevCep8.yiNYO6EyQCKQZWHC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1373,6 +1477,8 @@ pages:
     type: text
   - _id: MAtMPqAVpOajhg2P
     _key: '!journal.pages!rcLVX5Td4PevCep8.MAtMPqAVpOajhg2P'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1401,6 +1507,8 @@ pages:
     type: text
   - _id: j9wRatnC0kW3Hs6v
     _key: '!journal.pages!rcLVX5Td4PevCep8.j9wRatnC0kW3Hs6v'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1437,6 +1545,8 @@ pages:
     type: text
   - _id: iRWTmc7yIW5cP1Gi
     _key: '!journal.pages!rcLVX5Td4PevCep8.iRWTmc7yIW5cP1Gi'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1480,6 +1590,8 @@ pages:
     type: text
   - _id: gtECHzEmD12mIe7k
     _key: '!journal.pages!rcLVX5Td4PevCep8.gtECHzEmD12mIe7k'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1506,6 +1618,8 @@ pages:
     type: text
   - _id: kfqxH1yM3ozi9AFE
     _key: '!journal.pages!rcLVX5Td4PevCep8.kfqxH1yM3ozi9AFE'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1530,6 +1644,8 @@ pages:
     type: text
   - _id: WLneFRNW4H09FZWN
     _key: '!journal.pages!rcLVX5Td4PevCep8.WLneFRNW4H09FZWN'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1557,6 +1673,8 @@ pages:
     type: text
   - _id: EtYbMbftJhW9gDY0
     _key: '!journal.pages!rcLVX5Td4PevCep8.EtYbMbftJhW9gDY0'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1580,6 +1698,8 @@ pages:
     type: text
   - _id: dqum2u8YuXqsHNOW
     _key: '!journal.pages!rcLVX5Td4PevCep8.dqum2u8YuXqsHNOW'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1615,6 +1735,8 @@ pages:
     type: text
   - _id: IvA6JdGvqLzFGRaT
     _key: '!journal.pages!rcLVX5Td4PevCep8.IvA6JdGvqLzFGRaT'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1642,6 +1764,8 @@ pages:
     type: text
   - _id: M4OAKrwOCj4cWvLf
     _key: '!journal.pages!rcLVX5Td4PevCep8.M4OAKrwOCj4cWvLf'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1670,6 +1794,8 @@ pages:
     type: text
   - _id: Kop2kkWgCwnwXkjf
     _key: '!journal.pages!rcLVX5Td4PevCep8.Kop2kkWgCwnwXkjf'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1698,6 +1824,8 @@ pages:
     type: text
   - _id: nr42pdhFczNqty05
     _key: '!journal.pages!rcLVX5Td4PevCep8.nr42pdhFczNqty05'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1728,6 +1856,8 @@ pages:
     type: text
   - _id: A1A4Ou5Krw8MmJk2
     _key: '!journal.pages!rcLVX5Td4PevCep8.A1A4Ou5Krw8MmJk2'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1759,6 +1889,8 @@ pages:
     type: text
   - _id: MnjY8bnrwyN9EVCP
     _key: '!journal.pages!rcLVX5Td4PevCep8.MnjY8bnrwyN9EVCP'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1792,6 +1924,8 @@ pages:
     type: text
   - _id: 9OXd6Q0RpYVvIHzH
     _key: '!journal.pages!rcLVX5Td4PevCep8.9OXd6Q0RpYVvIHzH'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1823,6 +1957,8 @@ pages:
     type: text
   - _id: nOxOSpAXDgv2Xca8
     _key: '!journal.pages!rcLVX5Td4PevCep8.nOxOSpAXDgv2Xca8'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1853,6 +1989,8 @@ pages:
     type: text
   - _id: q0ZqCk3BmOUn4RdC
     _key: '!journal.pages!rcLVX5Td4PevCep8.q0ZqCk3BmOUn4RdC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1876,6 +2014,8 @@ pages:
     type: text
   - _id: pZ1LuzSQsSbOCOnI
     _key: '!journal.pages!rcLVX5Td4PevCep8.pZ1LuzSQsSbOCOnI'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1908,6 +2048,8 @@ pages:
     type: text
   - _id: rTAzjxsjzuaDB7OM
     _key: '!journal.pages!rcLVX5Td4PevCep8.rTAzjxsjzuaDB7OM'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1934,6 +2076,8 @@ pages:
     type: text
   - _id: rcCJq8waMzxzpV9V
     _key: '!journal.pages!rcLVX5Td4PevCep8.rcCJq8waMzxzpV9V'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1961,6 +2105,8 @@ pages:
     type: text
   - _id: WYfF4WHHoYipSRBG
     _key: '!journal.pages!rcLVX5Td4PevCep8.WYfF4WHHoYipSRBG'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -1989,6 +2135,8 @@ pages:
     type: text
   - _id: 3x3aNmmaVwB2wltD
     _key: '!journal.pages!rcLVX5Td4PevCep8.3x3aNmmaVwB2wltD'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2017,6 +2165,8 @@ pages:
     type: text
   - _id: MEjrWBEU1TttwmWg
     _key: '!journal.pages!rcLVX5Td4PevCep8.MEjrWBEU1TttwmWg'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2043,6 +2193,8 @@ pages:
     type: text
   - _id: mEtbMCBkT1lKeykx
     _key: '!journal.pages!rcLVX5Td4PevCep8.mEtbMCBkT1lKeykx'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2072,6 +2224,8 @@ pages:
     type: text
   - _id: BrzAdfuzVjFi0HKP
     _key: '!journal.pages!rcLVX5Td4PevCep8.BrzAdfuzVjFi0HKP'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2103,6 +2257,8 @@ pages:
     type: text
   - _id: VSBhdtAHPuUSLCkz
     _key: '!journal.pages!rcLVX5Td4PevCep8.VSBhdtAHPuUSLCkz'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2132,6 +2288,8 @@ pages:
     type: text
   - _id: lobTrKEenbEYloZa
     _key: '!journal.pages!rcLVX5Td4PevCep8.lobTrKEenbEYloZa'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2159,6 +2317,8 @@ pages:
     type: text
   - _id: QOSmdly52HWgSwMB
     _key: '!journal.pages!rcLVX5Td4PevCep8.QOSmdly52HWgSwMB'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2183,6 +2343,8 @@ pages:
     type: text
   - _id: 0km1euGnreaBGPoR
     _key: '!journal.pages!rcLVX5Td4PevCep8.0km1euGnreaBGPoR'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2206,6 +2368,8 @@ pages:
     type: text
   - _id: KB7CMdJ5NBdJd3Gf
     _key: '!journal.pages!rcLVX5Td4PevCep8.KB7CMdJ5NBdJd3Gf'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2229,6 +2393,8 @@ pages:
     type: text
   - _id: r11ZwByR6OSBDuAO
     _key: '!journal.pages!rcLVX5Td4PevCep8.r11ZwByR6OSBDuAO'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2253,6 +2419,8 @@ pages:
     type: text
   - _id: cZIklwGYqbQ8oFr9
     _key: '!journal.pages!rcLVX5Td4PevCep8.cZIklwGYqbQ8oFr9'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2276,6 +2444,8 @@ pages:
     type: text
   - _id: giNr9yQHNwuEvBty
     _key: '!journal.pages!rcLVX5Td4PevCep8.giNr9yQHNwuEvBty'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2299,6 +2469,8 @@ pages:
     type: text
   - _id: aEKNg5s4pRRMZ8dl
     _key: '!journal.pages!rcLVX5Td4PevCep8.aEKNg5s4pRRMZ8dl'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2326,6 +2498,8 @@ pages:
     type: text
   - _id: MVtf1ZTqsZXgT4Pi
     _key: '!journal.pages!rcLVX5Td4PevCep8.MVtf1ZTqsZXgT4Pi'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2348,6 +2522,8 @@ pages:
     type: text
   - _id: UJy2InDcMYeGVwHp
     _key: '!journal.pages!rcLVX5Td4PevCep8.UJy2InDcMYeGVwHp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2370,6 +2546,8 @@ pages:
     type: text
   - _id: Vsx5PhCSFPRTvN56
     _key: '!journal.pages!rcLVX5Td4PevCep8.Vsx5PhCSFPRTvN56'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2392,6 +2570,8 @@ pages:
     type: text
   - _id: 5XR3sJTBAtf1RjXp
     _key: '!journal.pages!rcLVX5Td4PevCep8.5XR3sJTBAtf1RjXp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2414,6 +2594,8 @@ pages:
     type: text
   - _id: eG5VYDZMwHiiZatJ
     _key: '!journal.pages!rcLVX5Td4PevCep8.eG5VYDZMwHiiZatJ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2445,6 +2627,8 @@ pages:
     type: text
   - _id: 7yz6NR81JYTu6lAg
     _key: '!journal.pages!rcLVX5Td4PevCep8.7yz6NR81JYTu6lAg'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2474,6 +2658,8 @@ pages:
     type: text
   - _id: 4fzzaZEVKL08ZhT6
     _key: '!journal.pages!rcLVX5Td4PevCep8.4fzzaZEVKL08ZhT6'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2501,6 +2687,8 @@ pages:
     type: text
   - _id: gabXAF0Ne8HdlGKQ
     _key: '!journal.pages!rcLVX5Td4PevCep8.gabXAF0Ne8HdlGKQ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2528,6 +2716,8 @@ pages:
     type: text
   - _id: 0DXr1O5UTw2ydaSH
     _key: '!journal.pages!rcLVX5Td4PevCep8.0DXr1O5UTw2ydaSH'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2556,6 +2746,8 @@ pages:
     type: text
   - _id: I6o6jQprTxotSwm9
     _key: '!journal.pages!rcLVX5Td4PevCep8.I6o6jQprTxotSwm9'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2593,6 +2785,8 @@ pages:
     type: text
   - _id: KNEQ4pHtkUpHnQyI
     _key: '!journal.pages!rcLVX5Td4PevCep8.KNEQ4pHtkUpHnQyI'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2621,6 +2815,8 @@ pages:
     type: text
   - _id: GcnniiBOrpG3xiDB
     _key: '!journal.pages!rcLVX5Td4PevCep8.GcnniiBOrpG3xiDB'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2654,6 +2850,8 @@ pages:
     type: text
   - _id: gHgbldIIUMdtOIjp
     _key: '!journal.pages!rcLVX5Td4PevCep8.gHgbldIIUMdtOIjp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2679,6 +2877,8 @@ pages:
     type: text
   - _id: GYskOwalJynvh2ul
     _key: '!journal.pages!rcLVX5Td4PevCep8.GYskOwalJynvh2ul'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2703,6 +2903,8 @@ pages:
     type: text
   - _id: nQGMpWEwBKggrsaO
     _key: '!journal.pages!rcLVX5Td4PevCep8.nQGMpWEwBKggrsaO'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2733,6 +2935,8 @@ pages:
     type: text
   - _id: Sba3k4J0WCAOIcM4
     _key: '!journal.pages!rcLVX5Td4PevCep8.Sba3k4J0WCAOIcM4'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2763,6 +2967,8 @@ pages:
     type: text
   - _id: 3NNqck6IfEYbmXGp
     _key: '!journal.pages!rcLVX5Td4PevCep8.3NNqck6IfEYbmXGp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2790,6 +2996,8 @@ pages:
     type: text
   - _id: fOqthIcZeZp8O6GY
     _key: '!journal.pages!rcLVX5Td4PevCep8.fOqthIcZeZp8O6GY'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2821,6 +3029,8 @@ pages:
     type: text
   - _id: rNhyUD9tjbQVEnYn
     _key: '!journal.pages!rcLVX5Td4PevCep8.rNhyUD9tjbQVEnYn'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2857,6 +3067,8 @@ pages:
     type: text
   - _id: X74tmhvFW4386jwX
     _key: '!journal.pages!rcLVX5Td4PevCep8.X74tmhvFW4386jwX'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2887,6 +3099,8 @@ pages:
     type: text
   - _id: oIAOqUo2lXkgF6yI
     _key: '!journal.pages!rcLVX5Td4PevCep8.oIAOqUo2lXkgF6yI'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2917,6 +3131,8 @@ pages:
     type: text
   - _id: Y49nC3qFGw45fATu
     _key: '!journal.pages!rcLVX5Td4PevCep8.Y49nC3qFGw45fATu'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2942,6 +3158,8 @@ pages:
     type: text
   - _id: UaO1lluLr2FI1FK5
     _key: '!journal.pages!rcLVX5Td4PevCep8.UaO1lluLr2FI1FK5'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2969,6 +3187,8 @@ pages:
     type: text
   - _id: 2HeRlzKDrm1In82j
     _key: '!journal.pages!rcLVX5Td4PevCep8.2HeRlzKDrm1In82j'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -2995,6 +3215,8 @@ pages:
     type: text
   - _id: UAkuQ5jbQ1Ympjh7
     _key: '!journal.pages!rcLVX5Td4PevCep8.UAkuQ5jbQ1Ympjh7'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3028,6 +3250,8 @@ pages:
     type: text
   - _id: SWqj68E2x0RP4ulb
     _key: '!journal.pages!rcLVX5Td4PevCep8.SWqj68E2x0RP4ulb'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3041,6 +3265,8 @@ pages:
     type: text
   - _id: BK452nxyiJjtaoBQ
     _key: '!journal.pages!rcLVX5Td4PevCep8.BK452nxyiJjtaoBQ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3079,6 +3305,8 @@ pages:
     type: text
   - _id: 6hcux7nam1uhsfqB
     _key: '!journal.pages!rcLVX5Td4PevCep8.6hcux7nam1uhsfqB'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3112,6 +3340,8 @@ pages:
     type: text
   - _id: QzgVlSPxbCB6enEx
     _key: '!journal.pages!rcLVX5Td4PevCep8.QzgVlSPxbCB6enEx'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3141,6 +3371,8 @@ pages:
     type: text
   - _id: JciSiNMsBi5tvxPI
     _key: '!journal.pages!rcLVX5Td4PevCep8.JciSiNMsBi5tvxPI'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3171,6 +3403,8 @@ pages:
     type: text
   - _id: DbjLNTnxZPUncrH6
     _key: '!journal.pages!rcLVX5Td4PevCep8.DbjLNTnxZPUncrH6'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3197,6 +3431,8 @@ pages:
     type: text
   - _id: mJkRCbt3FWyqZ9dx
     _key: '!journal.pages!rcLVX5Td4PevCep8.mJkRCbt3FWyqZ9dx'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3227,6 +3463,8 @@ pages:
     type: text
   - _id: kCW6zsguxDP8BuPY
     _key: '!journal.pages!rcLVX5Td4PevCep8.kCW6zsguxDP8BuPY'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3251,6 +3489,8 @@ pages:
     type: text
   - _id: 1PS8AFLPNKGvBlm1
     _key: '!journal.pages!rcLVX5Td4PevCep8.1PS8AFLPNKGvBlm1'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3274,6 +3514,8 @@ pages:
     type: text
   - _id: kgQsKwinn1o1OJpp
     _key: '!journal.pages!rcLVX5Td4PevCep8.kgQsKwinn1o1OJpp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3302,6 +3544,8 @@ pages:
     type: text
   - _id: Di3cHHtdMPlUhUoF
     _key: '!journal.pages!rcLVX5Td4PevCep8.Di3cHHtdMPlUhUoF'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3330,6 +3574,8 @@ pages:
     type: text
   - _id: RSDcN1Cr9srXIVh1
     _key: '!journal.pages!rcLVX5Td4PevCep8.RSDcN1Cr9srXIVh1'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3361,6 +3607,8 @@ pages:
     type: text
   - _id: TvIAbVehwe5zXoCj
     _key: '!journal.pages!rcLVX5Td4PevCep8.TvIAbVehwe5zXoCj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3391,6 +3639,8 @@ pages:
     type: text
   - _id: Uu3QXS9uZgtLnk4P
     _key: '!journal.pages!rcLVX5Td4PevCep8.Uu3QXS9uZgtLnk4P'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3417,6 +3667,8 @@ pages:
     type: text
   - _id: GG5RYxcrctTm73UN
     _key: '!journal.pages!rcLVX5Td4PevCep8.GG5RYxcrctTm73UN'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3444,6 +3696,8 @@ pages:
     type: text
   - _id: ai5FAEq0oFNInzSK
     _key: '!journal.pages!rcLVX5Td4PevCep8.ai5FAEq0oFNInzSK'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3476,6 +3730,8 @@ pages:
     type: text
   - _id: ijCudLrMMr9JHpwC
     _key: '!journal.pages!rcLVX5Td4PevCep8.ijCudLrMMr9JHpwC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3502,6 +3758,8 @@ pages:
     type: text
   - _id: EAV1dFh7FYxqB9wn
     _key: '!journal.pages!rcLVX5Td4PevCep8.EAV1dFh7FYxqB9wn'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3528,6 +3786,8 @@ pages:
     type: text
   - _id: YNT7HFrBS2OTyDjl
     _key: '!journal.pages!rcLVX5Td4PevCep8.YNT7HFrBS2OTyDjl'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3567,6 +3827,8 @@ pages:
     type: text
   - _id: 2D6NaJ3Lbzq6lOHl
     _key: '!journal.pages!rcLVX5Td4PevCep8.2D6NaJ3Lbzq6lOHl'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3598,6 +3860,8 @@ pages:
     type: text
   - _id: C9rF5em5d4qQIkXC
     _key: '!journal.pages!rcLVX5Td4PevCep8.C9rF5em5d4qQIkXC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3631,6 +3895,8 @@ pages:
     type: text
   - _id: 1225dtSiswjnGhYW
     _key: '!journal.pages!rcLVX5Td4PevCep8.1225dtSiswjnGhYW'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3661,6 +3927,8 @@ pages:
     type: text
   - _id: p5QR5Kkfv3EsyfBl
     _key: '!journal.pages!rcLVX5Td4PevCep8.p5QR5Kkfv3EsyfBl'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3687,6 +3955,8 @@ pages:
     type: text
   - _id: ANyAfqvDkCdA7qkH
     _key: '!journal.pages!rcLVX5Td4PevCep8.ANyAfqvDkCdA7qkH'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3711,6 +3981,8 @@ pages:
     type: text
   - _id: 10FEqEl8IzLPgi2a
     _key: '!journal.pages!rcLVX5Td4PevCep8.10FEqEl8IzLPgi2a'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3737,6 +4009,8 @@ pages:
     type: text
   - _id: YmwFp7BbKaQAK9Qj
     _key: '!journal.pages!rcLVX5Td4PevCep8.YmwFp7BbKaQAK9Qj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3767,6 +4041,8 @@ pages:
     type: text
   - _id: mGMs4tGLsDVrVtXD
     _key: '!journal.pages!rcLVX5Td4PevCep8.mGMs4tGLsDVrVtXD'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3795,6 +4071,8 @@ pages:
     type: text
   - _id: KNMwu1l9WejheBBB
     _key: '!journal.pages!rcLVX5Td4PevCep8.KNMwu1l9WejheBBB'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
@@ -3827,6 +4105,8 @@ pages:
     type: text
   - _id: VVaE8O0zsyetwDqE
     _key: '!journal.pages!rcLVX5Td4PevCep8.VVaE8O0zsyetwDqE'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
