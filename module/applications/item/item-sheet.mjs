@@ -2100,13 +2100,12 @@ export class ItemSheetPF extends ItemSheet {
 
       const confirmed = getSkipActionPrompt()
         ? true
-        : await Dialog.confirm({
-            title: game.i18n.format("PF1.DeleteItemTitle", { name: action.name }),
+        : await foundry.applications.api.DialogV2.confirm({
+            window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: action.name }) },
+            classes: ["pf1-v2", "delete-action"],
             content: `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`,
-            yes: () => true,
-            no: () => false,
-            close: () => false,
             rejectClose: false,
+            modal: true, // Require dialog to be resolved
           });
 
       if (confirmed === true) {
