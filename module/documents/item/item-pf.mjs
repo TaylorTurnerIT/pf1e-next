@@ -257,6 +257,9 @@ export class ItemPF extends ItemBasePF {
   /**
    * Whether the item is tangible physical object in reality.
    *
+   * @remarks
+   * - You can utilize this with raw data via `CONFIG.Item.documentClasses[type]?.isPhysical`
+   *
    * @type {boolean}
    */
   static get isPhysical() {

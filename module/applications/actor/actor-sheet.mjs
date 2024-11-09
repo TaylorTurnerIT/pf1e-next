@@ -3220,24 +3220,37 @@ export class ActorSheetPF extends ActorSheet {
     itemData.sort = itemData.sort + 1_000;
 
     if (rename) {
-      // BUG: If unidentified item has same name, it won't be matched or modified
-      const searchUnusedName = (name) => {
+      // Build list of visible names in same general category.
+      const subType = itemData.system?.subType;
+      const relatedItems = this.actor.items.filter(
+        (i) =>
+          i.type === itemData.type &&
+          (subType ? subType === i.system?.subType : true) &&
+          (itemData.type === "spell" ? itemData.system.level === i.system.level : true)
+      );
+
+      const searchUnusedName = (name, existingNames) => {
+        name = name.replace(/\s+\(\d+\)$/, "");
         let iter = 1;
         let newName;
         do {
           iter += 1;
           newName = `${name} (${iter})`;
-        } while (this.actor.items.getName(newName));
+        } while (existingNames.has(newName));
         return newName;
       };
 
-      // Eliminate previous iterator
-      itemData.name = itemData.name.replace(/\s+\(\d+\)$/, "");
+      // Alter identified name
+      const identNames = new Set(relatedItems.map((i) => i.name)); // Explicit real name
+      itemData.name = searchUnusedName(itemData.name, identNames);
 
-      itemData.name = searchUnusedName(itemData.name);
+      // Alter unidentified name if it exists
+      const hasUnident = !!itemData.system.unidentified?.name;
+      if (hasUnident && CONFIG.Item.documentClasses[itemData.type]?.isPhysical) {
+        const unidentNames = new Set(relatedItems.map((i) => i.getName(true))); // Player visible names instead of unidentified names
+        itemData.system.unidentified.name = searchUnusedName(itemData.system.unidentified.name, unidentNames);
+      }
     }
-
-    // TODO: itemData.system.unidentified?.name;
   }
 
   async _duplicateItem(event) {
