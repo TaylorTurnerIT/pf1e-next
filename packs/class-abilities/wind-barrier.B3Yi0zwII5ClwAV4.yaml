@@ -3,6 +3,7 @@ _key: '!items!B3Yi0zwII5ClwAV4'
 img: systems/pf1/icons/spells/lightning-blue-3.jpg
 name: Wind Barrier
 system:
+  abilityType: su
   actions:
     - _id: 37j9t4cm6roox2uk
       activation:

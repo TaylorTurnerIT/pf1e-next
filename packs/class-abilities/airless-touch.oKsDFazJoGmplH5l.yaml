@@ -3,6 +3,7 @@ _key: '!items!oKsDFazJoGmplH5l'
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Airless Touch
 system:
+  abilityType: su
   actions:
     - _id: xo1avrbvp2pqxfkc
       ability:

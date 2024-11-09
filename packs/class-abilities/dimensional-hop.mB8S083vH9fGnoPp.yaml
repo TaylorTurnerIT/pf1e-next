@@ -3,6 +3,7 @@ _key: '!items!mB8S083vH9fGnoPp'
 img: systems/pf1/icons/spells/wind-grasp-eerie-2.jpg
 name: Dimensional Hop
 system:
+  abilityType: su
   actions:
     - _id: 8nh3gl9i6iwuy64n
       activation:

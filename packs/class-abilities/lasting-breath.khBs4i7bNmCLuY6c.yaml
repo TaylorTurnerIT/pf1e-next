@@ -3,6 +3,7 @@ _key: '!items!khBs4i7bNmCLuY6c'
 img: systems/pf1/icons/spells/beam-blue-2.jpg
 name: Lasting Breath
 system:
+  abilityType: su
   actions:
     - _id: 55p8vim70zaqslzb
       activation:

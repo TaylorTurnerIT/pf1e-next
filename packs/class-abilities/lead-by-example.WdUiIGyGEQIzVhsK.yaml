@@ -3,6 +3,7 @@ _key: '!items!WdUiIGyGEQIzVhsK'
 img: systems/pf1/icons/spells/haste-royal-2.jpg
 name: Lead by Example
 system:
+  abilityType: su
   actions:
     - _id: 56c7pajkd873y9iq
       activation:

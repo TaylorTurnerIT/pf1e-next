@@ -3,6 +3,7 @@ _key: '!items!lQdbofjqgE2deCEv'
 img: icons/skills/melee/blade-tip-acid-poison-green.webp
 name: Acid Strike
 system:
+  abilityType: su
   actions:
     - _id: e5e124u0tbh96qc4
       activation:

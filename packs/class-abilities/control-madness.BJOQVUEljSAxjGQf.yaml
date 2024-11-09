@@ -3,6 +3,7 @@ _key: '!items!BJOQVUEljSAxjGQf'
 img: systems/pf1/icons/spells/horror-acid-3.jpg
 name: Control Madness
 system:
+  abilityType: su
   actions:
     - _id: kvq1t6kqp33r2w5x
       activation:

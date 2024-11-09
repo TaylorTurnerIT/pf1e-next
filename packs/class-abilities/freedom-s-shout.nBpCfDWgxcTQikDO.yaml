@@ -3,6 +3,7 @@ _key: '!items!nBpCfDWgxcTQikDO'
 img: systems/pf1/icons/spells/wind-grasp-sky-3.jpg
 name: Freedom's Shout
 system:
+  abilityType: su
   actions:
     - _id: 3eq257gliyi93zyq
       activation:

@@ -1,8 +1,9 @@
 _id: qb7Jq4kfbL0qDP2l
 _key: '!items!qb7Jq4kfbL0qDP2l'
 img: systems/pf1/icons/spells/runes-royal-3.jpg
-name: Monster Lore
+name: Monster Lore (Blessing)
 system:
+  abilityType: su
   actions:
     - _id: cr24neoaup5k2uwb
       activation:
@@ -21,6 +22,9 @@ system:
       gain a +2 insight bonus on attacks, saving throws, and ability and skill
       checks, as well as to your AC against that creature. This effect lasts for
       1 minute.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Knowledge Domain

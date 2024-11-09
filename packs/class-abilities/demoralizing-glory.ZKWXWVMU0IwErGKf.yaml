@@ -1,8 +1,9 @@
 _id: ZKWXWVMU0IwErGKf
 _key: '!items!ZKWXWVMU0IwErGKf'
-img: systems/pf1/icons/spells/air-burst-sky-3.jpg
+img: icons/skills/social/intimidation-impressing.webp
 name: Demoralizing Glory
 system:
+  abilityType: su
   actions:
     - _id: 51t2junxau8xh3wz
       activation:
@@ -21,6 +22,9 @@ system:
       attack or attack spell, as a swift action you can attempt to demoralize
       that opponent with the Intimidate skill using your ranks in Intimidate or
       your warpriest level, whichever is higher.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Glory Domain

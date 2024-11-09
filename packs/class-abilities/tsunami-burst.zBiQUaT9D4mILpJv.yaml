@@ -3,6 +3,7 @@ _key: '!items!zBiQUaT9D4mILpJv'
 img: systems/pf1/icons/spells/beam-blue-3.jpg
 name: Tsunami Burst
 system:
+  abilityType: su
   actions:
     - _id: xuubko1c2bdmuba5
       activation:

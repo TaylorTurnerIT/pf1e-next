@@ -3,6 +3,7 @@ _key: '!items!6TkjukERa31kXaNF'
 img: systems/pf1/icons/spells/needles-acid-3.jpg
 name: Unlucky Enemy
 system:
+  abilityType: su
   actions:
     - _id: fmukar4jugm7tul2
       activation:

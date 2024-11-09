@@ -3,6 +3,7 @@ _key: '!items!mg5HH9O732OopnHW'
 img: systems/pf1/icons/spells/heal-jade-2.jpg
 name: Powerful Healer
 system:
+  abilityType: su
   actions:
     - _id: 2bo96rh1ayowkvjl
       activation:
@@ -22,8 +23,12 @@ system:
       undead).</p>
 
       <p>This ability doesn’t stack with itself or the Empower Spell feat.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Healing Domain
+    - Resurrection Subdomain
     - Minor Blessing
 type: feat

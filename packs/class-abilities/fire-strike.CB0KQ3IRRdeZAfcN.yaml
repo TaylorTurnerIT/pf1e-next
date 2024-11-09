@@ -3,6 +3,7 @@ _key: '!items!CB0KQ3IRRdeZAfcN'
 img: systems/pf1/icons/spells/fireball-red-2.jpg
 name: Fire Strike
 system:
+  abilityType: su
   actions:
     - _id: 18kuh5hezlskxktf
       activation:
@@ -29,6 +30,9 @@ system:
 
       <p>This additional damage doesn’t stack with the additional damage from
       the flaming or flaming burst weapon special abilities.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Fire Domain

@@ -1,8 +1,9 @@
 _id: WRwZrpBzRxN61BXK
 _key: '!items!WRwZrpBzRxN61BXK'
-img: systems/pf1/icons/spells/air-burst-sky-2.jpg
-name: Glorious Presence
+img: icons/magic/light/explosion-beam-impact-silhouette.webp
+name: Glorious Presence (Blessing)
 system:
+  abilityType: su
   actions:
     - _id: e17wzihafkn78irg
       activation:
@@ -28,6 +29,9 @@ system:
       @Compendium[pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}, except if the ally
       attacks an opponent, this effect ends with respect to only that opponent.
       This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO1129
+      pages: '65'
   subType: classFeat
   tags:
     - Glory Domain

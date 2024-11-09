@@ -1,8 +1,9 @@
 _id: 8msuK0gdOUVJvD4X
 _key: '!items!8msuK0gdOUVJvD4X'
-img: systems/pf1/icons/spells/beam-sky-3.jpg
-name: Battle Companion (Battle)
+img: icons/magic/fire/dagger-rune-enchant-flame-strong-teal.webp
+name: Battle Companion (Good)
 system:
+  abilityType: su
   actions:
     - _id: hrsjrqa5atkzvdau
       activation:
@@ -29,6 +30,9 @@ system:
       increases by 1 (to a maximum of
       @Compendium[pf1.spells.mi52crelhwuy6bmp]{Summon Monster IX} at 20th
       level).</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Good Domain

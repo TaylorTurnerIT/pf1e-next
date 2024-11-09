@@ -3,6 +3,7 @@ _key: '!items!sQBoLxUKfDvOWnX3'
 img: systems/pf1/icons/spells/runes-magenta-2.jpg
 name: Blast Rune
 system:
+  abilityType: su
   actions:
     - _id: ky7zz869hzl17efx
       activation:

@@ -3,6 +3,7 @@ _key: '!items!3gvCSxQa145gO58b'
 img: systems/pf1/icons/spells/fog-air-2.jpg
 name: Gentle Rest
 system:
+  abilityType: su
   actions:
     - _id: 7qklkd00zvaz4ixi
       actionType: msak

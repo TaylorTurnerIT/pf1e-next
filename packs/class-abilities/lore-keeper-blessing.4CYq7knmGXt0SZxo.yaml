@@ -1,8 +1,9 @@
 _id: 4CYq7knmGXt0SZxo
 _key: '!items!4CYq7knmGXt0SZxo'
 img: systems/pf1/icons/spells/runes-royal-2.jpg
-name: Lore Keeper
+name: Lore Keeper (Blessing)
 system:
+  abilityType: su
   actions:
     - _id: sffzywkzjykob9kz
       ability:
@@ -24,6 +25,9 @@ system:
       weaknesses. With a successful touch attack, you gain information as if
       your result on the appropriate Knowledge skill check were equal to 15 +
       your warpriest level + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Knowledge Domain

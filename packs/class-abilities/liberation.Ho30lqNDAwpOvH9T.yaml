@@ -3,6 +3,7 @@ _key: '!items!Ho30lqNDAwpOvH9T'
 img: systems/pf1/icons/spells/wind-grasp-sky-1.jpg
 name: Liberation
 system:
+  abilityType: su
   actions:
     - _id: d139nv11u2hkpcjg
       activation:

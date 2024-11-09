@@ -3,6 +3,7 @@ _key: '!items!Jw2juts6rHcKQqpn'
 img: systems/pf1/icons/spells/enchant-orange-3.jpg
 name: Battle Companion (Law)
 system:
+  abilityType: su
   actions:
     - _id: u1odvklcmshaon7e
       activation:
@@ -29,6 +30,9 @@ system:
       increases by 1 (to a maximum of
       @Compendium[pf1.spells.mi52crelhwuy6bmp]{Summon Monster IX} at 20
       level).</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Law Domain

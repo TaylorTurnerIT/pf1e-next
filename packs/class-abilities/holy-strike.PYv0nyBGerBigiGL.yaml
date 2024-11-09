@@ -3,6 +3,7 @@ _key: '!items!PYv0nyBGerBigiGL'
 img: systems/pf1/icons/spells/beam-sky-2.jpg
 name: Holy Strike
 system:
+  abilityType: su
   actions:
     - _id: 0g92d6znajwbh2oi
       activation:
@@ -29,6 +30,9 @@ system:
       creatures. During this time, it’s treated as good for the purposes of
       overcoming damage reduction. This additional damage doesn’t stack with the
       additional damage from the holy weapon special ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Good Domain

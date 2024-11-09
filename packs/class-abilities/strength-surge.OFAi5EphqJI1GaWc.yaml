@@ -3,6 +3,7 @@ _key: '!items!OFAi5EphqJI1GaWc'
 img: systems/pf1/icons/feats/athletic.jpg
 name: Strength Surge
 system:
+  abilityType: su
   actions:
     - _id: rsywf3q3bjm4b4ch
       activation:

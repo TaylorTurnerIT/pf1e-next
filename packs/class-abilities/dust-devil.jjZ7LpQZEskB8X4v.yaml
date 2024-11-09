@@ -3,6 +3,7 @@ _key: '!items!jjZ7LpQZEskB8X4v'
 img: systems/pf1/icons/spells/wind-sky-2.jpg
 name: Dust Devil
 system:
+  abilityType: su
   actions:
     - _id: ihlfb65jb0lwvd47
       activation:

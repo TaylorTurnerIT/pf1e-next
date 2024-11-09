@@ -3,6 +3,7 @@ _key: '!items!q3rgdQbJwcdB4gNt'
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Armor of Ice
 system:
+  abilityType: su
   actions:
     - _id: wy9n1ypjrmqnsi0c
       activation:

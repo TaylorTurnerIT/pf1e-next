@@ -3,6 +3,7 @@ _key: '!items!eHgWj7yYwEQO6Jh3'
 img: systems/pf1/icons/races/lizardfolk.png
 name: Scaly Touch
 system:
+  abilityType: su
   actions:
     - _id: doklx4kv0xc97xg5
       activation:

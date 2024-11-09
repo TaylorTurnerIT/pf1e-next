@@ -3,6 +3,7 @@ _key: '!items!qWEawGOHmLOwXCup'
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Armor of Earth
 system:
+  abilityType: su
   actions:
     - _id: prg4a2m0vls574h6
       activation:

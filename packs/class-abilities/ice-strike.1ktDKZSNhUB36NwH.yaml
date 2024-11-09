@@ -3,6 +3,7 @@ _key: '!items!1ktDKZSNhUB36NwH'
 img: systems/pf1/icons/spells/ice-blue-1.jpg
 name: Ice Strike
 system:
+  abilityType: su
   actions:
     - _id: z25r9ezmwxwkhp8d
       activation:

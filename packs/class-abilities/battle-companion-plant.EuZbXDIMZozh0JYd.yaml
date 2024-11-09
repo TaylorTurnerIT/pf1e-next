@@ -3,6 +3,7 @@ _key: '!items!EuZbXDIMZozh0JYd'
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Battle Companion (Plant)
 system:
+  abilityType: su
   actions:
     - _id: dxc5eulonv75fq23
       activation:

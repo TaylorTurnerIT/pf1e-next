@@ -3,6 +3,7 @@ _key: '!items!7McdLINwwFaUzVsa'
 img: systems/pf1/icons/spells/enchant-sky-3.jpg
 name: Battle Lust
 system:
+  abilityType: su
   actions:
     - _id: d2thjjbe54pd91ys
       activation:

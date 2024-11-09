@@ -1,0 +1,34 @@
+_id: KAgUddWg4tbVCcc1
+_key: '!items!KAgUddWg4tbVCcc1'
+folder: J8razEenJOrdGmdK
+img: icons/magic/life/cross-explosion-burst-green.webp
+name: Restoration Blessing
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p><strong>Associated Blessing</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.DQayzX6PBjA8bFeD]{Healing}</p><p><strong>Replacement
+      Blessing</strong>: The following minor blessing replaces the powerful
+      healer ability of the Healing
+      blessing.</p><p>@UUID[Compendium.pf1.class-abilities.Item.STcDXAowuGvlu6Rt]{Ameliorating
+      Touch} (Minor): At 1st level, your touch is a balm to your suffering
+      allies. You can touch an ally as a swift action to temporarily relieve
+      that ally of the fatigued, shaken, or sickened condition. This blessing
+      suppresses those conditions for 1 minute. At 2nd level, you can spend two
+      uses of your blessing ability whenever you heal yourself or an ally with
+      your fervor class ability to use this minor blessing as a free action
+      instead of a swift
+      action.</p><p>@UUID[Compendium.pf1.class-abilities.Item.JmEEt8MJdbr6Hon2]{Fast
+      Healing} (major): At 10th level, you can touch an ally and grant it fast
+      healing 3 for 1 minute.</p>
+  sources:
+    - id: PZO9475
+      pages: '13'
+  subType: classFeat
+  tags:
+    - Restoration Subdomain
+type: feat

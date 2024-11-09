@@ -3,6 +3,7 @@ _key: '!items!oJZ9juRAaqmjfeNf'
 img: systems/pf1/icons/races/vishkanya.png
 name: Serpent Fang
 system:
+  abilityType: su
   actions:
     - _id: hv2y800ji84z95me
       activation:

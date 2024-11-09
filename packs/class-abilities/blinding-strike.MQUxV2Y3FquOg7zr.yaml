@@ -3,6 +3,7 @@ _key: '!items!MQUxV2Y3FquOg7zr'
 img: systems/pf1/icons/spells/light-air-fire-2.jpg
 name: Blinding Strike
 system:
+  abilityType: su
   actions:
     - _id: ckbzs41tpk8fcnou
       actionType: save

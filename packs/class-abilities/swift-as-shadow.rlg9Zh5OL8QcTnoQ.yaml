@@ -3,6 +3,7 @@ _key: '!items!rlg9Zh5OL8QcTnoQ'
 img: systems/pf1/icons/skills/shadow_19.jpg
 name: Swift as Shadow
 system:
+  abilityType: su
   actions:
     - _id: nev0bmktishjmccg
       activation:

@@ -3,6 +3,7 @@ _key: '!items!Oj7qKvoFYnNGLID9'
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Command Obedience
 system:
+  abilityType: su
   actions:
     - _id: wcgzghor6tqqu8a2
       activation:
@@ -27,6 +28,9 @@ system:
       effect that currently affects her. If the saving throw is successful, the
       enchantment effect immediately ends. This power affects only effects that
       allow a saving throw.</p>
+  sources:
+    - id: PZO9488
+      pages: '14'
   subType: classFeat
   tags:
     - Godclaw Domain

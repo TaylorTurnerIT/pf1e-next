@@ -3,6 +3,7 @@ _key: '!items!h2cnN8Gbovz9oT3Q'
 img: systems/pf1/icons/spells/needles-acid-2.jpg
 name: Lucky Presence
 system:
+  abilityType: su
   actions:
     - _id: fv18ld9axvqkvdwu
       activation:

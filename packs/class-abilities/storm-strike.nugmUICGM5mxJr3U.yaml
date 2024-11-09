@@ -3,6 +3,7 @@ _key: '!items!nugmUICGM5mxJr3U'
 img: systems/pf1/icons/spells/lightning-blue-1.jpg
 name: Storm Strike
 system:
+  abilityType: su
   actions:
     - _id: mwbsvz8wyffxwhpv
       activation:

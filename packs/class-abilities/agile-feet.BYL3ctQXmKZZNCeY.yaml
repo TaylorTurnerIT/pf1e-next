@@ -3,6 +3,7 @@ _key: '!items!BYL3ctQXmKZZNCeY'
 img: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
 name: Agile Feet
 system:
+  abilityType: su
   actions:
     - _id: j53suhsbwxsiw7at
       activation:

@@ -3,6 +3,7 @@ _key: '!items!4qM3Q0wOIzEiXQkD'
 img: systems/pf1/icons/spells/runes-magenta-3.jpg
 name: Spell-Storing Weapon
 system:
+  abilityType: su
   actions:
     - _id: fix2xcoxpv5o7jhj
       activation:

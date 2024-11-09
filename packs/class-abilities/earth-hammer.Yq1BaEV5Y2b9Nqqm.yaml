@@ -3,6 +3,7 @@ _key: '!items!Yq1BaEV5Y2b9Nqqm'
 img: systems/pf1/icons/spells/rock-plain-3.jpg
 name: Earth Hammer
 system:
+  abilityType: su
   actions:
     - _id: xty21mwmyix2qvme
       activation:

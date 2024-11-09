@@ -3,6 +3,7 @@ _key: '!items!YCfwpSeTDnG0NXTd'
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Howling Gale
 system:
+  abilityType: su
   actions:
     - _id: snie8wbl9yh9mn2t
       activation:

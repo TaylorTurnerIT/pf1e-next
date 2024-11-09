@@ -3,6 +3,7 @@ _key: '!items!BagjWlZZFLuWmrMA'
 img: systems/pf1/icons/spells/slice-spirit-1.jpg
 name: Double
 system:
+  abilityType: su
   actions:
     - _id: pfucyi2vrzo4nxyc
       activation:

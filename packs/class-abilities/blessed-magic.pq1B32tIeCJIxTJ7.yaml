@@ -3,6 +3,7 @@ _key: '!items!pq1B32tIeCJIxTJ7'
 img: systems/pf1/icons/spells/protect-blue-3.jpg
 name: Blessed Magic
 system:
+  abilityType: su
   actions:
     - _id: 3wrk8aaict65u57o
       activation:

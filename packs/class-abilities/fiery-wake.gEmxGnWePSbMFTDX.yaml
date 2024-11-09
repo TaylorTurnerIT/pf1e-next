@@ -3,6 +3,7 @@ _key: '!items!gEmxGnWePSbMFTDX'
 img: systems/pf1/icons/spells/fog-orange-3.jpg
 name: Fiery Wake
 system:
+  abilityType: su
   actions:
     - _id: rlud2m60vz26a7qc
       activation:

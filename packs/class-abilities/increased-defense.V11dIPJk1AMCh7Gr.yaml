@@ -3,6 +3,7 @@ _key: '!items!V11dIPJk1AMCh7Gr'
 img: systems/pf1/icons/spells/protect-royal-2.jpg
 name: Increased Defense
 system:
+  abilityType: su
   actions:
     - _id: jz4xouprj9nn4zu9
       activation:

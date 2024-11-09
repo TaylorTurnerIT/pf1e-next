@@ -3,6 +3,7 @@ _key: '!items!mWxkWedEgptrh5wh'
 img: systems/pf1/icons/spells/fog-air-3.jpg
 name: Back to the Grave
 system:
+  abilityType: su
   actions:
     - _id: yc8nletm3zevbwrw
       activation:

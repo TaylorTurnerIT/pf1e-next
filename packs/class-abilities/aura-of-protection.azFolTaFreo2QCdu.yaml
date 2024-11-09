@@ -3,6 +3,7 @@ _key: '!items!azFolTaFreo2QCdu'
 img: systems/pf1/icons/spells/protect-royal-3.jpg
 name: Aura of Protection
 system:
+  abilityType: su
   actions:
     - _id: 8ussvse4hjd2wnvi
       activation:

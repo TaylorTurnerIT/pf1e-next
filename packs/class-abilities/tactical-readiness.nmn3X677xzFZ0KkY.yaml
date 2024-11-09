@@ -3,6 +3,7 @@ _key: '!items!nmn3X677xzFZ0KkY'
 img: systems/pf1/icons/spells/evil-eye-eerie-2.jpg
 name: Tactical Readiness
 system:
+  abilityType: su
   actions:
     - _id: eu1yz9o4n1vhm411
       activation:
@@ -28,6 +29,9 @@ system:
       for 1 round. You can affect a number of allies equal to your Wisdom bonus.
       These actions do not count against your allies’ total movement or actions
       on their next turn.</p>
+  sources:
+    - id: PZO9488
+      pages: '14'
   subType: classFeat
   tags:
     - Godclaw Domain

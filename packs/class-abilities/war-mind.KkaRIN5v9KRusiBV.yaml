@@ -3,6 +3,7 @@ _key: '!items!KkaRIN5v9KRusiBV'
 img: systems/pf1/icons/spells/enchant-sky-2.jpg
 name: War Mind
 system:
+  abilityType: su
   actions:
     - _id: aj11oim5y6tu0ru0
       activation:

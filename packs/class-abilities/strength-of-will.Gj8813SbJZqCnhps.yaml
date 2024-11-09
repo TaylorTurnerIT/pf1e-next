@@ -3,6 +3,7 @@ _key: '!items!Gj8813SbJZqCnhps'
 img: systems/pf1/icons/feats/intimidating-prowess.jpg
 name: Strength of Will
 system:
+  abilityType: su
   actions:
     - _id: pe7ye4l6f0qvjxki
       activation:

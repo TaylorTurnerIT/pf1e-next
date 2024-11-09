@@ -3,6 +3,7 @@ _key: '!items!jZNzqkSHrCCGgvZr'
 img: systems/pf1/icons/spells/fog-orange-2.jpg
 name: Leaping Flames
 system:
+  abilityType: su
   actions:
     - _id: nw0uxubi3t8o6v5o
       activation:

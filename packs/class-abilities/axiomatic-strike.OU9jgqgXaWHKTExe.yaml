@@ -3,6 +3,7 @@ _key: '!items!OU9jgqgXaWHKTExe'
 img: systems/pf1/icons/spells/enchant-orange-2.jpg
 name: Axiomatic Strike
 system:
+  abilityType: su
   actions:
     - _id: 0au3sbxgu3kqa41f
       activation:
@@ -29,6 +30,9 @@ system:
       this time, it’s treated as lawful for the purposes of overcoming damage
       reduction. This additional damage doesn’t stack with the additional damage
       from the axiomatic weapon special ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Law Domain

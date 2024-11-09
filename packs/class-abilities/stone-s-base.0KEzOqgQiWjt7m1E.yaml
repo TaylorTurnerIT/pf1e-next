@@ -3,6 +3,7 @@ _key: '!items!0KEzOqgQiWjt7m1E'
 img: systems/pf1/icons/spells/rock-plain-2.jpg
 name: Stone's Base
 system:
+  abilityType: su
   actions:
     - _id: gjazf4n21u8efh4p
       activation:

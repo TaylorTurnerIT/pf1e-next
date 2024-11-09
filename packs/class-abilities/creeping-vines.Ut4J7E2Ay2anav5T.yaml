@@ -3,6 +3,7 @@ _key: '!items!Ut4J7E2Ay2anav5T'
 img: systems/pf1/icons/spells/vines-jade-2.jpg
 name: Creeping Vines
 system:
+  abilityType: su
   actions:
     - _id: opssvz1d5fyh3212
       actionType: save

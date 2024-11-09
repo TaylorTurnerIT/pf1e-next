@@ -3,6 +3,7 @@ _key: '!items!hf8dK8G2P06QvTPm'
 img: systems/pf1/icons/spells/rip-sky-2.jpg
 name: Deny Gravity
 system:
+  abilityType: su
   actions:
     - _id: 0svmajszypfgbwct
       activation:

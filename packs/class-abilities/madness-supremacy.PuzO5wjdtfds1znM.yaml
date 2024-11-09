@@ -3,6 +3,7 @@ _key: '!items!PuzO5wjdtfds1znM'
 img: systems/pf1/icons/spells/horror-acid-2.jpg
 name: Madness Supremacy
 system:
+  abilityType: su
   actions:
     - _id: vwi3x6eweiq60jlp
       activation:

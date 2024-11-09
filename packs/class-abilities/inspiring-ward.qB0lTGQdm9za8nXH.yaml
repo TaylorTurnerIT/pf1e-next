@@ -3,6 +3,7 @@ _key: '!items!qB0lTGQdm9za8nXH'
 img: systems/pf1/icons/spells/haste-royal-1.jpg
 name: Inspiring Ward
 system:
+  abilityType: su
   actions:
     - _id: h7bekmef7pcrwfxo
       activation:
