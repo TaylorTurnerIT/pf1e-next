@@ -3055,32 +3055,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @protected
-   * @returns {Array}
-   */
-  getInitiativeContextNotes() {
-    const notes = this.getContextNotes("init").reduce((arr, o) => {
-      for (const n of o.notes) arr.push(...n.split(/[\n\r]+/));
-      return arr;
-    }, []);
-
-    let notesHTML;
-    if (notes.length > 0) {
-      // Format notes if they're present
-      const notesHTMLParts = [];
-      notes.forEach((note) => notesHTMLParts.push(`<span class="tag">${note}</span>`));
-      notesHTML =
-        '<div class="flexcol property-group gm-sensitive"><label>' +
-        game.i18n.localize("PF1.Notes") +
-        '</label> <div class="flexrow tag-list">' +
-        notesHTMLParts.join("") +
-        "</div></div>";
-    }
-
-    return [notes, notesHTML];
-  }
-
-  /**
    * Roll initiative for one or multiple Combatants associated with this actor.
    * If no combat exists, GMs have the option to create one.
    * If viewing a full Actor document, all Tokens which map to that actor will be targeted for initiative rolls.

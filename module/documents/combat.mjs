@@ -112,15 +112,18 @@ export class CombatPF extends Combat {
 
         if (roll.err) ui.notifications.warn(roll.err.message);
 
-        // TODO: Use normal context note mechanism
-        const [notes, notesHTML] = combatant.actor?.getInitiativeContextNotes?.() ?? [];
+        const properties = [];
+        const notes = (await combatant.actor?.getContextNotesParsed?.("init")) ?? [];
+        if (notes.length) {
+          properties.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+        }
 
         // Create card template data
         const templateData = {
           formula: roll.formula,
           tooltip: await roll.getTooltip(),
           total: roll.total,
-          extraText: notesHTML,
+          properties,
         };
 
         // Ensure roll mode is not lost
