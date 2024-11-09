@@ -10,7 +10,7 @@
 {{#each paths}}
   <span class="path {{#if empty}} no-value{{/if}}">{{path}}</span>
   {{#unless empty}}
-  <span class="value{{#if unit}} has-unit{{/if}} {{css}}">{{value}}</span>
+  <span class="value{{#if unit}} has-unit{{/if}} {{css}}">{{#if sign}}{{numberFormat value sign=true}}{{else}}{{value}}{{/if}}</span>
   {{#if unit}}
     <span class="unit">{{unit}}</span>
   {{/if}}

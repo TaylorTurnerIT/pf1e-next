@@ -1528,7 +1528,7 @@ export class ActorSheetPF extends ActorSheet {
         paths.push(
           { path: `@abilities.${abl}.total`, value: ability.total, sign: false },
           { path: `@abilities.${abl}.value`, value: ability.value, sign: false },
-          { path: `@abilities.${abl}.mod`, value: ability.mod }
+          { path: `@abilities.${abl}.mod`, value: ability.mod, sign: true }
         );
 
         if (hasAbility) {
@@ -1538,7 +1538,7 @@ export class ActorSheetPF extends ActorSheet {
             { path: `@abilities.${abl}.undrained`, value: ability.undrained, sign: false },
             { path: `@abilities.${abl}.penalty`, value: ability.penalty, sign: false },
             { path: `@abilities.${abl}.base`, value: ability.base, sign: false },
-            { path: `@abilities.${abl}.baseMod`, value: ability.baseMod }
+            { path: `@abilities.${abl}.baseMod`, value: ability.baseMod, sign: true }
           );
         }
 
