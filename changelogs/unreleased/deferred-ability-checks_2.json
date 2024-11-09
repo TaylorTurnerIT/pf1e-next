@@ -1,0 +1,5 @@
+{
+  "message": "Changes targeting ability-based skills are now deferred, allowing dice in the formulas.",
+  "type": "Changelog",
+  "issue": "3418"
+}

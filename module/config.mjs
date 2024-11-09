@@ -2427,19 +2427,19 @@ export const buffTargets = /** @type {const} */ ({
     sort: 62500,
     filters: { ...baseActorFilters() },
   },
-  strSkills: { label: "PF1.BuffTarStrSkills", category: "skills", sort: 70000 }, // TODO: Should be deferred
-  dexSkills: { label: "PF1.BuffTarDexSkills", category: "skills", sort: 71000 }, // TODO: Should be deferred
-  conSkills: { label: "PF1.BuffTarConSkills", category: "skills", sort: 72000 }, // TODO: Should be deferred
-  intSkills: { label: "PF1.BuffTarIntSkills", category: "skills", sort: 73000 }, // TODO: Should be deferred
-  wisSkills: { label: "PF1.BuffTarWisSkills", category: "skills", sort: 74000 }, // TODO: Should be deferred
-  chaSkills: { label: "PF1.BuffTarChaSkills", category: "skills", sort: 75000 }, // TODO: Should be deferred
-  allChecks: { label: "PF1.BuffTarAllAbilityChecks", category: "abilityChecks", sort: 80000 }, // TODO: Should be deferred
-  strChecks: { label: "PF1.BuffTarStrChecks", category: "abilityChecks", sort: 81000 }, // TODO: Should be deferred
-  dexChecks: { label: "PF1.BuffTarDexChecks", category: "abilityChecks", sort: 82000 }, // TODO: Should be deferred
-  conChecks: { label: "PF1.BuffTarConChecks", category: "abilityChecks", sort: 83000 }, // TODO: Should be deferred
-  intChecks: { label: "PF1.BuffTarIntChecks", category: "abilityChecks", sort: 84000 }, // TODO: Should be deferred
-  wisChecks: { label: "PF1.BuffTarWisChecks", category: "abilityChecks", sort: 85000 }, // TODO: Should be deferred
-  chaChecks: { label: "PF1.BuffTarChaChecks", category: "abilityChecks", sort: 86000 }, // TODO: Should be deferred
+  strSkills: { label: "PF1.BuffTarStrSkills", category: "skills", sort: 70000, deferred: true },
+  dexSkills: { label: "PF1.BuffTarDexSkills", category: "skills", sort: 71000, deferred: true },
+  conSkills: { label: "PF1.BuffTarConSkills", category: "skills", sort: 72000, deferred: true },
+  intSkills: { label: "PF1.BuffTarIntSkills", category: "skills", sort: 73000, deferred: true },
+  wisSkills: { label: "PF1.BuffTarWisSkills", category: "skills", sort: 74000, deferred: true },
+  chaSkills: { label: "PF1.BuffTarChaSkills", category: "skills", sort: 75000, deferred: true },
+  allChecks: { label: "PF1.BuffTarAllAbilityChecks", category: "abilityChecks", sort: 80000, deferred: true },
+  strChecks: { label: "PF1.BuffTarStrChecks", category: "abilityChecks", sort: 81000, deferred: true },
+  dexChecks: { label: "PF1.BuffTarDexChecks", category: "abilityChecks", sort: 82000, deferred: true },
+  conChecks: { label: "PF1.BuffTarConChecks", category: "abilityChecks", sort: 83000, deferred: true },
+  intChecks: { label: "PF1.BuffTarIntChecks", category: "abilityChecks", sort: 84000, deferred: true },
+  wisChecks: { label: "PF1.BuffTarWisChecks", category: "abilityChecks", sort: 85000, deferred: true },
+  chaChecks: { label: "PF1.BuffTarChaChecks", category: "abilityChecks", sort: 86000, deferred: true },
   landSpeed: { label: "PF1.Movement.Mode.land", category: "speed", sort: 90000 },
   climbSpeed: { label: "PF1.Movement.Mode.climb", category: "speed", sort: 91000 },
   swimSpeed: { label: "PF1.Movement.Mode.swim", category: "speed", sort: 92000 },

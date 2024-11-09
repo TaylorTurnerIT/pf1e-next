@@ -1388,6 +1388,8 @@ export class ActorPF extends ActorBasePF {
       const penalty = abilities[ab].penalty || 0;
       const damage = abilities[ab].damage;
       abilities[ab].baseMod = pf1.utils.getAbilityModifier(total, { penalty, damage });
+      // Save also unmodified modifier
+      abilities[ab].unmod = pf1.utils.getAbilityModifier(total);
     }
 
     const actorData = this.system;
@@ -2694,7 +2696,6 @@ export class ActorPF extends ActorBasePF {
       subSkillId = skillIdParts.length > 1 ? skillIdParts.at(-1) : null;
     // Reconstruct skill ID to ensure it is valid for everything else.
     skillId = subSkillId ? `${mainSkillId}.${subSkillId}` : mainSkillId;
-    const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
 
     const skl = this.getSkillInfo(skillId);
     const haveParentSkill = !!subSkillId;
@@ -2710,21 +2711,19 @@ export class ActorPF extends ActorBasePF {
       notes.push({ text: game.i18n.localize("PF1.Untrained") });
     }
 
-    // Gather changes
+    // Add parts
     const parts = [];
-    const changes = getHighestChanges(
-      this.changes.filter((c) => {
-        const cf = c.getTargets(this);
-
-        if (haveParentSkill && cf.includes(`system.skills.${mainSkillId}.mod`)) return true;
-        return cf.includes(`system.skills.${skillDataPathPart}.mod`);
-      }),
-      { ignoreTarget: true }
-    );
 
     // Add ability modifier
     if (skl.ability) {
-      parts.push(`@abilities.${skl.ability}.mod[${pf1.config.abilities[skl.ability]}]`);
+      parts.push(`@abilities.${skl.ability}.unmod[${pf1.config.abilities[skl.ability]}]`);
+    }
+
+    // Base parts
+    // Ability damage and penalty are not part of change system
+    const details = this.sourceDetails[`system.abilities.${skl.ability}.mod`];
+    for (const { value, name } of details) {
+      parts.push(`${value}[${name}]`);
     }
 
     // Add rank
@@ -2746,6 +2745,19 @@ export class ActorPF extends ActorBasePF {
       notes.push({ text: label });
       parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
     }
+
+    // Gather changes
+    const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
+
+    const changes = getHighestChanges(
+      this.changes.filter((/** @type {ItemChange} */ c) => {
+        const cf = c.getTargets(this);
+
+        if (haveParentSkill && cf.includes(`system.skills.${mainSkillId}.mod`)) return true;
+        return cf.includes(`system.skills.${skillDataPathPart}.mod`);
+      }),
+      { ignoreTarget: true }
+    );
 
     // Add changes
     for (const c of changes) {
@@ -3263,13 +3275,40 @@ export class ActorPF extends ActorBasePF {
     const notes = await this.getContextNotesParsed(`abilityChecks.${abilityId}`, { rollData });
 
     const label = pf1.config.abilities[abilityId];
-    const abl = this.system.abilities[abilityId];
 
-    const parts = [`@abilities.${abilityId}.mod[${label}]`];
-    if (abl.checkMod != 0) {
-      const changes = this.sourceDetails[`system.abilities.${abilityId}.checkMod`];
-      for (const c of changes) parts.push(`${c.value}[${c.name}]`);
+    const parts = [`@abilities.${abilityId}.unmod[${label}]`];
+
+    // Base parts
+    // Ability damage and penalty are not part of change system
+    const details = this.sourceDetails[`system.abilities.${abilityId}.mod`];
+    for (const { value, name } of details) {
+      parts.push(`${value}[${name}]`);
     }
+
+    // Gather changes
+    const dataPathCheck = `system.abilities.${abilityId}.checkMod`;
+
+    const changes = getHighestChanges(
+      this.changes.filter((/** @type {ItemChange} */ c) => {
+        const cf = c.getTargets(this);
+
+        return cf.includes(dataPathCheck);
+      }),
+      { ignoreTarget: true }
+    );
+
+    // Add changes
+    for (const c of changes) {
+      if (!c.value) continue;
+      // Hide complex change formulas in parenthesis.
+      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
+        parts.push(`(${c.value})[${c.flavor}]`);
+      } else {
+        parts.push(`${c.value}[${c.flavor}]`);
+      }
+    }
+
+    // Add negative levels
     if (this.system.attributes.energyDrain) {
       parts.push("-@attributes.energyDrain");
     }

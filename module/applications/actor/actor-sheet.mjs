@@ -1538,7 +1538,8 @@ export class ActorSheetPF extends ActorSheet {
             { path: `@abilities.${abl}.undrained`, value: ability.undrained, sign: false },
             { path: `@abilities.${abl}.penalty`, value: ability.penalty, sign: false },
             { path: `@abilities.${abl}.base`, value: ability.base, sign: false },
-            { path: `@abilities.${abl}.baseMod`, value: ability.baseMod, sign: true }
+            { path: `@abilities.${abl}.baseMod`, value: ability.baseMod, sign: true },
+            { path: `@abilities.${abl}.unmod`, value: ability.unmod, sign: true }
           );
         }
 
