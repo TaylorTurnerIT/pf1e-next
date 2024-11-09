@@ -745,14 +745,16 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * @returns {ActiveEffect} An active effect associated with this item.
+   * An active effect associated with this item.
+   *
+   * @remarks
+   * - Most item types don't have associated effect.
+   *
+   * @abstract
+   * @type {ActiveEffect|null}
    */
   get effect() {
-    return this.actor.effects.find((effect) => {
-      if (!effect.origin) return false;
-      // BUG: If origin is from another actor (duplicated actor), this can cause false positives/negatives.
-      return /\.Item\.(?<itemId>[^.]+)/.exec(effect.origin)?.groups.itemId === this.id;
-    });
+    return null;
   }
 
   /**
