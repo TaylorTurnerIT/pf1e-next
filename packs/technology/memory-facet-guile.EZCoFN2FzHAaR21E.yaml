@@ -20,17 +20,14 @@ system:
         When the AI attempts a Sense Motive check to see through a Bluff, it
         rolls twice and takes the higher result
   description:
+    unidentified: >-
+      <p>This crystal is about the size of a human thumb that's adorned at one
+      end by a metal cap fitted with prongs and plugs. The crystal's interior
+      contains sparkling veins of glittering light.</p>
     value: >-
-      <p>A memory facet is a length of crystal about the size of a human thumb.
-      This potent device is used to store programming meant to augment or change
-      the nature of how an AI functions. Originally used as a portable method of
-      safely transporting and storing the complex code required to program
-      artificial intelligences, memory facets can also be used to augment an
-      existing AI. Full rules for memory facets can be found on pages 62-63 of
-      <em>Pathfinder Adventure Path #86: Lords of Rust</em>, including rules for
-      aggression facets, ego facets, and inhibitor facets. The new memory facets
-      detailed below can be found in "Palace of Fallen
-      Stars."</p><p><strong>Guile Facet</strong>: This facet augments the AI's
+      <p>A memory facet is a high-capacity storage device capable of containing
+      a staggering amount of programming.</p><p>This facet augments the
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.rZv6gghP92T1cEDy.JournalEntryPage.rBQLN2IKx8quRrOw]{AI's}
       skills at deception and trickery. The facet grants a +4 bonus on Bluff
       checks. When the AI attempts a Sense Motive check to see through a Bluff,
       it rolls twice and takes the higher result. Finally, while the AI is

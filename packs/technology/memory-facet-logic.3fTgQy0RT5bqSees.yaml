@@ -15,13 +15,14 @@ system:
       target: bonusFeats
       type: untyped
   description:
+    unidentified: >-
+      <p>This crystal is about the size of a human thumb that's adorned at one
+      end by a metal cap fitted with prongs and plugs. The crystal's interior
+      contains sparkling veins of glittering light.</p>
     value: >-
-      <p>A memory facet is a length of crystal about the size of a human thumb.
-      This potent device is used to store programming meant to augment or change
-      an AI's functional nature. Full rules for memory facets are on page 62 of
-      <em>Pathfinder Adventure Path #86: Lords of Rust</em>. The memory facets
-      detailed below can be found in this adventure.</p><p> 
-      </p><p><strong>Logic Facet</strong>: This memory facet enhances the AI's
+      <p>A memory facet is a high-capacity storage device capable of containing
+      a staggering amount of programming.</p><p>This memory facet enhances the
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.rZv6gghP92T1cEDy.JournalEntryPage.rBQLN2IKx8quRrOw]{AI's}
       ability to utilize logic. It grants a +6 bonus to the AI's Intelligence
       score and grants Combat Expertise as a bonus feat.</p>
   hp:

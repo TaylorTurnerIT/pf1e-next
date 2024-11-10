@@ -323,4 +323,108 @@ pages:
       level: 1
       show: true
     type: text
+  - _id: rBQLN2IKx8quRrOw
+    _key: '!journal.pages!rZv6gghP92T1cEDy.rBQLN2IKx8quRrOw'
+    _stats:
+      coreVersion: '12.331'
+    name: Artificial Intelligences
+    sort: 500000
+    text:
+      content: >-
+        <p><strong>Source</strong> Technology Guide pg. 58</p><p>Among the most
+        marvelous of technological wonders are artificial intelligences. Each
+        artificial intelligence (or AI) has its own personality and interests,
+        but its actual ability to interact with the world requires a being
+        installed into a robot or structure (known as a host).</p><p>When an AI
+        is installed in a technological structure with an integrated computer
+        network, it can manipulate anything that is connected to that structure,
+        such as traps, doors, or weapons. To destroy an AI in a host structure,
+        either the physical device that contains the AI’s programming must be
+        destroyed (the magnitude of this task can vary widely—the host may be
+        merely a single computer with hardness 10 and 20 hit points or an entire
+        building that must be destroyed over multiple encounters or adventures)
+        or all three of its ability scores must be reduced to 0 via ability
+        drain effects directed at the AI’s core processor (typically a large
+        computer in the most well-defended part of a complex, but sometimes a
+        processor housed in a robot). Ability damage dealt to an AI at best
+        merely inconveniences it, and at worst renders it comatose for a limited
+        time.</p><p>An AI that is installed in a robot enhances that robot with
+        the aggregate template.</p><h2>Memory
+        Facet</h2><p><strong>Source</strong> Iron Gods #2: Lords of Rust pg.
+        62</p><p>A memory facet is a length of crystal about the size of a human
+        thumb that's adorned at one end by a metal cap fitted with prongs and
+        plugs. The crystal's interior contains sparkling veins of glittering
+        light. A memory facet is a high-capacity storage device capable of
+        containing a staggering amount of programming.</p><p>To use a memory
+        facet, one needs simply to insert the crystal's connectors into an
+        appropriate slot in an AI's core processor or a robot under the AI's
+        control. A core processor or robot can hold as many memory facets as it
+        has available slots, but at any one time, an AI can benefit from a
+        maximum number of memory facets equal to its CR divided by 4 (minimum
+        1). The AI can gain the benefits of memory facets installed in any of
+        the robots and processors it controls-where a memory facet is installed
+        makes little difference, but most AIs prefer to keep their memory facets
+        installed in their most secure locations.</p><p>Each memory facet
+        contains a unique combination of emotions, knowledge, traits, and
+        personality quirks designed to enhance and bolster an artificial
+        intelligence's capabilities. In rare cases, destructive memory facets
+        were created - items intended to disable or damage an artificial
+        intelligence in case of emergencies. An AI immediately gains all of the
+        advantages (and any disadvantages) associated with a particular memory
+        facet as soon as it is installed (this is a full-round action). Memory
+        facets can change an AI's personality or even its alignment. An AI can
+        try to resist having a memory facet added to its code by attempting a DC
+        20 Will save. If the AI is successful, the memory facet ceases
+        functioning for 1d4 rounds, and must be extracted and reinstalled to
+        make a second attempt to changing the AI's code. Once installed, a
+        memory facet is difficult to remove; removing one requires either a
+        successful DC 25 Strength check to wrench free or a successful DC 30
+        Disable Device check. Both attempts are full-round actions.</p><section
+        class="secret" id="secret-CaDWqvYKuhUwXX4V"><h2>Creating an AI</h2><p>An
+        artificial intelligence’s stat block is similar to that of an
+        intelligent magic item. Note that these statistics reflect only the
+        intelligence itself, not the host. Building an AI stat block requires
+        the following statistics.</p><p><strong>CR</strong>: An artificial
+        intelligence’s CR sets its ability scores, saves, and skill checks. It
+        also sets its XP value for defeating it—this award is typically granted
+        as a story award once the AI has been overcome, but in some cases (such
+        as when an AI is installed in a single robot), this XP award is replaced
+        by the standard XP for defeating that robot.</p><p><strong>Alignment and
+        Type</strong>: An AI can be any alignment. Its type is “artificial
+        intelligence,” and it counts as a construct for all effects that target
+        creature type.</p><p><strong>Initiative</strong>: The installed AI
+        modifies its initiative check with its Intelligence modifier, not its
+        Dexterity modifier.</p><p><strong>Senses</strong>: An AI needs access to
+        a robot, cameras, microphones, or other mechanical sensory tools in
+        order to be able to notice things in the outside world. These senses
+        should be listed in the appropriate encounter areas, not in the AI’s
+        stats, since it’s likely that an AI will have access to a variety of
+        sensory devices over a large area.</p><p><strong>Defenses</strong>: An
+        AI doesn’t have an AC, hit points, or other statistics related to a
+        physical form; it relies on its host robot or structure for those
+        scores. An AI uses its own saving throws only against attacks that
+        target its mind—in most cases, this means it primarily uses its Will
+        save. An AI uses its CR as its effective Hit Dice for determining its
+        base saves—it has good Will saves and poor Fortitude and Reflex
+        saves.</p><p><strong>Ability Scores</strong>: An AI’s base ability
+        scores are 14, 12, and 10. Arrange them in any order desired. For every
+        2 points of CR it possesses, it gains a +2 bonus to an ability score
+        (assigned by the GM).</p><p><strong>Skills</strong>: An AI has skill
+        points equal to 6 + its Intelligence modifier per point of CR. An AI has
+        a number of class skills equal to its Charisma modifier. These may be
+        any skill, though the most common class skills for AIs are: Bluff,
+        Diplomacy, Intimidate, Knowledge (all), Linguistics, Perception, and
+        Sense Motive.</p><p><strong>Feats</strong>: An AI has a number of feats
+        equal to half its CR (minimum 1). An AI must meet all prerequisites of
+        its feats. AIs also gain
+        @UUID[Compendium.pf1.feats.Item.1foaZv9wfqZVrZ90]{Technologist} as a
+        bonus feat.</p><p><strong>Languages</strong>: AIs speak Androffan. An AI
+        knows a number of additional languages equal to its Intelligence
+        modifier.</p><p><strong>Special Abilities</strong>: Use this section to
+        cover any unusual abilities the AI possesses.</p></section>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
 sort: 300000

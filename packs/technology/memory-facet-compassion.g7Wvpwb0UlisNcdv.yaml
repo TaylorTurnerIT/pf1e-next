@@ -34,25 +34,22 @@ system:
       target: skill.sen
       type: untyped
   description:
+    unidentified: >-
+      <p>This crystal is about the size of a human thumb that's adorned at one
+      end by a metal cap fitted with prongs and plugs. The crystal's interior
+      contains sparkling veins of glittering light.</p>
     value: >-
-      <p>A memory facet is a length of crystal about the size of a human thumb.
-      This potent device is used to store programming meant to augment or change
-      the nature of how an AI functions. Originally used as a portable method of
-      safely transporting and storing the complex and lengthy code required to
-      program and enhance artificial intelligences, it can also be used to
-      augment and enhance an existing AI. Full rules for memory facets can be
-      found on pages 62-63 of "Lords of Rust," including rules for aggression
-      facets, ego facets, and inhibitor facets. The new memory facets detailed
-      below can be found in "Valley of the Brain
-      Collectors."</p><p><strong>Compassion Facet</strong>: A compassion facet
-      allows an AI to understand and even experience love and associated
-      emotions, imparting a +2 bonus on all Will saving throws and granting a +4
-      bonus on Diplomacy and Sense Motive checks. An AI with a compassion facet
-      can form a strong emotional bond with a number of creatures equal to its
-      CR as a standard action-once this bond is formed, the AI gains a +4 bonus
-      on attack rolls and weapon damage rolls while controlling a robot and
-      making attacks against a creature the AI has witnessed harming one of its
-      bonded creatures within the last hour.</p>
+      <p>A memory facet is a high-capacity storage device capable of containing
+      a staggering amount of programming.</p><p>A compassion facet allows an
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.rZv6gghP92T1cEDy.JournalEntryPage.rBQLN2IKx8quRrOw]{AI}
+      to understand and even experience love and associated emotions, imparting
+      a +2 bonus on all Will saving throws and granting a +4 bonus on Diplomacy
+      and Sense Motive checks. An AI with a compassion facet can form a strong
+      emotional bond with a number of creatures equal to its CR as a standard
+      action-once this bond is formed, the AI gains a +4 bonus on attack rolls
+      and weapon damage rolls while controlling a robot and making attacks
+      against a creature the AI has witnessed harming one of its bonded
+      creatures within the last hour.</p>
   hp:
     base: 10
   sources:

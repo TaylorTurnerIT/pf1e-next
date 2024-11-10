@@ -26,18 +26,20 @@ system:
       target: allSavingThrows
       type: resist
   description:
+    unidentified: >-
+      <p>This crystal is about the size of a human thumb that's adorned at one
+      end by a metal cap fitted with prongs and plugs. The crystal's interior
+      contains sparkling veins of glittering light.</p>
     value: >-
-      <p>A memory facet is a length of crystal about the size of a human thumb.
-      This potent device is used to store programming meant to augment or change
-      an AI's functional nature. Full rules for memory facets are on page 62 of
-      <em>Pathfinder Adventure Path #86: Lords of Rust</em>. The memory facets
-      detailed below can be found in this adventure.</p><p><strong>Psyche
-      Facet</strong>: A psyche facet bolsters a robot's sense of self and
-      enhances its ability to resist peril and danger. It grants a +3 resistance
-      bonus on all saving throws. In addition, once per day the AI can restore a
-      destroyed robot to activity, as
+      <p>A memory facet is a high-capacity storage device capable of containing
+      a staggering amount of programming.</p><p>A psyche facet bolsters a
+      robot's sense of self and enhances its ability to resist peril and danger.
+      It grants a +3 resistance bonus on all saving throws. In addition, once
+      per day the AI can restore a destroyed robot to activity, as
       @UUID[Compendium.pf1.spells.snrnhiwqet5dmas0]{Memory of Function} , using
-      the AI's CR as the effective caster level.</p>
+      the
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.rZv6gghP92T1cEDy.JournalEntryPage.rBQLN2IKx8quRrOw]{AI's}
+      CR as the effective caster level.</p>
   hp:
     base: 10
   sources:
