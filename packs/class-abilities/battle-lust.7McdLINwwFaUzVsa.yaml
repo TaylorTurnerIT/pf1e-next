@@ -25,12 +25,11 @@ system:
   description:
     value: >-
       <p>At 10th level, you can touch an ally and grant it a thirst for battle.
-      All of the ally’s melee attacks are treated as if they had the vicious
-      weapon special ability, but the additional damage dealt to the ally from
-      that special ability is nonlethal. In addition, the ally receives a +4
-      insight bonus on attack rolls made to confirm critical hits.</p>
-
-      <p>These benefits last for 1 minute.</p>
+      All of the ally’s melee attacks are treated as if they had the
+      <em>vicious</em> weapon special ability, but the additional damage dealt
+      to the ally from that special ability is nonlethal. In addition, the ally
+      receives a +4 insight bonus on attack rolls made to confirm critical
+      hits.</p><p>These benefits last for 1 minute.</p>
   subType: classFeat
   tags:
     - War Domain

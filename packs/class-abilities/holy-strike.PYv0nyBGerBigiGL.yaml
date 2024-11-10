@@ -29,7 +29,7 @@ system:
       yellow-gold and deals an additional 1d6 points of damage against evil
       creatures. During this time, it’s treated as good for the purposes of
       overcoming damage reduction. This additional damage doesn’t stack with the
-      additional damage from the holy weapon special ability.</p>
+      additional damage from the <em>holy</em> weapon special ability.</p>
   sources:
     - id: PZO1129
       pages: '66'

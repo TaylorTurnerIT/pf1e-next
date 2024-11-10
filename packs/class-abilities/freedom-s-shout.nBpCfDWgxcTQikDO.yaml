@@ -25,8 +25,9 @@ system:
   description:
     value: >-
       <p>At 10th level, as a swift action you can emit a 30-foot aura that
-      affects all allies with the liberation blessing described above. This
-      effect lasts for 1 round.</p>
+      affects all allies with the
+      @UUID[Compendium.pf1.class-abilities.Item.Ho30lqNDAwpOvH9T]{liberation}
+      blessing. This effect lasts for 1 round.</p>
   subType: classFeat
   tags:
     - Liberation Domain

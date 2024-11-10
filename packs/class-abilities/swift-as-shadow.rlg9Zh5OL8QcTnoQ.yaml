@@ -25,9 +25,10 @@ system:
       ally within 30 feet to move over the ground as easily as its shadow. The
       subject’s land speed increases by 10 feet and it takes no movement
       penalties for darkness, difficult terrain, or slickness. The creature can
-      safely move over areas of ice and even those affected by a grease spell.
-      When a creature affected by this ability hits with a charge attack, that
-      attack deals an amount of additional cold damage equal to your level.</p>
+      safely move over areas of ice and even those affected by a
+      @UUID[Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5]{grease} spell. When a
+      creature affected by this ability hits with a charge attack, that attack
+      deals an amount of additional cold damage equal to your level.</p>
   subType: classFeat
   tags:
     - Shadow Domain

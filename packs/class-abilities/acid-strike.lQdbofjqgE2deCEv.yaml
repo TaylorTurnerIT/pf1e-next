@@ -26,10 +26,9 @@ system:
     value: >-
       <p>At 1st level, you can touch one weapon and enhance it with acidic
       potency. For 1 minute, this weapon emits acrid fumes that deal an
-      additional 1d4 points of acid damage with each strike.</p>
-
-      <p>This additional damage doesn’t stack with the additional damage from
-      the corrosive weapon special ability.</p>
+      additional 1d4 points of acid damage with each strike.</p><p>This
+      additional damage doesn’t stack with the additional damage from the
+      <em>corrosive</em> weapon special ability.</p>
   sources:
     - id: PZO1129
       pages: '65'

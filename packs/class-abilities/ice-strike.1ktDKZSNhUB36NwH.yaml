@@ -26,10 +26,9 @@ system:
     value: >-
       <p>At 1st level, you can touch one weapon and enhance it with the power of
       water. For 1 minute, this weapon glows with a blue-white chill and deals
-      an additional 1d4 points of cold damage with each strike.</p>
-
-      <p>This additional damage doesn’t stack with the additional damage from
-      the frost or icy burst weapon special abilities.</p>
+      an additional 1d4 points of cold damage with each strike.</p><p>This
+      additional damage doesn’t stack with the additional damage from the
+      <em>frost</em> or <em>icy burst</em> weapon special abilities.</p>
   subType: classFeat
   tags:
     - Water Domain

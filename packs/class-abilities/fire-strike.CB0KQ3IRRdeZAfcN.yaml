@@ -26,10 +26,9 @@ system:
     value: >-
       <p>At 1st level, you can touch one weapon and enhance it with the grandeur
       of fire. For 1 minute, this weapon glows red-hot and deals an additional
-      1d4 points of fire damage with each hit.</p>
-
-      <p>This additional damage doesn’t stack with the additional damage from
-      the flaming or flaming burst weapon special abilities.</p>
+      1d4 points of fire damage with each hit.</p><p>This additional damage
+      doesn’t stack with the additional damage from the <em>flaming</em> or
+      <em>flaming burst</em> weapon special abilities.</p>
   sources:
     - id: PZO1129
       pages: '65'

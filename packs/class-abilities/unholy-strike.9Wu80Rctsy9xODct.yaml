@@ -29,7 +29,7 @@ system:
       deals an additional 1d6 points of damage against good creatures. During
       this time, it’s treated as evil for the purposes of overcoming damage
       reduction. This additional damage doesn’t stack with the additional damage
-      from the unholy weapon special ability.</p>
+      from the <em>unholy</em> weapon special ability.</p>
   sources:
     - id: PZO1129
       pages: '65'

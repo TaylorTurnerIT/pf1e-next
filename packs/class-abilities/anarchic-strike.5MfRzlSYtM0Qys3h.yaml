@@ -29,7 +29,7 @@ system:
       1d6 points of damage against lawful creatures. During this time, it’s
       treated as chaotic for the purposes of overcoming damage reduction. This
       blessing’s additional damage doesn’t stack with the additional damage from
-      the anarchic weapon special ability.</p>
+      the <em>anarchic</em> weapon special ability.</p>
   sources:
     - id: PZO1129
       pages: '64'
