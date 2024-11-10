@@ -1781,7 +1781,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
       let attackCount = 0;
 
-      const parseAttacks = async (countFormula, bonusFormula = "0", label, bonusLabel) => {
+      const parseAttacks = async (countFormula, bonusFormula, label, bonusLabel) => {
+        // Soft assign zero formula to deal with empty string causing parameter init to fail
+        countFormula ||= "0";
+        bonusFormula ||= "0";
         if (!countFormula || countFormula == "0") return;
 
         const exAtkCount =
@@ -1956,6 +1959,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.critConfirmBonus) delete data.critConfirmBonus;
     if (!data.measureTemplate?.type) delete data.measureTemplate;
     if (!data.extraAttacks?.type) delete data.extraAttacks;
+    if (data.extraAttacks) {
+      if (!data.extraAttacks.formula) delete data.extraAttacks.formula;
+      if (!data.extraAttacks.count) delete data.extraAttacks.count;
+      if (!data.extraAttacks.label) delete data.extraAttacks.label;
+      if (data.extraAttacks.manual?.length == 0) delete data.extraAttacks.manual;
+    }
     if (!data.uses?.self?.per) delete data.uses?.self;
     if (data.save && !data.save.type) {
       // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
@@ -2003,7 +2012,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     if (data.material) {
       if (!data.material.normal?.value) delete data.material?.normal;
-      if (!data.material.addon?.length == 0) delete data.material?.addon;
+      if (!(data.material.addon?.length > 0)) delete data.material?.addon;
       if (Object.keys(data.material).length == 0) delete data.material;
     }
 
