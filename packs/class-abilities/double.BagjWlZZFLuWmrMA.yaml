@@ -1,6 +1,6 @@
 _id: BagjWlZZFLuWmrMA
 _key: '!items!BagjWlZZFLuWmrMA'
-img: systems/pf1/icons/spells/slice-spirit-1.jpg
+img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Double
 system:
   abilityType: su
@@ -30,6 +30,9 @@ system:
       duplicate is dispelled or destroyed. You can have no more than one double
       at a time.</p><p>The double created by this ability doesn’t stack with the
       additional images from the Mirror Image spell.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Trickery Domain

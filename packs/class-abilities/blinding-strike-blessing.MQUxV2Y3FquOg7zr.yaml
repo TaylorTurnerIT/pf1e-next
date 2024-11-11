@@ -1,7 +1,7 @@
 _id: MQUxV2Y3FquOg7zr
 _key: '!items!MQUxV2Y3FquOg7zr'
 img: systems/pf1/icons/spells/light-air-fire-2.jpg
-name: Blinding Strike
+name: Blinding Strike (Blessing)
 system:
   abilityType: su
   actions:
@@ -34,6 +34,9 @@ system:
       throw. This is a light effect.</p>
 
       <p>Sightless creatures are unaffected by this ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Sun Domain

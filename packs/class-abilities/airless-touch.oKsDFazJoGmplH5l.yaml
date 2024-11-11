@@ -44,6 +44,9 @@ system:
 
       <p>Regardless of whether it succeeds at its saving throw, the target is
       immune to further uses of your airless touch for 24 hours.</p>
+  sources:
+    - id: PZO9451
+      pages: '25'
   subType: classFeat
   tags:
     - Void Domain

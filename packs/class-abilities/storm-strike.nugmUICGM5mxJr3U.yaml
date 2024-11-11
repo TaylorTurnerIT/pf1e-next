@@ -30,6 +30,9 @@ system:
       hit.</p><p>This additional damage doesn’t stack with the additional damage
       from the <em>shock</em> or <em>shocking burst</em> weapon special
       abilities.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Weather Domain

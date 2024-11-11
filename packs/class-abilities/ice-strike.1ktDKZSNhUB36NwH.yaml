@@ -29,6 +29,9 @@ system:
       an additional 1d4 points of cold damage with each strike.</p><p>This
       additional damage doesn’t stack with the additional damage from the
       <em>frost</em> or <em>icy burst</em> weapon special abilities.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Water Domain

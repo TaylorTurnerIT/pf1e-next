@@ -30,6 +30,9 @@ system:
       to the ally from that special ability is nonlethal. In addition, the ally
       receives a +4 insight bonus on attack rolls made to confirm critical
       hits.</p><p>These benefits last for 1 minute.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - War Domain

@@ -28,6 +28,9 @@ system:
       or <em>undead-bane</em> weapon special ability for 1 minute. If you spend
       two uses of your blessing when activating this ability, the weapon can
       have both weapon special abilities.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Sun Domain

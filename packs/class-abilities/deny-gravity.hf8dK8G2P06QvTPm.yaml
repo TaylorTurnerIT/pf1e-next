@@ -30,6 +30,9 @@ system:
       of 40 feet with average maneuverability. The ally is also immune to
       dangerous environmental conditions (as
       @Compendium[pf1.spells.f6lqt3ju8m7r5la2]{Life Bubble}) for 1 minute.</p>
+  sources:
+    - id: PZO9451
+      pages: '25'
   subType: classFeat
   tags:
     - Void Domain

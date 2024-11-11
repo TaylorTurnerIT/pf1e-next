@@ -1,7 +1,7 @@
 _id: BYL3ctQXmKZZNCeY
 _key: '!items!BYL3ctQXmKZZNCeY'
 img: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
-name: Agile Feet
+name: Agile Feet (Blessing)
 system:
   abilityType: su
   actions:
@@ -26,6 +26,9 @@ system:
       <p>At 1st level, as a swift action you gain increased mobility. For 1
       round, you ignore all difficult terrain (including magical terrain) and
       take no penalties for moving through it.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Travel Domain
