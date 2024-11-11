@@ -1932,10 +1932,9 @@ export class ItemPF extends ItemBasePF {
 
       if (damageRolls) {
         for (const dmg of damageRolls) {
-          instances.push({
-            value: dmg.total,
-            types: dmg.damageType,
-          });
+          const d = new pf1.models.action.DamagePartModel(dmg.damageType.toObject());
+          d.value = dmg.total;
+          instances.push(d);
         }
       }
 
