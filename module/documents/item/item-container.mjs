@@ -199,7 +199,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
     weight.converted.contents = pf1.utils.convertWeight(weight.contents);
     weight.converted.currency = pf1.utils.convertWeight(weight.currency);
 
-    super.prepareWeight();
+    super.prepareWeight(false);
   }
 
   /**

@@ -234,7 +234,7 @@ export class ItemPhysicalPF extends ItemPF {
    */
   _prepareDependentData(final = false) {
     super._prepareDependentData(final);
-    if (!final) this.prepareWeight();
+    this.prepareWeight();
   }
 
   /** @inheritDoc */
@@ -316,8 +316,10 @@ export class ItemPhysicalPF extends ItemPF {
 
   /**
    * Prepare this item's {@link ItemWeightData}
+   *
+   * @param {boolean} [initialize=true] - Initialize. Only used by containers.
    */
-  prepareWeight() {
+  prepareWeight(initialize = true) {
     const itemData = this.system;
     const weight = itemData.weight;
 
@@ -325,7 +327,8 @@ export class ItemPhysicalPF extends ItemPF {
     // Altering weight.value directly will corrupt the weight
     const baseWeight = weight.value * this.getWeightMultiplier();
 
-    weight.total ||= 0; // In case item subclass didn't prepare it
+    if (initialize) weight.total = 0;
+
     weight.total += baseWeight * itemData.quantity;
 
     // Convert weight according metric system (lb vs kg)
