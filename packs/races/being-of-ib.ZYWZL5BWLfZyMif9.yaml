@@ -57,6 +57,9 @@ system:
       components.</li></ul><h3>Other Racial
       Traits</h3><ul><li><strong>Amphibious</strong>: A being of Ib is able to
       survive indefinitely on land.</li></ul>
+  languages:
+    value:
+      - ib
   sources:
     - id: PZO90111
       pages: '87'

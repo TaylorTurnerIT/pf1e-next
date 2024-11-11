@@ -46,6 +46,10 @@ system:
       of the caligni's size, withered and unrecognizable as the individual.
       <em>Raise dead</em> and similar spells cast upon these remains restore a
       caligni as normal.</li></ul>
+  languages:
+    value:
+      - common
+      - dark
   sources:
     - id: PZO1133
       pages: '66'

@@ -2637,6 +2637,7 @@ export const languages = /** @type {const} */ ({
   grippli: "PF1.Language.grippli",
   halfling: "PF1.Language.halfling",
   hallit: "PF1.Language.hallit",
+  ib: "PF1.Language.ib",
   ignan: "PF1.Language.ignan",
   infernal: "PF1.Language.infernal",
   jistka: "PF1.Language.jistka",
