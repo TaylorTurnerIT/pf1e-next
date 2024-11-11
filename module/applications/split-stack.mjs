@@ -9,7 +9,7 @@
  * console.log(`I keep ${keep} and you get ${split}`);
  * ```
  */
-export class SplitStack extends Dialog {
+export class SplitStack extends foundry.applications.api.DialogV2 {
   /**
    * Wait for user interaction to finish.
    *
@@ -19,10 +19,10 @@ export class SplitStack extends Dialog {
    * @param {number} options.total - Total value to split.
    * @param {number} [options.step] - Value stepping.
    * @param {string[]} [options.css] - Optional CSS selectors to add to the dialog.
-   * @param {object} renderOptions - Render options to pass to Dialog
+   * @param {object} dialogOptions - Additional options to pass to DialogV2
    * @returns {number[]|null} - Number tuple, to keep and to split values. Null if cancelled.
    */
-  static async wait({ title, initial = 1, step = 1, total, css = [] } = {}, renderOptions = {}) {
+  static async wait({ title, initial = 1, step = 1, total, css = [] } = {}, dialogOptions = {}) {
     // Can't split
     if (total <= 1) return null;
     // Only one answer
@@ -38,72 +38,71 @@ export class SplitStack extends Dialog {
       max,
     });
 
-    return super.wait(
-      {
-        title,
-        content,
-        buttons: {
-          split: {
-            // icon: `<i class="fas fa-people-arrows></i>`,
-            label: game.i18n.localize("PF1.Split"),
-            callback: async ([html]) => {
-              const splitValue = Math.clamp(html.querySelector(`input.split`).valueAsNumber, 1, max);
-              if (Number.isNumeric(splitValue)) {
-                return [Math.max(1, total - splitValue), splitValue];
-              }
-              return null;
-            },
+    const options = {
+      window: { title },
+      content,
+      classes: ["pf1-v2", "split-stack", ...css],
+      buttons: [
+        {
+          icon: "fa-solid fa-people-arrows",
+          label: game.i18n.localize("PF1.Split"),
+          action: "split",
+          callback: (event, target, html) => {
+            const splitValue = Math.clamp(html.querySelector("form input.split").valueAsNumber, 1, max);
+            if (Number.isNumeric(splitValue)) {
+              return [Math.max(1, total - splitValue), splitValue];
+            }
+            return null;
           },
         },
-        render: ([html]) => {
-          const slider = html.querySelector("input.slider");
-          const oldstack = html.querySelector("input.left");
-          const newstack = html.querySelector("input.split");
-          slider.addEventListener(
-            "input",
-            (ev) => {
-              const newval = ev.target.valueAsNumber;
-              newstack.value = newval;
-              oldstack.value = total - newval;
-            },
-            { passive: true }
-          );
-          newstack.addEventListener(
-            "input",
-            (ev) => {
-              let newval = ev.target.valueAsNumber;
-              if (newval > max) {
-                newstack.value = max;
-                newval = max;
-              } else if (newval < 1) {
-                newstack.value = 1;
-                newval = 1;
-              }
-              slider.value = newval;
-              oldstack.value = total - newval;
-            },
-            { passive: true }
-          );
-          oldstack.addEventListener("input", (ev) => {
-            let newval = total - ev.target.valueAsNumber;
-            if (newval > total) {
-              oldstack.value = max;
-              newval = 1;
-            } else if (newval < 1) {
-              oldstack.value = 1;
-              newval = max;
-            }
+      ],
+      render: (event, html) => {
+        html = html.querySelector(".dialog-content");
+        const slider = html.querySelector("input.slider");
+        const oldstack = html.querySelector("input.left");
+        const newstack = html.querySelector("input.split");
+        slider.addEventListener(
+          "input",
+          (ev) => {
+            const newval = ev.target.valueAsNumber;
             newstack.value = newval;
+            oldstack.value = total - newval;
+          },
+          { passive: true }
+        );
+        newstack.addEventListener(
+          "input",
+          (ev) => {
+            let newval = ev.target.valueAsNumber;
+            if (newval > max) {
+              newstack.value = max;
+              newval = max;
+            } else if (newval < 1) {
+              newstack.value = 1;
+              newval = 1;
+            }
             slider.value = newval;
-          });
-        },
-        close: () => null,
-        default: "split",
+            oldstack.value = total - newval;
+          },
+          { passive: true }
+        );
+        oldstack.addEventListener("input", (ev) => {
+          let newval = total - ev.target.valueAsNumber;
+          if (newval > total) {
+            oldstack.value = max;
+            newval = 1;
+          } else if (newval < 1) {
+            oldstack.value = 1;
+            newval = max;
+          }
+          newstack.value = newval;
+          slider.value = newval;
+        });
       },
-      {
-        classes: [...Dialog.defaultOptions.classes, "pf1", "split-stack", ...css],
-      },
-      renderOptions
-    );
+      close: () => null,
+      rejectClose: false,
+    };
+
+    return super.wait(foundry.utils.mergeObject(options, dialogOptions));
   }
 }
