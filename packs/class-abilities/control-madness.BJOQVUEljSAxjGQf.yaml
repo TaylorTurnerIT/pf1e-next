@@ -28,6 +28,9 @@ system:
       confused creatures within 30 feet to exhibit (as if all creatures rolled
       the same result). This effect lasts for 1 round. You can use this ability
       even while you are confused.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Madness Domain

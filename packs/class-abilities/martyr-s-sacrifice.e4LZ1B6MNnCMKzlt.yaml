@@ -1,0 +1,41 @@
+_id: e4LZ1B6MNnCMKzlt
+_key: '!items!e4LZ1B6MNnCMKzlt'
+img: icons/skills/wounds/injury-face-impact-orange.webp
+name: Martyr’s Sacrifice
+system:
+  abilityType: su
+  actions:
+    - _id: nC3BQ3bp0d4qIk8I
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: ft
+        value: '50'
+      target:
+        value: One Ally
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p>At 10th level, your body can accept wounds meant for others you deem
+      worthy. You can shoulder the wounds of an ally within 50 feet for 1
+      minute, and during this time, the ally is affected as if you had cast
+      shield other on her (except with a range of 50 feet). You can have only
+      one use of this ability active at a time; if you use this major blessing
+      again, the previous use immediately expires.</p>
+  sources:
+    - id: PZO9475
+      pages: '13'
+  subType: classFeat
+  tags:
+    - Martyr Subdomain
+    - Major Blessing
+type: feat

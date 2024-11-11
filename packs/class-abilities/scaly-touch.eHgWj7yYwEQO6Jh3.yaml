@@ -30,6 +30,9 @@ system:
 
       <p>At 5th level and every 5 levels thereafter, this bonus increases by 1
       (to a maximum of +5 at 20th level).</p>
+  sources:
+    - id: PZO9451
+      pages: '25'
   subType: classFeat
   tags:
     - Scalykind Domain

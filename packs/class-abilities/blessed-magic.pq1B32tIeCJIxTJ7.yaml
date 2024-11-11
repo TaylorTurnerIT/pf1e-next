@@ -27,6 +27,9 @@ system:
       if you are 10th level and can cast 4th-level warpriest spells, you could
       use this blessing to cast a 1st-level warpriest spell without expending
       its spell slot.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Magic Domain

@@ -1,7 +1,7 @@
 _id: OFAi5EphqJI1GaWc
 _key: '!items!OFAi5EphqJI1GaWc'
-img: systems/pf1/icons/feats/athletic.jpg
-name: Strength Surge
+img: icons/magic/control/buff-strength-muscle-damage-orange.webp
+name: Strength Surge (Blessing)
 system:
   abilityType: su
   actions:
@@ -27,6 +27,9 @@ system:
       gain an enhancement bonus equal to 1/2 your warpriest level (minimum +1)
       on melee attack rolls, combat maneuver checks that rely on Strength,
       Strength-based skills, and Strength checks for 1 round.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Strength Domain

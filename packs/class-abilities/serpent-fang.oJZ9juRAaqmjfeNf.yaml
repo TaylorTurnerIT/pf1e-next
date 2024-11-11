@@ -32,6 +32,9 @@ system:
       Venom (Ex)</b>: <em>Bite</em>—injury; save Fort negates;<em>
       frequency</em> 1/round for 4 rounds; <em>effect</em> 1d2 Con;
       <em>cure</em> 1 save.</p>
+  sources:
+    - id: PZO9451
+      pages: '25'
   subType: classFeat
   tags:
     - Scalykind Domain

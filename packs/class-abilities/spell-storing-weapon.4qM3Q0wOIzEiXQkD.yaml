@@ -27,6 +27,9 @@ system:
       <p>At 10th level, you can cast a spell into a magic weapon as if it had
       the <em>spell storing</em> weapon special ability. If the stored spell is
       not used within 10 minutes, it dissipates.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Rune Domain

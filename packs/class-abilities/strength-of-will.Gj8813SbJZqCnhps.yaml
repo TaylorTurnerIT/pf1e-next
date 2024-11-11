@@ -28,6 +28,9 @@ system:
       load. This effect lasts for 1 minute. During this time, you can add your
       Strength modifier on saving throws against effects that would cause you to
       become entangled, staggered, or paralyzed.</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Strength Domain

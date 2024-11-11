@@ -29,6 +29,9 @@ system:
       check, all allies within 30 feet who take the same action against the same
       foe or obstacle on their next turn gain a +4 morale bonus on that
       roll.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Nobility Domain

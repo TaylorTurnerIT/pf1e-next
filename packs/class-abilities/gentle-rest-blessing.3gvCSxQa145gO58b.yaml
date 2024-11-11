@@ -1,7 +1,7 @@
 _id: 3gvCSxQa145gO58b
 _key: '!items!3gvCSxQa145gO58b'
 img: systems/pf1/icons/spells/fog-air-2.jpg
-name: Gentle Rest
+name: Gentle Rest (Blessing)
 system:
   abilityType: su
   actions:
@@ -31,6 +31,9 @@ system:
       If the target is already staggered, it falls asleep for 1 round instead.
       An undead creature that’s touched is staggered for a number of rounds
       equal to your Wisdom modifier (minimum 1).</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Repose Domain

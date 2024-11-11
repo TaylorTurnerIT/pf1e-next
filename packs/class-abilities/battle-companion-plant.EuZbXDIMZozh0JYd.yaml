@@ -30,6 +30,9 @@ system:
       spell increases by 1, to a maximum of
       @Compendium[pf1.spells.x6y3kyvxf8s31jhy]{Summon Nature's Ally IX} at 20th
       level.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Plant Domain

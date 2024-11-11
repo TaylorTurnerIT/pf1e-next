@@ -1,7 +1,7 @@
 _id: iv3eNHISB84mHLox
 _key: '!items!iv3eNHISB84mHLox'
 img: systems/pf1/icons/items/inventory/book-grey.jpg
-name: Lore Keeper (Power)
+name: Lore Keeper (Domain Power)
 system:
   abilityType: sp
   actions:

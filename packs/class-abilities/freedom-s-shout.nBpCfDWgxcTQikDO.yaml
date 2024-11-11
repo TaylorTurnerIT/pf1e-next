@@ -28,6 +28,9 @@ system:
       affects all allies with the
       @UUID[Compendium.pf1.class-abilities.Item.Ho30lqNDAwpOvH9T]{liberation}
       blessing. This effect lasts for 1 round.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Liberation Domain

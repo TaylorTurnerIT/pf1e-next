@@ -1,6 +1,6 @@
 _id: h2cnN8Gbovz9oT3Q
 _key: '!items!h2cnN8Gbovz9oT3Q'
-img: systems/pf1/icons/spells/needles-acid-2.jpg
+img: icons/magic/control/modfiy-luck-fortune-gray.webp
 name: Lucky Presence
 system:
   abilityType: su
@@ -29,6 +29,9 @@ system:
       roll, saving throw, or skill check twice and take the better result. The
       decision to use this ability must be made before the roll is made. Once
       used, or once 1 minute passes, the effect ends.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Luck Domain

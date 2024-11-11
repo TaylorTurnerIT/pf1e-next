@@ -29,6 +29,9 @@ system:
       @UUID[Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5]{grease} spell. When a
       creature affected by this ability hits with a charge attack, that attack
       deals an amount of additional cold damage equal to your level.</p>
+  sources:
+    - id: PZO9466
+      pages: '17'
   subType: classFeat
   tags:
     - Shadow Domain

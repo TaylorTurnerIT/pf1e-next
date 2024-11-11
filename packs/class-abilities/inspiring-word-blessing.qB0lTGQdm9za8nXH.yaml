@@ -1,7 +1,7 @@
 _id: qB0lTGQdm9za8nXH
 _key: '!items!qB0lTGQdm9za8nXH'
 img: systems/pf1/icons/spells/haste-royal-1.jpg
-name: Inspiring Ward
+name: Inspiring Word (Blessing)
 system:
   abilityType: su
   actions:
@@ -29,8 +29,12 @@ system:
       that fill them with inspiration. You can grant that creature a +2 morale
       bonus on attack rolls, ability checks, skill checks, or saving throws
       (your choice). This effect lasts for 1 minute.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Nobility Domain
+    - Martyr Subdomain
     - Minor Blessing
 type: feat

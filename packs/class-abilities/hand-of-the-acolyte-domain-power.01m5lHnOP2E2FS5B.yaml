@@ -1,7 +1,7 @@
 _id: 01m5lHnOP2E2FS5B
 _key: '!items!01m5lHnOP2E2FS5B'
 img: systems/pf1/icons/skills/light_10.jpg
-name: Hand of the Acolyte
+name: Hand of the Acolyte (Domain Power)
 system:
   abilityType: su
   actions:
@@ -42,8 +42,8 @@ system:
   subType: classFeat
   tag: classFeat_handOfTheAcolyte
   tags:
-    - Domain Power
     - Magic Domain
+    - Domain Power
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

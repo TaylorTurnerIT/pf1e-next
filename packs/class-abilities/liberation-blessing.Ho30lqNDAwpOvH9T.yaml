@@ -1,7 +1,7 @@
 _id: Ho30lqNDAwpOvH9T
 _key: '!items!Ho30lqNDAwpOvH9T'
 img: systems/pf1/icons/spells/wind-grasp-sky-1.jpg
-name: Liberation
+name: Liberation (Blessing)
 system:
   abilityType: su
   actions:
@@ -28,8 +28,12 @@ system:
       @Compendium[pf1.spells.lvzq2mwkqmozolpl]{Freedom of Movement}). You can
       activate this blessing even if you’re otherwise unable to take actions,
       but not if you’re unconscious.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Liberation Domain
+    - Freedom Subdomain
     - Minor Blessing
 type: feat

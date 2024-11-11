@@ -31,6 +31,9 @@ system:
       benefit.</p>
 
       <p>This effect lasts for 1 minute.</p>
+  sources:
+    - id: PZO9466
+      pages: '17'
   subType: classFeat
   tags:
     - Shadow Domain

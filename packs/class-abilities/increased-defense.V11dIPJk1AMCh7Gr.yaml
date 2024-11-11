@@ -27,6 +27,9 @@ system:
       <p>At 1st level, you can gain a +1 sacred bonus on saving throws and a +1
       sacred bonus to AC for 1 minute. The bonus increases to +2 at 10th level
       and +3 at 20th level.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Protection Domain

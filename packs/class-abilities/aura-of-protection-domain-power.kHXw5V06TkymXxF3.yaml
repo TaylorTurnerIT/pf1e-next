@@ -1,7 +1,7 @@
 _id: kHXw5V06TkymXxF3
 _key: '!items!kHXw5V06TkymXxF3'
 img: systems/pf1/icons/skills/ice_13.jpg
-name: Aura of Protection
+name: Aura of Protection (Domain Power)
 system:
   abilityType: su
   actions:

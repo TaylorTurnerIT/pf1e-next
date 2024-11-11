@@ -1,7 +1,7 @@
 _id: sQBoLxUKfDvOWnX3
 _key: '!items!sQBoLxUKfDvOWnX3'
 img: systems/pf1/icons/spells/runes-magenta-2.jpg
-name: Blast Rune
+name: Blast Rune (Blessing)
 system:
   abilityType: su
   actions:
@@ -31,6 +31,9 @@ system:
       <p>This rune counts as a 1st-level spell for the purposes of dispelling.
       It can be discovered with a successful DC 26 Perception skill check and
       disarmed with a successful DC 26 Disable Device skill check.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Rune Domain

@@ -1,7 +1,7 @@
 _id: mWxkWedEgptrh5wh
 _key: '!items!mWxkWedEgptrh5wh'
 img: systems/pf1/icons/spells/fog-air-3.jpg
-name: Back to the Grave
+name: Back to the Grave (Blessing)
 system:
   abilityType: su
   actions:
@@ -23,6 +23,9 @@ system:
       creatures (as your channel energy ability). Undead take an amount of
       damage equal to half the amount healed, and can attempt the normal saving
       throw to halve this damage.</p>
+  sources:
+    - id: PZO1129
+      pages: '67'
   subType: classFeat
   tags:
     - Repose Domain

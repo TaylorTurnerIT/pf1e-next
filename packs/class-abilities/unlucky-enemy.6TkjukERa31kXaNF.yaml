@@ -1,6 +1,6 @@
 _id: 6TkjukERa31kXaNF
 _key: '!items!6TkjukERa31kXaNF'
-img: systems/pf1/icons/spells/needles-acid-3.jpg
+img: icons/magic/control/modfiy-luck-fortune-red.webp
 name: Unlucky Enemy
 system:
   abilityType: su
@@ -22,6 +22,9 @@ system:
       opponent to reroll an attack, saving throw, or skill or ability check it
       just attempted; it must take the lower of the two rolls. You must declare
       this after the roll is made but before the result is revealed.</p>
+  sources:
+    - id: PZO1129
+      pages: '66'
   subType: classFeat
   tags:
     - Luck Domain
