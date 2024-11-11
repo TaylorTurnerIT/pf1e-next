@@ -77,9 +77,8 @@ export class RollPF extends Roll {
       formula: term.expression,
       total: term.total,
       flavor: term.flavor,
+      css: term.flavor ? "" : "placeholder",
     };
-
-    ttdata.flavor ||= game.i18n.localize("PF1.Undefined");
 
     return ttdata;
   }
@@ -112,6 +111,11 @@ export class RollPF extends Roll {
 
       return cur;
     }, []);
+
+    // Add in flavor for base check if missing
+    if (this.dice[0]?.constructor.name === "Die") {
+      parts[0].flavor ||= game.i18n.localize("PF1.Rolls.Check.Label");
+    }
 
     return renderTemplate("systems/pf1/templates/dice/tooltip.hbs", { parts, numericParts });
   }
