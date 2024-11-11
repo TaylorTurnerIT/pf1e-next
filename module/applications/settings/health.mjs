@@ -58,7 +58,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    * Get actor type specific config
    *
    * @param {Actor} actor
-   * @returns {useWoundThresholds:boolean, useWoundsAndVigor:boolean}
+   * @returns {{useWoundThresholds:boolean, useWoundsAndVigor:boolean}}
    */
   getActorConfig(actor) {
     switch (actor.type) {

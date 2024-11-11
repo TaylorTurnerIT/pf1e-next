@@ -231,9 +231,6 @@
     "ApplyHealing": "Apply Healing",
     "ApplyCriticalHealing": "Apply Critical Healing",
     "ApplyToAll": "Apply to all",
-    "ReduceBy": "Reduce by",
-    "SwapSelected": "Swap Selected",
-    "ClearReduction": "Clear Reduction",
 
     "Roll": "Roll",
     "TakeX": "Take {number}",
@@ -2630,6 +2627,15 @@
     },
 
     "Application": {
+      "Damage": {
+        "Instances": "Instances",
+        "ReduceBy": "Reduce by",
+        "ApplyDamage": "Applied damage to {targets} target(s).",
+        "ApplyHeal": "Applied healing to {targets} target(s).",
+        "DualHeal": "Dual Heal",
+        "DualHealHint": "Heal both normal health and nonlethal.",
+        "AsWounds": "As Wounds"
+      },
       "Changelog": {
         "Title": "Changelog",
         "DontShowAgain": "Don't show changelog after system updates",

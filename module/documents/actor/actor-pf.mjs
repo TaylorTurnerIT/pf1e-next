@@ -3563,18 +3563,52 @@ export class ActorPF extends ActorBasePF {
    * Helper function for actor energy resistance and damage reduction feedback.
    *
    * @protected
-   * @param {string} damage Value to check resistances for. Either "dr" or "eres".
-   * @returns {object} Entry to label mapping of resistances or reductions.
+   * @param {"dr"|"eres"} resistanceType Value to check resistances for.
+   * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
    */
-  parseResistances(damage) {
-    const format = (amount, type, operator, type2) => {
-      let translatedType = type;
+  parseResistances(resistanceType) {
+    /** @type {{custom:string, value: {amount:number,operator:string,types:string[]}[]}} */
+    const res = this.system.traits?.[resistanceType];
+    if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
+
+    const result = {};
+    if (Array.isArray(res.value)) {
+      res.value.forEach((entry, counter) => {
+        const res = this._parseResistanceEntry(entry, resistanceType);
+        result[`${counter + 1}`] = res.label;
+      });
+    }
+
+    if (typeof res.custom === "string") {
+      res.custom.split(pf1.config.re.traitSeparator).forEach((entry, counter) => {
+        const res = this._parseResistanceEntry(entry, resistanceType);
+        result[`custom${counter + 1}`] = res.label;
+      });
+    }
+
+    return result;
+  }
+
+  /**
+   * Parse resistance entry
+   *
+   * Primarily called from {@link parseResistances}
+   *
+   * @internal
+   * @experimental
+   * @param {object|string} entry
+   * @param {"dr"|"er"} [resistanceType]
+   * @returns {ParsedResistanceEntry}
+   */
+  _parseResistanceEntry(entry, resistanceType = "dr") {
+    const format = (amount, type1, operator = null, type2 = null) => {
+      let label = type1;
       if (type2) {
         switch (operator) {
           case false: {
             // Combine with AND
-            translatedType = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedAnd", {
-              type1: type,
+            label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedAnd", {
+              type1,
               type2,
             });
             break;
@@ -3582,8 +3616,8 @@ export class ActorPF extends ActorBasePF {
           default:
           case true: {
             // Combine with OR
-            translatedType = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedOr", {
-              type1: type,
+            label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedOr", {
+              type1,
               type2,
             });
             break;
@@ -3591,41 +3625,51 @@ export class ActorPF extends ActorBasePF {
         }
       }
 
-      return damage === "dr" ? `${amount}/${translatedType}` : `${translatedType} ${amount}`;
+      return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;
     };
 
-    const damages = this.system.traits[damage];
-    const resistances = {};
-    damages.value.forEach((entry, counter) => {
+    const getType = (typeId) =>
+      pf1.registry.damageTypes.get(typeId) ??
+      pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId };
+
+    const isDR = resistanceType == "dr";
+    const isER = !isDR;
+
+    // Parse custom entry
+    if (typeof entry === "string") {
+      const re = /(?<value>\d+)/.exec(entry);
+      const amount = parseInt(re?.groups.value || "0");
+      const type = entry.replace(/\d+\s*\/?/, "").trim();
+
+      return {
+        type0: { name: type },
+        amount,
+        label: format(amount, type || "-"),
+        isDR,
+        isER,
+        custom: true,
+      };
+    }
+    // Parse normal entry
+    else {
       const { amount, operator } = entry;
       const [typeId0, typeId1] = entry.types;
-      const type1 =
-        pf1.registry.damageTypes.get(typeId0)?.name ??
-        pf1.registry.materials.get(typeId0)?.shortName ??
-        pf1.registry.materials.get(typeId0)?.name ??
-        pf1.config.damageResistances[typeId0] ??
-        "-";
-      const type2 =
-        pf1.registry.damageTypes.get(typeId1)?.name ??
-        pf1.registry.materials.get(typeId1)?.shortName ??
-        pf1.registry.materials.get(typeId1)?.name ??
-        pf1.config.damageResistances[typeId1] ??
-        "";
 
-      resistances[`${counter + 1}`] = format(amount, type1, operator, type2);
-    });
+      const type0 = getType(typeId0);
+      const type0name = type0?.shortName || type0?.name;
+      const type1 = getType(typeId1);
+      const type1name = type1?.shortName || type1?.name;
 
-    if (damages.custom.length) {
-      damages.custom.split(pf1.config.re.traitSeparator).forEach((entry, counter) => {
-        const re = /(?<value>\d+)/.exec(entry);
-        const amount = parseInt(re?.groups.value || "0");
-        const type = entry.replace(/\d+\s*\/?/, "").trim();
-
-        resistances[`custom${counter + 1}`] = format(amount, type, null, "");
-      });
+      return {
+        type0: { id: typeId0, name: type0name, data: type0 },
+        type1: { id: typeId1, name: type1name, data: type1 },
+        operator,
+        amount,
+        label: format(amount, type0name || "-", operator, type1name),
+        isDR,
+        isER,
+      };
     }
-
-    return resistances;
   }
 
   /**
@@ -3648,16 +3692,115 @@ export class ActorPF extends ActorBasePF {
    * ```
    *
    * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
-   * @param {ApplyDamageOptions} options Additional options.
-   * @returns {Promise<Actor[]|false>} - Updated actor array or false.
+   * @param {ApplyDamageOptions} [options] Additional options. This object will be transformed in-place as the damage application is processed.
+   * @returns {Promise<Actor|false>} - Updated actor or false.
    */
   async applyDamage(value, options = {}) {
-    return this.constructor.applyDamage(
-      value,
-      foundry.utils.mergeObject(options, {
-        targets: [this],
-      })
-    );
+    const { asWounds = false, asNonlethal = false, critMult, dualHeal = false, reduction = 0, ratio = 1 } = options;
+    const isHealing = value < 0;
+
+    // Apply ratio and reduction
+    value = Math.floor(value * ratio);
+    if (value < 0) value += Math.min(-value, reduction);
+    else value -= Math.min(value, reduction);
+    value = Math.floor(value); // Round again just for sake of sanity
+
+    console.debug("PF1 | Apply Damage |", value, "to", this.name, `[${this.uuid}]`);
+
+    const healthConfig = game.settings.get("pf1", "healthConfig");
+
+    if (value == 0) return void console.warn("Attempting to apply 0 damage."); // Early exit
+
+    if (!this.isOwner) {
+      ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return;
+    }
+
+    const actorType = { character: "pc", npc: "npc" }[this.type];
+    const useWoundsAndVigor = healthConfig.variants[actorType]?.useWoundsAndVigor ?? false,
+      hp = !useWoundsAndVigor ? this.system.attributes.hp : this.system.attributes.vigor;
+    // Cancel if no health data is found
+    if (!hp) return false;
+
+    const tmp = hp.temp || 0;
+
+    const updateData = {};
+
+    // Wounds & Vigor
+    if (useWoundsAndVigor) {
+      const currentHealth = hp.value;
+      let woundAdjust = 0;
+
+      if (asWounds) {
+        woundAdjust -= value;
+        value = 0;
+      }
+
+      // Temp HP adjustment
+      const dt = value > 0 ? Math.min(tmp, value) : 0;
+      value -= dt;
+
+      // Nonlethal damage
+      if (asNonlethal && value > 0) {
+        if (currentHealth > 0) {
+          value = Math.min(currentHealth, value);
+        } else {
+          woundAdjust -= critMult > 1 ? critMult : 1;
+          value = 0; // No other bleedover to wounds
+        }
+      }
+
+      // Create update data
+      if (dt != 0) updateData["system.attributes.vigor.temp"] = tmp - dt;
+      if (value != 0) {
+        let newHP = Math.min(currentHealth - value, hp.max);
+        if (value > 0) {
+          if (newHP < 0) {
+            woundAdjust -= -newHP;
+            if (critMult > 0) woundAdjust -= critMult;
+            newHP = 0;
+          }
+        }
+
+        if (newHP != hp.value) updateData["system.attributes.vigor.value"] = newHP;
+      }
+
+      if (woundAdjust != 0) {
+        const wounds = this.system.attributes.wounds;
+        updateData["system.attributes.wounds.value"] = Math.clamp(wounds.value + woundAdjust, 0, wounds.max);
+      }
+    }
+    // Normal Hit Points
+    else {
+      // Nonlethal damage
+      let nld = 0;
+      if (asNonlethal) {
+        if (value > 0) {
+          nld = Math.min(hp.max - hp.nonlethal, value);
+          value -= nld;
+        }
+        // Nonlethal healing
+        else if (value < 0) {
+          nld = value;
+          value = 0;
+        }
+      }
+      // Dual healing heals also nonlethal
+      else if (isHealing && dualHeal) {
+        nld = value;
+      }
+
+      // Temp HP adjustment
+      const dt = !isHealing ? Math.min(tmp, value) : 0;
+
+      // Create update data
+      if (nld != 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
+      if (dt != 0) updateData["system.attributes.hp.temp"] = tmp - dt;
+      const newHp = Math.min(hp.value - (value - dt), hp.max);
+      if (newHp != hp.value) updateData["system.attributes.hp.value"] = newHp;
+    }
+
+    return this.update(updateData);
   }
 
   /**
@@ -3666,256 +3809,59 @@ export class ActorPF extends ActorBasePF {
    * If Shift is held, will prompt for adjustments based on damage reduction and energy resistances.
    *
    * @param {number} value - The amount of damage to deal. Negative values heal instead.
-   * @param {ApplyDamageOptions} [options] - Object containing default settings for overriding
+   * @param {TargetedApplyDamageOptions} [options] - Object containing default settings for overriding
+   * @throws {Error} - If no valid targets are provided.
    * @returns {Promise<false|Actor[]>} - False if cancelled or array of updated actors.
    */
-  static async applyDamage(
-    value = 0,
-    {
-      forceDialog = false,
-      reductionDefault,
-      asNonlethal = false,
-      targets = null,
-      critMult = 0,
-      dualHeal = false,
-      asWounds = false,
-      instances = [],
-      // The following is for helping modules, the system doesn't use them for now
-      // eslint-disable-next-line no-unused-vars
-      event,
-      // eslint-disable-next-line no-unused-vars
-      element,
-      // eslint-disable-next-line no-unused-vars
-      message = null,
-    } = {}
-  ) {
+  static async applyDamage(value = 0, options = {}) {
+    // Get targets if none are provided
+    if (!options.targets?.length) options.targets = canvas.tokens.controlled;
+    if (!options.targets?.length && game.user.character) options.targets = [game.user.character];
+
+    // Make sure targets are all actors
+    options.targets = options.targets.map((t) => t.actor || t).filter((t) => t instanceof Actor);
+
+    console.debug("PF1 | Apply Damage |", value, "to", options.targets.length, "target(s)");
+
+    if (options.targets.length === 0) throw new Error("No valid targets");
+
     if (value == 0 || !Number.isFinite(value)) {
       console.warn("Attempting to apply 0 damage.");
       return false;
     }
 
-    const isHealing = value < 0;
+    // Apply defaults
+    options.asNonlethal ??= false;
+    options.critMult ??= 0;
+    options.asWounds ??= false;
+    options.forceDialog ??= false;
 
-    const promises = [];
-    let controlled = canvas.tokens.controlled,
-      healingInvert = 1;
-
-    // Override targets, if supplied
-    if (targets instanceof Array) {
-      controlled = targets.filter((o) => o instanceof Token || o instanceof Actor);
-    }
-
-    const healthConfig = game.settings.get("pf1", "healthConfig");
-
-    const numReg = /(\d+)/g;
-
-    const _submit = async function (form, multiplier) {
-      if (form) {
-        value = form.find('[name="damage"]').val();
-        let dR = form.find('[name="damage-reduction"]').val();
-        value = value.length ? RollPF.safeRollSync(value).total : 0;
-        dR = dR.length ? RollPF.safeRollSync(dR).total : 0;
-        if (multiplier < 0) {
-          value = Math.ceil(value * multiplier);
-          value = Math.min(value - dR, 0);
-        } else {
-          value = Math.floor(value * (multiplier ?? 1));
-          value = Math.max(value - dR, 0);
-        }
-        const checked = [...form.find(".tokenAffected:checked")].map((tok) => tok.name.replace("affect.", ""));
-        controlled = controlled.filter((con) => checked.includes(con.id));
-      }
-
-      if (value == 0) return void console.warn("Attempting to apply 0 damage."); // Early exit
-
-      for (const t of controlled) {
-        const a = t instanceof Token ? t.actor : t;
-
-        if (!a.isOwner) {
-          ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
-          continue;
-        }
-
-        const actorType = { character: "pc", npc: "npc" }[a.type];
-        const useWoundsAndVigor = healthConfig.variants[actorType]?.useWoundsAndVigor ?? false,
-          hp = !useWoundsAndVigor ? a.system.attributes.hp : a.system.attributes.vigor,
-          tmp = hp.temp || 0;
-
-        const updateData = {};
-
-        if (useWoundsAndVigor) {
-          const currentHealth = hp.value;
-          let woundAdjust = 0;
-
-          if (asWounds) {
-            woundAdjust -= value;
-            value = 0;
-          }
-
-          // Temp HP adjustment
-          const dt = value > 0 ? Math.min(tmp, value) : 0;
-          value -= dt;
-
-          // Nonlethal damage
-          if (asNonlethal && value > 0) {
-            if (currentHealth > 0) {
-              value = Math.min(currentHealth, value);
-            } else {
-              woundAdjust -= critMult > 1 ? critMult : 1;
-              value = 0; // No other bleedover to wounds
-            }
-          }
-
-          // Create update data
-          if (dt != 0) updateData["system.attributes.vigor.temp"] = tmp - dt;
-          if (value != 0) {
-            let newHP = Math.min(currentHealth - value, hp.max);
-            if (value > 0) {
-              if (newHP < 0) {
-                woundAdjust -= -newHP;
-                if (critMult > 0) woundAdjust -= critMult;
-                newHP = 0;
-              }
-            }
-
-            if (newHP != hp.value) updateData["system.attributes.vigor.value"] = newHP;
-          }
-
-          if (woundAdjust != 0) {
-            const wounds = a.system.attributes.wounds;
-            updateData["system.attributes.wounds.value"] = Math.clamp(wounds.value + woundAdjust, 0, wounds.max);
-          }
-        }
-        // Normal Hit Points
-        else {
-          // Nonlethal damage
-          let nld = 0;
-          if (asNonlethal) {
-            if (value > 0) {
-              nld = Math.min(hp.max - hp.nonlethal, value);
-              value -= nld;
-            }
-            // Nonlethal healing
-            else if (value < 0) {
-              nld = value;
-              value = 0;
-            }
-          }
-          // Dual healing heals also nonlethal
-          else if (isHealing && dualHeal) {
-            nld = value;
-          }
-
-          // Temp HP adjustment
-          const dt = value > 0 ? Math.min(tmp, value) : 0;
-
-          // Create update data
-          if (nld != 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
-          if (dt != 0) updateData["system.attributes.hp.temp"] = tmp - dt;
-          const newHp = Math.min(hp.value - (value - dt), hp.max);
-          if (newHp != hp.value) updateData["system.attributes.hp.value"] = newHp;
-        }
-
-        promises.push(a.update(updateData));
-      }
-      return Promise.all(promises);
-    };
-
-    if (pf1.skipConfirmPrompt ? !forceDialog : forceDialog) {
-      if (isHealing) {
-        healingInvert = -1;
-        value = -1 * value;
-      }
-
-      const tokens = controlled.map((tok) => {
-        const isToken = tok instanceof Token;
-        const actor = isToken ? tok.actor : tok;
-
-        return {
-          _id: isToken ? tok.id : actor.id,
-          name: isToken ? tok.name : actor.name,
-          isToken,
-          dr: Object.values(actor.parseResistances("dr")),
-          eres: Object.values(actor.parseResistances("eres")),
-          hardness: actor.system.traits.hardness,
-          di: [...actor.system.traits.di.value, ...(actor.system.traits.di.custom || [])],
-          dv: [...actor.system.traits.dv.value, ...(actor.system.traits.dv.custom || [])],
-          checked: true,
-        };
-      });
-
-      // Dialog configuration and callbacks
-      const template = "systems/pf1/templates/apps/damage-dialog.hbs";
-
-      const dialogData = {
-        damage: value,
-        healing: healingInvert == -1 ? true : false,
-        damageReduction: reductionDefault,
-        tokens,
-        nonlethal: asNonlethal,
-        asWounds,
-        critMult,
-        instances,
-      };
-
-      const content = await renderTemplate(template, dialogData);
-
-      return Dialog.wait(
+    if (options.reductionDefault !== undefined) {
+      foundry.utils.logCompatibilityWarning(
+        "ActorPF.applyDamage() reductionDefault option is deprecated in favor of reduction.",
         {
-          title: healingInvert > 0 ? game.i18n.localize("PF1.ApplyDamage") : game.i18n.localize("PF1.ApplyHealing"),
-          content,
-          buttons: {
-            normal: {
-              label: game.i18n.localize("PF1.Apply"),
-              callback: (html) => _submit.call(this, html, 1 * healingInvert),
-            },
-            half: {
-              label: game.i18n.localize("PF1.ApplyHalf"),
-              callback: (html) => _submit.call(this, html, 0.5 * healingInvert),
-            },
-          },
-          default: "normal",
-          close: () => false,
-          render: (inp) => {
-            const swapSelected = () => {
-              const checked = [...inp[0].querySelectorAll('.selected-tokens input[type="checkbox"]')];
-              checked.forEach((chk) => (chk.checked = !chk.checked));
-            };
-            /**
-             * @param {Element} e - Element
-             */
-            function setReduction(e) {
-              inp[0].querySelector('input[name="damage-reduction"]').value =
-                e.currentTarget.innerText.match(numReg) ?? "";
-            }
-            /**
-             * @param {WheelEvent} event - Wheel event
-             */
-            function mouseWheelAdd(event) {
-              const el = event.currentTarget;
-
-              //Digits with optional sign only
-              if (/[^\d+-]|(?:\d[+-])/.test(el.value.trim())) return;
-
-              const value = parseFloat(el.value) || 0;
-              const increase = -Math.sign(event.originalEvent.deltaY);
-
-              el.value = (value + increase).toString();
-            }
-
-            inp.on("click", 'a[name="swap-selected"]', swapSelected);
-            inp.on("click", 'a[name="clear-reduction"], p.notes a', setReduction);
-            inp.on("wheel", "input", mouseWheelAdd);
-          },
-        },
-        {
-          classes: [...Dialog.defaultOptions.classes, "pf1", "apply-hit-points"],
-        },
-        {
-          focus: true,
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
         }
       );
-    } else return _submit();
+
+      options.reduction = options.reductionDefault;
+    }
+
+    // Dialog skipped
+    if (pf1.skipConfirmPrompt ? options.forceDialog : !options.forceDialog) {
+      console.debug("PF1 | Apply Damage |", value, "to", options.targets.length, "actors");
+      const promises = options.targets.map((t) => t.applyDamage(value, options));
+      return Promise.all(promises);
+    }
+
+    // Open dialog
+    options.value = value;
+
+    // TODO: This does not return updated documents
+    const rv = await pf1.applications.ApplyDamage.wait(options);
+    if (!rv) return false;
+    return rv.updated;
   }
 
   /**

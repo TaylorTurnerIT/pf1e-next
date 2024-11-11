@@ -154,25 +154,39 @@ interface SourceInfo {
   change: ItemChange;
 }
 
-declare module "./actor-pf.mjs" {
-  interface ApplyDamageOptions {
-    text: string;
-    target: string;
+interface ParsedResistanceEntry {
+  type0: { id: string; name: string; data?: object };
+  type1?: { id: string; name: string; data?: object };
+  operator?: boolean;
+  amount: number;
+  label: string;
+  isDR: boolean;
+  isER: boolean;
+  custom?: boolean;
+}
 
+declare module "./actor-pf.mjs" {
+  interface TargetedApplyDamageOptions {
     /**
      * @defaultValue false
      */
     forceDialog?: boolean;
     /**
-     * Default value for the dialog reduction input field. Not used otherwise.
+     * Value to reduce the damage or healing by after ratio has been applied.
      */
-    reductionDefault?: string;
+    reduction?: number;
+    /**
+     * @deprecated - Use reduction instead.
+     */
+    reductionDefault?: number;
     /**
      * @defaultValue false
      */
     asNonlethal?: boolean;
     /**
      * Targets to apply damage to.
+     *
+     * Has only meaning on the static function.
      */
     targets: Array<Token | Actor>;
     /**
@@ -217,5 +231,17 @@ declare module "./actor-pf.mjs" {
      * @defaultValue false
      */
     dualHeal?: boolean;
+  }
+
+  interface ApplyDamageOptions
+    extends Omit<TargetedApplyDamageOptions, "targets", "reduction", "reductionDefault", "forceDialog"> {
+    /**
+     * Ratio
+     *
+     * Multiplier on the healing/damage value.
+     *
+     * @defaultValue 1
+     */
+    ratio?: number;
   }
 }

@@ -41,6 +41,8 @@ export { ActorSelector } from "./actor-selector.mjs";
 export { SplitStack } from "./split-stack.mjs";
 export { HTMLEditor } from "./html-editor.mjs";
 
+export { ApplyDamage } from "./apply-damage.mjs";
+
 /**
  * {@link CompendiumBrowser}s for the various compendiums.
  *
