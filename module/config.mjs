@@ -2642,6 +2642,7 @@ export const languages = /** @type {const} */ ({
   jistka: "PF1.Language.jistka",
   kasatha: "PF1.Language.kasatha",
   kelish: "PF1.Language.kelish",
+  kuru: "PF1.Language.kuru",
   lashunta: "PF1.Language.lashunta",
   munavri: "PF1.Language.munavri",
   necril: "PF1.Language.necril",

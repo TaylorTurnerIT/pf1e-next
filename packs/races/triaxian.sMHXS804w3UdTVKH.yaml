@@ -56,8 +56,8 @@ system:
       instead of once every 10 minutes. Transitional Triaxians do not have this
       ability.</li></ul>
   languages:
-    custom:
-      - Triaxian
+    value:
+      - triaxian
   sources:
     - id: PZO9280
       pages: '252'

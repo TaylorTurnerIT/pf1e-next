@@ -57,8 +57,8 @@ system:
       creature type and birdlike <em>magical beasts</em> (like
       <em>phoenixes</em> and <em>thunderbirds</em>).</li></ul>
   languages:
-    custom:
-      - Syrinx
+    value:
+      - syrinx
   sources:
     - id: PZO9280
       pages: '251'

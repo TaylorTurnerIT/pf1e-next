@@ -63,8 +63,8 @@ system:
       Vision</strong>: Orang-pendaks can see twice as far as <em>humans</em> in
       conditions of dim light.</li></ul>
   languages:
-    custom:
-      - Sasquatch
+    value:
+      - sasquatch
   size: sm
   sources:
     - id: PZO1133

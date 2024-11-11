@@ -46,8 +46,8 @@ system:
       receive two claw attacks. These are primary natural attacks. The damage is
       based on the creature’s size (1d4 for Medium creatures.)</li></ul>
   languages:
-    custom:
-      - Lizardfolk
+    value:
+      - draconic
   sources:
     - id: PZO1121
       pages: '226'

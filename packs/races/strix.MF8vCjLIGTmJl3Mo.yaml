@@ -76,8 +76,8 @@ system:
       low-light vision, allowing them to see twice as far as humans in
       conditions of dim light.</li></ul>
   languages:
-    custom:
-      - Strix
+    value:
+      - strix
   sources:
     - id: PZO9280
       pages: '249'
