@@ -84,7 +84,12 @@ export class ActorVehiclePF extends ActorPF {
 
     // Prepare size data
     this.system.traits ??= {};
-    this.system.traits.size = { base: this.system.traits.size || "med" };
+    const baseSize = this.system.traits.size || "med";
+    const sizeValue = Object.keys(pf1.config.sizeChart).indexOf(baseSize);
+    this.system.traits.size = {
+      base: baseSize,
+      value: sizeValue,
+    };
   }
 
   _getInherentTotalsKeys() {
