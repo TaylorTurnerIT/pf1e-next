@@ -34,7 +34,18 @@ export class ActionMessageModel extends ItemMessageModel {
   static pruneData(data) {
     super.pruneData(data);
 
-    if (!data.rolls?.length) delete data.rolls;
+    if (data.rolls) {
+      if (!(data.rolls.attacks?.length > 0)) delete data.rolls.attacks;
+      else {
+        for (const atk of data.rolls.attacks) {
+          if (!atk.critConfirm) delete atk.critConfirm;
+          if (!atk.critDamage?.length) delete atk.critDamage;
+          if (!atk.damage?.length) delete atk.damage;
+        }
+      }
+      if (foundry.utils.isEmpty(data.rolls)) delete data.rolls;
+    }
+
     if (!data.targets?.length) delete data.targets;
 
     if (data.action) {

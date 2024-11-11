@@ -1930,8 +1930,6 @@ export class ItemPF extends ItemBasePF {
         else if (isCritical) damageRolls = attack.critDamage;
       }
 
-      const metadata = message.getFlag("pf1", "metadata") ?? {};
-
       if (damageRolls) {
         for (const dmg of damageRolls) {
           instances.push({
@@ -1947,7 +1945,7 @@ export class ItemPF extends ItemBasePF {
         element: button,
         message,
         isCritical,
-        critMult: isCritical ? metadata.config.critMult ?? 0 : 0,
+        critMult: isCritical ? message.system.config.critMult ?? 0 : 0,
         instances,
       });
     }
