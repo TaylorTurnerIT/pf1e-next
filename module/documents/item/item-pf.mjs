@@ -1924,18 +1924,18 @@ export class ItemPF extends ItemBasePF {
       const isCritical = attackType === "critical";
 
       const instances = [];
-      let damageRolls;
-      if (attack) {
-        if (attackType === "normal") damageRolls = attack.damage;
-        else if (isCritical) damageRolls = attack.critDamage;
-      }
-
-      if (damageRolls) {
+      const addInstances = (damageRolls) => {
+        if (!damageRolls) return;
         for (const dmg of damageRolls) {
           const d = new pf1.models.action.DamagePartModel(dmg.damageType.toObject());
           d.value = dmg.total;
           instances.push(d);
         }
+      };
+
+      if (attack) {
+        addInstances(attack.damage);
+        if (isCritical) addInstances(attack.critDamage);
       }
 
       pf1.documents.actor.ActorPF.applyDamage(value, {

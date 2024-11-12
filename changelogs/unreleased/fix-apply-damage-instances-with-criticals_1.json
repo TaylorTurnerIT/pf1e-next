@@ -1,0 +1,5 @@
+{
+  "message": "`ActorPF.applyDamage()` instances parameter now correctly includes normal damage instances when applying critical damage.",
+  "type": "API",
+  "issue": ""
+}
