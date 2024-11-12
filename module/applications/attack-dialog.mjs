@@ -132,6 +132,7 @@ export class AttackDialog extends Application {
       isNaturalAttack: item.system.subType === "natural",
       isWeaponAttack: item.system.subType === "weapon",
       isRanged: action.isRanged,
+      isMelee: !action.isRanged,
       isMeleeWeaponAttackAction: action.actionType === "mwak",
       isRangedWeaponAttackAction: action.isRanged && !action.isCombatManeuver,
       isAttack: item.type === "attack",

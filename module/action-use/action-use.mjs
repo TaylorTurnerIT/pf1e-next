@@ -178,6 +178,21 @@ export class ActionUse {
       this.shared.pointBlankShot = true;
     }
 
+    if (formData["flanking"]) {
+      this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Flanking")}]`);
+      this.shared.flanking = true;
+    }
+
+    if (formData["highGround"]) {
+      this.shared.attackBonus.push(`1[${game.i18n.localize("PF1.HighGround")}]`);
+      this.shared.highGround = true;
+    }
+
+    if (formData["charge"]) {
+      this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Charge")}]`);
+      this.shared.charge = true;
+    }
+
     this.shared.fullAttack = formData.fullAttack;
     this.shared.rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 

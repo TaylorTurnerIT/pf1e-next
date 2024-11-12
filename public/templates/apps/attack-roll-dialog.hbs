@@ -33,6 +33,17 @@
   {{#if (or hasAttack hasDamage)}}
   <div class="form-group stacked flags">
     <label>{{localize "PF1.Misc"}}</label>
+    {{#if isMelee}}
+    <label class="checkbox">
+      <input type="checkbox" name="flanking" {{checked flags.flanking}}> {{localize "PF1.Flanking"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="charge" {{checked flags.charge}}> {{localize "PF1.Charge"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="highGround" {{checked flags.highGround}}> {{localize "PF1.HighGround"}}
+    </label>
+    {{/if}}
     <label class="checkbox">
       <input type="checkbox" name="haste-attack" {{checked flags.haste-attack}}> {{localize "PF1.Haste"}}
     </label>
