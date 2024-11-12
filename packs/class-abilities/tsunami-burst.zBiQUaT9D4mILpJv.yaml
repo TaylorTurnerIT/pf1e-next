@@ -24,8 +24,12 @@ system:
       blessing as an immediate action. A wave of water blasts out from you at
       your attacker, attempting a bull rush combat maneuver check using your CMB
       but adding your Wisdom modifier instead of your Strength modifier.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Flood Domain
+    - Water Domain
+    - Disaster Blessing
     - Major Blessing
 type: feat

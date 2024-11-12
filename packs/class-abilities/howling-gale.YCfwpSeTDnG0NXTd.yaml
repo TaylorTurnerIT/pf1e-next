@@ -28,8 +28,12 @@ system:
       standard action. For 1 minute, any Large or smaller creature takes twice
       as much movement to enter a space adjacent to you due to the winds, and
       thus can’t take a 5-foot step to move adjacent to you.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Tornado Domain
+    - Air Domain
+    - Disaster Blessing
     - Major Blessing
 type: feat

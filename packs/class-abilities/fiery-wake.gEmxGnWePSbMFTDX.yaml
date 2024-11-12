@@ -1,6 +1,6 @@
 _id: gEmxGnWePSbMFTDX
 _key: '!items!gEmxGnWePSbMFTDX'
-img: systems/pf1/icons/spells/fog-orange-3.jpg
+img: icons/magic/fire/beam-jet-stream-trails-orange.webp
 name: Fiery Wake
 system:
   abilityType: su
@@ -18,6 +18,19 @@ system:
         units: personal
       target:
         value: self
+    - _id: RR63ARCVUEeQfEnm
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - fire
+      name: Damage
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Warpriest
@@ -28,8 +41,12 @@ system:
       leaves behind a 10-foot-tall wall of opaque fire in your path. The wall
       burns for 1 minute. A creature that touches the wall takes 2d6 points of
       fire damage.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Wildfire Domain
+    - Fire Domain
+    - Disaster Blessing
     - Major Blessing
 type: feat

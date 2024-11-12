@@ -28,8 +28,12 @@ system:
       mighty earthquake for 1 minute. When the weapon hits a creature, the
       target must succeed at a Reflex save or fall prone; either way, the
       creature is immune to this ability for 24 hours.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Earthquake Domain
+    - Earth Domain
+    - Disaster Blessing
     - Major Blessing
 type: feat

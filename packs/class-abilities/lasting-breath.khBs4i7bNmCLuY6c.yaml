@@ -28,8 +28,12 @@ system:
       1 minute, while the ally holds its breath, standard and full-round actions
       don’t decrease the number of rounds the ally can hold its breath (see page
       445 of Pathfinder RPG Core Rulebook).</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Flood Domain
+    - Water Domain
+    - Disaster Blessing
     - Minor Blessing
 type: feat

@@ -24,8 +24,12 @@ system:
       <p>When you hit with a weapon attack, you can use a swift action to cause
       a sudden burst of wind and debris to swirl around your target. The target
       is dazzled for 1 minute.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Tornado Domain
+    - Air Domain
+    - Disaster Blessing
     - Minor Blessing
 type: feat

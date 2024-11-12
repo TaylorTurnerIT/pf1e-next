@@ -1,0 +1,35 @@
+_id: nZuDCMxGRyShRGJj
+_key: '!items!nZuDCMxGRyShRGJj'
+folder: J8razEenJOrdGmdK
+img: icons/magic/fire/flame-burning-skeleton-explosion.webp
+name: Wildfire Blessing
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p><em>In the flames of a wildfire you take
+      inspiration.</em></p><p><strong>Deities</strong>: Evil deities that offer
+      the @UUID[Compendium.pf1.class-abilities.Item.vUCl5eEBYcldNJ1U]{Fire
+      blessing} or nonevil deities with disasters in their
+      portfolios</p><p>@UUID[Compendium.pf1.class-abilities.Item.jZNzqkSHrCCGgvZr]{Leaping
+      Flames} (minor): You touch an ally to bless it with the speed of a
+      wildfire for 1 minute. The ally gains a +10-foot enhancement bonus to its
+      base speed, and the ally gains a +1 dodge bonus to its AC against attacks
+      of
+      opportunity.</p><p>@UUID[Compendium.pf1.class-abilities.Item.gEmxGnWePSbMFTDX]{Fiery
+      Wake} (major): At 10th level, when you move, you can use a swift action to
+      invoke a blazing blessing on yourself. For the rest of your turn, your
+      movement leaves behind a 10-foot-tall wall of opaque fire in your path.
+      The wall burns for 1 minute. A creature that touches the wall takes 2d6
+      points of fire damage.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
+  subType: classFeat
+  tags:
+    - Fire Domain
+    - Disaster Blessing
+type: feat

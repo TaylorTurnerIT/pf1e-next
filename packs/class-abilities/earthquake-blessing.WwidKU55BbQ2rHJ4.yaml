@@ -1,0 +1,33 @@
+_id: WwidKU55BbQ2rHJ4
+_key: '!items!WwidKU55BbQ2rHJ4'
+folder: J8razEenJOrdGmdK
+img: icons/magic/earth/explosion-lava-stone-yellow.webp
+name: Earthquake Blessing
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Warpriest
+  description:
+    value: >-
+      <p><em>The fury of the quaking earth infuses your
+      faith.</em></p><p><strong>Deities</strong>: Evil deities that offer the
+      @UUID[Compendium.pf1.class-abilities.Item.MeZHLa8zr2QTudpr]{Earth
+      blessing} or nonevil deities with disasters in their
+      portfolios</p><p>@UUID[Compendium.pf1.class-abilities.Item.0KEzOqgQiWjt7m1E]{Stone's
+      Base} (minor): You can touch an ally to bless it with the stalwart
+      resilience of stone. For 1 minute, the creature gains a +4 bonus to its
+      CMD against maneuvers that would move the ally or knock it
+      prone.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Yq1BaEV5Y2b9Nqqm]{Earth
+      Hammer} (major): At 10th level, you can touch a weapon to bless it with
+      the force of a mighty earthquake for 1 minute. When the weapon hits a
+      creature, the target must succeed at a Reflex save or fall prone; either
+      way, the creature is immune to this ability for 24 hours.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
+  subType: classFeat
+  tags:
+    - Earth Domain
+    - Disaster Blessing
+type: feat

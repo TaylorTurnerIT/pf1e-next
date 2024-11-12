@@ -1,11 +1,12 @@
 _id: jZNzqkSHrCCGgvZr
 _key: '!items!jZNzqkSHrCCGgvZr'
-img: systems/pf1/icons/spells/fog-orange-2.jpg
+img: icons/skills/movement/feet-bladed-boots-fire.webp
 name: Leaping Flames
 system:
   abilityType: su
   actions:
     - _id: nw0uxubi3t8o6v5o
+      actionType: mwak
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
         units: touch
       target:
         value: ally touched
+      touch: true
   associations:
     classes:
       - Warpriest
@@ -28,8 +30,12 @@ system:
       minute. The ally gains a +10-foot enhancement bonus to its base speed, and
       the ally gains a +1 dodge bonus to its AC against attacks of
       opportunity.</p>
+  sources:
+    - id: PZO1140
+      pages: '97'
   subType: classFeat
   tags:
-    - Wildfire Domain
+    - Fire Domain
+    - Disaster Blessing
     - Minor Blessing
 type: feat
