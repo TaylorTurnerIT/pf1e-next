@@ -5062,7 +5062,7 @@ export class ActorPF extends ActorBasePF {
    * @type {VisionSharingSheet}
    */
   get visionSharingSheet() {
-    this._visionSharingSheet ??= new VisionSharingSheet(this);
+    this._visionSharingSheet ??= new VisionSharingSheet({ document: this });
     return this._visionSharingSheet;
   }
 }

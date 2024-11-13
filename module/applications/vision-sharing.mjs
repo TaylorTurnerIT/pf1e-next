@@ -1,34 +1,49 @@
+const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
 // Add Vision Sharing sheet to ActorDirectory context options
-Hooks.on("getActorDirectoryEntryContext", function sharedVision(html, menu) {
+Hooks.on("getActorDirectoryEntryContext", function addVisionSharingContextMenu(html, menu) {
   menu.push({
     name: "PF1.Application.VisionSharing.Label",
     icon: '<i class="fas fa-eye"></i>',
     condition: () => game.user.isGM,
     callback: ([li]) =>
-      game.actors.get(li.dataset.documentId)?.visionSharingSheet?.render(true, {
-        focus: true,
-        // Positioning copied from Foundry's ownership dialog
-        top: Math.min(li.offsetTop, window.innerHeight - 350),
-        left: window.innerWidth - 720,
+      game.actors.get(li.dataset.documentId).visionSharingSheet.render(true, {
+        position: {
+          // Positioning copied from Foundry's ownership dialog
+          top: Math.min(li.offsetTop, window.innerHeight - 370),
+          left: window.innerWidth - 720,
+        },
       }),
   });
 });
 
-export class VisionSharingSheet extends ActorSheet {
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "vision-sharing"],
-      template: "systems/pf1/templates/apps/vision-sharing.hbs",
+export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["pf1-v2", "vision-sharing"],
+    window: {
+      minimizable: false,
+    },
+    position: {
       width: 400,
       height: "auto",
+    },
+    form: {
+      handler: this._onSubmit,
       closeOnSubmit: true,
-      submitOnClose: false,
       submitOnChange: false,
-      sheetConfig: false,
-    };
-  }
+    },
+    sheetConfig: false,
+  };
+
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/apps/vision-sharing.hbs",
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
 
   get title() {
     let title = game.i18n.localize("PF1.Application.VisionSharing.Label") + `: ${this.actor.name}`;
@@ -36,7 +51,7 @@ export class VisionSharingSheet extends ActorSheet {
     return title;
   }
 
-  async getData() {
+  async _prepareContext() {
     const context = {
       levels: {
         false: "PF1.No",
@@ -57,20 +72,29 @@ export class VisionSharingSheet extends ActorSheet {
       Object.entries(config.users).forEach(([userId, level]) => (context.users[userId].level = String(level ?? null)));
     }
 
+    // Footer buttons
+    context.buttons = [{ type: "submit", label: "PF1.Save", icon: "fas fa-save" }];
+
     return context;
   }
 
-  _getHeaderButtons() {
-    // HACK: Do not display import button
-    return super._getHeaderButtons().filter((b) => b.class !== "import");
+  /** @type {Actor} */
+  get actor() {
+    return this.document;
   }
 
-  async _updateObject(event, formData) {
-    formData = foundry.utils.expandObject(formData);
+  /**
+   * @this {VisionSharingSheet}
+   * @param {Event} event
+   * @param {HTMLFormElement} form
+   * @param {FormDataExtended} formData
+   */
+  static async _onSubmit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
 
     // Clear users that are using default
-    for (const [userId, level] of Object.entries(formData.users)) {
-      if (level) formData.users[userId] = Boolean(level);
+    for (const [userId, enabled] of Object.entries(formData.users)) {
+      if (enabled) formData.users[userId] = enabled === "true";
       else formData.users[`-=${userId}`] = null;
     }
 
