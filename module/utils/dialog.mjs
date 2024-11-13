@@ -69,8 +69,8 @@ export async function getItem(options) {
  * @param {number} [options.initial] Initial value
  * @param {string} [options.placeholder] Placeholder value or description.
  * @param {string[]} [options.classes=[]] CSS classes to add.
- * @param {Function} [options.render] Render callback.
- * @param {object} [options.dialog={}] Additional dialog options.
+ * @param {Function} [options.render] Render callback. Passed onto DialogV2.
+ * @param {object} [options.dialog={}] Additional dialog options. Merged with the other DialogV2 options.
  * @returns {Promise<number>} Provided value
  */
 export async function getNumber({
@@ -83,35 +83,36 @@ export async function getNumber({
   max,
   step,
   classes = [],
-  render,
+  render: renderCallback,
   dialog: dialogOptions = {},
 } = {}) {
   const templateData = { value: initial, min, max, step, placeholder, label, hint };
   const content = await renderTemplate("systems/pf1/templates/apps/get-number.hbs", templateData);
 
-  return Dialog.wait(
-    {
-      title: title || game.i18n.localize("PF1.Application.GetNumber.Title"),
-      content,
-      buttons: {
-        confirm: {
-          icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("PF1.Application.GetNumber.Confirm"),
-          callback: (html) => html.querySelector("input[name='number']").valueAsNumber,
-        },
-      },
-      default: "confirm",
-      render,
-      close: () => NaN,
-    },
-    {
-      jQuery: false,
-      classes: [...Dialog.defaultOptions.classes, "pf1", "get-number", ...classes],
-    },
-    {
-      focus: true,
+  const options = {
+    window: { title: title || game.i18n.localize("PF1.Application.GetNumber.Title") },
+    classes: ["pf1-v2", "get-number", ...classes],
+    content,
+    position: {
       width: 260,
-      ...dialogOptions,
-    }
-  );
+    },
+    buttons: [
+      {
+        icon: "fa-solid fa-check",
+        label: "PF1.Application.GetNumber.Confirm",
+        action: "confirm",
+        callback: (event, target, html) => html.querySelector("form input[name='number']").valueAsNumber,
+      },
+    ],
+    render: (event, html) => {
+      // Select contents of the number input
+      html.querySelector("form input[name='number']").select();
+
+      renderCallback?.(event, html);
+    },
+    close: () => NaN,
+    rejectClose: false,
+  };
+
+  return foundry.applications.api.DialogV2.wait(foundry.utils.mergeObject(options, dialogOptions));
 }

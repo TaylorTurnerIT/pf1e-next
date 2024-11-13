@@ -2771,8 +2771,10 @@ export class ActorSheetPF extends ActorSheet {
       min: 0,
       step: 1,
       dialog: {
-        top: bottom + 20,
-        left: left - 20,
+        position: {
+          top: bottom + 20,
+          left: left - 20,
+        },
       },
     });
 
