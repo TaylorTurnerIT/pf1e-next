@@ -1110,13 +1110,14 @@ export function migrateItemActionData(action, updateData, { itemData, item = nul
  * @param {object} [options] - Additional options
  * @param {MigrationState} [options.state=null]
  * @param {MigrationCategory} [options.tracker=null]
+ * @param {boolean} [options.fast] - Skip already migrated
  * @returns {Promise<void>}
  */
-export async function migrateScene(scene, { state, tracker } = {}) {
+export async function migrateScene(scene, { fast = true, state, tracker } = {}) {
   console.log(`PF1 | Migration | Scene: ${scene.name} | Starting...`);
   try {
-    await migrateSceneTokens(scene, { state, tracker });
-    await migrateSceneActors(scene, { state, tracker });
+    await migrateSceneTokens(scene, { fast, state, tracker });
+    await migrateSceneActors(scene, { fast, state, tracker });
 
     // Mark last migrated version
     if (game.user.isGM) await scene.setFlag("pf1", "migration", game.system.version);
@@ -1172,13 +1173,9 @@ export async function migrateSceneActors(scene, { fast = true, state = null, tra
     try {
       const updateData = await migrateActorData(actor.toObject(), token, { actor });
       if (!foundry.utils.isEmpty(updateData)) {
-        const items = updateData.items;
-        delete updateData.items;
-        const effects = updateData.effects;
-        delete updateData.effects;
+        if (!(updateData.items?.length > 0)) delete updateData.items;
+        if (!(updateData.effects?.length > 0)) delete updateData.effects;
         if (!foundry.utils.isEmpty(updateData)) await actor.update(updateData, contextMarker());
-        if (items?.length) await actor.updateEmbeddedDocuments("Item", items, contextMarker());
-        if (effects?.length) await actor.updateEmbeddedDocuments("ActiveEffect", effects, contextMarker());
       }
     } catch (err) {
       tracker?.recordError(token, err);
