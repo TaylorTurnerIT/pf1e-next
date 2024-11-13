@@ -24,6 +24,12 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
    * @defaultValue `null`
    */
   staticRoll?: number | null;
+  /**
+   * Is this actually a check.
+   *
+   * @defaultValue `true`
+   */
+  check?: boolean;
 }
 
 interface D20RollOptions extends D20RollConstructorOptions, Pick<D20RollChatOptions, "rollMode"> {}

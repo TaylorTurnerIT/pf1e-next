@@ -40,7 +40,9 @@ export class CombatantPF extends Combatant {
    *
    * Synchronized with Foundry VTT 10.291
    */
-  getInitiativeRoll(formula, d20 = null, bonus = null, options) {
+  getInitiativeRoll(formula, d20 = null, bonus = null) {
+    const options = this.actor?.getInitiativeOptions?.() ?? {};
+
     formula ||= this._getInitiativeFormula(d20);
     const rollData = this.actor?.getRollData() || {};
     if (bonus) {
@@ -61,8 +63,14 @@ export class CombatantPF extends Combatant {
    * @returns {string} Initiative formula
    */
   _getInitiativeFormula(d20) {
-    d20 ||= pf1.dice.D20RollPF.standardRoll;
-    const defaultParts = [d20, `@attributes.init.total[${game.i18n.localize("PF1.Initiative")}]`];
+    const defaultParts = [];
+
+    const options = this.actor?.getInitiativeOptions?.() ?? {};
+    if (options.check !== false) {
+      defaultParts.push(d20 || pf1.dice.D20RollPF.standardRoll);
+    }
+    defaultParts.push(`@attributes.init.total[${game.i18n.localize("PF1.Initiative")}]`);
+
     const actor = this.actor;
     if (actor && game.settings.get("pf1", "initiativeTiebreaker"))
       defaultParts.push(`(@attributes.init.total / 100)[${game.i18n.localize("PF1.Tiebreaker")}]`);

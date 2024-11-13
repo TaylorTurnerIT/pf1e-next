@@ -2016,7 +2016,7 @@
     "ImmuneTo": "Immune to {immunity}",
     "AbilityTest": "{ability} Ability Test",
     "SkillCheck": "{skill} Skill Check",
-    "InitiativeCheck": "{name}: Initiative Check",
+    "InitiativeCheck": "Initiative Check",
     "SavingThrowRoll": "{save} Saving Throw",
     "SavingThrowButtonLabel": "{type} DC {dc}",
     "SavingThrowButtonLabelGMSensitive": "{save} Save",

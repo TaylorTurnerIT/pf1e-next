@@ -22,12 +22,13 @@ export class D20RollPF extends RollPF {
   constructor(formula, data, options = {}, context = {}) {
     super(formula, data, options);
     this.options = foundry.utils.mergeObject(this.constructor.defaultOptions, options);
+    if (this.options.check) delete this.options.check; // Remove redundant option
 
     this.context = context;
 
     // No dice in the formula
     if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
-      if (this.options.noRoll) return; // Don't spoof if noRoll is set
+      if (this.options.check === false) return; // Don't spoof if check is disabled
 
       // If the first term is a number, use it as the static roll
       if (this.terms[0] instanceof foundry.dice.terms.NumericTerm && this.options.staticRoll === null) {
@@ -150,7 +151,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isNonRoll() {
-    return this.terms[0].constructor.name !== "Die" && this.options.noRoll;
+    return this.terms[0].constructor.name !== "Die" && this.options.check === false;
   }
 
   /**

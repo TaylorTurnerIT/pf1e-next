@@ -3141,12 +3141,10 @@ export class ActorPF extends ActorBasePF {
 
     foundry.utils.mergeObject(initiativeOptions, { d20: dice, bonus, rollMode, skipDialog });
 
-    await combat.rollInitiative(
+    return combat.rollInitiative(
       combatants.map((c) => c.id),
       initiativeOptions
     );
-
-    return combat;
   }
 
   /**

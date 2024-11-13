@@ -203,6 +203,17 @@ export class ActorBasePF extends Actor {
 
     return list;
   }
+
+  /**
+   * Per-actor type initiative options
+   *
+   * @abstract
+   * @returns {object} - Options object
+   */
+  getInitiativeOptions() {
+    // TODO: Pull these from system model if possible
+    return {};
+  }
 }
 
 /**
