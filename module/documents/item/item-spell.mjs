@@ -742,54 +742,59 @@ export class ItemSpellPF extends ItemPF {
 
     const createConsumable = (data, type) => this.toConsumable(data, type, { spellType: data.spellType });
 
-    const buttons = {
-      potion: {
-        icon: '<i class="fas fa-prescription-bottle"></i>',
+    const buttons = [
+      {
+        icon: "fa-solid fa-prescription-bottle",
         label: game.i18n.localize("PF1.CreateItemPotion"),
-        callback: (html) => createConsumable(getFormData(html), "potion"),
+        action: "potion",
+        default: true,
+        callback: (event, target, html) => createConsumable(getFormData(html), "potion"),
       },
-      scroll: {
-        icon: '<i class="fas fa-scroll"></i>',
+      {
+        icon: "fa-solid fa-scroll",
         label: game.i18n.localize("PF1.CreateItemScroll"),
-        callback: (html) => createConsumable(getFormData(html), "scroll"),
+        action: "scroll",
+        callback: (event, target, html) => createConsumable(getFormData(html), "scroll"),
       },
-      wand: {
-        icon: '<i class="fas fa-magic"></i>',
+      {
+        icon: "fa-solid fa-magic",
         label: game.i18n.localize("PF1.CreateItemWand"),
-        callback: (html) => createConsumable(getFormData(html), "wand"),
+        action: "wand",
+        callback: (event, target, html) => createConsumable(getFormData(html), "wand"),
       },
-      spell: {
-        icon: '<i class="fas fa-hand-sparkles"></i>',
+    ];
+
+    if (allowSpell) {
+      buttons.push({
+        icon: "fa-solid fa-hand-sparkles",
         label: game.i18n.localize("TYPES.Item.spell"),
+        action: "spell",
         callback: () => false,
-      },
-    };
+      });
+    }
 
-    if (!allowSpell) delete buttons.spell;
-
-    return Dialog.wait(
-      {
-        title: game.i18n.format("PF1.CreateItemForSpell", { name: itemData.name }),
-        content: await renderTemplate("systems/pf1/templates/internal/create-consumable.hbs", {
-          name: itemData.name,
-          sl,
-          cl,
-          isGM: game.user.isGM,
-          config: pf1.config,
-          spellType,
-          // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
-          isNPC: actor?.type === "npc",
-        }),
-        itemData,
-        buttons,
-        close: () => null,
-        default: "potion",
+    return foundry.applications.api.DialogV2.wait({
+      window: { title: game.i18n.format("PF1.CreateItemForSpell", { name: itemData.name }) },
+      position: {
+        width: 420,
+        height: "auto",
       },
-      {
-        classes: [...Dialog.defaultOptions.classes, "pf1", "create-consumable"],
-        jQuery: false,
-      }
-    );
+      classes: ["pf1-v2", "create-consumable"],
+      content: await renderTemplate("systems/pf1/templates/internal/create-consumable.hbs", {
+        name: itemData.name,
+        sl,
+        cl,
+        isGM: game.user.isGM,
+        config: pf1.config,
+        spellType,
+        // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
+        isNPC: actor?.type === "npc",
+      }),
+      itemData,
+      buttons,
+      close: () => null,
+      rejectClose: false,
+    });
   }
 
   /**
