@@ -6,11 +6,9 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * A specialized form used to select types.
  *
  * @augments {DocumentSheetV2&HandlebarsApplicationMixin}
- * @property {string} _searchFilter           Current search filter
- * @property {string} _collator               Collator for sorting
- * @property {object} attributes              The currently stored values for this trait selector
- * @property {string[]} attributes.value      Elements from the provided set of choices that have been checked
- * @property {string[]} attributes.custom     Custom elements that have been provided by the user
+ * @property {object} attributes - The currently stored values for this trait selector
+ * @property {string[]} attributes.standard - Standard choices
+ * @property {string[]} attributes.custom - Custom choices
  */
 export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -42,6 +40,11 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     },
   };
 
+  /**
+   * Current search filter
+   *
+   * @internal
+   */
   _searchFilter = "";
 
   /**
@@ -50,6 +53,16 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    * @type {boolean}
    */
   static SEARCH_INCLUDE_ID = true;
+
+  /**
+   * Collator for sorting
+   *
+   * @internal
+   */
+  _collator = new Intl.Collator(game.i18n.lang, {
+    numeric: true,
+    ignorePunctuation: true,
+  });
 
   constructor(options) {
     // Ensure uniqueness to target for trait selector
@@ -61,15 +74,17 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     this.options.classes.push(options.subject);
 
     // Get current values
-    const { value, custom } = foundry.utils.getProperty(options.document.toObject(), this.attribute) ?? {
-      value: [],
-      custom: [],
-    };
+    const keys = foundry.utils.getProperty(options.document.toObject(), this.attribute) ?? [];
 
     this.attributes = {
-      value: value || [],
-      custom: custom || [],
+      standard: new Set(),
+      custom: new Set(),
     };
+
+    for (const key of keys) {
+      if (this.options.choices[key]) this.attributes.standard.add(key);
+      else this.attributes.custom.add(key);
+    }
 
     const searchIndex = [];
     for (const [id, label] of Object.entries(this.options.choices)) {
@@ -80,11 +95,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       });
     }
     this._searchIndex = searchIndex;
-
-    this._collator = new Intl.Collator(game.i18n.lang, {
-      numeric: true,
-      ignorePunctuation: true,
-    });
   }
 
   /* -------------------------------------------- */
@@ -95,14 +105,14 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    * @async
    */
   async _prepareContext() {
-    const { value, custom } = this.attributes;
+    const { standard, custom } = this.attributes;
 
     // Populate choices
     const choices = foundry.utils.deepClone(this.options.choices);
     for (const [k, v] of Object.entries(choices)) {
       choices[k] = {
         label: v,
-        chosen: value.includes(k),
+        chosen: standard.has(k),
       };
     }
 
@@ -233,7 +243,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
         if (last.classList.contains("pre-delete")) {
           const tag = last.dataset.customTag;
-          this.attributes.custom = this.attributes.custom.filter((t) => t !== tag);
+          this.attributes.custom = new Set(this.attributes.custom.filter((t) => t !== tag));
           this.render();
         } else {
           last.classList.add("pre-delete");
@@ -259,7 +269,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   _deleteCustomTag(event) {
     const elem = event.currentTarget;
     const tag = elem.dataset.customTag;
-    this.attributes.custom = this.attributes.custom.filter((t) => t !== tag);
+    this.attributes.custom.delete(tag);
     this.render();
   }
 
@@ -319,9 +329,9 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       .filter(([_, v]) => v)
       .map(([k]) => k);
 
-    if (custom?.length) this.attributes.custom.push(...this.splitCustom(custom));
+    if (custom?.length) this.attributes.custom.add(...this.splitCustom(custom));
 
-    this.attributes.value = choices;
+    this.attributes.standard = new Set(choices);
     this.render();
   }
 
@@ -340,12 +350,9 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   static async _updateDocument(event, form, formData) {
     // Unregister this app from doc to avoid re-renders
     delete this.document.apps[this.appId];
-    const { custom, value } = this.attributes;
+    const { standard, custom } = this.attributes;
     const updateData = {
-      [this.attribute]: {
-        value,
-        custom: [...new Set(custom)],
-      },
+      [this.attribute]: [...standard.union(custom)],
     };
     this.document.update(updateData);
     this.close({ force: true });

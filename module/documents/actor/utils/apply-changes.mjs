@@ -27,7 +27,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
   // Organize changes by priority
   changes.sort((a, b) => _sortChanges(a, b));
 
-  actor.changeFlags.immuneToMorale = actor.system.traits?.ci?.value?.includes("moraleEffects") || false;
+  actor.changeFlags.immuneToMorale = actor.system.traits?.ci?.total?.has("moraleEffects") || false;
 
   // Get items with change flags
   const chflagItems = actor.items.filter((i) => i.isActive && i.hasChanges && i.system.changeFlags);

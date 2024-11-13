@@ -827,13 +827,6 @@ export class ItemPF extends ItemBasePF {
 
     this._prepareScriptCalls();
 
-    const wgroups = this.system.weaponGroups;
-    if (wgroups) {
-      wgroups.value ??= [];
-      wgroups.custom ??= [];
-      wgroups.total = new Set([...wgroups.value.map((g) => pf1.config.weaponGroups[g] || g), ...wgroups.custom]);
-    }
-
     // Prepare dependent data only if there's no actor or actor initialization has happened.
     if (!this.actor || this.actor._initialized !== false) {
       this._prepareDependentData(true);
@@ -862,6 +855,7 @@ export class ItemPF extends ItemBasePF {
   prepareBaseData() {
     super.prepareBaseData();
     this._prepareIdentifier();
+    this._prepareTraits();
 
     if (this.inContainer) this.adjustContained();
 
@@ -883,6 +877,57 @@ export class ItemPF extends ItemBasePF {
       if (!this.system.tag) {
         this.system.tag = pf1.utils.createTag(this.name);
       }
+    }
+  }
+
+  /**
+   * @internal
+   */
+  _prepareTraits() {
+    const map = {
+      descriptors: pf1.config.spellDescriptors,
+      weaponGroups: pf1.config.weaponGroups,
+      subschool: pf1.config.spellSubschools,
+      languages: pf1.config.languages,
+      armorProf: pf1.config.armorProficiencies,
+      weaponProf: pf1.config.weaponProficiencies,
+      creatureTypes: pf1.config.creatureTypes,
+      creatureSubtypes: pf1.config.creatureSubtypes,
+    };
+
+    for (const [key, labels] of Object.entries(map)) {
+      if (!this.system[key]) continue;
+      if (!Array.isArray(this.system[key])) {
+        continue; // Preparation has already run, avoid double transform
+      }
+
+      const trait = {
+        base: this.system[key],
+        custom: new Set(),
+        standard: new Set(),
+        get total() {
+          return this.standard.union(this.custom);
+        },
+        get names() {
+          return [...this.standard.map((t) => labels[t] || t), ...this.custom];
+        },
+      };
+      Object.defineProperty(trait, "value", {
+        get() {
+          foundry.utils.logCompatibilityWarning(`item.system.${key}.value is deprecated.`, {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          });
+          return this.standard;
+        },
+      });
+      if (Array.isArray(trait.base)) {
+        for (const c of trait.base) {
+          if (labels[c]) trait.standard.add(c);
+          else trait.custom.add(c);
+        }
+      }
+      this.system[key] = trait;
     }
   }
 

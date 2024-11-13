@@ -715,22 +715,10 @@
           "cres": "",
           "regen": "",
           "fastHealing": "",
-          "languages": {
-            "value": [],
-            "custom": []
-          },
-          "di": {
-            "value": [],
-            "custom": []
-          },
-          "dv": {
-            "value": [],
-            "custom": []
-          },
-          "ci": {
-            "value": [],
-            "custom": []
-          },
+          "languages": [],
+          "di": [],
+          "dv": [],
+          "ci": [],
           "stature": "tall"
         },
         "currency": {
@@ -762,14 +750,8 @@
         }
       },
       "traits": {
-        "weaponProf": {
-          "value": [],
-          "custom": []
-        },
-        "armorProf": {
-          "value": [],
-          "custom": []
-        }
+        "weaponProf": [],
+        "armorProf": []
       }
     },
     "npc": {
@@ -994,18 +976,9 @@
         "tag": ""
       },
       "proficiencies": {
-        "armorProf": {
-          "value": [],
-          "custom": []
-        },
-        "weaponProf": {
-          "value": [],
-          "custom": []
-        },
-        "languages": {
-          "value": [],
-          "custom": []
-        }
+        "armorProf": [],
+        "weaponProf": [],
+        "languages": []
       },
       "flags": {
         "flags": {
@@ -1207,14 +1180,8 @@
       "clOffset": 0,
       "slOffset": 0,
       "school": "",
-      "subschool": {
-        "value": [],
-        "custom": []
-      },
-      "descriptors": {
-        "value": [],
-        "custom": []
-      },
+      "subschool": [],
+      "descriptors": [],
       "components": {
         "value": "",
         "verbal": false,
@@ -1264,10 +1231,7 @@
       "subType": "simple",
       "weaponSubtype": "light",
       "baseTypes": [],
-      "weaponGroups": {
-        "value": [],
-        "custom": []
-      },
+      "weaponGroups": [],
       "material": {
         "base": {
           "value": "",
@@ -1301,10 +1265,7 @@
       "links": {
         "charges": []
       },
-      "weaponGroups": {
-        "value": [],
-        "custom": []
-      },
+      "weaponGroups": [],
       "showInQuickbar": true
     },
     "race": {

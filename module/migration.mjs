@@ -765,7 +765,6 @@ export async function migrateActorData(actorData, token, { actor, marker = true 
   _migrateActorNullValues(actorData, updateData);
   _migrateActorSpellbookDomainSlots(actorData, updateData);
   _migrateActorStatures(actorData, updateData);
-  _migrateActorProficiencies(actorData, updateData, { actor });
   _migrateActorInitAbility(actorData, updateData);
   _migrateActorChangeRevamp(actorData, updateData);
   _migrateActorCMBRevamp(actorData, updateData);
@@ -780,7 +779,8 @@ export async function migrateActorData(actorData, token, { actor, marker = true 
   _migrateActorSubskillData(actorData, updateData);
   _migrateActorUnusedData(actorData, updateData);
   _migrateActorDRandER(actorData, updateData);
-  _migrateActorTraitsCustomToArray(actorData, updateData);
+  _migrateActorTraits(actorData, updateData);
+  _migrateActorProficiencies(actorData, updateData);
   _migrateActorFlags(actorData, updateData);
 
   // Migrate Owned Items
@@ -972,7 +972,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemTuples(itemData, updateData);
   _migrateEquipmentCategories(itemData, updateData);
   _migrateSpellDescriptors(itemData, updateData);
-  _migrateItemTraitsCustomToArray(itemData, updateData);
+  _migrateItemTraits(itemData, updateData);
   _migrateItemChangeFlags(itemData, updateData);
   _migrateItemMaterials(itemData, updateData);
   _migrateItemUnusedData(itemData, updateData);
@@ -2706,21 +2706,18 @@ function _migrateActorStatures(ent, updateData) {
 // Migrate weapon proficiencies
 // Converts sim and mar to simple and martial
 // Added with PF1 v10
-function _migrateActorProficiencies(actorData, updateData, { actor = null } = {}) {
-  const wprofs = actorData.system.traits?.weaponProf?.value;
-  if (wprofs === undefined) return;
-
-  if (!Array.isArray(wprofs) || wprofs.length == 0) return; // TODO: Migrate if in wrong format
+function _migrateActorProficiencies(actorData, updateData) {
+  const wprofs = updateData["system.traits.weaponProf"] ?? actorData.system.traits?.weaponProf;
+  if (!wprofs?.length) return;
 
   const wprofmap = {
     sim: "simple",
     mar: "martial",
   };
 
-  const oldKeys = Object.keys(wprofmap);
-  if (wprofs.some((p) => oldKeys.includes(p))) {
-    const nwprofs = wprofs.map((v) => wprofmap[v] || v);
-    updateData["system.traits.weaponProf.value"] = nwprofs;
+  if (wprofs.some((p) => !!wprofmap[p])) {
+    const nwprofs = wprofs.map((p) => wprofmap[p] || p);
+    updateData["system.traits.weaponProf"] = nwprofs;
   }
 }
 
@@ -2995,24 +2992,73 @@ function _migrateActorDRandER(ent, updateData) {
   }
 }
 
-function _migrateActorTraitsCustomToArray(actor, updateData) {
-  const keys = ["di", "dv", "ci", "languages", "armorProf", "weaponProf"];
+/**
+ * @param trait
+ * @since PF1 vNEXT
+ */
+function _migrateAnyTrait(trait) {
+  if (!trait) return null; // Missing
+  if (Array.isArray(trait)) return null; // Already in final format
 
-  keys.forEach((key) => {
-    const trait = actor.system.traits?.[key];
-    if (!trait || typeof trait.custom !== "string") return;
+  const all = new Set();
 
-    const custom =
+  // Pull standard choices
+  if (Array.isArray(trait.value) && trait.value.length) {
+    trait.value.forEach((v) => all.add(v));
+  }
+  // Convert older plain string custom traits to array
+  if (typeof trait.custom == "string") {
+    trait.custom =
       trait.custom
         ?.split(pf1.config.re.traitSeparator)
         .map((x) => x.trim())
         .filter((x) => x) ?? [];
-    if (custom.length) {
-      updateData[`system.traits.${key}.custom`] = custom;
-    } else {
-      updateData[`system.traits.${key}.-=custom`] = null;
-    }
-  });
+  }
+  // Pull custom choices
+  if (Array.isArray(trait.custom) && trait.custom.length) {
+    trait.custom.forEach((v) => all.add(v));
+  }
+
+  return [...all];
+}
+
+function _migrateActorTraits(actor, updateData) {
+  const keys = ["di", "dv", "ci", "languages", "armorProf", "weaponProf"];
+
+  for (const key of keys) {
+    const trait = actor.system.traits?.[key];
+    if (!trait) continue; // Missing
+    if (Array.isArray(trait)) continue; // Already in final format
+
+    const selections = _migrateAnyTrait(trait);
+    if (selections) updateData[`system.traits.${key}`] = selections;
+  }
+}
+
+/**
+ * @param item
+ * @param updateData
+ */
+function _migrateItemTraits(item, updateData) {
+  const keys = [
+    "armorProf",
+    "descriptors",
+    "subschool",
+    "languages",
+    "weaponGroups",
+    "weaponProf",
+    "creatureTypes",
+    "creatureSubtypes",
+  ];
+
+  for (const key of keys) {
+    const trait = item.system?.[key];
+    if (!trait) continue; // Missing
+    if (Array.isArray(trait)) continue; // Already in final format
+
+    const selections = _migrateAnyTrait(trait);
+    if (selections) updateData[`system.${key}`] = selections;
+  }
 }
 
 /**
@@ -3134,30 +3180,6 @@ function _migrateItemType(ent, updateData) {
   if (oldType == null) return;
   updateData["system.subType"] = oldType;
   updateData[`system.-=${type}Type`] = null;
-}
-
-/**
- * @param item
- * @param updateData
- */
-function _migrateItemTraitsCustomToArray(item, updateData) {
-  const keys = ["armorProf", "descriptors", "languages", "weaponGroups", "weaponProf"];
-
-  keys.forEach((key) => {
-    const trait = item.system[key];
-    if (!trait || typeof trait.custom !== "string") return;
-
-    const custom = trait.custom
-      .split(pf1.config.re.traitSeparator)
-      .map((x) => x.trim())
-      .filter((x) => x);
-
-    if (custom.length) {
-      updateData[`system.${key}.custom`] = custom;
-    } else {
-      updateData[`system.${key}.-=custom`] = null;
-    }
-  });
 }
 
 /**

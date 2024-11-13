@@ -66,8 +66,10 @@ export class ItemRacePF extends ItemPF {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.system.creatureTypes ??= {};
-    this.system.creatureTypes.value ||= ["humanoid"];
+    // Add humanoid if the race has nothing
+    if (this.system.creatureTypes?.total.size === 0) {
+      this.system.creatureTypes.standard.add("humanoid");
+    }
   }
 
   /**

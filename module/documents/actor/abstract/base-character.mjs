@@ -1,4 +1,5 @@
 import { ActorPF } from "@actor/actor-pf.mjs";
+import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Shared functionality for {@link pf1.documents.actor.ActorCharacterPF PCs} and {@link pf1.documents.actor.ActorNPCPF NPCs}.
@@ -36,5 +37,127 @@ export class BaseCharacterPF extends ActorPF {
       physical: ageValue,
       mental: ageValue,
     };
+  }
+
+  /**
+   * @internal
+   */
+  _prepareTraits() {
+    this.system.traits ??= {};
+    const traits = this.system.traits;
+
+    const damageTypes = pf1.registry.damageTypes.getLabels();
+    const traitsMap = {
+      di: damageTypes,
+      dv: damageTypes,
+      ci: pf1.config.conditionTypes,
+      languages: pf1.config.languages,
+      armorProf: pf1.config.armorProficiencies,
+      weaponProf: pf1.config.weaponProficiencies,
+      creatureTypes: pf1.config.creatureTypes,
+      creatureSubtypes: pf1.config.creatureSubtypes,
+    };
+
+    for (const [key, labels] of Object.entries(traitsMap)) {
+      const trait = {
+        base: traits[key],
+        custom: new Set(),
+        standard: new Set(),
+        get total() {
+          return this.standard.union(this.custom);
+        },
+        get names() {
+          return [...this.standard.map((t) => labels[t] || t), ...this.custom];
+        },
+      };
+
+      traits[key] = trait;
+
+      Object.defineProperty(trait, "value", {
+        get() {
+          foundry.utils.logCompatibilityWarning(`actor.system.traits.${key}.value is deprecated.`, {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          });
+          return this.standard;
+        },
+      });
+      if (Array.isArray(trait.base)) {
+        const canon = traitsMap[key];
+        for (const c of trait.base) {
+          if (canon[c]) trait.standard.add(c);
+          else trait.custom.add(c);
+        }
+      }
+    }
+  }
+
+  /**
+   * Finalize preparing armor, weapon, and language proficiencies and other traits.
+   *
+   * @inheritDoc
+   * @protected
+   */
+  _finalizeTraits() {
+    const traits = this.system.traits;
+
+    const traitsMap = {
+      armorProf: pf1.config.armorProficiencies,
+      weaponProf: pf1.config.weaponProficiencies,
+      languages: pf1.config.languages,
+      creatureTypes: pf1.config.creatureTypes,
+      creatureSubtypes: pf1.config.creatureSubtypes,
+    };
+
+    const validItems = this.items.filter((i) => i.isActive);
+
+    for (const [traitKey, labels] of Object.entries(traitsMap)) {
+      const trait = traits[traitKey];
+      if (!trait) {
+        console.error(this.name, "actor trait", traitKey, "is missing");
+        continue;
+      }
+
+      // Iterate over all items to create one array of non-custom proficiencies
+      for (const item of validItems) {
+        const itemTrait = item.system[traitKey];
+        // Check only items able to grant proficiencies
+        if (!itemTrait) continue;
+        if (!itemTrait.total) console.error(item.name, "missing total!", itemTrait, item);
+        if (itemTrait.total.size == 0) continue;
+
+        // Get existing sourceInfo for item with this name, create sourceInfo if none is found
+        // Remember whether sourceInfo can be modified or has to be pushed at the end
+        let sInfo = getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.find(
+          (o) => o.name === item.name
+        );
+        const hasInfo = !!sInfo;
+        if (!sInfo) sInfo = { name: item.name, value: [] };
+        else if (typeof sInfo.value === "string") sInfo.value = sInfo.value.split(", ");
+
+        // Regular proficiencies
+        for (const traitId of itemTrait.standard) {
+          // Add localized source info if item's info does not have this proficiency already
+          const label = labels[traitId];
+          if (!sInfo.value.includes(label)) sInfo.value.push(label);
+          // Add raw proficiency key
+          trait.standard.add(traitId);
+        }
+
+        // Add readable custom profs to sources and overall collection
+        for (const name of itemTrait.custom) {
+          if (!sInfo.value.includes(name)) sInfo.value.push(name);
+        }
+
+        if (sInfo.value.length > 0) {
+          // Dedupe if adding to existing sourceInfo
+          if (hasInfo) sInfo.value = [...new Set(sInfo.value)];
+          // Transform arrays into presentable strings
+          sInfo.value = pf1.utils.i18n.join(sInfo.value);
+          // If sourceInfo was not a reference to existing info, push it now
+          if (!hasInfo) getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.push(sInfo);
+        }
+      }
+    }
   }
 }

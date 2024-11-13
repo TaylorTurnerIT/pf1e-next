@@ -462,6 +462,8 @@ export class ActorPF extends ActorBasePF {
 
     this._prepareNaturalReach();
 
+    this._prepareTraits();
+
     if (Hooks.events.pf1PrepareBaseActorData?.length) {
       Hooks.callAll("pf1PrepareBaseActorData", this);
     }
@@ -530,6 +532,26 @@ export class ActorPF extends ActorBasePF {
     // Reset HD
     foundry.utils.setProperty(this.system, "attributes.hd.total", levels.hd);
   }
+
+  /**
+   * Prepare traits.
+   *
+   * Called in prepareBaseData()
+   *
+   * @protected
+   * @abstract
+   */
+  _prepareTraits() {}
+
+  /**
+   * Finalize preparing armor, weapon, and language proficiencies and other traits.
+   *
+   * Called in prepareDerivedData()
+   *
+   * @protected
+   * @abstract
+   */
+  _finalizeTraits() {}
 
   _prepareSenses() {
     // Refresh senses
@@ -645,15 +667,12 @@ export class ActorPF extends ActorBasePF {
     if (!aprof) return false;
 
     // Base proficiency
-    if (aprof.total.includes(item.baseArmorProficiency)) return true;
+    if (aprof.total.has(item.baseArmorProficiency)) return true;
 
     // Base types with custom proficiencies
-    const profs = aprof.customTotal ?? [];
-    if (profs.length == 0) return false;
+    if (aprof.custom.size == 0) return false;
     const baseTypes = item.system.baseTypes ?? [];
-    if (baseTypes.length == 0) return false;
-
-    return profs.some((prof) => baseTypes.includes(prof));
+    return baseTypes.some((type) => aprof.custom.has(type));
   }
 
   /**
@@ -680,15 +699,12 @@ export class ActorPF extends ActorBasePF {
     } else if (item.type === "attack") {
       category = item.subType === "weapon" ? item.system.weapon?.category : null;
     }
-    if (wprof.total.includes(category)) return true;
+    if (wprof.standard.has(category)) return true;
 
     // Match base types
-    const profs = wprof.customTotal ?? [];
-    if (profs.length == 0) return false;
+    if (wprof.custom.size == 0) return false;
     const baseTypes = item.system.baseTypes ?? [];
-    if (baseTypes.length == 0) return false;
-
-    return profs.some((prof) => baseTypes.includes(prof));
+    return baseTypes.some((type) => wprof.custom.has(type));
   }
 
   /**
@@ -1222,7 +1238,7 @@ export class ActorPF extends ActorBasePF {
       this.system.attributes.quadruped ??= race?.system.quadruped ?? false;
     }
 
-    this.prepareProficiencies();
+    this._finalizeTraits();
 
     // Reset roll data cache
     // Some changes act wonky without this
@@ -1274,79 +1290,6 @@ export class ActorPF extends ActorBasePF {
   _prepareOverlandSpeeds() {
     for (const speed of Object.values(this.system.attributes?.speed ?? {})) {
       speed.overland = speed.total > 0 ? pf1.utils.overlandSpeed(speed.total).speed : 0;
-    }
-  }
-
-  /**
-   * Prepare armor, weapon, and language proficiencies.
-   *
-   * @protected
-   */
-  prepareProficiencies() {
-    const actorData = this.system;
-    // Handle armor and weapon proficiencies for PCs
-    // NPCs are considered proficient with their armor
-    // Collect proficiencies from items, add them to actor's proficiency totals
-    const proficiencies = {
-      armorProf: pf1.config.armorProficiencies,
-      weaponProf: pf1.config.weaponProficiencies,
-      languages: pf1.config.languages,
-      creatureTypes: pf1.config.creatureTypes,
-      creatureSubtypes: pf1.config.creatureSubtypes,
-    };
-
-    const validItems = this.items.filter((i) => i.isActive);
-
-    for (const [prof, translations] of Object.entries(proficiencies)) {
-      // Custom proficiency baseline from actor
-      const customProficiencies = actorData.traits[prof]?.custom || [];
-
-      // Iterate over all items to create one array of non-custom proficiencies
-      const proficiencies = validItems.reduce(
-        (profs, item) => {
-          // Check only items able to grant proficiencies
-          if (foundry.utils.hasProperty(item, `system.${prof}`)) {
-            // Get existing sourceInfo for item with this name, create sourceInfo if none is found
-            // Remember whether sourceInfo can be modified or has to be pushed at the end
-            let sInfo = getSourceInfo(this.sourceInfo, `system.traits.${prof}`).positive.find(
-              (o) => o.name === item.name
-            );
-            const hasInfo = !!sInfo;
-            if (!sInfo) sInfo = { name: item.name, value: [] };
-            else if (typeof sInfo.value === "string") sInfo.value = sInfo.value.split(", ");
-
-            // Regular proficiencies
-            for (const proficiency of item.system[prof].value) {
-              // Add localized source info if item's info does not have this proficiency already
-              if (!sInfo.value.includes(proficiency)) sInfo.value.push(translations[proficiency]);
-              // Add raw proficiency key
-              if (!profs.includes(proficiency)) profs.push(proficiency);
-            }
-
-            // Collect trimmed but otherwise original proficiency strings, dedupe array for actor's total
-            const customProfs = item.system[prof].custom || [];
-            // Add readable custom profs to sources and overall collection
-            sInfo.value.push(...customProfs);
-            customProficiencies.push(...customProfs);
-
-            if (sInfo.value.length > 0) {
-              // Dedupe if adding to existing sourceInfo
-              if (hasInfo) sInfo.value = [...new Set(sInfo.value)];
-              // Transform arrays into presentable strings
-              sInfo.value = pf1.utils.i18n.join(sInfo.value);
-              // If sourceInfo was not a reference to existing info, push it now
-              if (!hasInfo) getSourceInfo(this.sourceInfo, `system.traits.${prof}`).positive.push(sInfo);
-            }
-          }
-          return profs;
-        },
-        [...(actorData.traits[prof]?.value ?? [])] // Default proficiency baseline from actor
-      );
-
-      // Save collected proficiencies in actor's data
-      actorData.traits[prof] ??= {}; // In case the data structure is missing
-      actorData.traits[prof].total = [...proficiencies];
-      actorData.traits[prof].customTotal = [...customProficiencies];
     }
   }
 

@@ -38,7 +38,7 @@
     </ul>
 
     {{! Languages }}
-    {{#if (or system.languages.value.length system.languages.custom.length)}}
+    {{#if system.languages.base.length}}
     <ul class="property-list languages">
       <h5>{{localize "PF1.Languages"}}</h5>
       {{#each languages.selected as |v k|}}

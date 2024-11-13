@@ -124,25 +124,6 @@ export class ItemSpellPF extends ItemPF {
     return labels;
   }
 
-  /** @override */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-
-    const descs = this.system.descriptors;
-    if (descs) {
-      descs.custom ??= [];
-      descs.value ??= [];
-      pf1.utils.traits.translate(descs, pf1.config.spellDescriptors);
-    }
-
-    const subs = this.system.subschool;
-    if (subs) {
-      subs.custom ??= [];
-      subs.value ??= [];
-      pf1.utils.traits.translate(subs, pf1.config.spellSubschools);
-    }
-  }
-
   /** @inheritDoc */
   _addTypeRollData(result) {
     result.sl = this.spellLevel || 0;

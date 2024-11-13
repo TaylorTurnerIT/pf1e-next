@@ -180,7 +180,8 @@ export class ActorBasePF extends Actor {
    * @returns {Set<string>} - Set of immunity IDs.
    */
   getConditionImmunities() {
-    const list = new Set(this.system.traits?.ci?.value ?? []);
+    const ci = this.system.traits?.ci?.total ?? [];
+    const list = new Set([...ci]);
 
     // Map immunities to actual conditions
     // TODO: Unify the IDs where possible

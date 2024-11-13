@@ -705,7 +705,7 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     // Prepare {value: [], custom: []} objects
-    const profs = {
+    const traitsMap = {
       armorProf: pf1.config.armorProficiencies,
       descriptors: pf1.config.spellDescriptors,
       languages: pf1.config.languages,
@@ -716,25 +716,23 @@ export class ItemSheetPF extends ItemSheet {
       creatureSubtypes: pf1.config.creatureSubtypes,
     };
 
-    for (const [t, choices] of Object.entries(profs)) {
-      if (!system[t]) continue;
+    for (const [traitKey, labels] of Object.entries(traitsMap)) {
+      if (!system[traitKey]) continue;
 
-      const trait = foundry.utils.deepClone(system[t]);
-      context[t] = trait;
+      const trait = foundry.utils.deepClone(system[traitKey]);
+      context[traitKey] = trait;
 
-      let values = [];
-      if (trait.value) {
-        values = trait.value instanceof Array ? trait.value : [trait.value];
+      trait.selected = {};
+      for (const id of trait.standard) {
+        trait.selected[id] = labels[id] || id;
       }
-      trait.selected = values.reduce((obj, t) => {
-        obj[t] = choices[t];
-        return obj;
-      }, {});
 
       // Add custom entry
-      if (trait.custom?.length) {
-        trait.custom.forEach((c, i) => (trait.selected[`custom${i + 1}`] = c));
+      let i = 1;
+      for (const id of trait.custom) {
+        trait.selected[`custom${i++}`] = id;
       }
+
       trait.active = !foundry.utils.isEmpty(trait.selected);
     }
 
@@ -824,11 +822,7 @@ export class ItemSheetPF extends ItemSheet {
     // Prepare speeds
     if (item.type === "race") {
       // Creature types
-      context.raceCreatureTypes = naturalSort(
-        [...(system.creatureTypes?.value ?? []), ...(system.creatureTypes?.custom ?? [])].map(
-          (type) => pf1.config.creatureTypes[type] || type
-        )
-      );
+      context.raceCreatureTypes = naturalSort(system.creatureTypes?.names ?? []);
 
       // Speeds
       context.speeds = [];

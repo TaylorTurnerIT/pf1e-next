@@ -567,26 +567,16 @@ export class ActorSheetPF extends ActorSheet {
       creatureTypes: pf1.config.creatureTypes,
       creatureSubtypes: pf1.config.creatureSubtypes,
     };
-    for (const [t, choices] of Object.entries(map)) {
-      const trait = traits[t];
+
+    for (const [key, choices] of Object.entries(map)) {
+      const trait = traits[key];
       if (!trait) continue;
-      let values = [];
-      // Prefer total over value for dynamically collected proficiencies
-      if (["armorProf", "weaponProf", "languages", "creatureTypes", "creatureSubtypes"].includes(t)) {
-        values = trait.total ?? trait.value;
-      } else if (trait.value) {
-        values = trait.value instanceof Array ? trait.value : [trait.value];
-      }
+      const values = trait.total;
+
       trait.selected = values.reduce((obj, t) => {
         obj[t] = choices[t] || t;
         return obj;
       }, {});
-
-      // Prefer total over value for dynamically collected proficiencies
-      const customSource = trait.customTotal ? trait.customTotal : trait.custom;
-      if (customSource?.length) {
-        customSource.forEach((c, i) => (trait.selected[`custom${i + 1}`] = c));
-      }
 
       trait.cssClass = !foundry.utils.isEmpty(trait.selected) ? "" : "inactive";
     }
@@ -1701,7 +1691,7 @@ export class ActorSheetPF extends ActorSheet {
         paths.push({ path: "@traits.cres", empty: true });
         break;
       case "conditionImmunity":
-        paths.push({ path: "@traits.ci.value", empty: true }, { path: "@traits.ci.custom", empty: true });
+        paths.push({ path: "@traits.ci.total", empty: true });
         break;
       case "energyResistance":
         paths.push({ path: "@traits.eres.total", empty: true });
@@ -1713,10 +1703,10 @@ export class ActorSheetPF extends ActorSheet {
         paths.push({ path: "@traits.dr.total", empty: true });
         break;
       case "damageImmunity":
-        paths.push({ path: "@traits.di.value", empty: true }, { path: "@traits.di.custom", empty: true });
+        paths.push({ path: "@traits.di.total", empty: true });
         break;
       case "damageVulnerability":
-        paths.push({ path: "@traits.dv.value", empty: true }, { path: "@traits.dv.custom", empty: true });
+        paths.push({ path: "@traits.dv.total", empty: true });
         break;
       case "proficiency":
         switch (detail) {
@@ -3910,16 +3900,6 @@ export class ActorSheetPF extends ActorSheet {
       a.dataset.options in pf1.registry ? pf1.registry[a.dataset.options].getLabels() : pf1.config[a.dataset.options];
 
     const path = a.dataset.for;
-
-    const { value: keys } = foundry.utils.getProperty(this.actor, path) ?? {};
-    // Display invalid choices
-    if (Array.isArray(keys)) {
-      for (const key of keys) {
-        if (!(key in choices)) {
-          choices[key] = key;
-        }
-      }
-    }
 
     const options = {
       name: path,
