@@ -823,6 +823,7 @@ export class ItemSheetPF extends ItemSheet {
     if (item.type === "race") {
       // Creature types
       context.raceCreatureTypes = naturalSort(system.creatureTypes?.names ?? []);
+      context.raceCreatureSubtypes = naturalSort(system.creatureSubtypes?.names ?? []);
 
       // Speeds
       context.speeds = [];

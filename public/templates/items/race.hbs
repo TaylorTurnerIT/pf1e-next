@@ -21,15 +21,23 @@
 
       <h4 class="size">{{lookup config.actorSizes system.size}}</h4>
 
-      {{#each raceCreatureTypes}}
-      <h4 class="creature-type">{{this}}</h4>
-      {{/each}}
+      {{#if (gt raceCreatureTypes.length 1)}}
+      <ul class="property-list types">
+        <h5>{{localize "PF1.TypePlural"}}</h5>
+
+        {{#each raceCreatureTypes}}
+        <li class="property type">{{this}}</li>
+        {{/each}}
+      </ul>
+      {{else}}
+      <h4 class="creature-type">{{raceCreatureTypes.[0]}}</h4>
+      {{/if}}
     </header>
 
     <ul class="property-list subtypes">
       <h5>{{localize "PF1.RaceSubtypePlural"}}</h5>
-      {{#if system.subTypes.length}}
-      {{#each system.subTypes}}
+      {{#if raceCreatureSubtypes.length}}
+      {{#each raceCreatureSubtypes}}
       <li class="property subtype">{{this}}</li>
       {{/each}}
       {{else}}
