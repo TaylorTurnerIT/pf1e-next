@@ -22,7 +22,7 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
   get simplify() {
     switch (this.fn) {
       case "sizeRoll":
-        return this.terms.at(-1).expression;
+        return this.terms.at(-1);
       case "if": {
         const cond = this.rolls[0];
         if (!cond.isDeterministic) return this.expression;

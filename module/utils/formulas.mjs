@@ -172,49 +172,6 @@ function triTermOps(terms, operators, simpleOnly = false) {
 }
 
 /**
- * Ternary wrapper
- */
-class TernaryTerm {
-  /** @type {RollTerm|FormulaPart} */
-  condition;
-  /** @type {RollTerm|FormulaPart} */
-  ifTrue;
-  /** @type {RollTerm|FormulaPart} */
-  ifFalse;
-
-  constructor(condition, ifTrue, ifFalse) {
-    if (!(condition instanceof FormulaPart))
-      condition = new FormulaPart(Array.isArray(condition) ? condition : [condition]);
-    this.condition = condition;
-
-    if (!(ifTrue instanceof FormulaPart)) ifTrue = new FormulaPart(Array.isArray(ifTrue) ? ifTrue : [ifTrue]);
-    this.ifTrue = ifTrue;
-
-    if (!(ifFalse instanceof FormulaPart)) ifFalse = new FormulaPart(Array.isArray(ifFalse) ? ifFalse : [ifFalse]);
-    this.ifFalse = ifFalse;
-  }
-
-  get isDeterministic() {
-    return Roll.create(this.formula).isDeterministic;
-  }
-
-  get formula() {
-    if (this.condition.isDeterministic) {
-      this.condition.evaluateSync({ minimize: true });
-      if (this.condition.total) {
-        return this.ifTrue.formula;
-      } else {
-        return this.ifFalse.formula;
-      }
-    } else return [this.condition.formula, "?", this.ifTrue.formula, ":", this.ifFalse.formula].join(" ");
-  }
-
-  get total() {
-    throw new Error("TernaryTerm.total called");
-  }
-}
-
-/**
  * Simplifies formula to very basic level.
  *
  * @param {string} formula - Formula
