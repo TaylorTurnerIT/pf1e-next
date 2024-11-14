@@ -1989,11 +1989,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.area) delete data.area;
     if (!data.effect) delete data.effect;
     if (data.notes?.effect) {
-      data.notes.effect = data.notes.effect.filter((n) => !!n);
       if (data.notes.effect.length === 0) delete data.notes.effect;
     }
     if (data.notes?.footer) {
-      data.notes.footer = data.notes.footer.filter((n) => !!n);
       if (data.notes.footer.length === 0) delete data.notes.footer;
     }
 
