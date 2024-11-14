@@ -16,12 +16,18 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
   /**
    * Simpler formula expression if possible
    *
-   * @remarks - Used mainly by {@link pf1.utils.formula.simplify()}
+   * @remarks
+   * - Used mainly by {@link pf1.utils.formula.simplify()}
+   * - Unevaluated rolls can't always be simplified.
    * @type {string}
    */
   get simplify() {
     switch (this.fn) {
       case "sizeRoll":
+        if (!this._evaluated) {
+          if (this.terms.length === 2) return this.terms.join("d");
+          else return this.expression;
+        }
         return this.terms.at(-1);
       case "if": {
         const cond = this.rolls[0];
