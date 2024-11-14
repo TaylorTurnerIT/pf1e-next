@@ -1,6 +1,8 @@
 import path from "node:path";
 import url from "node:url";
-import fs from "fs-extra";
+import fs from "node:fs";
+
+import { readJSONSync } from "./lib.mjs";
 
 const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
 
@@ -15,7 +17,7 @@ const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
  */
 
 /** @type {Partial<FoundryConfig>} */
-const rawFoundryConfig = await fs.readJson(path.resolve(__dirname, "..", "foundryconfig.json")).catch(() => ({}));
+const rawFoundryConfig = readJSONSync(path.resolve(__dirname, "..", "foundryconfig.json"));
 
 /**
  * An object containing various configuration values related to Foundry VTT and the system's build process.

@@ -1,6 +1,6 @@
 import * as chokidar from "chokidar";
 import path from "node:path";
-import fs from "fs-extra";
+import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 import { removePrefix } from "./foundry-config.mjs";
 
@@ -54,7 +54,7 @@ export default function handlebarsReload() {
           const fileFromRoot = path.relative(config.root, file);
 
           // Trigger hot reload within dev server/Foundry
-          const content = await fs.readFile(file, { encoding: "utf8" });
+          const content = await fsp.readFile(file, { encoding: "utf8" });
           logger.info(`Hot-reloading ${fileFromRoot} as ${foundryPath}`);
           server?.ws.send({
             type: "custom",
@@ -64,7 +64,7 @@ export default function handlebarsReload() {
 
           // Also copy template to `dist` to persist the change
           const distFile = path.resolve(config.build.outDir, path.relative(config.publicDir, file));
-          await fs.copy(file, distFile);
+          await fsp.copyFile(file, distFile);
           logger.info(`Copied ${fileFromRoot} to ${path.relative(config.root, distFile)}`);
         }
       };
@@ -77,8 +77,11 @@ export default function handlebarsReload() {
         const fileFromDist = path.resolve(config.build.outDir, fileFromPublic);
 
         // Don't spam the console with messages about files that are already in the dist directory
-        if (!(await fs.pathExists(fileFromDist))) {
+        try {
+          await fsp.access(fileFromDist);
           return fileHandler(file);
+        } catch {
+          /* ignore */
         }
       });
       // Handle changed files

@@ -1,9 +1,11 @@
-import fs from "fs-extra";
+import fs from "node:fs";
 import yargs from "yargs";
 import git from "simple-git";
 import prettier from "prettier";
 
 import { releaseLog } from "./changelog.mjs";
+
+import { readJSONSync } from "./lib.mjs";
 
 const SYSTEM_MANIFEST = "public/system.json";
 
@@ -27,8 +29,7 @@ yargs(process.argv.slice(2))
  */
 function getTagVersion() {
   try {
-    const file = fs.readFileSync(SYSTEM_MANIFEST, "utf-8");
-    const data = JSON.parse(file);
+    const data = readJSONSync(SYSTEM_MANIFEST);
     return data.version;
   } catch (e) {
     console.error(e);
@@ -59,7 +60,7 @@ async function inc(importance) {
     newVersion = newVersion.join(".");
     await releaseLog(newVersion);
 
-    const manifest = fs.readJsonSync(SYSTEM_MANIFEST);
+    const manifest = readJSONSync(SYSTEM_MANIFEST);
     manifest.version = newVersion;
     const prettierConfig = await prettier.resolveConfig(".");
     const formattedManifest = await prettier.format(JSON.stringify(manifest, null, 2), {

@@ -8,7 +8,9 @@ import url from "node:url";
 
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
-import fs from "fs-extra";
+import fs from "node:fs";
+
+import { mkdir, readJSONSync } from "./lib.mjs";
 
 import { FOUNDRY_CONFIG } from "./foundry-config.mjs";
 
@@ -76,7 +78,7 @@ function getJsConfigTemplate() {
   if (!fs.existsSync(templatePath)) {
     throw new Error(`Could not find jsconfig.json.template at ${templatePath}`);
   } else {
-    return fs.readJSONSync(templatePath);
+    return readJSONSync(templatePath);
   }
 }
 
@@ -115,7 +117,7 @@ function getPackageName() {
   if (!fs.existsSync(resolve("public", `${PACKAGE_TYPE}.json`))) {
     throw new Error(`Could not find ${PACKAGE_TYPE}.json`);
   }
-  const manifest = fs.readJSONSync(resolve("public", `${PACKAGE_TYPE}.json`));
+  const manifest = readJSONSync(resolve("public", `${PACKAGE_TYPE}.json`));
   const name = manifest.id || manifest.name;
   if (!name) {
     throw new Error(`Could not find name in ${PACKAGE_TYPE}.json`);
@@ -136,7 +138,7 @@ async function linkPackage(clean) {
     await fs.remove(linkDirectory);
   } else if (!fs.existsSync(linkDirectory)) {
     console.log(`Linking built package to ${linkDirectory}.`);
-    await fs.ensureDir(path.resolve(linkDirectory, ".."));
+    await mkdir(path.resolve(linkDirectory, ".."));
     await fs.symlink(DIST_DIRECTORY, linkDirectory);
   }
 }
@@ -155,7 +157,7 @@ async function generateJsConfig() {
   }
 
   console.log(`Writing ${JS_CONFIG_FILE}`);
-  await fs.writeJson(resolve(JS_CONFIG_FILE), content, { spaces: 2 });
+  await fs.writeFile(resolve(JS_CONFIG_FILE), JSON.stringify(content, { spaces: 2 }), () => {});
 }
 
 /** Remove the jsconfig.json file if it exists */

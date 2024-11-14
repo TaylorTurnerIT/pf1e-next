@@ -1,4 +1,5 @@
-import fs from "fs-extra";
+import fsp from "node:fs/promises";
+import fs from "node:fs";
 import path from "node:path";
 import url from "node:url";
 import yargs from "yargs";
@@ -10,6 +11,8 @@ import * as fvtt from "@foundryvtt/foundryvtt-cli";
 import * as utils from "./utils.mjs";
 import { getActionDefaultData, getChangeDefaultData, getTokenDefaultData } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
+
+import { mkdir, readJSONSync } from "./lib.mjs";
 
 const logger = new ViteLoggerPF(console);
 const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
@@ -100,7 +103,7 @@ if (process.argv[1] === __filename) {
  * @returns {object} The document templates object, merged with their respective templates.
  */
 function loadDocumentTemplates() {
-  const templates = fs.readJsonSync(path.resolve(__dirname, "../public/template.json"));
+  const templates = readJSONSync(path.resolve(__dirname, "../public/template.json"));
 
   for (const doc of Object.values(templates)) {
     if (doc.types) delete doc.types;
@@ -128,7 +131,7 @@ function loadDocumentTemplates() {
  * @returns {object} The system manifest file as an object.
  */
 function loadManifest() {
-  return fs.readJsonSync(path.resolve(__dirname, "../public/system.json"));
+  return readJSONSync(path.resolve(__dirname, "../public/system.json"));
 }
 
 /**
@@ -141,7 +144,7 @@ function loadManifest() {
  * @returns {Promise<PackResult[]>} An array of pack results
  */
 async function extractPacks(packNames = [], options = {}) {
-  const packDirs = await fs.readdir(resolveDist(), { withFileTypes: true });
+  const packDirs = await fsp.readdir(resolveDist(), { withFileTypes: true });
   const packs = packNames.length ? packDirs.filter((p) => packNames.includes(p.name)) : packDirs;
 
   const tasks = new Listr(
@@ -227,7 +230,7 @@ async function extractPack(packName, options = {}) {
   let isFirstExtraction = false;
   if (!fs.existsSync(directory)) {
     isFirstExtraction = true;
-    await fs.mkdir(directory);
+    await mkdir(directory);
   } else {
     for (const curFile of fs.readdirSync(directory)) {
       filesBefore.push(resolveSource(directory, curFile));
@@ -267,7 +270,7 @@ async function extractPack(packName, options = {}) {
     filesAfter
       .filter((f) => f.endsWith("yaml") && !touchedFiles.includes(f))
       .map(async (file) => {
-        const content = await fs.readFile(file, "utf-8");
+        const content = await fsp.readFile(file, "utf-8");
         const parsed = yaml.load(content);
         const { _key, _id } = parsed;
         const idFromKey = _key?.split("!").at(-1);
@@ -290,7 +293,7 @@ async function extractPack(packName, options = {}) {
   // exclude conflicting files, as they have to be checked manually
   const removedFiles = filesBefore.filter((f) => !touchedFiles.includes(f) && !conflictingFileNames.has(f));
   if (options.reset) {
-    await Promise.all(removedFiles.map((f) => fs.remove(f)));
+    await Promise.all(removedFiles.map((f) => fsp.unlink(f)));
   }
 
   return { packName, addedFiles, removedFiles, conflicts };
@@ -602,9 +605,9 @@ function enforceTemplate(object, template, options = {}) {
  * @returns {Promise<void>}
  */
 async function compileAllPacks() {
-  await fs.ensureDir(resolveCache());
-  await Promise.all((await fs.readdir(resolveCache())).map(async (f) => fs.remove(resolveCache(f))));
-  const dirs = (await fs.readdir(resolveSource(), { withFileTypes: true })).filter((f) => f.isDirectory());
+  await mkdir(resolveCache());
+  await Promise.all((await fsp.readdir(resolveCache())).map(async (f) => fsp.rm(resolveCache(f), { recursive: true })));
+  const dirs = (await fsp.readdir(resolveSource(), { withFileTypes: true })).filter((f) => f.isDirectory());
   return Promise.all(dirs.map((d) => d.name).map((d) => compilePack(d)));
 }
 
@@ -617,6 +620,7 @@ async function compileAllPacks() {
  */
 async function compilePack(name) {
   logger.info(`Creating pack ${resolveCache(name)}`);
-  await fs.remove(`${resolveCache(name)}`);
-  return fvtt.compilePack(resolveSource(name), resolveCache(name), { yaml: true });
+  const cachePath = resolveCache(name);
+  if (fs.existsSync(cachePath)) await fsp.rm(cachePath, { recursive: true });
+  return fvtt.compilePack(resolveSource(name), cachePath, { yaml: true });
 }

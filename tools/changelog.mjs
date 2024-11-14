@@ -1,6 +1,8 @@
-import fs from "fs-extra";
+import fs from "node:fs";
 import git from "simple-git";
 import path from "node:path";
+
+import { readJSONSync } from "./lib.mjs";
 
 /*
  * The following code was written for the changelogify package and modified to this project's needs.
@@ -60,9 +62,9 @@ async function getChangelogData() {
   const gitBranch = await git().silent(true).raw(["symbolic-ref", "--short", "HEAD"]);
   const branchNumberRaw = gitBranch.match(/(\d)+/);
   const branchNumber = branchNumberRaw && Number(branchNumberRaw[0]) ? branchNumberRaw[0] : undefined;
-  const { version } = JSON.parse(fs.readFileSync("public/system.json", "utf-8"));
+  const { version } = readJSONSync("public/system.json");
 
-  const config = JSON.parse(fs.readFileSync(paths.defaultConfig, "utf-8"));
+  const config = readJSONSync(paths.defaultConfig);
 
   const today = new Date();
   const currentDate = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
@@ -106,7 +108,7 @@ export async function releaseLog(newVersion) {
 
     const { changelogs, formatErrors } = changelogFiles.reduce(
       (acc, file) => {
-        const content = JSON.parse(fs.readFileSync(`${paths.unreleasedChangelogsDir}${file}`, "utf8"));
+        const content = readJSONSync(`${paths.unreleasedChangelogsDir}${file}`);
         const error = checkJsonFormat(content, config.types);
         if (error === "") acc.changelogs.push(content);
         else acc.formatErrors.push(`${file}: ${error}`);
