@@ -31,9 +31,7 @@ system:
     - target: cl
       text: +[[2]] to overcome Spell Resistance
   creatureSubtypes:
-    custom: []
-    value:
-      - elf
+    - elf
   description:
     value: >-
       <h2>Starting
@@ -91,9 +89,8 @@ system:
       Vision</strong>: Elves can see twice as far as <em>humans</em> in
       conditions of dim light.</li></ul>
   languages:
-    value:
-      - common
-      - elven
+    - common
+    - elven
   sources:
     - id: PZO1110
       pages: '22'
@@ -104,9 +101,8 @@ system:
     - Northern (Crown of the World)
     - Southern (Garund)
   weaponProf:
-    custom:
-      - Longbow
-      - Longsword
-      - Rapier
-      - Shortbow
+    - Longbow
+    - Longsword
+    - Rapier
+    - Shortbow
 type: race

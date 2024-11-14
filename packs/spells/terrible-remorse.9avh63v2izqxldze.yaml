@@ -34,9 +34,8 @@ system:
       unarmed attacks. If the creature saves, it is staggered for 1 round and
       takes a -2 penalty to Armor Class, after which the spell ends.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -57,6 +56,5 @@ system:
     - id: PZO1117
       pages: '243'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

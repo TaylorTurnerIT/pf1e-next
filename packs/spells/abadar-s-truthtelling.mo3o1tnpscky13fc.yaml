@@ -36,8 +36,7 @@ system:
       flickers over the target for only an instant and does not allow it to pass
       as a member of a different race.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 1
@@ -54,6 +53,5 @@ system:
     - id: PZO9202
       pages: '5'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

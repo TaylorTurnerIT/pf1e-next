@@ -34,8 +34,7 @@ system:
       <p>You cause a spark of electricity to strike the target with a successful
       ranged touch attack. The spell deals 1d3 points of electricity damage.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 0

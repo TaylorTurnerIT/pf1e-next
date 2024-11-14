@@ -55,9 +55,8 @@ system:
       saving throw. Similarly, any target that had previously failed its saving
       throw gets a new save each time it gains the protection of a barrier.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       bard: 5
@@ -68,6 +67,5 @@ system:
     - id: PZO1115
       pages: '224'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

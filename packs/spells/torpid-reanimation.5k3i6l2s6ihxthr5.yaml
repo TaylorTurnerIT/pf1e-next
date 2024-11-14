@@ -39,8 +39,7 @@ system:
       the same undead. The limit on the number of Hit Dice you can control with
       <i>animate dead</i> still applies.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 4

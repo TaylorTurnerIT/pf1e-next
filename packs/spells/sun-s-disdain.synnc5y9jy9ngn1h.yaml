@@ -36,8 +36,7 @@ system:
       particularly susceptible to sun<i>light</i> for the purposes of resolving
       spells like searing <i>light</i>, <i>sunbeam</i>, and <i>sunburst</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 2

@@ -33,8 +33,7 @@ system:
       before making the roll. Once an affected creature uses this spell's
       effect, the spell is discharged for that subject.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Imperious: 1
@@ -55,6 +54,5 @@ system:
     - id: PZO1118
       pages: '237'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

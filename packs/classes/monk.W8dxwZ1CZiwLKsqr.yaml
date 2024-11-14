@@ -104,24 +104,23 @@ system:
   tag: monk
   wealth: 1d6 * 10
   weaponProf:
-    custom:
-      - Brass Knuckles
-      - Cestus
-      - Club
-      - Light Crossbow
-      - Heavy Crossbow
-      - Dagger
-      - Handaxe
-      - Javelin
-      - Kama
-      - Nunchaku
-      - Quarterstaff
-      - Sai
-      - Shortspear
-      - Shortsword
-      - Shuriken
-      - Siangham
-      - Sling
-      - Spear
-      - Temple Sword
+    - Brass Knuckles
+    - Cestus
+    - Club
+    - Light Crossbow
+    - Heavy Crossbow
+    - Dagger
+    - Handaxe
+    - Javelin
+    - Kama
+    - Nunchaku
+    - Quarterstaff
+    - Sai
+    - Shortspear
+    - Shortsword
+    - Shuriken
+    - Siangham
+    - Sling
+    - Spear
+    - Temple Sword
 type: class

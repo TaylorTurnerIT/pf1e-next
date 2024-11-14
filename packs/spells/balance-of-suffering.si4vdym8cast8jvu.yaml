@@ -49,8 +49,7 @@ system:
       the initial target is still harmed as described, but the secondary target
       is not healed or harmed.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       cleric: 6
@@ -67,6 +66,5 @@ system:
     - id: PZO9475
       pages: '8'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

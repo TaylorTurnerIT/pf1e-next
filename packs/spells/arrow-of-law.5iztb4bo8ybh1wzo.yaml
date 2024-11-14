@@ -38,8 +38,7 @@ system:
       neither chaotic nor lawful, and they are not dazed. The arrow has no
       effect on lawful creatures.</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       cleric: 2

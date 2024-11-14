@@ -39,8 +39,7 @@ system:
       multiple times while this spell is active, use the largest amount of
       electricity damage you took to determine your touch attack damage.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       alchemist: 1

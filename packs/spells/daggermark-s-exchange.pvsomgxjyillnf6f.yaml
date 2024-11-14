@@ -34,8 +34,7 @@ system:
       poison's price must be the same as or less than the original poison's
       price.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 2

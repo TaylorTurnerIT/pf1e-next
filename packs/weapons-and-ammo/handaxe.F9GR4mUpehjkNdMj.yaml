@@ -52,9 +52,8 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - axes
-      - tribal
+    - axes
+    - tribal
   weight:
     value: 3
 type: weapon

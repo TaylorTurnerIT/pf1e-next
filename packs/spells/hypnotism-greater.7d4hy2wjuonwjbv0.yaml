@@ -37,8 +37,7 @@ system:
       creature affected by the spell, and the requests can be as long and as
       complicated as you desire (though they still must be reasonable).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -56,6 +55,5 @@ system:
     - id: PZO9473
       pages: '19'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

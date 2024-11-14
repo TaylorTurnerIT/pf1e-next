@@ -38,8 +38,7 @@ system:
       of force, incorporeal creatures can't bypass it the way they do normal
       armor.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     bloodline:
       Draconic: 1
@@ -62,6 +61,5 @@ system:
       pages: '306'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

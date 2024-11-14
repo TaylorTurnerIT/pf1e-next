@@ -43,8 +43,7 @@ system:
       a warded creature, the offending attacker takes 1d6 points of Strength
       damage (Fortitude negates).</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     bloodline:
       Abyssal: 8

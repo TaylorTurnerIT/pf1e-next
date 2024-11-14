@@ -39,8 +39,7 @@ system:
       during the spell's duration, and whether or not multiple sources are
       involved. This spell has no effect on ability drain.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 2
@@ -57,6 +56,5 @@ system:
     - id: PZO9235
       pages: '58'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

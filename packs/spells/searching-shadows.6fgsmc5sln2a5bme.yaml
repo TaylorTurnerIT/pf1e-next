@@ -48,8 +48,7 @@ system:
       shadows can pick up and move unattended, nonmagical objects that weigh up
       to 5 pounds.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 2
@@ -63,6 +62,5 @@ system:
     - id: PZO9292
       pages: '62'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

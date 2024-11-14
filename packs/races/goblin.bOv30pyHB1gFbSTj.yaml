@@ -26,9 +26,7 @@ system:
       target: skill.ste
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - goblinoid
+    - goblinoid
   description:
     value: >-
       <h2>Starting
@@ -75,8 +73,7 @@ system:
       Traits</h3><ul><li><strong>Darkvision</strong>: Goblins see perfectly in
       the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - goblin
+    - goblin
   size: sm
   sources:
     - id: PZO9280

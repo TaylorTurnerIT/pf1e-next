@@ -58,9 +58,8 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - bladesLight
-      - monk
+    - bladesLight
+    - monk
   weight:
     value: 1
 type: weapon

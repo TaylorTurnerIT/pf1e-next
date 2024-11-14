@@ -64,8 +64,7 @@ system:
     per: charges
     value: 10
   weaponGroups:
-    value:
-      - bladesLight
+    - bladesLight
   weaponSubtype: 1h
   weight:
     value: 3

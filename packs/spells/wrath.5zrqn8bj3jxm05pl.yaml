@@ -34,9 +34,8 @@ system:
       rolls made against the designated creature. This effect doesn't stack with
       any other effect that expands the threat range of a weapon.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 1
@@ -48,6 +47,5 @@ system:
       pages: '257'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

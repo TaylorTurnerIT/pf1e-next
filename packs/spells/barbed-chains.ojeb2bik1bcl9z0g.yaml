@@ -80,10 +80,9 @@ system:
       7th level, and a maximum of four at 10th level. Multiple chains can attack
       the same target but the shaken effect doesn't stack.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -104,6 +103,5 @@ system:
       pages: '109'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

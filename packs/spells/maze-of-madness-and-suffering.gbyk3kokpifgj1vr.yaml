@@ -76,9 +76,8 @@ system:
       sanity system (see page 12), the creature instead takes 2d10 points of
       sanity damage.<p></p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 9
@@ -95,6 +94,5 @@ system:
     - id: PZO1135
       pages: '122'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

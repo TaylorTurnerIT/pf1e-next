@@ -47,9 +47,8 @@ system:
       and are not considered flat-footed. A creature that succeeded at its Will
       save gains a +5 bonus on the Acrobatics check.</p>
   descriptors:
-    value:
-      - evil
-      - shadow
+    - evil
+    - shadow
   learnedAt:
     class:
       antipaladin: 3
@@ -71,6 +70,5 @@ system:
       pages: '111'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

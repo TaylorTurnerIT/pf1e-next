@@ -32,8 +32,7 @@ system:
       takes a -2 penalty on Will saves against all mind-affecting spells and
       effects for the duration of the spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 2
@@ -43,6 +42,5 @@ system:
     - id: PZO9477
       pages: '11'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

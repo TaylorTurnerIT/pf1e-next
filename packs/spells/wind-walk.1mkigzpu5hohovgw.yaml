@@ -49,8 +49,7 @@ system:
       it wishes. This descent serves as a warning that the spell is about to
       end.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       alchemist: 6

@@ -53,8 +53,7 @@ system:
       creatures hear the <i>arbitrament</i>.  Creatures whose Hit Dice exceed
       your caster level are unaffected by <i>arbitrament</i>.<p></p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       cleric: 7

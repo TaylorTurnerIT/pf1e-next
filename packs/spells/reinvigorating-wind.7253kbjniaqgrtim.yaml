@@ -44,9 +44,8 @@ system:
       lying prone may stand up as an immediate action, provoking attacks of
       opportunity as normal.</p>
   descriptors:
-    value:
-      - air
-      - mindAffecting
+    - air
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -63,6 +62,5 @@ system:
     - id: PZO1136
       pages: '177'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

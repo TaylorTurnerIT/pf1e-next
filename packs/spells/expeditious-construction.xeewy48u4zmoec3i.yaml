@@ -41,8 +41,7 @@ system:
       who fail by 5 or more fall prone in the square where they end their
       movement. A steep slope increases the DC of Acrobatics checks by 2.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 1
@@ -58,6 +57,5 @@ system:
       pages: '7'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

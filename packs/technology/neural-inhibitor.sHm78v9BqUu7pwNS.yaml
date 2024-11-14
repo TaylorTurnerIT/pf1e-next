@@ -84,8 +84,7 @@ system:
     per: charges
     value: 10
   weaponGroups:
-    value:
-      - hammers
+    - hammers
   weight:
     value: 2
 type: weapon

@@ -35,9 +35,8 @@ system:
       duration, and the caster gains a +4 circumstance bonus on Intimidate
       checks against the target.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       arcanist: 3

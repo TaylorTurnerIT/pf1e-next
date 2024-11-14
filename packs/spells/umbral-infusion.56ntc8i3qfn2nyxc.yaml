@@ -39,8 +39,7 @@ system:
       no effect on undead creatures that already have the advanced creature
       template.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       alchemist: 4

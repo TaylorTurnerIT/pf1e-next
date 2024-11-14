@@ -40,8 +40,7 @@ system:
       for as long as the two durations overlap.</p><p><i>Dispel evil</i>
       automatically ends a <i>fleshworm infestation</i>.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 4
@@ -59,6 +58,5 @@ system:
     - id: PZO1117
       pages: '220'
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

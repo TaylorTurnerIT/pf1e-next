@@ -38,8 +38,7 @@ system:
       Magic) may select this spell as a ki power costing 1 ki point to
       activate.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 1
@@ -61,6 +60,5 @@ system:
       pages: '149'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

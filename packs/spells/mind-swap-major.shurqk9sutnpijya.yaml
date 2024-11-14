@@ -34,8 +34,7 @@ system:
       new Constitution modifiers. This spell can be reversed only with
       <em>miracle</em>, <em>wish</em>, or another major <em>mind swap</em>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 9
@@ -48,6 +47,5 @@ system:
     - id: PZO1132
       pages: '176'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

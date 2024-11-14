@@ -48,6 +48,5 @@ system:
     - id: PZO9487
       pages: '17'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

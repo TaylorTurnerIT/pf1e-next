@@ -39,8 +39,7 @@ system:
       rounds.</p><p>Sightless creatures are not affected by scintillating
       pattern.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -57,6 +56,5 @@ system:
     - id: PZO1110
       pages: '336'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

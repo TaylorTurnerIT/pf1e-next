@@ -5,10 +5,9 @@ name: Hunter
 system:
   alignment: Any neutral
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: med
   casting:
     ability: wis
@@ -104,7 +103,6 @@ system:
   tag: hunter
   wealth: 4d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

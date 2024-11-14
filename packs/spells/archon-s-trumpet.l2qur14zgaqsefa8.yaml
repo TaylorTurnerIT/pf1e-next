@@ -34,9 +34,8 @@ system:
       horn, all creatures in the area of the burst are paralyzed for 1d4
       rounds.</p>
   descriptors:
-    value:
-      - good
-      - sonic
+    - good
+    - sonic
   learnedAt:
     class:
       arcanist: 7

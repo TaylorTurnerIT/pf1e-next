@@ -69,8 +69,7 @@ system:
       points of sonic damage per caster level (maximum 10d6), with a Fortitude
       save for half damage.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 2

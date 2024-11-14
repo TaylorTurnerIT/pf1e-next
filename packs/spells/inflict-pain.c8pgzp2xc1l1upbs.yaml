@@ -32,9 +32,8 @@ system:
       that imposes a -4 penalty on attack rolls, skill checks, and ability
       checks. A successful Will save reduces the duration to 1 round.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - pain
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       antipaladin: 2

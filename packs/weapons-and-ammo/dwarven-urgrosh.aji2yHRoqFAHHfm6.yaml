@@ -60,8 +60,7 @@ system:
   tags:
     - Dwarf
   weaponGroups:
-    value:
-      - double
+    - double
   weaponSubtype: 2h
   weight:
     value: 12

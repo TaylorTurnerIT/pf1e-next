@@ -25,9 +25,7 @@ system:
     - target: skill.han
       text: +[[4]] Racial vs. Apes and Monkeys
   creatureSubtypes:
-    custom:
-      - Orang-Pendak
-    value: []
+    - Orang-Pendak
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -63,8 +61,7 @@ system:
       Vision</strong>: Orang-pendaks can see twice as far as <em>humans</em> in
       conditions of dim light.</li></ul>
   languages:
-    value:
-      - sasquatch
+    - sasquatch
   size: sm
   sources:
     - id: PZO1133

@@ -38,8 +38,7 @@ system:
       half damage to creatures that are neither lawful nor chaotic, and they are
       not slowed.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       cleric: 2

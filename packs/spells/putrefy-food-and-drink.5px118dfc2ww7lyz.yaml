@@ -38,8 +38,7 @@ system:
       use of the spell, you can instead choose to target a single such object
       with this spell, destroying it if it fails a saving throw.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       witch: 0

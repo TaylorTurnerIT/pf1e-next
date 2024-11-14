@@ -41,8 +41,7 @@ system:
       any actions. The spell does not function in areas warded against intrusion
       by evil creatures (such as a <i>magic circle against evil</i> effect).</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 7
@@ -58,6 +57,5 @@ system:
     - id: PZO9407
       pages: '23'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

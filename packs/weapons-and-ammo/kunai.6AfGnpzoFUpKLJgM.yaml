@@ -76,8 +76,7 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - thrown
+    - thrown
   weight:
     value: 2
 type: weapon

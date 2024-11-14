@@ -65,6 +65,5 @@ system:
     - id: PZO9466
       pages: '16'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

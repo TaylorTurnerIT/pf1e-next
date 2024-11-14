@@ -42,9 +42,8 @@ system:
       effect. At the end of the duration, the sand vanishes, leaving no
       aftereffects (other than damage dealt).</p>
   descriptors:
-    value:
-      - earth
-      - fire
+    - earth
+    - fire
   learnedAt:
     class:
       arcanist: 1
@@ -63,6 +62,5 @@ system:
       pages: '16'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

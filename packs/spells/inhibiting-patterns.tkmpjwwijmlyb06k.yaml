@@ -43,8 +43,7 @@ system:
       creature can make a melee attack against a target within a pillar at no
       penalty.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -61,6 +60,5 @@ system:
     - id: PZO92109
       pages: '42'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

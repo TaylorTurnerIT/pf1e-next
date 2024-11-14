@@ -36,9 +36,8 @@ system:
       ranged touch attack. The snowball deals 1d6 points of cold damage per
       caster level you have (maximum 5d6).</p>
   descriptors:
-    value:
-      - cold
-      - water
+    - cold
+    - water
   learnedAt:
     class:
       arcanist: 1

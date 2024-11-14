@@ -41,8 +41,7 @@ system:
       pages: '350'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
   uses:
     autoDeductChargesCost: '0'
 type: spell

@@ -47,8 +47,7 @@ system:
       vanished. If the image is destroyed, the spell immediately expires and
       your body reappears.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 6
@@ -68,6 +67,5 @@ system:
       pages: '31'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

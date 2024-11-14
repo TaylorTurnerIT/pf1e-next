@@ -37,8 +37,7 @@ system:
       target's Armor Class to determine if this attack hits. This is a curse
       effect.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 4

@@ -41,8 +41,7 @@ system:
       effect.</p><p><i>Daylight</i> counters or dispels any <i>darkness</i>
       spell of equal or lower level, such as <i>darkness</i>.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       adept: 3

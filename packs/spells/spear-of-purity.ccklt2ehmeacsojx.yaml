@@ -37,8 +37,7 @@ system:
       spell deals only half damage to creatures that are neither evil nor good,
       and they are not blinded. The spear has no effect on good creatures.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 2

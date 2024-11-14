@@ -31,8 +31,7 @@ system:
       against themselves, this potent death spell deals 1d6 points of damage per
       caster level (maximum 20d6) to living creatures in the area of effect.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       arcanist: 8

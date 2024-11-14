@@ -4,12 +4,11 @@ img: systems/pf1/icons/skills/yellow_37.jpg
 name: Fighter
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - hvy
-      - shl
-      - twr
+    - lgt
+    - med
+    - hvy
+    - shl
+    - twr
   bab: high
   classSkills:
     art: true
@@ -60,7 +59,6 @@ system:
   tag: fighter
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

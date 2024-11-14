@@ -38,8 +38,7 @@ system:
       damage (Fortitude saving throw for half) but does not become staggered
       even on a failed saving throw.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 2

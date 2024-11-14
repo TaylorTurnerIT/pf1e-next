@@ -41,8 +41,7 @@ system:
       ability to breathe underground, so when passing through solid material,
       the creature must hold its breath.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       alchemist: 4

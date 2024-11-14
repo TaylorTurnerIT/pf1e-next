@@ -40,8 +40,7 @@ system:
       you and hovers until the target is again within range. The sword's return
       does not restore the spell's shield bonus to AC.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 6

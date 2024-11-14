@@ -35,10 +35,9 @@ system:
       takes 3d6 points of damage and is stunned for 1 round. The subject also
       takes 1d4 points of Strength damage.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - emotion
+    - fear
+    - mindAffecting
+    - emotion
   learnedAt:
     bloodline:
       Harrow: 9
@@ -57,6 +56,5 @@ system:
     - id: PZO1110
       pages: '369'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

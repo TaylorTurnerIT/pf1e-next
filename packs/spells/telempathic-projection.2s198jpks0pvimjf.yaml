@@ -37,9 +37,8 @@ system:
       projection</i> with no save. In this case, the spell's duration expires
       immediately when the skill check is complete.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 1
@@ -50,6 +49,5 @@ system:
     - id: PZO1132
       pages: '188'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

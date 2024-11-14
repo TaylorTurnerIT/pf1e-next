@@ -39,8 +39,7 @@ system:
       Awakening a creature is a standard action (this is an application of the
       aid another action).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -64,6 +63,5 @@ system:
     - id: PZO9468
       pages: '26'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

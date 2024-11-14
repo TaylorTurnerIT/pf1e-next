@@ -62,6 +62,5 @@ system:
       pages: '307'
   sr: false
   subschool:
-    value:
-      - glamer
+    - glamer
 type: spell

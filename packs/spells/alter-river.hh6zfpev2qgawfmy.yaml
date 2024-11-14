@@ -49,8 +49,7 @@ system:
       spells such as <i>move earth</i> can be combined with this spell to
       likewise make the river's new course permanent.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 5

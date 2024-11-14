@@ -44,8 +44,7 @@ system:
       negates, as the <i>slow</i> spell, but against <i>shield of law</i>'s save
       DC).</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       cleric: 8

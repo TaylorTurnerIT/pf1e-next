@@ -52,8 +52,7 @@ system:
       Reflex save for half damage, you take no damage on a successful saving
       throw.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 4

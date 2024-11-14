@@ -41,9 +41,8 @@ system:
       area of effect take these penalties for an additional 2 rounds before the
       delusion wears off.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - pain
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       bard: 3

@@ -43,8 +43,7 @@ system:
       </li><li> The affected creature takes 1d6 points of nonlethal damage as
       its senses are overwhelmed.</li></ul><p></p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 3
@@ -61,6 +60,5 @@ system:
     - id: PZO90135
       pages: '74'
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

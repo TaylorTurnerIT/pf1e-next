@@ -52,9 +52,8 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - bladesLight
-      - close
+    - bladesLight
+    - close
   weaponSubtype: 1h
   weight:
     value: 3

@@ -52,9 +52,8 @@ system:
       trustworthy living guardians for the Ruby Prince. The Whispering Way may
       have copies of the spell.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 9

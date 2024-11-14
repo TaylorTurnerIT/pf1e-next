@@ -40,8 +40,7 @@ system:
       to 50 coins with a single casting) or a similar spell can restore them to
       their previous material.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       alchemist: 2

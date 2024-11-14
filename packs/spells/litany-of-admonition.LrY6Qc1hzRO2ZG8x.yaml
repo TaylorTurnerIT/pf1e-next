@@ -32,8 +32,7 @@ system:
       for 1 round. While subject to this spell, the target cannot be the target
       of another spell that has the word “litany” in the title.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       antipaladin: 3

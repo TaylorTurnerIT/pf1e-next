@@ -41,9 +41,8 @@ system:
       <i>suggestion</i> causes the save to be made with a penalty (such as -1 or
       -2).</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     bloodline:
       Infernal: 3
@@ -74,6 +73,5 @@ system:
     - id: PZO1110
       pages: '350'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

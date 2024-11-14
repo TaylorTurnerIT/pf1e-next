@@ -43,8 +43,7 @@ system:
       light spell of equal or lower level. <em>Daylight</em> counters or dispels
       <em>blacklight</em>.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 3

@@ -34,8 +34,7 @@ system:
       Strength check is 60. A creature can climb over the <i>rampart</i> with a
       DC 20 Climb check.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 7
@@ -51,6 +50,5 @@ system:
       pages: '237'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

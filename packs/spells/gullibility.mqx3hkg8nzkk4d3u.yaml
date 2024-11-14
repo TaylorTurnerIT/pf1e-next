@@ -43,8 +43,7 @@ system:
       enders a t arget s o w illing t o believe what others say that
       <i>glibness</i> cannot make their words any more believable.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 3
@@ -63,6 +62,5 @@ system:
     - id: PZO9473
       pages: '14'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

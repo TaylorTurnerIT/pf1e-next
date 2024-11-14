@@ -95,8 +95,7 @@ system:
       has the Fire subtype, the victim loses any racial resistance or immunity
       to fire.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 4

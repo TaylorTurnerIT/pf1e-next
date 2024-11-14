@@ -56,8 +56,7 @@ system:
       normally.</p><p>@UUID[Compendium.pf1.spells.Item.0wahvj06h5eak2fk]{Placebo
       effect} counters and dispels phantasmal affliction.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -74,6 +73,5 @@ system:
     - id: PZO1134
       pages: '221'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

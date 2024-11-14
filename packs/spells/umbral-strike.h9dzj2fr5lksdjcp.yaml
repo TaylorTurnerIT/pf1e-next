@@ -37,8 +37,7 @@ system:
       duration of the spell. A successful Fortitude save halves the damage and
       negates the blind condition.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 7
@@ -62,6 +61,5 @@ system:
     - id: PZO9466
       pages: '16'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

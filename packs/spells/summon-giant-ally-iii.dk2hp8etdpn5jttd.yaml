@@ -32,8 +32,7 @@ system:
       jungle giants; or 1d4+1 cave, hill, marsh, river, slag, stone, or wood
       giants.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       druid: 8
@@ -46,6 +45,5 @@ system:
       pages: '223'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

@@ -42,8 +42,7 @@ system:
       under the effects of a previous martyr's bargain, the previous spell
       effect ends and you immediately take the damage it had delayed.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 2

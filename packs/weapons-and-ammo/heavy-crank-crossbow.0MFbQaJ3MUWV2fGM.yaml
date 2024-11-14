@@ -60,8 +60,7 @@ system:
       pages: '18'
   subType: exotic
   weaponGroups:
-    value:
-      - crossbows
+    - crossbows
   weaponSubtype: ranged
   weight:
     value: 12

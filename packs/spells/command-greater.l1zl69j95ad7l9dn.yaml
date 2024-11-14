@@ -37,9 +37,8 @@ system:
       it gets another Will save to attempt to break free from the spell. Each
       creature must receive the same command.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     bloodline:
       Imperious: 5
@@ -64,6 +63,5 @@ system:
     - id: PZO1110
       pages: '257'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

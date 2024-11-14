@@ -38,8 +38,7 @@ system:
       chose when casting it. For example, granting the target protection from
       <i>evil</i> gives this spell the <i>good</i> descriptor.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       cleric: 4

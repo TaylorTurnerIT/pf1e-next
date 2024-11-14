@@ -33,8 +33,7 @@ system:
       you infuse the current with negative energy, so it heals undead and harms
       living creatures.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       antipaladin: 3
@@ -51,6 +50,5 @@ system:
     - id: PZO92102
       pages: '61'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

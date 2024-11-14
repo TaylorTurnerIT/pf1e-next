@@ -31,8 +31,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.lsboosfk26m0ycqv]{bestow curse}, except
       the DC to remove the curse is equal to the save DC + 5.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 6

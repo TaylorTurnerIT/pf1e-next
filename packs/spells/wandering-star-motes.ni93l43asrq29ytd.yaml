@@ -45,9 +45,8 @@ system:
       target that has successfully made its save, the spell immediately ends.
       The spell only affects enemy creatures; your allies are not affected.</p>
   descriptors:
-    value:
-      - light
-      - mindAffecting
+    - light
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -67,6 +66,5 @@ system:
     - id: PZO1115
       pages: '255'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

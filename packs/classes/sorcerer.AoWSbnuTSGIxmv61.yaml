@@ -74,6 +74,5 @@ system:
   tag: sorcerer
   wealth: 2d6 * 10
   weaponProf:
-    value:
-      - simple
+    - simple
 type: class

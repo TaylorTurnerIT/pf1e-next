@@ -41,8 +41,7 @@ system:
       nonlethal damage, plus 1d6 if the creature strikes a solid object that
       blocks its movement.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 3

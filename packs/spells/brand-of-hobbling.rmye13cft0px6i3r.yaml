@@ -39,8 +39,7 @@ system:
       returns if that damage is healed), but in either case the effects of a
       Brand of Hobbling continue to function.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       inquisitor: 2

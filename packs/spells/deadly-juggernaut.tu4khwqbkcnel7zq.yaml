@@ -32,8 +32,7 @@ system:
       DR 10/-) with a melee attack. A qualifying opponent has a number of Hit
       Dice equal to or greater than your Hit Dice -4.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       antipaladin: 3

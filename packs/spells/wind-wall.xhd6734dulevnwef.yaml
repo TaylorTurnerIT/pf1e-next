@@ -44,8 +44,7 @@ system:
       that you like. It is possible to create cylindrical or square <i>wind
       walls</i> to enclose specific points.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 3

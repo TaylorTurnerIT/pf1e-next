@@ -39,8 +39,7 @@ system:
       damage to last longer than the duration remaining from a previous one. The
       acid does not harm the animal companion.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       druid: 1

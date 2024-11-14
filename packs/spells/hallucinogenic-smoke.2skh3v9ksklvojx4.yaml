@@ -43,8 +43,7 @@ system:
       whether a result of "nothing" resulted from a failed or successful
       <i>augury</i>.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       cleric: 4

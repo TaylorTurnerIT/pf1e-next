@@ -53,9 +53,8 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - bladesLight
-      - monk
+    - bladesLight
+    - monk
   weight:
     value: 2
 type: weapon

@@ -40,8 +40,7 @@ system:
       successful Reflex save halves this damage. After the third cone of flame,
       the spell ends.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       alchemist: 2

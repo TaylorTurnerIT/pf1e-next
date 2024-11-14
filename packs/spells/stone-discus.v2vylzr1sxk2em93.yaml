@@ -49,8 +49,7 @@ system:
       level 10th, they also count as cold iron. At caster level 15th, they also
       count as adamantine.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 2
@@ -70,6 +69,5 @@ system:
       pages: '194'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

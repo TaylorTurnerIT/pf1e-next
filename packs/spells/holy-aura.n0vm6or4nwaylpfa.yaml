@@ -44,8 +44,7 @@ system:
       attacker is blinded (Fortitude save negates, as <i>blindness/deafness,</i>
       but against <i>holy aura</i>'s save DC).</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 8

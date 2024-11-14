@@ -34,8 +34,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.78kwl5t99j9e8tzh]{hold person}, except
       that it affects any living creature that fails its Will save.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Serpentine: 5
@@ -63,6 +62,5 @@ system:
     - id: PZO1110
       pages: '296'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -32,9 +32,8 @@ system:
       Intimidate each foe within the area. You demoralize all foes whose DC you
       meet or exceed.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2
@@ -50,6 +49,5 @@ system:
       pages: '221'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -5,12 +5,10 @@ name: Druid
 system:
   alignment: Any neutral
   armorProf:
-    custom:
-      - No Metal Armors
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
+    - No Metal Armors
   bab: med
   casting:
     ability: wis
@@ -102,15 +100,14 @@ system:
   tag: druid
   wealth: 2d6 * 10
   weaponProf:
-    custom:
-      - Club
-      - Dagger
-      - Dart
-      - Quarterstaff
-      - Scimitar
-      - Scythe
-      - Sickle
-      - Shortspear
-      - Sling
-      - Spear
+    - Club
+    - Dagger
+    - Dart
+    - Quarterstaff
+    - Scimitar
+    - Scythe
+    - Sickle
+    - Shortspear
+    - Sling
+    - Spear
 type: class

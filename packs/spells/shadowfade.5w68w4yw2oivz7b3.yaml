@@ -55,6 +55,5 @@ system:
     - id: PZO9479
       pages: '9'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

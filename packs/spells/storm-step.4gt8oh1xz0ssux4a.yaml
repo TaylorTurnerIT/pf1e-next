@@ -43,8 +43,7 @@ system:
       spell's range permits; otherwise, your movement stops in the square
       adjacent to the barrier and the effect ends.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 3
@@ -58,6 +57,5 @@ system:
     - id: PZO9447
       pages: '13'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

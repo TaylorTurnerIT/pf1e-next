@@ -37,10 +37,9 @@ system:
       sight of you during that time.  These temporary hit points stack if they
       come from different creatures.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5

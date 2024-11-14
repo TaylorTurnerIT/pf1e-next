@@ -61,8 +61,7 @@ system:
       creatures that trigger the cave fangs take a -2 penalty on their saving
       throws against the spell's effect.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 5
@@ -79,6 +78,5 @@ system:
       pages: '228'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -38,8 +38,7 @@ system:
       number of these remaining shuriken. If you fail to launch a shuriken
       before the duration ends, that shuriken disappears and is wasted.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 2
@@ -53,6 +52,5 @@ system:
     - id: PZO1118
       pages: '229'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

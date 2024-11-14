@@ -50,8 +50,7 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - axes
+    - axes
   weight:
     value: 3
 type: weapon

@@ -50,8 +50,7 @@ system:
       pages: '8'
   subType: martial
   weaponGroups:
-    value:
-      - flails
+    - flails
   weight:
     value: 1
 type: weapon

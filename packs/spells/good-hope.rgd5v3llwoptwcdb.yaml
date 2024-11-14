@@ -36,9 +36,8 @@ system:
       checks, skill checks, and weapon damage rolls.</p><p><i>Good hope</i>
       counters and dispels crushing despair.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -51,6 +50,5 @@ system:
     - id: PZO1110
       pages: '291'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

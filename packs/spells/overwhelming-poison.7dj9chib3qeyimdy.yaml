@@ -37,8 +37,7 @@ system:
       affects the first dose of poison that creature delivers before the end of
       the spell's duration.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       antipaladin: 4

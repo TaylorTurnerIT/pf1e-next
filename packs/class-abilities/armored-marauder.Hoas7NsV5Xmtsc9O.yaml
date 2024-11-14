@@ -5,8 +5,7 @@ name: Armored Marauder
 system:
   abilityType: ex
   armorProf:
-    value:
-      - hvy
+    - hvy
   associations:
     classes:
       - Slayer

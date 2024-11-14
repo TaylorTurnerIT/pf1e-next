@@ -34,8 +34,7 @@ system:
       stunned for 1 round. On a successful saving throw, a target is staggered
       for 1 round.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 5
@@ -46,6 +45,5 @@ system:
     - id: PZO1115
       pages: '247'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

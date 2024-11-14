@@ -38,8 +38,7 @@ system:
       spell transmits sound, not meaning; it doesn't transcend language
       barriers. To speak a message, you must mouth the words and whisper.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       arcanist: 0

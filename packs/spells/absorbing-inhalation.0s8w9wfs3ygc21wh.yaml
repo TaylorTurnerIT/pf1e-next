@@ -51,8 +51,7 @@ system:
       before this spell's duration expires, you suffer the cloud's effects and
       automatically fail any saving throw to resist it.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       alchemist: 4

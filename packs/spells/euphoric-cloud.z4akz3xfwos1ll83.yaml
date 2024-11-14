@@ -35,8 +35,7 @@ system:
       save but remains in the cloud must continue to save each round on your
       turn.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 2
@@ -60,6 +59,5 @@ system:
       pages: '57'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

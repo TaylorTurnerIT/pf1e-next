@@ -45,8 +45,7 @@ system:
       effects of the pattern subschool, granting all creatures in the area a +2
       bonus on saves against such effects.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 2

@@ -47,8 +47,7 @@ system:
       relations or related by marriage. Each target takes a -2 penalty on its
       save if the two targets are parent and child or siblings.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 4

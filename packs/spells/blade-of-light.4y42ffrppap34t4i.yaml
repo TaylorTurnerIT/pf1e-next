@@ -34,8 +34,7 @@ system:
       the <em>ghost touch</em> weapon special ability. The weapon automatically
       confirms critical hits against foes that are vulnerable to sunlight.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 4

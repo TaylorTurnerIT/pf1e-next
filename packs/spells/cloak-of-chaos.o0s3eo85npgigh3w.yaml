@@ -44,8 +44,7 @@ system:
       (Will save negates, as with the <i>confusion spell</i>, but against the
       save DC of <i>cloak of chaos</i>).</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       cleric: 8

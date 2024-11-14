@@ -52,9 +52,8 @@ system:
       is in addition to the damage and fatigue normally caused by the
       <em>nightmare</em>.</p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       cleric: 6
@@ -69,6 +68,5 @@ system:
       publisher: Dynamite Entertainment
       url: https://paizo.com/products/btpy915f
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

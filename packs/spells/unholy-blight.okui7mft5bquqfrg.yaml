@@ -43,8 +43,7 @@ system:
       reduce the damage by half again (down to one-quarter) with a successful
       Will save.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 4

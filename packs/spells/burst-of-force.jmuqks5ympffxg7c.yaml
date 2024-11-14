@@ -55,8 +55,7 @@ system:
       half. A creature that fails its Fortitude save must also succeed at a
       Reflex save or be knocked prone.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 5

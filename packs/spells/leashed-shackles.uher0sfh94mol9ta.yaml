@@ -37,8 +37,7 @@ system:
       object or area it is attached to is broken, the target is free to move
       away (though it is still entangled).</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 6

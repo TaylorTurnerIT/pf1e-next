@@ -37,8 +37,7 @@ system:
       faithfulness</i>. The spell's guidance focuses on the protection of beauty
       and encourages peaceful resolution and mercy.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 2

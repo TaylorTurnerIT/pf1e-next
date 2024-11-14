@@ -58,8 +58,7 @@ system:
       forms.</p><p>Objects automatically succeed on their Will saves against
       this spell.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     bloodline:
       Harrow: 4
@@ -80,6 +79,5 @@ system:
     - id: PZO1110
       pages: '340'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

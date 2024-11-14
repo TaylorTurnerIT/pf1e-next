@@ -32,8 +32,7 @@ system:
       creatures. If the <i>instant weapon</i> leaves your hand at any time, the
       spell ends at the beginning of your next turn.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 2
@@ -54,6 +53,5 @@ system:
       pages: '31'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

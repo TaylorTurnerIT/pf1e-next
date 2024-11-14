@@ -38,8 +38,7 @@ system:
       but a <em>break enchantment</em>, <em>limited wish</em>, <em>miracle</em>,
       <em>remove curse</em>, or <em>wish</em> spell can remove it.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 2

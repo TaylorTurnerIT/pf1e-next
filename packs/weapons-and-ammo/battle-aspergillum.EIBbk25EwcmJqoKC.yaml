@@ -58,8 +58,7 @@ system:
     - id: PZO1123
       pages: '17'
   weaponGroups:
-    value:
-      - hammers
+    - hammers
   weight:
     value: 4
 type: weapon

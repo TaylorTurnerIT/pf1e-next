@@ -30,8 +30,7 @@ system:
       with <i>stone shape</i>, fine detail isn't possible. There is a 30% chance
       that any shape including moving parts simply doesn't work.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 4

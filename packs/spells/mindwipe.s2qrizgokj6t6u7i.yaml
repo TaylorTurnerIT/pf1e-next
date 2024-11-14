@@ -49,8 +49,7 @@ system:
       levels from <i>mindwipe</i> continue to cause her total number of negative
       levels to equal or exceed her character level.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -67,6 +66,5 @@ system:
     - id: PZO1132
       pages: '178'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

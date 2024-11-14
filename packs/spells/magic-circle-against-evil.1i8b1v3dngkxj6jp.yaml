@@ -93,8 +93,7 @@ system:
       spell is not cumulative with <em>Protection from Evil</em> and vice
       versa.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     bloodline:
       Celestial: 3

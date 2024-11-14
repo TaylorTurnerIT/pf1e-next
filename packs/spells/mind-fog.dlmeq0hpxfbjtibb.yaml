@@ -38,8 +38,7 @@ system:
       mph) disperses the fog in 1 round.</p><p>The fog is thin and does not
       significantly hamper vision.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -58,6 +57,5 @@ system:
     - id: PZO1110
       pages: '313'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -43,8 +43,7 @@ system:
       Knowledge (nobility) checks is at least +0, she automatically succeeds on
       all Knowledge (nobility) checks with a DC of 10 or lower.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2

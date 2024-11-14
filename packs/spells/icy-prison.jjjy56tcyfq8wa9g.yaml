@@ -38,8 +38,7 @@ system:
       A creature can break the ice as a full-round action with a successful
       Strength check (DC 15 + your caster level).</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 5

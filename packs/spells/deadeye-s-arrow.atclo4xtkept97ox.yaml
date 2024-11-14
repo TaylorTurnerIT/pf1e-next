@@ -36,8 +36,7 @@ system:
       natural thunder and lightning, but they do not harm any nearby
       creatures.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       bloodrager: 1

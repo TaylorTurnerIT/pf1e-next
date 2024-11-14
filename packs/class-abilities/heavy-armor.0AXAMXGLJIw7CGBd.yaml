@@ -5,8 +5,7 @@ name: Heavy Armor
 system:
   abilityType: ex
   armorProf:
-    value:
-      - hvy
+    - hvy
   associations:
     classes:
       - Magus

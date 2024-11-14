@@ -40,9 +40,8 @@ system:
       a -2 penalty on saving throws against spells you cast with the fear
       descriptor.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1

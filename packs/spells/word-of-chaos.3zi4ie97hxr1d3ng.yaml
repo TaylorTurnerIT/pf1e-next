@@ -55,9 +55,8 @@ system:
       whose HD exceed your caster level are unaffected by <i>Word of
       Chaos</i>.</p>
   descriptors:
-    value:
-      - chaotic
-      - sonic
+    - chaotic
+    - sonic
   learnedAt:
     class:
       cleric: 7

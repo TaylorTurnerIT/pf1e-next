@@ -42,9 +42,8 @@ system:
       level, or a <i>limited wish</i>, <i>wish</i>, or <i>miracle</i> can remove
       its effects.</p>
   descriptors:
-    value:
-      - curse
-      - mindAffecting
+    - curse
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 4
@@ -63,6 +62,5 @@ system:
     - id: PZO1134
       pages: '218'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

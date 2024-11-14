@@ -35,8 +35,7 @@ system:
       means it falls (see the Acrobatics skill for details).</p><p>The sleet
       extinguishes torches and small fires.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 3
@@ -59,6 +58,5 @@ system:
       pages: '344'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

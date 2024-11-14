@@ -45,9 +45,7 @@ system:
     - target: attack
       text: +[[1]] vs. Reptilian and Dwarf
   creatureSubtypes:
-    custom: []
-    value:
-      - gnome
+    - gnome
   description:
     value: >-
       <h2>Starting
@@ -116,9 +114,8 @@ system:
       Traits</h3><ul><li><strong>Sense</strong>: Svirfneblin have darkvision 120
       feet and lowlight vision.</li></ul>
   languages:
-    value:
-      - gnome
-      - undercommon
+    - gnome
+    - undercommon
   size: sm
   sources:
     - id: PZO9280

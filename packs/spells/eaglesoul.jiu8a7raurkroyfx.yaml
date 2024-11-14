@@ -61,8 +61,7 @@ system:
       evil) or staggered (for spellcasters who are evil) for the spell's
       duration.</p></li></ul><p></p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 6
@@ -79,6 +78,5 @@ system:
       pages: '53'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

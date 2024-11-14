@@ -34,9 +34,8 @@ system:
       minute per level of the target's death causes the corpse to explode in a
       10-foot-radius burst, dealing 3d6 points of acid damage (Reflex half).</p>
   descriptors:
-    value:
-      - acid
-      - death
+    - acid
+    - death
   learnedAt:
     class:
       antipaladin: 4

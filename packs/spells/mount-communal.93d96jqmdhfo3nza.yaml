@@ -48,6 +48,5 @@ system:
       pages: '237'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

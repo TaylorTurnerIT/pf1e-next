@@ -43,9 +43,8 @@ system:
       Dexterity score by 4 points.</p><p><i>Antipathy</i> counters and dispels
       <i>sympathy</i>.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -64,6 +63,5 @@ system:
     - id: PZO1110
       pages: '243'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -36,9 +36,8 @@ system:
       ability and skill checks that rely on Intelligence, Wisdom, or
       Charisma.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -58,6 +57,5 @@ system:
     - id: PZO9465
       pages: '26'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -45,8 +45,7 @@ system:
       as being questioned about them by an authority figure) allows the target
       another Will save to break the effect and remember things normally.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -67,6 +66,5 @@ system:
     - id: PZO9407
       pages: '22'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

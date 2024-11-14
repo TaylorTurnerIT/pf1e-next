@@ -37,8 +37,7 @@ system:
       terrain. At the end of the spell's duration, the gravel and dust
       disappear, leaving no trace of their presence.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 4
@@ -54,6 +53,5 @@ system:
     - id: PZO9093
       pages: '74'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

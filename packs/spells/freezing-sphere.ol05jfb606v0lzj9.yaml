@@ -48,8 +48,7 @@ system:
       bursts centered on you (and you receive no saving throw to resist its
       effect). Firing the globe in a later round is a standard action.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 6

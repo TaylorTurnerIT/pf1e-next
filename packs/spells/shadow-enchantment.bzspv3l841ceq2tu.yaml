@@ -43,8 +43,7 @@ system:
       mind-affecting effects automatically succeed at their Will saves against
       this spell.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 3
@@ -60,6 +59,5 @@ system:
     - id: PZO9286
       pages: '17'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

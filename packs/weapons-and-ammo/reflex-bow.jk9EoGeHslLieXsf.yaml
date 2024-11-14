@@ -63,8 +63,7 @@ system:
       pages: '11'
   subType: martial
   weaponGroups:
-    value:
-      - bows
+    - bows
   weaponSubtype: ranged
   weight:
     value: 2

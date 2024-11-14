@@ -47,8 +47,7 @@ system:
       pages: '25'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
   tags:
     - '3.5'
 type: spell

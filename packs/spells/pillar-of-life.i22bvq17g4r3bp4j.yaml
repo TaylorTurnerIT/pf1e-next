@@ -35,8 +35,7 @@ system:
       points if damage per caster level (maximum 10d8). A creature cannot
       benefit or suffer more than once from a single casting of this spell.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       cleric: 5
@@ -49,6 +48,5 @@ system:
       pages: '236'
   sr: false
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

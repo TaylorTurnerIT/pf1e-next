@@ -47,9 +47,8 @@ system:
       (darkness becomes dim light, and dim light becomes normal light) for 1
       round per caster level.</p>
   descriptors:
-    value:
-      - light
-      - mindAffecting
+    - light
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -60,6 +59,5 @@ system:
     - id: PZO90134
       pages: '72'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

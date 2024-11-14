@@ -48,8 +48,7 @@ system:
       crumble apart into dust and blow away without dealing any additional
       negative energy damage.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 5

@@ -38,8 +38,7 @@ system:
       effects. Blind creatures and creatures immune to gaze attacks are immune
       to this spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -57,6 +56,5 @@ system:
     - id: PZO1118
       pages: '236'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

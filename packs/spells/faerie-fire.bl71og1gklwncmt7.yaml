@@ -39,8 +39,7 @@ system:
       according to your choice at the time of casting. The <i>faerie fire</i>
       does not cause any harm to the objects or creatures thus outlined.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       druid: 1

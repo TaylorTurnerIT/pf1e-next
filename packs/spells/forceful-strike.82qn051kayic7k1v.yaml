@@ -38,8 +38,7 @@ system:
       CMD. A successful Fortitude save halves the force damage and negates the
       bull rush effect.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       cleric: 4

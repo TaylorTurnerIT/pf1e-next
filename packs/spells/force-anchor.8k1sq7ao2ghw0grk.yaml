@@ -35,8 +35,7 @@ system:
       2 squares for the purpose of calculating movement, even if the square's
       occupant is the target's ally.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3
@@ -53,6 +52,5 @@ system:
     - id: PZO9444
       pages: '26'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -43,9 +43,8 @@ system:
       <i>incendiary cloud</i> spell that was cast before the target became
       affected by this spell).</p>
   descriptors:
-    value:
-      - curse
-      - mindAffecting
+    - curse
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -65,6 +64,5 @@ system:
     - id: PZO9475
       pages: '17'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

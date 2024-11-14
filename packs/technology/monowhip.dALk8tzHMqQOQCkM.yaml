@@ -66,8 +66,7 @@ system:
     per: charges
     value: 10
   weaponGroups:
-    value:
-      - flails
+    - flails
   weight:
     value: 1
 type: weapon

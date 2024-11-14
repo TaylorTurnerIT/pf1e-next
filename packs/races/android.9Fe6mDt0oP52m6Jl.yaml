@@ -31,9 +31,7 @@ system:
         +[[4]] Racial vs Mind Affecting, Paralysis, Poison, Stun
         Immune to Disease, Sleep and Emotion-based Effects
   creatureSubtypes:
-    custom: []
-    value:
-      - android
+    - android
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -79,8 +77,7 @@ system:
       circuitry-tattoos glow with light equivalent to that of a torch in
       illumination for 1 round.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1133
       pages: '19'

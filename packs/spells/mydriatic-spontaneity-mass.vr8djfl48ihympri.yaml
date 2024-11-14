@@ -34,9 +34,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.kxbfv92ai5bawxp7]{mydriatic spontaneity},
       except it can affect multiple creatures.</p>
   descriptors:
-    value:
-      - darkness
-      - light
+    - darkness
+    - light
   learnedAt:
     class:
       arcanist: 7

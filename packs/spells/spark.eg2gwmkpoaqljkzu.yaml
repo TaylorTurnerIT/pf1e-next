@@ -31,8 +31,7 @@ system:
       <i>spark</i> in any sort of weather and it takes much less time to
       actually ignite an object.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 0

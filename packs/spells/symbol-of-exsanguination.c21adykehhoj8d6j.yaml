@@ -52,8 +52,7 @@ system:
       to disarm it. The DC in each case is equal to 25 + spell level, or 28 (27
       for a bloodrager) for <em>Symbol of Exsanguination</em>.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 3

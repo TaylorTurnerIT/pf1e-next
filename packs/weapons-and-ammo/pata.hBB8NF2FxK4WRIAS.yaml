@@ -52,9 +52,8 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - axes
-      - bladesLight
+    - axes
+    - bladesLight
   weight:
     value: 3
 type: weapon

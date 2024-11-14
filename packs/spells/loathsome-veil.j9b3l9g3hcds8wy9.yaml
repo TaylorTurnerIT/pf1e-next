@@ -51,8 +51,7 @@ system:
       <i>permanency</i> spell by a caster of 10th level or higher for the cost
       of 7,500 gp.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -69,6 +68,5 @@ system:
     - id: PZO1117
       pages: '227'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

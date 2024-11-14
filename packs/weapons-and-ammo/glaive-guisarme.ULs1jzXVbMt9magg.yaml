@@ -52,8 +52,7 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - polearms
+    - polearms
   weaponSubtype: 2h
   weight:
     value: 10

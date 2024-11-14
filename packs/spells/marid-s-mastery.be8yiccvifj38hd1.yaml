@@ -33,8 +33,7 @@ system:
       opponent are touching water. If the opponent or the target is touching the
       ground, the target takes a -4 penalty on attack and damage rolls.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 1

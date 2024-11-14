@@ -54,8 +54,7 @@ system:
       pages: '72'
   sr: false
   subschool:
-    value:
-      - scrying
+    - scrying
   tags:
     - '3.5'
 type: spell

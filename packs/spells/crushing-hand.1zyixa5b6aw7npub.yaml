@@ -38,8 +38,7 @@ system:
       the same bonuses outlined above, or it can be directed to interpose
       itself, as <em>interposing hand</em> does.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 9

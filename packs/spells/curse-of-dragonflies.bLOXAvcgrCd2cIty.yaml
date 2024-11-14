@@ -41,9 +41,8 @@ system:
       otherwise intangible (such as a wizard using
       @Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous Form} to fly).</p>
   descriptors:
-    value:
-      - air
-      - curse
+    - air
+    - curse
   learnedAt:
     class:
       arcanist: 4

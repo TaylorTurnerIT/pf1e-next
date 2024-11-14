@@ -51,6 +51,5 @@ system:
     - id: PZO90115
       pages: '75'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

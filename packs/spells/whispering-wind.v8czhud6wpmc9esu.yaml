@@ -43,8 +43,7 @@ system:
       As with magic mouth, <i>whispering wind</i> cannot speak verbal
       components, use command words, or activate magical effects.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 2

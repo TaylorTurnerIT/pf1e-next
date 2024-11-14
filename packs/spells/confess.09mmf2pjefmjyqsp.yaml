@@ -44,9 +44,8 @@ system:
       effect and halves the damage. A creature that is unable to answer still
       takes damage.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 2
@@ -58,6 +57,5 @@ system:
     - id: PZO1115
       pages: '212'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

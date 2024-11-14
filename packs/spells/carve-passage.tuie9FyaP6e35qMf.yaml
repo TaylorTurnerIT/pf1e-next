@@ -36,8 +36,7 @@ system:
       <em>Carve passage</em> has no effect on earth creatures or solid rock or
       ice.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 5

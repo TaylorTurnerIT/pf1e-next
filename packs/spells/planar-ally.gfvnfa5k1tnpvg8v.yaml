@@ -33,8 +33,7 @@ system:
       kind whose HD total no more than 12. The creatures agree to help you and
       request your return payment together.</p>
   descriptors:
-    custom:
-      - see text for lesser planar ally
+    - see text for lesser planar ally
   learnedAt:
     class:
       cleric: 6
@@ -57,6 +56,5 @@ system:
       pages: '320'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

@@ -52,8 +52,7 @@ system:
       in which case you automatically fail this Will save and the vicious weapon
       damage remains.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 4
@@ -72,6 +71,5 @@ system:
       pages: '59'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

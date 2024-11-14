@@ -5,12 +5,10 @@ name: Shifter
 system:
   alignment: Any neutral
   armorProf:
-    custom:
-      - No Metal Armor
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
+    - No Metal Armor
   bab: high
   classSkills:
     acr: true
@@ -114,15 +112,14 @@ system:
   tag: shifter
   wealth: 3d6 * 10
   weaponProf:
-    custom:
-      - Club
-      - Dagger
-      - Dart
-      - Quarterstaff
-      - Scimitar
-      - Scythe
-      - Sickle
-      - Shortspear
-      - Sling
-      - Spear
+    - Club
+    - Dagger
+    - Dart
+    - Quarterstaff
+    - Scimitar
+    - Scythe
+    - Sickle
+    - Shortspear
+    - Sling
+    - Spear
 type: class

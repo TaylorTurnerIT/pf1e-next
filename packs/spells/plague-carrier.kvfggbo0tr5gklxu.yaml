@@ -32,9 +32,8 @@ system:
       <p>The target's natural attacks carry filth fever (DC 10 + 1/2 of the
       creature's Hit Dice + creature's Con modifier)</p>
   descriptors:
-    value:
-      - disease
-      - evil
+    - disease
+    - evil
   learnedAt:
     class:
       arcanist: 5

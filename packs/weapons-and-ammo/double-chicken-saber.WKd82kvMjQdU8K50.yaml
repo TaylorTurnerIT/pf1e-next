@@ -50,9 +50,8 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - bladesHeavy
-      - monk
+    - bladesHeavy
+    - monk
   weaponSubtype: 1h
   weight:
     value: 3

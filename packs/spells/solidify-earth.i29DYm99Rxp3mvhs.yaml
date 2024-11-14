@@ -42,8 +42,7 @@ system:
       on attack and damage rolls so long as both they and their targets are
       touching the area affected by this spell.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 2

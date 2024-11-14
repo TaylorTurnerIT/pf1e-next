@@ -54,9 +54,8 @@ system:
       pages: '19'
   subType: martial
   weaponGroups:
-    value:
-      - flails
-      - monk
+    - flails
+    - monk
   weaponSubtype: 2h
   weight:
     value: 3

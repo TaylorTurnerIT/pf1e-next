@@ -44,8 +44,7 @@ system:
       successful save, the damage is halved and the creature is not knocked
       prone (or checked or blown away).</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 9

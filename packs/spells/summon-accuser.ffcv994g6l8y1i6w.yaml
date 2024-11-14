@@ -35,9 +35,8 @@ system:
       devils are detailed on page 84 of the <i>Pathfinder RPG Bestiary
       2</i>.</p>
   descriptors:
-    value:
-      - evil
-      - lawful
+    - evil
+    - lawful
   learnedAt:
     class:
       arcanist: 4
@@ -59,6 +58,5 @@ system:
       pages: '59'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

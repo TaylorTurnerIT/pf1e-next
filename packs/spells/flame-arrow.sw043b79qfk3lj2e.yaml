@@ -33,8 +33,7 @@ system:
       A flaming projectile can easily ignite a flammable object or structure,
       but it won't ignite a creature it strikes.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 3

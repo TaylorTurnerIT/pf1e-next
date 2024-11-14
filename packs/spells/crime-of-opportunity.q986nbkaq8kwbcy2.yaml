@@ -33,8 +33,7 @@ system:
       commit a criminal act as if affected by the
       @UUID[Compendium.pf1.spells.Item.dpmoeh4lh1iujpyr]{crime wave} spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -46,6 +45,5 @@ system:
     - id: PZO1134
       pages: '208'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

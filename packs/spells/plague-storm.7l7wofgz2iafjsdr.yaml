@@ -46,9 +46,8 @@ system:
       or sinkhole openings. The cloud cannot penetrate liquids, nor can it be
       cast underwater.</p>
   descriptors:
-    value:
-      - disease
-      - evil
+    - disease
+    - evil
   learnedAt:
     class:
       arcanist: 7

@@ -41,8 +41,7 @@ system:
       skill unlock (see page 197) can attempt the same Perception check to
       notice a <i>Node of Blasting</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       medium: 3

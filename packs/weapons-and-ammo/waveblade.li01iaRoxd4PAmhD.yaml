@@ -53,8 +53,7 @@ system:
       pages: '9'
   subType: exotic
   weaponGroups:
-    value:
-      - close
+    - close
   weight:
     value: 2
 type: weapon

@@ -31,8 +31,7 @@ system:
       with enough open water to accommodate the daemon's skiff, or when on the
       Astral Plane or Ethereal Plane.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 9
@@ -50,6 +49,5 @@ system:
       pages: '39'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

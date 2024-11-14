@@ -33,10 +33,9 @@ system:
       and any checks that require concentration (such as casting a spell in
       difficult circumstances or operating a complex device).</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 3
@@ -55,6 +54,5 @@ system:
     - id: PZO9465
       pages: '27'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

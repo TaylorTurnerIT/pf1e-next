@@ -4,8 +4,7 @@ img: systems/pf1/icons/skills/weapon_36.jpg
 name: Gunslinger
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: high
   classSkills:
     acr: true
@@ -114,9 +113,7 @@ system:
   tag: gunslinger
   wealth: 5d6 * 10
   weaponProf:
-    custom:
-      - Firearms
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
+    - Firearms
 type: class

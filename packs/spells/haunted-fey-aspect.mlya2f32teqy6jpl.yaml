@@ -45,8 +45,7 @@ system:
       pages: '230'
   sr: false
   subschool:
-    value:
-      - glamer
+    - glamer
   uses:
     autoDeductChargesCost: '0'
 type: spell

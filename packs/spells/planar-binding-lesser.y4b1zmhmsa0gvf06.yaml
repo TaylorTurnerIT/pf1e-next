@@ -69,8 +69,7 @@ system:
       chaotic, earth, evil, fire, good, lawful, or water creature, it is a spell
       of that type.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       arcanist: 5
@@ -91,6 +90,5 @@ system:
       pages: '321'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

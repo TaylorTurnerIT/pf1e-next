@@ -59,8 +59,7 @@ system:
       be struck more than once. You can choose to affect fewer secondary targets
       than the maximum.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 2

@@ -50,8 +50,7 @@ system:
       creature handles and moves the bead within 1 round of its detonation,
       there is a 25% chance that the bead detonates while being handled.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     bloodline:
       Kobold: 7

@@ -37,9 +37,8 @@ system:
       time he and the king are alone, and the guard would not remember the
       <em>suggestion</em> to do so until the trigger occurred.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -58,6 +57,5 @@ system:
     - id: PZO1129
       pages: '197'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

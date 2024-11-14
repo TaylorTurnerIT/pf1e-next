@@ -37,8 +37,7 @@ system:
       dazzled condition caused by bright light (such as flare). <i>Remove
       blindness/deafness</i> dispels <i>night blindness</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 1

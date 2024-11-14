@@ -30,8 +30,7 @@ system:
       can summon 1 greater barghest or 1d3 normal barghests with 2 growth points
       each.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 6
@@ -44,6 +43,5 @@ system:
       pages: '26'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

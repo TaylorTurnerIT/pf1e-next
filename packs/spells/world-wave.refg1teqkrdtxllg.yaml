@@ -75,9 +75,8 @@ system:
       cannot create it when underground or on terrain that it cannot
       incorporate.</p>
   descriptors:
-    value:
-      - earth
-      - water
+    - earth
+    - water
   learnedAt:
     bloodline:
       Aquatic: 9

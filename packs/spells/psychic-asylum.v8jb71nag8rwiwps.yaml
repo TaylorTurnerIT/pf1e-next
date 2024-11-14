@@ -53,8 +53,7 @@ system:
       are in the <i>psychic asylum</i>, but you also don't experience their
       effects during the time spent there.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -69,6 +68,5 @@ system:
       pages: '181'
   sr: false
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

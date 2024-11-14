@@ -65,6 +65,5 @@ system:
     - id: PZO9458
       pages: '22'
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

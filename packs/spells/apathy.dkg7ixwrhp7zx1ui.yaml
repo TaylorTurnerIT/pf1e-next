@@ -49,9 +49,8 @@ system:
       engaging it in combat or targeting it with another spell or effect), the
       spell immediately ends.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -70,6 +69,5 @@ system:
     - id: PZO9292
       pages: '58'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

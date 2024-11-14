@@ -47,9 +47,8 @@ system:
       bribe.  The spell fails if the target truly feels she has nothing to
       hide.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
+    - emotion
+    - fear
   learnedAt:
     class:
       bard: 3
@@ -68,6 +67,5 @@ system:
     - id: PZO1134
       pages: '226'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -43,8 +43,7 @@ system:
       cannot see each other or if you or the target is unconscious or
       helpless.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6

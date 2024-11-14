@@ -39,8 +39,7 @@ system:
       mind-affecting effect on you. You can have only one mental mine active at
       a time.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 2

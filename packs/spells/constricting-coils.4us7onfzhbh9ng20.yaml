@@ -37,8 +37,7 @@ system:
       1d6+6 points of bludgeoning damage each round that it fails its save. A
       successful save ends both the paralyzing and constriction effects.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -55,6 +54,5 @@ system:
     - id: PZO9042
       pages: '71'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

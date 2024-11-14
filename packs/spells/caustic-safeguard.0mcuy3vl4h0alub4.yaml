@@ -54,8 +54,7 @@ system:
       spell, you can touch up to one creature per 4 caster levels, which allows
       them to handle the warded object without triggering this spell.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       alchemist: 3

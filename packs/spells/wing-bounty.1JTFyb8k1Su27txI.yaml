@@ -43,6 +43,5 @@ system:
       pages: '14'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

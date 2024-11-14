@@ -39,8 +39,7 @@ system:
       vapors must succeed at a Fortitude save or become nauseated for as long as
       it remains in the square and for 1d4+1 rounds after it leaves.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 3
@@ -62,6 +61,5 @@ system:
       pages: '189'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -18,9 +18,7 @@ system:
       target: con
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - samsaran
+    - samsaran
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -62,10 +60,8 @@ system:
       such checks. These benefits last for 24 hours or until the reborn samsaran
       spends psychic energy to cast psychic reading again.</li></ul>
   languages:
-    custom:
-      - Samsaran
-    value:
-      - common
+    - common
+    - Samsaran
   sources:
     - id: PZO9284
       pages: '50'

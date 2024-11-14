@@ -44,8 +44,7 @@ system:
       such attacks. When you use this spell to protect an alignment, it gains
       the descriptor of that alignment.</p>
   descriptors:
-    custom:
-      - chaotic, evil, good, or lawful
+    - chaotic, evil, good, or lawful
   learnedAt:
     class:
       antipaladin: 2

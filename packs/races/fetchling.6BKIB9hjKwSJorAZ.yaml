@@ -26,12 +26,9 @@ system:
       target: skill.ste
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Starting
@@ -96,8 +93,7 @@ system:
       up to 60 ft, fetchlings have low-light vision, allowing them to see twice
       as far as <em>humans</em> in conditions of dim light.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO9280
       pages: '242'

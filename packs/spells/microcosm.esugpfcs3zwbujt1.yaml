@@ -42,8 +42,7 @@ system:
       within their inner mindscape. Multiple creatures affected by the same
       <i>microcosm</i> can interact with one another within the mindscape.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Psychic: 9
@@ -55,6 +54,5 @@ system:
     - id: PZO1132
       pages: '176'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

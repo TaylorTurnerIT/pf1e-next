@@ -34,9 +34,8 @@ system:
       spell's range. <i>Dancing shadows</i> can be made permanent with a
       <i>permanency</i> spell.</p>
   descriptors:
-    value:
-      - darkness
-      - shadow
+    - darkness
+    - shadow
   learnedAt:
     class:
       antipaladin: 1

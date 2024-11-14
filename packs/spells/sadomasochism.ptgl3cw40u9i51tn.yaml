@@ -37,8 +37,7 @@ system:
       damage twice and take the higher result. This spell originally appeared in
       <i>Pathfinder Campaign Setting</i>: <i>Inner Sea Gods</i>.</p>
   descriptors:
-    value:
-      - pain
+    - pain
   learnedAt:
     class:
       antipaladin: 3

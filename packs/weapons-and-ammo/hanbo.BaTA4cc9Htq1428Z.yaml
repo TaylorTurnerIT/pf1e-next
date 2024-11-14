@@ -48,9 +48,8 @@ system:
     - id: PZO9410
       pages: '3'
   weaponGroups:
-    value:
-      - hammers
-      - monk
+    - hammers
+    - monk
   weight:
     value: 2
 type: weapon

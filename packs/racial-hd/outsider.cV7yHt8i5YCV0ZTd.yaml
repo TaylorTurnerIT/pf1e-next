@@ -86,7 +86,6 @@ system:
   subType: racial
   tag: outsider
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

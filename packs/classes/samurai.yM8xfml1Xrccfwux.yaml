@@ -4,11 +4,10 @@ img: systems/pf1/icons/items/weapons/katana.png
 name: Samurai
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - hvy
-      - shl
+    - lgt
+    - med
+    - hvy
+    - shl
   bab: high
   classSkills:
     art: true
@@ -87,11 +86,9 @@ system:
   tag: samurai
   wealth: 5d6 * 10
   weaponProf:
-    custom:
-      - Katana
-      - Naginata
-      - Wakizashi
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
+    - Katana
+    - Naginata
+    - Wakizashi
 type: class

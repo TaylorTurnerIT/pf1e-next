@@ -39,8 +39,7 @@ system:
       of <em>Protection from Evil</em>, and it can imprison a nonlawful called
       creature.</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       arcanist: 3

@@ -38,8 +38,7 @@ system:
       bonus, but is healed of 1d8 points of damage +1 point per caster level
       (maximum +10).</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     class:
       cleric: 2
@@ -52,6 +51,5 @@ system:
     - id: PZO1115
       pages: '205'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

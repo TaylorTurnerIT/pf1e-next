@@ -35,8 +35,7 @@ system:
       identify it as <em>teleport</em> ( see t he r use d escriptor o n page
       192).</p>
   descriptors:
-    value:
-      - ruse
+    - ruse
   learnedAt:
     class:
       arcanist: 6
@@ -56,6 +55,5 @@ system:
       pages: '227'
   sr: false
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

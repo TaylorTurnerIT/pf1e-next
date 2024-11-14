@@ -39,9 +39,8 @@ system:
       are any such appropriate creatures nearby, but otherwise they attack other
       affected creatures.</p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7

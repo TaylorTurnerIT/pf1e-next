@@ -33,9 +33,8 @@ system:
       cursed area as part of the spell and can only be retrieved if the curse is
       lifted.</p>
   descriptors:
-    value:
-      - curse
-      - darkness
+    - curse
+    - darkness
   learnedAt:
     class:
       arcanist: 8

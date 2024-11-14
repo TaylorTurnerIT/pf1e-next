@@ -53,8 +53,7 @@ system:
       its power suppressed for 1d4 rounds if the wielder fails a Fortitude
       save.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     bloodline:
       Aquatic: 8
@@ -72,6 +71,5 @@ system:
       pages: '241'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

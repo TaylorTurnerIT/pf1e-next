@@ -42,8 +42,7 @@ system:
       effects, and doesn't stack with the effects of actual blood frenzy. If you
       cease bleeding, the spell immediately ends.</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     class:
       arcanist: 2

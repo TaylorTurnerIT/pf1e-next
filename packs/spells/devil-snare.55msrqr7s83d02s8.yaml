@@ -42,8 +42,7 @@ system:
       successful Will save, enabling it to remain after the spell is
       dismissed.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 5

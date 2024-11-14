@@ -35,8 +35,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.synnc5y9jy9ngn1h]{sun's disdain}, except
       that it can affect multiple creatures.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 5

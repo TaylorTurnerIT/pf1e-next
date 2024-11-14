@@ -61,8 +61,7 @@ system:
       it instead takes 3d6 points of damage + 1 point per caster level. The
       subject might die from damage even if it succeeds on its saving throw.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       antipaladin: 4

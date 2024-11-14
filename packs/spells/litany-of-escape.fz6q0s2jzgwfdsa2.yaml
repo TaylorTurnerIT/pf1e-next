@@ -28,8 +28,7 @@ system:
       conditions and is teleported 10 feet. If there is no available space for
       the target to teleport to, the spell fails.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       antipaladin: 3
@@ -41,6 +40,5 @@ system:
     - id: PZO1118
       pages: '234'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

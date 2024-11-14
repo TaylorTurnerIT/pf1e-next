@@ -51,8 +51,7 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - thrown
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 0.5

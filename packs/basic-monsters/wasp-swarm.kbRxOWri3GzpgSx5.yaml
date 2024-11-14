@@ -345,14 +345,11 @@ system:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 275</em></p>
   traits:
     ci:
-      custom:
-        - Staggered
-      value:
-        - mindAffecting
+      - mindAffecting
+      - Staggered
     di:
-      custom:
-        - Weapon Damage
-        - Critical Hits
+      - Weapon Damage
+      - Critical Hits
     senses:
       dv:
         value: 60

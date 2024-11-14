@@ -48,8 +48,7 @@ system:
       underwater, or through the air in the case of a mount capable of walking
       on water, swimming, or flight.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       paladin: 2

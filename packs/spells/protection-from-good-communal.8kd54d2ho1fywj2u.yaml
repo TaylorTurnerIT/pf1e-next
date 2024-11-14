@@ -35,8 +35,7 @@ system:
       except you divide the duration in 1-minute intervals among the creatures
       touched.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 2

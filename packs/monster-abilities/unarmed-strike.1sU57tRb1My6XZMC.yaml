@@ -41,9 +41,8 @@ system:
       pages: 142, 149
   subType: weapon
   weaponGroups:
-    value:
-      - close
-      - monk
-      - natural
-      - tribal
+    - close
+    - monk
+    - natural
+    - tribal
 type: attack

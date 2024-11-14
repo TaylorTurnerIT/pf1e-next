@@ -5,11 +5,10 @@ name: Paladin
 system:
   alignment: Lawful good
   armorProf:
-    value:
-      - lgt
-      - med
-      - hvy
-      - shl
+    - lgt
+    - med
+    - hvy
+    - shl
   bab: high
   casting:
     ability: cha
@@ -100,7 +99,6 @@ system:
   tag: paladin
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

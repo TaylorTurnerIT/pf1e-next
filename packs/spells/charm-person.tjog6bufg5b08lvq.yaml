@@ -42,8 +42,7 @@ system:
       person breaks the spell. You must speak the person's language to
       communicate your commands, or else be good at pantomiming.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Rakshasa: 1
@@ -67,6 +66,5 @@ system:
     - id: PZO1110
       pages: '254'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

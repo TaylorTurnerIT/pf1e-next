@@ -44,8 +44,7 @@ system:
       (to a maximum of 6 additional rounds at 18th level), dealing another 2d4
       points of damage in each round.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       arcanist: 2
@@ -63,6 +62,5 @@ system:
       pages: '239'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -64,6 +64,5 @@ system:
       pages: '290'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

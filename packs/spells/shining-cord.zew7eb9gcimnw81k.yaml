@@ -50,8 +50,7 @@ system:
       passes through solid objects as necessary to maintain the connection
       between you and the target.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       magus: 3

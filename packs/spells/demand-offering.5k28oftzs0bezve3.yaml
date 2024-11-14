@@ -38,8 +38,7 @@ system:
       item, the spell ends with no effect. A creature that isn't holding an item
       when you cast this spell is unaffected.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -59,6 +58,5 @@ system:
     - id: PZO1132
       pages: '164'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

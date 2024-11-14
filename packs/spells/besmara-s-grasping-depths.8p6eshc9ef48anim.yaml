@@ -54,10 +54,9 @@ system:
       rendering it vulnerable to effects that damage haunts. When the haunt
       reaches 0 hit points, the spell ends.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       cleric: 5
@@ -75,6 +74,5 @@ system:
     - id: PZO9471
       pages: '26'
   subschool:
-    value:
-      - haunted
+    - haunted
 type: spell

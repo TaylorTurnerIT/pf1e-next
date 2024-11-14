@@ -34,8 +34,7 @@ system:
       other</i> or <i>unwilling</i> shieldAPG; it cuts through such protections
       completely.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 2

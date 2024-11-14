@@ -47,8 +47,7 @@ system:
       spell does not stack with itself. <i>Darkness</i> can be used to counter
       or dispel any light spell of equal or lower spell level.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       adept: 2

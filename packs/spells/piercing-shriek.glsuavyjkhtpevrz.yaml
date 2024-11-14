@@ -33,9 +33,8 @@ system:
       condition. This spell has no effect on deaf creatures and cannot penetrate
       an area of <i>silence</i>.</p>
   descriptors:
-    value:
-      - pain
-      - sonic
+    - pain
+    - sonic
   learnedAt:
     class:
       bard: 2

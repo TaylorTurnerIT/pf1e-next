@@ -47,8 +47,7 @@ system:
       <i>permanency</i> spell by a caster of 12th level or higher for the cost
       of 10,000 gp.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 3
@@ -71,6 +70,5 @@ system:
       pages: '108'
   sr: false
   subschool:
-    value:
-      - glamer
+    - glamer
 type: spell

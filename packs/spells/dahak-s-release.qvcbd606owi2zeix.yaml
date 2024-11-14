@@ -54,10 +54,9 @@ system:
       inquisitors who worship Dahak add Dahak's release to their spell lists as
       a 4th-level spell.<p></p>
   descriptors:
-    value:
-      - draconic
-      - evil
-      - mindAffecting
+    - draconic
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -75,6 +74,5 @@ system:
     - id: PZO9470
       pages: '28'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

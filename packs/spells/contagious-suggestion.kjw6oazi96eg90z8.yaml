@@ -38,9 +38,8 @@ system:
       save against this spell cannot be affected by that particular casting of
       contagious <em>suggestion</em> for 24 hours.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -60,6 +59,5 @@ system:
       pages: '14'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

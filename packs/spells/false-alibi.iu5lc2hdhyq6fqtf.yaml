@@ -44,8 +44,7 @@ system:
       unless the victim is subject to another casting of <i>false alibi</i> that
       specifies the same trigger.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -65,6 +64,5 @@ system:
     - id: PZO9059
       pages: '75'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

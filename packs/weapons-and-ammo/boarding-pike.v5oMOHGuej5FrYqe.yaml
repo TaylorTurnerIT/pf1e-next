@@ -54,8 +54,7 @@ system:
     - id: PZO9422
       pages: '19'
   weaponGroups:
-    value:
-      - spears
+    - spears
   weaponSubtype: 2h
   weight:
     value: 9

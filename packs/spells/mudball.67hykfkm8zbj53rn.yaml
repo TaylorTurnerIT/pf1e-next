@@ -34,8 +34,7 @@ system:
       creature affected by it or by a creature adjacent to the creature affected
       by it as a standard action.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 1
@@ -52,6 +51,5 @@ system:
       pages: '119'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

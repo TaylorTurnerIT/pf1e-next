@@ -43,8 +43,7 @@ system:
       points of damage and are shunted to the nearest open space that you can
       normally occupy.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       alchemist: 6
@@ -64,6 +63,5 @@ system:
       pages: '193'
   sr: false
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

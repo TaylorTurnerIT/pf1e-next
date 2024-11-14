@@ -34,8 +34,7 @@ system:
       your psychic shriek for 1d4 rounds. On a successful save, a creature is
       instead sickened for 1 round.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 4
@@ -46,6 +45,5 @@ system:
     - id: PZO1132
       pages: '187'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

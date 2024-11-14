@@ -38,9 +38,8 @@ system:
       points of Wisdom damage and gain the shaken condition. The shaken
       condition lasts as long as the creature remains in the mist.</p>
   descriptors:
-    value:
-      - fear
-      - shadow
+    - fear
+    - shadow
   learnedAt:
     class:
       arcanist: 2
@@ -58,6 +57,5 @@ system:
       pages: '222'
   sr: false
   subschool:
-    value:
-      - figment
+    - figment
 type: spell

@@ -37,8 +37,7 @@ system:
       take 4d6 points of bludgeoning damage and are knocked prone. A successful
       Reflex save prevents a creature from being knocked prone.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 4

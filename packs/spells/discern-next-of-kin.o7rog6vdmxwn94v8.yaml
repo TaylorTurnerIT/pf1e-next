@@ -41,8 +41,7 @@ system:
       this spell reads the target's mind, you can learn only what the target
       knows or believes.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1

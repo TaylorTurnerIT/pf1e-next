@@ -30,8 +30,7 @@ system:
       minute instead. Creatures immune to precision damage are immune to the
       staggered effect.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       arcanist: 2

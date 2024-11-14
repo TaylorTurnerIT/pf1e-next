@@ -51,9 +51,8 @@ system:
       disbelieve.  If your campaign uses the sanity system (see page 12), a
       creature takes 1d8 points of sanity damage instead of Wisdom damage.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -68,6 +67,5 @@ system:
     - id: PZO1135
       pages: '124'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

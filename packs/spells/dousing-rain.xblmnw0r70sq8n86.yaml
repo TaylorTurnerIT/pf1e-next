@@ -38,8 +38,7 @@ system:
       levels, the fire resistance increases by 5 and the additional electricity
       damage increases by 1 point.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       bard: 2

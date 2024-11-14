@@ -36,9 +36,8 @@ system:
       right foods ends the fatigue and bone pain within 1-2 days and provides a
       full cure 2d6 days after that.</p>
   descriptors:
-    value:
-      - disease
-      - evil
+    - disease
+    - evil
   learnedAt:
     class:
       cleric: 1

@@ -12,8 +12,7 @@ system:
           type: passive
       name: Use
   armorProf:
-    value:
-      - hvy
+    - hvy
   associations:
     classes:
       - Oracle
@@ -28,6 +27,5 @@ system:
     - Battle Mystery
     - Metal Mystery
   weaponProf:
-    value:
-      - martial
+    - martial
 type: feat

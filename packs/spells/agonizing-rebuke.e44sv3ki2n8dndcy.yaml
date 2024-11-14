@@ -34,10 +34,9 @@ system:
       spell, or otherwise takes and action that would harm you, it takes 2d6
       points of nonlethal damage.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
-      - pain
+    - emotion
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       antipaladin: 2
@@ -54,6 +53,5 @@ system:
     - id: PZO1121
       pages: '126'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

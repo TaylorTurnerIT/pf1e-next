@@ -45,8 +45,7 @@ system:
       <i>Amnesia</i> can be removed only by <i>heal</i>, <i>limited wish</i>,
       <i>miracle</i>, <i>psychic surgery</i>, or <i>wish</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -63,6 +62,5 @@ system:
     - id: PZO1136
       pages: '8'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

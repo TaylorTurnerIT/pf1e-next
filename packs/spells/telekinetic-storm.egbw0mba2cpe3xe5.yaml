@@ -43,8 +43,7 @@ system:
       immune to the spell's effect, though you must be capable of targeting
       those creatures.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       psychic: 9

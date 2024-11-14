@@ -33,8 +33,7 @@ system:
       range affected by your bardic performance can make a move action or a
       standard action of their choice.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 4
@@ -45,6 +44,5 @@ system:
     - id: PZO1115
       pages: '226'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

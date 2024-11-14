@@ -56,8 +56,7 @@ system:
       it and affected as by <i>disintegrate</i> at the beginning of the caster's
       next turn.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       arcanist: 8
@@ -73,6 +72,5 @@ system:
     - id: PZO9074
       pages: '74'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

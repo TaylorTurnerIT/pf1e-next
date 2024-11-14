@@ -35,9 +35,8 @@ system:
       you are gagged), or if cast in an environment where speaking is not
       possible.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       bard: 4

@@ -40,9 +40,8 @@ system:
       <i>helm of telepathy</i>, the beast can be turned upon you. You must then
       disbelieve it or become subject to its deadly fear attack.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -65,6 +64,5 @@ system:
     - id: PZO1110
       pages: '319'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

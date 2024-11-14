@@ -40,8 +40,7 @@ system:
       (for instance, by being within a <i>zone of truth</i>), the target is only
       able to say things that are neither true nor false.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -58,6 +57,5 @@ system:
     - id: PZO1134
       pages: '206'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

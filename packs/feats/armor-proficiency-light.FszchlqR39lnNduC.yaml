@@ -4,8 +4,7 @@ img: systems/pf1/icons/feats/armor-proficiency-light.png
 name: Armor Proficiency, Light
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   description:
     value: >-
       <p><em>You are skilled at wearing light

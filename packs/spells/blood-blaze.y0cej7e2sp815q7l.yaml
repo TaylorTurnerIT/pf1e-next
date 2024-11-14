@@ -43,8 +43,7 @@ system:
       (including oozes and most constructs and undead) do not create blood
       sprays when attacked.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       alchemist: 2

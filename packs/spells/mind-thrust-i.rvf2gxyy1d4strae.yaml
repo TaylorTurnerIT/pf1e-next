@@ -37,8 +37,7 @@ system:
       Will save for half damage. This attack has no effect on creatures without
       an Intelligence score.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Psychic: 1

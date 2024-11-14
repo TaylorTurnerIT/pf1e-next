@@ -40,8 +40,7 @@ system:
       a conjured javelin, darkness spells always suppress it, even if they are
       lower level.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 3
@@ -55,6 +54,5 @@ system:
     - id: PZO1135
       pages: '119'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

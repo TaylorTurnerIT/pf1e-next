@@ -29,8 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.eg67vvykmv9c6j7h]{flare}, except it
       affects all creatures in a 10-foot-radius burst from the target point.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 1

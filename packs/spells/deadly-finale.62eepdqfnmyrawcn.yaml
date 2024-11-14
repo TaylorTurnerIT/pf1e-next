@@ -33,8 +33,7 @@ system:
       target takes 3d6 points of bleed damage for 1d6 rounds. A save negates the
       bleed damage but not the sonic damage.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 6

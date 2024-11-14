@@ -39,8 +39,7 @@ system:
       contours before a battle.</p><p>This spell has no effect on earth
       creatures.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     bloodline:
       Ghoul: 6

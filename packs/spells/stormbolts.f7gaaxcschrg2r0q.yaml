@@ -44,8 +44,7 @@ system:
       are stunned for 1 round. A successful saving throw halves the damage and
       negates the stun effect.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 8

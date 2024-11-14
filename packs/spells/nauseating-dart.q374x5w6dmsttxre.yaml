@@ -32,8 +32,7 @@ system:
       points of piercing damage and poisons the target, causing it to become
       nauseated for 1 round unless it succeeds at a Fortitude save.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       druid: 1
@@ -45,6 +44,5 @@ system:
       pages: '189'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

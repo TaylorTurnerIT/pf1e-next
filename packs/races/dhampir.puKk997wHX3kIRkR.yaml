@@ -26,9 +26,7 @@ system:
       target: skill.per
       type: racial
   creatureSubtypes:
-    custom:
-      - Dhampir
-    value: []
+    - Dhampir
   description:
     value: >-
       <h2>Starting
@@ -94,8 +92,7 @@ system:
       positive and negative energy as if it were undead—positive energy harms
       it, while negative energy heals it.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO9280
       pages: '240'

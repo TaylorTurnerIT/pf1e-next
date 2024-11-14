@@ -36,9 +36,8 @@ system:
       ability checks, skill checks, and weapon damage rolls.</p><p><em>Crushing
       despair</em> counters and dispels <em>good hope</em>.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -59,6 +58,5 @@ system:
     - id: PZO1110
       pages: '262'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

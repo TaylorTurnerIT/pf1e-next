@@ -18,9 +18,7 @@ system:
       target: int
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - shapechanger
+    - shapechanger
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -44,10 +42,8 @@ system:
       action</em>, as @Compendium[pf1.spells.tjdfluulncmqacc3]{beast shape I}. A
       rougarou can revert to its true form as a <em>swift action</em>.</li></ul>
   languages:
-    custom:
-      - Rougarou
-    value:
-      - common
+    - common
+    - Rougarou
   sources:
     - id: PZO1137
       pages: '242'

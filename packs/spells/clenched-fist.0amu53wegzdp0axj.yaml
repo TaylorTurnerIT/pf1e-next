@@ -102,8 +102,7 @@ system:
       attack bonus, with a +11 bonus for its Strength score and a +1 bonus for
       being Large.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 8

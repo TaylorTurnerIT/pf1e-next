@@ -48,8 +48,7 @@ system:
       spellbook so he could prepare the spell from his book (assuming the spell
       takes up only one page in a spellbook).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1

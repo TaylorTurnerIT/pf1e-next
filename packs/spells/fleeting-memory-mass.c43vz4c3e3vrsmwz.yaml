@@ -35,8 +35,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.vf1baze7fk1p04my]{fleeting memory},
       except that it affects multiple creatures.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -53,6 +52,5 @@ system:
     - id: PZO9462
       pages: '25'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

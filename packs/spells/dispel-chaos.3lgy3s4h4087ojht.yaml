@@ -35,8 +35,7 @@ system:
       that you are surrounded by constant, blue lawful energy, and the spell
       affects chaotic creatures and spells rather than evil ones.</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       cleric: 5

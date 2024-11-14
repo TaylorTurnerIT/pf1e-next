@@ -51,10 +51,8 @@ system:
       a -2 penalty on ability checks, attack rolls, concentration checks, saving
       throws, and skill checks whenever it is within 15 feet of the target.</p>
   descriptors:
-    custom:
-      - polymorph
-    value:
-      - mindAffecting
+    - mindAffecting
+    - polymorph
   learnedAt:
     class:
       arcanist: 6

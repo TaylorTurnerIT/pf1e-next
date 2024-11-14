@@ -37,8 +37,7 @@ system:
       without a common language you can only sow the most basic rudimentary
       ideas.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -56,6 +55,5 @@ system:
     - id: PZO1121
       pages: '185'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

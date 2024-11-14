@@ -32,9 +32,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.gquzbutzeh5ezxap]{debilitating pain},
       except you can target one creature for every 4 caster levels you have.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - pain
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       psychic: 5
@@ -45,6 +44,5 @@ system:
     - id: PZO9477
       pages: '10'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

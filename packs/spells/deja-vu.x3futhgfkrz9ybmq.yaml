@@ -40,8 +40,7 @@ system:
       affected by <i>deja vu</i> can't delay, and if it readies an action on its
       first turn, it must ready the same action on its second turn.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -56,6 +55,5 @@ system:
     - id: PZO1132
       pages: '163'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

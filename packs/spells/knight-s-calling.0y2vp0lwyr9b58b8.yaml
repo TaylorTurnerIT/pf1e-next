@@ -35,8 +35,7 @@ system:
       adjacent to you, you can make an attack of opportunity against the
       target.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       paladin: 1
@@ -45,6 +44,5 @@ system:
     - id: PZO1115
       pages: '230'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

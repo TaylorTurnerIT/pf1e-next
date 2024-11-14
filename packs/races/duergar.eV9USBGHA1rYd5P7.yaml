@@ -26,9 +26,7 @@ system:
     - target: cmd
       text: +[[4]] Racial vs Bull Rush and Trip while on ground
   creatureSubtypes:
-    custom: []
-    value:
-      - dwarf
+    - dwarf
   description:
     value: >-
       <h2>Starting
@@ -82,10 +80,9 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0]{dazzled}
       in areas of bright light.</li></ul>
   languages:
-    value:
-      - common
-      - dwarven
-      - undercommon
+    - common
+    - dwarven
+    - undercommon
   sources:
     - id: PZO9280
       pages: '241'

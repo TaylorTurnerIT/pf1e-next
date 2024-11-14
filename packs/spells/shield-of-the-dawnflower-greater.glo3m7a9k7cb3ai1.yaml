@@ -37,10 +37,9 @@ system:
       with similar damaging aura spells such as <i>fire shield</i> or <i>shield
       of the Dawnflower</i> (The <i>Inner Sea World Guide</i> pg. 296).</p>
   descriptors:
-    value:
-      - fire
-      - good
-      - light
+    - fire
+    - good
+    - light
   learnedAt:
     class:
       bard: 6

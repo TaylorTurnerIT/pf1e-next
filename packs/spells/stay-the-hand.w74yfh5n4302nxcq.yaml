@@ -39,8 +39,7 @@ system:
       a -2 penalty on attack and damage rolls against the creature it originally
       targeted for the duration of the spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       paladin: 4
@@ -50,6 +49,5 @@ system:
     - id: PZO1115
       pages: '246'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

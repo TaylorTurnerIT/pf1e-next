@@ -42,8 +42,7 @@ system:
       add <i>tail strike</i> to their class spell lists as a 4th-level
       spell.</p>
   descriptors:
-    value:
-      - draconic
+    - draconic
   learnedAt:
     class:
       alchemist: 4

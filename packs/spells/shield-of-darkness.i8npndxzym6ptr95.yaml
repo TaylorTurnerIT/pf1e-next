@@ -32,9 +32,8 @@ system:
       <i>Shield of darkness</i> does not hinder your vision, and creatures that
       can see in magical darkness ignore this effect.</p>
   descriptors:
-    value:
-      - darkness
-      - shadow
+    - darkness
+    - shadow
   learnedAt:
     class:
       antipaladin: 3

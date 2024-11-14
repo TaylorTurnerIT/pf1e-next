@@ -43,8 +43,7 @@ system:
       the target is sickened for 1 round. This attack has no effect on creatures
       without an Intelligence score.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Psychic: 5

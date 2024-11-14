@@ -39,8 +39,7 @@ system:
       <i>flashfire</i> downwind by one square each round, but windstorm-force or
       stronger winds extinguish the fires.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       druid: 3

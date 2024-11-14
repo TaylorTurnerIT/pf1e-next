@@ -53,9 +53,8 @@ system:
     - id: PZO1123
       pages: '17'
   weaponGroups:
-    value:
-      - close
-      - monk
+    - close
+    - monk
   weight:
     value: 1
 type: weapon

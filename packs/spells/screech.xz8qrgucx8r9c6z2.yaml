@@ -35,8 +35,7 @@ system:
       threaten them. You and your allies are unaffected by your own
       <i>screech</i>.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       witch: 3

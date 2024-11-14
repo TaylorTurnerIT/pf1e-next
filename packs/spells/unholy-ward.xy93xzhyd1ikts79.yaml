@@ -39,8 +39,7 @@ system:
       a maximum of 10 points of damage per caster level, at which point the
       spell ends.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3

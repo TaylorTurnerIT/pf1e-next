@@ -32,8 +32,7 @@ system:
       black pudding's split ability works normally, but all puddings derived
       from the summoned one disappear when the spell ends.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       arcanist: 6
@@ -52,6 +51,5 @@ system:
       pages: '211'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

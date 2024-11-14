@@ -36,8 +36,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.78kwl5t99j9e8tzh]{hold person}, except as
       noted above.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -54,6 +53,5 @@ system:
     - id: PZO1110
       pages: '296'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

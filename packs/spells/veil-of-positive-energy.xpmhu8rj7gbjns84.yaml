@@ -34,8 +34,7 @@ system:
       your turn to deal a number of points of positive energy damage equal to
       your level to all undead creatures within 5 feet of you.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       paladin: 1

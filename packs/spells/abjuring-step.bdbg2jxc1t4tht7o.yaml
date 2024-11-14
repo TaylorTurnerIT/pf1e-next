@@ -35,8 +35,7 @@ system:
       the spell also provokes attacks of opportunity, that action still provokes
       attacks of opportunity as normal.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       alchemist: 1

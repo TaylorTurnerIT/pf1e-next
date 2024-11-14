@@ -35,8 +35,7 @@ system:
       creatures can make a Fortitude save each round to negate the damage and
       end the affliction.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     bloodline:
       Fey: 4

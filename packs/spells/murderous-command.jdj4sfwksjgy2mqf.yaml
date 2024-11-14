@@ -34,8 +34,7 @@ system:
       it is unable to reach its closest ally on its next turn, the target uses
       its turn to get as close as possible to the ally.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -53,6 +52,5 @@ system:
     - id: PZO1117
       pages: '230'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

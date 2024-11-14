@@ -21,9 +21,7 @@ system:
     - target: skill.ste
       text: +[[4]] Racial in Marshes and Forested Areas
   creatureSubtypes:
-    custom: []
-    value:
-      - grippli
+    - grippli
   description:
     value: >-
       <h2>Starting
@@ -69,9 +67,8 @@ system:
       Traits</h3><ul><li><strong>Darkvision</strong>: Gripplis can see perfectly
       in the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - common
-      - grippli
+    - common
+    - grippli
   size: sm
   sources:
     - id: PZO9280

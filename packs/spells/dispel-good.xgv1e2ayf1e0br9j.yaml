@@ -35,8 +35,7 @@ system:
       that you are surrounded by dark, wavering unholy energy, and the spell
       affects good creatures and spells rather than evil ones.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 4

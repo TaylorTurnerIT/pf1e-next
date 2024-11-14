@@ -53,8 +53,7 @@ system:
   tags:
     - Underwater
   weaponGroups:
-    value:
-      - crossbows
+    - crossbows
   weaponSubtype: ranged
   weight:
     value: 4

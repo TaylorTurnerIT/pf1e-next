@@ -46,8 +46,7 @@ system:
       fails.</p><p><i>Wall of Force</i> can be made permanent with a
       <i>permanency</i> spell.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 5

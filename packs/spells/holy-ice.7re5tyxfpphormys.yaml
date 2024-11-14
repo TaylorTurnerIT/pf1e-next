@@ -48,10 +48,9 @@ system:
       and 1 point of damage from holy water.</p><p>The javelins are destroyed by
       this attack.</p>
   descriptors:
-    value:
-      - cold
-      - good
-      - water
+    - cold
+    - good
+    - water
   learnedAt:
     class:
       cleric: 5

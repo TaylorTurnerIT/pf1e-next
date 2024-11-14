@@ -40,8 +40,7 @@ system:
       duration doubles. Warpriests with unarmed strike as a sacred weapon can
       cast this spell on their unarmed strike.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       cleric: 4

@@ -47,8 +47,7 @@ system:
       resistance, if any, allows them to remain where they are within the
       field.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 9

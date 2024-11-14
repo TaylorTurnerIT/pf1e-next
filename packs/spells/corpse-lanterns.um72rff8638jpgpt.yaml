@@ -40,8 +40,7 @@ system:
       lanterns</em> can be made permanent on an area with a <em>permanency</em>
       spell by a caster of at least 11th level for the cost of 7,500 gp.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 2

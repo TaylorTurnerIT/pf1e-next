@@ -32,8 +32,7 @@ system:
       in an area of worked stone, but you can cast it underground. You cannot
       cast this spell within 1 mile of an existing <i>hidden spring</i>.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       cleric: 1

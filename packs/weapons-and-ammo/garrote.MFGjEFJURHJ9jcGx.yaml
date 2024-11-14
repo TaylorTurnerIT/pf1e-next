@@ -63,8 +63,7 @@ system:
       pages: '3'
   subType: exotic
   weaponGroups:
-    value:
-      - close
+    - close
   weaponSubtype: 2h
   weight:
     value: 1

@@ -32,8 +32,7 @@ system:
       of damage + 1 point per caster level. The subject might die from damage
       even if it succeeds on its saving throw.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     bloodline:
       Undead: 7

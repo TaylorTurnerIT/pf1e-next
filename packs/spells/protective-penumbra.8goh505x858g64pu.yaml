@@ -35,8 +35,7 @@ system:
       gives the target a +2 bonus on saving throws against nonmagical hazards
       related to bright light, such as glare or sunburn.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 2

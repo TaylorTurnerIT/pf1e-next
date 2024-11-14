@@ -58,6 +58,5 @@ system:
       pages: '237'
   sr: false
   subschool:
-    value:
-      - figment
+    - figment
 type: spell

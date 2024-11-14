@@ -37,8 +37,7 @@ system:
       spell deals only half damage to creatures that are neither good nor evil,
       and they are not sickened. The bolt has no effect on evil creatures.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 2

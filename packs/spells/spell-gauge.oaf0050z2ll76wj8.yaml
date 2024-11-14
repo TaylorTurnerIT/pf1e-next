@@ -40,8 +40,7 @@ system:
       its spells, or that has not prepared any spells that day, the spell has no
       effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2

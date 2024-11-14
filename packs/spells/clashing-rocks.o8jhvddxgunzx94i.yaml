@@ -49,8 +49,7 @@ system:
       <i>clashing rocks</i>, no matter how many times the <i>clashing rocks</i>
       pass over a target creature.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 9
@@ -66,6 +65,5 @@ system:
       pages: '210'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -34,8 +34,7 @@ system:
       next round. Those that save take half damage from the initial burst and no
       damage on the next round.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       druid: 3

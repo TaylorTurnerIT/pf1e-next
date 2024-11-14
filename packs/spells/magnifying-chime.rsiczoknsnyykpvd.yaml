@@ -39,8 +39,7 @@ system:
       reaches 5 feet farther in all directions. A successful Fortitude save
       halves the damage for that round only.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 6

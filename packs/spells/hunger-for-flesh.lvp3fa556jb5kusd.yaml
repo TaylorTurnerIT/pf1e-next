@@ -47,9 +47,8 @@ system:
       bite damage to applicable creatures, the target regains the staggered
       condition at the beginning of its next turn.</p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 3

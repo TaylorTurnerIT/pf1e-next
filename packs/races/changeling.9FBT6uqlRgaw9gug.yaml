@@ -22,9 +22,7 @@ system:
       target: nac
       type: base
   creatureSubtypes:
-    custom: []
-    value:
-      - changeling
+    - changeling
   description:
     value: >-
       <h2>Starting
@@ -91,8 +89,7 @@ system:
       changeling is treated as two size categories larger for the purpose of
       resolving wind effects.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO9280
       pages: '240'

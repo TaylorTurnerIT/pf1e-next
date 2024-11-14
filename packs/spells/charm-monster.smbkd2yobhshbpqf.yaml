@@ -32,8 +32,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.tjog6bufg5b08lvq]{charm person}, except
       that the effect is not restricted by creature type or size.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Infernal: 4
@@ -58,6 +57,5 @@ system:
     - id: PZO1110
       pages: '254'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

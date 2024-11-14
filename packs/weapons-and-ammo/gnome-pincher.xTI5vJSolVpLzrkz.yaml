@@ -54,8 +54,7 @@ system:
   tags:
     - Gnomish
   weaponGroups:
-    value:
-      - flails
+    - flails
   weight:
     value: 2
 type: weapon

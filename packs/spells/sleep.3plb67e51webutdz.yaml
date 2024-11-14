@@ -41,8 +41,7 @@ system:
       <i>Sleep</i> does not target unconscious creatures, constructs, or undead
       creatures.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Dreamspun: 1
@@ -67,6 +66,5 @@ system:
     - id: PZO1110
       pages: '344'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

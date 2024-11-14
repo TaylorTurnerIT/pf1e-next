@@ -34,9 +34,8 @@ system:
       liquid. The creature does not sink if standing upon a solid surface
       capable of supporting its weight, even if it is submerged.</p>
   descriptors:
-    value:
-      - curse
-      - water
+    - curse
+    - water
   learnedAt:
     class:
       arcanist: 3

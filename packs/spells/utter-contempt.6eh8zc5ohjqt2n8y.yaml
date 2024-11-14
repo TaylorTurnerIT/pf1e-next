@@ -33,8 +33,7 @@ system:
       creatures.</p><p>The target's attitude toward all creatures other than
       itself worsens by two steps.</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     class:
       antipaladin: 3

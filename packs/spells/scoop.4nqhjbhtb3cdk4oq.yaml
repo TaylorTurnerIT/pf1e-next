@@ -38,8 +38,7 @@ system:
       their secrets in some other way. Some are guarded by jealous mages, while
       others are lost in missing libraries or molder on forgotten scrolls.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 0

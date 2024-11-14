@@ -42,10 +42,9 @@ system:
       target gains another saving throw to overcome the spell as soon as it
       enters combat with the enemy.</p>
   descriptors:
-    value:
-      - emotion
-      - languageDependent
-      - mindAffecting
+    - emotion
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -62,6 +61,5 @@ system:
     - id: PZO1117
       pages: '246'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

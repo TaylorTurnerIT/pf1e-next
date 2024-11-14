@@ -32,8 +32,7 @@ system:
       level (maximum 20d6) and is stunned for 1 round; a successful Fortitude
       save reduces the damage by half and negates the stun.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 7

@@ -39,8 +39,7 @@ system:
       castings of this spell stack; you can cast it once on yourself to gain the
       cold subtype, then again to manifest the aura of frost around you.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 4

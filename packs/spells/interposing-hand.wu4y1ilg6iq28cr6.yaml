@@ -60,8 +60,7 @@ system:
       more than 2,000 pounds, but it still affects the creature's
       attacks.</p><p>Directing the spell to a new target is a move action.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 5

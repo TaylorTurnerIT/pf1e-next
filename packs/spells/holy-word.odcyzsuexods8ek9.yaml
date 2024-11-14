@@ -55,9 +55,8 @@ system:
       Will save (at a -4 penalty) to negate.</p><p>Creatures whose HD exceed
       your caster level are unaffected by <i>holy word</i>.</p>
   descriptors:
-    value:
-      - good
-      - sonic
+    - good
+    - sonic
   learnedAt:
     class:
       cleric: 7

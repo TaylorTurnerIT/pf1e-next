@@ -45,8 +45,7 @@ system:
       (a move action for you); otherwise, it merely stays at rest. A <i>gusting
       sphere</i> immediately dissipates if it exceeds the spell's range.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 2

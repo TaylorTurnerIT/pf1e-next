@@ -33,8 +33,7 @@ system:
       is halved (rounded down); when the spell's damage dice reach 0, the spell
       ends.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     bloodline:
       Nanite: 2

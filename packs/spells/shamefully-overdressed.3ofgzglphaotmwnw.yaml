@@ -50,8 +50,7 @@ system:
       Other than the move action to remove items, the character can take
       whatever actions it chooses.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -65,6 +64,5 @@ system:
     - id: PZO1134
       pages: '225'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

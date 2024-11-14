@@ -37,8 +37,7 @@ system:
       fear (magical or otherwise). If you do not have the aura of courage class
       feature, <i>aura of greater courage</i> has no effect.</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     class:
       paladin: 2

@@ -57,8 +57,7 @@ system:
       race is chaotic and evil, chaotic if the selected race is lawful, or none
       if the selected race is neutral.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       cleric: 2

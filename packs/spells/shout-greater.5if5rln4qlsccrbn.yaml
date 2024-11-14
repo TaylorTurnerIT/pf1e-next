@@ -72,8 +72,7 @@ system:
       objects can attempt a Reflex save to negate the damage to those
       objects.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     bloodline:
       Maestro: 8

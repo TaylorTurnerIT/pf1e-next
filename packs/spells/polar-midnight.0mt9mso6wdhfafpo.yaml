@@ -51,9 +51,8 @@ system:
       resurrection</i>, <i>miracle</i>, or <i>wish</i>. As a move action, you
       may move the area of effect up to 10 feet in any direction.</p>
   descriptors:
-    value:
-      - cold
-      - darkness
+    - cold
+    - darkness
   learnedAt:
     class:
       cleric: 9

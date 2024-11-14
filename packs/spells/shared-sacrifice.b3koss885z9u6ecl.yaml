@@ -42,8 +42,7 @@ system:
       and the target of the spell move out of range of each other, the spell
       immediately ends.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3

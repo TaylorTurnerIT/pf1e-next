@@ -36,8 +36,7 @@ system:
       good creatures. The target receives a new saving throw against control by
       good creatures and good summoned creatures cannot touch the target.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     bloodline:
       Infernal: 1

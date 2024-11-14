@@ -32,8 +32,7 @@ system:
       Diplomacy, Intimidate, or opposed skill check, though only with respect to
       the target, not other creatures that may be present.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1

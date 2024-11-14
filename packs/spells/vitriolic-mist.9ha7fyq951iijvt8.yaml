@@ -32,8 +32,7 @@ system:
       The spell deals acid damage to attackers and protects you against acid
       damage. This spell does not shed light.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       alchemist: 4

@@ -36,9 +36,8 @@ system:
       that it can affect more creatures. The same <em>suggestion</em> applies to
       all these creatures.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     bloodline:
       Maestro: 6
@@ -64,6 +63,5 @@ system:
     - id: PZO1110
       pages: '350'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

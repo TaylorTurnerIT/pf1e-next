@@ -30,8 +30,7 @@ system:
       from suffering further ability penalties, dying, or becoming a bleachling
       as a result of the Bleaching.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 4
@@ -50,6 +49,5 @@ system:
       pages: '218'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

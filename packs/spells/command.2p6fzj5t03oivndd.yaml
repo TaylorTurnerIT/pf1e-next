@@ -44,9 +44,8 @@ system:
       helpless.</p><p>If the subject can't carry out your command on its next
       turn, the spell automatically fails.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       adept: 1
@@ -69,6 +68,5 @@ system:
     - id: PZO1110
       pages: 256
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

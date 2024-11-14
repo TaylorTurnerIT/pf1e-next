@@ -43,9 +43,8 @@ system:
       modifier (whichever is higher), but the spell doesn't count as having the
       language-dependent descriptor for that attack.</p>
   descriptors:
-    value:
-      - languageDependent
-      - sonic
+    - languageDependent
+    - sonic
   learnedAt:
     class:
       bard: 1

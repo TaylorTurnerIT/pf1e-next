@@ -42,8 +42,7 @@ system:
       they are not <i>slow</i>ed. Such a creature can reduce the damage by half
       again (down to one-quarter) with a successful Will save.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       cleric: 4

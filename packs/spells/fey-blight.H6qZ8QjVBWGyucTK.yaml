@@ -326,9 +326,8 @@ system:
       the <em>fey blight</em> spell-like ability) or be compelled to
       ecstatically indulge yourself to the fullest. This bane is permanent.</p>
   descriptors:
-    value:
-      - curse
-      - ruse
+    - curse
+    - ruse
   school: trs
   sources:
     - id: PZO90119

@@ -23,6 +23,5 @@ system:
     - Proficiency
     - Weapon
   weaponProf:
-    custom:
-      - 1 Exotic Weapon
+    - 1 Exotic Weapon
 type: feat

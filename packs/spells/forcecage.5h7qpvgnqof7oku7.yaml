@@ -54,8 +54,7 @@ system:
       Cell</i>: This version of the spell produces a 10-foot cube with no way in
       and no way out. Solid walls of force form its six sides.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 7

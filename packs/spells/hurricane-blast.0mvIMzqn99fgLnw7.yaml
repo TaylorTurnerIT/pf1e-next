@@ -63,8 +63,7 @@ system:
       awnings or hangings, and blow gases or vapors to the edge of its
       range.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

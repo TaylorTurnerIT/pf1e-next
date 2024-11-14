@@ -44,8 +44,7 @@ system:
       can expend one daily use as a free action to enhance this spell's poison's
       damage to 1d3 Strength and its starting <i>save</i> DC to 15.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 2

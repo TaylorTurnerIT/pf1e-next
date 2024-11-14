@@ -58,8 +58,7 @@ system:
       off hands. It can use any of its hands for other purposes that require
       free hands.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: DYN0032-E
       pages: '24'
@@ -69,7 +68,6 @@ system:
   tags:
     - Alien
   weaponProf:
-    custom:
-      - Longsword
-      - Spear
+    - Longsword
+    - Spear
 type: race

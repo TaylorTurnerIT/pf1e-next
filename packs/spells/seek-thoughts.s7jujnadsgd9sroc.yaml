@@ -49,8 +49,7 @@ system:
       concentrate can notice that you are distracted with a successful DC 25
       Sense Motive check.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 3

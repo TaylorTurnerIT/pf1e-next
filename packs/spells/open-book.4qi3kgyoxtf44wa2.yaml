@@ -33,8 +33,7 @@ system:
       and Diplomacy checks to gather information about the target gain a bonus
       equal to half your caster level (maximum +10).</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 2

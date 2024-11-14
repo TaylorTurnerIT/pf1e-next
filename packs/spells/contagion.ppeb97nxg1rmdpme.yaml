@@ -34,8 +34,7 @@ system:
       determine further effects. For more information on these diseases, see
       page 557.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     bloodline:
       Daemon: 4

@@ -48,10 +48,9 @@ system:
       system (Horror Adventures p. 12), a creature takes 1d6 points of sanity
       damage instead of Wisdom damage.</p>
   descriptors:
-    value:
-      - evil
-      - fire
-      - mindAffecting
+    - evil
+    - fire
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 3

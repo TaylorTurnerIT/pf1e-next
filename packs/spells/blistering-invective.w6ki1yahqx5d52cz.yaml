@@ -35,9 +35,8 @@ system:
       damage caused by this spell, but does not protect the creature from the
       demoralizing effect.</p>
   descriptors:
-    value:
-      - fire
-      - languageDependent
+    - fire
+    - languageDependent
   learnedAt:
     class:
       alchemist: 2

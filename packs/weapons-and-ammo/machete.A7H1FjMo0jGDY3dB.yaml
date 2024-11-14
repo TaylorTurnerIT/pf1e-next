@@ -50,8 +50,7 @@ system:
       pages: '19'
   subType: martial
   weaponGroups:
-    value:
-      - bladesLight
+    - bladesLight
   weight:
     value: 2
 type: weapon

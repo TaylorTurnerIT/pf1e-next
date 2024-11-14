@@ -31,8 +31,7 @@ system:
       or be poisoned by black adder venom; the DC in successive rounds of the
       poison is equal to the spell's DC.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       cleric: 4

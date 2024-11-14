@@ -22,9 +22,7 @@ system:
       target: cha
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - orc
+    - orc
   description:
     value: >-
       <h2>Starting
@@ -74,9 +72,8 @@ system:
       in areas of bright sunlight or within the radius of a
       @Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight} spell.</li></ul>
   languages:
-    value:
-      - common
-      - orc
+    - common
+    - orc
   sources:
     - id: PZO9280
       pages: '246'
@@ -87,7 +84,6 @@ system:
   tags:
     - Uncommon
   weaponProf:
-    custom:
-      - Greataxe
-      - Falchion
+    - Greataxe
+    - Falchion
 type: race

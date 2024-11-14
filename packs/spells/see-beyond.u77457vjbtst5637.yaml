@@ -33,8 +33,7 @@ system:
       (as if using a <i>ring of x-ray</i> vision) for 5 rounds. After this time,
       the spell ends.</p>
   descriptors:
-    value:
-      - meditative
+    - meditative
   learnedAt:
     class:
       arcanist: 3

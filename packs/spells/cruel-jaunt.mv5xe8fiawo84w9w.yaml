@@ -40,10 +40,9 @@ system:
       teleport if there are no creatures suffering from a fear effect in
       range.</p>
   descriptors:
-    value:
-      - evil
-      - fear
-      - mindAffecting
+    - evil
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 4
@@ -67,6 +66,5 @@ system:
       pages: '114'
   sr: false
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

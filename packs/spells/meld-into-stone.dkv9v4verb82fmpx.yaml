@@ -50,8 +50,7 @@ system:
       instantly unless you make a DC 18 Fortitude save, in which case you are
       merely expelled. Finally, <i>passwall</i> expels you without damage.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       cleric: 3

@@ -76,8 +76,7 @@ system:
     per: day
     value: 3
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 24

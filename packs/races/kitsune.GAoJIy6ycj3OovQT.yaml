@@ -22,10 +22,8 @@ system:
       target: skill.acr
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - shapechanger
-      - kitsune
+    - shapechanger
+    - kitsune
   description:
     value: >-
       <h2>Starting
@@ -84,9 +82,8 @@ system:
       Vision</strong>: Kitsune can see twice as far as <em>humans</em> in
       conditions of dim light.</li></ul>
   languages:
-    value:
-      - common
-      - sylvan
+    - common
+    - sylvan
   sources:
     - id: PZO9280
       pages: '245'

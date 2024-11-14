@@ -51,8 +51,7 @@ system:
       attack of opportunity. A <i>discordant blast</i> cannot penetrate a
       <i>silence</i> spell (or any similar magical <i>silence</i> effect).</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 4

@@ -35,8 +35,7 @@ system:
       condition while the spell lasts unless it succeeds at a Fortitude saving
       throw.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 3

@@ -4,11 +4,10 @@ img: systems/pf1/icons/skills/yellow_21.jpg
 name: Warpriest
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - hvy
-      - shl
+    - lgt
+    - med
+    - hvy
+    - shl
   bab: med
   casting:
     ability: wis
@@ -90,9 +89,7 @@ system:
   tag: warpriest
   wealth: 5d6 * 10
   weaponProf:
-    custom:
-      - Favored Weapon
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
+    - Favored Weapon
 type: class

@@ -42,8 +42,7 @@ system:
       and may notice a newly unlocked door, but will not remember that he was
       chasing after you.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       medium: 3

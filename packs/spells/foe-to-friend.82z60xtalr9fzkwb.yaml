@@ -32,8 +32,7 @@ system:
       instead or the attack is negated.</p><p>In addition, the target is
       considered an ally for determining flanking for 1 round.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 5
@@ -46,6 +45,5 @@ system:
     - id: PZO1115
       pages: '224'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

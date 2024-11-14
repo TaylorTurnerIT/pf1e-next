@@ -37,8 +37,7 @@ system:
       spell and can sense the evil of the magic, though this has no long-term
       effect on the target's alignment.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 1
@@ -65,6 +64,5 @@ system:
     - id: PZO9226
       pages: '295'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

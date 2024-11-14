@@ -96,8 +96,7 @@ system:
       pages: '20'
   subType: martial
   weaponGroups:
-    value:
-      - close
+    - close
   weaponSubtype: 1h
   weight:
     value: 2

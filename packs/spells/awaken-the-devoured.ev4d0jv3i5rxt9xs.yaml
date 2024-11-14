@@ -37,8 +37,7 @@ system:
       confused for 1 round per level. A daemon that succeeds at a Will save
       halves the damage and negates the confusion effect.</p>
   descriptors:
-    value:
-      - pain
+    - pain
   learnedAt:
     class:
       arcanist: 5

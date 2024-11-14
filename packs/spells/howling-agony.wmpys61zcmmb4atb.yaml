@@ -42,9 +42,8 @@ system:
       without the natural ability to communicate or vocalize) suffer the full
       effect of the spell.</p>
   descriptors:
-    value:
-      - death
-      - pain
+    - death
+    - pain
   learnedAt:
     class:
       arcanist: 3

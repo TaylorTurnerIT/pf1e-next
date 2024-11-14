@@ -40,8 +40,7 @@ system:
       your hand and extending outward in a cone. It drains heat, dealing 1d6
       points of cold damage per caster level (maximum 15d6).</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     bloodline:
       Boreal: 5

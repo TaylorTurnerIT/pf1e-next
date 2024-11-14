@@ -28,8 +28,7 @@ system:
       it creates one of the following variant mummies: <em>bog mummy</em>,
       <em>ice mummy</em>, or <em>Osirian tomb guardian</em>.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 7

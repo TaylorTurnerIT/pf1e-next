@@ -36,8 +36,7 @@ system:
       effect on mythic abilities that don't require the target to expend mythic
       power.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 4

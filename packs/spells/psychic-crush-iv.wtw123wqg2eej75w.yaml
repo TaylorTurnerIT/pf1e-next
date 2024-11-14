@@ -40,8 +40,7 @@ system:
       spell but instead proceeds as if it had automatically failed its Fortitude
       save. This spell can be undercast.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 8

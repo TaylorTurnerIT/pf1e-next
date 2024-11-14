@@ -41,8 +41,7 @@ system:
       effect on incorporeal attacks unless they deal damage from constriction or
       crushing, or unless the attacks would be subject to damage reduction.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 2
@@ -57,6 +56,5 @@ system:
     - id: PZO1117
       pages: '215'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

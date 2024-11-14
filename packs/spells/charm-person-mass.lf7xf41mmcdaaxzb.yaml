@@ -38,8 +38,7 @@ system:
       you reach the limit of HD you can affect. If you cast mass <em>charm
       person</em> on only one creature, you ignore the spell's HD limit.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -58,6 +57,5 @@ system:
     - id: PZO1134
       pages: '206'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

@@ -34,9 +34,8 @@ system:
       round. The boredom lasts until the duration expires or the target breaks
       the spell's effect with a successful Will save.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -53,6 +52,5 @@ system:
     - id: PZO1117
       pages: '230'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -71,6 +71,5 @@ system:
   tag: witch
   wealth: 3d6 * 10
   weaponProf:
-    value:
-      - simple
+    - simple
 type: class

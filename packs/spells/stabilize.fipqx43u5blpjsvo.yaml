@@ -53,8 +53,7 @@ system:
     - id: PZO1110
       pages: '348'
   subschool:
-    value:
-      - healing
+    - healing
   uses:
     autoDeductChargesCost: '0'
 type: spell

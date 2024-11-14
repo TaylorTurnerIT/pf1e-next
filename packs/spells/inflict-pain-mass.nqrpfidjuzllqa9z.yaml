@@ -32,9 +32,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.c8pgzp2xc1l1upbs]{inflict pain} except as
       noted above.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - pain
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       antipaladin: 4

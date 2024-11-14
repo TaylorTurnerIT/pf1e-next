@@ -42,8 +42,7 @@ system:
       wounded.</p><p>Creatures with the scent special quality have a -4 penalty
       on their saves.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -67,6 +66,5 @@ system:
     - id: PZO1115
       pages: '211'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

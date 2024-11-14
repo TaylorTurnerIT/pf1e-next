@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/potions/grand-yellow.jpg
 name: Alchemist
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   casting:
     ability: int
@@ -99,8 +98,6 @@ system:
   tag: alchemist
   wealth: 3d6 * 10
   weaponProf:
-    custom:
-      - Bombs
-    value:
-      - simple
+    - simple
+    - Bombs
 type: class

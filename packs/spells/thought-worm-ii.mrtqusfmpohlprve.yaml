@@ -31,8 +31,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.pp8bk7vlpgtdv77c]{thought worm I}, but
       the penalty on Will saves is -4. This spell can be undercast.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 3
@@ -42,6 +41,5 @@ system:
     - id: PZO9477
       pages: '11'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

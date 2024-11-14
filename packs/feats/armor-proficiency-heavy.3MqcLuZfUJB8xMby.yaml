@@ -4,8 +4,7 @@ img: systems/pf1/icons/feats/armor-proficiency-heavy.png
 name: Armor Proficiency, Heavy
 system:
   armorProf:
-    value:
-      - hvy
+    - hvy
   description:
     value: >-
       <p><em>You are skilled at wearing heavy

@@ -38,8 +38,7 @@ system:
       turn, starting when you cast the spell, the fog deals 2d6 points of acid
       damage to each creature and object within it.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       arcanist: 6
@@ -56,6 +55,5 @@ system:
       pages: '239'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

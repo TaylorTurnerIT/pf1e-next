@@ -48,9 +48,8 @@ system:
       you can cast this spell and expend 5 soul points to fill the gem with the
       equivalent of one basic soul.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 3

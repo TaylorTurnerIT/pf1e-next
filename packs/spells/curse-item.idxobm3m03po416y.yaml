@@ -43,8 +43,7 @@ system:
       make a DC 20 Will saving throw to override the item's curse for 1 day
       (using it as if the item were not cursed).</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       cleric: 2

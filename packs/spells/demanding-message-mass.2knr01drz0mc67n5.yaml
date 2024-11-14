@@ -36,9 +36,8 @@ system:
       targets instead of just one. Each time you do so, it takes a standard
       action. You can issue a different <em>suggestion</em> to each target.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -58,6 +57,5 @@ system:
     - id: PZO1134
       pages: '210'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

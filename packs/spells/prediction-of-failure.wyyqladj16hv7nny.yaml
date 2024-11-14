@@ -34,10 +34,9 @@ system:
       round per level. If the target is a spellcaster, failing this saving throw
       means it also gains a random minor spellblight (see page 95).</p>
   descriptors:
-    value:
-      - curse
-      - fear
-      - mindAffecting
+    - curse
+    - fear
+    - mindAffecting
   learnedAt:
     bloodline:
       Imperious: 8

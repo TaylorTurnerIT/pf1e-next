@@ -62,8 +62,7 @@ system:
   tags:
     - Early Firearm
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 4

@@ -84,9 +84,8 @@ system:
       creatures or move solid objects. A <i>ball lightning</i> globe winks out
       if it exceeds the spell's range.</p>
   descriptors:
-    value:
-      - air
-      - electricity
+    - air
+    - electricity
   learnedAt:
     class:
       arcanist: 4

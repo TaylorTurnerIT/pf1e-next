@@ -30,8 +30,7 @@ system:
       spell, using a spell-like ability, or using any other magical ability that
       provokes an attack of opportunity when used.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 1

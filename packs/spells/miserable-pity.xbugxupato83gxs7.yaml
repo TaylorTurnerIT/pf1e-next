@@ -36,9 +36,8 @@ system:
       that failed its save against the spell gains a +2 morale bonus on attack
       rolls against the target for 1 minute.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2

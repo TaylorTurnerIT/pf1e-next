@@ -4,8 +4,7 @@ img: systems/pf1/icons/feats/armor-proficiency-medium.png
 name: Armor Proficiency, Medium
 system:
   armorProf:
-    value:
-      - med
+    - med
   description:
     value: >-
       <p><em>You are skilled at wearing medium

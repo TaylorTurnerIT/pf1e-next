@@ -41,8 +41,7 @@ system:
       onlookers take a -10 penalty on Sense Motive checks to notice that
       anything is amiss with the target's behavior.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -59,6 +58,5 @@ system:
     - id: PZO9469
       pages: '29'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

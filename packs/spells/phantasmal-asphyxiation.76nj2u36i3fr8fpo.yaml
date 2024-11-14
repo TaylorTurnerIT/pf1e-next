@@ -42,8 +42,7 @@ system:
       round until it falls unconscious or the spell ends. This spell has no
       effect on creatures that don't need to breathe.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -62,6 +61,5 @@ system:
     - id: PZO1135
       pages: '123'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

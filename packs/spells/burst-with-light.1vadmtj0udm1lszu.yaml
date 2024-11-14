@@ -45,8 +45,7 @@ system:
       one-quarter the damage taken by the target) and negates the blindness
       effect.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       cleric: 4

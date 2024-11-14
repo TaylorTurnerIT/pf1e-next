@@ -44,9 +44,8 @@ system:
       shadows, but spells that allow you to speak or understand languages work
       normally across <i>dark whispers</i>.</p>
   descriptors:
-    value:
-      - languageDependent
-      - shadow
+    - languageDependent
+    - shadow
   learnedAt:
     class:
       antipaladin: 1
@@ -69,6 +68,5 @@ system:
     - id: PZO1134
       pages: '209'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

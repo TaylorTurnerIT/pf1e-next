@@ -33,8 +33,7 @@ system:
       grant three teamwork feats, and at caster level 17th, you can grant up to
       four teamwork feats.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3

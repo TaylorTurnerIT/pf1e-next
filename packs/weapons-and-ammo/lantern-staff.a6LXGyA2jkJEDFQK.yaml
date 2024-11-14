@@ -52,8 +52,7 @@ system:
     - id: PZO9481
       pages: '9'
   weaponGroups:
-    value:
-      - hammers
+    - hammers
   weaponSubtype: 2h
   weight:
     value: 9

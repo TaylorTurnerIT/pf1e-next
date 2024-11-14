@@ -35,8 +35,7 @@ system:
       both water and air for the duration of this effect. You are treated as if
       you had the water subtype while this spell is in effect.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     bloodline:
       Nanite: 6

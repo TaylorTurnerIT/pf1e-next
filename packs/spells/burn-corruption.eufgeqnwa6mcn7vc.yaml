@@ -36,9 +36,8 @@ system:
       but it does not penetrate any other form of fire resistance or
       immunity.</p>
   descriptors:
-    value:
-      - fire
-      - good
+    - fire
+    - good
   learnedAt:
     class:
       arcanist: 5

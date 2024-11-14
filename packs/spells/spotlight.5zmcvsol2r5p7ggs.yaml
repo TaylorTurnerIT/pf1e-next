@@ -46,9 +46,8 @@ system:
       with the target, and it hinders the Stealth checks only of creatures
       within that square.</p>
   descriptors:
-    value:
-      - darkness
-      - light
+    - darkness
+    - light
   learnedAt:
     class:
       arcanist: 3

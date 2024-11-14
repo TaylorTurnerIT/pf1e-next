@@ -38,8 +38,7 @@ system:
       but once the Mark of Blood takes effect it is permanent until dispelled or
       removed via an effect like <i>remove curse</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 2

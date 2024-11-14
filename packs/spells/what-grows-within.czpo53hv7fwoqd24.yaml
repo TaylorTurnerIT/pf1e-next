@@ -54,8 +54,7 @@ system:
       death in 1d4 rounds as a seeded creature (see page 90). This is an
       infestation <i>effect</i>.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 6

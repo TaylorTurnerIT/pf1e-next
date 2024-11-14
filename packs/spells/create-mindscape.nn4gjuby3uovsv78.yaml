@@ -79,8 +79,7 @@ system:
       permanent mindscape can come and go using the <i>mindscape door</i>
       spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -95,6 +94,5 @@ system:
     - id: PZO1132
       pages: 162, 163
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

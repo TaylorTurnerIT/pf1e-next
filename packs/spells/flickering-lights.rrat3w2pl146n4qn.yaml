@@ -45,9 +45,8 @@ system:
       ambient light level and a darkness spell when it decreases the ambient
       light level.<p></p>
   descriptors:
-    value:
-      - darkness
-      - light
+    - darkness
+    - light
   learnedAt:
     class:
       arcanist: 2

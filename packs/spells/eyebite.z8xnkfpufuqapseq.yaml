@@ -49,9 +49,8 @@ system:
       immune to it. You must spend a swift action each round after the first to
       target a foe.<p></p>
   descriptors:
-    value:
-      - emotion
-      - pain
+    - emotion
+    - pain
   learnedAt:
     bloodline:
       Accursed: 6

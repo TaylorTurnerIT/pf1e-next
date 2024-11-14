@@ -36,10 +36,9 @@ system:
       resurrection</em>'s aura as the lingering aura of an instantaneous
       conjuration effect.</p>
   descriptors:
-    value:
-      - evil
-      - lawful
-      - ruse
+    - evil
+    - lawful
+    - ruse
   learnedAt:
     class:
       cleric: 9
@@ -53,6 +52,5 @@ system:
     - id: PZO1134
       pages: '214'
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

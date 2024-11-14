@@ -10,10 +10,8 @@ system:
       target: skill.int
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - human
-      - orc
+    - human
+    - orc
   description:
     value: >-
       <h2>Starting
@@ -68,9 +66,8 @@ system:
       <em>humans</em> and <em>orcs</em> for any effect related to
       race.</li></ul>
   languages:
-    value:
-      - common
-      - orc
+    - common
+    - orc
   sources:
     - id: PZO1110
       pages: '25'
@@ -79,7 +76,6 @@ system:
   tags:
     - Core
   weaponProf:
-    custom:
-      - Greataxe
-      - Falchion
+    - Greataxe
+    - Falchion
 type: race

@@ -43,8 +43,7 @@ system:
       to thwart it. The DC in each case is 25 + spell level, or 33 for
       <em>symbol of insanity</em>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -65,6 +64,5 @@ system:
     - id: PZO1110
       pages: '356'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

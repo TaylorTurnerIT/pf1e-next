@@ -35,9 +35,8 @@ system:
       rounds and you receive no bonus. This spell has no effect if it targets a
       creature that is already fatigued.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -56,6 +55,5 @@ system:
     - id: PZO9461
       pages: '29'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

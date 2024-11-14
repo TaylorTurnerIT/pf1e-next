@@ -54,8 +54,7 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - monk
-      - thrown
+    - monk
+    - thrown
   weaponSubtype: ranged
 type: weapon

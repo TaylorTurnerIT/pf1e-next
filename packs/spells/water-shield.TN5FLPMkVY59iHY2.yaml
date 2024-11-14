@@ -39,9 +39,8 @@ system:
       effect. Creatures wielding weapons with exceptional reach are not subject
       to this damage if they attack you.</p>
   descriptors:
-    value:
-      - acid
-      - water
+    - acid
+    - water
   learnedAt:
     class:
       arcanist: 4

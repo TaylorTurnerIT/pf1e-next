@@ -30,8 +30,7 @@ system:
       creatures of the same kind, or 1d4+1 lower-level creatures of the same
       kind.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       druid: 6
@@ -44,6 +43,5 @@ system:
       pages: '354'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

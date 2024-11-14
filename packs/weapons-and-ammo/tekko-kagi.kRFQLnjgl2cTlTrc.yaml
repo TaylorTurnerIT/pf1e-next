@@ -54,6 +54,5 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - close
+    - close
 type: weapon

@@ -44,8 +44,7 @@ system:
       pugwampi's grace effect ends, the unluck returns and remains until the
       spell's normal duration runs out.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -62,6 +61,5 @@ system:
     - id: PZO9237
       pages: '59'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -32,8 +32,7 @@ system:
       <i>Rest eternal</i> cannot be dispelled, but it can be negated with
       <i>remove curse</i> or <i>break enchantment</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       cleric: 4

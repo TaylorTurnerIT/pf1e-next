@@ -56,9 +56,8 @@ system:
       the next 1d3 rounds, unless it is cooled off (with water, snow, or any
       effect that deals 5 or more points of cold damage).</p>
   descriptors:
-    value:
-      - earth
-      - fire
+    - earth
+    - fire
   learnedAt:
     class:
       arcanist: 2

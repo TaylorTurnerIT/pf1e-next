@@ -43,8 +43,7 @@ system:
       pass through the hut without affecting it, although the occupants cannot
       be seen from outside the hut (they have total concealment).</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3

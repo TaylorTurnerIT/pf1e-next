@@ -50,9 +50,8 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - close
-      - monk
+    - close
+    - monk
   weight:
     value: 1
 type: weapon

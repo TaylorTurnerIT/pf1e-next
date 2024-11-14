@@ -44,9 +44,8 @@ system:
       untriggered spell can be removed with <i>dispel magic</i>, <i>remove
       curse</i>, or similar effects.</p>
   descriptors:
-    value:
-      - curse
-      - death
+    - curse
+    - death
   learnedAt:
     class:
       cleric: 4

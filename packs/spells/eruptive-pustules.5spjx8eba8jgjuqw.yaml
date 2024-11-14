@@ -36,8 +36,7 @@ system:
       attack against you is a critical hit, the attacker must save or be
       nauseated instead of sickened. This damage can harm a swarm.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       alchemist: 3

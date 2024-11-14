@@ -36,6 +36,5 @@ system:
   proficient: true
   subType: natural
   weaponGroups:
-    value:
-      - natural
+    - natural
 type: attack

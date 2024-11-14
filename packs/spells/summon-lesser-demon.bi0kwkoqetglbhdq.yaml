@@ -33,9 +33,8 @@ system:
       1d3]] schir demons (<em>Bestiary 3</em> 74), or [[/r 1d4+1]] vermlek
       demons (<em>Lords of Chaos</em> 54).</p>
   descriptors:
-    value:
-      - chaotic
-      - evil
+    - chaotic
+    - evil
   learnedAt:
     class:
       arcanist: 5
@@ -55,6 +54,5 @@ system:
       pages: '75'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

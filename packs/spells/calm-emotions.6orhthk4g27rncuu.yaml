@@ -47,9 +47,8 @@ system:
       ends, the original spell or effect takes hold of the creature again,
       provided that its duration has not expired in the meantime.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -72,6 +71,5 @@ system:
     - id: PZO1110
       pages: '252'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

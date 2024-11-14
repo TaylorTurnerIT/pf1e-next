@@ -32,8 +32,7 @@ system:
       a witch) using the normal rules for copying a spell from another source.
       Once you have learned it, you may prepare the spell normally.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       alchemist: 2

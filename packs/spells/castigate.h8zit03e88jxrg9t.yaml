@@ -35,11 +35,10 @@ system:
       the effect. A creature who worships the same god as you takes a -2 penalty
       on its saving throw.</p>
   descriptors:
-    value:
-      - fear
-      - languageDependent
-      - mindAffecting
-      - emotion
+    - fear
+    - languageDependent
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       inquisitor: 2
@@ -52,6 +51,5 @@ system:
     - id: PZO1115
       pages: '210'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

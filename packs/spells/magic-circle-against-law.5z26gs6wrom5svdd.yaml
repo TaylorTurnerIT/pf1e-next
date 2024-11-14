@@ -39,8 +39,7 @@ system:
       of <em>Protection from Evil</em>, and it can imprison a nonchaotic called
       creature.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       antipaladin: 3

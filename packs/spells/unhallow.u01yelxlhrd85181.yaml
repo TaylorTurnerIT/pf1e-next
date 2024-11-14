@@ -53,8 +53,7 @@ system:
       effect) at a time.</p><p><i>Unhallow</i> counters but does not dispel
       hallow.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 5

@@ -46,8 +46,7 @@ system:
       destroyed or the spell is dispelled (which destroys the gem), all stolen
       memories return to the affected creatures.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 6
@@ -62,6 +61,5 @@ system:
     - id: PZO9280
       pages: '218'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

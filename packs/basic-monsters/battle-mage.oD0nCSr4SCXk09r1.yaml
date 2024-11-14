@@ -99,12 +99,11 @@ items:
       tag: wizard
       wealth: 2d6 * 10
       weaponProf:
-        custom:
-          - Club
-          - Dagger
-          - Heavy Crossbow
-          - Light Crossbow
-          - Quarterstaff
+        - Club
+        - Dagger
+        - Heavy Crossbow
+        - Light Crossbow
+        - Quarterstaff
     type: class
   - _id: JwMY2Px5iLwb6SJW
     _key: '!actors.items!oD0nCSr4SCXk09r1.JwMY2Px5iLwb6SJW'
@@ -425,9 +424,7 @@ items:
         - target: cl
           text: +[[2]] to overcome Spell Resistance
       creatureSubtypes:
-        custom: []
-        value:
-          - elf
+        - elf
       description:
         value: >-
           <h2>Starting
@@ -489,9 +486,8 @@ items:
           Traits</h3><ul><li><strong>Low-Light Vision</strong>: Elves can see
           twice as far as <em>humans</em> in conditions of dim light.</li></ul>
       languages:
-        value:
-          - common
-          - elven
+        - common
+        - elven
       sources:
         - id: PZO1110
           pages: '22'
@@ -502,11 +498,10 @@ items:
         - Northern (Crown of the World)
         - Southern (Garund)
       weaponProf:
-        custom:
-          - Longbow
-          - Longsword
-          - Rapier
-          - Shortbow
+        - Longbow
+        - Longsword
+        - Rapier
+        - Shortbow
     type: race
   - _id: qB20OaZs08r3bEtZ
     _key: '!actors.items!oD0nCSr4SCXk09r1.qB20OaZs08r3bEtZ'
@@ -696,8 +691,7 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - bladesLight
+        - bladesLight
       weaponSubtype: 1h
       weight:
         value: 2
@@ -770,8 +764,7 @@ items:
           pages: '0'
       subType: martial
       weaponGroups:
-        value:
-          - bows
+        - bows
       weaponSubtype: ranged
       weight:
         value: 3
@@ -1316,8 +1309,7 @@ items:
       spellbook: primary
       sr: false
       subschool:
-        value:
-          - figment
+        - figment
     type: spell
   - _id: QyOFvHeeQIIi0G5z
     _key: '!actors.items!oD0nCSr4SCXk09r1.QyOFvHeeQIIi0G5z'
@@ -1367,8 +1359,7 @@ items:
           be fired at the same or different targets, but all rays must be aimed
           at targets within 30 feet of each other and fired simultaneously.</p>
       descriptors:
-        value:
-          - fire
+        - fire
       learnedAt:
         bloodline:
           Efreeti: 2
@@ -1449,8 +1440,7 @@ items:
           can strike only one creature. You must designate targets before you
           check for spell resistance or roll damage.</p>
       descriptors:
-        value:
-          - force
+        - force
       learnedAt:
         class:
           arcanist: 1
@@ -1500,8 +1490,7 @@ items:
           a force effect. The <i>shield</i> has no armor check penalty or arcane
           spell failure chance.</p>
       descriptors:
-        value:
-          - force
+        - force
       learnedAt:
         class:
           alchemist: 1
@@ -1568,8 +1557,7 @@ items:
           gain a +3 bonus on attack rolls if the opponent is wearing metal armor
           (or is carrying a metal weapon or is made of metal).</p>
       descriptors:
-        value:
-          - electricity
+        - electricity
       learnedAt:
         bloodline:
           Djinni: 1
@@ -1626,8 +1614,7 @@ items:
           special advantage against it. After a creature has been dazed by this
           spell, it is immune to the effects of this spell for 1 minute.</p>
       descriptors:
-        value:
-          - mindAffecting
+        - mindAffecting
       learnedAt:
         class:
           arcanist: 0
@@ -1655,8 +1642,7 @@ items:
       school: enc
       spellbook: primary
       subschool:
-        value:
-          - compulsion
+        - compulsion
     type: spell
   - _id: 6sZaSAGhsH8Aidkg
     _key: '!actors.items!oD0nCSr4SCXk09r1.6sZaSAGhsH8Aidkg'
@@ -1806,8 +1792,7 @@ items:
           this limit. Light can be used to counter or dispel any darkness spell
           of equal or lower spell level.</p>
       descriptors:
-        value:
-          - light
+        - light
       learnedAt:
         class:
           adept: 0
@@ -1952,8 +1937,7 @@ items:
       masterwork: true
       subType: weapon
       weaponGroups:
-        value:
-          - bladesLight
+        - bladesLight
     type: attack
   - _id: 1io95ZlESrjWjJcB
     _key: '!actors.items!oD0nCSr4SCXk09r1.1io95ZlESrjWjJcB'
@@ -1992,8 +1976,7 @@ items:
       masterwork: true
       subType: weapon
       weaponGroups:
-        value:
-          - bows
+        - bows
     type: attack
 name: Battle Mage
 prototypeToken:
@@ -2074,13 +2057,11 @@ system:
       rank: 2
   traits:
     ci:
-      value:
-        - sleep
+      - sleep
     languages:
-      value:
-        - draconic
-        - orc
-        - sylvan
+      - draconic
+      - orc
+      - sylvan
     senses:
       ll:
         enabled: true

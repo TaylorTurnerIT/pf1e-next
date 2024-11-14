@@ -37,8 +37,7 @@ system:
       targets any memories of you in the minute preceding its casting, but is
       otherwise permanent.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -54,6 +53,5 @@ system:
     - id: PZO1129
       pages: '174'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

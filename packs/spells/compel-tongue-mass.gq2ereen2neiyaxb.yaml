@@ -39,8 +39,7 @@ system:
       all creatures, and the same language must be imparted to all creatures
       affected by the same casting of this spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -64,6 +63,5 @@ system:
     - id: PZO9462
       pages: '24'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

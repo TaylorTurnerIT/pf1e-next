@@ -43,8 +43,7 @@ system:
       creature can avoid the wall (ending up on the side of its choice) and thus
       take no damage by succeeding at a Reflex save.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 6

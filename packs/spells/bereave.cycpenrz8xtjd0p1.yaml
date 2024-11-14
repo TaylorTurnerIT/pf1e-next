@@ -42,8 +42,7 @@ system:
       creature still counts as her own ally and can target herself with
       abilities, effects, and spells normally.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -62,6 +61,5 @@ system:
     - id: PZO9296
       pages: '13'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

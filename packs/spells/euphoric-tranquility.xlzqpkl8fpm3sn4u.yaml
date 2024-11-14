@@ -44,9 +44,8 @@ system:
       though any advice or answers it gives may be disjointed or stream of
       consciousness due to its euphoric state.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -69,6 +68,5 @@ system:
     - id: PZO1115
       pages: '219'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

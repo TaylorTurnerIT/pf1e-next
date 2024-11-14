@@ -53,9 +53,8 @@ system:
       pages: '8'
   subType: exotic
   weaponGroups:
-    value:
-      - double
-      - polearms
+    - double
+    - polearms
   weaponSubtype: 2h
   weight:
     value: 8

@@ -32,8 +32,7 @@ system:
       <p>Your successful melee touch attack deals 1d4 points of acid damage per
       caster level (maximum 5d4).</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       arcanist: 1
@@ -48,6 +47,5 @@ system:
     - id: PZO1117
       pages: '213'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

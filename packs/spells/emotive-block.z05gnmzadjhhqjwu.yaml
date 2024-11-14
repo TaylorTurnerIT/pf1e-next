@@ -37,9 +37,8 @@ system:
       spell-like abilities, in this case) while affected by a non-harmless
       emotion or fear effect.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 2
@@ -51,6 +50,5 @@ system:
     - id: PZO1132
       pages: '169'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

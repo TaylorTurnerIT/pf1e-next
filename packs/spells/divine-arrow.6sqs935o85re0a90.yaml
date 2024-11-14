@@ -32,8 +32,7 @@ system:
       spell. If the projectile hits a target or is destroyed before the duration
       ends, the spell is discharged.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       paladin: 2

@@ -46,9 +46,8 @@ system:
       paladins, and warpriests who worship Apsu add Apsu's shining scales to
       their class spell lists as a 3rd-level spell.</p>
   descriptors:
-    value:
-      - draconic
-      - good
+    - draconic
+    - good
   learnedAt:
     class:
       alchemist: 3

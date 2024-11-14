@@ -41,9 +41,8 @@ system:
       aimed at targets within 30 feet of each other and fired
       simultaneously.</p>
   descriptors:
-    value:
-      - good
-      - light
+    - good
+    - light
   learnedAt:
     class:
       cleric: 2

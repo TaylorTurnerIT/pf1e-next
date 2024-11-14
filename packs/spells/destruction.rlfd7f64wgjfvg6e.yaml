@@ -64,8 +64,7 @@ system:
       worded <i>wish</i> spell followed by <i>resurrection</i>, or
       <i>miracle</i>.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       cleric: 7

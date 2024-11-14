@@ -32,8 +32,7 @@ system:
       full hours left, the eagles remain in combat for 5 rounds before the spell
       ends).</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       druid: 6
@@ -47,6 +46,5 @@ system:
       pages: '217'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

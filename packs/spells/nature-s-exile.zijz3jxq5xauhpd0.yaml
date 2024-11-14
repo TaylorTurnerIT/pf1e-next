@@ -40,8 +40,7 @@ system:
       enchantment</i>, <i>limited wish</i>, <i>miracle</i>, <i>remove curse</i>,
       or <i>wish</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       druid: 3

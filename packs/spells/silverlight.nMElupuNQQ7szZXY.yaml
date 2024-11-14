@@ -50,8 +50,7 @@ system:
       provides dim light up to 40 feet away, but only creatures within 20 feet
       are subject to the above e!ects.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 3

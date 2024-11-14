@@ -38,9 +38,8 @@ system:
       bonus on Swim checks, except when swimming downward. Druids can wear
       <i>ice armor</i> without penalty.</p>
   descriptors:
-    value:
-      - cold
-      - water
+    - cold
+    - water
   learnedAt:
     class:
       bloodrager: 1

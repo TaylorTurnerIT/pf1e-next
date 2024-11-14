@@ -33,8 +33,7 @@ system:
       on attack rolls, weapon damage rolls, saves, and skill checks, while each
       of your foes takes a -1 penalty on such rolls.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 3
@@ -53,6 +52,5 @@ system:
     - id: PZO1110
       pages: '324'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

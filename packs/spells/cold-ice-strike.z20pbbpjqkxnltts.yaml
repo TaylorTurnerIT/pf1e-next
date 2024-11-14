@@ -38,8 +38,7 @@ system:
       hand in a line. The line deals 1d6 points of cold damage per caster level
       (maximum 15d6).</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 6

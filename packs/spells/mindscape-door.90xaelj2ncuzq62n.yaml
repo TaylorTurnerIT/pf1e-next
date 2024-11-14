@@ -62,8 +62,7 @@ system:
       learn that you are in a mindscape, but other creatures observing the door
       don't automatically realize they are.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -79,6 +78,5 @@ system:
       pages: '177'
   sr: false
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

@@ -42,8 +42,7 @@ system:
       additional time this spell is cast. You are immune to your own <i>Aura of
       Distraction</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2

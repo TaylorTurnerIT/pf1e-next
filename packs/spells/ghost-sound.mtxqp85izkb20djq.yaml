@@ -65,8 +65,7 @@ system:
       pages: '289'
   sr: false
   subschool:
-    value:
-      - figment
+    - figment
   uses:
     autoDeductChargesCost: '0'
 type: spell

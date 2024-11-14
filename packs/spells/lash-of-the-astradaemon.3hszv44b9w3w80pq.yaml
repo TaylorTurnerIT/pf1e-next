@@ -41,8 +41,7 @@ system:
       claw reverts to a normal hand once you've delivered all of your potential
       attacks or after 24 hours (whichever comes first).</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 6

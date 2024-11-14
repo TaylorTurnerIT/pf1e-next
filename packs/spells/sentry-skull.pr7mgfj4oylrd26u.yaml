@@ -50,8 +50,7 @@ system:
       turn itself, though it is a suitable target for other spells such as
       <i>magic mouth</i>.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 1

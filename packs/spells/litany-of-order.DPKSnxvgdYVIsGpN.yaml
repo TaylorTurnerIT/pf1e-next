@@ -39,9 +39,8 @@ system:
       wasted. While subject to this spell, the target cannot be the target of
       another spell that has the word “litany” in the title.</p>
   descriptors:
-    value:
-      - lawful
-      - languageDependent
+    - lawful
+    - languageDependent
   learnedAt:
     class:
       inquisitor: 3

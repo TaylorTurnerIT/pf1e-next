@@ -37,8 +37,7 @@ system:
       disbelieve, if the target disbelieves a <em>permanent hallucination</em>,
       she can choose to end the effect entirely at any time.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -51,6 +50,5 @@ system:
     - id: PZO1134
       pages: '221'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

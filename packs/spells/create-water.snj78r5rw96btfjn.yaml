@@ -31,8 +31,7 @@ system:
       gallon. One cubic foot of water contains roughly 8 gallons and weighs
       about 60 pounds.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       adept: 0
@@ -52,8 +51,7 @@ system:
       pages: '262'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
   uses:
     autoDeductChargesCost: '0'
 type: spell

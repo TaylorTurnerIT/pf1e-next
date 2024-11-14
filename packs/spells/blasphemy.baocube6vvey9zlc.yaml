@@ -56,9 +56,8 @@ system:
       whose Hit Dice exceed your caster level are unaffected by
       <i>blasphemy</i>.</p>
   descriptors:
-    value:
-      - evil
-      - sonic
+    - evil
+    - sonic
   learnedAt:
     class:
       cleric: 7

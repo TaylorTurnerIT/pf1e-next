@@ -33,9 +33,7 @@ system:
     - target: allSavingThrows
       text: +[[@attributes.hd.total]] Racial vs Poison
   creatureSubtypes:
-    custom: []
-    value:
-      - vishkanya
+    - vishkanya
   description:
     value: >-
       <h2>Starting
@@ -94,10 +92,8 @@ system:
       @Compendium[pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri}, and
       @Compendium[pf1.weapons-and-ammo.42M7kFLkyccrj1uf]{shuriken}.</li></ul>
   languages:
-    custom:
-      - Vishkanya
-    value:
-      - common
+    - common
+    - Vishkanya
   sources:
     - id: PZO9280
       pages: '253'
@@ -107,8 +103,7 @@ system:
     - Rare
     - Eastern (Casmaron)
   weaponProf:
-    custom:
-      - Blowgun
-      - Kukri
-      - Shuriken
+    - Blowgun
+    - Kukri
+    - Shuriken
 type: race

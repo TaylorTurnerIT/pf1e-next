@@ -39,9 +39,8 @@ system:
       assume animal or hybrid form within the affected area take a -5 penalty on
       Constitution checks to do so.</p>
   descriptors:
-    value:
-      - darkness
-      - shadow
+    - darkness
+    - shadow
   learnedAt:
     class:
       arcanist: 7
@@ -58,6 +57,5 @@ system:
       pages: '227'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

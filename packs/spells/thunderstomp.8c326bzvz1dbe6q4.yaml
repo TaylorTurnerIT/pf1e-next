@@ -37,8 +37,7 @@ system:
       reach the ground or floor, or if your target is not in contact with the
       ground or floor.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 1

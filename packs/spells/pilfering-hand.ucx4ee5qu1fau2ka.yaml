@@ -43,8 +43,7 @@ system:
       maneuver. The target gains a +2 bonus on its Perception check to notice
       the successful attempt.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 2

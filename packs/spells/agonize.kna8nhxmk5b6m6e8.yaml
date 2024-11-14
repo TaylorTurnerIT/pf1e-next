@@ -41,8 +41,7 @@ system:
       after their release. This spell has no effect on creatures that are immune
       to nonlethal damage.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 4

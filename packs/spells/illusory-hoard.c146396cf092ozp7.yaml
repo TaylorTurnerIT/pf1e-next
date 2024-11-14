@@ -43,8 +43,7 @@ system:
       is any item worth 10 gp or more taken from the original hoard. This item
       is consumed by the spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -60,6 +59,5 @@ system:
     - id: PZO9434
       pages: '29'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

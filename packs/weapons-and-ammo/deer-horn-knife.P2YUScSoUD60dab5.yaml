@@ -79,10 +79,9 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - bladesLight
-      - monk
-      - thrown
+    - bladesLight
+    - monk
+    - thrown
   weight:
     value: 3
 type: weapon

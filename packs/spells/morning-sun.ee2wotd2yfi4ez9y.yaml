@@ -45,8 +45,7 @@ system:
       damage to anything it touches and anything that passes within 5 feet of
       it. A successful Reflex save reduces this damage by half.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       cleric: 7

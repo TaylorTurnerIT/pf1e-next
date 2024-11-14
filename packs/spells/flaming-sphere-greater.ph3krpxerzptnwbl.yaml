@@ -38,8 +38,7 @@ system:
       fire, the DC to extinguish the flames is equal to the DC of this
       spell.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 4

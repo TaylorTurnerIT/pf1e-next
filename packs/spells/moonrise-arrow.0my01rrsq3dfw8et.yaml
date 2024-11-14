@@ -39,8 +39,7 @@ system:
       ammunition sheds dim light in a 5-foot radius for 1 round after it is
       fired or thrown.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       cleric: 3

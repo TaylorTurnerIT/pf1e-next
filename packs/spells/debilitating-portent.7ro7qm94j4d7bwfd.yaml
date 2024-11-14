@@ -36,8 +36,7 @@ system:
       hit. The attack that you negated still hits, but only deals half
       damage.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 4
@@ -52,6 +51,5 @@ system:
     - id: PZO1118
       pages: '227'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

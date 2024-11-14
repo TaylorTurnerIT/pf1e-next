@@ -37,8 +37,7 @@ system:
       a +3 bonus on attack rolls if the opponent is wearing metal armor (or is
       carrying a metal weapon or is made of metal).</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     bloodline:
       Djinni: 1

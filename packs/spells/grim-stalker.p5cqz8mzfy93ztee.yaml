@@ -64,11 +64,10 @@ system:
       it or the creature is slain, at which point the spell effect (and the
       warhound) disappears.</p>
   descriptors:
-    value:
-      - death
-      - emotion
-      - fear
-      - mindAffecting
+    - death
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -89,6 +88,5 @@ system:
     - id: PZO9471
       pages: '27'
   subschool:
-    value:
-      - haunted
+    - haunted
 type: spell

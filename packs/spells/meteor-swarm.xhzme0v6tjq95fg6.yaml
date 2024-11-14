@@ -96,8 +96,7 @@ system:
       after the saves have been made, and fire resistance is applied only
       once.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     bloodline:
       Boreal: 9

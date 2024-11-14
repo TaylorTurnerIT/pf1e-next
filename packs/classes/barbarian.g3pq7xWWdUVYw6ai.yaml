@@ -5,10 +5,9 @@ name: Barbarian
 system:
   alignment: Any non-lawful
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: high
   classSkills:
     acr: true
@@ -86,7 +85,6 @@ system:
   tag: barbarian
   wealth: 3d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

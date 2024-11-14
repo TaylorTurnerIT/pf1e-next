@@ -49,8 +49,7 @@ system:
       spell.</p><p>If a hurled creature is thrown against a solid surface, it
       takes damage as if it had fallen 10 feet (1d6 points).</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 5

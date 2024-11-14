@@ -37,8 +37,7 @@ system:
       together at the time of casting) counts as one weapon for the purpose of
       dividing the spell's duration.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       cleric: 3

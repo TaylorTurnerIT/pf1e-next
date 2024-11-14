@@ -25,12 +25,9 @@ system:
     kpl: true
     kre: true
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -73,8 +70,7 @@ system:
       to life for the next 24 hours (though the caster can try again after this
       period).</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1133
       pages: '227'

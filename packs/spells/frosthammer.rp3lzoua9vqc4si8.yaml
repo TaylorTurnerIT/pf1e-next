@@ -35,8 +35,7 @@ system:
       BAB and your spellcasting ability modifier (Wisdom for clerics, and so on)
       instead of your Strength modifier.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       antipaladin: 3

@@ -41,8 +41,7 @@ system:
       to avoid being stunned for 1 round. Creatures that cannot hear are not
       stunned but are still damaged.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 2

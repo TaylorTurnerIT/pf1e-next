@@ -37,8 +37,7 @@ system:
       this spell is cast applies its penalty to the saving throw against this
       spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 5
@@ -60,6 +59,5 @@ system:
     - id: PZO9292
       pages: '60'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

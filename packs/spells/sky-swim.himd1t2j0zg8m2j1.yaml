@@ -38,8 +38,7 @@ system:
       spell does not grant the ability to breathe air to creatures that normally
       can't.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       bloodrager: 3

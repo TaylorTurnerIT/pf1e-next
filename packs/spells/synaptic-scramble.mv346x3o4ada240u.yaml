@@ -52,8 +52,7 @@ system:
       standard or move action the creature desires to
       perform)</td></tr></tbody></table>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 3
@@ -64,6 +63,5 @@ system:
     - id: PZO1132
       pages: '187'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

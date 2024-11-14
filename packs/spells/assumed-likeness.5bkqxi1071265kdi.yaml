@@ -55,9 +55,8 @@ system:
       Diplomacy checks</td></tr><tr><td>Trust</td><td>+4 bonus on Bluff
       checks</td></tr></tbody></table>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -76,6 +75,5 @@ system:
     - id: PZO9292
       pages: '58'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

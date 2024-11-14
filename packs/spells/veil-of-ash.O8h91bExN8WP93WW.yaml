@@ -47,8 +47,7 @@ system:
       (21+ mph) disperses the cloud in 1 round.</p><p>This spell does not
       function underwater.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 2

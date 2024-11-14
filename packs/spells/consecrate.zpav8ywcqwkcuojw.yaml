@@ -44,8 +44,7 @@ system:
       grant the bonuses and penalties relating to undead, as given
       above.</p><p><i>Consecrate</i> counters and dispels <i>desecrate</i>.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 2

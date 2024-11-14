@@ -35,8 +35,7 @@ system:
       granted by <i>beast shape I</i>. You can choose a different special
       ability for each target.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 5

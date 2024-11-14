@@ -40,8 +40,7 @@ system:
       wholly submerged in whatever liquid they are in), the subjects are borne
       toward the surface at 60 feet per round until they can stand on it.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       cleric: 3

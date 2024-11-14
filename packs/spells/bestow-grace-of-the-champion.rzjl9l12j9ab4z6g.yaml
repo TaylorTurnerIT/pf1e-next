@@ -42,9 +42,8 @@ system:
       spells as a paladin. Any abilities not used by the time the spell expires
       are lost. This spell has no if cast on a paladin.</p>
   descriptors:
-    value:
-      - good
-      - lawful
+    - good
+    - lawful
   learnedAt:
     class:
       cleric: 7

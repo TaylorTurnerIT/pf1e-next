@@ -37,9 +37,8 @@ system:
       throws against fear effects. <i>Bane</i> counters and dispels
       <i>bless</i>.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -56,6 +55,5 @@ system:
     - id: PZO1110
       pages: '246'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

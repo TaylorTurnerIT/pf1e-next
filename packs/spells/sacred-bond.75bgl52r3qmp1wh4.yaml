@@ -54,6 +54,5 @@ system:
     - id: PZO1115
       pages: '240'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

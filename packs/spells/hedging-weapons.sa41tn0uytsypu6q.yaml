@@ -44,8 +44,7 @@ system:
       attack action. The spell immediately ends once you throw all the
       weapons.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       antipaladin: 1

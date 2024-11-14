@@ -35,9 +35,7 @@ items:
         - target: attack
           text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
       creatureSubtypes:
-        custom: []
-        value:
-          - gnome
+        - gnome
       description:
         value: >-
           <h2>Starting
@@ -110,10 +108,9 @@ items:
           Traits</h3><ul><li><strong>Low-Light Vision</strong>: Gnomes can see
           twice as far as <em>humans</em> in conditions of dim light.</li></ul>
       languages:
-        value:
-          - common
-          - gnome
-          - sylvan
+        - common
+        - gnome
+        - sylvan
       size: sm
       sources:
         - id: PZO1110
@@ -222,12 +219,11 @@ items:
       tag: wizard
       wealth: 2d6 * 10
       weaponProf:
-        custom:
-          - Club
-          - Dagger
-          - Heavy Crossbow
-          - Light Crossbow
-          - Quarterstaff
+        - Club
+        - Dagger
+        - Heavy Crossbow
+        - Light Crossbow
+        - Quarterstaff
     type: class
   - _id: lo6jrqwYWA1Dd0he
     _key: '!actors.items!AQQnEgudQaoQsLF6.lo6jrqwYWA1Dd0he'
@@ -1001,10 +997,9 @@ items:
       uses:
         per: single
       weaponGroups:
-        value:
-          - bladesLight
-          - thrown
-          - tribal
+        - bladesLight
+        - thrown
+        - tribal
       weight:
         value: 1
     type: weapon
@@ -1073,8 +1068,7 @@ items:
         - id: PZO9452
           pages: '0'
       weaponGroups:
-        value:
-          - crossbows
+        - crossbows
       weaponSubtype: ranged
       weight:
         value: 4
@@ -1389,8 +1383,7 @@ items:
           breaks the spell. You must speak the person's language to communicate
           your commands, or else be good at pantomiming.</p>
       descriptors:
-        value:
-          - mindAffecting
+        - mindAffecting
       domain: true
       learnedAt:
         bloodline:
@@ -1419,8 +1412,7 @@ items:
           pages: '254'
       spellbook: primary
       subschool:
-        value:
-          - charm
+        - charm
     type: spell
   - _id: GDwx8anm6R7uZUFv
     _key: '!actors.items!AQQnEgudQaoQsLF6.GDwx8anm6R7uZUFv'
@@ -1469,8 +1461,7 @@ items:
           HD: The creature is stunned for 1 round.</p><p>Sightless creatures are
           not affected by <i>color spray</i>.</p>
       descriptors:
-        value:
-          - mindAffecting
+        - mindAffecting
       learnedAt:
         class:
           arcanist: 1
@@ -1488,8 +1479,7 @@ items:
       school: ill
       spellbook: primary
       subschool:
-        value:
-          - pattern
+        - pattern
     type: spell
   - _id: mvTH8dfKt1v7nlQt
     _key: '!actors.items!AQQnEgudQaoQsLF6.mvTH8dfKt1v7nlQt'
@@ -1567,8 +1557,7 @@ items:
       spellbook: primary
       sr: false
       subschool:
-        value:
-          - creation
+        - creation
     type: spell
   - _id: u6Jin6LoLCKUo2Ne
     _key: '!actors.items!AQQnEgudQaoQsLF6.u6Jin6LoLCKUo2Ne'
@@ -1615,8 +1604,7 @@ items:
           another action). <i>Sleep</i> does not target unconscious creatures,
           constructs, or undead creatures.</p>
       descriptors:
-        value:
-          - mindAffecting
+        - mindAffecting
       learnedAt:
         bloodline:
           Dreamspun: 1
@@ -1642,8 +1630,7 @@ items:
       school: enc
       spellbook: primary
       subschool:
-        value:
-          - compulsion
+        - compulsion
     type: spell
   - _id: eqrvxWhHw2szaoLm
     _key: '!actors.items!AQQnEgudQaoQsLF6.eqrvxWhHw2szaoLm'
@@ -1687,8 +1674,7 @@ items:
           does not count against this limit.</p><p><i>Dancing lights</i> can be
           made permanent with a <i>permanency</i> spell.</p>
       descriptors:
-        value:
-          - light
+        - light
       learnedAt:
         class:
           arcanist: 0
@@ -1785,8 +1771,7 @@ items:
       spellbook: primary
       sr: false
       subschool:
-        value:
-          - figment
+        - figment
     type: spell
   - _id: u8lOmOgKhhZjrDSU
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
@@ -1933,8 +1918,7 @@ items:
           does not count against this limit.</p><p><i>Dancing lights</i> can be
           made permanent with a <i>permanency</i> spell.</p>
       descriptors:
-        value:
-          - light
+        - light
       learnedAt:
         class:
           arcanist: 0
@@ -2031,8 +2015,7 @@ items:
       spellbook: spelllike
       sr: false
       subschool:
-        value:
-          - figment
+        - figment
     type: spell
   - _id: g2gWfBXAb0VLDkIZ
     _key: '!actors.items!AQQnEgudQaoQsLF6.g2gWfBXAb0VLDkIZ'
@@ -2223,10 +2206,9 @@ items:
         - Dagger
       subType: weapon
       weaponGroups:
-        value:
-          - bladesLight
-          - thrown
-          - tribal
+        - bladesLight
+        - thrown
+        - tribal
     type: attack
   - _id: uJzs8AYyFGT5jja0
     _key: '!actors.items!AQQnEgudQaoQsLF6.uJzs8AYyFGT5jja0'
@@ -2262,8 +2244,7 @@ items:
       masterwork: true
       subType: weapon
       weaponGroups:
-        value:
-          - crossbows
+        - crossbows
     type: attack
 name: Street Magician
 prototypeToken:
@@ -2350,9 +2331,8 @@ system:
       rank: 1
   traits:
     languages:
-      value:
-        - dwarven
-        - halfling
+      - dwarven
+      - halfling
     senses:
       ll:
         enabled: true

@@ -35,9 +35,8 @@ system:
       gain a +2 circumstance bonus on this Charisma check if you offer it a
       fresh humanoid corpse to inhabit.</p>
   descriptors:
-    value:
-      - chaotic
-      - evil
+    - chaotic
+    - evil
   learnedAt:
     class:
       cleric: 6
@@ -53,6 +52,5 @@ system:
       pages: '75'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

@@ -33,8 +33,7 @@ system:
       or suffer the effects of smoke inhalation (<em>Core Rulebook</em>
       444).</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       alchemist: 4

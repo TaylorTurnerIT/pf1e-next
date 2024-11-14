@@ -38,10 +38,9 @@ system:
       Even out of water, targets cannot imbibe potions or willingly interact
       with any fluids for the duration of this spell.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3

@@ -37,10 +37,9 @@ system:
       diseased creatures, the king, blood, spiders, rats, corpses, and
       sewage.</p>
   descriptors:
-    value:
-      - curse
-      - emotion
-      - mindAffecting
+    - curse
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -58,6 +57,5 @@ system:
     - id: PZO1117
       pages: '215'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

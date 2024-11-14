@@ -41,9 +41,8 @@ system:
       have not been reduced from indifferent, their original attitudes are
       restored.</p>
   descriptors:
-    value:
-      - curse
-      - mindAffecting
+    - curse
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7

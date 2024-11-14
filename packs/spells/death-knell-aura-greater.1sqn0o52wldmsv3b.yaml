@@ -40,9 +40,8 @@ system:
       projection} or @Compendium[pf1.spells.8ai7fslz4zu8xe9s]{magic jar}) within
       the aura at the start of its turn takes 1d8 points of damage.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 6

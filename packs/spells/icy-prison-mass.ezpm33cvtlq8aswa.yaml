@@ -32,8 +32,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.jjjy56tcyfq8wa9g]{icy prison}, except as
       noted above.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 9

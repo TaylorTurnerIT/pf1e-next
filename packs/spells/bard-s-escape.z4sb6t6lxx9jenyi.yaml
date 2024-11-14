@@ -47,6 +47,5 @@ system:
       pages: '204'
   sr: false
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

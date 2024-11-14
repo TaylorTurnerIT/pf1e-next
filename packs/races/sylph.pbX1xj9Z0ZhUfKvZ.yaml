@@ -18,12 +18,9 @@ system:
       target: con
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Starting
@@ -72,9 +69,8 @@ system:
       Racial Traits</h3><ul><li><strong>Darkvision</strong>: Sylphs can see
       perfectly in the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - common
-      - auran
+    - common
+    - auran
   sources:
     - id: PZO9280
       pages: '250'

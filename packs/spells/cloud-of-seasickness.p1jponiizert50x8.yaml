@@ -36,8 +36,7 @@ system:
       gp). A permanent <em>Cloud of Seasickness</em> dispersed by wind reforms
       in 10 minutes.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 2
@@ -57,6 +56,5 @@ system:
       pages: '73'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -33,8 +33,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.vdh0yuzpjwhky6kr]{poison} spell. If the
       arrow is not fired immediately, the spell ends with no effect.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       hunter: 3

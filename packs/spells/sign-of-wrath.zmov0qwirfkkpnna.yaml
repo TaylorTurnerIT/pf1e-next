@@ -40,8 +40,7 @@ system:
       select up to one creature per 4 caster levels to also be ignored by the
       spells effects.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 6

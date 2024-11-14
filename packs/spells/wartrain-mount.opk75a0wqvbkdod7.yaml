@@ -30,8 +30,7 @@ system:
       spell ends, it reverts to its previous trained purpose and known
       tricks.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -51,6 +50,5 @@ system:
     - id: PZO1117
       pages: '248'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

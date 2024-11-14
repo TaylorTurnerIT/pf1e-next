@@ -32,8 +32,7 @@ system:
       speak about events happening upstream but not events happening
       downstream.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       druid: 6

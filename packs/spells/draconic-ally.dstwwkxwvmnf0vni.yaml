@@ -42,8 +42,7 @@ system:
       Dahak add <i>draconic ally</i> to their spell lists as a 3rd-level
       spell.</p>
   descriptors:
-    value:
-      - draconic
+    - draconic
   learnedAt:
     class:
       antipaladin: 3
@@ -67,6 +66,5 @@ system:
       pages: '28'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

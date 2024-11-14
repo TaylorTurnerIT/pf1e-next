@@ -37,8 +37,7 @@ system:
     kpl: true
     kre: true
   creatureTypes:
-    value:
-      - plant
+    - plant
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -86,9 +85,8 @@ system:
       as the duplicate sprouts. This duplicate replaces the previous ghoran
       character.</li></ul>
   languages:
-    value:
-      - common
-      - sylvan
+    - common
+    - sylvan
   sources:
     - id: PZO1140
       pages: '15'

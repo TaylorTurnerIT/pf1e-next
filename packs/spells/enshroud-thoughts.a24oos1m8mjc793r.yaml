@@ -41,8 +41,7 @@ system:
       <i>clairaudience/clairvoyance</i>, <i>detect evil</i> , and <i>locate
       creature</i> continue to affect you as normal.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 2

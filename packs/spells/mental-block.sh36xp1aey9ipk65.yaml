@@ -35,8 +35,7 @@ system:
       end of the target's turn, the target can attempt another Will save to end
       this effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2

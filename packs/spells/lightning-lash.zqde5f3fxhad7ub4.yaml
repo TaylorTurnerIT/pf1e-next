@@ -41,8 +41,7 @@ system:
       to attempt a trip combat maneuver check as a free action against your
       target (using your caster level as your CMB).</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       cleric: 3

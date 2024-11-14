@@ -59,8 +59,7 @@ system:
       wants to express itself, if only to share its pain or to cause
       mischief.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       cleric: 4

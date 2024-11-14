@@ -4,9 +4,8 @@ img: systems/pf1/icons/skills/blue_37.jpg
 name: Medium
 system:
   armorProf:
-    value:
-      - lgt
-      - med
+    - lgt
+    - med
   bab: med
   casting:
     ability: cha
@@ -91,6 +90,5 @@ system:
   tag: medium
   wealth: 4d6 * 10
   weaponProf:
-    value:
-      - simple
+    - simple
 type: class

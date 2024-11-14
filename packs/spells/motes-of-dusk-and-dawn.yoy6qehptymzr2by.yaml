@@ -34,9 +34,8 @@ system:
       up to 100 feet per round. A mote winks out if the distance between you and
       it exceeds the spell's range.</p>
   descriptors:
-    value:
-      - darkness
-      - light
+    - darkness
+    - light
   learnedAt:
     class:
       arcanist: 3

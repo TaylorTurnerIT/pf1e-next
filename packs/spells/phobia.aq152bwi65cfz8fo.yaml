@@ -55,10 +55,9 @@ system:
       <i>Break enchantment</i>, <i>heal</i>, <i>limited wish</i>,
       <i>miracle</i>, or <i>wish</i> can remove a <i>phobia</i> spell.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -77,6 +76,5 @@ system:
     - id: PZO1135
       pages: '124'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

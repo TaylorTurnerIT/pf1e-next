@@ -40,8 +40,7 @@ system:
       <i>mark of justice</i> caster level. These restrictions apply regardless
       of whether the mark has activated.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       cleric: 5

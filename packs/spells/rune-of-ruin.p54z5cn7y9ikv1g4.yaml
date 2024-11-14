@@ -44,8 +44,7 @@ system:
       immediate saving throw with a +4 bonus to regain control. <i>Rune of
       Ruin</i> has no affect on magical artifacts.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       alchemist: 4

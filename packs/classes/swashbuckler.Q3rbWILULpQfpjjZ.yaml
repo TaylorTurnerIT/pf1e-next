@@ -4,10 +4,8 @@ img: icons/equipment/head/hat-tricorn-brown.webp
 name: Swashbuckler
 system:
   armorProf:
-    custom:
-      - Buckler
-    value:
-      - lgt
+    - lgt
+    - Buckler
   bab: high
   classSkills:
     acr: true
@@ -121,7 +119,6 @@ system:
   tag: swashbuckler
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

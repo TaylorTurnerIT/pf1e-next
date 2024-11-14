@@ -22,12 +22,9 @@ system:
       target: skill.per
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Starting
@@ -78,9 +75,8 @@ system:
       <em>darkvision</em> 60 ft. (they can see perfectly in the dark up to 60
       feet.)</li></ul>
   languages:
-    value:
-      - common
-      - celestial
+    - common
+    - celestial
   sources:
     - id: PZO9280
       pages: '238'

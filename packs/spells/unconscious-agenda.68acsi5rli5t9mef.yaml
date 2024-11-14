@@ -66,9 +66,8 @@ system:
       <em>wish</em>. <em>Dispel magic</em> does not affect <em>unconscious
       agenda</em>.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -86,6 +85,5 @@ system:
     - id: PZO9005
       pages: '61'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

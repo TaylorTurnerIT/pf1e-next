@@ -33,8 +33,7 @@ system:
       addition, your natural weapons and any weapons you wield are considered
       good-aligned for the purpose of overcoming damage reduction.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 5

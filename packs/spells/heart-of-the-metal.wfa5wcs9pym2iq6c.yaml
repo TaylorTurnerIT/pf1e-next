@@ -35,8 +35,7 @@ system:
       affect nonmetal weapons. If you grant the target weapons the property of
       cold iron, the spell lasts half as long as normal.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 3

@@ -33,8 +33,7 @@ system:
       nonbelievers, and nondamaging effects are 80% likely to work against
       nonbelievers.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     bloodline:
       Shadow: 9
@@ -50,6 +49,5 @@ system:
     - id: PZO1110
       pages: '340'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

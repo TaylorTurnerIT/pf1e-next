@@ -42,9 +42,8 @@ system:
       If no other creatures are visible, an affected creature may act
       normally.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -64,6 +63,5 @@ system:
     - id: PZO9267
       pages: '243'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -31,9 +31,8 @@ system:
       terrain}, but with the effects of the greater perilous demesne curse (see
       page 145).</p>
   descriptors:
-    value:
-      - curse
-      - evil
+    - curse
+    - evil
   learnedAt:
     class:
       arcanist: 6

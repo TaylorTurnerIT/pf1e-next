@@ -42,9 +42,8 @@ system:
       all affected creatures lose their bonuses and any remaining temporary hit
       points from this spell.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -64,6 +63,5 @@ system:
     - id: PZO1132
       pages: '162'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

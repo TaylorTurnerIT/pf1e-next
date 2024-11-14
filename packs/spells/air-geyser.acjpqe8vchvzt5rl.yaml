@@ -45,8 +45,7 @@ system:
       normal. A successful save means the target takes half damage from the air
       blast but is not moved by it.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 3

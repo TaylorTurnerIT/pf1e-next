@@ -37,9 +37,8 @@ system:
       spell cannot reduce an ability score below 1. A successful Fortitude save
       halves the damage.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       arcanist: 5

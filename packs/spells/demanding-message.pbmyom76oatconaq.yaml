@@ -38,9 +38,8 @@ system:
       Will save apply to the <em>suggestion</em>, and it lasts for 1 hour per
       level or until completed.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -61,6 +60,5 @@ system:
     - id: PZO1134
       pages: '210'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

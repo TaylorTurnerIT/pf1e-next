@@ -58,8 +58,7 @@ system:
       alignment her weapon is, and adamantine for purposes of overcoming damage
       reduction for 1 round per caster level.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       inquisitor: 4

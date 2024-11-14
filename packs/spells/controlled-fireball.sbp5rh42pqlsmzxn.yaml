@@ -49,9 +49,8 @@ system:
       incorrectly identify it as <em>fireball</em> (see the ruse descriptor on
       page 192).</p>
   descriptors:
-    value:
-      - fire
-      - ruse
+    - fire
+    - ruse
   learnedAt:
     class:
       arcanist: 4

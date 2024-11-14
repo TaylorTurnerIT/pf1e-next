@@ -59,8 +59,7 @@ system:
       equal to 10 + its CMB. If you move out of range of any of the grappled
       creatures, the chains cease grappling those creatures.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       psychic: 6

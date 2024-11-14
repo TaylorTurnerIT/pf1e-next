@@ -42,8 +42,7 @@ system:
       barrier if the area permits; otherwise it stops at the barrier just as any
       other spell effect does.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 3

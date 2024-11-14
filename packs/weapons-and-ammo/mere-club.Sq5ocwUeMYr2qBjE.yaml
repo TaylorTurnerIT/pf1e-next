@@ -47,9 +47,8 @@ system:
     - id: PZO1123
       pages: '17'
   weaponGroups:
-    value:
-      - close
-      - hammers
+    - close
+    - hammers
   weaponSubtype: 1h
   weight:
     value: 2

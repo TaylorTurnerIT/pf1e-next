@@ -37,8 +37,7 @@ system:
       originally cast. The wind continues back and forth in this way until the
       duration ends or the spell is dismissed.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

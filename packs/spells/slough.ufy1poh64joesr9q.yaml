@@ -39,8 +39,7 @@ system:
       damage is fully healed, its skin becomes intact once again and the
       penalties end.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 5

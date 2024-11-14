@@ -33,8 +33,7 @@ system:
       prone by tremors. This spell is effective only when cast on an area of
       dirt, earth, sand, or stone.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 7

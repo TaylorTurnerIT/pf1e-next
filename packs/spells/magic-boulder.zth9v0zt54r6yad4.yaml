@@ -36,8 +36,7 @@ system:
       boulder's damage increases by one step, and the boulder gains a +1
       enhancement bonus on attack and damage rolls.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       cleric: 2

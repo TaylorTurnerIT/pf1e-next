@@ -47,8 +47,7 @@ system:
       human, and can knock away unattended objects weighing up to 10 pounds if
       that amount of force could normally do so.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 2

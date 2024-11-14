@@ -43,8 +43,7 @@ system:
       you gain an additional +1 insight bonus. This bonus increases by +1 for
       every five caster levels above 5th you possess (maximum +4).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -66,6 +65,5 @@ system:
     - id: PZO1118
       pages: '246'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

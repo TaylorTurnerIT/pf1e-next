@@ -31,8 +31,7 @@ system:
       spell, the target cannot be the target of another spell that has the word
       “litany” in the title.</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       inquisitor: 2

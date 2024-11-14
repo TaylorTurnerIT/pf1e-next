@@ -51,9 +51,8 @@ system:
       peril</i> or <i>find traps</i>) from alerting the affected character to
       danger.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -69,6 +68,5 @@ system:
       pages: '108'
   sr: false
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

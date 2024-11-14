@@ -66,9 +66,8 @@ system:
       following: one bebilith, one vrock, 1d3 shadow demons, 1d3 succubi, 1d4+1
       babaus, or 1d4+1 brimoraksB6.</p>
   descriptors:
-    value:
-      - chaotic
-      - evil
+    - chaotic
+    - evil
   learnedAt:
     class:
       arcanist: 8
@@ -84,6 +83,5 @@ system:
       pages: 185, 48
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

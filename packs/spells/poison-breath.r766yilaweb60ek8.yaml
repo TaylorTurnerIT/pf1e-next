@@ -36,8 +36,7 @@ system:
       everyone caught in the area to a deadly <i>poison</i>, as per the
       <i>poison</i> spell.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       cleric: 7

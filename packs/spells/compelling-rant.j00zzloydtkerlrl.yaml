@@ -81,6 +81,5 @@ system:
       pages: '111'
   sr: false
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

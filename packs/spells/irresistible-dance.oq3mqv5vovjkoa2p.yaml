@@ -36,8 +36,7 @@ system:
       its turn. A successful Will save reduces the duration of this effect to 1
       round.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Fey: 8
@@ -60,6 +59,5 @@ system:
     - id: PZO1110
       pages: '303'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

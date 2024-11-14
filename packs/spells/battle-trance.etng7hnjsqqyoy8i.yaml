@@ -37,9 +37,8 @@ system:
       You must make a DC 20 concentration check to cast spells, and all other
       concentration checks to cast spells have a -5 penalty.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 3
@@ -58,6 +57,5 @@ system:
     - id: PZO1121
       pages: '58'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

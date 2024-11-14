@@ -34,8 +34,7 @@ system:
       (as <i>dispel</i> magic). Creatures in the area must make a Fortitude save
       or become fatigued.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 2

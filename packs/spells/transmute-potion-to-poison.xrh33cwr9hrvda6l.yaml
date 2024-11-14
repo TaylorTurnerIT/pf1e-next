@@ -32,8 +32,7 @@ system:
       minute per caster level it becomes inert. You can only create one dose of
       poison in this way per casting of this spell.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 2

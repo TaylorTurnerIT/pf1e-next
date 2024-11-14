@@ -38,9 +38,8 @@ system:
       under the effect of spells such as <i>true seeing</i> that automatically
       pierce illusions are not subject to this effect.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - pain
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       antipaladin: 2

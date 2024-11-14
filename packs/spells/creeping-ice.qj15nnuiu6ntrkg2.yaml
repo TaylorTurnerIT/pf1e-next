@@ -46,8 +46,7 @@ system:
       creature must choose whether it moves onto the sheet of ice, is knocked
       prone on the sheet of ice, or is bull rushed into an adjacent square.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 4

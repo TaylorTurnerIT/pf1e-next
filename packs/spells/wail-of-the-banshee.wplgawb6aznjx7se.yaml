@@ -32,9 +32,8 @@ system:
       damage per caster level. Creatures closest to the point of origin are
       affected first.</p>
   descriptors:
-    value:
-      - death
-      - sonic
+    - death
+    - sonic
   learnedAt:
     bloodline:
       Ghoul: 9

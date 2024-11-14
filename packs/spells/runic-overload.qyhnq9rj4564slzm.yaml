@@ -42,8 +42,7 @@ system:
       runes; targeted runes continue to function normally. Mundane runes, such
       as ones in writing or runic tattoos, cannot be affected by this spell.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 5

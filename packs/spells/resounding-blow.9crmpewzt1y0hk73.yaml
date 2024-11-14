@@ -39,8 +39,7 @@ system:
       if your weapon leaves your hand.</p><p><i>Resounding blow</i> stacks with
       the <i>thundering</i> weapon property.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       antipaladin: 4

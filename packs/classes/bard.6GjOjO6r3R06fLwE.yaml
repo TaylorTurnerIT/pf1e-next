@@ -4,9 +4,8 @@ img: systems/pf1/icons/items/inventory/lute.jpg
 name: Bard
 system:
   armorProf:
-    value:
-      - lgt
-      - shl
+    - lgt
+    - shl
   bab: med
   casting:
     ability: cha
@@ -126,13 +125,11 @@ system:
   tag: bard
   wealth: 3d6 * 10
   weaponProf:
-    custom:
-      - Longsword
-      - Rapier
-      - Sap
-      - Shortsword
-      - Shortbow
-      - Whip
-    value:
-      - simple
+    - simple
+    - Longsword
+    - Rapier
+    - Sap
+    - Shortsword
+    - Shortbow
+    - Whip
 type: class

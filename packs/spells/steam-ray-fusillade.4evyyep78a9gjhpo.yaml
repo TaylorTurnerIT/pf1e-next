@@ -33,9 +33,8 @@ system:
       resistance negates  them) except that they work both underwater and above
       water without a caster level check for being a fire spell.</p>
   descriptors:
-    value:
-      - fire
-      - water
+    - fire
+    - water
   learnedAt:
     class:
       arcanist: 7

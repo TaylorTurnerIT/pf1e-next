@@ -57,8 +57,7 @@ system:
       water.</p><p><i>Heat metal</i> counters and dispels <i>chill
       metal</i>.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       druid: 2

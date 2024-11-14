@@ -45,11 +45,10 @@ system:
       attention to an affected creature, the spell's haunt-like manifestation
       occurs during that round.</p>
   descriptors:
-    value:
-      - emotion
-      - evil
-      - fear
-      - mindAffecting
+    - emotion
+    - evil
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2
@@ -63,6 +62,5 @@ system:
     - id: PZO9471
       pages: '29'
   subschool:
-    value:
-      - haunted
+    - haunted
 type: spell

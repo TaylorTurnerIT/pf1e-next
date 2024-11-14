@@ -5,11 +5,10 @@ name: Antipaladin
 system:
   alignment: Chaotic evil
   armorProf:
-    value:
-      - lgt
-      - med
-      - hvy
-      - shl
+    - lgt
+    - med
+    - hvy
+    - shl
   bab: high
   casting:
     ability: cha
@@ -105,7 +104,6 @@ system:
   tag: antipaladin
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

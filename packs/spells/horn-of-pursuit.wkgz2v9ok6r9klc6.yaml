@@ -28,8 +28,7 @@ system:
       point during the spell's duration as a free action, and each sounding can
       be short or long, allowing you to send very simple coded messages.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 1

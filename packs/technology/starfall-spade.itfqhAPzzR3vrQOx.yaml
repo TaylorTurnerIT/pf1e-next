@@ -101,10 +101,9 @@ system:
     per: charges
     value: 10
   weaponGroups:
-    value:
-      - double
-      - monk
-      - polearms
+    - double
+    - monk
+    - polearms
   weaponSubtype: 2h
   weight:
     value: 12

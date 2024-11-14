@@ -42,8 +42,7 @@ system:
       destroyed before the target <em>teleport</em>s, the spell ends and the
       <em>teleport</em> doesn't occur.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 6
@@ -58,6 +57,5 @@ system:
     - id: PZO1117
       pages: '224'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

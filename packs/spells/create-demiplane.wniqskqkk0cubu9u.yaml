@@ -99,6 +99,5 @@ system:
       pages: 214
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

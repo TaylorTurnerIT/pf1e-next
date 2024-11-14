@@ -57,8 +57,7 @@ system:
       be cast in combination with other spells that hide or garble text, such as
       secret page.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3
@@ -78,6 +77,5 @@ system:
       pages: '339'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

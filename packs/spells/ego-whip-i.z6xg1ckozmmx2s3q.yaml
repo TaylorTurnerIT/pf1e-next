@@ -34,9 +34,8 @@ system:
       save negates the staggered effect and reduces the duration of the penalty
       to 1 round.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     bloodline:
       Psychic: 3
@@ -48,6 +47,5 @@ system:
     - id: PZO1132
       pages: '169'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

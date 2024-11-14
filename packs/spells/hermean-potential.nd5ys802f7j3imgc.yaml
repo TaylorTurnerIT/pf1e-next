@@ -39,8 +39,7 @@ system:
       potential</i> is countered and dispelled by <i>ill</i> omenAPG, but does
       not itself counter or dispel <i>ill</i> omen.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       medium: 1
@@ -55,6 +54,5 @@ system:
       pages: '31'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

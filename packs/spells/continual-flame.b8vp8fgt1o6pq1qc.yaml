@@ -31,8 +31,7 @@ system:
       covered and hidden but not smothered or quenched.</p><p>Light spells
       counter and dispel <i>darkness</i> spells of an equal or lower level.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       adept: 3

@@ -50,8 +50,7 @@ system:
       is shaped so it can hold the creatures. Creatures can avoid entrapment
       with successful Reflex saves.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     bloodline:
       Shaitan: 5
@@ -83,6 +82,5 @@ system:
       pages: '367'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

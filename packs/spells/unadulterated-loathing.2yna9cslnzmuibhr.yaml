@@ -39,9 +39,8 @@ system:
       effect.</p><p><i>Unadulterated loathing</i> counters <i>reckless
       infatuation</i>.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2
@@ -59,6 +58,5 @@ system:
     - id: PZO1117
       pages: '244'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

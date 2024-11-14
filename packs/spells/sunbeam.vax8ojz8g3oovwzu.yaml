@@ -47,8 +47,7 @@ system:
       deals damage to fungi, mold, oozes, and slimes just as if they were undead
       creatures.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       druid: 7

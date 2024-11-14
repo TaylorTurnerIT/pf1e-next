@@ -44,8 +44,7 @@ system:
   price: 20
   subType: exotic
   weaponGroups:
-    value:
-      - flails
+    - flails
   weaponSubtype: 1h
   weight:
     value: 10

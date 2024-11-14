@@ -55,8 +55,7 @@ system:
   tags:
     - Gnomish
   weaponGroups:
-    value:
-      - hammers
+    - hammers
   weaponSubtype: 2h
   weight:
     value: 15

@@ -39,8 +39,7 @@ system:
       of a permanent mindscape can come and go using the
       @Compendium[pf1.spells.90xaelj2ncuzq62n]{mindscape door} spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -54,6 +53,5 @@ system:
     - id: PZO1132
       pages: '163'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

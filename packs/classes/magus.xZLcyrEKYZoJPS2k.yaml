@@ -4,8 +4,7 @@ img: systems/pf1/icons/spells/enchant-magenta-3.jpg
 name: Magus
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   casting:
     ability: int
@@ -103,7 +102,6 @@ system:
   tag: magus
   wealth: 4d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

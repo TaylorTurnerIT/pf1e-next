@@ -18,9 +18,7 @@ system:
       target: skill.ste
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - goblinoid
+    - goblinoid
   description:
     value: >-
       <h2>Starting
@@ -58,9 +56,8 @@ system:
       checks.</li></ul><h3>Senses Racial Traits</h3><ul><li><b>Darkvision:</b>
       Hobgoblins can see perfectly in the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - common
-      - goblin
+    - common
+    - goblin
   sources:
     - id: PZO9280
       pages: '244'

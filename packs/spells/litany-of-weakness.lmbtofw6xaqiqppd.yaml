@@ -29,8 +29,7 @@ system:
       cannot be the target of another spell that has the word "litany" in the
       title.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       antipaladin: 1

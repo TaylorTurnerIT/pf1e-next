@@ -45,8 +45,7 @@ system:
       <i>keen</i> properties have no effect if the target makes its disbelief
       save.  The spell ends if the weapon leaves your possession.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 1
@@ -61,6 +60,5 @@ system:
     - id: PZO1117
       pages: '237'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

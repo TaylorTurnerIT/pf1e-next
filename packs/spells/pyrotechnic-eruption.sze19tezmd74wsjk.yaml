@@ -43,8 +43,7 @@ system:
       saving throw and can begin to attempt Reflex saves starting on its next
       turn.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 4

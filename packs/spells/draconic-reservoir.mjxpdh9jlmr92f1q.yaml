@@ -51,8 +51,7 @@ system:
       <em>draconic reservoir</em> absorbs damage until it reaches its maximum
       limit.</p>
   descriptors:
-    custom:
-      - acid, cold, electricity, or fire
+    - acid, cold, electricity, or fire
   learnedAt:
     class:
       alchemist: 3

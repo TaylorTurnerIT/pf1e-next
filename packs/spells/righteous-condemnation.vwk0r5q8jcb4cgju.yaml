@@ -38,9 +38,8 @@ system:
       components stack (therefore, a chaotic evil spellcaster would take a -8
       penalty).</p>
   descriptors:
-    value:
-      - good
-      - lawful
+    - good
+    - lawful
   learnedAt:
     class:
       cleric: 3

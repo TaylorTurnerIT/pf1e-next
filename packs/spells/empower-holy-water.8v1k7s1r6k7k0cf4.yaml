@@ -36,8 +36,7 @@ system:
       additional damage is positive energy damage, and has no effect on living
       creatures.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       alchemist: 2

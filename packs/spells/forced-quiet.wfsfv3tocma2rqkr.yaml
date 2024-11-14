@@ -34,8 +34,7 @@ system:
       against sonic effects. The target gains a +4 circumstance bonus on Stealth
       checks.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 1

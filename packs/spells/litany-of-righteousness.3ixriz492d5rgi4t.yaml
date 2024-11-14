@@ -39,9 +39,8 @@ system:
       be the target of another spell that has the word "litany" in the
       title.</p>
   descriptors:
-    value:
-      - good
-      - languageDependent
+    - good
+    - languageDependent
   learnedAt:
     class:
       inquisitor: 3

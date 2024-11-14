@@ -57,8 +57,7 @@ system:
       tornado (175+ mph) destroys all nonfortified buildings and often uproots
       large trees.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       druid: 5

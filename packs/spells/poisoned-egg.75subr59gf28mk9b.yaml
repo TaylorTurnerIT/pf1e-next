@@ -35,8 +35,7 @@ system:
       the wielder has no chance of poisoning herself, as though she had the
       poison use class feature.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 1

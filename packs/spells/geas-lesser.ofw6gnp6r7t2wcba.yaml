@@ -48,10 +48,9 @@ system:
       <em>miracle</em>, or <em>wish</em>. <em>Dispel magic</em> does not affect
       a <em>lesser geas</em>.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
-      - curse
+    - languageDependent
+    - mindAffecting
+    - curse
   learnedAt:
     class:
       arcanist: 4
@@ -69,6 +68,5 @@ system:
     - id: PZO1110
       pages: '288'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

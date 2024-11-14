@@ -34,8 +34,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.hk3xhc08blqzniv0]{daze}, except as noted
       above.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -57,6 +56,5 @@ system:
     - id: PZO1117
       pages: '216'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

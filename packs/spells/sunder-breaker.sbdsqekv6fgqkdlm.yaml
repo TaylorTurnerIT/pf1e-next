@@ -39,8 +39,7 @@ system:
       target counts as a magical trap and can be detected and disabled as
       such.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 1

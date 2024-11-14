@@ -73,6 +73,5 @@ system:
     - id: PZO1138
       pages: '184'
   subschool:
-    value:
-      - scrying
+    - scrying
 type: spell

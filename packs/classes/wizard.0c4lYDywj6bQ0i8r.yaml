@@ -77,10 +77,9 @@ system:
   tag: wizard
   wealth: 2d6 * 10
   weaponProf:
-    custom:
-      - Club
-      - Dagger
-      - Heavy Crossbow
-      - Light Crossbow
-      - Quarterstaff
+    - Club
+    - Dagger
+    - Heavy Crossbow
+    - Light Crossbow
+    - Quarterstaff
 type: class

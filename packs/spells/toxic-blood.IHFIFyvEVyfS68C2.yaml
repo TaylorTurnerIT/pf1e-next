@@ -42,8 +42,7 @@ system:
       @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanency} spell cast by a
       caster of 11th level or higher, at a cost of 7,500 gp.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 3

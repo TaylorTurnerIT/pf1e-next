@@ -35,8 +35,7 @@ system:
       that it affects multiple creatures and holds any living creature that
       fails its Will save.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 9
@@ -54,6 +53,5 @@ system:
     - id: PZO1110
       pages: '296'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

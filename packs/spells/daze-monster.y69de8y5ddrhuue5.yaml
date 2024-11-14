@@ -34,8 +34,7 @@ system:
       affect any one living creature of any type. Creatures of 7 or more HD are
       not affected.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -59,6 +58,5 @@ system:
     - id: PZO1110
       pages: '264'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

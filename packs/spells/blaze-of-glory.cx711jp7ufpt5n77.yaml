@@ -42,9 +42,8 @@ system:
       all allies and enemies within range are affected as if by the
       <i>prayer</i> spell for 1 round per caster level.</p>
   descriptors:
-    value:
-      - good
-      - mindAffecting
+    - good
+    - mindAffecting
   learnedAt:
     class:
       paladin: 4
@@ -54,6 +53,5 @@ system:
     - id: PZO1115
       pages: '205'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

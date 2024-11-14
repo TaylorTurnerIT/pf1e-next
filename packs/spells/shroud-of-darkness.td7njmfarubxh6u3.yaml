@@ -39,8 +39,7 @@ system:
       become supernaturally dark (as <i>darkness</i>, but even creatures with
       darkvision cannot see).</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       antipaladin: 4

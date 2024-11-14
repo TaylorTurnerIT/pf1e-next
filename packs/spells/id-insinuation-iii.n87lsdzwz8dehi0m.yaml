@@ -34,8 +34,7 @@ system:
       result of their confused conditions. You select which roll is used. This
       spell can be undercast.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 4
@@ -45,6 +44,5 @@ system:
     - id: PZO1132
       pages: '173'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

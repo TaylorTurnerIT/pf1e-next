@@ -39,8 +39,7 @@ system:
       burst</i> weapon special ability or any other effect that grants a weapon
       extra cold damage.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       cleric: 1

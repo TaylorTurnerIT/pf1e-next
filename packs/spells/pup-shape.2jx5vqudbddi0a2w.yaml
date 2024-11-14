@@ -62,6 +62,5 @@ system:
     - id: PZO1118
       pages: '240'
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

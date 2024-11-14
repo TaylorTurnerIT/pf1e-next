@@ -35,8 +35,7 @@ system:
       remaining duration to 0 minutes or less, the spell ends after that attack
       resolves.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       druid: 1
@@ -49,6 +48,5 @@ system:
       pages: '196'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

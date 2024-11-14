@@ -54,8 +54,7 @@ system:
       However, they and any other corpses in the wall revert back to inanimate
       corpses when the spell ends.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 6

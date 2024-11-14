@@ -29,9 +29,7 @@ system:
     - target: allSavingThrows
       text: +[[2]] Racial vs. Shadow Subschool
   creatureSubtypes:
-    custom: []
-    value:
-      - wayang
+    - wayang
   description:
     value: >-
       <h2>Starting
@@ -90,10 +88,8 @@ system:
       from positive energy and healing damage from negative energy. This ability
       lasts for 1 minute once activated.</li></ul>
   languages:
-    custom:
-      - Wayang
-    value:
-      - common
+    - common
+    - Wayang
   size: sm
   sources:
     - id: PZO9280

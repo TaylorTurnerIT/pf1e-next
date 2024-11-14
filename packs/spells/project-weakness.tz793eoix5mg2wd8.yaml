@@ -36,9 +36,8 @@ system:
       vampire (such as fast healing or requiring special ways to be permanently
       killed), only the penalties.</p>
   descriptors:
-    value:
-      - curse
-      - evil
+    - curse
+    - evil
   learnedAt:
     class:
       arcanist: 4

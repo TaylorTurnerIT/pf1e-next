@@ -43,8 +43,7 @@ system:
       physical substance and cannot exert any force on corporeal creatures or
       objects. It disperses if it exceeds the spell's range.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 2

@@ -42,8 +42,7 @@ system:
       opponent unless you cause the illusion to react appropriately or instruct
       it to do so. Its AC is equal to 10 + the level of this spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -62,6 +61,5 @@ system:
     - id: PZO1134
       pages: '204'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

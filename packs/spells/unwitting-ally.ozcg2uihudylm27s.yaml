@@ -34,8 +34,7 @@ system:
       takes no other hostile action against your enemies due to this spell's
       effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 0
@@ -48,8 +47,7 @@ system:
     - id: PZO1115
       pages: '253'
   subschool:
-    value:
-      - charm
+    - charm
   uses:
     autoDeductChargesCost: '0'
 type: spell

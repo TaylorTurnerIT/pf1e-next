@@ -38,8 +38,7 @@ system:
       multiple forms of mental control (<i>Pathfinder RPG Core Rulebook</i>
       209).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -58,6 +57,5 @@ system:
     - id: PZO9292
       pages: '60'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

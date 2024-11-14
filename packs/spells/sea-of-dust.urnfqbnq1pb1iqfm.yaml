@@ -56,8 +56,7 @@ system:
       region. If the spell is cast on an island, the effects of the spell extend
       to the shore but not beyond.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       druid: 9

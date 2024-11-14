@@ -45,8 +45,7 @@ system:
       <i>freedom of movement</i> and creatures with the air subtype are
       unaffected by a <i>river of wind</i>.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

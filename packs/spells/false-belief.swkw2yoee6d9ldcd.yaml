@@ -34,8 +34,7 @@ system:
       detect lies or force the target to speak the truth (as the subject
       understands it) don't detect the falsehood.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -50,6 +49,5 @@ system:
     - id: PZO1134
       pages: '214'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

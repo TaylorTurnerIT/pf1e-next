@@ -35,8 +35,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.3plb67e51webutdz]{sleep}, except that it
       affects 10 HD of targets.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Dreamspun: 3
@@ -60,6 +59,5 @@ system:
     - id: PZO1110
       pages: '265'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -54,9 +54,8 @@ system:
       a curse, and until its duration expires, it can be removed only by
       <i>remove curse</i> or similar magic.</p>
   descriptors:
-    value:
-      - curse
-      - mindAffecting
+    - curse
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -78,6 +77,5 @@ system:
     - id: PZO1134
       pages: '222'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

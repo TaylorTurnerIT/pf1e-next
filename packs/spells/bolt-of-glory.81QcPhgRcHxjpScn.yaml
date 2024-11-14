@@ -37,8 +37,7 @@ system:
       undead, and natives of the Negative Energy Plane take 1d6 points of damage
       per level (maximum 15d6). All other creatures take no damage.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     domain:
       Glory: 6

@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Rogue
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   classSkills:
     acr: true
@@ -95,12 +94,10 @@ system:
   tag: rogue
   wealth: 4d6 * 10
   weaponProf:
-    custom:
-      - Hand Crossbow
-      - Rapier
-      - Sap
-      - Shortbow
-      - Shortsword
-    value:
-      - simple
+    - simple
+    - Hand Crossbow
+    - Rapier
+    - Sap
+    - Shortbow
+    - Shortsword
 type: class

@@ -40,9 +40,8 @@ system:
       save to cast a spell allows a creature to continue casting cold spells in
       the area for the spell's remainder.</p>
   descriptors:
-    value:
-      - fire
-      - good
+    - fire
+    - good
   learnedAt:
     class:
       bard: 2

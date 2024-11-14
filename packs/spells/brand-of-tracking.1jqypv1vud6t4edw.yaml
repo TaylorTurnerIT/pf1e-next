@@ -51,8 +51,7 @@ system:
       removes a mark of justice (see page 312 of the <em>Pathfinder RPG
       Core</em> Rulebook).</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       inquisitor: 4

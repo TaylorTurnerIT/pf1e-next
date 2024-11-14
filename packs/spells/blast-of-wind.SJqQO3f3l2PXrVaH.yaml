@@ -42,8 +42,7 @@ system:
       treated as an additional size category smaller (to a maximum of three size
       categories smaller at 15th level).</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

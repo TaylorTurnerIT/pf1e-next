@@ -41,9 +41,8 @@ system:
       the affected creature attempts to return to the area or
       object.</p><p><i>Sympathy</i> counters and dispels <i>antipathy</i>.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -63,6 +62,5 @@ system:
     - id: PZO1110
       pages: '357'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

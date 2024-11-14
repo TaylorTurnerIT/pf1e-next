@@ -43,9 +43,8 @@ system:
       Influence</i> spell at a time; later castings of <i>Seeds of Influence</i>
       remove any previous casting.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -65,6 +64,5 @@ system:
     - id: PZO9292
       pages: '62'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

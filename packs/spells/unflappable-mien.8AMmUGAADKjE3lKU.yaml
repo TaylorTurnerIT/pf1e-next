@@ -41,8 +41,7 @@ system:
       spell, even though it is not a <em>divination</em> or
       <em>enchantment</em>.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3

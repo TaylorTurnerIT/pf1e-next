@@ -37,8 +37,7 @@ system:
       confused effect. You select which roll is used. This spell can be
       undercast.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 5
@@ -48,6 +47,5 @@ system:
     - id: PZO1132
       pages: '173'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

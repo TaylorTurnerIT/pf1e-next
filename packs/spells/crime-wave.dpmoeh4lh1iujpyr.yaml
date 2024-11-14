@@ -65,8 +65,7 @@ system:
       through the use of magic items or spells) do so instead of attempting a
       Stealth check.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 4
@@ -85,6 +84,5 @@ system:
     - id: PZO1134
       pages: '208'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -40,8 +40,7 @@ system:
       you end your turn more than 20 feet from the target or end your turn where
       your target cannot see you, this spell immediately ends.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -52,6 +51,5 @@ system:
     - id: PZO1138
       pages: '27'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

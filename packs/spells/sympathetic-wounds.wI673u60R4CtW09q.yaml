@@ -35,8 +35,7 @@ system:
       target, otherwise the spell fails. A creature can only be under the
       effects of one instance of this spell at a time.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 2

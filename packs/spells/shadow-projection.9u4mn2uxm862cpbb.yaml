@@ -38,8 +38,7 @@ system:
       hit points.</p><p>Your condition becomes dying, and you must begin making
       Constitution checks to stabilize.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 4

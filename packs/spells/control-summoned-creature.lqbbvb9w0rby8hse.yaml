@@ -36,8 +36,7 @@ system:
       original summoner. If the summoning spell ends before this spell ends, the
       remaining duration of this spell is lost.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -59,6 +58,5 @@ system:
     - id: PZO1117
       pages: '212'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

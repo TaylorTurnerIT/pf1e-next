@@ -43,8 +43,7 @@ system:
       extinguishing all nonmagical flames, dispersing clouds, and scattering
       unattended objects.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

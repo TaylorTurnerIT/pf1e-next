@@ -47,8 +47,7 @@ system:
       of a Brand of Conformity continues to function even when hidden or scraped
       away.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       inquisitor: 1

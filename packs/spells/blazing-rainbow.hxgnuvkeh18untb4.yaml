@@ -40,8 +40,7 @@ system:
       a penalty equal to your Wisdom modifier (minimum 1) checks, saves, and to
       their CMD to resist being moved from the bridge against their will.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       druid: 6

@@ -39,8 +39,7 @@ system:
       corruption</i>, while a casting of <i>miracle</i> or <i>wish</i> removes
       them all.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 2

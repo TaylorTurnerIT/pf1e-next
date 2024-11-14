@@ -32,8 +32,7 @@ system:
       attack must make a Fortitude save or be sickened for 1 minute. Creatures
       that are immune to disease are immune to this sickened effect.</p>
   descriptors:
-    value:
-      - disease
+    - disease
   learnedAt:
     class:
       alchemist: 2

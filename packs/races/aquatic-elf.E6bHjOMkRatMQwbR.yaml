@@ -31,10 +31,8 @@ system:
     - target: skill.spl
       text: +[[2]] to Identify Magic Items
   creatureSubtypes:
-    custom: []
-    value:
-      - elf
-      - aquatic
+    - elf
+    - aquatic
   description:
     value: >-
       <h2>Starting
@@ -94,9 +92,8 @@ system:
       Traits</h3><ul><li><strong>Amphibious</strong>: Aquatic elves can breathe
       both water and air.</li></ul>
   languages:
-    value:
-      - common
-      - elven
+    - common
+    - elven
   sources:
     - id: PZO9482
       pages: '4'
@@ -107,8 +104,7 @@ system:
     - Rare
     - Azlant
   weaponProf:
-    custom:
-      - Rapier
-      - Shortsword
-      - Trident
+    - Rapier
+    - Shortsword
+    - Trident
 type: race

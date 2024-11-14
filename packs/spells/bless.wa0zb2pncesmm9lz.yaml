@@ -32,8 +32,7 @@ system:
       morale bonus on attack rolls and on saving throws against fear
       effects.</p><p><i>Bless</i> counters and dispels <i>bane</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Celestial: 1
@@ -55,6 +54,5 @@ system:
     - id: PZO1110
       pages: '249'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -37,8 +37,7 @@ system:
       penalty on attack rolls, weapon damage rolls, ability checks, skill
       checks, and saving throws.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -56,6 +55,5 @@ system:
     - id: PZO1132
       pages: '179'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

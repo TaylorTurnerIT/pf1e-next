@@ -50,8 +50,7 @@ system:
       stays at rest and churns in place. An <em>aqueous orb</em> stops if it
       moves outside the spell's range.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     bloodline:
       Aquatic: 3
@@ -74,6 +73,5 @@ system:
       pages: '202'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

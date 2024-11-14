@@ -43,8 +43,7 @@ system:
       indicating it is no longer fascinated. If a creature's view of the symbol
       is completely blocked, it is immediately freed of the symbol's effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -70,6 +69,5 @@ system:
     - id: PZO9468
       pages: '26'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

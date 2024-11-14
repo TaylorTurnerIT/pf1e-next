@@ -35,8 +35,7 @@ system:
       from this spell dims to the brightness of a torch for the spell's
       remaining duration.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 4

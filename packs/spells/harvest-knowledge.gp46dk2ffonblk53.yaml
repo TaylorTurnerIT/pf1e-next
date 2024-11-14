@@ -45,8 +45,7 @@ system:
       an <i>iron flask</i> or the spell <i>trap the soul</i>, by touching the
       associated receptacle.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 4

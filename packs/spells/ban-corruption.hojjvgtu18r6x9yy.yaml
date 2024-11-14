@@ -42,8 +42,7 @@ system:
       renders a creature immune to the spell, even if it enters and exits the
       emanation several times.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 5

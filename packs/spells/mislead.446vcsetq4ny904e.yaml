@@ -72,7 +72,6 @@ system:
       pages: '315'
   sr: false
   subschool:
-    value:
-      - figment
-      - glamer
+    - figment
+    - glamer
 type: spell

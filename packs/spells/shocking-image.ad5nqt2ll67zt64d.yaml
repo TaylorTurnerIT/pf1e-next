@@ -32,8 +32,7 @@ system:
       target's spell resistance the first time you deal this electricity damage
       to it. Failure renders the target immune to damage from this spell.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 4
@@ -51,6 +50,5 @@ system:
       pages: '243'
   sr: false
   subschool:
-    value:
-      - figment
+    - figment
 type: spell

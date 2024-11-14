@@ -51,8 +51,7 @@ system:
       bog</em>. If cast on water, the water level within the affected area rises
       by 5 feet.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 6
@@ -70,6 +69,5 @@ system:
       pages: '27'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

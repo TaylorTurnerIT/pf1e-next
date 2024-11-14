@@ -23,9 +23,7 @@ system:
     - target: allSavingThrows
       text: +[[2]] Racial vs. Illusions
   creatureSubtypes:
-    custom:
-      - Strix
-    value: []
+    - Strix
   description:
     value: >-
       <h2>Starting
@@ -76,8 +74,7 @@ system:
       low-light vision, allowing them to see twice as far as humans in
       conditions of dim light.</li></ul>
   languages:
-    value:
-      - strix
+    - strix
   sources:
     - id: PZO9280
       pages: '249'

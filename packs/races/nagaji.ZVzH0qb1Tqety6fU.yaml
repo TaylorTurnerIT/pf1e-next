@@ -31,9 +31,7 @@ system:
     - target: skill.han
       text: +[[2]] Racial vs. Reptiles
   creatureSubtypes:
-    custom:
-      - Nagaji
-    value: []
+    - Nagaji
   description:
     value: >-
       <h2>Starting
@@ -79,10 +77,8 @@ system:
       <em>low-light vision</em> allowing them to see twice as far as
       <em>humans</em> in conditions of dim light.</li></ul>
   languages:
-    custom:
-      - Nagaji
-    value:
-      - common
+    - common
+    - Nagaji
   sources:
     - id: PZO9280
       pages: '246'

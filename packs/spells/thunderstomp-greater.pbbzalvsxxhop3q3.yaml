@@ -36,8 +36,7 @@ system:
       attempt the combat maneuver check, apply its result to each creature
       within the area.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 3

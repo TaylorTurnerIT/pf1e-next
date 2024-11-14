@@ -34,8 +34,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.zk334ykycwiwb0gn]{synesthesia}, except as
       noted above.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 5
@@ -46,6 +45,5 @@ system:
     - id: PZO1132
       pages: '188'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

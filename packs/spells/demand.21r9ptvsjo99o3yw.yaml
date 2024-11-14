@@ -45,8 +45,7 @@ system:
       the creature must be 25 words or less, including the <em>suggestion</em>.
       The creature can also give a short reply immediately.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -68,6 +67,5 @@ system:
     - id: PZO1110
       pages: '265'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

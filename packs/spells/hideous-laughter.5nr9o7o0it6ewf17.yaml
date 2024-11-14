@@ -41,8 +41,7 @@ system:
       whose type is different from the caster's receives a +4 bonus on its
       saving throw, because humor doesn't "translate" well.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Fey: 2
@@ -67,6 +66,5 @@ system:
     - id: PZO1110
       pages: '296'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -55,8 +55,7 @@ system:
       pages: '24'
   subType: exotic
   weaponGroups:
-    value:
-      - spears
+    - spears
   weaponSubtype: 2h
   weight:
     value: 9

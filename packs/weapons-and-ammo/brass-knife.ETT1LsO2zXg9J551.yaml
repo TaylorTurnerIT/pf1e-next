@@ -55,8 +55,7 @@ system:
     - id: PZO9422
       pages: '19'
   weaponGroups:
-    value:
-      - bladesLight
+    - bladesLight
   weight:
     value: 1
 type: weapon

@@ -48,8 +48,7 @@ system:
       within the acid or be destroyed. The walls of the pit are quite slippery
       and have a Climb DC of 30.</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       arcanist: 4
@@ -67,6 +66,5 @@ system:
       pages: '204'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

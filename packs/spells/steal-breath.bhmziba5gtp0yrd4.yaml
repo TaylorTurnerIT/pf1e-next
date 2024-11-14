@@ -37,8 +37,7 @@ system:
       moves out of range or line of effect to you, the spell immediately ends.
       This spell has no effect on creatures that do not need to breathe air.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 2

@@ -46,8 +46,7 @@ system:
       poison is harmlessly expelled from the target's mouth and cannot be used
       again.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 2

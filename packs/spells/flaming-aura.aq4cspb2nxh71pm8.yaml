@@ -39,8 +39,7 @@ system:
       castings of this spell stack; you can cast it once on yourself to gain the
       fire subtype, then again to manifest the aura of flames around you.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 4

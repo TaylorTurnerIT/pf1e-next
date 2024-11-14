@@ -37,8 +37,7 @@ system:
       to be staggered for 1 round.</p><p>If the attack is a critical hit, the
       target is staggered for 1 minute instead.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 2

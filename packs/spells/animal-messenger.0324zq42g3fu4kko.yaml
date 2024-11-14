@@ -44,8 +44,7 @@ system:
       or read any attached message (if it's written in a language he doesn't
       know, for example).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -64,6 +63,5 @@ system:
     - id: PZO1110
       pages: '241'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

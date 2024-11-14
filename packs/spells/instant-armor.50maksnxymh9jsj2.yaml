@@ -49,8 +49,7 @@ system:
       half-plate</i>, <i>+2 banded mail</i>, or <i>+3 chainmail</i>. You cannot
       replace these bonuses with armor special properties.<p></p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       cleric: 2
@@ -65,6 +64,5 @@ system:
       pages: '229'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

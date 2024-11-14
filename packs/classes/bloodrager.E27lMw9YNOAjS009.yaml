@@ -4,10 +4,9 @@ img: systems/pf1/icons/skills/red_12.jpg
 name: Bloodrager
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: high
   casting:
     ability: cha
@@ -96,7 +95,6 @@ system:
   tag: bloodrager
   wealth: 3d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

@@ -59,8 +59,7 @@ system:
       spell (and its associated spell effect) at a time. <i>Hallow</i> counters
       but does not dispel <i>unhallow</i>.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 5

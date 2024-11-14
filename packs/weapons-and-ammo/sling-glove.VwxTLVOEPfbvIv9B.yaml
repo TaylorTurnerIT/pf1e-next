@@ -53,8 +53,7 @@ system:
       pages: '5'
   subType: exotic
   weaponGroups:
-    value:
-      - thrown
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 2

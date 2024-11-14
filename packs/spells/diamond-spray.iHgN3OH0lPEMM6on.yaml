@@ -47,8 +47,7 @@ system:
       this spell bypasses up to 1 point of an object's hardness per 2 caster
       levels (maximum 10).</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 3

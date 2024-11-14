@@ -36,8 +36,7 @@ system:
       creatures and objects in adjacent squares, and those creatures and objects
       catch fire unless they succeed at Reflex saves.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 1

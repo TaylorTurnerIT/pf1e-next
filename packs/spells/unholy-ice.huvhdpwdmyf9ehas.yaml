@@ -32,10 +32,9 @@ system:
       @UUID[Compendium.pf1.spells.Item.7re5tyxfpphormys]{holy ice}, except it is
       made of frozen unholy water rather than holy water.</p>
   descriptors:
-    value:
-      - cold
-      - evil
-      - water
+    - cold
+    - evil
+    - water
   learnedAt:
     class:
       cleric: 5

@@ -36,8 +36,7 @@ system:
       coughing. The caster is immune to this poison effect, as are all creatures
       of the plant type.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       druid: 2

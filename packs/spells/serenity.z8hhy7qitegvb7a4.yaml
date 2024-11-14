@@ -39,9 +39,8 @@ system:
       taking the total defense action without triggering the spell's nonlethal
       damage.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -60,6 +59,5 @@ system:
     - id: PZO1117
       pages: '236'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

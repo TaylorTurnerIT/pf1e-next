@@ -41,8 +41,7 @@ system:
       blinded. Such a creature can reduce that damage by half (down to
       one-quarter of the roll) with a successful Will save.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 4

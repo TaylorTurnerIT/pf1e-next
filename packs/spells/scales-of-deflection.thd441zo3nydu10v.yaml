@@ -30,8 +30,7 @@ system:
       attack has been resolved, this spell is dismissed at the end of your next
       turn.</p>
   descriptors:
-    value:
-      - draconic
+    - draconic
   learnedAt:
     class:
       arcanist: 3

@@ -41,8 +41,7 @@ system:
       light end when the spell ends or when the creature is out of line of
       sight.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       alchemist: 4

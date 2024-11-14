@@ -36,9 +36,8 @@ system:
       cold damage and takes a -2 penalty on saving throws against spells with
       the cold descriptor for 1 round.</p>
   descriptors:
-    value:
-      - cold
-      - water
+    - cold
+    - water
   learnedAt:
     class:
       druid: 2
@@ -56,6 +55,5 @@ system:
       pages: '26'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

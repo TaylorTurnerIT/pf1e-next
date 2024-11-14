@@ -56,8 +56,7 @@ system:
       affected metal, making it float if unattended.</p><p><i>Chill metal</i>
       counters and dispels <i>heat metal</i>.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       druid: 2

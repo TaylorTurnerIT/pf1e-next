@@ -36,9 +36,8 @@ system:
       staggered for the remainder of the spell. A creature that makes its save
       is staggered for the first round and can act normally thereafter.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -57,6 +56,5 @@ system:
     - id: PZO1117
       pages: '249'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

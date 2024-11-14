@@ -39,8 +39,7 @@ system:
       or golden radiance equal to a torch for the spell's duration, though you
       can dismiss the glow effect as a free action.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 5
@@ -56,6 +55,5 @@ system:
     - id: PZO9202
       pages: '21'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

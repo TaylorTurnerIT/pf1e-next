@@ -35,8 +35,7 @@ system:
       <i>permanency</i> spell by a caster of 9th level or higher for the cost of
       500 gp.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 1

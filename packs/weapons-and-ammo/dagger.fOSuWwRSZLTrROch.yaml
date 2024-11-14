@@ -79,10 +79,9 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - bladesLight
-      - thrown
-      - tribal
+    - bladesLight
+    - thrown
+    - tribal
   weight:
     value: 1
 type: weapon

@@ -48,8 +48,7 @@ system:
       pages: '8'
   subType: martial
   weaponGroups:
-    value:
-      - bladesHeavy
+    - bladesHeavy
   weaponSubtype: 1h
   weight:
     value: 4

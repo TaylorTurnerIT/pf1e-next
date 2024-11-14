@@ -44,8 +44,7 @@ system:
       cannot push aside unwilling creatures or batter down large obstacles. A
       <i>flaming sphere</i> winks out if it exceeds the spell's range.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 2

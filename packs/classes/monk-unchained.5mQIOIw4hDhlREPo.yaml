@@ -95,22 +95,21 @@ system:
   tag: monkUnchained
   wealth: 1d6 * 10
   weaponProf:
-    custom:
-      - Club
-      - Light Crossbow
-      - Heavy Crossbow
-      - Dagger
-      - Handaxe
-      - Javelin
-      - Kama
-      - Nunchaku
-      - Quarterstaff
-      - Sai
-      - Shortsword
-      - Shortspear
-      - Shuriken
-      - Siangham
-      - Sling
-      - Spear
-      - Monk Quality
+    - Club
+    - Light Crossbow
+    - Heavy Crossbow
+    - Dagger
+    - Handaxe
+    - Javelin
+    - Kama
+    - Nunchaku
+    - Quarterstaff
+    - Sai
+    - Shortsword
+    - Shortspear
+    - Shuriken
+    - Siangham
+    - Sling
+    - Spear
+    - Monk Quality
 type: class

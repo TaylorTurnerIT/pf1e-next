@@ -34,8 +34,7 @@ system:
       final wing, you become immune to fire damage for 1 additional minute,
       after which the effects of this spell end.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       cleric: 3

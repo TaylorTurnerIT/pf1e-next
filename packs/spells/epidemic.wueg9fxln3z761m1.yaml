@@ -39,9 +39,8 @@ system:
       a length of time equal to the disease's frequency, and can continue to
       infect others during this time.</p>
   descriptors:
-    value:
-      - disease
-      - evil
+    - disease
+    - evil
   learnedAt:
     class:
       arcanist: 7

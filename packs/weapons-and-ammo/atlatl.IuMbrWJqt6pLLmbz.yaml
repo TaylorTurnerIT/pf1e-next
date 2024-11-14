@@ -53,8 +53,7 @@ system:
       pages: '0'
   subType: martial
   weaponGroups:
-    value:
-      - thrown
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 2

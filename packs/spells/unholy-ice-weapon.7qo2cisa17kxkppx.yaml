@@ -31,10 +31,9 @@ system:
       except the weapon is made of frozen unholy water, and instead deals
       additional damage to creatures that are susceptible to unholy water.</p>
   descriptors:
-    value:
-      - cold
-      - evil
-      - water
+    - cold
+    - evil
+    - water
   learnedAt:
     class:
       cleric: 2

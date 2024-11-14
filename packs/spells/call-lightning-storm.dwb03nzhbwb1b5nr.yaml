@@ -78,8 +78,7 @@ system:
       that each bolt deals 5d6 points of electricity damage (or 5d10 if created
       outdoors in a stormy area), and you may call a maximum of 15 bolts.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     bloodline:
       Starsoul: 4

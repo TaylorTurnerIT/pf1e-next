@@ -34,8 +34,7 @@ system:
       per day, no matter how many times it bites your target or how many
       different cursed targets it bites.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 2

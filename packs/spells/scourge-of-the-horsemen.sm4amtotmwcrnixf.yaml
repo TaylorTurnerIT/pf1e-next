@@ -34,9 +34,8 @@ system:
       negative levels, and take 1d6 points of acid damage per caster level
       (maximum 20d6).</p>
   descriptors:
-    value:
-      - acid
-      - evil
+    - acid
+    - evil
   learnedAt:
     class:
       arcanist: 9

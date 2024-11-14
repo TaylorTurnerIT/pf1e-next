@@ -47,9 +47,8 @@ system:
       viewer mistakes <i>poisonous balm</i>'s aura as the lingering aura of an
       instantaneous effect.</p>
   descriptors:
-    value:
-      - poison
-      - ruse
+    - poison
+    - ruse
   learnedAt:
     class:
       cleric: 4
@@ -66,6 +65,5 @@ system:
     - id: PZO1134
       pages: '222'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

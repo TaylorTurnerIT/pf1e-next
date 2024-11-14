@@ -50,9 +50,8 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - hammers
-      - tribal
+    - hammers
+    - tribal
   weaponSubtype: 2h
   weight:
     value: 8

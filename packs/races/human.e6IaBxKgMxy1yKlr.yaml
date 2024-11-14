@@ -14,9 +14,7 @@ system:
       target: bonusSkillRanks
       type: untyped
   creatureSubtypes:
-    custom: []
-    value:
-      - human
+    - human
   description:
     value: >-
       <h2>Starting
@@ -55,8 +53,7 @@ system:
       additional skill rank at first level and one additional rank whenever they
       gain a level.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1110
       pages: '27'

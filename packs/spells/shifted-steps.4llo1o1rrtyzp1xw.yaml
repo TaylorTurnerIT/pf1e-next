@@ -44,8 +44,7 @@ system:
       sound, and any creature that interacts with the illusion receives a Will
       save to disbelieve the glamer.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       alchemist: 2
@@ -70,6 +69,5 @@ system:
       pages: '225'
   sr: false
   subschool:
-    value:
-      - glamer
+    - glamer
 type: spell

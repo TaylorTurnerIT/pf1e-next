@@ -44,8 +44,7 @@ system:
       the trance. It is defenseless both physically and mentally (always failing
       any saving throw) while in the trance.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Dreamspun: 5
@@ -70,6 +69,5 @@ system:
     - id: PZO1110
       pages: '274'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

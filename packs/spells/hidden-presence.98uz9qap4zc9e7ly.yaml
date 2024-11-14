@@ -45,8 +45,7 @@ system:
       object the target can see-the target immediately receives a new saving
       throw.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -66,6 +65,5 @@ system:
     - id: PZO1134
       pages: '216'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

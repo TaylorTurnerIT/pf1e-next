@@ -38,8 +38,7 @@ system:
       way is not an action, but you must be conscious and aware of the attack to
       do so.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       alchemist: 2

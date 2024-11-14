@@ -52,8 +52,7 @@ system:
       exposure to the sun, wind, and normal drainage.</p><p><i>Transmute rock to
       mud</i> counters and dispels <i>transmute mud to rock</i>.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     bloodline:
       Kobold: 5

@@ -57,9 +57,8 @@ system:
       @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{remove curse} negate this
       spell if successfully cast before the target dies.</p>
   descriptors:
-    value:
-      - curse
-      - evil
+    - curse
+    - evil
   learnedAt:
     class:
       antipaladin: 4

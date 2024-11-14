@@ -43,8 +43,7 @@ system:
       You must make all decisions involving triggering when you cast
       <em>contingent venom</em>, and you can't change those decisions later.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 4

@@ -36,8 +36,7 @@ system:
       hallucination}, except that the phantasm you create can also include
       olfactory, tactile, and thermal effects.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -57,6 +56,5 @@ system:
     - id: PZO1134
       pages: '206'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

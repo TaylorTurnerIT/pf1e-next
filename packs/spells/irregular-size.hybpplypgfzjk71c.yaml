@@ -34,8 +34,7 @@ system:
       the damage dealt by those attacks decreases as though the target were one
       size category smaller than its actual size.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 3

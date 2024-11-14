@@ -39,8 +39,7 @@ system:
       <i>aphasia</i>. Oracles with the <i>tongues</i> curse ignore
       <i>aphasia</i> in combat.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -56,6 +55,5 @@ system:
     - id: PZO1134
       pages: '204'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

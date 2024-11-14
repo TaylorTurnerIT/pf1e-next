@@ -33,9 +33,8 @@ system:
       ask one question per caster level and the spell deals damage equal to 1d8
       points plus your Wisdom bonus if the target doesn't answer a question.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       inquisitor: 4

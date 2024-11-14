@@ -41,8 +41,7 @@ system:
       not dazed. They can reduce the damage in half again (down to one-quarter
       of the roll) with a successful Will save.</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       cleric: 4

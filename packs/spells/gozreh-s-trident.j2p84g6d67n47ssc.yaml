@@ -34,8 +34,7 @@ system:
       your Strength modifier does not apply to the damage. The bolt can ignite
       combustible materials such as parchment, straw, dry sticks, and cloth.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       bloodrager: 2

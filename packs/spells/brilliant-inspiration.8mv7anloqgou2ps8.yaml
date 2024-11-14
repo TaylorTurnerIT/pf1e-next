@@ -34,8 +34,7 @@ system:
       it rolls two d20s and takes the better result. If any roll is a natural
       20, the spell's effect ends-your brilliant advice is spent.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       bard: 6

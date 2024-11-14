@@ -64,9 +64,8 @@ system:
       the spell ceases, the affected creatures continue to stay near you until
       the effects of the spell wear off.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       bard: 6
@@ -79,6 +78,5 @@ system:
     - id: PZO1115
       pages: '236'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

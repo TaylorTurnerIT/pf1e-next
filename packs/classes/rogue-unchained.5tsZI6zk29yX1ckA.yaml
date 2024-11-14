@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Rogue (Unchained)
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   classSkills:
     acr: true
@@ -103,12 +102,10 @@ system:
   tag: rogueUnchained
   wealth: 4d6 * 10
   weaponProf:
-    custom:
-      - Hand Crossbow
-      - Rapier
-      - Sap
-      - Shortsword
-      - Shortbow
-    value:
-      - simple
+    - simple
+    - Hand Crossbow
+    - Rapier
+    - Sap
+    - Shortsword
+    - Shortbow
 type: class

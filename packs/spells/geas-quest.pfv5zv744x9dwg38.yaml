@@ -39,10 +39,9 @@ system:
       sorcerers, and wizards usually refer to this spell as <em>geas,</em> while
       clerics call the same spell quest.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
-      - curse
+    - languageDependent
+    - mindAffecting
+    - curse
   learnedAt:
     class:
       arcanist: 6
@@ -69,6 +68,5 @@ system:
     - id: PZO1110
       pages: '288'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

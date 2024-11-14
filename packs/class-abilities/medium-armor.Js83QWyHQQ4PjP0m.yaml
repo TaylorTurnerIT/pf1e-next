@@ -5,8 +5,7 @@ name: Medium Armor
 system:
   abilityType: ex
   armorProf:
-    value:
-      - med
+    - med
   associations:
     classes:
       - Magus

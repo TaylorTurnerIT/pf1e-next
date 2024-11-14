@@ -41,8 +41,7 @@ system:
       penalties for underwater combat. The wall blocks gases and liquids and
       prevents water from mixing at its edges.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 4
@@ -61,6 +60,5 @@ system:
     - id: PZO9280
       pages: '223'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

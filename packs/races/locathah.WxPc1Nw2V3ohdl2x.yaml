@@ -24,9 +24,7 @@ system:
   classSkills:
     swm: true
   creatureSubtypes:
-    custom: []
-    value:
-      - aquatic
+    - aquatic
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Scores</strong>: +2
@@ -51,9 +49,8 @@ system:
       Traits</h3><ul><li><strong>Amphibious</strong>: Locathahs have the
       <em>aquatic</em> subtype but can breathe both water and air.</li></ul>
   languages:
-    value:
-      - common
-      - aquan
+    - common
+    - aquan
   sources:
     - id: PZO9482
       pages: '10'

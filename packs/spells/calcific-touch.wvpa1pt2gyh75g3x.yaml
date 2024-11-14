@@ -36,8 +36,7 @@ system:
       permanently. <i>Break enchantment</i>, <i>restoration</i>, <i>or stone to
       flesh</i> can reverse the effects of <i>calcific touch</i>.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 4

@@ -32,8 +32,7 @@ system:
       <p>As @UUID[Compendium.pf1.spells.Item.mjddoap3a58b2bux]{sanctify armor},
       except you gain DR 5/good when using your judgment or smite ability.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3

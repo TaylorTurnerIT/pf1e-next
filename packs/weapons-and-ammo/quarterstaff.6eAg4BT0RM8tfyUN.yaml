@@ -50,9 +50,8 @@ system:
     - id: PZO1123
       pages: '17'
   weaponGroups:
-    value:
-      - double
-      - monk
+    - double
+    - monk
   weaponSubtype: 2h
   weight:
     value: 4

@@ -56,8 +56,7 @@ system:
       shadow transmutation</em>, and a creature with the shapechanger subtype
       can revert to its natural form as a standard action.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       alchemist: 6
@@ -80,6 +79,5 @@ system:
     - id: PZO9466
       pages: '30'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

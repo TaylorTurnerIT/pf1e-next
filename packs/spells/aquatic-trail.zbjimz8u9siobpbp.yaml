@@ -38,8 +38,7 @@ system:
       making this spell even more useful than normal in the Abyssal and
       Abaddonian zones.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       druid: 3

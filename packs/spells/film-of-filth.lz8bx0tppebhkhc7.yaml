@@ -38,8 +38,7 @@ system:
       additional save or become nauseated for 1d4 rounds. Creatures immune to
       poison are unaffected.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 4

@@ -53,8 +53,7 @@ system:
       round until the flames are extinguished. Extinguishing the flames is a
       full-round action that requires a DC 20 Reflex save.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       cleric: 8

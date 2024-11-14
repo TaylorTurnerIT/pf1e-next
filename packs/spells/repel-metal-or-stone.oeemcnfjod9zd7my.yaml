@@ -45,8 +45,7 @@ system:
       set, and you can then do other things or go elsewhere without affecting
       the spell's power.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 8

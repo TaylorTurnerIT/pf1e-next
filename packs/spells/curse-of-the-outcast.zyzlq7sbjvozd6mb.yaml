@@ -35,10 +35,9 @@ system:
       has its initial attitude toward him reduced by one step (helpful becomes
       friendly, friendly becomes indifferent, and so on).</p>
   descriptors:
-    value:
-      - curse
-      - emotion
-      - mindAffecting
+    - curse
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       bard: 4
@@ -58,6 +57,5 @@ system:
     - id: PZO1134
       pages: '209'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

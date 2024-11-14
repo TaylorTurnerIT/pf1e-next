@@ -48,9 +48,8 @@ system:
       succeeds at its Fortitude save, it is still staggered until the beginning
       of your next turn as it feels its heart wrenching within its chest.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 8

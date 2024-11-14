@@ -36,8 +36,7 @@ system:
       against. Magical fires are unaffected.</p><hr /><p><strong>Usage</strong>:
       Select highest mental ability score as Attack Ability in use action.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     bloodline:
       Aquatic: 1

@@ -29,8 +29,7 @@ system:
       you can only create a single Small or Medium skeleton or zombie. You
       cannot create variant skeletons or zombies with this spell.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 3

@@ -52,8 +52,7 @@ system:
       pages: '6'
   subType: martial
   weaponGroups:
-    value:
-      - hammers
+    - hammers
   weaponSubtype: 1h
   weight:
     value: 1

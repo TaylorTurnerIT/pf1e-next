@@ -41,8 +41,7 @@ system:
       power and is therefore not subject to being reduced by resistance to
       fire-based attacks.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     bloodline:
       Celestial: 5

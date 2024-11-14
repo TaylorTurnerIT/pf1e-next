@@ -99,8 +99,7 @@ system:
       levels you have in addition to pushing away creatures that fail their
       Reflex saves.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       druid: 5
@@ -113,6 +112,5 @@ system:
       pages: '237'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

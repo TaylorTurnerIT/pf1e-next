@@ -41,8 +41,7 @@ system:
       is cast on a creature already affected by that spell, the new curse
       replaces the previous one.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 2

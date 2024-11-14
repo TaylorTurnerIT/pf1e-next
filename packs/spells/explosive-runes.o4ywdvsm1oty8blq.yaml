@@ -46,8 +46,7 @@ system:
       Perception and to disable them is 25 + spell level, or 28 for <i>explosive
       runes</i>.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     bloodline:
       Kobold: 3

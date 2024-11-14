@@ -46,8 +46,7 @@ system:
       creatures of your chosen type, such as worshipers of Shelyn, in order to
       focus the hatred onto your chosen targets.</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     class:
       antipaladin: 4
@@ -61,6 +60,5 @@ system:
     - id: PZO1132
       pages: '172'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -43,8 +43,7 @@ system:
       large for you to warp with a single casting. Until the object is
       completely warped, it suffers no ill effects.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 4

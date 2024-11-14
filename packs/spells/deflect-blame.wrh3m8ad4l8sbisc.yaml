@@ -36,8 +36,7 @@ system:
       undertake a specific action in response to its belief of where the blame
       lies.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -53,6 +52,5 @@ system:
     - id: PZO1134
       pages: '210'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

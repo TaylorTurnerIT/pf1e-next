@@ -36,8 +36,7 @@ system:
       the treasure or get objects from the container, though, the spell
       discharges harmlessly instead.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 3

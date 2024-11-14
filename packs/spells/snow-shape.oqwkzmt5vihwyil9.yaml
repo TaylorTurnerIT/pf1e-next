@@ -47,8 +47,7 @@ system:
       point of cold damage in addition to its normal damage. A weapon created by
       this spell lasts for 24 hours before melting into uselessness.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 2

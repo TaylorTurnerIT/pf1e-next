@@ -40,9 +40,8 @@ system:
       this transfer. To dismiss the spell, you must be within range of the
       possessed body.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 9

@@ -40,8 +40,7 @@ system:
       half damage and don't catch on fire. Creatures within 120 feet of the
       original fire source are blinded for 1d4+1 rounds (Will negates).</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 4

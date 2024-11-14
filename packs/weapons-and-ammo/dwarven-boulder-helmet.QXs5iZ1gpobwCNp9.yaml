@@ -59,8 +59,7 @@ system:
   tags:
     - Dwarven
   weaponGroups:
-    value:
-      - close
+    - close
   weight:
     value: 10
 type: weapon

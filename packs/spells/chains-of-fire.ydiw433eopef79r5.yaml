@@ -42,8 +42,7 @@ system:
       except as noted above, and the spell deals fire damage instead of
       electricity damage.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 6

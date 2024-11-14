@@ -43,9 +43,8 @@ system:
       pain</em> and Disable Device to thwart it. The DC in each case is 25 +
       spell level, or 30 for <em>symbol of pain</em>.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       arcanist: 5

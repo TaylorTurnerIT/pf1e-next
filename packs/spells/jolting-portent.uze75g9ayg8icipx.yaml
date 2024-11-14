@@ -38,8 +38,7 @@ system:
       for 1 round. The attack still hits its target and deals normal damage. The
       effects of the daze occur after the attack.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       cleric: 7

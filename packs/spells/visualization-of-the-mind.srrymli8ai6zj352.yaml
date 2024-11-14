@@ -39,8 +39,7 @@ system:
       a Will save, you can immediately attempt that saving throw again, gaining
       a +4 bonus on the new saving throw to resist the effect.</p>
   descriptors:
-    value:
-      - meditative
+    - meditative
   learnedAt:
     class:
       arcanist: 2

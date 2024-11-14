@@ -39,8 +39,7 @@ system:
       otherwise prevailing light conditions exist within the overlapping fields
       of effect.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 1

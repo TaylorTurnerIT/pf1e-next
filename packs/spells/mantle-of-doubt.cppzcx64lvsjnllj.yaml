@@ -46,10 +46,9 @@ system:
       negates the spell's effects. If you are immune to fear or mind-affecting
       effects, you can still cast <i>Mantle of Doubt</i> on yourself.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 6
@@ -61,6 +60,5 @@ system:
       pages: '30'
   sr: false
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

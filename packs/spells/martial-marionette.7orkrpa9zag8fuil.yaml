@@ -40,8 +40,7 @@ system:
       action. This provides partial cover against that attack, granting you a +2
       bonus to AC and a +1 bonus on Reflex saves.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -54,6 +53,5 @@ system:
     - id: PZO9237
       pages: '58'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

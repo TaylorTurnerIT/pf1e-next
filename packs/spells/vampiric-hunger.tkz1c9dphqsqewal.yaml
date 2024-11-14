@@ -39,8 +39,7 @@ system:
       under the effects of this spell, it becomes exhausted at the end of the
       spell's duration.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3
@@ -59,6 +58,5 @@ system:
     - id: PZO9420
       pages: '29'
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

@@ -37,9 +37,8 @@ system:
       helpless and defend themselves normally if attacked. Any threat breaks the
       spell on the threatened creatures.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       druid: 1
@@ -54,6 +53,5 @@ system:
     - id: PZO1110
       pages: '252'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

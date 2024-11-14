@@ -49,8 +49,7 @@ system:
       has its normal full effect on that creature for the duration of the
       spell.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3

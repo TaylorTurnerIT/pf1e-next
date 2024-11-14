@@ -56,6 +56,5 @@ system:
     - id: PZO9296
       pages: '62'
   subschool:
-    value:
-      - figment
+    - figment
 type: spell

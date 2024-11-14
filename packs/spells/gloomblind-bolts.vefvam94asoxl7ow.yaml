@@ -37,8 +37,7 @@ system:
       struck by a bolt must succeed at a Reflex saving throw or become blinded
       for 1 round.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 3
@@ -53,6 +52,5 @@ system:
     - id: PZO1121
       pages: '113'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

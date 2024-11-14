@@ -37,9 +37,8 @@ system:
       fails. Each round on its turn, the target can attempt a new saving throw
       to end the effect.</p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2

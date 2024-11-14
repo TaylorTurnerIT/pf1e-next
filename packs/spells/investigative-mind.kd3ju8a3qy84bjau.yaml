@@ -31,8 +31,7 @@ system:
       roll.</p><p>The spell is discharged once you have used its benefit a
       number of times equal to your caster level.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 2
@@ -54,6 +53,5 @@ system:
       pages: '185'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

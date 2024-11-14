@@ -28,8 +28,7 @@ system:
       attack. Once the spell has reduced the damage of one attack against you,
       it is discharged.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 1

@@ -38,8 +38,7 @@ system:
       For the next minute, you gain a +4 circumstance bonus on Intimidate checks
       against the target.</p>
   descriptors:
-    value:
-      - pain
+    - pain
   learnedAt:
     class:
       inquisitor: 1

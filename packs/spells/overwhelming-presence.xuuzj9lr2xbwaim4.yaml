@@ -45,9 +45,8 @@ system:
       makes the initial save to resist this spell is merely staggered for 1
       round.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     bloodline:
       Imperious: 9
@@ -73,6 +72,5 @@ system:
     - id: PZO1117
       pages: '230'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

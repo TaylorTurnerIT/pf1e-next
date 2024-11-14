@@ -63,8 +63,7 @@ system:
       its enhanced mental abilities fade within 2d6 minutes. The spell then
       ends, even if its duration hasn't elapsed.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 4
@@ -82,6 +81,5 @@ system:
       pages: '204'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

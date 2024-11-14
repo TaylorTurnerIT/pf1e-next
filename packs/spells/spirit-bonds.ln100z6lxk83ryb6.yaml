@@ -43,8 +43,7 @@ system:
       about that creature through this spell, but doing so does not impact the
       remaining duration you have linked to other creatures or objects.</p>
   descriptors:
-    value:
-      - meditative
+    - meditative
   learnedAt:
     class:
       arcanist: 3

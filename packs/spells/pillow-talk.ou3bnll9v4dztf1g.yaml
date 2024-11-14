@@ -45,9 +45,8 @@ system:
       before the spell ends remembers every question asked and what answers it
       gave.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -65,6 +64,5 @@ system:
     - id: PZO9296
       pages: '63'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -51,8 +51,7 @@ system:
       penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin
       sheet of lead, or 3 feet of wood or dirt blocks it.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 2

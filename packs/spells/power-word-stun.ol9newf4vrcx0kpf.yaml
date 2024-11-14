@@ -32,8 +32,7 @@ system:
       rounds</td></tr><tr><td>101-150</td><td>1d4
       rounds</td></tr></tbody></table>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Arcane: 8
@@ -52,6 +51,5 @@ system:
     - id: PZO1110
       pages: '324'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

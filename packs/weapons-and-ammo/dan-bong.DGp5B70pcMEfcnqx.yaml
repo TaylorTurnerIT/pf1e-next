@@ -54,7 +54,6 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - close
-      - monk
+    - close
+    - monk
 type: weapon

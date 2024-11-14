@@ -38,8 +38,7 @@ system:
       limit.</p><p><i>Dancing lights</i> can be made permanent with a
       <i>permanency</i> spell.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 0

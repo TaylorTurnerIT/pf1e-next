@@ -39,8 +39,7 @@ system:
       through with the attack and loses that part of its action. Creatures not
       taking violent actions are unaffected by this spell.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       bard: 6

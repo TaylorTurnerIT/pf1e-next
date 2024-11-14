@@ -37,10 +37,9 @@ system:
       II</em>. The elemental remains for a number of rounds equal to the Hit
       Dice of the slain creature.</p>
   descriptors:
-    value:
-      - death
-      - evil
-      - fire
+    - death
+    - evil
+    - fire
   learnedAt:
     class:
       antipaladin: 1

@@ -50,8 +50,7 @@ system:
       spell to deal acid, cold, electricity, or fire damage, it is a spell of
       that type.</p>
   descriptors:
-    custom:
-      - acid, cold, electricity, or fire
+    - acid, cold, electricity, or fire
   learnedAt:
     class:
       alchemist: 2

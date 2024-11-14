@@ -44,8 +44,7 @@ system:
       throws, and skill checks. If you have 15 or more temporary hit points,
       this competence bonus increases to +2.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 3

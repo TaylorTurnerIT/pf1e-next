@@ -40,9 +40,8 @@ system:
       addition, any creature can attempt a Stealth check to avoid detection from
       the target, even if the creature lacks cover or concealment.</p>
   descriptors:
-    value:
-      - darkness
-      - light
+    - darkness
+    - light
   learnedAt:
     class:
       arcanist: 4

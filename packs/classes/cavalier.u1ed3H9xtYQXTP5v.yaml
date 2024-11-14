@@ -4,11 +4,10 @@ img: systems/pf1/icons/items/inventory/horseshoe.jpg
 name: Cavalier
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - hvy
-      - shl
+    - lgt
+    - med
+    - hvy
+    - shl
   bab: high
   classSkills:
     art: true
@@ -84,7 +83,6 @@ system:
   tag: cavalier
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

@@ -44,8 +44,7 @@ system:
       dominated creature a new command is the equivalent of redirecting a spell,
       so it is a move action.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       druid: 3
@@ -61,6 +60,5 @@ system:
     - id: PZO1110
       pages: '273'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -40,8 +40,7 @@ system:
       Dice. Once you cast this spell, you cannot use your elemental assault
       ability until the duration of the spell is over.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       arcanist: 2

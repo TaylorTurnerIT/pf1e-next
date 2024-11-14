@@ -79,6 +79,5 @@ system:
       pages: '29'
   sr: false
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

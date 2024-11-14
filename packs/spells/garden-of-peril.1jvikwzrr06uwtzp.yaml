@@ -47,8 +47,7 @@ system:
       destroyed, a mushroom evaporates and releases one last cloud of
       spores.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 2
@@ -69,6 +68,5 @@ system:
       pages: '28'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

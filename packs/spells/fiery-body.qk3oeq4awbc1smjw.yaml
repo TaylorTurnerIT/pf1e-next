@@ -41,8 +41,7 @@ system:
       concealment (50% miss chance) but you take 2d6 points of damage each round
       you remain in water.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 9

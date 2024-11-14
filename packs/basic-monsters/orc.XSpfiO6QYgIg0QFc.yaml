@@ -11,12 +11,11 @@ items:
     name: Warrior
     system:
       armorProf:
-        value:
-          - lgt
-          - med
-          - hvy
-          - shl
-          - twr
+        - lgt
+        - med
+        - hvy
+        - shl
+        - twr
       bab: high
       classSkills:
         art: true
@@ -43,9 +42,8 @@ items:
       subType: npc
       tag: warrior
       weaponProf:
-        value:
-          - simple
-          - martial
+        - simple
+        - martial
     type: class
   - _id: 172BYnX9A4vfTs4q
     _key: '!actors.items!XSpfiO6QYgIg0QFc.172BYnX9A4vfTs4q'
@@ -73,9 +71,7 @@ items:
           target: cha
           type: racial
       creatureSubtypes:
-        custom: []
-        value:
-          - orc
+        - orc
       description:
         value: >-
           <h2>Starting
@@ -127,9 +123,8 @@ items:
           in areas of bright sunlight or within the radius of a
           @Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight} spell.</li></ul>
       languages:
-        value:
-          - common
-          - orc
+        - common
+        - orc
       sources:
         - id: PZO9280
           pages: '246'
@@ -138,9 +133,8 @@ items:
       tags:
         - Uncommon
       weaponProf:
-        custom:
-          - Greataxe
-          - Falchion
+        - Greataxe
+        - Falchion
     type: race
   - _id: dzFArUek0ZJPJFUl
     _key: '!actors.items!XSpfiO6QYgIg0QFc.dzFArUek0ZJPJFUl'
@@ -228,8 +222,7 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - bladesHeavy
+        - bladesHeavy
       weaponSubtype: 2h
       weight:
         value: 8
@@ -319,9 +312,8 @@ items:
       uses:
         per: single
       weaponGroups:
-        value:
-          - spears
-          - thrown
+        - spears
+        - thrown
       weaponSubtype: ranged
       weight:
         value: 2
@@ -414,9 +406,8 @@ items:
       tags:
         - Orc
       weaponProf:
-        custom:
-          - Falchion
-          - Greataxe
+        - Falchion
+        - Greataxe
     type: feat
   - _id: 7ajsA8lQ44Djx5H9
     _key: '!actors.items!XSpfiO6QYgIg0QFc.7ajsA8lQ44Djx5H9'
@@ -452,8 +443,7 @@ items:
       held: 2h
       subType: weapon
       weaponGroups:
-        value:
-          - bladesHeavy
+        - bladesHeavy
     type: attack
   - _id: 5OKigWb4jEE3tpol
     _key: '!actors.items!XSpfiO6QYgIg0QFc.5OKigWb4jEE3tpol'
@@ -515,9 +505,8 @@ items:
         - Javelin
       subType: weapon
       weaponGroups:
-        value:
-          - spears
-          - thrown
+        - spears
+        - thrown
     type: attack
 name: Orc
 prototypeToken:

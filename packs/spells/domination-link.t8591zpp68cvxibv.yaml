@@ -56,8 +56,7 @@ system:
       the vampire's general location at that time, though it may have moved
       since then.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3

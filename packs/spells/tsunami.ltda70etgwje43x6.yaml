@@ -83,8 +83,7 @@ system:
       wave from continuing onward, leaving a gap in the wave as the rest of it
       continues forward.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 9
@@ -101,6 +100,5 @@ system:
       pages: '251'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

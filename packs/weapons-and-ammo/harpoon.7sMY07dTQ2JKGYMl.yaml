@@ -81,9 +81,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - spears
-      - thrown
+    - spears
+    - thrown
   weaponSubtype: 2h
   weight:
     value: 16

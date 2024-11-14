@@ -35,8 +35,7 @@ system:
       can attempt a Will saving throw to ignore the compulsion.</p><p>A summoner
       casting this spell can choose his eidolon as the target of the spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -62,6 +61,5 @@ system:
       pages: '226'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

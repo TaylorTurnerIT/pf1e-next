@@ -50,6 +50,5 @@ system:
     - id: PZO1118
       pages: '242'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

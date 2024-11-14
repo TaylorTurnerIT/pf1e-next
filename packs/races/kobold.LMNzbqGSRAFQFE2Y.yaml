@@ -28,9 +28,7 @@ system:
   classSkills:
     ste: true
   creatureSubtypes:
-    custom:
-      - Reptillian
-    value: []
+    - Reptillian
   description:
     value: >-
       <h2>Starting
@@ -84,8 +82,7 @@ system:
       darkness have caused them to suffer from <em>light
       sensitivity</em>.</li></ul>
   languages:
-    value:
-      - draconic
+    - draconic
   size: sm
   sources:
     - id: PZO9280

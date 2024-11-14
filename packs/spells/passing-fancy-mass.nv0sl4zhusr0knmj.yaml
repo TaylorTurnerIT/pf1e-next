@@ -35,8 +35,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.41d87ar2vzt2rnhv]{passing fancy} except
       as noted above.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -53,6 +52,5 @@ system:
     - id: PZO9469
       pages: '29'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

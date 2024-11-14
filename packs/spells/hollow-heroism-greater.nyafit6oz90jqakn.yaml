@@ -42,9 +42,8 @@ system:
       skill check incorrectly identify it as <em>greater heroism</em> (see the
       ruse descriptor on page 192).</p>
   descriptors:
-    value:
-      - mindAffecting
-      - ruse
+    - mindAffecting
+    - ruse
   learnedAt:
     class:
       arcanist: 7
@@ -60,6 +59,5 @@ system:
     - id: PZO1134
       pages: '216'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

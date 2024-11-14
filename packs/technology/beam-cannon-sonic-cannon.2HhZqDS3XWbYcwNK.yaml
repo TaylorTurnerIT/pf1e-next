@@ -117,8 +117,7 @@ system:
     per: charges
     value: 50
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 18

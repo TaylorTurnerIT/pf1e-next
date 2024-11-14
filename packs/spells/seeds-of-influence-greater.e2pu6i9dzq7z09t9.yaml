@@ -40,9 +40,8 @@ system:
       on the target while greater <em>Seeds of Influence</em> is active grant no
       protection against greater <em>Seeds of Influence</em>.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -62,6 +61,5 @@ system:
     - id: PZO9292
       pages: '62'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

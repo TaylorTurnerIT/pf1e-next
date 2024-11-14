@@ -50,8 +50,7 @@ system:
     - id: PZO9455
       pages: '19'
   weaponGroups:
-    value:
-      - axes
+    - axes
   weaponSubtype: 2h
   weight:
     value: 4

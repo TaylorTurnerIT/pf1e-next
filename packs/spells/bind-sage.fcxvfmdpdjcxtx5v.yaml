@@ -61,6 +61,5 @@ system:
       pages: '17'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

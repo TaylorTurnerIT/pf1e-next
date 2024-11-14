@@ -36,8 +36,7 @@ system:
       movement while swimming rather than while flying and functions only
       underwater.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 4

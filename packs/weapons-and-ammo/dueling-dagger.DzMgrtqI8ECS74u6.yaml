@@ -81,9 +81,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - bladesLight
-      - thrown
+    - bladesLight
+    - thrown
   weight:
     value: 1
 type: weapon

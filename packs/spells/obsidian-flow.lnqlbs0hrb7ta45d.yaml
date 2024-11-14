@@ -44,9 +44,8 @@ system:
       charge across the area. A creature that falls prone in the area takes 1d6
       points of damage from sharp obsidian.</p>
   descriptors:
-    value:
-      - earth
-      - fire
+    - earth
+    - fire
   learnedAt:
     class:
       arcanist: 4

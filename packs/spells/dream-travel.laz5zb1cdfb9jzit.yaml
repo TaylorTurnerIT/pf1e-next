@@ -118,8 +118,7 @@ system:
       each hour that passes during this wait, each <i>dream travel</i>er must
       attempt a Will save as if it were traveling to reach another plane.<p></p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 6
@@ -130,6 +129,5 @@ system:
     - id: PZO1132
       pages: '166'
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

@@ -41,8 +41,7 @@ system:
       subjects affected by the spell must share a language to be able to pass
       messages.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       bard: 2

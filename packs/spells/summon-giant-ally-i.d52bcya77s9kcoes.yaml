@@ -30,8 +30,7 @@ system:
       time is shorter and you can summon one cave, hill, marsh, river, slag,
       stone, or wood giant.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       druid: 6
@@ -45,6 +44,5 @@ system:
       pages: '223'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

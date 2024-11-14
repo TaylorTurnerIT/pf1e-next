@@ -37,8 +37,7 @@ system:
       A winged creature who is paralyzed cannot flap its wings and falls. A
       swimmer can't swim and may drown.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2
@@ -66,6 +65,5 @@ system:
     - id: PZO1110
       pages: '294'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

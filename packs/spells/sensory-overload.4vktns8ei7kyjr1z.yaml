@@ -35,8 +35,7 @@ system:
       action that triggered the saving throw. If successful, the creature is
       able to take the action, but this spell effect is not negated.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -50,6 +49,5 @@ system:
     - id: PZO9477
       pages: '11'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

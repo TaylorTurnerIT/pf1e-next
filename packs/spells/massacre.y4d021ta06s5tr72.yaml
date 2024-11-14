@@ -48,8 +48,7 @@ system:
       with no saving throw. If several creatures occupy the same square, roll
       randomly to determine which is affected.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       arcanist: 9

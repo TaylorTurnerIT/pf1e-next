@@ -41,8 +41,7 @@ system:
       nor does it provide protection against receiving such conditions
       again.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       medium: 2
@@ -57,6 +56,5 @@ system:
       pages: '180'
   sr: false
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

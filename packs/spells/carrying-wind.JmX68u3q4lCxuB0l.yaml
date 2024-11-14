@@ -35,8 +35,7 @@ system:
       higher, the enhancement bonus to these speeds is +30 feet (if applicable,
       your temporary fly speed is 30 feet with average maneuverability).</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       druid: 3

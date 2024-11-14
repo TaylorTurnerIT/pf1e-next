@@ -32,8 +32,7 @@ system:
       concentrating on spells. Spells and spell-like abilities cast or used by
       your secondary mind this way can't exceed 5th level.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 9

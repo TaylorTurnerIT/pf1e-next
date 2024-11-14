@@ -40,8 +40,7 @@ system:
       the path of the <i>fire snake</i> take 1d6 points of fire damage per
       caster level (maximum 15d6).</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 5

@@ -32,8 +32,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.tjog6bufg5b08lvq]{charm person}, except
       it affects a fey instead of a humanoid.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -46,6 +45,5 @@ system:
     - id: PZO9298
       pages: '12'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

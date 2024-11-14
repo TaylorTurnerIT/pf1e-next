@@ -67,8 +67,7 @@ system:
       follows: chaos (battleaxe), evil (light flail), good (warhammer), law
       (longsword).</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       cleric: 2

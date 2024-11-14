@@ -4,10 +4,9 @@ img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Cleric
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: med
   casting:
     ability: wis
@@ -91,8 +90,6 @@ system:
   tag: cleric
   wealth: 4d6 * 10
   weaponProf:
-    custom:
-      - Favored Weapon
-    value:
-      - simple
+    - simple
+    - Favored Weapon
 type: class

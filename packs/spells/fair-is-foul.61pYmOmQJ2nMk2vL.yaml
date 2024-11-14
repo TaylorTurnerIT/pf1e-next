@@ -39,8 +39,7 @@ system:
       @Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove Curse}, or
       @Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} spell.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 2

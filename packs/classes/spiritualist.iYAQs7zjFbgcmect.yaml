@@ -4,8 +4,7 @@ img: systems/pf1/icons/skills/shadow_17.jpg
 name: Spiritualist
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   casting:
     ability: wis
@@ -110,10 +109,8 @@ system:
   tag: spiritualist
   wealth: 2d6 * 10
   weaponProf:
-    custom:
-      - Kukri
-      - Sap
-      - Scythe
-    value:
-      - simple
+    - simple
+    - Kukri
+    - Sap
+    - Scythe
 type: class

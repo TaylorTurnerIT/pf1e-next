@@ -38,8 +38,7 @@ system:
       your caster level check to overcome spell resistance (if any). Multiple
       allies can attempt Intimidate checks; this bonus stacks.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 3

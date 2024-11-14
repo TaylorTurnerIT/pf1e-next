@@ -36,9 +36,8 @@ system:
       is no longer contagious, though any creature it infected remains
       diseased.</p>
   descriptors:
-    value:
-      - disease
-      - evil
+    - disease
+    - evil
   learnedAt:
     class:
       alchemist: 6

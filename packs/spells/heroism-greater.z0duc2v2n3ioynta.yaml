@@ -35,8 +35,7 @@ system:
       immunity to fear effects, and temporary hit points equal to your caster
       level (maximum 20).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Martyred: 6
@@ -60,6 +59,5 @@ system:
     - id: PZO1110
       pages: '295'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

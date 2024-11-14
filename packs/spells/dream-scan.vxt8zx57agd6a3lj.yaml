@@ -50,8 +50,7 @@ system:
       you can't cast this spell on another creature to have it serve as your
       messenger.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6

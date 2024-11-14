@@ -40,8 +40,7 @@ system:
       to cast some or all of its spells, if the requisite ability score drops
       below the minimum required to cast spells of that level.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Accursed: 2
@@ -67,6 +66,5 @@ system:
     - id: PZO1110
       pages: '360'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

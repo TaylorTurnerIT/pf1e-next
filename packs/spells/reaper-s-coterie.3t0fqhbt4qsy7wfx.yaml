@@ -33,8 +33,7 @@ system:
       points or fewer with that weapon, up to a maximum bonus equal to 1/2 your
       caster level.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 2

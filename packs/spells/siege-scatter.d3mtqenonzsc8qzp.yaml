@@ -38,8 +38,7 @@ system:
       did not move during the past round and those with the stability racial
       trait gain a +4 bonus on the saving throw.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 5

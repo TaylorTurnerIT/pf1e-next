@@ -24,6 +24,5 @@ system:
     - Combat Trick
     - Kobold
   weaponProf:
-    custom:
-      - Kobold Tail Attachment
+    - Kobold Tail Attachment
 type: feat

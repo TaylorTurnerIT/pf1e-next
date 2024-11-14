@@ -36,9 +36,8 @@ system:
       morale bonus to Strength for the duration of the spell. A creature that
       succeeds at the Will save reduces the effect’s duration to 1 round.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       bard: 6
@@ -51,6 +50,5 @@ system:
     - id: PZO9496
       pages: '14'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

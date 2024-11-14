@@ -37,9 +37,8 @@ system:
       <em>telempathic</em> projection, treating the speaker as the original
       spellcaster.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 3
@@ -51,6 +50,5 @@ system:
       pages: '13'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

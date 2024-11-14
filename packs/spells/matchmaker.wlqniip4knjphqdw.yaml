@@ -37,8 +37,7 @@ system:
       incompatible for this reason, the creature instead feels an intimate
       platonic bond with the other.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -56,6 +55,5 @@ system:
     - id: PZO1134
       pages: '220'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

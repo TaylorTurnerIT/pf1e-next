@@ -55,8 +55,7 @@ system:
       opportunity, but can defend himself as normal. If the subject is attacked,
       the spell's effect immediately ends.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -76,6 +75,5 @@ system:
     - id: PZO9255
       pages: '50'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

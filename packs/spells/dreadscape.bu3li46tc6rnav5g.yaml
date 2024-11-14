@@ -46,10 +46,9 @@ system:
       frightened or panicked take 2d6 sanity damage instead of Wisdom
       damage.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -68,6 +67,5 @@ system:
     - id: PZO1135
       pages: '116'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

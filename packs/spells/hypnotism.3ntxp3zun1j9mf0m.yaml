@@ -47,8 +47,7 @@ system:
       with respect to that particular request.</p><p>A creature that fails its
       saving throw does not remember that you enspelled it.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Serpentine: 1
@@ -67,6 +66,5 @@ system:
     - id: PZO1110
       pages: '298'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

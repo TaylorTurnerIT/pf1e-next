@@ -61,8 +61,7 @@ system:
       plane</i> form, but it does not deal damage to those who go through a
       breach.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     bloodline:
       Boreal: 4

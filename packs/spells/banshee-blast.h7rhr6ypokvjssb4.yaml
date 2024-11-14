@@ -37,11 +37,10 @@ system:
       Reflex save must succeed at a Will save or become panicked for 1
       round/level.</p>
   descriptors:
-    value:
-      - death
-      - fear
-      - mindAffecting
-      - sonic
+    - death
+    - fear
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       arcanist: 6

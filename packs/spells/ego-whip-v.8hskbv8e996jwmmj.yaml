@@ -32,15 +32,13 @@ system:
       target takes -10 penalty to the chosen ability score and is staggered for
       1d10 rounds on a failed Will save. This spell can be undercast.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       psychic: 7
   level: 7
   school: enc
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

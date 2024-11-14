@@ -35,8 +35,7 @@ system:
       clothing counts as armor that grants no AC bonus for the purpose of this
       spell.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       inquisitor: 4

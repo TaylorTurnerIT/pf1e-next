@@ -96,8 +96,7 @@ system:
   tags:
     - Modern Firearm
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 20

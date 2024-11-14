@@ -49,8 +49,7 @@ system:
     - id: PZO1136
       pages: '188'
   weaponGroups:
-    value:
-      - close
+    - close
   weight:
     value: 1
 type: weapon

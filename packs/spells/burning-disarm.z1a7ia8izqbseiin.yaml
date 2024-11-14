@@ -43,8 +43,7 @@ system:
       cast underwater, burning disarm deals half damage and boils the
       surrounding water.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 1

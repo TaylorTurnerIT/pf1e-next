@@ -42,8 +42,7 @@ system:
       of damage. Creatures that don't have the evil subtype or that are using
       reach weapons are not subject to this damage.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       inquisitor: 2

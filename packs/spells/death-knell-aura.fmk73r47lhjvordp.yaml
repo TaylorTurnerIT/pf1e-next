@@ -38,9 +38,8 @@ system:
       save or die, granting you the benefits of
       @UUID[Compendium.pf1.spells.Item.k0k8gvqyy3rd5gke]{death knell}.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 4

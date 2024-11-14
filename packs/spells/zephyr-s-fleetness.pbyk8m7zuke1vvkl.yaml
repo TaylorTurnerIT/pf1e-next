@@ -34,8 +34,7 @@ system:
       and fly speed (if any). Each target can also move (and charge) through
       difficult terrain without penalty.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       hunter: 3

@@ -38,8 +38,7 @@ system:
       good, or light spells or effects. Undead creatures under the effect gain
       +4 turn resistance.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     domain:
       Darkness: 4

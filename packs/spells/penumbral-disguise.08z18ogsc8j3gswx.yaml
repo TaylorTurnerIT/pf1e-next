@@ -36,8 +36,7 @@ system:
       appearance, or any identifying information about you. In bright light,
       your normal appearance is revealed.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       alchemist: 3

@@ -52,8 +52,7 @@ system:
       thwart it. The DC in each case is 25 + spell level (DC 27 for a druid's
       <i>fire trap</i> or DC 29 for the arcane version).</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 4

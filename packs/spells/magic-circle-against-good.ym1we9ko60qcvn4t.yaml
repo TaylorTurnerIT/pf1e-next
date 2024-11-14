@@ -39,8 +39,7 @@ system:
       of <em>Protection from Evil</em>, and it can imprison a nonevil called
       creature.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3

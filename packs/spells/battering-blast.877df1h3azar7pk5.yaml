@@ -48,8 +48,7 @@ system:
       or other obstacle, the spell attempts a Strength check to destroy it if
       the sheer damage inflicted by the spell doesn't do the job.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3

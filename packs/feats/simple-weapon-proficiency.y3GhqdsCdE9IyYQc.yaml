@@ -18,6 +18,5 @@ system:
   tags:
     - Combat
   weaponProf:
-    value:
-      - simple
+    - simple
 type: feat

@@ -47,8 +47,7 @@ system:
       difficult terrain. At the end of the duration, the rock and ash disappear,
       leaving no aftereffects (other than the damage dealt).</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 4

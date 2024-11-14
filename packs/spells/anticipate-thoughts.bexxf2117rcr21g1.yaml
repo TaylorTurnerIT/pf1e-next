@@ -37,8 +37,7 @@ system:
       with an attack, the spell's bonuses increase by 1 until the spell ends (to
       a maximum of +5).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2

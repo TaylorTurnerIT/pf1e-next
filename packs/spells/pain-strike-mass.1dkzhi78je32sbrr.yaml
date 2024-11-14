@@ -35,9 +35,8 @@ system:
       @UUID[Compendium.pf1.spells.Item.jy64xofud29j5ju6]{pain strike}, except as
       noted above.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       arcanist: 5

@@ -41,8 +41,7 @@ system:
       clearly illusory, and disbelieving the illusion doesn't alter how the
       mindscape works.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       medium: 2
@@ -56,6 +55,5 @@ system:
     - id: PZO1132
       pages: '174'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

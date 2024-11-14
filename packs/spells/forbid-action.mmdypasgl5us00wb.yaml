@@ -47,9 +47,8 @@ system:
       affected by this spell's demand to not move is still free to cast spells,
       make attacks, or shout for help.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       cleric: 1
@@ -66,6 +65,5 @@ system:
     - id: PZO1117
       pages: '220'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

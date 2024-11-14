@@ -32,10 +32,9 @@ system:
       <p>This spell fills a single subject with a feeling of horrible dread that
       causes it to become shaken.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1

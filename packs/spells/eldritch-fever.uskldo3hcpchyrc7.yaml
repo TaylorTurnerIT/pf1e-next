@@ -28,10 +28,9 @@ system:
   description:
     value: <p>The target gains the eldritch ague spellblight (see page 96).</p>
   descriptors:
-    value:
-      - curse
-      - disease
-      - evil
+    - curse
+    - disease
+    - evil
   learnedAt:
     class:
       arcanist: 3

@@ -37,8 +37,7 @@ system:
       for a number of minutes equal to the number of rounds spent under the
       spell's effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -55,6 +54,5 @@ system:
     - id: PZO1132
       pages: '179'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

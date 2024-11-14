@@ -36,9 +36,8 @@ system:
       hit points +1 per Hit Die of the target, and the bonus to Strength is a
       profane bonus.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       adept: 2

@@ -42,10 +42,9 @@ system:
       creature cannot benefit more than once from the same casting of this
       spell.</p>
   descriptors:
-    value:
-      - good
-      - mindAffecting
-      - emotion
+    - good
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       paladin: 1
@@ -54,6 +53,5 @@ system:
     - id: PZO1115
       pages: '237'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

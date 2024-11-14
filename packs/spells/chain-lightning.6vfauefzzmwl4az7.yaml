@@ -52,8 +52,7 @@ system:
       than once. You can choose to affect fewer secondary targets than the
       maximum.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     bloodline:
       Djinni: 6

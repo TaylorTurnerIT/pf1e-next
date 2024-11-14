@@ -55,8 +55,7 @@ system:
       gases or vapors to the edge of its range.</p><p><i>Gust of wind</i> can be
       made permanent with a <i>permanency</i> spell.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     bloodline:
       Stormborn: 2

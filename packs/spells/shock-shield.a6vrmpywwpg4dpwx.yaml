@@ -34,9 +34,8 @@ system:
       damage to all creatures within a 5-foot burst, including you. A Reflex
       saving throw halves the damage.</p>
   descriptors:
-    value:
-      - electricity
-      - force
+    - electricity
+    - force
   learnedAt:
     class:
       alchemist: 1

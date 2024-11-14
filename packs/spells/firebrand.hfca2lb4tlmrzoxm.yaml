@@ -42,8 +42,7 @@ system:
       fire a ray in this manner, the effects of the spell end for that
       creature.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 7

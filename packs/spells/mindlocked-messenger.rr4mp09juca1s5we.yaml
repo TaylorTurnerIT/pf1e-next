@@ -44,9 +44,8 @@ system:
       target into delivering the message. Once the target communicates the
       message, the message is permanently erased from the target's memory.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -65,6 +64,5 @@ system:
     - id: PZO1129
       pages: '187'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

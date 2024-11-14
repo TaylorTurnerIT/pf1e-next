@@ -36,9 +36,8 @@ system:
       to leave the ally's side until her wounds are fully treated or the spell
       ends, but can otherwise defend itself and make attacks.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -58,6 +57,5 @@ system:
     - id: PZO1117
       pages: '211'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

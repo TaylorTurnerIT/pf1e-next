@@ -39,8 +39,7 @@ system:
       in any way. This spell does not work on artifacts. A masterwork weapon's
       bonus to attack does not stack with an enhancement bonus to attack.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       paladin: 4

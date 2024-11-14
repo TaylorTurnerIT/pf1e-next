@@ -29,8 +29,7 @@ system:
       for 1d6 rounds. The bolts may be fired at the same or different targets,
       but all must be fired simultaneously.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 5

@@ -40,8 +40,7 @@ system:
       darkness</em> can be used to counter or dispel any light spell of equal or
       lower spell level.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     bloodline:
       Div: 3

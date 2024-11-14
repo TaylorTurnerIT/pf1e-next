@@ -36,9 +36,8 @@ system:
       The closest targets are selected first until no more targets within range
       can be affected.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       adept: 2
@@ -56,6 +55,5 @@ system:
     - id: PZO1110
       pages: '241'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

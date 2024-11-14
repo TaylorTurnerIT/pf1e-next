@@ -51,8 +51,7 @@ system:
     - id: PZO9452
       pages: '0'
   weaponGroups:
-    value:
-      - thrown
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 1

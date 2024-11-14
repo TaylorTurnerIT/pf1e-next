@@ -37,8 +37,7 @@ system:
       concealment). Similarly, you cannot deflect attacks that actually do
       strike you but simply fail to do any harm.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 7

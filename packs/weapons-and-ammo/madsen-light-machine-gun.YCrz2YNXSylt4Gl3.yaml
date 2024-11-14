@@ -63,8 +63,7 @@ system:
       pages: '64'
   subType: exotic
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 20

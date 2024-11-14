@@ -43,8 +43,7 @@ system:
       bonus on their saves to avoid being intimidated in this way. This
       intimidation effect is a mind-affecting fear effect.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 1

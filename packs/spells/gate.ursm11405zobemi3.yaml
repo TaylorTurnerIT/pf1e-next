@@ -105,6 +105,5 @@ system:
       pages: '287'
   sr: false
   subschool:
-    custom:
-      - creation or calling
+    - creation or calling
 type: spell

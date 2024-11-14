@@ -32,8 +32,7 @@ system:
       day.  If you cast <i>songbird</i> in the same round in which you cast a
       spell with the sonic descriptor, that spell's save DC increases by 1.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 1

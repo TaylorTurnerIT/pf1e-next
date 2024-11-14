@@ -31,8 +31,7 @@ system:
       scroll disintegrates, leaving no trace. This spell cannot be detected,
       traced, or blocked by any spell of a lower level.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       arcanist: 5
@@ -45,6 +44,5 @@ system:
       pages: '61'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

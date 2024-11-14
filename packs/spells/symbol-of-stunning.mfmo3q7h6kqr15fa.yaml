@@ -38,8 +38,7 @@ system:
       stunning</em> and Disable Device to thwart it. The DC in each case is 25 +
       spell level, or 32 for <em>symbol of stunning</em>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -60,6 +59,5 @@ system:
     - id: PZO1110
       pages: '356'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

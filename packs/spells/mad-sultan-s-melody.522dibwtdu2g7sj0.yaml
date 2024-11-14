@@ -56,9 +56,8 @@ system:
       sanity system (see page 12), you instead take 2d6 points of sanity
       damage.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       arcanist: 4
@@ -78,6 +77,5 @@ system:
     - id: PZO1135
       pages: '122'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

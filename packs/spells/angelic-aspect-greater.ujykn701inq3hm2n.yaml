@@ -41,8 +41,7 @@ system:
       creature that has a language, as though using the
       @Compendium[pf1.spells.m1rmcpcaixcpz9ib]{tongues} spell.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 8

@@ -56,8 +56,7 @@ system:
   tags:
     - Gnomish
   weaponGroups:
-    value:
-      - polearms
+    - polearms
   weaponSubtype: 2h
   weight:
     value: 12

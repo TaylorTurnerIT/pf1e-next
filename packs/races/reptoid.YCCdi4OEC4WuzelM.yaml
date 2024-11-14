@@ -21,10 +21,8 @@ system:
     - target: allSavingThrows
       text: +[[2]] Racial bonus against mind-affecting effects and poison.
   creatureSubtypes:
-    custom:
-      - Reptoid
-    value:
-      - shapechanger
+    - shapechanger
+    - Reptoid
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -69,10 +67,8 @@ system:
       spell that targets only one creature would not be). This ability stacks
       with the <em>mesmerist's</em> ability of the same name.</li></ul>
   languages:
-    custom:
-      - Reptoid
-    value:
-      - common
+    - common
+    - Reptoid
   sources:
     - id: PZO1133
       pages: '202'

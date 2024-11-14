@@ -34,9 +34,8 @@ system:
       subject to this spell, the target cannot be the target of another spell
       that has the word "litany" in the title.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 4
@@ -47,6 +46,5 @@ system:
     - id: PZO1118
       pages: '234'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

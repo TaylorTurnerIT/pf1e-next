@@ -32,9 +32,8 @@ system:
       effect is otherwise identical with a barbarian's rage except that the
       subjects aren't fatigued at the end of the rage.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     bloodline:
       Abyssal: 3
@@ -66,6 +65,5 @@ system:
     - id: PZO1110
       pages: '329'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

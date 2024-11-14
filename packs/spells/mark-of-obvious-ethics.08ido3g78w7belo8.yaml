@@ -36,8 +36,7 @@ system:
       mark is covered. You are aware of the direction and distance to the target
       as long as it remains within 100 miles of you and on the same plane.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       cleric: 3

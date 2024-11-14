@@ -22,6 +22,5 @@ system:
     - Weapon
     - Proficiency
   weaponProf:
-    value:
-      - martial
+    - martial
 type: feat

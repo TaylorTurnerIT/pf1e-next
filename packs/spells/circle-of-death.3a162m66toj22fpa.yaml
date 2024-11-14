@@ -41,8 +41,7 @@ system:
       affected, and HD that are not sufficient to affect a creature are
       wasted.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     bloodline:
       Daemon: 6

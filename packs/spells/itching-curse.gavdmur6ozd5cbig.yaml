@@ -33,8 +33,7 @@ system:
       target scratches as a move action, it takes a -1 penalty on attack rolls,
       saving throws, skill checks, and ability checks.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 1

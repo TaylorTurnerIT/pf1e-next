@@ -61,8 +61,7 @@ system:
       pages: '24'
   subType: martial
   weaponGroups:
-    value:
-      - spears
+    - spears
   weaponSubtype: 2h
   weight:
     value: 12

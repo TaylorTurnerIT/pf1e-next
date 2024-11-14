@@ -41,8 +41,7 @@ system:
       staggered as long as it is in the area and for 1 round after it
       leaves.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 6

@@ -41,8 +41,7 @@ system:
       affected creature must succeed at a Will saving throw or take 1d4 points
       of Intelligence drain and 1d4 points of Charisma damage.<p></p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       druid: 6
@@ -57,6 +56,5 @@ system:
     - id: PZO1132
       pages: '181'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

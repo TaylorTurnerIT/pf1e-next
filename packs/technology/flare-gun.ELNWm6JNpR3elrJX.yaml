@@ -74,8 +74,7 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 1

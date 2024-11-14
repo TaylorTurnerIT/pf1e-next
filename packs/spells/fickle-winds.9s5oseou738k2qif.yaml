@@ -40,8 +40,7 @@ system:
       Colossal creature as 32. This spell has no effect within the area of a
       higher-level wind or weather spell.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 5

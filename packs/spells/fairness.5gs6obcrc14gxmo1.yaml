@@ -38,8 +38,7 @@ system:
       of those affected by this spell, making those affected and unaffected by
       the spell immediately apparent.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 1
@@ -54,6 +53,5 @@ system:
     - id: PZO9418
       pages: '28'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

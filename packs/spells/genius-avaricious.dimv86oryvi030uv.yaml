@@ -65,8 +65,7 @@ system:
       being sired or conceived by the creature while the magic is in effect is
       born as a tie?ing (bearing an indirect relation to Mammon himself).</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 6
@@ -85,6 +84,5 @@ system:
       pages: '69'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

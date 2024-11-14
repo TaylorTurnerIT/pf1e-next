@@ -42,8 +42,7 @@ system:
       affect creatures (including constructs). Since a structure is an
       unattended object, it gets no saving throw to resist the effect.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 6

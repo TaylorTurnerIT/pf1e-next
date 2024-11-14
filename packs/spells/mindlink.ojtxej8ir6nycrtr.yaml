@@ -33,8 +33,7 @@ system:
       be communicated in 10 minutes. This information comes in a series of
       visual images and emotional sensations, and isn't language-dependent.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1

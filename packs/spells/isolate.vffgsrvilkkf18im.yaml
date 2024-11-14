@@ -56,6 +56,5 @@ system:
     - id: PZO1130
       pages: '21'
   subschool:
-    value:
-      - glamer
+    - glamer
 type: spell

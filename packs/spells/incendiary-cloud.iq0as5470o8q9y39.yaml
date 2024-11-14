@@ -44,8 +44,7 @@ system:
       remainder's spread thereafter.</p><p>As with <i>fog cloud</i>, wind
       disperses the smoke, and the spell can't be cast underwater.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 8
@@ -61,6 +60,5 @@ system:
       pages: '300'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -45,8 +45,7 @@ system:
       is something already on the surface that blocks the vault's path, the
       vault pushes it harmlessly aside when returning.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 8

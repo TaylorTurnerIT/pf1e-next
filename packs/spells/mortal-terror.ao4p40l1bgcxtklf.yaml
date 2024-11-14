@@ -39,9 +39,8 @@ system:
       is shaken for 1 round but its fear level cannot be further increased by
       this spell's effects during that round.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2

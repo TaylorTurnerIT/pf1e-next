@@ -34,9 +34,8 @@ system:
       <i>dancing lantern</i> can be made permanent with a <i>permanency</i>
       spell (CL 9th, 2,500 gp).</p>
   descriptors:
-    value:
-      - fire
-      - light
+    - fire
+    - light
   learnedAt:
     class:
       arcanist: 1

@@ -23,9 +23,7 @@ system:
     - target: allSavingThrows
       text: +[[2]] Racial vs. Mind-Affecting Effects
   creatureSubtypes:
-    custom:
-      - Syrinx
-    value: []
+    - Syrinx
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -57,8 +55,7 @@ system:
       creature type and birdlike <em>magical beasts</em> (like
       <em>phoenixes</em> and <em>thunderbirds</em>).</li></ul>
   languages:
-    value:
-      - syrinx
+    - syrinx
   sources:
     - id: PZO9280
       pages: '251'

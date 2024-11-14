@@ -29,8 +29,7 @@ system:
       <p><i>Bless army</i> fills an army with courage. The army gains a +1 bonus
       on OM and Morale checks.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 6
@@ -42,6 +41,5 @@ system:
     - id: PZO9433
       pages: '29'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

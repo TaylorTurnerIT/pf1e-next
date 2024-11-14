@@ -36,8 +36,7 @@ system:
       gaining focus). Spending an entire turn doing nothing discharges the
       spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -58,6 +57,5 @@ system:
     - id: PZO1118
       pages: '241'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

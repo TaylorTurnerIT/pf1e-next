@@ -49,8 +49,7 @@ system:
       remember any details of what memories were removed until the gem is
       broken.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -68,6 +67,5 @@ system:
       pages: '58'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

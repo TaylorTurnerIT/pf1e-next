@@ -59,8 +59,7 @@ system:
       pages: '12'
   subType: martial
   weaponGroups:
-    value:
-      - crossbows
+    - crossbows
   weaponSubtype: ranged
   weight:
     value: 12

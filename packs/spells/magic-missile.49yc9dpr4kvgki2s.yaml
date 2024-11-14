@@ -52,8 +52,7 @@ system:
       designate targets before you check for spell resistance or roll
       damage.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 1

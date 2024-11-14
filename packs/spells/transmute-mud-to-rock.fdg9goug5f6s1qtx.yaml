@@ -33,8 +33,7 @@ system:
       stone.</p><p><i>Transmute mud to rock</i> counters and dispels
       <i>transmute rock to mud</i>.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 5

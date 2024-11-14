@@ -24,9 +24,7 @@ items:
           target: dex
           type: untyped
       creatureSubtypes:
-        custom: []
-        value:
-          - human
+        - human
       description:
         value: >-
           <h2>Starting
@@ -65,8 +63,7 @@ items:
           an additional skill rank at first level and one additional rank
           whenever they gain a level.</li></ul>
       languages:
-        value:
-          - common
+        - common
       sources:
         - id: PZO1110
           pages: '27'
@@ -88,12 +85,11 @@ items:
     name: Warrior
     system:
       armorProf:
-        value:
-          - lgt
-          - med
-          - hvy
-          - shl
-          - twr
+        - lgt
+        - med
+        - hvy
+        - shl
+        - twr
       bab: high
       classSkills:
         art: true
@@ -124,9 +120,8 @@ items:
       subType: npc
       tag: warrior
       weaponProf:
-        value:
-          - simple
-          - martial
+        - simple
+        - martial
     type: class
   - _id: dTfZms34p8323Ys6
     _key: '!actors.items!1bVX2NlPu6sxQxpg.dTfZms34p8323Ys6'
@@ -372,8 +367,7 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - bladesLight
+        - bladesLight
       weaponSubtype: 1h
       weight:
         value: 2
@@ -438,8 +432,7 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - close
+        - close
       weight:
         value: 2
     type: weapon
@@ -521,8 +514,7 @@ items:
       tags:
         - Composite
       weaponGroups:
-        value:
-          - bows
+        - bows
       weaponSubtype: ranged
       weight:
         value: 3
@@ -561,8 +553,7 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - bladesLight
+        - bladesLight
     type: attack
   - _id: 0GX0zPSk3BC97U8z
     _key: '!actors.items!1bVX2NlPu6sxQxpg.0GX0zPSk3BC97U8z'
@@ -599,8 +590,7 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - close
+        - close
     type: attack
   - _id: RB2Fd6DGkB9J4jb1
     _key: '!actors.items!1bVX2NlPu6sxQxpg.RB2Fd6DGkB9J4jb1'
@@ -644,8 +634,7 @@ items:
       tags:
         - Composite
       weaponGroups:
-        value:
-          - bows
+        - bows
     type: attack
   - _id: 6a6IgswLzVIOCaAJ
     _key: '!actors.items!1bVX2NlPu6sxQxpg.6a6IgswLzVIOCaAJ'

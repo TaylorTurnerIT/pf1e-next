@@ -35,8 +35,7 @@ system:
       spell is discharged. A subject can be under the effect of only one
       <i>grand destiny</i> spell at a time.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 5
@@ -56,6 +55,5 @@ system:
     - id: PZO9465
       pages: '8'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

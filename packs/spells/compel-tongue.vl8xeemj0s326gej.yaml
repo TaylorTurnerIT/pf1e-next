@@ -37,8 +37,7 @@ system:
       entire duration, the target can speak and write only in the language
       imparted, but its ability to understand other languages is unaffected.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -62,6 +61,5 @@ system:
     - id: PZO9462
       pages: '24'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

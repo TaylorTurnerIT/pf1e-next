@@ -39,8 +39,7 @@ system:
       If the spell you're retaliating against had the fire descriptor, you may
       opt to fire two comets instead of one.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 3

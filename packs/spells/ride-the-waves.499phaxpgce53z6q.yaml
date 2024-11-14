@@ -37,8 +37,7 @@ system:
       swimming, provided it swims in a straight line. The spell does not make
       the target unable to breathe air.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 4

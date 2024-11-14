@@ -48,8 +48,7 @@ system:
       ally's blasphemous litany is immune to the litany's effects and need not
       attempt additional saves on subsequent rounds.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 5

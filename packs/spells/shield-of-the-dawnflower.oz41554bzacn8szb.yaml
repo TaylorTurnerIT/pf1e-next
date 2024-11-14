@@ -36,10 +36,9 @@ system:
       can only have one instance of this spell in effect at a time. It does not
       stack with similar damaging aura spells such as <i>fire shield</i>.</p>
   descriptors:
-    value:
-      - fire
-      - good
-      - light
+    - fire
+    - good
+    - light
   learnedAt:
     class:
       bard: 4

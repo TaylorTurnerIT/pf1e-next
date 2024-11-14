@@ -42,8 +42,7 @@ system:
       each time it is within the mist (though leaving and returning requires
       another save).</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       druid: 8
@@ -56,6 +55,5 @@ system:
     - id: PZO1117
       pages: '209'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

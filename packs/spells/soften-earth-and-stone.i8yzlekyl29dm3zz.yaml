@@ -47,8 +47,7 @@ system:
       However, most well-built structures will only be damaged by this spell,
       not destroyed.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 2

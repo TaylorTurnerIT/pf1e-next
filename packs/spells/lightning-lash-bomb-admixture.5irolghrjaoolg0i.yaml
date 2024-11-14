@@ -43,8 +43,7 @@ system:
       feet for the duration of the effect. This effect does not ignore spell
       resistance.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       alchemist: 3

@@ -39,8 +39,7 @@ system:
       changes the penalty imposed by aura of cowardice to -6 for its
       duration.</p>
   descriptors:
-    value:
-      - draconic
+    - draconic
   learnedAt:
     class:
       antipaladin: 3

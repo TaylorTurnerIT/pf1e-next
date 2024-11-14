@@ -38,8 +38,7 @@ system:
       effects of a <i>calm emotions</i> spell or are otherwise unable to feel
       anger or outrage.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 6

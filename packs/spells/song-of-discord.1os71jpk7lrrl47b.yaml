@@ -40,9 +40,8 @@ system:
       advantageous combat tactics. They do not, however, harm targets that have
       fallen unconscious.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - sonic
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       bard: 5
@@ -56,6 +55,5 @@ system:
     - id: PZO1110
       pages: '345'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

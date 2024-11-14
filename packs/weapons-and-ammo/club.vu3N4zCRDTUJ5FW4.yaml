@@ -70,10 +70,9 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - hammers
-      - thrown
-      - tribal
+    - hammers
+    - thrown
+    - tribal
   weaponSubtype: 1h
   weight:
     value: 3

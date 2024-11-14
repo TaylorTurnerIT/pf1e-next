@@ -34,11 +34,10 @@ system:
       target then persists, dealing another 4d6 points of that type of damage
       per round for 1d4 rounds.</p>
   descriptors:
-    value:
-      - acid
-      - cold
-      - electricity
-      - fire
+    - acid
+    - cold
+    - electricity
+    - fire
   learnedAt:
     class:
       arcanist: 6

@@ -48,9 +48,8 @@ system:
       physically harm the target.</p><p>When the spell ends, the target
       remembers the spiteful behavior, but not the motivation for it.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -69,6 +68,5 @@ system:
     - id: PZO1117
       pages: '228'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

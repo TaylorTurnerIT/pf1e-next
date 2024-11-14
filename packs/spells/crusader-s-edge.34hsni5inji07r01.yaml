@@ -40,8 +40,7 @@ system:
       rounds-the outsider can reduce this nauseated condition to sickened for 1
       round with a successful Fortitude save.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 4

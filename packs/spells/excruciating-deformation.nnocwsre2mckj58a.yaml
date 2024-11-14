@@ -36,9 +36,8 @@ system:
       as a free action on its turn, the target can attempt a new Fortitude
       saving throw to resist the spell for 1 round.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       arcanist: 3
@@ -53,6 +52,5 @@ system:
     - id: PZO1117
       pages: '219'
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

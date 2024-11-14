@@ -37,8 +37,7 @@ system:
       the descriptor of the opposite alignment. For example, when <i>follow
       aura</i> is used to track evil, it gains the good descriptor.</p>
   descriptors:
-    custom:
-      - chaotic, evil, good, or lawful
+    - chaotic, evil, good, or lawful
   learnedAt:
     class:
       inquisitor: 2

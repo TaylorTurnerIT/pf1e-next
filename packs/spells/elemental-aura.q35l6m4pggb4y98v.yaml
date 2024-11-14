@@ -48,8 +48,7 @@ system:
       cast this spell to deal acid, cold, electricity, or fire damage, it is a
       spell of that type.</p>
   descriptors:
-    custom:
-      - acid, cold, electricity, or fire
+    - acid, cold, electricity, or fire
   learnedAt:
     bloodline:
       Boreal: 3

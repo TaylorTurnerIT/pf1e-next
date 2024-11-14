@@ -44,8 +44,7 @@ system:
       points of Dexterity damage. This poison damage is also modified on a
       confirmed critical hit.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 5
@@ -66,6 +65,5 @@ system:
       pages: '245'
   sr: false
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

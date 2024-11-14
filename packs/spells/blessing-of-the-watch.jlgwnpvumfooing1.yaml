@@ -36,8 +36,7 @@ system:
       that lie beneath the city, the spell works in the former area but not the
       latter.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 1
@@ -54,6 +53,5 @@ system:
     - id: PZO9202
       pages: '5'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

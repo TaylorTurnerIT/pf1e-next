@@ -48,9 +48,8 @@ system:
       <i>blade barrier</i> (affects an area), <i>destruction</i> (too high
       level), or <i>inflict moderate wounds</i> (deals hit point damage).</p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       cleric: 7
@@ -66,6 +65,5 @@ system:
     - id: PZO9005
       pages: '71'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

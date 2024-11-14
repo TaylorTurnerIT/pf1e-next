@@ -42,8 +42,7 @@ system:
       against effects that you created. Your passage through snow and ice in
       this fashion leaves behind no tunnel or hole.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 7

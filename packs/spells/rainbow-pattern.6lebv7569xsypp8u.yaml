@@ -45,8 +45,7 @@ system:
       completely blocked, creatures who can't see them are no longer
       affected.</p><p>The spell does not affect sightless creatures.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -64,6 +63,5 @@ system:
     - id: PZO1110
       pages: '329'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

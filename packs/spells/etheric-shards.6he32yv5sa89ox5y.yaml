@@ -50,8 +50,7 @@ system:
       this check is equal to 25 + the spell's level. <em>Etheric shards</em>
       can't be disabled with the Disable Device skill.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       occultist: 4

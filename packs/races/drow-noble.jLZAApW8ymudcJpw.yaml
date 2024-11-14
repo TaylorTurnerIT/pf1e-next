@@ -35,9 +35,7 @@ system:
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep
   creatureSubtypes:
-    custom: []
-    value:
-      - elf
+    - elf
   description:
     value: >-
       <h2>Starting
@@ -112,9 +110,8 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0]{dazzled}
       as long as they remain in the affected area.</li></ul>
   languages:
-    value:
-      - undercommon
-      - elven
+    - undercommon
+    - elven
   sources:
     - id: PZO1112
       pages: '115'
@@ -124,8 +121,7 @@ system:
     - Bestiary
     - Darklands
   weaponProf:
-    custom:
-      - Hand Crossbow
-      - Rapier
-      - Shortsword
+    - Hand Crossbow
+    - Rapier
+    - Shortsword
 type: race

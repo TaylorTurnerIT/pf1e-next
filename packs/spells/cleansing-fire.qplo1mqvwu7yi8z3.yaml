@@ -41,9 +41,8 @@ system:
       targeted by a <em>dispel magic</em> affect that attempts to counterspell
       the <em>evil</em> spell.</p>
   descriptors:
-    value:
-      - fire
-      - good
+    - fire
+    - good
   learnedAt:
     class:
       cleric: 5

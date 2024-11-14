@@ -77,10 +77,9 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - axes
-      - thrown
-      - tribal
+    - axes
+    - thrown
+    - tribal
   weight:
     value: 2
 type: weapon

@@ -43,8 +43,7 @@ system:
       circumstance bonus swim on attack rolls when both you and your foe are
       touching water.</td></tr></tbody></table>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       arcanist: 4

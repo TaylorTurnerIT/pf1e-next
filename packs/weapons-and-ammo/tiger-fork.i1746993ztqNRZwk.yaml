@@ -51,10 +51,9 @@ system:
       pages: '19'
   subType: martial
   weaponGroups:
-    value:
-      - monk
-      - polearms
-      - spears
+    - monk
+    - polearms
+    - spears
   weaponSubtype: 2h
   weight:
     value: 8

@@ -52,8 +52,7 @@ system:
       pages: '19'
   subType: martial
   weaponGroups:
-    value:
-      - monk
+    - monk
   weaponSubtype: 2h
   weight:
     value: 14

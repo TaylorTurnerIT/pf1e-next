@@ -74,10 +74,9 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - spears
-      - thrown
-      - tribal
+    - spears
+    - thrown
+    - tribal
   weaponSubtype: 2h
   weight:
     value: 6

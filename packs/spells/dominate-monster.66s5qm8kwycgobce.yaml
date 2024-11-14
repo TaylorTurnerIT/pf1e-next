@@ -32,8 +32,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.q070n0zoq3zojpas]{dominate person},
       except that the spell is not restricted by creature type.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Oni: 9
@@ -54,6 +53,5 @@ system:
     - id: PZO1110
       pages: '274'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

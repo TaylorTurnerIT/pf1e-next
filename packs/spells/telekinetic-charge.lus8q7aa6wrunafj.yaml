@@ -37,8 +37,7 @@ system:
       immediate action to make a melee attack against that opponent with a +2
       bonus on the attack roll.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 4

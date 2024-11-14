@@ -49,8 +49,7 @@ system:
       creature with the threat of its anxiety grants you a +2 bonus (or higher,
       at the GM's discretion) on checks to Intimidate that creature.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2

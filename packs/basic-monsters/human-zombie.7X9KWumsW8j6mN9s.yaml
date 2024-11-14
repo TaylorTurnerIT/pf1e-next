@@ -196,8 +196,7 @@ items:
       proficient: true
       subType: natural
       weaponGroups:
-        value:
-          - natural
+        - natural
     type: attack
   - _id: bIhpg8iU4lDQRwuY
     _key: '!actors.items!7X9KWumsW8j6mN9s.bIhpg8iU4lDQRwuY'
@@ -321,20 +320,18 @@ system:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 288</em></p>
   traits:
     ci:
-      value:
-        - deathEffects
-        - disease
-        - energyDrain
-        - exhausted
-        - fatigue
-        - mindAffecting
-        - paralyze
-        - poison
-        - sleep
-        - stun
+      - deathEffects
+      - disease
+      - energyDrain
+      - exhausted
+      - fatigue
+      - mindAffecting
+      - paralyze
+      - poison
+      - sleep
+      - stun
     di:
-      value:
-        - nonlethal
+      - nonlethal
     dr:
       value:
         - amount: 5

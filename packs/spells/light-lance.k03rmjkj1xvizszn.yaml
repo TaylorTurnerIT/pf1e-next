@@ -39,9 +39,8 @@ system:
       continue to aim your lance skyward (2 miles in the second round, 4 miles
       in the third round, and so on).</p>
   descriptors:
-    value:
-      - good
-      - light
+    - good
+    - light
   learnedAt:
     class:
       paladin: 2

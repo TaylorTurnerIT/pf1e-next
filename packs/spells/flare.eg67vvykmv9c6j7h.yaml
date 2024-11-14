@@ -30,8 +30,7 @@ system:
       unless it makes a successful Fortitude save. Sightless creatures, as well
       as creatures already dazzled, are not affected by flare.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 0

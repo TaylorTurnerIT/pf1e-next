@@ -56,8 +56,7 @@ system:
       <i>permanency</i> spell by a caster of 18th level or higher for the cost
       of 40,000 gp.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 9
@@ -77,6 +76,5 @@ system:
     - id: PZO90110
       pages: '72'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

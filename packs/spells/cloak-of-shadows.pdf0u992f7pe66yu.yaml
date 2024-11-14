@@ -35,9 +35,8 @@ system:
       you don't gain total concealment) and your competence bonus on Stealth
       checks increases to +10 with respect to such creatures.</p>
   descriptors:
-    value:
-      - evil
-      - shadow
+    - evil
+    - shadow
   learnedAt:
     class:
       antipaladin: 4
@@ -55,6 +54,5 @@ system:
       pages: '80'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

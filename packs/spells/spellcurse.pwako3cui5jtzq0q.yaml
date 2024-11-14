@@ -33,8 +33,7 @@ system:
       damage for each spell with a duration of 1 round or greater currently
       affecting it. The spells themselves are not dispelled or modified.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 2

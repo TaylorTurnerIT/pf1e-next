@@ -30,8 +30,7 @@ system:
       successful Fortitude saving throw negates the Strength damage (DC = this
       spell's DC).</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       antipaladin: 1
@@ -50,6 +49,5 @@ system:
       pages: '81'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

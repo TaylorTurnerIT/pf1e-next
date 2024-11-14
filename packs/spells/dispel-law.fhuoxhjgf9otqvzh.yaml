@@ -35,8 +35,7 @@ system:
       that you are surrounded by flickering, yellow chaotic energy, and the
       spell affects lawful creatures and spells rather than evil ones.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       antipaladin: 4

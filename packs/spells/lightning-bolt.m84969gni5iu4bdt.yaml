@@ -46,8 +46,7 @@ system:
       the spell's range permits; otherwise, it stops at the barrier just as any
       other spell effect does.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     bloodline:
       Stormborn: 3

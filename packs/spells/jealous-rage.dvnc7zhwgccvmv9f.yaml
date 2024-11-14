@@ -42,9 +42,8 @@ system:
       target deals lethal damage to the object of his <i>jealous rage</i>, the
       compulsion to attack that creature ends.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2
@@ -63,6 +62,5 @@ system:
       pages: '28'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

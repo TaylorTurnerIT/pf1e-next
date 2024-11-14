@@ -53,8 +53,7 @@ system:
       the onset of that creature's poison when the creature next delivers its
       natural poison.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 2

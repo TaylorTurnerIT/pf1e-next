@@ -44,8 +44,7 @@ system:
       swarming spiders, but the spell has no visible effect to other creatures
       (who may assist allies to disbelieve the effect).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -64,6 +63,5 @@ system:
     - id: PZO1115
       pages: '235'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

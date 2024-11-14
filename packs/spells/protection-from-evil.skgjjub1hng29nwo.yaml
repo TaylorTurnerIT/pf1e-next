@@ -59,8 +59,7 @@ system:
       force the barrier against the blocked creature. Spell resistance can allow
       a creature to overcome this protection and touch the warded creature.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       adept: 1

@@ -49,8 +49,7 @@ system:
       all. This spell does not affect a corpse that has been turned into an
       undead creature.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       cleric: 3

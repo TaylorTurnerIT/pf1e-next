@@ -41,8 +41,7 @@ system:
       returning the item to you. You can have this spell active on one item at a
       time.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 3

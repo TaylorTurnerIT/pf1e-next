@@ -32,8 +32,7 @@ system:
       you do not need to succeed at Handle Animal checks to handle your animal
       companion. Such checks automatically succeed.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       druid: 3
@@ -46,6 +45,5 @@ system:
       pages: '226'
   sr: false
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

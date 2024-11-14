@@ -33,8 +33,7 @@ system:
       the spell applies to the reroll, but after you make this reroll, the spell
       ends.</p>
   descriptors:
-    value:
-      - meditative
+    - meditative
   learnedAt:
     class:
       cleric: 1

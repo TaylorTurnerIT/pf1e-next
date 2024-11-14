@@ -60,9 +60,8 @@ system:
       but this additional damage is only half that dealt during actual contact
       (that is, 1d6 or 5d6 or 10d6 points per round).</p>
   descriptors:
-    value:
-      - earth
-      - fire
+    - earth
+    - fire
   learnedAt:
     class:
       arcanist: 8
@@ -78,6 +77,5 @@ system:
       pages: '255'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

@@ -45,8 +45,7 @@ system:
       them. A disabled creature that moves about while under the effects of this
       spell does not start dying again as a result of this movement.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 4
@@ -62,6 +61,5 @@ system:
     - id: PZO1115
       pages: '244'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

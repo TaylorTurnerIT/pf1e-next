@@ -169,8 +169,7 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - bladesHeavy
+        - bladesHeavy
       weaponSubtype: 1h
       weight:
         value: 4
@@ -242,8 +241,7 @@ items:
       proficient: true
       subType: natural
       weaponGroups:
-        value:
-          - natural
+        - natural
     type: attack
   - _id: aUtIMBgznvl8uwKw
     _key: '!actors.items!qFh0gRGK3cjczkiR.aUtIMBgznvl8uwKw'
@@ -402,8 +400,7 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - bladesHeavy
+        - bladesHeavy
     type: attack
 name: Human Skeleton
 prototypeToken:
@@ -438,20 +435,18 @@ system:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 250</em></p>
   traits:
     ci:
-      value:
-        - deathEffects
-        - disease
-        - exhausted
-        - fatigue
-        - mindAffecting
-        - paralyze
-        - poison
-        - sleep
-        - stun
+      - deathEffects
+      - disease
+      - exhausted
+      - fatigue
+      - mindAffecting
+      - paralyze
+      - poison
+      - sleep
+      - stun
     di:
-      value:
-        - cold
-        - nonlethal
+      - cold
+      - nonlethal
     dr:
       value:
         - amount: 5

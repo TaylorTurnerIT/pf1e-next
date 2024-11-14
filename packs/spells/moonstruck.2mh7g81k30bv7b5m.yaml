@@ -39,9 +39,8 @@ system:
       to other actions. During the final round of the spell's duration, the
       target is again dazed as it returns to its normal state.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -64,6 +63,5 @@ system:
     - id: PZO1115
       pages: '232'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

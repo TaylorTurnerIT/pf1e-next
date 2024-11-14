@@ -41,8 +41,7 @@ system:
       A DC 15 Strength check is required to pull the object free from snapping
       earth or stone.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 2

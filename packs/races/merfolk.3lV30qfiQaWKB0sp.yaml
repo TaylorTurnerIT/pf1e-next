@@ -24,9 +24,7 @@ system:
   classSkills:
     swm: true
   creatureSubtypes:
-    custom: []
-    value:
-      - aquatic
+    - aquatic
   description:
     value: >-
       <h2>Starting
@@ -70,9 +68,8 @@ system:
       <em>amphibious</em>, but prefer not to spend long periods out of the
       water.</li></ul>
   languages:
-    value:
-      - common
-      - aquan
+    - common
+    - aquan
   sources:
     - id: PZO9482
       pages: '12'

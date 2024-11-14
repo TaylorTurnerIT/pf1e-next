@@ -30,9 +30,7 @@ system:
       target: skill.sur
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - catfolk
+    - catfolk
   description:
     value: >-
       <h2>Starting
@@ -82,10 +80,8 @@ system:
       Vision</b>: Catfolk have low-light vision allowing them to see twice as
       far as <em>humans</em> in dim light.</li></ul>
   languages:
-    custom:
-      - Catfolk
-    value:
-      - common
+    - common
+    - Catfolk
   sources:
     - id: PZO9280
       pages: '239'

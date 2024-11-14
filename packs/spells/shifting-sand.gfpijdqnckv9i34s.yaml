@@ -48,8 +48,7 @@ system:
       may also be carried along or shallowly buried by the <i>shifting
       sand</i>.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 3

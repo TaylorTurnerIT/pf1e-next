@@ -36,8 +36,7 @@ system:
       (2d4+2 at caster level 5th, 3d4+3 at 7th, and so on) to a maximum of 5d4+5
       points of fire damage at caster level 11th.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       alchemist: 2

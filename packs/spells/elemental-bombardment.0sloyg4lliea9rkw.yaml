@@ -58,8 +58,7 @@ system:
       entrap*</td></tr><tr><td>Water</td><td>Bludgeoning and
       drench*</td></tr></tbody></table>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       arcanist: 7
@@ -73,6 +72,5 @@ system:
       pages: '14'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

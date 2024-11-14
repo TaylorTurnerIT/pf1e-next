@@ -88,8 +88,7 @@ system:
       act.</p><p><sup>2</sup> A character can sacrifice only her own morals, and
       can do so only once per lifetime.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -107,6 +106,5 @@ system:
       pages: 185, 47
   sr: false
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

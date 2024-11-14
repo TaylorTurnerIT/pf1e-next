@@ -39,8 +39,7 @@ system:
       creature, if it has been dead for more than 1 minute, or if its poison has
       already been extracted from it.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 3

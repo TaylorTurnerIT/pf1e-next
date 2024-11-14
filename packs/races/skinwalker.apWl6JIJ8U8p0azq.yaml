@@ -18,10 +18,8 @@ system:
       target: skill.han
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - shapechanger
-      - skinwalker
+    - shapechanger
+    - skinwalker
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -65,8 +63,7 @@ system:
       of 60 feet.</li><li>+1 <em>racial bonus</em> to <em>natural
       armor</em>.</li></ul></li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1133
       pages: '233'

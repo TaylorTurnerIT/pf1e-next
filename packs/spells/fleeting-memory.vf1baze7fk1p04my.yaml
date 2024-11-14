@@ -38,8 +38,7 @@ system:
       memory.  Whether or not the target's save is successful, the target
       forgets that you cast a spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -56,6 +55,5 @@ system:
     - id: PZO9462
       pages: '24'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

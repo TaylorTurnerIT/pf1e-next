@@ -33,8 +33,7 @@ system:
       conjurations created deal three-fifths (60%) damage to nonbelievers, and
       nondamaging effects are 60% likely to work against nonbelievers.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 7
@@ -46,6 +45,5 @@ system:
     - id: PZO1110
       pages: '340'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

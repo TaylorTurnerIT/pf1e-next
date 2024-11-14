@@ -18,12 +18,9 @@ system:
       target: cha
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Starting
@@ -72,9 +69,8 @@ system:
       Racial Traits</h3><ul><li><strong>Darkvision</strong>: Oreads can see
       perfectly in the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - common
-      - terran
+    - common
+    - terran
   sources:
     - id: PZO9280
       pages: '247'

@@ -40,8 +40,7 @@ system:
       in Aquan and with any creature that has the water subtype or a swim
       speed.</p>
   descriptors:
-    custom:
-      - air, earth, fire, or water
+    - air, earth, fire, or water
   learnedAt:
     class:
       arcanist: 2

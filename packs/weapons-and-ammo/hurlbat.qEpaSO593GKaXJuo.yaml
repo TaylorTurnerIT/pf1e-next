@@ -87,9 +87,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - axes
-      - thrown
+    - axes
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 2

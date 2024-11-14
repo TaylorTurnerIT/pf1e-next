@@ -32,8 +32,7 @@ system:
       effects. The spell also cures [[/r 1d4]] points of Intelligence, Wisdom,
       or Charisma damage (your choice) to all allies in the area.</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     bloodline:
       Martyred: 7
@@ -54,6 +53,5 @@ system:
     - id: PZO1117
       pages: '225'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

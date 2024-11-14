@@ -40,9 +40,8 @@ system:
       made hostile, even those not of the animal type, though non-aquatic
       animals are not.</p>
   descriptors:
-    value:
-      - curse
-      - fear
+    - curse
+    - fear
   learnedAt:
     class:
       druid: 7

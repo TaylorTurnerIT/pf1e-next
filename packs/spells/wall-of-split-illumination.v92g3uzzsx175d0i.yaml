@@ -32,9 +32,8 @@ system:
       (the dark side). The wall also obstructs vision through it, regardless of
       which side of the wall the viewer is on.</p>
   descriptors:
-    value:
-      - darkness
-      - light
+    - darkness
+    - light
   learnedAt:
     class:
       arcanist: 3

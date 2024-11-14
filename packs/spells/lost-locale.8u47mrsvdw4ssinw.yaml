@@ -35,8 +35,7 @@ system:
       below), except that it affects a larger area. <em>Lost locale</em> can be
       made permanent with <em>permanency</em> at a cost of 90,000 gp.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 9
@@ -49,6 +48,5 @@ system:
     - id: PZO9280
       pages: '220'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

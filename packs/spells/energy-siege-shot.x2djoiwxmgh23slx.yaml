@@ -57,8 +57,7 @@ system:
       hour. The DC of this effect is the same as the spell DC. <br
       /><i>Force</i>: No extra effect.</p>
   descriptors:
-    custom:
-      - variable
+    - variable
   learnedAt:
     class:
       arcanist: 5

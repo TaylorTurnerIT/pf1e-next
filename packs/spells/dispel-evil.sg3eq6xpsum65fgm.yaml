@@ -42,8 +42,7 @@ system:
       dispelled by <i>dispel evil</i>. Saving throws and spell resistance do not
       apply to this effect. This use discharges and ends the spell.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 5

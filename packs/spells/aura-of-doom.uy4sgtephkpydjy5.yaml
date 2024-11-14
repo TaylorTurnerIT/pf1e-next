@@ -38,10 +38,9 @@ system:
       that leave the area and come back must save again to avoid being affected
       by the effect.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       cleric: 4

@@ -29,8 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster}, except
       it summons a single cacodaemon.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 2
@@ -50,6 +49,5 @@ system:
       pages: '39'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

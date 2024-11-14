@@ -49,8 +49,7 @@ system:
       creatures that operate effectively without vision (such as creatures with
       blindsight or blindsense) are also not affected by this spell.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 3

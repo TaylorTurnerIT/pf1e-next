@@ -31,8 +31,7 @@ system:
       knows.</p><p>When the spell ends, the animal reverts to its previous
       trained purpose and known tricks.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 1
@@ -54,6 +53,5 @@ system:
     - id: PZO1129
       pages: '173'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -58,9 +58,8 @@ system:
       you simply want to create a spread of boiling rain that's smaller than
       what would be created by a full-height <i>geyser</i> spell.</p>
   descriptors:
-    value:
-      - fire
-      - water
+    - fire
+    - water
   learnedAt:
     bloodline:
       Aquatic: 4
@@ -80,6 +79,5 @@ system:
       pages: '225'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

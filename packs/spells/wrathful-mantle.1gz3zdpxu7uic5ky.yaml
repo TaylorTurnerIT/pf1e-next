@@ -36,9 +36,8 @@ system:
       <i>wrathful mantle</i> at any time as a swift action to deal 2d8 points of
       force damage to all creatures within 5 feet.</p>
   descriptors:
-    value:
-      - force
-      - light
+    - force
+    - light
   learnedAt:
     class:
       cleric: 3

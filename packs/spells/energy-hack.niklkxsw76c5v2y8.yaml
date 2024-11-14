@@ -39,8 +39,7 @@ system:
       expend points in this way multiple times as long as you do so before the
       duration expires.</p>
   descriptors:
-    custom:
-      - acid, cold, electricity, or fire
+    - acid, cold, electricity, or fire
   learnedAt:
     class:
       arcanist: 4

@@ -37,9 +37,8 @@ system:
       feelings toward the designated creature or object, it receives a +4 bonus
       on its saving throw.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -56,6 +55,5 @@ system:
     - id: PZO1117
       pages: '245'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

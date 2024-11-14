@@ -35,9 +35,8 @@ system:
       but rolling on the ground does not extinguish the fire or affect the
       acid.</p>
   descriptors:
-    value:
-      - acid
-      - fire
+    - acid
+    - fire
   learnedAt:
     class:
       arcanist: 3

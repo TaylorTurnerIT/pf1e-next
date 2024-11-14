@@ -51,8 +51,7 @@ system:
       horizontal dimension by half and double the other horizontal dimension to
       change the overall area of effect.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     bloodline:
       Aquatic: 5

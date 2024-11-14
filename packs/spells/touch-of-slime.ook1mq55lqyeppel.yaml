@@ -38,8 +38,7 @@ system:
       than the original target, and dies if separated from the original
       target.</p>
   descriptors:
-    value:
-      - disease
+    - disease
   learnedAt:
     class:
       alchemist: 4
@@ -60,6 +59,5 @@ system:
     - id: PZO1117
       pages: '243'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

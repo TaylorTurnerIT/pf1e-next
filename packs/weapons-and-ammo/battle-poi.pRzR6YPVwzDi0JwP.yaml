@@ -52,8 +52,7 @@ system:
       pages: '2'
   subType: exotic
   weaponGroups:
-    value:
-      - flails
+    - flails
   weight:
     value: 2
 type: weapon

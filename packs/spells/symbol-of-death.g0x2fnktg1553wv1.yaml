@@ -100,8 +100,7 @@ system:
       Device to thwart it. The DC in each case is 25 + spell level, or 33 for
       <i>symbol of death</i>.</p>
   descriptors:
-    value:
-      - death
+    - death
   learnedAt:
     class:
       arcanist: 8

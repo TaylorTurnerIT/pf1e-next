@@ -49,8 +49,7 @@ system:
       pages: 142, 148, 151, 153
   subType: martial
   weaponGroups:
-    value:
-      - close
+    - close
   weaponSubtype: 1h
   weight:
     value: 5

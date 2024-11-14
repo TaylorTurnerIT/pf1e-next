@@ -35,8 +35,7 @@ system:
       to buy time for dealing with avalanches, floods, and rockslides, though it
       is also handy in dealing with ambushes.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 4

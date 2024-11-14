@@ -40,8 +40,7 @@ system:
       accumulated temporary hit points remain. The temporary hit points
       disappear at the end of the spell's duration.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 3
@@ -52,6 +51,5 @@ system:
     - id: PZO1115
       pages: '239'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

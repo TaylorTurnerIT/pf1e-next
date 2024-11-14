@@ -34,8 +34,7 @@ system:
       is cast) can negate one reroll by spending a move action to utter a brief
       prayer or good luck charm to appease the spirits of ill fortune.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Harrow: 1
@@ -53,6 +52,5 @@ system:
     - id: PZO1126
       pages: '98'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

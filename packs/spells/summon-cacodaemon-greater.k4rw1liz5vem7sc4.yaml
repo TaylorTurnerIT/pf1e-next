@@ -29,8 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.qieqx88wbae5wgpx]{summon cacodaemon},
       except it summons [[/r 1d4+1]] cacodaemons.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 4
@@ -50,6 +49,5 @@ system:
       pages: '39'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

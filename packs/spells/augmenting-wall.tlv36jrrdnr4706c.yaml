@@ -36,8 +36,7 @@ system:
       it only affects ranged weapons passing through it in the direction of your
       choice. Doing so halves the spell's duration.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       arcanist: 5

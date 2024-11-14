@@ -40,8 +40,7 @@ system:
       does not occur from instantaneous wind effects (such as <i>gust of</i>
       wind), only from wind effects that last at least 1 round.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 5

@@ -46,10 +46,9 @@ system:
       viewer mistakes <em>false resurrection</em>'s aura as the lingering aura
       of an instantaneous conjuration effect.</p>
   descriptors:
-    value:
-      - chaotic
-      - evil
-      - ruse
+    - chaotic
+    - evil
+    - ruse
   learnedAt:
     class:
       cleric: 7
@@ -65,6 +64,5 @@ system:
     - id: PZO1134
       pages: '214'
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

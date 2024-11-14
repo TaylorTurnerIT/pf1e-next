@@ -36,8 +36,7 @@ system:
       for 1 round. Any creature wearing metal armor takes a -2 penalty to its
       saving throw against this spell.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 3

@@ -36,8 +36,7 @@ system:
       sunder attacks directed at your bonded weapon; this bonus is equal to half
       your caster level.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       paladin: 3

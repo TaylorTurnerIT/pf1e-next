@@ -38,8 +38,7 @@ system:
       targeted creature picks it up later.</p><p>Mundane combustibles under the
       effects of this spell still need exposure to air in order to ignite.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       alchemist: 1

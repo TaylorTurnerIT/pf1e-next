@@ -35,8 +35,7 @@ system:
       advantage against it. After a creature has been dazed by this spell, it is
       immune to the effects of this spell for 1 minute.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 0
@@ -63,8 +62,7 @@ system:
     - id: PZO1110
       pages: '264'
   subschool:
-    value:
-      - compulsion
+    - compulsion
   uses:
     autoDeductChargesCost: '0'
 type: spell

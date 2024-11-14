@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/inventory/pipe.jpg
 name: Investigator
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   casting:
     ability: int
@@ -113,13 +112,11 @@ system:
   tag: investigator
   wealth: 3d6 * 10
   weaponProf:
-    custom:
-      - Hand Crossbow
-      - Rapier
-      - Sap
-      - Shortbow
-      - Shortsword
-      - Sword Cane
-    value:
-      - simple
+    - simple
+    - Hand Crossbow
+    - Rapier
+    - Sap
+    - Shortbow
+    - Shortsword
+    - Sword Cane
 type: class

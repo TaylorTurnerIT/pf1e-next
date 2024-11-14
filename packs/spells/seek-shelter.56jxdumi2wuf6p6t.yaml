@@ -40,9 +40,8 @@ system:
       safety to the best of their ability. Affected creatures defend themselves
       normally but attack only if provoked.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -65,6 +64,5 @@ system:
     - id: PZO9292
       pages: '62'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

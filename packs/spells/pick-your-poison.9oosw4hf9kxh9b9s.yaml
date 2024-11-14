@@ -40,8 +40,7 @@ system:
       poison</i> does not affect any poison effects that occurred before the
       spell was cast.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -58,6 +57,5 @@ system:
     - id: PZO9202
       pages: '11'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

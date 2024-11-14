@@ -37,8 +37,7 @@ system:
       bonus on all Acrobatics checks made to balance or remain standing on
       earth, sand, stone, or a similar rocky substance.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 0

@@ -37,8 +37,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.m8nue3zocbg7c5o1]{Blessing of Luck and
       Resolve}, except that it affects multiple creatures.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 6
@@ -52,6 +51,5 @@ system:
     - id: PZO1121
       pages: '68'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

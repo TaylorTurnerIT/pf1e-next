@@ -54,8 +54,7 @@ system:
       caging bomb admixture ends, so does any remaining cage created by this
       admixture's effect.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       alchemist: 6

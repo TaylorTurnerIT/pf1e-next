@@ -37,8 +37,7 @@ system:
       effect. <i>Lullaby</i> lasts for as long as the caster concentrates, plus
       up to 1 round per caster level thereafter.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 0
@@ -51,8 +50,7 @@ system:
     - id: PZO1110
       pages: '305'
   subschool:
-    value:
-      - compulsion
+    - compulsion
   uses:
     autoDeductChargesCost: '0'
 type: spell

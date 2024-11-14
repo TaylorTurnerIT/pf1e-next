@@ -45,8 +45,7 @@ system:
       class ability, you can make your melee attack from your starting position
       or your ending position.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       bloodrager: 3

@@ -36,8 +36,7 @@ system:
       discharged. The water created by this spell is otherwise identical to that
       produced by <i>create water</i>.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 2
@@ -52,6 +51,5 @@ system:
       pages: '191'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

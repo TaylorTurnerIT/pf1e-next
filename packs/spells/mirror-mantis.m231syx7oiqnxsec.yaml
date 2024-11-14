@@ -42,8 +42,7 @@ system:
       though it will still see the Red Mantis reflection until the spell
       ends.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -64,6 +63,5 @@ system:
     - id: PZO1138
       pages: '160'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

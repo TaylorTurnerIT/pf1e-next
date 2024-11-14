@@ -45,8 +45,7 @@ system:
     - id: PZO1123
       pages: '17'
   weaponGroups:
-    value:
-      - flails
+    - flails
   weaponSubtype: 1h
   weight:
     value: 6

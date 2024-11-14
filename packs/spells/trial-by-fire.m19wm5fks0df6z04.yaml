@@ -34,8 +34,7 @@ system:
       (chaos opposes law and evil opposes good), you can also attempt an
       Intimidate check to demoralize the target as a free action.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       antipaladin: 3

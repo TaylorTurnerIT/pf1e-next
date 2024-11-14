@@ -32,8 +32,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.pgxpdq6q7783u5oo]{inveigle person} except
       as noted above.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -52,6 +51,5 @@ system:
     - id: PZO9292
       pages: '60'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

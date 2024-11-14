@@ -32,8 +32,7 @@ system:
       of effect, and falling cinders cause the ground in the area to become
       difficult terrain.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 3
@@ -51,6 +50,5 @@ system:
       pages: '207'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

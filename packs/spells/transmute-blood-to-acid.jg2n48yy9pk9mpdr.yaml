@@ -43,9 +43,8 @@ system:
       takes this damage.</p><p>This spell has no effect on creatures immune to
       critical hits or bleed effects.</p>
   descriptors:
-    value:
-      - acid
-      - pain
+    - acid
+    - pain
   learnedAt:
     class:
       arcanist: 9

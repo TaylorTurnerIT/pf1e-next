@@ -36,8 +36,7 @@ system:
       target's memory, even instantaneous effects, and it can restore a memory
       to perfect clarity like the second use of <i>modify memory</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 5

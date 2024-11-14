@@ -32,8 +32,7 @@ system:
       Risen Guard because the Ruby Prince frowns on the use of undead, this
       spell is popular among followers of the Whispering Way.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 8

@@ -39,8 +39,7 @@ system:
       successful save halves the nonlethal damage and negates the penalty to
       Dexterity and movement.</p>
   descriptors:
-    value:
-      - pain
+    - pain
   learnedAt:
     class:
       arcanist: 4

@@ -46,8 +46,7 @@ system:
       <i>permanency</i> (with a minimum caster level of 13th and cost of 11,000
       gp).</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 5

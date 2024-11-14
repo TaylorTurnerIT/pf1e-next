@@ -94,8 +94,7 @@ system:
       its home plane by <i>dismissal</i>, <i>banishment</i>, or a similar
       effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 8
@@ -115,6 +114,5 @@ system:
     - id: PZO1110
       pages: '248'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

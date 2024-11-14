@@ -21,12 +21,9 @@ system:
     - target: allSavingThrows
       text: +[[2]] vs Poison and Mind-affecting effects
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -70,8 +67,7 @@ system:
       Traits</h3><ul><li><strong>Senses</strong>: Aphorites have
       <em>darkvision</em> 60 feet.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1141
       pages: '224'

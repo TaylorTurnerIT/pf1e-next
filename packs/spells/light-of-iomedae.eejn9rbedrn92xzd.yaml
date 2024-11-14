@@ -42,9 +42,8 @@ system:
       fail this save lose all benefits of channel resistance and take a -2
       penalty on all saving throws made against positive energy effects.</p>
   descriptors:
-    value:
-      - good
-      - light
+    - good
+    - light
   learnedAt:
     class:
       cleric: 3

@@ -37,8 +37,7 @@ system:
       effect on telepathic communication, or the vocalizations of creatures that
       lack a spoken language.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -51,6 +50,5 @@ system:
     - id: PZO1117
       pages: '221'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -26,9 +26,7 @@ system:
       target: skill.ste
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - vanara
+    - vanara
   description:
     value: >-
       <h2>Starting
@@ -73,10 +71,8 @@ system:
       her to retrieve a small, stowed object carried on her person as a
       <em>swift action</em>.</li></ul>
   languages:
-    custom:
-      - Vanaran
-    value:
-      - common
+    - common
+    - Vanaran
   sources:
     - id: PZO9280
       pages: '253'

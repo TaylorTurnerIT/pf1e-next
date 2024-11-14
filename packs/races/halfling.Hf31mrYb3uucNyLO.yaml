@@ -37,9 +37,7 @@ system:
     - target: allSavingThrows
       text: +[[2]] Racial vs Fear
   creatureSubtypes:
-    custom: []
-    value:
-      - halfling
+    - halfling
   description:
     value: >-
       <h2>Starting
@@ -93,9 +91,8 @@ system:
       @Compendium[pf1.weapons-and-ammo.cJV7OBm9KiF2WWiu]{slings} and treat any
       weapon with the word “halfling” in its name as a martial weapon.</li></ul>
   languages:
-    value:
-      - common
-      - halfling
+    - common
+    - halfling
   size: sm
   sources:
     - id: PZO1110

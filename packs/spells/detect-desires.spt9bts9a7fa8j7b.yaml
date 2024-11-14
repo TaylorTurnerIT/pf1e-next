@@ -48,8 +48,7 @@ system:
       to fulfill a significant desire grants you a +2 circumstance bonus (or
       higher, at the GM's discretion) on Diplomacy checks to influence it.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2

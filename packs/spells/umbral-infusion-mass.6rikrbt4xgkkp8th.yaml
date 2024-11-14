@@ -34,8 +34,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.56ntc8i3qfn2nyxc]{umbral infusion},
       except it can affect multiple mindless undead creatures.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 8

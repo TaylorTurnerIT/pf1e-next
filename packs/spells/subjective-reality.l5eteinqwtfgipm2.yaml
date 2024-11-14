@@ -40,8 +40,7 @@ system:
       room's ceiling to collapse, the target would not be immune to the effects
       of the collapse.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 7
@@ -59,6 +58,5 @@ system:
       pages: '29'
   sr: false
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

@@ -38,8 +38,7 @@ system:
       <p>You can fire one ray per round that dazes one living creature for 1d3
       rounds.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     domain:
       Madness: 5

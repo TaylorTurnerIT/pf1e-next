@@ -46,8 +46,7 @@ system:
       permanent with a <i>permanency</i> spell cast by a caster of 13th level or
       higher, at a cost of 12,500 gp.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -65,6 +64,5 @@ system:
       pages: '42'
   sr: false
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

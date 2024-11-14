@@ -49,8 +49,7 @@ system:
       same sorts of creatures immunity to its effects. If you fail to do this,
       the entire illusion, no matter how large, disappears.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -70,6 +69,5 @@ system:
     - id: PZO1121
       pages: '68'
   subschool:
-    value:
-      - figment
+    - figment
 type: spell

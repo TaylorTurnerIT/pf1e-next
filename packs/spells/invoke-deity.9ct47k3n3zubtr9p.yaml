@@ -166,8 +166,7 @@ system:
       lightning</i> storm spells and effects always function as though called
       outdoors in stormy weather.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       antipaladin: 4

@@ -29,9 +29,7 @@ system:
     - target: skill.han
       text: +[[4]] to Influence Rodents
   creatureSubtypes:
-    custom: []
-    value:
-      - ratfolk
+    - ratfolk
   description:
     value: >-
       <h2>Starting
@@ -86,8 +84,7 @@ system:
       Traits</h3><ul><li><strong>Darkvision</strong>: Ratfolk can see perfectly
       in the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - common
+    - common
   size: sm
   sources:
     - id: PZO9280

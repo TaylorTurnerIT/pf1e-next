@@ -44,8 +44,7 @@ system:
       caster of 13th level or higher, at a cost of 12,500 gp. A permanent
       <em>poisonous cloud</em> dispersed by wind re-forms in 10 minutes.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 4
@@ -65,6 +64,5 @@ system:
     - id: PZO9487
       pages: '11'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

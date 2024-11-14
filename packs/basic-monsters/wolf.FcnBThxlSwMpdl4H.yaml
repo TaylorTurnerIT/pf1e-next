@@ -162,8 +162,7 @@ items:
       proficient: true
       subType: natural
       weaponGroups:
-        value:
-          - natural
+        - natural
     type: attack
   - _id: fGtamGVwS60iZLIc
     _key: '!actors.items!FcnBThxlSwMpdl4H.fGtamGVwS60iZLIc'

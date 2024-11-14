@@ -39,8 +39,7 @@ system:
       by concentrating as a standard action. This spell has no effect
       underwater.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

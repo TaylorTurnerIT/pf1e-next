@@ -38,8 +38,7 @@ system:
       two caster levels (maximum 5d6). A successful save negates the daze effect
       and halves the damage.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 1

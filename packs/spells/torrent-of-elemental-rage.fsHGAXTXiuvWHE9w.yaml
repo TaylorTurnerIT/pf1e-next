@@ -65,11 +65,10 @@ system:
       intermediary squares but only affects creatures in its new area of
       effect.</p>
   descriptors:
-    value:
-      - air
-      - earth
-      - fire
-      - water
+    - air
+    - earth
+    - fire
+    - water
   learnedAt:
     class:
       arcanist: 6

@@ -34,8 +34,7 @@ system:
       successful attack against the target, and dealing 2d6 points of damage
       (plus appropriate unarmed strike modifiers) with each crow.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       cleric: 4

@@ -40,8 +40,7 @@ system:
       through the wall. A <i>silence</i> spell suppresses the wall within its
       area, but the wall reappears when the <i>silence</i> ends.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 5

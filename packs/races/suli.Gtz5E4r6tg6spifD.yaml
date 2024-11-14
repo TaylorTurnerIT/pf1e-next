@@ -26,12 +26,9 @@ system:
       target: skill.sen
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Starting
@@ -80,8 +77,7 @@ system:
       Vision</strong>: Sulis can see twice as far as humans in dim
       light.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO9280
       pages: '250'

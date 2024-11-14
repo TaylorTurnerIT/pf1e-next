@@ -38,8 +38,7 @@ system:
       destroying the corpse with damage ends the grapple. The corpse has 12 hit
       points and DR 5/slashing.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 1

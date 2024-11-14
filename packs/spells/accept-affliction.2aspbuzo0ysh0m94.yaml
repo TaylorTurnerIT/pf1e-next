@@ -39,8 +39,7 @@ system:
       affliction or condition, the caster is free to cure it in any way he
       can.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       bard: 3
@@ -60,6 +59,5 @@ system:
     - id: PZO9431
       pages: '28'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

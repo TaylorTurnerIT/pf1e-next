@@ -43,8 +43,7 @@ system:
       round.</p><p>Sightless creatures are not affected by <i>color
       spray</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 1
@@ -61,6 +60,5 @@ system:
     - id: PZO1110
       pages: '256'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

@@ -35,8 +35,7 @@ system:
       <i>ki</i> points after activating this <i>ki</i> power, the rock does not
       count as a <i>ki</i> strike).</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       cleric: 1
@@ -49,6 +48,5 @@ system:
     - id: PZO1121
       pages: '149'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

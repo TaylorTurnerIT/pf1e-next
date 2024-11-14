@@ -4,10 +4,9 @@ img: systems/pf1/icons/skills/weapon_39.jpg
 name: Slayer
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: high
   classSkills:
     acr: true
@@ -84,7 +83,6 @@ system:
   tag: slayer
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

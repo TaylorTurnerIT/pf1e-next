@@ -33,8 +33,7 @@ system:
       count as good-aligned weapons for the purposes of overcoming damage
       reduction.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 1

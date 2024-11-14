@@ -38,8 +38,7 @@ system:
       burning sensation is a tangible effect, visible during the act of
       spellcasting as an incorporeal, violet flame surrounding the caster.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 4

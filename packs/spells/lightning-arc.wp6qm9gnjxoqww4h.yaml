@@ -36,8 +36,7 @@ system:
       metals that have a low melting point, such as lead, gold, copper, silver,
       or bronze.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       arcanist: 5

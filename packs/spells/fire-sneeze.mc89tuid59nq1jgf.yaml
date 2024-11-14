@@ -40,9 +40,8 @@ system:
       immediately make a DC 12 Fortitude save or be knocked prone by the blast
       of wind associated with the sneeze.</p>
   descriptors:
-    value:
-      - air
-      - fire
+    - air
+    - fire
   learnedAt:
     class:
       alchemist: 2

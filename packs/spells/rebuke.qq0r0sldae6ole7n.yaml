@@ -42,8 +42,7 @@ system:
       stunning effect.</p><p>Enemies do not need to hear a <i>rebuke</i> to be
       harmed by it, but it is negated by magical silence.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       inquisitor: 4

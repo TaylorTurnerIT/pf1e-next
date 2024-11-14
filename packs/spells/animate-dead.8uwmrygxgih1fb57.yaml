@@ -46,8 +46,7 @@ system:
       intact corpse.</p><p>The corpse must be that of a creature with a physical
       anatomy.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     bloodline:
       Undead: 4

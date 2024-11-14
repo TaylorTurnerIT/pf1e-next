@@ -47,8 +47,7 @@ system:
       successful attack. Creatures that lack evil auras are not attacked or
       impeded by this spell.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 6

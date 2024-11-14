@@ -43,9 +43,8 @@ system:
       by <i>pessimism</i> becomes -3 for 1 round. This increased penalty doesn't
       stack, even if multiple catastrophes occur on the same round.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -65,6 +64,5 @@ system:
     - id: PZO1135
       pages: '123'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

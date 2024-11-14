@@ -40,8 +40,7 @@ system:
       damage resistance. Such a projectile sheds light as if it were a sunrod
       for 1 round after it is fired or thrown.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       cleric: 3

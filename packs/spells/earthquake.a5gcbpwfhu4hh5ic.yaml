@@ -74,8 +74,7 @@ system:
       unconscious, he or she must make a DC 15 Constitution check or take 1d6
       points of lethal damage each minute thereafter until freed or dead.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     bloodline:
       Div: 8

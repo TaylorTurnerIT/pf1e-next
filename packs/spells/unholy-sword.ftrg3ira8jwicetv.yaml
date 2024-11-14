@@ -40,8 +40,7 @@ system:
       masterwork weapon's bonus to attack does not stack with this spell's
       enhancement bonus to attack.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 4

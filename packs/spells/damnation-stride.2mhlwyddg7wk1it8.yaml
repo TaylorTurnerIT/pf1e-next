@@ -34,8 +34,7 @@ system:
       square. A 10-foot-radius burst of flame explodes from that corner the
       moment you leave, dealing 4d6 points of fire damage.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 5
@@ -51,6 +50,5 @@ system:
       pages: '173'
   sr: false
   subschool:
-    value:
-      - teleportation
+    - teleportation
 type: spell

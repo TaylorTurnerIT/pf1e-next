@@ -44,9 +44,8 @@ system:
       Spell resistance can prevent damage from the <i>hungry darkness</i> but
       not against the darkness it creates.</p>
   descriptors:
-    value:
-      - darkness
-      - force
+    - darkness
+    - force
   learnedAt:
     class:
       arcanist: 7

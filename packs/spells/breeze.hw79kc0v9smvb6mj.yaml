@@ -39,8 +39,7 @@ system:
       have one breeze active at any one time. If you cast this spell while
       another casting is still in effect, the previous casting is dispelled.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 0

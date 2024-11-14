@@ -85,10 +85,9 @@ system:
       pages: '8'
   subType: exotic
   weaponGroups:
-    value:
-      - double
-      - hammers
-      - thrown
+    - double
+    - hammers
+    - thrown
   weaponSubtype: 2h
   weight:
     value: 8

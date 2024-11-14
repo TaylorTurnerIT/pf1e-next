@@ -33,8 +33,7 @@ system:
       turn. You can cast this spell as a reaction to an attack, but you must do
       so before the result of the attack is revealed.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       magus: 3

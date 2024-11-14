@@ -33,8 +33,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confused} for 1
       round.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   effectNotes:
     - '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
   learnedAt:
@@ -55,6 +54,5 @@ system:
     - id: PZO1110
       pages: '258'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

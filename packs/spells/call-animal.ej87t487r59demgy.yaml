@@ -46,8 +46,7 @@ system:
       animals trained by someone else, including such creatures as familiars or
       animal companions, are unaffected by <i>call animals</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       druid: 1
@@ -60,6 +59,5 @@ system:
       pages: '209'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

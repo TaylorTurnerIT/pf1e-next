@@ -47,8 +47,7 @@ system:
       raise the slain character normally, without requiring a check. A raised
       character’s soul is no longer automatically consigned to Hell.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 6

@@ -67,8 +67,7 @@ system:
   tags:
     - Advanced Firearm
   weaponGroups:
-    value:
-      - firearms
+    - firearms
   weaponSubtype: ranged
   weight:
     value: 12

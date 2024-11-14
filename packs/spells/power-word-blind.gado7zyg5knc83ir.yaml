@@ -32,8 +32,7 @@ system:
       minutes</td></tr><tr><td>101-200</td><td>1d4+1
       rounds</td></tr></tbody></table>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Maestro: 7
@@ -54,6 +53,5 @@ system:
     - id: PZO1110
       pages: '324'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -51,8 +51,7 @@ system:
       already devoted to attacking (either because of its most recent action or
       because it has just been attacked).<p></p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   effectNotes:
     - '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
   learnedAt:
@@ -87,6 +86,5 @@ system:
     - id: PZO1110
       pages: '258'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

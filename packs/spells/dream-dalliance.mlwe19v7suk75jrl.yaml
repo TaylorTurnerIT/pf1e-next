@@ -50,8 +50,7 @@ system:
       Adventures</i> 202), where it manifests as a slothful duplicate of its
       host with identical abilities, skills, and attributes.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -65,6 +64,5 @@ system:
     - id: PZO9464
       pages: '30'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

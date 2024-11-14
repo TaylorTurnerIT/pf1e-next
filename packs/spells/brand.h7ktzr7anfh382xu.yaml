@@ -36,8 +36,7 @@ system:
       it away (causing 1d6 points of damage), though the <i>brand</i> returns if
       the damage is healed.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       inquisitor: 0

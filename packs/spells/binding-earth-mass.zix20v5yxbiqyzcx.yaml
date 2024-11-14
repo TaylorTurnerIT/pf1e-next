@@ -35,8 +35,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.fc7glgr01tgej071]{binding earth}, except
       as noted above.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 6

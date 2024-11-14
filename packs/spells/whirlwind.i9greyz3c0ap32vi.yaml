@@ -45,8 +45,7 @@ system:
       whenever you wish, depositing the hapless souls wherever the cyclone
       happens to be when they are released.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     bloodline:
       Stormborn: 8

@@ -31,8 +31,7 @@ system:
       <p>The mythic power cost for all path abilities, feats, spells, and other
       effects used by the target increases by 1.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 3

@@ -4,9 +4,8 @@ img: systems/pf1/icons/skills/blood_11.jpg
 name: Brawler
 system:
   armorProf:
-    value:
-      - lgt
-      - shl
+    - lgt
+    - shl
   bab: high
   classSkills:
     acr: true
@@ -79,10 +78,8 @@ system:
   tag: brawler
   wealth: 3d6 * 10
   weaponProf:
-    custom:
-      - Handaxe
-      - Shortsword
-      - Close Weapon Group
-    value:
-      - simple
+    - simple
+    - Handaxe
+    - Shortsword
+    - Close Weapon Group
 type: class

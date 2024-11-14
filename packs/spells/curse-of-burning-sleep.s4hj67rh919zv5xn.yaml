@@ -39,9 +39,8 @@ system:
       spells can be in place on a creature at any time. This has no effect on
       creatures that don't sleep.</p>
   descriptors:
-    value:
-      - curse
-      - fire
+    - curse
+    - fire
   learnedAt:
     class:
       arcanist: 4

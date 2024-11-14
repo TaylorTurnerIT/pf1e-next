@@ -54,8 +54,7 @@ system:
   tags:
     - Gnomish
   weaponGroups:
-    value:
-      - double
+    - double
   weaponSubtype: 2h
   weight:
     value: 8

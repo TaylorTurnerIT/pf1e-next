@@ -46,8 +46,7 @@ system:
       trick; see Handle Animal skill) with 1 week of work and a DC 25 Handle
       Animal check.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       alchemist: 4

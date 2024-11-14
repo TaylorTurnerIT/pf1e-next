@@ -61,8 +61,7 @@ system:
       escape while lobbing spells and parting shots, hoping to trigger the
       barrier's destruction just as their would-be pursuers approached.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 3

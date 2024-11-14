@@ -30,8 +30,7 @@ system:
       divide the duration in 10-minute intervals among the creatures
       touched.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       alchemist: 5

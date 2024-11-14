@@ -49,9 +49,8 @@ system:
       least one other target. When the curse remains on only one target, it ends
       automatically.</p>
   descriptors:
-    value:
-      - curse
-      - disease
+    - curse
+    - disease
   learnedAt:
     class:
       cleric: 8

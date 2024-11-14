@@ -48,8 +48,7 @@ system:
       sealing</i> cannot be dispelled, but mage's disjunction automatically
       destroys it.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 6

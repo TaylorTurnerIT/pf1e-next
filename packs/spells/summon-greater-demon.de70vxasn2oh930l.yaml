@@ -32,9 +32,8 @@ system:
       72), an omox demon (Pathfinder RPG Bestiary 2 pg. 79), or [[/r 1d3]]
       kalavakus demons (Bestiary 2 pg. 78).</p>
   descriptors:
-    value:
-      - chaotic
-      - evil
+    - chaotic
+    - evil
   learnedAt:
     class:
       arcanist: 9
@@ -52,6 +51,5 @@ system:
       pages: '75'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

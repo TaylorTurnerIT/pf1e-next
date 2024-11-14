@@ -39,8 +39,7 @@ system:
       all Strength checks to break objects and on checks to escape or establish
       grapples for 1 minute.</p>
   descriptors:
-    value:
-      - meditative
+    - meditative
   learnedAt:
     class:
       arcanist: 2

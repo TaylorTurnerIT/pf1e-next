@@ -38,8 +38,7 @@ system:
       ammunition.</p><p>You can't cast this spell on a natural weapon, but you
       can cast it on an unarmed strike.</p>
   descriptors:
-    value:
-      - emotion
+    - emotion
   learnedAt:
     class:
       cleric: 2

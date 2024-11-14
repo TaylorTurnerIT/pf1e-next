@@ -40,8 +40,7 @@ system:
       by half. Although others might be surprised or inconvenienced by the
       accident, it damages only the target.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       cleric: 2

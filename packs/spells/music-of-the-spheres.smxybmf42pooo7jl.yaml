@@ -46,8 +46,7 @@ system:
       move around to prevent enemies from gaining the benefits of this
       spell.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 5
@@ -63,6 +62,5 @@ system:
     - id: PZO9237
       pages: '59'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

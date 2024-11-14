@@ -21,9 +21,7 @@ system:
     per: true
     ste: true
   creatureSubtypes:
-    custom: []
-    value:
-      - kasatha
+    - kasatha
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -55,10 +53,8 @@ system:
       hands. It can use any of its hands for other purposes that require free
       hands. </li></ul>
   languages:
-    custom:
-      - Kasatha
-    value:
-      - common
+    - common
+    - Kasatha
   sources:
     - id: PZO9280
       pages: '245'

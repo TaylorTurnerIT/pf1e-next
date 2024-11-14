@@ -46,10 +46,9 @@ system:
       affected creature) to attempt a Will saving throw, the spell's hauntlike
       manifestation occurs.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -69,6 +68,5 @@ system:
     - id: PZO9471
       pages: '29'
   subschool:
-    value:
-      - haunted
+    - haunted
 type: spell

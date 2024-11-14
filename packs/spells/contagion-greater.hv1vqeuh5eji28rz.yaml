@@ -33,9 +33,8 @@ system:
       saves does not cure it. The DC to remove the disease with magic is equal
       to the save DC + 5.</p>
   descriptors:
-    value:
-      - disease
-      - evil
+    - disease
+    - evil
   learnedAt:
     class:
       arcanist: 6

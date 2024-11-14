@@ -73,8 +73,7 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - close
-      - monk
-      - thrown
+    - close
+    - monk
+    - thrown
 type: weapon

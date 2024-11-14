@@ -43,8 +43,7 @@ system:
       disappears at the end of the spell’s duration, so creatures swimming in
       the water immediately fall to the ground.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 4

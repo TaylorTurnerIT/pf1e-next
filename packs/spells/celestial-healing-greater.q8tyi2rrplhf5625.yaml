@@ -34,8 +34,7 @@ system:
       except the target gains fast healing 4 and the target radiates the aura of
       a good cleric.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 4
@@ -57,6 +56,5 @@ system:
     - id: PZO9465
       pages: '13'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

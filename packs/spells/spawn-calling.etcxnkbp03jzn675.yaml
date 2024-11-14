@@ -58,9 +58,8 @@ system:
       <i>banishment</i> or <i>dismissal</i> have no effect on the called
       spawn.</p>
   descriptors:
-    value:
-      - chaotic
-      - evil
+    - chaotic
+    - evil
   learnedAt:
     class:
       arcanist: 9
@@ -80,6 +79,5 @@ system:
       pages: 241, 242
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

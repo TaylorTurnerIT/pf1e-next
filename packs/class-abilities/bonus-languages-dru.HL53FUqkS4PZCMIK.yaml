@@ -17,8 +17,7 @@ system:
       doesn't take up a language slot. Druids are forbidden to teach this
       language to nondruids.</p><p>Druidic has its own alphabet.</p>
   languages:
-    value:
-      - druidic
+    - druidic
   sources:
     - id: PZO1110
       pages: '50'

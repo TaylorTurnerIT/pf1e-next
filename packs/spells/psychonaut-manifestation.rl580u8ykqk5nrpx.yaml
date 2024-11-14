@@ -44,9 +44,8 @@ system:
       penalty accordingly. If you fail, you are dazed for 1 round instead as
       your mind reels from learning unexpected truths about yourself.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       psychic: 2
@@ -59,6 +58,5 @@ system:
       pages: '31'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

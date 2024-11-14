@@ -21,9 +21,7 @@ system:
     - target: allSavingThrows
       text: '-[[2]] vs Disease and Inhaled Poisons'
   creatureSubtypes:
-    custom: []
-    value:
-      - astomoi
+    - astomoi
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -62,8 +60,7 @@ system:
       ingest anything, they can't normally be exposed to ingested
       poisons.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1133
       pages: '37'

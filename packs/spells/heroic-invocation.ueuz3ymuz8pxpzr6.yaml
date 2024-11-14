@@ -36,8 +36,7 @@ system:
       fear and charm effects for the spell's duration.  At the end of the
       spell's duration, the subjects become fatigued.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 9
@@ -51,6 +50,5 @@ system:
     - id: PZO1118
       pages: '231'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

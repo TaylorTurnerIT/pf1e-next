@@ -40,8 +40,7 @@ system:
       Force</th></tr><tr><td>1st-3rd</td><td>Light</td></tr><tr><td>4th-9th</td><td>Moderate</td></tr><tr><td>10th-15th</td><td>Strong</td></tr><tr><td>16th
       or higher</td><td>Severe</td></tr></tbody></table>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 1

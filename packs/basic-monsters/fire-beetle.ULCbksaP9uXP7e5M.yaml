@@ -109,8 +109,7 @@ items:
       proficient: true
       subType: natural
       weaponGroups:
-        value:
-          - natural
+        - natural
     type: attack
   - _id: qahEsoY1PKsoWPPX
     _key: '!actors.items!ULCbksaP9uXP7e5M.qahEsoY1PKsoWPPX'
@@ -197,8 +196,7 @@ system:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 33</em></p>
   traits:
     ci:
-      value:
-        - mindAffecting
+      - mindAffecting
     senses:
       ll:
         enabled: true

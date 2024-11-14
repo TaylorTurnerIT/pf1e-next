@@ -37,8 +37,7 @@ system:
       creature gets a saving throw, makes an independent attempt to escape, and
       must be individually persuaded to aid you.</p>
   descriptors:
-    custom:
-      - see text for lesser planar binding
+    - see text for lesser planar binding
   learnedAt:
     bloodline:
       Efreeti: 6
@@ -67,6 +66,5 @@ system:
       pages: '321'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

@@ -37,8 +37,7 @@ system:
       throw, you automatically succeed at any saving throw against the
       mind-affecting effect that triggered the mine.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 4

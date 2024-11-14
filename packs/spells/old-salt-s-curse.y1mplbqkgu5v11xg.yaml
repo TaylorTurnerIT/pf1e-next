@@ -34,8 +34,7 @@ system:
       cannot be dispelled, though <i>remove curse</i> or <i>break
       enchantment</i> can negate it.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       druid: 5

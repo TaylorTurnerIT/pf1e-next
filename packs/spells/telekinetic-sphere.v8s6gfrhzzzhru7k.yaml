@@ -49,8 +49,7 @@ system:
       to the contents of the sphere.</p><p>You can move the sphere
       telekinetically even if you are in it.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 8

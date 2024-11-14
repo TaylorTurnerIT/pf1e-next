@@ -61,9 +61,8 @@ system:
       Creatures who don't sleep (such as outsiders) or dream are immune to this
       spell.</p>
   descriptors:
-    value:
-      - evil
-      - mindAffecting
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 5
@@ -87,6 +86,5 @@ system:
     - id: PZO1110
       pages: '316'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

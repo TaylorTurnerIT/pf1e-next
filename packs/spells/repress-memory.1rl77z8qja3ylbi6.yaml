@@ -40,8 +40,7 @@ system:
       erase memories of a lengthier event or all memory of a place or individual
       from your memory.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 5
@@ -55,6 +54,5 @@ system:
       pages: '184'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

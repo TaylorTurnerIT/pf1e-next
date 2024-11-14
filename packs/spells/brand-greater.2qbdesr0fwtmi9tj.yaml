@@ -40,8 +40,7 @@ system:
       removed by any means that removes a
       @Compendium[pf1.spells.3jaumkutti1ytulq]{mark of justice}.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       inquisitor: 4

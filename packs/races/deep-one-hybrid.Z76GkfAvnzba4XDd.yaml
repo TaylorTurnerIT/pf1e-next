@@ -22,10 +22,8 @@ system:
       target: nac
       type: base
   creatureSubtypes:
-    custom: []
-    value:
-      - human
-      - deepOne
+    - human
+    - deepOne
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -66,9 +64,8 @@ system:
       30 feet, and gains a +8 <em>racial bonus</em> on all <em>Swim</em>
       checks.</li></ul>
   languages:
-    value:
-      - common
-      - aklo
+    - common
+    - aklo
   sources:
     - id: PZO1133
       pages: '70'

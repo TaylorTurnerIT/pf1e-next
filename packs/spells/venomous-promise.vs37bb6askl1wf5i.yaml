@@ -39,9 +39,8 @@ system:
       spell; the spellcaster must succeed at a caster level check against the
       spell's save DC rather than the poison's.</p>
   descriptors:
-    value:
-      - languageDependent
-      - poison
+    - languageDependent
+    - poison
   learnedAt:
     class:
       antipaladin: 3

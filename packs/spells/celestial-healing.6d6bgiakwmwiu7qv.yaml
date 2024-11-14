@@ -38,8 +38,7 @@ system:
       aura, this is not suppressed by celestial healing, and can also be
       detected normally.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 1
@@ -60,6 +59,5 @@ system:
     - id: PZO9465
       pages: '13'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

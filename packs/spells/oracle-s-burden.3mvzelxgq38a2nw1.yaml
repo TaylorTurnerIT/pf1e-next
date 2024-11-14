@@ -33,8 +33,7 @@ system:
       effects of your oracle's curse.</p><p>If you do not have the oracle's
       curse class feature, this spell has no effect.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       oracle: 2

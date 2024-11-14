@@ -35,8 +35,7 @@ system:
       creature, that creature or object must succeed at a Reflex save or catch
       fire.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       alchemist: 2

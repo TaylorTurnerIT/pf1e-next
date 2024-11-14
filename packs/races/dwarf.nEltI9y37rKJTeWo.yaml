@@ -36,9 +36,7 @@ system:
     - target: attack
       text: +[[1]] Racial vs Humanoids (Orc, Goblinoid)
   creatureSubtypes:
-    custom: []
-    value:
-      - dwarf
+    - dwarf
   description:
     value: >-
       <h2>Starting
@@ -102,9 +100,8 @@ system:
       and warhammers, and treat any weapon with the word “dwarven” in its name
       as a martial weapon.</li></ul>
   languages:
-    value:
-      - common
-      - dwarven
+    - common
+    - dwarven
   sources:
     - id: PZO1110
       pages: '21'
@@ -114,8 +111,7 @@ system:
     - Core
     - Northern (Crown of the World)
   weaponProf:
-    custom:
-      - Battle Axe
-      - Heavy Pick
-      - Warhammer
+    - Battle Axe
+    - Heavy Pick
+    - Warhammer
 type: race

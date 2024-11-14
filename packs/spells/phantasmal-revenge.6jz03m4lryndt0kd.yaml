@@ -49,10 +49,9 @@ system:
       fair fights just as easily as murderers. Any given body can only be
       targeted by a <i>phantasmal revenge</i> spell once.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - emotion
+    - fear
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       arcanist: 7
@@ -66,6 +65,5 @@ system:
     - id: PZO1115
       pages: '235'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

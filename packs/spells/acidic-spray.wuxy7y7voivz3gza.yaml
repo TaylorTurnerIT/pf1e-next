@@ -43,8 +43,7 @@ system:
       that failed its saving throw against the spell (a second Reflex save on
       the creature's turn negates this additional damage).</p>
   descriptors:
-    value:
-      - acid
+    - acid
   learnedAt:
     class:
       arcanist: 5
@@ -60,6 +59,5 @@ system:
     - id: PZO1117
       pages: '204'
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

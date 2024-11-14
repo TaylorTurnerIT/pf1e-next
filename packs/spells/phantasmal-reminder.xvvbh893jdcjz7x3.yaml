@@ -44,8 +44,7 @@ system:
       you. You must immediately attempt a Will save to disbelieve; if you fail,
       you take half the spell's damage yourself.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 3
@@ -64,6 +63,5 @@ system:
     - id: PZO9468
       pages: '26'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

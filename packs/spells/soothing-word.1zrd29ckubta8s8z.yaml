@@ -54,6 +54,5 @@ system:
       pages: ''
       url: http://paizo.com/products/btpy8x9f?GameMastery-Condition-Cards
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

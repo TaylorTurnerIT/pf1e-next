@@ -43,8 +43,7 @@ system:
       the caster must be at least 11th level and must expend 7,500 gp worth of
       diamond dust as a material component.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3

@@ -38,8 +38,7 @@ system:
       dazzled for 1 round per level; those who fail are blinded for the same
       duration.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 3

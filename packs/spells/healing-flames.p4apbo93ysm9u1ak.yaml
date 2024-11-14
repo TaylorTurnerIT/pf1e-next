@@ -43,9 +43,8 @@ system:
       area are healed by half as much as good creatures. A successful Reflex
       saving throw halves the damage taken in all cases.</p>
   descriptors:
-    value:
-      - fire
-      - good
+    - fire
+    - good
   learnedAt:
     class:
       cleric: 4
@@ -59,6 +58,5 @@ system:
     - id: PZO9475
       pages: '8'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

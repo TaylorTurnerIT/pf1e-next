@@ -24,8 +24,7 @@ system:
   classSkills:
     fly: true
   creatureTypes:
-    value:
-      - fey
+    - fey
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -52,9 +51,8 @@ system:
       Vision</strong>: Gathlains can see twice as far as <em>humans</em> in dim
       light.</li></ul>
   languages:
-    value:
-      - common
-      - sylvan
+    - common
+    - sylvan
   sources:
     - id: PZO1140
       pages: '9'

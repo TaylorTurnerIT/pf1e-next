@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Ninja
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   classSkills:
     acr: true
@@ -88,17 +87,15 @@ system:
   tag: ninja
   wealth: 4d6 * 10
   weaponProf:
-    custom:
-      - Kama
-      - Katana
-      - Kusarigama
-      - Nunchaku
-      - Sai
-      - Shortbow
-      - Shortsword
-      - Shuriken
-      - Siangham
-      - Wakizashi
-    value:
-      - simple
+    - simple
+    - Kama
+    - Katana
+    - Kusarigama
+    - Nunchaku
+    - Sai
+    - Shortbow
+    - Shortsword
+    - Shuriken
+    - Siangham
+    - Wakizashi
 type: class

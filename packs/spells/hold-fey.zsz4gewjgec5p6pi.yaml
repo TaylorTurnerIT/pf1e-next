@@ -34,8 +34,7 @@ system:
       <p>This spell functions as per <i>hold person</i>, except it affects a fey
       instead of a humanoid.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -56,6 +55,5 @@ system:
     - id: PZO9298
       pages: '12'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

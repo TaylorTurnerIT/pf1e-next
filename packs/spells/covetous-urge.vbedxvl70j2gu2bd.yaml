@@ -52,10 +52,9 @@ system:
       duration expires. <i>Dispel magic</i> does not affect <i>covetous
       urge</i>.</p>
   descriptors:
-    value:
-      - curse
-      - languageDependent
-      - mindAffecting
+    - curse
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -74,6 +73,5 @@ system:
     - id: PZO1136
       pages: '8'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

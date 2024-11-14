@@ -39,9 +39,8 @@ system:
       the area takes 4d6 points of cold damage from being pelted with the icy
       spheres.</p>
   descriptors:
-    value:
-      - cold
-      - water
+    - cold
+    - water
   learnedAt:
     class:
       arcanist: 2

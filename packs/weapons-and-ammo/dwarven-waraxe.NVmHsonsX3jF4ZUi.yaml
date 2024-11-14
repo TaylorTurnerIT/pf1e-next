@@ -54,8 +54,7 @@ system:
   tags:
     - Dwarf
   weaponGroups:
-    value:
-      - axes
+    - axes
   weaponSubtype: 1h
   weight:
     value: 8

@@ -31,8 +31,7 @@ system:
       until this spell ends.  If you do not have the favored terrain class
       feature, you gain no benefit from this spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       hunter: 4
@@ -46,6 +45,5 @@ system:
       pages: '247'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

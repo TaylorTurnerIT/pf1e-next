@@ -19,8 +19,7 @@ system:
       take up a language slot. Shifters are forbidden to teach this language to
       non-druids or non-shifters.</p>
   languages:
-    value:
-      - druidic
+    - druidic
   sources:
     - id: PZO1140
       pages: '26'

@@ -22,9 +22,7 @@ system:
       target: skill.swm
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - human
+    - human
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -56,8 +54,7 @@ system:
       action, but it must be used before the check or attack roll is
       made.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - pages: '1'
       title: 'Paizo Blog: The Gauntlet Will Be Ours!'

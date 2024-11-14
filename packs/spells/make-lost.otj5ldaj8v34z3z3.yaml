@@ -35,8 +35,7 @@ system:
       (but not details of encounters along the way) and become lost
       (<i>Pathfinder RPG Core Rulebook</i> 424).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -50,6 +49,5 @@ system:
     - id: PZO9283
       pages: '41'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

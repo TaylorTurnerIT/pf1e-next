@@ -29,8 +29,7 @@ system:
       than one creature at a time is just as difficult as speaking and listening
       to multiple people simultaneously.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6

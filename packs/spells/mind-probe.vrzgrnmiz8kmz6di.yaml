@@ -40,8 +40,7 @@ system:
       same language, though less intelligent creatures may yield up only
       appropriate sensory images in answer to your questions.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5

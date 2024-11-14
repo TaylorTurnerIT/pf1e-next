@@ -4,8 +4,7 @@ img: systems/pf1/icons/skills/violet_28.jpg
 name: Kineticist
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   classSkills:
     acr: true
@@ -82,6 +81,5 @@ system:
   tag: kineticist
   wealth: 1d6 * 10
   weaponProf:
-    value:
-      - simple
+    - simple
 type: class

@@ -60,8 +60,7 @@ system:
     - Composite
     - Orc
   weaponGroups:
-    value:
-      - bows
+    - bows
   weaponSubtype: ranged
   weight:
     value: 7

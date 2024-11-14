@@ -35,8 +35,7 @@ system:
       at least one attack on you, it becomes sickened. If you move away from the
       target, the spell ends.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       paladin: 1
@@ -45,6 +44,5 @@ system:
     - id: PZO1115
       pages: '210'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

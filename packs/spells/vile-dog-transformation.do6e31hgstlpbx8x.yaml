@@ -53,8 +53,7 @@ system:
       Equipment</i> 82). Any kind of dog can be transformed by this spell and
       has the same statistics.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3
@@ -77,6 +76,5 @@ system:
       pages: '130'
   sr: false
   subschool:
-    value:
-      - polymorph
+    - polymorph
 type: spell

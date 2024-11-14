@@ -51,9 +51,8 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - double
-      - hammers
+    - double
+    - hammers
   weaponSubtype: 1h
   weight:
     value: 8

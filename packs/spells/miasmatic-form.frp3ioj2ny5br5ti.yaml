@@ -40,9 +40,8 @@ system:
       that fail their saves (Fortitude halves). This form of the spell requires
       a material component.</p>
   descriptors:
-    value:
-      - air
-      - poison
+    - air
+    - poison
   learnedAt:
     bloodline:
       Nanite: 4

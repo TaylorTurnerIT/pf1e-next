@@ -37,8 +37,7 @@ system:
       transmutation aura on the cloud. Your fly speed in cloud form is 30
       feet.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 4

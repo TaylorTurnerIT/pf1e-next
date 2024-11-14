@@ -90,8 +90,7 @@ system:
       3d6.</p><p>This spell functions indoors or underground but not
       underwater.</p>
   descriptors:
-    value:
-      - electricity
+    - electricity
   learnedAt:
     class:
       druid: 3

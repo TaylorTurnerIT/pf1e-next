@@ -33,8 +33,7 @@ system:
       concentration checks in the area have their DCs increased by 5. The DC of
       Perception checks involving hearing is likewise increased by 5.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 3

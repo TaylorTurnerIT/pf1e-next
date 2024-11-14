@@ -41,8 +41,7 @@ system:
       liquid at full speed and do not take the penalties to your skill
       checks.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       alchemist: 2

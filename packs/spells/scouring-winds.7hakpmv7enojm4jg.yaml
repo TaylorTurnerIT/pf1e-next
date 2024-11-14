@@ -32,9 +32,8 @@ system:
       resists this spell, it is unaffected by the winds and sand, but still
       unable to see within the area of the spell.</p>
   descriptors:
-    value:
-      - air
-      - earth
+    - air
+    - earth
   learnedAt:
     class:
       arcanist: 7

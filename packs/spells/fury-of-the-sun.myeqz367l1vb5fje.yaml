@@ -37,9 +37,8 @@ system:
       the normal methods for escaping heat dangers such as Survival checks or
       finding shade.</p>
   descriptors:
-    value:
-      - curse
-      - fire
+    - curse
+    - fire
   learnedAt:
     class:
       druid: 2

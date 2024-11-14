@@ -54,8 +54,7 @@ system:
       the spell is dispelled. If not, the weapon has its normal full effect on
       that creature for the duration of the spell.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       cleric: 4

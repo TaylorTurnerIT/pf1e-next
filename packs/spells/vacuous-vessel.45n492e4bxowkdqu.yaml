@@ -50,8 +50,7 @@ system:
     - id: PZO9462
       pages: '27'
   subschool:
-    value:
-      - glamer
+    - glamer
   uses:
     autoDeductChargesCost: '0'
 type: spell

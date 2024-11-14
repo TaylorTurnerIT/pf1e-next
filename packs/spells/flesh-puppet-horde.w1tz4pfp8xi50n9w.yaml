@@ -42,8 +42,7 @@ system:
       alive. This spell ends automatically if you cast <em>flesh puppet</em> or
       <em>flesh puppet</em> horde on a new corpse.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 3

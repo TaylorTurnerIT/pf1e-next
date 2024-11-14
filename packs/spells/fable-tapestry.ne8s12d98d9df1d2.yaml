@@ -43,8 +43,7 @@ system:
       slip)</td><td>NPC Codex 65</td></tr><tr><td>Zykomso the slaver (bearded
       devil)</td><td>Bestiary 73</td></tr></tbody></table>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       bard: 5
@@ -58,6 +57,5 @@ system:
     - id: PZO9280
       pages: '219'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

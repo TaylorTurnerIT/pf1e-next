@@ -38,8 +38,7 @@ system:
       doubled. You cannot cast <i>sacred space</i> in an area with a permanent
       fixture dedicated to a deity other than yours.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 2

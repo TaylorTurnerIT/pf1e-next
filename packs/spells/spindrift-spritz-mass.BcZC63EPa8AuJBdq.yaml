@@ -30,8 +30,7 @@ system:
       @Compendium[pf1.spells.NnbDuJ1RbfbuiiY0]{spindrift spritz}, except as
       noted above.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       cleric: 4
@@ -50,6 +49,5 @@ system:
     - id: PZO9483
       pages: '14'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

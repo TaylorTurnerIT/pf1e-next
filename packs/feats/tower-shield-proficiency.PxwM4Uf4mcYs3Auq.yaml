@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/armor/shield-tower.PNG
 name: Tower Shield Proficiency
 system:
   armorProf:
-    value:
-      - twr
+    - twr
   description:
     value: >-
       <p><em>You are trained in how to properly use a tower

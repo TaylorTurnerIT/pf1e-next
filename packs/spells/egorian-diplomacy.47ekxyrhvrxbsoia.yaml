@@ -38,8 +38,7 @@ system:
       succeeds at its saving throw, it becomes immune to further castings of
       <i>Egorian diplomacy</i> for 24 hours.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -58,6 +57,5 @@ system:
     - id: PZO9469
       pages: '28'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

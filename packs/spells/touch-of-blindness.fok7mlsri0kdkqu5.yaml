@@ -34,9 +34,8 @@ system:
       to one time per caster level. Any touch attack not used after 1 round per
       caster level is lost.</p>
   descriptors:
-    value:
-      - darkness
-      - shadow
+    - darkness
+    - shadow
   learnedAt:
     class:
       antipaladin: 1

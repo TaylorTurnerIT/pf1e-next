@@ -39,9 +39,8 @@ system:
       <i>unshakable zeal</i> without spending an action to negate the effect on
       itself.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       bard: 5
@@ -57,6 +56,5 @@ system:
     - id: PZO1132
       pages: '190'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

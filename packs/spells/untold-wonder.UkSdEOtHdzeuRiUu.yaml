@@ -43,8 +43,7 @@ system:
       her to marvel at the beauty of such effects without being overwhelmed by
       them.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -64,6 +63,5 @@ system:
     - id: PZO9491
       pages: '19'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

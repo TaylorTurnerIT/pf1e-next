@@ -45,9 +45,8 @@ system:
       penalty on all saving throws against this spell and take double normal
       damage.</p>
   descriptors:
-    value:
-      - air
-      - fire
+    - air
+    - fire
   learnedAt:
     class:
       arcanist: 6

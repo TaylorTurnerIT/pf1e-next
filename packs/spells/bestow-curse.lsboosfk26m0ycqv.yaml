@@ -41,8 +41,7 @@ system:
       <em>miracle</em>, <em>remove curse</em>, or <em>wish</em>
       spell.</p><p><em>Bestow curse</em> counters <em>remove curse</em>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     bloodline:
       Accursed: 4

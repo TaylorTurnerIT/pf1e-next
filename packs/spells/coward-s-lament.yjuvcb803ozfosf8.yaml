@@ -41,8 +41,7 @@ system:
       impassable terrain, the penalties do not increase. If you move away from
       the target, the spell ends.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 4
@@ -52,6 +51,5 @@ system:
     - id: PZO1115
       pages: '212'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

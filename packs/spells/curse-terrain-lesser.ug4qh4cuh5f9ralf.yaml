@@ -40,9 +40,8 @@ system:
       terrain</td><td>15th</td><td>17,500 gp</td></tr><tr><td>Supreme curse
       terrain</td><td>19th</td><td>27,500 gp</td></tr></tbody></table>
   descriptors:
-    value:
-      - curse
-      - evil
+    - curse
+    - evil
   learnedAt:
     class:
       arcanist: 2

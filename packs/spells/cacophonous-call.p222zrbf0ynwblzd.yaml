@@ -34,8 +34,7 @@ system:
       creature gains the nauseated condition for the duration of the spell if it
       fails its Will save.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -48,6 +47,5 @@ system:
     - id: PZO1115
       pages: '208'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

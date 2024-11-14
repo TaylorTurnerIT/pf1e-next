@@ -40,8 +40,7 @@ system:
       This restriction doesn't apply to effects that do not require attack
       rolls, such as <i>magic missile</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -56,6 +55,5 @@ system:
     - id: PZO9443
       pages: '26'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

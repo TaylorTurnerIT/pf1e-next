@@ -18,9 +18,7 @@ system:
       target: con
       type: racial
   creatureSubtypes:
-    custom:
-      - Lashunta
-    value: []
+    - Lashunta
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -54,9 +52,8 @@ system:
       commanding (+2 <em>Charisma</em>), lack the males' rugged builds (–2
       <em>Constitution</em>).</li></ul>
   languages:
-    value:
-      - elven
-      - lashunta
+    - elven
+    - lashunta
   sources:
     - id: PZO9280
       pages: '246'

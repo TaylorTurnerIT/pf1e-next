@@ -32,9 +32,8 @@ system:
       <em>Pathfinder Campaign Setting: Princes of Darkness, Book of the Damned,
       Vol. 1</em>.</p>
   descriptors:
-    value:
-      - evil
-      - lawful
+    - evil
+    - lawful
   learnedAt:
     class:
       arcanist: 5
@@ -56,6 +55,5 @@ system:
       pages: '59'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

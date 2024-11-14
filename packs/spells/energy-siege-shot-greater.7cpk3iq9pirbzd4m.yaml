@@ -35,8 +35,7 @@ system:
       @Compendium[pf1.spells.x2djoiwxmgh23slx]{energy siege shot}, except it can
       target siege engines of any size, not just Large siege engines.</p>
   descriptors:
-    custom:
-      - variable
+    - variable
   learnedAt:
     class:
       arcanist: 6

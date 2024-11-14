@@ -36,9 +36,8 @@ system:
       If the creature successfully resists <i>umbral weapon</i>, the spell is
       dispelled. If not, the creature takes damage as normal.</p>
   descriptors:
-    value:
-      - cold
-      - shadow
+    - cold
+    - shadow
   learnedAt:
     class:
       antipaladin: 2

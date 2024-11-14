@@ -38,10 +38,9 @@ system:
       of fear</em> and Disable Device to thwart it. The DC in each case is 25 +
       spell level, or 31 for <em>symbol of fear</em>.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - emotion
+    - fear
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       arcanist: 6

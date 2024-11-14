@@ -29,9 +29,8 @@ system:
       physical <i>fog</i>, it is unaffected by wind and can be cast
       underwater.</p>
   descriptors:
-    value:
-      - darkness
-      - shadow
+    - darkness
+    - shadow
   learnedAt:
     class:
       arcanist: 2
@@ -48,6 +47,5 @@ system:
       pages: '197'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

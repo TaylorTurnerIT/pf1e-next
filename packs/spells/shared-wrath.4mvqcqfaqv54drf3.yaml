@@ -38,9 +38,8 @@ system:
       subjects of shared <em>wrath</em> receive their bonuses against the same
       creature.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 4
@@ -52,6 +51,5 @@ system:
     - id: PZO1115
       pages: '243'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

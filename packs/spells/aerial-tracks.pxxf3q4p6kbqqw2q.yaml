@@ -37,8 +37,7 @@ system:
       through the air with this spell is the same as tracking creatures across
       soft ground.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       druid: 4

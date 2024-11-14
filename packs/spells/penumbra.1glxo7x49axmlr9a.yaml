@@ -38,8 +38,7 @@ system:
       time. If you cast this spell while another casting is still in effect, the
       previous casting is dispelled.</p>
   descriptors:
-    value:
-      - darkness
+    - darkness
   learnedAt:
     class:
       arcanist: 0

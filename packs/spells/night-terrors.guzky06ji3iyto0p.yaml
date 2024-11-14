@@ -58,10 +58,9 @@ system:
       previous nights.  If your campaign uses the sanity system (see page 12),
       the target takes 1d8 points of sanity damage instead of Wisdom damage.</p>
   descriptors:
-    value:
-      - emotion
-      - evil
-      - mindAffecting
+    - emotion
+    - evil
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -80,6 +79,5 @@ system:
     - id: PZO1135
       pages: '123'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

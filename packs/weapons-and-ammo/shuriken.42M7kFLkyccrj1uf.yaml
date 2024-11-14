@@ -60,9 +60,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - monk
-      - thrown
+    - monk
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 0.1

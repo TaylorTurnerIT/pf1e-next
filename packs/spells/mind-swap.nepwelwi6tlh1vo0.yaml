@@ -34,8 +34,7 @@ system:
       yours and being unable to act, the target's mind moves to your body and
       can control it as if you each had cast <i>possession</i> on the other.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -55,6 +54,5 @@ system:
     - id: PZO1132
       pages: '176'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

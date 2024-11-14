@@ -58,8 +58,7 @@ system:
   tags:
     - Halfling
   weaponGroups:
-    value:
-      - flails
+    - flails
   weight:
     value: 1
 type: weapon

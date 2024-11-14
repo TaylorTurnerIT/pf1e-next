@@ -37,8 +37,7 @@ system:
       be used to trigger spells that require you to begin or cease a bardic
       performance.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       bard: 5
@@ -50,6 +49,5 @@ system:
       pages: '236'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

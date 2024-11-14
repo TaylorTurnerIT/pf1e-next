@@ -39,8 +39,7 @@ system:
       + effect's caster level). You can move the <i>calm air</i> effect by
       concentrating as a standard action.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 5

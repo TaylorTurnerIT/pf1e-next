@@ -41,8 +41,7 @@ system:
       wall in either direction.</p><p>Only a severe or stronger wind (31+ mph)
       disperses the wall, and it does so in 1 round.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 3
@@ -57,6 +56,5 @@ system:
       pages: '18'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

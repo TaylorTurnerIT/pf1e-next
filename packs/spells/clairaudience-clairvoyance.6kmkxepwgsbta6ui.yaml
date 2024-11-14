@@ -61,6 +61,5 @@ system:
       pages: '255'
   sr: false
   subschool:
-    value:
-      - scrying
+    - scrying
 type: spell

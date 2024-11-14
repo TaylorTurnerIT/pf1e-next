@@ -32,8 +32,7 @@ system:
       within range affected by your bardic performance fails a saving throw,
       allowing the subject to immediately reroll the failed saving throw.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1

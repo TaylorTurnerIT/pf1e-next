@@ -38,8 +38,7 @@ system:
       invent other effects, but they should be no more powerful than those
       described above.</li></ul><p></p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 2

@@ -37,8 +37,7 @@ system:
       by chaotic creatures and chaotic summoned creatures cannot touch the
       target.</p>
   descriptors:
-    value:
-      - lawful
+    - lawful
   learnedAt:
     class:
       adept: 1

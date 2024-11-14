@@ -57,8 +57,7 @@ system:
       pages: '9'
   subType: exotic
   weaponGroups:
-    value:
-      - bladesHeavy
+    - bladesHeavy
   weaponSubtype: 2h
   weight:
     value: 10

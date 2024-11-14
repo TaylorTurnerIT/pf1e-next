@@ -32,9 +32,8 @@ system:
       gain a fly speed of 120 feet with perfect maneuverability for 1 minute.
       After this time, the spell ends.</p>
   descriptors:
-    value:
-      - air
-      - meditative
+    - air
+    - meditative
   learnedAt:
     class:
       cleric: 6

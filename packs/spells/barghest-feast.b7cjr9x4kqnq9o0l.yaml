@@ -35,8 +35,7 @@ system:
       it feeds on the corpse in this way, the target gains a +1 profane bonus on
       attack rolls, saving throws, and skill checks (to a maximum of +5).</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       alchemist: 3

@@ -44,8 +44,7 @@ system:
       a <i>sphere of annihilation</i> affects it. A spiritual ally's AC against
       touch attacks is 10.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       antipaladin: 2

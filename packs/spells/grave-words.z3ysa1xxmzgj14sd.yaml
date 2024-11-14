@@ -38,8 +38,7 @@ system:
       speak at all. This spell doesn't affect a corpse that has been turned into
       an undead creature.</p>
   descriptors:
-    value:
-      - languageDependent
+    - languageDependent
   learnedAt:
     class:
       medium: 0

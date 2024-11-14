@@ -77,9 +77,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - bladesLight
-      - thrown
+    - bladesLight
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 3

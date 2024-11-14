@@ -25,9 +25,7 @@ system:
         +[[2]] Racial vs Enchantment Effects (non-aboleths)
         -[[2]] Racial vs Enchantment Effects (aboleths)
   creatureSubtypes:
-    custom: []
-    value:
-      - aquatic
+    - aquatic
   description:
     value: >-
       <h2>Starting
@@ -75,9 +73,8 @@ system:
       Traits</h3><ul><li><strong>Amphibious</strong>: Gillmen can breathe both
       water and air.</li></ul>
   languages:
-    value:
-      - common
-      - aboleth
+    - common
+    - aboleth
   sources:
     - id: PZO9482
       pages: '8'

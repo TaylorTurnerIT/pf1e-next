@@ -34,8 +34,7 @@ system:
       the target gains fast healing 4 and the target detects as an evil
       cleric.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 4
@@ -56,6 +55,5 @@ system:
     - id: PZO9000-18E
       pages: '11'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

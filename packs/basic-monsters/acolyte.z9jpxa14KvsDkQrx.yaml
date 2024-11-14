@@ -24,9 +24,7 @@ items:
           target: str
           type: untyped
       creatureSubtypes:
-        custom: []
-        value:
-          - human
+        - human
       description:
         value: >-
           <h2>Starting
@@ -65,8 +63,7 @@ items:
           an additional skill rank at first level and one additional rank
           whenever they gain a level.</li></ul>
       languages:
-        value:
-          - common
+        - common
       sources:
         - id: PZO1110
           pages: '27'
@@ -98,10 +95,9 @@ items:
     name: Cleric
     system:
       armorProf:
-        value:
-          - lgt
-          - med
-          - shl
+        - lgt
+        - med
+        - shl
       bab: med
       casting:
         ability: wis
@@ -191,10 +187,8 @@ items:
       tag: cleric
       wealth: 4d6 * 10
       weaponProf:
-        custom:
-          - Favored Weapon
-        value:
-          - simple
+        - simple
+        - Favored Weapon
     type: class
   - _id: rX1yPdGR7V2qy5dr
     _key: '!actors.items!z9jpxa14KvsDkQrx.rX1yPdGR7V2qy5dr'
@@ -619,10 +613,9 @@ items:
       uses:
         per: single
       weaponGroups:
-        value:
-          - spears
-          - thrown
-          - tribal
+        - spears
+        - thrown
+        - tribal
       weaponSubtype: 1h
       weight:
         value: 3
@@ -683,10 +676,9 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - spears
-          - thrown
-          - tribal
+        - spears
+        - thrown
+        - tribal
     type: attack
   - _id: 3EM5dijfI9dzTE8i
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EM5dijfI9dzTE8i'
@@ -1235,8 +1227,7 @@ items:
           morale bonus on attack rolls and on saving throws against fear
           effects.</p><p><i>Bless</i> counters and dispels <i>bane</i>.</p>
       descriptors:
-        value:
-          - mindAffecting
+        - mindAffecting
       learnedAt:
         bloodline:
           Celestial: 1
@@ -1262,8 +1253,7 @@ items:
           pages: '249'
       spellbook: primary
       subschool:
-        value:
-          - compulsion
+        - compulsion
     type: spell
   - _id: kemkwOPEpNOAWlu4
     _key: '!actors.items!z9jpxa14KvsDkQrx.kemkwOPEpNOAWlu4'
@@ -1314,9 +1304,8 @@ items:
           helpless.</p><p>If the subject can't carry out your command on its
           next turn, the spell automatically fails.</p>
       descriptors:
-        value:
-          - languageDependent
-          - mindAffecting
+        - languageDependent
+        - mindAffecting
       learnedAt:
         class:
           adept: 1
@@ -1343,8 +1332,7 @@ items:
           pages: '256'
       spellbook: primary
       subschool:
-        value:
-          - compulsion
+        - compulsion
     type: spell
   - _id: 2t2IIlKruMUuVOoW
     _key: '!actors.items!z9jpxa14KvsDkQrx.2t2IIlKruMUuVOoW'
@@ -1420,8 +1408,7 @@ items:
           pages: '263'
       spellbook: primary
       subschool:
-        value:
-          - healing
+        - healing
     type: spell
   - _id: CJzqmNZUmET6WCNW
     _key: '!actors.items!z9jpxa14KvsDkQrx.CJzqmNZUmET6WCNW'

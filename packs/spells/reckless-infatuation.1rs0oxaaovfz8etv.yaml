@@ -39,9 +39,8 @@ system:
       second save to break the spell's effect.</p><p><i>Reckless infatuation</i>
       counters <i>unadulterated loathing</i>.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -58,6 +57,5 @@ system:
     - id: PZO1117
       pages: '234'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

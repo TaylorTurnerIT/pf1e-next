@@ -66,8 +66,7 @@ system:
   tags:
     - Halfling
   weaponGroups:
-    value:
-      - thrown
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 3

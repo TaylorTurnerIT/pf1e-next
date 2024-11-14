@@ -62,9 +62,8 @@ system:
   tags:
     - Dwarf
   weaponGroups:
-    value:
-      - axes
-      - close
+    - axes
+    - close
   weight:
     value: 5
 type: weapon

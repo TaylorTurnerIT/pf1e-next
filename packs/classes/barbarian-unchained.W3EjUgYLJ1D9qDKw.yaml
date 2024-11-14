@@ -5,10 +5,9 @@ name: Barbarian (Unchained)
 system:
   alignment: Any nonlawful
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: high
   classSkills:
     acr: true
@@ -80,7 +79,6 @@ system:
   tag: barbarianUnchained
   wealth: 3d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

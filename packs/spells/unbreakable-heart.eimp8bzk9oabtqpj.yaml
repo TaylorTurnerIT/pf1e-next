@@ -42,8 +42,7 @@ system:
       that saving throw twice and take the better result as his actual roll.
       <i>Calm emotions</i> counters and dispels <i>unbreakable heart</i>.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -62,6 +61,5 @@ system:
     - id: PZO9202
       pages: '37'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

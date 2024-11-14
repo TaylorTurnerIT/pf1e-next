@@ -29,12 +29,9 @@ system:
     - target: allSavingThrows
       text: +[[2]] Racial vs. Negative Energy and Death effects
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -70,8 +67,7 @@ system:
       treats all weapons she wields as if they had the <em>ghost touch</em>
       property for 1 minute.</li></ul>
   languages:
-    value:
-      - common
+    - common
   sources:
     - id: PZO1141
       pages: '230'

@@ -35,8 +35,7 @@ system:
       (using the DC of severe cold instead of this spell's DC) or take
       additional damage.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 2

@@ -40,9 +40,8 @@ system:
       check incorrectly identify it as <em>heroism</em> (see the ruse descriptor
       on page 192).</p>
   descriptors:
-    value:
-      - mindAffecting
-      - ruse
+    - mindAffecting
+    - ruse
   learnedAt:
     class:
       arcanist: 4
@@ -64,6 +63,5 @@ system:
     - id: PZO1134
       pages: '216'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

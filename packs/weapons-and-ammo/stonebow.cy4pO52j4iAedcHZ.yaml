@@ -59,8 +59,7 @@ system:
     - id: PZO9452
       pages: '19'
   weaponGroups:
-    value:
-      - crossbows
+    - crossbows
   weaponSubtype: ranged
   weight:
     value: 4

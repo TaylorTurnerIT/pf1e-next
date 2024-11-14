@@ -38,8 +38,7 @@ system:
       to nonlethal damage per caster level (maximum 50 points), the spell is
       discharged.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       alchemist: 2
@@ -62,6 +61,5 @@ system:
       pages: '221'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

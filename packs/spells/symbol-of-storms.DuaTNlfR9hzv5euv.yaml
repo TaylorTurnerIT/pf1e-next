@@ -46,9 +46,8 @@ system:
       rune). Once triggered, a symbol of storms remains active for 1 minute per
       caster level.</p>
   descriptors:
-    value:
-      - air
-      - electricity
+    - air
+    - electricity
   learnedAt:
     class:
       arcanist: 6

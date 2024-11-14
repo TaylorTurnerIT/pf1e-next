@@ -39,8 +39,7 @@ system:
       curse</i>, <i>miracle</i>, or <i>wish</i>. <i>Dispel magic</i> does not
       affect a <i>Curse of Keeping</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 2
@@ -53,6 +52,5 @@ system:
     - id: PZO9462
       pages: '30'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

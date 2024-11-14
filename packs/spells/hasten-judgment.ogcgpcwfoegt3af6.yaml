@@ -44,8 +44,7 @@ system:
       are merged with their bodies (such as non-native outsiders) are unaffected
       by <i>hasten judgment</i>.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 4

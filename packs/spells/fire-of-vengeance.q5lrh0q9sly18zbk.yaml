@@ -29,8 +29,7 @@ system:
       you, it takes 3d8 points of fire damage. Once triggered in this manner, or
       when your smite evil ability expires, the spell ends.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       paladin: 4

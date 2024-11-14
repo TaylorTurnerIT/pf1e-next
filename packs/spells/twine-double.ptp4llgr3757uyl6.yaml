@@ -58,6 +58,5 @@ system:
       pages: '23'
   sr: false
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

@@ -33,8 +33,7 @@ system:
       coherent manner. The target is confused as long as you concentrate on it
       plus 1 additional round. A successful Will save negates this effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Psychic: 2
@@ -46,6 +45,5 @@ system:
     - id: PZO1132
       pages: '173'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

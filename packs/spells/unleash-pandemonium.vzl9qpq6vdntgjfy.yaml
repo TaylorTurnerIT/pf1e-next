@@ -42,8 +42,7 @@ system:
       they remain deafened. A successful Will save negates the shaken condition
       but not the deafness.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       cleric: 5

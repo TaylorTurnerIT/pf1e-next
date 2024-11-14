@@ -38,8 +38,7 @@ system:
       additional 2d6 points of damage of the same type. Despite being within the
       area, the caster does not take this extra damage.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       druid: 4

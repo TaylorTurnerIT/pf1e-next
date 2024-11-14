@@ -35,8 +35,7 @@ system:
       mud</i>, this spell immediately ends and you take 4d6 points of
       damage.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       alchemist: 1

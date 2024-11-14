@@ -40,8 +40,7 @@ system:
       resonating word has no power after the third round, even if the spell's
       duration is increased.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 7

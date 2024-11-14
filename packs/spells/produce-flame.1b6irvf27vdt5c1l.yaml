@@ -74,8 +74,7 @@ system:
       minutes or less, the spell ends after the attack resolves.</p><p>This
       spell does not function underwater.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       druid: 1

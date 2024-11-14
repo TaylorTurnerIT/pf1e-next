@@ -45,6 +45,5 @@ system:
       pages: '24'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

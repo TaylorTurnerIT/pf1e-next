@@ -36,8 +36,7 @@ system:
       physically moved either by people outside it or by the struggles of those
       within.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 4

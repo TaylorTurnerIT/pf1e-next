@@ -4,10 +4,9 @@ img: systems/pf1/icons/items/inventory/drum.jpg
 name: Skald
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: med
   casting:
     ability: cha
@@ -119,7 +118,6 @@ system:
   tag: skald
   wealth: 3d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

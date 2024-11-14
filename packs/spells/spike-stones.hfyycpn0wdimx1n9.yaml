@@ -47,8 +47,7 @@ system:
       29 for <i>spike stones</i>. <i>Spike stones</i> is a magic trap that can't
       be disabled with the Disable Device skill.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       druid: 4

@@ -27,8 +27,7 @@ system:
       longer than 20 words. If the recipient of the message is not asleep when
       the spell is cast, the spell automatically fails.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 2
@@ -48,6 +47,5 @@ system:
     - id: PZO1121
       pages: '39'
   subschool:
-    value:
-      - figment
+    - figment
 type: spell

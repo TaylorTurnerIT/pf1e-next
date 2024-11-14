@@ -37,8 +37,7 @@ system:
       control by lawful creatures and lawful summoned creatures cannot touch the
       target.</p>
   descriptors:
-    value:
-      - chaotic
+    - chaotic
   learnedAt:
     class:
       adept: 1

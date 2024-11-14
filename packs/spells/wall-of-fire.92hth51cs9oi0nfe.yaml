@@ -45,8 +45,7 @@ system:
       extinguished by cold damage becomes inactive for 10 minutes, then reforms
       at normal strength.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     bloodline:
       Efreeti: 4

@@ -37,8 +37,7 @@ system:
       which is affected if you administered the poison; otherwise, randomly
       determine which poison is affected.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 2

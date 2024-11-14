@@ -38,9 +38,8 @@ system:
       attempt a new Will save each round as a free action to end this
       effect.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 6
@@ -56,6 +55,5 @@ system:
     - id: PZO1117
       pages: '218'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

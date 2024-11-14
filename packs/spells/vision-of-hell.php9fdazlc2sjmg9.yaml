@@ -37,9 +37,8 @@ system:
       persists as long as the creature remains in the area. Devils and any
       lawful evil creatures suffer no negative effects from this spell.</p>
   descriptors:
-    value:
-      - evil
-      - fear
+    - evil
+    - fear
   learnedAt:
     class:
       arcanist: 3
@@ -66,6 +65,5 @@ system:
       pages: '47'
   sr: false
   subschool:
-    value:
-      - glamer
+    - glamer
 type: spell

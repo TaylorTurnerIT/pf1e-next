@@ -52,8 +52,7 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - axes
+    - axes
   weight:
     value: 2
 type: weapon

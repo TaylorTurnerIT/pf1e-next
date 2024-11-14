@@ -35,9 +35,8 @@ system:
       first creature damaged by the cloud is also stunned for 1 round (Fortitude
       negates); this is a sonic effect.</p>
   descriptors:
-    value:
-      - electricity
-      - sonic
+    - electricity
+    - sonic
   learnedAt:
     class:
       arcanist: 4

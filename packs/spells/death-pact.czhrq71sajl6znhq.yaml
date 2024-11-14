@@ -42,8 +42,7 @@ system:
       such orders are considered dangerous and allow the subject a new Will
       saving throw with a +2 bonus.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 5

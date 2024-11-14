@@ -4,8 +4,7 @@ img: systems/pf1/icons/skills/blue_15.jpg
 name: Mesmerist
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   casting:
     ability: cha
@@ -105,11 +104,9 @@ system:
   tag: mesmerist
   wealth: 3d6 * 10
   weaponProf:
-    custom:
-      - Hand Crossbow
-      - Sap
-      - Sword Cane
-      - Whip
-    value:
-      - simple
+    - simple
+    - Hand Crossbow
+    - Sap
+    - Sword Cane
+    - Whip
 type: class

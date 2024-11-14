@@ -55,10 +55,9 @@ system:
       unfriendly toward you. Each creature with 4 or more HD or with a Wisdom
       score of 16 or higher becomes hostile.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
-      - sonic
+    - languageDependent
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       bard: 2
@@ -82,6 +81,5 @@ system:
     - id: PZO1110
       pages: '278'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

@@ -50,8 +50,7 @@ system:
       amount of electricity resistance, you cannot absorb or expend energy with
       this spell.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 3

@@ -55,6 +55,5 @@ system:
     - id: PZO9232
       pages: '5'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

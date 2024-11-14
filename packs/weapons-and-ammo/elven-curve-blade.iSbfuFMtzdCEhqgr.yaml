@@ -58,8 +58,7 @@ system:
   tags:
     - Elf
   weaponGroups:
-    value:
-      - bladesHeavy
+    - bladesHeavy
   weaponSubtype: 2h
   weight:
     value: 7

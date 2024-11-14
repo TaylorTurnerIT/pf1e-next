@@ -54,7 +54,6 @@ system:
       pages: '119'
   sr: false
   subschool:
-    value:
-      - creation
-      - teleportation
+    - creation
+    - teleportation
 type: spell

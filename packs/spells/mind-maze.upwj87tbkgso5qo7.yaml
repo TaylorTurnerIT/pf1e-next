@@ -42,8 +42,7 @@ system:
       into peril. Walking into a harmless obstacle, such as a wall, ends the
       target's movement.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -61,6 +60,5 @@ system:
     - id: PZO9283
       pages: '41'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

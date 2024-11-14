@@ -31,8 +31,7 @@ system:
       sickened, or staggered conditions. The target can roll its saving throw
       twice and take the higher result.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       cleric: 2
@@ -51,6 +50,5 @@ system:
     - id: PZO9483
       pages: '14'
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

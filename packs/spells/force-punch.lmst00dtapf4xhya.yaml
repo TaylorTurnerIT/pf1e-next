@@ -36,8 +36,7 @@ system:
       of 0 feet. A successful Fortitude save negates the movement but not the
       damage.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 3

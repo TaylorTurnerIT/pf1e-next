@@ -36,9 +36,8 @@ system:
       hits while this spell is in effect, an individual creature can only be
       confused by a single casting of <i>mindshock</i> once.</p>
   descriptors:
-    value:
-      - mindAffecting
-      - pain
+    - mindAffecting
+    - pain
   learnedAt:
     class:
       antipaladin: 2

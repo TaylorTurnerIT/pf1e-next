@@ -34,8 +34,7 @@ system:
       judgment active.  Light spells counter and dispel darkness spells of an
       equal or lower level.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       bard: 2

@@ -36,10 +36,9 @@ system:
       that it causes all targeted creatures of less than 6 HD to become
       frightened.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - emotion
+    - fear
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       antipaladin: 2

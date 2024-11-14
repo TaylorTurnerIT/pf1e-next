@@ -27,9 +27,8 @@ system:
       that currently has 101 or more hit points is unaffected by <i>power word
       kill</i>.</p>
   descriptors:
-    value:
-      - death
-      - mindAffecting
+    - death
+    - mindAffecting
   learnedAt:
     bloodline:
       Pestilence: 9
@@ -47,6 +46,5 @@ system:
     - id: PZO1110
       pages: '324'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

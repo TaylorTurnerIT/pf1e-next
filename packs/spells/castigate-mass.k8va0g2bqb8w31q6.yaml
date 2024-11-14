@@ -36,11 +36,10 @@ system:
       @UUID[Compendium.pf1.spells.Item.h8zit03e88jxrg9t]{castigate}, except it
       affects many creatures.</p>
   descriptors:
-    value:
-      - fear
-      - languageDependent
-      - mindAffecting
-      - emotion
+    - fear
+    - languageDependent
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       inquisitor: 5
@@ -51,6 +50,5 @@ system:
     - id: PZO1115
       pages: '210'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

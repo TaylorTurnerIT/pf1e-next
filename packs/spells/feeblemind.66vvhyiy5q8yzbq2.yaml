@@ -37,8 +37,7 @@ system:
       creature that can cast arcane spells, such as a sorcerer or a wizard,
       takes a -4 penalty on its saving throw.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Accursed: 5
@@ -59,6 +58,5 @@ system:
     - id: PZO1110
       pages: '281'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

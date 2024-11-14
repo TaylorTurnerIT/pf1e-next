@@ -32,9 +32,7 @@ items:
           target: skill.ste
           type: racial
       creatureSubtypes:
-        custom: []
-        value:
-          - goblinoid
+        - goblinoid
       description:
         value: >-
           <h2>Starting
@@ -83,8 +81,7 @@ items:
           Racial Traits</h3><ul><li><strong>Darkvision</strong>: Goblins see
           perfectly in the dark up to 60 feet.</li></ul>
       languages:
-        value:
-          - goblin
+        - goblin
       size: sm
       sources:
         - id: PZO9280
@@ -114,8 +111,7 @@ items:
     name: Alchemist
     system:
       armorProf:
-        value:
-          - lgt
+        - lgt
       bab: med
       casting:
         ability: int
@@ -218,10 +214,8 @@ items:
       tag: alchemist
       wealth: 3d6 * 10
       weaponProf:
-        custom:
-          - Bombs
-        value:
-          - simple
+        - simple
+        - Bombs
     type: class
   - _id: c08rIriOtpcBOWqN
     _key: '!actors.items!VTkTFJcOG7KjXxIH.c08rIriOtpcBOWqN'
@@ -757,8 +751,7 @@ items:
         - id: PZO9452
           pages: '0'
       weaponGroups:
-        value:
-          - crossbows
+        - crossbows
       weaponSubtype: ranged
       weight:
         value: 4
@@ -887,10 +880,9 @@ items:
       uses:
         per: single
       weaponGroups:
-        value:
-          - bladesLight
-          - thrown
-          - tribal
+        - bladesLight
+        - thrown
+        - tribal
       weight:
         value: 1
     type: weapon
@@ -964,8 +956,7 @@ items:
           pages: '263'
       spellbook: primary
       subschool:
-        value:
-          - healing
+        - healing
     type: spell
   - _id: kT585sSkNswkXM3D
     _key: '!actors.items!VTkTFJcOG7KjXxIH.kT585sSkNswkXM3D'
@@ -1627,10 +1618,9 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - bladesLight
-          - thrown
-          - tribal
+        - bladesLight
+        - thrown
+        - tribal
     type: attack
   - _id: UtbDIEnXCHkZjdYb
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UtbDIEnXCHkZjdYb'
@@ -1668,8 +1658,7 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - crossbows
+        - crossbows
     type: attack
 name: Goblin Alchemist
 prototypeToken:
@@ -1744,9 +1733,8 @@ system:
       rank: 1
   traits:
     languages:
-      value:
-        - common
-        - orc
+      - common
+      - orc
     senses:
       dv:
         value: 60

@@ -27,6 +27,5 @@ system:
   subType: npc
   tag: commoner
   weaponProf:
-    custom:
-      - 1 simple weapon
+    - 1 simple weapon
 type: class

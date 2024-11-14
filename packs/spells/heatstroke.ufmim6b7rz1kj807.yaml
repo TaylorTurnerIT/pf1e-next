@@ -46,8 +46,7 @@ system:
       exhaustion}.</p><p>Characters wearing heavy clothing or armor of any sort
       take a –4 penalty on their saves.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 3

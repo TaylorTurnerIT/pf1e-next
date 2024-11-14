@@ -34,8 +34,7 @@ system:
       DC instead of the poison's normal DC. If you are affected by more than one
       poison, you must choose one to afflict upon the target.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       antipaladin: 2

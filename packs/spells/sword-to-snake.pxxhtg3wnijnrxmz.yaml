@@ -53,8 +53,7 @@ system:
       1/round for 6 rounds; <i>effect</i> 1d2 Con; <i>cure</i> 1 save). The
       poison's save DC is equal to this spell's DC.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 4

@@ -33,10 +33,9 @@ system:
       the Whispering Way, but necromancers and other intimidating folk outside
       that group are known to use it.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - sonic
+    - fear
+    - mindAffecting
+    - sonic
   learnedAt:
     class:
       arcanist: 0

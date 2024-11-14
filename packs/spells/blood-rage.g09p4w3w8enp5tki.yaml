@@ -39,8 +39,7 @@ system:
       the duration of the spell. These bonuses last until the spell expires or
       the target falls unconscious.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       adept: 3
@@ -60,6 +59,5 @@ system:
     - id: PZO9413
       pages: '28'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -35,9 +35,8 @@ system:
       convince another of the truth of her words, and on Diplomacy or Intimidate
       checks to influence another creature's attitude.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       antipaladin: 2

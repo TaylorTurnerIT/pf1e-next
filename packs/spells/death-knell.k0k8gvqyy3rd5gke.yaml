@@ -37,9 +37,8 @@ system:
       effective caster level does not grant you access to more spells. These
       effects last for 10 minutes per HD of the subject creature.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       antipaladin: 1

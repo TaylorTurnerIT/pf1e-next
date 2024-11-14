@@ -37,8 +37,7 @@ system:
       does not count against this limit. Light can be used to counter or dispel
       any darkness spell of equal or lower spell level.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       adept: 0

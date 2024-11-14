@@ -18,12 +18,9 @@ system:
       target: wis
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - native
+    - native
   creatureTypes:
-    value:
-      - outsider
+    - outsider
   description:
     value: >-
       <h2>Starting
@@ -72,9 +69,8 @@ system:
       Racial Trait</h3><ul><li><strong>Darkvision</strong>: Ifrits can see
       perfectly in the dark up to 60 feet.</li></ul>
   languages:
-    value:
-      - common
-      - ignan
+    - common
+    - ignan
   sources:
     - id: PZO9280
       pages: '245'

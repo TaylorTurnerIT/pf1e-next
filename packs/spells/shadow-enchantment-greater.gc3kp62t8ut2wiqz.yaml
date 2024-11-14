@@ -33,8 +33,7 @@ system:
       the spell is recognized as a greater <em>shadow enchantment</em>, it's
       only three-fifths (60%) as effective.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 6
@@ -50,6 +49,5 @@ system:
     - id: PZO9286
       pages: '17'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

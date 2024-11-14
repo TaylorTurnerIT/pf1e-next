@@ -33,8 +33,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.p222zrbf0ynwblzd]{cacophonous call},
       except that it affects multiple creatures.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 5
@@ -47,6 +46,5 @@ system:
     - id: PZO1115
       pages: '208'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

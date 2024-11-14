@@ -31,8 +31,7 @@ system:
       level, it gains the <i>returning</i> property when thrown, melting away
       and reforming in your hand just before your next turn.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 1
@@ -49,6 +48,5 @@ system:
       pages: '224'
   sr: false
   subschool:
-    value:
-      - creation
+    - creation
 type: spell

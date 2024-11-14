@@ -37,10 +37,9 @@ system:
       creature begins cowering. If the Will save succeeds, the creature is
       shaken for 1 round.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - emotion
+    - fear
+    - mindAffecting
+    - emotion
   learnedAt:
     bloodline:
       Draconic: 4

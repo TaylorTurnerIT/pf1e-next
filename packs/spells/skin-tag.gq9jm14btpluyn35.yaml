@@ -47,10 +47,9 @@ system:
       use the  remote sickening or spell or hex effect, the spell's haunt-like
       manifestation occurs during that round.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 1
@@ -71,6 +70,5 @@ system:
       pages: '28'
   sr: false
   subschool:
-    value:
-      - haunted
+    - haunted
 type: spell

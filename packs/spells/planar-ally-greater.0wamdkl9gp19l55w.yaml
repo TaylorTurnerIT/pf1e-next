@@ -33,8 +33,7 @@ system:
       of the same kind whose Hit Dice total no more than 18. The creatures agree
       to help you and request your return payment together.</p>
   descriptors:
-    custom:
-      - see text for lesser planar ally
+    - see text for lesser planar ally
   learnedAt:
     class:
       cleric: 8
@@ -53,6 +52,5 @@ system:
       pages: '320'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

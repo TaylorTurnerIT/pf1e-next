@@ -39,8 +39,7 @@ system:
       remove <em>conditional curse</em> with <em>break enchantment</em> or
       <em>remove curse</em> increases by 5.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       antipaladin: 4

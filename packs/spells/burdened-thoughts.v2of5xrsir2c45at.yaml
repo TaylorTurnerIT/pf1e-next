@@ -35,8 +35,7 @@ system:
       it must land as soon as possible). If the creature is three or more size
       categories larger than you, it's also staggered.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -54,6 +53,5 @@ system:
     - id: PZO9453
       pages: '26'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

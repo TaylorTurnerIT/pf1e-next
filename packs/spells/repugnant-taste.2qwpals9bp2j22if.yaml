@@ -39,8 +39,7 @@ system:
       subsequent failed saving throw against the spell instead gives it the
       sickened condition until the end of its next turn.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       alchemist: 3

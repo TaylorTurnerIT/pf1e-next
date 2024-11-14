@@ -49,6 +49,5 @@ system:
     - id: PZO9408
       pages: '23'
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

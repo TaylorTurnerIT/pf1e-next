@@ -29,9 +29,7 @@ system:
     - target: attack
       text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
   creatureSubtypes:
-    custom: []
-    value:
-      - gnome
+    - gnome
   description:
     value: >-
       <h2>Starting
@@ -102,10 +100,9 @@ system:
       Traits</h3><ul><li><strong>Low-Light Vision</strong>: Gnomes can see twice
       as far as <em>humans</em> in conditions of dim light.</li></ul>
   languages:
-    value:
-      - common
-      - gnome
-      - sylvan
+    - common
+    - gnome
+    - sylvan
   size: sm
   sources:
     - id: PZO1110

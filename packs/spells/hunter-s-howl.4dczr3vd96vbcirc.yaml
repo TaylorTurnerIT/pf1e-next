@@ -39,10 +39,9 @@ system:
       an affected creature is already one of your favored enemies, it is shaken
       instead. This is a mindaffecting fear effect.</p>
   descriptors:
-    value:
-      - fear
-      - mindAffecting
-      - emotion
+    - fear
+    - mindAffecting
+    - emotion
   learnedAt:
     class:
       hunter: 1

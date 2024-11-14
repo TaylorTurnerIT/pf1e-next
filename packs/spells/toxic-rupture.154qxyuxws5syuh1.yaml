@@ -36,8 +36,7 @@ system:
       Any subsequent saving throws that the target must attempt against the
       poison use the normal DC for the poison rather than this spell's DC.</p>
   descriptors:
-    value:
-      - poison
+    - poison
   learnedAt:
     class:
       arcanist: 3

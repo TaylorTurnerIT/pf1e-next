@@ -40,8 +40,7 @@ system:
       these enhanced effects persist for 3 rounds. After this time, the spell
       ends.</p>
   descriptors:
-    value:
-      - meditative
+    - meditative
   learnedAt:
     class:
       arcanist: 4

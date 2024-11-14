@@ -47,8 +47,7 @@ system:
       anyone who comes near, for the remainder of the spell's duration. If the
       creature succeeds at this second save, the spell immediately ends.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4

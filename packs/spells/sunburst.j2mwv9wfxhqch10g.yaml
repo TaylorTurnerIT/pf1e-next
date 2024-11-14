@@ -72,8 +72,7 @@ system:
       creatures.</p><p><i>Sunburst</i> dispels any darkness spells of lower than
       9th level within its area.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     bloodline:
       Celestial: 8

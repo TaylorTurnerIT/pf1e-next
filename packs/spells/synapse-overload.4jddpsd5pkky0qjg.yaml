@@ -33,8 +33,7 @@ system:
       Fortitude saving throw doesn't reduce the damage, but it negates the
       staggered effect.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 4

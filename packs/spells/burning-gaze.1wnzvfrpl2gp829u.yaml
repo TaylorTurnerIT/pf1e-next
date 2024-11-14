@@ -45,8 +45,7 @@ system:
       foes and allies are not in danger of catching on fire simply by meeting
       your gaze.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 2

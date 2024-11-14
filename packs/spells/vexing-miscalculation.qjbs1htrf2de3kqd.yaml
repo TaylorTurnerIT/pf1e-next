@@ -36,8 +36,7 @@ system:
       eligible for a critical confirmation roll. Once a critical threat has been
       foiled by <i>vexing miscalculation</i>, the spell is discharged.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       cleric: 2
@@ -51,6 +50,5 @@ system:
     - id: PZO9267
       pages: '245'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

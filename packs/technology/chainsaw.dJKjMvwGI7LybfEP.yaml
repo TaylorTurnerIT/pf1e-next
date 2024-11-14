@@ -73,8 +73,7 @@ system:
     per: charges
     value: 10
   weaponGroups:
-    value:
-      - bladesHeavy
+    - bladesHeavy
   weaponSubtype: 2h
   weight:
     value: 10

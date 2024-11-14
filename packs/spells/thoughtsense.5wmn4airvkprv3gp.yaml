@@ -31,8 +31,7 @@ system:
       non-sentient (Intelligence 1-2) creatures, but otherwise provides no
       information about the creatures it detects.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5

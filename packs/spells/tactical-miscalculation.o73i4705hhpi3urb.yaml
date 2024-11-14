@@ -33,9 +33,8 @@ system:
       target must succeed at a Will save or be unable to make the attack of
       opportunity against that creature.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       bard: 2
@@ -49,6 +48,5 @@ system:
     - id: PZO9435
       pages: '15'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

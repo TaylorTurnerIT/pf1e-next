@@ -37,8 +37,7 @@ system:
       cloud</i>, and inhaled poisons). There must be air present to use this
       spell.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 1

@@ -32,9 +32,7 @@ items:
           target: skill.ste
           type: racial
       creatureSubtypes:
-        custom: []
-        value:
-          - goblinoid
+        - goblinoid
       description:
         value: >-
           <h2>Starting
@@ -83,8 +81,7 @@ items:
           Racial Traits</h3><ul><li><strong>Darkvision</strong>: Goblins see
           perfectly in the dark up to 60 feet.</li></ul>
       languages:
-        value:
-          - goblin
+        - goblin
       size: sm
       sources:
         - id: PZO9280
@@ -103,12 +100,11 @@ items:
     name: Warrior
     system:
       armorProf:
-        value:
-          - lgt
-          - med
-          - hvy
-          - shl
-          - twr
+        - lgt
+        - med
+        - hvy
+        - shl
+        - twr
       bab: high
       classSkills:
         art: true
@@ -135,9 +131,8 @@ items:
       subType: npc
       tag: warrior
       weaponProf:
-        value:
-          - simple
-          - martial
+        - simple
+        - martial
     type: class
   - _id: 0jogyxRE2kncrzzT
     _key: '!actors.items!sozB4GqGGPvdJ0PY.0jogyxRE2kncrzzT'
@@ -299,8 +294,7 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - bladesLight
+        - bladesLight
       weight:
         value: 2
     type: weapon
@@ -370,8 +364,7 @@ items:
           pages: '0'
       subType: martial
       weaponGroups:
-        value:
-          - bows
+        - bows
       weaponSubtype: ranged
       weight:
         value: 2
@@ -471,8 +464,7 @@ items:
       showInQuickbar: false
       subType: weapon
       weaponGroups:
-        value:
-          - bladesLight
+        - bladesLight
     type: attack
   - _id: qkgFSbIdpzUUr0cl
     _key: '!actors.items!sozB4GqGGPvdJ0PY.qkgFSbIdpzUUr0cl'
@@ -511,8 +503,7 @@ items:
       showInQuickbar: false
       subType: weapon
       weaponGroups:
-        value:
-          - bows
+        - bows
     type: attack
 name: Goblin
 prototypeToken:

@@ -29,8 +29,7 @@ system:
       a creature exhausted even if it is already fatigued. You can use this
       melee touch attack up to one time per level.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       bloodrager: 1

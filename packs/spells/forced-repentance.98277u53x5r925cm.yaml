@@ -36,9 +36,8 @@ system:
       of the spell. The spell immediately ends if you move out of line of sight
       or if the target is attacked.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       inquisitor: 4
@@ -51,6 +50,5 @@ system:
     - id: PZO1115
       pages: '224'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

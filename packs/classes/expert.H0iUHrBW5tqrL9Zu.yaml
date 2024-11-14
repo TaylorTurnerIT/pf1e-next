@@ -4,8 +4,7 @@ img: systems/pf1/icons/items/inventory/hammer.jpg
 name: Expert
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   classSkills:
     lor: true
@@ -23,6 +22,5 @@ system:
   subType: npc
   tag: expert
   weaponProf:
-    value:
-      - simple
+    - simple
 type: class

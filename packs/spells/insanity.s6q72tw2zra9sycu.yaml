@@ -32,8 +32,7 @@ system:
       <i>insanity. Greater restoration, heal, limited <i>wish</i>, miracle,</i>
       or <i>wish</i> can restore the creature.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     bloodline:
       Accursed: 7
@@ -55,6 +54,5 @@ system:
     - id: PZO1110
       pages: '301'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

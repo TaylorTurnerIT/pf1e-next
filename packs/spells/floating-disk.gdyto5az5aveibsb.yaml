@@ -38,8 +38,7 @@ system:
       it.</p><p>When the disk winks out, whatever it was supporting falls to the
       surface beneath it.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       arcanist: 1

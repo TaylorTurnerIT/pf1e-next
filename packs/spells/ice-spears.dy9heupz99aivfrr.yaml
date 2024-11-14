@@ -94,8 +94,7 @@ system:
       foes in their square, but can provide cover. An <i>ice spear</i> has
       hardness 5 and 30 hit points.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 3

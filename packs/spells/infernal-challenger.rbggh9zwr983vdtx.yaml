@@ -47,10 +47,8 @@ system:
       besides the administering of a Hellknight test, this spell has the evil
       descriptor.</p>
   descriptors:
-    custom:
-      - see text
-    value:
-      - lawful
+    - lawful
+    - see text
   learnedAt:
     class:
       arcanist: 3
@@ -72,6 +70,5 @@ system:
       pages: '60'
   sr: false
   subschool:
-    value:
-      - calling
+    - calling
 type: spell

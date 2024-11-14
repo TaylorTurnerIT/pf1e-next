@@ -43,8 +43,7 @@ system:
       penetrate illusions (such as <i>true</i> seeing).</p><p>The target
       automatically recovers all illusory poison damage after 1 hour.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -56,6 +55,5 @@ system:
     - id: PZO9411
       pages: '27'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

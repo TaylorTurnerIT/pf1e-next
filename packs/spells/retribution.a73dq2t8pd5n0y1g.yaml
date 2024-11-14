@@ -36,9 +36,8 @@ system:
       only lasts for 1 round.</p><p>A target who worships the same god as you
       takes a -2 penalty on its saving throw.</p>
   descriptors:
-    value:
-      - evil
-      - pain
+    - evil
+    - pain
   learnedAt:
     class:
       inquisitor: 3

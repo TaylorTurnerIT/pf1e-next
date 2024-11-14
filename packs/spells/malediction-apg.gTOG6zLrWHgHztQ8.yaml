@@ -40,9 +40,8 @@ system:
       a number of minutes equal to the target’s Hit Dice. Any hero points
       remaining when this spell ends are lost.</p>
   descriptors:
-    value:
-      - death
-      - evil
+    - death
+    - evil
   learnedAt:
     class:
       arcanist: 3

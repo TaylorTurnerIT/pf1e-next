@@ -46,8 +46,7 @@ system:
       all adjacent squares for 1 round. <i>Expeditious excavation</i> has no
       effect on solid rock or earth creatures.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 1

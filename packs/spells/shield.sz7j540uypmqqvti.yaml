@@ -31,8 +31,7 @@ system:
       <i>shield</i> has no armor check penalty or arcane spell failure
       chance.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       alchemist: 1

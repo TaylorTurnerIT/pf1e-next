@@ -41,8 +41,7 @@ system:
       using the item once the spell's duration has expired, although it may find
       a cursed item difficult to be rid of.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 1
@@ -57,6 +56,5 @@ system:
     - id: PZO1115
       pages: '205'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

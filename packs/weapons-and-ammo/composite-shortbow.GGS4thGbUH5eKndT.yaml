@@ -71,8 +71,7 @@ system:
   tags:
     - Composite
   weaponGroups:
-    value:
-      - bows
+    - bows
   weaponSubtype: ranged
   weight:
     value: 2

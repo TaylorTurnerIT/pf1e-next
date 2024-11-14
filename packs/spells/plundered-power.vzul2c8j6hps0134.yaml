@@ -63,8 +63,7 @@ system:
       trapped in the bloodstone does not hinder attempts to restore the creature
       to life.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 7

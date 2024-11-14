@@ -39,8 +39,7 @@ system:
       the affected water take a -10 penalty. All ships sailing through an area
       of <i>heavy water</i> move at half speed.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       cleric: 4

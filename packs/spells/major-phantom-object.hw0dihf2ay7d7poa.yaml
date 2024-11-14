@@ -36,8 +36,7 @@ system:
       Spellcraft check in place of any Craft check required to make a complex
       item.</p>
   descriptors:
-    value:
-      - shadow
+    - shadow
   learnedAt:
     class:
       arcanist: 5
@@ -51,6 +50,5 @@ system:
     - id: PZO1121
       pages: '39'
   subschool:
-    value:
-      - shadow
+    - shadow
 type: spell

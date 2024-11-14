@@ -32,8 +32,7 @@ system:
       You do not gain this bonus against those you or your allies are attacking
       or threatening.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -51,6 +50,5 @@ system:
       pages: '28'
   sr: false
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

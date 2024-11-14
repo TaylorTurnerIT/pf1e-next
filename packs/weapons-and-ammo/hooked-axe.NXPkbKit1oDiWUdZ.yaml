@@ -51,8 +51,7 @@ system:
       pages: '20'
   subType: exotic
   weaponGroups:
-    value:
-      - axes
+    - axes
   weaponSubtype: 1h
   weight:
     value: 7

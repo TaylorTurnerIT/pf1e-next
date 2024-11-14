@@ -62,8 +62,7 @@ system:
       adjacent to it (including you) must each succeed at a Reflex save or take
       1d4 points of fire damage.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       arcanist: 1

@@ -39,8 +39,7 @@ system:
       the command to make you an offering of edible food sufficient for one meal
       for you and a number of others equal to your caster level.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -60,6 +59,5 @@ system:
       pages: '227'
   sr: false
   subschool:
-    value:
-      - charm
+    - charm
 type: spell

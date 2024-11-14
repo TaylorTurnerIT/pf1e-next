@@ -40,9 +40,8 @@ system:
       a festival, the chosen target is high in the sky to increase visibility
       and protect observers.</p>
   descriptors:
-    value:
-      - fire
-      - light
+    - fire
+    - light
   learnedAt:
     class:
       arcanist: 1

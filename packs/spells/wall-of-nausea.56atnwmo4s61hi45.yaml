@@ -38,8 +38,7 @@ system:
       and unbroken when formed. If its surface is broken by any object or
       creature when it is cast, the spell fails.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -55,6 +54,5 @@ system:
       pages: '199'
   sr: false
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

@@ -57,8 +57,7 @@ system:
   tags:
     - Catfolk
   weaponGroups:
-    value:
-      - bladesLight
+    - bladesLight
   weight:
     value: 2
 type: weapon

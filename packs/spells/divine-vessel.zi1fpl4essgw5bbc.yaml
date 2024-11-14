@@ -77,8 +77,7 @@ system:
       axiomatic, celestial, or fiendish aspect, this spell is a chaotic, lawful,
       good, or evil spell respectively.</p>
   descriptors:
-    custom:
-      - chaotic, evil, good, or lawful
+    - chaotic, evil, good, or lawful
   learnedAt:
     class:
       oracle: 8

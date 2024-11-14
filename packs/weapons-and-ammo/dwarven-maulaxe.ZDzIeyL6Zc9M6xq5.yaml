@@ -51,9 +51,8 @@ system:
   tags:
     - Dwarf
   weaponGroups:
-    value:
-      - axes
-      - hammers
+    - axes
+    - hammers
   weight:
     value: 5
 type: weapon

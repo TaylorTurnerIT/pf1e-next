@@ -53,9 +53,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - spears
-      - thrown
+    - spears
+    - thrown
   weaponSubtype: ranged
   weight:
     value: 3

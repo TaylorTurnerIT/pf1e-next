@@ -36,8 +36,7 @@ system:
       asleep. No effect short of a <i>miracle</i> or <i>wish</i> can restore
       memories lost by this spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 4
@@ -56,6 +55,5 @@ system:
     - id: PZO1121
       pages: '48'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

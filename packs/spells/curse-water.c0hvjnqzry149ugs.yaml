@@ -31,8 +31,7 @@ system:
       turning it into unholy water (see Equipment). Unholy water damages good
       outsiders the way holy water damages undead and evil outsiders.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 1

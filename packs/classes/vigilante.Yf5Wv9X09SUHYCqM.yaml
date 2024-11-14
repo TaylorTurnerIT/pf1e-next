@@ -4,10 +4,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Vigilante
 system:
   armorProf:
-    value:
-      - lgt
-      - med
-      - shl
+    - lgt
+    - med
+    - shl
   bab: med
   classSkills:
     acr: true
@@ -120,7 +119,6 @@ system:
   tag: vigilante
   wealth: 5d6 * 10
   weaponProf:
-    value:
-      - simple
-      - martial
+    - simple
+    - martial
 type: class

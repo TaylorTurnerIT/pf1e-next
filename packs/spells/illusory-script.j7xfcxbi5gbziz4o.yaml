@@ -45,8 +45,7 @@ system:
       a combination of the <i>true seeing</i> spell with the <i>read magic</i>
       or <i>comprehend languages</i> spell.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -66,6 +65,5 @@ system:
     - id: PZO1110
       pages: '299'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

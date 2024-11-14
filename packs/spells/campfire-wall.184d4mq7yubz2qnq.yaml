@@ -45,9 +45,8 @@ system:
       suffer the same consequences as anyone else. If the fire source at the
       barrier's center is extinguished or moved, the spell ends.</p>
   descriptors:
-    value:
-      - fire
-      - light
+    - fire
+    - light
   learnedAt:
     class:
       arcanist: 3

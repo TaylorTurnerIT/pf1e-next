@@ -67,8 +67,7 @@ system:
   tags:
     - Dwarf
   weaponGroups:
-    value:
-      - crossbows
+    - crossbows
   weaponSubtype: ranged
   weight:
     value: 4

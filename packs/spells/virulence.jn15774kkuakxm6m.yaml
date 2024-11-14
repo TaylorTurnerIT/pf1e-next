@@ -35,8 +35,7 @@ system:
       elapsed. On a failed saving throw, the affliction has its usual effect. A
       successful save does not count toward curing the affliction.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 4

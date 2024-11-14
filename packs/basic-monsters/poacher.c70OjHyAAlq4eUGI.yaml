@@ -16,9 +16,7 @@ items:
           target: str
           type: untyped
       creatureSubtypes:
-        custom: []
-        value:
-          - human
+        - human
       description:
         value: >-
           <h2>Starting
@@ -57,8 +55,7 @@ items:
           an additional skill rank at first level and one additional rank
           whenever they gain a level.</li></ul>
       languages:
-        value:
-          - common
+        - common
       sources:
         - id: PZO1110
           pages: '27'
@@ -90,10 +87,9 @@ items:
     name: Ranger
     system:
       armorProf:
-        value:
-          - lgt
-          - med
-          - shl
+        - lgt
+        - med
+        - shl
       bab: high
       casting:
         ability: wis
@@ -195,9 +191,8 @@ items:
       tag: ranger
       wealth: 5d6 * 10
       weaponProf:
-        value:
-          - simple
-          - martial
+        - simple
+        - martial
     type: class
   - _id: Cb29tfY0Ac29loI0
     _key: '!actors.items!c70OjHyAAlq4eUGI.Cb29tfY0Ac29loI0'
@@ -977,8 +972,7 @@ items:
         - id: PZO9452
           pages: '0'
       weaponGroups:
-        value:
-          - crossbows
+        - crossbows
       weaponSubtype: ranged
       weight:
         value: 8
@@ -1078,9 +1072,8 @@ items:
           pages: '18'
       subType: martial
       weaponGroups:
-        value:
-          - axes
-          - tribal
+        - axes
+        - tribal
       weight:
         value: 3
     type: weapon
@@ -1179,8 +1172,7 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - crossbows
+        - crossbows
     type: attack
   - _id: gKzHOuvCdu2s1jb8
     _key: '!actors.items!c70OjHyAAlq4eUGI.gKzHOuvCdu2s1jb8'
@@ -1234,9 +1226,8 @@ items:
       proficient: true
       subType: weapon
       weaponGroups:
-        value:
-          - axes
-          - tribal
+        - axes
+        - tribal
     type: attack
   - _id: GUt4Fm4TeoiTSLAi
     _key: '!actors.items!c70OjHyAAlq4eUGI.GUt4Fm4TeoiTSLAi'
@@ -1320,9 +1311,8 @@ items:
       masterwork: true
       subType: weapon
       weaponGroups:
-        value:
-          - close
-          - tribal
+        - close
+        - tribal
     type: attack
 name: Poacher
 prototypeToken:

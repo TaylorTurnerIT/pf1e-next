@@ -33,8 +33,7 @@ system:
       being checked or blown away. The target can't be moved by winds of less
       than windstorm force unless it wishes to be.</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 2

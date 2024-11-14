@@ -44,6 +44,5 @@ system:
       pages: '189'
   sr: false
   subschool:
-    value:
-      - healing
+    - healing
 type: spell

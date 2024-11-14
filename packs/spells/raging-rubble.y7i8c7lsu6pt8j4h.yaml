@@ -33,8 +33,7 @@ system:
       animated object with the young creature simple template and the swarm
       subtype.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 3

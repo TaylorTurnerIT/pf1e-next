@@ -42,9 +42,8 @@ system:
       this spell. If the target is in darkness, it takes a -2 penalty on Reflex
       saves against this spell.</p>
   descriptors:
-    value:
-      - evil
-      - shadow
+    - evil
+    - shadow
   learnedAt:
     class:
       antipaladin: 4

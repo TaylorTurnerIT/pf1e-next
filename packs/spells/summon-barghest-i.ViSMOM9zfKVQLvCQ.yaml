@@ -34,8 +34,7 @@ system:
       appropriate bonuses to its attacks, CMB, saves, skill checks, hit points,
       and caster level).</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       cleric: 4
@@ -48,6 +47,5 @@ system:
       pages: '26'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

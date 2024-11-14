@@ -37,10 +37,9 @@ system:
       ability when thrown, melting away after an attack and re-forming in your
       hand just before your next turn.</p>
   descriptors:
-    value:
-      - cold
-      - good
-      - water
+    - cold
+    - good
+    - water
   learnedAt:
     class:
       cleric: 2

@@ -35,8 +35,7 @@ system:
       the Advanced Player's Guide).</p><p>This spell has no effect if you do not
       have a <i>ki</i> pool.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 3

@@ -77,8 +77,7 @@ system:
 
       </table>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 8

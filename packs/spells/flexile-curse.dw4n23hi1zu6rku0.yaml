@@ -44,8 +44,7 @@ system:
       shield that lost its special abilities regains them when its enhancement
       bonus is fully restored.</p>
   descriptors:
-    value:
-      - curse
+    - curse
   learnedAt:
     class:
       arcanist: 5

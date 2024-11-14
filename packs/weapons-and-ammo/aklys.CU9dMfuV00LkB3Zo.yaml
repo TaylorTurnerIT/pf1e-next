@@ -76,9 +76,8 @@ system:
   uses:
     per: single
   weaponGroups:
-    value:
-      - hammers
-      - thrown
+    - hammers
+    - thrown
   weight:
     value: 2
 type: weapon

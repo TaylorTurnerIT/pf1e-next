@@ -53,8 +53,7 @@ system:
   tags:
     - Dwarf
   weaponGroups:
-    value:
-      - flails
+    - flails
   weaponSubtype: 2h
   weight:
     value: 15

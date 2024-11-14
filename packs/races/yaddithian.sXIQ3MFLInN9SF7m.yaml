@@ -66,8 +66,7 @@ system:
       target: skill.spl
       type: racial
   creatureTypes:
-    value:
-      - aberration
+    - aberration
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
@@ -96,8 +95,7 @@ system:
       thousands of years; they gain no benefit or penalty from aging and are
       immune to magical aging effects.</li></ul>
   languages:
-    value:
-      - yaddithian
+    - yaddithian
   sources:
     - id: PZO1137
       pages: '285'

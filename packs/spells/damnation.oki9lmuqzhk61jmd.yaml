@@ -49,8 +49,7 @@ system:
       spell are unaffected unless it voluntarily accepted the spell's
       effects.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 3

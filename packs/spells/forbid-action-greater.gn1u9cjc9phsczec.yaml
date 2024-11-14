@@ -34,9 +34,8 @@ system:
       action}, except up to one creature per level may be affected. Each
       creature must receive the same forbidden action.</p>
   descriptors:
-    value:
-      - languageDependent
-      - mindAffecting
+    - languageDependent
+    - mindAffecting
   learnedAt:
     class:
       cleric: 5
@@ -54,6 +53,5 @@ system:
     - id: PZO1117
       pages: '220'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

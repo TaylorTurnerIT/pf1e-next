@@ -38,8 +38,7 @@ system:
       phantasm follows that script without your concentration and can react to
       stimuli the targets perceive.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 5
@@ -58,6 +57,5 @@ system:
     - id: PZO1134
       pages: '224'
   subschool:
-    value:
-      - phantasm
+    - phantasm
 type: spell

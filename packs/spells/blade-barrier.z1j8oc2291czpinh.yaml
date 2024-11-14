@@ -41,8 +41,7 @@ system:
       save.</p><p>A <i>blade barrier</i> provides cover (+4 bonus to AC, +2
       bonus on Reflex saves) against attacks made through it.</p>
   descriptors:
-    value:
-      - force
+    - force
   learnedAt:
     class:
       cleric: 6

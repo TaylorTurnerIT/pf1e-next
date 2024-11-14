@@ -39,8 +39,7 @@ system:
       utter a sound to cast this spell, but a bard must perform as a verbal
       component.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -60,6 +59,5 @@ system:
     - id: PZO1110
       pages: '298'
   subschool:
-    value:
-      - pattern
+    - pattern
 type: spell

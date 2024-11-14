@@ -44,8 +44,7 @@ system:
       at the same or different targets, but all rays must be aimed at targets
       within 30 feet of each other and fired simultaneously.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     bloodline:
       Efreeti: 2

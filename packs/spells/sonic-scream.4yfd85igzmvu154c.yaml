@@ -41,8 +41,7 @@ system:
       for any magic-related purpose (bardic performance, verbal spellcasting,
       and so on), and cannot speak at any volume lower than a shout.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       arcanist: 2

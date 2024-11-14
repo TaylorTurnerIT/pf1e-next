@@ -45,9 +45,8 @@ system:
       spell (such as casting defensively, being injured while casting, and so
       on), it takes a penalty on that check equal to 1/2 its caster level.</p>
   descriptors:
-    value:
-      - curse
-      - mindAffecting
+    - curse
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -66,6 +65,5 @@ system:
     - id: PZO9451
       pages: '30'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

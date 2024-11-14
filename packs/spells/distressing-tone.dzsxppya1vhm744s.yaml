@@ -32,8 +32,7 @@ system:
       save or gain the sickened condition. Creatures that are immune to critical
       hits are immune to this spell.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     class:
       bard: 2

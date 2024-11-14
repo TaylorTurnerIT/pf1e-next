@@ -41,8 +41,7 @@ system:
       (alchemist's choice). Those creatures must succeed at a Will saving throw
       or become fatigued.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 5
@@ -53,6 +52,5 @@ system:
     - id: PZO1118
       pages: '233'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

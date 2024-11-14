@@ -35,9 +35,8 @@ system:
       stops breathing, must hold its breath, and might begin to suffocate.
       Creatures that do not have to breathe are immune to this spell.</p>
   descriptors:
-    value:
-      - curse
-      - evil
+    - curse
+    - evil
   learnedAt:
     class:
       arcanist: 1

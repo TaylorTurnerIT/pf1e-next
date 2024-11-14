@@ -31,8 +31,7 @@ system:
       except you can summon one desert, fire, frost, or jungle giant or 1d3
       cave, hill, marsh, river, slag, stone, or wood giants.</p>
   descriptors:
-    custom:
-      - see text
+    - see text
   learnedAt:
     class:
       druid: 7
@@ -45,6 +44,5 @@ system:
       pages: '223'
   sr: false
   subschool:
-    value:
-      - summoning
+    - summoning
 type: spell

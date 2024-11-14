@@ -38,8 +38,7 @@ system:
       <i>flaming</i> burst weapon property that the target weapon may already
       possess.</p>
   descriptors:
-    value:
-      - fire
+    - fire
   learnedAt:
     class:
       inquisitor: 2

@@ -36,9 +36,8 @@ system:
       performance combat (see page 153), the target gains a +2 morale bonus on
       all performance combat checks.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2

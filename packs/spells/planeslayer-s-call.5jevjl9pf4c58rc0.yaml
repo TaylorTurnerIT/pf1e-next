@@ -36,10 +36,8 @@ system:
       you choose for the spell to affect evil outsiders, then this spell has the
       good descriptor.</p>
   descriptors:
-    custom:
-      - see text
-    value:
-      - mindAffecting
+    - mindAffecting
+    - see text
   learnedAt:
     class:
       cleric: 5
@@ -54,6 +52,5 @@ system:
     - id: PZO1129
       pages: '190'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

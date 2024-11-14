@@ -33,8 +33,7 @@ system:
       <p>You emit a pulsating mental blast that stuns all creatures in range of
       your psychic shriek for 1 round.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       mesmerist: 3
@@ -45,6 +44,5 @@ system:
     - id: PZO1132
       pages: '187'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -44,8 +44,7 @@ system:
       surface within range, including floors, walls, doors, ceilings, or other
       generally flat surfaces.</p>
   descriptors:
-    value:
-      - earth
+    - earth
   learnedAt:
     class:
       arcanist: 5

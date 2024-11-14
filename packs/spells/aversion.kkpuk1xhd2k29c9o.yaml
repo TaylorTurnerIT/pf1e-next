@@ -44,8 +44,7 @@ system:
       is instead sickened while within 60 feet of the object or place, but isn't
       compelled to stay away from it.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -65,6 +64,5 @@ system:
     - id: PZO1132
       pages: '158'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -52,9 +52,8 @@ system:
       (at a -4 penalty) to negate.</p><p>Creatures whose Hit Dice exceed your
       caster level are unaffected by <i>dictum</i>.</p>
   descriptors:
-    value:
-      - lawful
-      - sonic
+    - lawful
+    - sonic
   learnedAt:
     class:
       cleric: 7

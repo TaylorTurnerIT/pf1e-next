@@ -47,8 +47,7 @@ system:
       environments, it might last only half as long. In cold environments where
       ice and snow persist without melting, it could last indefinitely.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     class:
       arcanist: 2

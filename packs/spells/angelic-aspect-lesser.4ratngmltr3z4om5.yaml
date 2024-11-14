@@ -29,8 +29,7 @@ system:
       physical characteristics. You gain low-light vision, resistance to acid 5,
       resistance to cold 5, and the benefits of <i>Protection from Evil</i>.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       arcanist: 2

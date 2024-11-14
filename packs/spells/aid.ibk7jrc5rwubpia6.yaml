@@ -36,8 +36,7 @@ system:
       caster level (to a maximum of 1d8+10 temporary hit points at caster level
       10th).</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       adept: 2
@@ -60,6 +59,5 @@ system:
     - id: PZO1110
       pages: '239'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

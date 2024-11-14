@@ -44,9 +44,8 @@ system:
       raging song, then it ends only for you, and you cannot regain the effects
       of the song.</p>
   descriptors:
-    value:
-      - emotion
-      - mindAffecting
+    - emotion
+    - mindAffecting
   learnedAt:
     class:
       cleric: 3
@@ -64,6 +63,5 @@ system:
       pages: '186'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

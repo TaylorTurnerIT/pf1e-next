@@ -43,10 +43,9 @@ system:
       affected creature, the spell's haunt-like manifestation occurs during that
       round.</p>
   descriptors:
-    value:
-      - emotion
-      - fear
-      - mindAffecting
+    - emotion
+    - fear
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -71,6 +70,5 @@ system:
     - id: PZO9471
       pages: '28'
   subschool:
-    value:
-      - haunted
+    - haunted
 type: spell

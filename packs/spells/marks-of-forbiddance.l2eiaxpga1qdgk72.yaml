@@ -39,8 +39,7 @@ system:
       lost. This spell does not prevent the targets from attacking each other
       with area of effect spells or abilities.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       paladin: 3

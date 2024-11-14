@@ -35,9 +35,8 @@ system:
       nonlethal damage is not converted to nonlethal and remains lethal damage.
       The weapon retains all of its other normal properties.</p>
   descriptors:
-    value:
-      - good
-      - mindAffecting
+    - good
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 2
@@ -54,6 +53,5 @@ system:
     - id: PZO9431
       pages: '29'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

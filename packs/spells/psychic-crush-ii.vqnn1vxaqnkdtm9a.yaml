@@ -39,8 +39,7 @@ system:
       otherwise, it gains a +2 bonus if it has more than half its total hit
       points remaining. This spell can be undercast.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       psychic: 6

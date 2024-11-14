@@ -31,8 +31,7 @@ system:
       blindsight. You cannot use this ability if you are deaf, and cannot detect
       anything in an area of <i>silence</i>.</p>
   descriptors:
-    value:
-      - sonic
+    - sonic
   learnedAt:
     bloodline:
       Nanite: 5

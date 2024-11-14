@@ -30,9 +30,7 @@ system:
       target: cha
       type: racial
   creatureSubtypes:
-    custom: []
-    value:
-      - munavri
+    - munavri
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>–2 Strength, +4 Dexterity,
@@ -68,8 +66,7 @@ system:
       spell-trigger device as if she were a spellcaster of the appropriate
       class.</li></ul>
   languages:
-    value:
-      - munavri
+    - munavri
   sources:
     - id: PZO1137
       pages: '197'

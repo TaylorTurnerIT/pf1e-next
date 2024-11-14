@@ -43,8 +43,7 @@ system:
       objects.</p><p><i>Hydraulic torrent</i> extinguishes any normal fires it
       encounters along its path. Magical fires are unaffected.</p>
   descriptors:
-    value:
-      - water
+    - water
   learnedAt:
     class:
       arcanist: 3

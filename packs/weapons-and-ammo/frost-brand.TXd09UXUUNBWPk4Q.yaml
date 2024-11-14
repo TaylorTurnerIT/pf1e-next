@@ -90,8 +90,7 @@ system:
   unidentified:
     name: Greatsword
   weaponGroups:
-    value:
-      - bladesHeavy
+    - bladesHeavy
   weaponSubtype: 2h
   weight:
     value: 8

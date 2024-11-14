@@ -37,8 +37,7 @@ system:
       capable of commanding undead, you may attempt to command the undead
       creature as it forms.<p></p><p>This spell must be cast at night.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       arcanist: 6

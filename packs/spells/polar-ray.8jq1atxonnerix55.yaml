@@ -40,8 +40,7 @@ system:
       damage to a target. The ray deals 1d6 points of cold damage per caster
       level (maximum 25d6) and 1d4 points of Dexterity drain.</p>
   descriptors:
-    value:
-      - cold
+    - cold
   learnedAt:
     bloodline:
       Boreal: 8

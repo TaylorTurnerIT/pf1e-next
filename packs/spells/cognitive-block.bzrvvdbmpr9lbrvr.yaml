@@ -39,8 +39,7 @@ system:
       move action to center his mind and satisfy the spell's thought
       component.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       medium: 2
@@ -52,6 +51,5 @@ system:
     - id: PZO1132
       pages: '161'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

@@ -51,8 +51,7 @@ system:
       pages: '18'
   subType: martial
   weaponGroups:
-    value:
-      - axes
+    - axes
   weaponSubtype: 2h
   weight:
     value: 12

@@ -30,8 +30,7 @@ system:
   description:
     value: <p>The target treats one skill of your choice as a class skill.</p>
   descriptors:
-    value:
-      - good
+    - good
   learnedAt:
     class:
       cleric: 1

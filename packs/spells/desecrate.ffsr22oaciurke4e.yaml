@@ -47,8 +47,7 @@ system:
       not also grant the bonuses and penalties relating to undead, as given
       above.</p><p><i>Desecrate</i> counters and dispels <i>consecrate</i>.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       antipaladin: 2

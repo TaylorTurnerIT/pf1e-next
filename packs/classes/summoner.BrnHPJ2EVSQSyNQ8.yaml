@@ -4,8 +4,7 @@ img: systems/pf1/icons/skills/blue_26.jpg
 name: Summoner
 system:
   armorProf:
-    value:
-      - lgt
+    - lgt
   bab: med
   casting:
     ability: cha
@@ -96,6 +95,5 @@ system:
   tag: summoner
   wealth: 2d6 * 10
   weaponProf:
-    value:
-      - simple
+    - simple
 type: class

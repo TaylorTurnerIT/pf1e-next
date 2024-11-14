@@ -35,8 +35,7 @@ system:
       weapon can be of any type, including an exotic weapon, but the subject of
       the spell must be holding the weapon.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       alchemist: 2
@@ -63,6 +62,5 @@ system:
     - id: PZO1118
       pages: '224'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

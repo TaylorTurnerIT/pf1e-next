@@ -43,8 +43,7 @@ system:
       Calistria are fond of using this spell, and many keep the effect running
       whenever possible.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       arcanist: 3
@@ -71,6 +70,5 @@ system:
       pages: '9'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

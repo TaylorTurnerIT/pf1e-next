@@ -34,8 +34,7 @@ system:
       physical attack against the target automatically adds 1d6 points of bleed
       damage.</p>
   descriptors:
-    value:
-      - disease
+    - disease
   learnedAt:
     class:
       druid: 3

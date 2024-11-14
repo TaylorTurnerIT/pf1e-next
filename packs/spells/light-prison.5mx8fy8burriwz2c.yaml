@@ -40,8 +40,7 @@ system:
       walls of a <i>light prison</i> surrounding it, the effect ends for that
       creature.</p>
   descriptors:
-    value:
-      - light
+    - light
   learnedAt:
     class:
       arcanist: 2

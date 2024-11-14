@@ -44,8 +44,7 @@ system:
       feet in line with its current orientation (toward you or away from
       you).</p>
   descriptors:
-    value:
-      - air
+    - air
   learnedAt:
     class:
       arcanist: 6

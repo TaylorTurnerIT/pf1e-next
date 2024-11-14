@@ -47,8 +47,7 @@ system:
       by the creature as a bad dream, too much wine, or another similar
       excuse.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 4
@@ -65,6 +64,5 @@ system:
     - id: PZO1110
       pages: '315'
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

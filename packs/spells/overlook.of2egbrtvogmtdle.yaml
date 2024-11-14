@@ -38,8 +38,7 @@ system:
       you gain no further benefits against those creatures for the remainder of
       the spell's duration.</p>
   descriptors:
-    value:
-      - mindAffecting
+    - mindAffecting
   learnedAt:
     class:
       bard: 3
@@ -53,6 +52,5 @@ system:
       pages: '221'
   sr: false
   subschool:
-    value:
-      - compulsion
+    - compulsion
 type: spell

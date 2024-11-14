@@ -44,8 +44,7 @@ system:
       the caster is wearing several stolen faces when the topmost face is
       removed, the next face down is revealed, and may be used as normal.</p>
   descriptors:
-    value:
-      - evil
+    - evil
   learnedAt:
     class:
       alchemist: 5

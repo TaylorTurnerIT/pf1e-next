@@ -39,9 +39,8 @@ system:
       you with an attack. A creature that has resisted or broken the cannot be
       affected again by this particular casting of archon's aura.</p>
   descriptors:
-    value:
-      - good
-      - lawful
+    - good
+    - lawful
   learnedAt:
     class:
       cleric: 3
