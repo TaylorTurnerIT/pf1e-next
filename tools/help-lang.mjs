@@ -1,7 +1,7 @@
+import fsp from "node:fs/promises";
 import fs from "fs-extra";
 import url from "node:url";
 import path from "node:path";
-import { globby } from "globby";
 import yargs from "yargs";
 
 const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
@@ -81,7 +81,18 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
   try {
     const rawJson = await fs.readJson(path.join(langSource, fileName));
 
-    const helpFiles = await globby(`help/${language}/**/*.md`);
+    let helpFiles;
+    try {
+      const path = `help/${language}/`;
+      helpFiles =
+        (await fsp.readdir(path, { recursive: true }))
+          ?.filter((f) => f.endsWith(".md"))
+          .map((f) => path.resolve(path, f)) ?? [];
+    } catch {
+      helpFiles = [];
+      //logger.info(`No help files for language "${language}"`);
+    }
+
     const helpStrings = await Promise.all(
       helpFiles.map(async (helpFile) => {
         const text = await fs.readFile(helpFile, "utf8");
