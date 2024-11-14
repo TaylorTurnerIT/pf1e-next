@@ -75,11 +75,11 @@
       "earth": "Erde",
       "electricity": "Elektrizität",
       "emotion": "Gefühl",
-      "evil": "Böse",
+      "evil": "Böses",
       "fear": "Furcht",
       "fire": "Feuer",
       "force": "Energie",
-      "good": "Gut",
+      "good": "Gutes",
       "languageDependent": "Sprachabhängig",
       "lawful": "Ordnung",
       "light": "Licht",
@@ -118,7 +118,8 @@
       "Trap": "Falle",
       "Vehicle": "Fahrzeug",
       "Item": "Generischer Gegenstand",
-      "Container": "Behälter"
+      "Container": "Behälter",
+      "TextPage": "Textseite (PF1)"
     },
     "Disposition": {
       "None": "Keine",
@@ -365,7 +366,8 @@
         "Label": "Progression",
         "LowHint": "Zaubergrade gehen bis 4.",
         "HighHint": "Zaubergrade gehen bis 9.",
-        "MediumHint": "Zaubergrade gehen bis 6."
+        "MediumHint": "Zaubergrade gehen bis 6.",
+        "Hint": "Hoch geht bis Level 9.<br>Mittel geht bis Level 6.<br>Niedrig geht bis Level 4."
       },
       "Type": {
         "Label": "Zauberart",
@@ -719,12 +721,12 @@
     "SubDomain": "Subdomäne",
     "CastingTime": "Zeitaufwand",
     "Components": "Kompontenten",
-    "SpellRangeShort": "(25 Fuß + 5 Fuß/2 Stufen)",
-    "SpellRangeMedium": "(100 Fuß + 10 Fuß/Stufe)",
-    "SpellRangeLong": "(400 Fuß + 40 Fuß/Stufen)",
-    "SpellRangeShortMetric": "(7.5 m + 1.5 m/2 Stufen)",
-    "SpellRangeMediumMetric": "(30 m + 3 m/Stufen)",
-    "SpellRangeLongMetric": "(120 m + 12 m/Stufen)",
+    "SpellRangeShort": "25 Fuß + 5 Fuß/2 Stufen",
+    "SpellRangeMedium": "100 Fuß + 10 Fuß/Stufe",
+    "SpellRangeLong": "400 Fuß + 40 Fuß/Stufen",
+    "SpellRangeShortMetric": "7.5 m + 1.5 m/2 Stufen",
+    "SpellRangeMediumMetric": "30 m + 3 m/Stufen",
+    "SpellRangeLongMetric": "120 m + 12 m/Stufen",
     "Unknown": "Unbekannt",
     "ElementalSchool": "Elementare Schule",
     "Bloodline": "Blutlinie",
@@ -1016,7 +1018,11 @@
         "Title": "Migration",
         "Issues": "Probleme mit der Migration",
         "InvalidDocuments": "Ungültige Dokumente",
-        "ErrorHelp": "Klicke auf die Fehleranzahl je Kategorie, um die Details zu aufzurufen."
+        "ErrorHelp": "Klicke auf die Fehleranzahl je Kategorie, um die Details zu aufzurufen.",
+        "FastMode": "Überspringe migrierte Dokumente.",
+        "SlowMode": "Verarbeite alle Dokumente.",
+        "RefreshRequired": "Auffrischen nötig um Migration zu finalisieren!",
+        "ReloadAll": "Lade alle Mandanten neu"
       },
       "Category": {
         "World": "Welt",
@@ -1025,7 +1031,8 @@
         "Packs": "Kompendien",
         "Actors": "Aktorenverzeichnis",
         "Items": "Gegenstandsverzeichnis",
-        "Scenes": "Szenen"
+        "Scenes": "Szenen",
+        "Chat": "Chat Nachricht"
       },
       "InProgress": "PF1 System-Migration im Vorgang. Bitte warte bis es fertig ist.",
       "Issues": {
@@ -1143,21 +1150,23 @@
       "ChangeEditor": {
         "Operator": {
           "AddVerb": "Anpassen",
-          "Add": "Addiere",
-          "AddHint": "Addiere zur Zieleigenschaft",
+          "Add": "Anpassen",
+          "AddHint": "Passe Zieleigenschaft durch Formel an",
           "Set": "Setze",
           "SetVerb": "Setzen",
-          "SetHint": "Setze die Zieleigenschaft auf den Wert",
+          "SetHint": "Setze die Zieleigenschaft auf den Wert der Formel",
           "InvalidHint": "Unbekannter Operator."
         },
         "Help": {
           "Link": "Informationen über die Änderungen",
           "Deterministic": "Deterministisch",
           "DeterministicHint": "Gewähltes Ziel unterstützt keine Zufallselemente wie Würfel.",
-          "ValueHint": "Muss deterministisch sein und darf keine Zufallselemente wie Würfel enthalten.",
+          "ValueHint": "Muss deterministisch sein und darf keine Zufallselemente wie Würfelwürfe enthalten.",
           "Value": "Wert",
           "Roll": "Wurf",
-          "RollHint": "Unterstützt Zufallselemente wie Würfel."
+          "RollHint": "Unterstützt Zufallselemente wie Würfelwürfe.",
+          "Simple": "Einfach",
+          "SimpleHint": "Unterstützt nur numerische Werte, ohne Variablen und Würfel Ergebnisse."
         },
         "Label": "Änderungseditor",
         "AddChange": "Füge Änderung hinzu",
@@ -1178,6 +1187,50 @@
         "Latest": "Neuste",
         "Legacy": "Altversion",
         "Major": "Hauptversion"
+      },
+      "PartyRest": {
+        "Rested": "Gruppe von {people} sind voll ausgeruht! {hours} stunde(n) sind vergangen.",
+        "Title": "Gruppenrast",
+        "Watches": {
+          "Length": "Wachlänge",
+          "NoneHint": "Niemand hält Wache.",
+          "Solo": "Einzeln",
+          "SoloHint": "Eine Person hält Wache.",
+          "DuoHint": "Zwei Leute halten gemeinsam Wache.<br>Erfordert wenigstens 4 Leute.",
+          "Label": "Wachen",
+          "PerShift": "Stunden pro Schicht",
+          "None": "Keine Wachen",
+          "Duo": "Paar"
+        },
+        "Watch": "Wache"
+      },
+      "Settings": {
+        "Integration": {
+          "Label": "Konfiguriere Integration",
+          "Title": "Modulintegration",
+          "Reset": "Setze Integrationskonfiguration auf den Standardwert zurück.",
+          "Hint": "Passe an welche Module Funktionen im System ergänzen.",
+          "Modules": {
+            "dice-so-nice": {
+              "Label": "Dice So Nice"
+            },
+            "drag-ruler": {
+              "Info": "Fügt Geschwindigkeit zu Drag Ruler hinzu.",
+              "Label": "Drag Ruler"
+            },
+            "enhanced-terrain-layer": {
+              "Label": "Enhanced Terrain Layer",
+              "Info": "Verbessert die <em>Drag Ruler</em> Integration."
+            }
+          }
+        },
+        "World": "Welt",
+        "Player": "Spieler",
+        "Performance": {
+          "Title": "Performance Konfiguration",
+          "Button": "Performance Einstellungen",
+          "Hint": "Anpassung Liestungsbeeinträchtigender Einstellungen."
+        }
       }
     },
     "Dialog": {
@@ -1528,7 +1581,66 @@
         "Silver": "Silber",
         "BlightQuartz": "Todesquarz",
         "NexavarianSteel": "Nexavar-Stahl",
-        "NexavaranSteel": "Nexavar Stahl"
+        "NexavaranSteel": "Nexavar Stahl",
+        "adamantine": "Adamant",
+        "alchemicalSilver": "Alchemistensilber",
+        "angelSkin": "Engelhaut",
+        "aszite": "Aszit",
+        "blightQuartz": "Todesquarz",
+        "bloodCrystal": "Blutkristall",
+        "abysium": "Abysium",
+        "blackwood": "Schwarzholz",
+        "buletteArmor": "Landhaifellrüstung",
+        "caphorite": "Caphorit",
+        "cloth": "Stoff",
+        "coldIron": "Kalteisen",
+        "cryptstone": "Gruftstein",
+        "darkleafCloth": "Schwarzblattstoff",
+        "darkwood": "Dunkelholz",
+        "dragonhide": "Drachenhaut",
+        "druchite": "Druchit",
+        "eelHide": "Aalhaut",
+        "elysianBronze": "Elysische Bronze",
+        "frostForgedSteel": "Eisgeschmiedeter Stahl",
+        "fireForgedSteel": "Feuergeschmiedeter Stahl",
+        "glaucite": "Glauzit",
+        "greenwood": "Grünholz",
+        "griffonMane": "Greifenmähne",
+        "heatstonePlating": "Hitzsteinpanzerung",
+        "horacalcum": "Horacalcum",
+        "inubrix": "Inubrix",
+        "irespanbasalt": "Zornspannbasalt",
+        "lazurite": "Lazurit",
+        "leather": "Leder",
+        "liquidGlass": "Flüssiges Glas",
+        "livingSteel": "Lebendstahl",
+        "mithral": "Mithral",
+        "nexavaranSteel": "Nexavar Stahl",
+        "noqual": "Noqual",
+        "paueliel": "Paueliel",
+        "pyresteel": "Pyrstahl",
+        "siccatite": "Siccatit",
+        "silver": "Silber",
+        "silversheen": "Silberschein",
+        "singingSteel": "Singender Stahl",
+        "spireSteel": "Turmstahl",
+        "steel": "Stahl",
+        "sunsilk": "Sonnenseide",
+        "sunsilver": "Sonnensilber",
+        "throneglass": "Thronglas",
+        "viridium": "Viridium",
+        "voidglass": "Leereglas",
+        "whipwood": "Peitschenholz",
+        "wyroot": "Trauerwurz",
+        "bone": "Knochen",
+        "bronze": "Bronze",
+        "glass": "Glas",
+        "gold": "Gold",
+        "obsidian": "Obsidian",
+        "stone": "Stein",
+        "wood": "Holz",
+        "magic": "Magie",
+        "epic": "Episch"
       },
       "Base": "Ausgangsmaterial",
       "Normal": "Material",
@@ -1833,6 +1945,15 @@
           },
           "exotic": {
             "Single": "Exotisch"
+          },
+          "firearm": {
+            "Single": "Feuerwaffe"
+          },
+          "siege": {
+            "Single": "Belagerung"
+          },
+          "heavy": {
+            "Single": "Schwer"
           }
         }
       }
@@ -1846,7 +1967,8 @@
         "week": "Pro Woche",
         "charges": "Ladungen",
         "round": "Pro Runde",
-        "hour": "Pro Stunde"
+        "hour": "Pro Stunde",
+        "minute": "Pro Minute"
       }
     },
     "ActorSize": {
@@ -2097,6 +2219,10 @@
         "Disable": "Erfahrungspunktefortschritt deaktivieren",
         "Distributor": "Öffne EP Verteiler",
         "DistributorHint": "Öffnet den EP Verteiler am Ende des Kampfes, es sei den Shift wird gedrückt wenn der Kampf beendet wird."
+      },
+      "DisableLLV": {
+        "Hint": "Verhindert, dass der Radius dieser Lichtquelle von Dämmersicht beeinflusst wird.",
+        "Label": "Deaktiviere Dämmersicht"
       }
     },
     "TotalItemValue": "Gesamtwert aller Gegenstände: {gp} GM, {sp} SM, {cp} KM",
@@ -2175,7 +2301,7 @@
       "ill": "Illusion",
       "nec": "Nekromantie",
       "tra": "Verwandlung",
-      "uni": "Universell"
+      "uni": "Allgemein"
     },
     "AllRangedDamage": "Aller Fernkampfschaden",
     "Harmless": "Harmlos",
@@ -2295,7 +2421,8 @@
       "disabled": "Kampfunfähig",
       "dying": "Sterbend",
       "stable": "Stabilisiert",
-      "unconscious": "Bewusstlos"
+      "unconscious": "Bewusstlos",
+      "moraleEffects": "Moral Effekt"
     },
     "Alignments": {
       "c": "Chaotisch",
@@ -2418,7 +2545,9 @@
       "aboleth": "Abolethisch",
       "kasatha": "Kasatha",
       "shadowtongue": "Schattensprache",
-      "sphinx": "Sphinx"
+      "sphinx": "Sphinx",
+      "ib": "Ib",
+      "kuru": "Kuru"
     },
     "CreatureTypes": {
       "aberration": "Aberration",
@@ -2433,7 +2562,9 @@
       "animal": "Tier",
       "construct": "Konstrukt",
       "plant": "Pflanze",
-      "undead": "Untoter"
+      "undead": "Untoter",
+      "Single": "Kreaturenart",
+      "Plural": "Kreaturenarten"
     },
     "ModifierType": {
       "enhancement": "Verbesserung",
@@ -2476,7 +2607,8 @@
       "ModifierTooltip": "<code>@formulaicAttack</code> kann benutzt werden, um darauf Bezug zu nehmen, der wievielte Angriff dies ist.",
       "Flurry": "Schlaghagel (Grundregelwerk)",
       "UnFlurry": "Schlaghagel (Alternativregeln)",
-      "FlurryFlavor": "Schlaghagel"
+      "FlurryFlavor": "Schlaghagel",
+      "FlurryAttack": "Schlaghagel #[0}"
     },
     "Standard": "Standard",
     "Manual": "Manuell",
@@ -2557,7 +2689,10 @@
       "Weapon": {
         "LabelPlural": "Umgang mit Waffen",
         "simple": "Einfache Waffen",
-        "martial": "Kriegswaffen"
+        "martial": "Kriegswaffen",
+        "firearm": "Feuerwaffen",
+        "siege": "Belagerungswaffen",
+        "heavy": "Schwere Waffen"
       },
       "Granted": "Gewährte Kenntnisse",
       "Penalty": "Eingebüßte Kenntnisse"
@@ -2567,7 +2702,11 @@
       "NoMediumEncumbrance": "Unbeeinflusst durch mittelschwere Belastung",
       "NoHeavyEncumbrance": "Unbeeinflusst durch schwere Belastung",
       "HeavyArmorFullSpeed": "Volle Geschwindigkeit in schwerer Rüstung",
-      "MediumArmorFullSpeed": "Volle Geschwindigkeit in mittelschwerer Rüstung"
+      "MediumArmorFullSpeed": "Volle Geschwindigkeit in mittelschwerer Rüstung",
+      "LowLightVision": "Dämmersicht",
+      "SeeInvisibility": "Unsichtbares sehen",
+      "ImmuneToMoraleEffects": "Immun gegen Moral Effekte",
+      "SeeInDarkness": "Im Dunkeln sehen"
     },
     "Error": {
       "GenericPermission": "Du bist nicht authorisiert diese Aktion durchzuführen",
@@ -2596,11 +2735,12 @@
       "NoGiftTargets": "Kein gültiges Ziel um etwas zu übergeben.",
       "InsufficientPreparation": "{name} wurde nicht vorbereitet oder ist nicht bekannt.",
       "InvalidContentLinkDrop": "Es konnte keine Inhaltsverknüpfung bei Drag & Drop erstellt werden.",
-      "NoInitOnDuplicateCombatant": "Konnte nicht bestimmen, für welchen Kämpfer die Initiative gewürfelt werden soll."
+      "NoInitOnDuplicateCombatant": "Konnte nicht bestimmen, für welchen Kämpfer die Initiative gewürfelt werden soll.",
+      "CommandParse": "Fehler beim verarbeiten des Chat-Befehls."
     },
     "Warning": {
       "NoDiceAllowedInFormula": "In Formel '{formula}' für {context} sind keine Würfelwürfe erlaubt",
-      "CannotCreateChargeLink": "Konnte keinen Ladungen-Link zwischen {source} und {target} erstellen, da {target} bereit selber Ladungen-Links besitzt",
+      "CannotCreateChargeLink": "Konnte {target} keine Ladungen von {source} vererben, da {target} die Ladungen bereits teilt.",
       "FormulaMustBeDeterministic": "Formel muss deterministisch sein (keine Würfelwürfe oder andere Zufallselemente).",
       "InvalidInput": "Ungültiger Wert",
       "NoSizeDie": "Konnte {formula} nicht auf die gewünschte Größe anpassen, würfle stattdessen {fallback}",
@@ -2612,9 +2752,15 @@
       "NoItemOnActor": "Aktor \"{actor}\" hat keinen Gegenstand \"{item}\"",
       "NoActionInItem": "Gegenstand \"{item}\" hat keine Aktion \"{action}\"",
       "InvalidUUID": "Ungültige UUID \"{uuid}\"",
-      "CannotCreateChargeLink2": "Konnte keinen Ladungen-Link zwischen {source} und {target} erstellen, da {target} bereit mit {deeptarget} verlinkt ist",
+      "CannotCreateChargeLink2": "Konnte {taget} keine Ladungen von {source} vererben, da {target} bereits von {deeptarget} erbt",
       "NoCombatantFound": "Kein Kampfteilnehmer gefunden",
-      "ImmuneToCondition": "{name} ist immun gegen {condition} Zustand."
+      "ImmuneToCondition": "{name} ist immun gegen {condition} Zustand.",
+      "FormulaMustBeSimple": "Formel muss einfach sein (keine Variablen, Würfelwürfe oder andere nicht mathematischen Elemente).",
+      "InvalidItemSheetDrop": "Ungültiger Beutetyp \"{type}\" erhalten.",
+      "LinkOnlyUnowned": "Kann keine eigenen Gegenstände verknüpfen.",
+      "LinkOnlyCompendium": "Kann keine Gegenstände außerhalb von Kompendien verknüpfen.",
+      "LinkOwnerMismatch": "Kann keine Verknüpfung mit Gegenstand eines anderen Besitzers erstellen.",
+      "NoMultiLink": "Kann den selben Gegenstand nicht mehrfach verknüpfen."
     },
     "NaturalArmor": "Natürliche Rüstung",
     "ModifierOnly": "Nur Modifikator",
@@ -2693,6 +2839,9 @@
       },
       "positive": {
         "Label": "Positive"
+      },
+      "areaOfEffect": {
+        "Label": "Flächeneffekt"
       }
     },
     "Infinite": "Unendlich",
@@ -2758,7 +2907,144 @@
     "BuffTarWeaponAttack": "Waffenangriffswürfe",
     "MaxRangeNote": "Max. Reichweite: {distance} {units}",
     "CustomSkill": "Benutzerdefinierter Skill",
-    "NoCastingAbilityLimit": "Ignoriere Attributslimit"
+    "NoCastingAbilityLimit": "Ignoriere Attributslimit",
+    "WeaponSubtypeAssault": "Nahangriff",
+    "SpellSubschools": {
+      "calling": "Herbeizauberung",
+      "charm": "Bezauberung",
+      "compulsion": "Zwang",
+      "creation": "Erschaffung",
+      "figment": "Einbildung",
+      "glamer": "Fehlgefühl",
+      "haunted": "Spuk",
+      "healing": "Heilung",
+      "shadow": "Schatten",
+      "summoning": "Beschwörung",
+      "teleportation": "Teleportation",
+      "scrying": "Ausspähung",
+      "polymorph": "Gestaltwechsel",
+      "phantasm": "Phantom",
+      "pattern": "Täuschung"
+    },
+    "WeaponSubtypeDirect": "Direkter Beschuss",
+    "WeaponSubtypeIndirect": "Indirekter Beschuss",
+    "JoinOr": "oder",
+    "SubschoolExample": "z.B. Beschwörung, Zwang",
+    "JoinAnd": "und",
+    "Subschool": "Unterschule",
+    "CreatureSubTypes": {
+      "astomoi": "Astomoi",
+      "asura": "Asura",
+      "skinwalker": "Halbbestie",
+      "shapechanger": "Gestaltwandler",
+      "Single": "Kreatur Unterart",
+      "Plural": "Kreatur Unterarten",
+      "adlet": "Adlet",
+      "aeon": "Aion",
+      "aether": "Aether",
+      "agathion": "Agathion",
+      "air": "Luft",
+      "android": "Android",
+      "angel": "Engel",
+      "aquatic": "Aquatisch",
+      "archon": "Archon",
+      "fire": "Feuer",
+      "giant": "Riese",
+      "gnome": "Gnom",
+      "psychopomp": "Seelenbegleiter",
+      "qlippoth": "Qlippoth",
+      "rakshasa": "Rakschasa",
+      "spawnOfRovagug": "Brut des Rovagug",
+      "swarm": "Schwarm",
+      "troop": "Trupp",
+      "vanara": "Vanara",
+      "vishkanya": "Vischkanya",
+      "water": "Wasser",
+      "wayang": "Wayang",
+      "wildHunt": "Wilde Jagd",
+      "incorporeal": "Körperlos",
+      "evil": "Böse",
+      "augmented": "Verbessert",
+      "azata": "Azata",
+      "behemoth": "Behemoth",
+      "blight": "Plagenschlick",
+      "elemental": "Elementar",
+      "elf": "Elf",
+      "extraplanar": "Extraplanar",
+      "catfolk": "Katzenvolk",
+      "darkFolk": "Dunkelvolk",
+      "daemon": "Daimon",
+      "dwarf": "Zwerg",
+      "earth": "Erde",
+      "inevitable": "Unvermeidbarer",
+      "kaiju": "Kaiju",
+      "goblinoid": "Goblinoid",
+      "good": "Gut",
+      "gray": "Grauer",
+      "greatOldOne": "Großer Alter",
+      "grippli": "Grippli",
+      "halfling": "Halbling",
+      "hive": "Schwarmkreatur",
+      "human": "Mensch",
+      "cold": "Kälte",
+      "colossus": "Koloss",
+      "changeling": "Wechselbalg",
+      "kami": "Kami",
+      "chaotic": "Chaotisch",
+      "clockwork": "Mechanismus",
+      "kitsune": "Kitsune",
+      "kyton": "Kyton",
+      "lawful": "Ordnung",
+      "deepOne": "Tiefes Wesen",
+      "demodand": "Demodand",
+      "demon": "Dämon",
+      "derro": "Derro",
+      "devil": "Teufel",
+      "div": "Div",
+      "kasatha": "Kasatha",
+      "leshy": "Lesnik",
+      "manasaputra": "Manasaputra",
+      "phantom": "Phantom",
+      "protean": "Proteaner",
+      "native": "Einheimisch",
+      "mortic": "Mortic",
+      "munavri": "Munavri",
+      "mythic": "Legende",
+      "nightshade": "Nachtschatten",
+      "oni": "Oni",
+      "orc": "Ork",
+      "sahkil": "Sahkil",
+      "ratfolk": "Rattenvolk",
+      "reptilian": "Reptil",
+      "robot": "Roboter",
+      "samsaran": "Samsarer",
+      "sasquatch": "Sasquatch"
+    },
+    "AgeCategory": {
+      "Base": "Altersstufen",
+      "Mental": "Mentale Altersstufe",
+      "Physical": "Physische Altersstufe"
+    },
+    "Flanking": "Flankiert",
+    "HighGround": "Erhöhte Position",
+    "Charge": "Sturmangriff",
+    "FilterPrepared": "Entferne nicht vorbereitete.",
+    "AgeCategories": {
+      "young": "Jung",
+      "adult": "Erwachsen",
+      "middleAge": "Mittleres Alter",
+      "old": "Alt",
+      "venerable": "Ehrwürdig"
+    },
+    "EnabledCheckFlags": "Aktive Flags",
+    "AbilityPenalty": "Attributsmali",
+    "KeyAbility": "Hauptattribut",
+    "KeyAbilityRef": "Hauptattribut ({ability})",
+    "FilterEmpty": "Entferne leere Selektionen.",
+    "DeleteChildLinks": "Die folgenden Gegenstände werden auch gelöscht, aufgrund von untergeordneten Verknüpfungen",
+    "QuickCombat": "Kampf Reiter",
+    "QuickCombatHint": "Füge dieses Item auch im Kampf Reiter hinzu.",
+    "SourceNote": "Quelle: {source}"
   },
   "TOKEN": {
     "VisionLowLight": "Dämmersicht",
