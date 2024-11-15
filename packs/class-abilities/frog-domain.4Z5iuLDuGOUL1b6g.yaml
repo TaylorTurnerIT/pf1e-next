@@ -1,0 +1,48 @@
+_id: 4Z5iuLDuGOUL1b6g
+_key: '!items!4Z5iuLDuGOUL1b6g'
+folder: Hv732nh9Zz3M1vlx
+img: icons/creatures/amphibians/frog-water-teal.webp
+name: Frog Domain
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Druid
+  description:
+    value: >-
+      <p><strong>Granted Powers</strong>: You venerate the elder amphibians that
+      first brought life to land.</p><p><strong>Familiar</strong>: You may gain
+      a toad familiar. Your effective wizard level for this ability is equal to
+      your druid level. Your druid level stacks with levels from other classes
+      that grant familiars when determining the powers of your
+      familiar.</p><h3>Domain Powers</h3><p>Sticky Strike (Su): As a standard
+      action, you can attempt a ranged touch attack with a sticky tendril
+      against a target up to 15 feet away, then use the pull universal monster
+      ability to pull the target 5 feet toward you. You gain a bonus on the
+      pull's combat maneuver check equal to 1/2 your druid level. If the target
+      is larger than you, you may pull yourself 5 feet toward the target without
+      making a check. The target can remove the tendril by making an opposed
+      Strength check as a standard action, or by dealing enough slashing damage
+      to the tendril (hit points equal to your druid level, Armor Class equal to
+      your touch Armor Class). You can dissolve the tendril as a free action.
+      You can use this ability a number of times per day equal to 3 + your
+      Wisdom modifier.</p><p>Webfoot (Ex): At 6th level, you gain the amphibious
+      special quality and a swim speed equal to your land speed. At 12th level,
+      you gain a climb speed equal to your land speed.</p><h3>Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.ns2zo6qgd9co02uf]{Jump}</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.l7e01shgg8c44zfg]{Delay
+      Poison}</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.7jqqoorcwq9ro81m]{Lily
+      Pad
+      Stride}</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.bacuzpculp9tld48]{Shout}</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.3evz2hiv9r97vtmm]{Blessing
+      of the
+      Salamander}</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{Confusion}</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.3ah9mmg0odateh8l]{Animal
+      shapes} (amphibians only)</p></li><li><p>8th—
+      @UUID[Compendium.pf1.spells.Item.5if5rln4qlsccrbn]{Greater
+      Shout}</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.gn4x11n5zqtw8u06]{Summon
+      Froghemoth}</p></li></ul>
+  sources:
+    - id: PZO1117
+      pages: '34'
+  subType: classFeat
+  tags:
+    - Frog Domain
+type: feat

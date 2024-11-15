@@ -1,0 +1,40 @@
+_id: CO9fhRbqFf3FElkS
+_key: '!items!CO9fhRbqFf3FElkS'
+folder: 6xb0VlM0sJfCUAK2
+img: icons/magic/nature/root-vine-entangle-foot-green.webp
+name: Jungle Domain
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Druid
+  description:
+    value: >-
+      <p><strong>Granted Powers</strong>: The spirits of the jungle, both of
+      natural guardians and lost civilizations, whisper in your
+      heart.</p><h3>Domain Powers</h3><p>Brachiation (Ex): As a free action for
+      a number of rounds per day equal to your druid level, you may climb with a
+      climb speed equal to your land speed, and gain a bonus on Acrobatics
+      checks equal to your druid level. These rounds do not have to be
+      consecutive.</p><p>Trap Sense (Ex): At 3rd level, you gain the trap sense
+      ability. This is identical to the rogue class ability. Your effective
+      rogue level is equal to your druid level for the purpose of determining
+      your trap sense bonus. Trap sense bonuses gained from multiple classes
+      stack.</p><h3>Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.d8yy4njnr25hacek]{Glide}</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.t9qzfl7048hiknjl]{Tar
+      Ball}</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.d8ok0wwf6twlqiho]{Venomous
+      Bolt}</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.xag021fsy3j4cxi5]{Arboreal
+      Hammer}</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.3evz2hiv9r97vtmm]{Blessing
+      of the
+      Salamander}</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.25iy235izs71qlns]{Swarm
+      Skin}</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.f828mjoo5afszqnk]{Creeping
+      Doom}</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.h17ad4lpmphnospf]{Wall
+      of
+      Lava}</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.bp4s030vn5iwwf58]{shambler}</p></li></ul>
+  sources:
+    - id: PZO1117
+      pages: '34'
+  subType: classFeat
+  tags:
+    - Jungle Domain
+type: feat

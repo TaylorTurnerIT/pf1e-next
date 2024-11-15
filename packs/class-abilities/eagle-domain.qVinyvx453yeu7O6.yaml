@@ -1,0 +1,43 @@
+_id: qVinyvx453yeu7O6
+_key: '!items!qVinyvx453yeu7O6'
+folder: Hv732nh9Zz3M1vlx
+img: icons/commodities/bones/beak-orange-green.webp
+name: Eagle Domain
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Druid
+  description:
+    value: >-
+      <p><strong>Granted Powers</strong>: Your spirit soars with the mightiest
+      and noblest of all winged creatures.</p><p><strong>Familiar</strong>: You
+      gain a hawk familiar. Your effective wizard level for this ability is
+      equal to your druid level. Your druid level stacks with levels from other
+      classes that grant familiars when determining the powers of your
+      familiar.</p><h3>Domain Powers</h3><p>Hawkeye (Su): As a swift action, you
+      may add a bonus equal to half your druid level (minimum +1) on one ranged
+      attack or on one Perception check. You can use this ability a number of
+      times per day equal to 3 + your Wisdom modifier.</p><p>Aerial evasion
+      (Ex): At 6th level, you gain the evasion ability (as a rogue) when you are
+      flying. At 12th level, you gain improved evasion while
+      flying.</p><h3>Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.ypi1hhleb25gbw4l]{Aspect
+      of the
+      Falcon}</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{Eagle's
+      Splendor}</p></li><li><p>3rd—
+      @UUID[Compendium.pf1.spells.Item.7d6sv5ecvi7kho3m]{Fly}</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.4gxx3bodf76e63en]{River
+      of
+      Wind}</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.wqvy12w1xgk6l9b0]{Overland
+      Flight}</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.tmifdz75ocr10z2s]{Eagle
+      Aerie}</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.3ah9mmg0odateh8l]{Animal
+      Shapes} (birds
+      only)</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.j2mwv9wfxhqch10g]{Sunburst}</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.lun2gymejsmkjg4g]{Winds
+      of Vengeance}</p></li></ul>
+  sources:
+    - id: PZO1117
+      pages: '34'
+  subType: classFeat
+  tags:
+    - Eagle Domain
+type: feat
