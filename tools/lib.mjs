@@ -14,12 +14,30 @@ export async function mkdir(path) {
   });
 }
 
+/**
+ * @param {string} path
+ * @returns {object|undefined} - JSON object or undefined on read error.
+ */
 export function readJSONSync(path) {
-  const data = fs.readFileSync(path, { encoding: "utf-8" });
+  let data;
+  try {
+    data = fs.readFileSync(path, { encoding: "utf-8" });
+  } catch {
+    return;
+  }
   return JSON.parse(data);
 }
 
+/**
+ * @param {string} path
+ * @returns {object|undefined} - JSON object or undefined on read error.
+ */
 export async function readJSON(path) {
-  const data = await fsp.readFile(path, { encoding: "utf-8" });
+  let data;
+  try {
+    data = await fsp.readFile(path, { encoding: "utf-8" });
+  } catch {
+    return;
+  }
   return JSON.parse(data);
 }
