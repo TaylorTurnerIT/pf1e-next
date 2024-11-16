@@ -1,5 +1,7 @@
 _id: fPJ6OTQ2WYnFsJKv
 _key: '!items!fPJ6OTQ2WYnFsJKv'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Faithful (Kurgess)
 system:

@@ -1,5 +1,7 @@
 _id: OiVZjOl24GBYj70c
 _key: '!items!OiVZjOl24GBYj70c'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/documents/document-symbol-triangle-pink.webp
 name: Magnetized Paper
 system:

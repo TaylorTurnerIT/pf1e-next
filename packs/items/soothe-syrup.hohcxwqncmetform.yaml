@@ -1,5 +1,7 @@
 _id: hohcxwqncmetform
 _key: '!items!hohcxwqncmetform'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Soothe Syrup
 system:

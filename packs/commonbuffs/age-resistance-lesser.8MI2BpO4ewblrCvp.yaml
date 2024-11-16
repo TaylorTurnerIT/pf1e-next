@@ -1,5 +1,7 @@
 _id: 8MI2BpO4ewblrCvp
 _key: '!items!8MI2BpO4ewblrCvp'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Age Resistance, Lesser
 system:

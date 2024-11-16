@@ -1,5 +1,7 @@
 _id: ufzQpQBCyoJ8M9DD
 _key: '!items!ufzQpQBCyoJ8M9DD'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Mutagen (Discovery)
 system:

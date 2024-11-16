@@ -1,5 +1,7 @@
 _id: EK45bLIXbWj1vrLN
 _key: '!items!EK45bLIXbWj1vrLN'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Coax Information (UC)
 system:

@@ -1,5 +1,7 @@
 _id: Y9xguBsk7keAdj7T
 _key: '!items!Y9xguBsk7keAdj7T'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Animal
 system:

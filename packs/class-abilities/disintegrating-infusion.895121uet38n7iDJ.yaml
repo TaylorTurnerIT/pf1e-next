@@ -1,5 +1,7 @@
 _id: 895121uet38n7iDJ
 _key: '!items!895121uet38n7iDJ'
+_stats:
+  coreVersion: '12.331'
 folder: XrXLuNgpTmMuGT5q
 img: systems/pf1/icons/spells/fire-arrows-jade-2.jpg
 name: Disintegrating Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 6[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial; see text
         type: fort
       uses:

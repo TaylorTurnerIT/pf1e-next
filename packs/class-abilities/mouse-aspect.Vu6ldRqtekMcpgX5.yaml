@@ -1,5 +1,7 @@
 _id: Vu6ldRqtekMcpgX5
 _key: '!items!Vu6ldRqtekMcpgX5'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Mouse Aspect
 system:

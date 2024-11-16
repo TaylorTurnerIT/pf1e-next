@@ -1,5 +1,7 @@
 _id: MXn4M314ayumZbVW
 _key: '!items!MXn4M314ayumZbVW'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Staggering Drunk
 system:

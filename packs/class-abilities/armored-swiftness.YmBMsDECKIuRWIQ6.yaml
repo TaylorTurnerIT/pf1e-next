@@ -1,5 +1,7 @@
 _id: YmBMsDECKIuRWIQ6
 _key: '!items!YmBMsDECKIuRWIQ6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Armored Swiftness
 system:

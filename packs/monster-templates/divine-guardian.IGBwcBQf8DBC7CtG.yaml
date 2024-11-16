@@ -1,5 +1,7 @@
 _id: IGBwcBQf8DBC7CtG
 _key: '!items!IGBwcBQf8DBC7CtG'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Divine Guardian
 system:

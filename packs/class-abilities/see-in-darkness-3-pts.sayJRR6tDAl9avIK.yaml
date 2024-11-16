@@ -1,5 +1,7 @@
 _id: sayJRR6tDAl9avIK
 _key: '!items!sayJRR6tDAl9avIK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: See in Darkness (3 pts)
 system:

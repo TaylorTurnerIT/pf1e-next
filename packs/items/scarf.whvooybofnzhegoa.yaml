@@ -1,5 +1,7 @@
 _id: whvooybofnzhegoa
 _key: '!items!whvooybofnzhegoa'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/back/cloak-collared-blue-iron.webp
 name: Scarf
 system:

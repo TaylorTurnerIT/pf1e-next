@@ -1,5 +1,7 @@
 _id: 5ydFFVvbOFqSXJ5h
 _key: '!items!5ydFFVvbOFqSXJ5h'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Toxic Blood Curse
 system:

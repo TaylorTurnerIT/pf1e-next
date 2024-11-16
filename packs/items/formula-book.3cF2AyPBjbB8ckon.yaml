@@ -1,5 +1,7 @@
 _id: 3cF2AyPBjbB8ckon
 _key: '!items!3cF2AyPBjbB8ckon'
+_stats:
+  coreVersion: '12.331'
 folder: hN7XSgK640IpD3iM
 img: systems/pf1/icons/items/inventory/book-folder.jpg
 name: Formula Book

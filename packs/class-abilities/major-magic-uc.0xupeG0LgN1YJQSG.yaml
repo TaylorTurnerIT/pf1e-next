@@ -1,5 +1,7 @@
 _id: 0xupeG0LgN1YJQSG
 _key: '!items!0xupeG0LgN1YJQSG'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Major Magic (UC)
 system:

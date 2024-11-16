@@ -1,5 +1,7 @@
 _id: KcRbd3s76GwqyJi1
 _key: '!items!KcRbd3s76GwqyJi1'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/extra-lay-on-hands.jpg
 name: Redemption Subdomain
 system:

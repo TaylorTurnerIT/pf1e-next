@@ -1,5 +1,7 @@
 _id: 5lA75K0NyuslL6WT
 _key: '!items!5lA75K0NyuslL6WT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Bloody Roots
 system:

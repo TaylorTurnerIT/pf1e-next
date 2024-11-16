@@ -1,5 +1,7 @@
 _id: Ch7jRk3PNagRCr9D
 _key: '!items!Ch7jRk3PNagRCr9D'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/races/vishkanya.png
 name: Dinosaur Companion
 system:

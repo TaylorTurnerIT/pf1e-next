@@ -1,5 +1,7 @@
 _id: q1qyzlzQOF1I2hB5
 _key: '!items!q1qyzlzQOF1I2hB5'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Promethean Creature
 system:

@@ -1,5 +1,7 @@
 _id: HBdCx5T2fni9jcM7
 _key: '!items!HBdCx5T2fni9jcM7'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Spellscar Mystery
 system:

@@ -1,5 +1,7 @@
 _id: rndukvrkduzfqamc
 _key: '!items!rndukvrkduzfqamc'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/chest/robe-layered-red.webp
 name: Corset
 system:

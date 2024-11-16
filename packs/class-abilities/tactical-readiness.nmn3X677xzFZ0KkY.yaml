@@ -1,5 +1,7 @@
 _id: nmn3X677xzFZ0KkY
 _key: '!items!nmn3X677xzFZ0KkY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/evil-eye-eerie-2.jpg
 name: Tactical Readiness
 system:

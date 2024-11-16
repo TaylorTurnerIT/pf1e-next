@@ -1,5 +1,7 @@
 _id: 6wPjZJNZpTfGJjTR
 _key: '!items!6wPjZJNZpTfGJjTR'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/melee/blade-tips-triple-steel.webp
 name: Greater Spring Attack
 system:

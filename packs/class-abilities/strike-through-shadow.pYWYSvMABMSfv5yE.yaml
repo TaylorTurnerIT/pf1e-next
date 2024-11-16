@@ -1,5 +1,7 @@
 _id: pYWYSvMABMSfv5yE
 _key: '!items!pYWYSvMABMSfv5yE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Strike Through Shadow
 system:

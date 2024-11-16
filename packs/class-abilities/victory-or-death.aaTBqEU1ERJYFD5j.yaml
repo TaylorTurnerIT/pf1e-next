@@ -1,5 +1,7 @@
 _id: aaTBqEU1ERJYFD5j
 _key: '!items!aaTBqEU1ERJYFD5j'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Victory or Death
 system:

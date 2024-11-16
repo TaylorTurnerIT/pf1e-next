@@ -1,5 +1,7 @@
 _id: Q0rRzB0zUWSPM3JC
 _key: '!items!Q0rRzB0zUWSPM3JC'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_21.jpg
 name: Demon Resistances
 system:

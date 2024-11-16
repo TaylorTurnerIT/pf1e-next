@@ -1,5 +1,7 @@
 _id: YKcajjA5GMqbG9Zg
 _key: '!items!YKcajjA5GMqbG9Zg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Fluid Mastery
 system:

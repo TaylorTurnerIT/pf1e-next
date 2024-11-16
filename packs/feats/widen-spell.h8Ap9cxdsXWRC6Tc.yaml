@@ -1,5 +1,7 @@
 _id: h8Ap9cxdsXWRC6Tc
 _key: '!items!h8Ap9cxdsXWRC6Tc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/widen-spell.jpg
 name: Widen Spell
 system:

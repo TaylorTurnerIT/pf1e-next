@@ -1,5 +1,7 @@
 _id: khGQDuyL6TKASqYb
 _key: '!items!khGQDuyL6TKASqYb'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/control/silhouette-hold-change-green.webp
 name: Receptive Vibrations
 system:

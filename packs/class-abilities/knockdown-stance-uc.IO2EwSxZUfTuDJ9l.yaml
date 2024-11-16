@@ -1,5 +1,7 @@
 _id: IO2EwSxZUfTuDJ9l
 _key: '!items!IO2EwSxZUfTuDJ9l'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Knockdown Stance (UC)
 system:

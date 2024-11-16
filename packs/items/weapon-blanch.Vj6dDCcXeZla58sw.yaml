@@ -1,5 +1,7 @@
 _id: Vj6dDCcXeZla58sw
 _key: '!items!Vj6dDCcXeZla58sw'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Weapon Blanch
 system:

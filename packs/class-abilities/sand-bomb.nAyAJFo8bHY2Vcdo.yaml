@@ -1,5 +1,7 @@
 _id: nAyAJFo8bHY2Vcdo
 _key: '!items!nAyAJFo8bHY2Vcdo'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/air/fog-gas-smoke-brown.webp
 name: Sand Bomb
 system:

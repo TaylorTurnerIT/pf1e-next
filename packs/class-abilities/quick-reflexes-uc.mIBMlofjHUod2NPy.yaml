@@ -1,5 +1,7 @@
 _id: mIBMlofjHUod2NPy
 _key: '!items!mIBMlofjHUod2NPy'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Quick Reflexes (UC)
 system:

@@ -1,5 +1,7 @@
 _id: 65i0wc0e6fq0evk5
 _key: '!items!65i0wc0e6fq0evk5'
+_stats:
+  coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Animals or Plants

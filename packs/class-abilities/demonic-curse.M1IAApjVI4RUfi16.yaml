@@ -1,5 +1,7 @@
 _id: M1IAApjVI4RUfi16
 _key: '!items!M1IAApjVI4RUfi16'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Demonic Curse
 system:

@@ -1,5 +1,7 @@
 _id: Vx8af8Biu7abYsDm
 _key: '!items!Vx8af8Biu7abYsDm'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fighter (Rebuild)
 system:

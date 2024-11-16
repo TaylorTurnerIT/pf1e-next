@@ -1,5 +1,7 @@
 _id: GHUydx2XE1JAtMtT
 _key: '!items!GHUydx2XE1JAtMtT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_12.jpg
 name: Pain is Power
 system:

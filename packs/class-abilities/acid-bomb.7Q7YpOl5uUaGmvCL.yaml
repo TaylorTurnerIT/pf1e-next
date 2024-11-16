@@ -1,5 +1,7 @@
 _id: 7Q7YpOl5uUaGmvCL
 _key: '!items!7Q7YpOl5uUaGmvCL'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/acid/projectile-smoke-glowing.webp
 name: Acid Bomb
 system:

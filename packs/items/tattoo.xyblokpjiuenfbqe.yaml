@@ -1,5 +1,7 @@
 _id: xyblokpjiuenfbqe
 _key: '!items!xyblokpjiuenfbqe'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/documents/document-symbol-rune-tan.webp
 name: Tattoo
 system:

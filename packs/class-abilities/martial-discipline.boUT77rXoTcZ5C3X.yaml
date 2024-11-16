@@ -1,5 +1,7 @@
 _id: boUT77rXoTcZ5C3X
 _key: '!items!boUT77rXoTcZ5C3X'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Martial Discipline
 system:

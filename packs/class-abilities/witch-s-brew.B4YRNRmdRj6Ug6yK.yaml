@@ -1,5 +1,7 @@
 _id: B4YRNRmdRj6Ug6yK
 _key: '!items!B4YRNRmdRj6Ug6yK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Witch's Brew
 system:

@@ -1,5 +1,7 @@
 _id: 4BOuZZKzHQ8FdVEG
 _key: '!items!4BOuZZKzHQ8FdVEG'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Skeletal Champion
 system:

@@ -1,5 +1,7 @@
 _id: 5K2nfB7kaAhKEruh
 _key: '!items!5K2nfB7kaAhKEruh'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Brawler
 system:

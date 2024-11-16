@@ -1,5 +1,7 @@
 _id: dycegcdbemfgwphs
 _key: '!items!dycegcdbemfgwphs'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paste, Blackfingers
 system:

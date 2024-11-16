@@ -1,5 +1,7 @@
 _id: o3lkcnlt91matmbb
 _key: '!items!o3lkcnlt91matmbb'
+_stats:
+  coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Terraform

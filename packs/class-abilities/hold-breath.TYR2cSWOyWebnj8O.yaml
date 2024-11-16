@@ -1,5 +1,7 @@
 _id: TYR2cSWOyWebnj8O
 _key: '!items!TYR2cSWOyWebnj8O'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Hold Breath
 system:

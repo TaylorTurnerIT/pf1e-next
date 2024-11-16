@@ -1,5 +1,7 @@
 _id: ufgxrhfkgrmgfqgf
 _key: '!items!ufgxrhfkgrmgfqgf'
+_stats:
+  coreVersion: '12.331'
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Sealord
 system:

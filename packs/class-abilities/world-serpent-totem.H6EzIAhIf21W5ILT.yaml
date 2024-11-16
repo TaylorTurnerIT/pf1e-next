@@ -1,5 +1,7 @@
 _id: H6EzIAhIf21W5ILT
 _key: '!items!H6EzIAhIf21W5ILT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: World Serpent Totem
 system:

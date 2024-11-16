@@ -1,5 +1,7 @@
 _id: vjvzjwusjnfnfwcy
 _key: '!items!vjvzjwusjnfnfwcy'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/flowers/flower-grey-orange.webp
 name: Bloody Mandrake
 system:

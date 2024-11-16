@@ -1,5 +1,7 @@
 _id: McXAM1BoPHZLO1n4
 _key: '!items!McXAM1BoPHZLO1n4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/sabre-sawtooth.png
 name: Weapon Mastery
 system:

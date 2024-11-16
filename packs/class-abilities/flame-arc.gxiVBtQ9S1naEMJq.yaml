@@ -1,5 +1,7 @@
 _id: gxiVBtQ9S1naEMJq
 _key: '!items!gxiVBtQ9S1naEMJq'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Flame Arc
 system:

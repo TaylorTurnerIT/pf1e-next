@@ -1,5 +1,7 @@
 _id: zeighvjcboutyfsa
 _key: '!items!zeighvjcboutyfsa'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Cloak, Wing
 system:

@@ -1,5 +1,7 @@
 _id: yPhfZKtNeguRC9bc
 _key: '!items!yPhfZKtNeguRC9bc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Dweller in Darkness
 system:

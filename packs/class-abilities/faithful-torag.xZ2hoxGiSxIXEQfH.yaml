@@ -1,5 +1,7 @@
 _id: xZ2hoxGiSxIXEQfH
 _key: '!items!xZ2hoxGiSxIXEQfH'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/treasure/statue-bust-stone-grey.webp
 name: Faithful (Torag)
 system:

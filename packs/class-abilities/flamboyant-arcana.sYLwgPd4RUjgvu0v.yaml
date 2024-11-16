@@ -1,5 +1,7 @@
 _id: sYLwgPd4RUjgvu0v
 _key: '!items!sYLwgPd4RUjgvu0v'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Flamboyant Arcana
 system:

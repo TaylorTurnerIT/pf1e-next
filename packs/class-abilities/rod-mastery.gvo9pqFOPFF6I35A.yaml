@@ -1,5 +1,7 @@
 _id: gvo9pqFOPFF6I35A
 _key: '!items!gvo9pqFOPFF6I35A'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Rod Mastery
 system:

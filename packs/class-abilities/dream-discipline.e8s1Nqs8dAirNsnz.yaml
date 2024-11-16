@@ -1,5 +1,7 @@
 _id: e8s1Nqs8dAirNsnz
 _key: '!items!e8s1Nqs8dAirNsnz'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/slice-spirit-3.jpg
 name: Dream Discipline
 system:

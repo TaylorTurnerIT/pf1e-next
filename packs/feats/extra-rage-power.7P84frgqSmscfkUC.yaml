@@ -1,5 +1,7 @@
 _id: 7P84frgqSmscfkUC
 _key: '!items!7P84frgqSmscfkUC'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Extra Rage Power
 system:

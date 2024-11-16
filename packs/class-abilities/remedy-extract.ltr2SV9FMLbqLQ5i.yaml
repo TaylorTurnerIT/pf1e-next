@@ -1,5 +1,7 @@
 _id: ltr2SV9FMLbqLQ5i
 _key: '!items!ltr2SV9FMLbqLQ5i'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Remedy Extract
 system:

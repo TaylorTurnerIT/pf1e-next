@@ -1,5 +1,7 @@
 _id: IyfoUjtyaS8lakWc
 _key: '!items!IyfoUjtyaS8lakWc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Spell Recall
 system:

@@ -1,5 +1,7 @@
 _id: krvuuxlzxjthsjnb
 _key: '!items!krvuuxlzxjthsjnb'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/smithing/crucible.webp
 name: Bellows
 system:

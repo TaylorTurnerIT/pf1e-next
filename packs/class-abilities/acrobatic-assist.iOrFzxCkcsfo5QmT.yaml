@@ -1,5 +1,7 @@
 _id: iOrFzxCkcsfo5QmT
 _key: '!items!iOrFzxCkcsfo5QmT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Acrobatic Assist
 system:

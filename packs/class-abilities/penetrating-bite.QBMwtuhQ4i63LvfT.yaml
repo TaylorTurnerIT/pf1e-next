@@ -1,5 +1,7 @@
 _id: QBMwtuhQ4i63LvfT
 _key: '!items!QBMwtuhQ4i63LvfT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Penetrating Bite
 system:

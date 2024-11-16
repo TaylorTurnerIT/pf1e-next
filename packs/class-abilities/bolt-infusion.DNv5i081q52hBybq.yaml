@@ -1,5 +1,7 @@
 _id: DNv5i081q52hBybq
 _key: '!items!DNv5i081q52hBybq'
+_stats:
+  coreVersion: '12.331'
 folder: Wmw8S3cWdTIJTabj
 img: systems/pf1/icons/spells/lightning-blue-1.jpg
 name: Bolt Infusion
@@ -28,9 +30,7 @@ system:
               - electric
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
     - _id: 27WpyR0jyyxnLFJQ
@@ -56,9 +56,7 @@ system:
               - electric
       name: Use (in a storm)
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
   associations:

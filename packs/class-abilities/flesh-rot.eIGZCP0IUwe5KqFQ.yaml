@@ -1,5 +1,7 @@
 _id: eIGZCP0IUwe5KqFQ
 _key: '!items!eIGZCP0IUwe5KqFQ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_08.jpg
 name: Flesh Rot
 system:

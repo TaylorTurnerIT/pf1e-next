@@ -1,5 +1,7 @@
 _id: NfoB34jDXxaN0gFa
 _key: '!items!NfoB34jDXxaN0gFa'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Streets Mystery
 system:

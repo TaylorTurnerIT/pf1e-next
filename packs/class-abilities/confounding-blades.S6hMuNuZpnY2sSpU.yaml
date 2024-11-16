@@ -1,5 +1,7 @@
 _id: S6hMuNuZpnY2sSpU
 _key: '!items!S6hMuNuZpnY2sSpU'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Confounding Blades
 system:

@@ -1,5 +1,7 @@
 _id: DvcRWaWndZ1s2tB4
 _key: '!items!DvcRWaWndZ1s2tB4'
+_stats:
+  coreVersion: '12.331'
 img: icons/svg/combat.svg
 name: Total Defense
 system:

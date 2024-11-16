@@ -1,5 +1,7 @@
 _id: Q2RyiEsoCOuqwKO4
 _key: '!items!Q2RyiEsoCOuqwKO4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Giant (Rebuild)
 system:

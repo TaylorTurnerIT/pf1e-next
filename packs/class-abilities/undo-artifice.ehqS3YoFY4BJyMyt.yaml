@@ -1,5 +1,7 @@
 _id: ehqS3YoFY4BJyMyt
 _key: '!items!ehqS3YoFY4BJyMyt'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Undo Artifice
 system:

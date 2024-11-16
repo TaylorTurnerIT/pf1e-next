@@ -1,5 +1,7 @@
 _id: jbvXxHpu7BVbCpwr
 _key: '!items!jbvXxHpu7BVbCpwr'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/lighting-stance.jpg
 name: Lightning Stance
 system:

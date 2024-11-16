@@ -1,5 +1,7 @@
 _id: doP0jWVIU6XRSV0f
 _key: '!items!doP0jWVIU6XRSV0f'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/wounds/injury-pain-body-orange.webp
 name: Deafening Strike
 system:

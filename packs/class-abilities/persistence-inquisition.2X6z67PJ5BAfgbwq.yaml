@@ -1,5 +1,7 @@
 _id: 2X6z67PJ5BAfgbwq
 _key: '!items!2X6z67PJ5BAfgbwq'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Persistence Inquisition
 system:

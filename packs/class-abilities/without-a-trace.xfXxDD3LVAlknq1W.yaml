@@ -1,5 +1,7 @@
 _id: xfXxDD3LVAlknq1W
 _key: '!items!xfXxDD3LVAlknq1W'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Without a Trace
 system:

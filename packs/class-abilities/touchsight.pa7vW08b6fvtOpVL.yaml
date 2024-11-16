@@ -1,5 +1,7 @@
 _id: pa7vW08b6fvtOpVL
 _key: '!items!pa7vW08b6fvtOpVL'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Touchsight
 system:

@@ -1,5 +1,7 @@
 _id: j6wj000Qb9tymMe4
 _key: '!items!j6wj000Qb9tymMe4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/shielding-spirit-2.jpg
 name: Will of the Dead
 system:

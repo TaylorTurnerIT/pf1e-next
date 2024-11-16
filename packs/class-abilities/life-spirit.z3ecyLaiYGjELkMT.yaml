@@ -1,5 +1,7 @@
 _id: z3ecyLaiYGjELkMT
 _key: '!items!z3ecyLaiYGjELkMT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Life Spirit
 system:

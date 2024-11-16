@@ -1,5 +1,7 @@
 _id: Xv9qX5fEj8yIjsBY
 _key: '!items!Xv9qX5fEj8yIjsBY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: No Breath
 system:

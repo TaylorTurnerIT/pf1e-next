@@ -1,5 +1,7 @@
 _id: q8UJF3P0VkZLVyeD
 _key: '!items!q8UJF3P0VkZLVyeD'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/gaming/playing-cards.webp
 name: Cards
 system:

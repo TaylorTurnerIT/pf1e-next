@@ -1,5 +1,7 @@
 _id: hLrCEEh06Nsfrhe9
 _key: '!items!hLrCEEh06Nsfrhe9'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/wind-stance.jpg
 name: Feather Subdomain
 system:

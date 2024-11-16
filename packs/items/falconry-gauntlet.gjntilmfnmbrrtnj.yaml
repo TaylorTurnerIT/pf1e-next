@@ -1,5 +1,7 @@
 _id: gjntilmfnmbrrtnj
 _key: '!items!gjntilmfnmbrrtnj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/equipment/bracers-leather.jpg
 name: Falconry Gauntlet
 system:

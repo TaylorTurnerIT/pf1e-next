@@ -1,5 +1,7 @@
 _id: XufA6Kdxwwg90Yjy
 _key: '!items!XufA6Kdxwwg90Yjy'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Explosion Infusion
 system:

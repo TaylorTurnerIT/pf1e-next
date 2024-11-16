@@ -1,5 +1,7 @@
 _id: r1hLFYVGSEoSc50J
 _key: '!items!r1hLFYVGSEoSc50J'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-2.jpg
 name: Elemental Body
 system:

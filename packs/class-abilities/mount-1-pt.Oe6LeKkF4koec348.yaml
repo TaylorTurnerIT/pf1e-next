@@ -1,5 +1,7 @@
 _id: Oe6LeKkF4koec348
 _key: '!items!Oe6LeKkF4koec348'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Mount (1 pt)
 system:

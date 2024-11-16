@@ -1,5 +1,7 @@
 _id: MVCHXxVeM2zLnFfc
 _key: '!items!MVCHXxVeM2zLnFfc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Savage Intuition
 system:

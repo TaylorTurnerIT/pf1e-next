@@ -1,5 +1,7 @@
 _id: fJgsjx6OTgSJQAOa
 _key: '!items!fJgsjx6OTgSJQAOa'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Strong Impression
 system:

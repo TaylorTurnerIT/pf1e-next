@@ -1,5 +1,7 @@
 _id: krvxjegbdkuyfsjd
 _key: '!items!krvxjegbdkuyfsjd'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Cypher Books
 system:

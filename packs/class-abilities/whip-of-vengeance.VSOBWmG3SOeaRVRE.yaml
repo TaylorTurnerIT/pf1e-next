@@ -1,5 +1,7 @@
 _id: VSOBWmG3SOeaRVRE
 _key: '!items!VSOBWmG3SOeaRVRE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Whip of Vengeance
 system:

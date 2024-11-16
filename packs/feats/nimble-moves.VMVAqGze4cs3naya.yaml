@@ -1,5 +1,7 @@
 _id: VMVAqGze4cs3naya
 _key: '!items!VMVAqGze4cs3naya'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/nimble-moves.png
 name: Nimble Moves
 system:

@@ -1,5 +1,7 @@
 _id: BfGPVqBWUHay1b5R
 _key: '!items!BfGPVqBWUHay1b5R'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Soulrider
 system:

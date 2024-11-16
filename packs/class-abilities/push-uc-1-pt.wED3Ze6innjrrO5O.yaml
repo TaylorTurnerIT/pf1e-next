@@ -1,5 +1,7 @@
 _id: wED3Ze6innjrrO5O
 _key: '!items!wED3Ze6innjrrO5O'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Push (UC) (1 pt)
 system:

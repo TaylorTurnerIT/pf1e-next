@@ -1,5 +1,7 @@
 _id: 3dyU2QbaANDMRmMc
 _key: '!items!3dyU2QbaANDMRmMc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Shared Slot (UC) (2 pts)
 system:

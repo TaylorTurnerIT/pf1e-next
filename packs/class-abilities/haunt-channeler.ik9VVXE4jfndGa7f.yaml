@@ -1,5 +1,7 @@
 _id: ik9VVXE4jfndGa7f
 _key: '!items!ik9VVXE4jfndGa7f'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/death/undead-ghost-scream-teal.webp
 name: Haunt Channeler
 system:

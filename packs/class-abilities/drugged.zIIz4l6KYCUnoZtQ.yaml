@@ -1,5 +1,7 @@
 _id: zIIz4l6KYCUnoZtQ
 _key: '!items!zIIz4l6KYCUnoZtQ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Drugged
 system:

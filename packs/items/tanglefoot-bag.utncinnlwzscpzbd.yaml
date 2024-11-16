@@ -1,5 +1,7 @@
 _id: utncinnlwzscpzbd
 _key: '!items!utncinnlwzscpzbd'
+_stats:
+  coreVersion: '12.331'
 img: icons/containers/bags/sack-simple-leahter-green.webp
 name: Tanglefoot Bag
 system:

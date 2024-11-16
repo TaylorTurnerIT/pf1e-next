@@ -1,5 +1,7 @@
 _id: 3BrqhhCUL72F3XUJ
 _key: '!items!3BrqhhCUL72F3XUJ'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/nature/leaf-glow-maple-teal.webp
 name: One with Nature (PSY)
 system:

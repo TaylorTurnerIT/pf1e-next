@@ -1,5 +1,7 @@
 _id: IA31MJHTgnaN0xqp
 _key: '!items!IA31MJHTgnaN0xqp'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Claws (1 pt)
 system:

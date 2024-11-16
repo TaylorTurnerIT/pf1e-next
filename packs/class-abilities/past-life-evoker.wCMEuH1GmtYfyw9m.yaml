@@ -1,5 +1,7 @@
 _id: wCMEuH1GmtYfyw9m
 _key: '!items!wCMEuH1GmtYfyw9m'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Past Life Evoker
 system:

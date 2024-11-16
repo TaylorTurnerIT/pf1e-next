@@ -1,5 +1,7 @@
 _id: b0chZv8qg9d4N2gy
 _key: '!items!b0chZv8qg9d4N2gy'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/air/fog-gas-smoke-swirling-pink.webp
 name: Greater Plague Bomb
 system:

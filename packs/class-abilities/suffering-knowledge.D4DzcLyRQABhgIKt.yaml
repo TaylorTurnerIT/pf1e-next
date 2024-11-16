@@ -1,5 +1,7 @@
 _id: D4DzcLyRQABhgIKt
 _key: '!items!D4DzcLyRQABhgIKt'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-3.jpg
 name: Suffering Knowledge
 system:

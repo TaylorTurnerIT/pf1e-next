@@ -1,5 +1,7 @@
 _id: MN7OmtvgHRudJCwe
 _key: '!items!MN7OmtvgHRudJCwe'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Ki Block
 system:

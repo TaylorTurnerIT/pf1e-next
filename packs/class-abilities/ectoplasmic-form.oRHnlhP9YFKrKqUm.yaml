@@ -1,5 +1,7 @@
 _id: oRHnlhP9YFKrKqUm
 _key: '!items!oRHnlhP9YFKrKqUm'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_25.jpg
 name: Ectoplasmic Form
 system:

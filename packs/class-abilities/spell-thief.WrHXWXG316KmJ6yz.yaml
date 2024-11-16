@@ -1,5 +1,7 @@
 _id: WrHXWXG316KmJ6yz
 _key: '!items!WrHXWXG316KmJ6yz'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-3.jpg
 name: Spell Thief
 system:

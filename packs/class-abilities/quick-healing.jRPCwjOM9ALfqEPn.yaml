@@ -1,5 +1,7 @@
 _id: jRPCwjOM9ALfqEPn
 _key: '!items!jRPCwjOM9ALfqEPn'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Quick Healing
 system:

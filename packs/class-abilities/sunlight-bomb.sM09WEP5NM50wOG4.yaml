@@ -1,5 +1,7 @@
 _id: sM09WEP5NM50wOG4
 _key: '!items!sM09WEP5NM50wOG4'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/light/beam-strike-orange-gold.webp
 name: Sunlight Bomb
 system:

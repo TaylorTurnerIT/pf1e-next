@@ -1,5 +1,7 @@
 _id: 5nxfoXZ5KpOFYpLm
 _key: '!items!5nxfoXZ5KpOFYpLm'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/book-blue.jpg
 name: Adept
 system:

@@ -1,5 +1,7 @@
 _id: 6BKIB9hjKwSJorAZ
 _key: '!items!6BKIB9hjKwSJorAZ'
+_stats:
+  coreVersion: '12.331'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/humanoid-single-yellow.webp
 name: Fetchling

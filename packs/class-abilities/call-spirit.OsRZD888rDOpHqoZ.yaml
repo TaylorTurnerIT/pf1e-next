@@ -1,5 +1,7 @@
 _id: OsRZD888rDOpHqoZ
 _key: '!items!OsRZD888rDOpHqoZ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_07.jpg
 name: Call Spirit
 system:

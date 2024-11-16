@@ -1,5 +1,7 @@
 _id: vdmttqpwhvyukpyh
 _key: '!items!vdmttqpwhvyukpyh'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/laboratory/burner-steel-grey.webp
 name: Thurible
 system:

@@ -1,5 +1,7 @@
 _id: twsu9QGH0QXU1LUZ
 _key: '!items!twsu9QGH0QXU1LUZ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Eclipsing Blade
 system:

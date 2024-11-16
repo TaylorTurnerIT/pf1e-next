@@ -1,5 +1,7 @@
 _id: KZ4dIav1Qcto78xO
 _key: '!items!KZ4dIav1Qcto78xO'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/needles-blue-1.jpg
 name: Stars Subdomain
 system:

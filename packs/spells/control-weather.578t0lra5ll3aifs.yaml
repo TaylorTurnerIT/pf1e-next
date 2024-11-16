@@ -1,5 +1,7 @@
 _id: 578t0lra5ll3aifs
 _key: '!items!578t0lra5ll3aifs'
+_stats:
+  coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Control Weather

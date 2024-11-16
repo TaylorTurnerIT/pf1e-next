@@ -1,5 +1,7 @@
 _id: WFEu5bJhKcgnq0h6
 _key: '!items!WFEu5bJhKcgnq0h6'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/smithing/plate-steel-grey.webp
 name: Metal Elemental School
 system:

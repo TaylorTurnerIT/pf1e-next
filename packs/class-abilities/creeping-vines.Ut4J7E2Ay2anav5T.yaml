@@ -1,5 +1,7 @@
 _id: Ut4J7E2Ay2anav5T
 _key: '!items!Ut4J7E2Ay2anav5T'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/vines-jade-2.jpg
 name: Creeping Vines
 system:

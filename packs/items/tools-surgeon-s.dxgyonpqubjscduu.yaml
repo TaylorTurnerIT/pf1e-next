@@ -1,5 +1,7 @@
 _id: dxgyonpqubjscduu
 _key: '!items!dxgyonpqubjscduu'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/hand/needle-grey.webp
 name: Tools, Surgeon's
 system:

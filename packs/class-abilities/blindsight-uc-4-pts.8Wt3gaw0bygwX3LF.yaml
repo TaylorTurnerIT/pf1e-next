@@ -1,5 +1,7 @@
 _id: 8Wt3gaw0bygwX3LF
 _key: '!items!8Wt3gaw0bygwX3LF'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Blindsight (UC) (4 pts)
 system:

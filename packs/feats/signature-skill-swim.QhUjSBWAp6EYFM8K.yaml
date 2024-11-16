@@ -1,5 +1,7 @@
 _id: QhUjSBWAp6EYFM8K
 _key: '!items!QhUjSBWAp6EYFM8K'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/fish/fish-shark-swimming.webp
 name: Signature Skill (Swim)
 system:

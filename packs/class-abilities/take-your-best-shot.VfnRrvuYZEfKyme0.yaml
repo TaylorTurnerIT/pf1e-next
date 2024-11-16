@@ -1,5 +1,7 @@
 _id: VfnRrvuYZEfKyme0
 _key: '!items!VfnRrvuYZEfKyme0'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/persuasive.jpg
 name: Take Your Best Shot
 system:

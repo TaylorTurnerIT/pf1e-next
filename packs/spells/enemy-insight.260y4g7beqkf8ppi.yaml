@@ -1,5 +1,7 @@
 _id: 260y4g7beqkf8ppi
 _key: '!items!260y4g7beqkf8ppi'
+_stats:
+  coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Enemy Insight

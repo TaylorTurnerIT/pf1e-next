@@ -1,5 +1,7 @@
 _id: B1NZnF4kEwrmuUSu
 _key: '!items!B1NZnF4kEwrmuUSu'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/ice_06.jpg
 name: Blizzard
 system:

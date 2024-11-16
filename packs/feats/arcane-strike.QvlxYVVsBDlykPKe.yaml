@@ -1,5 +1,7 @@
 _id: QvlxYVVsBDlykPKe
 _key: '!items!QvlxYVVsBDlykPKe'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/arcane-strike.jpg
 name: Arcane Strike
 system:

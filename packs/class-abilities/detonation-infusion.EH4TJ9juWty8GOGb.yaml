@@ -1,5 +1,7 @@
 _id: EH4TJ9juWty8GOGb
 _key: '!items!EH4TJ9juWty8GOGb'
+_stats:
+  coreVersion: '12.331'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Detonation Infusion
@@ -42,9 +44,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       touch: true
@@ -87,9 +87,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       touch: true

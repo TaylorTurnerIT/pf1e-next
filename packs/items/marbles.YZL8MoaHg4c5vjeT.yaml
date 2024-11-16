@@ -1,5 +1,7 @@
 _id: YZL8MoaHg4c5vjeT
 _key: '!items!YZL8MoaHg4c5vjeT'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/gems/pearls-white.webp
 name: Marbles
 system:

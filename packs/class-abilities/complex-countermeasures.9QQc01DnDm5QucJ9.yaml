@@ -1,5 +1,7 @@
 _id: 9QQc01DnDm5QucJ9
 _key: '!items!9QQc01DnDm5QucJ9'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/shielding-spirit-2.jpg
 name: Complex Countermeasures
 system:

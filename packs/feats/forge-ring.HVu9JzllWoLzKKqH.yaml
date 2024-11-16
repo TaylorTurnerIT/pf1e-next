@@ -1,5 +1,7 @@
 _id: HVu9JzllWoLzKKqH
 _key: '!items!HVu9JzllWoLzKKqH'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/forge-ring.jpg
 name: Forge Ring
 system:

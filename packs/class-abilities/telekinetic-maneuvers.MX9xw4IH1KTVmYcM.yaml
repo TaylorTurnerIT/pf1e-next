@@ -1,5 +1,7 @@
 _id: MX9xw4IH1KTVmYcM
 _key: '!items!MX9xw4IH1KTVmYcM'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Telekinetic Maneuvers
 system:

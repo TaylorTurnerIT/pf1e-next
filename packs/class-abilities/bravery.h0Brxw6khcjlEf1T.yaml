@@ -1,5 +1,7 @@
 _id: h0Brxw6khcjlEf1T
 _key: '!items!h0Brxw6khcjlEf1T'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_24.jpg
 name: Bravery
 system:

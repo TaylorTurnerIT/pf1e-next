@@ -1,5 +1,7 @@
 _id: dYJvW8KxnyoMqBha
 _key: '!items!dYJvW8KxnyoMqBha'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Scaled Toughness
 system:

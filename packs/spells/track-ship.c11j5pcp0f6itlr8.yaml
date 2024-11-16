@@ -1,5 +1,7 @@
 _id: c11j5pcp0f6itlr8
 _key: '!items!c11j5pcp0f6itlr8'
+_stats:
+  coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
 img: icons/tools/navigation/map-marked-red.webp
 name: Track Ship

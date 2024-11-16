@@ -1,5 +1,7 @@
 _id: dfrCk6U40q3R5c0J
 _key: '!items!dfrCk6U40q3R5c0J'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/wounds/anatomy-organ-brain-pink-red.webp
 name: Psychoactive Bomb
 system:

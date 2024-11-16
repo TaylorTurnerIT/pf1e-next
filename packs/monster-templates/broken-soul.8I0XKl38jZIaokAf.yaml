@@ -1,5 +1,7 @@
 _id: 8I0XKl38jZIaokAf
 _key: '!items!8I0XKl38jZIaokAf'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Broken Soul
 system:

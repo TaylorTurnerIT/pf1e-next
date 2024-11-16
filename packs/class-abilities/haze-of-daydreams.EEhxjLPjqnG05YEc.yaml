@@ -1,5 +1,7 @@
 _id: EEhxjLPjqnG05YEc
 _key: '!items!EEhxjLPjqnG05YEc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/fog-air-2.jpg
 name: Haze of Daydreams
 system:

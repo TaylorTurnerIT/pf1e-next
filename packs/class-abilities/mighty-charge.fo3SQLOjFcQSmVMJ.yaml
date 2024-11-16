@@ -1,5 +1,7 @@
 _id: fo3SQLOjFcQSmVMJ
 _key: '!items!fo3SQLOjFcQSmVMJ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/spirited-charge.jpg
 name: Mighty Charge
 system:

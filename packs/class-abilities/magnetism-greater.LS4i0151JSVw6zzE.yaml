@@ -1,5 +1,7 @@
 _id: LS4i0151JSVw6zzE
 _key: '!items!LS4i0151JSVw6zzE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Magnetism, Greater
 system:

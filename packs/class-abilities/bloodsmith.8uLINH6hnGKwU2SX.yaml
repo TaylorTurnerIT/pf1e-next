@@ -1,5 +1,7 @@
 _id: 8uLINH6hnGKwU2SX
 _key: '!items!8uLINH6hnGKwU2SX'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Bloodsmith
 system:

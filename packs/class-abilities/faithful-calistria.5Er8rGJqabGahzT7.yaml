@@ -1,5 +1,7 @@
 _id: 5Er8rGJqabGahzT7
 _key: '!items!5Er8rGJqabGahzT7'
+_stats:
+  coreVersion: '12.331'
 img: icons/weapons/misc/whip-red-yellow.webp
 name: Faithful (Calistria)
 system:

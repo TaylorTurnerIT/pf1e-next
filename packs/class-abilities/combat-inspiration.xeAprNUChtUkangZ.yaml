@@ -1,5 +1,7 @@
 _id: xeAprNUChtUkangZ
 _key: '!items!xeAprNUChtUkangZ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Combat Inspiration
 system:

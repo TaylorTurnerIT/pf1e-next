@@ -1,5 +1,7 @@
 _id: olJX96Z42ysdW3m3
 _key: '!items!olJX96Z42ysdW3m3'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Racing Current (UC)
 system:

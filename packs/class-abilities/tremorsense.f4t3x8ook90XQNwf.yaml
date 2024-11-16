@@ -1,5 +1,7 @@
 _id: f4t3x8ook90XQNwf
 _key: '!items!f4t3x8ook90XQNwf'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Tremorsense
 system:

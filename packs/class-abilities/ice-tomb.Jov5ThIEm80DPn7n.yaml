@@ -1,5 +1,7 @@
 _id: Jov5ThIEm80DPn7n
 _key: '!items!Jov5ThIEm80DPn7n'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Ice Tomb
 system:

@@ -1,5 +1,7 @@
 _id: TItIq9FrzgMuTBWU
 _key: '!items!TItIq9FrzgMuTBWU'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Enemies' Bane
 system:

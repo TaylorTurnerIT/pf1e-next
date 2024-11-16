@@ -1,5 +1,7 @@
 _id: eoWRDZowIRweEype
 _key: '!items!eoWRDZowIRweEype'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_07.jpg
 name: Case the Joint
 system:

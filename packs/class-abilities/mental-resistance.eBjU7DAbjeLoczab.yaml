@@ -1,5 +1,7 @@
 _id: eBjU7DAbjeLoczab
 _key: '!items!eBjU7DAbjeLoczab'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_03.jpg
 name: Mental Resistance
 system:

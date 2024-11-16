@@ -1,5 +1,7 @@
 _id: jqwaprIJkMorI8Dp
 _key: '!items!jqwaprIJkMorI8Dp'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Ferocious Beast
 system:

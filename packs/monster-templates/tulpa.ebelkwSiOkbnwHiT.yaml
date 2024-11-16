@@ -1,5 +1,7 @@
 _id: ebelkwSiOkbnwHiT
 _key: '!items!ebelkwSiOkbnwHiT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Tulpa
 system:

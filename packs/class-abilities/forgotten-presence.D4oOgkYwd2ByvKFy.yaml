@@ -1,5 +1,7 @@
 _id: D4oOgkYwd2ByvKFy
 _key: '!items!D4oOgkYwd2ByvKFy'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Forgotten Presence
 system:

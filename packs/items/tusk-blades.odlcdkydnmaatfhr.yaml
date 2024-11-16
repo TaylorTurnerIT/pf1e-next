@@ -1,5 +1,7 @@
 _id: odlcdkydnmaatfhr
 _key: '!items!odlcdkydnmaatfhr'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/arrowhead.jpg
 name: Tusk Blades
 system:

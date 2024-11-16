@@ -1,5 +1,7 @@
 _id: cokp2kdswCQm9TZw
 _key: '!items!cokp2kdswCQm9TZw'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_03.jpg
 name: Good Domain
 system:

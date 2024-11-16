@@ -1,5 +1,7 @@
 _id: BbPNVhxAFvdglDea
 _key: '!items!BbPNVhxAFvdglDea'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: All the Stars in the Sky
 system:

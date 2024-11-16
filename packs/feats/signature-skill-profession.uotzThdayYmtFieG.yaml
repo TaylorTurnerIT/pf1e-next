@@ -1,5 +1,7 @@
 _id: uotzThdayYmtFieG
 _key: '!items!uotzThdayYmtFieG'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/trades/construction-carpentry-hammer.webp
 name: Signature Skill (Profession)
 system:

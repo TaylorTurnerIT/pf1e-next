@@ -1,5 +1,7 @@
 _id: TPPKNKiMG5QNglv3
 _key: '!items!TPPKNKiMG5QNglv3'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_10.jpg
 name: Legendary Marshal
 system:

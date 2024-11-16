@@ -1,5 +1,7 @@
 _id: xatI0SbvlU8Faled
 _key: '!items!xatI0SbvlU8Faled'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Dragon Mystery
 system:

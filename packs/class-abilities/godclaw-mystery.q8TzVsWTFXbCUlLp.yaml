@@ -1,5 +1,7 @@
 _id: q8TzVsWTFXbCUlLp
 _key: '!items!q8TzVsWTFXbCUlLp'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Godclaw Mystery
 system:

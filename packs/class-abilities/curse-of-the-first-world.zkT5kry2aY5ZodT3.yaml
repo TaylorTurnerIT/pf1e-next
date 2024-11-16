@@ -1,5 +1,7 @@
 _id: zkT5kry2aY5ZodT3
 _key: '!items!zkT5kry2aY5ZodT3'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Curse of the First World
 system:

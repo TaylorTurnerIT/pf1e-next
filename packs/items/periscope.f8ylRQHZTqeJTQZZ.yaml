@@ -1,5 +1,7 @@
 _id: f8ylRQHZTqeJTQZZ
 _key: '!items!f8ylRQHZTqeJTQZZ'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/navigation/spyglass-telescope-brass-blue.webp
 name: Periscope
 system:

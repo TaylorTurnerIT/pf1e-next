@@ -1,5 +1,7 @@
 _id: gohphqpkgmhnkniz
 _key: '!items!gohphqpkgmhnkniz'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/chest/breastplate-layered-steel.webp
 name: Diving Suit
 system:

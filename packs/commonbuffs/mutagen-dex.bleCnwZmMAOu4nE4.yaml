@@ -1,5 +1,7 @@
 _id: bleCnwZmMAOu4nE4
 _key: '!items!bleCnwZmMAOu4nE4'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/laboratory/vial-orange.webp
 name: Mutagen, Dex
 system:

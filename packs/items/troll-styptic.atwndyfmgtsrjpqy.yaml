@@ -1,5 +1,7 @@
 _id: atwndyfmgtsrjpqy
 _key: '!items!atwndyfmgtsrjpqy'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/materials/bowl-liquid-white.webp
 name: Troll Styptic
 system:

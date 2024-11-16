@@ -1,5 +1,7 @@
 _id: bJEyHrSMtanOn1FA
 _key: '!items!bJEyHrSMtanOn1FA'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Telekinetic Haul
 system:

@@ -1,5 +1,7 @@
 _id: YD5MoXFW4C3XJWT8
 _key: '!items!YD5MoXFW4C3XJWT8'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Lycanthropy Curse
 system:

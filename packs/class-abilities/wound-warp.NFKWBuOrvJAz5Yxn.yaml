@@ -1,5 +1,7 @@
 _id: NFKWBuOrvJAz5Yxn
 _key: '!items!NFKWBuOrvJAz5Yxn'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/rip-magenta-3.jpg
 name: Wound Warp
 system:

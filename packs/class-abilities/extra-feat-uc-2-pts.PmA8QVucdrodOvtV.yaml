@@ -1,5 +1,7 @@
 _id: PmA8QVucdrodOvtV
 _key: '!items!PmA8QVucdrodOvtV'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Extra Feat (UC) (2 pts)
 system:

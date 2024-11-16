@@ -1,5 +1,7 @@
 _id: YeNdVzgR4OZMezrx
 _key: '!items!YeNdVzgR4OZMezrx'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/emerald_06.jpg
 name: Speak with Animals
 system:

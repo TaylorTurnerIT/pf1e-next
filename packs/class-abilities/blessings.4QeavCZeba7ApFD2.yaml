@@ -1,5 +1,7 @@
 _id: 4QeavCZeba7ApFD2
 _key: '!items!4QeavCZeba7ApFD2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-magenta-3.jpg
 name: Blessings
 system:

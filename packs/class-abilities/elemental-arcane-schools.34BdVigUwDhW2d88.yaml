@@ -1,5 +1,7 @@
 _id: 34BdVigUwDhW2d88
 _key: '!items!34BdVigUwDhW2d88'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/lighting-eerie-2.jpg
 name: Elemental Arcane Schools
 system:

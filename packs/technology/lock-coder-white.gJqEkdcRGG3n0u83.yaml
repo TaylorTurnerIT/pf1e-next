@@ -1,5 +1,7 @@
 _id: gJqEkdcRGG3n0u83
 _key: '!items!gJqEkdcRGG3n0u83'
+_stats:
+  coreVersion: '12.331'
 folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/lock.jpg
 name: Lock coder (white)

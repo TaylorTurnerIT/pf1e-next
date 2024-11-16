@@ -1,5 +1,7 @@
 _id: WdUiIGyGEQIzVhsK
 _key: '!items!WdUiIGyGEQIzVhsK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/haste-royal-2.jpg
 name: Lead by Example
 system:

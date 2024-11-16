@@ -1,5 +1,7 @@
 _id: vDsgDSlIerRm7ISE
 _key: '!items!vDsgDSlIerRm7ISE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_29.jpg
 name: Venomous Stare
 system:

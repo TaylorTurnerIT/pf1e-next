@@ -1,5 +1,7 @@
 _id: huIqZbUATwLMywBt
 _key: '!items!huIqZbUATwLMywBt'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/metal/barstock-heated-steel.webp
 name: Scrap Bomb
 system:

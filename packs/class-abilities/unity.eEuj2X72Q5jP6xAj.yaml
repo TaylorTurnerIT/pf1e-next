@@ -1,5 +1,7 @@
 _id: eEuj2X72Q5jP6xAj
 _key: '!items!eEuj2X72Q5jP6xAj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_03.jpg
 name: Unity
 system:

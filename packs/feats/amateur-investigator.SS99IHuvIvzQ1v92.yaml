@@ -1,5 +1,7 @@
 _id: SS99IHuvIvzQ1v92
 _key: '!items!SS99IHuvIvzQ1v92'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/misc/pipe-elegant.webp
 name: Amateur Investigator
 system:

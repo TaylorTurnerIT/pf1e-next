@@ -1,5 +1,7 @@
 _id: znyWT4TkL09HToDQ
 _key: '!items!znyWT4TkL09HToDQ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Psychopomp Totem, Lesser
 system:

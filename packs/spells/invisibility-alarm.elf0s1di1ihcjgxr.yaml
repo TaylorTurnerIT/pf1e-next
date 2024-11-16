@@ -1,5 +1,7 @@
 _id: elf0s1di1ihcjgxr
 _key: '!items!elf0s1di1ihcjgxr'
+_stats:
+  coreVersion: '12.331'
 folder: 4NHp2XrrZ02oHYog
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Invisibility Alarm

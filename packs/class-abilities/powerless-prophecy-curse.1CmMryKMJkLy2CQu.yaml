@@ -1,5 +1,7 @@
 _id: 1CmMryKMJkLy2CQu
 _key: '!items!1CmMryKMJkLy2CQu'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Powerless Prophecy Curse
 system:

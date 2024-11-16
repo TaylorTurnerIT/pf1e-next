@@ -1,5 +1,7 @@
 _id: zv7vT7pREmZwTi9F
 _key: '!items!zv7vT7pREmZwTi9F'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Staggering Gaze
 system:

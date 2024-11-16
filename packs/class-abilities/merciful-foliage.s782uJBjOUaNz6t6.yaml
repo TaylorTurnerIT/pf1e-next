@@ -1,5 +1,7 @@
 _id: s782uJBjOUaNz6t6
 _key: '!items!s782uJBjOUaNz6t6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Merciful Foliage
 system:

@@ -1,5 +1,7 @@
 _id: 3gcGbx4ymWgh4vGS
 _key: '!items!3gcGbx4ymWgh4vGS'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Grab (UC) (2 pts)
 system:

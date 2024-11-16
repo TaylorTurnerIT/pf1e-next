@@ -1,5 +1,7 @@
 _id: CCn98ISdNpZwfaT8
 _key: '!items!CCn98ISdNpZwfaT8'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Confusing Critical
 system:

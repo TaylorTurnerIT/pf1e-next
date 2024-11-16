@@ -1,5 +1,7 @@
 _id: 1VcnvSG8gegTdC6z
 _key: '!items!1VcnvSG8gegTdC6z'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Hard to Fool
 system:

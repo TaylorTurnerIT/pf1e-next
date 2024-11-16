@@ -1,5 +1,7 @@
 _id: thUYSjSEMXnxLCW2
 _key: '!items!thUYSjSEMXnxLCW2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_26.jpg
 name: Avian Escape
 system:

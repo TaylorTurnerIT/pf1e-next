@@ -1,5 +1,7 @@
 _id: UehgsSqiiqEK7r5P
 _key: '!items!UehgsSqiiqEK7r5P'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Death Interrupted
 system:

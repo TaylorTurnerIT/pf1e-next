@@ -1,5 +1,7 @@
 _id: YQvk4IUZqIiKcTrs
 _key: '!items!YQvk4IUZqIiKcTrs'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Aether Puppet
 system:

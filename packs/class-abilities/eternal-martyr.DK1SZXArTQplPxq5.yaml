@@ -1,5 +1,7 @@
 _id: DK1SZXArTQplPxq5
 _key: '!items!DK1SZXArTQplPxq5'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blood_05.jpg
 name: Eternal Martyr
 system:

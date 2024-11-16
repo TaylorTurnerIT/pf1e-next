@@ -1,5 +1,7 @@
 _id: 4UglpxXcP4nAdOsj
 _key: '!items!4UglpxXcP4nAdOsj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/jewelry/ring-orange.jpg
 name: Distortion
 system:

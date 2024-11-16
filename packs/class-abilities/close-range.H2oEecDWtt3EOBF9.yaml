@@ -1,5 +1,7 @@
 _id: H2oEecDWtt3EOBF9
 _key: '!items!H2oEecDWtt3EOBF9'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Close Range
 system:

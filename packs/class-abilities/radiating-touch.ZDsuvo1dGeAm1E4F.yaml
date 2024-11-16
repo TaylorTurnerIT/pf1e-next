@@ -1,5 +1,7 @@
 _id: ZDsuvo1dGeAm1E4F
 _key: '!items!ZDsuvo1dGeAm1E4F'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_15.jpg
 name: Radiating Touch
 system:

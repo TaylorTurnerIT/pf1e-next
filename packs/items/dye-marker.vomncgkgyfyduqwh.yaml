@@ -1,5 +1,7 @@
 _id: vomncgkgyfyduqwh
 _key: '!items!vomncgkgyfyduqwh'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/materials/liquid-orange.webp
 name: Dye, Marker
 system:

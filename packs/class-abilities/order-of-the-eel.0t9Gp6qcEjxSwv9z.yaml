@@ -1,5 +1,7 @@
 _id: 0t9Gp6qcEjxSwv9z
 _key: '!items!0t9Gp6qcEjxSwv9z'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Eel
 system:

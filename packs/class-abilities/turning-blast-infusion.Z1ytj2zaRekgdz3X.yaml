@@ -1,5 +1,7 @@
 _id: Z1ytj2zaRekgdz3X
 _key: '!items!Z1ytj2zaRekgdz3X'
+_stats:
+  coreVersion: '12.331'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Turning Blast Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 4[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:

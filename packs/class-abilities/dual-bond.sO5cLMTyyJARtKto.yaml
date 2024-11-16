@@ -1,5 +1,7 @@
 _id: sO5cLMTyyJARtKto
 _key: '!items!sO5cLMTyyJARtKto'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_13.jpg
 name: Dual Bond
 system:

@@ -1,5 +1,7 @@
 _id: UWpceouqXmN8MOTE
 _key: '!items!UWpceouqXmN8MOTE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/knife-switchblade.png
 name: Blessed Surgery
 system:

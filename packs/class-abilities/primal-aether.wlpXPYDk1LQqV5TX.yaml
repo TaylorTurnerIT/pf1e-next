@@ -1,5 +1,7 @@
 _id: wlpXPYDk1LQqV5TX
 _key: '!items!wlpXPYDk1LQqV5TX'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Primal Aether
 system:

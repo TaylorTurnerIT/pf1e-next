@@ -1,5 +1,7 @@
 _id: FWXND5fEGFxRMyCT
 _key: '!items!FWXND5fEGFxRMyCT'
+_stats:
+  coreVersion: '12.331'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp
 name: Bone Burn

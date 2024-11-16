@@ -1,5 +1,7 @@
 _id: JI0NP7Aqy6Rrj2b5
 _key: '!items!JI0NP7Aqy6Rrj2b5'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Twisting Fear
 system:

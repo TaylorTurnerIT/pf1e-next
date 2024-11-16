@@ -1,5 +1,7 @@
 _id: J34N08s9KELedVtO
 _key: '!items!J34N08s9KELedVtO'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Touch of Silence
 system:

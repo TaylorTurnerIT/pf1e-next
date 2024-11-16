@@ -1,5 +1,7 @@
 _id: lMxub8AiXCmWtORj
 _key: '!items!lMxub8AiXCmWtORj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Covenguard
 system:

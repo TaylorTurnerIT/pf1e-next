@@ -1,5 +1,7 @@
 _id: G1AdWThkjPSdGzKy
 _key: '!items!G1AdWThkjPSdGzKy'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Dispelling Strike
 system:

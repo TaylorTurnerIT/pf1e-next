@@ -1,5 +1,7 @@
 _id: 7o2EfuLY2m6bGupI
 _key: '!items!7o2EfuLY2m6bGupI'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Tribe Spirit
 system:

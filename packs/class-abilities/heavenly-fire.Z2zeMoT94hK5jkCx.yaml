@@ -1,5 +1,7 @@
 _id: Z2zeMoT94hK5jkCx
 _key: '!items!Z2zeMoT94hK5jkCx'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/beam-red-2.jpg
 name: Heavenly Fire
 system:

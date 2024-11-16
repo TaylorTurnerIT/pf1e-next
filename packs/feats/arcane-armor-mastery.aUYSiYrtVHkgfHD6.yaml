@@ -1,5 +1,7 @@
 _id: aUYSiYrtVHkgfHD6
 _key: '!items!aUYSiYrtVHkgfHD6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/arcane-armor-mastery.jpg
 name: Arcane Armor Mastery
 system:

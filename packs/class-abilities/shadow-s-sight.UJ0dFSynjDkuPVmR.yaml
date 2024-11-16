@@ -1,5 +1,7 @@
 _id: UJ0dFSynjDkuPVmR
 _key: '!items!UJ0dFSynjDkuPVmR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Shadow's Sight
 system:

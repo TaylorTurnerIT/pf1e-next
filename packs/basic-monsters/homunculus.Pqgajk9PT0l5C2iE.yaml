@@ -1,9 +1,13 @@
 _id: Pqgajk9PT0l5C2iE
 _key: '!actors!Pqgajk9PT0l5C2iE'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/unholy/demon-hairy-winged-pink.webp
 items:
   - _id: NvOfRROzG8g2GhOj
     _key: '!actors.items!Pqgajk9PT0l5C2iE.NvOfRROzG8g2GhOj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.racialhd.Item.H8FbMUps5Z0gQdvV
@@ -189,6 +193,8 @@ items:
     type: class
   - _id: T2giFcEScuuYky5N
     _key: '!actors.items!Pqgajk9PT0l5C2iE.T2giFcEScuuYky5N'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.0bZf3SDkvVOe2ujH
@@ -214,6 +220,8 @@ items:
     type: feat
   - _id: bOZ2ntYUb9gRFGy7
     _key: '!actors.items!Pqgajk9PT0l5C2iE.bOZ2ntYUb9gRFGy7'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
@@ -262,6 +270,8 @@ items:
     type: attack
   - _id: dLRQJq2axyYKlPR3
     _key: '!actors.items!Pqgajk9PT0l5C2iE.dLRQJq2axyYKlPR3'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/spells/link-blue-1.jpg
     name: Telepathic Link
     system:
@@ -281,6 +291,8 @@ items:
     type: feat
   - _id: HZ5AOwHntCPvlur0
     _key: '!actors.items!Pqgajk9PT0l5C2iE.HZ5AOwHntCPvlur0'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.tM956KLS078oZF72
@@ -316,6 +328,8 @@ items:
     type: feat
   - _id: wMmqDxajo7H0ZCTT
     _key: '!actors.items!Pqgajk9PT0l5C2iE.wMmqDxajo7H0ZCTT'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
@@ -342,6 +356,8 @@ items:
     type: feat
   - _id: Ynua9MxQUUImnj50
     _key: '!actors.items!Pqgajk9PT0l5C2iE.Ynua9MxQUUImnj50'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
@@ -369,6 +385,8 @@ items:
     type: feat
   - _id: 1krZ0FlBKhIuVJDq
     _key: '!actors.items!Pqgajk9PT0l5C2iE.1krZ0FlBKhIuVJDq'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5

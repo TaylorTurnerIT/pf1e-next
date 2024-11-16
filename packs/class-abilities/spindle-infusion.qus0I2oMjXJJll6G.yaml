@@ -1,5 +1,7 @@
 _id: qus0I2oMjXJJll6G
 _key: '!items!qus0I2oMjXJJll6G'
+_stats:
+  coreVersion: '12.331'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Spindle Infusion
@@ -17,9 +19,7 @@ system:
         type: ray
       name: Use
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 2[Level] + @abilities.dex.mod[Dex]
         description: Reflex negates; see text
         type: ref
       uses:

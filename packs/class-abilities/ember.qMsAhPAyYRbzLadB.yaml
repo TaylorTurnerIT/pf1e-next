@@ -1,5 +1,7 @@
 _id: qMsAhPAyYRbzLadB
 _key: '!items!qMsAhPAyYRbzLadB'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/fire_01.jpg
 name: Ember
 system:

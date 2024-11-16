@@ -1,5 +1,7 @@
 _id: dH8JZTff0XX6Tr72
 _key: '!items!dH8JZTff0XX6Tr72'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Ferocious Charge
 system:

@@ -1,5 +1,7 @@
 _id: ik7YjF6IXgTNeqrq
 _key: '!items!ik7YjF6IXgTNeqrq'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_20.jpg
 name: Ectoplasmic Bonded Manifestation
 system:

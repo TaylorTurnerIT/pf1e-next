@@ -1,5 +1,7 @@
 _id: detecfeexzqvpogf
 _key: '!items!detecfeexzqvpogf'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mead, Linnorm
 system:

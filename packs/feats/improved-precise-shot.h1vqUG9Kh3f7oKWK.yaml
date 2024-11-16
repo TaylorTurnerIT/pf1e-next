@@ -1,5 +1,7 @@
 _id: h1vqUG9Kh3f7oKWK
 _key: '!items!h1vqUG9Kh3f7oKWK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/improved-precise-shot.jpg
 name: Improved Precise Shot
 system:

@@ -1,5 +1,7 @@
 _id: YZuN3q44woBQJ8J2
 _key: '!items!YZuN3q44woBQJ8J2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/lightning-blue-1.jpg
 name: Chain Infusion
 system:

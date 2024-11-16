@@ -1,5 +1,7 @@
 _id: 9L6D7WcLuGX58Wc6
 _key: '!items!9L6D7WcLuGX58Wc6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_06.jpg
 name: Rivers Subdomain
 system:

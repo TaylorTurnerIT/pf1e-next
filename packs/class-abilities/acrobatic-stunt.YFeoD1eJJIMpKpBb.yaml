@@ -1,5 +1,7 @@
 _id: YFeoD1eJJIMpKpBb
 _key: '!items!YFeoD1eJJIMpKpBb'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Acrobatic Stunt
 system:

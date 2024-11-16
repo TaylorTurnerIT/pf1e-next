@@ -1,5 +1,7 @@
 _id: OwQ9d1SzrgwCs1oj
 _key: '!items!OwQ9d1SzrgwCs1oj'
+_stats:
+  coreVersion: '12.331'
 folder: Wmw8S3cWdTIJTabj
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Thundering Infusion
@@ -13,9 +15,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
   associations:

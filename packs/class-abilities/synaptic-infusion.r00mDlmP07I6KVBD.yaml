@@ -1,5 +1,7 @@
 _id: r00mDlmP07I6KVBD
 _key: '!items!r00mDlmP07I6KVBD'
+_stats:
+  coreVersion: '12.331'
 folder: Wmw8S3cWdTIJTabj
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Synaptic Infusion
@@ -13,9 +15,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
   associations:

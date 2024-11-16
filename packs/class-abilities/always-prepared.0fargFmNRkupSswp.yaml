@@ -1,5 +1,7 @@
 _id: 0fargFmNRkupSswp
 _key: '!items!0fargFmNRkupSswp'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/persuasive.jpg
 name: Always Prepared
 system:

@@ -1,5 +1,7 @@
 _id: Sp3O5Mn9lpnXxX8N
 _key: '!items!Sp3O5Mn9lpnXxX8N'
+_stats:
+  coreVersion: '12.331'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Suffocate
@@ -23,9 +25,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 6[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -47,9 +47,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 6[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -66,9 +64,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 6[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:

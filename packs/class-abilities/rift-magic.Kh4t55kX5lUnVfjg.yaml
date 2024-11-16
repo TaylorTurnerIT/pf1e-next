@@ -1,5 +1,7 @@
 _id: Kh4t55kX5lUnVfjg
 _key: '!items!Kh4t55kX5lUnVfjg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Rift Magic
 system:

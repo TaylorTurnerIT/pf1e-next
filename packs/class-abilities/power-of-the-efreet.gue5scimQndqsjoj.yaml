@@ -1,5 +1,7 @@
 _id: gue5scimQndqsjoj
 _key: '!items!gue5scimQndqsjoj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/evil-eye-red-3.jpg
 name: Power of the Efreet
 system:

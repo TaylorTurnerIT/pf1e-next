@@ -1,5 +1,7 @@
 _id: bjgstxhylfrbzsle
 _key: '!items!bjgstxhylfrbzsle'
+_stats:
+  coreVersion: '12.331'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Spycatcher's
 system:

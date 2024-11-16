@@ -1,5 +1,7 @@
 _id: hQzSZCgk5mImlKNi
 _key: '!items!hQzSZCgk5mImlKNi'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_26.jpg
 name: Meek Facade
 system:

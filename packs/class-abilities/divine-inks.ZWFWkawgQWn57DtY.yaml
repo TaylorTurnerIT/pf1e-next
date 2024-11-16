@@ -1,5 +1,7 @@
 _id: ZWFWkawgQWn57DtY
 _key: '!items!ZWFWkawgQWn57DtY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Divine Inks
 system:

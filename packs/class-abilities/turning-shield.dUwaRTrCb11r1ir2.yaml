@@ -1,5 +1,7 @@
 _id: dUwaRTrCb11r1ir2
 _key: '!items!dUwaRTrCb11r1ir2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/shielding-spirit-2.jpg
 name: Turning Shield
 system:

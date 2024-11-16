@@ -1,5 +1,7 @@
 _id: XMSXudP5TOWSWCJc
 _key: '!items!XMSXudP5TOWSWCJc'
+_stats:
+  coreVersion: '12.331'
 folder: DJknkoURh4GPWRg4
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Spore Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 5[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
       uses:

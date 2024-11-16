@@ -1,5 +1,7 @@
 _id: AmWqjb41BCimEE2g
 _key: '!items!AmWqjb41BCimEE2g'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/lightning-jade-3.jpg
 name: Power of the Djinn
 system:

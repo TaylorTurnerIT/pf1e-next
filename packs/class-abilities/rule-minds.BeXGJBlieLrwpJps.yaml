@@ -1,5 +1,7 @@
 _id: BeXGJBlieLrwpJps
 _key: '!items!BeXGJBlieLrwpJps'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_06.jpg
 name: Rule Minds
 system:

@@ -1,5 +1,7 @@
 _id: KI2QAMKMw4LCHBLI
 _key: '!items!KI2QAMKMw4LCHBLI'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/razor-drow.PNG
 name: Multitalented, Greater (UC)
 system:

@@ -1,5 +1,7 @@
 _id: nELB8hSeBVAijExA
 _key: '!items!nELB8hSeBVAijExA'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Shield of Fury
 system:

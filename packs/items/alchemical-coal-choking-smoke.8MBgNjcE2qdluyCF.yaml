@@ -1,5 +1,7 @@
 _id: 8MBgNjcE2qdluyCF
 _key: '!items!8MBgNjcE2qdluyCF'
+_stats:
+  coreVersion: '12.331'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/ore-pile-grey.webp
 name: Alchemical Coal (choking smoke)

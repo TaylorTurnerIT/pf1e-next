@@ -1,5 +1,7 @@
 _id: G0gbqLWLPw1bVavE
 _key: '!items!G0gbqLWLPw1bVavE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Hold Breath (UC)
 system:

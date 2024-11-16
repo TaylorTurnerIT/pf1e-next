@@ -1,5 +1,7 @@
 _id: tt75yYuRF6qI5uOz
 _key: '!items!tt75yYuRF6qI5uOz'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/feet/boots-folded-leather-brown.webp
 name: Wading boots
 system:

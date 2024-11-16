@@ -1,5 +1,7 @@
 _id: ojqyhmuouucqqnay
 _key: '!items!ojqyhmuouucqqnay'
+_stats:
+  coreVersion: '12.331'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Undeath Aid
 system:

@@ -1,5 +1,7 @@
 _id: B6TUdOdtPNLeyIsr
 _key: '!items!B6TUdOdtPNLeyIsr'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Dark Shifter
 system:

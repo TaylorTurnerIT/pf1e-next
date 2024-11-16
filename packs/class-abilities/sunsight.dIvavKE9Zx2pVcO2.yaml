@@ -1,5 +1,7 @@
 _id: dIvavKE9Zx2pVcO2
 _key: '!items!dIvavKE9Zx2pVcO2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/evil-eye-red-1.jpg
 name: Sunsight
 system:

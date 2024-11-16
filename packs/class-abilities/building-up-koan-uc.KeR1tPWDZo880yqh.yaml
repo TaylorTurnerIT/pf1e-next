@@ -1,5 +1,7 @@
 _id: KeR1tPWDZo880yqh
 _key: '!items!KeR1tPWDZo880yqh'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Building-Up Koan (UC)
 system:

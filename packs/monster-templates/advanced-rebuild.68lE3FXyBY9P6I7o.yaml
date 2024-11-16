@@ -1,5 +1,7 @@
 _id: 68lE3FXyBY9P6I7o
 _key: '!items!68lE3FXyBY9P6I7o'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Advanced (Rebuild)
 system:

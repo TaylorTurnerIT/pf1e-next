@@ -1,5 +1,7 @@
 _id: waGXplQtVZ3agMGh
 _key: '!items!waGXplQtVZ3agMGh'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Ghost Step
 system:

@@ -1,5 +1,7 @@
 _id: zJmfMLrARxxUrxcK
 _key: '!items!zJmfMLrARxxUrxcK'
+_stats:
+  coreVersion: '12.331'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Venom Infusion, Greater
@@ -19,9 +21,7 @@ system:
             Blast—injury; save Fort; frequency 1/round for 6 rounds; effect 1d2
             damage to the chosen ability score; cure 2 consecutive saves.
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 7[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
       uses:

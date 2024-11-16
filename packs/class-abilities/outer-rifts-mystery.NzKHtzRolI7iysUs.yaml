@@ -1,5 +1,7 @@
 _id: NzKHtzRolI7iysUs
 _key: '!items!NzKHtzRolI7iysUs'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Outer Rifts Mystery
 system:

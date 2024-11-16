@@ -1,5 +1,7 @@
 _id: eubfMsChoZWQtwWL
 _key: '!items!eubfMsChoZWQtwWL'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/emerald_11.jpg
 name: Sluggishness (Stare)
 system:

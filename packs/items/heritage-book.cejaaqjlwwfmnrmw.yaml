@@ -1,5 +1,7 @@
 _id: cejaaqjlwwfmnrmw
 _key: '!items!cejaaqjlwwfmnrmw'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/books/book-simple-brown.webp
 name: Heritage Book
 system:

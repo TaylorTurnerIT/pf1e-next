@@ -1,5 +1,7 @@
 _id: tr6KU8PdeppXLy9F
 _key: '!items!tr6KU8PdeppXLy9F'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Fire Element
@@ -26,7 +28,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.nz33vWWSRZIWiDKb]{steam blast},
       @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer
       blast}</p><p><strong>Defense</strong>—@UUID[Compendium.pf1.class-abilities.Item.fEVzHRaCODAUYrii]{searing
-      flesh}</p><h3>Infusions and Utility Talents</h3><ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.HdicbVXhaMwatXXe]{basic
+      flesh}</p><h3>Infusions and Utility
+      Talents</h3><ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.HdicbVXhaMwatXXe]{basic
       pyrokinesis},
       @UUID[Compendium.pf1.class-abilities.Item.jq9veKHhIybXs7ms]{burning
       infusion},

@@ -1,5 +1,7 @@
 _id: my3pmvBJuGvimyGX
 _key: '!items!my3pmvBJuGvimyGX'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/bar-bronze.jpg
 name: Whet bone
 system:

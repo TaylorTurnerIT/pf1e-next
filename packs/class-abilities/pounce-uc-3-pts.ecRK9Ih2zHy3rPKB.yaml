@@ -1,5 +1,7 @@
 _id: ecRK9Ih2zHy3rPKB
 _key: '!items!ecRK9Ih2zHy3rPKB'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Pounce (UC) (3 pts)
 system:

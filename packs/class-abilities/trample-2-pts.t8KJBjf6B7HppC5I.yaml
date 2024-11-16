@@ -1,5 +1,7 @@
 _id: t8KJBjf6B7HppC5I
 _key: '!items!t8KJBjf6B7HppC5I'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Trample (2 pts)
 system:

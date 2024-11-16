@@ -1,5 +1,7 @@
 _id: oFE0VxCU1p8pr8cR
 _key: '!items!oFE0VxCU1p8pr8cR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Windsight, Greater
 system:

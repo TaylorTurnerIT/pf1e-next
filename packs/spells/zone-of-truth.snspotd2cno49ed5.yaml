@@ -1,5 +1,7 @@
 _id: snspotd2cno49ed5
 _key: '!items!snspotd2cno49ed5'
+_stats:
+  coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Zone of Truth

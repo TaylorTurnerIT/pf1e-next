@@ -1,5 +1,7 @@
 _id: Iu8gyBT93dRpGtgH
 _key: '!items!Iu8gyBT93dRpGtgH'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/stunning-critical.jpg
 name: Strength Surge (Domain Power)
 system:

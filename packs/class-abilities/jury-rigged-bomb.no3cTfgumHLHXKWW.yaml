@@ -1,5 +1,7 @@
 _id: no3cTfgumHLHXKWW
 _key: '!items!no3cTfgumHLHXKWW'
+_stats:
+  coreVersion: '12.331'
 img: icons/weapons/thrown/bomb-purple.webp
 name: Jury-Rigged Bomb
 system:

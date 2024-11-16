@@ -1,5 +1,7 @@
 _id: lqbbvb9w0rby8hse
 _key: '!items!lqbbvb9w0rby8hse'
+_stats:
+  coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Control Summoned Creature

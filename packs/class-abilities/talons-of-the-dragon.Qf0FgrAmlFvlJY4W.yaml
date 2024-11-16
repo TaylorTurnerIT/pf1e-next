@@ -1,5 +1,7 @@
 _id: Qf0FgrAmlFvlJY4W
 _key: '!items!Qf0FgrAmlFvlJY4W'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Talons of the Dragon
 system:

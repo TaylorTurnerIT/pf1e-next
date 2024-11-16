@@ -1,5 +1,7 @@
 _id: nrhqlfyafrtjbnks
 _key: '!items!nrhqlfyafrtjbnks'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/wood/wood-pole.webp
 name: Waster
 system:

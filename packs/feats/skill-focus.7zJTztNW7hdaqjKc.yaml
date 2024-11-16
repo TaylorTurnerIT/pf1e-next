@@ -1,5 +1,7 @@
 _id: 7zJTztNW7hdaqjKc
 _key: '!items!7zJTztNW7hdaqjKc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/skill-focus.jpg
 name: Skill Focus
 system:

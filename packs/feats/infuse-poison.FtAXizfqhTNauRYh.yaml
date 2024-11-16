@@ -1,5 +1,7 @@
 _id: FtAXizfqhTNauRYh
 _key: '!items!FtAXizfqhTNauRYh'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/death/skull-poison-green.webp
 name: Infuse Poison
 system:

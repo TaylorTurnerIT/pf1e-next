@@ -1,5 +1,7 @@
 _id: zdpsbbtgrlavxngj
 _key: '!items!zdpsbbtgrlavxngj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Plaster, Casting
 system:

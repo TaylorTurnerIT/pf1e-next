@@ -1,5 +1,7 @@
 _id: VWsM44QuzCrRDw65
 _key: '!items!VWsM44QuzCrRDw65'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Animal
 system:

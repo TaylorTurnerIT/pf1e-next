@@ -1,5 +1,7 @@
 _id: HW0ddoaMHSRjyewo
 _key: '!items!HW0ddoaMHSRjyewo'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/races/creature-types/dragon.png
 name: Draconic Bloodline
 system:

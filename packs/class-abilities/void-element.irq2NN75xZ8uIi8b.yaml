@@ -1,5 +1,7 @@
 _id: irq2NN75xZ8uIi8b
 _key: '!items!irq2NN75xZ8uIi8b'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Void Element
@@ -12,12 +14,12 @@ system:
     kdu: true
   description:
     value: >-
-      <p><em>Like aether, void forms where elemental energy meets another material,
-      in this case the substance of the Negative Energy Plane. Chaokineticists
-      command this strange force in a way that in some respects resembles the
-      manipulation of aether.</em></p><p><strong>Class Skills: </strong>A
-      chaokineticist adds Knowledge (dungeoneering) and Escape Artist to her
-      list of class skills.</p><h3>Wild Talents</h3><p><strong>Simple
+      <p><em>Like aether, void forms where elemental energy meets another
+      material, in this case the substance of the Negative Energy Plane.
+      Chaokineticists command this strange force in a way that in some respects
+      resembles the manipulation of aether.</em></p><p><strong>Class Skills:
+      </strong>A chaokineticist adds Knowledge (dungeoneering) and Escape Artist
+      to her list of class skills.</p><h3>Wild Talents</h3><p><strong>Simple
       Blast</strong>—@UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity
       blast},
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative

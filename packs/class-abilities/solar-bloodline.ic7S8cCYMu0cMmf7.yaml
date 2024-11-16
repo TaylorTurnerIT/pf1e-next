@@ -1,5 +1,7 @@
 _id: ic7S8cCYMu0cMmf7
 _key: '!items!ic7S8cCYMu0cMmf7'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-3.jpg
 name: Solar Bloodline
 system:

@@ -1,5 +1,7 @@
 _id: 8c70clF6ZT8ATEQY
 _key: '!items!8c70clF6ZT8ATEQY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Stealthy Sniper
 system:

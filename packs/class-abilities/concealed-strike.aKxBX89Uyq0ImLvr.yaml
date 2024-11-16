@@ -1,5 +1,7 @@
 _id: aKxBX89Uyq0ImLvr
 _key: '!items!aKxBX89Uyq0ImLvr'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Concealed Strike
 system:

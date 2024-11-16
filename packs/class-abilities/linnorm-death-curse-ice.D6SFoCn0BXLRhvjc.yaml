@@ -1,5 +1,7 @@
 _id: D6SFoCn0BXLRhvjc
 _key: '!items!D6SFoCn0BXLRhvjc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Linnorm Death Curse, Ice
 system:

@@ -1,5 +1,7 @@
 _id: uJDrlsV5wkco39Am
 _key: '!items!uJDrlsV5wkco39Am'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/slice-spirit-3.jpg
 name: Fortress of Sorrow
 system:

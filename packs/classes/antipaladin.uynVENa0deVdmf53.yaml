@@ -1,5 +1,7 @@
 _id: uynVENa0deVdmf53
 _key: '!items!uynVENa0deVdmf53'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/shadow_03.jpg
 name: Antipaladin
 system:

@@ -1,5 +1,7 @@
 _id: cOY76lMUkupH534m
 _key: '!items!cOY76lMUkupH534m'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/weapon_39.jpg
 name: Slayer
 system:

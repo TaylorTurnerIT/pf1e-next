@@ -1,5 +1,7 @@
 _id: nvHD26CgP0gDMzJR
 _key: '!items!nvHD26CgP0gDMzJR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Retributive Spray
 system:

@@ -1,5 +1,7 @@
 _id: gMtxmfemM0rZFyZO
 _key: '!items!gMtxmfemM0rZFyZO'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Primordial
 system:

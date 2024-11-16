@@ -1,5 +1,7 @@
 _id: JcaqlAawhf14q1lq
 _key: '!items!JcaqlAawhf14q1lq'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/grand-yellow.jpg
 name: Alchemist
 system:

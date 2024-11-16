@@ -1,5 +1,7 @@
 _id: dPLj98GIzbwcoOjn
 _key: '!items!dPLj98GIzbwcoOjn'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Aspect of the Beast
 system:

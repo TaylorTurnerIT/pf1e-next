@@ -1,5 +1,7 @@
 _id: btjzccR1YDUNW1td
 _key: '!items!btjzccR1YDUNW1td'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/gray_07.jpg
 name: Moon Subdomain
 system:

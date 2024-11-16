@@ -1,5 +1,7 @@
 _id: uHaP3bU9FDdUa6g0
 _key: '!items!uHaP3bU9FDdUa6g0'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/jewelry/ring-orange.jpg
 name: Minor Figment
 system:

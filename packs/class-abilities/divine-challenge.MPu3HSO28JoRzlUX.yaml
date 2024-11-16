@@ -1,5 +1,7 @@
 _id: MPu3HSO28JoRzlUX
 _key: '!items!MPu3HSO28JoRzlUX'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_05.jpg
 name: Divine Challenge
 system:

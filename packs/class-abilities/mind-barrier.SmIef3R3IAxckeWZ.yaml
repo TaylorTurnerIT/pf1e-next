@@ -1,5 +1,7 @@
 _id: SmIef3R3IAxckeWZ
 _key: '!items!SmIef3R3IAxckeWZ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/armor/shield-heavy-metal.png
 name: Mind Barrier
 system:

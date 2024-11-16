@@ -1,5 +1,7 @@
 _id: 5NS7Ec3WhKIkhygg
 _key: '!items!5NS7Ec3WhKIkhygg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/arrow_05.jpg
 name: Quarry
 system:

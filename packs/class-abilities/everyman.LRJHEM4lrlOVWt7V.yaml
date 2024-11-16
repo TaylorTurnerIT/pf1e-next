@@ -1,5 +1,7 @@
 _id: LRJHEM4lrlOVWt7V
 _key: '!items!LRJHEM4lrlOVWt7V'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_07.jpg
 name: Everyman
 system:

@@ -1,5 +1,7 @@
 _id: W3ddByVcwf0N2ar6
 _key: '!items!W3ddByVcwf0N2ar6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Moral Crisis
 system:

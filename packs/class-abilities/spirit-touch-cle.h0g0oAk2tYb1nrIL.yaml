@@ -1,5 +1,7 @@
 _id: h0g0oAk2tYb1nrIL
 _key: '!items!h0g0oAk2tYb1nrIL'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_05.jpg
 name: Spirit Touch (CLE)
 system:

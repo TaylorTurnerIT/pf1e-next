@@ -1,5 +1,7 @@
 _id: IeX7of9cT8M7c0xy
 _key: '!items!IeX7of9cT8M7c0xy'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/rip-water-2.jpg
 name: Binding Darkness
 system:

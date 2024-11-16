@@ -1,5 +1,7 @@
 _id: zRCb4hRGIVAfvEyY
 _key: '!items!zRCb4hRGIVAfvEyY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Hag Transformation
 system:

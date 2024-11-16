@@ -1,5 +1,7 @@
 _id: lonrofrnrdndwfjh
 _key: '!items!lonrofrnrdndwfjh'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Soul Stimulant
 system:

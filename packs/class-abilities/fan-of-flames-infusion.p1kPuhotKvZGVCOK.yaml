@@ -1,5 +1,7 @@
 _id: p1kPuhotKvZGVCOK
 _key: '!items!p1kPuhotKvZGVCOK'
+_stats:
+  coreVersion: '12.331'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Fan of Flames Infusion
@@ -17,9 +19,7 @@ system:
         type: cone
       name: Use
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 1[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       target:

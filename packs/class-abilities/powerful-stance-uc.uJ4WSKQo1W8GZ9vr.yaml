@@ -1,5 +1,7 @@
 _id: uJ4WSKQo1W8GZ9vr
 _key: '!items!uJ4WSKQo1W8GZ9vr'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Powerful Stance (UC)
 system:

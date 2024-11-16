@@ -1,5 +1,7 @@
 _id: yHAdhGzZ0hu7h9Se
 _key: '!items!yHAdhGzZ0hu7h9Se'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blood_05.jpg
 name: Hide Aura
 system:

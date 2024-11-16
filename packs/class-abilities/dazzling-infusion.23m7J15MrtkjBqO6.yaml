@@ -1,5 +1,7 @@
 _id: 23m7J15MrtkjBqO6
 _key: '!items!23m7J15MrtkjBqO6'
+_stats:
+  coreVersion: '12.331'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Dazzling Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
     - _id: vNxIKZwGNt8B0Nqj
@@ -27,9 +27,7 @@ system:
           type: nonaction
       name: Use (Half Damage)
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con] + 2 [Bonus]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con] + 2 [Bonus]
         description: Will negates
         type: will
   associations:

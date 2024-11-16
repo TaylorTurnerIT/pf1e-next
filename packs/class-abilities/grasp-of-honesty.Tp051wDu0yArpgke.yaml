@@ -1,5 +1,7 @@
 _id: Tp051wDu0yArpgke
 _key: '!items!Tp051wDu0yArpgke'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Grasp of Honesty
 system:

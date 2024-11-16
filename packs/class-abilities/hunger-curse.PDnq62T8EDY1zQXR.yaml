@@ -1,5 +1,7 @@
 _id: PDnq62T8EDY1zQXR
 _key: '!items!PDnq62T8EDY1zQXR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Hunger Curse
 system:

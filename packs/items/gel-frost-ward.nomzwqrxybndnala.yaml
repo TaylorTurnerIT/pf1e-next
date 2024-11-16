@@ -1,5 +1,7 @@
 _id: nomzwqrxybndnala
 _key: '!items!nomzwqrxybndnala'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Gel, Frost Ward
 system:

@@ -1,5 +1,7 @@
 _id: lcBEHycuiTEcCof4
 _key: '!items!lcBEHycuiTEcCof4'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/trades/academics-merchant-scribe.webp
 name: Brilliant Planner
 system:

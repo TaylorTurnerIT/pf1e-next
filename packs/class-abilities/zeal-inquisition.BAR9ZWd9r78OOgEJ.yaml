@@ -1,5 +1,7 @@
 _id: BAR9ZWd9r78OOgEJ
 _key: '!items!BAR9ZWd9r78OOgEJ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Zeal Inquisition
 system:

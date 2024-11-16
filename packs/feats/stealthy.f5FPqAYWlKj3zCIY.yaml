@@ -1,5 +1,7 @@
 _id: f5FPqAYWlKj3zCIY
 _key: '!items!f5FPqAYWlKj3zCIY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/stealthy.jpg
 name: Stealthy
 system:

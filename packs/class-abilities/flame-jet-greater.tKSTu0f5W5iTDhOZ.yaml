@@ -1,5 +1,7 @@
 _id: tKSTu0f5W5iTDhOZ
 _key: '!items!tKSTu0f5W5iTDhOZ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Flame Jet, Greater
 system:

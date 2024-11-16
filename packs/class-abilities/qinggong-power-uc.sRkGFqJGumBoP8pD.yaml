@@ -1,5 +1,7 @@
 _id: sRkGFqJGumBoP8pD
 _key: '!items!sRkGFqJGumBoP8pD'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Qinggong Power (UC)
 system:

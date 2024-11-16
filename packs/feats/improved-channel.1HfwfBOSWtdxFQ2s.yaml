@@ -1,5 +1,7 @@
 _id: 1HfwfBOSWtdxFQ2s
 _key: '!items!1HfwfBOSWtdxFQ2s'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/improved-channel.jpg
 name: Improved Channel
 system:

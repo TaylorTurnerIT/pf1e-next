@@ -1,5 +1,7 @@
 _id: e4F2gMzv9CwjBZqv
 _key: '!items!e4F2gMzv9CwjBZqv'
+_stats:
+  coreVersion: '12.331'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-magenta-1.jpg
 name: Draining Infusion
@@ -33,9 +35,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       touch: true

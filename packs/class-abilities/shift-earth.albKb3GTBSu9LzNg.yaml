@@ -1,5 +1,7 @@
 _id: albKb3GTBSu9LzNg
 _key: '!items!albKb3GTBSu9LzNg'
+_stats:
+  coreVersion: '12.331'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Shift Earth
@@ -18,9 +20,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 4[Level] + @abilities.con.mod[Con]
         description: see text
         type: ref
       target:

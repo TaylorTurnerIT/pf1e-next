@@ -1,5 +1,7 @@
 _id: gSRBNwvD3ooZ895d
 _key: '!items!gSRBNwvD3ooZ895d'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Deadly Scratch
 system:

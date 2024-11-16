@@ -1,5 +1,7 @@
 _id: mjcG0FIfk7wYYRHR
 _key: '!items!mjcG0FIfk7wYYRHR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/equipment/bootsfancy.png
 name: Courtier's outfit
 system:

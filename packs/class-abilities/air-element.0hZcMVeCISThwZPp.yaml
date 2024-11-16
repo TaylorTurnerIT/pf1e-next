@@ -1,5 +1,7 @@
 _id: 0hZcMVeCISThwZPp
 _key: '!items!0hZcMVeCISThwZPp'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Air Element
@@ -12,11 +14,11 @@ system:
     kna: true
   description:
     value: >-
-      <p><em>Kineticists who focus on the element of air are called aerokineticists.
-      Aerokineticists often control air flow or electricity, specializing in
-      mobility and ranged combat.</em></p><p><strong>Class Skills: </strong>An
-      aerokineticist adds Fly and Knowledge (nature) to her list of class
-      skills.</p><h3>Wild Talents</h3><p><strong>Simple
+      <p><em>Kineticists who focus on the element of air are called
+      aerokineticists. Aerokineticists often control air flow or electricity,
+      specializing in mobility and ranged combat.</em></p><p><strong>Class
+      Skills: </strong>An aerokineticist adds Fly and Knowledge (nature) to her
+      list of class skills.</p><h3>Wild Talents</h3><p><strong>Simple
       Blast</strong>—@UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air
       blast},
       @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric
@@ -31,7 +33,8 @@ system:
       blast},
       @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm
       blast}</p><p><strong>Defense</strong>—@UUID[Compendium.pf1.class-abilities.Item.HL5hKsGtgPVuU9UL]{enveloping
-      winds}</p><h3>Infusions and Utility Talents</h3><ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.RPiBBcYgbYXH9H58]{aerial
+      winds}</p><h3>Infusions and Utility
+      Talents</h3><ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.RPiBBcYgbYXH9H58]{aerial
       adaptation},
       @UUID[Compendium.pf1.class-abilities.Item.LhghRhNNLRoWN9fQ]{air cushion},
       @UUID[Compendium.pf1.class-abilities.Item.3ao7hKhSGv24VxMF]{air shroud},

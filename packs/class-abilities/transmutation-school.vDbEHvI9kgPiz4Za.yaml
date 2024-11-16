@@ -1,5 +1,7 @@
 _id: vDbEHvI9kgPiz4Za
 _key: '!items!vDbEHvI9kgPiz4Za'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_16.jpg
 name: Transmutation School
 system:

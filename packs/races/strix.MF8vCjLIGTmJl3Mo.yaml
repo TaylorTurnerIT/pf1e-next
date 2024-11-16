@@ -1,5 +1,7 @@
 _id: MF8vCjLIGTmJl3Mo
 _key: '!items!MF8vCjLIGTmJl3Mo'
+_stats:
+  coreVersion: '12.331'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/creature-types/outsider.png
 name: Strix

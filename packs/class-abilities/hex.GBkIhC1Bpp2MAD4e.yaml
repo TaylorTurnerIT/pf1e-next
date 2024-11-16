@@ -1,5 +1,7 @@
 _id: GBkIhC1Bpp2MAD4e
 _key: '!items!GBkIhC1Bpp2MAD4e'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_09.jpg
 name: Hex
 system:

@@ -1,5 +1,7 @@
 _id: RVhRV0uTC4OD1fNb
 _key: '!items!RVhRV0uTC4OD1fNb'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Bleeding Attack (NIN)
 system:

@@ -1,5 +1,7 @@
 _id: FZdWscHJvJpGPoDz
 _key: '!items!FZdWscHJvJpGPoDz'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/lighting-sky-3.jpg
 name: Lightning Lord
 system:

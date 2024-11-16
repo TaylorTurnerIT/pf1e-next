@@ -1,5 +1,7 @@
 _id: lJT2ZUTa6TplX31U
 _key: '!items!lJT2ZUTa6TplX31U'
+_stats:
+  coreVersion: '12.331'
 folder: kHv7NTNPqrfHVGpw
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Spray Infusion
@@ -17,9 +19,7 @@ system:
         type: cone
       name: Use
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
       uses:

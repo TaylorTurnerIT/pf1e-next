@@ -1,5 +1,7 @@
 _id: 23whR4x92A7iql3r
 _key: '!items!23whR4x92A7iql3r'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Wood Element
@@ -12,14 +14,14 @@ system:
     kna: true
   description:
     value: >-
-      <p><em>Kineticists who focus on the concept of wood as an element are known as
-      phytokineticists. Phytokineticists share a strong bond with the First
-      World and channel the power of primordial life. As there is no 'Elemental
-      Plane of Wood,' the phytokineticist draws upon pockets of vital energy
-      that form when the Elemental Planes grind against the borders of the First
-      World.</em></p><p><strong>Class Skills: </strong>A phytokineticist adds Handle
-      Animal and Knowledge (nature) to her list of class skills.</p><h3>Wild
-      Talents</h3><p><strong>Simple
+      <p><em>Kineticists who focus on the concept of wood as an element are
+      known as phytokineticists. Phytokineticists share a strong bond with the
+      First World and channel the power of primordial life. As there is no
+      'Elemental Plane of Wood,' the phytokineticist draws upon pockets of vital
+      energy that form when the Elemental Planes grind against the borders of
+      the First World.</em></p><p><strong>Class Skills: </strong>A
+      phytokineticist adds Handle Animal and Knowledge (nature) to her list of
+      class skills.</p><h3>Wild Talents</h3><p><strong>Simple
       Blast</strong>—@UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
       blast}, @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood
       blast}</p><p><strong>Composite
@@ -32,9 +34,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant
       blast}, @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter
       blast}</p><p><strong>Defense</strong>—@UUID[Compendium.pf1.class-abilities.Item.L8QClna6UjXK82DS]{flesh
-      of
-      wood}</p>
-      <h3>Infusions and Utility Talents</h3>
+      of wood}</p> <h3>Infusions and Utility Talents</h3>
       <ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.T5b0GYEe9lhu4G5U]{basic
       phytokinesis},
       @UUID[Compendium.pf1.class-abilities.Item.23m7J15MrtkjBqO6]{dazzling

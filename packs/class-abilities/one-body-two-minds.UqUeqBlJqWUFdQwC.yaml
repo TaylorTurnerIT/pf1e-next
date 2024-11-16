@@ -1,5 +1,7 @@
 _id: UqUeqBlJqWUFdQwC
 _key: '!items!UqUeqBlJqWUFdQwC'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_21.jpg
 name: One Body, Two Minds
 system:

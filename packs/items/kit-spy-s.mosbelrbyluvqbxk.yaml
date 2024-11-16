@@ -1,5 +1,7 @@
 _id: mosbelrbyluvqbxk
 _key: '!items!mosbelrbyluvqbxk'
+_stats:
+  coreVersion: '12.331'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Spy's
 system:

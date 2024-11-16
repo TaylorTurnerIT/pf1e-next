@@ -1,5 +1,7 @@
 _id: DOzEH9ScFeGCGt8H
 _key: '!items!DOzEH9ScFeGCGt8H'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Smasher (UC)
 system:

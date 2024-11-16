@@ -1,5 +1,7 @@
 _id: oqhuuEVURDTmnSKT
 _key: '!items!oqhuuEVURDTmnSKT'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/symbols/elements-air-earth-fire-water.webp
 name: Elemental
 system:

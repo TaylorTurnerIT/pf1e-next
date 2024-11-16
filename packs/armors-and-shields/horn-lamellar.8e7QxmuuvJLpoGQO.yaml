@@ -1,5 +1,7 @@
 _id: 8e7QxmuuvJLpoGQO
 _key: '!items!8e7QxmuuvJLpoGQO'
+_stats:
+  coreVersion: '12.331'
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/lamellar-horn.png
 name: Horn Lamellar

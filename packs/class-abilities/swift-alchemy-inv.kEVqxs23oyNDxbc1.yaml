@@ -1,5 +1,7 @@
 _id: kEVqxs23oyNDxbc1
 _key: '!items!kEVqxs23oyNDxbc1'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_25.jpg
 name: Swift Alchemy (INV)
 system:

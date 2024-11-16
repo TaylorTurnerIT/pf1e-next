@@ -1,5 +1,7 @@
 _id: WZhZcT4KPDcgQ6ON
 _key: '!items!WZhZcT4KPDcgQ6ON'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_09.jpg
 name: Self-Realization Subdomain (Liberation)
 system:

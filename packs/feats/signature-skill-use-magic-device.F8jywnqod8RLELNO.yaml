@@ -1,5 +1,7 @@
 _id: F8jywnqod8RLELNO
 _key: '!items!F8jywnqod8RLELNO'
+_stats:
+  coreVersion: '12.331'
 img: icons/weapons/staves/staff-ornate-jeweled-blue.webp
 name: Signature Skill (Use Magic Device)
 system:

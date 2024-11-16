@@ -1,5 +1,7 @@
 _id: 8py10yW5rzx7PPhb
 _key: '!items!8py10yW5rzx7PPhb'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/instruments/pipe-flute-yellow.webp
 name: Signal Whistle
 system:

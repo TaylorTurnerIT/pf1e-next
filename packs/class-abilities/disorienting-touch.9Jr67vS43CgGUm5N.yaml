@@ -1,5 +1,7 @@
 _id: 9Jr67vS43CgGUm5N
 _key: '!items!9Jr67vS43CgGUm5N'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/ice_16.jpg
 name: Disorienting Touch
 system:

@@ -1,5 +1,7 @@
 _id: 3vO9s9gtQcRAjNl2
 _key: '!items!3vO9s9gtQcRAjNl2'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/tech/bearing-steel-green.webp
 name: Technology Adept
 system:

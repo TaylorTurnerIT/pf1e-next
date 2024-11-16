@@ -1,5 +1,7 @@
 _id: vqwyugaticvrbzhn
 _key: '!items!vqwyugaticvrbzhn'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/flowers/lily-white.webp
 name: Garlic
 system:

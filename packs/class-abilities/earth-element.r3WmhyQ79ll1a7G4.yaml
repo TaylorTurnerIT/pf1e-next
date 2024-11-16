@@ -1,5 +1,7 @@
 _id: r3WmhyQ79ll1a7G4
 _key: '!items!r3WmhyQ79ll1a7G4'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Earth Element
@@ -14,9 +16,9 @@ system:
     value: >-
       <p><em>Kineticists who focus on the element of earth are called
       geokineticists. Geokineticists manipulate the earth itself, and they are
-      masters of defensive techniques.</em></p><p><strong>Class Skills: </strong>A
-      geokineticist adds Climb and Knowledge (dungeoneering) to her list of
-      class skills.</p><h3>Wild Talents</h3><p><strong>Simple
+      masters of defensive techniques.</em></p><p><strong>Class Skills:
+      </strong>A geokineticist adds Climb and Knowledge (dungeoneering) to her
+      list of class skills.</p><h3>Wild Talents</h3><p><strong>Simple
       Blast</strong>—@UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth
       blast}</p><p><strong>Composite
       Blasts</strong>—@UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn
@@ -26,8 +28,8 @@ system:
       blast},
       @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm
       blast}</p><p><strong>Defense</strong>—@UUID[Compendium.pf1.class-abilities.Item.ZXxBJhYruQfKa2Q2]{flesh
-      of
-      stone}</p><h3>Infusions and Utility Talents</h3><ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.GcwWx6auhYuIdb6y]{basic
+      of stone}</p><h3>Infusions and Utility
+      Talents</h3><ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.GcwWx6auhYuIdb6y]{basic
       geokinesis},
       @UUID[Compendium.pf1.class-abilities.Item.LmH1qQLC1Thq0mgj]{earth walk},
       @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic

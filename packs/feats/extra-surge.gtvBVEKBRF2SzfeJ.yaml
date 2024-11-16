@@ -1,5 +1,7 @@
 _id: gtvBVEKBRF2SzfeJ
 _key: '!items!gtvBVEKBRF2SzfeJ'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Extra Surge
 system:

@@ -1,5 +1,7 @@
 _id: K2pQcCaDxty6OsPD
 _key: '!items!K2pQcCaDxty6OsPD'
+_stats:
+  coreVersion: '12.331'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Flash Infusion
@@ -17,9 +19,7 @@ system:
         value: '1'
       name: Use
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 4[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:
@@ -35,9 +35,7 @@ system:
         value: '1'
       name: Use (Half Damage)
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.con.mod[Con] + 2[Bonus]
+        dc: 10[Base] + 4[Level] + @abilities.con.mod[Con] + 2[Bonus]
         description: Will negates
         type: will
       uses:

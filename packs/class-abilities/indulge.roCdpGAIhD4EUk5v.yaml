@@ -1,5 +1,7 @@
 _id: roCdpGAIhD4EUk5v
 _key: '!items!roCdpGAIhD4EUk5v'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Indulge
 system:

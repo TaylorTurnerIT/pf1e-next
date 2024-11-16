@@ -1,9 +1,13 @@
 _id: qFh0gRGK3cjczkiR
 _key: '!actors!qFh0gRGK3cjczkiR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_28.jpg
 items:
   - _id: wPinYpTszEQlBdwQ
     _key: '!actors.items!qFh0gRGK3cjczkiR.wPinYpTszEQlBdwQ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
@@ -113,6 +117,8 @@ items:
     type: class
   - _id: vHS3gH5Ipq5h8Lcj
     _key: '!actors.items!qFh0gRGK3cjczkiR.vHS3gH5Ipq5h8Lcj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
@@ -176,6 +182,8 @@ items:
     type: weapon
   - _id: q12QC6j8YhHQKkSV
     _key: '!actors.items!qFh0gRGK3cjczkiR.q12QC6j8YhHQKkSV'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
@@ -245,6 +253,8 @@ items:
     type: attack
   - _id: aUtIMBgznvl8uwKw
     _key: '!actors.items!qFh0gRGK3cjczkiR.aUtIMBgznvl8uwKw'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
@@ -269,6 +279,8 @@ items:
     type: feat
   - _id: NYpLpWjRjYghVENZ
     _key: '!actors.items!qFh0gRGK3cjczkiR.NYpLpWjRjYghVENZ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
@@ -303,6 +315,8 @@ items:
     type: equipment
   - _id: 8LTAFnADocXMBigg
     _key: '!actors.items!qFh0gRGK3cjczkiR.8LTAFnADocXMBigg'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
@@ -329,6 +343,8 @@ items:
     type: feat
   - _id: RRqu0IdXbSr8Vp7t
     _key: '!actors.items!qFh0gRGK3cjczkiR.RRqu0IdXbSr8Vp7t'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
@@ -365,6 +381,8 @@ items:
     type: feat
   - _id: 9HY0xVDApcd9aIAt
     _key: '!actors.items!qFh0gRGK3cjczkiR.9HY0xVDApcd9aIAt'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
     system:

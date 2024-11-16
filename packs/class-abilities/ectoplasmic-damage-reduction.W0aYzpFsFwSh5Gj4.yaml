@@ -1,5 +1,7 @@
 _id: W0aYzpFsFwSh5Gj4
 _key: '!items!W0aYzpFsFwSh5Gj4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blood_12.jpg
 name: Ectoplasmic Damage Reduction
 system:

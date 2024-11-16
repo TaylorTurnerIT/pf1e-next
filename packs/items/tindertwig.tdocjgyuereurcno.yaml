@@ -1,5 +1,7 @@
 _id: tdocjgyuereurcno
 _key: '!items!tdocjgyuereurcno'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/materials/plant-branch-brown-green.webp
 name: Tindertwig
 system:

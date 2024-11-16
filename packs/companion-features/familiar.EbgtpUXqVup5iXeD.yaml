@@ -1,5 +1,7 @@
 _id: EbgtpUXqVup5iXeD
 _key: '!items!EbgtpUXqVup5iXeD'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/birds/corvid-watchful-glowing-green.webp
 name: Familiar
 system:

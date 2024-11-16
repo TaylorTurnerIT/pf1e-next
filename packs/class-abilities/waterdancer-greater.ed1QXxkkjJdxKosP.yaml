@@ -1,5 +1,7 @@
 _id: ed1QXxkkjJdxKosP
 _key: '!items!ed1QXxkkjJdxKosP'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Waterdancer, Greater
 system:

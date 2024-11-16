@@ -1,5 +1,7 @@
 _id: 3c9wm12qx3pWhh79
 _key: '!items!3c9wm12qx3pWhh79'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Strength Stance (UC)
 system:

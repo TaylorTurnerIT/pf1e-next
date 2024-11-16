@@ -1,5 +1,7 @@
 _id: EkxAlV7mWUQTMe3q
 _key: '!items!EkxAlV7mWUQTMe3q'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/element-water.jpg
 name: Energy Absorbtion
 system:

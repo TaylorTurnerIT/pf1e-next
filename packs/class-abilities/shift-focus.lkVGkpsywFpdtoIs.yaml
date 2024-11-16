@@ -1,5 +1,7 @@
 _id: lkVGkpsywFpdtoIs
 _key: '!items!lkVGkpsywFpdtoIs'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_04.jpg
 name: Shift Focus
 system:

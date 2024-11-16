@@ -1,5 +1,7 @@
 _id: zrUJt7YpAJkf2NC6
 _key: '!items!zrUJt7YpAJkf2NC6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/candle.jpg
 name: Domains
 system:

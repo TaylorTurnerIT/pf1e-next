@@ -1,5 +1,7 @@
 _id: RID8zmI4GcmlU7yy
 _key: '!items!RID8zmI4GcmlU7yy'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Greater Combat Inspiration
 system:

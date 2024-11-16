@@ -1,5 +1,7 @@
 _id: q64PA4PuEGaqqdPM
 _key: '!items!q64PA4PuEGaqqdPM'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Leap and Bound
 system:

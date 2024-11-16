@@ -1,5 +1,7 @@
 _id: fA4ZBffzweWEx4iR
 _key: '!items!fA4ZBffzweWEx4iR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Improved Divine Inks
 system:

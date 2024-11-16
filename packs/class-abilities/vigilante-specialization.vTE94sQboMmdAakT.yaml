@@ -1,5 +1,7 @@
 _id: vTE94sQboMmdAakT
 _key: '!items!vTE94sQboMmdAakT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_35.jpg
 name: Vigilante Specialization
 system:

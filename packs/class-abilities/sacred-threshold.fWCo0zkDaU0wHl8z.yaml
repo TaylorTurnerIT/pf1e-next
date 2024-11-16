@@ -1,5 +1,7 @@
 _id: fWCo0zkDaU0wHl8z
 _key: '!items!fWCo0zkDaU0wHl8z'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-orange-1.jpg
 name: Sacred Threshold
 system:

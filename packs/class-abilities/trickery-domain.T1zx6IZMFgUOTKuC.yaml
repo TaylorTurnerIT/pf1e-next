@@ -1,5 +1,7 @@
 _id: T1zx6IZMFgUOTKuC
 _key: '!items!T1zx6IZMFgUOTKuC'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_07.jpg
 name: Trickery Domain
 system:

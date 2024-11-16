@@ -1,5 +1,7 @@
 _id: mz9yr5yhr0f3oqtp
 _key: '!items!mz9yr5yhr0f3oqtp'
+_stats:
+  coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
 img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Darkvision

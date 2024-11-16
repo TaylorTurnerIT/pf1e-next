@@ -1,5 +1,7 @@
 _id: YUXlZIHwVXvdm2Su
 _key: '!items!YUXlZIHwVXvdm2Su'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/wood/bark-brown.webp
 name: Wood Elemental School
 system:

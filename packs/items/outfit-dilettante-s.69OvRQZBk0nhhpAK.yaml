@@ -1,5 +1,7 @@
 _id: 69OvRQZBk0nhhpAK
 _key: '!items!69OvRQZBk0nhhpAK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/equipment/boots-leather.jpg
 name: Outfit, Dilettante's
 system:

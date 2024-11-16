@@ -1,5 +1,7 @@
 _id: Q3x319WbNkCssApD
 _key: '!items!Q3x319WbNkCssApD'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/athletic.jpg
 name: Indomitable Will
 system:

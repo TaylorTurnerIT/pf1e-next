@@ -1,5 +1,7 @@
 _id: h1n0Na5xSayi4x0M
 _key: '!items!h1n0Na5xSayi4x0M'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Water Element
@@ -15,9 +17,9 @@ system:
       <p><em>Kineticists who focus on the element of water are called
       hydrokineticists. Hydrokineticists master the flow of water or the numbing
       chill of cold, and they are known for their versatility and flowing forms,
-      like the ever-changing currents.</em></p><p><strong>Class Skills: </strong>A
-      hydrokineticist adds Knowledge (nature) and Swim to her list of class
-      skills.</p><h3>Wild Talents</h3><p><strong>Simple
+      like the ever-changing currents.</em></p><p><strong>Class Skills:
+      </strong>A hydrokineticist adds Knowledge (nature) and Swim to her list of
+      class skills.</p><h3>Wild Talents</h3><p><strong>Simple
       Blast</strong>—@UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold
       blast}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water
       blast}</p><p><strong>Composite
@@ -29,9 +31,7 @@ system:
       blast}, @UUID[Compendium.pf1.class-abilities.Item.nz33vWWSRZIWiDKb]{steam
       blast}, @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter
       blast}</p><p><strong>Defense</strong>—@UUID[Compendium.pf1.class-abilities.Item.fByatsQGf4x1E8Yk]{shroud
-      of
-      water}</p>
-      <h3>Infusions and Utility Talents</h3>
+      of water}</p> <h3>Infusions and Utility Talents</h3>
       <ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.GLuTxCj8G5tidAhw]{basic
       hydrokinesis},
       @UUID[Compendium.pf1.class-abilities.Item.LkD0Mc82KFrosngb]{cold

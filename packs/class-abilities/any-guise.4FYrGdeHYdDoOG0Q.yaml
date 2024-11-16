@@ -1,5 +1,7 @@
 _id: 4FYrGdeHYdDoOG0Q
 _key: '!items!4FYrGdeHYdDoOG0Q'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/persuasive.jpg
 name: Any Guise
 system:

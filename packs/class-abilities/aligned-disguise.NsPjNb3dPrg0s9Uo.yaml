@@ -1,5 +1,7 @@
 _id: NsPjNb3dPrg0s9Uo
 _key: '!items!NsPjNb3dPrg0s9Uo'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Aligned Disguise
 system:

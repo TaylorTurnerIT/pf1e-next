@@ -1,5 +1,7 @@
 _id: yLKDInB7B2NCwcpv
 _key: '!items!yLKDInB7B2NCwcpv'
+_stats:
+  coreVersion: '12.331'
 folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Weighing Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
       uses:

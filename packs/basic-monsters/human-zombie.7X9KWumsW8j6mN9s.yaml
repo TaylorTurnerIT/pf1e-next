@@ -1,5 +1,7 @@
 _id: 7X9KWumsW8j6mN9s
 _key: '!actors!7X9KWumsW8j6mN9s'
+_stats:
+  coreVersion: '12.331'
 effects:
   - _id: 7AODaqBgSrqmNPlI
     _key: '!actors.effects!7X9KWumsW8j6mN9s.7AODaqBgSrqmNPlI'
@@ -21,6 +23,8 @@ img: systems/pf1/icons/skills/shadow_04.jpg
 items:
   - _id: FpyMLt1LPY18Ji76
     _key: '!actors.items!7X9KWumsW8j6mN9s.FpyMLt1LPY18Ji76'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
@@ -131,6 +135,8 @@ items:
     type: class
   - _id: LroIG0PaCzAjEKZC
     _key: '!actors.items!7X9KWumsW8j6mN9s.LroIG0PaCzAjEKZC'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
@@ -158,6 +164,8 @@ items:
     type: feat
   - _id: 09RM7uRLwLYVnFBf
     _key: '!actors.items!7X9KWumsW8j6mN9s.09RM7uRLwLYVnFBf'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
@@ -200,6 +208,8 @@ items:
     type: attack
   - _id: bIhpg8iU4lDQRwuY
     _key: '!actors.items!7X9KWumsW8j6mN9s.bIhpg8iU4lDQRwuY'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/conditions/staggered.png
     name: Staggered
     system:
@@ -218,6 +228,8 @@ items:
     type: feat
   - _id: VkgOh6incarpQUYz
     _key: '!actors.items!7X9KWumsW8j6mN9s.VkgOh6incarpQUYz'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
@@ -244,6 +256,8 @@ items:
     type: feat
   - _id: g9E5KdA4XNmxMfvh
     _key: '!actors.items!7X9KWumsW8j6mN9s.g9E5KdA4XNmxMfvh'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij

@@ -1,5 +1,7 @@
 _id: 5lDEyC6WejFyTEho
 _key: '!items!5lDEyC6WejFyTEho'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/time/arrows-circling-pink.webp
 name: Exchange Spell (Medium)
 system:

@@ -1,5 +1,7 @@
 _id: rz4xnCDMtAWGzSBR
 _key: '!items!rz4xnCDMtAWGzSBR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_12.jpg
 name: Pestilence Bloodline
 system:

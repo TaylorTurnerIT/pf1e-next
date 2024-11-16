@@ -1,5 +1,7 @@
 _id: wfbzptoyeyvicieq
 _key: '!items!wfbzptoyeyvicieq'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/flowers/flower-green.webp
 name: Nepenthe
 system:

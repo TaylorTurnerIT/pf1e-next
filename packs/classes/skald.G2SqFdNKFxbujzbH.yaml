@@ -1,5 +1,7 @@
 _id: G2SqFdNKFxbujzbH
 _key: '!items!G2SqFdNKFxbujzbH'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/drum.jpg
 name: Skald
 system:

@@ -1,5 +1,7 @@
 _id: D10dGyw3V0n77Msl
 _key: '!items!D10dGyw3V0n77Msl'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Signature Skill (Intimidate)
 system:

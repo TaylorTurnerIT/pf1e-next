@@ -1,5 +1,7 @@
 _id: zr8LyxmFlBC0kBRA
 _key: '!items!zr8LyxmFlBC0kBRA'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Void Adaptation
 system:

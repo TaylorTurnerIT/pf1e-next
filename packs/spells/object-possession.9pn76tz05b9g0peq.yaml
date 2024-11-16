@@ -1,5 +1,7 @@
 _id: 9pn76tz05b9g0peq
 _key: '!items!9pn76tz05b9g0peq'
+_stats:
+  coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Object Possession

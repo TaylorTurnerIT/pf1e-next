@@ -1,5 +1,7 @@
 _id: g3Bc74eZWWzhtFzd
 _key: '!items!g3Bc74eZWWzhtFzd'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Reins
 system:

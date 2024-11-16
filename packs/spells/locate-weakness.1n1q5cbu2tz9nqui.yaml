@@ -1,5 +1,7 @@
 _id: 1n1q5cbu2tz9nqui
 _key: '!items!1n1q5cbu2tz9nqui'
+_stats:
+  coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
 img: icons/skills/targeting/crosshair-pointed-orange.webp
 name: Locate Weakness

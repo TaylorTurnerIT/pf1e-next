@@ -1,5 +1,7 @@
 _id: 8po73BGLsPt9NGV2
 _key: '!items!8po73BGLsPt9NGV2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Touchsight, Reactive
 system:

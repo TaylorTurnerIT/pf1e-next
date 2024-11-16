@@ -1,5 +1,7 @@
 _id: 458CXItwXYHkKnwe
 _key: '!items!458CXItwXYHkKnwe'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Breathtaker
 system:

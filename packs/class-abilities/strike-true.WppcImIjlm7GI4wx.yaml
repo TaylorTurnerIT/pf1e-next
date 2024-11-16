@@ -1,5 +1,7 @@
 _id: WppcImIjlm7GI4wx
 _key: '!items!WppcImIjlm7GI4wx'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Strike True
 system:

@@ -1,5 +1,7 @@
 _id: j9B52zPw8AwNqYsk
 _key: '!items!j9B52zPw8AwNqYsk'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/chalice-gems.jpg
 name: Aristocrat
 system:

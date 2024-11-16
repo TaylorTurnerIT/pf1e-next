@@ -1,5 +1,7 @@
 _id: M9CLzy2VYsNcdHnV
 _key: '!items!M9CLzy2VYsNcdHnV'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Battle Spirit Manifestation
 system:

@@ -1,5 +1,7 @@
 _id: qHkn13YqY7LVOlSU
 _key: '!items!qHkn13YqY7LVOlSU'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_03.jpg
 name: Hex of Lignification
 system:

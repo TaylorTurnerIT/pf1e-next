@@ -1,5 +1,7 @@
 _id: KcQdO87fMLHF15vQ
 _key: '!items!KcQdO87fMLHF15vQ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Beast's Gift
 system:

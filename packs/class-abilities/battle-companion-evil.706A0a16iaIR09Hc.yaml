@@ -1,5 +1,7 @@
 _id: 706A0a16iaIR09Hc
 _key: '!items!706A0a16iaIR09Hc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Battle Companion (Evil)
 system:

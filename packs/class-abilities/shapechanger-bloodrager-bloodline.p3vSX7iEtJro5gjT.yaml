@@ -1,5 +1,7 @@
 _id: p3vSX7iEtJro5gjT
 _key: '!items!p3vSX7iEtJro5gjT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_13.jpg
 name: Shapechanger Bloodrager Bloodline
 system:

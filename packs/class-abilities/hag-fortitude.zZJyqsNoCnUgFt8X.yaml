@@ -1,5 +1,7 @@
 _id: zZJyqsNoCnUgFt8X
 _key: '!items!zZJyqsNoCnUgFt8X'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Hag Fortitude
 system:

@@ -1,5 +1,7 @@
 _id: fdylYHPGcQVOgOhP
 _key: '!items!fdylYHPGcQVOgOhP'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/defensive/armor-shield-barrier-steel.webp
 name: Incendiary Charge
 system:

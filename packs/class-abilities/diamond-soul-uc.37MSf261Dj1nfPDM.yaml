@@ -1,5 +1,7 @@
 _id: 37MSf261Dj1nfPDM
 _key: '!items!37MSf261Dj1nfPDM'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Diamond Soul (UC)
 system:

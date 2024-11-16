@@ -1,5 +1,7 @@
 _id: TNYCH3v1Y9lUQDPT
 _key: '!items!TNYCH3v1Y9lUQDPT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/weapon_29.jpg
 name: Greater Bane
 system:

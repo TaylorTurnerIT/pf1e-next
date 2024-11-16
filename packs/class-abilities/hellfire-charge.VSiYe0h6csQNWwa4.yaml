@@ -1,5 +1,7 @@
 _id: VSiYe0h6csQNWwa4
 _key: '!items!VSiYe0h6csQNWwa4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Hellfire Charge
 system:

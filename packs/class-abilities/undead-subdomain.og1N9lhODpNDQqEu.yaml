@@ -1,5 +1,7 @@
 _id: og1N9lhODpNDQqEu
 _key: '!items!og1N9lhODpNDQqEu'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_03.jpg
 name: Undead Subdomain
 system:

@@ -1,5 +1,7 @@
 _id: fi5PsRq1XW7MStPM
 _key: '!items!fi5PsRq1XW7MStPM'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kumade.png
 name: Shifter Claws
 system:

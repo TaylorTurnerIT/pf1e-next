@@ -1,5 +1,7 @@
 _id: 3S01BGUthIbp3Hju
 _key: '!items!3S01BGUthIbp3Hju'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/stand-still.jpg
 name: Stand Still
 system:

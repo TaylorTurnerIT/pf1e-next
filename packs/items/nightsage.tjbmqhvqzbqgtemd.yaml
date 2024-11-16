@@ -1,5 +1,7 @@
 _id: tjbmqhvqzbqgtemd
 _key: '!items!tjbmqhvqzbqgtemd'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/flowers/lotus-purple.webp
 name: Nightsage
 system:

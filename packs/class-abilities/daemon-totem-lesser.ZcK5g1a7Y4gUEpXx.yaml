@@ -1,5 +1,7 @@
 _id: ZcK5g1a7Y4gUEpXx
 _key: '!items!ZcK5g1a7Y4gUEpXx'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Daemon Totem, Lesser
 system:

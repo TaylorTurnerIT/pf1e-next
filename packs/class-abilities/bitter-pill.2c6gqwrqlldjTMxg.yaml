@@ -1,5 +1,7 @@
 _id: 2c6gqwrqlldjTMxg
 _key: '!items!2c6gqwrqlldjTMxg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Bitter Pill
 system:

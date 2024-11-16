@@ -1,5 +1,7 @@
 _id: DXrLofakB68e8Y4Z
 _key: '!items!DXrLofakB68e8Y4Z'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Wood Healer
 system:

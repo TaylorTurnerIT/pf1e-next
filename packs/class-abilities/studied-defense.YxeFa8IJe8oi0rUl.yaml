@@ -1,5 +1,7 @@
 _id: YxeFa8IJe8oi0rUl
 _key: '!items!YxeFa8IJe8oi0rUl'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Studied Defense
 system:

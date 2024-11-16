@@ -1,5 +1,7 @@
 _id: LRLJxn1m010D5FQv
 _key: '!items!LRLJxn1m010D5FQv'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_03.jpg
 name: Wards of the City
 system:

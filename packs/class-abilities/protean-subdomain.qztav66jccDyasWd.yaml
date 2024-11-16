@@ -1,5 +1,7 @@
 _id: qztav66jccDyasWd
 _key: '!items!qztav66jccDyasWd'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_21.jpg
 name: Protean Subdomain
 system:

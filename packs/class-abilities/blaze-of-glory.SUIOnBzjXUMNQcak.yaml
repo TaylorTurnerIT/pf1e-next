@@ -1,5 +1,7 @@
 _id: SUIOnBzjXUMNQcak
 _key: '!items!SUIOnBzjXUMNQcak'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Blaze of Glory
 system:

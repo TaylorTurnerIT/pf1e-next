@@ -1,5 +1,7 @@
 _id: cV03JvG2PdoJ3AFA
 _key: '!items!cV03JvG2PdoJ3AFA'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/weapon_06.jpg
 name: Noble Visage
 system:

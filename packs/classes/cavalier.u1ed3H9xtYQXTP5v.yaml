@@ -1,5 +1,7 @@
 _id: u1ed3H9xtYQXTP5v
 _key: '!items!u1ed3H9xtYQXTP5v'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/horseshoe.jpg
 name: Cavalier
 system:

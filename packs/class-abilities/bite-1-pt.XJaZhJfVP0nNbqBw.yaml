@@ -1,5 +1,7 @@
 _id: XJaZhJfVP0nNbqBw
 _key: '!items!XJaZhJfVP0nNbqBw'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Bite (1 pt)
 system:

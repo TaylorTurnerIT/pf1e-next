@@ -1,5 +1,7 @@
 _id: O0e0UCim27GPKFuW
 _key: '!items!O0e0UCim27GPKFuW'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/diehard.jpg
 name: Diehard
 system:

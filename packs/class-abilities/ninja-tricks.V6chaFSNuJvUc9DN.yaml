@@ -1,5 +1,7 @@
 _id: V6chaFSNuJvUc9DN
 _key: '!items!V6chaFSNuJvUc9DN'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Ninja Tricks
 system:

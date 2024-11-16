@@ -1,5 +1,7 @@
 _id: rIV9U4Fcw9cSGUfB
 _key: '!items!rIV9U4Fcw9cSGUfB'
+_stats:
+  coreVersion: '12.331'
 folder: Wmw8S3cWdTIJTabj
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Cyclone Infusion
@@ -16,9 +18,7 @@ system:
         type: circle
       name: Use
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
   associations:

@@ -1,9 +1,13 @@
 _id: c70OjHyAAlq4eUGI
 _key: '!actors!c70OjHyAAlq4eUGI'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/melee/shield-block-bash-yellow.webp
 items:
   - _id: rfa7VBu7rvMxoBbp
     _key: '!actors.items!c70OjHyAAlq4eUGI.rfa7VBu7rvMxoBbp'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
@@ -70,6 +74,8 @@ items:
     type: race
   - _id: WtrJ9GzvaIipQIbo
     _key: '!actors.items!c70OjHyAAlq4eUGI.WtrJ9GzvaIipQIbo'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.classes.Item.w3wjj6s3N69BsMc3
@@ -196,6 +202,8 @@ items:
     type: class
   - _id: Cb29tfY0Ac29loI0
     _key: '!actors.items!c70OjHyAAlq4eUGI.Cb29tfY0Ac29loI0'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
@@ -265,6 +273,8 @@ items:
     type: feat
   - _id: FXKTIOFxhplU4YQZ
     _key: '!actors.items!c70OjHyAAlq4eUGI.FXKTIOFxhplU4YQZ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX
@@ -297,6 +307,8 @@ items:
     type: feat
   - _id: 8f8nFAmTlHDOQ9fh
     _key: '!actors.items!c70OjHyAAlq4eUGI.8f8nFAmTlHDOQ9fh'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr
@@ -336,6 +348,8 @@ items:
     type: feat
   - _id: 4lqUqpQs3hzepv28
     _key: '!actors.items!c70OjHyAAlq4eUGI.4lqUqpQs3hzepv28'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV
@@ -394,6 +408,8 @@ items:
     type: feat
   - _id: P50oTd8UH66AvuHD
     _key: '!actors.items!c70OjHyAAlq4eUGI.P50oTd8UH66AvuHD'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.U2YBSx1s8cT8iDq1
@@ -528,6 +544,8 @@ items:
     type: feat
   - _id: GnOpm40SWT0CULqU
     _key: '!actors.items!c70OjHyAAlq4eUGI.GnOpm40SWT0CULqU'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
@@ -559,6 +577,8 @@ items:
     type: feat
   - _id: pArjESwJZPnsG80o
     _key: '!actors.items!c70OjHyAAlq4eUGI.pArjESwJZPnsG80o'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.ehqx8txNRGMaNOPt
@@ -590,6 +610,8 @@ items:
     type: feat
   - _id: CuOazwfXj8nSMSal
     _key: '!actors.items!c70OjHyAAlq4eUGI.CuOazwfXj8nSMSal'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8
@@ -629,6 +651,8 @@ items:
     type: feat
   - _id: mpaldKBQamjvjs5b
     _key: '!actors.items!c70OjHyAAlq4eUGI.mpaldKBQamjvjs5b'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs
@@ -661,6 +685,8 @@ items:
     type: feat
   - _id: TbXud31s1Aj3X51C
     _key: '!actors.items!c70OjHyAAlq4eUGI.TbXud31s1Aj3X51C'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.qYv70Ch9RQfi1LQQ
@@ -686,6 +712,8 @@ items:
     type: feat
   - _id: RV9DxrPhxC9c9Zfg
     _key: '!actors.items!c70OjHyAAlq4eUGI.RV9DxrPhxC9c9Zfg'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP
@@ -715,6 +743,8 @@ items:
     type: feat
   - _id: nCW8bq4d5wiZyGTJ
     _key: '!actors.items!c70OjHyAAlq4eUGI.nCW8bq4d5wiZyGTJ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
@@ -742,6 +772,8 @@ items:
     type: feat
   - _id: npX0vIJf6QDAMmKg
     _key: '!actors.items!c70OjHyAAlq4eUGI.npX0vIJf6QDAMmKg'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Bull's Strength
     system:
@@ -783,6 +815,8 @@ items:
     type: consumable
   - _id: ulNAIdfxOD0OTRF0
     _key: '!actors.items!c70OjHyAAlq4eUGI.ulNAIdfxOD0OTRF0'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -829,6 +863,8 @@ items:
     type: consumable
   - _id: 9U5Pzifs2lRldzBg
     _key: '!actors.items!c70OjHyAAlq4eUGI.9U5Pzifs2lRldzBg'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Hide from Animals
     system:
@@ -870,6 +906,8 @@ items:
     type: consumable
   - _id: K5KpXkzZnZ8I9sNT
     _key: '!actors.items!c70OjHyAAlq4eUGI.K5KpXkzZnZ8I9sNT'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
@@ -909,6 +947,8 @@ items:
     type: equipment
   - _id: 9UXIV703QJ7fwA9C
     _key: '!actors.items!c70OjHyAAlq4eUGI.9UXIV703QJ7fwA9C'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.vqF4kshibBDN624D
@@ -979,6 +1019,8 @@ items:
     type: weapon
   - _id: YbzEaDiXWTCHs6EK
     _key: '!actors.items!c70OjHyAAlq4eUGI.YbzEaDiXWTCHs6EK'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
@@ -1013,6 +1055,8 @@ items:
     type: loot
   - _id: JcCUyz3AiXTlRCv7
     _key: '!actors.items!c70OjHyAAlq4eUGI.JcCUyz3AiXTlRCv7'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
@@ -1079,6 +1123,8 @@ items:
     type: weapon
   - _id: oB7kiRyssSQlFlmk
     _key: '!actors.items!c70OjHyAAlq4eUGI.oB7kiRyssSQlFlmk'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
@@ -1137,6 +1183,8 @@ items:
     type: equipment
   - _id: TqE51y3eOTHy1HGF
     _key: '!actors.items!c70OjHyAAlq4eUGI.TqE51y3eOTHy1HGF'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     name: Heavy Crossbow
     system:
@@ -1176,6 +1224,8 @@ items:
     type: attack
   - _id: gKzHOuvCdu2s1jb8
     _key: '!actors.items!c70OjHyAAlq4eUGI.gKzHOuvCdu2s1jb8'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/weapons/handaxe.png
     name: Handaxe
     system:
@@ -1231,6 +1281,8 @@ items:
     type: attack
   - _id: GUt4Fm4TeoiTSLAi
     _key: '!actors.items!c70OjHyAAlq4eUGI.GUt4Fm4TeoiTSLAi'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/races/human.jpg
     name: Skilled
     system:
@@ -1249,6 +1301,8 @@ items:
     type: feat
   - _id: 7MU08fodOVmjW1uQ
     _key: '!actors.items!c70OjHyAAlq4eUGI.7MU08fodOVmjW1uQ'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/races/human.jpg
     name: Bonus Feat
     system:
@@ -1265,6 +1319,8 @@ items:
     type: feat
   - _id: OT7Wr1w1T8Zkux2M
     _key: '!actors.items!c70OjHyAAlq4eUGI.OT7Wr1w1T8Zkux2M'
+    _stats:
+      coreVersion: '12.331'
     img: icons/skills/melee/shield-block-bash-yellow.webp
     name: Shield Bash
     system:

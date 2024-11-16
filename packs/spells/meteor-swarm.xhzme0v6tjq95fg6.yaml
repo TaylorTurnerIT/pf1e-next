@@ -1,5 +1,7 @@
 _id: xhzme0v6tjq95fg6
 _key: '!items!xhzme0v6tjq95fg6'
+_stats:
+  coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/fire/projectile-fireball-sparks-orange.webp
 name: Meteor Swarm

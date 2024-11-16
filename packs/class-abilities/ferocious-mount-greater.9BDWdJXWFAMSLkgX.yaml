@@ -1,5 +1,7 @@
 _id: 9BDWdJXWFAMSLkgX
 _key: '!items!9BDWdJXWFAMSLkgX'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Ferocious Mount, Greater
 system:

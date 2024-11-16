@@ -1,5 +1,7 @@
 _id: Q6nL5pL41d7LzJWr
 _key: '!items!Q6nL5pL41d7LzJWr'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/stealthy.jpg
 name: Hidden Master
 system:

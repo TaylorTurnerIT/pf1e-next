@@ -1,5 +1,7 @@
 _id: nVwveeNV71Bg7YnY
 _key: '!items!nVwveeNV71Bg7YnY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/weapon_44.jpg
 name: Studied Combat
 system:

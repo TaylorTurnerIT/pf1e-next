@@ -1,5 +1,7 @@
 _id: Qe920yUBWgjTuIle
 _key: '!items!Qe920yUBWgjTuIle'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Pounce (1 pt)
 system:

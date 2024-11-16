@@ -1,5 +1,7 @@
 _id: yUdt1JIkSsQabXTF
 _key: '!items!yUdt1JIkSsQabXTF'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/shadow_12.jpg
 name: Remote Viewing
 system:

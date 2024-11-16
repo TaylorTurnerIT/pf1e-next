@@ -1,5 +1,7 @@
 _id: xMec5nKPJxs7aL2T
 _key: '!items!xMec5nKPJxs7aL2T'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Strangler
 system:

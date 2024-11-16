@@ -1,5 +1,7 @@
 _id: djcqqgwwpftzjslm
 _key: '!items!djcqqgwwpftzjslm'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/waist/belt-ring-steel.webp
 name: Chain Belt
 system:

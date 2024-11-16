@@ -1,5 +1,7 @@
 _id: eztmvxecbahvbash
 _key: '!items!eztmvxecbahvbash'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/chest/vest-leather-pink.webp
 name: Dancer's Garb
 system:

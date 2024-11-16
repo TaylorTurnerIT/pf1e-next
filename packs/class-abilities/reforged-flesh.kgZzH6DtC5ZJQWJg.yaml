@@ -1,5 +1,7 @@
 _id: kgZzH6DtC5ZJQWJg
 _key: '!items!kgZzH6DtC5ZJQWJg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_30.jpg
 name: Reforged Flesh
 system:

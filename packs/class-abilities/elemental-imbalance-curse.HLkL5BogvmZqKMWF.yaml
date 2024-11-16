@@ -1,5 +1,7 @@
 _id: HLkL5BogvmZqKMWF
 _key: '!items!HLkL5BogvmZqKMWF'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Elemental Imbalance Curse
 system:

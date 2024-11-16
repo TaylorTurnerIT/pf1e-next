@@ -1,5 +1,7 @@
 _id: mkvDids7p7c5v4xk
 _key: '!items!mkvDids7p7c5v4xk'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/affliction_08.jpg
 name: Necromantic Servant
 system:

@@ -1,5 +1,7 @@
 _id: HzDH4boTsAk8bVsT
 _key: '!items!HzDH4boTsAk8bVsT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Marksman's Shot
 system:

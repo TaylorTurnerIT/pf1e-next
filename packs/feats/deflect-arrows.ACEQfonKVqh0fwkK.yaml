@@ -1,5 +1,7 @@
 _id: ACEQfonKVqh0fwkK
 _key: '!items!ACEQfonKVqh0fwkK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deflect-arrows.jpg
 name: Deflect Arrows
 system:

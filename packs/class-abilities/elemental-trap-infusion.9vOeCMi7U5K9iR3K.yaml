@@ -1,5 +1,7 @@
 _id: 9vOeCMi7U5K9iR3K
 _key: '!items!9vOeCMi7U5K9iR3K'
+_stats:
+  coreVersion: '12.331'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Elemental Trap Infusion
@@ -13,9 +15,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex half; see text
         type: ref
   associations:

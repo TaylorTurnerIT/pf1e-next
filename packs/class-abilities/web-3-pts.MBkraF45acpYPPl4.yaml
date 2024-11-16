@@ -1,5 +1,7 @@
 _id: MBkraF45acpYPPl4
 _key: '!items!MBkraF45acpYPPl4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Web (3 pts)
 system:

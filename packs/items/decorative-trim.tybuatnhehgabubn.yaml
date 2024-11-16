@@ -1,5 +1,7 @@
 _id: tybuatnhehgabubn
 _key: '!items!tybuatnhehgabubn'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/cloth/ribbon-bolt-blue.webp
 name: Decorative Trim
 system:

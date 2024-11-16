@@ -1,5 +1,7 @@
 _id: 8KEE7ySf9BfSY55O
 _key: '!items!8KEE7ySf9BfSY55O'
+_stats:
+  coreVersion: '12.331'
 folder: 07LmOqf2qBzm5RsK
 img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (EMP cannon)

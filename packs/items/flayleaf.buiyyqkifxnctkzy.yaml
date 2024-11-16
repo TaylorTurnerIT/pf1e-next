@@ -1,5 +1,7 @@
 _id: buiyyqkifxnctkzy
 _key: '!items!buiyyqkifxnctkzy'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/flowers/lily-bloom.webp
 name: Flayleaf
 system:

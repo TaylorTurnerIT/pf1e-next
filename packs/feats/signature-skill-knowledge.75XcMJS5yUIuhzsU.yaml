@@ -1,5 +1,7 @@
 _id: 75XcMJS5yUIuhzsU
 _key: '!items!75XcMJS5yUIuhzsU'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/books/book-tooled-eye-gold-red.webp
 name: Signature Skill (Knowledge)
 system:

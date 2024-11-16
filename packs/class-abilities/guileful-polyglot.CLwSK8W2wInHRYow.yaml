@@ -1,5 +1,7 @@
 _id: CLwSK8W2wInHRYow
 _key: '!items!CLwSK8W2wInHRYow'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Guileful Polyglot
 system:

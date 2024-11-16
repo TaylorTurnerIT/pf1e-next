@@ -1,5 +1,7 @@
 _id: MQObAPjmFP9XvkGB
 _key: '!items!MQObAPjmFP9XvkGB'
+_stats:
+  coreVersion: '12.331'
 folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/lock.jpg
 name: Lock coder (orange)

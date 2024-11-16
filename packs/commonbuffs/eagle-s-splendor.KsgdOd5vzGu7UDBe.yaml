@@ -1,5 +1,7 @@
 _id: KsgdOd5vzGu7UDBe
 _key: '!items!KsgdOd5vzGu7UDBe'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/birds/corvid-flying-wings-purple.webp
 name: Eagle's Splendor
 system:

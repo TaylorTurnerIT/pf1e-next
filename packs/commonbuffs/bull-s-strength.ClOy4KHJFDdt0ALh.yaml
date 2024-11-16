@@ -1,5 +1,7 @@
 _id: ClOy4KHJFDdt0ALh
 _key: '!items!ClOy4KHJFDdt0ALh'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/mammals/bull-horns-eyes-glowin-orange.webp
 name: Bull's Strength
 system:

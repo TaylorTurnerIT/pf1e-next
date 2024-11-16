@@ -1,5 +1,7 @@
 _id: s0jumWNJU25qqe2U
 _key: '!items!s0jumWNJU25qqe2U'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/shielding-fire-2.jpg
 name: Tugging Strands
 system:

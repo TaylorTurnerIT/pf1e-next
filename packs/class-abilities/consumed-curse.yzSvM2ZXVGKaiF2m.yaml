@@ -1,5 +1,7 @@
 _id: yzSvM2ZXVGKaiF2m
 _key: '!items!yzSvM2ZXVGKaiF2m'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Consumed Curse
 system:

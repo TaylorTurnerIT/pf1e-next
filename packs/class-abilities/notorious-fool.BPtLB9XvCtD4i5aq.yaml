@@ -1,5 +1,7 @@
 _id: BPtLB9XvCtD4i5aq
 _key: '!items!BPtLB9XvCtD4i5aq'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/light_07.jpg
 name: Notorious Fool
 system:

@@ -1,5 +1,7 @@
 _id: sWkOJy3LCFsgJTcW
 _key: '!items!sWkOJy3LCFsgJTcW'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Doors to Everywhere
 system:

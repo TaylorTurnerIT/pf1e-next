@@ -1,5 +1,7 @@
 _id: ydIUYyk6Fwyu8pAm
 _key: '!items!ydIUYyk6Fwyu8pAm'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_03.jpg
 name: Fire Nimbus
 system:

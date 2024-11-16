@@ -1,5 +1,7 @@
 _id: dlkhbrdsrxcnrwby
 _key: '!items!dlkhbrdsrxcnrwby'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/head/crown-feather-brown.webp
 name: Wig
 system:

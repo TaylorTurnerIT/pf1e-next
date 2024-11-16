@@ -1,5 +1,7 @@
 _id: GDkSk9x8JDYgc50I
 _key: '!items!GDkSk9x8JDYgc50I'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Guarded Life
 system:

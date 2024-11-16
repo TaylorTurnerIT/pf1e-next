@@ -1,5 +1,7 @@
 _id: XOXfQW6jby5a1W77
 _key: '!items!XOXfQW6jby5a1W77'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Arcane Discovery (ARC)
 system:

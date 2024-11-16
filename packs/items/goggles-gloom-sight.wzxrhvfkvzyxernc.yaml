@@ -1,5 +1,7 @@
 _id: wzxrhvfkvzyxernc
 _key: '!items!wzxrhvfkvzyxernc'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/head/goggles-leather-blue.webp
 name: Goggles, Gloom Sight
 system:

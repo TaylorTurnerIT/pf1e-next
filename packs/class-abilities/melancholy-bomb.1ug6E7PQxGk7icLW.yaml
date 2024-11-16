@@ -1,5 +1,7 @@
 _id: 1ug6E7PQxGk7icLW
 _key: '!items!1ug6E7PQxGk7icLW'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/control/fear-fright-white.webp
 name: Melancholy Bomb
 system:

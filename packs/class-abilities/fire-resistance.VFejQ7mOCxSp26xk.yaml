@@ -1,5 +1,7 @@
 _id: VFejQ7mOCxSp26xk
 _key: '!items!VFejQ7mOCxSp26xk'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/protect-red-2.jpg
 name: Fire Resistance
 system:

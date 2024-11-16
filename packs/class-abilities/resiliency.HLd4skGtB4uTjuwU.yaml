@@ -1,5 +1,7 @@
 _id: HLd4skGtB4uTjuwU
 _key: '!items!HLd4skGtB4uTjuwU'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Resiliency
 system:

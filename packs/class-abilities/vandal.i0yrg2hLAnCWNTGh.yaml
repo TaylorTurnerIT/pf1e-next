@@ -1,5 +1,7 @@
 _id: i0yrg2hLAnCWNTGh
 _key: '!items!i0yrg2hLAnCWNTGh'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Vandal
 system:

@@ -1,5 +1,7 @@
 _id: CEwc60rpSMFlbjce
 _key: '!items!CEwc60rpSMFlbjce'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Trap Spotter
 system:

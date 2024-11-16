@@ -1,5 +1,7 @@
 _id: ffiFA6XOcHaeFEBW
 _key: '!items!ffiFA6XOcHaeFEBW'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/leadership.jpg
 name: Mental Discord
 system:

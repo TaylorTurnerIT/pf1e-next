@@ -1,5 +1,7 @@
 _id: 5vXpW7DpPNAuD0PC
 _key: '!items!5vXpW7DpPNAuD0PC'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Getaway Master
 system:

@@ -1,5 +1,7 @@
 _id: RxsrOn5n8b9UgNbB
 _key: '!items!RxsrOn5n8b9UgNbB'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Philosopher's Stone
 system:

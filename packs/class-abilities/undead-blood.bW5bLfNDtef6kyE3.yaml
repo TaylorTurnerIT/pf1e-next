@@ -1,5 +1,7 @@
 _id: bW5bLfNDtef6kyE3
 _key: '!items!bW5bLfNDtef6kyE3'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Undead Blood
 system:

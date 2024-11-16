@@ -1,5 +1,7 @@
 _id: ATsERP3UJdSOvi14
 _key: '!items!ATsERP3UJdSOvi14'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/shadow_20.jpg
 name: Glib Lie
 system:

@@ -1,5 +1,7 @@
 _id: VoQct12izr8Pclyp
 _key: '!items!VoQct12izr8Pclyp'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Windsight
 system:

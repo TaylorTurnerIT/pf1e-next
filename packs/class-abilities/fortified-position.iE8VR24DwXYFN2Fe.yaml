@@ -1,5 +1,7 @@
 _id: iE8VR24DwXYFN2Fe
 _key: '!items!iE8VR24DwXYFN2Fe'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Fortified Position
 system:

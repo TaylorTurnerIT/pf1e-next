@@ -1,5 +1,7 @@
 _id: OrbV3Q6U2BdnL8tR
 _key: '!items!OrbV3Q6U2BdnL8tR'
+_stats:
+  coreVersion: '12.331'
 folder: NY5BdmnNcdiNt1PL
 img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Spell Resistance

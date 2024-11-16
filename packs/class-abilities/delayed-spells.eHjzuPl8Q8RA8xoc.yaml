@@ -1,5 +1,7 @@
 _id: eHjzuPl8Q8RA8xoc
 _key: '!items!eHjzuPl8Q8RA8xoc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Delayed Spells
 system:

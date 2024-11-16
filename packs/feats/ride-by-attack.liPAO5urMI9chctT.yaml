@@ -1,5 +1,7 @@
 _id: liPAO5urMI9chctT
 _key: '!items!liPAO5urMI9chctT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/ride-by-attack.jpg
 name: Ride-By Attack
 system:

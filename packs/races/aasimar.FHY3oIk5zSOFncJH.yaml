@@ -1,5 +1,7 @@
 _id: FHY3oIk5zSOFncJH
 _key: '!items!FHY3oIk5zSOFncJH'
+_stats:
+  coreVersion: '12.331'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/aasimar.png
 name: Aasimar

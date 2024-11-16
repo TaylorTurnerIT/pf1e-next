@@ -1,5 +1,7 @@
 _id: ZMxgexE56Ru4qrdx
 _key: '!items!ZMxgexE56Ru4qrdx'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/symbols/runes-star-orange-purple.webp
 name: Signature Skill (Spellcraft)
 system:

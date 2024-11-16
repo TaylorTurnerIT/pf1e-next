@@ -1,5 +1,7 @@
 _id: JbhYSIXL74gKPaAy
 _key: '!items!JbhYSIXL74gKPaAy'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/haste-fire-3.jpg
 name: Astral Voyager
 system:

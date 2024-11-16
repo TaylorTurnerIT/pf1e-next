@@ -1,5 +1,7 @@
 _id: 9KcYsypSjHFxKQkg
 _key: '!items!9KcYsypSjHFxKQkg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Nauseating Flesh
 system:

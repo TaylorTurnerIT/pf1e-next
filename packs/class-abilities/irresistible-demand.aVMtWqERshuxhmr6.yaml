@@ -1,5 +1,7 @@
 _id: aVMtWqERshuxhmr6
 _key: '!items!aVMtWqERshuxhmr6'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/ice_15.jpg
 name: Irresistible Demand
 system:

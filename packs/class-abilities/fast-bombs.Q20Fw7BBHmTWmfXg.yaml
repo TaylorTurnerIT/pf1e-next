@@ -1,5 +1,7 @@
 _id: Q20Fw7BBHmTWmfXg
 _key: '!items!Q20Fw7BBHmTWmfXg'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/ranged/bullets-triple-ball-yellow.webp
 name: Fast Bombs
 system:

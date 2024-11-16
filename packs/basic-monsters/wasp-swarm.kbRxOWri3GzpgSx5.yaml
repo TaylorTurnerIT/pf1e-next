@@ -1,9 +1,13 @@
 _id: kbRxOWri3GzpgSx5
 _key: '!actors!kbRxOWri3GzpgSx5'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/invertebrates/wasp-swarm-attack.webp
 items:
   - _id: pSvEXKEqAjadbkA0
     _key: '!actors.items!kbRxOWri3GzpgSx5.pSvEXKEqAjadbkA0'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.racialhd.Item.g3gX00gTvJU478ju
@@ -73,6 +77,8 @@ items:
     type: class
   - _id: GAbLV8OVXrFGtOAD
     _key: '!actors.items!kbRxOWri3GzpgSx5.GAbLV8OVXrFGtOAD'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/skills/green_23.jpg
     name: Swarm traits
     system:
@@ -124,6 +130,8 @@ items:
     type: feat
   - _id: gaXVwktVkdJKCgME
     _key: '!actors.items!kbRxOWri3GzpgSx5.gaXVwktVkdJKCgME'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.qP52Vv8OelEql6Oq
@@ -181,6 +189,8 @@ items:
     type: attack
   - _id: d87C6WS76kg5n92q
     _key: '!actors.items!kbRxOWri3GzpgSx5.d87C6WS76kg5n92q'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5
@@ -240,6 +250,8 @@ items:
     type: feat
   - _id: zm5dBJNhAWVkHSP9
     _key: '!actors.items!kbRxOWri3GzpgSx5.zm5dBJNhAWVkHSP9'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf
@@ -284,6 +296,8 @@ items:
     type: feat
   - _id: 3RRZ0nxswdGpRIL1
     _key: '!actors.items!kbRxOWri3GzpgSx5.3RRZ0nxswdGpRIL1'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

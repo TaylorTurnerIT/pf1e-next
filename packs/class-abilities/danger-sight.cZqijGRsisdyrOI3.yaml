@@ -1,5 +1,7 @@
 _id: cZqijGRsisdyrOI3
 _key: '!items!cZqijGRsisdyrOI3'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Danger Sight
 system:

@@ -1,5 +1,7 @@
 _id: TcCImhh28fIgKKvQ
 _key: '!items!TcCImhh28fIgKKvQ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Fate Inquisition
 system:

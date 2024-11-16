@@ -1,5 +1,7 @@
 _id: 8ByMgl2JF8eypYgc
 _key: '!items!8ByMgl2JF8eypYgc'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Aether Element
@@ -12,12 +14,13 @@ system:
     slt: true
   description:
     value: >-
-      <p><em>Kineticists who focus on the element of aether-a rare substance formed
-      when elemental energy affects the Ethereal Plane-are called
+      <p><em>Kineticists who focus on the element of aether-a rare substance
+      formed when elemental energy affects the Ethereal Plane-are called
       telekineticists. Telekineticists use strands of aether to move objects
-      with their minds.</em></p><p><strong>Class Skills: </strong>A telekineticist
-      adds Knowledge (engineering) and Sleight of Hand to her list of class
-      skills.</p><h3>Wild Talents</h3><p><strong>Simple Blast</strong> -
+      with their minds.</em></p><p><strong>Class Skills: </strong>A
+      telekineticist adds Knowledge (engineering) and Sleight of Hand to her
+      list of class skills.</p><h3>Wild Talents</h3><p><strong>Simple
+      Blast</strong> -
       @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic
       blast}</p><p><strong>Composite Blasts</strong> -
       @UUID[Compendium.pf1.class-abilities.Item.452b5pjgN6dXj7c9]{aetheric

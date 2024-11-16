@@ -1,5 +1,7 @@
 _id: LYWqXODjRJjVJeQ1
 _key: '!items!LYWqXODjRJjVJeQ1'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/weapon_29.jpg
 name: Fiendish Boon
 system:

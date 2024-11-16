@@ -1,5 +1,7 @@
 _id: GLQo0kv6iZEvBGto
 _key: '!items!GLQo0kv6iZEvBGto'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/improved-disarm.png
 name: Long Arm
 system:

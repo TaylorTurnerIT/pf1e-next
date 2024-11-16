@@ -1,5 +1,7 @@
 _id: Y0cxTxE03vRTb7BO
 _key: '!items!Y0cxTxE03vRTb7BO'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/wounds/injury-pain-body-orange.webp
 name: Toppling Strike
 system:

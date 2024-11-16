@@ -1,5 +1,7 @@
 _id: wRx9URVE3xjbvyn0
 _key: '!items!wRx9URVE3xjbvyn0'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Saddle
 system:

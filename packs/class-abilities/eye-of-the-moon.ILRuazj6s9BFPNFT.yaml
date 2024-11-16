@@ -1,5 +1,7 @@
 _id: ILRuazj6s9BFPNFT
 _key: '!items!ILRuazj6s9BFPNFT'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Eye of the Moon
 system:

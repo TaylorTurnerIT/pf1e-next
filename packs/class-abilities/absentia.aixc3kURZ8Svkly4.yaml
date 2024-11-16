@@ -1,5 +1,7 @@
 _id: aixc3kURZ8Svkly4
 _key: '!items!aixc3kURZ8Svkly4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Absentia
 system:

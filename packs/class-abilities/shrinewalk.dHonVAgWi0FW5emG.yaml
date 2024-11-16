@@ -1,5 +1,7 @@
 _id: dHonVAgWi0FW5emG
 _key: '!items!dHonVAgWi0FW5emG'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Shrinewalk
 system:

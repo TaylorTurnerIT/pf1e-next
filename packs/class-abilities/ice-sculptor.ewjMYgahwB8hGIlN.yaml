@@ -1,5 +1,7 @@
 _id: ewjMYgahwB8hGIlN
 _key: '!items!ewjMYgahwB8hGIlN'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Ice Sculptor
 system:

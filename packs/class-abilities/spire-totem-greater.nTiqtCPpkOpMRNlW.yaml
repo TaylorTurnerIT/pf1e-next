@@ -1,5 +1,7 @@
 _id: nTiqtCPpkOpMRNlW
 _key: '!items!nTiqtCPpkOpMRNlW'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Spire Totem, Greater
 system:

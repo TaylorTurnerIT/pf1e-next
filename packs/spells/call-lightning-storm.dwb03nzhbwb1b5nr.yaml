@@ -1,5 +1,7 @@
 _id: dwb03nzhbwb1b5nr
 _key: '!items!dwb03nzhbwb1b5nr'
+_stats:
+  coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/spells/lighting-sky-3.jpg
 name: Call Lightning Storm

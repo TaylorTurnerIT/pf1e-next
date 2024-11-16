@@ -1,5 +1,7 @@
 _id: vfJjbVhERqLfZVxM
 _key: '!items!vfJjbVhERqLfZVxM'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Chameleon
 system:

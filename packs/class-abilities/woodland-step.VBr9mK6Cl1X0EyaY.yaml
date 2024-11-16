@@ -1,5 +1,7 @@
 _id: VBr9mK6Cl1X0EyaY
 _key: '!items!VBr9mK6Cl1X0EyaY'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Woodland Step
 system:

@@ -1,5 +1,7 @@
 _id: dw7bed4J5DALgmFR
 _key: '!items!dw7bed4J5DALgmFR'
+_stats:
+  coreVersion: '12.331'
 folder: XrXLuNgpTmMuGT5q
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Foe Throw Infusion
@@ -14,8 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] + @abilities.dex.mod[Dex]
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Fortitude negates; see text
         type: fort
   associations:

@@ -1,5 +1,7 @@
 _id: DM9h9C2CJtq7wCd5
 _key: '!items!DM9h9C2CJtq7wCd5'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/slice-spirit-3.jpg
 name: Ferocity Discipline
 system:

@@ -1,5 +1,7 @@
 _id: a0CjjkvzrCEOPyIE
 _key: '!items!a0CjjkvzrCEOPyIE'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Maestro Bloodline
 system:

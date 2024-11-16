@@ -1,5 +1,7 @@
 _id: atbwrtnbcpflqyrt
 _key: '!items!atbwrtnbcpflqyrt'
+_stats:
+  coreVersion: '12.331'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Pathfinder's
 system:

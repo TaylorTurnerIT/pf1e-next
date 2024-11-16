@@ -1,5 +1,7 @@
 _id: kOvp02iAJxuOhJ2L
 _key: '!items!kOvp02iAJxuOhJ2L'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Life Anchor
 system:

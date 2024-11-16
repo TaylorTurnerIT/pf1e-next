@@ -1,5 +1,7 @@
 _id: jNPECEcPwhId8jCB
 _key: '!items!jNPECEcPwhId8jCB'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_13.jpg
 name: Naga Bloodrager Bloodline
 system:

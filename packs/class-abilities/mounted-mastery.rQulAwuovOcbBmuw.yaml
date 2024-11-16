@@ -1,5 +1,7 @@
 _id: rQulAwuovOcbBmuw
 _key: '!items!rQulAwuovOcbBmuw'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Mounted Mastery
 system:

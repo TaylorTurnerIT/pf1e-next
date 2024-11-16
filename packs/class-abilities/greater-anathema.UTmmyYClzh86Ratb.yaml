@@ -1,5 +1,7 @@
 _id: UTmmyYClzh86Ratb
 _key: '!items!UTmmyYClzh86Ratb'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Greater Anathema
 system:

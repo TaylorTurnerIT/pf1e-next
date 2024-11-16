@@ -1,5 +1,7 @@
 _id: vZauPu6FPWeCEtxg
 _key: '!items!vZauPu6FPWeCEtxg'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_26.jpg
 name: Chain of Eyes
 system:

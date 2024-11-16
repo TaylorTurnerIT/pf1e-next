@@ -1,5 +1,7 @@
 _id: 0spsP9ylE3goD3jc
 _key: '!items!0spsP9ylE3goD3jc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/mounted-combat.png
 name: Mounted Combat
 system:

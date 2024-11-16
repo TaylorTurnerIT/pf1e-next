@@ -1,5 +1,7 @@
 _id: aqngyvvzunfskeko
 _key: '!items!aqngyvvzunfskeko'
+_stats:
+  coreVersion: '12.331'
 img: icons/tools/fishing/net-simple-tan.webp
 name: Hammock
 system:

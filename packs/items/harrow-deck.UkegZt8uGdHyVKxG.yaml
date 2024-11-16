@@ -1,5 +1,7 @@
 _id: UkegZt8uGdHyVKxG
 _key: '!items!UkegZt8uGdHyVKxG'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/gaming/playing-cards-black.webp
 name: Harrow deck
 system:

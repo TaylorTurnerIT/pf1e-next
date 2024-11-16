@@ -1,5 +1,7 @@
 _id: yi1YJMiNcZbq8scP
 _key: '!items!yi1YJMiNcZbq8scP'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Canny Observer
 system:

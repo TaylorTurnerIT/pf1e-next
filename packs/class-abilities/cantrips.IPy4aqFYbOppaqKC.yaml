@@ -1,5 +1,7 @@
 _id: IPy4aqFYbOppaqKC
 _key: '!items!IPy4aqFYbOppaqKC'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Cantrips
 system:

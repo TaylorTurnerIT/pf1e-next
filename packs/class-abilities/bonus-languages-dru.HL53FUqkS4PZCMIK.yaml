@@ -1,5 +1,7 @@
 _id: HL53FUqkS4PZCMIK
 _key: '!items!HL53FUqkS4PZCMIK'
+_stats:
+  coreVersion: '12.331'
 img: icons/sundries/scrolls/scroll-writing-beige.webp
 name: Bonus Languages (DRU)
 system:

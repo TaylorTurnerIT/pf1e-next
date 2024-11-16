@@ -1,5 +1,7 @@
 _id: Zi8PhdwJRQfN71AD
 _key: '!items!Zi8PhdwJRQfN71AD'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_20.jpg
 name: Plant Domain
 system:

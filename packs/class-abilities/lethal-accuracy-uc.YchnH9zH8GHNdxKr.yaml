@@ -1,5 +1,7 @@
 _id: YchnH9zH8GHNdxKr
 _key: '!items!YchnH9zH8GHNdxKr'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Lethal Accuracy (UC)
 system:

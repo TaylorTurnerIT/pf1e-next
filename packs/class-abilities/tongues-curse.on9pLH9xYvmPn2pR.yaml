@@ -1,5 +1,7 @@
 _id: on9pLH9xYvmPn2pR
 _key: '!items!on9pLH9xYvmPn2pR'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Tongues Curse
 system:

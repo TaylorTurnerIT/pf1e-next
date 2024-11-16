@@ -1,5 +1,7 @@
 _id: dXKjXbc2rxljS1DS
 _key: '!items!dXKjXbc2rxljS1DS'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Peace Patron
 system:

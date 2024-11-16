@@ -1,9 +1,13 @@
 _id: FcnBThxlSwMpdl4H
 _key: '!actors!FcnBThxlSwMpdl4H'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_29.jpg
 items:
   - _id: ZsLzNOdrjEIDVOTK
     _key: '!actors.items!FcnBThxlSwMpdl4H.ZsLzNOdrjEIDVOTK'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.racialhd.Item.WJqmmfXscPVpcISH
@@ -89,6 +93,8 @@ items:
     type: class
   - _id: BeqHwmBOIHJlZYnj
     _key: '!actors.items!FcnBThxlSwMpdl4H.BeqHwmBOIHJlZYnj'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.7zJTztNW7hdaqjKc
@@ -118,6 +124,8 @@ items:
     type: feat
   - _id: A0ShhYj2xD07tYla
     _key: '!actors.items!FcnBThxlSwMpdl4H.A0ShhYj2xD07tYla'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
@@ -166,6 +174,8 @@ items:
     type: attack
   - _id: fGtamGVwS60iZLIc
     _key: '!actors.items!FcnBThxlSwMpdl4H.fGtamGVwS60iZLIc'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
@@ -193,6 +203,8 @@ items:
     type: feat
   - _id: MjvYXkgeck7wlRYx
     _key: '!actors.items!FcnBThxlSwMpdl4H.MjvYXkgeck7wlRYx'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
@@ -242,6 +254,8 @@ items:
     type: feat
   - _id: DElwe3hCfxaaRD8D
     _key: '!actors.items!FcnBThxlSwMpdl4H.DElwe3hCfxaaRD8D'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.LdUxqwe1uKw5DVNS

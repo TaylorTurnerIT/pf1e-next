@@ -1,5 +1,7 @@
 _id: h2cnN8Gbovz9oT3Q
 _key: '!items!h2cnN8Gbovz9oT3Q'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/control/modfiy-luck-fortune-gray.webp
 name: Lucky Presence
 system:

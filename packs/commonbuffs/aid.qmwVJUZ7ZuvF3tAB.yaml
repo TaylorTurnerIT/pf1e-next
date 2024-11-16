@@ -1,5 +1,7 @@
 _id: qmwVJUZ7ZuvF3tAB
 _key: '!items!qmwVJUZ7ZuvF3tAB'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/haste-royal-1.jpg
 name: Aid
 system:

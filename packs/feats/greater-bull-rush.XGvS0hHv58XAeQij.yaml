@@ -1,5 +1,7 @@
 _id: XGvS0hHv58XAeQij
 _key: '!items!XGvS0hHv58XAeQij'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/greater-bull-rush.jpg
 name: Greater Bull Rush
 system:

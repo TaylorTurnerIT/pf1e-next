@@ -1,5 +1,7 @@
 _id: LmH1qQLC1Thq0mgj
 _key: '!items!LmH1qQLC1Thq0mgj'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Earth Walk
 system:

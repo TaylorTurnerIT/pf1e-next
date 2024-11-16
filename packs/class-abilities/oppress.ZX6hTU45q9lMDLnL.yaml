@@ -1,5 +1,7 @@
 _id: ZX6hTU45q9lMDLnL
 _key: '!items!ZX6hTU45q9lMDLnL'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Oppress
 system:

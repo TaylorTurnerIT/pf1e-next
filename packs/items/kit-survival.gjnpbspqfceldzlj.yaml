@@ -1,5 +1,7 @@
 _id: gjnpbspqfceldzlj
 _key: '!items!gjnpbspqfceldzlj'
+_stats:
+  coreVersion: '12.331'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Survival
 system:

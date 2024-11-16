@@ -1,5 +1,7 @@
 _id: uokHW54wNrWqqW7z
 _key: '!items!uokHW54wNrWqqW7z'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Volumizer
 system:

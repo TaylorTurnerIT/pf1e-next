@@ -1,5 +1,7 @@
 _id: vOxoJNMKtGXVP7No
 _key: '!items!vOxoJNMKtGXVP7No'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Surprise Attack (UC)
 system:

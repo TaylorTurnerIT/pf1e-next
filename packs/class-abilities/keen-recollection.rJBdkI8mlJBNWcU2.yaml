@@ -1,5 +1,7 @@
 _id: rJBdkI8mlJBNWcU2
 _key: '!items!rJBdkI8mlJBNWcU2'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_26.jpg
 name: Keen Recollection
 system:

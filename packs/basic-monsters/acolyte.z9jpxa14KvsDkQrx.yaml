@@ -1,9 +1,13 @@
 _id: z9jpxa14KvsDkQrx
 _key: '!actors!z9jpxa14KvsDkQrx'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 items:
   - _id: wPDpC0ENDXhtc76U
     _key: '!actors.items!z9jpxa14KvsDkQrx.wPDpC0ENDXhtc76U'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
@@ -78,6 +82,8 @@ items:
     type: race
   - _id: RQu3XxS3F6bOraVc
     _key: '!actors.items!z9jpxa14KvsDkQrx.RQu3XxS3F6bOraVc'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.classes.Item.SjFqQceVeVBzBwgn
@@ -192,6 +198,8 @@ items:
     type: class
   - _id: rX1yPdGR7V2qy5dr
     _key: '!actors.items!z9jpxa14KvsDkQrx.rX1yPdGR7V2qy5dr'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9
@@ -354,6 +362,8 @@ items:
     type: feat
   - _id: cxClq3HYFBIyV8RO
     _key: '!actors.items!z9jpxa14KvsDkQrx.cxClq3HYFBIyV8RO'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6
@@ -395,6 +405,8 @@ items:
     type: feat
   - _id: 0IgaDffHCkFPvJZw
     _key: '!actors.items!z9jpxa14KvsDkQrx.0IgaDffHCkFPvJZw'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm
@@ -419,6 +431,8 @@ items:
     type: feat
   - _id: TagKLrj0h1cFLOLn
     _key: '!actors.items!z9jpxa14KvsDkQrx.TagKLrj0h1cFLOLn'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E
@@ -454,6 +468,8 @@ items:
     type: feat
   - _id: yqAYkbNbgs3H7f1o
     _key: '!actors.items!z9jpxa14KvsDkQrx.yqAYkbNbgs3H7f1o'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD
@@ -481,6 +497,8 @@ items:
     type: feat
   - _id: BOsBPBjjAJ2vcqFM
     _key: '!actors.items!z9jpxa14KvsDkQrx.BOsBPBjjAJ2vcqFM'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb
@@ -504,6 +522,8 @@ items:
     type: feat
   - _id: aArvTCYKPrFDc8V4
     _key: '!actors.items!z9jpxa14KvsDkQrx.aArvTCYKPrFDc8V4'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk
@@ -535,6 +555,8 @@ items:
     type: feat
   - _id: yu1uTUnJtSCMcpvh
     _key: '!actors.items!z9jpxa14KvsDkQrx.yu1uTUnJtSCMcpvh'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.weapons-and-ammo.Item.N37FFAdWjVV6EolR
@@ -622,6 +644,8 @@ items:
     type: weapon
   - _id: 4QgFCDnydaIIwroU
     _key: '!actors.items!z9jpxa14KvsDkQrx.4QgFCDnydaIIwroU'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/weapons/shortspear.PNG
     name: Shortspear
     system:
@@ -682,6 +706,8 @@ items:
     type: attack
   - _id: 3EM5dijfI9dzTE8i
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EM5dijfI9dzTE8i'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.pgRX4VpFemwv9R0E
@@ -709,6 +735,8 @@ items:
     type: feat
   - _id: dzQSaPeIKAFrvziF
     _key: '!actors.items!z9jpxa14KvsDkQrx.dzQSaPeIKAFrvziF'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.WnWRcte0jppClLpz
@@ -733,6 +761,8 @@ items:
     type: feat
   - _id: xBwqxI9OyEmpHFjt
     _key: '!actors.items!z9jpxa14KvsDkQrx.xBwqxI9OyEmpHFjt'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.armors-and-shields.Item.6zjwZeZmhqmAFC82
@@ -769,6 +799,8 @@ items:
     type: equipment
   - _id: NBj1nihb4nltfgnS
     _key: '!actors.items!z9jpxa14KvsDkQrx.NBj1nihb4nltfgnS'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S
@@ -808,6 +840,8 @@ items:
     type: equipment
   - _id: h2qjHLNhciAnaouu
     _key: '!actors.items!z9jpxa14KvsDkQrx.h2qjHLNhciAnaouu'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.items.Item.rOTfc8RWj3k9JwT7
@@ -838,6 +872,8 @@ items:
     type: loot
   - _id: dVVjLTZHtTV27ZBx
     _key: '!actors.items!z9jpxa14KvsDkQrx.dVVjLTZHtTV27ZBx'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.items.Item.qlweoovcvtklmsre
@@ -882,6 +918,8 @@ items:
     type: loot
   - _id: zqQChAUymthAzaqd
     _key: '!actors.items!z9jpxa14KvsDkQrx.zqQChAUymthAzaqd'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Protection from Chaos
     system:
@@ -924,6 +962,8 @@ items:
     type: consumable
   - _id: 3v366cpPmkIiWLsi
     _key: '!actors.items!z9jpxa14KvsDkQrx.3v366cpPmkIiWLsi'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Sanctuary
     system:
@@ -964,6 +1004,8 @@ items:
     type: consumable
   - _id: G7W4Mg3xuQbWk467
     _key: '!actors.items!z9jpxa14KvsDkQrx.G7W4Mg3xuQbWk467'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.lqCm6Fy7JVezprqU
@@ -1021,6 +1063,8 @@ items:
     type: feat
   - _id: jddeKAyPBGpgPhDl
     _key: '!actors.items!z9jpxa14KvsDkQrx.jddeKAyPBGpgPhDl'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
@@ -1078,6 +1122,8 @@ items:
     type: feat
   - _id: 3EOcaWu2rxlZ3JHA
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EOcaWu2rxlZ3JHA'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
@@ -1138,6 +1184,8 @@ items:
     type: feat
   - _id: GB0p6gApW0mu0lfJ
     _key: '!actors.items!z9jpxa14KvsDkQrx.GB0p6gApW0mu0lfJ'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
@@ -1191,6 +1239,8 @@ items:
     type: feat
   - _id: IuB7y2xQMuqPOYMa
     _key: '!actors.items!z9jpxa14KvsDkQrx.IuB7y2xQMuqPOYMa'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.spells.Item.wa0zb2pncesmm9lz
@@ -1257,6 +1307,8 @@ items:
     type: spell
   - _id: kemkwOPEpNOAWlu4
     _key: '!actors.items!z9jpxa14KvsDkQrx.kemkwOPEpNOAWlu4'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.spells.Item.2p6fzj5t03oivndd
@@ -1336,6 +1388,8 @@ items:
     type: spell
   - _id: 2t2IIlKruMUuVOoW
     _key: '!actors.items!z9jpxa14KvsDkQrx.2t2IIlKruMUuVOoW'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
@@ -1412,6 +1466,8 @@ items:
     type: spell
   - _id: CJzqmNZUmET6WCNW
     _key: '!actors.items!z9jpxa14KvsDkQrx.CJzqmNZUmET6WCNW'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.spells.Item.o8ds5jtvf0hf92dw
@@ -1475,6 +1531,8 @@ items:
     type: spell
   - _id: TXh3PopUCzzuH3HS
     _key: '!actors.items!z9jpxa14KvsDkQrx.TXh3PopUCzzuH3HS'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
@@ -1548,6 +1606,8 @@ items:
     type: spell
   - _id: WwpHsY8aqcgwwcln
     _key: '!actors.items!z9jpxa14KvsDkQrx.WwpHsY8aqcgwwcln'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.spells.Item.22x4iooz3c3vqof9
@@ -1602,6 +1662,8 @@ items:
     type: spell
   - _id: oSgGXwQx9uNBL32k
     _key: '!actors.items!z9jpxa14KvsDkQrx.oSgGXwQx9uNBL32k'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/skills/light_07.jpg
     name: Boon
     system:

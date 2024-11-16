@@ -1,5 +1,7 @@
 _id: Ha0My5BLwap3Ls5U
 _key: '!items!Ha0My5BLwap3Ls5U'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Wings of Darkness
 system:

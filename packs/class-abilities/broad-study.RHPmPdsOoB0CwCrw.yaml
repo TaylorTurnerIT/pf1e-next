@@ -1,5 +1,7 @@
 _id: RHPmPdsOoB0CwCrw
 _key: '!items!RHPmPdsOoB0CwCrw'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Broad Study
 system:

@@ -1,5 +1,7 @@
 _id: YzrlG02loZdwCJwV
 _key: '!items!YzrlG02loZdwCJwV'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/yellow_01.jpg
 name: Share Essence
 system:

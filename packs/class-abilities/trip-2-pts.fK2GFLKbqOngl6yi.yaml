@@ -1,5 +1,7 @@
 _id: fK2GFLKbqOngl6yi
 _key: '!items!fK2GFLKbqOngl6yi'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Trip (2 pts)
 system:

@@ -1,5 +1,7 @@
 _id: SOz22oJAtAHxJLR5
 _key: '!items!SOz22oJAtAHxJLR5'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/ice_02.jpg
 name: Snow Shroud
 system:

@@ -1,5 +1,7 @@
 _id: nSt5huaT2ifZYv2I
 _key: '!items!nSt5huaT2ifZYv2I'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Enhance Venom
 system:

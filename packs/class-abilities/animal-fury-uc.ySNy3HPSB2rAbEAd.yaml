@@ -1,5 +1,7 @@
 _id: ySNy3HPSB2rAbEAd
 _key: '!items!ySNy3HPSB2rAbEAd'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/social/intimidation-impressing.webp
 name: Animal Fury (UC)
 system:

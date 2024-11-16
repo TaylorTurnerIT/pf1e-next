@@ -1,5 +1,7 @@
 _id: 1sU57tRb1My6XZMC
 _key: '!items!1sU57tRb1My6XZMC'
+_stats:
+  coreVersion: '12.331'
 folder: xPJd6syoxDiunnzG
 img: icons/skills/melee/unarmed-punch-fist.webp
 name: Unarmed Strike

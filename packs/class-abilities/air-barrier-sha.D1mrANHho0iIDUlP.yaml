@@ -1,5 +1,7 @@
 _id: D1mrANHho0iIDUlP
 _key: '!items!D1mrANHho0iIDUlP'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_03.jpg
 name: Air Barrier (SHA)
 system:

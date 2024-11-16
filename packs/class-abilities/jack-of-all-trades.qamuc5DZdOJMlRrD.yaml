@@ -1,5 +1,7 @@
 _id: qamuc5DZdOJMlRrD
 _key: '!items!qamuc5DZdOJMlRrD'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/herb-bag.jpg
 name: Jack of All Trades
 system:

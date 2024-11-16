@@ -1,5 +1,7 @@
 _id: Y926YHNobEojovx4
 _key: '!items!Y926YHNobEojovx4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/protect-sky-3.jpg
 name: Arcane Bloodline
 system:

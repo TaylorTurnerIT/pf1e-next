@@ -1,5 +1,7 @@
 _id: 7eZQP0MzeO2svmVF
 _key: '!items!7eZQP0MzeO2svmVF'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/leaf-jade-3.jpg
 name: Druid
 system:

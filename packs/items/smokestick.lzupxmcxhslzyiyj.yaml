@@ -1,5 +1,7 @@
 _id: lzupxmcxhslzyiyj
 _key: '!items!lzupxmcxhslzyiyj'
+_stats:
+  coreVersion: '12.331'
 img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
 name: Smokestick
 system:

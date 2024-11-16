@@ -1,5 +1,7 @@
 _id: PNcc0bEtswsyzPs0
 _key: '!items!PNcc0bEtswsyzPs0'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_05.jpg
 name: Gaze
 system:

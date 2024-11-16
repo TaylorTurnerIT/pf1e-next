@@ -1,5 +1,7 @@
 _id: EaImVUjWn4NUrjI4
 _key: '!items!EaImVUjWn4NUrjI4'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Sacrifice (3 pts)
 system:

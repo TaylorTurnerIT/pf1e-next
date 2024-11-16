@@ -1,5 +1,7 @@
 _id: rzacjhgfmseobulc
 _key: '!items!rzacjhgfmseobulc'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Insomnia
 system:

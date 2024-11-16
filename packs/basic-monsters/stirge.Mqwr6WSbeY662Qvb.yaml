@@ -1,9 +1,13 @@
 _id: Mqwr6WSbeY662Qvb
 _key: '!actors!Mqwr6WSbeY662Qvb'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_19.jpg
 items:
   - _id: OZQZFUH5KJpfRkye
     _key: '!actors.items!Mqwr6WSbeY662Qvb.OZQZFUH5KJpfRkye'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.racialhd.Item.AjUleVwKSsSaDI4N
@@ -76,6 +80,8 @@ items:
     type: class
   - _id: NBzvKVdAYFUQsZNF
     _key: '!actors.items!Mqwr6WSbeY662Qvb.NBzvKVdAYFUQsZNF'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme
@@ -100,6 +106,8 @@ items:
     type: feat
   - _id: fFyyUAIuU5ISR4Px
     _key: '!actors.items!Mqwr6WSbeY662Qvb.fFyyUAIuU5ISR4Px'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/skills/blood_05.jpg
     name: Touch
     system:
@@ -121,6 +129,8 @@ items:
     type: attack
   - _id: UwmDYgwda6BGsH7B
     _key: '!actors.items!Mqwr6WSbeY662Qvb.UwmDYgwda6BGsH7B'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/skills/blood_07.jpg
     name: Attach
     system:
@@ -146,6 +156,8 @@ items:
     type: feat
   - _id: Cw10hlnmvejJz6mQ
     _key: '!actors.items!Mqwr6WSbeY662Qvb.Cw10hlnmvejJz6mQ'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/skills/blood_09.jpg
     name: Blood Drain
     system:
@@ -177,6 +189,8 @@ items:
     type: feat
   - _id: ssjENYwvDD4kZ14H
     _key: '!actors.items!Mqwr6WSbeY662Qvb.ssjENYwvDD4kZ14H'
+    _stats:
+      coreVersion: '12.331'
     img: systems/pf1/icons/skills/affliction_01.jpg
     name: Diseased
     system:
@@ -198,6 +212,8 @@ items:
     type: feat
   - _id: y5pemrdnq7YuNwAE
     _key: '!actors.items!Mqwr6WSbeY662Qvb.y5pemrdnq7YuNwAE'
+    _stats:
+      coreVersion: '12.331'
     flags:
       core:
         sourceId: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I

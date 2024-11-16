@@ -1,5 +1,7 @@
 _id: V4F6Q1V0xhG1JQ3M
 _key: '!items!V4F6Q1V0xhG1JQ3M'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Solar Mystery
 system:

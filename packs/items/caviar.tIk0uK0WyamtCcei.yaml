@@ -1,5 +1,7 @@
 _id: tIk0uK0WyamtCcei
 _key: '!items!tIk0uK0WyamtCcei'
+_stats:
+  coreVersion: '12.331'
 img: icons/environment/creatures/fish-spotted-tan.webp
 name: Caviar
 system:

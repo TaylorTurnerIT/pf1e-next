@@ -1,5 +1,7 @@
 _id: o6SBypJHqpxutWWl
 _key: '!items!o6SBypJHqpxutWWl'
+_stats:
+  coreVersion: '12.331'
 folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Unnerving Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:

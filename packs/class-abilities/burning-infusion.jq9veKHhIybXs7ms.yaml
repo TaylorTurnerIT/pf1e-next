@@ -1,5 +1,7 @@
 _id: jq9veKHhIybXs7ms
 _key: '!items!jq9veKHhIybXs7ms'
+_stats:
+  coreVersion: '12.331'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Burning Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
   associations:

@@ -1,5 +1,7 @@
 _id: 1Pet36slFRkEoifJ
 _key: '!items!1Pet36slFRkEoifJ'
+_stats:
+  coreVersion: '12.331'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Torrent Infusion
@@ -14,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 2[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
       uses:

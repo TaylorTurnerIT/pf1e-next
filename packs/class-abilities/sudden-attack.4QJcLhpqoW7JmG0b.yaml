@@ -1,5 +1,7 @@
 _id: 4QJcLhpqoW7JmG0b
 _key: '!items!4QJcLhpqoW7JmG0b'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/yellow_37.jpg
 name: Sudden Attack
 system:

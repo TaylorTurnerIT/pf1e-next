@@ -1,5 +1,7 @@
 _id: rF7MbPh6ENVkP8ue
 _key: '!items!rF7MbPh6ENVkP8ue'
+_stats:
+  coreVersion: '12.331'
 folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Singularity Infusion
@@ -17,9 +19,7 @@ system:
         type: circle
       name: Initial Use
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
       uses:
@@ -35,9 +35,7 @@ system:
         type: circle
       name: 2nd Turn
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
       uses:
@@ -53,9 +51,7 @@ system:
         type: circle
       name: 3rd Turn
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
       uses:

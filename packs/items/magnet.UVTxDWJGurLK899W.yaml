@@ -1,5 +1,7 @@
 _id: UVTxDWJGurLK899W
 _key: '!items!UVTxDWJGurLK899W'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/metal/ingot-steel.webp
 name: Magnet
 system:

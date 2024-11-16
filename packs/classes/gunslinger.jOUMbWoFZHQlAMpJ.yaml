@@ -1,5 +1,7 @@
 _id: jOUMbWoFZHQlAMpJ
 _key: '!items!jOUMbWoFZHQlAMpJ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/weapon_36.jpg
 name: Gunslinger
 system:

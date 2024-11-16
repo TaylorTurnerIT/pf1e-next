@@ -1,5 +1,7 @@
 _id: htjyhlgplwagqfqg
 _key: '!items!htjyhlgplwagqfqg'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/head/hood-cloth-pink-red.webp
 name: Scarf, Reinforced
 system:

@@ -1,5 +1,7 @@
 _id: BOAg7VpUf0ETa8oo
 _key: '!items!BOAg7VpUf0ETa8oo'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Sczarni Smuggler
 system:

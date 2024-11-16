@@ -1,5 +1,7 @@
 _id: kXAFYg2Wc2jD3nAR
 _key: '!items!kXAFYg2Wc2jD3nAR'
+_stats:
+  coreVersion: '12.331'
 img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Breath Weapon Bomb
 system:

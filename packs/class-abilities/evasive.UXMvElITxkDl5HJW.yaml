@@ -1,5 +1,7 @@
 _id: UXMvElITxkDl5HJW
 _key: '!items!UXMvElITxkDl5HJW'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/run.jpg
 name: Evasive
 system:

@@ -1,5 +1,7 @@
 _id: vsexfdomjmloyffd
 _key: '!items!vsexfdomjmloyffd'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/chest/robe-layered-blue.webp
 name: Gambeson
 system:

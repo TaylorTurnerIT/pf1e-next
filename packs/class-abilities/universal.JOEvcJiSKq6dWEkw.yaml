@@ -1,5 +1,7 @@
 _id: JOEvcJiSKq6dWEkw
 _key: '!items!JOEvcJiSKq6dWEkw'
+_stats:
+  coreVersion: '12.331'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/skills/violet_28.jpg
 name: Universal
@@ -12,8 +14,8 @@ system:
       <p><em>The following wild talents are available to all
       kineticists.</em></p><p><strong>Class Skills: </strong>N/A</p><h3>Wild
       Talents</h3><p><strong>Simple Blast</strong>—N/A</p><p><strong>Composite
-      Blasts</strong>—N/A</p><p><strong>Defense</strong>—N/A</p>
-      <h3>Infusions and Utility Talents</h3>
+      Blasts</strong>—N/A</p><p><strong>Defense</strong>—N/A</p> <h3>Infusions
+      and Utility Talents</h3>
       <ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.e4F2gMzv9CwjBZqv]{draining
       infusion},
       @UUID[Compendium.pf1.class-abilities.Item.poEUzzjCcYfWjEHA]{elemental

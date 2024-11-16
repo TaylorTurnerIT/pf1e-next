@@ -1,5 +1,7 @@
 _id: 58oOEd83jR3PnEqz
 _key: '!items!58oOEd83jR3PnEqz'
+_stats:
+  coreVersion: '12.331'
 folder: J8razEenJOrdGmdK
 img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Strength Blessing

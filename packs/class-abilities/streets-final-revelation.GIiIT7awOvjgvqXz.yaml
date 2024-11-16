@@ -1,5 +1,7 @@
 _id: GIiIT7awOvjgvqXz
 _key: '!items!GIiIT7awOvjgvqXz'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Streets Final Revelation
 system:

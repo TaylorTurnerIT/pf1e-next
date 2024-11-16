@@ -1,5 +1,7 @@
 _id: pTJyyNp28f2Yd42u
 _key: '!items!pTJyyNp28f2Yd42u'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Acid Cloud
 system:

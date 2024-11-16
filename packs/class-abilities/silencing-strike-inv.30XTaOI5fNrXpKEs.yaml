@@ -1,5 +1,7 @@
 _id: 30XTaOI5fNrXpKEs
 _key: '!items!30XTaOI5fNrXpKEs'
+_stats:
+  coreVersion: '12.331'
 img: icons/skills/wounds/injury-pain-body-orange.webp
 name: Silencing Strike (INV)
 system:

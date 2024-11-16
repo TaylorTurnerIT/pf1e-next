@@ -1,5 +1,7 @@
 _id: 770YBD41hLiYnQsi
 _key: '!items!770YBD41hLiYnQsi'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Devilbound (Bone, Ice)
 system:

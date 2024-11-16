@@ -1,5 +1,7 @@
 _id: h0pRzRlCHFtMmbJC
 _key: '!items!h0pRzRlCHFtMmbJC'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/chest/breastplate-metal-scaled-grey.webp
 name: Reinforced Crafting
 system:

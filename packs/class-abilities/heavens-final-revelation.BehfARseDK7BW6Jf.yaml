@@ -1,5 +1,7 @@
 _id: BehfARseDK7BW6Jf
 _key: '!items!BehfARseDK7BW6Jf'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Heavens Final Revelation
 system:

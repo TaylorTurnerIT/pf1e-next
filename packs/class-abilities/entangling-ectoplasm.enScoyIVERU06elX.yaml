@@ -1,5 +1,7 @@
 _id: enScoyIVERU06elX
 _key: '!items!enScoyIVERU06elX'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/green_28.jpg
 name: Entangling Ectoplasm
 system:

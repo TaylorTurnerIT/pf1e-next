@@ -1,5 +1,7 @@
 _id: qHpg24J89cj8hpfK
 _key: '!items!qHpg24J89cj8hpfK'
+_stats:
+  coreVersion: '12.331'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/catapult-simple.webp
 name: Standard Catapult

@@ -1,5 +1,7 @@
 _id: VoLKo1wjmloDtgMG
 _key: '!items!VoLKo1wjmloDtgMG'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/red_13.jpg
 name: Martyred Bloodrager Bloodline
 system:

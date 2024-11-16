@@ -1,5 +1,7 @@
 _id: zyyB1AU3s5PAuBPU
 _key: '!items!zyyB1AU3s5PAuBPU'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Prepared for the Journey
 system:

@@ -1,5 +1,7 @@
 _id: S3e7NaopczIYCfO8
 _key: '!items!S3e7NaopczIYCfO8'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/skills/gray_08.jpg
 name: Hubris Subdomain
 system:

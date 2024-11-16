@@ -1,5 +1,7 @@
 _id: GNhrmHfjQek5sz81
 _key: '!items!GNhrmHfjQek5sz81'
+_stats:
+  coreVersion: '12.331'
 img: icons/magic/life/heart-cross-strong-green.webp
 name: Healing
 system:

@@ -1,5 +1,7 @@
 _id: aqePgMFl8K5RTdbz
 _key: '!items!aqePgMFl8K5RTdbz'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Devotion Patron
 system:

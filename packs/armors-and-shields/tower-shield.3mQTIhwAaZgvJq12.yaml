@@ -1,5 +1,7 @@
 _id: 3mQTIhwAaZgvJq12
 _key: '!items!3mQTIhwAaZgvJq12'
+_stats:
+  coreVersion: '12.331'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-tower.PNG
 name: Tower Shield

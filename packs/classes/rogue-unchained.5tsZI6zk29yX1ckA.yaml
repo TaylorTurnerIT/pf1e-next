@@ -1,5 +1,7 @@
 _id: 5tsZI6zk29yX1ckA
 _key: '!items!5tsZI6zk29yX1ckA'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Rogue (Unchained)
 system:

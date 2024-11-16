@@ -1,5 +1,7 @@
 _id: 6Dbps70vJNcDruqQ
 _key: '!items!6Dbps70vJNcDruqQ'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Restoration
 system:

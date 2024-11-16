@@ -1,5 +1,7 @@
 _id: 28vHk6lT93FF1V8w
 _key: '!items!28vHk6lT93FF1V8w'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Lizard Stride
 system:

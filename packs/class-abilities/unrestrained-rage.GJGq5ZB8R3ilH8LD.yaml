@@ -1,5 +1,7 @@
 _id: GJGq5ZB8R3ilH8LD
 _key: '!items!GJGq5ZB8R3ilH8LD'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Unrestrained Rage
 system:

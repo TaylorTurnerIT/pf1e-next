@@ -1,5 +1,7 @@
 _id: U067K8fH1HcnJhI1
 _key: '!items!U067K8fH1HcnJhI1'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Age Resistance, Greater
 system:

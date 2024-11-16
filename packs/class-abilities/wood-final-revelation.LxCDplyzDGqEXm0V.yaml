@@ -1,5 +1,7 @@
 _id: LxCDplyzDGqEXm0V
 _key: '!items!LxCDplyzDGqEXm0V'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Wood Final Revelation
 system:

@@ -1,5 +1,7 @@
 _id: bbjekcgrpijjwszb
 _key: '!items!bbjekcgrpijjwszb'
+_stats:
+  coreVersion: '12.331'
 img: icons/commodities/flowers/dandelion-pod-blue.webp
 name: Dream Lichen
 system:

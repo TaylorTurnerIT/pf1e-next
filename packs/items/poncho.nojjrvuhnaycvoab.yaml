@@ -1,5 +1,7 @@
 _id: nojjrvuhnaycvoab
 _key: '!items!nojjrvuhnaycvoab'
+_stats:
+  coreVersion: '12.331'
 img: icons/equipment/back/cloak-hooeded-blue.webp
 name: Poncho
 system:

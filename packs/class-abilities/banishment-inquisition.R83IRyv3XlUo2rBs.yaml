@@ -1,5 +1,7 @@
 _id: R83IRyv3XlUo2rBs
 _key: '!items!R83IRyv3XlUo2rBs'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Banishment Inquisition
 system:

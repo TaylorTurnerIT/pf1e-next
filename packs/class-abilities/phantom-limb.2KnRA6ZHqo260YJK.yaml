@@ -1,5 +1,7 @@
 _id: 2KnRA6ZHqo260YJK
 _key: '!items!2KnRA6ZHqo260YJK'
+_stats:
+  coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Phantom Limb
 system:
