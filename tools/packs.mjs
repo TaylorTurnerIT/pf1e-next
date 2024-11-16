@@ -343,6 +343,18 @@ function sanitizeActiveEffect(ae) {
 }
 
 /**
+ * Sanitize HTML
+ *
+ * Replace unicode non-breaking spaces that are poorly supported by yaml.
+ *
+ * @param {string} text
+ * @param {boolean} html
+ */
+function sanitizeHTML(text, html = true) {
+  return text.replaceAll(" ", html ? "&nbsp;" : " ");
+}
+
+/**
  * Santize pack entry.
  *
  * This resets an entry's permissions to default and removes all non-pf1 flags.
@@ -403,6 +415,20 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     "_stats",
     "folder",
   ];
+
+  const htmlFieldsByType = {
+    Actor: ["system.details.biography.value", "system.details.notes.value"],
+    Item: ["system.description.value", "system.description.unidentified"],
+    JournalEntryPage: ["text.content"],
+  };
+
+  const htmlFields = htmlFieldsByType[documentType] ?? [];
+  for (const field of htmlFields) {
+    const text = utils.getProperty(entry, field);
+    if (typeof text === "string") {
+      utils.setProperty(entry, field, sanitizeHTML(text));
+    }
+  }
 
   switch (documentType) {
     case "Actor":
