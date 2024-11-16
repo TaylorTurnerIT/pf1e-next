@@ -1,0 +1,35 @@
+_id: va9Ijz5Otq53tITb
+_key: '!items!va9Ijz5Otq53tITb'
+folder: Hv732nh9Zz3M1vlx
+img: icons/creatures/abilities/cougar-roar-rush-orange.webp
+name: Panther Domain
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Druid
+  description:
+    value: >-
+      <p><strong>Granted Powers</strong>: You share the power of the Hunter in
+      Darkness. The potent magic of an ancient predator spirit f lows through
+      you.</p><h3>Domain Powers</h3><p>Hunter's Senses (Ex): You gain the
+      ability to augment your senses on command. As a standard action, you grant
+      yourself the scent special ability and improved vision. If you have normal
+      vision, you gain low-light vision. If you have low-light vision, you gain
+      darkvision out to a range of 30 feet. If you have darkvision, the range of
+      your darkvision increases by 30 feet. You may use this ability a number of
+      minutes per day equal to your druid level, in 1 minute increments.
+      Dismissing these augmented senses is a free action.</p><p>Move in Darkness
+      (Ex): At 8th level, in areas of normal or magical darkness, you gain a +2
+      bonus on Stealth skill checks and initiative checks for every 4 druid
+      levels you possess, to a maximum bonus of +10 at 20th level.</p><h3>Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.xco22162bwgxn7pj]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.jdsvncnna6oy189a]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.2mh7g81k30bv7b5m]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.icjrw9y6pa1uatlz]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.446vcsetq4ny904e]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.y3hqzfv3busmvhlc]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.jg3p4t3dv1a7nqvo]</p></li></ul>
+  links:
+    supplements: []
+  sources:
+    - id: PZO9436
+      pages: '25'
+  subType: classFeat
+  tags:
+    - Panther Domain
+type: feat

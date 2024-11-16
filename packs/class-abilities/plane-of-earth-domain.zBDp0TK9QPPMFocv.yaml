@@ -1,0 +1,41 @@
+_id: zBDp0TK9QPPMFocv
+_key: '!items!zBDp0TK9QPPMFocv'
+folder: 6xb0VlM0sJfCUAK2
+img: icons/magic/earth/barrier-stone-explosion-debris.webp
+name: Plane of Earth Domain
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Druid
+  description:
+    value: >-
+      <p><strong>Granted Powers</strong>: You can navigate the untold wonders of
+      the Plane of Earth with ease. In addition, you can use wild empathy to
+      influence a creature with the earth subtype if its Intelligence score is 1
+      or 2.</p><h3>Domain Powers</h3><p>Spelunker (Su): You ably clamber through
+      underground areas. As a free action, you can ignore difficult terrain from
+      stony surfaces, you take no penalties for squeezing through rocky areas,
+      and you gain damage reduction 5/— against rocky hazards such as spike
+      growth. This effect lasts for 1 round, and you can use this ability a
+      number of times per day equal to 3 + your Wisdom modifier.</p><p>One with
+      the Stone (Su): At 8th level as a swift action, you gain the earth glide
+      universal monster ability (Bestiary 2 296) with a speed equal to your base
+      speed. You can breathe normally while using this ability. You can use this
+      ability for a number of rounds per day equal to your druid level, and
+      these rounds don’t need to be consecutive.</p><p>Alternatively, you can
+      choose to gain a Small earth elemental as a familiar, as if you possessed
+      the Improved Familiar feat. Your effective wizard level for this ability
+      is equal to your druid level and stacks with other classes that grant a
+      familiar.</p><h3>Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.879sdozw7ca7ci9k]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.ba8ur1roqmqxn0j5]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.v8cj29iz2ok4z694]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.evoz9r9n186nsjf0]</p></li><li><p>5th—
+      @UUID[Compendium.pf1.spells.Item.ujo3w551azr3kran]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.kuaup99425ovuou0]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.a1jn7g374wcrb9mz]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.oeemcnfjod9zd7my]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.o8jhvddxgunzx94i]</p></li></ul>
+  links:
+    supplements: []
+  sources:
+    - id: PZO9295
+      pages: '6'
+  subType: classFeat
+  tags:
+    - Plane of Earth Domain
+type: feat
