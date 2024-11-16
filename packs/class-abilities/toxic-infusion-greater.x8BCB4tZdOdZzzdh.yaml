@@ -1,8 +1,10 @@
 _id: x8BCB4tZdOdZzzdh
 _key: '!items!x8BCB4tZdOdZzzdh'
+folder: DJknkoURh4GPWRg4
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Toxic Infusion, Greater
 system:
+  abilityType: su
   actions:
     - _id: 31g5qdfhl9uc7gex
       actionType: save
@@ -11,24 +13,47 @@ system:
         unchained:
           type: nonaction
       name: Use
+      notes:
+        footer:
+          - >-
+            Blast—injury; save Fort; frequency 1/round for 6 rounds; effect 1d2
+            damage to the chosen ability score; cure 2 consecutive saves.
       save:
         description: Fortitude negates
         type: fort
+      uses:
+        autoDeductChargesCost: '4'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> wood; <b>Type</b> substance infusion; <b>Level</b> 7;
-      <b>Burn</b> 4<br><b>Prerequisite</b> toxic infusion<br><b>Associated
-      Blasts</b> autumn, spring, summer, verdant, winter, wood<br><b>Saving
-      Throw</b> Fortitude negates</p>
-
-      <p>Your plant toxin is more virulent. Each time you use this infusion,
-      choose a physical ability score. Creatures that take piercing or slashing
-      damage from your blast are exposed to your poison.<p><b>Blast</b>—injury;
+      <p><strong>Element</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.23whR4x92A7iql3r]{wood};
+      <strong>Type</strong> substance infusion; <strong>Level</strong> 7;
+      <strong>Burn</strong> 4<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.0zuagyf9TpR2OlyB]{toxic
+      infusion}<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
+      @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
+      @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
+      @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
+      @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br
+      /><strong>Saving Throw</strong> Fortitude negates</p><hr /><p>Your plant
+      toxin is more virulent. Each time you use this infusion, choose a physical
+      ability score. Creatures that take piercing or slashing damage from your
+      blast are exposed to your poison.</p><p><strong>Blast</strong>—injury;
       <em>save </em>Fort; <em>frequency </em>1/round for 6 rounds; <em>effect
       </em>1d2 damage to the chosen ability score; <em>cure </em>2 consecutive
       saves.</p>
+  sources:
+    - id: PZO1140
+      pages: '61'
+    - id: PZO9461
+      pages: '9'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Wood Element
 type: feat

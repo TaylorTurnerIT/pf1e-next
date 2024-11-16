@@ -1,0 +1,75 @@
+_id: 8ByMgl2JF8eypYgc
+_key: '!items!8ByMgl2JF8eypYgc'
+folder: MgyP0cOlYHXQtXgS
+img: systems/pf1/icons/spells/link-blue-2.jpg
+name: Aether Element
+system:
+  associations:
+    classes:
+      - Kineticist
+  classSkills:
+    ken: true
+    slt: true
+  description:
+    value: >-
+      <p><em>Kineticists who focus on the element of aether-a rare substance formed
+      when elemental energy affects the Ethereal Plane-are called
+      telekineticists. Telekineticists use strands of aether to move objects
+      with their minds.</em></p><p><strong>Class Skills: </strong>A telekineticist
+      adds Knowledge (engineering) and Sleight of Hand to her list of class
+      skills.</p><h3>Wild Talents</h3><p><strong>Simple Blast</strong> -
+      @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic
+      blast}</p><p><strong>Composite Blasts</strong> -
+      @UUID[Compendium.pf1.class-abilities.Item.452b5pjgN6dXj7c9]{aetheric
+      boost}, @UUID[Compendium.pf1.class-abilities.Item.UFCJLtUflZ8HQwzs]{force
+      blast}</p><p><strong>Defense</strong> -
+      @UUID[Compendium.pf1.class-abilities.Item.csVfUL8RL2LUi7qF]{force
+      ward}</p><h3>Infusions and Utility Talents</h3>
+      <ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.NztocdzdpNxvLnaG]{basic
+      telekinesis},
+      @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
+      cover},
+      @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
+      healer},
+      @UUID[Compendium.pf1.class-abilities.Item.rqzRkNGxW1BObVDS]{pushing
+      infusion},
+      @UUID[Compendium.pf1.class-abilities.Item.BfUCoTwy3hv9AUs4]{telekinetic
+      boomerang},
+      @UUID[Compendium.pf1.class-abilities.Item.wuRY1k1gAFmQweFa]{telekinetic
+      finesse}</li><li>2nd—@UUID[Compendium.pf1.class-abilities.Item.HHFF0BGqvbuvLjta]{angelic
+      protection},
+      @UUID[Compendium.pf1.class-abilities.Item.s7v75V3nJwuaU8Y9]{bowling
+      infusion},
+      @UUID[Compendium.pf1.class-abilities.Item.bJEyHrSMtanOn1FA]{telekinetic
+      haul}</li><li>3rd—@UUID[Compendium.pf1.class-abilities.Item.dw7bed4J5DALgmFR]{foe
+      throw}, @UUID[Compendium.pf1.class-abilities.Item.8h4nWQiuahAea2AG]{force
+      hook}, @UUID[Compendium.pf1.class-abilities.Item.wlpXPYDk1LQqV5TX]{primal
+      aether}, @UUID[Compendium.pf1.class-abilities.Item.IGQWMZwTMoOnIe4h]{self
+      telekinesis},
+      @UUID[Compendium.pf1.class-abilities.Item.y6mFVNpwbzRzpoAR]{telekinetic
+      invisibility},
+      @UUID[Compendium.pf1.class-abilities.Item.pa7vW08b6fvtOpVL]{touchsight}</li><li>4th—@UUID[Compendium.pf1.class-abilities.Item.0NPPWtbVko8XeYXU]{healing
+      burst}, @UUID[Compendium.pf1.class-abilities.Item.ynmbw6A2FtFkdkNS]{spying
+      touchsight},
+      @UUID[Compendium.pf1.class-abilities.Item.MX9xw4IH1KTVmYcM]{telekinetic
+      maneuvers}</li><li>5th—@UUID[Compendium.pf1.class-abilities.Item.YQvk4IUZqIiKcTrs]{aether
+      puppet}, @UUID[Compendium.pf1.class-abilities.Item.eSBAqJV9AZLiWdux]{force
+      barrier}, @UUID[Compendium.pf1.class-abilities.Item.6eWZWRfOKr7iNIAK]{self
+      telekinesis, greater},
+      @UUID[Compendium.pf1.class-abilities.Item.8po73BGLsPt9NGV2]{touchsight,
+      reactive}</li><li>6th—@UUID[Compendium.pf1.class-abilities.Item.895121uet38n7iDJ]{disintegrating
+      infusion},
+      @UUID[Compendium.pf1.class-abilities.Item.EaBBzPs6i0tze1Ap]{kinetic
+      revivification},
+      @UUID[Compendium.pf1.class-abilities.Item.Sp3O5Mn9lpnXxX8N]{suffocate}</li><li>7th—@UUID[Compendium.pf1.class-abilities.Item.TuRqEtAimA1DPkO1]{spell
+      deflection}</li><li>8th—@UUID[Compendium.pf1.class-abilities.Item.Q3NN76jsX9KKlXvp]{many
+      throw},
+      @UUID[Compendium.pf1.class-abilities.Item.06d7gc96GM5Idb2o]{telekinetic
+      deflection},
+      @UUID[Compendium.pf1.class-abilities.Item.tXxoEZm8gHDgcm81]{telekinetic
+      globe}</li><li>9th—@UUID[Compendium.pf1.class-abilities.Item.0hihOrAiQ7dc0jV3]{aether
+      architect}</li></ul>
+  subType: classFeat
+  tags:
+    - Kineticist Element
+type: feat

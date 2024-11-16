@@ -1,8 +1,10 @@
 _id: rF7MbPh6ENVkP8ue
 _key: '!items!rF7MbPh6ENVkP8ue'
+folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Singularity Infusion
 system:
+  abilityType: su
   actions:
     - _id: 1ys4o8oucwvdjjf4
       actionType: save
@@ -10,26 +12,78 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: Initial Use
       save:
+        dc: >-
+          10[Base] + 4[Level] +
+          @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      uses:
+        autoDeductChargesCost: '3'
+    - _id: RURzllqrfuGfWV1k
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        size: '10'
+        type: circle
+      name: 2nd Turn
+      save:
+        dc: >-
+          10[Base] + 4[Level] +
+          @abilities.dex.mod[Dex]
+        description: Reflex half
+        type: ref
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: J2mJH79q70eyjBal
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        size: '15'
+        type: circle
+      name: 3rd Turn
+      save:
+        dc: >-
+          10[Base] + 4[Level] +
+          @abilities.dex.mod[Dex]
+        description: Reflex half
+        type: ref
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> void; <b>Type</b> form infusion; <b>Level</b> 4;
-      <b>Burn</b> 3<br><b>Associated Blasts</b> gravity, negative,
-      void<br><b>Saving Throw</b> Reflex half</p>
-
-      <p>You create a growing singularity. Choose a grid intersection within 30
-      feet. All creatures and objects in a 5-foot-radius burst centered on the
+      <p><strong>Element</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.irq2NN75xZ8uIi8b]{void};
+      <strong>Type</strong> form infusion; <strong>Level</strong> 4;
+      <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity},
+      @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},
+      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br
+      /><strong>Saving Throw</strong> Reflex half</p><hr /><p>You create a
+      growing singularity. Choose a grid intersection within 30 feet. All
+      creatures and objects in a 5-foot-radius burst centered on the
       intersection take 1/4 your blast’s normal amount of damage (or half damage
-      for a negative blast).</p>
-
-      <p>On your next turn, the singularity deals damage in a 10-foot-radius
-      burst, and on your turn after that, it deals damage in a 15-foot-radius
-      burst. The DC is Dexterity-based.</p>
+      for a negative blast).</p><p>On your next turn, the singularity deals
+      damage in a 10-foot-radius burst, and on your turn after that, it deals
+      damage in a 15-foot-radius burst. The DC is Dexterity-based.</p>
+  sources:
+    - id: PZO9461
+      pages: '7'
   subType: classFeat
+  tags:
+    - Form Infusion
+    - Void Element
 type: feat

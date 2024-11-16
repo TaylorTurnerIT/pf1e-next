@@ -1,12 +1,13 @@
 _id: albKb3GTBSu9LzNg
 _key: '!items!albKb3GTBSu9LzNg'
+folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Shift Earth
 system:
   abilityType: sp
   actions:
     - _id: cyjs58k7cv6wq6bs
-      actionType: save
+      actionType: spellsave
       activation:
         type: standard
         unchained:
@@ -17,6 +18,9 @@ system:
         units: ft
         value: '30'
       save:
+        dc: >-
+          10[Base] + 4[Level] +
+          @abilities.con.mod[Con]
         description: see text
         type: ref
       target:
@@ -28,18 +32,25 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> earth; <b>Type</b> utility (Sp); <b>Level</b> 4;
-      <b>Burn</b> 0<br><b>Prerequisite</b> kinetic cover<br><b>Saving Throw</b>
-      see text; <b>SR</b> no</p>
-
-      <p>As a standard action, you can push or pull a 5-foot cube of earth or
-      unworked stone within 30 feet, moving the cube 5 feet in any direction.
-      You can create raised platforms, stairs up a cliff, holes, or other useful
-      features. This doesn’t cause the earth to float in the air, although in
-      areas with plenty of earth, you can move a cube upward, creating a short
-      pillar.</p>
-
-      <p>If you move the earth beneath a creature’s feet, it can attempt a DC 20
-      Reflex save to leap elsewhere and avoid moving along with the earth.</p>
+      <p><strong>Element</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.r3WmhyQ79ll1a7G4]{earth};
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
+      cover}<br /><strong>Saving Throw</strong> see text; <strong>SR</strong>
+      no</p><hr /><p>As a standard action, you can push or pull a 5-foot cube of
+      earth or unworked stone within 30 feet, moving the cube 5 feet in any
+      direction. You can create raised platforms, stairs up a cliff, holes, or
+      other useful features. This doesn’t cause the earth to float in the air,
+      although in areas with plenty of earth, you can move a cube upward,
+      creating a short pillar.</p><p>If you move the earth beneath a creature’s
+      feet, it can attempt a DC 20 Reflex save to leap elsewhere and avoid
+      moving along with the earth.</p>
+  sources:
+    - id: PZO1132
+      pages: '26'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Earth Element
 type: feat

@@ -1,17 +1,21 @@
 _id: OwQ9d1SzrgwCs1oj
 _key: '!items!OwQ9d1SzrgwCs1oj'
+folder: Wmw8S3cWdTIJTabj
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Thundering Infusion
 system:
   actions:
     - _id: 6rbx5bbjiuq3dx3r
-      actionType: save
+      actionType: spellsave
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
       save:
+        dc: >-
+          10[Base] + 1[Level] +
+          @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
   associations:
@@ -19,12 +23,21 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> air; <b>Type</b> substance infusion; <b>Level</b> 1;
-      <b>Burn</b> 1<br><b>Associated Blasts</b> electric,
-      thunderstorm<br><b>Saving Throw</b> Fortitude negates</p>
-
-      <p>Your lightning brings with it a peal of thunder. Whenever your infused
-      blast hits a foe and penetrates spell resistance, that foe becomes
-      deafened, even if the blast doesn’t deal damage.</p>
+      <p><strong>Element</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
+      <strong>Type</strong> substance infusion; <strong>Level</strong> 1;
+      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric},
+      @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}<br
+      /><strong>Saving Throw</strong> Fortitude negates</p><hr /><p>Your
+      lightning brings with it a peal of thunder. Whenever your infused blast
+      hits a foe and penetrates spell resistance, that foe becomes deafened,
+      even if the blast doesn’t deal damage.</p>
+  sources:
+    - id: PZO1132
+      pages: '22'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Air Element
 type: feat

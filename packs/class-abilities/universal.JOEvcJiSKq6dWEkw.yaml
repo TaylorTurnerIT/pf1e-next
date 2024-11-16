@@ -1,0 +1,89 @@
+_id: JOEvcJiSKq6dWEkw
+_key: '!items!JOEvcJiSKq6dWEkw'
+folder: MgyP0cOlYHXQtXgS
+img: systems/pf1/icons/skills/violet_28.jpg
+name: Universal
+system:
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><em>The following wild talents are available to all
+      kineticists.</em></p><p><strong>Class Skills: </strong>N/A</p><h3>Wild
+      Talents</h3><p><strong>Simple Blast</strong>—N/A</p><p><strong>Composite
+      Blasts</strong>—N/A</p><p><strong>Defense</strong>—N/A</p>
+      <h3>Infusions and Utility Talents</h3>
+      <ul><li>1st—@UUID[Compendium.pf1.class-abilities.Item.e4F2gMzv9CwjBZqv]{draining
+      infusion},
+      @UUID[Compendium.pf1.class-abilities.Item.poEUzzjCcYfWjEHA]{elemental
+      whispers},
+      @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
+      range},
+      @UUID[Compendium.pf1.class-abilities.Item.CQodaSz6k3JZzgyf]{infernal
+      bargain},
+      @UUID[Compendium.pf1.class-abilities.Item.qs6igzxCTQjadGF5]{kinetic awe},
+      @UUID[Compendium.pf1.class-abilities.Item.nt1WGEuycyBpCuYk]{kinetic
+      blade},
+      @UUID[Compendium.pf1.class-abilities.Item.WIuK3TrL71Oc5wD0]{kinetic
+      dissolution},
+      @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic fist},
+      @UUID[Compendium.pf1.class-abilities.Item.OSBiwh2FHF3SLlw0]{mesmerizing
+      elementalist},
+      @UUID[Compendium.pf1.class-abilities.Item.6Cb9VX1z3dcEXzxD]{nine-tailed
+      kineticist},
+      @UUID[Compendium.pf1.class-abilities.Item.Fco6DxlXEWyW90YF]{skilled
+      kineticist},
+      @UUID[Compendium.pf1.class-abilities.Item.pcFAPkuQYXfIoIUE]{tengu blade
+      lore}, @UUID[Compendium.pf1.class-abilities.Item.Es9ZSosCXfOKwfWa]{venom
+      speaker}</li><li>2nd—@UUID[Compendium.pf1.class-abilities.Item.IPoirRTstGb7fZZ4]{blade
+      rush}, @UUID[Compendium.pf1.class-abilities.Item.HYPYSqmiBCV2wIxv]{focused
+      blast},
+      @UUID[Compendium.pf1.class-abilities.Item.FfAx2KioyFeYVI0w]{kundalini
+      infusion},
+      @UUID[Compendium.pf1.class-abilities.Item.wCMEuH1GmtYfyw9m]{past life
+      evoker},
+      @UUID[Compendium.pf1.class-abilities.Item.ODKtlYuEUzzXiWTL]{skilled
+      kineticist, greater},
+      @UUID[Compendium.pf1.class-abilities.Item.qus0I2oMjXJJll6G]{spindle},
+      @UUID[Compendium.pf1.class-abilities.Item.8FyDZRO9tQPmvnkL]{venom
+      admixture}</li><li>3rd—@UUID[Compendium.pf1.class-abilities.Item.kaB6R8qXKoOZ95Lr]{elemental
+      grip},
+      @UUID[Compendium.pf1.class-abilities.Item.9vOeCMi7U5K9iR3K]{elemental
+      trap},
+      @UUID[Compendium.pf1.class-abilities.Item.0KEL5KiYJ7T8dv1l]{elemental
+      whispers, greater},
+      @UUID[Compendium.pf1.class-abilities.Item.4lNgChxjExmqUpwP]{extreme
+      range}, @UUID[Compendium.pf1.class-abilities.Item.pOgl1vGzDbwSPvlk]{flurry
+      of blasts},
+      @UUID[Compendium.pf1.class-abilities.Item.6Dbps70vJNcDruqQ]{kinetic
+      restoration},
+      @UUID[Compendium.pf1.class-abilities.Item.bYP0k1103HwPoCjr]{kinetic whip},
+      @UUID[Compendium.pf1.class-abilities.Item.MTAA0R6INzvdLQs4]{mobile blast},
+      @UUID[Compendium.pf1.class-abilities.Item.ZJ70N20O57K9WTLy]{snake},
+      @UUID[Compendium.pf1.class-abilities.Item.GUc0pvmrCvmYIRRM]{stylish
+      infusion}</li><li>4th—@UUID[Compendium.pf1.class-abilities.Item.v4QMlpULGkg7KL8s]{expanded
+      defense},
+      @UUID[Compendium.pf1.class-abilities.Item.Gqo2HXbYMeF43B6l]{venom
+      infusion}</li><li>5th—@UUID[Compendium.pf1.class-abilities.Item.43BY1R9hJFOyST98]{blade
+      whirlwind},
+      @UUID[Compendium.pf1.class-abilities.Item.Ah0k65fajVE804wu]{grappling
+      infusion},
+      @UUID[Compendium.pf1.class-abilities.Item.n58pFUeWWGNyOSYy]{kinetic form},
+      @UUID[Compendium.pf1.class-abilities.Item.ZEjDTuTGaSUXZ1RP]{spark of
+      life},
+      @UUID[Compendium.pf1.class-abilities.Item.GUWkXys0fsFEx33D]{wall}</li><li>6th—@UUID[Compendium.pf1.class-abilities.Item.HQgbqhlaaG9LFJFS]{ride
+      the blast},
+      @UUID[Compendium.pf1.class-abilities.Item.H9Z3uejN1lKRABWV]{whip
+      hurricane}</li><li>7th—@UUID[Compendium.pf1.class-abilities.Item.6LPBy0RjflHLPi96]{shepherd
+      of souls},
+      @UUID[Compendium.pf1.class-abilities.Item.zJmfMLrARxxUrxcK]{venom
+      infusion,
+      greater}</li><li>8th—@UUID[Compendium.pf1.class-abilities.Item.n6l3NLmO8RU6MuN5]{elemental
+      exile},
+      @UUID[Compendium.pf1.class-abilities.Item.au4nrzixAm91TYoI]{reverse
+      shift}</li><li>9th—N/A</li></ul>
+  subType: classFeat
+  tags:
+    - Kineticist Element
+type: feat
