@@ -386,7 +386,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     if (utils.isEmpty(entry.flags)) delete entry.flags;
   }
 
-  // Remove top-level keys not part of Foundry's core data model
+  // Remove Actor/Item top-level keys not part of Foundry's core data model
   // For usual documents, this is enforced by Foundry. For inventoy items, it is not.
   const allowedCoreFields = [
     "name",
@@ -400,6 +400,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     "prototypeToken",
     "_id",
     "_key",
+    "_stats",
     "folder",
   ];
 
