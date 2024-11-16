@@ -41,3 +41,23 @@ export async function readJSON(path) {
   }
   return JSON.parse(data);
 }
+
+/**
+ * readdir() but always returns posix paths
+ *
+ * @param {string} path
+ * @param {object} [options]
+ * @param {boolean} [options.recursive]
+ */
+export async function readdir(path, { recursive = false } = {}) {
+  try {
+    const results = await fsp.readdir(path, { recursive });
+    if (process.platform === "win32") {
+      return results.map((p) => p.replaceAll("\\", "/"));
+    }
+    return results;
+  } catch (err) {
+    //console.error(err); // Happens when the folder doesn't exist, we don't care
+    return [];
+  }
+}

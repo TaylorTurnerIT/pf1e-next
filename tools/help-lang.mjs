@@ -1,10 +1,10 @@
 import fsp from "node:fs/promises";
 import fs from "node:fs";
 import url from "node:url";
-import path from "node:path";
+import path from "node:path/posix";
 import yargs from "yargs";
 
-import { mkdir, readJSON } from "./lib.mjs";
+import { mkdir, readdir, readJSON } from "./lib.mjs";
 
 const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
 const __filename = url.fileURLToPath(import.meta.url);
@@ -39,7 +39,7 @@ if (process.argv[1] === __filename) {
  * @returns {Promise<{values: {language: string, content: Translation}[], errors: LanguageFileError[]}>} - An array of objects containing their language and their file's content
  */
 export async function buildLanguageFiles({ logger = console } = {}) {
-  const baseFileNames = await fsp.readdir(langSource);
+  const baseFileNames = await readdir(langSource);
   const languageFiles = baseFileNames.filter((fileName) => fileName.endsWith(".json"));
   const baseImageFiles = await getImageData();
   const languagePromises = languageFiles.map((fileName) =>
@@ -54,7 +54,7 @@ export async function buildLanguageFiles({ logger = console } = {}) {
 
 async function getImageData() {
   // Treat English image files as canonical source, map wiki path to localisation path
-  const enHelpImageDirectory = await fsp.readdir("help/en/img");
+  const enHelpImageDirectory = await readdir("help/en/img");
   const imageFileExtensions = [".jpg", ".webp"];
   return enHelpImageDirectory
     .filter((file) => imageFileExtensions.some((extension) => file.endsWith(extension)))
@@ -85,11 +85,12 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
 
     let helpFiles;
     try {
-      const path = `help/${language}/`;
-      helpFiles =
-        (await fsp.readdir(path, { recursive: true }))
-          ?.filter((f) => f.endsWith(".md"))
-          .map((f) => path.resolve(path, f)) ?? [];
+      const basePath = `help/${language}/`;
+      let files = await readdir(basePath, { recursive: true });
+      files ??= [];
+      helpFiles = files
+        .filter((f) => f.endsWith(".md")) // Only MD
+        .map((f) => path.join(basePath, f)); // Include base path
     } catch {
       helpFiles = [];
       //logger.info(`No help files for language "${language}"`);
@@ -98,11 +99,15 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
     const helpStrings = await Promise.all(
       helpFiles.map(async (helpFile) => {
         const text = await fsp.readFile(helpFile, "utf8");
+        helpFile = helpFile
+          .replace(`help/${language}/`, "Help/") // Replace initial path
+          .replace(".md", ""); // Omit extension
 
-        const jsonPath = `PF1.${helpFile.replace(".md", "").replace(`help/${language}/`, "Help/")}`;
+        const jsonPath = `PF1.${helpFile}`;
         return [jsonPath, text];
       })
     );
+
     helpStrings.forEach(([jsonPath, jsonValue]) => (rawJson[jsonPath] = jsonValue));
 
     if (language === "en") {
@@ -110,7 +115,7 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
       baseImageFiles.forEach(({ jsonPath, jsonValue }) => (rawJson[jsonPath] = jsonValue));
     } else if (fs.existsSync(`help/${language}/img`)) {
       // Insert localised images by their wiki format path
-      const files = await fsp.readdir(`help/${language}/img`);
+      const files = await readdir(`help/${language}/img`);
       files
         .filter((file) => baseImageFiles.find(({ fileName }) => file === fileName) !== undefined)
         .forEach((imageFile) => {
