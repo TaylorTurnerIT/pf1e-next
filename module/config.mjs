@@ -2752,6 +2752,7 @@ export const creatureSubtypes = /** @type {const} */ ({
   grippli: "PF1.CreatureSubTypes.grippli",
   halfling: "PF1.CreatureSubTypes.halfling",
   hive: "PF1.CreatureSubTypes.hive",
+  herald: "PF1.CreatureSubTypes.herald",
   human: "PF1.CreatureSubTypes.human",
   incorporeal: "PF1.CreatureSubTypes.incorporeal",
   inevitable: "PF1.CreatureSubTypes.inevitable",
