@@ -1,0 +1,69 @@
+_id: Yt771fPXLUJjbsil
+_key: '!items!Yt771fPXLUJjbsil'
+folder: t9ghn3BGOevuTPKH
+img: systems/pf1/icons/spells/wind-red-2.jpg
+name: Plasma Blast
+system:
+  abilityType: sp
+  actions:
+    - _id: AYyi5nnIFh3dphOP
+      ability:
+        attack: dex
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - bludgeoning
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - fire
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '2'
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong>
+      air,
+      fire;
+      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air blast},
+      @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire
+      blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>
+      half bludgeoning, half fire</p><hr /><p>You launch a gust of air and then
+      use your fire to superheat the gust into plasma just as it strikes a
+      single foe.</p>
+  sources:
+    - id: PZO1132
+      pages: '16'
+  subType: classFeat
+  tags:
+    - Composite Blast
+    - Air Element
+    - Fire Element
+type: feat

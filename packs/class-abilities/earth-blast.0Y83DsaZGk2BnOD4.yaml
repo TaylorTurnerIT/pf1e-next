@@ -1,0 +1,117 @@
+_id: 0Y83DsaZGk2BnOD4
+_key: '!items!0Y83DsaZGk2BnOD4'
+folder: aFRC2yEnNJ6BUx24
+img: systems/pf1/icons/spells/rock-sky-3.jpg
+name: Earth Blast
+system:
+  abilityType: sp
+  actions:
+    - _id: XqrfyESpPx7mewlK
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
+              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow]
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Use (Bludgeoning)
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: eZkGQyJf1WAXYRFq
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
+              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow]
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Use (Piercing)
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: v9HqK7HQ6k1R09t5
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
+              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow]
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Use (Slashing)
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '0'
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong>
+      earth;
+      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> physical;
+      <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr /><p>You
+      shape earth into clumps or shards and send them flying at a foe.</p>
+  sources:
+    - id: PZO1132
+      pages: '15'
+  subType: classFeat
+  tags:
+    - Simple Blast
+    - Earth Element
+type: feat

@@ -1,0 +1,142 @@
+_id: nI1EC4e6FSmllJzj
+_key: '!items!nI1EC4e6FSmllJzj'
+folder: t9ghn3BGOevuTPKH
+img: systems/pf1/icons/spells/leaf-orange-3.jpg
+name: Autumn Blast
+system:
+  abilityType: sp
+  actions:
+    - _id: Az3wsgg4VQmus0RE
+      ability:
+        attack: dex
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (floor(min(@resources.classFeat_burn.value, floor(@class.level /
+              3)) / 2))[Elemental Overflow]
+            types:
+              - bludgeoning
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Use (Bludgeoning/Piercing)
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: W3La7MJsX9e4iTAw
+      ability:
+        attack: dex
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - bludgeoning
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - slashing
+      duration:
+        units: inst
+      name: Use (Bludgeoning/Slashing)
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: dBuPk4CcexYK9LDU
+      ability:
+        attack: dex
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - piercing
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
+              (min(@resources.classFeat_burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
+            types:
+              - slashing
+      duration:
+        units: inst
+      name: Use (Piercing/Slashing)
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '2'
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong>
+      earth,
+      wood;
+      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth blast},
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood
+      blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>
+      any two of bludgeoning, piercing, and slashing (half each)</p><hr /><p>A
+      burst of fallen leaves and earthy decay batters a single foe.</p>
+  sources:
+    - id: PZO1140
+      pages: '58'
+    - id: PZO9461
+      pages: '8'
+  subType: classFeat
+  tags:
+    - Composite Blast
+    - Earth Element
+    - Wood Element
+type: feat

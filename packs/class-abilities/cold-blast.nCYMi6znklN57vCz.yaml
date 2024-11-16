@@ -3,7 +3,7 @@ _key: '!items!nCYMi6znklN57vCz'
 _stats:
   coreVersion: '12.331'
 img: icons/magic/water/projectiles-ice-explosion.webp
-name: Cold Blast
+name: Cold Blast (WIZ)
 system:
   abilityType: su
   actions:

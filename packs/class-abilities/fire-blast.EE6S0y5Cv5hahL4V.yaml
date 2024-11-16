@@ -1,0 +1,62 @@
+_id: EE6S0y5Cv5hahL4V
+_key: '!items!EE6S0y5Cv5hahL4V'
+folder: aFRC2yEnNJ6BUx24
+img: systems/pf1/icons/spells/fireball-red-3.jpg
+name: Fire Blast
+system:
+  abilityType: sp
+  actions:
+    - _id: IcxBiDiQNCohXWK3
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 0.5
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              floor(@class.level / 3)) * 2)[Elemental Overflow]
+            types:
+              - fire
+      duration:
+        units: inst
+      name: Use
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      range:
+        units: ft
+        value: '30'
+      touch: true
+      uses:
+        autoDeductChargesCost: '0'
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong>
+      fire;
+      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> energy;
+      <strong>Damage</strong> fire</p><hr /><p>You unleash a gout of flickering
+      fire to burn a single foe.</p>
+  sources:
+    - id: PZO1132
+      pages: '15'
+  subType: classFeat
+  tags:
+    - Simple Blast
+    - Fire Element
+type: feat
