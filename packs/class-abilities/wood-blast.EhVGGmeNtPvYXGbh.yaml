@@ -1,5 +1,7 @@
 _id: EhVGGmeNtPvYXGbh
 _key: '!items!EhVGGmeNtPvYXGbh'
+_stats:
+  coreVersion: '12.331'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Wood Blast
@@ -101,12 +103,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element
-      </strong>wood;
-      <strong>Type </strong>simple blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr /><p>You
-      lash out with boughs, vines, or a deluge of stinging blooms.</p>
+      <p><strong>Element </strong>wood; <strong>Type </strong>simple blast (Sp);
+      <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast
+      Type</strong> physical; <strong>Damage</strong> bludgeoning, piercing, or
+      slashing</p><hr /><p>You lash out with boughs, vines, or a deluge of
+      stinging blooms.</p>
   sources:
     - id: PZO1140
       pages: '61'

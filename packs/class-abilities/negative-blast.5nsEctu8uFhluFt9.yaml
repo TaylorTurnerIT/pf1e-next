@@ -1,5 +1,7 @@
 _id: 5nsEctu8uFhluFt9
 _key: '!items!5nsEctu8uFhluFt9'
+_stats:
+  coreVersion: '12.331'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/rip-acid-1.jpg
 name: Negative Blast
@@ -46,14 +48,12 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> energy;
-      <strong>Damage</strong> negative energy</p><hr /><p>You blast your foe
-      with negative energy. This blast and its composite blasts never heal
-      creatures, even if they would normally be healed by negative energy
-      (though such creatures still take no damage).</p>
+      <p><strong>Element</strong> void; <strong>Type</strong> simple blast (Sp);
+      <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast
+      Type</strong> energy; <strong>Damage</strong> negative energy</p><hr
+      /><p>You blast your foe with negative energy. This blast and its composite
+      blasts never heal creatures, even if they would normally be healed by
+      negative energy (though such creatures still take no damage).</p>
   sources:
     - id: PZO9461
       pages: '7'

@@ -21,6 +21,7 @@ system:
             Blast—injury; save Fort; frequency 1/round for 6 rounds; effect 1d2
             damage to the chosen ability score; cure 2 consecutive saves.
       save:
+        dc: 10 + 7[Level] + @abilities.con.mod
         description: Fortitude negates
         type: fort
       uses:

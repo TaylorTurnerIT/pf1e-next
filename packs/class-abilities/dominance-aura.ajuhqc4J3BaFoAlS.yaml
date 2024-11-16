@@ -8,7 +8,6 @@ system:
   abilityType: su
   actions:
     - _id: xd7kbg4svmfvre6d
-      actionType: save
       activation:
         type: standard
         unchained:
@@ -17,14 +16,29 @@ system:
       duration:
         units: minute
         value: '1'
-      name: Use
+      name: Activate
       range:
         units: personal
+      target:
+        value: self
+    - _id: wnK5xpPWA1ZhKuqR
+      actionType: save
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: round
+        value: '1'
+      name: Command
+      range:
+        units: seeText
       save:
+        dc: 10 + floor(@class.level / 2) + @abilities.wis.mod
         description: Will negates
         type: will
       target:
-        value: self
+        value: One Target
   associations:
     classes:
       - Warpriest

@@ -1,5 +1,7 @@
 _id: NmJtPUtpCehLUcQh
 _key: '!items!NmJtPUtpCehLUcQh'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/vines-plain-3.jpg
 name: Verdant Blast
@@ -76,11 +78,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
-      element (wood),
+      <p><strong>Element</strong> wood; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong> primary element (wood),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (wood)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> bludgeoning, piercing, slashing, and optionally

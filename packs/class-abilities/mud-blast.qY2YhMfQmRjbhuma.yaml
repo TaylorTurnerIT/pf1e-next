@@ -1,5 +1,7 @@
 _id: qY2YhMfQmRjbhuma
 _key: '!items!qY2YhMfQmRjbhuma'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Mud Blast
@@ -41,11 +43,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth,
-      water;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth, water; <strong>Type</strong> composite
+      blast (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth blast},
       @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>

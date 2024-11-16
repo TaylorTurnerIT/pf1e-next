@@ -1,5 +1,7 @@
 _id: TdoM8rKDS3FtmY81
 _key: '!items!TdoM8rKDS3FtmY81'
+_stats:
+  coreVersion: '12.331'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Telekinetic Blast
@@ -101,14 +103,13 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr /><p>You
-      throw a nearby unattended object at a single foe as a ranged attack. The
-      object must weigh no more than 5 pounds per kineticist level you possess.
-      If the attack hits, the target and the thrown object each take the blast's
+      <p><strong>Element</strong> aether; <strong>Type</strong> simple blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      0</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>
+      bludgeoning, piercing, or slashing</p><hr /><p>You throw a nearby
+      unattended object at a single foe as a ranged attack. The object must
+      weigh no more than 5 pounds per kineticist level you possess. If the
+      attack hits, the target and the thrown object each take the blast's
       damage. Since the object is enfolded in strands of aether, even if you use
       this power on a magic weapon or other unusual object, the attack doesn't
       use any of the magic weapon's bonuses or effects; it simply deals your

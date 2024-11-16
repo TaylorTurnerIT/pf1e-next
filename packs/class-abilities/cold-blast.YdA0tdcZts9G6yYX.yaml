@@ -48,12 +48,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element
-      </strong>water;
-      <strong>Type </strong>simple blast (Sp); <strong>Level </strong>-;
-      <strong>Burn </strong>0</p><p><strong>Blast Type </strong>energy;
-      <strong>Damage </strong>cold</p><hr /><p>You emit a beam of utter cold to
-      freeze a single foe.</p>
+      <p><strong>Element </strong>water; <strong>Type </strong>simple blast
+      (Sp); <strong>Level </strong>-; <strong>Burn
+      </strong>0</p><p><strong>Blast Type </strong>energy; <strong>Damage
+      </strong>cold</p><hr /><p>You emit a beam of utter cold to freeze a single
+      foe.</p>
   sources:
     - id: PZO1132
       pages: '15'

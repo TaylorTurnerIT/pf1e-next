@@ -1,5 +1,7 @@
 _id: slnExrWBqj4EAvWg
 _key: '!items!slnExrWBqj4EAvWg'
+_stats:
+  coreVersion: '12.331'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/rip-jade-1.jpg
 name: Positive Blast
@@ -46,16 +48,14 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> energy;
-      <strong>Damage</strong> positive energy</p><hr /><p>You blast your foe
-      with positive energy. The positive energy damage from positive blast and
-      its composites harms only undead and other creatures harmed by positive
-      energy. It never heals creatures, even if they would be healed by positive
-      energy, but it damages haunts and deals full damage to incorporeal
-      undead.</p>
+      <p><strong>Element</strong> wood; <strong>Type</strong> simple blast (Sp);
+      <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast
+      Type</strong> energy; <strong>Damage</strong> positive energy</p><hr
+      /><p>You blast your foe with positive energy. The positive energy damage
+      from positive blast and its composites harms only undead and other
+      creatures harmed by positive energy. It never heals creatures, even if
+      they would be healed by positive energy, but it damages haunts and deals
+      full damage to incorporeal undead.</p>
   sources:
     - id: PZO1140
       pages: '60'

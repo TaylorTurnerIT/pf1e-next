@@ -1,5 +1,7 @@
 _id: Yt771fPXLUJjbsil
 _key: '!items!Yt771fPXLUJjbsil'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/wind-red-2.jpg
 name: Plasma Blast
@@ -47,11 +49,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air,
-      fire;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air, fire; <strong>Type</strong> composite
+      blast (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air blast},
       @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>

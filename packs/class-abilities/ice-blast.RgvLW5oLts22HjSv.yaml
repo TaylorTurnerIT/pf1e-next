@@ -1,5 +1,7 @@
 _id: RgvLW5oLts22HjSv
 _key: '!items!RgvLW5oLts22HjSv'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/ice-blue-3.jpg
 name: Ice Blast
@@ -47,11 +49,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
-      element (water),
+      <p><strong>Element</strong> water; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong> primary element (water),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (water)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> half piercing, half cold</p><hr /><p>You shoot a

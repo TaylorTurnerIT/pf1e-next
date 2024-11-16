@@ -1,5 +1,7 @@
 _id: UFCJLtUflZ8HQwzs
 _key: '!items!UFCJLtUflZ8HQwzs'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/link-spirit-3.jpg
 name: Force Blast
@@ -46,11 +48,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
-      element (aether),
+      <p><strong>Element</strong> aether; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong> primary element (aether),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (aether)</p><p><strong>Blast Type</strong> energy;
       <strong>Damage</strong> force (see text)</p><hr /><p>You throw a burst of

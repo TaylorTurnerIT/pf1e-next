@@ -1,5 +1,7 @@
 _id: PEJdja2ThXXArdbd
 _key: '!items!PEJdja2ThXXArdbd'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/fog-orange-3.jpg
 name: Sandstorm Blast
@@ -42,11 +44,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air,
-      earth;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air, earth; <strong>Type</strong> composite
+      blast (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air blast},
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>

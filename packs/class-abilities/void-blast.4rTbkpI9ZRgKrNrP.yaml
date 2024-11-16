@@ -1,5 +1,7 @@
 _id: 4rTbkpI9ZRgKrNrP
 _key: '!items!4rTbkpI9ZRgKrNrP'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/rip-sky-3.jpg
 name: Void Blast
@@ -47,11 +49,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
-      element (void),
+      <p><strong>Element</strong> void; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong> primary element (void),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (void)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> half bludgeoning, half negative energy</p><hr

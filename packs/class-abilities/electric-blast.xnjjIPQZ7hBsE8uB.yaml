@@ -1,5 +1,7 @@
 _id: xnjjIPQZ7hBsE8uB
 _key: '!items!xnjjIPQZ7hBsE8uB'
+_stats:
+  coreVersion: '12.331'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/lighting-sky-1.jpg
 name: Electric Blast
@@ -46,12 +48,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> energy;
-      <strong>Damage</strong> electricity</p><hr /><p>You shoot an arc of
-      electricity to shock a single foe.</p>
+      <p><strong>Element</strong> air; <strong>Type</strong> simple blast (Sp);
+      <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast
+      Type</strong> energy; <strong>Damage</strong> electricity</p><hr /><p>You
+      shoot an arc of electricity to shock a single foe.</p>
   sources:
     - id: PZO1132
       pages: '15'

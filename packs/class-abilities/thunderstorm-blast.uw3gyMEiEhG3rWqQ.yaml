@@ -1,5 +1,7 @@
 _id: uw3gyMEiEhG3rWqQ
 _key: '!items!uw3gyMEiEhG3rWqQ'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/lightning-blue-3.jpg
 name: Thunderstorm Blast
@@ -47,11 +49,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
-      element (air),
+      <p><strong>Element</strong> air; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong> primary element (air),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (air)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> half bludgeoning, half electricity</p><hr /><p>You

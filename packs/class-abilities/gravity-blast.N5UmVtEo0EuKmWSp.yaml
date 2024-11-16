@@ -1,5 +1,7 @@
 _id: N5UmVtEo0EuKmWSp
 _key: '!items!N5UmVtEo0EuKmWSp'
+_stats:
+  coreVersion: '12.331'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/rip-magenta-2.jpg
 name: Gravity Blast
@@ -41,12 +43,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> bludgeoning</p><hr /><p>You manipulate gravity to
-      distort and buffet your foe's body.</p>
+      <p><strong>Element</strong> void; <strong>Type</strong> simple blast (Sp);
+      <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast
+      Type</strong> physical; <strong>Damage</strong> bludgeoning</p><hr
+      /><p>You manipulate gravity to distort and buffet your foe's body.</p>
   sources:
     - id: PZO9461
       pages: '7'

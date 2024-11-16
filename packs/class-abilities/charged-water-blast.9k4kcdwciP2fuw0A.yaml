@@ -1,5 +1,7 @@
 _id: 9k4kcdwciP2fuw0A
 _key: '!items!9k4kcdwciP2fuw0A'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/ice-sky-3.jpg
 name: Charged Water Blast
@@ -47,11 +49,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air,
-      water;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air, water; <strong>Type</strong> composite
+      blast (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric
       blast}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>

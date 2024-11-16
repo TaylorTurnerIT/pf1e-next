@@ -1,5 +1,7 @@
 _id: RPpRx5PCFJqHJgr2
 _key: '!items!RPpRx5PCFJqHJgr2'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/fog-blue-3.jpg
 name: Winter Blast
@@ -119,11 +121,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water,
-      wood;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water, wood; <strong>Type</strong> composite
+      blast (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.YdA0tdcZts9G6yYX]{cold blast},
       @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>

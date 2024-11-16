@@ -1,5 +1,7 @@
 _id: DzHcp9OvZsDzI0mo
 _key: '!items!DzHcp9OvZsDzI0mo'
+_stats:
+  coreVersion: '12.331'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/enchant-sky-3.jpg
 name: Metal Blast
@@ -101,11 +103,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
-      element (earth),
+      <p><strong>Element</strong> earth; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong> primary element (earth),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (earth)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr /><p>You
