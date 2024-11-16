@@ -51,7 +51,7 @@ system:
           shared.reject = true;
         }
   size: sm
-  slot: chest
+  slot: neck
   sources:
     - id: PZO1110
       pages: '505'
