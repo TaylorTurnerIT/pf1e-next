@@ -2,6 +2,7 @@ _id: ikH0TGHH16sFSJL6
 _key: '!items!ikH0TGHH16sFSJL6'
 _stats:
   coreVersion: '12.331'
+folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Improved Fire Steed
 system:
@@ -11,12 +12,19 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong> <a
-      href="https://aonprd.com/KineticistTalentsDisplay.aspx?ItemName=Fire%20Steed">fire
-      steed</a></p><p>When using fire steed, the mount’s fire resistance
+      <p><strong>Element</strong>
+      fire;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.GgPeOYI0CyqvXhb6]{fire
+      steed}</p><hr /><p>When using fire steed, the mount’s fire resistance
       increases to 20 and its speed increases by an additional 10 feet. The
       mount can move over lava without difficulty or a decrease in speed.</p>
+  sources:
+    - id: PZO9494
+      pages: '29'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Fire Element
 type: feat

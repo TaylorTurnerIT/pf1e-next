@@ -28,7 +28,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.tr6KU8PdeppXLy9F]{fire};
+      fire;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
       <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> Fortitude
       negates; see text; <strong>SR</strong> no</p><hr /><p>You transform a
