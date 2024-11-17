@@ -2,28 +2,53 @@ _id: LLcfbms3WUT56Ke1
 _key: '!items!LLcfbms3WUT56Ke1'
 _stats:
   coreVersion: '12.331'
+folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Foxfire
 system:
   abilityType: sp
+  actions:
+    - _id: d69s7AgpFAAN6rz8
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> fire, wood; <b>Type</b> utility (Sp); <b>Level</b> 2;
-      <b>Burn</b> 0<br><b>Prerequisite</b> fire blast or positive
-      blast<br><b>Saving Throw</b> none; <b>SR</b> yes</p>
-
-      <p>You surround a creature with glowing flames that outline it, as per
-      @Compendium[pf1.spells.bl71og1gklwncmt7]{Faerie Fire}. If you use foxfire
-      with positive energy, the flames don’t give off heat. If you use it with
-      fire, the flames still aren’t hot enough to deal damage immediately, but
-      the illuminated creature counts as being under the effects of severe heat
-      and must succeed at a Fortitude save against nonlethal damage after 10
-      minutes.</p>
-
-      <p>A creature can extinguish the foxfire automatically as a full-round
-      action.</p>
+      <p><strong>Element</strong>
+      fire,
+      wood;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 2;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire blast} or
+      @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
+      blast}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr /><p>You surround a creature with glowing flames that outline
+      it, as per @UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire}. If
+      you use foxfire with positive energy, the flames don’t give off heat. If
+      you use it with fire, the flames still aren’t hot enough to deal damage
+      immediately, but the illuminated creature counts as being under the
+      effects of severe heat and must succeed at a Fortitude save against
+      nonlethal damage after 10 minutes.</p><p>A creature can extinguish the
+      foxfire automatically as a full-round action.</p>
+  sources:
+    - id: PZO1140
+      pages: '58'
+    - id: PZO9477
+      pages: '22'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Fire Element
+    - Wood Element
 type: feat

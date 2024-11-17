@@ -2,6 +2,7 @@ _id: LkD0Mc82KFrosngb
 _key: '!items!LkD0Mc82KFrosngb'
 _stats:
   coreVersion: '12.331'
+folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Cold Adaptation
 system:
@@ -11,11 +12,20 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> fire, water; <b>Type</b> utility (Sp); <b>Level</b> 1;
-      <b>Burn</b> 0</p>
-
-      <p>You are constantly protected by endure elements against cold
-      temperatures only. You gain cold resistance equal to twice your current
-      amount of burn.</p>
+      <p><strong>Element</strong>
+      fire,
+      water;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
+      <strong>Burn</strong> 0</p><hr /><p>You are constantly protected by
+      @UUID[Compendium.pf1.spells.Item.pau0ejk30fs1eebl]{endure elements}
+      against cold temperatures only. You gain cold resistance equal to twice
+      your current amount of burn.</p>
+  sources:
+    - id: PZO1132
+      pages: '24'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Fire Element
+    - Water Element
 type: feat

@@ -2,6 +2,7 @@ _id: NSS96ru73dkoRC9a
 _key: '!items!NSS96ru73dkoRC9a'
 _stats:
   coreVersion: '12.331'
+folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Heat Adaptation
 system:
@@ -11,12 +12,20 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> fire, water; <b>Type</b> utility (Sp); <b>Level</b> 1;
-      <b>Burn</b> 0</p>
-
-      <p>You are constantly protected by
-      @Compendium[pf1.spells.pau0ejk30fs1eebl]{Endure Elements} against hot
+      <p><strong>Element</strong>
+      fire,
+      water;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
+      <strong>Burn</strong> 0</p><hr /><p>You are constantly protected by
+      @UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure Elements} against hot
       temperatures only. You gain an amount of fire resistance equal to twice
       your current amount of burn.</p>
+  sources:
+    - id: PZO1132
+      pages: '25'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Fire Element
+    - Water Element
 type: feat

@@ -75,10 +75,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.8ByMgl2JF8eypYgc]{aether},
-      @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air},
-      @UUID[Compendium.pf1.class-abilities.Item.irq2NN75xZ8uIi8b]{void},
-      @UUID[Compendium.pf1.class-abilities.Item.h1n0Na5xSayi4x0M]{water};
+      aether,
+      air,
+      void,
+      water;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 6;
       <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> Fortitude
       partial; <strong>SR</strong> yes</p><hr /><p>You use aether to choke a

@@ -2,12 +2,16 @@ _id: 0NPPWtbVko8XeYXU
 _key: '!items!0NPPWtbVko8XeYXU'
 _stats:
   coreVersion: '12.331'
+folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Healing Burst
 system:
   abilityType: sp
   actions:
-    - _id: 8hf7r594qvvdol5y
+    - _id: rmHufnPtM6Njfim4
+      ability:
+        damage: con
+        damageMult: 0.5
       actionType: heal
       activation:
         type: standard
@@ -17,35 +21,115 @@ system:
       damage:
         parts:
           - formula: >-
-              floor(((ceil(@class.level / 2))d6 + floor(@abilities.con.mod / 2)
-              + min(@resources.classFeat_burn.value, floor(@class.level / 3) ) *
-              2) / 2)
+              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              floor(@class.level / 3)) * 2)[Elemental Overflow]
             types:
               - untyped
       duration:
         units: inst
-      name: Use
-      range:
-        units: ft
-        value: '30'
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use (Positive blast)
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
       target:
-        value: creatures in range
+        value: creatures within 30 feet
+    - _id: zlAHjgW44qPq5f5x
+      ability:
+        damage: con
+        damageMult: 0.5
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: >-
+              floor(((ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level
+              Bonus] + (min(@resources.classFeat_burn.value, floor(@class.level
+              / 3)) * 2)[Elemental Overflow]) / 2)
+      duration:
+        units: inst
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use (Physical blast)
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      target:
+        value: creatures within 30 feet
+    - _id: 3M7SPeCVsmUr2qfc
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: >-
+              floor(((ceil(@class.level / 2))d6 +
+              (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow] + (floor(@abilities.con.mod / 4))[1/4 CON
+              Mod]) / 2)
+            types:
+              - untyped
+      duration:
+        units: inst
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use (Energy blast)
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      target:
+        value: creatures within 30 feet
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> aether, void, water, wood; <b>Type</b> utility (Sp);
-      <b>Level</b> 4; <b>Burn</b> 1<br><b>Prerequisite</b> kinetic healer or
-      void healer<br><b>Saving Throw</b> none; <b>SR</b> yes</p>
-
-      <p>You use kinetic healer or void healer (whichever you have, or either if
-      you have both) to heal all creatures in a 30-foot radius around you.
-      Healing burst heals half as much damage as normal, unless your healing
-      amount is based on positive blast, in which case it heals the full amount.
-      Unlike kinetic healer, you must accept the burn yourself. This counts as
-      kinetic healer for the purpose of the kinetic chirurgeon archetype (the
-      17th-level metahealer ability heals the kinetic chirurgeon twice—once for
-      half and once for full).</p>
+      <p><strong>Element</strong>
+      aether,
+      void,
+      water,
+      wood;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
+      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
+      healer} or
+      @UUID[Compendium.pf1.class-abilities.Item.qMb5X1mUV9qqv7Lp]{void
+      healer}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr /><p>You use kinetic healer or void healer (whichever you have,
+      or either if you have both) to heal all creatures in a 30-foot radius
+      around you. Healing burst heals half as much damage as normal, unless your
+      healing amount is based on positive blast, in which case it heals the full
+      amount. Unlike kinetic healer, you must accept the burn yourself. This
+      counts as kinetic healer for the purpose of the kinetic chirurgeon
+      archetype (the 17th-level metahealer ability heals the kinetic chirurgeon
+      twice—once for half and once for full).</p>
+  sources:
+    - id: PZO1140
+      pages: '59'
+    - id: PZO9477
+      pages: '23'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Aether Element
+    - Void Element
+    - Water Element
+    - Wood Element
 type: feat
