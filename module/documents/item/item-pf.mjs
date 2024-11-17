@@ -62,6 +62,10 @@ export class ItemPF extends ItemBasePF {
      * Whether this item has actions.
      */
     hasActions: true,
+    /**
+     * Subtype name should be used as default name.
+     */
+    subtypeName: false,
   });
 
   /**

@@ -6,6 +6,9 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * Cybernetics, magic tattoos, necrografts, demonic implants, piercings, etc.
  */
 export class ItemImplantPF extends ItemPhysicalPF {
+  /** @inheritDoc */
+  static system = Object.freeze({ ...super.system, subtypeName: true });
+
   /** @override */
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);

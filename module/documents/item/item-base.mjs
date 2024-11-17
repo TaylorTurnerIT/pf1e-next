@@ -40,6 +40,42 @@ export class ItemBasePF extends Item {
   }
 
   /**
+   * Override to provide naming by subType potential.
+   *
+   * @override
+   * @param {object} context - Context where the name would be used
+   * @param {string} [context.type] - Type
+   * @param {Document|null} [context.parent] - Parent document
+   * @param {string|null} [context.pack] - Pack this would be within
+   * @returns {string}
+   * Synced with Foundry v12.331
+   */
+  static defaultName({ type, subType, parent, pack } = {}) {
+    const documentName = this.metadata.name;
+    let collection;
+    if (parent) collection = parent.getEmbeddedCollection(documentName);
+    else if (pack) collection = game.packs.get(pack);
+    else collection = game.collections.get(documentName);
+    const takenNames = new Set();
+    for (const document of collection) takenNames.add(document.name);
+    let baseNameKey = this.metadata.label;
+    if (type && this.hasTypeData) {
+      let typeNameKey;
+      if (subType && CONFIG.Item.documentClasses[type]?.system?.subtypeName) {
+        const key = `PF1.Subtypes.Item.${type}.${subType}.Single`;
+        if (game.i18n.has(key)) typeNameKey = key;
+      }
+      typeNameKey ||= CONFIG[documentName].typeLabels?.[type];
+      if (typeNameKey && game.i18n.has(typeNameKey)) baseNameKey = typeNameKey;
+    }
+    const baseName = game.i18n.localize(baseNameKey);
+    let name = baseName;
+    let index = 1;
+    while (takenNames.has(name)) name = `${baseName} (${++index})`;
+    return name;
+  }
+
+  /**
    * On-Create Operation
    *
    * Post-create processing so awaiting the original operation has all secondary updates completed when it returns.

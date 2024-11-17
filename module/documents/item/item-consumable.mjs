@@ -6,6 +6,9 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * For potions, wands, scrolls, drugs, etc.
  */
 export class ItemConsumablePF extends ItemPhysicalPF {
+  /** @inheritDoc */
+  static system = Object.freeze({ ...super.system, subtypeName: true });
+
   /**
    * @inheritDoc
    */

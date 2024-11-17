@@ -30,6 +30,16 @@ export class ItemCreateDialog extends FormApplication {
     return "systems/pf1/templates/widgets/item-create.hbs";
   }
 
+  getDefaultName(form = true) {
+    const formData =
+      form && this.form ? foundry.utils.expandObject(new FormDataExtended(this.form).object) : this.createData;
+
+    const type = formData.type;
+    const subType = formData.system?.subType;
+
+    return Item.implementation.defaultName({ type, subType, pack: this.pack, parent: this.parent });
+  }
+
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -108,6 +118,12 @@ export class ItemCreateDialog extends FormApplication {
       subtypes = Object.fromEntries(
         Object.entries(subtypes).sort(([key0, label0], [key1, label1]) => label0.localeCompare(label1, lang))
       );
+
+      if (!subtypes[this.createData.system.subType]) {
+        this.createData.system.subType = Object.keys(subtypes)[0];
+      }
+    } else {
+      this.createData.system.subType = undefined;
     }
 
     const types = Object.fromEntries(
@@ -125,7 +141,7 @@ export class ItemCreateDialog extends FormApplication {
     return {
       folders,
       name: createData.name,
-      defaultName: Item.implementation.defaultName(),
+      defaultName: this.getDefaultName(false),
       folder: createData.folder,
       hasFolders: Object.keys(folders).length > 0,
       type: createData.type,
@@ -142,6 +158,14 @@ export class ItemCreateDialog extends FormApplication {
     super.activateListeners(jq);
 
     this.form.querySelector("button.create-document").addEventListener("click", this._createItem.bind(this));
+
+    this.form
+      .querySelector("select[name='system.subType']")
+      ?.addEventListener("change", this._onTypeChange.bind(this), { passive: true });
+  }
+
+  _onTypeChange(_event) {
+    this.form.querySelector("input[name='name']").placeholder = this.getDefaultName();
   }
 
   _updateObject(event, formData) {
@@ -181,7 +205,7 @@ export class ItemCreateDialog extends FormApplication {
     await this.submit({ preventRender: true });
 
     let createData = this._updateCreationData(this.createData);
-    createData.name ||= Item.implementation.defaultName();
+    createData.name ||= this.getDefaultName(false);
     createData = new Item.implementation(createData).toObject();
 
     const options = {};

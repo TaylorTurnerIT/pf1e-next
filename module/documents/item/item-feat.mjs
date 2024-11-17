@@ -6,6 +6,9 @@ import { ItemPF } from "./item-pf.mjs";
  * Class features, feats, traits, templates, racial traits, etc.
  */
 export class ItemFeatPF extends ItemPF {
+  /** @inheritDoc */
+  static system = Object.freeze({ ...super.system, subtypeName: true });
+
   /**
    * @internal
    * @override

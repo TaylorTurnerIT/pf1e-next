@@ -286,17 +286,15 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const [categoryId, sectionId] = el.dataset.create?.split(".") ?? [];
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create);
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
+
     const type = createData.type || el.dataset.type;
     const subType = createData.system?.subType;
-    const typeName = game.i18n.localize(
-      subType ? `PF1.Subtypes.Item.${type}.${subType}.Single` : CONFIG.Item.typeLabels[type]
-    );
 
-    const newItem = new Item.implementation({ name: game.i18n.format("PF1.NewItem", { type: typeName }), type });
-    newItem.updateSource(createData);
+    createData.name = Item.implementation.defaultName({ type, subType });
+    const newItem = new Item.implementation(createData);
 
     // Get old items of same general category
-    const oldItems = this.items
+    const oldItems = this.item.items
       .filter((oldItem) => pf1.utils.isItemSameSubGroup(newItem, oldItem))
       .sort((a, b) => (b.sort || 0) - (a.sort || 0));
 
@@ -306,9 +304,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       let newName = baseName;
       let i = 2;
       const names = new Set(oldItems.map((i) => i.name));
-      while (names.has(newName)) {
-        newName = `${baseName} (${i++})`;
-      }
+      while (names.has(newName)) newName = `${baseName} (${i++})`;
 
       if (newName !== newItem.name) newItem.updateSource({ name: newName });
     }

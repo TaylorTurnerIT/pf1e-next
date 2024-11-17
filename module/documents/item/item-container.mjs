@@ -13,10 +13,10 @@ export class ItemContainerPF extends ItemPhysicalPF {
     hasActions: false,
   });
 
-  constructor(...args) {
-    super(...args);
+  _initialize() {
+    this.items = new Collection();
 
-    this.items ??= null;
+    super._initialize();
   }
 
   /**

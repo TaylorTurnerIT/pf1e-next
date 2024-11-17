@@ -6,6 +6,9 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * Armor, shields, wondrous items, etc.
  */
 export class ItemEquipmentPF extends ItemPhysicalPF {
+  /** @inheritDoc */
+  static system = Object.freeze({ ...super.system, subtypeName: true });
+
   /**
    * @internal
    * @override

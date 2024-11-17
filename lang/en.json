@@ -1700,7 +1700,6 @@
     "CreateItemWandOf": "Wand of {name}",
     "CreateItemScrollOf": "Scroll of {name}",
     "CreateItemPotionOf": "Potion of {name}",
-    "NewItem": "New {type}",
 
     "Trigger": "Trigger",
     "Haunt": {

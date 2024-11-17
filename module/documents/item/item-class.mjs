@@ -11,6 +11,7 @@ export class ItemClassPF extends ItemPF {
   static system = Object.freeze({
     ...super.system,
     hasActions: false,
+    subtypeName: true,
   });
 
   /**

@@ -3292,14 +3292,12 @@ export class ActorSheetPF extends ActorSheet {
     const [categoryId, sectionId] = el.dataset.create?.split(".") ?? [];
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create);
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
+
     const type = createData.type || el.dataset.type;
     const subType = createData.system?.subType;
-    const typeName = game.i18n.localize(
-      subType ? `PF1.Subtypes.Item.${type}.${subType}.Single` : CONFIG.Item.typeLabels[type]
-    );
 
-    const newItem = new Item.implementation({ name: game.i18n.format("PF1.NewItem", { type: typeName }), type });
-    newItem.updateSource(createData);
+    createData.name = Item.implementation.defaultName({ type, subType, parent: this.actor });
+    const newItem = new Item.implementation(createData);
 
     // Add type specific data
     switch (type) {

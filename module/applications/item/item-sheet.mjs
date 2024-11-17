@@ -25,8 +25,6 @@ export class ItemSheetPF extends ItemSheet {
     // Add item type to selectors
     this.options.classes.push(`type-${this.item.type}`);
 
-    this.items = [];
-
     /**
      * Track action updates from the item sheet.
      *

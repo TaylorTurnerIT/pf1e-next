@@ -6,6 +6,9 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * Ammunition, gear, trade goods, etc.
  */
 export class ItemLootPF extends ItemPhysicalPF {
+  /** @inheritDoc */
+  static system = Object.freeze({ ...super.system, subtypeName: true });
+
   /** @type {string} */
   get extraType() {
     return this.system.extraType;
