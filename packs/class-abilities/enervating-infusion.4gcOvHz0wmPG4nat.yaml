@@ -2,20 +2,31 @@ _id: 4gcOvHz0wmPG4nat
 _key: '!items!4gcOvHz0wmPG4nat'
 _stats:
   coreVersion: '12.331'
+folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Enervating Infusion
 system:
+  abilityType: su
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> void; <b>Type</b> substance infusion; <b>Level</b> 7;
-      <b>Burn</b> 4<br><b>Associated Blasts</b> negative, void<br><b>Saving
-      Throw</b> Fortitude negates</p>
-
-      <p>Your kinetic blast drains life force. Foes that take damage from your
-      infused blast also take 1 temporary negative level. Negative levels from
-      this infusion fade after 24 hours and never become permanent.</p>
+      <p><strong>Element</strong>
+      void;
+      <strong>Type</strong> substance infusion; <strong>Level</strong> 7;
+      <strong>Burn</strong> 4<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},
+      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br
+      /><strong>Saving Throw</strong> Fortitude negates</p><hr /><p>Your kinetic
+      blast drains life force. Foes that take damage from your infused blast
+      also take 1 temporary negative level. Negative levels from this infusion
+      fade after 24 hours and never become permanent.</p>
+  sources:
+    - id: PZO9461
+      pages: '6'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Void Element
 type: feat

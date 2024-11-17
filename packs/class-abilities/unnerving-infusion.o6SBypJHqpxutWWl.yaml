@@ -16,7 +16,9 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
+        dc: >-
+          10[Base] + 3[Level] +
+          @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:
@@ -27,7 +29,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.irq2NN75xZ8uIi8b]{void};
+      void;
       <strong>Type</strong> substance infusion; <strong>Level</strong> 3;
       <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},

@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.irq2NN75xZ8uIi8b]{void};
+      void;
       <strong>Type</strong> substance infusion; <strong>Level</strong> 2;
       <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity},
