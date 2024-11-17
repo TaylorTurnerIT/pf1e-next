@@ -191,7 +191,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       subTarget: new fields.StringField(), // which attack is this targeting?
       type: new fields.StringField({ initial: "untyped" }), // Bonus type
       damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
-      critical: new fields.StringField({ initial: "normal" }), // Does this target normal or critical confirm? or which kind of damage is this in relation to crits?
+      critical: new fields.StringField({ initial: undefined }), // Does this target normal or critical confirm? or which kind of damage is this in relation to crits?
     };
   }
 

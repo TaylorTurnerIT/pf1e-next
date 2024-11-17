@@ -256,11 +256,12 @@ export class ActionUse {
     }
 
     // Conditionals
-    const { conditional: conditionals } = foundry.utils.expandObject(formData);
+    const { conditionals } = foundry.utils.expandObject(formData);
+
     if (conditionals) {
       this.shared.conditionals = [];
-      Object.entries(conditionals).forEach(([condId, value]) => {
-        if (value) this.shared.conditionals.push(condId);
+      Object.entries(conditionals).forEach(([condId, enabled]) => {
+        if (enabled) this.shared.conditionals.push(condId);
       });
     }
     // Conditional defaults for fast-forwarding
@@ -539,20 +540,19 @@ export class ActionUse {
 
     // Add specific pre-rolled rollData entries
     for (const target of ["effect.cl", "effect.dc", "misc.charges"]) {
-      if (this.shared.conditionalPartsCommon[target] != null) {
-        const formula = this.shared.conditionalPartsCommon[target].join("+");
-        const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
-        switch (target) {
-          case "effect.cl":
-            this.shared.rollData.cl += roll.total;
-            break;
-          case "effect.dc":
-            this.shared.rollData.dcBonus += roll.total;
-            break;
-          case "misc.charges":
-            this.shared.rollData.chargeCostBonus += roll.total;
-            break;
-        }
+      if (!this.shared.conditionalPartsCommon[target]) continue;
+      const formula = this.shared.conditionalPartsCommon[target].join(" + ");
+      const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
+      switch (target) {
+        case "effect.cl":
+          this.shared.rollData.cl += roll.total;
+          break;
+        case "effect.dc":
+          this.shared.rollData.dcBonus += roll.total;
+          break;
+        case "misc.charges":
+          this.shared.rollData.chargeCostBonus += roll.total;
+          break;
       }
     }
   }
