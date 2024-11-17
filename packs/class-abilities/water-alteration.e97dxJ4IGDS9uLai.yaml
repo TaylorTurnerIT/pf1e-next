@@ -2,6 +2,7 @@ _id: e97dxJ4IGDS9uLai
 _key: '!items!e97dxJ4IGDS9uLai'
 _stats:
   coreVersion: '12.331'
+folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Water Alteration
 system:
@@ -11,18 +12,23 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> water; <b>Type</b> utility (Sp); <b>Level</b> 1;
-      <b>Burn</b> 0</p>
-
-      <p>You can turn fresh water into seawater, and vice versa. This can affect
-      a volume of water equal to 2 gallons per kineticist level, allowing sea
-      creatures to survive in water that was fresh and freshwater creatures to
-      survive in water that was briny.</p>
-
-      <p>Additionally, when you alter water’s salinity with this talent, you can
-      adjust the water’s temperature so that a creature can survive in it more
-      easily (or simply be more comfortable). Water altered in this way must be
-      confined within an appropriately sized container; attempts to alter a
-      larger quantity of water fail.</p>
+      <p><strong>Element</strong>
+      water;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
+      <strong>Burn</strong> 0</p><hr /><p>You can turn fresh water into
+      seawater, and vice versa. This can affect a volume of water equal to 2
+      gallons per kineticist level, allowing sea creatures to survive in water
+      that was fresh and freshwater creatures to survive in water that was
+      briny.</p><p>Additionally, when you alter water’s salinity with this
+      talent, you can adjust the water’s temperature so that a creature can
+      survive in it more easily (or simply be more comfortable). Water altered
+      in this way must be confined within an appropriately sized container;
+      attempts to alter a larger quantity of water fail.</p>
+  sources:
+    - id: PZO9286
+      pages: '9'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Water Element
 type: feat

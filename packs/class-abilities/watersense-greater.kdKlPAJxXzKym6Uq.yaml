@@ -2,30 +2,65 @@ _id: kdKlPAJxXzKym6Uq
 _key: '!items!kdKlPAJxXzKym6Uq'
 _stats:
   coreVersion: '12.331'
+folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Watersense, Greater
 system:
   abilityType: su
+  actions:
+    - _id: eanAnkBjIAIofXO2
+      activation:
+        type: nonaction
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: minute
+        value: '@class.level'
+      name: Use (Location)
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: vQgMoHMtsV2UsFNe
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: hour
+      duration:
+        units: minute
+        value: '@class.level'
+      name: Use (Creature)
+      save:
+        dc: >-
+          10[Base] + 5[Level] +
+          @abilities.con.mod[Con]
+        description: Will negates
+        type: will
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> water; <b>Type</b> utility (Su); <b>Level</b> 5;
-      <b>Burn</b> 0<br><b>Prerequisite</b> watersense</p>
-
-      <p>You project your watersense outward through the tides and water around
-      you, allowing you to spy on others at a distance. You can take 10 minutes
-      to project your senses, choosing a location within 480 feet that is
-      connected to your current location via the same continuous body of water,
-      or you can take 1 hour to attempt to spy on a specific creature within 1
-      mile per kineticist level that is visible from a location connected to
-      your current location via the same continuous body of water. In the latter
-      case, the creature receives a Will save as per scrying (including bonuses
-      and penalties based on connection and knowledge); a target that saves is
-      immune to your greater watersense for 24 hours. In either case, an
-      extremely thin funnel of water, lasting for 1 minute per kineticist level,
-      carries light and sound to your location, where your target area or
+      <p><strong>Element</strong>
+      water;
+      <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.fwyRYIFKjyBaTEcY]{watersense}</p><hr
+      /><p>You project your watersense outward through the tides and water
+      around you, allowing you to spy on others at a distance. You can take 10
+      minutes to project your senses, choosing a location within 480 feet that
+      is connected to your current location via the same continuous body of
+      water, or you can take 1 hour to attempt to spy on a specific creature
+      within 1 mile per kineticist level that is visible from a location
+      connected to your current location via the same continuous body of water.
+      In the latter case, the creature receives a Will save as per
+      @UUID[Compendium.pf1.spells.Item.g66w32kdup1f43bp]{scrying} (including
+      bonuses and penalties based on connection and knowledge); a target that
+      saves is immune to your greater watersense for 24 hours. In either case,
+      an extremely thin funnel of water, lasting for 1 minute per kineticist
+      level, carries light and sound to your location, where your target area or
       location appears in the water next to you and you can view it as if
       through a scrying sensor, allowing you to both see and hear the area
       immediately surrounding the other end of the funnel. In the case of a
@@ -35,10 +70,15 @@ system:
       talking 5 rounds before you heard what it said). When you are tracking a
       creature, the funnel moves as best it can through the water to follow that
       creature, up to 150 feet per round, but the target can escape by simply
-      moving away from the water.</p>
-
-      <p>If you also possess the voice of the wind wild talent, you can use its
-      message effect to send your voice through the funnel with a delay of 1
-      round per mile. This wild talent is a divination and scrying effect.</p>
+      moving away from the water.</p><p>If you also possess the voice of the
+      wind wild talent, you can use its message effect to send your voice
+      through the funnel with a delay of 1 round per mile. This wild talent is a
+      divination and scrying effect.</p>
+  sources:
+    - id: PZO1134
+      pages: '66'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Water Element
 type: feat
