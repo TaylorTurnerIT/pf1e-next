@@ -2,21 +2,65 @@ _id: rd3bhKNYroP7b8dP
 _key: '!items!rd3bhKNYroP7b8dP'
 _stats:
   coreVersion: '12.331'
+folder: Wmw8S3cWdTIJTabj
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Gusting Infusion
 system:
+  actions:
+    - _id: 1m6RKodkQucjyZLM
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Persist (Burn)
+      save:
+        dc: >-
+          10[Base] + 1[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude negates
+        type: fort
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: 90n1fsfwJkTeXtVV
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Persist (No damage)
+      save:
+        dc: >-
+          10[Base] + 1[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude Negates
+        type: fort
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> air; <b>Type</b> substance infusion; <b>Level</b> 1;
-      <b>Burn</b> 1<br><b>Associated Blasts</b> air, blizzard, sandstorm,
-      thunderstorm<br><b>Saving Throw</b> Fortitude negates</p>
-
-      <p>The wind from your infusion causes your blast to act as an
-      instantaneous gust of wind. If your blast has a clear path, you can accept
-      2 additional points of burn or reduce the damage to 0 in order to cause
-      the gust of wind effect to persist for 1 round along that path.</p>
+      <p><strong>Element</strong>
+      air;
+      <strong>Type</strong> substance infusion; <strong>Level</strong> 1;
+      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},
+      @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
+      @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm},
+      @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}<br
+      /><strong>Saving Throw</strong> Fortitude negates</p><hr /><p>The wind
+      from your infusion causes your blast to act as an instantaneous
+      @UUID[Compendium.pf1.spells.Item.cnuin981hdq7ryit]{gust of wind}. If your
+      blast has a clear path, you can accept 2 additional points of burn or
+      reduce the damage to 0 in order to cause the gust of wind effect to
+      persist for 1 round along that path.</p>
+  sources:
+    - id: PZO1132
+      pages: '20'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Air Element
 type: feat
