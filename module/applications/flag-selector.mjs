@@ -22,13 +22,8 @@ export class FlagSelector extends ActorTraitSelector {
 
     const valueObject = foundry.utils.getProperty(options.document.toObject(), this.attribute) ?? {};
 
-    this.attributes = {
-      value: [],
-      custom: [],
-    };
-
     Object.entries(valueObject).forEach(([k, v]) => {
-      if (v) this.attributes.value.push(k);
+      if (v) this.attributes.standard.add(k);
     });
   }
 
@@ -47,12 +42,11 @@ export class FlagSelector extends ActorTraitSelector {
   static async _updateDocument(event, form, formData) {
     // Unregister this app from doc to avoid re-renders
     delete this.document.apps[this.appId];
-    const { value } = this.attributes;
 
     const options = Object.keys(this.options.choices);
     const newValue = {};
     options.forEach((o) => {
-      newValue[o] = value.includes(o);
+      newValue[o] = this.attributes.standard.has(o);
     });
 
     const updateData = {

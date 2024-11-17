@@ -81,9 +81,11 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       custom: new Set(),
     };
 
-    for (const key of keys) {
-      if (this.options.choices[key]) this.attributes.standard.add(key);
-      else this.attributes.custom.add(key);
+    if (Array.isArray(keys)) {
+      for (const key of keys) {
+        if (this.options.choices[key]) this.attributes.standard.add(key);
+        else this.attributes.custom.add(key);
+      }
     }
 
     const searchIndex = [];
