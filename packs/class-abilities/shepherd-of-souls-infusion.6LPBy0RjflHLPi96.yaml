@@ -16,7 +16,9 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: 10[Base] + 7[Level] + @abilities.con.mod[Con]
+        dc: >-
+          10[Base] + 7[Level] +
+          @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:

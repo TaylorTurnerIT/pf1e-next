@@ -2,17 +2,10 @@ _id: 8FyDZRO9tQPmvnkL
 _key: '!items!8FyDZRO9tQPmvnkL'
 _stats:
   coreVersion: '12.331'
+folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Venom Admixture Infusion
 system:
-  actions:
-    - _id: 1nschqtrq1bwioi3
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Use
   associations:
     classes:
       - Kineticist
@@ -20,15 +13,23 @@ system:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
       infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br
-      /><strong>Prerequisite</strong> venom speaker<br /><strong>Saving
-      Throw</strong> see text</p><p>You can infuse your kinetic blast with
-      poison. To use this infusion, you must be holding a dose of poison or have
-      at least one use of a feat or racial trait that produces poison (such as
-      the @UUID[Compendium.pf1.feats.Item.I34hZ82Wa8O0ibpX]{Spit Venom} feat or
-      the <em>toxic skin</em> grippli alternate racial trait). One dose of
-      poison or one use of your feat or racial trait is consumed if applicable,
-      and creatures damaged by the infused blast are affected by the poison. Use
-      the same type, save, save DC, frequency, effect, and cure as the consumed
+      /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.Es9ZSosCXfOKwfWa]{venom
+      speaker}<br /><strong>Saving Throw</strong> see text</p><hr /><p>You can
+      infuse your kinetic blast with poison. To use this infusion, you must be
+      holding a dose of poison or have at least one use of a feat or racial
+      trait that produces poison (such as the
+      @UUID[Compendium.pf1.feats.Item.I34hZ82Wa8O0ibpX]{Spit Venom} feat or the
+      toxic skin grippli alternate racial trait). One dose of poison or one use
+      of your feat or racial trait is consumed if applicable, and creatures
+      damaged by the infused blast are affected by the poison. Use the same
+      type, save, save DC, frequency, effect, and cure as the consumed
       poison.</p>
+  sources:
+    - id: PZO9495
+      pages: '26'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Universal Element
 type: feat

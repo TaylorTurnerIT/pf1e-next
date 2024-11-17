@@ -2,18 +2,26 @@ _id: fhte9PquTF3A9srJ
 _key: '!items!fhte9PquTF3A9srJ'
 _stats:
   coreVersion: '12.331'
+folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Extended Range Infusion
 system:
+  abilityType: su
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> universal; <b>Type</b> form infusion; <b>Level</b> 1;
-      <b>Burn</b> 1<br><b>Associated Blasts</b> any<br><b>Saving Throw</b>
-      none</p>
-
-      <p>Your kinetic blast can strike any target within 120 feet.</p>
+      <p><strong>Element</strong> universal; <strong>Type</strong> form
+      infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br
+      /><strong>Associated Blasts</strong> any<br /><strong>Saving
+      Throw</strong> none</p><hr /><p>Your kinetic blast can strike any target
+      within 120 feet.</p>
+  sources:
+    - id: PZO1132
+      pages: '19'
   subType: classFeat
+  tags:
+    - Form Infusion
+    - Universal Element
 type: feat

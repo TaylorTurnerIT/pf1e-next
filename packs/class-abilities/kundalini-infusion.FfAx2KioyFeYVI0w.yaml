@@ -2,9 +2,115 @@ _id: FfAx2KioyFeYVI0w
 _key: '!items!FfAx2KioyFeYVI0w'
 _stats:
   coreVersion: '12.331'
+folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kundalini Infusion
 system:
+  abilityType: su
+  actions:
+    - _id: Wu19gXmvbmu6naVS
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Root)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+    - _id: Rd8ZgIC7Pqn960iP
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Sacral)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: Z92A1uAlWLcahjyY
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Navel)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      uses:
+        autoDeductChargesCost: '3'
+    - _id: wkiNFVfkOF7T2t3t
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Heart)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      uses:
+        autoDeductChargesCost: '4'
+    - _id: 0aH227riSFLLXklH
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Throat)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      uses:
+        autoDeductChargesCost: '5'
+    - _id: 4pxsK7IPmm9HzFja
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Brow)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      uses:
+        autoDeductChargesCost: '6'
+    - _id: KJ9EQCtJgVH7jjyW
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Crown)
+      save:
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      uses:
+        autoDeductChargesCost: '7'
   associations:
     classes:
       - Kineticist
@@ -12,16 +118,23 @@ system:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
       infusion; <strong>Level</strong> 2; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong> ki pool, kinetic fist<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> Fortitude partial</p><p>You infuse your elemental energy
-      with kundalini serpent fire. Choose a chakra you can currently open; you
-      must accept an amount of burn equal to the chakra’s number (1 for root, 2
-      for sacral, and so on). Your unarmed strikes with the infused blast cause
-      the target to suffer the effects of blocking the chosen chakra as per the
-      @UUID[Compendium.pf1.feats.Item.Ak0uWIHfOROMnywq]{Block Chakras} or
-      @UUID[Compendium.pf1.feats.Item.jMGCqF0DGOVqyYUt]{Block Upper Chakras}
-      feat. You can use this infusion only while also using the kinetic fist
-      form infusion.</p>
+      /><strong>Prerequisite</strong> ki pool,
+      @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic
+      fist}<br /><strong>Associated Blasts</strong> any<br /><strong>Saving
+      Throw</strong> Fortitude partial</p><hr /><p>You infuse your elemental
+      energy with kundalini serpent fire. Choose a chakra you can currently
+      open; you must accept an amount of burn equal to the chakra’s number (1
+      for root, 2 for sacral, and so on). Your unarmed strikes with the infused
+      blast cause the target to suffer the effects of blocking the chosen chakra
+      as per the @UUID[Compendium.pf1.feats.Item.Ak0uWIHfOROMnywq]{Block
+      Chakras} or @UUID[Compendium.pf1.feats.Item.jMGCqF0DGOVqyYUt]{Block Upper
+      Chakras} feat. You can use this infusion only while also using the kinetic
+      fist form infusion.</p>
+  sources:
+    - id: PZO9493
+      pages: '29'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Universal Element
 type: feat
