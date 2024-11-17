@@ -2,26 +2,67 @@ _id: r0RUJj54AU9YEsu5
 _key: '!items!r0RUJj54AU9YEsu5'
 _stats:
   coreVersion: '12.331'
+folder: kHv7NTNPqrfHVGpw
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Unbreaking Waves Infusion
 system:
+  abilityType: su
+  actions:
+    - _id: YyGEGqdC9cR6FZwO
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Initial Use
+      uses:
+        autoDeductChargesCost: '3'
+    - _id: NcZofxetK1gAsrI1
+      ability:
+        attack: con
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Reposition
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: IY4SneFOwiaSmg0a
+      ability:
+        attack: con
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Trip
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> water; <b>Type</b> substance infusion; <b>Level</b> 5;
-      <b>Burn</b> 3<br><b>Prerequisite</b> kinetic fist, member of the Monastery
-      of Unbreaking Waves (Pathfinder Society Scenario #9–24: Beneath Unbroken
-      Waves)<br><b>Associated Blasts</b> ice, water<br><b>Saving Throw</b>
-      none</p>
-
-      <p>Your infused blast buffets and redirects enemies with waves. Attempt a
-      reposition or trip combat maneuver check against each target damaged by
-      your infused blast, using your Constitution modifier instead of your
-      Strength modifier to determine your combat maneuver bonus.</p>
-
-      <p>You can use this infusion only while also using the kinetic fist form
-      infusion.</p>
+      <p><strong>Element</strong>
+      water;
+      <strong>Type</strong> substance infusion; <strong>Level</strong> 5;
+      <strong>Burn</strong> 3<br /><strong>Prerequisite</strong>
+      @UUID[Actor.y2NYzKPqJpnB38qc.Item.5Qqkgw2gV3kWV2Iq]{kinetic fist}, member
+      of the Monastery of Unbreaking Waves (Pathfinder Society Scenario #9–24:
+      Beneath Unbroken Waves)<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice},
+      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
+      /><strong>Saving Throw</strong> none</p><hr /><p>Your infused blast
+      buffets and redirects enemies with waves. Attempt a reposition or trip
+      combat maneuver check against each target damaged by your infused blast,
+      using your Constitution modifier instead of your Strength modifier to
+      determine your combat maneuver bonus.</p><p>You can use this infusion only
+      while also using the kinetic fist form infusion.</p>
+  sources:
+    - id: PZO9493
+      pages: '30'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Water Element
 type: feat

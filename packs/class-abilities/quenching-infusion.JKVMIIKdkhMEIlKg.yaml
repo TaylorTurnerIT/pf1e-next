@@ -2,21 +2,54 @@ _id: JKVMIIKdkhMEIlKg
 _key: '!items!JKVMIIKdkhMEIlKg'
 _stats:
   coreVersion: '12.331'
+folder: kHv7NTNPqrfHVGpw
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Quenching Infusion
 system:
+  abilityType: su
+  actions:
+    - _id: 8aCrDceZpIgTXo64
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Normal fires)
+    - _id: hiOLVnlcsjlkUdtk
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Magical fires, extra burn)
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: YxEjfEMZwhE4BwD9
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use (Magical fires, no damage)
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> water; <b>Type</b> substance infusion; <b>Level</b> 1;
-      <b>Burn</b> 1<br><b>Associated Blasts</b> charged water,
-      water<br><b>Saving Throw</b> none</p>
-
-      <p>Your blast puts out nonmagical fires as if they had been touched by a
-      water elemental. If you increase the burn cost to 2 or reduce the damage
-      to 0, it also dispels magical fires as if you were a water elemental with
-      a number of Hit Dice equal to your kineticist level.</p>
+      <p><strong>Element</strong>
+      water;
+      <strong>Type</strong> substance infusion; <strong>Level</strong> 1;
+      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
+      water},
+      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
+      /><strong>Saving Throw</strong> none</p><hr /><p>Your blast puts out
+      nonmagical fires as if they had been touched by a water elemental. If you
+      increase the burn cost to 2 or reduce the damage to 0, it also dispels
+      magical fires as if you were a water elemental with a number of Hit Dice
+      equal to your kineticist level.</p>
+  sources:
+    - id: PZO1132
+      pages: '22'
   subType: classFeat
+  tags:
+    - Substance Infusion
+    - Water Element
 type: feat

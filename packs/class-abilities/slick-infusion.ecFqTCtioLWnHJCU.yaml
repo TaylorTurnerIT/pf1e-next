@@ -16,7 +16,9 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
+        dc: >-
+          10[Base] + 2[Level] +
+          @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
       uses:
@@ -27,14 +29,14 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.h1n0Na5xSayi4x0M]{water};
+      water;
       <strong>Type</strong> substance infusion; <strong>Level</strong> 2;
       <strong>Burn</strong> 2<br /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.4OTxw4aL6P2HR9Dl]{slick}<br
       /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
-      water}, @UUID[Compendium.pf1.class-abilities.Item.YdA0tdcZts9G6yYX]{cold},
+      water}, @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold},
       @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice},
       @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
       /><strong>Saving Throw</strong> Reflex negates</p><hr /><p>Your blast

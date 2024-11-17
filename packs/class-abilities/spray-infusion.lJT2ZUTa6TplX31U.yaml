@@ -30,7 +30,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.h1n0Na5xSayi4x0M]{water};
+      water;
       <strong>Type</strong> form infusion; <strong>Level</strong> 4;
       <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
