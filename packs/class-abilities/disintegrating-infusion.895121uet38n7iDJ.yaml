@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.8ByMgl2JF8eypYgc]{aether};
+      aether;
       <strong>Type</strong> substance infusion; <strong>Level</strong> 6;
       <strong>Burn</strong> 4<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.UFCJLtUflZ8HQwzs]{force}<br
