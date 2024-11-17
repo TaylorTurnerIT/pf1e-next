@@ -99,7 +99,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.tr6KU8PdeppXLy9F]{fire};
+      fire;
       <strong>Type</strong> form infusion; <strong>Level</strong> 4;
       <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},
