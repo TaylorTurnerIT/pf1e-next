@@ -28,8 +28,8 @@ system:
     value: >-
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air},
-      @UUID[Compendium.pf1.class-abilities.Item.tr6KU8PdeppXLy9F]{fire},
-      @UUID[Compendium.pf1.class-abilities.Item.h1n0Na5xSayi4x0M]{water};
+      fire,
+      water;
       <strong>Type</strong> form infusion; <strong>Level</strong> 3;
       <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},

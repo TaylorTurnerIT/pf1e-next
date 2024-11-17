@@ -27,8 +27,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.irq2NN75xZ8uIi8b]{void},
-      @UUID[Compendium.pf1.class-abilities.Item.23whR4x92A7iql3r]{wood};
+      void,
+      wood;
       <strong>Type</strong> substance infusion; <strong>Level</strong> 4;
       <strong>Burn</strong> 3<br /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.races.Item.HKRRq2tdZVEGlmHG]{duskwalker}, or Planar
