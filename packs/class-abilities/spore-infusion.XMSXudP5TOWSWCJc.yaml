@@ -26,10 +26,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.23whR4x92A7iql3r]{wood};
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 5;
-      <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> wood; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
       @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},

@@ -31,10 +31,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.23whR4x92A7iql3r]{wood};
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 7;
-      <strong>Burn</strong> 4<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> wood; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0zuagyf9TpR2OlyB]{toxic
       infusion}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
