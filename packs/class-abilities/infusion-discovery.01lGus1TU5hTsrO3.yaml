@@ -3,7 +3,7 @@ _key: '!items!01lGus1TU5hTsrO3'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/items/potions/unique-3.jpg
-name: Infusion
+name: Infusion (Discovery)
 system:
   associations:
     classes:
