@@ -60,10 +60,11 @@ if (import.meta.hot) {
     }
   );
 
-  import.meta.hot.on("vite:beforeFullReload", () => {
-    // HACK: Prevent _all_ full-reloading by throwing in callback if reloads are disabled
+  import.meta.hot.on("vite:beforeFullReload", (payload) => {
+    // HACK: Prevent _all_ full-reloading by redirecting reload to invalid path if reloads are disabled
     if (import.meta.env.VITE_NO_RELOAD) {
-      throw "Reload prevented, VITE_NO_RELOAD is set";
+      payload.path = "noreload.html";
+      throw "Reload prevented, VITE_NO_RELOAD is set"; // This no longer prevents reload, but signals to client it was attempted
     }
   });
 }
