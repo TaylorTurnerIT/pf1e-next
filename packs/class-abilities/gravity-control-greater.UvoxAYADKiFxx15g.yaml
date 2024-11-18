@@ -2,6 +2,7 @@ _id: UvoxAYADKiFxx15g
 _key: '!items!UvoxAYADKiFxx15g'
 _stats:
   coreVersion: '12.331'
+folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Gravity Control, Greater
 system:
@@ -22,9 +23,19 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> void; <b>Type</b> utility (Sp); <b>Level</b> 5;
-      <b>Burn</b> 0<br><b>Prerequisite</b> gravity control</p>
-
-      <p>You have greater control over gravity, as per greater flame jet.</p>
+      <p><strong>Element</strong>
+      void;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.5kEoK34AwLBxcN7Q]{gravity
+      control}</p><hr /><p>You have greater control over gravity, as per
+      @UUID[Compendium.pf1.class-abilities.Item.tKSTu0f5W5iTDhOZ]{greater flame
+      jet}.</p>
+  sources:
+    - id: PZO9461
+      pages: '7'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Void Element
 type: feat

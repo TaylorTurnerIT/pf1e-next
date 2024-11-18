@@ -1,0 +1,94 @@
+_id: IaEAWjlOy4Um9idH
+_key: '!items!IaEAWjlOy4Um9idH'
+_stats:
+  coreVersion: '12.331'
+folder: t9ghn3BGOevuTPKH
+img: systems/pf1/icons/spells/rip-magenta-3.jpg
+name: Gravitic Boost
+system:
+  abilityType: sp
+  actions:
+    - _id: 42deGUiAzphZSBas
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d8 + (ceil(@class.level / 2))[Level Bonus]
+              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow]
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Physical Simple Blast
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: R0hPNmWnElAjk9XK
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2) * 2)d8 + (ceil(@class.level / 2) *
+              2)[Level Bonus] + (min(@resources.classFeat_burn.value,
+              floor(@class.level / 3)) * 2)[Elemental Overflow]
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Physical Composite Blast
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '3'
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong>
+      void;
+      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity
+      blast}, any other physical simple blast</p><p><strong>Blast Type</strong>
+      special; <strong>Damage</strong> see text</p><hr /><p>You infuse a simple
+      physical blast with added gravity, increasing its damage dice from d6s to
+      d8s; it otherwise deals damage as per the simple blast. At 15th level, you
+      can also infuse a composite blast with gravity, though to do so you must
+      accept 1 additional point of burn.</p>
+  sources:
+    - id: PZO9461
+      pages: '7'
+  subType: classFeat
+  tags:
+    - Composite Blast
+    - Void Element
+type: feat

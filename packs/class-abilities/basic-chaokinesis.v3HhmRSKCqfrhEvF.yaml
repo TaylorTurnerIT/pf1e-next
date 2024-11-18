@@ -2,6 +2,7 @@ _id: v3HhmRSKCqfrhEvF
 _key: '!items!v3HhmRSKCqfrhEvF'
 _stats:
   coreVersion: '12.331'
+folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Basic Chaokinesis
 system:
@@ -24,13 +25,19 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> void; <b>Type</b> utility (Sp); <b>Level</b> 1;
-      <b>Burn</b> 0</p>
-
-      <p>You can create a shadow that protects a target from bright light. You
-      can also change gravity to increase a creature’s carrying capacity by half
-      or grant a creature a +4 bonus on Acrobatics checks to jump.</p>
-
-      <p>Each benefit lasts 1 hour or until you use basic chaokinesis again.</p>
+      <p><strong>Element</strong>
+      void;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
+      <strong>Burn</strong> 0</p><hr /><p>You can create a shadow that protects
+      a target from bright light. You can also change gravity to increase a
+      creature’s carrying capacity by half or grant a creature a +4 bonus on
+      Acrobatics checks to jump.</p><p>Each benefit lasts 1 hour or until you
+      use basic chaokinesis again.</p>
+  sources:
+    - id: PZO9461
+      pages: '6'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Void Element
 type: feat

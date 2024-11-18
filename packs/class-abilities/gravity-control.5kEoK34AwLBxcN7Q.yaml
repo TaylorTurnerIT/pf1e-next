@@ -2,30 +2,45 @@ _id: 5kEoK34AwLBxcN7Q
 _key: '!items!5kEoK34AwLBxcN7Q'
 _stats:
   coreVersion: '12.331'
+folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Gravity Control
 system:
   abilityType: sp
   actions:
-    - _id: n9j4ujm28lezg6sa
+    - _id: m282TgUlgek1o760
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
+      duration:
+        units: round
+        value: '1'
       name: Use
       range:
         units: personal
       target:
         value: self
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> void; <b>Type</b> utility (Sp); <b>Level</b> 3;
-      <b>Burn</b> 0</p>
-
-      <p>You use your gravitic abilities to move yourself, as per flame jet.</p>
+      <p><strong>Element</strong>
+      void;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
+      <strong>Burn</strong> 0</p><hr /><p>You use your gravitic abilities to
+      move yourself, as per
+      @UUID[Compendium.pf1.class-abilities.Item.ZrQ2cDu4cKeiPRVe]{flame
+      jet}.</p>
+  sources:
+    - id: PZO9461
+      pages: '7'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Void Element
 type: feat
