@@ -2,6 +2,7 @@ _id: wuRY1k1gAFmQweFa
 _key: '!items!wuRY1k1gAFmQweFa'
 _stats:
   coreVersion: '12.331'
+folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Telekinetic Finesse
 system:
@@ -11,10 +12,17 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> aether; <b>Type</b> utility (Sp); <b>Level</b> 1;
-      <b>Burn</b> 0</p>
-
-      <p>You can perform any sort of fine manipulation you choose within close
-      range, including attempting Sleight of Hand and Disable Device checks.</p>
+      <p><strong>Element</strong>
+      aether;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
+      <strong>Burn</strong> 0</p><hr /><p>You can perform any sort of fine
+      manipulation you choose within close range, including attempting Sleight
+      of Hand and Disable Device checks.</p>
+  sources:
+    - id: PZO1132
+      pages: '28'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Aether Element
 type: feat

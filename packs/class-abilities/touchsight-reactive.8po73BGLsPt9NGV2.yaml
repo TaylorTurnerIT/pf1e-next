@@ -2,6 +2,7 @@ _id: 8po73BGLsPt9NGV2
 _key: '!items!8po73BGLsPt9NGV2'
 _stats:
   coreVersion: '12.331'
+folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Touchsight, Reactive
 system:
@@ -11,15 +12,23 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> aether; <b>Type</b> utility (Su); <b>Level</b> 5;
-      <b>Burn</b> 0<br><b>Prerequisite</b> touchsight</p>
-
-      <p>Your strands of aether surround you, making it virtually impossible for
-      a violent motion to catch you off guard, so long as the motion originates
-      within their range. You are never denied your Dexterity bonus to AC
-      against attacks from within 30 feet because of being flat-footed or
+      <p><strong>Element</strong>
+      aether;
+      <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.pa7vW08b6fvtOpVL]{touchsight}</p><hr
+      /><p>Your strands of aether surround you, making it virtually impossible
+      for a violent motion to catch you off guard, so long as the motion
+      originates within their range. You are never denied your Dexterity bonus
+      to AC against attacks from within 30 feet because of being flat-footed or
       because your assailant is unseen or invisible. You always succeed at any
       Perception check to act on the surprise round against opponents within 30
       feet.</p>
+  sources:
+    - id: PZO1132
+      pages: '28'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Aether Element
 type: feat

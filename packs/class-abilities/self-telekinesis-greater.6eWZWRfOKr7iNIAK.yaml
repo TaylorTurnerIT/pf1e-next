@@ -2,6 +2,7 @@ _id: 6eWZWRfOKr7iNIAK
 _key: '!items!6eWZWRfOKr7iNIAK'
 _stats:
   coreVersion: '12.331'
+folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Self Telekinesis, Greater
 system:
@@ -22,10 +23,20 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> aether; <b>Type</b> utility (Sp); <b>Level</b> 5;
-      <b>Burn</b> 0<br><b>Prerequisite</b> self telekinesis</p>
-
-      <p>You have greater control over your self telekinesis. Otherwise, this
-      wild talent functions like greater flame jet.</p>
+      <p><strong>Element</strong>
+      aether;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.IGQWMZwTMoOnIe4h]{self
+      telekinesis}</p><hr /><p>You have greater control over your self
+      telekinesis. Otherwise, this wild talent functions like
+      @UUID[Compendium.pf1.class-abilities.Item.tKSTu0f5W5iTDhOZ]{greater flame
+      jet}.</p>
+  sources:
+    - id: PZO1132
+      pages: '26'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Aether Element
 type: feat

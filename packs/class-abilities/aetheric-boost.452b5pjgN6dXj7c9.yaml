@@ -1,0 +1,162 @@
+_id: 452b5pjgN6dXj7c9
+_key: '!items!452b5pjgN6dXj7c9'
+_stats:
+  coreVersion: '12.331'
+folder: t9ghn3BGOevuTPKH
+img: systems/pf1/icons/spells/link-blue-3.jpg
+name: Aetheric Boost
+system:
+  abilityType: sp
+  actions:
+    - _id: EOQYpvXaVbwJVWyR
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 0.5
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              floor(@class.level / 3)) * 2)[Elemental Overflow] +
+              (ceil(@class.level / 2))[Aether Boost]
+      duration:
+        units: inst
+      name: Energy Simple Blast
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      range:
+        units: ft
+        value: '30'
+      touch: true
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: 51k4Qp85UtSOzhcL
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
+              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow] + (ceil(@class.level / 2))[Aether Boost]
+      duration:
+        units: inst
+      name: Physical Simple Blast
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: l0gsbvKjvNe4CdYo
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 0.5
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2) * 2)d6 +
+              (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              2)[Elemental Overflow] + (ceil(@class.level / 2))[Aether Boost]
+      duration:
+        units: inst
+      name: Energy Composite Blast
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      range:
+        units: ft
+        value: '30'
+      touch: true
+      uses:
+        autoDeductChargesCost: '3'
+    - _id: OdVRRgyI3w4BsAyM
+      ability:
+        attack: dex
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.classFeat_burn.value, floor(@class.level /
+        3)))[Elemental Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.level / 2) * 2)d6 + (ceil(@class.level / 2) *
+              2)[Level Bonus] + (min(@resources.classFeat_burn.value,
+              floor(@class.level / 3)) * 2)[Elemental Overflow] +
+              (ceil(@class.level / 2))[Aether Boost]
+      duration:
+        units: inst
+      name: Physical Composite Blast
+      range:
+        units: ft
+        value: '30'
+      uses:
+        autoDeductChargesCost: '3'
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong>
+      aether;
+      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic
+      blast},
+      @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
+      element} (any)</p><p><strong>Blast Type</strong> special;
+      <strong>Damage</strong> see text</p><hr /><p>You infuse a simple blast you
+      know with aether, causing it to deal 1 additional point of damage of the
+      same type for each of its damage dice; it otherwise acts as the simple
+      blast. At 15th level, you can also infuse a composite blast with aether.
+      To infuse a composite blast in this way, you must accept 1 additional
+      point of burn.</p>
+  sources:
+    - id: PZO1132
+      pages: '15'
+  subType: classFeat
+  tags:
+    - Composite Blast
+    - Aether Element
+type: feat
