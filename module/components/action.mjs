@@ -914,7 +914,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         const roll = new RollPF(m.formula, rollData);
         const isDeterministic = roll.isDeterministic;
         try {
-          if (isDeterministic) roll.evaluate({ async: false });
+          if (isDeterministic) roll.evaluateSync();
         } catch (err) {
           // Ignore
         }
