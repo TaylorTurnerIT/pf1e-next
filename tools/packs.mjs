@@ -370,7 +370,16 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Delete unwanted fields
   delete entry.ownership;
 
-  sanitizeStats(entry, ["compendiumSource"]);
+  // Move core Foundry document source
+  if (entry.flags?.core?.sourceId && !entry._stats?.compendiumSource)
+    utils.setProperty(entry, "_stats.compendiumSource", entry.flags.core.sourceId);
+  // Remove core Foundry duplication of source. Happens even without the above.
+  // We don't care if they match, they should, and if they don't, something's broken.
+  if (entry._stats?.compendiumSource !== undefined && entry.flags?.core?.sourceId !== undefined) {
+    delete entry.flags?.core?.sourceId;
+  }
+
+  sanitizeStats(entry, childDocument ? ["compendiumSource"] : undefined);
 
   if ("effects" in entry) {
     if (entry.effects.length === 0) delete entry.effects;
