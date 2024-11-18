@@ -2,6 +2,7 @@ _id: LpJHf1XNXloeHCVx
 _key: '!items!LpJHf1XNXloeHCVx'
 _stats:
   coreVersion: '12.331'
+folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Earth Child
 system:
@@ -11,16 +12,23 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> earth; <b>Type</b> utility (Su); <b>Level</b> 3;
-      <b>Burn</b> —</p>
-
-      <p>Blending your form with crystal, you have transmuted yourself into
-      something akin to an oread. You keep your original racial abilities
-      (including your ability score adjustments, but not your movement speed)
-      and also gain all oread racial abilities (including an oread’s movement
-      speed and the outsider [native] type) except for ability score
-      adjustments. You have the crystalline form alternate racial trait
-      (Pathfinder RPG Advanced Race Guide 144) instead of earth affinity, but
-      cannot otherwise choose alternate racial traits.</p>
+      <p><strong>Element</strong>
+      earth;
+      <strong>Type</strong> utility (Su); <strong>Level</strong> 3;
+      <strong>Burn</strong> —</p><hr /><p>Blending your form with crystal, you
+      have transmuted yourself into something akin to an
+      @UUID[Compendium.pf1.races.Item.4qEXPDlfIj1cIvCe]{oread}. You keep your
+      original racial abilities (including your ability score adjustments, but
+      not your movement speed) and also gain all oread racial abilities
+      (including an oread’s movement speed and the outsider [native] type)
+      except for ability score adjustments. You have the crystalline form
+      alternate racial trait (Pathfinder RPG Advanced Race Guide 144) instead of
+      earth affinity, but cannot otherwise choose alternate racial traits.</p>
+  sources:
+    - id: PZO9286
+      pages: '8'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Earth Element
 type: feat

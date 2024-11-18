@@ -33,7 +33,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.r3WmhyQ79ll1a7G4]{earth};
+      earth;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
       <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
