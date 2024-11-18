@@ -78,9 +78,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong> wood; <strong>Type</strong> composite blast
-      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
-      2</p><p><strong>Prerequisite</strong> primary element (wood),
+      <p><strong>Element</strong>
+      wood;
+      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
+      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary
+      element (wood),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (wood)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> bludgeoning, piercing, slashing, and optionally

@@ -2,6 +2,7 @@ _id: TW62Qgb1eg3Wa7KB
 _key: '!items!TW62Qgb1eg3Wa7KB'
 _stats:
   coreVersion: '12.331'
+folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Greensight
 system:
@@ -11,10 +12,19 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> wood; <b>Type</b> utility (Su); <b>Level</b> 4;
-      <b>Burn</b> 0</p>
-
-      <p>You can see through plant material as if you had greensight as per the
-      universal monster rule with a range of 60 feet.</p>
+      <p><strong>Element</strong>
+      wood;
+      <strong>Type</strong> utility (Su); <strong>Level</strong> 4;
+      <strong>Burn</strong> 0</p><hr /><p>You can see through plant material as
+      if you had greensight as per the universal monster rule with a range of 60
+      feet.</p>
+  sources:
+    - id: PZO1140
+      pages: '59'
+    - id: PZO9461
+      pages: '8'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Wood Element
 type: feat

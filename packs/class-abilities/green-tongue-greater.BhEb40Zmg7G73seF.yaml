@@ -2,6 +2,7 @@ _id: BhEb40Zmg7G73seF
 _key: '!items!BhEb40Zmg7G73seF'
 _stats:
   coreVersion: '12.331'
+folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Green Tongue, Greater
 system:
@@ -11,12 +12,23 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> wood; <b>Type</b> utility (Su); <b>Level</b> 7;
-      <b>Burn</b> 0<br><b>Prerequisite</b> green tongue</p>
-
-      <p>You can spend 10 minutes in any outdoor location that would be valid
-      for commune with nature in order to contact and chat with fey and leshy
-      spirits, allowing you to gain three pieces of information as per
-      @Compendium[pf1.spells.icjrw9y6pa1uatlz]{Commune with Nature}.</p>
+      <p><strong>Element</strong>
+      wood;
+      <strong>Type</strong> utility (Su); <strong>Level</strong> 7;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.hEjPsHdC3NK68ZmZ]{green
+      tongue}</p><hr /><p>You can spend 10 minutes in any outdoor location that
+      would be valid for
+      @UUID[Compendium.pf1.spells.Item.icjrw9y6pa1uatlz]{commune with nature} in
+      order to contact and chat with fey and leshy spirits, allowing you to gain
+      three pieces of information as per Commune with Nature.</p>
+  sources:
+    - id: PZO1140
+      pages: '59'
+    - id: PZO9477
+      pages: '22'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Wood Element
 type: feat

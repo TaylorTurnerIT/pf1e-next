@@ -2,31 +2,62 @@ _id: T4mVe68IoSXHCvLS
 _key: '!items!T4mVe68IoSXHCvLS'
 _stats:
   coreVersion: '12.331'
+folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Thorn Flesh
 system:
   abilityType: sp
   actions:
-    - _id: lyx1pgkdozirw34p
+    - _id: 4RJF5j4wHBeYJfSx
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      name: Use
+      duration:
+        units: seeText
+      name: Initial Use
       range:
         units: personal
       target:
         value: self
+    - _id: JY9xneA4ka6qYTlc
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - piercing
+      material:
+        addon:
+          - magic
+      name: Damage
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> wood; <b>Type</b> utility (Sp); <b>Level</b> 3;
-      <b>Burn</b> 1<br><b>Prerequisite</b> flesh of wood</p>
-
-      <p>You cover your body in barbed thorns that injure foes who strike you.
-      This functions as the jagged flesh wild talent.</p>
+      <p><strong>Element</strong>
+      wood;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
+      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.L8QClna6UjXK82DS]{flesh of
+      wood}</p><hr /><p>You cover your body in barbed thorns that injure foes
+      who strike you. This functions as the
+      @UUID[Compendium.pf1.class-abilities.Item.lLt8B9vVLlItSaa1]{jagged flesh}
+      wild talent.</p>
+  sources:
+    - id: PZO1140
+      pages: '60'
+    - id: PZO9461
+      pages: '9'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Wood Element
 type: feat

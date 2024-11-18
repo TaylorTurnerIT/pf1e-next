@@ -185,6 +185,13 @@ People and credits are listed in no particular order.
 
 - Major Foundry v12 compatibility work.
 
+#### Fair Strides
+
+- Added DR and ER interface for actors
+- Added Conditions and Materials registries
+- Implemented Materials and Alignments for items
+- Improved and implemented Kineticist content
+
 ### Translations
 
 Translations are in constant state of flux as the translation keys and need for them change. These are the people who've contributed to translating all that's built-in to the system, whether their translations are still used.
