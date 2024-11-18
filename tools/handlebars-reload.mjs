@@ -73,21 +73,6 @@ export default function handlebarsReload() {
         logger.info(`Copied ${fileFromRoot} to ${path.relative(config.root, distFile)}`);
       };
 
-      // Handle newly created files not already copied over
-      const fileAddHandler = async (file) => {
-        // Only handle .hbs files
-        if (!file.endsWith(".hbs")) return;
-
-        const fileFromPublic = path.relative(config.publicDir, file);
-        try {
-          return fileHandler(fileFromPublic);
-        } catch {
-          /* ignore */
-        }
-      };
-
-      // On Windows at least, file addition triggers "rename" event, there's no "add" event
-      //watcher.on("rename", fileAddHandler); // On Windows at least rename is always followed by change on same file
       watcher.on("change", fileHandler);
       watcher.watch();
     },

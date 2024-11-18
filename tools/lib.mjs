@@ -187,8 +187,15 @@ export class Watcher {
         this.onEvent(eventType, filename);
       }
     } catch (err) {
-      if (err.name === "AbortError") return;
+      if (err.name === "AbortError") {
+        this.close();
+        return;
+      }
       throw err;
     }
+  }
+
+  close() {
+    Object.values(this.#timers).forEach((n) => clearTimeout(n));
   }
 }
