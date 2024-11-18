@@ -2,20 +2,43 @@ _id: siiazW2SF2w7i8v0
 _key: '!items!siiazW2SF2w7i8v0'
 _stats:
   coreVersion: '12.331'
+folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Body of Air
 system:
   abilityType: sp
+  actions:
+    - _id: CZhRj5mucbKuzryw
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        dismiss: true
+        units: minute
+        value: 2 * @class.level
+      name: Use
+      target:
+        value: self
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> air; <b>Type</b> utility (Sp); <b>Level</b> 4;
-      <b>Burn</b> 0</p>
-
-      <p>You transform yourself into gas, as per
-      @Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous Form}. You can’t use
-      kinetic blasts while in this form.</p>
+      <p><strong>Element</strong>
+      air;
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
+      <strong>Burn</strong> 0</p><hr /><p>You transform yourself into gas, as
+      per @UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form}. You can’t
+      use kinetic blasts while in this form.</p>
+  sources:
+    - id: PZO9477
+      pages: '22'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Air Element
 type: feat

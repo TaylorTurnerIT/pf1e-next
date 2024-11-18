@@ -2,6 +2,7 @@ _id: DHj4AzUxPeN7S0gJ
 _key: '!items!DHj4AzUxPeN7S0gJ'
 _stats:
   coreVersion: '12.331'
+folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Voice of the Wind, Greater
 system:
@@ -11,21 +12,31 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> air; <b>Type</b> utility (Sp); <b>Level</b> 2;
-      <b>Burn</b> 0<br><b>Prerequisite</b> voice of the wind</p>
-
-      <p>Your voice of the wind ability gains both power and finesse.</p>
-
-      <p>You can use voice of the wind to create unusual sounds, as ghost sound,
-      to throw your voice, as ventriloquism,and even to alter your voice, as
-      @Compendium[pf1.spells.26g4tysnax570dxo]{Vocal Alteration}. You can send
-      messages at a much greater distance than before and at a faster rate. When
-      using voice of the wind’s whispering wind effect, you can choose to have
-      the wind rise high into the sky, where it can gust at 50 miles per hour
-      before descending to deliver the message. While the gust is still small,
-      abnormal wind that fast is noticeable, unlike the normal gentle zephyr
-      from whispering wind. If you choose to use the faster gust, you can
+      <p><strong>Element</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
+      <strong>Type</strong> utility (Sp); <strong>Level</strong> 2;
+      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.o2hwMb0nD2FA3d9C]{voice of the
+      wind}</p><hr /><p>Your voice of the wind ability gains both power and
+      finesse.</p><p>You can use voice of the wind to create unusual sounds, as
+      @UUID[Compendium.pf1.spells.Item.mtxqp85izkb20djq]{ghost sound}, to throw
+      your voice, as
+      @UUID[Compendium.pf1.spells.Item.0onqjy8gfgop1xsi]{ventriloquism},and even
+      to alter your voice, as
+      @UUID[Compendium.pf1.spells.26g4tysnax570dxo]{Vocal Alteration}. You can
+      send messages at a much greater distance than before and at a faster rate.
+      When using voice of the wind’s whispering wind effect, you can choose to
+      have the wind rise high into the sky, where it can gust at 50 miles per
+      hour before descending to deliver the message. While the gust is still
+      small, abnormal wind that fast is noticeable, unlike the normal gentle
+      zephyr from whispering wind. If you choose to use the faster gust, you can
       deliver a message as far as 50 miles per kineticist level, instead of 1
       mile per kineticist level.</p>
+  sources:
+    - id: PZO1134
+      pages: '66'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Air Element
 type: feat
