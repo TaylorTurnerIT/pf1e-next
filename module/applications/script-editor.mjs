@@ -54,7 +54,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       ? this.parent
         ? `${this.parent.name}: ${this.name}`
         : this.name
-      : this.parent?.name ?? game.i18n.localize("PF1.Unknown");
+      : (this.parent?.name ?? game.i18n.localize("PF1.Unknown"));
   }
 
   /* -------------------------------------------- */

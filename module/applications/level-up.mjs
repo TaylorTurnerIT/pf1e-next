@@ -479,7 +479,7 @@ export class LevelUpForm extends FormApplication {
     let advSkillRanks = 0;
     let bgSkillRanks = 0;
 
-    const intMod = !isMindless ? tempActor.system.abilities?.int?.mod ?? 0 : 0;
+    const intMod = !isMindless ? (tempActor.system.abilities?.int?.mod ?? 0) : 0;
 
     tempActor.itemTypes.class
       .filter((cls) => cls.subType !== "mythic")

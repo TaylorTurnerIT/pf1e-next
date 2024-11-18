@@ -82,7 +82,7 @@ if (process.argv[1] === __filename) {
       command: "extract [packs...]",
       describe: `Extract packs from cache to source`,
       handler: async (argv) => {
-        await extractPacks(argv.packs, { reset: !argv.keepDeleted ?? true });
+        await extractPacks(argv.packs, { reset: !argv.keepDeleted });
       },
     })
     // Option to overwrite the default `reset` option

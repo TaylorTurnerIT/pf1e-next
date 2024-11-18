@@ -15,7 +15,7 @@ export function split(cp, { omit = [], standard = true, pad = true } = {}) {
 
   const currencies = {};
 
-  const maxRate = standard ? pf1.config.currency.rate[pf1.config.currency.standard] ?? 1 : Infinity;
+  const maxRate = standard ? (pf1.config.currency.rate[pf1.config.currency.standard] ?? 1) : Infinity;
 
   for (const [key, rate] of rates) {
     if (rate > maxRate) {

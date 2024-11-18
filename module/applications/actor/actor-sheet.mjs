@@ -749,7 +749,7 @@ export class ActorSheetPF extends ActorSheet {
     const abilities = context.system.abilities;
 
     const isMindless = abilities?.int?.value === null;
-    const intMod = isMindless ? 0 : abilities?.int?.mod ?? 0;
+    const intMod = isMindless ? 0 : (abilities?.int?.mod ?? 0);
 
     // Rank counting
     const skillRanks = { allowed: 0, used: 0, bgAllowed: 0, bgUsed: 0, sentToBG: 0 };

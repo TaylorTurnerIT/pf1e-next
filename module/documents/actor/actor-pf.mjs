@@ -1041,7 +1041,7 @@ export class ActorPF extends ActorBasePF {
         }
 
         spellLevelData.known = { unused: 0, max: 0 };
-        const domainSlotMax = spellLevel > 0 ? slots[spellLevel].domainMax ?? 0 : 0;
+        const domainSlotMax = spellLevel > 0 ? (slots[spellLevel].domainMax ?? 0) : 0;
         spellLevelData.preparation = { unused: 0, max: 0, domain: domainSlotMax };
 
         let remaining = 0;
@@ -1118,7 +1118,7 @@ export class ActorPF extends ActorBasePF {
       const spellClass = book.class ?? "";
       rollData.classLevel =
         spellClass === "_hd"
-          ? rollData.attributes.hd?.total ?? rollData.details.level.value
+          ? (rollData.attributes.hd?.total ?? rollData.details.level.value)
           : rollData.classes[spellClass]?.level || 0;
 
       const roll = RollPF.safeRollSync(formula, rollData);

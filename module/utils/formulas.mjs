@@ -271,7 +271,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
       switch (typeof formula) {
         case "string": {
           // Ensure @item.level and similar gets parsed correctly
-          const rd = formula.indexOf("@") >= 0 ? change?.parent?.getRollData() ?? lazy.rollData : {};
+          const rd = formula.indexOf("@") >= 0 ? (change?.parent?.getRollData() ?? lazy.rollData) : {};
           if (formula != 0) {
             const newformula = pf1.utils.formula.simplify(formula, rd, { strict });
             if (newformula != 0) parts.push(newformula);

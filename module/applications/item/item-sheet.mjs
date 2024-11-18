@@ -253,7 +253,8 @@ export class ItemSheetPF extends ItemSheet {
         },
       };
 
-      if (!item.actor) context.hasSpellbook = true; // Not true, but avoids unwanted behaviour.
+      if (!item.actor)
+        context.hasSpellbook = true; // Not true, but avoids unwanted behaviour.
       else {
         context.hasSpellbook = Object.values(rollData.spells ?? {}).find(
           (book) => !!book.class && book.class === system.tag && book.inUse
@@ -623,7 +624,7 @@ export class ItemSheetPF extends ItemSheet {
 
       context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
       context.isPreparedSpell = !context.isSpontaneousLike;
-      context.usesSpellpoints = spellbook != null ? spellbook.spellPoints?.useSystem ?? false : false;
+      context.usesSpellpoints = spellbook != null ? (spellbook.spellPoints?.useSystem ?? false) : false;
       context.isAtWill = system.atWill;
       context.spellbooks = actorData?.attributes.spells.spellbooks ?? {};
       context.spellbookChoices = Object.fromEntries(

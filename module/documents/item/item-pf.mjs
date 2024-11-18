@@ -696,7 +696,7 @@ export class ItemPF extends ItemBasePF {
     context.rollData = rollData;
     context.labels = action?.getLabels({ rollData, isolated }) ?? this.getLabels({ rollData, isolated });
 
-    const fullInfo = game.user.isGM ? true : this.system.identified ?? true;
+    const fullInfo = game.user.isGM ? true : (this.system.identified ?? true);
 
     // Attack data, for attacks and weapons primarily
     if (!action) return context;
@@ -722,7 +722,7 @@ export class ItemPF extends ItemBasePF {
 
         const types = fullInfo
           ? action.damage?.parts?.map((part) => part.parsed.all.map((t) => t.name || t)).flat()
-          : action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? [];
+          : (action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? []);
 
         context.action.type = types.join(", ");
       }
@@ -1993,7 +1993,7 @@ export class ItemPF extends ItemBasePF {
         element: button,
         message,
         isCritical,
-        critMult: isCritical ? message.system.config.critMult ?? 0 : 0,
+        critMult: isCritical ? (message.system.config.critMult ?? 0) : 0,
         instances,
       });
     }
