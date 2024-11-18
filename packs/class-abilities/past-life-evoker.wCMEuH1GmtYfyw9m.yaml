@@ -2,10 +2,24 @@ _id: wCMEuH1GmtYfyw9m
 _key: '!items!wCMEuH1GmtYfyw9m'
 _stats:
   coreVersion: '12.331'
+folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Past Life Evoker
 system:
   abilityType: su
+  actions:
+    - _id: EYnP0pM43NF49UMf
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
   associations:
     classes:
       - Kineticist
@@ -14,11 +28,17 @@ system:
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
       <strong>Level</strong> 2; <strong>Burn</strong> 0<br
       /><strong>Prerequisite</strong>
-      @UUID[Compendium.pf1.races.Item.aQ8RQYKVd2hqI4jh]{samsaran}</p><p>Once per
-      day, you can accept 1 point of burn to choose one simple blast wild talent
-      belonging to any element. You gain the chosen simple blast wild talent for
-      1 minute, using your kineticist level – 2 to determine the blast talent’s
-      damage.</p><p>The simple blast wild talent you gain in this way does not
-      allow you to meet any prerequisites.</p>
+      @UUID[Compendium.pf1.races.Item.aQ8RQYKVd2hqI4jh]{samsaran}</p><hr
+      /><p>Once per day, you can accept 1 point of burn to choose one simple
+      blast wild talent belonging to any element. You gain the chosen simple
+      blast wild talent for 1 minute, using your kineticist level – 2 to
+      determine the blast talent’s damage.</p><p>The simple blast wild talent
+      you gain in this way does not allow you to meet any prerequisites.</p>
+  sources:
+    - id: PZO9495
+      pages: '26'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Universal Element
 type: feat

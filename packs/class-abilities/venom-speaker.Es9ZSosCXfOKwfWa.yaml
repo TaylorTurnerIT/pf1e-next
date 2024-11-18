@@ -2,6 +2,7 @@ _id: Es9ZSosCXfOKwfWa
 _key: '!items!Es9ZSosCXfOKwfWa'
 _stats:
   coreVersion: '12.331'
+folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Venom Speaker
 system:
@@ -12,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><p>You gain the
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You gain the
       investigator’s
       @UUID[Compendium.pf1.class-abilities.Item.C7UgLJt7yRHnAqyG]{poison lore}
       class feature, using your kineticist level as your investigator level, and
@@ -23,7 +24,18 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.FXjdFZlT0xiDr034]{swift
       poisoning} class feature or one of the following alchemist discoveries in
       place of a utility wild talent, using your kineticist level as your
-      alchemist level: concentrate poison, poison conversion, or sticky
-      poison.</p>
+      alchemist level:
+      @UUID[Compendium.pf1.class-abilities.Item.rl7CfuBC0yFyIC7P]{concentrate
+      poison},
+      @UUID[Compendium.pf1.class-abilities.Item.HaLB9xLAPdNCBQRP]{poison
+      conversion}, or
+      @UUID[Compendium.pf1.class-abilities.Item.YAC70dRJkyWV4CJY]{sticky
+      poison}.</p>
+  sources:
+    - id: PZO9495
+      pages: '26'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Universal Element
 type: feat

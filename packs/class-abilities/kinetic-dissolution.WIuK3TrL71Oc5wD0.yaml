@@ -2,23 +2,36 @@ _id: WIuK3TrL71Oc5wD0
 _key: '!items!WIuK3TrL71Oc5wD0'
 _stats:
   coreVersion: '12.331'
+folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Dissolution
 system:
   abilityType: su
+  actions:
+    - _id: nS8IwloHLOaXe2f9
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use Racial Trait
   associations:
     classes:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> universal; <b>Type</b> utility (Su); <b>Level</b> 1;
-      <b>Burn</b> 0<br><b>Prerequisite</b> <a
-      href="https://aonprd.com/RacesDisplay.aspx?ItemName=Wayang">wayang</a>,
-      chosen racial trait</p>
-
-      <p>Choose either the dissolution’s child alternate racial trait or the
-      light and dark racial trait. You can use the chosen racial trait by
-      accepting 1 point of burn, even if you have no daily uses of that racial
-      trait remaining.</p>
+      <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.races.Item.Vaf5bV3wpk24pVt2]{wayang}, chosen racial
+      trait</p><hr /><p>Choose either the dissolution’s child alternate racial
+      trait or the light and dark racial trait. You can use the chosen racial
+      trait by accepting 1 point of burn, even if you have no daily uses of that
+      racial trait remaining.</p>
+  sources:
+    - id: PZO9495
+      pages: '26'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Universal Element
 type: feat

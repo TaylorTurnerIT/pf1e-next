@@ -2,6 +2,7 @@ _id: poEUzzjCcYfWjEHA
 _key: '!items!poEUzzjCcYfWjEHA'
 _stats:
   coreVersion: '12.331'
+folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Elemental Whispers
 system:
@@ -9,24 +10,36 @@ system:
   associations:
     classes:
       - Kineticist
+  changes:
+    - _id: z25dqBO4
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
-      <p><b>Element</b> universal; <b>Type</b> utility (Su); <b>Level</b> 1;
-      <b>Burn</b> 0</p>
-
-      <p>You form a friendship with a fragment of your element. The element
-      speaks back to you empathically, like a familiar. Pick a type of creature
-      usually allowed as a familiar when you gain this wild talent. You gain the
-      Alertness feat and the special abilities granted by a familiar of that
-      type. As a standard action, you can give the voice of the element the body
-      of such a creature, using elemental matter of the appropriate element
-      within 30 feet.</p>
-
-      <p>As long as you concentrate, the familiar can take actions as a normal
-      animal of its type, and it can move any distance away from you, though if
-      it takes any damage or you cease concentrating, it returns to your mind.
-      You lose Alertness while the familiar is manifested in this way. The
-      familiar gains abilities as usual for a familiar of its type, though it
-      never gains the ability to speak with animals of its kind.</p>
+      <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You form a
+      friendship with a fragment of your element. The element speaks back to you
+      empathically, like a familiar. Pick a type of creature usually allowed as
+      a familiar when you gain this wild talent. You gain the
+      @UUID[Compendium.pf1.companion-features.Item.iYSmTvVIXZt2uMov]{Alertness}
+      feat and the special abilities granted by a familiar of that type. As a
+      standard action, you can give the voice of the element the body of such a
+      creature, using elemental matter of the appropriate element within 30
+      feet.</p><p>As long as you concentrate, the familiar can take actions as a
+      normal animal of its type, and it can move any distance away from you,
+      though if it takes any damage or you cease concentrating, it returns to
+      your mind. You lose Alertness while the familiar is manifested in this
+      way. The familiar gains abilities as usual for a familiar of its type,
+      though it never gains the ability to speak with animals of its kind.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.Q1cY8r0Pvb66pMG0
+  sources:
+    - id: PZO1135
+      pages: '57'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Universal Element
 type: feat

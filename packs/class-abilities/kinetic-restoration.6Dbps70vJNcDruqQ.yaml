@@ -2,6 +2,7 @@ _id: 6Dbps70vJNcDruqQ
 _key: '!items!6Dbps70vJNcDruqQ'
 _stats:
   coreVersion: '12.331'
+folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Restoration
 system:
@@ -25,14 +26,20 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> universal; <b>Type</b> utility (Su); <b>Level</b> 3;
-      <b>Burn</b> 1</p>
-
-      <p>You recover from 1d4 points of ability score damage to one of your
-      physical ability scores (Strength, Dexterity, or Constitution). This also
-      eliminates any fatigue that you suffer, and improves an exhaustion
-      condition to fatigued.<p>If you have the kinetic healer utility wild
-      talent, you can use both kineticist restoration and kinetic healer on the
-      same target with one standard action.</p>
+      <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 3; <strong>Burn</strong> 1</p><hr /><p>You recover
+      from 1d4 points of ability score damage to one of your physical ability
+      scores (Strength, Dexterity, or Constitution). This also eliminates any
+      fatigue that you suffer, and improves an exhaustion condition to
+      fatigued.</p><p>If you have the
+      @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
+      healer} utility wild talent, you can use both kineticist restoration and
+      kinetic healer on the same target with one standard action.</p>
+  sources:
+    - id: PZO9475
+      pages: '15'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Universal Element
 type: feat

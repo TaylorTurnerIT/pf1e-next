@@ -2,6 +2,7 @@ _id: HQgbqhlaaG9LFJFS
 _key: '!items!HQgbqhlaaG9LFJFS'
 _stats:
   coreVersion: '12.331'
+folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Ride the Blast
 system:
@@ -11,18 +12,26 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><b>Element</b> universal; <b>Type</b> utility (Sp); <b>Level</b> 6;
-      <b>Burn</b> 0</p>
-
-      <p>You can use this wild talent as part of activating a kinetic blast
-      other than telekinetic blast. You transform yourself into your element or
-      energy and send yourself along with your kinetic blast. You appear at the
-      end of the blast’s path, adjacent to the blast’s target (or final target,
-      for form infusions like chain) or at the center of the burst or spread for
-      form infusions like explosion.</p>
-
-      <p>This ability doesn’t work with form infusions that involve melee
-      attacks (such as kinetic blade) or that use a cone shape (such as
-      spray).</p>
+      <p><strong>Element</strong> universal; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 6; <strong>Burn</strong> 0</p><hr /><p>You can use
+      this wild talent as part of activating a kinetic blast other than
+      @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic
+      blast}. You transform yourself into your element or energy and send
+      yourself along with your kinetic blast. You appear at the end of the
+      blast’s path, adjacent to the blast’s target (or final target, for form
+      infusions like
+      @UUID[Compendium.pf1.class-abilities.Item.YZuN3q44woBQJ8J2]{chain}) or at
+      the center of the burst or spread for form infusions like
+      explosion.</p><p>This ability doesn’t work with form infusions that
+      involve melee attacks (such as
+      @UUID[Compendium.pf1.class-abilities.Item.nt1WGEuycyBpCuYk]{kinetic
+      blade}) or that use a cone shape (such as
+      @UUID[Compendium.pf1.class-abilities.Item.lJT2ZUTa6TplX31U]{spray}).</p>
+  sources:
+    - id: PZO1132
+      pages: '26'
   subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Universal Element
 type: feat
