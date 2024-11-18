@@ -39,9 +39,7 @@ system:
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Will negates
         harmless: true
         type: will
@@ -52,10 +50,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You are always surrounded by air, as
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You are
+      always surrounded by air, as
       @UUID[Compendium.pf1.spells.5m7ci3da78ugjwkz]{Air Bubble}.</p><p>As a
       standard action, you can accept 1 point of burn to extend the effect to a
       number of additional creatures equal to your Constitution modifier for 1

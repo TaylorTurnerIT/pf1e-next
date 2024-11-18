@@ -47,11 +47,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> none;
-      <strong>SR</strong> yes</p><hr /><p>You can perform combat maneuvers as
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0<br /><strong>Saving
+      Throw</strong> none; <strong>SR</strong> yes</p><hr /><p>You can perform
+      combat maneuvers as
       @UUID[Compendium.pf1.spells.Item.3lfx1ccxo2hdqrf3]{telekinesis}, but you
       use your Constitution modifier to determine your Combat Maneuver Bonus
       rather than your Intelligence or Charisma modifier. If you possess the

@@ -26,10 +26,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 4;
-      <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 4; <strong>Burn</strong> 3<br /><strong>Associated
+      Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
       @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm},

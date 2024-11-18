@@ -11,10 +11,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal}<br
       /><strong>Saving Throw</strong> none</p><hr /><p>You can control the
       properties of metal, allowing your metal blast to bypass damage reduction

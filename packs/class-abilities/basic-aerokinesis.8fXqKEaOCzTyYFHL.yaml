@@ -40,14 +40,12 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can create a light breeze that
-      blows against a creature or object from a direction of your choice that
-      follows the target wherever it goes. The breeze grants the subject a +2
-      bonus on saves against very hot conditions, severe heat, breath weapons,
-      and cloud vapors and gases (such as
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can
+      create a light breeze that blows against a creature or object from a
+      direction of your choice that follows the target wherever it goes. The
+      breeze grants the subject a +2 bonus on saves against very hot conditions,
+      severe heat, breath weapons, and cloud vapors and gases (such as
       @UUID[Compendium.pf1.spells.Item.im8z5kfg8ohowie9]{cloudkill},
       @UUID[Compendium.pf1.spells.Item.kjke96zd1j1jz48z]{stinking cloud}, and
       inhaled poisons). This wild talent doesn’t function without air or while

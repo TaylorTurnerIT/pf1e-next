@@ -19,10 +19,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.LkD0Mc82KFrosngb]{cold
       adaptation},
       @UUID[Compendium.pf1.class-abilities.Item.fByatsQGf4x1E8Yk]{shroud of

@@ -12,11 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0</p><hr /><p>You store electricity damage you take
-      within your body, as if you constantly had
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr /><p>You store
+      electricity damage you take within your body, as if you constantly had
       @UUID[Compendium.pf1.spells.0g0pgsbjns61ovln]{Body Capacitance} active.
       Once you discharge this electricity damage via a touch attack, you must
       take electricity damage again before you can discharge it again.</p>

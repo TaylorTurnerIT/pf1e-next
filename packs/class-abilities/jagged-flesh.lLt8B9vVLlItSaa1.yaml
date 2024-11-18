@@ -42,10 +42,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.ZXxBJhYruQfKa2Q2]{flesh of
       stone}</p><hr /><p>You painfully push forth jagged chunks of rock from
       your flesh. Until the next time your burn is removed, while your flesh of

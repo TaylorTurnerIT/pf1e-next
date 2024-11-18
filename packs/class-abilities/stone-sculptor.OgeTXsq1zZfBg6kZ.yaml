@@ -12,11 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0</p><hr /><p>You can sculpt earth into any shape,
-      as the spell @Compendium[pf1.spells.g1evszmk8wfgnsv5]{Stone Shape}.</p>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr /><p>You can
+      sculpt earth into any shape, as the spell
+      @Compendium[pf1.spells.g1evszmk8wfgnsv5]{Stone Shape}.</p>
   sources:
     - id: PZO1132
       pages: '27'

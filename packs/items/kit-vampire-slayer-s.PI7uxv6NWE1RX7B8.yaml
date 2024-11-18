@@ -21,9 +21,8 @@ system:
   items:
     110cWpBoK3oSO9WM:
       _id: 110cWpBoK3oSO9WM
-      flags:
-        core:
-          sourceId: Compendium.pf1.weapons-and-ammo.7zvBqNNlc5i5EtFd
+      _stats:
+        compendiumSource: Compendium.pf1.weapons-and-ammo.7zvBqNNlc5i5EtFd
       img: systems/pf1/icons/items/weapons/wooden-stake.png
       name: Wooden Stake
       system:
@@ -74,9 +73,8 @@ system:
       type: weapon
     SDIBRi9UbnNzejZF:
       _id: SDIBRi9UbnNzejZF
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.gjtuklwkrbqykmdk
+      _stats:
+        compendiumSource: Compendium.pf1.items.gjtuklwkrbqykmdk
       img: icons/tools/scribal/lens-grey-brown.webp
       name: Mirror
       system:
@@ -100,9 +98,8 @@ system:
       type: loot
     Yp9AF9EirbemACOQ:
       _id: Yp9AF9EirbemACOQ
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.ieedspgjoepqnfqj
+      _stats:
+        compendiumSource: Compendium.pf1.items.ieedspgjoepqnfqj
       img: icons/tools/smithing/hammer-maul-steel-grey.webp
       name: Hammer
       system:
@@ -123,9 +120,8 @@ system:
       type: loot
     jrEKDhyBCQppknEw:
       _id: jrEKDhyBCQppknEw
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.CmjSKOVJuQnV8o3S
+      _stats:
+        compendiumSource: Compendium.pf1.items.CmjSKOVJuQnV8o3S
       img: systems/pf1/icons/items/potions/grand-blue.jpg
       name: Holy water
       system:
@@ -196,9 +192,8 @@ system:
       type: weapon
     mBi2tDZYb8e0rrxH:
       _id: mBi2tDZYb8e0rrxH
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.s5KkeKPLnneb0WR4
+      _stats:
+        compendiumSource: Compendium.pf1.items.s5KkeKPLnneb0WR4
       img: icons/equipment/neck/amulet-engraved-wood.webp
       name: Holy symbol (Wood)
       system:
@@ -224,9 +219,8 @@ system:
       type: loot
     p3A1lmYFPjbujRzw:
       _id: p3A1lmYFPjbujRzw
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.pzoofblizyixlcoc
+      _stats:
+        compendiumSource: Compendium.pf1.items.pzoofblizyixlcoc
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Silversheen
       system:
@@ -248,9 +242,8 @@ system:
       type: loot
     sitIOP5Yl449GrO6:
       _id: sitIOP5Yl449GrO6
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.vqwyugaticvrbzhn
+      _stats:
+        compendiumSource: Compendium.pf1.items.vqwyugaticvrbzhn
       img: icons/commodities/flowers/lily-white.webp
       name: Garlic
       system:

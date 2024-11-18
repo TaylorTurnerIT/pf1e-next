@@ -73,10 +73,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity
       blast}, any other physical simple blast</p><p><strong>Blast Type</strong>
       special; <strong>Damage</strong> see text</p><hr /><p>You infuse a simple

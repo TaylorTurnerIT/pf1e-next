@@ -29,14 +29,12 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> —</p><hr /><p>You shoot a burst of flame behind you
-      as a standard action, propelling you up to 60 feet in a straight line,
-      including into the air; any movement upward costs double.</p><p>If you end
-      your turn mid-air, you fall on your next turn unless you use flame jet
-      again.</p>
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> —</p><hr /><p>You shoot a
+      burst of flame behind you as a standard action, propelling you up to 60
+      feet in a straight line, including into the air; any movement upward costs
+      double.</p><p>If you end your turn mid-air, you fall on your next turn
+      unless you use flame jet again.</p>
   sources:
     - id: PZO1132
       pages: '25'

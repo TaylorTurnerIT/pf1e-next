@@ -12,18 +12,16 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can turn fresh water into
-      seawater, and vice versa. This can affect a volume of water equal to 2
-      gallons per kineticist level, allowing sea creatures to survive in water
-      that was fresh and freshwater creatures to survive in water that was
-      briny.</p><p>Additionally, when you alter water’s salinity with this
-      talent, you can adjust the water’s temperature so that a creature can
-      survive in it more easily (or simply be more comfortable). Water altered
-      in this way must be confined within an appropriately sized container;
-      attempts to alter a larger quantity of water fail.</p>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can turn
+      fresh water into seawater, and vice versa. This can affect a volume of
+      water equal to 2 gallons per kineticist level, allowing sea creatures to
+      survive in water that was fresh and freshwater creatures to survive in
+      water that was briny.</p><p>Additionally, when you alter water’s salinity
+      with this talent, you can adjust the water’s temperature so that a
+      creature can survive in it more easily (or simply be more comfortable).
+      Water altered in this way must be confined within an appropriately sized
+      container; attempts to alter a larger quantity of water fail.</p>
   sources:
     - id: PZO9286
       pages: '9'

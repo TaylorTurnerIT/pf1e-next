@@ -24,9 +24,7 @@ system:
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
       save:
-        dc: >-
-          10[Base] + 5[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Will negates
         harmless: true
         type: will
@@ -37,10 +35,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.3ao7hKhSGv24VxMF]{air
       shroud}</p><hr /><p>Your air shroud improves, granting you the benefits of
       @UUID[Compendium.pf1.spells.f6lqt3ju8m7r5la2]{Life Bubble}. When you

@@ -33,10 +33,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 1;
-      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
       water},
       @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br

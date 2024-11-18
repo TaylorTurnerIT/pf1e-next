@@ -123,10 +123,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 1</p><hr /><p>This functions as
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 1</p><hr /><p>This
+      functions as
       @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
       healer}, except it heals undead (and others healed by negative
       energy).</p>

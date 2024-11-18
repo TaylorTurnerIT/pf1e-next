@@ -22,9 +22,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       uses:
@@ -43,9 +41,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       uses:
@@ -64,9 +60,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       uses:
@@ -85,9 +79,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       uses:
@@ -97,10 +89,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 7;
-      <strong>Burn</strong> 4<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 7; <strong>Burn</strong> 4<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},

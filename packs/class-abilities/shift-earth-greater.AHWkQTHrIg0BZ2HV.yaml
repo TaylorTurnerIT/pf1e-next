@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 7;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 7; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
       cover}, @UUID[Compendium.pf1.class-abilities.Item.albKb3GTBSu9LzNg]{shift
       earth}</p><hr /><p>You can move greater quantities of earth, as the spell

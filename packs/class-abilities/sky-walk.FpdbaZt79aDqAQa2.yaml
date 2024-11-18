@@ -25,9 +25,7 @@ system:
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 7[Level] + @abilities.con.mod[Con]
         description: Will negates
         harmless: true
         type: will
@@ -38,10 +36,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 7;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 7; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.LhghRhNNLRoWN9fQ]{air cushion}
       or @UUID[Compendium.pf1.class-abilities.Item.YAA5DN3XtRANPreU]{air's
       leap}, wings of air</p><hr /><p>By accepting 1 point of burn, you can

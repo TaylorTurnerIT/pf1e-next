@@ -25,14 +25,12 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can create a shadow that protects
-      a target from bright light. You can also change gravity to increase a
-      creature’s carrying capacity by half or grant a creature a +4 bonus on
-      Acrobatics checks to jump.</p><p>Each benefit lasts 1 hour or until you
-      use basic chaokinesis again.</p>
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can
+      create a shadow that protects a target from bright light. You can also
+      change gravity to increase a creature’s carrying capacity by half or grant
+      a creature a +4 bonus on Acrobatics checks to jump.</p><p>Each benefit
+      lasts 1 hour or until you use basic chaokinesis again.</p>
   sources:
     - id: PZO9461
       pages: '6'

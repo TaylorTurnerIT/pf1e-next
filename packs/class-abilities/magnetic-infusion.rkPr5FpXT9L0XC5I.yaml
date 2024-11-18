@@ -12,11 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air,
-      earth;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> air, earth; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
       water},
       @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric},

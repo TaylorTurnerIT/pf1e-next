@@ -25,11 +25,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire,
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire, wood; <strong>Type</strong> utility
+      (Sp); <strong>Level</strong> 2; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire blast} or
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
       blast}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>

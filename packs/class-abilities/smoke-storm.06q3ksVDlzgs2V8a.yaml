@@ -27,13 +27,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> Fortitude
-      negates; see text; <strong>SR</strong> no</p><hr /><p>You transform a
-      source of open flame within 120 feet into a cloud of choking smoke,
-      filling a 20-foot-radius spread and affecting vision like a
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0<br /><strong>Saving
+      Throw</strong> Fortitude negates; see text; <strong>SR</strong> no</p><hr
+      /><p>You transform a source of open flame within 120 feet into a cloud of
+      choking smoke, filling a 20-foot-radius spread and affecting vision like a
       @UUID[Compendium.pf1.items.Item.lzupxmcxhslzyiyj]{smokestick}. All
       creatures that begin their turns inside the area become sickened as long
       as they remain in the smoke and for 1d4+1 rounds thereafter (Fortitude

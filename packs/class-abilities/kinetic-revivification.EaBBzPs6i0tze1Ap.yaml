@@ -12,11 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether,
-      water;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 6;
-      <strong>Burn</strong> —<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> aether, water; <strong>Type</strong> utility
+      (Su); <strong>Level</strong> 6; <strong>Burn</strong> —<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
       healer}</p><hr /><p>You can bring an ally who died within 1 round back
       from the dead with your kinetic healer wild talent similarly to the

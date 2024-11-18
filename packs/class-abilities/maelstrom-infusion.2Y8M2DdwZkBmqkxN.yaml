@@ -22,9 +22,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 8[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 8[Level] + @abilities.con.mod[Con]
         description: Reflex partial
         type: ref
       uses:
@@ -34,10 +32,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 8;
-      <strong>Burn</strong> 4<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 8; <strong>Burn</strong> 4<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged

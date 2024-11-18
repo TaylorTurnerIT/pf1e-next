@@ -12,13 +12,12 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0</p><hr /><p>The First World is a place of rampant
-      life, and you can use some of its energy to ease the danger of your
-      attacks. You can deal nonlethal damage without taking a penalty on attack
-      rolls with your wood blasts or composite blasts that include wood.</p>
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr /><p>The First
+      World is a place of rampant life, and you can use some of its energy to
+      ease the danger of your attacks. You can deal nonlethal damage without
+      taking a penalty on attack rolls with your wood blasts or composite blasts
+      that include wood.</p>
   sources:
     - id: PZO1140
       pages: '59'

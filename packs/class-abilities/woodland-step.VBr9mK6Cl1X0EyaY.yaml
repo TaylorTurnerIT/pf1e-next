@@ -12,10 +12,8 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You gain
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You gain
       @UUID[Compendium.pf1.class-abilities.5iXq1igb1Cq0qobT]{Woodland Stride},
       as per the druid ability. Due to your ability to manipulate plants, you
       can attempt a caster level check (DC = 11 + the spell’s caster level) as a

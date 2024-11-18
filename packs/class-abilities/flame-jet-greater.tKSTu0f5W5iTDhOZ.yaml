@@ -25,10 +25,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> —<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> —<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.ZrQ2cDu4cKeiPRVe]{flame
       jet}</p><hr /><p>You can use flame jet as a move action and can emanate a
       mild jet of flame, allowing you to hover without spending an action.</p>

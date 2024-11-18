@@ -26,9 +26,7 @@ system:
       range:
         units: touch
       save:
-        dc: >-
-          10[Base] + 5[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       target:
@@ -38,10 +36,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.races.Item.nVjKDLZSRONzYm8f]{tiefling} or Planar
       Infusion (Abaddon, Abyss, or Hell)<br /><strong>Saving Throw</strong> Will
       negates; <strong>SR</strong> yes</p><hr /><p>You can spend 1 full round to

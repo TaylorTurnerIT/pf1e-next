@@ -29,11 +29,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You use your gravitic abilities to
-      move yourself, as per
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You use your
+      gravitic abilities to move yourself, as per
       @UUID[Compendium.pf1.class-abilities.Item.ZrQ2cDu4cKeiPRVe]{flame
       jet}.</p>
   sources:

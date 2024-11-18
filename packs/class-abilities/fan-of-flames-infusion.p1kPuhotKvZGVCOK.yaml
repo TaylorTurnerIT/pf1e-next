@@ -29,10 +29,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 1;
-      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 1; <strong>Burn</strong> 1<br /><strong>Associated
+      Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},
       @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br
       /><strong>Saving Throw</strong> Reflex half</p><hr /><p>Your kinetic blast

@@ -7,10 +7,9 @@ items:
   - _id: KMccq7Tgkzi5LKrp
     _key: '!actors.items!oD0nCSr4SCXk09r1.KMccq7Tgkzi5LKrp'
     _stats:
+      compendiumSource: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
       pf1:
         links:
           classAssociations:
@@ -112,10 +111,8 @@ items:
   - _id: JwMY2Px5iLwb6SJW
     _key: '!actors.items!oD0nCSr4SCXk09r1.JwMY2Px5iLwb6SJW'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
     img: systems/pf1/icons/items/inventory/ore-green.jpg
     name: Arcane Bond (Rapier)
     system:
@@ -187,10 +184,8 @@ items:
   - _id: ikfrGotWohQZPkXh
     _key: '!actors.items!oD0nCSr4SCXk09r1.ikfrGotWohQZPkXh'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
     img: systems/pf1/icons/items/inventory/book-folder.jpg
     name: Arcane School
     system:
@@ -235,10 +230,8 @@ items:
   - _id: Ty9mGPe2wj94KgWv
     _key: '!actors.items!oD0nCSr4SCXk09r1.Ty9mGPe2wj94KgWv'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
     img: systems/pf1/icons/items/inventory/note-scroll.jpg
     name: Scribe Scroll
     system:
@@ -269,10 +262,8 @@ items:
   - _id: D649yhg0Ia5cGgjL
     _key: '!actors.items!oD0nCSr4SCXk09r1.D649yhg0Ia5cGgjL'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
     img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
     name: Cantrips
     system:
@@ -310,10 +301,8 @@ items:
   - _id: dYgit8ulZBJ1oqf4
     _key: '!actors.items!oD0nCSr4SCXk09r1.dYgit8ulZBJ1oqf4'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
     img: icons/sundries/books/book-stack.webp
     name: Spellbooks (WIZ)
     system:
@@ -351,10 +340,9 @@ items:
   - _id: JIXruf38X7RHwFZN
     _key: '!actors.items!oD0nCSr4SCXk09r1.JIXruf38X7RHwFZN'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
       pf1:
         source: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
     img: systems/pf1/icons/feats/scribe-scroll.jpg
@@ -379,10 +367,9 @@ items:
   - _id: xskfGFMmyimJTFyh
     _key: '!actors.items!oD0nCSr4SCXk09r1.xskfGFMmyimJTFyh'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.onurpjwtdogsedsg
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.onurpjwtdogsedsg
       pf1:
         source: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
     img: systems/pf1/icons/items/inventory/book-purple.jpg
@@ -410,10 +397,8 @@ items:
   - _id: g8nRVMr5kGrfn1Lk
     _key: '!actors.items!oD0nCSr4SCXk09r1.g8nRVMr5kGrfn1Lk'
     _stats:
+      compendiumSource: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
     img: systems/pf1/icons/races/elf.png
     name: Elf
     system:
@@ -526,10 +511,8 @@ items:
   - _id: qB20OaZs08r3bEtZ
     _key: '!actors.items!oD0nCSr4SCXk09r1.qB20OaZs08r3bEtZ'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.u7rGDZUL296QIuA0
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.u7rGDZUL296QIuA0
     img: systems/pf1/icons/feats/combat-casting.jpg
     name: Combat Casting
     system:
@@ -550,10 +533,8 @@ items:
   - _id: ci1TpjoyefH1spj6
     _key: '!actors.items!oD0nCSr4SCXk09r1.ci1TpjoyefH1spj6'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.tSmRmVuqYPDTyVZY
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.tSmRmVuqYPDTyVZY
     img: systems/pf1/icons/items/inventory/pearl.jpg
     name: Universalist School
     system:
@@ -595,10 +576,8 @@ items:
   - _id: qlaKj2pkgkuJ6ZoM
     _key: '!actors.items!oD0nCSr4SCXk09r1.qlaKj2pkgkuJ6ZoM'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.n11lJHH3cBKXdRdj
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.n11lJHH3cBKXdRdj
     img: systems/pf1/icons/skills/arrow_02.jpg
     name: Hand of the Apprentice
     system:
@@ -658,10 +637,8 @@ items:
   - _id: NSwHflwYeBhDvrec
     _key: '!actors.items!oD0nCSr4SCXk09r1.NSwHflwYeBhDvrec'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.LA6TC5679iOXDNwq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.LA6TC5679iOXDNwq
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Masterwork Rapier
     system:
@@ -727,10 +704,8 @@ items:
   - _id: F1n9oVgkGQcbqWk6
     _key: '!actors.items!oD0nCSr4SCXk09r1.F1n9oVgkGQcbqWk6'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.PqJih70EG2A1XNGf
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.PqJih70EG2A1XNGf
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Masterwork Longbow
     system:
@@ -802,10 +777,8 @@ items:
   - _id: AHAaku2YaTFSZXWq
     _key: '!actors.items!oD0nCSr4SCXk09r1.AHAaku2YaTFSZXWq'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.8rsFtye3PwM6CKli
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.8rsFtye3PwM6CKli
     img: systems/pf1/icons/feats/point-blank-shot.jpg
     name: Point-Blank Shot
     system:
@@ -864,7 +837,28 @@ items:
         school: con
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(healing); <strong>Level</strong>\_adept 2, alchemist 2, bard 2, cleric 2, druid 3, hunter 3, inquisitor 2, investigator 2, occultist 2, oracle 2, paladin 3, ranger 3, shaman 2, skald 2, spiritualist 2, warpriest 2, witch 2; <strong>Domain</strong>\_Healing 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>Instantaneous</span><br />\n  </p>\n</div>\n<p>This spell functions like @UUID[Compendium.pf1.spells.Item.xoc3vhg3btmfjauq]{cure light wounds}, except that it cures 2d8 points of damage + 1 point per caster level (maximum +10).</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(healing); <strong>Level</strong>&nbsp;adept 2, alchemist 2, bard 2, cleric 2, druid 3, hunter 3, inquisitor 2, investigator 2, occultist 2, oracle 2, paladin 3, ranger 3, shaman 2, skald 2, spiritualist 2, warpriest 2, witch 2; <strong>Domain</strong>&nbsp;Healing 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            </p>
+          </div>
+
+          <p>This spell functions like
+          @UUID[Compendium.pf1.spells.Item.xoc3vhg3btmfjauq]{cure light wounds},
+          except that it cures 2d8 points of damage + 1 point per caster level
+          (maximum +10).</p>
       hardness: 1
       hp:
         base: 1
@@ -909,7 +903,35 @@ items:
         school: con
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(creation); <strong>Level</strong>\_arcanist 2, bard 2, bloodrager 2, magus 2, mesmerist 2, occultist 2, skald 2, sorcerer 2, summoner 2, summonerUnchained 2, witch 2, wizard 2; <strong>Bloodline</strong>\_Shaitan 2, Starsoul 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, M (ground mica)<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_130 ft<br />\n  <strong>Area</strong>\_creatures and objects within 10-ft.-radius spread<br />\n  \n  \n  <strong>Duration</strong>\_<span>1 round/level</span><br />\n    <strong>Saving Throw</strong>\_Will negates (blinding only);\n    <strong>Spell Resistance</strong>\_no\n    <br />\n  </p>\n</div>\n<p>A cloud of golden particles covers everyone and everything in the area, causing creatures to become blinded and visibly outlining invisible things for the duration of the spell. All within the area are covered by the dust, which cannot be removed and continues to sparkle until it fades. Each round at the end of their turn blinded creatures may attempt new saving throws to end the blindness effect.</p><p>Any creature covered by the dust takes a -40 penalty on Stealth checks.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(creation); <strong>Level</strong>&nbsp;arcanist 2, bard 2, bloodrager 2, magus 2, mesmerist 2, occultist 2, skald 2, sorcerer 2, summoner 2, summonerUnchained 2, witch 2, wizard 2; <strong>Bloodline</strong>&nbsp;Shaitan 2, Starsoul 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, M (ground mica)<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;130 ft<br />
+            <strong>Area</strong>&nbsp;creatures and objects within 10-ft.-radius spread<br />
+            
+            
+            <strong>Duration</strong>&nbsp;<span>1 round/level</span><br />
+              <strong>Saving Throw</strong>&nbsp;Will negates (blinding only);
+              <strong>Spell Resistance</strong>&nbsp;no
+              <br />
+            </p>
+          </div>
+
+          <p>A cloud of golden particles covers everyone and everything in the
+          area, causing creatures to become blinded and visibly outlining
+          invisible things for the duration of the spell. All within the area
+          are covered by the dust, which cannot be removed and continues to
+          sparkle until it fades. Each round at the end of their turn blinded
+          creatures may attempt new saving throws to end the blindness
+          effect.</p><p>Any creature covered by the dust takes a -40 penalty on
+          Stealth checks.</p>
       hp:
         base: 1
       identified: false
@@ -953,7 +975,53 @@ items:
         school: ill
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Illusion\_(glamer); <strong>Level</strong>\_adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>\_Trickery 2; <strong>Bloodline</strong>\_Arcane 2, Djinni 2, Oni 2, Rakshasa 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, M/DF (an eyelash encased in gum arabic)<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you or a creature or object weighing no more than 100 lbs./level<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>The creature or object touched becomes invisible. If the recipient is a creature carrying gear, that vanishes, too. If you cast the spell on someone else, neither you nor your allies can see the subject, unless you can normally see invisible things or you employ magic to do so.</p><p>Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. Light, however, never becomes invisible, although a source of light can become so (thus, the effect is that of a light with no visible source). Any part of an item that the subject carries but that extends more than 10 feet from it becomes visible.</p><p>Of course, the subject is not magically silenced, and certain other conditions can render the recipient detectable (such as swimming in water or stepping in a puddle). If a check is required, a stationary invisible creature has a +40 bonus on its Stealth checks. This bonus is reduced to +20 if the creature is moving. The spell ends if the subject attacks any creature. For purposes of this spell, an attack includes any spell targeting a foe or whose area or effect includes a foe. Exactly who is a foe depends on the invisible character's perceptions. Actions directed at unattended objects do not break the spell. Causing harm indirectly is not an attack. Thus, an invisible being can open doors, talk, eat, climb stairs, summon monsters and have them attack, cut the ropes holding a rope bridge while enemies are on the bridge, remotely trigger traps, open a portcullis to release attack dogs, and so forth. If the subject attacks directly, however, it immediately becomes visible along with all its gear.</p><p>Spells such as <i>bless</i> that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area.</p><p><i>Invisibility</i> can be made permanent (on objects only) with a <i>permanency</i> spell.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Illusion&nbsp;(glamer); <strong>Level</strong>&nbsp;adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>&nbsp;Trickery 2; <strong>Bloodline</strong>&nbsp;Arcane 2, Djinni 2, Oni 2, Rakshasa 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, M/DF (an eyelash encased in gum arabic)<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            </p>
+          </div>
+
+          <p>The creature or object touched becomes invisible. If the recipient
+          is a creature carrying gear, that vanishes, too. If you cast the spell
+          on someone else, neither you nor your allies can see the subject,
+          unless you can normally see invisible things or you employ magic to do
+          so.</p><p>Items dropped or put down by an invisible creature become
+          visible; items picked up disappear if tucked into the clothing or
+          pouches worn by the creature. Light, however, never becomes invisible,
+          although a source of light can become so (thus, the effect is that of
+          a light with no visible source). Any part of an item that the subject
+          carries but that extends more than 10 feet from it becomes
+          visible.</p><p>Of course, the subject is not magically silenced, and
+          certain other conditions can render the recipient detectable (such as
+          swimming in water or stepping in a puddle). If a check is required, a
+          stationary invisible creature has a +40 bonus on its Stealth checks.
+          This bonus is reduced to +20 if the creature is moving. The spell ends
+          if the subject attacks any creature. For purposes of this spell, an
+          attack includes any spell targeting a foe or whose area or effect
+          includes a foe. Exactly who is a foe depends on the invisible
+          character's perceptions. Actions directed at unattended objects do not
+          break the spell. Causing harm indirectly is not an attack. Thus, an
+          invisible being can open doors, talk, eat, climb stairs, summon
+          monsters and have them attack, cut the ropes holding a rope bridge
+          while enemies are on the bridge, remotely trigger traps, open a
+          portcullis to release attack dogs, and so forth. If the subject
+          attacks directly, however, it immediately becomes visible along with
+          all its gear.</p><p>Spells such as <i>bless</i> that specifically
+          affect allies but not foes are not attacks for this purpose, even when
+          they include foes in their area.</p><p><i>Invisibility</i> can be made
+          permanent (on objects only) with a <i>permanency</i> spell.</p>
       hp:
         base: 1
       identified: false
@@ -996,7 +1064,33 @@ items:
         school: trs
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Transmutation; <strong>Level</strong>\_antipaladin 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, magus 1, occultist 1, oracle 1, paladin 1, shaman 1, sorcerer 1, warpriest 1, wizard 1; <strong>Domain</strong>\_War 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, DF<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_weapon touched<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_Will negates (object);\n    <strong>Spell Resistance</strong>\_yes; <strong>Harmless</strong>\_yes\n    <br />\n  </p>\n</div>\n<p><i>Magic weapon</i> gives a weapon a +1 enhancement bonus on attack and damage rolls. An enhancement bonus does not stack with a masterwork weapon's +1 bonus on attack rolls.</p><p>You can't cast this spell on a natural weapon, such as an unarmed strike (instead, see magic fang). A monk's unarmed strike is considered a weapon, and thus it can be enhanced by this spell.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Transmutation; <strong>Level</strong>&nbsp;antipaladin 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, magus 1, occultist 1, oracle 1, paladin 1, shaman 1, sorcerer 1, warpriest 1, wizard 1; <strong>Domain</strong>&nbsp;War 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, DF<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Touch<br />
+            
+            <strong>Targets</strong>&nbsp;weapon touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+              <strong>Saving Throw</strong>&nbsp;Will negates (object);
+              <strong>Spell Resistance</strong>&nbsp;yes; <strong>Harmless</strong>&nbsp;yes
+              <br />
+            </p>
+          </div>
+
+          <p><i>Magic weapon</i> gives a weapon a +1 enhancement bonus on attack
+          and damage rolls. An enhancement bonus does not stack with a
+          masterwork weapon's +1 bonus on attack rolls.</p><p>You can't cast
+          this spell on a natural weapon, such as an unarmed strike (instead,
+          see magic fang). A monk's unarmed strike is considered a weapon, and
+          thus it can be enhanced by this spell.</p>
       hp:
         base: 1
       identified: false
@@ -1036,7 +1130,43 @@ items:
         school: ill
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Illusion\_(figment); <strong>Level</strong>\_adept 2, arcanist 2, bard 2, bloodrager 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, wizard 2; <strong>Subdomain</strong>\_Deception 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>This spell creates a number of illusory doubles of you that inhabit your square. These doubles make it difficult for enemies to precisely locate and attack you.</p><p>When <i>mirror image</i> is cast, 1d4 images plus one image per three caster levels (maximum eight images total) are created.</p><p>These images remain in your space and move with you, mimicking your movements, sounds, and actions exactly. Whenever you are attacked or are the target of a spell that requires an attack roll, there is a possibility that the attack targets one of your images instead. If the attack is a hit, roll randomly to see whether the selected target is real or a figment. If it is a figment, the figment is destroyed. If the attack misses by 5 or less, one of your figments is destroyed by the near miss. Area spells affect you normally and do not destroy any of your figments. Spells and effects that do not require an attack roll affect you normally and do not destroy any of your figments. Spells that require a touch attack are harmlessly discharged if used to destroy a figment.</p><p>An attacker must be able to see the figments to be fooled. If you are invisible or the attacker is blind, the spell has no effect (although the normal miss chances still apply).</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Illusion&nbsp;(figment); <strong>Level</strong>&nbsp;adept 2, arcanist 2, bard 2, bloodrager 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, wizard 2; <strong>Subdomain</strong>&nbsp;Deception 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;you<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            </p>
+          </div>
+
+          <p>This spell creates a number of illusory doubles of you that inhabit
+          your square. These doubles make it difficult for enemies to precisely
+          locate and attack you.</p><p>When <i>mirror image</i> is cast, 1d4
+          images plus one image per three caster levels (maximum eight images
+          total) are created.</p><p>These images remain in your space and move
+          with you, mimicking your movements, sounds, and actions exactly.
+          Whenever you are attacked or are the target of a spell that requires
+          an attack roll, there is a possibility that the attack targets one of
+          your images instead. If the attack is a hit, roll randomly to see
+          whether the selected target is real or a figment. If it is a figment,
+          the figment is destroyed. If the attack misses by 5 or less, one of
+          your figments is destroyed by the near miss. Area spells affect you
+          normally and do not destroy any of your figments. Spells and effects
+          that do not require an attack roll affect you normally and do not
+          destroy any of your figments. Spells that require a touch attack are
+          harmlessly discharged if used to destroy a figment.</p><p>An attacker
+          must be able to see the figments to be fooled. If you are invisible or
+          the attacker is blind, the spell has no effect (although the normal
+          miss chances still apply).</p>
       hp:
         base: 1
       identified: false
@@ -1074,7 +1204,38 @@ items:
         school: con
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(creation); <strong>Level</strong>\_adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>\_Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>\_Ectoplasm 1, Marid 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_20 ft<br />\n  \n  \n  <strong>Effect</strong>\_cloud spreads in 20-ft. radius from you, 20 ft. high<br />\n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_None;\n    <strong>Spell Resistance</strong>\_no\n    <br />\n  </p>\n</div>\n<p>A misty vapor arises around you. It is stationary. The vapor obscures all sight, including darkvision, beyond 5 feet. A creature 5 feet away has concealment (attacks have a 20% miss chance). Creatures farther away have total concealment (50% miss chance, and the attacker cannot use sight to locate the target).</p><p>A moderate wind (11+ mph), such as from a <i>gust of wind</i> spell, disperses the fog in 4 rounds. A strong wind (21+ mph) disperses the fog in 1 round. A <i>fireball, flame strike</i>, or similar spell burns away the fog in the explosive or fiery spell's area. A <i>Wall of Fire</i> burns away the fog in the area into which it deals damage.</p><p>This spell does not function underwater.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(creation); <strong>Level</strong>&nbsp;adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>&nbsp;Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>&nbsp;Ectoplasm 1, Marid 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;20 ft<br />
+            
+            
+            <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+              <strong>Saving Throw</strong>&nbsp;None;
+              <strong>Spell Resistance</strong>&nbsp;no
+              <br />
+            </p>
+          </div>
+
+          <p>A misty vapor arises around you. It is stationary. The vapor
+          obscures all sight, including darkvision, beyond 5 feet. A creature 5
+          feet away has concealment (attacks have a 20% miss chance). Creatures
+          farther away have total concealment (50% miss chance, and the attacker
+          cannot use sight to locate the target).</p><p>A moderate wind (11+
+          mph), such as from a <i>gust of wind</i> spell, disperses the fog in 4
+          rounds. A strong wind (21+ mph) disperses the fog in 1 round. A
+          <i>fireball, flame strike</i>, or similar spell burns away the fog in
+          the explosive or fiery spell's area. A <i>Wall of Fire</i> burns away
+          the fog in the area into which it deals damage.</p><p>This spell does
+          not function underwater.</p>
       hp:
         base: 1
       identified: false
@@ -1118,7 +1279,57 @@ items:
         school: abj
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Abjuration\_[good]; <strong>Level</strong>\_adept 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, medium 1, oracle 1, paladin 1, shaman 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, warpriest 1, wizard 1; <strong>Domain</strong>\_Good 1; <strong>Subdomain</strong>\_Purity 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_Will negates;\n    <strong>Spell Resistance</strong>\_no; <strong>Harmless</strong>\_yes\n    <br />\n  </p>\n</div>\n<p>This spell wards a creature from attacks by evil creatures, from mental control, and from summoned creatures. It creates a <i>magic</i>al barrier around the subject at a distance of 1 foot. The barrier moves with the subject and has three major effects.</p><p>First, the subject gains a +2 deflection bonus to AC and a +2 resistance bonus on saves. Both these bonuses apply against attacks made or effects created by evil creatures.</p><p>Second, the subject immediately receives another saving throw (if one was allowed to begin with) against any spells or effects that possess or exercise mental control over the creature (including enchantment [charm] effects and enchantment [compulsion] effects such as <i>charm person</i>, <i>command</i>, and <i>dominate</i> person). This saving throw is made with a +2 morale bonus, using the same DC as the original effect.</p><p>If successful, such effects are suppressed for the duration of this spell. The effects resume when the duration of this spell expires.</p><p>While under the effects of this spell, the target is immune to any new attempts to possess or exercise mental control over the target.</p><p>This spell does not expel a controlling life force (such as a ghost or spellcaster using <i>magic</i> jar), but it does prevent them from controlling the target. This second effect only functions against spells and effects created by evil creatures or objects, subject to GM discretion.</p><p>Third, the spell prevents bodily contact by evil summoned creatures. This causes the natural weapon attacks of such creatures to fail and the creatures to recoil if such attacks require touching the warded creature. Summoned creatures that are not evil are immune to this effect. The protection against contact by summoned creatures ends if the warded creature makes an attack against or tries to force the barrier against the blocked creature. Spell resistance can allow a creature to overcome this protection and touch the warded creature.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Abjuration&nbsp;[good]; <strong>Level</strong>&nbsp;adept 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, medium 1, oracle 1, paladin 1, shaman 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, warpriest 1, wizard 1; <strong>Domain</strong>&nbsp;Good 1; <strong>Subdomain</strong>&nbsp;Purity 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Touch<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+              <strong>Saving Throw</strong>&nbsp;Will negates;
+              <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
+              <br />
+            </p>
+          </div>
+
+          <p>This spell wards a creature from attacks by evil creatures, from
+          mental control, and from summoned creatures. It creates a
+          <i>magic</i>al barrier around the subject at a distance of 1 foot. The
+          barrier moves with the subject and has three major
+          effects.</p><p>First, the subject gains a +2 deflection bonus to AC
+          and a +2 resistance bonus on saves. Both these bonuses apply against
+          attacks made or effects created by evil creatures.</p><p>Second, the
+          subject immediately receives another saving throw (if one was allowed
+          to begin with) against any spells or effects that possess or exercise
+          mental control over the creature (including enchantment [charm]
+          effects and enchantment [compulsion] effects such as <i>charm
+          person</i>, <i>command</i>, and <i>dominate</i> person). This saving
+          throw is made with a +2 morale bonus, using the same DC as the
+          original effect.</p><p>If successful, such effects are suppressed for
+          the duration of this spell. The effects resume when the duration of
+          this spell expires.</p><p>While under the effects of this spell, the
+          target is immune to any new attempts to possess or exercise mental
+          control over the target.</p><p>This spell does not expel a controlling
+          life force (such as a ghost or spellcaster using <i>magic</i> jar),
+          but it does prevent them from controlling the target. This second
+          effect only functions against spells and effects created by evil
+          creatures or objects, subject to GM discretion.</p><p>Third, the spell
+          prevents bodily contact by evil summoned creatures. This causes the
+          natural weapon attacks of such creatures to fail and the creatures to
+          recoil if such attacks require touching the warded creature. Summoned
+          creatures that are not evil are immune to this effect. The protection
+          against contact by summoned creatures ends if the warded creature
+          makes an attack against or tries to force the barrier against the
+          blocked creature. Spell resistance can allow a creature to overcome
+          this protection and touch the warded creature.</p>
       hp:
         base: 1
       identified: false
@@ -1169,7 +1380,33 @@ items:
         school: evo
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Evocation\_[fire]; <strong>Level</strong>\_adept 2, arcanist 2, bloodrager 2, magus 2, sorcerer 2, wizard 2; <strong>Bloodline</strong>\_Efreeti 2, Elemental 2, Infernal 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_30 ft<br />\n  \n  \n  <strong>Effect</strong>\_one or more rays<br />\n  <strong>Duration</strong>\_<span>Instantaneous</span><br />\n    <strong>Saving Throw</strong>\_None;\n    <strong>Spell Resistance</strong>\_yes\n    <br />\n  </p>\n</div>\n<p>You blast your enemies with a searing beam of fire. You may fire one ray, plus one additional ray for every four levels beyond 3rd (to a maximum of three rays at 11th level). Each ray requires a ranged touch attack to hit and deals 4d6 points of fire damage. The rays may be fired at the same or different targets, but all rays must be aimed at targets within 30 feet of each other and fired simultaneously.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Evocation&nbsp;[fire]; <strong>Level</strong>&nbsp;adept 2, arcanist 2, bloodrager 2, magus 2, sorcerer 2, wizard 2; <strong>Bloodline</strong>&nbsp;Efreeti 2, Elemental 2, Infernal 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;30 ft<br />
+            
+            
+            <strong>Effect</strong>&nbsp;one or more rays<br />
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+              <strong>Saving Throw</strong>&nbsp;None;
+              <strong>Spell Resistance</strong>&nbsp;yes
+              <br />
+            </p>
+          </div>
+
+          <p>You blast your enemies with a searing beam of fire. You may fire
+          one ray, plus one additional ray for every four levels beyond 3rd (to
+          a maximum of three rays at 11th level). Each ray requires a ranged
+          touch attack to hit and deals 4d6 points of fire damage. The rays may
+          be fired at the same or different targets, but all rays must be aimed
+          at targets within 30 feet of each other and fired simultaneously.</p>
       hp:
         base: 1
       identified: false
@@ -1213,7 +1450,33 @@ items:
         school: con
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(creation)\_[force]; <strong>Level</strong>\_arcanist 1, bloodrager 1, occultist 1, psychic 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, witch 1, wizard 1; <strong>Bloodline</strong>\_Draconic 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, F (a piece of cured leather)<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 hour/level</span><br />\n    <strong>Saving Throw</strong>\_Will negates;\n    <strong>Spell Resistance</strong>\_no; <strong>Harmless</strong>\_yes\n    <br />\n  </p>\n</div>\n<p>An invisible but tangible field of force surrounds the subject of a <i>mage armor</i> spell, providing a +4 armor bonus to AC.</p><p>Unlike mundane armor, <i>mage armor</i> entails no armor check penalty, arcane spell failure chance, or speed reduction. Since <i>mage armor</i> is made of force, incorporeal creatures can't bypass it the way they do normal armor.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(creation)&nbsp;[force]; <strong>Level</strong>&nbsp;arcanist 1, bloodrager 1, occultist 1, psychic 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, witch 1, wizard 1; <strong>Bloodline</strong>&nbsp;Draconic 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, F (a piece of cured leather)<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Touch<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 hour/level</span><br />
+              <strong>Saving Throw</strong>&nbsp;Will negates;
+              <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
+              <br />
+            </p>
+          </div>
+
+          <p>An invisible but tangible field of force surrounds the subject of a
+          <i>mage armor</i> spell, providing a +4 armor bonus to
+          AC.</p><p>Unlike mundane armor, <i>mage armor</i> entails no armor
+          check penalty, arcane spell failure chance, or speed reduction. Since
+          <i>mage armor</i> is made of force, incorporeal creatures can't bypass
+          it the way they do normal armor.</p>
       hardness: 5
       hp:
         base: 5
@@ -1230,10 +1493,8 @@ items:
   - _id: YG7bfFTVW7zdJUxD
     _key: '!actors.items!oD0nCSr4SCXk09r1.YG7bfFTVW7zdJUxD'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
     img: systems/pf1/icons/items/weapons/arrow.PNG
     name: Arrow
     system:
@@ -1265,10 +1526,8 @@ items:
   - _id: kAc2wpu4zN6EvwPN
     _key: '!actors.items!oD0nCSr4SCXk09r1.kAc2wpu4zN6EvwPN'
     _stats:
+      compendiumSource: Compendium.pf1.commonbuffs.Item.IlO0CNpAIKZtNYu8
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.commonbuffs.Item.IlO0CNpAIKZtNYu8
     img: systems/pf1/icons/spells/protect-sky-1.jpg
     name: Mage Armor
     system:
@@ -1292,10 +1551,8 @@ items:
   - _id: kpaIX9K9nFBkz0ab
     _key: '!actors.items!oD0nCSr4SCXk09r1.kpaIX9K9nFBkz0ab'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.4jsss37x0pplib8f
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.4jsss37x0pplib8f
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Mirror Image
     system:
@@ -1370,10 +1627,8 @@ items:
   - _id: QyOFvHeeQIIi0G5z
     _key: '!actors.items!oD0nCSr4SCXk09r1.QyOFvHeeQIIi0G5z'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.q4ixxjb4v281g2xv
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.q4ixxjb4v281g2xv
     img: systems/pf1/icons/spells/beam-red-2.jpg
     name: Scorching Ray
     system:
@@ -1443,10 +1698,8 @@ items:
   - _id: snNUEeTUFybc0a80
     _key: '!actors.items!oD0nCSr4SCXk09r1.snNUEeTUFybc0a80'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.49yc9dpr4kvgki2s
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.49yc9dpr4kvgki2s
     img: systems/pf1/icons/spells/fire-arrows-sky-1.jpg
     name: Magic Missile
     system:
@@ -1518,10 +1771,8 @@ items:
   - _id: urVFoxDdeq4w2ZUB
     _key: '!actors.items!oD0nCSr4SCXk09r1.urVFoxDdeq4w2ZUB'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.sz7j540uypmqqvti
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.sz7j540uypmqqvti
     img: icons/magic/defensive/shield-barrier-deflect-teal.webp
     name: Shield
     system:
@@ -1582,10 +1833,8 @@ items:
   - _id: CoaI7PGuJFeX27pu
     _key: '!actors.items!oD0nCSr4SCXk09r1.CoaI7PGuJFeX27pu'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.33pe0bge7b7aq3io
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.33pe0bge7b7aq3io
     img: icons/magic/lightning/claws-unarmed-strike-teal.webp
     name: Shocking Grasp
     system:
@@ -1642,10 +1891,8 @@ items:
   - _id: 44Dh2PqfE9g3Mh3J
     _key: '!actors.items!oD0nCSr4SCXk09r1.44Dh2PqfE9g3Mh3J'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.hk3xhc08blqzniv0
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.hk3xhc08blqzniv0
     img: icons/magic/control/hypnosis-mesmerism-eye.webp
     name: Daze
     system:
@@ -1713,10 +1960,8 @@ items:
   - _id: 6sZaSAGhsH8Aidkg
     _key: '!actors.items!oD0nCSr4SCXk09r1.6sZaSAGhsH8Aidkg'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.uqh87jz757r2cb7r
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.uqh87jz757r2cb7r
     img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
     name: Detect Magic
     system:
@@ -1821,10 +2066,8 @@ items:
   - _id: e3XjMnLJmnyXnfwD
     _key: '!actors.items!oD0nCSr4SCXk09r1.e3XjMnLJmnyXnfwD'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9
     img: icons/magic/light/beam-explosion-orange.webp
     name: Light
     system:
@@ -1903,10 +2146,8 @@ items:
   - _id: aRBzL92ko3JRBF7v
     _key: '!actors.items!oD0nCSr4SCXk09r1.aRBzL92ko3JRBF7v'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Resistance
     system:

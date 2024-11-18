@@ -67,9 +67,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Reflex halves
         type: ref
       uses:
@@ -110,9 +108,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Reflex halves
         type: ref
       uses:
@@ -122,16 +118,14 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0</p><hr /><p>You lay a fiery trap on a container,
-      ensuring the destruction of sensitive documents while punishing those who
-      would steal your secrets. In order to weave the trap, you must spend 10
-      minutes in contact with the container you wish to trap. At the end of that
-      time, the container is trapped until the next time you use this wild
-      talent or until it triggers. Any creature other than you who opens the
-      container takes damage as from your
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr /><p>You lay a
+      fiery trap on a container, ensuring the destruction of sensitive documents
+      while punishing those who would steal your secrets. In order to weave the
+      trap, you must spend 10 minutes in contact with the container you wish to
+      trap. At the end of that time, the container is trapped until the next
+      time you use this wild talent or until it triggers. Any creature other
+      than you who opens the container takes damage as from your
       @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire blast}
       (or @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame
       blast}, if you have it). The damage affects the creature automatically if

@@ -7,10 +7,8 @@ items:
   - _id: pSvEXKEqAjadbkA0
     _key: '!actors.items!kbRxOWri3GzpgSx5.pSvEXKEqAjadbkA0'
     _stats:
+      compendiumSource: Compendium.pf1.racialhd.Item.g3gX00gTvJU478ju
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.racialhd.Item.g3gX00gTvJU478ju
     img: systems/pf1/icons/skills/green_05.jpg
     name: Vermin
     system:
@@ -131,10 +129,8 @@ items:
   - _id: gaXVwktVkdJKCgME
     _key: '!actors.items!kbRxOWri3GzpgSx5.gaXVwktVkdJKCgME'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.qP52Vv8OelEql6Oq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.qP52Vv8OelEql6Oq
     img: icons/creatures/invertebrates/wasp-swarm-attack.webp
     name: Swarm Attack
     system:
@@ -190,10 +186,8 @@ items:
   - _id: d87C6WS76kg5n92q
     _key: '!actors.items!kbRxOWri3GzpgSx5.d87C6WS76kg5n92q'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5
     img: systems/pf1/icons/races/drow.png
     name: Poison
     system:
@@ -251,10 +245,8 @@ items:
   - _id: zm5dBJNhAWVkHSP9
     _key: '!actors.items!kbRxOWri3GzpgSx5.zm5dBJNhAWVkHSP9'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf
     img: systems/pf1/icons/skills/affliction_13.jpg
     name: Distraction
     system:
@@ -297,10 +289,8 @@ items:
   - _id: 3RRZ0nxswdGpRIL1
     _key: '!actors.items!kbRxOWri3GzpgSx5.3RRZ0nxswdGpRIL1'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:

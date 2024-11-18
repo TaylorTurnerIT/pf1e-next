@@ -16,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will partial
         type: will
       uses:
@@ -31,9 +29,7 @@ system:
           type: nonaction
       name: Use (Half Damage)
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con] + 2[Bonus]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con] + 2[Bonus]
         description: Will partial
         type: will
       uses:
@@ -43,11 +39,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire,
-      wood;
-      <strong>Type</strong> substance infusion (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire, wood; <strong>Type</strong> substance
+      infusion (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 2<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.LLcfbms3WUT56Ke1]{foxfire} or
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
       blast}<br /><strong>Associated Blasts</strong>

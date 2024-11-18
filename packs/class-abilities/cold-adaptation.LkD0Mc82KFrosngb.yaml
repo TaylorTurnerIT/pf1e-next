@@ -12,11 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire,
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You are constantly protected by
+      <p><strong>Element</strong> fire, water; <strong>Type</strong> utility
+      (Sp); <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You
+      are constantly protected by
       @UUID[Compendium.pf1.spells.Item.pau0ejk30fs1eebl]{endure elements}
       against cold temperatures only. You gain cold resistance equal to twice
       your current amount of burn.</p>

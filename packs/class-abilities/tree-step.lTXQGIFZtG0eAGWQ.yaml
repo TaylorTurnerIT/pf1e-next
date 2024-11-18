@@ -39,10 +39,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 7;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 7; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.G4BKKuMT5Y8Vn13y]{greater
       woodland step},
       @UUID[Compendium.pf1.class-abilities.Item.VBr9mK6Cl1X0EyaY]{woodland

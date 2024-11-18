@@ -16,9 +16,7 @@ system:
           type: nonaction
       name: Use (Root)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
     - _id: Rd8ZgIC7Pqn960iP
@@ -29,9 +27,7 @@ system:
           type: nonaction
       name: Use (Sacral)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -44,9 +40,7 @@ system:
           type: nonaction
       name: Use (Navel)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -59,9 +53,7 @@ system:
           type: nonaction
       name: Use (Heart)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -74,9 +66,7 @@ system:
           type: nonaction
       name: Use (Throat)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -89,9 +79,7 @@ system:
           type: nonaction
       name: Use (Brow)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:
@@ -104,9 +92,7 @@ system:
           type: nonaction
       name: Use (Crown)
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
       uses:

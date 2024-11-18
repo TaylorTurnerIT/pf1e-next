@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> substance infusion; <strong>Level</strong>
-      6<strong>; Burn</strong> 4<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 6<strong>; Burn</strong> 4<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.K2pQcCaDxty6OsPD]{flash
       infusion}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},

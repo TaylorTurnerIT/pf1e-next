@@ -11,10 +11,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 5;
-      <strong>Burn</strong> 3<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> substance infusion;
+      <strong>Level</strong> 5; <strong>Burn</strong> 3<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic fist},
       member of the Monastery of Unfolding Wind<br /><strong>Associated
       Blasts</strong>

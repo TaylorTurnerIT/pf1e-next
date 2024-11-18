@@ -37,10 +37,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fEVzHRaCODAUYrii]{searing
       flesh}</p><hr /><p>Flickering flames surround you until the next time your
       burn is removed. While your searing flesh infusion is active, any creature

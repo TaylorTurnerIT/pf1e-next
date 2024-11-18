@@ -33,11 +33,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 9;
-      <strong>Burn</strong> 0</p><hr /><p>You can focus on your connection to
-      earth and create a localized tremor, as the
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 9; <strong>Burn</strong> 0</p><hr /><p>You can
+      focus on your connection to earth and create a localized tremor, as the
       @UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake} spell.</p>
   sources:
     - id: PZO1132

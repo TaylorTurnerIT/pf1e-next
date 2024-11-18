@@ -29,10 +29,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.csVfUL8RL2LUi7qF]{force
       ward}</p><hr /><p>You create an immobile sphere or hemisphere of force
       around your square or squares. The force barrier functions as a

@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 8;
-      <strong>Burn</strong> 4<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> aether; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 8; <strong>Burn</strong> 4<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.spells.Item.3lfx1ccxo2hdqrf3]{telekinesis}<br

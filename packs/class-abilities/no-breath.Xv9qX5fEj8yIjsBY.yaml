@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 2;
-      <strong>Burn</strong> —<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 2; <strong>Burn</strong> —<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.q9w2TOlL7WMbjSir]{emptiness}</p><hr
       /><p>You gain no breath, as per the universal monster ability, and you can
       survive in the vacuum of space.</p>

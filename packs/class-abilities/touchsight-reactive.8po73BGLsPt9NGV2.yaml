@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.pa7vW08b6fvtOpVL]{touchsight}</p><hr
       /><p>Your strands of aether surround you, making it virtually impossible
       for a violent motion to catch you off guard, so long as the motion

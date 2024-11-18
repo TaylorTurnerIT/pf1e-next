@@ -26,10 +26,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.q9w2TOlL7WMbjSir]{emptiness}</p><hr
       /><p>The power of void protects you from curses and allows you to remove
       or suppress them. You gain a +4 bonus on saving throws against curses and

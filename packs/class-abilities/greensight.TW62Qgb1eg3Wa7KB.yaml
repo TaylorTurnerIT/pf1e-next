@@ -12,12 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0</p><hr /><p>You can see through plant material as
-      if you had greensight as per the universal monster rule with a range of 60
-      feet.</p>
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You can see
+      through plant material as if you had greensight as per the universal
+      monster rule with a range of 60 feet.</p>
   sources:
     - id: PZO1140
       pages: '59'

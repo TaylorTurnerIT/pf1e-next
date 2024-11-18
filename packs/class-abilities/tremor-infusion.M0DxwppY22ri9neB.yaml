@@ -11,10 +11,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 5;
-      <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 5; <strong>Burn</strong> 3<br /><strong>Associated
+      Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth}<br
       /><strong>Saving Throw</strong> none</p><hr /><p>You send a tremor through
       the ground or other solid surface with which you are in contact, allowing

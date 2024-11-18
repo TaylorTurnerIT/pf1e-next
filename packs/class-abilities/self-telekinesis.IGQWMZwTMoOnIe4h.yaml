@@ -24,11 +24,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You use your telekinetic abilities to
-      move yourself. Otherwise, this wild talent functions like
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You use your
+      telekinetic abilities to move yourself. Otherwise, this wild talent
+      functions like
       @UUID[Compendium.pf1.class-abilities.Item.ZrQ2cDu4cKeiPRVe]{flame
       jet}.</p>
   sources:

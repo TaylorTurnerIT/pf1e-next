@@ -45,11 +45,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You bend your winds into a formidable
-      barrier. Until the start of your next turn, you lose the benefits of
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You bend
+      your winds into a formidable barrier. Until the start of your next turn,
+      you lose the benefits of
       @UUID[Compendium.pf1.class-abilities.Item.HL5hKsGtgPVuU9UL]{enveloping
       winds}, but can create a
       @UUID[Compendium.pf1.spells.Item.xhd6734dulevnwef]{wind wall} as the

@@ -38,10 +38,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.52a1zms2sSPXQsf9]{earth
       climb}</p><hr /><p>You meld a creature into stone, where it can listen to
       conversations without being detected. This functions as the

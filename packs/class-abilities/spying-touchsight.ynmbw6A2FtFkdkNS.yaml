@@ -27,10 +27,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.pa7vW08b6fvtOpVL]{touchsight}</p><hr
       /><p>You attach a sticky strand of invisible aether to a target and then
       project your senses along the strand, allowing you to spy on that target.

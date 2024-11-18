@@ -52,10 +52,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -;
-      <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> wood; <strong>Type</strong> composite blast
+      (Sp); <strong>Level</strong> -; <strong>Burn</strong>
+      2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
       blast}, any other energy simple blast</p><p><strong>Blast Type</strong>
       energy; <strong>Damage</strong> see text</p><hr /><p>Choose another energy

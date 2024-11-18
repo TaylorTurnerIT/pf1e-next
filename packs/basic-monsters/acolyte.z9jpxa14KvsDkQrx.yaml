@@ -7,10 +7,8 @@ items:
   - _id: wPDpC0ENDXhtc76U
     _key: '!actors.items!z9jpxa14KvsDkQrx.wPDpC0ENDXhtc76U'
     _stats:
+      compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -83,10 +81,9 @@ items:
   - _id: RQu3XxS3F6bOraVc
     _key: '!actors.items!z9jpxa14KvsDkQrx.RQu3XxS3F6bOraVc'
     _stats:
+      compendiumSource: Compendium.pf1.classes.Item.SjFqQceVeVBzBwgn
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.classes.Item.SjFqQceVeVBzBwgn
       pf1:
         links:
           classAssociations:
@@ -199,10 +196,8 @@ items:
   - _id: rX1yPdGR7V2qy5dr
     _key: '!actors.items!z9jpxa14KvsDkQrx.rX1yPdGR7V2qy5dr'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9
     img: systems/pf1/icons/skills/blue_20.jpg
     name: Channel Energy
     system:
@@ -363,10 +358,8 @@ items:
   - _id: cxClq3HYFBIyV8RO
     _key: '!actors.items!z9jpxa14KvsDkQrx.cxClq3HYFBIyV8RO'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6
     img: systems/pf1/icons/items/inventory/candle.jpg
     name: Domains
     system:
@@ -406,10 +399,8 @@ items:
   - _id: 0IgaDffHCkFPvJZw
     _key: '!actors.items!z9jpxa14KvsDkQrx.0IgaDffHCkFPvJZw'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm
     img: systems/pf1/icons/skills/blue_35.jpg
     name: Aura
     system:
@@ -432,10 +423,8 @@ items:
   - _id: TagKLrj0h1cFLOLn
     _key: '!actors.items!z9jpxa14KvsDkQrx.TagKLrj0h1cFLOLn'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E
     img: systems/pf1/icons/items/inventory/pearl.jpg
     name: Spontaneous Casting (CLE)
     system:
@@ -469,10 +458,8 @@ items:
   - _id: yqAYkbNbgs3H7f1o
     _key: '!actors.items!z9jpxa14KvsDkQrx.yqAYkbNbgs3H7f1o'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD
     img: icons/magic/symbols/cross-circle-blue.webp
     name: Chaotic, Evil, Good, and Lawful Spells
     system:
@@ -498,10 +485,8 @@ items:
   - _id: BOsBPBjjAJ2vcqFM
     _key: '!actors.items!z9jpxa14KvsDkQrx.BOsBPBjjAJ2vcqFM'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb
     img: icons/sundries/scrolls/scroll-writing-beige.webp
     name: Bonus Languages (CLE)
     system:
@@ -523,10 +508,8 @@ items:
   - _id: aArvTCYKPrFDc8V4
     _key: '!actors.items!z9jpxa14KvsDkQrx.aArvTCYKPrFDc8V4'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk
     img: icons/magic/holy/prayer-hands-glowing-yellow.webp
     name: Orisons
     system:
@@ -556,10 +539,8 @@ items:
   - _id: yu1uTUnJtSCMcpvh
     _key: '!actors.items!z9jpxa14KvsDkQrx.yu1uTUnJtSCMcpvh'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.N37FFAdWjVV6EolR
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.N37FFAdWjVV6EolR
     img: systems/pf1/icons/items/weapons/shortspear.PNG
     name: Shortspear
     system:
@@ -707,10 +688,8 @@ items:
   - _id: 3EM5dijfI9dzTE8i
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EM5dijfI9dzTE8i'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.pgRX4VpFemwv9R0E
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.pgRX4VpFemwv9R0E
     img: systems/pf1/icons/feats/extra-channel.jpg
     name: Extra Channel
     system:
@@ -736,10 +715,8 @@ items:
   - _id: dzQSaPeIKAFrvziF
     _key: '!actors.items!z9jpxa14KvsDkQrx.dzQSaPeIKAFrvziF'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.WnWRcte0jppClLpz
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.WnWRcte0jppClLpz
     img: systems/pf1/icons/feats/selective-channeling.jpg
     name: Selective Channeling
     system:
@@ -762,10 +739,8 @@ items:
   - _id: xBwqxI9OyEmpHFjt
     _key: '!actors.items!z9jpxa14KvsDkQrx.xBwqxI9OyEmpHFjt'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.6zjwZeZmhqmAFC82
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.6zjwZeZmhqmAFC82
     img: systems/pf1/icons/items/armor/shield-heavy-wood.png
     name: Heavy Wooden Shield
     system:
@@ -800,10 +775,8 @@ items:
   - _id: NBj1nihb4nltfgnS
     _key: '!actors.items!z9jpxa14KvsDkQrx.NBj1nihb4nltfgnS'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S
     img: systems/pf1/icons/items/armor/scale-mail.png
     name: Scale Mail
     system:
@@ -841,10 +814,8 @@ items:
   - _id: h2qjHLNhciAnaouu
     _key: '!actors.items!z9jpxa14KvsDkQrx.h2qjHLNhciAnaouu'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.rOTfc8RWj3k9JwT7
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.rOTfc8RWj3k9JwT7
     img: icons/equipment/neck/amulet-carved-stone-cross.webp
     name: Holy symbol (Silver)
     system:
@@ -873,10 +844,8 @@ items:
   - _id: dVVjLTZHtTV27ZBx
     _key: '!actors.items!z9jpxa14KvsDkQrx.dVVjLTZHtTV27ZBx'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.qlweoovcvtklmsre
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.qlweoovcvtklmsre
     img: icons/containers/chest/chest-simple-box-red.webp
     name: Kit, Healer's
     system:
@@ -949,7 +918,32 @@ items:
         school: abj
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Abjuration\_[lawful]; <strong>Level</strong>\_adept 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, medium 1, oracle 1, paladin 1, shaman 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, warpriest 1, wizard 1; <strong>Domain</strong>\_Law 1; <strong>Subdomain</strong>\_Purity 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_Will negates;\n    <strong>Spell Resistance</strong>\_no; <strong>Harmless</strong>\_yes\n    <br />\n  </p>\n</div>\n<p>This spell functions like <i>Protection from Evil</i>, except that the deflection and resistance bonuses apply to attacks made by chaotic creatures. The target receives a new saving throw against control by chaotic creatures and chaotic summoned creatures cannot touch the target.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Abjuration&nbsp;[lawful]; <strong>Level</strong>&nbsp;adept 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, medium 1, oracle 1, paladin 1, shaman 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, warpriest 1, wizard 1; <strong>Domain</strong>&nbsp;Law 1; <strong>Subdomain</strong>&nbsp;Purity 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Touch<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+              <strong>Saving Throw</strong>&nbsp;Will negates;
+              <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
+              <br />
+            </p>
+          </div>
+
+          <p>This spell functions like <i>Protection from Evil</i>, except that
+          the deflection and resistance bonuses apply to attacks made by chaotic
+          creatures. The target receives a new saving throw against control by
+          chaotic creatures and chaotic summoned creatures cannot touch the
+          target.</p>
       hp:
         base: 1
       identified: false
@@ -991,7 +985,38 @@ items:
         school: abj
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Abjuration; <strong>Level</strong>\_cleric 1, inquisitor 1, oracle 1, spiritualist 1, warpriest 1; <strong>Domain</strong>\_Protection 1; <strong>Subdomain</strong>\_Aeon 1, Freedom 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, DF<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Touch<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 round/level</span><br />\n    <strong>Saving Throw</strong>\_Will negates;\n    <strong>Spell Resistance</strong>\_no\n    <br />\n  </p>\n</div>\n<p>Any opponent attempting to directly attack the warded creature, even with a targeted spell, must attempt a Will save. If the save succeeds, the opponent can attack normally and is unaffected by that casting of the spell. If the save fails, the opponent can't follow through with the attack, that part of its action is lost, and it can't directly attack the warded creature for the duration of the spell.</p><p>Those not attempting to attack the subject remain unaffected. This spell does not prevent the warded creature from being attacked or affected by area of effect spells. The subject cannot attack without breaking the spell but may use nonattack spells or otherwise act.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Abjuration; <strong>Level</strong>&nbsp;cleric 1, inquisitor 1, oracle 1, spiritualist 1, warpriest 1; <strong>Domain</strong>&nbsp;Protection 1; <strong>Subdomain</strong>&nbsp;Aeon 1, Freedom 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, DF<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Touch<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 round/level</span><br />
+              <strong>Saving Throw</strong>&nbsp;Will negates;
+              <strong>Spell Resistance</strong>&nbsp;no
+              <br />
+            </p>
+          </div>
+
+          <p>Any opponent attempting to directly attack the warded creature,
+          even with a targeted spell, must attempt a Will save. If the save
+          succeeds, the opponent can attack normally and is unaffected by that
+          casting of the spell. If the save fails, the opponent can't follow
+          through with the attack, that part of its action is lost, and it can't
+          directly attack the warded creature for the duration of the
+          spell.</p><p>Those not attempting to attack the subject remain
+          unaffected. This spell does not prevent the warded creature from being
+          attacked or affected by area of effect spells. The subject cannot
+          attack without breaking the spell but may use nonattack spells or
+          otherwise act.</p>
       hp:
         base: 1
       identified: false
@@ -1005,10 +1030,8 @@ items:
   - _id: G7W4Mg3xuQbWk467
     _key: '!actors.items!z9jpxa14KvsDkQrx.G7W4Mg3xuQbWk467'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.lqCm6Fy7JVezprqU
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.lqCm6Fy7JVezprqU
     img: systems/pf1/icons/spells/light-blue-2.jpg
     name: Healing Domain
     system:
@@ -1064,10 +1087,9 @@ items:
   - _id: jddeKAyPBGpgPhDl
     _key: '!actors.items!z9jpxa14KvsDkQrx.jddeKAyPBGpgPhDl'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
       pf1:
         source: Compendium.pf1.class-abilities.Item.lqCm6Fy7JVezprqU
     img: systems/pf1/icons/spells/light-blue-1.jpg
@@ -1123,10 +1145,8 @@ items:
   - _id: 3EOcaWu2rxlZ3JHA
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EOcaWu2rxlZ3JHA'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
     img: systems/pf1/icons/skills/blue_18.jpg
     name: Law Domain
     system:
@@ -1185,10 +1205,9 @@ items:
   - _id: GB0p6gApW0mu0lfJ
     _key: '!actors.items!z9jpxa14KvsDkQrx.GB0p6gApW0mu0lfJ'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
       pf1:
         source: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
     img: systems/pf1/icons/skills/ice_16.jpg
@@ -1240,10 +1259,8 @@ items:
   - _id: IuB7y2xQMuqPOYMa
     _key: '!actors.items!z9jpxa14KvsDkQrx.IuB7y2xQMuqPOYMa'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.wa0zb2pncesmm9lz
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.wa0zb2pncesmm9lz
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Bless
     system:
@@ -1308,10 +1325,8 @@ items:
   - _id: kemkwOPEpNOAWlu4
     _key: '!actors.items!z9jpxa14KvsDkQrx.kemkwOPEpNOAWlu4'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.2p6fzj5t03oivndd
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.2p6fzj5t03oivndd
     img: icons/magic/sonic/scream-wail-shout-teal.webp
     name: Command
     system:
@@ -1389,10 +1404,8 @@ items:
   - _id: 2t2IIlKruMUuVOoW
     _key: '!actors.items!z9jpxa14KvsDkQrx.2t2IIlKruMUuVOoW'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
     img: systems/pf1/icons/spells/heal-sky-1.jpg
     name: Cure Light Wounds
     system:
@@ -1467,10 +1480,8 @@ items:
   - _id: CJzqmNZUmET6WCNW
     _key: '!actors.items!z9jpxa14KvsDkQrx.CJzqmNZUmET6WCNW'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.o8ds5jtvf0hf92dw
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.o8ds5jtvf0hf92dw
     img: icons/magic/holy/prayer-hands-glowing-yellow.webp
     name: Guidance
     system:
@@ -1532,10 +1543,8 @@ items:
   - _id: TXh3PopUCzzuH3HS
     _key: '!actors.items!z9jpxa14KvsDkQrx.TXh3PopUCzzuH3HS'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Resistance
     system:
@@ -1607,10 +1616,8 @@ items:
   - _id: WwpHsY8aqcgwwcln
     _key: '!actors.items!z9jpxa14KvsDkQrx.WwpHsY8aqcgwwcln'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.22x4iooz3c3vqof9
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.22x4iooz3c3vqof9
     img: icons/magic/life/heart-hand-gold-green.webp
     name: Virtue
     system:

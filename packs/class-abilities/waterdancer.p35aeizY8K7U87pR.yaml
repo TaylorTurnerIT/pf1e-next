@@ -17,13 +17,12 @@ system:
       type: base
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You call forth a current of water to
-      increase your speed and allow you to swim with ease, as if under the
-      effects of @UUID[Compendium.pf1.spells.7fvsn0gbv6ynlp63]{Slipstream} with
-      unlimited duration.</p>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You call
+      forth a current of water to increase your speed and allow you to swim with
+      ease, as if under the effects of
+      @UUID[Compendium.pf1.spells.7fvsn0gbv6ynlp63]{Slipstream} with unlimited
+      duration.</p>
   sources:
     - id: PZO1132
       pages: '29'

@@ -25,17 +25,15 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>This ability is similar to
-      @UUID[Compendium.pf1.spells.Item.p8lm7khq3ynyif21]{mage hand}, except you
-      can move an object that weighs up to 5 pounds per 2 kineticist levels you
-      possess (minimum 5 pounds), and you can move magical objects.
-      Additionally, you can create a container of entwined strands of aether in
-      order to hold liquids or piles of small objects of the same weight. You
-      can dip the container to pick up or drop a liquid as a move action. If you
-      possess the
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>This ability
+      is similar to @UUID[Compendium.pf1.spells.Item.p8lm7khq3ynyif21]{mage
+      hand}, except you can move an object that weighs up to 5 pounds per 2
+      kineticist levels you possess (minimum 5 pounds), and you can move magical
+      objects. Additionally, you can create a container of entwined strands of
+      aether in order to hold liquids or piles of small objects of the same
+      weight. You can dip the container to pick up or drop a liquid as a move
+      action. If you possess the
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range} wild talent, you can increase the range of basic telekinesis to
       medium range and increase the rate of movement to 30 feet per round, and

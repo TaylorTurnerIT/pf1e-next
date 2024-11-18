@@ -35,11 +35,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether,
-      earth;
-      <strong>Type</strong> substance infusion;<strong> Level</strong> 2;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> aether, earth; <strong>Type</strong> substance
+      infusion;<strong> Level</strong> 2; <strong>Burn</strong> 2<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},
       @UUID[Compendium.pf1.class-abilities.Item.TQBMkaBkTRDqHes1]{magma},
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal},

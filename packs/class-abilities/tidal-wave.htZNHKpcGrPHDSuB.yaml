@@ -23,11 +23,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 9;
-      <strong>Burn</strong> 1</p><hr /><p>You call forth a powerful tidal wave,
-      as @UUID[Compendium.pf1.spells.ltda70etgwje43x6]{Tsunami}.</p>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 9; <strong>Burn</strong> 1</p><hr /><p>You call
+      forth a powerful tidal wave, as
+      @UUID[Compendium.pf1.spells.ltda70etgwje43x6]{Tsunami}.</p>
   sources:
     - id: PZO1132
       pages: '28'

@@ -12,12 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You are immune to altitude sickness,
-      and gain an amount of electricity resistance equal to twice your current
-      amount of burn.</p>
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You are
+      immune to altitude sickness, and gain an amount of electricity resistance
+      equal to twice your current amount of burn.</p>
   sources:
     - id: PZO1132
       pages: '22'

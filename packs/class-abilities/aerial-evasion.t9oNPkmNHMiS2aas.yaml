@@ -22,10 +22,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 3;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.HL5hKsGtgPVuU9UL]{enveloping
       winds}</p><hr /><p>You use wind to buffet yourself away from area attacks.
       Until the next time your burn is removed, you gain

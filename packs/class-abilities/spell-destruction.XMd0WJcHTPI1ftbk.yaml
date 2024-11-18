@@ -40,13 +40,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 7;
-      <strong>Burn</strong> 0</p><hr /><p>You weave strands of aether around
-      yourself in order to deflect targeted magic back at the caster. Until the
-      beginning of your next turn, every time you are targeted by a spell that
-      could be affected by
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 7; <strong>Burn</strong> 0</p><hr /><p>You weave
+      strands of aether around yourself in order to deflect targeted magic back
+      at the caster. Until the beginning of your next turn, every time you are
+      targeted by a spell that could be affected by
       @UUID[Compendium.pf1.spells.Item.uyn64zazmaydnk7o]{spell turning}, roll
       1d10–1 and determine the effects of the spell as if you had Spell Turning
       with that many spell levels remaining.</p><p>You can accept 1 point of

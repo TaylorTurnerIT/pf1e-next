@@ -22,12 +22,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0</p><hr /><p>You can assume the shape of an
-      immobile plant, as per @UUID[Compendium.pf1.spells.6ho3wsspkqkhypt0]{Tree
-      Shape} but transforming into any ordinary Small or Medium plant.</p>
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You can
+      assume the shape of an immobile plant, as per
+      @UUID[Compendium.pf1.spells.6ho3wsspkqkhypt0]{Tree Shape} but transforming
+      into any ordinary Small or Medium plant.</p>
   sources:
     - id: PZO1140
       pages: '59'

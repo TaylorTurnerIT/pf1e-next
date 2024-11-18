@@ -13,9 +13,8 @@ system:
   items:
     3uMUpTpugiIsTXrS:
       _id: 3uMUpTpugiIsTXrS
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.s5KkeKPLnneb0WR4
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.s5KkeKPLnneb0WR4
       img: icons/equipment/neck/amulet-engraved-wood.webp
       name: Holy symbol (Wood)
       system:
@@ -41,9 +40,8 @@ system:
       type: loot
     784cuDiKXBP4aZdT:
       _id: 784cuDiKXBP4aZdT
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.jjitxdnizmpbthys
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.jjitxdnizmpbthys
       img: icons/commodities/flowers/holly-buds-red.webp
       name: Holly And Mistletoe
       system:
@@ -60,9 +58,8 @@ system:
       type: loot
     U2683ND01AayRwR4:
       _id: U2683ND01AayRwR4
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.51x0lv7ZfztqvTs2
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.51x0lv7ZfztqvTs2
       img: icons/equipment/shield/buckler-wooden-triangle-brown.webp
       name: Automatic writing planchette
       system:
@@ -90,9 +87,8 @@ system:
       type: loot
     Y6FrVQZmLkdL5QLj:
       _id: Y6FrVQZmLkdL5QLj
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.iclfnaawjjxuvupa
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.iclfnaawjjxuvupa
       img: icons/tools/laboratory/bowl-liquid-orange.webp
       name: Incense
       system:
@@ -127,9 +123,8 @@ system:
       type: loot
     jHWRajZ4j152TUB8:
       _id: jHWRajZ4j152TUB8
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.TtDnjdwDQAlfWGQ6
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.TtDnjdwDQAlfWGQ6
       img: systems/pf1/icons/items/equipment/cloak-plain.jpg
       name: Outfit, Scholar's
       system:
@@ -158,9 +153,8 @@ system:
       type: equipment
     kfxOyehi37spsLHU:
       _id: kfxOyehi37spsLHU
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.jewqhqesccxrvivd
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.jewqhqesccxrvivd
       img: systems/pf1/icons/items/inventory/candle.jpg
       name: Candle
       system:
@@ -196,9 +190,8 @@ system:
       type: loot
     rQJdSiQDz1ew5uNx:
       _id: rQJdSiQDz1ew5uNx
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.iiQX34d6zVtN6DLX
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.iiQX34d6zVtN6DLX
       img: icons/sundries/lights/candle-lit-yellow.webp
       name: Candlestick
       system:
@@ -225,9 +218,8 @@ system:
       type: loot
     ra41zPv2gxbnbbUl:
       _id: ra41zPv2gxbnbbUl
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.ucgkbtqiybhyiwwk
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.ucgkbtqiybhyiwwk
       img: icons/containers/bags/sack-cloth-purple.webp
       name: Spell Component Pouch
       system:

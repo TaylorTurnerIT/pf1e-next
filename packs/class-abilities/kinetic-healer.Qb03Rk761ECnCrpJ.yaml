@@ -123,18 +123,15 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether,
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 1<br /><strong>Saving Throw</strong> none;
-      <strong>SR</strong> yes</p><hr /><p>With a touch, you can heal a willing
-      living creature of an amount of damage equal to your kinetic blast’s
-      damage. Instead of paying the burn cost yourself, you can cause the
-      recipient to take 1 point of burn. If you do so, the recipient takes 1
-      point of nonlethal damage per Hit Die he possesses, as usual for burn;
-      this damage can’t be healed by any means until the recipient takes a full
-      night’s rest.</p>
+      <p><strong>Element</strong> aether, water; <strong>Type</strong> utility
+      (Sp); <strong>Level</strong> 1; <strong>Burn</strong> 1<br
+      /><strong>Saving Throw</strong> none; <strong>SR</strong> yes</p><hr
+      /><p>With a touch, you can heal a willing living creature of an amount of
+      damage equal to your kinetic blast’s damage. Instead of paying the burn
+      cost yourself, you can cause the recipient to take 1 point of burn. If you
+      do so, the recipient takes 1 point of nonlethal damage per Hit Die he
+      possesses, as usual for burn; this damage can’t be healed by any means
+      until the recipient takes a full night’s rest.</p>
   sources:
     - id: PZO1132
       pages: '26'

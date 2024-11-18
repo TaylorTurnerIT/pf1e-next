@@ -24,10 +24,8 @@ items:
   - _id: FpyMLt1LPY18Ji76
     _key: '!actors.items!7X9KWumsW8j6mN9s.FpyMLt1LPY18Ji76'
     _stats:
+      compendiumSource: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
     system:
@@ -136,10 +134,8 @@ items:
   - _id: LroIG0PaCzAjEKZC
     _key: '!actors.items!7X9KWumsW8j6mN9s.LroIG0PaCzAjEKZC'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
     img: systems/pf1/icons/feats/toughness.jpg
     name: Toughness
     system:
@@ -165,10 +161,8 @@ items:
   - _id: 09RM7uRLwLYVnFBf
     _key: '!actors.items!7X9KWumsW8j6mN9s.09RM7uRLwLYVnFBf'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
     img: systems/pf1/icons/skills/fire_07.jpg
     name: Slam
     system:
@@ -229,10 +223,8 @@ items:
   - _id: VkgOh6incarpQUYz
     _key: '!actors.items!7X9KWumsW8j6mN9s.VkgOh6incarpQUYz'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -257,10 +249,8 @@ items:
   - _id: g9E5KdA4XNmxMfvh
     _key: '!actors.items!7X9KWumsW8j6mN9s.g9E5KdA4XNmxMfvh'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
     system:

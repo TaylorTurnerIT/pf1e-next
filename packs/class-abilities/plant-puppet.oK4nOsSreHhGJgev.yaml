@@ -27,11 +27,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0</p><hr /><p>You can control plants, causing them
-      to attack your foes. This functions as the
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr /><p>You can
+      control plants, causing them to attack your foes. This functions as the
       @UUID[Compendium.pf1.class-abilities.Item.YQvk4IUZqIiKcTrs]{aether puppet}
       wild talent, except it controls plants instead of objects.</p><p>At 12th
       level, you can grant hardness 5 to Large and larger animated plants.</p>

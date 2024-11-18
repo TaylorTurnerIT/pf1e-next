@@ -15,9 +15,8 @@ system:
   items:
     75V6g53wDWtG50uT:
       _id: 75V6g53wDWtG50uT
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.jzu5QqK20bW9gkN1
+      _stats:
+        compendiumSource: Compendium.pf1.items.jzu5QqK20bW9gkN1
       img: icons/tools/cooking/fork-steel-tan.webp
       name: Fork
       system:
@@ -33,9 +32,8 @@ system:
       type: loot
     B5gFNbiUqEKlkI3d:
       _id: B5gFNbiUqEKlkI3d
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.fASUzJozDXZldwNT
+      _stats:
+        compendiumSource: Compendium.pf1.items.fASUzJozDXZldwNT
       img: icons/containers/kitchenware/bowl-clay-brown.webp
       name: Bowl
       system:
@@ -51,9 +49,8 @@ system:
       type: loot
     G0t7OoDwQXQgSuli:
       _id: G0t7OoDwQXQgSuli
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.GZtAdQ7gJlCe9z64
+      _stats:
+        compendiumSource: Compendium.pf1.items.GZtAdQ7gJlCe9z64
       img: icons/tools/cooking/knife-chef-steel-brown.webp
       name: Knife
       system:
@@ -71,9 +68,8 @@ system:
       type: loot
     HrXDTu0yJArUbpYe:
       _id: HrXDTu0yJArUbpYe
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.tVkpdPfIJomoFjUl
+      _stats:
+        compendiumSource: Compendium.pf1.items.tVkpdPfIJomoFjUl
       img: icons/consumables/meat/plate-hock-bone-pink.webp
       name: Plate
       system:
@@ -89,9 +85,8 @@ system:
       type: loot
     ssTkq1uXfAO6KeFH:
       _id: ssTkq1uXfAO6KeFH
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.QqdYeaj0M8e5FWWK
+      _stats:
+        compendiumSource: Compendium.pf1.items.QqdYeaj0M8e5FWWK
       img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
       name: Cup
       system:
@@ -106,9 +101,8 @@ system:
       type: loot
     wPKymHrQQpgJ2oYO:
       _id: wPKymHrQQpgJ2oYO
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Asg5Ek4CFqb80P7C
+      _stats:
+        compendiumSource: Compendium.pf1.items.Asg5Ek4CFqb80P7C
       img: icons/tools/cooking/soup-ladle.webp
       name: Spoon
       system:

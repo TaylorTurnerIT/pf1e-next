@@ -20,12 +20,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0</p><hr /><p>You reshape wood to suit your
-      purposes, as per @UUID[Compendium.pf1.spells.10e3iwsr5jkq4q73]{Wood
-      Shape}.</p>
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You reshape
+      wood to suit your purposes, as per
+      @UUID[Compendium.pf1.spells.10e3iwsr5jkq4q73]{Wood Shape}.</p>
   sources:
     - id: PZO1140
       pages: '60'

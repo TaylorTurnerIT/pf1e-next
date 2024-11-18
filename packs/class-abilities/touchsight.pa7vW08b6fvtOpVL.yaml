@@ -33,12 +33,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You attach strands of aether to
-      everything your telekinesis touches. Any time you damage a creature using
-      your
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You attach
+      strands of aether to everything your telekinesis touches. Any time you
+      damage a creature using your
       @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic
       blast}, as long as that creature doesn’t use a teleportation effect, you
       can see that creature at any distance as if using blindsight until the end

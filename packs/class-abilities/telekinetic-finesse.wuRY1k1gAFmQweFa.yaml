@@ -12,12 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can perform any sort of fine
-      manipulation you choose within close range, including attempting Sleight
-      of Hand and Disable Device checks.</p>
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can
+      perform any sort of fine manipulation you choose within close range,
+      including attempting Sleight of Hand and Disable Device checks.</p>
   sources:
     - id: PZO1132
       pages: '28'

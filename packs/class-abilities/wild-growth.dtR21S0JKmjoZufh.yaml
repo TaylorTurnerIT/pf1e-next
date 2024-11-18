@@ -12,11 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0</p><hr /><p>You can charge plants with life
-      energy, hindering your enemies or aiding local farmers. This functions as
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr /><p>You can
+      charge plants with life energy, hindering your enemies or aiding local
+      farmers. This functions as
       @UUID[Compendium.pf1.spells.tvhm9lzgnjlcucsn]{Plant Growth}.</p>
   sources:
     - id: PZO1140

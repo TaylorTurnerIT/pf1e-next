@@ -19,9 +19,7 @@ system:
         type: circle
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
       uses:
@@ -31,10 +29,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 3; <strong>Burn</strong> 2<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},

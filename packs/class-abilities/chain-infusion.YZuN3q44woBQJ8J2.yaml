@@ -46,10 +46,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;<strong>
-      Type</strong> form infusion; <strong>Level</strong> 5;
-      <strong>Burn</strong> 3<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> air;<strong> Type</strong> form infusion;
+      <strong>Level</strong> 5; <strong>Burn</strong> 3<br /><strong>Associated
+      Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric}<br
       /><strong>Saving Throw</strong> none</p><hr /><p>Your electric blast leaps
       from target to target. When you hit a target with your infused blast, you

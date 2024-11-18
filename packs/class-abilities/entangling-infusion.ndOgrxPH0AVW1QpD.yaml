@@ -16,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 2[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
       uses:
@@ -28,12 +26,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth,
-      water,
-      wood;
-      <strong>Type</strong> substance infusion;</p><p><strong>Level</strong> 2;
-      <strong>Burn</strong> 2</p><p><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> earth, water, wood; <strong>Type</strong>
+      substance infusion;</p><p><strong>Level</strong> 2; <strong>Burn</strong>
+      2</p><p><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
       @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold},
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},

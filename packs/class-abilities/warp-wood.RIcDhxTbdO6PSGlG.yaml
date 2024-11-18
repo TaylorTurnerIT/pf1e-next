@@ -12,11 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You can bend and twist plants and
-      wooden objects. This functions as
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You can bend
+      and twist plants and wooden objects. This functions as
       @UUID[Compendium.pf1.spells.mt3gozaeg6qqy180]{Warp Wood}.</p>
   sources:
     - id: PZO1140

@@ -35,11 +35,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0</p><hr /><p>You create a misty veil over your
-      features, disguising yourself as
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr /><p>You create a
+      misty veil over your features, disguising yourself as
       @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} for a number
       of minutes equal to your Constitution modifier.</p><p>If you accept 1
       point of burn, until the next time your burn is removed, each use of this

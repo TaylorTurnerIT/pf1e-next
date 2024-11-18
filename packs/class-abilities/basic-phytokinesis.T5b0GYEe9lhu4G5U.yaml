@@ -12,12 +12,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can prune and otherwise tend
-      plants within 30 feet without using gardening tools. You can search wooded
-      areas and other plant-heavy areas from a distance as if using the
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can
+      prune and otherwise tend plants within 30 feet without using gardening
+      tools. You can search wooded areas and other plant-heavy areas from a
+      distance as if using the
       @UUID[Compendium.pf1.spells.Item.zms7u0g03ogxrvi3]{sift} cantrip. By
       concentrating, you can detect plants within 120 feet as if using
       @UUID[Compendium.pf1.spells.65i0wc0e6fq0evk5]{Detect Animals or

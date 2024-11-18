@@ -41,16 +41,15 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You can take a move action to gain
-      tremorsense 30 feet for 1 round on any earth or stone surface that you
-      touch. You can accept 1 point of burn to increase the duration to 1 round
-      per kineticist level you possess.</p><p>While benefiting from this
-      tremorsense, your earth blasts and composite blasts that include earth
-      components don’t suffer a miss chance from concealment or total
-      concealment against creatures you detect with your tremorsense.</p>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You can take
+      a move action to gain tremorsense 30 feet for 1 round on any earth or
+      stone surface that you touch. You can accept 1 point of burn to increase
+      the duration to 1 round per kineticist level you possess.</p><p>While
+      benefiting from this tremorsense, your earth blasts and composite blasts
+      that include earth components don’t suffer a miss chance from concealment
+      or total concealment against creatures you detect with your
+      tremorsense.</p>
   sources:
     - id: PZO1132
       pages: '28'

@@ -16,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:
@@ -28,10 +26,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},
       @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br
       /><strong>Saving Throw</strong> Will negates</p><hr /><p>Your kinetic

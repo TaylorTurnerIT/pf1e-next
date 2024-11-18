@@ -12,13 +12,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 3;
-      <strong>Burn</strong> —</p><hr /><p>You can see through flames and smoke
-      as if they were transparent. Creatures that are on fire or have the fire
-      subtype never benefit from concealment or total concealment against
-      you.</p>
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 3; <strong>Burn</strong> —</p><hr /><p>You can see
+      through flames and smoke as if they were transparent. Creatures that are
+      on fire or have the fire subtype never benefit from concealment or total
+      concealment against you.</p>
   sources:
     - id: PZO1132
       pages: '25'

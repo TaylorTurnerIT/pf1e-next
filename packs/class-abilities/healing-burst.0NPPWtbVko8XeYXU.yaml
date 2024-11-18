@@ -101,11 +101,7 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether,
-      void,
-      water,
-      wood;
+      <p><strong>Element</strong> aether, void, water, wood;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
       <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic

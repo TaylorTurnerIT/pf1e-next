@@ -25,9 +25,7 @@ system:
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         harmless: true
         type: fort
@@ -52,9 +50,7 @@ system:
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         harmless: true
         type: fort
@@ -65,14 +61,12 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You can galvanize the flow of
-      electricity within your allies to enhance their speed. This acts as
-      @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste} except it lasts for 1
-      round.</p><p>You can accept 1 point of burn to increase the duration to 1
-      round per kineticist level you possess.</p>
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You can
+      galvanize the flow of electricity within your allies to enhance their
+      speed. This acts as @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste}
+      except it lasts for 1 round.</p><p>You can accept 1 point of burn to
+      increase the duration to 1 round per kineticist level you possess.</p>
   sources:
     - id: PZO1132
       pages: '24'

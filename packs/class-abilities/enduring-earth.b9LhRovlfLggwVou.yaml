@@ -12,12 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 4;
-      <strong>Burn</strong> —</p><hr /><p>When using earth blasts, earth wild
-      talents, or composite blasts that include earth, double the duration if
-      it’s longer than 1 round.</p>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 4; <strong>Burn</strong> —</p><hr /><p>When using
+      earth blasts, earth wild talents, or composite blasts that include earth,
+      double the duration if it’s longer than 1 round.</p>
   sources:
     - id: PZO1132
       pages: '24'

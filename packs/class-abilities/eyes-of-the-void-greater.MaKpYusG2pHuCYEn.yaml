@@ -14,10 +14,9 @@ system:
     seeInDarkness: true
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
-      <strong>Burn</strong> —<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 5; <strong>Burn</strong> —<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.SMjXDgCENZQCwJ98]{eyes of the
       void}</p><hr /><p>You can see in darkness, as per the monster special
       ability.</p>

@@ -26,9 +26,7 @@ system:
       range:
         units: touch
       save:
-        dc: >-
-          10[Base] + 8[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 8[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       target:

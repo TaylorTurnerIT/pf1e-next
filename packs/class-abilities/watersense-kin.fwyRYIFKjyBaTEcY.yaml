@@ -12,15 +12,13 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 4;
-      <strong>Burn</strong> -</p><hr /><p>You gain tremorsense with a range of
-      30 feet to detect anything in contact with the same body of water as you.
-      While you are benefiting from this tremorsense, your water blasts and
-      composite blasts that include water don't suffer a miss chance from
-      concealment or total concealment against creatures you detect with this
-      tremorsense.</p>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 4; <strong>Burn</strong> -</p><hr /><p>You gain
+      tremorsense with a range of 30 feet to detect anything in contact with the
+      same body of water as you. While you are benefiting from this tremorsense,
+      your water blasts and composite blasts that include water don't suffer a
+      miss chance from concealment or total concealment against creatures you
+      detect with this tremorsense.</p>
   sources:
     - id: PZO1132
       pages: '29'

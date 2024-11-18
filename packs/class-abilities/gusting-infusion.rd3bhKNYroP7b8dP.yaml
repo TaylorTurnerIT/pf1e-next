@@ -15,9 +15,7 @@ system:
           type: nonaction
       name: Persist (Burn)
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
       uses:
@@ -30,9 +28,7 @@ system:
           type: nonaction
       name: Persist (No damage)
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude Negates
         type: fort
       uses:
@@ -42,10 +38,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 1;
-      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> substance infusion;
+      <strong>Level</strong> 1; <strong>Burn</strong> 1<br /><strong>Associated
+      Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
       @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm},

@@ -22,9 +22,7 @@ system:
         units: ft
         value: '120'
       save:
-        dc: >-
-          10[Base] + 7[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
       uses:
@@ -38,11 +36,9 @@ system:
       misses, nothing happens.
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth,
-      water;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 7;
-      <strong>Burn</strong> 4<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth, water; <strong>Type</strong> form
+      infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},

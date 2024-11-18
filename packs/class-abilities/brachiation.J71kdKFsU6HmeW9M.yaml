@@ -12,11 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0</p><hr /><p>You can gain a climb speed equal to
-      your base speed when moving through forested terrain.</p>
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You can gain
+      a climb speed equal to your base speed when moving through forested
+      terrain.</p>
   sources:
     - id: PZO1140
       pages: '58'

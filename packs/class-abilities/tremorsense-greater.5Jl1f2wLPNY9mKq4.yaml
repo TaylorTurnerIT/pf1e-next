@@ -23,10 +23,8 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 5; Burn 0<br
-      /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 5; Burn 0<br /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.f4t3x8ook90XQNwf]{tremorsense}</p><hr
       /><p>You can spend 10 minutes to extend your tremorsense outward while in
       a natural underground setting, letting you learn three facts as if using

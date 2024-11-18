@@ -31,9 +31,7 @@ system:
         value: '@class.level'
       name: Use (Creature)
       save:
-        dc: >-
-          10[Base] + 5[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       uses:
@@ -43,10 +41,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fwyRYIFKjyBaTEcY]{watersense}</p><hr
       /><p>You project your watersense outward through the tides and water
       around you, allowing you to spy on others at a distance. You can take 10

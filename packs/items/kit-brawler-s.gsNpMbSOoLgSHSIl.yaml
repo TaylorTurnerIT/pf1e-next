@@ -11,9 +11,8 @@ system:
   items:
     72WQloAVgsJK42Bz:
       _id: 72WQloAVgsJK42Bz
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.qlmtnppwxkubqyhp
+      _stats:
+        compendiumSource: Compendium.pf1.items.qlmtnppwxkubqyhp
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -36,9 +35,8 @@ system:
       type: loot
     Mk4QRQ9EqxSfBRMz:
       _id: Mk4QRQ9EqxSfBRMz
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.manvtbznrwjmnrua
+      _stats:
+        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Rations, Trail
       system:
@@ -74,9 +72,8 @@ system:
       type: loot
     Tv4HP27NcPhcVfzO:
       _id: Tv4HP27NcPhcVfzO
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+      _stats:
+        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -96,9 +93,8 @@ system:
       type: container
     cfLxyksKPQLkGVoK:
       _id: cfLxyksKPQLkGVoK
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.ygmrcisvftnvjyob
+      _stats:
+        compendiumSource: Compendium.pf1.items.ygmrcisvftnvjyob
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -128,9 +124,8 @@ system:
       type: loot
     h2sDQqtQES1s4WrU:
       _id: h2sDQqtQES1s4WrU
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.yMoclCylbCRKyaZF
+      _stats:
+        compendiumSource: Compendium.pf1.items.yMoclCylbCRKyaZF
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -166,9 +161,8 @@ system:
       type: loot
     idYddpHLqQsIHkcJ:
       _id: idYddpHLqQsIHkcJ
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.snfogneawzopfzzl
+      _stats:
+        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -232,9 +226,8 @@ system:
       type: loot
     pkiJgmbdcTwvth4q:
       _id: pkiJgmbdcTwvth4q
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.bsztkhkrhgmsbqpt
+      _stats:
+        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -263,9 +256,8 @@ system:
       type: loot
     sxEP8JZ59R1ii9Ng:
       _id: sxEP8JZ59R1ii9Ng
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.wjvxmolafiegvesl
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -285,9 +277,8 @@ system:
       type: container
     yppBstDRjIRPT9WJ:
       _id: yppBstDRjIRPT9WJ
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.iegwwsarycqwoezj
+      _stats:
+        compendiumSource: Compendium.pf1.items.iegwwsarycqwoezj
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:

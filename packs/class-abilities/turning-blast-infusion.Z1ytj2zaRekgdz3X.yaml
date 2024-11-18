@@ -26,11 +26,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void,
-      wood;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 4;
-      <strong>Burn</strong> 3<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void, wood; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 4; <strong>Burn</strong> 3<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.races.Item.HKRRq2tdZVEGlmHG]{duskwalker}, or Planar
       Infusion (Boneyard)<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive},

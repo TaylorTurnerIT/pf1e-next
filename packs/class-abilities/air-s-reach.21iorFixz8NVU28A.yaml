@@ -12,13 +12,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 1;
-      <strong>Burn</strong> —</p><hr /><p>When using air blasts, air wild
-      talents, or composite blasts that include air, double the blast’s
-      effective range. This effect applies after altering the range due to
-      effects such as the
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 1; <strong>Burn</strong> —</p><hr /><p>When using
+      air blasts, air wild talents, or composite blasts that include air, double
+      the blast’s effective range. This effect applies after altering the range
+      due to effects such as the
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended range
       infusion}. This doubles only the blast’s effective range, not the area of
       effect for infusions like

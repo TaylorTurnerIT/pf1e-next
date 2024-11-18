@@ -22,11 +22,7 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether,
-      earth,
-      water,
-      wood;
+      <p><strong>Element</strong> aether, earth, water, wood;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
       <strong>Burn</strong> 0</p><hr /><p>You call up elemental matter to defend
       yourself and your allies from attacks. As a standard action, you can

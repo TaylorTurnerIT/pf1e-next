@@ -22,9 +22,7 @@ system:
         value: '@class.level'
       name: Use
       save:
-        dc: >-
-          10[Base] + 9[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 9[Level] + @abilities.con.mod[Con]
         description: none; see text
         type: ref
       uses:
@@ -34,10 +32,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 9;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 9; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5kEoK34AwLBxcN7Q]{gravity
       control},
       @UUID[Compendium.pf1.class-abilities.Item.UvoxAYADKiFxx15g]{greater

@@ -30,8 +30,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air e},
-      earth;
+      @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air e}, earth;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 9;
       <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.rkPr5FpXT9L0XC5I]{magnetic

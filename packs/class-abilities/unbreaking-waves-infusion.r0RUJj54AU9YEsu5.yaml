@@ -43,10 +43,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 5;
-      <strong>Burn</strong> 3<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br
+      /><strong>Prerequisite</strong>
       @UUID[Actor.y2NYzKPqJpnB38qc.Item.5Qqkgw2gV3kWV2Iq]{kinetic fist}, member
       of the Monastery of Unbreaking Waves (Pathfinder Society Scenario #9–24:
       Beneath Unbroken Waves)<br /><strong>Associated Blasts</strong>

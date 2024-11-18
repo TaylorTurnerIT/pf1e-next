@@ -28,12 +28,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0</p><hr /><p>You transform yourself into gas, as
-      per @UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form}. You can’t
-      use kinetic blasts while in this form.</p>
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You
+      transform yourself into gas, as per
+      @UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form}. You can’t use
+      kinetic blasts while in this form.</p>
   sources:
     - id: PZO9477
       pages: '22'

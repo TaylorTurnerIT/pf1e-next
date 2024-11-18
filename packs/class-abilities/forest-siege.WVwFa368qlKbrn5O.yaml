@@ -35,11 +35,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 9;
-      <strong>Burn</strong> 0</p><hr /><p>You can transform available plant life
-      into a besieging army. This functions as
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 9; <strong>Burn</strong> 0</p><hr /><p>You can
+      transform available plant life into a besieging army. This functions as
       @UUID[Compendium.pf1.spells.u0dx0en9u171f7t0]{Siege of Trees, Greater},
       except you need to concentrate or the effect ends, and you can change
       targets as a free action.</p><p>If you accept 1 point of burn, you can

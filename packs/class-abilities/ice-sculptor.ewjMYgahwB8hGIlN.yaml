@@ -12,12 +12,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 0</p><hr /><p>You can sculpt ice and snow into new
-      shapes, as the spell @UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone
-      Shape} but affecting ice and snow instead of stone.</p>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You can
+      sculpt ice and snow into new shapes, as the spell
+      @UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone Shape} but affecting
+      ice and snow instead of stone.</p>
   sources:
     - id: PZO1132
       pages: '25'

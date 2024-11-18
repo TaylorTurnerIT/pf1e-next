@@ -31,13 +31,7 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      aether,
-      air,
-      earth,
-      void,
-      water,
-      wood;<br
+      <p><strong>Element</strong> aether, air, earth, void, water, wood;<br
       /><strong>Type</strong> substance infusion; <strong>Level</strong>
       1;<strong> Burn</strong> 1<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},

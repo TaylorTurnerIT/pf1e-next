@@ -18,9 +18,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.dex.mod[Dex]
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex negates
         type: ref
       uses:

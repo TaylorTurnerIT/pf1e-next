@@ -11,9 +11,8 @@ system:
   items:
     7wPPgImAuUueCLNr:
       _id: 7wPPgImAuUueCLNr
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.fdfdwpuaqjjudyeo
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.fdfdwpuaqjjudyeo
       img: icons/sundries/books/book-red-cross.webp
       name: Holy text, cheap
       system:
@@ -37,9 +36,8 @@ system:
       type: loot
     8oTWISjDlaglWaiw:
       _id: 8oTWISjDlaglWaiw
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.manvtbznrwjmnrua
+      _stats:
+        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Rations, Trail
       system:
@@ -75,9 +73,8 @@ system:
       type: loot
     FCCnz0gQZxXZiQ7L:
       _id: FCCnz0gQZxXZiQ7L
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.s5KkeKPLnneb0WR4
+      _stats:
+        compendiumSource: Compendium.pf1.items.s5KkeKPLnneb0WR4
       img: icons/equipment/neck/amulet-engraved-wood.webp
       name: Holy symbol (Wood)
       system:
@@ -103,9 +100,8 @@ system:
       type: loot
     K37UxGiBWUnPll2t:
       _id: K37UxGiBWUnPll2t
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.bsztkhkrhgmsbqpt
+      _stats:
+        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -134,9 +130,8 @@ system:
       type: loot
     QmCWJ9KHCi7Bbzyu:
       _id: QmCWJ9KHCi7Bbzyu
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.ygmrcisvftnvjyob
+      _stats:
+        compendiumSource: Compendium.pf1.items.ygmrcisvftnvjyob
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -166,9 +161,8 @@ system:
       type: loot
     SxYonxJG3VTRmN1h:
       _id: SxYonxJG3VTRmN1h
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.iegwwsarycqwoezj
+      _stats:
+        compendiumSource: Compendium.pf1.items.iegwwsarycqwoezj
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -195,9 +189,8 @@ system:
       type: loot
     T7nZAFcDXcTwxPa4:
       _id: T7nZAFcDXcTwxPa4
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.yMoclCylbCRKyaZF
+      _stats:
+        compendiumSource: Compendium.pf1.items.yMoclCylbCRKyaZF
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -233,9 +226,8 @@ system:
       type: loot
     enbqq0Kfn1PodL2z:
       _id: enbqq0Kfn1PodL2z
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.snfogneawzopfzzl
+      _stats:
+        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -299,9 +291,8 @@ system:
       type: loot
     f8z8ndWR0HQ4Dhqp:
       _id: f8z8ndWR0HQ4Dhqp
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.wjvxmolafiegvesl
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -321,9 +312,8 @@ system:
       type: container
     g4e42qxxahWF4omf:
       _id: g4e42qxxahWF4omf
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Ueae6c2qqJJGpncA
+      _stats:
+        compendiumSource: Compendium.pf1.items.Ueae6c2qqJJGpncA
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -337,9 +327,8 @@ system:
         items:
           75V6g53wDWtG50uT:
             _id: 75V6g53wDWtG50uT
-            flags:
-              core:
-                sourceId: Compendium.pf1.items.jzu5QqK20bW9gkN1
+            _stats:
+              compendiumSource: Compendium.pf1.items.jzu5QqK20bW9gkN1
             img: icons/tools/cooking/fork-steel-tan.webp
             name: Fork
             system:
@@ -355,9 +344,8 @@ system:
             type: loot
           B5gFNbiUqEKlkI3d:
             _id: B5gFNbiUqEKlkI3d
-            flags:
-              core:
-                sourceId: Compendium.pf1.items.fASUzJozDXZldwNT
+            _stats:
+              compendiumSource: Compendium.pf1.items.fASUzJozDXZldwNT
             img: icons/containers/kitchenware/bowl-clay-brown.webp
             name: Bowl
             system:
@@ -373,9 +361,8 @@ system:
             type: loot
           G0t7OoDwQXQgSuli:
             _id: G0t7OoDwQXQgSuli
-            flags:
-              core:
-                sourceId: Compendium.pf1.items.GZtAdQ7gJlCe9z64
+            _stats:
+              compendiumSource: Compendium.pf1.items.GZtAdQ7gJlCe9z64
             img: icons/tools/cooking/knife-chef-steel-brown.webp
             name: Knife
             system:
@@ -393,9 +380,8 @@ system:
             type: loot
           HrXDTu0yJArUbpYe:
             _id: HrXDTu0yJArUbpYe
-            flags:
-              core:
-                sourceId: Compendium.pf1.items.tVkpdPfIJomoFjUl
+            _stats:
+              compendiumSource: Compendium.pf1.items.tVkpdPfIJomoFjUl
             img: icons/consumables/meat/plate-hock-bone-pink.webp
             name: Plate
             system:
@@ -411,9 +397,8 @@ system:
             type: loot
           ssTkq1uXfAO6KeFH:
             _id: ssTkq1uXfAO6KeFH
-            flags:
-              core:
-                sourceId: Compendium.pf1.items.QqdYeaj0M8e5FWWK
+            _stats:
+              compendiumSource: Compendium.pf1.items.QqdYeaj0M8e5FWWK
             img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
             name: Cup
             system:
@@ -429,9 +414,8 @@ system:
             type: loot
           wPKymHrQQpgJ2oYO:
             _id: wPKymHrQQpgJ2oYO
-            flags:
-              core:
-                sourceId: Compendium.pf1.items.Asg5Ek4CFqb80P7C
+            _stats:
+              compendiumSource: Compendium.pf1.items.Asg5Ek4CFqb80P7C
             img: icons/tools/cooking/soup-ladle.webp
             name: Spoon
             system:
@@ -452,9 +436,8 @@ system:
       type: container
     jBrE68ueBJ79zjO1:
       _id: jBrE68ueBJ79zjO1
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.habofoapdifirevm
+      _stats:
+        compendiumSource: Compendium.pf1.items.habofoapdifirevm
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -480,9 +463,8 @@ system:
       type: loot
     jvFgLmQFMUcSHk8d:
       _id: jvFgLmQFMUcSHk8d
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.qlmtnppwxkubqyhp
+      _stats:
+        compendiumSource: Compendium.pf1.items.qlmtnppwxkubqyhp
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -505,9 +487,8 @@ system:
       type: loot
     uGgkrypLxYne6HNQ:
       _id: uGgkrypLxYne6HNQ
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+      _stats:
+        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:

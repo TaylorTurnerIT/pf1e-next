@@ -7,10 +7,8 @@ items:
   - _id: rfa7VBu7rvMxoBbp
     _key: '!actors.items!c70OjHyAAlq4eUGI.rfa7VBu7rvMxoBbp'
     _stats:
+      compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -75,10 +73,9 @@ items:
   - _id: WtrJ9GzvaIipQIbo
     _key: '!actors.items!c70OjHyAAlq4eUGI.WtrJ9GzvaIipQIbo'
     _stats:
+      compendiumSource: Compendium.pf1.classes.Item.w3wjj6s3N69BsMc3
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.classes.Item.w3wjj6s3N69BsMc3
       pf1:
         links:
           classAssociations:
@@ -203,10 +200,8 @@ items:
   - _id: Cb29tfY0Ac29loI0
     _key: '!actors.items!c70OjHyAAlq4eUGI.Cb29tfY0Ac29loI0'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
     img: systems/pf1/icons/skills/blood_13.jpg
     name: Favored Enemy (Animals +2)
     system:
@@ -274,10 +269,8 @@ items:
   - _id: FXKTIOFxhplU4YQZ
     _key: '!actors.items!c70OjHyAAlq4eUGI.FXKTIOFxhplU4YQZ'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX
     img: systems/pf1/icons/skills/beast_01.jpg
     name: Track
     system:
@@ -308,10 +301,8 @@ items:
   - _id: 8f8nFAmTlHDOQ9fh
     _key: '!actors.items!c70OjHyAAlq4eUGI.8f8nFAmTlHDOQ9fh'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr
     img: systems/pf1/icons/skills/green_13.jpg
     name: Wild Empathy
     system:
@@ -349,10 +340,8 @@ items:
   - _id: 4lqUqpQs3hzepv28
     _key: '!actors.items!c70OjHyAAlq4eUGI.4lqUqpQs3hzepv28'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV
     img: systems/pf1/icons/feats/double-slice.jpg
     name: Combat Style Feat
     system:
@@ -409,10 +398,8 @@ items:
   - _id: P50oTd8UH66AvuHD
     _key: '!actors.items!c70OjHyAAlq4eUGI.P50oTd8UH66AvuHD'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.U2YBSx1s8cT8iDq1
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.U2YBSx1s8cT8iDq1
     img: systems/pf1/icons/skills/green_18.jpg
     name: Favored Terrain (Forest)
     system:
@@ -545,10 +532,8 @@ items:
   - _id: GnOpm40SWT0CULqU
     _key: '!actors.items!c70OjHyAAlq4eUGI.GnOpm40SWT0CULqU'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
     img: systems/pf1/icons/feats/athletic.jpg
     name: Endurance
     system:
@@ -578,10 +563,9 @@ items:
   - _id: pArjESwJZPnsG80o
     _key: '!actors.items!c70OjHyAAlq4eUGI.pArjESwJZPnsG80o'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.ehqx8txNRGMaNOPt
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.ehqx8txNRGMaNOPt
       pf1:
         source: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
     img: systems/pf1/icons/feats/endurance.png
@@ -611,10 +595,8 @@ items:
   - _id: CuOazwfXj8nSMSal
     _key: '!actors.items!c70OjHyAAlq4eUGI.CuOazwfXj8nSMSal'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8
     img: icons/skills/melee/weapons-crossed-swords-yellow.webp
     name: Two-Weapon Combat
     system:
@@ -652,10 +634,8 @@ items:
   - _id: mpaldKBQamjvjs5b
     _key: '!actors.items!c70OjHyAAlq4eUGI.mpaldKBQamjvjs5b'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs
     img: systems/pf1/icons/feats/two-weapon-fighting.jpg
     name: Two-Weapon Fighting
     system:
@@ -686,10 +666,8 @@ items:
   - _id: TbXud31s1Aj3X51C
     _key: '!actors.items!c70OjHyAAlq4eUGI.TbXud31s1Aj3X51C'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.qYv70Ch9RQfi1LQQ
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.qYv70Ch9RQfi1LQQ
     img: systems/pf1/icons/feats/improved-shield-bash.jpg
     name: Improved Shield Bash
     system:
@@ -713,10 +691,8 @@ items:
   - _id: RV9DxrPhxC9c9Zfg
     _key: '!actors.items!c70OjHyAAlq4eUGI.RV9DxrPhxC9c9Zfg'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP
     img: systems/pf1/icons/feats/quick-draw.jpg
     name: Quick Draw
     system:
@@ -744,10 +720,8 @@ items:
   - _id: nCW8bq4d5wiZyGTJ
     _key: '!actors.items!c70OjHyAAlq4eUGI.nCW8bq4d5wiZyGTJ'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
     img: systems/pf1/icons/feats/weapon-focus.jpg
     name: Weapon Focus (Handaxe)
     system:
@@ -802,7 +776,27 @@ items:
         school: trs
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Transmutation; <strong>Level</strong>\_adept 2, alchemist 2, antipaladin 2, arcanist 2, bloodrager 2, cleric 2, druid 2, hunter 2, investigator 2, magus 2, medium 2, oracle 2, paladin 2, psychic 2, shaman 2, sorcerer 2, summoner 2, summonerUnchained 2, warpriest 2, wizard 2; <strong>Domain</strong>\_Strength 2; <strong>Subdomain</strong>\_Rage 2; <strong>Bloodline</strong>\_Abyssal 2, Orc 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, M/DF (a few hairs, or a pinch of dung, from a bull)<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>The subject becomes stronger. The spell grants a +4 enhancement bonus to Strength, adding the usual benefits to melee attack rolls, melee damage rolls, and other uses of the Strength modifier.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Transmutation; <strong>Level</strong>&nbsp;adept 2, alchemist 2, antipaladin 2, arcanist 2, bloodrager 2, cleric 2, druid 2, hunter 2, investigator 2, magus 2, medium 2, oracle 2, paladin 2, psychic 2, shaman 2, sorcerer 2, summoner 2, summonerUnchained 2, warpriest 2, wizard 2; <strong>Domain</strong>&nbsp;Strength 2; <strong>Subdomain</strong>&nbsp;Rage 2; <strong>Bloodline</strong>&nbsp;Abyssal 2, Orc 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, M/DF (a few hairs, or a pinch of dung, from a bull)<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            </p>
+          </div>
+
+          <p>The subject becomes stronger. The spell grants a +4 enhancement
+          bonus to Strength, adding the usual benefits to melee attack rolls,
+          melee damage rolls, and other uses of the Strength modifier.</p>
       hardness: 1
       hp:
         base: 1
@@ -849,7 +843,30 @@ items:
         school: con
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(healing); <strong>Level</strong>\_adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>\_Healing 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>Instantaneous</span><br />\n  </p>\n</div>\n<p>When laying your hand upon a living creature, you channel positive energy that cures 1d8 points of damage + 1 point per caster level (maximum +5). Since undead are powered by negative energy, this spell deals damage to them instead of curing their wounds. An undead creature can apply spell resistance, and can attempt a Will save to take half damage.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(healing); <strong>Level</strong>&nbsp;adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>&nbsp;Healing 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            </p>
+          </div>
+
+          <p>When laying your hand upon a living creature, you channel positive
+          energy that cures 1d8 points of damage + 1 point per caster level
+          (maximum +5). Since undead are powered by negative energy, this spell
+          deals damage to them instead of curing their wounds. An undead
+          creature can apply spell resistance, and can attempt a Will save to
+          take half damage.</p>
       hardness: 1
       hp:
         base: 1
@@ -893,7 +910,31 @@ items:
         school: abj
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Abjuration; <strong>Level</strong>\_druid 1, hunter 1, ranger 1, shaman 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_S, DF<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_one creature touched/level<br />\n  \n  <strong>Duration</strong>\_<span>10 min./level</span><br />\n  </p>\n</div>\n<p>Animals cannot sense the warded creatures. Even extraordinary or supernatural sensory capabilities, such as blindsense, blindsight, scent, and tremorsense, cannot detect or locate warded creatures.</p><p>Animals simply act as though the warded creatures are not there.</p><p>If a warded character touches an animal or attacks any creature, even with a spell, the spell ends for all recipients.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Abjuration; <strong>Level</strong>&nbsp;druid 1, hunter 1, ranger 1, shaman 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;S, DF<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;one creature touched/level<br />
+            
+            <strong>Duration</strong>&nbsp;<span>10 min./level</span><br />
+            </p>
+          </div>
+
+          <p>Animals cannot sense the warded creatures. Even extraordinary or
+          supernatural sensory capabilities, such as blindsense, blindsight,
+          scent, and tremorsense, cannot detect or locate warded
+          creatures.</p><p>Animals simply act as though the warded creatures are
+          not there.</p><p>If a warded character touches an animal or attacks
+          any creature, even with a spell, the spell ends for all
+          recipients.</p>
       hardness: 1
       hp:
         base: 1
@@ -907,10 +948,8 @@ items:
   - _id: K5KpXkzZnZ8I9sNT
     _key: '!actors.items!c70OjHyAAlq4eUGI.K5KpXkzZnZ8I9sNT'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Masterwork Studded Leather Armor
     system:
@@ -948,10 +987,8 @@ items:
   - _id: 9UXIV703QJ7fwA9C
     _key: '!actors.items!c70OjHyAAlq4eUGI.9UXIV703QJ7fwA9C'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.vqF4kshibBDN624D
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.vqF4kshibBDN624D
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     name: Masterwork Heavy Crossbow
     system:
@@ -1020,10 +1057,8 @@ items:
   - _id: YbzEaDiXWTCHs6EK
     _key: '!actors.items!c70OjHyAAlq4eUGI.YbzEaDiXWTCHs6EK'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Crossbow Bolt
     system:
@@ -1056,10 +1091,8 @@ items:
   - _id: JcCUyz3AiXTlRCv7
     _key: '!actors.items!c70OjHyAAlq4eUGI.JcCUyz3AiXTlRCv7'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
     img: systems/pf1/icons/items/weapons/handaxe.png
     name: Masterwork Handaxe
     system:
@@ -1124,10 +1157,8 @@ items:
   - _id: oB7kiRyssSQlFlmk
     _key: '!actors.items!c70OjHyAAlq4eUGI.oB7kiRyssSQlFlmk'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Masterwork Light Wooden Shield
     system:
@@ -1292,7 +1323,10 @@ items:
           target: bonusSkillRanks
           type: untyped
       description:
-        value: "<p><strong>Race:</strong> Human\_</p><hr /><p>Humans gain 1 additional skill rank at 1st level and 1 additional rank whenever they gain a level.</p>"
+        value: >-
+          <p><strong>Race:</strong> Human&nbsp;</p><hr /><p>Humans gain 1
+          additional skill rank at 1st level and 1 additional rank whenever they
+          gain a level.</p>
       subType: racial
       tags:
         - Human
@@ -1312,7 +1346,9 @@ items:
           target: bonusFeats
           type: untyped
       description:
-        value: "<p><strong>Race:</strong> Human\_</p><hr /><p>Humans select one extra feat at 1st level.</p>"
+        value: >-
+          <p><strong>Race:</strong> Human&nbsp;</p><hr /><p>Humans select one
+          extra feat at 1st level.</p>
       subType: racial
       tags:
         - Human

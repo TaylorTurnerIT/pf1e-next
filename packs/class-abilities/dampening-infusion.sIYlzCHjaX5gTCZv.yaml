@@ -35,10 +35,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 1;
-      <strong>Burn</strong> 1<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},
       @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br
       /><strong>Saving Throw</strong> Will negates</p><hr /><p>Your kinetic

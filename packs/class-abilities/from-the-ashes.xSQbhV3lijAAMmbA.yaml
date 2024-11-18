@@ -39,13 +39,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 9;
-      <strong>Burn</strong> 2</p><hr /><p>When you are about to fall unconscious
-      or die from hit point damage, as an immediate action you can burst into
-      flames that leave behind only ash, which cannot be appreciably affected by
-      most attacks or effects, though a
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 9; <strong>Burn</strong> 2</p><hr /><p>When you are
+      about to fall unconscious or die from hit point damage, as an immediate
+      action you can burst into flames that leave behind only ash, which cannot
+      be appreciably affected by most attacks or effects, though a
       @UUID[Compendium.pf1.spells.Item.sxyiwj0z95piv96i]{disintegrate} spell or
       similar magic can annihilate it.</p><p>At the start of your next turn,
       unless the ash has been completely destroyed, you arise in the square

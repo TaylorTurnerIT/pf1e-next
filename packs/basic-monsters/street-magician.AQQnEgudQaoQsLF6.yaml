@@ -7,10 +7,8 @@ items:
   - _id: xWp4XwrxIygzAicz
     _key: '!actors.items!AQQnEgudQaoQsLF6.xWp4XwrxIygzAicz'
     _stats:
+      compendiumSource: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
     img: systems/pf1/icons/races/gnome.png
     name: Gnome
     system:
@@ -127,10 +125,9 @@ items:
   - _id: frfPW5cJdWdHHhXF
     _key: '!actors.items!AQQnEgudQaoQsLF6.frfPW5cJdWdHHhXF'
     _stats:
+      compendiumSource: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
       pf1:
         links:
           classAssociations:
@@ -234,10 +231,8 @@ items:
   - _id: lo6jrqwYWA1Dd0he
     _key: '!actors.items!AQQnEgudQaoQsLF6.lo6jrqwYWA1Dd0he'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
     img: systems/pf1/icons/items/inventory/ore-green.jpg
     name: Arcane Bond (Amulet)
     system:
@@ -309,10 +304,8 @@ items:
   - _id: JezeC2NnrhasIH0v
     _key: '!actors.items!AQQnEgudQaoQsLF6.JezeC2NnrhasIH0v'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
     img: systems/pf1/icons/items/inventory/book-folder.jpg
     name: Arcane School
     system:
@@ -357,10 +350,8 @@ items:
   - _id: TfUKEI8SVQFqKPYu
     _key: '!actors.items!AQQnEgudQaoQsLF6.TfUKEI8SVQFqKPYu'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
     img: systems/pf1/icons/items/inventory/note-scroll.jpg
     name: Scribe Scroll
     system:
@@ -391,10 +382,8 @@ items:
   - _id: V4M96Hx82E0I6olp
     _key: '!actors.items!AQQnEgudQaoQsLF6.V4M96Hx82E0I6olp'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
     img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
     name: Cantrips
     system:
@@ -432,10 +421,8 @@ items:
   - _id: pfB0ooUyR6hDYRTu
     _key: '!actors.items!AQQnEgudQaoQsLF6.pfB0ooUyR6hDYRTu'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
     img: icons/sundries/books/book-stack.webp
     name: Spellbooks (WIZ)
     system:
@@ -473,10 +460,9 @@ items:
   - _id: vx2GaC8TgVOmPCwF
     _key: '!actors.items!AQQnEgudQaoQsLF6.vx2GaC8TgVOmPCwF'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
       pf1:
         source: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
     img: systems/pf1/icons/feats/scribe-scroll.jpg
@@ -501,10 +487,9 @@ items:
   - _id: joEbesPWsADOG2wV
     _key: '!actors.items!AQQnEgudQaoQsLF6.joEbesPWsADOG2wV'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.onurpjwtdogsedsg
       coreVersion: '12.331'
     flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.onurpjwtdogsedsg
       pf1:
         source: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
     img: systems/pf1/icons/items/inventory/book-purple.jpg
@@ -564,7 +549,30 @@ items:
         school: con
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(healing); <strong>Level</strong>\_adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>\_Healing 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_creature touched<br />\n  \n  <strong>Duration</strong>\_<span>Instantaneous</span><br />\n  </p>\n</div>\n<p>When laying your hand upon a living creature, you channel positive energy that cures 1d8 points of damage + 1 point per caster level (maximum +5). Since undead are powered by negative energy, this spell deals damage to them instead of curing their wounds. An undead creature can apply spell resistance, and can attempt a Will save to take half damage.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(healing); <strong>Level</strong>&nbsp;adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>&nbsp;Healing 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;creature touched<br />
+            
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            </p>
+          </div>
+
+          <p>When laying your hand upon a living creature, you channel positive
+          energy that cures 1d8 points of damage + 1 point per caster level
+          (maximum +5). Since undead are powered by negative energy, this spell
+          deals damage to them instead of curing their wounds. An undead
+          creature can apply spell resistance, and can attempt a Will save to
+          take half damage.</p>
       hardness: 1
       hp:
         base: 1
@@ -602,7 +610,35 @@ items:
         school: ill
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Illusion\_(glamer); <strong>Level</strong>\_alchemist 1, antipaladin 1, arcanist 1, bard 1, inquisitor 1, investigator 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, wizard 1; <strong>Domain</strong>\_Trickery 1; <strong>Bloodline</strong>\_Div 1, Nanite 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you<br />\n  \n  <strong>Duration</strong>\_<span>10 min./level</span><br />\n  </p>\n</div>\n<p>You make yourself--including clothing, armor, weapons, and equipmen--look different. You can seem 1 foot shorter or taller, thin, fat, or in between. You cannot change your creature type (although you can appear as another subtype). Otherwise, the extent of the apparent change is up to you. You could add or obscure a minor feature or look like an entirely different person or gender.</p><p>The spell does not provide the abilities or mannerisms of the chosen form, nor does it alter the perceived tactile (touch) or audible (sound) properties of you or your equipment. If you use this spell to create a disguise, you get a +10 bonus on the Disguise check. A creature that interacts with the glamer gets a Will save to recognize it as an illusion.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Illusion&nbsp;(glamer); <strong>Level</strong>&nbsp;alchemist 1, antipaladin 1, arcanist 1, bard 1, inquisitor 1, investigator 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, wizard 1; <strong>Domain</strong>&nbsp;Trickery 1; <strong>Bloodline</strong>&nbsp;Div 1, Nanite 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;you<br />
+            
+            <strong>Duration</strong>&nbsp;<span>10 min./level</span><br />
+            </p>
+          </div>
+
+          <p>You make yourself--including clothing, armor, weapons, and
+          equipmen--look different. You can seem 1 foot shorter or taller, thin,
+          fat, or in between. You cannot change your creature type (although you
+          can appear as another subtype). Otherwise, the extent of the apparent
+          change is up to you. You could add or obscure a minor feature or look
+          like an entirely different person or gender.</p><p>The spell does not
+          provide the abilities or mannerisms of the chosen form, nor does it
+          alter the perceived tactile (touch) or audible (sound) properties of
+          you or your equipment. If you use this spell to create a disguise, you
+          get a +10 bonus on the Disguise check. A creature that interacts with
+          the glamer gets a Will save to recognize it as an illusion.</p>
       hp:
         base: 1
       identified: false
@@ -641,7 +677,29 @@ items:
         school: trs
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Transmutation; <strong>Level</strong>\_alchemist 1, arcanist 1, bard 1, bloodrager 1, inquisitor 1, investigator 1, magus 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, wizard 1; <strong>Subdomain</strong>\_Azata 1, Exploration 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>This spell increases your base land speed by 30 feet. This adjustment is treated as an enhancement bonus. There is no effect on other modes of movement, such as burrow, climb, fly, or swim. As with any effect that increases your speed, this spell affects your jumping distance (see the Acrobatics skill).</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Transmutation; <strong>Level</strong>&nbsp;alchemist 1, arcanist 1, bard 1, bloodrager 1, inquisitor 1, investigator 1, magus 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, wizard 1; <strong>Subdomain</strong>&nbsp;Azata 1, Exploration 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;you<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            </p>
+          </div>
+
+          <p>This spell increases your base land speed by 30 feet. This
+          adjustment is treated as an enhancement bonus. There is no effect on
+          other modes of movement, such as burrow, climb, fly, or swim. As with
+          any effect that increases your speed, this spell affects your jumping
+          distance (see the Acrobatics skill).</p>
       hp:
         base: 1
       identified: false
@@ -686,7 +744,53 @@ items:
         school: ill
       cl: 3
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Illusion\_(glamer); <strong>Level</strong>\_adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>\_Trickery 2; <strong>Bloodline</strong>\_Arcane 2, Djinni 2, Oni 2, Rakshasa 2\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S, M/DF (an eyelash encased in gum arabic)<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_Personal<br />\n  \n  <strong>Targets</strong>\_you or a creature or object weighing no more than 100 lbs./level<br />\n  \n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n  </p>\n</div>\n<p>The creature or object touched becomes invisible. If the recipient is a creature carrying gear, that vanishes, too. If you cast the spell on someone else, neither you nor your allies can see the subject, unless you can normally see invisible things or you employ magic to do so.</p><p>Items dropped or put down by an invisible creature become visible; items picked up disappear if tucked into the clothing or pouches worn by the creature. Light, however, never becomes invisible, although a source of light can become so (thus, the effect is that of a light with no visible source). Any part of an item that the subject carries but that extends more than 10 feet from it becomes visible.</p><p>Of course, the subject is not magically silenced, and certain other conditions can render the recipient detectable (such as swimming in water or stepping in a puddle). If a check is required, a stationary invisible creature has a +40 bonus on its Stealth checks. This bonus is reduced to +20 if the creature is moving. The spell ends if the subject attacks any creature. For purposes of this spell, an attack includes any spell targeting a foe or whose area or effect includes a foe. Exactly who is a foe depends on the invisible character's perceptions. Actions directed at unattended objects do not break the spell. Causing harm indirectly is not an attack. Thus, an invisible being can open doors, talk, eat, climb stairs, summon monsters and have them attack, cut the ropes holding a rope bridge while enemies are on the bridge, remotely trigger traps, open a portcullis to release attack dogs, and so forth. If the subject attacks directly, however, it immediately becomes visible along with all its gear.</p><p>Spells such as <i>bless</i> that specifically affect allies but not foes are not attacks for this purpose, even when they include foes in their area.</p><p><i>Invisibility</i> can be made permanent (on objects only) with a <i>permanency</i> spell.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Illusion&nbsp;(glamer); <strong>Level</strong>&nbsp;adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>&nbsp;Trickery 2; <strong>Bloodline</strong>&nbsp;Arcane 2, Djinni 2, Oni 2, Rakshasa 2
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S, M/DF (an eyelash encased in gum arabic)<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;Personal<br />
+            
+            <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br />
+            
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            </p>
+          </div>
+
+          <p>The creature or object touched becomes invisible. If the recipient
+          is a creature carrying gear, that vanishes, too. If you cast the spell
+          on someone else, neither you nor your allies can see the subject,
+          unless you can normally see invisible things or you employ magic to do
+          so.</p><p>Items dropped or put down by an invisible creature become
+          visible; items picked up disappear if tucked into the clothing or
+          pouches worn by the creature. Light, however, never becomes invisible,
+          although a source of light can become so (thus, the effect is that of
+          a light with no visible source). Any part of an item that the subject
+          carries but that extends more than 10 feet from it becomes
+          visible.</p><p>Of course, the subject is not magically silenced, and
+          certain other conditions can render the recipient detectable (such as
+          swimming in water or stepping in a puddle). If a check is required, a
+          stationary invisible creature has a +40 bonus on its Stealth checks.
+          This bonus is reduced to +20 if the creature is moving. The spell ends
+          if the subject attacks any creature. For purposes of this spell, an
+          attack includes any spell targeting a foe or whose area or effect
+          includes a foe. Exactly who is a foe depends on the invisible
+          character's perceptions. Actions directed at unattended objects do not
+          break the spell. Causing harm indirectly is not an attack. Thus, an
+          invisible being can open doors, talk, eat, climb stairs, summon
+          monsters and have them attack, cut the ropes holding a rope bridge
+          while enemies are on the bridge, remotely trigger traps, open a
+          portcullis to release attack dogs, and so forth. If the subject
+          attacks directly, however, it immediately becomes visible along with
+          all its gear.</p><p>Spells such as <i>bless</i> that specifically
+          affect allies but not foes are not attacks for this purpose, even when
+          they include foes in their area.</p><p><i>Invisibility</i> can be made
+          permanent (on objects only) with a <i>permanency</i> spell.</p>
       hp:
         base: 1
       identified: false
@@ -723,7 +827,38 @@ items:
         school: con
       cl: 1
       description:
-        value: "<div class=\"spell-description\">\n  <p>\n  <strong>School</strong>\_Conjuration\_(creation); <strong>Level</strong>\_adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>\_Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>\_Ectoplasm 1, Marid 1\n    </p>\n  <p>\n  <strong>Casting Time</strong>\_1 Standard<br />\n  <strong>Components</strong>\_V, S<br />\n  </p>\n  <p>\n  <strong>Range</strong>\_20 ft<br />\n  \n  \n  <strong>Effect</strong>\_cloud spreads in 20-ft. radius from you, 20 ft. high<br />\n  <strong>Duration</strong>\_<span>1 min./level</span><br />\n    <strong>Saving Throw</strong>\_None;\n    <strong>Spell Resistance</strong>\_no\n    <br />\n  </p>\n</div>\n<p>A misty vapor arises around you. It is stationary. The vapor obscures all sight, including darkvision, beyond 5 feet. A creature 5 feet away has concealment (attacks have a 20% miss chance). Creatures farther away have total concealment (50% miss chance, and the attacker cannot use sight to locate the target).</p><p>A moderate wind (11+ mph), such as from a <i>gust of wind</i> spell, disperses the fog in 4 rounds. A strong wind (21+ mph) disperses the fog in 1 round. A <i>fireball, flame strike</i>, or similar spell burns away the fog in the explosive or fiery spell's area. A <i>Wall of Fire</i> burns away the fog in the area into which it deals damage.</p><p>This spell does not function underwater.</p>"
+        value: >-
+          <div class="spell-description">
+            <p>
+            <strong>School</strong>&nbsp;Conjuration&nbsp;(creation); <strong>Level</strong>&nbsp;adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>&nbsp;Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>&nbsp;Ectoplasm 1, Marid 1
+              </p>
+            <p>
+            <strong>Casting Time</strong>&nbsp;1 Standard<br />
+            <strong>Components</strong>&nbsp;V, S<br />
+            </p>
+            <p>
+            <strong>Range</strong>&nbsp;20 ft<br />
+            
+            
+            <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+              <strong>Saving Throw</strong>&nbsp;None;
+              <strong>Spell Resistance</strong>&nbsp;no
+              <br />
+            </p>
+          </div>
+
+          <p>A misty vapor arises around you. It is stationary. The vapor
+          obscures all sight, including darkvision, beyond 5 feet. A creature 5
+          feet away has concealment (attacks have a 20% miss chance). Creatures
+          farther away have total concealment (50% miss chance, and the attacker
+          cannot use sight to locate the target).</p><p>A moderate wind (11+
+          mph), such as from a <i>gust of wind</i> spell, disperses the fog in 4
+          rounds. A strong wind (21+ mph) disperses the fog in 1 round. A
+          <i>fireball, flame strike</i>, or similar spell burns away the fog in
+          the explosive or fiery spell's area. A <i>Wall of Fire</i> burns away
+          the fog in the area into which it deals damage.</p><p>This spell does
+          not function underwater.</p>
       hp:
         base: 1
       identified: false
@@ -738,10 +873,8 @@ items:
   - _id: iPQTcs8SVr80IHKR
     _key: '!actors.items!AQQnEgudQaoQsLF6.iPQTcs8SVr80IHKR'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -853,10 +986,8 @@ items:
   - _id: VcurhT0ChuJAIMDq
     _key: '!actors.items!AQQnEgudQaoQsLF6.VcurhT0ChuJAIMDq'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.akgicrcsuznrhvkk
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.akgicrcsuznrhvkk
     img: icons/commodities/stone/stone-chunk-teal.webp
     name: Thunderstone
     system:
@@ -946,10 +1077,8 @@ items:
   - _id: yqnmKEYj3zjFVAKO
     _key: '!actors.items!AQQnEgudQaoQsLF6.yqnmKEYj3zjFVAKO'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1042,10 +1171,8 @@ items:
   - _id: UHTUcn8zcyLvfzKq
     _key: '!actors.items!AQQnEgudQaoQsLF6.UHTUcn8zcyLvfzKq'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -1114,10 +1241,8 @@ items:
   - _id: ubUUwGCkAmuoyjOH
     _key: '!actors.items!AQQnEgudQaoQsLF6.ubUUwGCkAmuoyjOH'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Masterwork Crossbow Bolt
     system:
@@ -1151,10 +1276,8 @@ items:
   - _id: rApnpZzjsAv83wj5
     _key: '!actors.items!AQQnEgudQaoQsLF6.rApnpZzjsAv83wj5'
     _stats:
+      compendiumSource: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
     img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
     name: Smokestick
     system:
@@ -1219,10 +1342,8 @@ items:
   - _id: J8aLiEIrvj9MJS8N
     _key: '!actors.items!AQQnEgudQaoQsLF6.J8aLiEIrvj9MJS8N'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
     img: systems/pf1/icons/feats/dodge.jpg
     name: Dodge
     system:
@@ -1248,10 +1369,8 @@ items:
   - _id: W0AJP3cQ1NXV0WD6
     _key: '!actors.items!AQQnEgudQaoQsLF6.W0AJP3cQ1NXV0WD6'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.DtpcqOC89tTG3QkO
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.DtpcqOC89tTG3QkO
     img: systems/pf1/icons/spells/light-blue-1.jpg
     name: Enchantment School
     system:
@@ -1289,10 +1408,8 @@ items:
   - _id: Br13CCr3US2vUB9K
     _key: '!actors.items!AQQnEgudQaoQsLF6.Br13CCr3US2vUB9K'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
     img: systems/pf1/icons/skills/light_07.jpg
     name: Enchanting Smile
     system:
@@ -1342,10 +1459,8 @@ items:
   - _id: XfTVGJX7y5YfmYFx
     _key: '!actors.items!AQQnEgudQaoQsLF6.XfTVGJX7y5YfmYFx'
     _stats:
+      compendiumSource: Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
     img: systems/pf1/icons/skills/ice_16.jpg
     name: Dazing Touch (WIZ)
     system:
@@ -1389,10 +1504,8 @@ items:
   - _id: s08FVYEyNAxNoFiV
     _key: '!actors.items!AQQnEgudQaoQsLF6.s08FVYEyNAxNoFiV'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.tjog6bufg5b08lvq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.tjog6bufg5b08lvq
     img: icons/skills/social/diplomacy-handshake.webp
     name: Charm Person
     system:
@@ -1469,10 +1582,8 @@ items:
   - _id: GDwx8anm6R7uZUFv
     _key: '!actors.items!AQQnEgudQaoQsLF6.GDwx8anm6R7uZUFv'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.qcjskol4ac3eemhy
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.qcjskol4ac3eemhy
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Color Spray
     system:
@@ -1538,10 +1649,8 @@ items:
   - _id: mvTH8dfKt1v7nlQt
     _key: '!actors.items!AQQnEgudQaoQsLF6.mvTH8dfKt1v7nlQt'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5
     img: icons/magic/control/silhouette-fall-slip-prone.webp
     name: Grease
     system:
@@ -1618,10 +1727,8 @@ items:
   - _id: u6Jin6LoLCKUo2Ne
     _key: '!actors.items!AQQnEgudQaoQsLF6.u6Jin6LoLCKUo2Ne'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.3plb67e51webutdz
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.3plb67e51webutdz
     img: icons/magic/control/sleep-bubble-purple.webp
     name: Sleep
     system:
@@ -1693,10 +1800,8 @@ items:
   - _id: eqrvxWhHw2szaoLm
     _key: '!actors.items!AQQnEgudQaoQsLF6.eqrvxWhHw2szaoLm'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -1763,10 +1868,8 @@ items:
   - _id: olKGN6UwKscAYBbt
     _key: '!actors.items!AQQnEgudQaoQsLF6.olKGN6UwKscAYBbt'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.mtxqp85izkb20djq
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Ghost Sound
     system:
@@ -1838,10 +1941,8 @@ items:
   - _id: u8lOmOgKhhZjrDSU
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.p8lm7khq3ynyif21
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.p8lm7khq3ynyif21
     img: icons/magic/unholy/strike-hand-glow-pink.webp
     name: Mage Hand
     system:
@@ -1895,10 +1996,8 @@ items:
   - _id: pkIQxJG5UvQXnTvZ
     _key: '!actors.items!AQQnEgudQaoQsLF6.pkIQxJG5UvQXnTvZ'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.ct9fhh8uawn8e4md
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.ct9fhh8uawn8e4md
     img: icons/creatures/birds/corvid-call-sound-blue.webp
     name: Speak with Animals
     system:
@@ -1945,10 +2044,8 @@ items:
   - _id: wrs2T5woLqRrFqeq
     _key: '!actors.items!AQQnEgudQaoQsLF6.wrs2T5woLqRrFqeq'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -2015,10 +2112,8 @@ items:
   - _id: 1ounRIkcVkRe54w4
     _key: '!actors.items!AQQnEgudQaoQsLF6.1ounRIkcVkRe54w4'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.mtxqp85izkb20djq
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Ghost Sound
     system:
@@ -2090,10 +2185,8 @@ items:
   - _id: g2gWfBXAb0VLDkIZ
     _key: '!actors.items!AQQnEgudQaoQsLF6.g2gWfBXAb0VLDkIZ'
     _stats:
+      compendiumSource: Compendium.pf1.spells.Item.a6isom7wx0nmhwfp
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.spells.Item.a6isom7wx0nmhwfp
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Prestidigitation
     system:

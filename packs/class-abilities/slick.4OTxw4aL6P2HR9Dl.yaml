@@ -22,9 +22,7 @@ system:
       range:
         units: personal
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
       target:
@@ -50,15 +48,14 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> Reflex negates;
-      <strong>SR</strong> no</p><hr /><p>As a standard action, you call forth
-      slippery water or ice, creating any of the effects of the
-      @UUID[Compendium.pf1.spells.ik9u3eel5vfwrtb5]{Grease} spell for 1
-      round.</p><p>You can accept 1 point of burn at the start of your next turn
-      to extend the duration to 1 minute per kineticist level you possess.</p>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0<br /><strong>Saving
+      Throw</strong> Reflex negates; <strong>SR</strong> no</p><hr /><p>As a
+      standard action, you call forth slippery water or ice, creating any of the
+      effects of the @UUID[Compendium.pf1.spells.ik9u3eel5vfwrtb5]{Grease} spell
+      for 1 round.</p><p>You can accept 1 point of burn at the start of your
+      next turn to extend the duration to 1 minute per kineticist level you
+      possess.</p>
   sources:
     - id: PZO1132
       pages: '27'

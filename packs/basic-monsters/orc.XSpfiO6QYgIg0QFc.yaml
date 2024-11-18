@@ -7,10 +7,8 @@ items:
   - _id: VxOPHIdEHJ8CsmAa
     _key: '!actors.items!XSpfiO6QYgIg0QFc.VxOPHIdEHJ8CsmAa'
     _stats:
+      compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -52,10 +50,8 @@ items:
   - _id: 172BYnX9A4vfTs4q
     _key: '!actors.items!XSpfiO6QYgIg0QFc.172BYnX9A4vfTs4q'
     _stats:
+      compendiumSource: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
     img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
     name: Orc
     system:
@@ -145,10 +141,8 @@ items:
   - _id: dzFArUek0ZJPJFUl
     _key: '!actors.items!XSpfiO6QYgIg0QFc.dzFArUek0ZJPJFUl'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
     img: systems/pf1/icons/feats/weapon-focus.jpg
     name: Weapon Focus (Falchion)
     system:
@@ -174,10 +168,8 @@ items:
   - _id: AIcK5B5iyl4WpkPN
     _key: '!actors.items!XSpfiO6QYgIg0QFc.AIcK5B5iyl4WpkPN'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v8Ee5Iagp62xsUQZ
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.v8Ee5Iagp62xsUQZ
     img: systems/pf1/icons/items/weapons/falchion.PNG
     name: Falchion
     system:
@@ -240,10 +232,8 @@ items:
   - _id: ezP3AJHOnQZZVOnw
     _key: '!actors.items!XSpfiO6QYgIg0QFc.ezP3AJHOnQZZVOnw'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.KmbhZ4Z674Yk9yIh
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.KmbhZ4Z674Yk9yIh
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:
@@ -333,10 +323,8 @@ items:
   - _id: M9edxmKh52YhU8Zr
     _key: '!actors.items!XSpfiO6QYgIg0QFc.M9edxmKh52YhU8Zr'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Studded Leather Armor
     system:

@@ -28,9 +28,7 @@ system:
         units: ft
         value: 100 + (10 * @class.level))
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       target:
@@ -48,11 +46,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3; Burn 0<br
-      /><strong>Saving Throw</strong> Will negates; <strong>SR</strong>
-      yes</p><hr /><p>This functions as
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 3; Burn 0<br /><strong>Saving Throw</strong> Will
+      negates; <strong>SR</strong> yes</p><hr /><p>This functions as
       @UUID[Compendium.pf1.class-abilities.Item.kaB6R8qXKoOZ95Lr]{elemental
       grip}, except it works on a single undead creature as per
       @UUID[Compendium.pf1.spells.f98kluovmjf6w7d5]{Halt Undead}. Unintelligent

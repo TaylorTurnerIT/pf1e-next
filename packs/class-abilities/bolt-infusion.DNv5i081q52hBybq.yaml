@@ -64,10 +64,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> form infusion; <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> air; <strong>Type</strong> form infusion;
+      <strong>Level</strong> 3; <strong>Burn</strong> 2<br /><strong>Associated
+      Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric
       blast},
       @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm

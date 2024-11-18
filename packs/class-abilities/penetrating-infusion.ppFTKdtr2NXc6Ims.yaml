@@ -12,12 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air,
-      fire,
-      water;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 2;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <p><strong>Element</strong> air, fire, water; <strong>Type</strong>
+      substance infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br
+      /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},
       @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold},
       @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric},

@@ -11,9 +11,8 @@ system:
   items:
     1yrz5fBludeDIVzZ:
       _id: 1yrz5fBludeDIVzZ
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.snfogneawzopfzzl
+      _stats:
+        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -77,9 +76,8 @@ system:
       type: loot
     ALudDNmH6ZFTTsrY:
       _id: ALudDNmH6ZFTTsrY
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.fwfwshvyweqbthwk
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.fwfwshvyweqbthwk
       img: systems/pf1/icons/items/inventory/cloth-green.jpg
       name: Blanket
       system:
@@ -107,9 +105,8 @@ system:
       type: loot
     DoJpwVrx5tEhViAH:
       _id: DoJpwVrx5tEhViAH
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.bsztkhkrhgmsbqpt
+      _stats:
+        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -138,9 +135,8 @@ system:
       type: loot
     IwhhoRHT4Rdrppxn:
       _id: IwhhoRHT4Rdrppxn
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.manvtbznrwjmnrua
+      _stats:
+        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Rations, Trail
       system:
@@ -176,9 +172,8 @@ system:
       type: loot
     VsdLsJq3Bxd3m4WX:
       _id: VsdLsJq3Bxd3m4WX
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.wjvxmolafiegvesl
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -198,9 +193,8 @@ system:
       type: container
     wqO8CPWPykVGlAEX:
       _id: wqO8CPWPykVGlAEX
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+      _stats:
+        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:

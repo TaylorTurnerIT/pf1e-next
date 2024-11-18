@@ -7,10 +7,8 @@ items:
   - _id: OZQZFUH5KJpfRkye
     _key: '!actors.items!Mqwr6WSbeY662Qvb.OZQZFUH5KJpfRkye'
     _stats:
+      compendiumSource: Compendium.pf1.racialhd.Item.AjUleVwKSsSaDI4N
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.racialhd.Item.AjUleVwKSsSaDI4N
     img: systems/pf1/icons/skills/green_13.jpg
     name: Magical Beast
     system:
@@ -81,10 +79,8 @@ items:
   - _id: NBzvKVdAYFUQsZNF
     _key: '!actors.items!Mqwr6WSbeY662Qvb.NBzvKVdAYFUQsZNF'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme
     img: systems/pf1/icons/feats/weapon-finesse.jpg
     name: Weapon Finesse
     system:
@@ -213,10 +209,8 @@ items:
   - _id: y5pemrdnq7YuNwAE
     _key: '!actors.items!Mqwr6WSbeY662Qvb.y5pemrdnq7YuNwAE'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
     img: icons/creatures/eyes/lizard-single-slit-pink.webp
     name: Scent
     system:

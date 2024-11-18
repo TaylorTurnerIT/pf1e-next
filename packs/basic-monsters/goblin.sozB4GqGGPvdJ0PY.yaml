@@ -7,10 +7,8 @@ items:
   - _id: g9Dlg66yJNbzeJ0C
     _key: '!actors.items!sozB4GqGGPvdJ0PY.g9Dlg66yJNbzeJ0C'
     _stats:
+      compendiumSource: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
     img: systems/pf1/icons/races/goblin.png
     name: Goblin
     system:
@@ -98,10 +96,8 @@ items:
   - _id: g2Iie7MnYakof1Ve
     _key: '!actors.items!sozB4GqGGPvdJ0PY.g2Iie7MnYakof1Ve'
     _stats:
+      compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -143,10 +139,8 @@ items:
   - _id: 0jogyxRE2kncrzzT
     _key: '!actors.items!sozB4GqGGPvdJ0PY.0jogyxRE2kncrzzT'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
     img: systems/pf1/icons/feats/improved-initiative.jpg
     name: Improved Initiative
     system:
@@ -169,10 +163,8 @@ items:
   - _id: iBcabjRUwJDTurDL
     _key: '!actors.items!sozB4GqGGPvdJ0PY.iBcabjRUwJDTurDL'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
     img: systems/pf1/icons/items/armor/leather.PNG
     name: Leather Armor
     system:
@@ -207,10 +199,8 @@ items:
   - _id: 3qntOPa41iNl7h0w
     _key: '!actors.items!sozB4GqGGPvdJ0PY.3qntOPa41iNl7h0w'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Light Wooden Shield
     system:
@@ -244,10 +234,8 @@ items:
   - _id: QRPzeIV6DlJq2xb8
     _key: '!actors.items!sozB4GqGGPvdJ0PY.QRPzeIV6DlJq2xb8'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.05rD6YP5sVSrKY28
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.05rD6YP5sVSrKY28
     img: systems/pf1/icons/items/weapons/sword-short.PNG
     name: Shortsword
     system:
@@ -315,10 +303,8 @@ items:
   - _id: nDUV33o5xwVEncg2
     _key: '!actors.items!sozB4GqGGPvdJ0PY.nDUV33o5xwVEncg2'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.Ata6ajiY9wuAnBLB
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.Ata6ajiY9wuAnBLB
     img: systems/pf1/icons/items/weapons/shortbow.PNG
     name: Shortbow
     system:
@@ -388,10 +374,8 @@ items:
   - _id: JVyVrbzcgixIso9N
     _key: '!actors.items!sozB4GqGGPvdJ0PY.JVyVrbzcgixIso9N'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
     img: systems/pf1/icons/items/weapons/arrow.PNG
     name: Arrow
     system:
@@ -424,10 +408,8 @@ items:
   - _id: IJdOZ2HNcUf3uOE2
     _key: '!actors.items!sozB4GqGGPvdJ0PY.IJdOZ2HNcUf3uOE2'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:

@@ -12,12 +12,11 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0</p><hr /><p>You use your connection to earth to
-      meld slightly into stone and earthen surfaces, granting you a climb speed
-      equal to your base land speed when climbing such surfaces.</p>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr /><p>You use your
+      connection to earth to meld slightly into stone and earthen surfaces,
+      granting you a climb speed equal to your base land speed when climbing
+      such surfaces.</p>
   sources:
     - id: PZO1132
       pages: '24'

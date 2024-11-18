@@ -7,10 +7,8 @@ items:
   - _id: wPinYpTszEQlBdwQ
     _key: '!actors.items!qFh0gRGK3cjczkiR.wPinYpTszEQlBdwQ'
     _stats:
+      compendiumSource: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
     system:
@@ -118,10 +116,8 @@ items:
   - _id: vHS3gH5Ipq5h8Lcj
     _key: '!actors.items!qFh0gRGK3cjczkiR.vHS3gH5Ipq5h8Lcj'
     _stats:
+      compendiumSource: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
     system:
@@ -183,10 +179,8 @@ items:
   - _id: q12QC6j8YhHQKkSV
     _key: '!actors.items!qFh0gRGK3cjczkiR.q12QC6j8YhHQKkSV'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
     img: icons/commodities/claws/claw-bear-brown-grey.webp
     name: Claw
     system:
@@ -254,10 +248,8 @@ items:
   - _id: aUtIMBgznvl8uwKw
     _key: '!actors.items!qFh0gRGK3cjczkiR.aUtIMBgznvl8uwKw'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
     img: systems/pf1/icons/feats/improved-initiative.jpg
     name: Improved Initiative
     system:
@@ -280,10 +272,8 @@ items:
   - _id: NYpLpWjRjYghVENZ
     _key: '!actors.items!qFh0gRGK3cjczkiR.NYpLpWjRjYghVENZ'
     _stats:
+      compendiumSource: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
     img: systems/pf1/icons/items/armor/chain-shirt.png
     name: Chain Shirt
     system:
@@ -316,10 +306,8 @@ items:
   - _id: 8LTAFnADocXMBigg
     _key: '!actors.items!qFh0gRGK3cjczkiR.8LTAFnADocXMBigg'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -344,10 +332,8 @@ items:
   - _id: RRqu0IdXbSr8Vp7t
     _key: '!actors.items!qFh0gRGK3cjczkiR.RRqu0IdXbSr8Vp7t'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
     system:

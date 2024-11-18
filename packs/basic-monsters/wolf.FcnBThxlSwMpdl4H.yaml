@@ -7,10 +7,8 @@ items:
   - _id: ZsLzNOdrjEIDVOTK
     _key: '!actors.items!FcnBThxlSwMpdl4H.ZsLzNOdrjEIDVOTK'
     _stats:
+      compendiumSource: Compendium.pf1.racialhd.Item.WJqmmfXscPVpcISH
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.racialhd.Item.WJqmmfXscPVpcISH
     img: systems/pf1/icons/skills/blue_29.jpg
     name: Animal
     system:
@@ -94,10 +92,8 @@ items:
   - _id: BeqHwmBOIHJlZYnj
     _key: '!actors.items!FcnBThxlSwMpdl4H.BeqHwmBOIHJlZYnj'
     _stats:
+      compendiumSource: Compendium.pf1.feats.Item.7zJTztNW7hdaqjKc
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.feats.Item.7zJTztNW7hdaqjKc
     img: systems/pf1/icons/feats/skill-focus.jpg
     name: Skill Focus (Perception)
     system:
@@ -125,10 +121,8 @@ items:
   - _id: A0ShhYj2xD07tYla
     _key: '!actors.items!FcnBThxlSwMpdl4H.A0ShhYj2xD07tYla'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
     system:
@@ -175,10 +169,8 @@ items:
   - _id: fGtamGVwS60iZLIc
     _key: '!actors.items!FcnBThxlSwMpdl4H.fGtamGVwS60iZLIc'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
     img: icons/creatures/eyes/humanoid-single-yellow.webp
     name: Low-Light Vision
     system:
@@ -204,10 +196,8 @@ items:
   - _id: MjvYXkgeck7wlRYx
     _key: '!actors.items!FcnBThxlSwMpdl4H.MjvYXkgeck7wlRYx'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
     img: icons/creatures/eyes/lizard-single-slit-pink.webp
     name: Scent
     system:
@@ -255,10 +245,8 @@ items:
   - _id: DElwe3hCfxaaRD8D
     _key: '!actors.items!FcnBThxlSwMpdl4H.DElwe3hCfxaaRD8D'
     _stats:
+      compendiumSource: Compendium.pf1.monster-abilities.Item.LdUxqwe1uKw5DVNS
       coreVersion: '12.331'
-    flags:
-      core:
-        sourceId: Compendium.pf1.monster-abilities.Item.LdUxqwe1uKw5DVNS
     img: icons/magic/control/silhouette-fall-slip-prone.webp
     name: Trip
     system:

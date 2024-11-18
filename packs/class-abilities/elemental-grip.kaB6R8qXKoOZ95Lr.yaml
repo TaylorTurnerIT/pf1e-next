@@ -28,9 +28,7 @@ system:
         units: ft
         value: 100 + (10 * @class.level))
       save:
-        dc: >-
-          10[Base] + 3[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
       target:

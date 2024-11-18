@@ -12,12 +12,10 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 2;
-      <strong>Burn</strong> —</p><hr /><p>You gain darkvision with a range of 60
-      feet (if you already have darkvision, your darkvision’s range increases by
-      30 feet).</p>
+      <p><strong>Element</strong> void; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 2; <strong>Burn</strong> —</p><hr /><p>You gain
+      darkvision with a range of 60 feet (if you already have darkvision, your
+      darkvision’s range increases by 30 feet).</p>
   sources:
     - id: PZO9461
       pages: '7'

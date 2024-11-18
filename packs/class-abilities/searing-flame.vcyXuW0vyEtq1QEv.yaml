@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 2;
-      <strong>Burn</strong> —<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 2; <strong>Burn</strong> —<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.jq9veKHhIybXs7ms]{burning
       infusion}</p><hr /><p>Over time, your burning infusion sears away your
       foe’s fire resistance. When you roll burn damage from burning infusion

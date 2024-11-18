@@ -12,15 +12,14 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      wood;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 8;
-      <strong>Burn</strong> 1</p><hr /><p>Your presence animates surrounding
-      plant life and causes it to fight by your side. Each time you recover
-      burn, you automatically use this ability once and ignore the burn cost.
-      This functions as @UUID[Compendium.pf1.spells.9fd7mcoint902oyb]{Wooden
-      Phalanx}, except you always animate four golems, and the duration lasts
-      until the next time you recover burn.</p><p>If you have
+      <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 8; <strong>Burn</strong> 1</p><hr /><p>Your
+      presence animates surrounding plant life and causes it to fight by your
+      side. Each time you recover burn, you automatically use this ability once
+      and ignore the burn cost. This functions as
+      @UUID[Compendium.pf1.spells.9fd7mcoint902oyb]{Wooden Phalanx}, except you
+      always animate four golems, and the duration lasts until the next time you
+      recover burn.</p><p>If you have
       @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring blast},
       one of your golems gains a 30-foot fly speed (average
       maneuverability).</p><p>If you have

@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 6;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 6; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.PGdQcYNCTPcSozba]{icewalker}</p><hr
       /><p>You freeze water vapor in the air, allowing you to travel above the
       ground as @UUID[Compendium.pf1.spells.e4v1uv8hexeu9sxj]{Air Walk} by

@@ -22,10 +22,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      water;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can create water as the cantrip
+      <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can
+      create water as the cantrip
       @UUID[Compendium.pf1.spells.snj78r5rw96btfjn]{Create Water}, purify water
       as if using @UUID[Compendium.pf1.spells.xi1uouy7qlpfaqlr]{Purify Food and
       Drink}, and dry wet creatures and objects as if using

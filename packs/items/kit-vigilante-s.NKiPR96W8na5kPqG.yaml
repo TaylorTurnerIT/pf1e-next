@@ -11,9 +11,8 @@ system:
   items:
     2tkgTcuD7HgdFk0U:
       _id: 2tkgTcuD7HgdFk0U
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+      _stats:
+        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -33,9 +32,8 @@ system:
       type: container
     7Uy3cZHFzKytHiQj:
       _id: 7Uy3cZHFzKytHiQj
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.snfogneawzopfzzl
+      _stats:
+        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -99,9 +97,8 @@ system:
       type: loot
     Tpw52VIVVdNJaFBu:
       _id: Tpw52VIVVdNJaFBu
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.Item.wjvxmolafiegvesl
+      _stats:
+        compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -121,9 +118,8 @@ system:
       type: container
     X321sRPOMXdxWi4g:
       _id: X321sRPOMXdxWi4g
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.manvtbznrwjmnrua
+      _stats:
+        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Rations, Trail
       system:
@@ -159,9 +155,8 @@ system:
       type: loot
     nMOGgqWvzdCEeciC:
       _id: nMOGgqWvzdCEeciC
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.yMoclCylbCRKyaZF
+      _stats:
+        compendiumSource: Compendium.pf1.items.yMoclCylbCRKyaZF
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -197,9 +192,8 @@ system:
       type: loot
     rgg5ySQSpAn7BPjt:
       _id: rgg5ySQSpAn7BPjt
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.fwfwshvyweqbthwk
+      _stats:
+        compendiumSource: Compendium.pf1.items.fwfwshvyweqbthwk
       img: systems/pf1/icons/items/inventory/cloth-green.jpg
       name: Blanket
       system:
@@ -227,9 +221,8 @@ system:
       type: loot
     y9Exfni7UacFfR7v:
       _id: y9Exfni7UacFfR7v
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.bsztkhkrhgmsbqpt
+      _stats:
+        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:

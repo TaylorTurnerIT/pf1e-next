@@ -30,11 +30,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air,
-      earth;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 3;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> air, earth; <strong>Type</strong> utility
+      (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.rkPr5FpXT9L0XC5I]{magnetic
       infusion}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
       yes</p><hr /><p>You can push and pull metal objects using magnetism. This

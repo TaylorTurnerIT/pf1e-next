@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      void;
-      <strong>Type</strong> substance infusion; <strong>Level</strong> 5;
-      <strong>Burn</strong> 3<br /><strong>Prerequisite</strong>
+      <p><strong>Element</strong> void; <strong>Type</strong> substance
+      infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br
+      /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.qMb5X1mUV9qqv7Lp]{void
       healer}<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},

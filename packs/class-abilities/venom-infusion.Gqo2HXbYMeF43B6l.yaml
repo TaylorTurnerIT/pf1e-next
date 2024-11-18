@@ -16,9 +16,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: >-
-          10[Base] + 4[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 4[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
       uses:

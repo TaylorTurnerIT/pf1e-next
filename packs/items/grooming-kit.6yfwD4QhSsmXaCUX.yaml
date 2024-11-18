@@ -10,9 +10,8 @@ system:
   items:
     3s4FpfbsGQnlQZI3:
       _id: 3s4FpfbsGQnlQZI3
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.NgwFMX44jn9pD5k2
+      _stats:
+        compendiumSource: Compendium.pf1.items.NgwFMX44jn9pD5k2
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Sponge
       system:
@@ -26,9 +25,8 @@ system:
       type: loot
     4Ofs2W3dDSCKbd0w:
       _id: 4Ofs2W3dDSCKbd0w
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.DGFs2jVxtanZnxQB
+      _stats:
+        compendiumSource: Compendium.pf1.items.DGFs2jVxtanZnxQB
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Comb
       system:
@@ -42,9 +40,8 @@ system:
       type: loot
     BOefHIZ5pFeig6yu:
       _id: BOefHIZ5pFeig6yu
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.qtVn6uvpmPlc30AX
+      _stats:
+        compendiumSource: Compendium.pf1.items.qtVn6uvpmPlc30AX
       img: icons/tools/scribal/lens-grey-brown.webp
       name: Mirror, Miniature
       system:
@@ -64,9 +61,8 @@ system:
       type: loot
     Ii28g5mfXa4RxzjW:
       _id: Ii28g5mfXa4RxzjW
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.JFt3CfOysONkqB6X
+      _stats:
+        compendiumSource: Compendium.pf1.items.JFt3CfOysONkqB6X
       img: icons/commodities/wood/kindling-sticks-brown.webp
       name: Chewing Stick
       system:
@@ -80,9 +76,8 @@ system:
       type: loot
     RAL7oEejphA0m4y2:
       _id: RAL7oEejphA0m4y2
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.yMoclCylbCRKyaZF
+      _stats:
+        compendiumSource: Compendium.pf1.items.yMoclCylbCRKyaZF
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -118,9 +113,8 @@ system:
       type: loot
     TxKAh9dUYfofmk1w:
       _id: TxKAh9dUYfofmk1w
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.7aCkyFhei7ZRweuQ
+      _stats:
+        compendiumSource: Compendium.pf1.items.7aCkyFhei7ZRweuQ
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Hairbrush
       system:
@@ -134,9 +128,8 @@ system:
       type: loot
     bmKPxdI0IMOJptpL:
       _id: bmKPxdI0IMOJptpL
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.TlhTyr56K905zx6Q
+      _stats:
+        compendiumSource: Compendium.pf1.items.TlhTyr56K905zx6Q
       img: icons/commodities/materials/powder-grey.webp
       name: Tooth Powder
       system:
@@ -150,9 +143,8 @@ system:
       type: loot
     m4rPXfwCPrXjJ44W:
       _id: m4rPXfwCPrXjJ44W
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.VWirsdZNCFFB9WDN
+      _stats:
+        compendiumSource: Compendium.pf1.items.VWirsdZNCFFB9WDN
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Nail File
       system:
@@ -166,9 +158,8 @@ system:
       type: loot
     qUdHaTIV2Zdwlqoy:
       _id: qUdHaTIV2Zdwlqoy
-      flags:
-        core:
-          sourceId: Compendium.pf1.items.MyTszOhmpMPGkDO8
+      _stats:
+        compendiumSource: Compendium.pf1.items.MyTszOhmpMPGkDO8
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Scissors
       system:

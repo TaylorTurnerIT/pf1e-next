@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      earth;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0</p><p><strong>Prerequisite</strong>
+      <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 5; <strong>Burn</strong>
+      0</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.52a1zms2sSPXQsf9]{earth
       climb}</p><hr /><p>You can glide through earth, as an earth elemental's
       earth glide ability, with a burrow speed equal to your base land

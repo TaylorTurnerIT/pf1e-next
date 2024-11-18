@@ -12,10 +12,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      air;
-      <strong>Type</strong> utility (Su); <strong>Level</strong> 9;
-      <strong>Burn</strong> —</p><hr /><p>You are one with the hurricane. Your
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Su);
+      <strong>Level</strong> 9; <strong>Burn</strong> —</p><hr /><p>You are one
+      with the hurricane. Your
       @UUID[Compendium.pf1.class-abilities.Item.HL5hKsGtgPVuU9UL]{enveloping
       winds} defense wild talent has an additional 25% chance of deflecting
       nonmagical ranged attacks, and your total deflection chance can exceed the

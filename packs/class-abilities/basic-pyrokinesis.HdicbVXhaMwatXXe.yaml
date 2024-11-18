@@ -28,9 +28,7 @@ system:
         units: ft
         value: 25 + (5 * floor(@class.level / 2))
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
       uses:
@@ -70,9 +68,7 @@ system:
         units: ft
         value: 25 + (5 * floor(@class.level / 2))
       save:
-        dc: >-
-          10[Base] + 1[Level] +
-          @abilities.con.mod[Con]
+        dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates (object)
         type: fort
       target:
@@ -84,11 +80,9 @@ system:
       - Kineticist
   description:
     value: >-
-      <p><strong>Element</strong>
-      fire;
-      <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You can use your inner flame to
-      reproduce the effects of a
+      <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can use
+      your inner flame to reproduce the effects of a
       @UUID[Compendium.pf1.spells.eg67vvykmv9c6j7h]{Flare},
       @UUID[Compendium.pf1.spells.ip9onjfp6nf1vlv9]{Light}, or
       @UUID[Compendium.pf1.spells.eg2gwmkpoaqljkzu]{Spark} cantrip, except that
