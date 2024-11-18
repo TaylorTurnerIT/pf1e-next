@@ -1,5 +1,6 @@
 import fsp from "node:fs/promises";
 import fs from "node:fs";
+import path from "node:path";
 
 /**
  * Create folder. Ignore errors from it already existing.
@@ -59,5 +60,135 @@ export async function readdir(path, { recursive = false } = {}) {
   } catch (err) {
     //console.error(err); // Happens when the folder doesn't exist, we don't care
     return [];
+  }
+}
+
+/**
+ * Filesystem Watcher
+ *
+ * @example
+ * ```js
+ * const ac = new AbortController();
+ * const watcher = new Watcher("help", /\.md$/i, { signal: ac.signal });
+ * watcher.on("change", function someFileHandler(filename) { ... });
+ * watcher.watch();
+ * ```
+ */
+export class Watcher {
+  static DEBOUNCE = 100;
+
+  /** @type {string} */
+  #path;
+  /** @type {RegExp} */
+  #match;
+  /** @type {AsyncIterator} */
+  #watcher;
+
+  constructor(basePath, match, { signal } = {}) {
+    this.#match = match;
+    this.#path = basePath;
+
+    this.#watcher = fsp.watch(basePath, { recursive: true, signal });
+  }
+
+  /**
+   * Event handlers
+   *
+   * @type {Record<string, Array<Function>>}
+   */
+  #events = {};
+
+  /**
+   * Debounce timers
+   *
+   * @type {Record<string, Map<string, number>>}
+   */
+  #timers = {};
+
+  /**
+   * Register event handler
+   *
+   * @param {string} event
+   * @param {Function} fn
+   */
+  on(event, fn) {
+    this.#timers[event] ??= new Map();
+
+    this.#events[event] ??= [];
+    this.#events[event].push(fn);
+  }
+
+  /**
+   * Event initial handler and debouncer
+   *
+   * Without the debouncing, some events happen 2-4 times (on Windows)
+   *
+   * @param {string} event - Filesystem event
+   * @param {string} filename - Filename
+   */
+  onEvent(event, filename) {
+    if (!filename) return;
+
+    // Shunt rename events to change.
+    // There's no special information on the original name, so nothing different can be done.
+    // Rename can trigger twice, once for original file and again for the new name,
+    // but either of these events might not be in our tracked location.
+    if (event === "rename") event = "change";
+
+    const timers = this.#timers[event];
+    if (!timers) return;
+
+    const fns = this.#events[event] ?? [];
+    if (fns.length === 0) return;
+
+    const fullpath = path.resolve(this.#path, filename);
+    if (!this.#match.test(fullpath)) return;
+
+    let timer = timers.get(fullpath);
+    if (timer !== undefined) clearTimeout(timer);
+
+    timer = setTimeout(() => this.doCallbacks(event, fullpath), Watcher.DEBOUNCE);
+    timers.set(fullpath, timer);
+  }
+
+  /**
+   * Event callback handler.
+   *
+   * @param event
+   * @param filename
+   * @param isRename
+   */
+  async doCallbacks(event, filename) {
+    this.#timers[event].delete(filename);
+
+    // Test if the file exists, rename events could cause old name to be reported
+    try {
+      await fsp.access(filename);
+    } catch (err) {
+      return; // File doesn't exist
+      // TODO: Delete the now non-existing file in dist or wherever?
+    }
+
+    const fns = this.#events[event] ?? [];
+    if (fns.length === 0) return;
+
+    for (const fn of fns) {
+      fn(filename);
+    }
+  }
+
+  /**
+   * Enter watch loop
+   */
+  async watch() {
+    try {
+      for await (const event of this.#watcher) {
+        const { eventType, filename } = event;
+        this.onEvent(eventType, filename);
+      }
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      throw err;
+    }
   }
 }

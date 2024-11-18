@@ -1,14 +1,19 @@
-import * as chokidar from "chokidar";
 import path from "node:path";
 import { buildLanguageFiles, buildLanguageFile } from "./help-lang.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
+import { Watcher } from "./lib.mjs";
+
 /** @type {import ("vite").ViteDevServer} */
 let server;
-/** @type {import ("chokidar").FSWatcher} */
-let watcher;
+/** @type {Watcher} */
+let watcherJson;
+/** @type {Watcher} */
+let watcherMD;
 /** @type {ViteLoggerPF} */
 let logger;
+
+const ac = new AbortController();
 
 const resolve = (root) => (target) => path.resolve(root, target);
 
@@ -28,9 +33,11 @@ export default function langReload() {
       logger = new ViteLoggerPF(config.logger);
       // Set up watcher
       const resolveRoot = resolve(config.root);
-      const watchPaths = ["lang/**/*.json", "help/**/*.md"].map(resolveRoot);
-      watcher = chokidar.watch(watchPaths, { ignoreInitial: true });
-      watcher.on("change", async (file) => {
+
+      watcherJson = new Watcher(resolveRoot("lang"), /\.json$/i, { signal: ac.signal });
+      watcherMD = new Watcher(resolveRoot("help"), /\.md$/i, { signal: ac.signal });
+
+      const fileHandler = async (file) => {
         /** @type {string} */
         let language;
         if (file.endsWith(".md")) {
@@ -50,7 +57,13 @@ export default function langReload() {
           });
           logger.info(`Hot Reloading ${language}.json`);
         }
-      });
+      };
+
+      watcherJson.on("change", fileHandler);
+      watcherMD.on("change", fileHandler);
+
+      watcherJson.watch();
+      watcherMD.watch();
     },
 
     async buildStart() {
@@ -59,7 +72,7 @@ export default function langReload() {
     },
 
     async buildEnd() {
-      await watcher.close();
+      await ac.abort();
     },
   };
 }

@@ -13,7 +13,6 @@
     "@types/showdown": "^2.0.6",
     "@types/yargs": "^17.0.31",
     "changelogify": "^1.2.1",
-    "chokidar": "^3.5.3",
     "eslint": "^8.53.0",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-jsdoc": "^46.9.0",
