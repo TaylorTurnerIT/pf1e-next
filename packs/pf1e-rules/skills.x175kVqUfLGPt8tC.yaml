@@ -12,21 +12,20 @@ pages:
     sort: 100000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 87</a></p><p>You can keep your balance while traversing narrow or
-        treacherous surfaces. You can also dive, flip, jump, and roll to avoid
-        attacks and overcome obstacles.</p><p><strong>Check:</strong> You can
-        use Acrobatics to move on narrow surfaces and uneven ground without
-        falling. A successful check allows you to move at half speed across such
-        surfaces—only one check is needed per round. Use the following table to
-        determine the base DC, which is then modified by the Acrobatics skill
-        modifiers noted below. While you are using Acrobatics in this way, you
-        are considered flat-footed and lose your Dexterity bonus to your AC (if
-        any). If you take damage while using Acrobatics, you must immediately
-        make another Acrobatics check at the same DC to avoid falling or being
-        knocked prone.</p><table><thead><tr><td>Surface Width</td><td>Base
-        Acrobatics DC</td></tr></thead><tbody><tr><td>Greater than 3 feet
+        <p><strong>Source</strong> @Source[PZO1110;pages=87]</p><p>You can keep
+        your balance while traversing narrow or treacherous surfaces. You can
+        also dive, flip, jump, and roll to avoid attacks and overcome
+        obstacles.</p><p><strong>Check:</strong> You can use Acrobatics to move
+        on narrow surfaces and uneven ground without falling. A successful check
+        allows you to move at half speed across such surfaces—only one check is
+        needed per round. Use the following table to determine the base DC,
+        which is then modified by the Acrobatics skill modifiers noted below.
+        While you are using Acrobatics in this way, you are considered
+        flat-footed and lose your Dexterity bonus to your AC (if any). If you
+        take damage while using Acrobatics, you must immediately make another
+        Acrobatics check at the same DC to avoid falling or being knocked
+        prone.</p><table><thead><tr><td>Surface Width</td><td>Base Acrobatics
+        DC</td></tr></thead><tbody><tr><td>Greater than 3 feet
         wide</td><td>0*</td></tr><tr><td>1–3 feet
         wide</td><td>5*</td></tr><tr><td>7–11 inches
         wide</td><td>10</td></tr><tr><td>2–6 inches
@@ -107,11 +106,10 @@ pages:
         instead of the usual +2, and a +6 dodge bonus to AC when taking the
         total defense action instead of the usual +4.</p><p>If you have the
         @Compendium[pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a bonus
-        on Acrobatics checks.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 82</a><br />With sufficient ranks in Acrobatics, you earn
-        the following.</p><p><strong>5 Ranks:</strong> You can move at normal
-        speed through a threatened square without provoking an attack of
+        on Acrobatics checks.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=82]<br />With sufficient ranks in Acrobatics, you
+        earn the following.</p><p><strong>5 Ranks:</strong> You can move at
+        normal speed through a threatened square without provoking an attack of
         opportunity by increasing the DC of the check by 5 (instead of by 10).
         You aren’t denied your Dexterity bonus when attempting Acrobatics checks
         with DCs of 20 or lower.</p><p><strong>10 Ranks:</strong> You can
@@ -140,13 +138,12 @@ pages:
     sort: 200000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 90</a><br />You can evaluate the monetary value of an
-        object.</p><p><strong>Check:</strong> A DC 20 Appraise check determines
-        the value of a common item. If you succeed by 5 or more, you also
-        determine if the item has magic properties, although this success does
-        not grant knowledge of the magic item’s abilities. If your fail the
+        <p><strong>Source</strong> @Source[PZO1110;pages=90]</p><p><em>You can
+        evaluate the monetary value of an
+        object.</em></p><p><strong>Check:</strong> A DC 20 Appraise check
+        determines the value of a common item. If you succeed by 5 or more, you
+        also determine if the item has magic properties, although this success
+        does not grant knowledge of the magic item’s abilities. If your fail the
         check by less than 5, you determine the price of that item to within 20%
         of its actual value. If you fail this check by 5 or more, the price is
         wildly inaccurate, subject to GM discretion. Particularly rare or exotic
@@ -160,10 +157,9 @@ pages:
         Additional attempts to Appraise an item reveal the same
         result.</p><p><strong>Special:</strong> A spellcaster with a raven
         familiar gains a +3 bonus on Appraise
-        checks.</p><h1>Psychometry</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 196</a><br />You can read the psychic impressions left on
-        objects or in places by previous owners and
+        checks.</p><h1>Psychometry</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=196]<br />You can read the psychic impressions
+        left on objects or in places by previous owners and
         events.</p><p><strong>Check:</strong> Once per day, you can concentrate
         for 1 minute while in physical contact with an item or location, during
         which you receive flashes of insight regarding the subject’s nature and
@@ -204,10 +200,9 @@ pages:
         or per week. This limit is for all uses of the skill unlock; if a
         character uses hypnotism to implant a suggestion, he can’t also use it
         to recall memories on the same
-        day.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 82</a><br />With sufficient ranks in Appraise, you earn
-        the following.</p><p><strong>5 Ranks:</strong> A successful DC 20
+        day.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=82]<br />With sufficient ranks in Appraise, you
+        earn the following.</p><p><strong>5 Ranks:</strong> A successful DC 20
         Appraise check reveals whether an item is magical, and a second check
         (DC = 25 + the item’s caster level) unveils its properties. You can use
         Appraise to detect non-written forgeries and
@@ -235,10 +230,9 @@ pages:
     sort: 300000
     text:
       content: >-
-        <p>Source <a href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG
-        Core Rulebook pg. 90</a><br />You know how to tell a
-        lie.</p><p><strong>Check:</strong> Bluff is an opposed skill check
-        against your opponent’s
+        <p><strong>Source</strong> @Source[PZO1110;pages=90]</p><p><em>You know
+        how to tell a lie.</em></p><p><strong>Check:</strong> Bluff is an
+        opposed skill check against your opponent’s
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO]{Sense
         Motive} skill. If you use Bluff to fool someone, with a successful check
         you convince your opponent that what you are saying is true. Bluff
@@ -284,14 +278,12 @@ pages:
         checks.</p><p>If you have the
         @Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you get a bonus
         on Bluff checks (see Feats).</p><h1>Inconspicuous
-        Action</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9l2w?Pathfinder-Player-Companion-Spymasters-Handbook">Spymaster's
-        Handbook pg. 8</a><br />You can avoid drawing attention to yourself when
-        performing conspicuous actions such as picking up an object in a museum
-        where handling the exhibits is frowned upon but not a matter of grave
-        concern, or closely studying someone across a room at a
-        party.</p><p><strong>Check:</strong> Your Bluff check is opposed by
-        observers’
+        Action</h1><p><strong>Source</strong> @Source[PZO9469;pages=8]</p><p>You
+        can avoid drawing attention to yourself when performing conspicuous
+        actions such as picking up an object in a museum where handling the
+        exhibits is frowned upon but not a matter of grave concern, or closely
+        studying someone across a room at a party.</p><p><strong>Check:</strong>
+        Your Bluff check is opposed by observers’
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO]{Sense
         Motive} checks. You can’t attempt the check if your very presence is
         suspicious (which you could prevent by altering your appearance with the
@@ -302,10 +294,9 @@ pages:
         order to make it inconspicuous. A standard action becomes a full-round
         action completed just before the start of your next turn and a free,
         immediate, move, or swift action becomes a standard
-        action.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 82</a><br />With sufficient ranks in Bluff, you earn the
-        following.</p><p><strong>5 Ranks:</strong> The penalty to Bluff a
+        action.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=82]<br />With sufficient ranks in Bluff, you earn
+        the following.</p><p><strong>5 Ranks:</strong> The penalty to Bluff a
         creature after a failed check is halved unless you failed by 5 or
         more.</p><p><strong>10 Ranks:</strong> You take no penalty to Bluff a
         creature after a failed check unless you failed by 5 or
@@ -333,16 +324,15 @@ pages:
     sort: 400000
     text:
       content: >-
-        <p>Source <a href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG
-        Core Rulebook pg. 90</a><br />You are skilled at scaling vertical
-        surfaces, from smooth city walls to rocky
-        cliffs.</p><p><strong>Check:</strong> With a successful Climb check, you
-        can advance up, down, or across a slope, wall, or other steep incline
-        (or even across a ceiling, provided it has handholds) at one-quarter
-        your normal speed. A slope is considered to be any incline at an angle
-        measuring less than 60 degrees; a wall is any incline at an angle
-        measuring 60 degrees or more.</p><p>A Climb check that fails by 4 or
-        less means that you make no progress, and one that fails by 5 or more
+        <p><strong>Source</strong> @Source[PZO1110;pages=90]</p><p><em>You are
+        skilled at scaling vertical surfaces, from smooth city walls to rocky
+        cliffs.</em></p><p><strong>Check:</strong> With a successful Climb
+        check, you can advance up, down, or across a slope, wall, or other steep
+        incline (or even across a ceiling, provided it has handholds) at
+        one-quarter your normal speed. A slope is considered to be any incline
+        at an angle measuring less than 60 degrees; a wall is any incline at an
+        angle measuring 60 degrees or more.</p><p>A Climb check that fails by 4
+        or less means that you make no progress, and one that fails by 5 or more
         means that you fall from whatever height you have already
         attained.</p><p>The DC of the check depends on the conditions of the
         climb. Compare the task with those on the following table to determine
@@ -422,13 +412,12 @@ pages:
         climbing.</p><p>If you have the
         @Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a bonus
         on Climb checks (see
-        Feats).</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 82</a><br />With sufficient ranks in Climb, you earn the
-        following.</p><p><strong>5 Ranks:</strong> You are no longer denied your
-        Dexterity bonus when climbing.</p><p><strong>10 Ranks:</strong> You gain
-        a natural climb speed (but not the +8 racial bonus on Climb checks) of
-        10 feet, but only on surfaces with a Climb DC of 20 or
+        Feats).</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=82]</p><p>With sufficient ranks in Climb, you earn
+        the following.</p><p><strong>5 Ranks:</strong> You are no longer denied
+        your Dexterity bonus when climbing.</p><p><strong>10 Ranks:</strong> You
+        gain a natural climb speed (but not the +8 racial bonus on Climb checks)
+        of 10 feet, but only on surfaces with a Climb DC of 20 or
         lower.</p><p><strong>15 Ranks:</strong> You gain a natural climb speed
         (but not the +8 racial bonus on Climb checks) equal to your base speed
         on surfaces with a Climb DC of 20 or lower, and of 10 feet on all other
@@ -448,9 +437,9 @@ pages:
     sort: 500000
     text:
       content: >-
-        <p>Source <a href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG
-        Core Rulebook pg. 91</a><br />You are skilled in the creation of a
-        specific group of items, such as armor or weapons. Like
+        <p><strong>Source</strong> @Source[PZO1110;pages=91]</p><p>You are
+        skilled in the creation of a specific group of items, such as armor or
+        weapons. Like
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt]{Knowledge},
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u]{Perform},
         and
@@ -558,11 +547,10 @@ pages:
         the cost of any items made using the skill.</p><p>A
         @Compendium[pf1.races.efwHEwjvL9Z94MJI]{Gnome} receives a +2 bonus on a
         Craft or Profession skill of her choice.</p><h1>Additional Craft
-        DCs</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy8mcz">Ultimate Combat pg.
-        101</a></p><table><thead><tr><td>Item</td><td>Craft Skill</td><td>Craft
-        DC</td></tr></thead><tbody><tr><td>A weapon with the fragile special
-        quality</td><td>Weapon or Bow</td><td>Normal DC
+        DCs</h1><p><strong>Source</strong>
+        @Source[PZO1118;pages=101]</p><table><thead><tr><td>Item</td><td>Craft
+        Skill</td><td>Craft DC</td></tr></thead><tbody><tr><td>A weapon with the
+        fragile special quality</td><td>Weapon or Bow</td><td>Normal DC
         –5</td></tr><tr><td>One-handed
         firearm</td><td>Firearm</td><td>20</td></tr><tr><td>Two-handed
         firearm</td><td>Firearm</td><td>20</td></tr><tr><td>Siege firearm,
@@ -572,61 +560,59 @@ pages:
         heavy</td><td>Siege Engine</td><td>20</td></tr><tr><td>Ranged siege
         engine, medium</td><td>Siege
         Engine</td><td>25</td></tr></tbody></table><h1>Crafting
-        Antivenom</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        143</a><br />While antitoxin, as presented in the Pathfinder RPG Core
-        Rulebook, presents a generalized tool for protecting oneself from
-        poison, more specialized antivenoms can provide even greater protection
-        against specific poisons. Creating a dose of antivenom requires a dose
-        of the specific poison that the antivenom is designed to protect
-        against.</p><p><strong>Antivenom Effects:</strong> A single dose of
-        antivenom automatically neutralizes the first exposure of the specific
-        poison it is made to combat and provides a +8 alchemical bonus on saving
-        throws against additional exposure to that specific poison; this bonus
-        decreases by 1 every hour, until the effect ends after 8
-        hours.</p><p><strong>Crafting Antivenom:</strong> To create a dose of
-        antivenom, a living creature must first be exposed to a half dose of the
-        poison in question. The creature suffers the poison’s effects normally,
-        except the saving throw DC to resist the poison is reduced by 2. In
-        order to be able to produce antivenom, the creature must succeed at the
-        necessary saving throws to be cured of the poison. If the poison’s
-        duration expires without the creature being cured, no antivenom can be
-        harvested.</p><p>Once the creature has resisted the poison’s effects, a
-        viable sample of the creature’s blood can be extracted with a successful
-        DC 20 Craft (alchemy) or Heal check. This blood must then be refined to
-        extract the natural antibodies that combat the poison in a process that
-        takes 1 hour and requires a successful Craft (alchemy) check (DC = 5 +
-        the poison’s saving throw DC). Success yields 1 dose of
-        antivenom.</p><p>Antivenom can also be harvested in the same fashion
-        from a creature that has been afflicted by a full dose of poison, rather
-        than a creature deliberately given a half dose for this purpose.
-        Regardless of how much poison the creature is exposed to, the antibodies
-        in its system can be harvested only for 24 hours after it has recovered
-        from the poison.</p><p><strong>Purchasing Antivenom:</strong> Antivenom
-        is not particularly expensive, but because it is highly specialized, it
-        can be difficult to find. A dose of antivenom has a market price equal
-        to half the market price of a dose of the poison in question, but it is
-        treated as though its price were five times the market price of the
-        poison for the purposes of determining its availability in any given
-        settlement. Alternatively, if 1 or more doses of the poison in question
-        can be provided, most alchemists will supply as much antivenom as they
-        can produce from the doses for a fee of 10% of the market price of the
-        poison.</p><h1>Preserving Harvested
-        Poison</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        143</a><br />Poison harvested from a creature or hazard remains potent
-        for 24 hours. If a character wishes to preserve harvested poison for a
-        longer period, she must treat it alchemically, as if crafting the poison
-        with Craft (alchemy) but using the poison dose as the raw ingredients
+        Antivenom</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=143]</p><p>While antitoxin, as presented in the
+        Pathfinder RPG Core Rulebook, presents a generalized tool for protecting
+        oneself from poison, more specialized antivenoms can provide even
+        greater protection against specific poisons. Creating a dose of
+        antivenom requires a dose of the specific poison that the antivenom is
+        designed to protect against.</p><p><strong>Antivenom Effects:</strong> A
+        single dose of antivenom automatically neutralizes the first exposure of
+        the specific poison it is made to combat and provides a +8 alchemical
+        bonus on saving throws against additional exposure to that specific
+        poison; this bonus decreases by 1 every hour, until the effect ends
+        after 8 hours.</p><p><strong>Crafting Antivenom:</strong> To create a
+        dose of antivenom, a living creature must first be exposed to a half
+        dose of the poison in question. The creature suffers the poison’s
+        effects normally, except the saving throw DC to resist the poison is
+        reduced by 2. In order to be able to produce antivenom, the creature
+        must succeed at the necessary saving throws to be cured of the poison.
+        If the poison’s duration expires without the creature being cured, no
+        antivenom can be harvested.</p><p>Once the creature has resisted the
+        poison’s effects, a viable sample of the creature’s blood can be
+        extracted with a successful DC 20 Craft (alchemy) or Heal check. This
+        blood must then be refined to extract the natural antibodies that combat
+        the poison in a process that takes 1 hour and requires a successful
+        Craft (alchemy) check (DC = 5 + the poison’s saving throw DC). Success
+        yields 1 dose of antivenom.</p><p>Antivenom can also be harvested in the
+        same fashion from a creature that has been afflicted by a full dose of
+        poison, rather than a creature deliberately given a half dose for this
+        purpose. Regardless of how much poison the creature is exposed to, the
+        antibodies in its system can be harvested only for 24 hours after it has
+        recovered from the poison.</p><p><strong>Purchasing Antivenom:</strong>
+        Antivenom is not particularly expensive, but because it is highly
+        specialized, it can be difficult to find. A dose of antivenom has a
+        market price equal to half the market price of a dose of the poison in
+        question, but it is treated as though its price were five times the
+        market price of the poison for the purposes of determining its
+        availability in any given settlement. Alternatively, if 1 or more doses
+        of the poison in question can be provided, most alchemists will supply
+        as much antivenom as they can produce from the doses for a fee of 10% of
+        the market price of the poison.</p><h1>Preserving Harvested
+        Poison</h1><p><strong>Source</strong> @Source[PZO1140;pages=143]<br
+        />Poison harvested from a creature or hazard remains potent for 24
+        hours. If a character wishes to preserve harvested poison for a longer
+        period, she must treat it alchemically, as if crafting the poison with
+        Craft (alchemy) but using the poison dose as the raw ingredients
         normally needed to brew a dose of the poison and thus avoiding the gp
         cost to craft the
-        poison.</p><h1>Salvaging</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        134</a><br />Foraging is one way to gather resources in the wild, but
-        you can also recycle or repurpose items and gear as well, salvaging
-        materials from items you no longer need or are willing to sacrifice. You
-        can’t salvage materials from artifacts, cursed items, or items you can’t
-        destroy. Successfully salvaging an item requires a Craft or
+        poison.</p><h1>Salvaging</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=134]</p><p>Foraging is one way to gather resources
+        in the wild, but you can also recycle or repurpose items and gear as
+        well, salvaging materials from items you no longer need or are willing
+        to sacrifice. You can’t salvage materials from artifacts, cursed items,
+        or items you can’t destroy. Successfully salvaging an item requires a
+        Craft or
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF]{Spellcraft}
         check and takes an amount of time as indicated in the specific type of
         salvage operation below.</p><p><strong>Ammunition:</strong> You can use
@@ -696,29 +682,27 @@ pages:
         or less, the item is destroyed without yielding spell components, but
         you can try to salvage them again. If you fail the check by 5 or more,
         the item is destroyed and the spell components are
-        ruined.</p><h1>Technology</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy95d2?Pathfinder-Campaign-Setting-Technology-Guide">Technology
-        Guide pg. 5</a><br />Those who wish to construct or repair technological
-        items use the Craft (mechanical) skill in conjunction with the
-        technological item crafting feats. Without the Technologist feat, Craft
-        (mechanical) can still be used to craft less advanced forms of
+        ruined.</p><h1>Technology</h1><p><strong>Source</strong>
+        @Source[PZO9272;pages=5]</p><p>Those who wish to construct or repair
+        technological items use the Craft (mechanical) skill in conjunction with
+        the technological item crafting feats. Without the Technologist feat,
+        Craft (mechanical) can still be used to craft less advanced forms of
         technology such as gears, hinges, and pulleys. Note that in the campaign
         setting, NPCs with the means of crafting technological items are
         extremely rare, and it is not assumed that PCs have access to such
         resources. GMs are encouraged to discuss such considerations with their
         players before allowing technological crafting into the
-        game.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 83</a><br />With sufficient ranks in Craft, you earn the
-        following.</p><p><strong>5 Ranks:</strong> When determining your weekly
-        progress, double the result of your Craft check before multiplying the
-        result by the item’s DC.</p><p><strong>10 Ranks:</strong> You do not
-        ruin any of your raw materials unless you fail a check by 10 or
-        more.</p><p><strong>15 Ranks:</strong> When you determine your progress,
-        the result of your check is how much work you complete each day in
-        silver pieces.</p><p><strong>20 Ranks:</strong> You can craft magic
-        armor, magic weapons, magic rings, and wondrous items that fall under
-        your category of Craft using the normal Craft rules.</p>
+        game.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=83]<br />With sufficient ranks in Craft, you earn
+        the following.</p><p><strong>5 Ranks:</strong> When determining your
+        weekly progress, double the result of your Craft check before
+        multiplying the result by the item’s DC.</p><p><strong>10
+        Ranks:</strong> You do not ruin any of your raw materials unless you
+        fail a check by 10 or more.</p><p><strong>15 Ranks:</strong> When you
+        determine your progress, the result of your check is how much work you
+        complete each day in silver pieces.</p><p><strong>20 Ranks:</strong> You
+        can craft magic armor, magic weapons, magic rings, and wondrous items
+        that fall under your category of Craft using the normal Craft rules.</p>
       format: 1
     title:
       level: 1
@@ -732,12 +716,11 @@ pages:
     sort: 600000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 93</a><br />You can use this skill to persuade others to agree with
-        your arguments, to resolve differences, and to gather valuable
-        information or rumors from people. This skill is also used to negotiate
-        conflicts by using the proper etiquette and manners suitable to the
+        <p><strong>Source</strong> @Source[PZO1110;pages=93]</p><p>You can use
+        this skill to persuade others to agree with your arguments, to resolve
+        differences, and to gather valuable information or rumors from people.
+        This skill is also used to negotiate conflicts by using the proper
+        etiquette and manners suitable to the
         problem.</p><p><strong>Check:</strong> You can change the initial
         attitudes of nonplayer characters with a successful check. The DC of
         this check depends on the creature’s starting attitude toward you,
@@ -802,77 +785,74 @@ pages:
         information.</p><p><strong>Special:</strong> If you have the
         @Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive} feat, you gain a
         bonus on Diplomacy checks (see Feats).</p><h2>Calling for the
-        Guards</h2><p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy8ffn">GameMastery Guide
-        pg. 204</a><br />It’s inevitable—sooner or later, the PCs will want to
-        call upon the town guard or cause a situation where citizens do so
-        instead. Calling for the guard requires a Diplomacy check modified by
-        the settlement’s law modifier. It’s only a DC 5 check to call for the
-        guard—with a success, the guards generally arrive on the scene in 1d6
-        minutes. Every 5 points by which the Diplomacy check exceeds DC 5
-        (rounding down) reduces the arrival time by 1 minute—if this reduces
-        their arrival time below 1 minute, the increments of reduction instead
-        change to 1 round. For example, Ezren is being mugged by thugs and calls
-        for the guard. The result of his Diplomacy check is a 23, and the GM
-        rolls a 2 on 1d6 to determine how long it’ll be before the guards
-        arrive. Since Ezren rolled three times the amount he needed, the
-        2-minute wait time is reduced to 8 rounds.</p><h2>Directing
-        Crowds</h2><p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 436</a><br />It takes a DC 15 Diplomacy check or DC 20
+        Guards</h2><p><strong>Source</strong>
+        @Source[PZO1114;pages=204]</p><p>It’s inevitable—sooner or later, the
+        PCs will want to call upon the town guard or cause a situation where
+        citizens do so instead. Calling for the guard requires a Diplomacy check
+        modified by the settlement’s law modifier. It’s only a DC 5 check to
+        call for the guard—with a success, the guards generally arrive on the
+        scene in 1d6 minutes. Every 5 points by which the Diplomacy check
+        exceeds DC 5 (rounding down) reduces the arrival time by 1 minute—if
+        this reduces their arrival time below 1 minute, the increments of
+        reduction instead change to 1 round. For example, Ezren is being mugged
+        by thugs and calls for the guard. The result of his Diplomacy check is a
+        23, and the GM rolls a 2 on 1d6 to determine how long it’ll be before
+        the guards arrive. Since Ezren rolled three times the amount he needed,
+        the 2-minute wait time is reduced to 8 rounds.</p><h2>Directing
+        Crowds</h2><p><strong>Source</strong>
+        @Source[PZO1110;pages=436]</p><p>It takes a DC 15 Diplomacy check or DC
+        20
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y]{Intimidate}
         check to convince a crowd to move in a particular direction, and the
         crowd must be able to hear or see the character making the attempt. It
         takes a full-round action to make the Diplomacy check, but only a free
         action to make the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y]{Intimidate}
-        check.</p><h1>Hypnotism</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 195</a><br />You use the power of suggestion and subtle
-        psychic influence to alter a subject’s mind and dredge up repressed
-        memories.</p><p><strong>Check:</strong> You can use hypnotism once per
-        day. The DC of a Diplomacy check to hypnotize is 20 + the subject’s Will
-        save modifier against mind-affecting enchantment (compulsion) effects.
-        All uses of hypnotism are mind-affecting enchantment (compulsion)
-        effects.</p><p><strong>Implant Suggestion:</strong> You can implant a
-        suggested course of reasonable action in the mind of a willing creature,
-        along with a defined trigger. To implant a suggestion, you spend 1
-        minute inducing a trance-like state in the subject, after which you
-        attempt a Diplomacy check. If the check is successful, you implant the
-        course of action, as a suggestion spell with a duration of 10 minutes
-        plus 10 additional minutes for every 1 by which your check result
-        exceeds the DC. If the subject ceases to be willing, it can attempt a
-        Will save once each round to shake off the effects. The save DC is equal
-        to 10 + 1/2 your character level + your Charisma modifier. You can
-        attempt to subtly implant a suggestion in the mind of an unwilling
-        creature with an attitude of indifferent or better after 1 minute of
-        continuous, calm interaction with that creature, but the DC is 10
-        higher.</p><p><strong>Recall Memory:</strong> You can draw out forgotten
-        memories from a willing subject. You spend 1 minute inducing a calming,
-        trance-like state in the subject, after which you attempt a Diplomacy
-        check. If you succeed at the check, the hypnotized creature can reroll
-        any previously failed Intelligence or Knowledge check to recall the
-        forgotten information with a +4 bonus. The information must be something
-        the subject once knew or was exposed to.</p><p><strong>Action:</strong>
-        Hypnotism takes 1 minute of calm interaction.</p><p><strong>Try
-        Again:</strong> Yes. You can try to hypnotize the same creature more
-        than once, but only once per day.</p><h2>Occult Skill
-        Unlocks</h2><p>Characters capable of casting psychic spells or who have
-        the Psychic Sensitivity feat gain access to skill unlocks—a host of
-        esoteric skill uses not available to other PCs. These are not entirely
-        new skills, but rather new uses of existing skills for those trained in
-        the occult arts. A character must be trained in the appropriate skill to
-        use that skill’s unlock, even if the skill can normally be used
-        untrained. It’s impossible to take 10 for an occult skill unlock. Occult
-        skill unlocks require intense concentration and strenuous effort, so the
-        amount a character can use each skill unlock is limited to once per day
-        or per week. This limit is for all uses of the skill unlock; if a
-        character uses hypnotism to implant a suggestion, he can’t also use it
-        to recall memories on the same
-        day.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 83</a><br />With sufficient ranks in Diplomacy, you earn
-        the following.</p><p><strong>5 Ranks:</strong> The time required to
+        check.</p><h1>Hypnotism</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=195]</p><p>You use the power of suggestion and
+        subtle psychic influence to alter a subject’s mind and dredge up
+        repressed memories.</p><p><strong>Check:</strong> You can use hypnotism
+        once per day. The DC of a Diplomacy check to hypnotize is 20 + the
+        subject’s Will save modifier against mind-affecting enchantment
+        (compulsion) effects. All uses of hypnotism are mind-affecting
+        enchantment (compulsion) effects.</p><p><strong>Implant
+        Suggestion:</strong> You can implant a suggested course of reasonable
+        action in the mind of a willing creature, along with a defined trigger.
+        To implant a suggestion, you spend 1 minute inducing a trance-like state
+        in the subject, after which you attempt a Diplomacy check. If the check
+        is successful, you implant the course of action, as a suggestion spell
+        with a duration of 10 minutes plus 10 additional minutes for every 1 by
+        which your check result exceeds the DC. If the subject ceases to be
+        willing, it can attempt a Will save once each round to shake off the
+        effects. The save DC is equal to 10 + 1/2 your character level + your
+        Charisma modifier. You can attempt to subtly implant a suggestion in the
+        mind of an unwilling creature with an attitude of indifferent or better
+        after 1 minute of continuous, calm interaction with that creature, but
+        the DC is 10 higher.</p><p><strong>Recall Memory:</strong> You can draw
+        out forgotten memories from a willing subject. You spend 1 minute
+        inducing a calming, trance-like state in the subject, after which you
+        attempt a Diplomacy check. If you succeed at the check, the hypnotized
+        creature can reroll any previously failed Intelligence or Knowledge
+        check to recall the forgotten information with a +4 bonus. The
+        information must be something the subject once knew or was exposed
+        to.</p><p><strong>Action:</strong> Hypnotism takes 1 minute of calm
+        interaction.</p><p><strong>Try Again:</strong> Yes. You can try to
+        hypnotize the same creature more than once, but only once per
+        day.</p><h2>Occult Skill Unlocks</h2><p>Characters capable of casting
+        psychic spells or who have the Psychic Sensitivity feat gain access to
+        skill unlocks—a host of esoteric skill uses not available to other PCs.
+        These are not entirely new skills, but rather new uses of existing
+        skills for those trained in the occult arts. A character must be trained
+        in the appropriate skill to use that skill’s unlock, even if the skill
+        can normally be used untrained. It’s impossible to take 10 for an occult
+        skill unlock. Occult skill unlocks require intense concentration and
+        strenuous effort, so the amount a character can use each skill unlock is
+        limited to once per day or per week. This limit is for all uses of the
+        skill unlock; if a character uses hypnotism to implant a suggestion, he
+        can’t also use it to recall memories on the same
+        day.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Diplomacy, you
+        earn the following.</p><p><strong>5 Ranks:</strong> The time required to
         influence a creature’s attitude or gather information is
         halved.</p><p><strong>10 Ranks:</strong> You can attempt to adjust a
         creature’s attitude in 1 round by taking a –10 penalty. If you take 1
@@ -900,21 +880,20 @@ pages:
     sort: 700000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 94</a><br />You are skilled at disarming traps and opening locks. In
-        addition, this skill lets you sabotage simple mechanical devices, such
-        as catapults, wagon wheels, and doors.</p><p><strong>Check:</strong>
-        When disarming a trap or other device, the Disable Device check is made
-        secretly, so that you don’t necessarily know whether you’ve
-        succeeded.</p><p>The DC depends on how tricky the device is. If the
-        check succeeds, you disable the device. If it fails by 4 or less, you
-        have failed but can try again. If you fail by 5 or more, something goes
-        wrong. If the device is a trap, you trigger it. If you’re attempting
-        some sort of sabotage, you think the device is disabled, but it still
-        works normally.</p><p>You also can rig simple devices such as saddles or
-        wagon wheels to work normally for a while and then fail or fall off some
-        time later (usually after 1d4 rounds or minutes of
+        <p><strong>Source</strong> @Source[PZO1110;pages=94]</p><p><em>You are
+        skilled at disarming traps and opening locks. In addition, this skill
+        lets you sabotage simple mechanical devices, such as catapults, wagon
+        wheels, and doors.</em></p><p><strong>Check:</strong> When disarming a
+        trap or other device, the Disable Device check is made secretly, so that
+        you don’t necessarily know whether you’ve succeeded.</p><p>The DC
+        depends on how tricky the device is. If the check succeeds, you disable
+        the device. If it fails by 4 or less, you have failed but can try again.
+        If you fail by 5 or more, something goes wrong. If the device is a trap,
+        you trigger it. If you’re attempting some sort of sabotage, you think
+        the device is disabled, but it still works normally.</p><p>You also can
+        rig simple devices such as saddles or wagon wheels to work normally for
+        a while and then fail or fall off some time later (usually after 1d4
+        rounds or minutes of
         use).</p><table><thead><tr><td>Device</td><td>Time</td><td>Disable
         Device
         DC*</td><td>Example</td></tr></thead><tbody><tr><td>Simple</td><td>1
@@ -954,22 +933,21 @@ pages:
         @Compendium[pf1.spells.hfyycpn0wdimx1n9]{Spike Stones}, however, create
         magic hazards against which Disable Device checks do not succeed. See
         the individual spell descriptions for
-        details.</p><h1>Technology</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy95d2?Pathfinder-Campaign-Setting-Technology-Guide">Technology
-        Guide pg. 5</a><br />With the Technologist feat, you can use Disable
-        Device to arm or disarm high-tech explosives or disable electronic
-        triggers or locks. The Technologist feat is not required to disable a
-        high-tech trap or object, but such traps and objects often have
-        significantly higher DCs to disable than low-tech versions of a similar
-        device would have.</p><p><strong>Arm Explosive:</strong> If you possess
-        a detonator, you can arm an explosive weapon as a trap. Connecting a
-        detonator to an explosive requires a successful DC 10 Disable Device
-        check. Failure means that the attempt fails, but you can attempt to arm
-        the explosive again. Failure by 5 or more means the explosive is
-        triggered as the detonator is installed. You can attempt to make an
-        explosive difficult to disarm. To do so, choose a target disarm DC of 15
-        or higher, with a DC increment of 5. This becomes your target DC to set
-        the explosive as well as the DC to disarm the
+        details.</p><h1>Technology</h1><p><strong>Source</strong>
+        @Source[PZO9272;pages=5]</p><p>With the Technologist feat, you can use
+        Disable Device to arm or disarm high-tech explosives or disable
+        electronic triggers or locks. The Technologist feat is not required to
+        disable a high-tech trap or object, but such traps and objects often
+        have significantly higher DCs to disable than low-tech versions of a
+        similar device would have.</p><p><strong>Arm Explosive:</strong> If you
+        possess a detonator, you can arm an explosive weapon as a trap.
+        Connecting a detonator to an explosive requires a successful DC 10
+        Disable Device check. Failure means that the attempt fails, but you can
+        attempt to arm the explosive again. Failure by 5 or more means the
+        explosive is triggered as the detonator is installed. You can attempt to
+        make an explosive difficult to disarm. To do so, choose a target disarm
+        DC of 15 or higher, with a DC increment of 5. This becomes your target
+        DC to set the explosive as well as the DC to disarm the
         explosive.</p><p><strong>Disable Electronic Lock or Trigger:</strong>
         Disabling an electronic lock on a door or an electronic trigger for a
         trap (not the trap itself) is easier if you use an e-pick—without an
@@ -984,10 +962,9 @@ pages:
         explosive device takes 1 minute or more, depending on the scope of the
         job. Disarming an explosive is treated as if the explosive were a
         complex trap, and takes 2d4 rounds to
-        attempt.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 83</a><br />With sufficient ranks in Disable Device, you
-        earn the following.</p><p><strong>5 Ranks:</strong> Reduce the time
+        attempt.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Disable Device,
+        you earn the following.</p><p><strong>5 Ranks:</strong> Reduce the time
         required to disarm a trap or open a lock by taking a –5 penalty on your
         Disable Device check for each step by which you reduce the time
         required: 2d4 rounds, 1d4 rounds, 1 round, a standard action, a move
@@ -1020,11 +997,10 @@ pages:
     sort: 800000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 95</a><br />You are skilled at changing your
-        appearance.</p><p><strong>Check:</strong> Your Disguise check result
-        determines how good the disguise is, and it is opposed by others’
+        <p><strong>Source</strong> @Source[PZO1110;pages=95]</p><p><em>You are
+        skilled at changing your appearance.</em></p><p><strong>Check:</strong>
+        Your Disguise check result determines how good the disguise is, and it
+        is opposed by others’
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
         check results. If you don’t draw any attention to yourself, others do
         not get to make
@@ -1088,12 +1064,11 @@ pages:
         the likeness is.</p><p>If you have the
         @Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you gain a
         bonus on Disguise checks (see
-        Feats).</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 83</a><br />With sufficient ranks in Disguise, you earn
-        the following.</p><p><strong>5 Ranks:</strong> You can create a disguise
-        in 1d3 minutes.</p><p><strong>10 Ranks:</strong> You can create a
-        disguise in 1d3 rounds. If you take the full normal amount of time to
+        Feats).</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Disguise, you
+        earn the following.</p><p><strong>5 Ranks:</strong> You can create a
+        disguise in 1d3 minutes.</p><p><strong>10 Ranks:</strong> You can create
+        a disguise in 1d3 rounds. If you take the full normal amount of time to
         create your disguise, you take no penalty for disguising your gender,
         race, or age category.</p><p><strong>15 Ranks:</strong> You can create a
         disguise as a full-round action.</p><p><strong>20 Ranks:</strong> You
@@ -1114,10 +1089,9 @@ pages:
     sort: 900000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 95</a><br />Your training allows you to slip out of bonds and escape
-        from grapples.</p><p><strong>Check:</strong> The table below gives the
+        <p><strong>Source</strong> @Source[PZO1110;pages=95]</p><p><em>Your
+        training allows you to slip out of bonds and escape from
+        grapples.</em></p><p><strong>Check:</strong> The table below gives the
         DCs needed to escape various forms of
         restraints.</p><p><strong>Ropes:</strong> The DC of your Escape Artist
         check is equal to the binder’s Combat Maneuver Bonus
@@ -1152,11 +1126,10 @@ pages:
         Escape Artist.</p><p><strong>Special:</strong> If you have the
         @Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you gain a bonus
         on Escape Artist checks (see
-        Feats).</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 84</a><br />With sufficient ranks in Escape Artist, you
-        earn the following.</p><p><strong>5 Ranks:</strong> If you take a –10
-        penalty, the time required to use this skill is halved; escaping a
+        Feats).</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=94]</p><p>With sufficient ranks in Escape Artist,
+        you earn the following.</p><p><strong>5 Ranks:</strong> If you take a
+        –10 penalty, the time required to use this skill is halved; escaping a
         grapple or pin is a move action, and escaping a net, animate rope,
         command plants, or control plants spell is a standard
         action.</p><p><strong>10 Ranks:</strong> You can attempt to escape from
@@ -1189,24 +1162,22 @@ pages:
     sort: 1000000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 96</a><br />You are skilled at flying, through either the use of
-        wings or magic, and can perform daring or complex maneuvers while
-        airborne. Note that this skill does not give you the ability to
-        fly.</p><p><strong>Check:</strong> You generally need only make a Fly
-        check when you are attempting a complex maneuver. Without making a
-        check, a flying creature can remain flying at the end of its turn so
-        long as it moves a distance greater than half its speed. It can also
-        turn up to 45 degrees by sacrificing 5 feet of movement, can rise at
-        half speed at an angle of 45 degrees, and can descend at any angle at
-        normal speed. Note that these restrictions only apply to movement taken
-        during your current turn. At the beginning of the next turn, you can
-        move in a different direction than you did the previous turn without
-        making a check. Taking any action that violates these rules requires a
-        Fly check. The difficulty of these maneuvers varies depending upon the
-        maneuver you are attempting, as noted on the following
-        chart.</p><table><thead><tr><td>Flying Maneuver</td><td>Fly
+        <p><strong>Source</strong> @Source[PZO1110;pages=96]</p><p><em>You are
+        skilled at flying, through either the use of wings or magic, and can
+        perform daring or complex maneuvers while airborne. Note that this skill
+        does not give you the ability to fly.</em></p><p><strong>Check:</strong>
+        You generally need only make a Fly check when you are attempting a
+        complex maneuver. Without making a check, a flying creature can remain
+        flying at the end of its turn so long as it moves a distance greater
+        than half its speed. It can also turn up to 45 degrees by sacrificing 5
+        feet of movement, can rise at half speed at an angle of 45 degrees, and
+        can descend at any angle at normal speed. Note that these restrictions
+        only apply to movement taken during your current turn. At the beginning
+        of the next turn, you can move in a different direction than you did the
+        previous turn without making a check. Taking any action that violates
+        these rules requires a Fly check. The difficulty of these maneuvers
+        varies depending upon the maneuver you are attempting, as noted on the
+        following chart.</p><table><thead><tr><td>Flying Maneuver</td><td>Fly
         DC</td></tr></thead><tbody><tr><td>Move less than half speed and remain
         flying</td><td>10</td></tr><tr><td>Hover</td><td>15</td></tr><tr><td>Turn
         greater than 45° by spending 5 feet of
@@ -1264,11 +1235,10 @@ pages:
         other special ability).</p><p>If you have the
         @Compendium[pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a bonus
         on Fly checks (see
-        Feats).</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 84</a><br />With sufficient ranks in Fly, you earn the
-        following.</p><p><strong>5 Ranks:</strong> A successful DC 20 Fly check
-        allows you to make a 45-degree turn without sacrificing
+        Feats).</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Fly, you earn
+        the following.</p><p><strong>5 Ranks:</strong> A successful DC 20 Fly
+        check allows you to make a 45-degree turn without sacrificing
         movement.</p><p><strong>10 Ranks:</strong> A successful DC 30 Fly check
         allows you to ascend at a 45-degree angle at full speed. You treat falls
         after midair collisions as 10 feet shorter with a successful DC 10 Fly
@@ -1293,13 +1263,12 @@ pages:
     sort: 1100000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 97</a><br />You are trained at working with animals, and can teach
-        them tricks, get them to follow your simple commands, or even
-        domesticate them.</p><p><strong>Check:</strong> The DC depends on what
-        you are trying to do.</p><table><thead><tr><td>Task</td><td>Handle
-        Animal DC</td></tr></thead><tbody><tr><td>Handle an
+        <p><strong>Source</strong> @Source[PZO1110;pages=97]</p><p><em>You are
+        trained at working with animals, and can teach them tricks, get them to
+        follow your simple commands, or even domesticate
+        them.</em></p><p><strong>Check:</strong> The DC depends on what you are
+        trying to do.</p><table><thead><tr><td>Task</td><td>Handle Animal
+        DC</td></tr></thead><tbody><tr><td>Handle an
         animal</td><td>10</td></tr><tr><td>"Push" an
         animal</td><td>25</td></tr><tr><td>Teach an animal a trick</td><td>15 or
         20*</td></tr><tr><td>Train an animal for a general purpose</td><td>15 or
@@ -1423,23 +1392,21 @@ pages:
         with no ranks in Handle Animal can use a Charisma check to handle and
         push her animal companion, but she can’t teach, rear, or train other
         nondomestic animals.</p><h1>Animal Tricks</h1><p><strong>Source</strong>
-        <a
-        href="http://paizo.com/products/btpy8w7p?Pathfinder-Player-Companion-Animal-Archive">Animal
-        Archive pg. 8</a><br />Animal tricks are specific tasks you can teach an
-        animal using the Handle Animal skill. The training process requires a
-        week of work and a successful Handle Animal check against a listed DC.
-        Successfully teaching an animal a trick includes teaching it some
-        command that indicates it should perform the trick.</p><p>An animal with
-        an Intelligence score of 1 can learn a maximum of three tricks, while an
-        animal with an Intelligence score of 2 can learn a maximum of six
-        tricks. The Pathfinder RPG Core Rulebook defines 12 tricks in the Handle
-        Animal skill description (attack, come, defend, down, fetch, guard,
-        heel, perform, seek, stay, track, and work) and seven general purposes
-        (combat training, fighting, guarding, heavy labor, hunting, performance,
-        and riding) that include various combinations of the existing tricks,
-        yet these are not the only tasks animals can be trained to
-        perform.</p><h2>New Animal Tricks</h2><p>The following new tricks can be
-        taught to animals by training the animal for a week and making a
+        @Source[PZO9429;pages=8]</p><p>Animal tricks are specific tasks you can
+        teach an animal using the Handle Animal skill. The training process
+        requires a week of work and a successful Handle Animal check against a
+        listed DC. Successfully teaching an animal a trick includes teaching it
+        some command that indicates it should perform the trick.</p><p>An animal
+        with an Intelligence score of 1 can learn a maximum of three tricks,
+        while an animal with an Intelligence score of 2 can learn a maximum of
+        six tricks. The Pathfinder RPG Core Rulebook defines 12 tricks in the
+        Handle Animal skill description (attack, come, defend, down, fetch,
+        guard, heel, perform, seek, stay, track, and work) and seven general
+        purposes (combat training, fighting, guarding, heavy labor, hunting,
+        performance, and riding) that include various combinations of the
+        existing tricks, yet these are not the only tasks animals can be trained
+        to perform.</p><h2>New Animal Tricks</h2><p>The following new tricks can
+        be taught to animals by training the animal for a week and making a
         successful Handle Animal skill check against the listed
         DC.</p><p><strong>Aid (DC 20):</strong> The animal can use the aid
         another action to aid a specific ally in combat by attacking a specific
@@ -1583,18 +1550,18 @@ pages:
         liberating knows the break out, flee, and get help
         tricks.</p><p><strong>Servant (DC 20):</strong> An animal trained as a
         servant knows the deliver, exclusive, and serve tricks.</p><h1>Companion
-        Tricks</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        214</a><br />Animals can be trained to perform tricks, as detailed in
-        the rules for Handle Animal. The following new tricks are presented in
-        alphabetical order. Note that while the word “animal” is often used in
-        the following descriptions, these tricks can be taught to any companion
-        that can be trained.</p><p><strong>Aid (DC 20):</strong> The animal can
-        use the aid another action to aid a specific ally in combat by attacking
-        a specific foe the ally is fighting. You point to a particular creature
-        that you wish the animal to aid, and you point to another that you want
-        it to make an attack roll against, and it will comply if able. The
-        normal creature type restrictions governing the attack trick still
+        Tricks</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=214]</p><p>Animals can be trained to perform
+        tricks, as detailed in the rules for Handle Animal. The following new
+        tricks are presented in alphabetical order. Note that while the word
+        “animal” is often used in the following descriptions, these tricks can
+        be taught to any companion that can be trained.</p><p><strong>Aid (DC
+        20):</strong> The animal can use the aid another action to aid a
+        specific ally in combat by attacking a specific foe the ally is
+        fighting. You point to a particular creature that you wish the animal to
+        aid, and you point to another that you want it to make an attack roll
+        against, and it will comply if able. The normal creature type
+        restrictions governing the attack trick still
         apply.</p><p><strong>Bombard (DC 20):</strong> A flying animal can
         deliver projectiles on command, attempting to drop a specified item that
         it can carry (often alchemist’s fire or a similar splash weapon) on a
@@ -1778,13 +1745,12 @@ pages:
         to store the poison. A companion that has been specifically trained to
         be milked of its venom never bites, stings, or otherwise poisons its
         handler when being milked, although the handler must still succeed at a
-        Handle Animal check to successfully harvest the venom (see <a
-        href="https://www.aonprd.com/Rules.aspx?Name=Harvesting%20Poisons&amp;Category=Mastering%20the%20Wild">Harvesting
-        Poisons</a>). A companion must have the poison ability to be taught this
-        trick.</p><p><strong>Pose as Scenery (DC 20):</strong> The companion
-        freezes in place, seeming to be a mundane plant rather than a plant
-        creature. The companion must have taken root in order to use this trick.
-        It attempts a
+        Handle Animal check to successfully harvest the venom (see
+        <em>Harvesting Poisons</em>). A companion must have the poison ability
+        to be taught this trick.</p><p><strong>Pose as Scenery (DC 20):</strong>
+        The companion freezes in place, seeming to be a mundane plant rather
+        than a plant creature. The companion must have taken root in order to
+        use this trick. It attempts a
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW]{Disguise}
         check with a +8 circumstance bonus, opposed by the Perception checks of
         observers. If it succeeds at the opposed check, the observer mistakes it
@@ -1800,36 +1766,35 @@ pages:
         able to recognize when it has been affected by this spell and can take
         full advantage of the spell’s effects. At the GM’s discretion, a
         companion can also be trained to receive certain nonspell effects, such
-        as those granted by an <a
-        href="https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Elixir%20of%20Fire%20Breathing">elixir
-        of fire breathing</a>. The companion can be taught this trick multiple
-        times; each time it learns this trick, it becomes trained to utilize a
-        different spell effect.</p><p><strong>Rescue (DC 20):</strong> The
-        companion has been trained to drag its handler or another creature that
-        the handler designates out of danger and to a safe place in the event
-        that the handler or creature is incapacitated. If a creature that the
-        companion is defending is rendered helpless or is slain, the companion
-        will carry, drag, or otherwise move that creature out of danger. If the
-        companion knows the get help trick, it will attempt to bring the
-        creature it is rescuing to one of the creatures designated as “help.”
-        Otherwise, you can designate a single location in advance as a safe
-        place, and the companion will attempt to bring the creature it is
-        rescuing to that place. If it is unable to do either of these, the
-        companion simply moves the creature to the nearest location of relative
-        safety. A companion must have the deliver and guard tricks in order to
-        learn this trick.</p><p><strong>Speak (DC 25):</strong> The companion is
-        able to communicate very simple concepts through barks, gestures,
-        whistles, or similar actions. The companion’s vocabulary is extremely
-        limited, generally restricted to “yes,” “no,” and counting up to three.
-        The companion is also able to recognize and respond to up to two
-        specific questions per point of Intelligence. The companion does not so
-        much understand the words as recognize the sound of them, and it
-        responds accordingly. This trick does not actually increase the
-        companion’s capacity to understand concepts and ideas; it can be taught
-        a way to communicate the concept of “food,” for example, but it won’t
-        distinguish cooked food from raw food, and it might not even recognize
-        as food anything that is not part of its own diet. A companion must have
-        an Intelligence score of 2 or higher to learn this
+        as those granted by an elixir of fire breathing. The companion can be
+        taught this trick multiple times; each time it learns this trick, it
+        becomes trained to utilize a different spell
+        effect.</p><p><strong>Rescue (DC 20):</strong> The companion has been
+        trained to drag its handler or another creature that the handler
+        designates out of danger and to a safe place in the event that the
+        handler or creature is incapacitated. If a creature that the companion
+        is defending is rendered helpless or is slain, the companion will carry,
+        drag, or otherwise move that creature out of danger. If the companion
+        knows the get help trick, it will attempt to bring the creature it is
+        rescuing to one of the creatures designated as “help.” Otherwise, you
+        can designate a single location in advance as a safe place, and the
+        companion will attempt to bring the creature it is rescuing to that
+        place. If it is unable to do either of these, the companion simply moves
+        the creature to the nearest location of relative safety. A companion
+        must have the deliver and guard tricks in order to learn this
+        trick.</p><p><strong>Speak (DC 25):</strong> The companion is able to
+        communicate very simple concepts through barks, gestures, whistles, or
+        similar actions. The companion’s vocabulary is extremely limited,
+        generally restricted to “yes,” “no,” and counting up to three. The
+        companion is also able to recognize and respond to up to two specific
+        questions per point of Intelligence. The companion does not so much
+        understand the words as recognize the sound of them, and it responds
+        accordingly. This trick does not actually increase the companion’s
+        capacity to understand concepts and ideas; it can be taught a way to
+        communicate the concept of “food,” for example, but it won’t distinguish
+        cooked food from raw food, and it might not even recognize as food
+        anything that is not part of its own diet. A companion must have an
+        Intelligence score of 2 or higher to learn this
         trick.</p><p><strong>Spin Silk (DC 20):</strong> The companion can
         create strands of delicate yet incredibly strong silk. Harvesting the
         silk takes 10 minutes, and it can be done once per day. This silk
@@ -1863,37 +1828,35 @@ pages:
         and convey all other effects that they normally would, but they do not
         expose the target to the companion’s poison. Only companions with the
         poison special ability can learn this trick.</p><h1>Milking
-        Venom</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        142</a><br />Venom can be harvested from a living creature without
-        harming the creature, although the process is dangerous unless the
-        creature has been trained for that specific purpose (see Milk Venom on
-        page 216). For most venomous creatures, this involves stretching a thin
-        canvas over a jar or vial and then coaxing the creature to bite into the
-        canvas before massaging its venom glands, causing the venom to drip from
-        its fangs into the container. Similar methods are used for creatures
-        that deliver venom in other ways, such as with a stinger.</p><p>Milking
-        a single dose of poison from a creature takes 10 minutes of work and
-        requires a successful Handle Animal check (DC = 10 + the donor’s Hit
-        Dice + the donor’s Wisdom modifier). Failure by less than 5 indicates
-        that the venom is not collected, but the handler suffers no other ill
-        effect. Failure by 5 or more indicates that the creature bites, stings,
-        or otherwise injects the handler with its venom. It automatically hits
-        the handler with one of its natural attacks that delivers its poison,
-        and it applies the effects of the attack normally. The creature might
-        continue to attack the handler after doing so, possibly initiating
-        combat. Milking venom from a cooperative intelligent creature doesn’t
-        require a Handle Animal check but presents a 5% chance of exposure to
-        the venom.</p><p>A creature can produce a number of doses of venom in
-        this way each day equal to its Constitution modifier (minimum 1). A
-        creature that is milked of venom this many times in one day (whether or
-        not the attempts are successful) loses its poison special ability until
-        the next time it rests.</p><h1>Unchained</h1><p><strong>Source</strong>
-        <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 84</a><br />With sufficient ranks in Handle Animal, you
-        earn the following.</p><p><strong>5 Ranks:</strong> Creatures you have
-        trained gain a +2 bonus on Will saves when adjacent to
+        Venom</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=142]</p><p>Venom can be harvested from a living
+        creature without harming the creature, although the process is dangerous
+        unless the creature has been trained for that specific purpose (see Milk
+        Venom on page 216). For most venomous creatures, this involves
+        stretching a thin canvas over a jar or vial and then coaxing the
+        creature to bite into the canvas before massaging its venom glands,
+        causing the venom to drip from its fangs into the container. Similar
+        methods are used for creatures that deliver venom in other ways, such as
+        with a stinger.</p><p>Milking a single dose of poison from a creature
+        takes 10 minutes of work and requires a successful Handle Animal check
+        (DC = 10 + the donor’s Hit Dice + the donor’s Wisdom modifier). Failure
+        by less than 5 indicates that the venom is not collected, but the
+        handler suffers no other ill effect. Failure by 5 or more indicates that
+        the creature bites, stings, or otherwise injects the handler with its
+        venom. It automatically hits the handler with one of its natural attacks
+        that delivers its poison, and it applies the effects of the attack
+        normally. The creature might continue to attack the handler after doing
+        so, possibly initiating combat. Milking venom from a cooperative
+        intelligent creature doesn’t require a Handle Animal check but presents
+        a 5% chance of exposure to the venom.</p><p>A creature can produce a
+        number of doses of venom in this way each day equal to its Constitution
+        modifier (minimum 1). A creature that is milked of venom this many times
+        in one day (whether or not the attempts are successful) loses its poison
+        special ability until the next time it
+        rests.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Handle Animal,
+        you earn the following.</p><p><strong>5 Ranks:</strong> Creatures you
+        have trained gain a +2 bonus on Will saves when adjacent to
         you.</p><p><strong>10 Ranks:</strong> Creatures you have trained gain a
         +2 bonus on Will saves whenever you are within 30 feet and clearly
         visible. You can teach a trick in 1 day by increasing the DC by
@@ -1919,10 +1882,9 @@ pages:
     sort: 1200000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 98</a><br />You are skilled at tending to wounds and
-        ailments.</p><p><strong>Check:</strong> The DC and effect of a Heal
+        <p><strong>Source</strong> @Source[PZO1110;pages=98]</p><p><em>You are
+        skilled at tending to wounds and
+        ailments.</em></p><p><strong>Check:</strong> The DC and effect of a Heal
         check depend on the task you
         attempt.</p><table><thead><tr><td>Task</td><td>DC</td></tr></thead><tbody><tr><td>First
         aid</td><td>15</td></tr><tr><td>Long-term
@@ -1991,28 +1953,27 @@ pages:
         bonus on Heal checks (see Feats).</p><p>A
         @Compendium[pf1.items.qlweoovcvtklmsre]{healer's kit} gives you a +2
         circumstance bonus on Heal checks.</p><h1>Crafting
-        Antivenom</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        143</a><br />While antitoxin, as presented in the Pathfinder RPG Core
-        Rulebook, presents a generalized tool for protecting oneself from
-        poison, more specialized antivenoms can provide even greater protection
-        against specific poisons. Creating a dose of antivenom requires a dose
-        of the specific poison that the antivenom is designed to protect
-        against.</p><p><strong>Antivenom Effects:</strong> A single dose of
-        antivenom automatically neutralizes the first exposure of the specific
-        poison it is made to combat and provides a +8 alchemical bonus on saving
-        throws against additional exposure to that specific poison; this bonus
-        decreases by 1 every hour, until the effect ends after 8
-        hours.</p><p><strong>Crafting Antivenom:</strong> To create a dose of
-        antivenom, a living creature must first be exposed to a half dose of the
-        poison in question. The creature suffers the poison’s effects normally,
-        except the saving throw DC to resist the poison is reduced by 2. In
-        order to be able to produce antivenom, the creature must succeed at the
-        necessary saving throws to be cured of the poison. If the poison’s
-        duration expires without the creature being cured, no antivenom can be
-        harvested.</p><p>Once the creature has resisted the poison’s effects, a
-        viable sample of the creature’s blood can be extracted with a successful
-        DC 20
+        Antivenom</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=143]</p><p>While antitoxin, as presented in the
+        Pathfinder RPG Core Rulebook, presents a generalized tool for protecting
+        oneself from poison, more specialized antivenoms can provide even
+        greater protection against specific poisons. Creating a dose of
+        antivenom requires a dose of the specific poison that the antivenom is
+        designed to protect against.</p><p><strong>Antivenom Effects:</strong> A
+        single dose of antivenom automatically neutralizes the first exposure of
+        the specific poison it is made to combat and provides a +8 alchemical
+        bonus on saving throws against additional exposure to that specific
+        poison; this bonus decreases by 1 every hour, until the effect ends
+        after 8 hours.</p><p><strong>Crafting Antivenom:</strong> To create a
+        dose of antivenom, a living creature must first be exposed to a half
+        dose of the poison in question. The creature suffers the poison’s
+        effects normally, except the saving throw DC to resist the poison is
+        reduced by 2. In order to be able to produce antivenom, the creature
+        must succeed at the necessary saving throws to be cured of the poison.
+        If the poison’s duration expires without the creature being cured, no
+        antivenom can be harvested.</p><p>Once the creature has resisted the
+        poison’s effects, a viable sample of the creature’s blood can be
+        extracted with a successful DC 20
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft
         (alchemy)} or Heal check. This blood must then be refined to extract the
         natural antibodies that combat the poison in a process that takes 1 hour
@@ -2034,10 +1995,9 @@ pages:
         of the poison in question can be provided, most alchemists will supply
         as much antivenom as they can produce from the doses for a fee of 10% of
         the market price of the poison.</p><h1>Faith
-        Healing</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 195</a><br />You apply esoteric principles to temporarily
-        suspend or remove curses, diseases, and ability
+        Healing</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=195]</p><p>You apply esoteric principles to
+        temporarily suspend or remove curses, diseases, and ability
         damage.</p><p><strong>Check:</strong> You can use faith healing once per
         day. The DC and effect of the Heal check depend on the task you attempt.
         You can’t use faith healing on yourself.</p><p><strong>Restore
@@ -2081,22 +2041,20 @@ pages:
         or per week. This limit is for all uses of the skill unlock; if a
         character uses hypnotism to implant a suggestion, he can’t also use it
         to recall memories on the same day.</p><h1>Researching
-        Technology</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy95d2?Pathfinder-Campaign-Setting-Technology-Guide">Technology
-        Guide pg. 5</a><br />A character can use the Heal skill to identify and
-        understand
-        pharmaceuticals.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 84</a><br />With sufficient ranks in Heal, you earn the
-        following.</p><p><strong>5 Ranks:</strong> When you treat deadly wounds,
-        the target recovers hit points and ability damage as if it had rested
-        for a full day.</p><p><strong>10 Ranks:</strong> When you treat deadly
-        wounds, the target recovers hit points as if it had rested for a full
-        day with long-term care.</p><p><strong>15 Ranks:</strong> When you treat
-        deadly wounds, the creature recovers hit point and ability damage as if
-        it had rested for 3 days.</p><p><strong>20 Ranks:</strong> When you
-        treat deadly wounds, the target recovers hit point and ability damage as
-        if it had rested for 3 days with long-term care.</p>
+        Technology</h1><p><strong>Source</strong>
+        @Source[PZO9272;pages=5]</p><p>A character can use the Heal skill to
+        identify and understand
+        pharmaceuticals.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Heal, you earn
+        the following.</p><p><strong>5 Ranks:</strong> When you treat deadly
+        wounds, the target recovers hit points and ability damage as if it had
+        rested for a full day.</p><p><strong>10 Ranks:</strong> When you treat
+        deadly wounds, the target recovers hit points as if it had rested for a
+        full day with long-term care.</p><p><strong>15 Ranks:</strong> When you
+        treat deadly wounds, the creature recovers hit point and ability damage
+        as if it had rested for 3 days.</p><p><strong>20 Ranks:</strong> When
+        you treat deadly wounds, the target recovers hit point and ability
+        damage as if it had rested for 3 days with long-term care.</p>
       format: 1
     title:
       level: 1
@@ -2110,21 +2068,19 @@ pages:
     sort: 1250000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 99</a><br />You can use this skill to frighten an opponent or to get
-        them to act in a way that benefits you. This skill includes verbal
-        threats and displays of prowess.</p><p><strong>Check:</strong> You can
-        use Intimidate to force an opponent to act friendly toward you for 1d6 ×
-        10 minutes with a successful check. The DC of this check is equal to 10
-        + the target’s Hit Dice + the target’s Wisdom modifier. If successful,
-        the target gives you the information you desire, takes actions that do
-        not endanger it, or otherwise offers limited assistance. After the
-        Intimidate expires, the target treats you as unfriendly and may report
-        you to local authorities. If you fail this check by 5 or more, the
-        target attempts to deceive you or otherwise hinder your
-        activities.</p><p><strong>Demoralize:</strong> You can use this skill to
-        cause an opponent to become
+        <p><strong>Source</strong> @Source[PZO1110;pages=99]</p><p><em>You can
+        use this skill to frighten an opponent or to get them to act in a way
+        that benefits you. This skill includes verbal threats and displays of
+        prowess.</em></p><p><strong>Check:</strong> You can use Intimidate to
+        force an opponent to act friendly toward you for 1d6 × 10 minutes with a
+        successful check. The DC of this check is equal to 10 + the target’s Hit
+        Dice + the target’s Wisdom modifier. If successful, the target gives you
+        the information you desire, takes actions that do not endanger it, or
+        otherwise offers limited assistance. After the Intimidate expires, the
+        target treats you as unfriendly and may report you to local authorities.
+        If you fail this check by 5 or more, the target attempts to deceive you
+        or otherwise hinder your activities.</p><p><strong>Demoralize:</strong>
+        You can use this skill to cause an opponent to become
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.XxLUswkCuXnXmA5T]{shaken}
         for a number of rounds. The DC of this check is equal to 10 + the
         target’s Hit Dice + the target’s Wisdom modifier. If you are successful,
@@ -2144,9 +2100,8 @@ pages:
         the @Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive} feat, you get a
         bonus on Intimidate checks (see Feats).</p><p>A
         @Compendium[pf1.races.dCAXgdA6Db1Z3ccz]{Half-Orc} gets a +2 bonus on
-        Intimidate checks.</p><h1>Coercion</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9l2w?Pathfinder-Player-Companion-Spymasters-Handbook">Spymaster's
-        Handbook pg. 8</a><br />Sometimes you need to cow someone into
+        Intimidate checks.</p><h1>Coercion</h1><p><strong>Source</strong>
+        @Source[PZO9469;pages=8]</p><p>Sometimes you need to cow someone into
         submission for more than just a few hours.</p><p><strong>Check:</strong>
         By spending more time threatening or harassing a target, you can attempt
         to force a creature to act friendly toward you for 1d6 hours + 1 hour
@@ -2168,11 +2123,10 @@ pages:
         once per week for 1d6 weeks without failing any Intimidate checks
         against the target during that time.</p><p><strong>Try Again:</strong>
         You can’t attempt long-term coercion against the same target again for 1
-        week.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 85</a><br />With sufficient ranks in Intimidate, you earn
-        the following.<br />An asterisk (*) indicates the total duration cannot
-        exceed 1 round plus 1 round for every 5 by which you exceed the
+        week.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Intimidate, you
+        earn the following.<br />An asterisk (*) indicates the total duration
+        cannot exceed 1 round plus 1 round for every 5 by which you exceed the
         DC.</p><p><strong>5 Ranks:</strong> If you exceed the DC to demoralize a
         target by at least 10, it is
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.uqpJ7ZMnWF5qjOTl]{frightened}
@@ -2209,10 +2163,9 @@ pages:
     sort: 1300000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 99</a><br />You are educated in a field of study and can answer both
-        simple and complex questions. Like the
+        <p><strong>Source</strong> @Source[PZO1110;pages=99]</p><p>You are
+        educated in a field of study and can answer both simple and complex
+        questions. Like the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft},
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u]{Perform},
         and
@@ -2315,9 +2268,8 @@ pages:
         The time to make checks using a library, however, increases to 1d4
         hours. Particularly complete libraries might even grant a bonus on
         Knowledge checks in the fields that they cover.</p><h1>Phrenology
-        (Arcana)</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 196</a><br />You examine the skulls of intelligent
+        (Arcana)</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=196]</p><p>You examine the skulls of intelligent
         creatures to analyze the subjects’ psychological attributes, since the
         shape of the brain influences the shape of the
         skull.</p><p><strong>Check:</strong> Once per day, you can use your
@@ -2357,17 +2309,16 @@ pages:
         or per week. This limit is for all uses of the skill unlock; if a
         character uses hypnotism to implant a suggestion, he can’t also use it
         to recall memories on the same day.</p><h1>Recall
-        Intrigues</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9l2w?Pathfinder-Player-Companion-Spymasters-Handbook">Spymaster's
-        Handbook pg. 9</a><br />You can identify feats and the class features of
-        various classes with successful Knowledge checks when you observe the
-        feats or class features being used.</p><p><strong>Check:</strong> You
-        can attempt a skill check to identify a feat or class feature when you
-        observe it in use, similar to how Spellcraft can be used to identify a
-        spell. The feat or class feature must have some observable effect in
-        order for you to attempt the Knowledge check. For example, you can’t see
-        the internal determination of
-        @Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}, so this ability
+        Intrigues</h1><p><strong>Source</strong>
+        @Source[PZO9469;pages=9]</p><p>You can identify feats and the class
+        features of various classes with successful Knowledge checks when you
+        observe the feats or class features being
+        used.</p><p><strong>Check:</strong> You can attempt a skill check to
+        identify a feat or class feature when you observe it in use, similar to
+        how Spellcraft can be used to identify a spell. The feat or class
+        feature must have some observable effect in order for you to attempt the
+        Knowledge check. For example, you can’t see the internal determination
+        of @Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}, so this ability
         can’t identify that feat. In general, if a feat or class feature creates
         a noticeable effect (such as the extra attack from using
         @Compendium[pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}) or has a variable
@@ -2403,10 +2354,9 @@ pages:
         used</td><td>Local</td><td>15 + character’s
         level</td></tr></tbody></table><p><sup>* Add 10 to the DC if the class
         is a prestige class.</sup></p><h1>Researching
-        Technology</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy95d2?Pathfinder-Campaign-Setting-Technology-Guide">Technology
-        Guide pg. 5</a><br />A character can use the following skills to
-        research technological subjects. Other skills may have research
+        Technology</h1><p><strong>Source</strong>
+        @Source[PZO9272;pages=5]</p><p>A character can use the following skills
+        to research technological subjects. Other skills may have research
         applications as well, subject to GM approval.</p><p><strong>Knowledge
         (arcana):</strong> Although robots are constructs, Knowledge (arcana)
         cannot be used to identify robots or their abilities and
@@ -2423,23 +2373,23 @@ pages:
         DC of 15 or less can be automatically identified and understood by
         someone trained in Knowledge (engineering) who also has the Technologist
         feat.</p><p><strong>Knowledge (geography):</strong> Used for
-        astronomy.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 85</a><br />With sufficient ranks in Knowledge, you earn
-        the following.</p><p><strong>5 Ranks:</strong> When you successfully
-        identify a creature, you gain one additional piece of information for
-        every 5 ranks you possess in that Knowledge skill.</p><p><strong>10
-        Ranks:</strong> When you successfully identify a creature, you gain a +1
-        competence bonus on attack rolls, opposed ability checks, skill checks,
-        and caster level checks against creatures of that kind (e.g., glabrezu
-        demons, but not other demons or evil outsiders) for 1 minute. This bonus
-        increases by 1 for every 5 ranks beyond 10 you possess in that Knowledge
-        skill.</p><p><strong>15 Ranks:</strong> When you fail a Knowledge check,
-        you can reroll the check at a –10 penalty. The competence bonus above
-        also applies to saving throws against exceptional, spell-like, or
-        supernatural abilities used by creatures you identify.</p><p><strong>20
-        Ranks:</strong> Whenever you attempt a Knowledge check, you can roll
-        twice and take the better result.</p>
+        astronomy.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Knowledge, you
+        earn the following.</p><p><strong>5 Ranks:</strong> When you
+        successfully identify a creature, you gain one additional piece of
+        information for every 5 ranks you possess in that Knowledge
+        skill.</p><p><strong>10 Ranks:</strong> When you successfully identify a
+        creature, you gain a +1 competence bonus on attack rolls, opposed
+        ability checks, skill checks, and caster level checks against creatures
+        of that kind (e.g., glabrezu demons, but not other demons or evil
+        outsiders) for 1 minute. This bonus increases by 1 for every 5 ranks
+        beyond 10 you possess in that Knowledge skill.</p><p><strong>15
+        Ranks:</strong> When you fail a Knowledge check, you can reroll the
+        check at a –10 penalty. The competence bonus above also applies to
+        saving throws against exceptional, spell-like, or supernatural abilities
+        used by creatures you identify.</p><p><strong>20 Ranks:</strong>
+        Whenever you attempt a Knowledge check, you can roll twice and take the
+        better result.</p>
       format: 1
     title:
       level: 1
@@ -2453,23 +2403,21 @@ pages:
     sort: 1500000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 100</a><br />You are skilled at working with language, in both its
-        spoken and written forms. You can speak multiple languages, and can
-        decipher nearly any tongue given enough time. Your skill in writing
-        allows you to create and detect forgeries as
-        well.</p><p><strong>Check:</strong> You can decipher writing in an
-        unfamiliar language or a message written in an incomplete or archaic
-        form. The base DC is 20 for the simplest messages, 25 for standard
-        texts, and 30 or higher for intricate, exotic, or very old writing. If
-        the check succeeds, you understand the general content of a piece of
-        writing about one page long (or the equivalent). If the check fails,
-        make a DC 5 Wisdom check to see if you avoid drawing a false conclusion
-        about the text. (Success means that you do not draw a false conclusion;
-        failure means that you do.)</p><p>Both the Linguistics check and (if
-        necessary) the Wisdom check are made secretly by the GM, so that you
-        can’t tell whether the conclusion you draw is true or
+        <p><strong>Source</strong> @Source[PZO1110;pages=100]</p><p>You are
+        skilled at working with language, in both its spoken and written forms.
+        You can speak multiple languages, and can decipher nearly any tongue
+        given enough time. Your skill in writing allows you to create and detect
+        forgeries as well.</p><p><strong>Check:</strong> You can decipher
+        writing in an unfamiliar language or a message written in an incomplete
+        or archaic form. The base DC is 20 for the simplest messages, 25 for
+        standard texts, and 30 or higher for intricate, exotic, or very old
+        writing. If the check succeeds, you understand the general content of a
+        piece of writing about one page long (or the equivalent). If the check
+        fails, make a DC 5 Wisdom check to see if you avoid drawing a false
+        conclusion about the text. (Success means that you do not draw a false
+        conclusion; failure means that you do.)</p><p>Both the Linguistics check
+        and (if necessary) the Wisdom check are made secretly by the GM, so that
+        you can’t tell whether the conclusion you draw is true or
         false.</p><table><thead><tr><td>Condition</td><td>Linguistics Check
         Modifier</td></tr></thead><tbody><tr><td>Type of document unknown to
         reader</td><td>–2</td></tr><tr><td>Type of document somewhat known to
@@ -2527,9 +2475,8 @@ pages:
         skill, but you can always attempt to read archaic and strange forms of
         your own racial bonus languages. In addition, you can also always
         attempt to detect a forgery.</p><h1>Automatic
-        Writing</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 194</a><br />You can produce mysterious writing that
+        Writing</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=194]</p><p>You can produce mysterious writing that
         pertains to the immediate future, either under the influence of
         enigmatic guiding spirits or by unleashing your subconscious
         intuition.</p><p><strong>Check:</strong> Once per week, you can spend 1
@@ -2567,22 +2514,20 @@ pages:
         week. This limit is for all uses of the skill unlock; if a character
         uses hypnotism to implant a suggestion, he can’t also use it to recall
         memories on the same day are
-        accurate.</p><h1>Technology</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy95d2?Pathfinder-Campaign-Setting-Technology-Guide">Technology
-        Guide pg. 5</a><br />A character with the Technologist feat can attempt
-        a Linguistics check to decipher certain complex messages that appear in
-        ruins. Note that many of these messages are written in Androffan. This
-        language is spoken outside only rarely, and even within its borders,
-        some have tried (quite unsuccessfully) to keep it a secret
+        accurate.</p><h1>Technology</h1><p><strong>Source</strong>
+        @Source[PZO9272;pages=5]</p><p>A character with the Technologist feat
+        can attempt a Linguistics check to decipher certain complex messages
+        that appear in ruins. Note that many of these messages are written in
+        Androffan. This language is spoken outside only rarely, and even within
+        its borders, some have tried (quite unsuccessfully) to keep it a secret
         language.</p><p><strong>Androffan:</strong> Some robots may also know it
         (either in addition to Common and Hallit or replacing these languages),
         depending on the robots’ nature. Androffan cannot be chosen as a bonus
         language for high Intelligence without GM
-        permission.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 85</a><br />With sufficient ranks in Linguistics, you earn
-        the following.</p><p><strong>5 Ranks:</strong> You can use Linguistics
-        instead of
+        permission.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Linguistics,
+        you earn the following.</p><p><strong>5 Ranks:</strong> You can use
+        Linguistics instead of
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO]{Sense
         Motive} to intercept and interpret secret messages (as the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2]{Bluff}
@@ -2619,20 +2564,18 @@ pages:
     sort: 1600000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 102</a><br />Your senses allow you to notice fine details and alert
-        you to danger. Perception covers all five senses, including sight,
-        hearing, touch, taste, and smell.</p><p><strong>Check:</strong>
-        Perception has a number of uses, the most common of which is an opposed
-        check versus an opponent’s Stealth check to notice the opponent and
-        avoid being surprised. If you are successful, you notice the opponent
-        and can react accordingly. If you fail, your opponent can take a variety
-        of actions, including sneaking past you and attacking
-        you.</p><p>Perception is also used to notice fine details in the
-        environment. The DC to notice such details varies depending upon
-        distance, the environment, and how noticeable the detail is. The
-        following table gives a number of
+        <p><strong>Source</strong> @Source[PZO1110;pages=102]</p><p><em>Your
+        senses allow you to notice fine details and alert you to danger.
+        Perception covers all five senses, including sight, hearing, touch,
+        taste, and smell.</em></p><p><strong>Check:</strong> Perception has a
+        number of uses, the most common of which is an opposed check versus an
+        opponent’s Stealth check to notice the opponent and avoid being
+        surprised. If you are successful, you notice the opponent and can react
+        accordingly. If you fail, your opponent can take a variety of actions,
+        including sneaking past you and attacking you.</p><p>Perception is also
+        used to notice fine details in the environment. The DC to notice such
+        details varies depending upon distance, the environment, and how
+        noticeable the detail is. The following table gives a number of
         guidelines.</p><table><thead><tr><td>Detail</td><td>Perception
         DC</td></tr></thead><tbody><tr><td>Hear the sound of
         battle</td><td>–10</td></tr><tr><td>Notice the stench of rotting
@@ -2692,10 +2635,10 @@ pages:
         Special Abilities.</p><p>A spellcaster with a hawk or owl familiar gains
         a +3 bonus on Perception checks. If you have the
         @Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, you get a bonus
-        on Perception checks (see Feats).</p><h1>Read Aura</h1><p>Source <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 197</a><br />Your psychic sensitivity allows you to read
-        the psychic and magical auras of creatures and
+        on Perception checks (see Feats).</p><h1>Read
+        Aura</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=197]</p><p>Your psychic sensitivity allows you to
+        read the psychic and magical auras of creatures and
         objects.</p><p><strong>Check:</strong> Once per day, you can examine the
         natural aura of a creature or object to discern the subject’s alignment,
         emotions, health, or magic. This requires 10 minutes of concentration,
@@ -2761,10 +2704,9 @@ pages:
         each skill unlock is limited to once per day or per week. This limit is
         for all uses of the skill unlock; if a character uses hypnotism to
         implant a suggestion, he can’t also use it to recall memories on the
-        same day.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 85</a><br />With sufficient ranks in Perception, you earn
-        the following.</p><p><strong>5 Ranks:</strong> You remain alert to
+        same day.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Perception, you
+        earn the following.</p><p><strong>5 Ranks:</strong> You remain alert to
         sounds even in your sleep, and the normal DC increase to Perception
         checks when you are sleeping is halved. The distance modifier on the DC
         of Perception checks you attempt is reduced to +1 per 20
@@ -2792,10 +2734,9 @@ pages:
     sort: 1700000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 102</a><br />You are skilled at one form of entertainment, from
-        singing to acting to playing an instrument. Like
+        <p><strong>Source</strong> @Source[PZO1110;pages=102]</p><p>You are
+        skilled at one form of entertainment, from singing to acting to playing
+        an instrument. Like
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft},
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt]{Knowledge},
         and
@@ -2842,10 +2783,10 @@ pages:
         failure.)</p><p><strong>Special:</strong> A
         @Compendium[pf1.classes.6GjOjO6r3R06fLwE]{Bard} must have ranks in
         specific Perform categories to use some of his Bardic Performance
-        abilities.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 85</a><br />With sufficient ranks in Perform, you earn the
-        following.</p><p><strong>5 Ranks:</strong> Whenever you attempt a
+        abilities.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Perform, you
+        earn the following.</p><p><strong>5 Ranks:</strong> Whenever you attempt
+        a
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2]{Bluff},
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.uB9Fy36RUjibxqvt]{Diplomacy},
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.IrVgSeMcAM8rAh2B]{Handle
@@ -2881,9 +2822,8 @@ pages:
     sort: 1800000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 103</a><br />You are skilled at a specific job. Like
+        <p><strong>Source</strong> @Source[PZO1110;pages=103]</p><p>You are
+        skilled at a specific job. Like
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft},
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt]{Knowledge},
         and
@@ -2913,24 +2853,24 @@ pages:
         average of 1 silver piece per day.</p><p><strong>Special:</strong> A
         @Compendium[pf1.races.efwHEwjvL9Z94MJI]{Gnome} gets a +2 bonus on a
         Craft or Profession skill of her
-        choice.</p><h1>Herbalism</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        152</a><br />Herbs and useful plants and fungi abound in most wilderness
-        regions, and while these valuable plants can be obtained in special
-        markets or shops, the skilled herbalist knows where to go to gather
-        these resources by hand in the wild.</p><p><strong>Gathering
-        Herbs:</strong> Gathering herbs is similar to foraging and can be
-        accomplished while you are traveling or as your sole activity during an
-        8-hour period. If you gather herbs while traveling, your overland speed
-        is halved. Spending 8 hours doing nothing but gathering herbs from the
-        area grants 1 additional yield of each herb you’re gathering.</p><p>When
-        you start your day of herb gathering, you must declare which herb you
-        are looking for. If you have 5 ranks of Profession (herbalist), you can
-        search for two different types of herbs at once, and for each additional
-        5 ranks you have in this skill, you can search for one additional herb,
-        to a maximum of 5 herbs at once if you have 20 ranks in Profession
-        (herbalist).</p><p>Each herb listed below has a gather DC. At the end of
-        the time spent gathering, attempt a Profession (herbalist) or
+        choice.</p><h1>Herbalism</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=152]</p><p>Herbs and useful plants and fungi
+        abound in most wilderness regions, and while these valuable plants can
+        be obtained in special markets or shops, the skilled herbalist knows
+        where to go to gather these resources by hand in the
+        wild.</p><p><strong>Gathering Herbs:</strong> Gathering herbs is similar
+        to foraging and can be accomplished while you are traveling or as your
+        sole activity during an 8-hour period. If you gather herbs while
+        traveling, your overland speed is halved. Spending 8 hours doing nothing
+        but gathering herbs from the area grants 1 additional yield of each herb
+        you’re gathering.</p><p>When you start your day of herb gathering, you
+        must declare which herb you are looking for. If you have 5 ranks of
+        Profession (herbalist), you can search for two different types of herbs
+        at once, and for each additional 5 ranks you have in this skill, you can
+        search for one additional herb, to a maximum of 5 herbs at once if you
+        have 20 ranks in Profession (herbalist).</p><p>Each herb listed below
+        has a gather DC. At the end of the time spent gathering, attempt a
+        Profession (herbalist) or
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt]{Knowledge
         (nature)} check against each herb’s gather DC. If the terrain you are
         searching in is one of your favored terrains, you can attempt a Survival
@@ -2963,15 +2903,14 @@ pages:
         three types of herbs at the same time.</p><p><strong>Herb
         Lifespan:</strong> A raw, unprepared herb spoils 24 hours after it is
         harvested. A prepared herb spoils after 1 month unless otherwise noted
-        in its Use entry.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 86</a><br />With sufficient ranks in Profession, you earn
-        the following.</p><p><strong>5 Ranks:</strong> When using Profession
-        checks to earn income, you earn gold pieces equal to the result of your
-        check each week.</p><p><strong>10 Ranks:</strong> When attempting
-        Profession checks, you can roll twice and take the better result. When
-        answering questions about your Profession, you can always take
-        10.</p><p><strong>15 Ranks:</strong> You can attempt checks to earn
+        in its Use entry.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Profession, you
+        earn the following.</p><p><strong>5 Ranks:</strong> When using
+        Profession checks to earn income, you earn gold pieces equal to the
+        result of your check each week.</p><p><strong>10 Ranks:</strong> When
+        attempting Profession checks, you can roll twice and take the better
+        result. When answering questions about your Profession, you can always
+        take 10.</p><p><strong>15 Ranks:</strong> You can attempt checks to earn
         income once per day instead of once per week.</p><p><strong>20
         Ranks:</strong> When attempting Profession checks, you can choose to
         roll once instead of twice. If you do and the result of the roll is less
@@ -2990,14 +2929,13 @@ pages:
     sort: 1900000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 103</a><br />You are skilled at riding mounts, usually a horse, but
-        possibly something more exotic, like a griffon or pegasus. If you
-        attempt to ride a creature that is ill suited as a mount, you take a –5
-        penalty on your Ride checks.</p><p><strong>Check:</strong> Typical
-        riding actions don’t require checks. You can saddle, mount, ride, and
-        dismount from a mount without a problem. The following tasks do require
+        <p><strong>Source</strong> @Source[PZO1110;pages=103]</p><p><em>You are
+        skilled at riding mounts, usually a horse, but possibly something more
+        exotic, like a griffon or pegasus. If you attempt to ride a creature
+        that is ill suited as a mount, you take a –5 penalty on your Ride
+        checks.</em></p><p><strong>Check:</strong> Typical riding actions don’t
+        require checks. You can saddle, mount, ride, and dismount from a mount
+        without a problem. The following tasks do require
         checks.</p><table><thead><tr><td>Task</td><td>Ride
         DC</td></tr></thead><tbody><tr><td>Guide with
         knees</td><td>5</td></tr><tr><td>Stay in
@@ -3063,11 +3001,9 @@ pages:
         @Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack},
         @Compendium[pf1.feats.jKVhOxHu6VmUgFdp]{Spirited Charge}, and
         @Compendium[pf1.feats.8mS9B8Uc8odklIpl]{Trample}.</p><h1>Unchained</h1><p><strong>Source</strong>
-        <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 86</a><br />With sufficient ranks in Ride, you earn the
-        following.</p><p><strong>5 Ranks:</strong> Your mount gains a +2 bonus
-        on Fortitude saves or Constitution checks to avoid becoming
+        @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Ride, you earn
+        the following.</p><p><strong>5 Ranks:</strong> Your mount gains a +2
+        bonus on Fortitude saves or Constitution checks to avoid becoming
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.AVaxTNildXRzYnQm]{fatigued}
         or
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.ITxxh53qgl74wWcE]{exhausted}.
@@ -3094,10 +3030,10 @@ pages:
     sort: 2000000
     text:
       content: >-
-        <p>Source <a href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG
-        Core Rulebook pg. 104</a><br />You are skilled at detecting falsehoods
-        and true intentions.</p><p><strong>Check:</strong> A successful check
-        lets you avoid being bluffed (see the
+        <p><strong>Source</strong> @Source[PZO1110;pages=104]</p><p><em>You are
+        skilled at detecting falsehoods and true
+        intentions.</em></p><p><strong>Check:</strong> A successful check lets
+        you avoid being bluffed (see the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2]{Bluff}
         skill). You can also use this skill to determine when "something is up"
         (that is, something odd is going on) or to assess someone’s
@@ -3135,27 +3071,27 @@ pages:
         enemy.</p><p>If you have the
         @Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, you get a bonus
         on Sense Motive checks (see
-        Feats).</p><h1>Prognostication</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 196</a><br />You are skilled in means of folk divination.
-        The most common methods are cartomancy (reading cards), cheiromancy
-        (reading a creature’s palms), crystallomancy (crystal-gazing), extispicy
-        (reading animal entrails), horoscopy (reading a creature’s birth stars),
-        oneiromancy (interpreting dreams), osteomancy (reading cast bones), and
-        pyromancy (reading flames).</p><p><strong>Check:</strong> Once per day,
-        you can predict a creature’s fortune for the near future. You spend 10
-        minutes interpreting the divination means at your disposal. The GM then
-        attempts a secret Sense Motive check with a DC modified by the subject’s
-        Hit Dice (see the table below). The result of the check can give you
-        basic insight into the subject’s nature, including its alignment, class,
-        and levels or Hit Dice, and might reveal clues to the creature’s
-        immediate future. Determining the immediate future as an augury spell
-        has a chance of successfully interpreting meaningful readings equal to
-        60% plus 5% for every point by which the check result exceeds the DC (to
-        a maximum of 90%). With a single check, you determine all the
-        information whose DC you meet. For instance, if you had a result of 22
-        when telling the fortune of a creature with 2 HD, you would learn that
-        creature’s alignment and class, but not its level, HD, or
+        Feats).</p><h1>Prognostication</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=196]</p><p>You are skilled in means of folk
+        divination. The most common methods are cartomancy (reading cards),
+        cheiromancy (reading a creature’s palms), crystallomancy
+        (crystal-gazing), extispicy (reading animal entrails), horoscopy
+        (reading a creature’s birth stars), oneiromancy (interpreting dreams),
+        osteomancy (reading cast bones), and pyromancy (reading
+        flames).</p><p><strong>Check:</strong> Once per day, you can predict a
+        creature’s fortune for the near future. You spend 10 minutes
+        interpreting the divination means at your disposal. The GM then attempts
+        a secret Sense Motive check with a DC modified by the subject’s Hit Dice
+        (see the table below). The result of the check can give you basic
+        insight into the subject’s nature, including its alignment, class, and
+        levels or Hit Dice, and might reveal clues to the creature’s immediate
+        future. Determining the immediate future as an augury spell has a chance
+        of successfully interpreting meaningful readings equal to 60% plus 5%
+        for every point by which the check result exceeds the DC (to a maximum
+        of 90%). With a single check, you determine all the information whose DC
+        you meet. For instance, if you had a result of 22 when telling the
+        fortune of a creature with 2 HD, you would learn that creature’s
+        alignment and class, but not its level, HD, or
         fortune.</p><table><thead><tr><td>Task</td><td>DC</td></tr></thead><tbody><tr><td>Determine
         alignment</td><td>15 + creature’s HD</td></tr><tr><td>Determine
         class</td><td>20 + creature’s HD</td></tr><tr><td>Determine level or
@@ -3181,14 +3117,13 @@ pages:
         or per week. This limit is for all uses of the skill unlock; if a
         character uses hypnotism to implant a suggestion, he can’t also use it
         to recall memories on the same
-        day.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 86</a><br />With sufficient ranks in Sense Motive, you
-        earn the following.</p><p><strong>5 Ranks:</strong> If you were aware of
-        an opponent before rolling initiative (such as when you ambush an enemy
-        or negotiations break down into combat, but not when both sides happen
-        upon each other or you are surprised), you can attempt a Sense Motive
-        check as part of your initiative check (DC = 11 + the highest
+        day.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Sense Motive,
+        you earn the following.</p><p><strong>5 Ranks:</strong> If you were
+        aware of an opponent before rolling initiative (such as when you ambush
+        an enemy or negotiations break down into combat, but not when both sides
+        happen upon each other or you are surprised), you can attempt a Sense
+        Motive check as part of your initiative check (DC = 11 + the highest
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2]{Bluff}
         modifier among your opponents or DC 15, whichever is higher). If you
         succeed, you gain a +1 bonus on the initiative check, plus an additional
@@ -3218,16 +3153,15 @@ pages:
     sort: 2100000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 104</a><br />Your training allows you to pick pockets, draw hidden
-        weapons, and take a variety of actions without being
-        noticed.</p><p><strong>Check:</strong> A DC 10 Sleight of Hand check
-        lets you palm a coin-sized, unattended object. Performing a minor feat
-        of legerdemain, such as making a coin disappear, also has a DC of 10
-        unless an observer is determined to note where the item went.</p><p>When
-        you use this skill under close observation, your skill check is opposed
-        by the observer’s
+        <p><strong>Source</strong> @Source[PZO1110;pages=104]</p><p><em>Your
+        training allows you to pick pockets, draw hidden weapons, and take a
+        variety of actions without being
+        noticed.</em></p><p><strong>Check:</strong> A DC 10 Sleight of Hand
+        check lets you palm a coin-sized, unattended object. Performing a minor
+        feat of legerdemain, such as making a coin disappear, also has a DC of
+        10 unless an observer is determined to note where the item
+        went.</p><p>When you use this skill under close observation, your skill
+        check is opposed by the observer’s
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
         check. The observer’s success doesn’t prevent you from performing the
         action, just from doing it unnoticed.</p><p>You can hide a small object
@@ -3276,28 +3210,26 @@ pages:
         an object on your body.</p><p><strong>Special:</strong> If you have the
         @Compendium[pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands} feat, you get a
         bonus on Sleight of Hand checks (see Feats).</p><h1>Palm
-        Weapon</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9l2w?Pathfinder-Player-Companion-Spymasters-Handbook">Spymaster's
-        Handbook pg. 9</a><br />You can draw a light weapon without anyone
+        Weapon</h1><p><strong>Source</strong> @Source[PZO9469;pages=9]</p><p>You
+        can draw a light weapon without anyone
         noticing.</p><p><strong>Check:</strong> A successful DC 20 Sleight of
         Hand check allows you to unobtrusively draw a weapon or other object no
         larger or longer than a light weapon (which includes potions, but not
         wands or alchemist bombs). Observers can notice you drawing the item as
         normal with opposed Perception checks. Creatures carefully observing you
         gain a +4 bonus on this Perception
-        check.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 86</a><br />With sufficient ranks in Sleight of Hand, you
-        earn the following.</p><p><strong>5 Ranks</strong>: When attempting a
-        disarm or steal maneuver, a successful Sleight of Hand check against
-        your target’s CMD grants a +2 circumstance bonus on your combat maneuver
-        check.</p><p><strong>10 Ranks:</strong> The penalty for attempting a
-        Sleight of Hand check (including drawing a hidden weapon) as a move
-        action is reduced to –10.</p><p><strong>15 Ranks:</strong> You can
-        attempt a Sleight of Hand check (including drawing a hidden weapon) as a
-        swift action at a –20 penalty.</p><p><strong>20 Ranks:</strong> You take
-        no penalty for using Sleight of Hand as a move action, and take only a
-        –10 penalty when using it as a swift action.</p>
+        check.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Sleight of
+        Hand, you earn the following.</p><p><strong>5 Ranks</strong>: When
+        attempting a disarm or steal maneuver, a successful Sleight of Hand
+        check against your target’s CMD grants a +2 circumstance bonus on your
+        combat maneuver check.</p><p><strong>10 Ranks:</strong> The penalty for
+        attempting a Sleight of Hand check (including drawing a hidden weapon)
+        as a move action is reduced to –10.</p><p><strong>15 Ranks:</strong> You
+        can attempt a Sleight of Hand check (including drawing a hidden weapon)
+        as a swift action at a –20 penalty.</p><p><strong>20 Ranks:</strong> You
+        take no penalty for using Sleight of Hand as a move action, and take
+        only a –10 penalty when using it as a swift action.</p>
       format: 1
     title:
       level: 1
@@ -3311,32 +3243,31 @@ pages:
     sort: 2200000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 106</a><br />You are skilled at the art of casting spells,
-        identifying magic items, crafting magic items, and identifying spells as
-        they are being cast.</p><p><strong>Check:</strong> Spellcraft is used
-        whenever your knowledge and skill of the technical art of casting a
-        spell or crafting a magic item comes into question. This skill is also
-        used to identify the properties of magic items in your possession
-        through the use of spells such as
-        @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic} and
-        @Compendium[pf1.spells.llxrra87kbofmyhl]{Identify}. The DC of this check
-        varies depending upon the task at hand.</p><p><strong>Action:</strong>
-        Identifying a spell as it is being cast requires no action, but you must
-        be able to clearly see the spell as it is being cast, and this incurs
-        the same penalties as a Perception skill check due to distance, poor
-        conditions, and other factors. Learning a spell from a spellbook takes 1
-        hour per level of the spell (0-level spells take 30 minutes). Preparing
-        a spell from a borrowed spellbook does not add any time to your spell
-        preparation. Making a Spellcraft check to craft a magic item is made as
-        part of the creation process. Attempting to ascertain the properties of
-        a magic item takes 3 rounds per item to be identified and you must be
-        able to thoroughly examine the object.</p><p><strong>Retry:</strong> You
-        cannot retry checks made to identify a spell. If you fail to learn a
-        spell from a spellbook or scroll, you must wait at least 1 week before
-        you can try again. If you fail to prepare a spell from a borrowed
-        spellbook, you cannot try again until the next day. When using
+        <p><strong>Source</strong> @Source[PZO1110;pages=106]</p><p>You are
+        skilled at the art of casting spells, identifying magic items, crafting
+        magic items, and identifying spells as they are being
+        cast.</p><p><strong>Check:</strong> Spellcraft is used whenever your
+        knowledge and skill of the technical art of casting a spell or crafting
+        a magic item comes into question. This skill is also used to identify
+        the properties of magic items in your possession through the use of
+        spells such as @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic}
+        and @Compendium[pf1.spells.llxrra87kbofmyhl]{Identify}. The DC of this
+        check varies depending upon the task at
+        hand.</p><p><strong>Action:</strong> Identifying a spell as it is being
+        cast requires no action, but you must be able to clearly see the spell
+        as it is being cast, and this incurs the same penalties as a Perception
+        skill check due to distance, poor conditions, and other factors.
+        Learning a spell from a spellbook takes 1 hour per level of the spell
+        (0-level spells take 30 minutes). Preparing a spell from a borrowed
+        spellbook does not add any time to your spell preparation. Making a
+        Spellcraft check to craft a magic item is made as part of the creation
+        process. Attempting to ascertain the properties of a magic item takes 3
+        rounds per item to be identified and you must be able to thoroughly
+        examine the object.</p><p><strong>Retry:</strong> You cannot retry
+        checks made to identify a spell. If you fail to learn a spell from a
+        spellbook or scroll, you must wait at least 1 week before you can try
+        again. If you fail to prepare a spell from a borrowed spellbook, you
+        cannot try again until the next day. When using
         @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic} or identify to
         learn the properties of magic items, you can only attempt to ascertain
         the properties of an individual item once per day. Additional attempts
@@ -3359,12 +3290,11 @@ pages:
         a scroll</td><td>20 + spell level</td></tr><tr><td>Craft a magic
         item</td><td>Varies by
         item</td></tr></tbody></table><h1>Salvaging</h1><p><strong>Source</strong>
-        <a href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        134</a><br />Foraging is one way to gather resources in the wild, but
-        you can also recycle or repurpose items and gear as well, salvaging
-        materials from items you no longer need or are willing to sacrifice. You
-        can’t salvage materials from artifacts, cursed items, or items you can’t
-        destroy. Successfully salvaging an item requires a
+        @Source[PZO1140;pages=134]</p><p>Foraging is one way to gather resources
+        in the wild, but you can also recycle or repurpose items and gear as
+        well, salvaging materials from items you no longer need or are willing
+        to sacrifice. You can’t salvage materials from artifacts, cursed items,
+        or items you can’t destroy. Successfully salvaging an item requires a
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft}
         or Spellcraft check and takes an amount of time as indicated in the
         specific type of salvage operation
@@ -3437,11 +3367,10 @@ pages:
         the item is destroyed without yielding spell components, but you can try
         to salvage them again. If you fail the check by 5 or more, the item is
         destroyed and the spell components are
-        ruined.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 86</a><br />With sufficient ranks in Spellcraft, you earn
-        the following.</p><p><strong>5 Ranks:</strong> Identifying magic items
-        takes 1 full round, and the time required to learn a spell from a
+        ruined.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Spellcraft, you
+        earn the following.</p><p><strong>5 Ranks:</strong> Identifying magic
+        items takes 1 full round, and the time required to learn a spell from a
         spellbook is halved.</p><p><strong>10 Ranks:</strong> You can identify
         magic items without using detect magic, though the DC is increased by
         10.</p><p><strong>15 Ranks:</strong> Identifying magic items is a
@@ -3464,12 +3393,11 @@ pages:
     sort: 2300000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 106</a><br />You are skilled at avoiding detection, allowing you to
-        slip past foes or strike from an unseen position. This skill covers
-        hiding and moving silently.</p><p><strong>Check:</strong> Your Stealth
-        check is opposed by the
+        <p><strong>Source</strong> @Source[PZO1110;pages=106]</p><p><em>You are
+        skilled at avoiding detection, allowing you to slip past foes or strike
+        from an unseen position. This skill covers hiding and moving
+        silently.</em></p><p><strong>Check:</strong> Your Stealth check is
+        opposed by the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
         check of anyone who might notice you. Creatures that fail to beat your
         Stealth check are not aware of you and treat you as if you had total
@@ -3509,16 +3437,15 @@ pages:
         Stealth checks if you’re moving.</p><p>If you have the
         @Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you get a bonus
         on Stealth checks (see
-        Feats).</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 86</a><br />With sufficient ranks in Stealth, you earn the
-        following.</p><p><strong>5 Ranks:</strong> Reduce the Stealth penalty
-        from sniping by 10.</p><p><strong>10 Ranks:</strong> Stealth check
-        penalties for moving quickly are halved, including the ability unlocked
-        at 5 ranks, moving full speed, and reaching concealment after creating a
-        distraction.</p><p><strong>15 Ranks:</strong> If you attack after
-        successfully using Stealth, your target is denied its Dexterity bonus
-        against all attacks that you make before the end of your
+        Feats).</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Stealth, you
+        earn the following.</p><p><strong>5 Ranks:</strong> Reduce the Stealth
+        penalty from sniping by 10.</p><p><strong>10 Ranks:</strong> Stealth
+        check penalties for moving quickly are halved, including the ability
+        unlocked at 5 ranks, moving full speed, and reaching concealment after
+        creating a distraction.</p><p><strong>15 Ranks:</strong> If you attack
+        after successfully using Stealth, your target is denied its Dexterity
+        bonus against all attacks that you make before the end of your
         turn.</p><p><strong>20 Ranks:</strong> If you attack after successfully
         using Stealth, your target is denied its Dexterity bonus against all
         attacks that you make before the beginning of your next turn.</p>
@@ -3535,14 +3462,12 @@ pages:
     sort: 2400000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 107</a><br />You are skilled at surviving in the wild and at
-        navigating in the wilderness. You also excel at following trails and
-        tracks left by others.</p><p><strong>Check:</strong> You can keep
-        yourself and others safe and fed in the wild. The table below gives the
-        DCs for various tasks that require Survival
-        checks.</p><table><thead><tr><td>Survival
+        <p><strong>Source</strong> @Source[PZO1110;pages=107]</p><p>You are
+        skilled at surviving in the wild and at navigating in the wilderness.
+        You also excel at following trails and tracks left by
+        others.</p><p><strong>Check:</strong> You can keep yourself and others
+        safe and fed in the wild. The table below gives the DCs for various
+        tasks that require Survival checks.</p><table><thead><tr><td>Survival
         DC</td><td>Task</td></tr></thead><tbody><tr><td>10</td><td>Get along in
         the wild. Move up to half your overland speed while hunting and foraging
         (no food or water supplies needed). You can provide food and water for
@@ -3622,11 +3547,10 @@ pages:
         enemy.</p><p>If you have the
         @Compendium[pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient} feat, you get a
         bonus on Survival checks (see Feats).</p><h1>Building Makeshift Tools
-        and Structures</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9cro?Pathfinder-Player-Companion-Heroes-of-the-Wild">Heroes
-        of the Wild pg. 8</a><br />With a successful DC 15 Survival check and 1
-        hour of work, you can build the following temporary tools and structures
-        from natural materials using a
+        and Structures</h1><p><strong>Source</strong>
+        @Source[PZO9456;pages=8]</p><p>With a successful DC 15 Survival check
+        and 1 hour of work, you can build the following temporary tools and
+        structures from natural materials using a
         @Compendium[pf1.weapons-and-ammo.F9GR4mUpehjkNdMj]{handaxe},
         @Compendium[pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri}, utility
         knife, or similar item (including anything that can be used as a shovel,
@@ -3653,25 +3577,25 @@ pages:
         temperature by 10º F.</p><p><strong>Torch:</strong> A makeshift
         @Compendium[pf1.items.snfogneawzopfzzl]{torch} burns for 1d6 × 5 minutes
         and has the fragile quality if used as an improvised
-        weapon.</p><h1>Dowsing</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9egu?Pathfinder-Roleplaying-Game-Occult-Adventures">Occult
-        Adventures pg. 195</a><br />You channel mysterious forces in the nearby
-        environment to locate hidden resources.</p><p><strong>Check:</strong>
-        Once per day, you can follow a dowsing rod’s movements to locate a
-        particular type of location. Each attempt requires 10 minutes of intense
-        concentration, after which you attempt the Survival check with the DC
-        listed on the table below. The maximum range at which you can detect
-        anything using dowsing is 400 feet + 40 feet per rank in Survival you
-        possess. The rod’s directions persist for up to 10 minutes. You choose a
-        particular target each time you dowse, and get the following information
-        on a successful check.</p><p><strong>Find Water:</strong> The dowsing
-        rod points toward the largest source of fresh water within range,
-        including aquifers, lakes, ponds, and springs.</p><p><strong>Grave
-        Dowsing:</strong> The dowsing rod points in the direction of the largest
-        burial site, cairn, or tomb within range.</p><p><strong>Locate Metal and
-        Gems:</strong> You concentrate on a specific metal or mineral. On a
-        successful check, the dowsing rod points to the largest quantity of the
-        selected mineral within range.</p><table><thead><tr><td>Dowsing
+        weapon.</p><h1>Dowsing</h1><p><strong>Source</strong>
+        @Source[PZO1132;pages=195]</p><p>You channel mysterious forces in the
+        nearby environment to locate hidden
+        resources.</p><p><strong>Check:</strong> Once per day, you can follow a
+        dowsing rod’s movements to locate a particular type of location. Each
+        attempt requires 10 minutes of intense concentration, after which you
+        attempt the Survival check with the DC listed on the table below. The
+        maximum range at which you can detect anything using dowsing is 400 feet
+        + 40 feet per rank in Survival you possess. The rod’s directions persist
+        for up to 10 minutes. You choose a particular target each time you
+        dowse, and get the following information on a successful
+        check.</p><p><strong>Find Water:</strong> The dowsing rod points toward
+        the largest source of fresh water within range, including aquifers,
+        lakes, ponds, and springs.</p><p><strong>Grave Dowsing:</strong> The
+        dowsing rod points in the direction of the largest burial site, cairn,
+        or tomb within range.</p><p><strong>Locate Metal and Gems:</strong> You
+        concentrate on a specific metal or mineral. On a successful check, the
+        dowsing rod points to the largest quantity of the selected mineral
+        within range.</p><table><thead><tr><td>Dowsing
         Target</td><td>DC</td></tr></thead><tbody><tr><td>Water</td><td>15</td></tr><tr><td>Grave</td><td>20</td></tr><tr><td>Mineral</td><td>25</td></tr></tbody></table><p><strong>Action:</strong>
         Dowsing attempts take 10 minutes to initiate. The results of the check
         persist for 10 minutes afterward.</p><p><strong>Try Again:</strong> Yes.
@@ -3688,12 +3612,11 @@ pages:
         each skill unlock is limited to once per day or per week. This limit is
         for all uses of the skill unlock; if a character uses hypnotism to
         implant a suggestion, he can’t also use it to recall memories on the
-        same day.</p><h1>Foraging</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        134</a><br />These foraging techniques assume a search in a typically
-        bountiful wilderness area. The exact time required to forage for
-        supplies depends on the specific supplies desired and the type of
-        terrain being searched, as does the DC of the skill check to
+        same day.</p><h1>Foraging</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=134]</p><p>These foraging techniques assume a
+        search in a typically bountiful wilderness area. The exact time required
+        to forage for supplies depends on the specific supplies desired and the
+        type of terrain being searched, as does the DC of the skill check to
         successfully forage, as listed on Table 4–4 below. As a general rule, a
         character who spends more than 8 hours per day foraging becomes
         fatigued.</p><p>The base amount of time required to forage for supplies
@@ -3770,13 +3693,13 @@ pages:
         other regions, clubs and quarterstaves require 1d4 hours of searching
         and function as improvised weapons. At the GM’s discretion, other
         improvised weapons can be foraged.</p><h1>Harvesting
-        Poison</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        142</a><br />While some think of poison as an assassin’s tool, the
-        herbalists and naturalists of the world know that poison carries in it
-        no more inherent evil than fire or water. Indeed, in the wildlands of
-        the world, harvesting poison to give a hunter an edge or to aid in the
-        production of antivenom is a time-honored practice.</p><p>While
+        Poison</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=142]</p><p>While some think of poison as an
+        assassin’s tool, the herbalists and naturalists of the world know that
+        poison carries in it no more inherent evil than fire or water. Indeed,
+        in the wildlands of the world, harvesting poison to give a hunter an
+        edge or to aid in the production of antivenom is a time-honored
+        practice.</p><p>While
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft
         (alchemy)} is necessary to brew long-lasting poisons, there are many
         natural sources of poison in the world, and poison crafters who wish to
@@ -3786,60 +3709,54 @@ pages:
         harvested poison is preserved (see Preserving Harvested Poison on page
         143), it remains potent for 24 hours after it is
         harvested.</p><h2>Harvesting from Dead
-        Creatures</h2><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        142</a><br />Once a venomous creature is slain, its venom sacs can be
-        removed, allowing 1 or more doses of its venom to be harvested for later
-        use. In order to harvest venom, the creature must have been dead for
-        less than 24 hours. Every hour the source creature has been dead reduces
-        the lifespan of the harvested poison by an hour. Removing venom sacs is
-        a messy and timeconsuming process, requiring 10 minutes of work, access
-        to surgical tools, and a container to store the venom in. If proper
-        surgical tools are not available, a dagger or other light slashing
-        weapon can be used, although this imposes a –2 penalty on checks to
-        harvest the venom. The harvester must succeed at a Survival check (DC =
-        15 + the dead creature’s CR) in order to successfully harvest poison. On
-        a success, the harvester acquires a single dose of the creature’s venom,
-        plus 1 additional dose for every 5 by which the result of this check
-        exceeded the DC (to a maximum number of doses equal to the creature’s
-        Constitution modifier, minimum 1). Failing the check causes all of the
-        venom to be lost. Failure by 5 or more exposes the harvester to 1d3
-        doses of the creature’s venom unless she has the poison use class
-        feature.</p><h1>Harvesting Poison from
-        Hazards</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9ujo">Ultimate Wilderness pg.
-        142</a><br />Some hazards, such as poison oak and spider vines, feature
-        poisons that can be harvested by those who know how to do so. This
-        process requires 1 hour and an
+        Creatures</h2><p><strong>Source</strong>
+        @Source[PZO1140;pages=142]</p><p>Once a venomous creature is slain, its
+        venom sacs can be removed, allowing 1 or more doses of its venom to be
+        harvested for later use. In order to harvest venom, the creature must
+        have been dead for less than 24 hours. Every hour the source creature
+        has been dead reduces the lifespan of the harvested poison by an hour.
+        Removing venom sacs is a messy and timeconsuming process, requiring 10
+        minutes of work, access to surgical tools, and a container to store the
+        venom in. If proper surgical tools are not available, a dagger or other
+        light slashing weapon can be used, although this imposes a –2 penalty on
+        checks to harvest the venom. The harvester must succeed at a Survival
+        check (DC = 15 + the dead creature’s CR) in order to successfully
+        harvest poison. On a success, the harvester acquires a single dose of
+        the creature’s venom, plus 1 additional dose for every 5 by which the
+        result of this check exceeded the DC (to a maximum number of doses equal
+        to the creature’s Constitution modifier, minimum 1). Failing the check
+        causes all of the venom to be lost. Failure by 5 or more exposes the
+        harvester to 1d3 doses of the creature’s venom unless she has the poison
+        use class feature.</p><h1>Harvesting Poison from
+        Hazards</h1><p><strong>Source</strong>
+        @Source[PZO1140;pages=142]</p><p>Some hazards, such as poison oak and
+        spider vines, feature poisons that can be harvested by those who know
+        how to do so. This process requires 1 hour and an
         @Compendium[pf1.items.vsanawzysjtywomw]{alchemist's lab} or
         @Compendium[pf1.items.xkunfssqoyoupryi]{alchemy crafting kit}. If the
         harvester succeeds at a Survival check (DC = 15 + the hazard’s CR), she
         collects 1 dose of poison. Harvesting poison from a hazard in this way
         requires getting close enough to it to touch it, which may expose the
         harvester to the hazard’s effects.</p><h1>Making a
-        Fire</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9cro?Pathfinder-Player-Companion-Heroes-of-the-Wild">Heroes
-        of the Wild pg. 8</a><br />It is possible to make a fire even without
-        flint and steel or other fire-making tools. Finding suitable materials
-        to start a fire requires 10 minutes of effort and a successful DC 20
-        Survival check.</p><h1>Obscuring Tracks</h1><p><strong>Source</strong>
-        <a
-        href="http://paizo.com/products/btpy9cro?Pathfinder-Player-Companion-Heroes-of-the-Wild">Heroes
-        of the Wild pg. 8</a><br />You can use Survival to make your tracks more
-        difficult to follow. A successful DC 15 Survival check increases the DC
-        of following your tracks by 4. You can move at only half speed while
-        obscuring your tracks unless you increase the Survival check DC to do so
-        by 5. If you’re traveling in a group, for every creature beyond yourself
-        whose tracks you wish to obscure, increase the DC by an additional 1.
-        Large creatures count as two creatures for this purpose, and Huge
-        creatures count as four. You cannot conceal the tracks of groups
-        traveling with Gargantuan or larger creatures.</p><h1>Snares and Simple
-        Traps</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9cro?Pathfinder-Player-Companion-Heroes-of-the-Wild">Heroes
-        of the Wild pg. 8</a><br />As a normal part of using a Survival check to
-        get along in the wild, a character can make simple snares and deadfalls
-        to trap small game. Though not as robust or dangerous as ranger traps or
-        traps created using the
+        Fire</h1><p><strong>Source</strong> @Source[PZO9456;pages=8]</p><p>It is
+        possible to make a fire even without flint and steel or other
+        fire-making tools. Finding suitable materials to start a fire requires
+        10 minutes of effort and a successful DC 20 Survival
+        check.</p><h1>Obscuring Tracks</h1><p><strong>Source</strong>
+        @Source[PZO9456;pages=8]</p><p>You can use Survival to make your tracks
+        more difficult to follow. A successful DC 15 Survival check increases
+        the DC of following your tracks by 4. You can move at only half speed
+        while obscuring your tracks unless you increase the Survival check DC to
+        do so by 5. If you’re traveling in a group, for every creature beyond
+        yourself whose tracks you wish to obscure, increase the DC by an
+        additional 1. Large creatures count as two creatures for this purpose,
+        and Huge creatures count as four. You cannot conceal the tracks of
+        groups traveling with Gargantuan or larger creatures.</p><h1>Snares and
+        Simple Traps</h1><p><strong>Source</strong>
+        @Source[PZO9456;pages=8]</p><p>As a normal part of using a Survival
+        check to get along in the wild, a character can make simple snares and
+        deadfalls to trap small game. Though not as robust or dangerous as
+        ranger traps or traps created using the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft
         (traps)} skill, simple traps and snares can also be used against prey
         that is more dangerous than typical game.</p><p>Regardless of the nature
@@ -3857,20 +3774,20 @@ pages:
         trap has a 25% chance of becoming ineffective each day.</p><p>Characters
         who wish to create more effective traps should invest skill ranks in
         Craft (traps) or take the Learn Ranger Trap
-        feat.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 87</a><br />With sufficient ranks in Survival, you earn
-        the following.</p><p><strong>5 Ranks:</strong> You reduce all nonlethal
-        damage you take from heat, cold, starvation, or thirst by 1 point for
-        every 5 ranks you possess in Survival.</p><p><strong>10 Ranks:</strong>
-        You can track creatures that leave no tracks, including flying and
-        swimming creatures and creatures using trackless step or pass without
-        trace, taking a –20 penalty on your Survival check.</p><p><strong>15
-        Ranks:</strong> Once per day, you can spend 1 hour and attempt a DC 30
-        Survival check. Success grants you cold resistance or fire resistance 5
-        for 24 hours. You can share this with one ally for every 5 by which you
-        exceeded the check.</p><p><strong>20 Ranks:</strong> You take only a –10
-        penalty when tracking creatures that leave no tracks.</p>
+        feat.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Survival, you
+        earn the following.</p><p><strong>5 Ranks:</strong> You reduce all
+        nonlethal damage you take from heat, cold, starvation, or thirst by 1
+        point for every 5 ranks you possess in Survival.</p><p><strong>10
+        Ranks:</strong> You can track creatures that leave no tracks, including
+        flying and swimming creatures and creatures using trackless step or pass
+        without trace, taking a –20 penalty on your Survival
+        check.</p><p><strong>15 Ranks:</strong> Once per day, you can spend 1
+        hour and attempt a DC 30 Survival check. Success grants you cold
+        resistance or fire resistance 5 for 24 hours. You can share this with
+        one ally for every 5 by which you exceeded the check.</p><p><strong>20
+        Ranks:</strong> You take only a –10 penalty when tracking creatures that
+        leave no tracks.</p>
       format: 1
     title:
       level: 1
@@ -3884,14 +3801,13 @@ pages:
     sort: 2500000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 108</a><br />You know how to swim and can do so even in stormy
-        water.</p><p><strong>Check:</strong> Make a Swim check once per round
-        while you are in the water. Success means you may swim at up to half
-        your speed (as a full-round action) or at a quarter of your speed (as a
-        move action). If you fail by 4 or less, you make no progress. If you
-        fail by 5 or more, you go underwater.</p><p>If you are underwater,
+        <p><strong>Source</strong> @Source[PZO1110;pages=108]</p><p><em>You know
+        how to swim and can do so even in stormy
+        water.</em></p><p><strong>Check:</strong> Make a Swim check once per
+        round while you are in the water. Success means you may swim at up to
+        half your speed (as a full-round action) or at a quarter of your speed
+        (as a move action). If you fail by 4 or less, you make no progress. If
+        you fail by 5 or more, you go underwater.</p><p>If you are underwater,
         either because you failed a Swim check or because you are swimming
         underwater intentionally, you must hold your breath. You can hold your
         breath for a number of rounds equal to twice your Constitution score,
@@ -3923,19 +3839,18 @@ pages:
         provided that it swims in a straight line.</p><p>If you have the
         @Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a bonus
         on Swim checks (see
-        Feats).</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 87</a><br />With sufficient ranks in Swim, you earn the
-        following.</p><p><strong>5 Ranks:</strong> You gain a swim speed of 10
-        feet, but only in water with a Swim DC of 15 or lower.</p><p><strong>10
-        Ranks:</strong> You gain a swim speed (though you do not gain the +8
-        racial bonus on Swim checks) equal to your base speed in water with a
-        Swim DC of 15 or lower, or 10 feet in all other water.</p><p><strong>15
-        Ranks:</strong> You ignore the penalties for using slashing or
-        bludgeoning weapons underwater, as freedom of movement.</p><p><strong>20
-        Ranks:</strong> You gain a swim speed equal to your base speed in all
-        water. If you have both hands free, you gain a +8 racial bonus on Swim
-        checks.</p>
+        Feats).</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Swim, you earn
+        the following.</p><p><strong>5 Ranks:</strong> You gain a swim speed of
+        10 feet, but only in water with a Swim DC of 15 or
+        lower.</p><p><strong>10 Ranks:</strong> You gain a swim speed (though
+        you do not gain the +8 racial bonus on Swim checks) equal to your base
+        speed in water with a Swim DC of 15 or lower, or 10 feet in all other
+        water.</p><p><strong>15 Ranks:</strong> You ignore the penalties for
+        using slashing or bludgeoning weapons underwater, as freedom of
+        movement.</p><p><strong>20 Ranks:</strong> You gain a swim speed equal
+        to your base speed in all water. If you have both hands free, you gain a
+        +8 racial bonus on Swim checks.</p>
       format: 1
     title:
       level: 1
@@ -3949,21 +3864,20 @@ pages:
     sort: 2600000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/pathfinderRPG/v5748btpy88yj">PRPG Core Rulebook
-        pg. 108</a><br />You are skilled at activating magic items, even if you
-        are not otherwise trained in their use.</p><p><strong>Check:</strong>
-        You can use this skill to read a spell or to activate a magic item. Use
-        Magic Device lets you use a magic item as if you had the spell ability
-        or class features of another class, as if you were a different race, or
-        as if you were of a different alignment.</p><p>You make a Use Magic
-        Device check each time you activate a device such as a wand. If you are
-        using the check to emulate an alignment or some other quality in an
-        ongoing manner, you need to make the relevant Use Magic Device check
-        once per hour.</p><p>You must consciously choose which requirement to
-        emulate. That is, you must know what you are trying to emulate when you
-        make a Use Magic Device check for that purpose. The DCs for various
-        tasks involving Use Magic Device checks are summarized on the table
+        <p><strong>Source</strong> @Source[PZO1110;pages=108]</p><p><em>You are
+        skilled at activating magic items, even if you are not otherwise trained
+        in their use.</em></p><p><strong>Check:</strong> You can use this skill
+        to read a spell or to activate a magic item. Use Magic Device lets you
+        use a magic item as if you had the spell ability or class features of
+        another class, as if you were a different race, or as if you were of a
+        different alignment.</p><p>You make a Use Magic Device check each time
+        you activate a device such as a wand. If you are using the check to
+        emulate an alignment or some other quality in an ongoing manner, you
+        need to make the relevant Use Magic Device check once per
+        hour.</p><p>You must consciously choose which requirement to emulate.
+        That is, you must know what you are trying to emulate when you make a
+        Use Magic Device check for that purpose. The DCs for various tasks
+        involving Use Magic Device checks are summarized on the table
         below.</p><table><thead><tr><td>Task</td><td>Use Magic Device
         DC</td></tr></thead><tbody><tr><td>Activate
         blindly</td><td>25</td></tr><tr><td>Decipher a written spell</td><td>25
@@ -4040,27 +3954,25 @@ pages:
         of the item may attempt such a check.</p><p>If you have the
         @Compendium[pf1.feats.CLSsMyNmdcNAOUKC]{Magical Aptitude} feat, you gain
         a bonus on Use Magic Device checks (see Feats).</p><h1>Intentional
-        Mishap</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9l2w?Pathfinder-Player-Companion-Spymasters-Handbook">Spymaster's
-        Handbook pg. 8</a><br />You can intentionally cause a magic item to
-        produce a mishap.</p><p><strong>Check:</strong> You can cause a magic
-        item to have an intentional magic mishap, as if you had attempted to
-        activate it blindly and failed by 10 or more. The DC to produce an
-        intentional mishap is 30. If you succeed, you have some control over the
-        mishap. The item deals 2d6 points of damage to any one creature or
-        object that the item could have targeted if activated normally. You can
-        attempt to aim it, but if you select an invalid target, you take the
-        damage instead. If you fail the check by 9 or less, you create a normal
-        mishap you do not control. If you fail by 10 or more, nothing
+        Mishap</h1><p><strong>Source</strong> @Source[PZO9469;pages=8]</p><p>You
+        can intentionally cause a magic item to produce a
+        mishap.</p><p><strong>Check:</strong> You can cause a magic item to have
+        an intentional magic mishap, as if you had attempted to activate it
+        blindly and failed by 10 or more. The DC to produce an intentional
+        mishap is 30. If you succeed, you have some control over the mishap. The
+        item deals 2d6 points of damage to any one creature or object that the
+        item could have targeted if activated normally. You can attempt to aim
+        it, but if you select an invalid target, you take the damage instead. If
+        you fail the check by 9 or less, you create a normal mishap you do not
+        control. If you fail by 10 or more, nothing
         happens.</p><p><strong>Action:</strong> Attempting to create a mishap is
         like activating an item blindly, and requires a standard action during
         which you try out magic words or other appropriate
-        actions.</p><h1>Unchained</h1><p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25?Pathfinder-Roleplaying-Game-Pathfinder-Unchained">Pathfinder
-        Unchained pg. 87</a><br />With sufficient ranks in Use Magic Device, you
-        earn the following.</p><p><strong>5 Ranks:</strong> You can use the aid
-        another action to assist another creature’s Use Magic Device check by
-        attempting a check against the item’s Use Magic Device
+        actions.</p><h1>Unchained</h1><p><strong>Source</strong>
+        @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Use Magic
+        Device, you earn the following.</p><p><strong>5 Ranks:</strong> You can
+        use the aid another action to assist another creature’s Use Magic Device
+        check by attempting a check against the item’s Use Magic Device
         DC.</p><p><strong>10 Ranks:</strong> If you roll a natural 1 when
         activating an item, you take a –10 penalty on Use Magic Device checks
         with that item for 24 hours instead of being unable to activate it. This
@@ -4083,27 +3995,25 @@ pages:
     sort: 250000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25">Pathfinder Unchained pg.
-        48</a></p><p>You are skilled in the creative arts, following your
-        aesthetic sensibilities to bring to life the wonders of your
-        imagination. Like Craft, Perform, and Profession, Artistry is actually a
-        number of separate skills. You could have several Artistry skills, each
-        with its own ranks. The most common Artistry skills are choreography,
-        criticism, literature (including poetry), musical composition,
-        philosophy, and playwriting.</p><p>Like Craft, an Artistry skill is
-        focused on creating something. However, what it creates is not
-        necessarily a physical object; it could be a pattern or blueprint for an
-        item, or a better method for crafting a type of item. Thus, an Artistry
-        (musical composition) check could be used to create a new song, but the
-        important act of creation is the song itself, not the paper on which it
-        is written or even the performance. An artist is not necessarily a
-        skilled performer, though she might be. An artist’s province is the
-        creation of ideas and concepts, and the realization of those ideas in a
-        way that can be enjoyed by others and contribute to the broader culture
-        of the arts. Some art forms (such as painting or sculpture) skirt the
-        line between Artistry and Craft. It’s up to the GM to rule whether
-        certain Craft skills can be taken as Artistry skills
+        <p><strong>Source</strong> @Source[PZO1131;pages=48]</p><p>You are
+        skilled in the creative arts, following your aesthetic sensibilities to
+        bring to life the wonders of your imagination. Like Craft, Perform, and
+        Profession, Artistry is actually a number of separate skills. You could
+        have several Artistry skills, each with its own ranks. The most common
+        Artistry skills are choreography, criticism, literature (including
+        poetry), musical composition, philosophy, and playwriting.</p><p>Like
+        Craft, an Artistry skill is focused on creating something. However, what
+        it creates is not necessarily a physical object; it could be a pattern
+        or blueprint for an item, or a better method for crafting a type of
+        item. Thus, an Artistry (musical composition) check could be used to
+        create a new song, but the important act of creation is the song itself,
+        not the paper on which it is written or even the performance. An artist
+        is not necessarily a skilled performer, though she might be. An artist’s
+        province is the creation of ideas and concepts, and the realization of
+        those ideas in a way that can be enjoyed by others and contribute to the
+        broader culture of the arts. Some art forms (such as painting or
+        sculpture) skirt the line between Artistry and Craft. It’s up to the GM
+        to rule whether certain Craft skills can be taken as Artistry skills
         instead.</p><p><strong>Check:</strong> You can create works of art and
         try to earn a living by impressing possible patrons with your talent and
         ideas.</p><table><thead><tr><td>Artistry
@@ -4198,24 +4108,23 @@ pages:
     sort: 1550000
     text:
       content: >-
-        <p><strong>Source</strong> <a
-        href="http://paizo.com/products/btpy9c25">Pathfinder Unchained pg.
-        50</a></p><p>You possess a specialized area of knowledge, generally
-        narrower than that of a full-fledged scholar. Lore acts as a catchall
-        skill for information, similar to how Craft handles artisanal skills and
-        Profession handles professional skills. The category of a Lore skill can
-        vary widely from that of another Lore skill. It could be regional (such
-        as a city or country), about a discipline (such as cryptography), or
-        related to a narrow set of people (such as famous musicians). The scope
-        of region-based Lore skills can also refer to specific subcategories,
-        such as taverns in a particular region.</p><p>A Lore skill must be
-        narrow—far narrower than the most relevant Knowledge skill. The broader
-        the scope of a given category of Lore, the shallower your knowledge is
-        on that topic. If you know about taverns in a wide region, you know less
-        about each of them than you would if you had Lore in taverns of a
-        specific city. Lore skills normally can’t be used to identify monsters
-        the way Knowledge skills can, unless they refer to a specific type of
-        monster (such as owlbears or vampires). If Lore involves a common, broad
+        <p><strong>Source</strong> @Source[PZO1131;pages=50]</p><p>You possess a
+        specialized area of knowledge, generally narrower than that of a
+        full-fledged scholar. Lore acts as a catchall skill for information,
+        similar to how Craft handles artisanal skills and Profession handles
+        professional skills. The category of a Lore skill can vary widely from
+        that of another Lore skill. It could be regional (such as a city or
+        country), about a discipline (such as cryptography), or related to a
+        narrow set of people (such as famous musicians). The scope of
+        region-based Lore skills can also refer to specific subcategories, such
+        as taverns in a particular region.</p><p>A Lore skill must be narrow—far
+        narrower than the most relevant Knowledge skill. The broader the scope
+        of a given category of Lore, the shallower your knowledge is on that
+        topic. If you know about taverns in a wide region, you know less about
+        each of them than you would if you had Lore in taverns of a specific
+        city. Lore skills normally can’t be used to identify monsters the way
+        Knowledge skills can, unless they refer to a specific type of monster
+        (such as owlbears or vampires). If Lore involves a common, broad
         category of race or monster, it needs to be more specific. Lore (elves)
         would be too broad, as would Lore
         (dragons).</p><p><strong>Check:</strong> Lore skills use the same DC
