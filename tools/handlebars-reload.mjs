@@ -1,4 +1,4 @@
-import path from "node:path";
+import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 import { removePrefix } from "./foundry-config.mjs";

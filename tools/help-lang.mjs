@@ -6,10 +6,9 @@ import yargs from "yargs";
 
 import { mkdir, readdir, readJSON } from "./lib.mjs";
 
-const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
 const __filename = url.fileURLToPath(import.meta.url);
-const langDist = path.resolve(__dirname, "../public/lang");
-const langSource = path.resolve(__dirname, "../lang");
+const langDist = "public/lang";
+const langSource = "lang";
 
 // Only handle commands if this script was executed directly
 if (process.argv[1] === __filename) {
@@ -125,7 +124,7 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
 
     const filePath = path.join(langDist, fileName);
     logger.info(`Writing ${filePath}`);
-    await fsp.writeFile(filePath, JSON.stringify(rawJson, { spaces: 2 }));
+    await fsp.writeFile(filePath, JSON.stringify(rawJson, null, 2));
     return { language, content: rawJson };
   } catch (e) {
     const error = new LanguageFileError(`Error writing ${fileName}: ${e.message}`, {

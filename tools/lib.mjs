@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import fs from "node:fs";
-import path from "node:path";
+import path from "node:path/posix";
 
 /**
  * Create folder. Ignore errors from it already existing.

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import git from "simple-git";
-import path from "node:path";
+import path from "node:path/posix";
 
 import { readJSONSync } from "./lib.mjs";
 
@@ -49,14 +49,13 @@ import { readJSONSync } from "./lib.mjs";
  * @returns {Promise<ChangelogData>} Changelog data
  */
 async function getChangelogData() {
-  const base = path.resolve(new URL(".", import.meta.url).pathname, "..");
-  const changelogsDir = `${base}/changelogs/`;
-  const unreleasedChangelogsDir = `${changelogsDir}unreleased/`;
+  const changelogsDir = "changelogs";
+  const unreleasedChangelogsDir = path.join(changelogsDir, "unreleased");
   const paths = {
     changelogsDir,
     unreleasedChangelogsDir,
-    changelog: `${base}/CHANGELOG.md`,
-    defaultConfig: `${base}/changelogs/config.json`,
+    changelog: "CHANGELOG.md",
+    defaultConfig: "changelogs/config.json",
   };
 
   const gitBranch = await git().silent(true).raw(["symbolic-ref", "--short", "HEAD"]);
@@ -95,12 +94,10 @@ export async function releaseLog(newVersion) {
     let changelog;
 
     if (fs.existsSync(paths.changelog)) {
-      changelog = fs.readFileSync(paths.changelog, "utf8");
+      changelog = fs.readFileSync(paths.changelog);
       const match = changelog.toString().match(/((.|\s)+?){1}((## (.|\s)+))/);
       beginningText = match[1];
       endText = match[3];
-    } else {
-      beginningText = fs.readFileSync("CHANGELOG.md", "utf8");
     }
 
     const hasUnreleasedDir = fs.existsSync(paths.unreleasedChangelogsDir);
@@ -108,7 +105,7 @@ export async function releaseLog(newVersion) {
 
     const { changelogs, formatErrors } = changelogFiles.reduce(
       (acc, file) => {
-        const content = readJSONSync(`${paths.unreleasedChangelogsDir}${file}`);
+        const content = readJSONSync(path.join(paths.unreleasedChangelogsDir, file));
         const error = checkJsonFormat(content, config.types);
         if (error === "") acc.changelogs.push(content);
         else acc.formatErrors.push(`${file}: ${error}`);
@@ -152,12 +149,13 @@ export async function releaseLog(newVersion) {
     const text = `${beginningText}${formattedChangelogs}${endText}`;
 
     fs.writeFileSync(paths.changelog, text);
-    console.info(`${formattedChangelogs}\nappended in /CHANGELOG.md`);
+    console.info(`${formattedChangelogs}\nappended in CHANGELOG.md`);
 
     // delete JSON changelog files
     changelogFiles.forEach((file) => {
-      fs.accessSync(`${paths.unreleasedChangelogsDir}${file}`);
-      fs.unlinkSync(`${paths.unreleasedChangelogsDir}/${file}`);
+      const path = path.join(paths.unreleasedChangelogsDir, file);
+      fs.accessSync(path);
+      fs.unlinkSync(path);
     });
   } catch (error) {
     console.info(error);

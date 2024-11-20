@@ -8,24 +8,26 @@ import url from "node:url";
 
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+import fsp from "node:fs/promises";
 import fs from "node:fs";
 
 import { mkdir, readJSONSync } from "./lib.mjs";
 
 import { FOUNDRY_CONFIG } from "./foundry-config.mjs";
 
-const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
 const __filename = url.fileURLToPath(import.meta.url);
-const resolve = (...args) => path.resolve(__dirname, "..", ...args);
 
 // Configuration
+
+const JSCONFIG_TEMPLATE_PATH = "jsconfig.template.json";
 
 /**
  * The directory that will be linked in Foundry's data directory.
  *
  * @type {string}
  */
-const DIST_DIRECTORY = path.resolve(__dirname, "../dist");
+const DIST_DIRECTORY = path.resolve("dist");
+console.log("Build directory:", DIST_DIRECTORY);
 
 /**
  * The type of Foundry package of this project
@@ -74,11 +76,10 @@ if (process.argv[1] === __filename) {
  * Get the template for the `jsconfig.json` file from `jsconfig.template.json`.
  */
 function getJsConfigTemplate() {
-  const templatePath = resolve("jsconfig.template.json");
-  if (!fs.existsSync(templatePath)) {
-    throw new Error(`Could not find jsconfig.json.template at ${templatePath}`);
+  if (!fs.existsSync(JSCONFIG_TEMPLATE_PATH)) {
+    throw new Error(`Could not find jsconfig.json.template at ${JSCONFIG_TEMPLATE_PATH}`);
   } else {
-    return readJSONSync(templatePath);
+    return readJSONSync(JSCONFIG_TEMPLATE_PATH);
   }
 }
 
@@ -87,10 +88,10 @@ function getJsConfigTemplate() {
  */
 function getDataPath() {
   if (FOUNDRY_CONFIG?.dataPath) {
-    if (!fs.existsSync(path.resolve(FOUNDRY_CONFIG.dataPath))) {
+    if (!fs.existsSync(FOUNDRY_CONFIG.dataPath)) {
       throw new Error("User data path invalid, no Data directory found");
     }
-    return path.resolve(FOUNDRY_CONFIG.dataPath);
+    return FOUNDRY_CONFIG.dataPath;
   } else {
     throw new Error(`No user data path defined in foundryconfig.json`);
   }
@@ -101,7 +102,7 @@ function getDataPath() {
  */
 function getAppPath() {
   if (FOUNDRY_CONFIG?.appPath) {
-    if (!fs.existsSync(path.resolve(FOUNDRY_CONFIG.appPath))) {
+    if (!fs.existsSync(FOUNDRY_CONFIG.appPath)) {
       throw new Error("App path invalid, no app directory found");
     }
     return path.resolve(FOUNDRY_CONFIG.appPath);
@@ -114,10 +115,10 @@ function getAppPath() {
  * Get the name/id of the package based on its manifest file.
  */
 function getPackageName() {
-  if (!fs.existsSync(resolve("public", `${PACKAGE_TYPE}.json`))) {
+  if (!fs.existsSync(path.join("public", `${PACKAGE_TYPE}.json`))) {
     throw new Error(`Could not find ${PACKAGE_TYPE}.json`);
   }
-  const manifest = readJSONSync(resolve("public", `${PACKAGE_TYPE}.json`));
+  const manifest = readJSONSync(path.join("public", `${PACKAGE_TYPE}.json`));
   const name = manifest.id || manifest.name;
   if (!name) {
     throw new Error(`Could not find name in ${PACKAGE_TYPE}.json`);
@@ -135,11 +136,11 @@ async function linkPackage(clean) {
 
   if (clean) {
     console.log(`Removing link to built package at ${linkDirectory}.`);
-    await fs.remove(linkDirectory);
+    await fsp.remove(linkDirectory);
   } else if (!fs.existsSync(linkDirectory)) {
     console.log(`Linking built package to ${linkDirectory}.`);
     await mkdir(path.resolve(linkDirectory, ".."));
-    await fs.symlink(DIST_DIRECTORY, linkDirectory);
+    await fsp.symlink(DIST_DIRECTORY, linkDirectory);
   }
 }
 
@@ -157,16 +158,16 @@ async function generateJsConfig() {
   }
 
   console.log(`Writing ${JS_CONFIG_FILE}`);
-  await fs.writeFile(resolve(JS_CONFIG_FILE), JSON.stringify(content, { spaces: 2 }), () => {});
+  await fsp.writeFile(JS_CONFIG_FILE, JSON.stringify(content, null, 2), () => {});
 }
 
 /** Remove the jsconfig.json file if it exists */
 async function cleanJsConfig() {
-  if (!fs.existsSync(resolve(JS_CONFIG_FILE))) {
+  if (!fs.existsSync(JS_CONFIG_FILE)) {
     console.log(`${JS_CONFIG_FILE} does not exist, no need to clean.`);
     return;
   }
 
   console.log(`Removing ${JS_CONFIG_FILE}.`);
-  await fs.remove(resolve(JS_CONFIG_FILE));
+  await fsp.remove(JS_CONFIG_FILE);
 }

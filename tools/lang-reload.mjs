@@ -1,4 +1,5 @@
-import path from "node:path";
+import path from "node:path/posix";
+
 import { buildLanguageFiles, buildLanguageFile } from "./help-lang.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
@@ -15,8 +16,6 @@ let logger;
 
 const ac = new AbortController();
 
-const resolve = (root) => (target) => path.resolve(root, target);
-
 /**
  * A plugin that watches the `lang` and `help` directories for changes, triggering a hot reload within Foundry
  *
@@ -31,11 +30,10 @@ export default function langReload() {
 
     async configResolved(config) {
       logger = new ViteLoggerPF(config.logger);
-      // Set up watcher
-      const resolveRoot = resolve(config.root);
 
-      watcherJson = new Watcher(resolveRoot("lang"), /\.json$/i, { signal: ac.signal });
-      watcherMD = new Watcher(resolveRoot("help"), /\.md$/i, { signal: ac.signal });
+      // Set up watcher
+      watcherJson = new Watcher("lang", /\.json$/i, { signal: ac.signal });
+      watcherMD = new Watcher("help", /\.md$/i, { signal: ac.signal });
 
       const fileHandler = async (file) => {
         /** @type {string} */

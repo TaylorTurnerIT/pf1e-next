@@ -1,4 +1,4 @@
-import path from "node:path";
+import path from "node:path/posix";
 import url from "node:url";
 
 import { defineConfig } from "vite";
@@ -11,17 +11,6 @@ import handlebarsReload from "./tools/handlebars-reload.mjs";
 import langReload from "./tools/lang-reload.mjs";
 import forceMinifyEsm from "./tools/minify.mjs";
 
-const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
-/**
- * Returns an absolute path
- *
- * @param {string} relativePath - A path relative to the project root
- * @returns {string} An absolute path
- */
-function resolve(relativePath) {
-  return path.resolve(__dirname, relativePath);
-}
-
 const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "help"];
 
 const config = defineConfig(({ command, mode }) => {
@@ -30,7 +19,7 @@ const config = defineConfig(({ command, mode }) => {
   return {
     root: ".",
     base: resolveUrl("systems/pf1/"),
-    publicDir: resolve("public"),
+    publicDir: "public",
     server: {
       port: 30001,
       open: FOUNDRY_CONFIG.openBrowser,
@@ -45,7 +34,7 @@ const config = defineConfig(({ command, mode }) => {
     build: {
       minify: false,
       target: "es2022",
-      outDir: resolve("dist"),
+      outDir: "dist",
       emptyOutDir: true,
       sourcemap: true,
       rollupOptions: {
@@ -65,7 +54,7 @@ const config = defineConfig(({ command, mode }) => {
       reportCompressedSize: true,
       lib: {
         name: "pf1",
-        entry: resolve("pf1.mjs"),
+        entry: "pf1.mjs",
         formats: ["es"],
         fileName: () => "pf1.js",
       },
@@ -83,7 +72,7 @@ const config = defineConfig(({ command, mode }) => {
     },
     plugins: [
       tsconfigPaths({
-        root: resolve("."),
+        root: path.resolve("."),
         projects: ["jsconfig.json"],
       }),
       forceMinifyEsm(),
@@ -91,7 +80,7 @@ const config = defineConfig(({ command, mode }) => {
         sourcemap: true,
         template: "treemap",
       }),
-      copy({ targets: [{ src: COPY_FILES, dest: resolve("dist") }], hook: "writeBundle" }),
+      copy({ targets: [{ src: COPY_FILES, dest: path.resolve("dist") }], hook: "writeBundle" }),
       handlebarsReload(),
       langReload(),
     ],

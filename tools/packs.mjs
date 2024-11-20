@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import fs from "node:fs";
-import path from "node:path";
+import path from "node:path/posix";
 import url from "node:url";
 import yargs from "yargs";
 import { Listr } from "listr2";
@@ -15,10 +15,11 @@ import { ViteLoggerPF } from "./vite-logger.mjs";
 import { mkdir, readJSONSync } from "./lib.mjs";
 
 const logger = new ViteLoggerPF(console);
-const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
 const __filename = url.fileURLToPath(import.meta.url);
-const PACK_SRC = "../packs";
-const PACK_CACHE = "../public/packs";
+const PACK_SRC = "packs";
+const PACK_CACHE = "public/packs";
+const PACK_DIST = "dist/packs";
+
 /**
  * Arrays of dot paths exempt from data trimming; `system.` is implied, as only system data is trimmed.
  * This should include paths to any objects that can contain arbitrary (i.e. not in template) properties.
@@ -58,21 +59,21 @@ const manifest = loadManifest();
  * @param {...string} file - String path segments
  * @returns {string} The resolved path
  */
-const resolveSource = (...file) => path.resolve(__dirname, PACK_SRC, ...file);
+const resolveSource = (...file) => path.join(PACK_SRC, ...file);
 /**
  * Helper function that resolves a path from the pack cache directory
  *
  * @param {...string} file - String path segments
  * @returns {string} The resolved path
  */
-const resolveCache = (...file) => path.resolve(__dirname, PACK_CACHE, ...file);
+const resolveCache = (...file) => path.join(PACK_CACHE, ...file);
 /**
  * Helper function that resolves a path from the pack dist directory
  *
  * @param {...string} file - String path segments
  * @returns {string} The resolved path
  */
-const resolveDist = (...file) => path.resolve(__dirname, "../dist/packs", ...file);
+const resolveDist = (...file) => path.join(PACK_DIST, ...file);
 
 // Only handle commands if this script was executed directly
 if (process.argv[1] === __filename) {
@@ -103,7 +104,7 @@ if (process.argv[1] === __filename) {
  * @returns {object} The document templates object, merged with their respective templates.
  */
 function loadDocumentTemplates() {
-  const templates = readJSONSync(path.resolve(__dirname, "../public/template.json"));
+  const templates = readJSONSync("public/template.json");
 
   for (const doc of Object.values(templates)) {
     if (doc.types) delete doc.types;
@@ -131,7 +132,7 @@ function loadDocumentTemplates() {
  * @returns {object} The system manifest file as an object.
  */
 function loadManifest() {
-  return readJSONSync(path.resolve(__dirname, "../public/system.json"));
+  return readJSONSync("public/system.json");
 }
 
 /**
@@ -219,8 +220,10 @@ async function extractPacks(packNames = [], options = {}) {
  */
 async function extractPack(packName, options = {}) {
   // This db directory in PACK_SRC
-  const directory = resolveSource(path.basename(packName));
-  if (!fs.existsSync(resolveDist(packName))) throw new Error(`${packName} does not exist`);
+  const baseName = packName;
+  const sourcePath = resolveSource(baseName);
+  const distPath = resolveDist(baseName);
+  if (!fs.existsSync(distPath)) throw new Error(`${packName} does not exist`);
 
   // Index of already existing files, to be checked for files not touched with this extraction
   const filesBefore = [];
@@ -228,12 +231,12 @@ async function extractPack(packName, options = {}) {
   /** @type {Map<string, Set<string>>} */
   const ids = new Map();
   let isFirstExtraction = false;
-  if (!fs.existsSync(directory)) {
+  if (!fs.existsSync(sourcePath)) {
     isFirstExtraction = true;
-    await mkdir(directory);
+    await mkdir(sourcePath);
   } else {
-    for (const curFile of fs.readdirSync(directory)) {
-      filesBefore.push(resolveSource(directory, curFile));
+    for (const curFile of fs.readdirSync(sourcePath)) {
+      filesBefore.push(path.join(sourcePath, curFile));
     }
   }
 
@@ -244,13 +247,13 @@ async function extractPack(packName, options = {}) {
   });
   if (!packData) logger.warn(`No data found for package ${packName} within the system manifest.`);
 
-  await fvtt.extractPack(resolveDist(packName), resolveSource(directory), {
+  await fvtt.extractPack(distPath, sourcePath, {
     transformEntry: (entry) => sanitizePackEntry(entry, packData?.type),
     transformName: (entry) => {
       const filename = `${utils.sluggify(entry.name)}.${entry._id}.yaml`;
 
       // Abuse the callback to avoid having to read and parse the file later
-      const file = resolveSource(directory, filename);
+      const file = path.join(sourcePath, filename);
       touchedFiles.push(file);
       if (ids.has(entry._id)) ids.get(entry._id).add(file);
       else ids.set(entry._id, new Set([file]));
@@ -263,14 +266,14 @@ async function extractPack(packName, options = {}) {
     },
   });
 
-  const filesAfter = fs.readdirSync(directory).map((f) => resolveSource(directory, f));
+  const filesAfter = fs.readdirSync(sourcePath).map((f) => path.join(sourcePath, f));
 
   // Find all untouched files whose IDs could not be retrieved while extracting
   await Promise.all(
     filesAfter
       .filter((f) => f.endsWith("yaml") && !touchedFiles.includes(f))
       .map(async (file) => {
-        const content = await fsp.readFile(file, "utf-8");
+        const content = await fsp.readFile(file);
         const parsed = yaml.load(content);
         const { _key, _id } = parsed;
         const idFromKey = _key?.split("!").at(-1);
@@ -655,7 +658,7 @@ async function compileAllPacks() {
  * @returns {Promise<void>}
  */
 async function compilePack(name) {
-  logger.info(`Creating pack ${resolveCache(name)}`);
+  logger.info(`Creating pack: ${name}`);
   const cachePath = resolveCache(name);
   if (fs.existsSync(cachePath)) await fsp.rm(cachePath, { recursive: true });
   return fvtt.compilePack(resolveSource(name), cachePath, { yaml: true });
