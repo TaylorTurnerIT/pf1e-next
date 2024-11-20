@@ -68,21 +68,21 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @static
    * @param {Event} event - Triggering event
+   * @param {Element} button - Source button
    */
-  static async _runMigration(event) {
+  static async _runMigration(event, button) {
     const unlock = this.unlock ?? false;
     const fast = !this.reprocess;
 
     /** @type {Element} */
-    const el = event.target.closest("[data-action]");
-    if (el.disabled) return;
+    if (button.disabled) return;
 
-    el.classList.remove("finished");
-    el.disabled = true;
-    el.classList.add("active");
+    button.classList.remove("finished");
+    button.disabled = true;
+    button.classList.add("active");
 
-    const target = el.dataset.target;
-    const top = el.closest(".window-content").getBoundingClientRect().top + 20;
+    const target = button.dataset.target;
+    const top = button.closest(".window-content").getBoundingClientRect().top + 20;
 
     switch (target) {
       case "world":
@@ -102,9 +102,9 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     this.element.querySelector(".form-body").classList.remove("migrating");
-    el.disabled = false;
-    el.classList.remove("active");
-    el.classList.add("finished");
+    button.disabled = false;
+    button.classList.remove("active");
+    button.classList.add("finished");
   }
 
   /* -------------------------------------------- */
