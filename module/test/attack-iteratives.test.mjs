@@ -73,7 +73,7 @@ export const registerAttackIterativesTests = () => {
   quench.registerBatch(
     "pf1.attacks.iteratives",
     async (context) => {
-      const { describe, it, expect, before, after } = context;
+      const { describe, it, expect, before } = context;
 
       let unarmed;
       let actor;

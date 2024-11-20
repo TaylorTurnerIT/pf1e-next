@@ -378,7 +378,8 @@ export class ItemPhysicalPF extends ItemPF {
    * @returns {number} The item's value
    */
   getValue({
-    recursive = true,
+    // eslint-disable-next-line no-unused-vars
+    recursive = true, // Not used by all types, so unused in this base implementation
     sellValue = 0.5,
     inLowestDenomination = false,
     forceUnidentified = false,
@@ -386,8 +387,6 @@ export class ItemPhysicalPF extends ItemPF {
     identical = false,
     maximized = false,
   } = {}) {
-    if (single) recursive = false;
-
     const hasFiniteCharges = this.hasFiniteCharges;
     const maxChargesValue = hasFiniteCharges ? this.maxCharges : 0;
     const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;

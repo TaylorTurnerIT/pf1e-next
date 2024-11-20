@@ -1,11 +1,10 @@
 /**
  * Handle custom roll command
  *
- * @param {string} command
- * @param {string} message
- * @param {string} comment
- * @param {object} options
- * @returns {ChatMessage}
+ * @param {string} command - Command
+ * @param {string} message - Message
+ * @param {string} comment - Comment
+ * @param {object} options - Additional options
  */
 export async function command(command, message, comment, options) {
   command = command.toUpperCase();
@@ -56,6 +55,14 @@ export async function command(command, message, comment, options) {
   }
 }
 
+/**
+ * `chatMessage` hook event handler.
+ *
+ * @param {ChatLog} app - Chat log
+ * @param {string} msg - Chat message
+ * @param {object} options - Options
+ * @returns {boolean|void} - False if processing is to stop. Nothing otherwise.
+ */
 function handleChatInput(app, msg, options) {
   if (/^\/(h|heal|d|damage)/i.test(msg)) {
     try {

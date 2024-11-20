@@ -141,12 +141,14 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
 }
 
 /**
+ * `sizeReach()` roll function handler.
+ *
  * Return reach information for defined size and stature.
  *
  * @param {string|number} [size="M"] PF1.sizeChart key or offset
  * @param {boolean} [reach=false] Reach weapon
  * @param {"tall"|"long"} [stature="tall"] Character stature
- * @returns {NumericTerm[]}
+ * @returns {number} -
  */
 export const sizeReach = (size = "M", reach = false, stature = "tall") => {
   if (typeof size === "number") size = Object.values(pf1.config.sizeChart)[size];
@@ -156,14 +158,14 @@ export const sizeReach = (size = "M", reach = false, stature = "tall") => {
 };
 
 /**
- * For use with roll formulas.
+ * `sizeRoll()` roll function handler.
  *
  * @internal
  * @param {number} count - Number of dice
  * @param {number} sides - Number of sides
  * @param {number|string} target - Target size
  * @param {number|string} initial - Initial size
- * @returns {number}
+ * @returns {number} - Ignore. Placeholder number.
  */
 function sizeRollFn(count, sides, target, initial) {
   /** @type {Die[]|NumericTerm[]} */
@@ -186,6 +188,7 @@ function sizeRollFn(count, sides, target, initial) {
 /**
  * `if-else` roll function
  *
+ * Syntax:
  * ifelse(condition, if-true, if-else)
  *
  * @example
@@ -193,10 +196,10 @@ function sizeRollFn(count, sides, target, initial) {
  * ifelse(@powerAttackPenalty, 4, 0)
  * ```
  *
- * @param {*} condition
- * @param {*} ifTrue
- * @param {*} ifFalse
- * @returns
+ * @param {*} condition - Condition
+ * @param {*} ifTrue - Result if condition is true
+ * @param {*} ifFalse - Result if condition is false
+ * @returns {number} - Result
  */
 function ifelse(condition, ifTrue, ifFalse) {
   return condition ? ifTrue : ifFalse;
@@ -205,11 +208,11 @@ function ifelse(condition, ifTrue, ifFalse) {
 /**
  * `if` roll function
  *
- * Alias for ifelse()
+ * Alias for ifelse() with last parameter defaulting to 0.
  *
- * @param {*} condition
- * @param {*} ifTrue
- * @returns
+ * @param {*} condition - Condition
+ * @param {*} ifTrue - Result if condition is true
+ * @returns {number} - Result
  */
 function _if(condition, ifTrue) {
   return ifelse(condition, ifTrue, 0);
@@ -218,6 +221,7 @@ function _if(condition, ifTrue) {
 /**
  * `lookup` roll function
  *
+ * Syntax:
  * lookup(condition, fallback, ...results)
  *
  * @example
@@ -226,10 +230,10 @@ function _if(condition, ifTrue) {
  * lookup(@cl, 0, 3, 2, 1)
  * ```
  *
- * @param {number} condition
- * @param {number} fallback
- * @param  {...any} results
- * @returns
+ * @param {number} condition - Condition
+ * @param {number} fallback - Fallback if the condition goes out of range
+ * @param  {...any} results - Potential results
+ * @returns {number} - Result
  */
 function lookup(condition, fallback, ...results) {
   // TODO: mark die terms disabled that are not in the end result

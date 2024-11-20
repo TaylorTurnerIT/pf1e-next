@@ -38,8 +38,8 @@ export class TokenHUDPF extends TokenHUD {
   /**
    * Add quick action buttons to token HUD.
    *
-   * @param {TokenHUD} app
-   * @param {Element} html
+   * @param {TokenHUD} app - HUD app
+   * @param {Element} html - HUD element
    */
   async addQuickActions(app, html) {
     const token = app.object;
@@ -66,8 +66,7 @@ export class TokenHUDPF extends TokenHUD {
   /**
    * Add listeners to token HUD quick action element.
    *
-   * @param {DocumentFragment} html Quick actions element
-   * @param {Token} token - Associated token
+   * @param {DocumentFragment} html - Quick actions element
    */
   addQuickActionListeners(html) {
     const showReach = game.settings.get("pf1", "performance").reachLimit >= 10;

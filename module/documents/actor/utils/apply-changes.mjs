@@ -1,9 +1,9 @@
 import { RollPF } from "@dice/roll.mjs";
 
 /**
- * @param {pf1.documents.actor.ActorPF} actor
- * @param {object} [options]
- * @param {boolean} [options.simple]
+ * @param {pf1.documents.actor.ActorPF} actor - Actor to apply changes to
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.simple] - Process only simple changes
  */
 export const applyChanges = (actor, { simple = false } = {}) => {
   actor.changeOverrides = {};
@@ -67,7 +67,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
 
     const flats = change.getTargets(actor);
     for (const f of flats) {
-      if (!actor.changeOverrides[f]) actor.changeOverrides[f] = createOverride();
+      actor.changeOverrides[f] ??= createOverride();
     }
 
     change._safeApplyChange(actor, flats, { applySourceInfo: false });
@@ -94,6 +94,11 @@ export const applyChanges = (actor, { simple = false } = {}) => {
   if (!simple) finalizeSkills(actor);
 };
 
+/**
+ * Create override structure
+ *
+ * @returns {object} - Override base structure
+ */
 function createOverride() {
   const result = {
     add: {},
@@ -123,7 +128,7 @@ const getSortChangePriority = (actor) => {
 };
 
 /**
- * @param {Actor} actor
+ * @param {Actor} actor - Actor to get data from
  * @param {BuffTarget} target Target (e.g. "ac" or "skills")
  * @param {ModifierType} modifierType Type (e.g. "profane", "untyped", or "dodge"). If undefined, all valid targets will be returned.
  * @param {number} [value]  Value, if known
@@ -659,7 +664,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
  *
  * @param {ActorPF} actor - Actor
  * @param {ItemPF[]} allClasses - All classes from the actor
- * @param changes - Changes
+ * @param {ItemChange[]} changes - Changes
  */
 function calculateHealth(actor, allClasses, changes) {
   // Categorize classes
@@ -779,8 +784,7 @@ function calculateHealth(actor, allClasses, changes) {
    * @param {ItemPF[]} sources - Health source classes
    * @param {object} config - Configuration for this class type
    * @param {boolean} config.auto - Automatic health enabled
-   * @param config
-   * @param state
+   * @param {object} state - State tracker for auto health
    */
   function computeHealth(sources, config, state) {
     if (config.auto) {
@@ -807,9 +811,10 @@ function calculateHealth(actor, allClasses, changes) {
 }
 
 /**
+ * Add default changes to a PC actor
  *
- * @param {Actor} actor
- * @param {ItemChange[]} changes
+ * @param {Actor} actor - Actor to work with
+ * @param {ItemChange[]} changes - Changes
  */
 export function addDefaultChanges(actor, changes) {
   const system = actor.system;
@@ -1416,7 +1421,7 @@ export function addDefaultChanges(actor, changes) {
 /**
  * Set actor skill baseline values.
  *
- * @param actor
+ * @param {Actor} actor - Actor to work on
  */
 function resetSkills(actor) {
   const system = actor.system;
@@ -1450,7 +1455,7 @@ function resetSkills(actor) {
 /**
  * Finalize actor skill values.
  *
- * @param actor
+ * @param {Actor} actor - Actor to work on
  */
 function finalizeSkills(actor) {
   const system = actor.system;
@@ -1467,21 +1472,35 @@ function finalizeSkills(actor) {
     skill.mod += abilityModifier - acpPenalty;
   };
 
-  for (const [skillKey, skill] of Object.entries(skills)) {
+  for (const skill of Object.values(skills)) {
     if (!skill) continue;
     finalizeSkill(skill);
-    for (const [subSkillKey, subSkill] of Object.entries(skill.subSkills || {})) {
+    for (const subSkill of Object.values(skill.subSkills || {})) {
       if (!subSkill) continue;
       finalizeSkill(subSkill);
     }
   }
 }
 
+/**
+ * Initialize source info structure and retrieve it
+ *
+ * @param {object} obj  - Source info base structure
+ * @param {string} key - Data path
+ * @returns {object} - Target source info structure
+ */
 export function getSourceInfo(obj, key) {
   obj[key] ??= { negative: [], positive: [] };
   return obj[key];
 }
 
+/**
+ * @param {object} obj - Source info base
+ * @param {string} key - Data path
+ * @param {string} name - Name to find
+ * @param {*} value - Value to set
+ * @param {boolean} [positive=true] - Is this positive or negative source
+ */
 export function setSourceInfoByName(obj, key, name, value, positive = true) {
   const target = positive ? "positive" : "negative";
   const sourceInfo = getSourceInfo(obj, key)[target];
@@ -1497,7 +1516,7 @@ export function setSourceInfoByName(obj, key, name, value, positive = true) {
 
 /**
  * @param {ItemChange[]} changes - An array containing all changes to check. Must be called after they received a value (by ItemChange.applyChange)
- * @param {object} [options]
+ * @param {object} [options] - Additional options
  * @param {boolean} [options.ignoreTarget] - Whether to only check for modifiers such as enhancement, insight (true) or whether the target (AC, weapon damage) is also important (false)
  * @returns {ItemChange[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */

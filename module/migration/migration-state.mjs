@@ -36,10 +36,10 @@ export class MigrationState {
   }
 
   /**
-   * @param {string} category
-   * @param {string} label
-   * @param {boolean} isNumber
-   * @returns {MigrationCategory}
+   * @param {string} category - Category ID
+   * @param {string} label - Display label
+   * @param {boolean} isNumber - Does the category track a number
+   * @returns {MigrationCategory} - Created category
    */
   createCategory(category, label, isNumber) {
     const mc = new MigrationCategory(category, label, isNumber, this);

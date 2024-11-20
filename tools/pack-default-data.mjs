@@ -132,7 +132,7 @@ export function getActionDefaultData() {
 /**
  * Return the default data for an `ItemChange` component, akin to the template data used for documents like `Item` and `Actor`.
  *
- * @returns {object}}
+ * @returns {object} - Default change data
  */
 export function getChangeDefaultData() {
   return {
@@ -146,6 +146,9 @@ export function getChangeDefaultData() {
   };
 }
 
+/**
+ * @returns {object} - Token default data
+ */
 export function getTokenDefaultData() {
   return {
     actorLink: false,

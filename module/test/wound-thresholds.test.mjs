@@ -1,8 +1,11 @@
+/**
+ * Wound Threshold tests
+ */
 export function registerWoundThresholdsTests() {
   quench.registerBatch(
     "pf1.actor.woundThresholds",
     (context) => {
-      const { describe, it, expect, before, after, assert } = context;
+      const { describe, it, expect, before, after } = context;
 
       // Critical condition modifier
       const critMod = -3;

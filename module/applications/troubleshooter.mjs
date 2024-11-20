@@ -67,7 +67,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @static
-   * @param {Event} event
+   * @param {Event} event - Triggering event
    */
   static async _runMigration(event) {
     const unlock = this.unlock ?? false;
@@ -111,9 +111,9 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @static
-   * @param {Event} event
+   * @param {Event} _event - Triggering event
    */
-  static _openHelp(event) {
+  static _openHelp(_event) {
     pf1.applications.helpBrowser.openUrl("Help/Home");
   }
   /* -------------------------------------------- */
@@ -144,11 +144,11 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @param {ApplicationRenderContext} context      Prepared context data
-   * @param {RenderOptions} options                 Provided render options
+   * @param {ApplicationRenderContext} _context      Prepared context data
+   * @param {RenderOptions} _options                 Provided render options
    * @protected
    */
-  _onRender(context, options) {
+  _onRender(_context, _options) {
     const migrationButtons = this.element.querySelectorAll("button[data-action='migrate']");
 
     // React to external migration to minimal degree

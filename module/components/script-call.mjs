@@ -84,7 +84,7 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
    * @param {object[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the script call within.
-   * @returns The resulting script calls, or an empty array if nothing was created.
+   * @returns {ItemScriptCall[]} - The resulting script calls, or an empty array if nothing was created.
    */
   static async create(data, context) {
     const { parent } = context;
@@ -177,7 +177,7 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
    * Executes the script.
    *
    * @param {object} shared - An object passed between script calls, and which is passed back as a result of ItemPF.executeScriptCalls.
-   * @param {Object<string, object>} extraParams - A dictionary containing extra parameters to pass on to the call.
+   * @param {object} extraParams - A dictionary containing extra parameters to pass on to the call.
    * @returns {*} - Script return value if any
    */
   async execute(shared, extraParams = {}) {

@@ -20,7 +20,7 @@ export class ActorPF extends ActorBasePF {
    * Configure actor before data preparation.
    *
    * @override
-   * @param {object} options
+   * @param {object} options - Document options
    */
   _configure(options = {}) {
     super._configure(options);
@@ -300,6 +300,7 @@ export class ActorPF extends ActorBasePF {
    * @protected
    * @param {ItemChange[]} changes - Array of changes
    */
+  // eslint-disable-next-line no-unused-vars
   _prepareTypeChanges(changes) {}
 
   /**
@@ -1973,7 +1974,7 @@ export class ActorPF extends ActorBasePF {
         keys[k.replace(/^system\./, "")] = 0;
       }
     } catch (err) {
-      console.error("Could not determine skills for an actor", this);
+      console.error("Could not determine skills for an actor", this, err);
     }
 
     return keys;
@@ -2058,6 +2059,7 @@ export class ActorPF extends ActorBasePF {
    * @param {number} level - The desired level
    * @returns {number} - The XP required
    */
+  // eslint-disable-next-line no-unused-vars
   getLevelExp(level) {
     return 0; // Only used by PCs
   }
@@ -2261,11 +2263,10 @@ export class ActorPF extends ActorBasePF {
    *
    * @internal
    * @param {string} [sizeKey] - Size key to update to. If not provided, will use actor's current size.
-   * @param {object} [options] - Additional options
    * @returns {Promise<TokenDocument[]>|null} - Updated token documents, or null if no update was performed.
    * @throws {Error} - On invalid parameters
    */
-  async updateTokenSize(sizeKey = undefined, options = {}) {
+  async updateTokenSize(sizeKey = undefined) {
     if (!sizeKey) {
       const sizes = Object.keys(pf1.config.tokenSizes);
       sizeKey = sizes[this.getRollData({ refresh: true }).size];
@@ -2370,7 +2371,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * @internal
    * @override
-   * @param {*} parent
+   * @param {*} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
    * @param {Item|ActiveEffect[]} documents - Document array
    * @param {string[]} ids - Document ID array
@@ -2518,6 +2519,8 @@ export class ActorPF extends ActorBasePF {
    * @param {boolean} [casting.cantrips=true] - Has cantrips?
    * @param {number} [casting.domain=1] - Domain/School slots
    * @param {number} [casting.offset] - Level offset
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.commit=true] - Commit modifications. If false, update data is returned instead of committing.
    * @returns {Promise<this>} - Promise to updated document
    */
   createSpellbook(casting = {}, { commit = true } = {}) {
@@ -3633,6 +3636,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @param {number} value Value to adjust health by.
    * @param {object} options Additional options.
+   * @returns {Promise<Actor[]|false>} - Updated actor array or false.
    */
   async applyDamage(value, options = {}) {
     return this.constructor.applyDamage(
@@ -3674,8 +3678,12 @@ export class ActorPF extends ActorBasePF {
       dualHeal = false,
       asWounds = false,
       instances = [],
+      // The following is for helping modules, the system doesn't use them for now
+      // eslint-disable-next-line no-unused-vars
       event,
+      // eslint-disable-next-line no-unused-vars
       element,
+      // eslint-disable-next-line no-unused-vars
       message = null,
     } = {}
   ) {

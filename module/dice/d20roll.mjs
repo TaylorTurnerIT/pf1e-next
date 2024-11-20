@@ -16,8 +16,8 @@ export class D20RollPF extends RollPF {
   /**
    * @param {string} formula - The roll formula to parse
    * @param {object} [data] - The data object against which to parse attributes within the formula
-   * @param {Partial<D20RollConstructorOptions>} [options]
-   * @param {D20RollContext} [context]
+   * @param {Partial<D20RollConstructorOptions>} [options] - Options
+   * @param {D20RollContext} [context] - Context
    */
   constructor(formula, data, options = {}, context = {}) {
     super(formula, data, options);
@@ -434,7 +434,7 @@ export class D20RollPF extends RollPF {
 /**
  * Performs an actor based d20 roll.
  *
- * @param {Partial<D20ActorRollOptions>} [options]
+ * @param {Partial<D20ActorRollOptions>} [options] - Options
  * @example Rolling a 1d20 + an actor's BAB + 2 for good behavior
  * ```js
  * const actor = game.actors.getName("Righteous Paladin");

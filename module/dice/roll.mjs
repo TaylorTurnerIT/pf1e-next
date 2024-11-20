@@ -42,12 +42,12 @@ export class RollPF extends Roll {
    *
    * {@inheritDoc safeRoll}
    *
-   * @param formula - Formula to evaluate
-   * @param rollData - Roll data
-   * @param context - Context data to log if error occurs
-   * @param options - Additional options
-   * @param options.suppressError - If true, no error will be printed
-   * @param evalOpts - Options to pass to Roll.evaluate()
+   * @param {string} formula - Formula to evaluate
+   * @param {object} [rollData] - Roll data
+   * @param {*} [context] - Context data to log if error occurs
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.suppressError] - If true, no error will be printed
+   * @param {object} [evalOpts] - Options to pass to Roll.evaluate()
    * @returns {RollPF} - Evaluated roll
    */
   static safeRollSync(formula, rollData = {}, context, { suppressError = false } = {}, evalOpts = {}) {

@@ -22,9 +22,10 @@ export function registerHandlebarsHelpers() {
   });
 
   /**
-   * @param {ItemAction} action
+   * @param {ItemAction} action - Action
    * @param {object} [_rollData] - Deprecated
-   * @param {object} [options]
+   * @param {object} [options] - Additional options
+   * @returns {string} - Damage string
    */
   function actionDamage(action, _rollData, options) {
     if (!action.hasDamage) return null;

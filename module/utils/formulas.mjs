@@ -26,8 +26,8 @@ export const compress = (formula) =>
     .replace(/\+\++/g, "+"); // + +n = +n
 
 /**
- * @param {AnyTerm} t
- * @returns {boolean}
+ * @param {AnyTerm} t - Term to test
+ * @returns {boolean} - Is deemed simple.
  */
 const isSimpleTerm = (t) => t instanceof foundry.dice.terms.NumericTerm || t?.simple || false;
 
@@ -99,7 +99,8 @@ class FormulaPart {
 /**
  * Combine ["-", term] into single {@link FormulaPart}
  *
- * @param {AnyTerm[]} terms
+ * @param {AnyTerm[]} terms - Terms to handle
+ * @returns {Array<AnyTerm>} - New terms
  */
 function negativeTerms(terms) {
   const nterms = [];
@@ -120,7 +121,8 @@ function negativeTerms(terms) {
 
 /**
  *
- * @param {AnyTerm[]} terms
+ * @param {AnyTerm[]} terms - Terms to handle
+ * @returns {Array<AnyTerm>} - Reduced terms
  */
 function stringTerms(terms) {
   const nterms = [];
@@ -245,11 +247,11 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
  * Get action's damage formula.
  *
  * @internal
- * @param {ItemAction} action
+ * @param {ItemAction} action - Action
  * @param {object} [options] - Additional options
  * @param {boolean} [options.simplify] - Simplify and compress the resulting formula before returning.
  * @param {boolean} [options.strict] - Strict option to pass to {@link pf1.utils.formula.simplify simplify}.
- * @returns {string}
+ * @returns {string} - Damage string
  */
 export function actionDamage(action, { simplify = true, strict = true } = {}) {
   const actor = action.actor,

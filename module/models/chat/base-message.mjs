@@ -26,6 +26,7 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
    * Additional shim for metadata shim
    *
    * @deprecated - Use `msg.system.config.rank` instead.
+   * @returns {{rank:number}} - Skill data
    */
   get skill() {
     foundry.utils.logCompatibilityWarning(

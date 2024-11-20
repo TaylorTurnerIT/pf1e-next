@@ -1,11 +1,14 @@
 const getWeapon = (name) => fromUuid(game.packs.get("pf1.weapons-and-ammo").index.getName(name).uuid);
 const getArmor = (name) => fromUuid(game.packs.get("pf1.armors-and-shields").index.getName(name).uuid);
 
+/**
+ * Material tests
+ */
 export function registerMaterialTests() {
   quench.registerBatch(
     "pf1.materials",
     (context) => {
-      const { describe, it, expect, before, after, assert } = context;
+      const { describe, it, expect, before } = context;
 
       const materials = /** @type {const} */ ({
         mithral: pf1.registry.materials.get("mithral"),

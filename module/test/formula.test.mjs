@@ -27,11 +27,14 @@ const generalTestFormulas = [
   ["1 > 2 ? 3 : 4", 4],
 ];
 
+/**
+ * Formula parsing tests
+ */
 export function registerFormulaParsingTests() {
   quench.registerBatch(
     "pf1.roll.formula",
     async (context) => {
-      const { describe, it, expect, after, assert } = context;
+      const { describe, it, expect } = context;
 
       const rollData = {
         size: 4,

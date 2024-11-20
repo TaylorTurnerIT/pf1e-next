@@ -176,7 +176,7 @@ export class ItemBuffPF extends ItemPF {
           }
           labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
         } catch (e) {
-          console.warn(`Error with buff duration formula "${duration.value}"`, this);
+          console.warn(`Error with buff duration formula "${duration.value}"`, this, e);
         }
       }
     }

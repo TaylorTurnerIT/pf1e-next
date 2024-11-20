@@ -1,10 +1,13 @@
 const ignorePaths = [/^sheetSections\./, /^currency\.(standard|base)$/];
 
+/**
+ * `pf1.config` tests
+ */
 export function registerConfigTests() {
   quench.registerBatch(
     "pf1.config",
     async (context) => {
-      const { describe, it, expect, after, assert } = context;
+      const { describe, it, expect } = context;
 
       describe("i18n", function () {
         it("No untranslated strings", function () {
@@ -60,15 +63,15 @@ export function registerConfigTests() {
 
             try {
               if (fromUuidSync(value)) return false;
-            } catch (e) {
+            } catch {
               return false; // Embedded document link
             }
 
             // Assume strings that can be parsed as formulas are not i18n strings
             try {
-              const roll = Roll.defaultImplementation.create(value).evaluateSync({ maximize: true });
+              Roll.defaultImplementation.create(value).evaluateSync({ maximize: true });
               return false;
-            } catch (e) {
+            } catch {
               /* nop */
             }
 

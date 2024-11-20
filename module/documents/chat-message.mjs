@@ -225,9 +225,9 @@ export class ChatMessagePF extends ChatMessage {
 
   /**
    * @override
-   * @param {boolean} source
-   * @param {boolean} clean
-   * @returns {object}
+   * @param {boolean} source - Return source data
+   * @param {boolean} clean - Clean the source data of excess data
+   * @returns {object} - Raw data
    */
   toObject(source = true, clean = true) {
     const data = super.toObject(source);

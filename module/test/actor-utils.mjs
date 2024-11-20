@@ -1,21 +1,10 @@
-import { ActorPF } from "@actor/actor-pf.mjs";
-import { ItemPF } from "@item/item-pf.mjs";
 import { fetchPackEntryData } from "./utils.mjs";
 
 /**
- * Options affecting the creation of test actors
- *
- * @typedef {object} CreateTestActorOptions
- * @property {boolean} [temporary] - Whether only a temporary actor should be created
- * @property {boolean} [prepareData] - Whether a temporary actor's data should be prepared
- */
-
-/**
  * @param {object} data - Additional data merged into the actor to be created
- * @param {CreateTestActorOptions} options - Additional options affecting the actor's creation
  * @returns {Promise<ActorPF>} The created actor
  */
-export const createTestActor = async (data = {}, options = {}) => {
+export const createTestActor = async (data = {}) => {
   const createData = foundry.utils.mergeObject(
     {
       name: "PF1 Crash Test Dummy",
@@ -72,7 +61,7 @@ export const addCompendiumItemToActor = async (actor, packName, itemName, extraD
  * This could emit errors on its own in some cases, so it can be an important test.
  *
  * @param {object} shared - The shared context for this batch of tests.
- * @param {import("@ethaks/fvtt-quench").QuenchBatchContext} context
+ * @param {import("@ethaks/fvtt-quench").QuenchBatchContext} context - Quench context
  * @param {object} [options] - Optional options to pass.
  * @param {string} [options.altName] - An alternate name to give to the test.
  */

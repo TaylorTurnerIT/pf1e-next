@@ -2,32 +2,38 @@ export function initializeSocket() {
   game.socket.on("system.pf1", runSocketFunction);
 }
 
-async function runSocketFunction(args, senderId) {
+/**
+ * Handle socket message
+ *
+ * @param {object} msg - Message data
+ * @param {string} senderId - User ID
+ */
+async function runSocketFunction(msg, senderId) {
   const isFirstGM = game.users.activeGM?.isSelf;
   const sender = game.users.get(senderId);
   try {
-    switch (args.eventType) {
+    switch (msg.eventType) {
       case "currencyTransfer": {
         if (!isFirstGM) return;
-        let source = await fromUuid(args.data.sourceActor);
-        let dest = await fromUuid(args.data.destActor);
+        let source = await fromUuid(msg.data.sourceActor);
+        let dest = await fromUuid(msg.data.destActor);
 
-        if (args.data.sourceContainer) source = source.items.get(args.data.sourceContainer);
-        if (args.data.destContainer) dest = dest.items.get(args.data.destContainer);
-        const amount = args.data.amount;
+        if (msg.data.sourceContainer) source = source.items.get(msg.data.sourceContainer);
+        if (msg.data.destContainer) dest = dest.items.get(msg.data.destContainer);
+        const amount = msg.data.amount;
 
-        pf1.applications.CurrencyTransfer.transfer(source, dest, amount, args.data.sourceAlt, args.data.destAlt, false);
+        pf1.applications.CurrencyTransfer.transfer(source, dest, amount, msg.data.sourceAlt, msg.data.destAlt, false);
         break;
       }
       case "alterChatTargetAttribute":
-        if (isFirstGM) alterChatTargetAttribute(args);
+        if (isFirstGM) alterChatTargetAttribute(msg);
         break;
       case "giveItem": {
         if (!isFirstGM) return;
-        const item = await fromUuid(args.item);
+        const item = await fromUuid(msg.item);
         const sourceActor = item.actor;
         if (!sourceActor.testUserPermission(sender, "OWNER")) return;
-        const targetActor = await fromUuid(args.targetActor);
+        const targetActor = await fromUuid(msg.targetActor);
         const itemData = item.toObject();
         await targetActor.createEmbeddedDocuments("Item", [itemData]);
         await sourceActor.deleteEmbeddedDocuments("Item", [item.id]);

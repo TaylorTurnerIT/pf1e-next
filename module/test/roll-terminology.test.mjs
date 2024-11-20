@@ -5,7 +5,7 @@ export function registerSizeRollTests() {
   quench.registerBatch(
     "pf1.utils.roll",
     async (context) => {
-      const { describe, it, before, expect, after, assert } = context;
+      const { describe, it, expect } = context;
 
       /**
        * sizeRoll()

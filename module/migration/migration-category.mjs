@@ -1,7 +1,7 @@
 import { MigrationState } from "./migration-state.mjs";
 
 /**
- * Migation category tracker for @see {MigrationState}
+ * Migation category tracker for {@link MigrationState}
  */
 export class MigrationCategory {
   /** @type {MigrationState} */
@@ -20,10 +20,10 @@ export class MigrationCategory {
 
   /**
    *
-   * @param {string} id
-   * @param {string} label
-   * @param {boolean} isNumber
-   * @param {MigrationState} state
+   * @param {string} id - Category ID
+   * @param {string} label - Label
+   * @param {boolean} isNumber - Is numeric
+   * @param {MigrationState} state - State tracker instance
    */
   constructor(id, label, isNumber, state) {
     this.state = state;
@@ -74,7 +74,7 @@ export class MigrationCategory {
   /**
    * Add unspecific ignored entries.
    *
-   * @param {number} ignored
+   * @param {number} ignored - Number of ignored entries
    */
   addIgnored(ignored) {
     this.ignored += ignored;
@@ -84,7 +84,7 @@ export class MigrationCategory {
   /**
    * Record total number of items in this category.
    *
-   * @param {number} total
+   * @param {number} total - Total number of entries in category
    */
   setTotal(total) {
     this.total = total;
@@ -94,7 +94,7 @@ export class MigrationCategory {
   /**
    * Record total number of invalid items in this category.
    *
-   * @param {number} total
+   * @param {number} total - Total number of invalid entries in the category
    */
   setInvalid(total) {
     this.invalid = total;

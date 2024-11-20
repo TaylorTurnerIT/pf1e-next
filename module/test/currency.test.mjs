@@ -15,19 +15,22 @@ const splits = [
 ];
 
 // Pretty print simple object
-function objStr(obj) {
+const objStr = (obj) => {
   const parts = Object.entries(obj)
     .filter(([_, value]) => value != 0)
     .map(([key, value]) => `${key}: ${value}`);
 
   return "{ " + parts.join(", ") + " }";
-}
+};
 
+/**
+ * Currency tests
+ */
 export function registerCurrencyTests() {
   quench.registerBatch(
     "pf1.utils.currency",
     (context) => {
-      const { describe, it, expect, after, assert } = context;
+      const { describe, it, expect } = context;
 
       describe("merge", function () {
         for (const [input, type, output] of mergings) {

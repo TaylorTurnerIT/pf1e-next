@@ -592,8 +592,9 @@ export function registerSystemSettings() {
   });
 }
 
-export function registerClientSettings() {}
-
+/**
+ * Migrate system settings.
+ */
 export function migrateSystemSettings() {
   // Delete now unused compendium browser cache
   game.settings.storage.get("client").removeItem("pf1.compendiumItems");
@@ -606,7 +607,7 @@ export function migrateSystemSettings() {
 /**
  * Returns whether the user's settings and key presses signal that dialogs should be skipped.
  *
- * @returns {boolean}
+ * @returns {boolean} - True if prompt should be skipped
  */
 export const getSkipActionPrompt = () => {
   return (

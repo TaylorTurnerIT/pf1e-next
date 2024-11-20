@@ -1,9 +1,9 @@
 import { D20RollPF } from "@dice/d20roll.mjs";
 
 /**
- * @param {string} formula
- * @param {Partial<RollTerm.EvaluationOptions> & D20RollConstructorOptions & {rollData?: object}} [options]
- * @returns {Promise<D20RollPF>}
+ * @param {string} formula - Formula
+ * @param {Partial<RollTerm.EvaluationOptions> & D20RollConstructorOptions & {rollData?: object}} [options] - Roll options
+ * @returns {Promise<D20RollPF>} - Resulting roll
  */
 async function rollD20(formula, options = {}) {
   const { rollData = {}, ...rollOptions } = options;
@@ -12,6 +12,9 @@ async function rollD20(formula, options = {}) {
   return roll;
 }
 
+/**
+ * D20RollPF tests
+ */
 export function registerD20RollTests() {
   quench.registerBatch(
     "pf1.dice.d20roll",

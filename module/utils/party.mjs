@@ -1,5 +1,8 @@
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
+/**
+ * Party Rest Configuration Dialog
+ */
 export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(config, options) {
     super(options);
@@ -28,11 +31,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       rest: this._onRest,
       toggle: this._onToggleCategory,
-      /*
-      cancel: ExperienceDistributor._cancel,
-      split: ExperienceDistributor._split,
-      give: ExperienceDistributor._giveAll,
-      */
+      sheet: { handler: this._onOpenSheet, buttons: [2] }, // 2: Context menu
     },
     position: {
       width: 500,
@@ -145,8 +144,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Toggle rest category for all participants.
    *
-   * @param {Event} event
-   * @param {Element} el
+   * @param {Event} event - Click event
+   * @param {Element} el - Clicked element
    */
   static _onToggleCategory(event, el) {
     const config = this.restConfig;
@@ -167,12 +166,10 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Rest button handler
    *
-   * @param {Event} event
-   * @param {Element} el
+   * @param {Event} event - Click event
+   * @param {Element} _el - Clicked element
    */
-  static async _onRest(event, el) {
-    //event.preventDefault();
-
+  static async _onRest(event, _el) {
     event.pf1NoRender = true;
 
     // Ensure current state is submitted
@@ -205,8 +202,9 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Perform rest on each individual actor
    *
-   * @param config
    * @internal
+   * @param {object} config - Rest configuration
+   * @returns {boolean|void} - False if cancelled, nothing otherwise.
    */
   static async _performRest(config) {
     if (Hooks.call("pf1PrePartyRest", config) === false) return false;
@@ -230,9 +228,9 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @param {Event} event
-   * @param {Element} form
-   * @param {FormDataExtended} formData
+   * @param {Event} event - Triggering event
+   * @param {Element} form - Form element
+   * @param {FormDataExtended} formData - Form data
    */
   static _onSubmit(event, form, formData) {
     const config = this.restConfig;
@@ -255,27 +253,12 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @override
-   * @param {JQuery<HTMLElement>} jq
+   * @internal
+   * @param {Event} event - Click event
+   * @param {Element} target - Target element
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
-
-    const html = jq[0];
-
-    // Header toggling all in column
-    html.querySelectorAll(".toggle-all").forEach((el) => {
-      el.addEventListener("click", (ev) => this._onToggle(ev));
-    });
-
-    // Allow opening character sheet
-    html.querySelectorAll(".actor").forEach((el) => {
-      el.addEventListener("contextmenu", (ev) => {
-        ev.preventDefault();
-
-        fromUuidSync(ev.target.dataset.actorUuid).sheet.render(true);
-      });
-    });
+  static _onOpenSheet(event, target) {
+    fromUuidSync(target.dataset.actorUuid).sheet.render(true);
   }
 
   static async quickRest({

@@ -6,9 +6,9 @@ export class ActorCharacterPF extends BaseCharacterPF {
   /**
    * @internal
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {User} user
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
@@ -40,9 +40,9 @@ export class ActorCharacterPF extends BaseCharacterPF {
   /**
    * @internal
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
@@ -57,7 +57,7 @@ export class ActorCharacterPF extends BaseCharacterPF {
    * Handle relative XP change and constrain it to appropriate minimum value.
    *
    * @protected
-   * @param {object} changed
+   * @param {object} changed - Changed data
    */
   _updateExp(changed) {
     const xpData = changed.system.details?.xp;

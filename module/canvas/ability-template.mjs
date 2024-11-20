@@ -82,9 +82,11 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   /**
    * Creates a preview of the spell template
    *
-   * @param {Event} event   The initiating click event
+   * @override
+   * @param {Event} _event - The initiating click event
+   * @returns {Promise<object>} - Result
    */
-  async drawPreview(event) {
+  async drawPreview(_event) {
     const initialLayer = canvas.activeLayer;
     await this.draw();
     this.active = true;

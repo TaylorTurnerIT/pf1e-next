@@ -45,6 +45,7 @@ export class ItemBasePF extends Item {
    * @override
    * @param {object} context - Context where the name would be used
    * @param {string} [context.type] - Type
+   * @param {string} [context.subType] - Document subtype. Nonstandard option.
    * @param {Document|null} [context.parent] - Parent document
    * @param {string|null} [context.pack] - Pack this would be within
    * @returns {string}

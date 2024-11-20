@@ -31,10 +31,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
 
   /* -------------------------------------------- */
 
-  /**
-   *
-   * @return {string}
-   */
+  /** @override */
   get title() {
     return game.i18n.localize(this.options.phraseKey + ".Title");
   }
@@ -61,12 +58,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
 
   /* -------------------------------------------- */
 
-  /**
-   * @inheritDoc
-   * @internal
-   * @param {RenderOptions} options
-   */
-  async _prepareContext(options) {
+  /** @override */
+  async _prepareContext() {
     if (!this.settings) {
       const settings = game.settings.get("pf1", this.options.configKey);
       this.settings = new this.options.model(settings.toObject());
@@ -78,11 +71,12 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
   /* -------------------------------------------- */
 
   /**
+   * @override
    * @inheritDoc
    * @internal
-   * @param {string} partId
-   * @param {ApplicationRenderContext} context
-   * @returns {Promise<ApplicationRenderContext>}
+   * @param {string} partId - Part ID
+   * @param {ApplicationRenderContext} context - Context
+   * @returns {Promise<ApplicationRenderContext>} - Context data
    */
   async _preparePartContext(partId, context) {
     switch (partId) {

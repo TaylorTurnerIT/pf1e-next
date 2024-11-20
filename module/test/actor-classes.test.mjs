@@ -1,4 +1,3 @@
-import { ActorPF } from "@actor/actor-pf.mjs";
 import { createTestActor, addCompendiumItemToActor, unitTest_renderActorSheet } from "./actor-utils.mjs";
 
 export const registerActorItemClassTests = () => {

@@ -687,7 +687,6 @@ export class ItemPF extends ItemBasePF {
    * @param {boolean} [options.isolated] - Include extra data to reflect it not being so easily available in context.
    * @returns {object} - Description context data
    */
-  // eslint-disable-next-line no-unused-vars
   async getDescriptionData({ rollData, isolated = false } = {}) {
     const context = {};
 
@@ -948,7 +947,7 @@ export class ItemPF extends ItemBasePF {
    * @param {object} [options={}] - Additional options
    * @param {string} [options.actionId] - ID of one of this item's actions to get labels for; defaults to first action
    * @param {object} [options.rollData] - Roll data to use.
-   * @param options.isolated
+   * @param {boolean} [options.isolated] - Is this isolated use? If true, more data is included.
    * @returns {Record<string, string>} This item's labels
    */
   getLabels({ actionId, rollData, isolated } = {}) {
@@ -2601,7 +2600,7 @@ export class ItemPF extends ItemBasePF {
       if (!this.getProficiency(true)) {
         describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500);
       }
-    } catch (error) {
+    } catch {
       // Ignore proficiency incompatibility.
     }
 

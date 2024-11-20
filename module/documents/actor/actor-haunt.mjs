@@ -195,7 +195,7 @@ export class ActorHauntPF extends ActorPF {
     try {
       const crTotal = this.system.details?.cr?.total || 0;
       newXP = pf1.utils.CR.getXP(crTotal);
-    } catch (e) {
+    } catch {
       newXP = pf1.utils.CR.getXP(1);
     }
     foundry.utils.setProperty(this.system, "details.xp.value", newXP);

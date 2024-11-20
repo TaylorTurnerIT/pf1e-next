@@ -6,9 +6,9 @@ export class ActorNPCPF extends BaseCharacterPF {
   /**
    * @internal
    * @override
-   * @param {object} data
-   * @param {object} context
-   * @param {User} user
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
@@ -65,7 +65,7 @@ export class ActorNPCPF extends BaseCharacterPF {
     try {
       const crTotal = this.system.details?.cr?.total || 0;
       newXP = pf1.utils.CR.getXP(crTotal);
-    } catch (e) {
+    } catch {
       newXP = pf1.utils.CR.getXP(1);
     }
     foundry.utils.setProperty(this.system, "details.xp.value", newXP);
@@ -93,7 +93,7 @@ export class ActorNPCPF extends BaseCharacterPF {
    * Get challegne rating.
    * Applies CR offset modifications from templates.
    *
-   * @returns {number}
+   * @returns {number} - CR
    */
   getCR() {
     const base = this.system.details?.cr?.base ?? 0;

@@ -1,6 +1,9 @@
 import { createTestActor } from "./actor-utils.mjs";
 import { fetchPackEntryData } from "./utils.mjs";
 
+/**
+ * Item Weight tests
+ */
 export const registerItemWeightTests = () => {
   quench.registerBatch(
     "pf1.item-weight",

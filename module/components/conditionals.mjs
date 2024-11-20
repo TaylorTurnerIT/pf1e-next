@@ -230,9 +230,9 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * Create conditional modifier
    *
    * @param {object} data - Creation data
-   * @param {object} context
+   * @param {object} context - Context data
    * @param {ItemConditional} context.parent - Parent conditional
-   * @returns
+   * @returns {ItemConditionalModifier[]} - Created modifiers
    */
   static async create(data, context = {}) {
     const { parent } = context;

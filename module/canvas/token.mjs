@@ -3,10 +3,11 @@ export class TokenPF extends Token {
    * Synced with Foundry v12
    *
    * @override
-   * @param {string|object} effect
-   * @param {object} options
+   * @param {string|object} effect - Effect ID or data
+   * @param {object} options - Additional options
    * @param {boolean} [options.active] - Force active state
    * @param {boolean} [options.overlay=false] - Overlay effect
+   * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
    * @returns {boolean} - was it applied or removed
    */
   async toggleEffect(effect, { active, overlay = false, interaction = true } = {}) {

@@ -1,5 +1,7 @@
 /**
- * Condition/ status effects section
+ * Initialize `CONFIG.statusEffects`
+ *
+ * @returns {Array<object>} - Status effects array
  */
 export function getConditions() {
   const core = CONFIG.statusEffects.filter((c) => c.id !== "dead");

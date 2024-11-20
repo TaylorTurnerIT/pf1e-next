@@ -44,7 +44,7 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
   /**
    * Prune data
    *
-   * @param {object} data
+   * @param {object} data - Damage part data
    */
   static pruneData(data) {
     if (!data.formula) delete data.formula;

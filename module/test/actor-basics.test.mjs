@@ -1,4 +1,3 @@
-import { ActorPF } from "@actor/actor-pf.mjs";
 import { ChatMessagePF } from "@documents/chat-message.mjs";
 import { addCompendiumItemToActor, createTestActor, unitTest_renderActorSheet } from "./actor-utils.mjs";
 

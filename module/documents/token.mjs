@@ -94,7 +94,7 @@ export class TokenDocumentPF extends TokenDocument {
     let data;
     try {
       data = super.getBarAttribute(barName, { alternative });
-    } catch (e) {
+    } catch {
       data = null;
     }
 

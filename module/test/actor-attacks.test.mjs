@@ -1,6 +1,8 @@
-import { ActorPF } from "@actor/actor-pf.mjs";
 import { createTestActor, addCompendiumItemToActor, unitTest_renderActorSheet } from "./actor-utils.mjs";
 
+/**
+ * Actor attack tests
+ */
 export const registerActorItemAttackTests = () => {
   // ---------------------------------- //
   // Actor stats                        //
@@ -337,7 +339,6 @@ export const registerActorItemAttackTests = () => {
             const parts = roll.systemRolls.attacks[0].attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             expect(parts).to.have.lengthOf(2);
-            const found = new Set(parts);
             const expected = new Set(["10[Base Attack Bonus]", "2[Dexterity]"]);
             expect(new Set(parts)).to.deep.equal(expected);
             // TODO: Add test for iterative attacks
@@ -348,13 +349,4 @@ export const registerActorItemAttackTests = () => {
     },
     { displayName: "PF1: Actor – Attack Items" }
   );
-};
-
-const ROLL_TYPES = {
-  ATTACK: "attack",
-  DAMAGE: "damage",
-};
-const getMessageRoll = (message, { type = ROLL_TYPES.ATTACK, attack = 0, index = 0 } = {}) => {
-  const roll = message.system.rolls.attacks[attack][type][index];
-  return Roll.fromJSON(roll);
 };

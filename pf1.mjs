@@ -35,7 +35,6 @@ import * as components from "./module/components/_module.mjs";
 import * as utils from "./module/utils/_module.mjs";
 import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
-import * as rollFunctions from "./module/utils/roll-functions.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
@@ -171,7 +170,6 @@ Hooks.once("init", function () {
 
   // Register System Settings
   documents.settings.registerSystemSettings();
-  documents.settings.registerClientSettings();
   setDefaultSceneScaling();
 
   // Preload Handlebars Templates
@@ -604,7 +602,7 @@ Hooks.on(
   }
 );
 
-Hooks.on("renderChatPopout", (app, html, data) => {
+Hooks.on("renderChatPopout", (app, html) => {
   // Optionally collapse the content
   if (game.settings.get("pf1", "autoCollapseItemCards")) html.find(".card-content").hide();
 
@@ -619,7 +617,7 @@ Hooks.on("renderChatLog", (_, html) => _canvas.attackReach.addReachListeners(htm
 Hooks.on("renderChatPopout", (_, html) => documents.item.ItemPF.chatListeners(html));
 Hooks.on("renderChatPopout", (_, html) => documents.actor.ActorPF.chatListeners(html));
 
-Hooks.on("renderActorDirectory", (app, html, data) => {
+Hooks.on("renderActorDirectory", (app, html) => {
   html.find("li.actor").each((i, li) => {
     li.addEventListener(
       "drop",
@@ -628,7 +626,7 @@ Hooks.on("renderActorDirectory", (app, html, data) => {
   });
 });
 
-Hooks.on("renderItemDirectory", (app, html, data) => {
+Hooks.on("renderItemDirectory", (app, html) => {
   html.find("li.item").each((i, li) => {
     li.addEventListener(
       "drop",
@@ -712,7 +710,6 @@ Hooks.on(
     // Disable vision elements if custom vision is disabled
     const enableCustomVision = flags.customVisionRules === true || !systemVision;
 
-    let addDetectionModeButtonListener;
     const toggleCustomVision = (enabled) => {
       // Disable vision mode selection
       visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
@@ -785,6 +782,13 @@ Hooks.on("controlToken", () => {
 /* Expire active effects
 /* ------------------------------- */
 
+/**
+ * Expire Active Effects from Tokens
+ *
+ * Triggers durationend handling of active effects on currently viewed scene.
+ *
+ * Called with `updateWorldTime` and `canvasReady` events.
+ */
 function expireFromTokens() {
   if (game.users.activeGM?.isSelf) {
     for (const t of canvas.tokens.placeables) {

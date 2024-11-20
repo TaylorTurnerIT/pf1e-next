@@ -9,7 +9,7 @@ const buttons = {
 };
 
 /**
- * @param event
+ * @param {Event} event - Triggering event
  */
 function compendiumButtonClick(event) {
   event.preventDefault();
@@ -24,7 +24,7 @@ function compendiumButtonClick(event) {
  * @param {JQuery} html
  * @param {object} options
  */
-Hooks.on("renderCompendiumDirectory", async (app, [html], options) => {
+Hooks.on("renderCompendiumDirectory", async (app, [html]) => {
   const element = html.querySelector("footer.directory-footer");
   element.classList.add("action-buttons"); // For v10 cross-compatibility
 

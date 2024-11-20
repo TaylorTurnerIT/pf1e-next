@@ -86,7 +86,7 @@ export class Condition extends RegistryEntry {
   /**
    * Convert condition to format expected by `CONFIG.statusEffects`.
    *
-   * @returns {object}
+   * @returns {object} - Base object
    */
   toStatusEffect() {
     return {
@@ -808,7 +808,7 @@ export class Conditions extends Registry {
   /**
    * Get all tracks and their conditions
    *
-   * @returns {string[][]}
+   * @returns {string[][]} - Condition tracks
    */
   trackedConditions() {
     return this.tracks.map((track) => this.conditionsInTrack(track));

@@ -1,9 +1,8 @@
 /**
  * @param {ChatMessage} cm - Chat message instance
  * @param {JQuery<HTMLElement>} jq - JQuery instance
- * @param {object} data  - Render options
  */
-export function hideRollInfo(cm, jq, data) {
+export function hideRollInfo(cm, jq) {
   const whisper = cm.whisper || [];
   const isBlind = whisper.length && cm.blind;
   const isVisible = whisper.length ? whisper.includes(game.user.id) || (cm.isAuthor && !isBlind) : true;
@@ -49,9 +48,8 @@ function getIdentifiedBlock(info) {
  *
  * @param {ChatMessagePF} cm - The chat message
  * @param {JQuery} html - The chat message's HTML
- * @param {object} data - Data used to render the chat message
  */
-export function hideGMSensitiveInfo(cm, html, data) {
+export function hideGMSensitiveInfo(cm, html) {
   // Handle adding of GM-sensitive info
   if (game.user.isGM && ["item", "action"].includes(cm.type)) {
     // Show identified info box for GM if item was unidentified when rolled
@@ -176,7 +174,7 @@ export function alterTargetDefense(cm, jq) {
 /**
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
- * @param recursive
+ * @param {boolean} recursive - Is this recursive call?
  */
 export function hideInvisibleTargets(cm, html, recursive = false) {
   const targetsElem = html.querySelector(".pf1.chat-card .attack-targets");
@@ -240,15 +238,11 @@ export function panToToken(token, duration = 250) {
 export function addTargetCallbacks(cm, jq) {
   const targetElems = jq[0].querySelectorAll(".attack-targets .target[data-uuid]");
 
-  function _mouseEnterCallback(event, uuid) {
-    getTokenByUuid(uuid)?._onHoverIn(event, { hoverOutOthers: false });
-  }
+  const _mouseEnterCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverIn(event, { hoverOutOthers: false });
 
-  function _mouseLeaveCallback(event, uuid) {
-    getTokenByUuid(uuid)?._onHoverOut(event);
-  }
+  const _mouseLeaveCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverOut(event);
 
-  function _imageClickCallback(event, uuid) {
+  const _imageClickCallback = (event, uuid) => {
     event.preventDefault();
 
     const token = getTokenByUuid(uuid);
@@ -265,7 +259,7 @@ export function addTargetCallbacks(cm, jq) {
         token.control({ releaseOthers: !toggle });
       }
     }
-  }
+  };
 
   // Add callbacks
   for (let elem of targetElems) {
@@ -303,9 +297,9 @@ export function addTargetCallbacks(cm, jq) {
  * @param {ChatMessage}  cm - Chat message instance
  * @param {JQuery<HTMLElement>} jq - JQuery instance
  * @param {Actor} actor - Actor instance
- * @param {Event} event - Triggering event
+ * @param {Event} _event - Triggering event
  */
-export async function targetACClick(cm, jq, actor, event) {
+export async function targetACClick(cm, jq, actor, _event) {
   actor.displayDefenseCard({ rollMode: "selfroll" });
 }
 

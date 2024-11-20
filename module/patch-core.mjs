@@ -2,7 +2,7 @@
 {
   const origFunc = TextEditor._createContentLink;
   TextEditor._createContentLink = async function (match, { relativeTo } = {}) {
-    const [type, target, hash, name] = match.slice(1, 5);
+    const name = match[4];
     const a = await origFunc.call(this, match, { relativeTo });
     if (name?.indexOf("::") > -1) {
       const args = name.split("::"),
@@ -71,7 +71,6 @@
  * Still needed with v12.331
  */
 {
-  const original_onFocusIn = KeyboardManager.prototype._onFocusIn;
   KeyboardManager.prototype._onFocusIn = function (event) {
     const formElements = [HTMLInputElement, HTMLSelectElement, HTMLTextAreaElement, HTMLOptionElement];
 

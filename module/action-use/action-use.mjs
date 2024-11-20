@@ -134,7 +134,7 @@ export class ActionUse {
   /**
    * Creates and renders an attack roll dialog, and returns a result.
    *
-   * @returns {Promise<ItemAttack_Dialog_Result|null>}
+   * @returns {Promise<ItemAttack_Dialog_Result|null>} - Attack dialog result or null if cancelled.
    */
   createAttackDialog() {
     const dialog = new pf1.applications.AttackDialog(this);
@@ -145,7 +145,6 @@ export class ActionUse {
    * Alters roll (and shared) data based on user input during the attack's dialog.
    *
    * @param {object} formData - The attack dialog's form data
-   * @returns {Promise}
    */
   alterRollData(formData = {}) {
     const useOptions = this.shared.useOptions;
@@ -308,9 +307,6 @@ export class ActionUse {
   generateAttacks(forceFullAttack = false) {
     const rollData = this.shared.rollData;
     const action = this.action;
-    const actor = this.actor;
-
-    const useOptions = this.shared.useOptions;
 
     // Use either natural fullAttack state, or force generation of all attacks via override
     const full = forceFullAttack || this.shared.fullAttack;
@@ -370,7 +366,7 @@ export class ActionUse {
   /**
    * Fetch valid ammo items from actor.
    *
-   * @returns {AttackAmmo}
+   * @returns {AttackAmmo[]} - Available ammo options
    */
   getAmmo() {
     const actor = this.actor;
@@ -379,16 +375,14 @@ export class ActionUse {
 
     const defaultAmmo = this.action.item.defaultAmmo;
 
-    return availableAmmo.map((ammo) => {
-      return {
-        id: ammo.id,
-        quantity: ammo.system.quantity || 0,
-        abundant: ammo.system.abundant || false,
-        data: ammo.toObject(),
-        document: ammo,
-        isDefault: defaultAmmo === ammo,
-      };
-    });
+    return availableAmmo.map((ammo) => ({
+      id: ammo.id,
+      quantity: ammo.system.quantity || 0,
+      abundant: ammo.system.abundant || false,
+      data: ammo.toObject(),
+      document: ammo,
+      isDefault: defaultAmmo === ammo,
+    }));
   }
 
   /**
@@ -397,7 +391,7 @@ export class ActionUse {
    * @internal
    * @param {Item} item - Item to filter
    * @param {number} ammoCost - Ammo usage per attack
-   * @returns {boolean}
+   * @returns {boolean} - Whether the provide ammo is valid.
    */
   _filterAmmo(item, ammoCost = 1) {
     if (!(item.type === "loot" && item.subType === "ammo")) return false;
@@ -413,7 +407,7 @@ export class ActionUse {
    * Subtracts ammo for this attack, updating relevant items with new quantities.
    *
    * @param {number} [value=1] - How much ammo to subtract.
-   * @returns {Promise}
+   * @returns {Promise} - Promise that resolves once ammo update is complete.
    */
   async subtractAmmo(value = 1) {
     if (!this.shared.action.ammo.type) return;
@@ -1424,51 +1418,45 @@ export class ActionUse {
   /**
    * Posts the attack's chat card.
    *
-   * @returns {Promise<ChatMessage | SharedActionData | { descriptionOnly: boolean }> }
+   * @returns {Promise<ChatMessage | SharedActionData>}
    */
   async postMessage() {
-    // Old hook data + callAll
-    const hookData = {
-      ev: this.shared.event,
-      skipDialog: this.shared.skipDialog,
-      chatData: this.shared.chatData,
-      templateData: this.shared.templateData,
-      shared: this.shared,
-    };
-
     this.shared.chatTemplate ||= "systems/pf1/templates/chat/attack-roll.hbs";
     this.shared.templateData.damageTypes = pf1.registry.damageTypes.toObject();
-    if (Hooks.call("pf1PreDisplayActionUse", this) === false) return;
+
+    if (Hooks.call("pf1PreDisplayActionUse", this) === false) return this.shared;
+
+    // Return early if no chat message is to be provided
+    if (!this.shared.chatMessage || this.shared.scriptData.hideChat) {
+      return this.shared;
+    }
 
     // Show chat message
-    let result;
-    if (this.shared.chatMessage && this.shared.scriptData.hideChat !== true) {
-      const enrichOptions = {
-        rollData: this.shared.rollData,
-        secrets: this.isOwner,
-        relativeTo: this.actor,
-      };
+    const enrichOptions = {
+      rollData: this.shared.rollData,
+      secrets: this.isOwner,
+      relativeTo: this.actor,
+    };
 
-      const content = await renderTemplate(this.shared.chatTemplate, this.shared.templateData);
-      this.shared.chatData.content = await TextEditor.enrichHTML(content, enrichOptions);
+    const content = await renderTemplate(this.shared.chatTemplate, this.shared.templateData);
+    this.shared.chatData.content = await TextEditor.enrichHTML(content, enrichOptions);
 
-      // TODO: Enrich only on render
-      const metadata = this.shared.chatData.system;
-      if (metadata.item?.description) {
-        metadata.item.description = await TextEditor.enrichHTML(metadata.item.description, enrichOptions);
-      }
-      if (metadata.action?.description) {
-        metadata.action.description = await TextEditor.enrichHTML(metadata.action.description, enrichOptions);
-      }
+    // TODO: Enrich only on render
+    const metadata = this.shared.chatData.system;
+    if (metadata.item?.description) {
+      metadata.item.description = await TextEditor.enrichHTML(metadata.item.description, enrichOptions);
+    }
+    if (metadata.action?.description) {
+      metadata.action.description = await TextEditor.enrichHTML(metadata.action.description, enrichOptions);
+    }
 
-      // Apply roll mode
-      this.shared.chatData.rollMode ??= game.settings.get("core", "rollMode");
-      ChatMessage.implementation.applyRollMode(this.shared.chatData, this.shared.chatData.rollMode);
+    // Apply roll mode
+    this.shared.chatData.rollMode ??= game.settings.get("core", "rollMode");
+    ChatMessage.implementation.applyRollMode(this.shared.chatData, this.shared.chatData.rollMode);
 
-      result = await ChatMessage.implementation.create(this.shared.chatData);
+    const result = await ChatMessage.implementation.create(this.shared.chatData);
 
-      this.shared.message = result;
-    } else result = this.shared;
+    this.shared.message = result;
 
     return result;
   }
@@ -1493,7 +1481,7 @@ export class ActionUse {
    * - Does not account for critical feats.
    * - Does not account for size difference between target and attacker.
    *
-   * @param attack
+   * @param {D20RollPF} attack - Attack roll
    * @returns {RollPF} - Defense DC
    */
   getDefenseDC(attack) {
@@ -1501,6 +1489,11 @@ export class ActionUse {
     return RollPF.safeRollSync(parts.join(" + "));
   }
 
+  /**
+   * @internal
+   * @param {D20RollPF} attack - Attack roll
+   * @returns {Array<string>} - DC parts
+   */
   _getDefenseDCParts(attack) {
     const parts = [];
 

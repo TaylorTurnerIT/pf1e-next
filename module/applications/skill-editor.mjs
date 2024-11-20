@@ -89,7 +89,7 @@ export class SkillEditor extends DocumentSheet {
       data.journal = document.toObject();
       data.journal.uuid = data.skill.journal;
       data.journal.documentType = document instanceof JournalEntryPage ? "JournalEntryPage" : "JournalEntry";
-    } catch (err) {
+    } catch {
       data.journal = null;
     }
 
