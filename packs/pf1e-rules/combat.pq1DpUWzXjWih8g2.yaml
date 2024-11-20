@@ -8,13 +8,16 @@ pages:
     _key: '!journal.pages!pq1DpUWzXjWih8g2.BCVeQKP4LwBz6rCq'
     _stats:
       coreVersion: '12.331'
+    flags:
+      core:
+        sheetClass: core.JournalTextTinyMCESheet
     name: Attacks of Opportunity
     sort: 100000
     text:
       content: >-
         <h2>Table 8-2: Actions in Combat</h2>
 
-        <p><strong>Source</strong>: CRB p. 183</p>
+        <p><strong>Source</strong>: @Source[CRB;pages=183]</p>
 
         <table class="pf1 center-second-column">
 
@@ -216,10 +219,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="move-action">Move Action</th>
@@ -227,10 +226,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
@@ -336,10 +331,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="full-action">Full-Round Action</th>
@@ -347,10 +338,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
@@ -456,10 +443,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="free-action">Free Action</th>
@@ -467,10 +450,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
@@ -512,10 +491,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="swift-action">Swift Action</th>
@@ -523,10 +498,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
@@ -536,10 +507,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="immediate-action">Immediate Action</th>
@@ -547,10 +514,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
@@ -560,10 +523,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="no-action">No Action</th>
@@ -571,10 +530,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
@@ -592,10 +547,6 @@ pages:
 
         </tr>
 
-        </tbody>
-
-        <thead>
-
         <tr>
 
         <th id="varied-action">Action Type Varies</th>
@@ -603,10 +554,6 @@ pages:
         <th>AoO<sup>1</sup></th>
 
         </tr>
-
-        </thead>
-
-        <tbody>
 
         <tr>
 
