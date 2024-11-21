@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import fs from "node:fs";
-import path from "node:path/posix";
+import path from "node:path"; // Can't use posix paths since watcher doesn't heed that
 
 /**
  * Create folder. Ignore errors from it already existing.
@@ -141,7 +141,7 @@ export class Watcher {
     const fns = this.#events[event] ?? [];
     if (fns.length === 0) return;
 
-    const fullpath = path.resolve(this.#path, filename);
+    const fullpath = path.join(this.#path, filename).split(path.sep).join(path.posix.sep);
     if (!this.#match.test(fullpath)) return;
 
     let timer = timers.get(fullpath);
@@ -164,7 +164,7 @@ export class Watcher {
     // Test if the file exists, rename events could cause old name to be reported
     try {
       await fsp.access(filename);
-    } catch (err) {
+    } catch {
       return; // File doesn't exist
       // TODO: Delete the now non-existing file in dist or wherever?
     }

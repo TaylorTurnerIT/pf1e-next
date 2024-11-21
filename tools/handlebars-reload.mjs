@@ -30,7 +30,7 @@ export default function handlebarsReload() {
 
       const logger = new ViteLoggerPF(config.logger);
 
-      watcher = new Watcher(config.publicDir, /\.hbs$/i, { signal: ac.signal });
+      watcher = new Watcher("public", /\.hbs$/i, { signal: ac.signal });
 
       // Clean up base dir to determine file placement within Foundry
       const foundryBaseDir = config.base
@@ -48,19 +48,13 @@ export default function handlebarsReload() {
         if (!file.endsWith("hbs")) return;
 
         // Transform OS path into Foundry-suitable path
-        const filepathUrl = path
-          .relative(config.publicDir, file)
-          .split(path.sep)
-          .join(path.posix.sep)
-          .replace(/^\/+|\/+$/g, "");
-        const foundryPath = `${removePrefix(foundryBaseDir)}/${filepathUrl}`;
+        const filepathUrl = file.replace(/public\//, "").replace(/^\/+|\/+$/g, "");
 
-        // Shortened relative path for display purposes
-        const fileFromRoot = path.relative(config.root, file);
+        const foundryPath = `${removePrefix(foundryBaseDir)}/${filepathUrl}`;
 
         // Trigger hot reload within dev server/Foundry
         const content = await fsp.readFile(file, { encoding: "utf8" });
-        logger.info(`Hot-reloading ${fileFromRoot} as ${foundryPath}`);
+        logger.info(`Hot-reloading ${file} as ${foundryPath}`);
         server?.ws.send({
           type: "custom",
           event: "hotHandle:update",
@@ -68,9 +62,9 @@ export default function handlebarsReload() {
         });
 
         // Also copy template to `dist` to persist the change
-        const distFile = path.resolve(config.build.outDir, path.relative(config.publicDir, file));
+        const distFile = path.join(config.build.outDir, filepathUrl);
         await fsp.copyFile(file, distFile);
-        logger.info(`Copied ${fileFromRoot} to ${path.relative(config.root, distFile)}`);
+        logger.info(`Copied ${file} to ${distFile}`);
       };
 
       watcher.on("change", fileHandler);
