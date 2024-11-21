@@ -4074,8 +4074,10 @@ export class ActorSheetPF extends ActorSheet {
     if (sameActor) return this._onSortItem(event, itemData);
 
     // Make item unidentified if ALT is held
-    if (sourceItem.isPhysical) {
-      if (game.user.isGM && event.altKey) {
+    // Alt is used for this as it also hides tokens when placed on scene
+    if (sourceItem.isPhysical && game.user.isGM && event.altKey) {
+      if (itemData.system.identified !== false) {
+        console.debug("PF1 | User Input: Alt | Force unidentifying added item:", itemData.name);
         itemData.system.identified = false;
       }
     }
@@ -4104,14 +4106,18 @@ export class ActorSheetPF extends ActorSheet {
     const fromActor = !!source.parent;
     const fromItemsDir = !fromCompendium && !fromActor && !!source.id;
 
-    // Items for NPC should be unidentified by default
+    // Certain items for NPC should be unidentified by default
     if (
-      this.actor.type === "npc" &&
-      source.isPhysical &&
-      fromCompendium &&
+      game.user.isGM && // Only do this as GM
+      !this.actor.hasPlayerOwner && // Only if the target sheet is not owned by player
+      this.actor.type !== "character" && // It's an NPC actor
+      source.isPhysical && // Physical item
+      fromCompendium && // From compendium, dragging between actors should be ignored
+      data.system.identified !== false && // Is not already unidentifed
       // We need to check if the item either have Caster Level beyond 0 or it's a drug or poison
       (source.system?.cl > 0 || ["drug", "poison"].includes(source.system.subType))
     ) {
+      console.debug("PF1 | Force unidentifying magical/drug/poison item:", data.name);
       data.system.identified = false;
     }
 

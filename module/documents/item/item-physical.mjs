@@ -68,8 +68,13 @@ export class ItemPhysicalPF extends ItemPF {
 
     const extraData = {};
 
-    // Items for NPC should be unidentified by default
-    if (this.actor?.type === "npc" && data.system?.identified === undefined) {
+    // Items for NPCs should be unidentified by default if unknown
+    if (
+      data.system?.identified === undefined &&
+      this.actor && // Has actor, ignore otherwise
+      this.actor.type !== "character" && // Any NPCs
+      !this.actor?.hasPlayerOwner // Player owned actors ignore this
+    ) {
       extraData["system.identified"] = false;
     }
 
