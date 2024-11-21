@@ -130,6 +130,8 @@
             <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{item.charges}}</span>
             <span class="sep"> / </span>
             <span class="max">{{item.maxCharges}}</span>
+            {{else if item.usesAmmo}}
+            <span class="ammo-remaining">{{item.ammoRemaining}}</span>
             {{/if}}
           </div>
 

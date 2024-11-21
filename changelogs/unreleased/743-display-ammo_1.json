@@ -1,0 +1,5 @@
+{
+  "message": "Remaining ammo is now displayed in combat tab charge column if the attack has no charges.",
+  "type": "Changelog",
+  "issue": "743"
+}

@@ -475,6 +475,11 @@ export class ActorSheetPF extends ActorSheet {
           attacks.length > 1 ? "/…" : ""
         })`;
       }
+
+      result.usesAmmo = !!defaultAction.ammo?.type;
+      if (result.usesAmmo && defaultAction.ammo?.cost > 0) {
+        result.ammoRemaining = this.actor.items.get(defaultAction.item.system.ammo?.default)?.system.quantity ?? 0;
+      }
     }
 
     result.sort = item.sort;
