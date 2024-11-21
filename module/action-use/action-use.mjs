@@ -559,9 +559,11 @@ export class ActionUse {
   checkAttackRequirements() {
     let cost = this.shared.rollData.chargeCost;
 
+    const isSpell = this.item.type === "spell";
+
     if (cost > 0) {
       const uses = this.item.charges;
-      if (this.item.type === "spell") {
+      if (isSpell) {
         if (this.item.spellbook?.spontaneous && !this.item.system.preparation?.value) {
           cost = Infinity;
         }
@@ -569,16 +571,12 @@ export class ActionUse {
 
       // Cancel usage on insufficient charges
       if (cost > uses) {
-        ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientCharges", { name: this.item.name }));
-        return ERR_REQUIREMENT.INSUFFICIENT_CHARGES;
-      }
-    }
-
-    // Only spells have variable max uses
-    if (this.item?.type === "spell") {
-      const maxUses = this.item.maxCharges;
-      if (maxUses <= 0) {
-        ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientPreparation", { name: this.item.name }));
+        // Only spells have variable max uses
+        if (isSpell && this.item.maxCharges <= 0) {
+          ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientPreparation", { name: this.item.name }));
+        } else {
+          ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientCharges", { name: this.item.name }));
+        }
         return ERR_REQUIREMENT.INSUFFICIENT_CHARGES;
       }
     }
