@@ -196,6 +196,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       source.activation.unchained = source.unchainedAction.activation;
     }
 
+    // Migrate invalid string activation cost to 1.
+    if (typeof source.activation?.cost === "string") source.activation.cost = 1;
+    if (typeof source.activation?.unchained?.cost === "string") source.activation.unchained.cost = 1;
+
     if (source.enh !== undefined) {
       if (typeof source.enh !== "object") {
         source.enh = { value: source.enh ?? null };
@@ -1103,7 +1107,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
         const activationType = activation.type || "nonaction";
         if (activation.type === "special") {
-          labels.activation = activation.cost || activationTypes.special;
+          labels.activation = activationTypes.special;
         } else if (activation.cost > 1 && !!activationTypesPlural[activationType]) {
           labels.activation = [activation.cost.toString(), activationTypesPlural[activationType]].filterJoin(" ");
         } else {

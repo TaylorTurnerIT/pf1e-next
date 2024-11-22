@@ -2,13 +2,11 @@
 <div class="form-group input-select activation-cost">
   <label>{{localize "PF1.ActivationCost"}}</label>
   <div class="form-fields">
+    {{#if (ne @root.activation.type "special")}}
     <input name="activation{{#if unchainedActionEconomy}}.unchained{{/if}}.cost"
-      {{#if (eq action.activation.type "special")}}
-      type="text"
-      {{else}}
       type="number" placeholder="1" min="0"
-      {{/if}}
       value="{{@root.activation.cost}}">
+    {{/if}}
     <select name="activation{{#if unchainedActionEconomy}}.unchained{{/if}}.type">
       {{selectOptions @root.abilityActivationTypes selected=@root.action.activation.type}}
     </select>
