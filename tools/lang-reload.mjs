@@ -39,7 +39,7 @@ export default function langReload() {
         /** @type {string} */
         let language;
         if (file.endsWith(".md")) {
-          language = path.relative(config.root, file).split(path.sep)[1];
+          language = file.split(path.posix.sep)[1];
         } else if (file.endsWith(".json")) {
           language = path.basename(file, ".json");
         }
