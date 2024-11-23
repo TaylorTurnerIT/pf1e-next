@@ -378,7 +378,7 @@ export class ActorSheetPF extends ActorSheet {
     // Prepare (interactive) labels
     if (this.actor.itemTypes.class.length === 0) {
       context.labels.firstClass = game.i18n.format("PF1.Info_FirstClass", {
-        browser: `<a data-action="browse" data-category="classes" data-tooltip="PF1.BrowseClasses"><i class="fas fa-folder-plus"></i> ${game.i18n.localize(
+        browser: `<a data-action="browse" data-category="classes" data-filters="classType=base" data-tooltip="PF1.BrowseClasses"><i class="fas fa-folder-plus"></i> ${game.i18n.localize(
           "PF1.Info_FirstClass_Compendium"
         )}</a>`,
         create: `<i class="fas fa-plus"></i>`,
@@ -2846,15 +2846,55 @@ export class ActorSheetPF extends ActorSheet {
   /**
    * Handle opening a compendium browser
    *
-   * @param {Event} event   The originating click event
    * @private
+   * @param {Event} event   The originating click event
    */
   _onOpenCompendiumBrowser(event) {
     event.preventDefault();
     const a = event.currentTarget;
-    const category = a.dataset.category;
 
-    pf1.applications.compendiums[category].render(true, { focus: true });
+    const [cat0, cat1] = a.dataset.source?.split(".") ?? [];
+
+    const cfg = pf1.config.sheetSections[cat0]?.[cat1]?.browse ?? {
+      category: a.dataset.category || cat0,
+      type: a.dataset.type,
+    };
+
+    const browser = pf1.applications.compendiums[cfg.category];
+    if (!browser) throw new Error(`Could not find "${cfg.category}" browser`);
+
+    const filters = {};
+
+    // Basic filters
+    for (const [key, value] of Object.entries(cfg)) {
+      if (["level", "category"].includes(key)) continue;
+      filters[key] = (Array.isArray(value) ? value : [value]).filter((i) => i);
+    }
+
+    // Inline filter customization
+    const custom = a.dataset.filters;
+    if (custom) {
+      const parts = custom.split(";");
+      for (const part of parts) {
+        const [key, value] = part.split("=");
+        filters[key] = value;
+      }
+    }
+
+    // Special handling for level
+    if (cfg.level && a.dataset.level) {
+      filters.level = a.dataset.level;
+      const bookId = a.closest("[data-group][data-tab]")?.dataset.tab;
+      if (bookId) {
+        const clsId = this.actor.system.attributes?.spells?.spellbooks?.[bookId]?.class;
+        if (clsId && clsId !== "_hd") {
+          filters.class = clsId;
+        }
+      }
+    }
+
+    browser._queueFilters(filters);
+    browser._render(true, { focus: true });
   }
 
   /**

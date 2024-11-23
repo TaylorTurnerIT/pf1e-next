@@ -265,6 +265,63 @@ export class CompendiumBrowser extends Application {
   }
 
   /**
+   * Enable queued filters
+   *
+   * @internal
+   * @experimental
+   */
+  _activateFilterQueue() {
+    if (!this.#setup) return;
+
+    if (!this.#filterQueue) return;
+
+    // Disable existing filters
+    for (const filter of this.filters) {
+      for (const choice of filter.choices) choice.active = false;
+    }
+
+    const idToFilter = {
+      type: "ItemTypeFilter",
+      level: "SpellLevelFilter",
+      class: "SpellLearnedByClassFilter",
+      classType: "ClassTypeFilter",
+      buffType: "BuffTypeFilter",
+      featType: "FeatTypeFilter",
+      lootType: "MiscItemTypeFilter",
+      equipmentType: "EquipmentTypeFilter",
+    };
+
+    for (const [filterId, choices] of Object.entries(this.#filterQueue)) {
+      const filterName = idToFilter[filterId];
+      const filter = this.filters.find((f) => f.constructor.name === filterName);
+      if (!filter) {
+        console.warn(`Filter "${filterId}" not found.`);
+        continue;
+      }
+
+      for (const [key, choice] of filter.choices.entries()) {
+        choice.active = choices.includes(key);
+      }
+    }
+
+    this.#filterQueue = null;
+  }
+
+  #filterQueue;
+  /**
+   * Queue filters to be processed by {@link _activateFilterQueue}
+   *
+   * Only one filter bundle is ever queued.
+   *
+   * @internal
+   * @param {object} filters
+   * @experimental
+   */
+  _queueFilters(filters) {
+    this.#filterQueue = filters;
+  }
+
+  /**
    * Check whether a compendium should be included in the browser.
    *
    * @param {CompendiumCollection} pack - The compendium to test
@@ -381,6 +438,9 @@ export class CompendiumBrowser extends Application {
   /** @inheritDoc */
   async getData() {
     const context = await super.getData();
+
+    this._activateFilterQueue();
+
     context.id = this.options.id;
     context.query = this._query ?? "";
     context.filters = this.filters
