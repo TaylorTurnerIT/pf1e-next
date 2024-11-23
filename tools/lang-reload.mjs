@@ -3,7 +3,7 @@ import path from "node:path/posix";
 import { buildLanguageFiles, buildLanguageFile } from "./help-lang.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
-import { Watcher } from "./lib.mjs";
+import { Watcher, debounce } from "./lib.mjs";
 
 /** @type {import ("vite").ViteDevServer} */
 let server;
@@ -35,15 +35,7 @@ export default function langReload() {
       watcherJson = new Watcher("lang", /\.json$/i, { signal: ac.signal });
       watcherMD = new Watcher("help", /\.md$/i, { signal: ac.signal });
 
-      const fileHandler = async (file) => {
-        /** @type {string} */
-        let language;
-        if (file.endsWith(".md")) {
-          language = file.split(path.posix.sep)[1];
-        } else if (file.endsWith(".json")) {
-          language = path.basename(file, ".json");
-        }
-
+      const rebuildLanguage = async (language) => {
         const reloadedLanguage = await buildLanguageFile(language, { logger });
 
         if ("content" in reloadedLanguage) {
@@ -53,8 +45,25 @@ export default function langReload() {
             event: "hotLangs:update",
             data: reloadedLanguage,
           });
+
           logger.info(`Hot Reloading ${language}.json`);
         }
+      };
+
+      // Debounce each language separately
+      const debouncedRebuild = {};
+
+      const fileHandler = async (file) => {
+        /** @type {st1ring} */
+        let language;
+        if (file.endsWith(".md")) {
+          language = file.split(path.posix.sep)[1];
+        } else if (file.endsWith(".json")) {
+          language = path.basename(file, ".json");
+        }
+
+        debouncedRebuild[language] ??= debounce(rebuildLanguage, 200);
+        debouncedRebuild[language](language);
       };
 
       watcherJson.on("change", fileHandler);

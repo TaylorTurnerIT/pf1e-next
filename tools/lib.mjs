@@ -3,6 +3,21 @@ import fs from "node:fs";
 import path from "node:path"; // Can't use posix paths since watcher doesn't heed that
 
 /**
+ * Debounce Function
+ *
+ * @param {Function} fn
+ * @param {number} delay
+ * @returns {Function}
+ */
+export const debounce = (fn, delay) => {
+  let timeout;
+  return () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(fn, delay);
+  };
+};
+
+/**
  * Create folder. Ignore errors from it already existing.
  *
  * @param {string} path - Path to create
@@ -84,9 +99,14 @@ export class Watcher {
   /** @type {AsyncIterator} */
   #watcher;
 
-  constructor(basePath, match, { signal } = {}) {
+  /** @type {number|undefined} */
+  #delay;
+
+  constructor(basePath, match, { signal, delay } = {}) {
     this.#match = match;
     this.#path = basePath;
+
+    this.#delay = delay;
 
     this.#watcher = fsp.watch(basePath, { recursive: true, signal });
   }
@@ -147,7 +167,7 @@ export class Watcher {
     let timer = timers.get(fullpath);
     if (timer !== undefined) clearTimeout(timer);
 
-    timer = setTimeout(() => this.doCallbacks(event, fullpath), Watcher.DEBOUNCE);
+    timer = setTimeout(() => this.doCallbacks(event, fullpath), this.#delay ?? Watcher.DEBOUNCE);
     timers.set(fullpath, timer);
   }
 
