@@ -11,9 +11,9 @@ import path from "node:path"; // Can't use posix paths since watcher doesn't hee
  */
 export const debounce = (fn, delay) => {
   let timeout;
-  return () => {
+  return (...args) => {
     clearTimeout(timeout);
-    timeout = setTimeout(fn, delay);
+    timeout = setTimeout(() => fn(...args), delay);
   };
 };
 
