@@ -65,6 +65,8 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.V7cGG7vKN0BY2Bhb
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.bbOaTvY5Ip2aaG0i
       - level: 2
         uuid: Compendium.pf1.class-abilities.Item.sxpGOVklEiwzkRjM
       - level: 2
@@ -75,6 +77,8 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.Rh0LztkmetWVC6jk
       - level: 4
         uuid: Compendium.pf1.class-abilities.Item.pGDnMUhjGfphXiJB
+      - level: 5
+        uuid: Compendium.pf1.class-abilities.Item.5lDEyC6WejFyTEho
       - level: 5
         uuid: Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT
       - level: 7

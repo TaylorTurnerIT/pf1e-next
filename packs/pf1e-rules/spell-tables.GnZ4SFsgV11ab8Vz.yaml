@@ -1,0 +1,793 @@
+_id: GnZ4SFsgV11ab8Vz
+_key: '!journal!GnZ4SFsgV11ab8Vz'
+_stats:
+  coreVersion: '12.331'
+name: Spell Tables
+pages:
+  - _id: BfKeMBHQruwqyUXX
+    _key: '!journal.pages!GnZ4SFsgV11ab8Vz.BfKeMBHQruwqyUXX'
+    _stats:
+      coreVersion: '12.331'
+    name: Ability Modifiers and Bonus Spells
+    sort: 200000
+    text:
+      content: >-
+        <p>Each ability, after changes made because of race, has a modifier
+        ranging from –5 to +5. Table 1–3 shows the modifier for each score. The
+        modifier is the number you apply to the die roll when your character
+        tries to do something related to that ability. You also use the modifier
+        with some numbers that aren’t die rolls. A positive modifier is called a
+        bonus, and a negative modifier is called a penalty. The table also shows
+        bonus spells, which you’ll need to know about if your character is a
+        spellcaster.</p><h2>Table 1-3: Ability Modifiers and Bonus
+        Spells</h2><table><thead><tr><th>Ability Scores</th><th>Modifier</th><th
+        colspan="10">Bonus Spells per Day (by Spell
+        Level)</th></tr></thead><tbody><tr><td></td><td></td><td>0</td><td>1st</td><td>2nd</td><td>3rd</td><td>4th</td><td>5th</td><td>6th</td><td>7th</td><td>8th</td><td>9th</td></tr><tr><td>1</td><td>-5</td><td
+        colspan="10">Can't cast spells tied to this
+        ability</td></tr><tr><td>2-3</td><td>-4</td><td colspan="10">Can't cast
+        spells tied to this ability</td></tr><tr><td>4-5</td><td>-3</td><td
+        colspan="10">Can't cast spells tied to this
+        ability</td></tr><tr><td>6-7</td><td>-2</td><td colspan="10">Can't cast
+        spells tied to this ability</td></tr><tr><td>8-9</td><td>-1</td><td
+        colspan="10">Can't cast spells tied to this
+        ability</td></tr><tr><td>10-11</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>12-13</td><td>+1</td><td>—</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>14-15</td><td>+2</td><td>—</td><td>1</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>16-17</td><td>+3</td><td>—</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>18-19</td><td>+4</td><td>—</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>20-21</td><td>+5</td><td>—</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>22-23</td><td>+6</td><td>—</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td><td>—</td></tr><tr><td>24-25</td><td>+7</td><td>—</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td></tr><tr><td>26-27</td><td>+8</td><td>—</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td></tr><tr><td>28-29</td><td>+9</td><td>—</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>30-31</td><td>+10</td><td>—</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td>32-33</td><td>+11</td><td>—</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td></tr><tr><td>34-35</td><td>+12</td><td>—</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr><tr><td>36-37</td><td>+13</td><td>—</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>38-39</td><td>+14</td><td>—</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td></tr><tr><td>40-41</td><td>+15</td><td>—</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td></tr><tr><td>42-43</td><td>+16</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td></tr><tr><td>44-45</td><td>+17</td><td>—</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td
+        colspan="12">etc...</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: 8HNFlPoMR5NxGMzD
+    _key: '!journal.pages!GnZ4SFsgV11ab8Vz.8HNFlPoMR5NxGMzD'
+    _stats:
+      coreVersion: '12.331'
+    name: Class Features & Progression
+    sort: 300000
+    text:
+      content: >-
+        <h2>Antipaladin</h2><table><thead><tr><th colspan="6"></th><th
+        colspan="4">Spells Per Day</th></tr><tr><th>Level</th><th>Base Attack
+        Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>+1</td><td>+2</td><td>+0</td><td>+2</td><td>Aura
+        of evil, detect good, smite good
+        1/day</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+2</td><td>+3</td><td>+0</td><td>+3</td><td>Touch
+        of corruption, unholy
+        resilience</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+3</td><td>+3</td><td>+1</td><td>+3</td><td>Aura
+        of cowardice, cruelty, plague
+        bringer</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+4</td><td>+4</td><td>+1</td><td>+4</td><td>Channel
+        negative energy, smite good
+        2/day</td><td>0</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+5</td><td>+4</td><td>+1</td><td>+4</td><td>Fiendish
+        boon</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+6/+1</td><td>+5</td><td>+2</td><td>+5</td><td>Cruelty</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+7/+2</td><td>+5</td><td>+2</td><td>+5</td><td>Smite
+        good
+        3/day</td><td>1</td><td>0</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+8/+3</td><td>+6</td><td>+2</td><td>+6</td><td>Aura
+        of
+        despair</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+9/+4</td><td>+6</td><td>+3</td><td>+6</td><td>Cruelty</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+10/+5</td><td>+7</td><td>+3</td><td>+7</td><td>Smite
+        good
+        4/day</td><td>2</td><td>1</td><td>0</td><td>-</td></tr><tr><td>11th</td><td>+11/+6/+1</td><td>+7</td><td>+3</td><td>+7</td><td>Aura
+        of
+        vengeance</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>12th</td><td>+12/+7/+2</td><td>+8</td><td>+4</td><td>+8</td><td>Cruelty</td><td>2</td><td>2</td><td>1</td><td>-</td></tr><tr><td>13th</td><td>+13/+8/+3</td><td>+8</td><td>+4</td><td>+8</td><td>Smite
+        good
+        5/day</td><td>3</td><td>2</td><td>1</td><td>0</td></tr><tr><td>14th</td><td>+14/+9/+4</td><td>+9</td><td>+4</td><td>+9</td><td>Aura
+        of
+        sin</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>15th</td><td>+15/+10/+5</td><td>+9</td><td>+5</td><td>+9</td><td>Cruelty</td><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>16th</td><td>+16/+11/+6/+1</td><td>+10</td><td>+5</td><td>+10</td><td>Smite
+        good
+        6/day</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>17th</td><td>+17/+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Aura
+        of
+        depravity</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+18/+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Cruelty</td><td>4</td><td>3</td><td>2</td><td>2</td></tr><tr><td>19th</td><td>+19/+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Smite
+        good
+        7/day</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>+20/+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Unholy
+        champion</td><td>4</td><td>4</td><td>3</td><td>3</td></tr></tbody></table><h2>Arcanist</h2><h3>Class
+        Features</h3><table><thead><tr><th colspan="6"></th><th
+        colspan="9">Spells Per Day</th></tr><tr><th>Level</th><th>Base Attack
+        Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Arcane
+        reservoir, arcanist exploit, cantrips, consume
+        spells</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>—</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+1</td><td>+1</td><td>+1</td><td>+3</td><td>Arcanist
+        exploit</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Arcanist
+        exploit</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>Arcanist
+        exploit</td><td>4</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+4</td><td>+2</td><td>+2</td><td>+6</td><td>—</td><td>4</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+4</td><td>+3</td><td>+3</td><td>+6</td><td>Arcanist
+        exploit</td><td>4</td><td>4</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Arcanist
+        exploit, greater
+        exploits</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>Arcanist
+        exploit</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+7/+2</td><td>+4</td><td>+4</td><td>+9</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+9</td><td>Arcanist
+        exploit</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>17th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>Arcanist
+        exploit</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>-</td></tr><tr><td>18th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td></tr><tr><td>19th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Arcanist
+        exploit</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td></tr><tr><td>20th</td><td>+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Magical
+        supremacy</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr></tbody></table><h3>Spells
+        Prepared</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>7</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>7</td><td>5</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>8</td><td>5</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>8</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>9</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>17th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>18th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>19th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td></tr></tbody></table><h2>Bard</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+2</td><td>+2</td><td>Bardic
+        knowledge, bardic performance, cantrips, countersong, distraction,
+        fascinate, inspire courage
+        +1</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+3</td><td>+3</td><td>Versatile
+        performance,
+        well-versed</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+3</td><td>+3</td><td>Inspire
+        competence
+        +2</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>—</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Inspire
+        courage +2, lore master
+        1/day</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+5</td><td>+5</td><td>Suggestion,
+        Versatile
+        performance</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+5</td><td>+5</td><td>Inspire
+        competence
+        +3</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+6</td><td>+6</td><td>Dirge
+        of
+        doom</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+6</td><td>+6</td><td>Inspire
+        greatness</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+7</td><td>+7</td><td>Jack-of-all-trades,
+        Versatile
+        performance</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+7</td><td>+7</td><td>Inspire
+        competence +4, inspire courage +3, lore master
+        2/day</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Soothing
+        performance</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>—</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+9</td><td>+9</td><td>Frightening
+        tune, Versatile
+        performance</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+9</td><td>+9</td><td>Inspire
+        competence +5, inspire
+        heroics</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>—</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Inspire
+        courage +4, lore master
+        3/day</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Mass
+        suggestion, Versatile
+        performance</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Inspire
+        competence
+        +6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Deadly
+        performance</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr></thead><tbody><tr><td>Level</td><td>Base Attack
+        Bonus</td><td>Fort Save</td><td>Ref Save</td><td>Will
+        Save</td><td>Special</td><td>1st</td><td>2nd</td><td>3rd</td><td>4th</td><td>5th</td><td>6th</td></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+2</td><td>+2</td><td>Bardic
+        knowledge, bardic performance, cantrips, countersong, distraction,
+        fascinate, inspire courage
+        +1</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+3</td><td>+3</td><td>Versatile
+        performance,
+        well-versed</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+3</td><td>+3</td><td>Inspire
+        competence
+        +2</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>—</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Inspire
+        courage +2, lore master
+        1/day</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+5</td><td>+5</td><td>Suggestion,
+        Versatile
+        performance</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+5</td><td>+5</td><td>Inspire
+        competence
+        +3</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+6</td><td>+6</td><td>Dirge
+        of
+        doom</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+6</td><td>+6</td><td>Inspire
+        greatness</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+7</td><td>+7</td><td>Jack-of-all-trades,
+        Versatile
+        performance</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+7</td><td>+7</td><td>Inspire
+        competence +4, inspire courage +3, lore master
+        2/day</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Soothing
+        performance</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>—</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+9</td><td>+9</td><td>Frightening
+        tune, Versatile
+        performance</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+9</td><td>+9</td><td>Inspire
+        competence +5, inspire
+        heroics</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>—</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Inspire
+        courage +4, lore master
+        3/day</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Mass
+        suggestion, Versatile
+        performance</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Inspire
+        competence
+        +6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Deadly
+        performance</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h2>Bloodrager</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="4">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>+1</td><td>+2</td><td>+0</td><td>+0</td><td>Bloodline,
+        bloodline power, bloodrage, fast
+        movement</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+2</td><td>+3</td><td>+0</td><td>+0</td><td>Uncanny
+        dodge</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+3</td><td>+3</td><td>+1</td><td>+1</td><td>Blood
+        sanctuary</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+4</td><td>+4</td><td>+1</td><td>+1</td><td>Blood
+        casting, bloodline power, eschew
+        materials</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+5</td><td>+4</td><td>+1</td><td>+1</td><td>Improved
+        uncanny
+        dodge</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+6/+1</td><td>+5</td><td>+2</td><td>+2</td><td>Bloodline
+        feat</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+7/+2</td><td>+5</td><td>+2</td><td>+2</td><td>Bloodline
+        spell, damage reduction
+        1/-</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+8/+3</td><td>+6</td><td>+2</td><td>+2</td><td>Bloodline
+        power</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+9/+4</td><td>+6</td><td>+3</td><td>+3</td><td>Bloodline
+        feat</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+10/+5</td><td>+7</td><td>+3</td><td>+3</td><td>Bloodline
+        spell, damage reduction
+        2/-</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>11th</td><td>+11/+6/+1</td><td>+7</td><td>+3</td><td>+3</td><td>Greater
+        bloodrage</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>12th</td><td>+12/+7/+2</td><td>+8</td><td>+4</td><td>+4</td><td>Bloodline
+        feat, bloodline
+        power</td><td>2</td><td>2</td><td>1</td><td>-</td></tr><tr><td>13th</td><td>+13/+8/+3</td><td>+8</td><td>+4</td><td>+4</td><td>Bloodline
+        spell, damage reduction
+        3/-</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>14th</td><td>+14/+9/+4</td><td>+9</td><td>+4</td><td>+4</td><td>Indomitable
+        will</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>15th</td><td>+15/+10/+5</td><td>+9</td><td>+5</td><td>+5</td><td>Bloodline
+        feat</td><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>16th</td><td>+16/+11/+6/+1</td><td>+10</td><td>+5</td><td>+5</td><td>Bloodline
+        spell, bloodline power, damage reduction
+        4/-</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>17th</td><td>+17/+12/+7/+2</td><td>+10</td><td>+5</td><td>+5</td><td>Tireless
+        bloodrage</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+18/+13/+8/+3</td><td>+11</td><td>+6</td><td>+6</td><td>Bloodline
+        feat</td><td>4</td><td>3</td><td>2</td><td>2</td></tr><tr><td>19th</td><td>+19/+14/+9/+4</td><td>+11</td><td>+6</td><td>+6</td><td>Damage
+        reduction
+        5/-</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>+20/+15/+10/+5</td><td>+12</td><td>+6</td><td>+6</td><td>Bloodline
+        power, mighty
+        bloodrage</td><td>4</td><td>4</td><td>3</td><td>2</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>5</td><td>4</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>11th</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>5</td><td>4</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>5</td><td>4</td><td>2</td></tr><tr><td>14th</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>5</td><td>4</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>5</td><td>4</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>5</td><td>4</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>5</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>5</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>5</td></tr></tbody></table><h2>Cleric</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="10">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Aura,
+        channel energy 1d6, domains,
+        orisons</td><td>3</td><td>1+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>—</td><td>4</td><td>2+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Channel
+        energy
+        2d6</td><td>4</td><td>2+1</td><td>1+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>—</td><td>4</td><td>3+1</td><td>2+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Channel
+        energy
+        3d6</td><td>4</td><td>3+1</td><td>2+1</td><td>1+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>3+1</td><td>3+1</td><td>2+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Channel
+        energy
+        4d6</td><td>4</td><td>4+1</td><td>3+1</td><td>2+1</td><td>1+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>—</td><td>4</td><td>4+1</td><td>3+1</td><td>3+1</td><td>2+1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Channel
+        energy
+        5d6</td><td>4</td><td>4+1</td><td>4+1</td><td>3+1</td><td>2+1</td><td>1+1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>—</td><td>4</td><td>4+1</td><td>4+1</td><td>3+1</td><td>3+1</td><td>2+1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Channel
+        energy
+        6d6</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>2+1</td><td>1+1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>—</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>3+1</td><td>2+1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Channel
+        energy
+        7d6</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>2+1</td><td>1+1</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>—</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>3+1</td><td>2+1</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Channel
+        energy
+        8d6</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>2+1</td><td>1+1</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>3+1</td><td>2+1</td><td>-</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Channel
+        energy
+        9d6</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>2+1</td><td>1+1</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>3+1</td><td>2+1</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Channel
+        energy
+        10d6</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>3+1</td><td>3+1</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>—</td><td>4</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td><td>4+1</td></tr></tbody></table><h2>Druid</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="10">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Nature
+        bond, nature sense, orisons, wild
+        empathy</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Woodland
+        stride</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Trackless
+        step</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Resist
+        nature's lure, wild shape
+        (1/day)</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>—</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Wild
+        shape
+        (2/day)</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Wild
+        shape
+        (3/day)</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Venom
+        immunity</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Wild
+        shape
+        (4/day)</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Wild
+        shape
+        (5/day)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>A
+        thousand
+        faces</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Wild
+        shape
+        (6/day)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Timeless
+        body</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Wild
+        shape
+        (7/day)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Wild
+        shape
+        (8/day)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Wild
+        shape (at
+        will)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr></tbody></table><h2>Hunter</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+2</td><td>+0</td><td>Animal
+        companion, animal focus, nature training, orisons, wild
+        empathy</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+3</td><td>+0</td><td>Precise
+        companion,
+        track</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+3</td><td>+1</td><td>Hunter
+        tactics, teamwork
+        feat</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+4</td><td>+1</td><td>Improved
+        empathic
+        link</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+4</td><td>+1</td><td>Woodland
+        stride</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+5</td><td>+2</td><td>Teamwork
+        feat</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+5</td><td>+2</td><td>Bonus
+        trick</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+6</td><td>+2</td><td>Second
+        animal focus, swift
+        tracker</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+6</td><td>+3</td><td>Teamwork
+        feat</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+7</td><td>+3</td><td>Raise
+        animal
+        companion</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+7</td><td>+3</td><td>Speak
+        with
+        master</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+8</td><td>+4</td><td>Teamwork
+        feat</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+8</td><td>+4</td><td>Bonus
+        trick</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+9</td><td>+4</td><td>Greater
+        empathic
+        link</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+9</td><td>+5</td><td>Teamwork
+        feat</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+10</td><td>+5</td><td>—</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+10</td><td>+5</td><td>One
+        with the
+        wild</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+11</td><td>+6</td><td>Teamwork
+        feat</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+11</td><td>+6</td><td>Bonus
+        trick</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+12</td><td>+6</td><td>Master
+        hunter</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>6</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td></tr></tbody></table><h2>Inquisitor</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Domain,
+        judgment 1/day, monster lore, orisons, stern
+        gaze</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Cunning
+        initiative, detect alignment,
+        track</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Solo
+        tactics, teamwork
+        feat</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Judgment
+        2/day</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Bane,
+        discern
+        lies</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Teamwork
+        feat</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Judgment
+        3/day</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Second
+        judgment</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Teamwork
+        feat</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Judgment
+        4/day</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Stalwart</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Greater
+        bane, teamwork
+        feat</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Judgment
+        5/day</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Exploit
+        weakness</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Teamwork
+        feat</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Judgment
+        6/day, third
+        judgment</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Slayer</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Teamwork
+        feat</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Judgment
+        7/day</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>True
+        judgment</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>6</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td></tr></tbody></table><h2>Magus</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="7">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Arcane
+        pool, cantrips, spell
+        combat</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Spellstrike</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Magus
+        arcana</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Spell
+        recall</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Bonus
+        feat</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Magus
+        arcana</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Knowledge
+        pool, medium
+        armor</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Improved
+        spell
+        combat</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Magus
+        arcana</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Fighter
+        training</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Bonus
+        feat, improved spell
+        recall</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Magus
+        arcana</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Heavy
+        armor</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Greater
+        spell
+        combat</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Magus
+        arcana</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Counterstrike</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Bonus
+        feat</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Magus
+        arcana</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Greater
+        spell
+        access</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>True
+        magus</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h2>Mediuum</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="4">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Knacks,
+        spirit, spirit bonus +1, spirit power (lesser), spirit surge
+        1d6</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Shared
+        seance,
+        taboo</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+1</td><td>+3</td><td>Haunt
+        channeler</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Spirit
+        bonus
+        +2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Location
+        channel</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+2</td><td>+5</td><td>Spirit
+        power
+        (intermediate)</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+2</td><td>+5</td><td>Connection
+        channel</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+2</td><td>+6</td><td>Spirit
+        bonus
+        +3</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+3</td><td>+6</td><td>Propitiation</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+3</td><td>+7</td><td>Spirit
+        surge
+        1d8</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+3</td><td>+7</td><td>Spirit
+        power
+        (greater)</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Spirit
+        bonus
+        +4</td><td>2</td><td>2</td><td>1</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Ask
+        the
+        spirits</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+4</td><td>+9</td><td>Astral
+        journey</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+5</td><td>+9</td><td>Trance
+        of
+        three</td><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Spirit
+        bonus
+        +5</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Spirit
+        power
+        (supreme)</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+6</td><td>+11</td><td>Spacious
+        soul</td><td>4</td><td>3</td><td>2</td><td>2</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Spirit
+        mastery</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Astral
+        beacon, spirit bonus +6, spirit surge
+        1d10</td><td>4</td><td>4</td><td>3</td><td>2</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>5</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>2</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td></tr></tbody></table><h2>Mesmerist</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+2</td><td>+2</td><td>Consummate
+        liar, hypnotic stare, knacks, mesmerist trick, painful
+        stare</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+3</td><td>+3</td><td>Mesmerist
+        trick, towering
+        ego</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+3</td><td>+3</td><td>Bold
+        stare, touch treatment
+        (minor)</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Mesmerist
+        trick</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Manifold
+        tricks (2), mental
+        potency</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+5</td><td>+5</td><td>Mesmerist
+        trick, touch treatment
+        (moderate)</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+5</td><td>+5</td><td>Bold
+        stare</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+6</td><td>+6</td><td>Hypnotic
+        stare (-3), mesmerist
+        trick</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+6</td><td>+6</td><td>Manifold
+        tricks
+        (3)</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+7</td><td>+7</td><td>Mesmerist
+        trick, touch treatment
+        (greater)</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+7</td><td>+7</td><td>Bold
+        stare, glib
+        lie</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Masterful
+        tricks, mesmerist
+        trick</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Manifold
+        tricks
+        (4)</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+9</td><td>+9</td><td>Mesmerist
+        trick, touch treatment (break
+        enchantment)</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+9</td><td>+9</td><td>Bold
+        stare</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Mesmerist
+        trick</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Manifold
+        tricks
+        (5)</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Mesmerist
+        trick</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Bold
+        stare</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Mesmerist
+        trick, rule
+        minds</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>6</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td></tr></tbody></table><h2>Occultist</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Focus
+        powers, implements 2, knacks, mental
+        focus</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Implements
+        3, magic item skill, object
+        reading</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Focus
+        power</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Shift
+        focus</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Aura
+        sight, focus
+        power</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Implements
+        4</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Focus
+        power</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Magic
+        circles, outside contact
+        1</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Focus
+        power</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Implements
+        5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Focus
+        power</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Binding
+        circles, outside contact
+        2</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Focus
+        power</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Implements
+        6</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Focus
+        power</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Fast
+        circles, outside contact
+        3</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Focus
+        power</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Implements
+        7</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Focus
+        power</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Implement
+        mastery, outside contact
+        4</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h2>Oracle</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="9">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Mystery,
+        oracle’s curse, orisons,
+        revelation</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Mystery
+        spell</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+1</td><td>+3</td><td>Revelation</td><td>5</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Mystery
+        spell</td><td>6</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+2</td><td>+5</td><td>Mystery
+        spell</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+2</td><td>+5</td><td>Revelation</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+2</td><td>+6</td><td>Mystery
+        spell</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+3</td><td>+6</td><td>—</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+3</td><td>+7</td><td>Mystery
+        spell</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+3</td><td>+7</td><td>Revelation</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Mystery
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+4</td><td>+9</td><td>Mystery
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+5</td><td>+9</td><td>Revelation</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Mystery
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+6</td><td>+11</td><td>Mystery
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Revelation</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Final
+        revelation</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>7</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>7</td><td>5</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>8</td><td>5</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>8</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>9</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>17th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>18th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>19th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td></tr></tbody></table><h2>Paladin</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="4">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>+1</td><td>+2</td><td>+0</td><td>+2</td><td>Aura
+        of good, detect evil, smite evil
+        1/day</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+2</td><td>+3</td><td>+0</td><td>+3</td><td>Divine
+        grace, lay on
+        hands</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+3</td><td>+3</td><td>+1</td><td>+3</td><td>Aura
+        of courage, divine health,
+        mercy</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+4</td><td>+4</td><td>+1</td><td>+4</td><td>Channel
+        positive energy, smite evil
+        2/day</td><td>0</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+5</td><td>+4</td><td>+1</td><td>+4</td><td>Divine
+        bond</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+6/+1</td><td>+5</td><td>+2</td><td>+5</td><td>Mercy</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+7/+2</td><td>+5</td><td>+2</td><td>+5</td><td>Smite
+        evil
+        3/day</td><td>1</td><td>0</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+8/+3</td><td>+6</td><td>+2</td><td>+6</td><td>Aura
+        of
+        resolve</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+9/+4</td><td>+6</td><td>+3</td><td>+6</td><td>Mercy</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+10/+5</td><td>+7</td><td>+3</td><td>+7</td><td>Smite
+        evil
+        4/day</td><td>2</td><td>1</td><td>0</td><td>-</td></tr><tr><td>11th</td><td>+11/+6/+1</td><td>+7</td><td>+3</td><td>+7</td><td>Aura
+        of
+        justice</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>12th</td><td>+12/+7/+2</td><td>+8</td><td>+4</td><td>+8</td><td>Mercy</td><td>2</td><td>2</td><td>1</td><td>-</td></tr><tr><td>13th</td><td>+13/+8/+3</td><td>+8</td><td>+4</td><td>+8</td><td>Smite
+        evil
+        5/day</td><td>3</td><td>2</td><td>1</td><td>0</td></tr><tr><td>14th</td><td>+14/+9/+4</td><td>+9</td><td>+4</td><td>+9</td><td>Aura
+        of
+        faith</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>15th</td><td>+15/+10/+5</td><td>+9</td><td>+5</td><td>+9</td><td>Mercy</td><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>16th</td><td>+16/+11/+6/+1</td><td>+10</td><td>+5</td><td>+10</td><td>Smite
+        evil
+        6/day</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>17th</td><td>+17/+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Aura
+        of
+        righteousness</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+18/+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Mercy</td><td>4</td><td>3</td><td>2</td><td>2</td></tr><tr><td>19th</td><td>+19/+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Smite
+        evil
+        7/day</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>+20/+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Holy
+        champion</td><td>4</td><td>4</td><td>3</td><td>3</td></tr></tbody></table><h2>Psychic</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="9">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Discipline
+        power, discipline spell, knacks, phrenic amplification, phrenic pool,
+        psychic
+        discipline</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Detect
+        thoughts</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+1</td><td>+1</td><td>+1</td><td>+3</td><td>Phrenic
+        amplification</td><td>5</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Discipline
+        spell</td><td>6</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Discipline
+        power</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>Discipline
+        spell</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>Phrenic
+        amplification</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+4</td><td>+2</td><td>+2</td><td>+6</td><td>Discipline
+        spell</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+4</td><td>+3</td><td>+3</td><td>+6</td><td>Telepathic
+        bond</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Discipline
+        spell</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Major
+        amplifications, phrenic
+        amplification</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>Discipline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>Discipline
+        power</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+7/+2</td><td>+4</td><td>+4</td><td>+9</td><td>Discipline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+9</td><td>Phrenic
+        amplification</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>Discipline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td></tr><tr><td>17th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>Telepathy</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td></tr><tr><td>18th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Discipline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td></tr><tr><td>19th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Phrenic
+        amplification</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td></tr><tr><td>20th</td><td>+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Remade
+        self</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>7</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>7</td><td>5</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>8</td><td>5</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>8</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>9</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>17th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>18th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>19th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td></tr></tbody></table><h2>Ranger</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="4">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>1st</td><td>+1</td><td>+2</td><td>+2</td><td>+0</td><td>1st
+        favored enemy, track, wild
+        empathy</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+2</td><td>+3</td><td>+3</td><td>+0</td><td>Combat
+        style
+        feat</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+3</td><td>+3</td><td>+3</td><td>+1</td><td>Endurance,
+        1st favored
+        terrain</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+4</td><td>+4</td><td>+4</td><td>+1</td><td>Hunter's
+        bond</td><td>0</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+5</td><td>+4</td><td>+4</td><td>+1</td><td>2nd
+        favored
+        enemy</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+6/+1</td><td>+5</td><td>+5</td><td>+2</td><td>Combat
+        style
+        feat</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+2</td><td>Woodland
+        stride</td><td>1</td><td>0</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+8/+3</td><td>+6</td><td>+6</td><td>+2</td><td>Swift
+        tracker, 2nd favored
+        terrain</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+3</td><td>Evasion</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+10/+5</td><td>+7</td><td>+7</td><td>+3</td><td>3rd
+        favored enemy, combat style
+        feat</td><td>2</td><td>1</td><td>0</td><td>-</td></tr><tr><td>11th</td><td>+11/+6/+1</td><td>+7</td><td>+7</td><td>+3</td><td>Quarry</td><td>2</td><td>1</td><td>1</td><td>-</td></tr><tr><td>12th</td><td>+12/+7/+2</td><td>+8</td><td>+8</td><td>+4</td><td>Camouflage</td><td>2</td><td>2</td><td>1</td><td>-</td></tr><tr><td>13th</td><td>+13/+8/+3</td><td>+8</td><td>+8</td><td>+4</td><td>3rd
+        favored
+        terrain</td><td>3</td><td>2</td><td>1</td><td>0</td></tr><tr><td>14th</td><td>+14/+9/+4</td><td>+9</td><td>+9</td><td>+4</td><td>Combat
+        style
+        feat</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>15th</td><td>+15/+10/+5</td><td>+9</td><td>+9</td><td>+5</td><td>4th
+        favored
+        enemy</td><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>16th</td><td>+16/+11/+6/+1</td><td>+10</td><td>+10</td><td>+5</td><td>Improved
+        evasion</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>17th</td><td>+17/+12/+7/+2</td><td>+10</td><td>+10</td><td>+5</td><td>Hide
+        in plain
+        sight</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+18/+13/+8/+3</td><td>+11</td><td>+11</td><td>+6</td><td>4th
+        favored terrain, combat style
+        feat</td><td>4</td><td>3</td><td>2</td><td>2</td></tr><tr><td>19th</td><td>+19/+14/+9/+4</td><td>+11</td><td>+11</td><td>+6</td><td>Improved
+        quarry</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>+20/+15/+10/+5</td><td>+12</td><td>+12</td><td>+6</td><td>5th
+        favored enemy, master
+        hunter</td><td>4</td><td>4</td><td>3</td><td>3</td></tr></tbody></table><h2>Shaman</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="10">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Orisons,
+        spirit, spirit animal, spirit
+        magic</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Hex</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+1</td><td>+3</td><td>—</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Hex,
+        wandering
+        spirit</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+2</td><td>+5</td><td>Wandering
+        hex</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+2</td><td>+6</td><td>Hex,
+        spirit
+        (greater)</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+3</td><td>+6</td><td>—</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+3</td><td>+7</td><td>Hex</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+3</td><td>+7</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Hex,
+        wandering spirit
+        (greater)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+4</td><td>+9</td><td>Wandering
+        hex (2
+        hexes)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+5</td><td>+9</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Hex,
+        spirit
+        (true)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+6</td><td>+11</td><td>Hex</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Hex,
+        manifestation, wandering spirit
+        (true)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr></tbody></table><h2>Skald</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Bardic
+        knowledge, cantrips, inspired rage +1 (+2 Str/Con), raging song, scribe
+        scroll</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Versatile
+        performance,
+        well-versed</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Rage
+        power, song of
+        marching</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Inspired
+        rage +2, uncanny
+        dodge</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Spell
+        kenning
+        1/day</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Rage
+        power, song of
+        strength</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Lore
+        master 1/day, versatile
+        performance</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Improved
+        uncanny dodge, inspired rage +3 (+4
+        Str/Con)</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Rage
+        power, DR
+        1/-</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Dirge
+        of
+        doom</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Spell
+        kenning
+        2/day</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Inspired
+        rage +4, rage power, versatile
+        performance</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Lore
+        master
+        2/day</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>DR
+        2/-, song of the
+        fallen</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Rage
+        power</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Inspired
+        rage +5 (+6
+        Str/Con)</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Spell
+        kenning 3/day, versatile
+        performance</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Rage
+        power</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>DR
+        3/-, lore master
+        3/day</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Inspired
+        rage +6, master
+        skald</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>6</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td></tr></tbody></table><h2>Sorcerer</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="9">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Bloodline
+        power, cantrips, eschew
+        materials</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>—</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+1</td><td>+1</td><td>+1</td><td>+3</td><td>Bloodline
+        power, bloodline
+        spell</td><td>5</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>6</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Bloodline
+        spell</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>Bloodline
+        feat, bloodline
+        spell</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+4</td><td>+2</td><td>+2</td><td>+6</td><td>—</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+4</td><td>+3</td><td>+3</td><td>+6</td><td>Bloodline
+        power, bloodline
+        spell</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>—</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Bloodline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>Bloodline
+        feat, bloodline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+7/+2</td><td>+4</td><td>+4</td><td>+9</td><td>—</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+9</td><td>Bloodline
+        power, bloodline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td><td>-</td></tr><tr><td>17th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>Bloodline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>-</td></tr><tr><td>18th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>3</td></tr><tr><td>19th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Bloodline
+        feat, bloodline
+        spell</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td></tr><tr><td>20th</td><td>+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Bloodline
+        power</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>7</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>7</td><td>5</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>8</td><td>5</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>8</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>9</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>16th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>17th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>18th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>1</td></tr><tr><td>19th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td></tr><tr><td>20th</td><td>9</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td></tr></tbody></table><h2>Spiritualist</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Etheric
+        tether, knacks, phantom, shared
+        consciousness</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Bonded
+        senses</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Bonded
+        manifestation</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Spiritual
+        interference</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Detect
+        undead</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Phantom
+        recall
+        1/day</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Calm
+        spirit
+        1/day</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Bonded
+        manifestation
+        increase</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>See
+        invisibility</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Fused
+        consciousness, phantom recall
+        2/day</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Calm
+        spirit
+        2/day</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Greater
+        spiritual
+        interference</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Bonded
+        manifestation
+        increase</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Phantom
+        recall 3/day, spiritual
+        bond</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Calm
+        spirit
+        3/day</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Call
+        spirit</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Dual
+        bond</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Bonded
+        manifestation increase, phantom recall
+        4/day</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Calm
+        spirit
+        4/day</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Empowered
+        consciousness</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>6</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td></tr></tbody></table><h2>Summoner</h2><h3>Class
+        Features</h3><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="6">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Cantrips,
+        eidolon, life link, summon monster
+        I</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Bond
+        senses</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+1</td><td>+3</td><td>Summon
+        monster
+        II</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Shield
+        ally</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Summon
+        monster
+        III</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+2</td><td>+5</td><td>Maker’s
+        call</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+2</td><td>+5</td><td>Summon
+        monster
+        IV</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+2</td><td>+6</td><td>Transposition</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+3</td><td>+6</td><td>Summon
+        monster
+        V</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+3</td><td>+7</td><td>Aspect</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+3</td><td>+7</td><td>Summon
+        monster
+        VI</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Greater
+        shield
+        ally</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Summon
+        monster
+        VII</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+4</td><td>+9</td><td>Life
+        bond</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+5</td><td>+9</td><td>Summon
+        monster
+        VIII</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Merge
+        forms</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Summon
+        monster
+        IX</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+6</td><td>+11</td><td>Greater
+        aspect</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Gate</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Twin
+        eidolon</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h3>Spells
+        Known</h3><table><thead><tr><th>Level</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>5</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>6</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>6</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>6</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td><td>-</td></tr><tr><td>14th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>15th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td><td>-</td></tr><tr><td>16th</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td><td>2</td></tr><tr><td>17th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><td>18th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>4</td><td>4</td></tr><tr><td>19th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>5</td></tr></tbody></table><h2>Warpriest</h2><table><thead><tr><th
+        colspan="7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th
+        colspan="7">Spells Per Day</th></tr><tr><th>Level</th><th>Base Attack
+        Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>Sacred Weapon
+        Damage</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Aura,
+        blessings (minor), focus weapon, orisons, sacred
+        weapon</td><td>1d6</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Fervor
+        1d6</td><td>1d6</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Bonus
+        feat</td><td>1d6</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Channel
+        energy, sacred weapon
+        +1</td><td>1d6</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Fervor
+        2d6</td><td>1d8</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Bonus
+        feat</td><td>1d8</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Sacred
+        armor
+        +1</td><td>1d8</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Fervor
+        3d6, sacred weapon
+        +2</td><td>1d8</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Bonus
+        feat</td><td>1d8</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Blessings
+        (major), sacred armor
+        +2</td><td>1d10</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Fervor
+        4d6</td><td>1d10</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Bonus
+        feat, sacred weapon
+        +3</td><td>1d10</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Sacred
+        armor
+        +3</td><td>1d10</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td><td>-</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Fervor
+        5d6</td><td>1d10</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td><td>-</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Bonus
+        feat</td><td>2d6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>-</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Sacred
+        armor +4, sacred weapon
+        +4</td><td>2d6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Fervor
+        6d6</td><td>2d6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>2</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Bonus
+        feat</td><td>2d6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Sacred
+        armor
+        +5</td><td>2d6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Aspect
+        of war, fervor 7d6, sacred weapon
+        +5</td><td>2d8</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></tbody></table><h2>Witch</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="10">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Cantrips,
+        hex, witch’s
+        familiar</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Hex</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+1</td><td>+1</td><td>+1</td><td>+3</td><td>—</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Hex</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>Hex</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+4</td><td>+2</td><td>+2</td><td>+6</td><td>Hex</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+4</td><td>+3</td><td>+3</td><td>+6</td><td>—</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Hex,
+        major
+        hex</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>Hex</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+7/+2</td><td>+4</td><td>+4</td><td>+9</td><td>Hex</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+9</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>16th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>Hex</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>17th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Hex,
+        grand
+        hex</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>19th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td></tr><tr><td>20th</td><td>+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Hex</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr></tbody></table><h2>Wizard</h2><table><thead><tr><th
+        colspan="6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th colspan="10">Spells
+        Per Day</th></tr><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort
+        Save</th><th>Ref Save</th><th>Will
+        Save</th><th>Special</th><th>0</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th><th>9th</th></tr></thead><tbody><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Arcane
+        bond, arcane school, cantrips, Scribe
+        Scroll</td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>—</td><td>4</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>3rd</td><td>+1</td><td>+1</td><td>+1</td><td>+3</td><td>—</td><td>4</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>4th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>4</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>5th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Bonus
+        feat</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>6th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>7th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>8th</td><td>+4</td><td>+2</td><td>+2</td><td>+6</td><td>—</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>9th</td><td>+4</td><td>+3</td><td>+3</td><td>+6</td><td>—</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>10th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Bonus
+        feat</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>11th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>12th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>13th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td><td>-</td></tr><tr><td>14th</td><td>+7/+2</td><td>+4</td><td>+4</td><td>+9</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td><td>-</td></tr><tr><td>15th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+9</td><td>Bonus
+        feat</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td><td>-</td></tr><tr><td>16th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>-</td></tr><tr><td>17th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>18th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td></tr><tr><td>19th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td></tr><tr><td>20th</td><td>+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Bonus
+        feat</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+sort: 0

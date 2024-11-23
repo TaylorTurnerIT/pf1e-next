@@ -80,6 +80,8 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.W4PGylYL7ghRfy5G
   savingThrows:
     fort:
       value: high

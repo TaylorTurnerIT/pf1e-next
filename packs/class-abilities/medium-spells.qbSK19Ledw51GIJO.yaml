@@ -1,0 +1,36 @@
+_id: qbSK19Ledw51GIJO
+_key: '!items!qbSK19Ledw51GIJO'
+_stats:
+  coreVersion: '12.331'
+img: icons/magic/unholy/hand-fire-skeleton-pink.webp
+name: Medium Spells
+system:
+  associations:
+    classes:
+      - Medium
+  description:
+    value: >-
+      <p>A medium can cast a small number of psychic spells drawn from the
+      medium spell list. To learn or cast a spell, a medium must have a Charisma
+      score equal to at least 10 + the spell’s level. He can cast any spell he
+      knows without preparing it ahead of time. The saving throw DC against a
+      medium’s spell is equal to 10 + the spell level + the medium’s Charisma
+      modifier.</p><p>A medium can cast only a certain number of spells of each
+      level per day. His base daily spell allotment is given on
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.8HNFlPoMR5NxGMzD#class-features$5]{Table:
+      Medium}. In addition, he receives bonus spells per day if he has a high
+      Charisma score (see
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.BfKeMBHQruwqyUXX]{Table:
+      Ability Modifiers and Bonus Spells}).</p><p>The medium’s selection of
+      spells is limited. At 1st level, a medium knows two 0-level spells of his
+      choice. At each new level, the medium learns one or more new spells, as
+      indicated on
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.8HNFlPoMR5NxGMzD#spells-known$4]{Table:
+      Spells Known}. Unlike his spells per day, the number of spells a medium
+      knows is not affected by his Charisma score; the numbers on Table: Spells
+      Known are fixed.</p>
+  sources:
+    - id: PZO1132
+      pages: '30'
+  subType: classFeat
+type: feat

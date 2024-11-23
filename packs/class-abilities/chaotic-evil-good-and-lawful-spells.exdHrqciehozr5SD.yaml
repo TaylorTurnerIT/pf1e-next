@@ -10,6 +10,7 @@ system:
       - Cleric
       - Druid
       - Hunter
+      - Warpriest
   description:
     value: >-
       <p>The character can't cast spells of an alignment opposed to her own or
@@ -20,6 +21,6 @@ system:
     - id: PZO1110
       pages: 41, 49
     - id: PZO1129
-      pages: '26'
+      pages: 26, 60
   subType: classFeat
 type: feat

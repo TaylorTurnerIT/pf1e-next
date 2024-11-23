@@ -8,6 +8,7 @@ system:
   associations:
     classes:
       - Bard
+      - Hunter
       - Inquisitor
       - Medium
       - Mesmerist
@@ -30,6 +31,7 @@ system:
       Restrictions</h3><ul><li>Occultist swapped spell must come from the same
       list of spells provided by the implement school of the spell
       lost.</li><li>Mediums are allowed to swap spells of all levels the medium
-      can currently cast, even highest-level.</li></ul>
+      can currently cast, even highest-level.</li><li>Hunters cannot swap any
+      summon nature’s ally spells.</li></ul>
   subType: classFeat
 type: feat

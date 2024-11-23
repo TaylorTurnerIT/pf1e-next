@@ -1,0 +1,40 @@
+_id: 6h8ESfQp4dwX4qhk
+_key: '!items!6h8ESfQp4dwX4qhk'
+_stats:
+  coreVersion: '12.331'
+img: icons/magic/holy/barrier-shield-winged-blue.webp
+name: Paladin Spells
+system:
+  associations:
+    classes:
+      - Paladin
+  description:
+    value: >-
+      <p>Beginning at 4th level, a paladin gains the ability to cast a small
+      number of divine spells which are drawn from the paladin spell list
+      presented in Spell Lists. A paladin must choose and prepare her spells in
+      advance.</p><p>To prepare or cast a spell, a paladin must have a Charisma
+      score equal to at least 10 + the spell level. The Difficulty Class for a
+      saving throw against a paladin's spell is 10 + the spell level + the
+      paladin's Charisma modifier.</p><p>Like other spellcasters, a paladin can
+      cast only a certain number of spells of each spell level per day. Her base
+      daily spell allotment is given on
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.8HNFlPoMR5NxGMzD#paladin]{Table:
+      Paladin}. In addition, she receives bonus spells per day if she has a high
+      Charisma score (see
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.BfKeMBHQruwqyUXX]{Table:
+      Ability Modifiers and Bonus Spells}). When Table: Paladin indicates that
+      the paladin gets 0 spells per day of a given spell level, she gains only
+      the bonus spells she would be entitled to based on her Charisma score for
+      that spell level.</p><p>A paladin must spend 1 hour each day in quiet
+      prayer and meditation to regain her daily allotment of spells. A paladin
+      may prepare and cast any spell on the paladin spell list, provided that
+      she can cast spells of that level, but she must choose which spells to
+      prepare during her daily meditation.</p><p>Through 3rd level, a paladin
+      has no caster level. At 4th level and higher, her caster level is equal to
+      her paladin level – 3.</p>
+  sources:
+    - id: PZO1110
+      pages: 62-63
+  subType: classFeat
+type: feat

@@ -1,0 +1,35 @@
+_id: poiguEXE0VZ4zyxS
+_key: '!items!poiguEXE0VZ4zyxS'
+_stats:
+  coreVersion: '12.331'
+img: icons/creatures/mammals/spirit-deer-herd-blue.webp
+name: Shaman Spells
+system:
+  associations:
+    classes:
+      - Shaman
+  description:
+    value: >-
+      <p>A shaman casts divine spells drawn from the shaman spell list. A shaman
+      must choose and prepare her spells in advance.</p><p>To prepare or cast a
+      spell, a shaman must have a Wisdom score equal to at least 10 + the
+      spell’s level. The saving throw DC against a shaman’s spell is 10 + the
+      spell’s level + the shaman’s Wisdom modifier.</p><p>Like other
+      spellcasters, a shaman can cast only a certain number of spells of each
+      spell level per day. Her base daily spell allotment is given on
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.8HNFlPoMR5NxGMzD#shaman]{Table:
+      Shaman}. In addition, she receives bonus spells per day if she has a high
+      Wisdom score (see
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.GnZ4SFsgV11ab8Vz.JournalEntryPage.BfKeMBHQruwqyUXX]{Table:
+      Ability Modifiers and Bonus Spells}).</p><p>Shamans commune with their
+      spirit animals to prepare their spells. Each shaman must choose a time
+      when she must spend 1 hour each day in quiet contemplation with her spirit
+      animal to regain her daily allotment of spells. A shaman can prepare and
+      cast any spell on the shaman spell list, provided that she can cast spells
+      of that level, but she must choose which spells to prepare during her
+      daily communion.</p>
+  sources:
+    - id: PZO1129
+      pages: '35'
+  subType: classFeat
+type: feat
