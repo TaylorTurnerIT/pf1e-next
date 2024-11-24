@@ -1,0 +1,5 @@
+{
+  "message": "Custom currency rates were not respected in certain actor and container currency functions.",
+  "type": "Bug Fixes",
+  "issue": "3826"
+}

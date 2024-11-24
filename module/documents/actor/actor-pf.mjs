@@ -301,7 +301,7 @@ export class ActorPF extends ActorBasePF {
    * @param {ItemChange[]} changes - Array of changes
    */
   // eslint-disable-next-line no-unused-vars
-  _prepareTypeChanges(changes) {}
+  _prepareTypeChanges(changes) { }
 
   /**
    * @internal
@@ -542,7 +542,7 @@ export class ActorPF extends ActorBasePF {
    * @protected
    * @abstract
    */
-  _prepareTraits() {}
+  _prepareTraits() { }
 
   /**
    * Finalize preparing armor, weapon, and language proficiencies and other traits.
@@ -552,7 +552,7 @@ export class ActorPF extends ActorBasePF {
    * @protected
    * @abstract
    */
-  _finalizeTraits() {}
+  _finalizeTraits() { }
 
   _prepareSenses() {
     // Refresh senses
@@ -938,9 +938,9 @@ export class ActorPF extends ActorBasePF {
         const max =
           (level === 0 && book.hasCantrips) || Number.isFinite(spellsForLevel)
             ? spellsForLevel +
-              getAbilityBonus(level) +
-              allLevelMod +
-              (RollPF.safeRollSync(offsetFormula, rollData).total ?? 0)
+            getAbilityBonus(level) +
+            allLevelMod +
+            (RollPF.safeRollSync(offsetFormula, rollData).total ?? 0)
             : NaN;
 
         levelData.max = max;
@@ -1835,8 +1835,8 @@ export class ActorPF extends ActorBasePF {
             src.value != null
               ? src.value
               : RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
-                  suppressError: !this.isOwner,
-                }).total;
+                suppressError: !this.isOwner,
+              }).total;
           if (src.operator === "set") {
             let displayValue = srcValue;
             if (src.change?.isDistance) displayValue = pf1.utils.convertDistance(displayValue)[0];
@@ -4347,7 +4347,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @param {"currency"|"altCurrency"} [category="currency"] - Currency category.
    * @param {object} [options] - Additional options
-   * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination. If false, returns gold instead.
+   * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination (default copper). If false, returns standard currency (default gold) instead.
    * @returns {number} - Total currency in category.
    */
   getCurrency(category = "currency", { inLowestDenomination = true } = {}) {
@@ -4356,8 +4356,17 @@ export class ActorPF extends ActorBasePF {
       console.error(`Currency type "${category}" not found.`);
       return NaN;
     }
-    const total = currencies.pp * 1000 + currencies.gp * 100 + currencies.sp * 10 + currencies.cp;
-    return inLowestDenomination ? total : total / 100;
+
+    const cc = pf1.config.currency;
+
+    let total = 0;
+    for (let [unit, value] of Object.entries(currencies)) {
+      value = Math.max(0, value || 0);
+      if (value == 0) continue;
+      total += value * (cc.rate[unit] || 1);
+    }
+
+    return inLowestDenomination ? total : total / cc.standardRate;
   }
 
   /**
@@ -4371,7 +4380,8 @@ export class ActorPF extends ActorBasePF {
     const total =
       this.getCurrency("currency", { inLowestDenomination: true }) +
       this.getCurrency("altCurrency", { inLowestDenomination: true });
-    return inLowestDenomination ? total : total / 100;
+
+    return inLowestDenomination ? total : (total / pf1.config.currency.standardRate);
   }
 
   /**

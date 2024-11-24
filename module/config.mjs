@@ -1184,14 +1184,30 @@ export const currency = /** @type {const} */ ({
   },
 
   /**
-   * Standard currency. Most things are valued in this unit.
+   * Standard currency.
+   *
+   * Most things are valued in this unit.
    */
   standard: "gp",
 
   /**
    * Baseline currency.
+   *
+   * This should always be the lowest valued and most compatible currency, as otherwise rounding errors are likely to occur.
    */
   base: "cp",
+
+  /**
+   * Standard rate.
+   *
+   * @remarks
+   * - Equivalent of `rate[standard] || 1`
+   *
+   * @type {number}
+   */
+  get standardRate() {
+    return this.rate[this.standard] || 1;
+  }
 });
 
 /**

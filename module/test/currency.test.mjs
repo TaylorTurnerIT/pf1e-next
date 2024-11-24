@@ -30,7 +30,7 @@ export function registerCurrencyTests() {
   quench.registerBatch(
     "pf1.utils.currency",
     (context) => {
-      const { describe, it, expect } = context;
+      const { describe, it, expect, before, after } = context;
 
       describe("merge", function () {
         for (const [input, type, output] of mergings) {
@@ -54,6 +54,48 @@ export function registerCurrencyTests() {
             expect(pf1.utils.currency.split(input, { pad: false })).to.deep.equal(output);
           });
         }
+      });
+
+      const cc = pf1.config.currency;
+      const currency = { cp: 500, gp: 2, pp: 10, sp: 7 };
+      const actor = new Actor.implementation({ type: "character", name: "currency test", system: { currency: { ...currency } } });
+
+      describe("actor", function () {
+
+        it("base rates", () => {
+          const baseCp = actor.getTotalCurrency();
+          expect(baseCp).to.equal(10770);
+
+          const baseGp = actor.getTotalCurrency({ inLowestDenomination: false });
+          expect(baseGp).to.equal(107.7);
+        });
+
+        describe("custom (pp*0.8, gp*1.2, sp*2.5)", () => {
+
+          let backup;
+          before(() => {
+            backup = foundry.utils.deepClone(cc);
+            // Customize currency rates
+            cc.rate = { pp: 800, gp: 120, sp: 25 };
+            cc.lowest = "cp";
+            cc.standard = "gp";
+          });
+
+          after(() => {
+            cc.rate = backup.rate;
+            cc.lowest = backup.lowest;
+            cc.standard = backup.standard;
+          });
+
+          it("copper", () => {
+            const customCp = actor.getTotalCurrency();
+            expect(customCp).to.equal(currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp);
+          });
+          it("gold", () => {
+            const customGp = actor.getTotalCurrency({ inLowestDenomination: false });
+            expect(customGp).to.equal((currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp) / cc.rate.gp);
+          });
+        });
       });
     },
     {

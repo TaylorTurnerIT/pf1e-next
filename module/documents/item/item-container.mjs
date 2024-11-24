@@ -340,9 +340,16 @@ export class ItemContainerPF extends ItemPhysicalPF {
    * @returns {number} The total amount of currency this item contains, in gold pieces
    */
   getTotalCurrency({ inLowestDenomination = false } = {}) {
-    const currency = this.system.currency || {};
-    const total = (currency.pp || 0) * 1000 + (currency.gp || 0) * 100 + (currency.sp || 0) * 10 + (currency.cp || 0);
-    return inLowestDenomination ? total : total / 100;
+    const cc = pf1.config.currency;
+
+    let total = 0;
+    for (let [unit, value] of Object.entries(this.system.currency || {})) {
+      value = Math.max(0, value || 0);
+      if (value == 0) continue;
+      total += value * (cc.rate[unit] || 1);
+    }
+
+    return inLowestDenomination ? total : total / cc.standardRate;
   }
 
   /**

@@ -9,14 +9,15 @@
  * @returns {Record<CoinType,number>} The various currencies.
  */
 export function split(cp, { omit = [], standard = true, pad = true } = {}) {
-  const rates = Object.entries(pf1.config.currency.rate)
+  const cc = pf1.config.currency;
+
+  const rates = Object.entries(cc.rate)
     .filter(([key]) => !omit.includes(key))
     .sort((a, b) => b[1] - a[1]);
 
+  const maxRate = standard ? cc.standardRate : Infinity;
+
   const currencies = {};
-
-  const maxRate = standard ? (pf1.config.currency.rate[pf1.config.currency.standard] ?? 1) : Infinity;
-
   for (const [key, rate] of rates) {
     if (rate > maxRate) {
       if (pad) currencies[key] = 0;
@@ -31,7 +32,7 @@ export function split(cp, { omit = [], standard = true, pad = true } = {}) {
   }
 
   if (cp != 0 || pad) {
-    currencies[pf1.config.currency.base] = cp;
+    currencies[cc.base] = cp;
   }
 
   return currencies;
@@ -53,6 +54,7 @@ export function merge({ ...currency } = {}, type) {
     value ??= 0;
     if (!Number.isFinite(value)) throw new Error(`Invalid currency value "${value}" for type "${type}"`);
     if (value == 0) continue;
+    /** @type {number|undefined} */
     const rate = rates[type];
     if (rate) {
       copper += value * rate;
@@ -76,12 +78,17 @@ export function merge({ ...currency } = {}, type) {
  * @returns {Record<CoinType,number>} - Resulting conversion
  */
 export function convert(cp, target, { pad = true } = {}) {
-  target ||= pf1.config.currency.standard;
-  if (!Number.isFinite(cp) || !(cp >= 0)) throw new Error(`Invalid copper quantity: ${cp}`);
+  if (!Number.isFinite(cp) || !(cp >= 0)) throw new Error(`Invalid currency quantity: ${cp}`);
 
-  const { base, rate } = pf1.config.currency;
+  const cc = pf1.config.currency;
+  target ||= cc.standard;
+
+  if (target !== cc.base && cc.rate[target] === undefined) throw new Error(`Invalid currency type "${target}"`);
+
+  const { base, rate } = cc;
   const rates = Object.entries(rate).sort((a, b) => b[1] - a[1]);
 
+  /** @type {number} */
   const maxRate = rate[target] ?? 1;
 
   const currencies = {};
