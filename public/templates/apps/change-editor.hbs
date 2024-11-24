@@ -1,4 +1,4 @@
-<section class="form-body">
+<section class="form-body" data-tooltip-class="pf1-v2">
   {{! Operator }}
   <div class="form-group operator">
     <label>{{localize "PF1.Operator"}}</label>
@@ -26,7 +26,7 @@
   <div class="form-group target">
     <label>{{localize "PF1.Target"}}</label>
     <div class="form-fields">
-      <span class="value change-target{{#unless isValid}} invalid{{/unless}}">
+      <span class="value button change-target{{#unless isValid}} invalid{{/unless}}">
         {{#if isValid}}
           {{label}}
         {{else}}

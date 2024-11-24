@@ -1,4 +1,4 @@
-form.pf1-v2.application.party-rest {
+.pf1-v2.application.party-rest {
   > .resting {
     cursor: wait;
 
@@ -8,63 +8,36 @@ form.pf1-v2.application.party-rest {
   }
 
   .actor-list {
-    list-style: none;
     margin: 0;
     padding: 0;
 
-    display: grid;
-    grid-template-columns: 32px 3fr min-content min-content min-content min-content;
-    gap: 0.3rem;
+    th.toggle {
+      cursor: pointer;
+      width: calc(20px + 0.5rem);
+      padding: 0.5rem 0;
+    }
 
-    > li {
-      display: contents; // TODO: subgrid
+    td {
+      padding: 0.25rem;
 
-      &.header {
-        > .toggle {
-          font-size: 1.2rem;
-        }
+      &.image {
+        width: calc(32px + 0.5rem);
       }
 
-      &.actor:hover > div {
-        background: var(--pf1-bg-dark-0);
-      }
-
-      > div {
-        display: flex;
-        align-items: center;
-      }
-
-      :is(h3, h4) {
-        margin: 0;
-      }
-
-      img {
-        width: 32px;
-        height: 32px;
-      }
-
-      .name {
-        padding: 0 3px;
-      }
-
-      h4.name {
-        border: unset;
-        font-size: var(--font-size-20);
-      }
-
-      .toggle-all {
-        cursor: pointer;
-
-        & > i {
-          pointer-events: none;
-        }
-      }
-
-      .toggle {
+      &:not(.name) {
         text-align: center;
-        justify-self: center;
-        white-space: nowrap;
       }
+    }
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .toggle {
+      text-align: center;
+      justify-self: center;
+      white-space: nowrap;
     }
   }
 
@@ -90,10 +63,9 @@ form.pf1-v2.application.party-rest {
       white-space: nowrap;
     }
   }
-}
 
-.theme-dark form.pf1-v2.application.party-rest {
   .shift-duration {
-    color: gold;
+    color: var(--pf1-v2-text-primary);
+    font-weight: bold;
   }
 }

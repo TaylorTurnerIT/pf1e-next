@@ -1,52 +1,61 @@
-<section class="form-body">
+<section class="form-body" data-tooltip-class="pf1-v2">
   {{! Base Tab }}
   <section class="tab {{tabs.base.cssClass}}" data-group="{{tabs.base.group}}" data-tab="{{tabs.base.id}}">
-    <p class="hint">
+    <p>
       {{localize 'PF1.Application.Settings.Health.Instructions'}}
     </p>
-    <div class="hitdice-table">
-      <label class="index table-header">
-        {{localize 'PF1.ClassType'}}
-      </label>
-      <label class="table-header">
-        {{localize "PF1.Application.Settings.Health.Compute"}}
-      </label>
-      <label class="table-header">
-        {{localize "PF1.Application.Settings.Health.Rate"}}
-      </label>
-      <label class="table-header" data-tooltip="PF1.Application.Settings.Health.CanMaximizeHint">
-        {{localize "PF1.Application.Settings.Health.CanMaximize"}}
-      </label>
+    <table class="hitdice-table">
+      <thead>
+      <tr>
+        <th class="index table-header">
+          {{localize 'PF1.ClassType'}}
+        </th>
+        <th class="table-header">
+          {{localize "PF1.Application.Settings.Health.Compute"}}
+        </th>
+        <th class="table-header">
+          {{localize "PF1.Application.Settings.Health.Rate"}}
+        </th>
+        <th class="table-header" data-tooltip="PF1.Application.Settings.Health.CanMaximizeHint">
+          {{localize "PF1.Application.Settings.Health.CanMaximize"}}
+        </th>
+      </tr>
+      </thead>
 
+      <tbody>
       {{#each settings.hitdice}}
-        <label class="index">
-          {{localize label}}
-        </label>
-        <div class="switch">
-          <input class="switch-check" type="checkbox" {{#if auto}}checked{{/if}}
-                 name="hitdice.{{@key}}.auto" id="hitdice.{{@key}}.auto">
-          <label class="switch-label" for="hitdice.{{@key}}.auto">
-            <span class="switch-auto">
-              <i class="fas fa-gears"></i>
-              {{localize 'PF1.Application.Settings.Health.ComputeAuto'}}
-            </span>
-            <span class="switch-manual">
-              <i class="fas fa-dice-d20"></i>
-              {{localize 'PF1.Application.Settings.Health.ComputeManual'}}
-            </span>
-          </label>
-        </div>
-        <span>
-          <input type="number" min="0.1" step="0.1" max="1" data-dtype="Number"
-                 name="hitdice.{{@key}}.rate" value="{{rate}}">
-        </span>
-        <span>
-          <input type="checkbox" data-dtype="Boolean"
-                 name="hitdice.{{@key}}.maximized" {{checked maximized}}>
-        </span>
+        <tr>
+          <td class="index">
+            {{localize label}}
+          </td>
+          <td>
+            <div class="switch">
+              <input class="switch-check" type="checkbox" {{#if auto}}checked{{/if}}
+                     name="hitdice.{{@key}}.auto" id="hitdice.{{@key}}.auto">
+              <label class="switch-label" for="hitdice.{{@key}}.auto">
+              <span class="switch-auto button">
+                <i class="fas fa-gears"></i>
+                {{localize 'PF1.Application.Settings.Health.ComputeAuto'}}
+              </span>
+              <span class="switch-manual button">
+                <i class="fas fa-dice-d20"></i>
+                  {{localize 'PF1.Application.Settings.Health.ComputeManual'}}
+              </span>
+              </label>
+            </div>
+          </td>
+          <td>
+            <input type="number" min="0.1" step="0.1" max="1" data-dtype="Number"
+                   name="hitdice.{{@key}}.rate" value="{{rate}}">
+          </td>
+          <td>
+            <input type="checkbox" data-dtype="Boolean"
+                   name="hitdice.{{@key}}.maximized" {{checked maximized}}>
+          </td>
+        </tr>
       {{/each}}
-      </ul>
-    </div>
+      </tbody>
+    </table>
 
     <div class="form-group">
       <label for="maximize-hd-limit">
@@ -61,9 +70,11 @@
       <label for="health-rounding">
         {{localize 'PF1.Application.Settings.Health.Rounding'}}
       </label>
-      <select id="health-rounding" name="rounding">
-        {{selectOptions model.healthRoundingOptions selected=settings.rounding localize=true}}
-      </select>
+      <div class="form-fields">
+        <select id="health-rounding" name="rounding">
+          {{selectOptions model.healthRoundingOptions selected=settings.rounding localize=true}}
+        </select>
+      </div>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.RoundingHint'}}
       </p>
@@ -73,9 +84,11 @@
       <label for="health-continuity">
         {{localize 'PF1.Application.Settings.Health.Continuity'}}
       </label>
-      <select id="health-continuity" name="continuous" data-dtype="Boolean">
-        {{selectOptions model.healthContinuityOptions selected=settings.continuous localize=true}}
-      </select>
+      <div class="form-fields">
+        <select id="health-continuity" name="continuous" data-dtype="Boolean">
+          {{selectOptions model.healthContinuityOptions selected=settings.continuous localize=true}}
+        </select>
+      </div>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.ContinuityHint'}}
       </p>
@@ -89,8 +102,10 @@
       <label for="pc-use-wounds-and-vigor">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.PC'}}
       </label>
-      <input id="pc-use-wounds-and-vigor" type="checkbox" {{checked settings.variants.pc.useWoundsAndVigor}}
-             name="variants.pc.useWoundsAndVigor" data-conflict="#pc-use-wound-thresholds">
+      <div class="form-fields">
+        <input id="pc-use-wounds-and-vigor" type="checkbox" {{checked settings.variants.pc.useWoundsAndVigor}}
+               name="variants.pc.useWoundsAndVigor" data-conflict="#pc-use-wound-thresholds">
+      </div>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.PCHint'}}
       </p>
@@ -100,8 +115,10 @@
       <label for="npc-use-wounds-and-vigor">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.NPC'}}
       </label>
-      <input id="npc-use-wounds-and-vigor" type="checkbox" {{checked settings.variants.npc.useWoundsAndVigor}}
-             name="variants.npc.useWoundsAndVigor" data-conflict="#npc-use-wound-thresholds">
+      <div class="form-fields">
+        <input id="npc-use-wounds-and-vigor" type="checkbox" {{checked settings.variants.npc.useWoundsAndVigor}}
+               name="variants.npc.useWoundsAndVigor" data-conflict="#npc-use-wound-thresholds">
+      </div>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundsAndVigor.NPCHint'}}
       </p>
@@ -114,10 +131,12 @@
       <label for="pc-use-wound-thresholds">
         {{localize 'PF1.Application.Settings.Health.WoundThresholds.PC'}}
       </label>
-      <select id="pc-use-wound-thresholds" data-dtype="Number"
-              name="variants.pc.useWoundThresholds" data-conflict="#pc-use-wounds-and-vigor">
-        {{selectOptions model.woundThresholdOptions selected=settings.variants.pc.useWoundThresholds}}
-      </select>
+      <div class="form-fields">
+        <select id="pc-use-wound-thresholds" data-dtype="Number"
+                name="variants.pc.useWoundThresholds" data-conflict="#pc-use-wounds-and-vigor">
+          {{selectOptions model.woundThresholdOptions selected=settings.variants.pc.useWoundThresholds}}
+        </select>
+      </div>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundThresholds.PCHint'}}
       </p>
@@ -131,10 +150,12 @@
       <label for="npc-use-wound-thresholds">
         {{localize 'PF1.Application.Settings.Health.WoundThresholds.NPC'}}
       </label>
-      <select id="npc-use-wound-thresholds" data-dtype="Number"
-              name="variants.npc.useWoundThresholds" data-conflict="#npc-use-wounds-and-vigor">
-        {{selectOptions model.woundThresholdOptions selected=settings.variants.npc.useWoundThresholds}}
-      </select>
+      <div class="form-fields">
+        <select id="npc-use-wound-thresholds" data-dtype="Number"
+                name="variants.npc.useWoundThresholds" data-conflict="#npc-use-wounds-and-vigor">
+          {{selectOptions model.woundThresholdOptions selected=settings.variants.npc.useWoundThresholds}}
+        </select>
+      </div>
       <p class="hint">
         {{localize 'PF1.Application.Settings.Health.WoundThresholds.NPCHint'}}
       </p>

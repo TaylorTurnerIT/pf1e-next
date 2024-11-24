@@ -1,17 +1,17 @@
-<section class="form-body">
+<section class="form-body" data-tooltip-class="pf1-v2">
   <nav class="top-bar">
     {{#if hasHistoryBack}}
-      <a class="history-back" data-action="back" data-tooltip="PF1.Help.GoBack"><i class="fas fa-arrow-left"></i></a>
+      <a class="history-back" data-action="back" data-tooltip="PF1.Help.GoBack"><i class="fas fa-angle-left"></i></a>
     {{else}}
-      <i class="fas fa-arrow-left gray"></i>
+      <i class="fas fa-angle-left gray"></i>
     {{/if}}
 
     <a class="history-home" data-action="home" data-tooltip="PF1.Help.GoHome"><i class="fas fa-home"></i></a>
 
     {{#if hasHistoryForward}}
-      <a class="history-forward" data-action="forward" data-tooltip="PF1.Help.GoForward"><i class="fas fa-arrow-right"></i></a>
+      <a class="history-forward" data-action="forward" data-tooltip="PF1.Help.GoForward"><i class="fas fa-angle-right"></i></a>
     {{else}}
-      <i class="fas fa-arrow-right gray"></i>
+      <i class="fas fa-angle-right gray"></i>
     {{/if}}
   </nav>
 

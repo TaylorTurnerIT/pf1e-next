@@ -9,13 +9,14 @@
 
     .item-picker-categories {
       flex: 4;
-      border-right: 1px solid transparent;
+      border-right: 1px solid var(--pf1-v2-border-muted);
       padding: 1rem 0;
       justify-content: flex-start;
       height: 100%;
       display: flex;
       flex-direction: column;
       overflow: auto;
+      background: var(--pf1-v2-background-fade-10);
 
       .category {
         display: block;
@@ -26,6 +27,16 @@
         text-shadow: none;
         border-bottom: 1px solid transparent;
         cursor: pointer;
+        color: var(--pf1-v2-text-primary);
+
+        &:hover {
+          background: var(--pf1-v2-background-fade-10);
+        }
+
+        &.active {
+          background-color: var(--pf1-v2-background-primary);
+          color: var(--pf1-v2-text-inverted);
+        }
       }
     }
 
@@ -46,100 +57,18 @@
           border: 1px solid transparent;
           border-radius: 4px;
           padding: 0.25rem 0.5rem;
-        }
-      }
-    }
-  }
-}
-
-.theme-light {
-  .pf1-v2.categorized-item-picker {
-    .widget-content {
-      .item-picker-categories {
-        background: rgba(0, 0, 0, 0.1);
-        border-color: var(--color-dark-6);
-
-        .category {
-          &:hover {
-            background: rgba(0, 0, 0, 0.1);
-          }
-
-          &.active {
-            background-color: var(--color-warm-1);
-
-            i.warning {
-              color: var(--color-dark-1);
-            }
-          }
-        }
-      }
-
-      .item-picker-items {
-        .item {
-          border-color: var(--color-dark-6);
+          background: var(--pf1-v2-background-fade-10);
 
           &:hover {
-            background: rgba(0, 0, 0, 0.1);
+            background: var(--pf1-v2-background-fade-20);
           }
 
           &.pre-selected {
-            background-color: var(--color-warm-1);
-
-            i.warning {
-              color: var(--color-dark-1);
-            }
+            background-color: var(--pf1-v2-background-primary);
+            color: var(--pf1-v2-text-inverted);
 
             &:hover {
-              background-color: var(--color-warm-2);
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-.theme-dark {
-  .pf1-v2.categorized-item-picker {
-    .widget-content {
-      .item-picker-categories {
-        background: rgba(255, 255, 255, 0.05);
-        border-color: var(--color-dark-6);
-
-        .category {
-          &:hover {
-            background: rgba(255, 255, 255, 0.1);
-          }
-
-          &.active {
-            background-color: var(--color-warm-1);
-            color: var(--color-dark-1);
-
-            i.warning {
-              color: var(--color-dark-1);
-            }
-          }
-        }
-      }
-
-      .item-picker-items {
-        .item {
-          background: rgba(255, 255, 255, 0.1);
-
-          &:hover {
-            background: rgba(255, 255, 255, 0.2);
-          }
-
-          &.pre-selected {
-            background-color: var(--color-warm-1);
-            color: var(--color-dark-1);
-
-            i.warning {
-              color: var(--color-dark-1);
-            }
-
-            &:hover {
-              background-color: var(--color-warm-2);
+              background-color: var(--pf1-v2-background-secondary);
             }
           }
         }

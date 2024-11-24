@@ -100,6 +100,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
 
       bonusXP: this._bonusXP,
       buttons: [
+        { type: "button", label: "PF1.Cancel", icon: "fas fa-ban", action: "cancel" },
         {
           type: "button",
           label: "PF1.Application.XPDistributor.SplitEvenly",
@@ -107,7 +108,6 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
           action: "split",
         },
         { type: "button", label: "PF1.Application.XPDistributor.GiveToAll", icon: "fas fa-star", action: "give" },
-        { type: "button", label: "PF1.Cancel", icon: "fas fa-ban", action: "cancel" },
       ],
     };
   }

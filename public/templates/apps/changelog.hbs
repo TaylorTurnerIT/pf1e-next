@@ -1,13 +1,13 @@
-<section class="form-body">
+<section class="form-body" data-tooltip-class="pf1-v2">
   <nav class="tabs" data-group="primary">
     {{#with changelog}}
-      <a class="item active" data-action="tab" data-group="primary" data-tab="latest">{{localize "PF1.Application.Changelog.Latest" version=version}}</a>
-      <a class="item" data-action="tab" data-group="primary" data-tab="major">{{localize "PF1.Application.Changelog.Major" major=version.major}}</a>
+      <a class="active" data-action="tab" data-group="primary" data-tab="latest">{{localize "PF1.Application.Changelog.Latest" version=version}}</a>
+      <a class="" data-action="tab" data-group="primary" data-tab="major">{{localize "PF1.Application.Changelog.Major" major=version.major}}</a>
       {{#if legacy.content}}
-        <a class="item" data-action="tab" data-group="primary" data-tab="legacy">{{localize "PF1.Application.Changelog.Legacy"}}</a>
+        <a class="" data-action="tab" data-group="primary" data-tab="legacy">{{localize "PF1.Application.Changelog.Legacy"}}</a>
       {{/if}}
     {{else}}
-      <a class="item active" data-action="tab" data-group="primary" data-tab="error">{{localize "Error"}}</a>
+      <a class="active" data-action="tab" data-group="primary" data-tab="error">{{localize "Error"}}</a>
     {{/with}}
   </nav>
 

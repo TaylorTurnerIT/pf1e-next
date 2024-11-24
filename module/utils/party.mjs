@@ -129,6 +129,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     const config = this.restConfig;
 
     return {
+      id: this.id,
       ...config,
       buttons: [
         {

@@ -1,18 +1,9 @@
-.pf1-v2.troubleshooter {
+.pf1-v2.application.troubleshooter {
   .form-body {
     &.migrating {
       > * {
         pointer-events: none;
       }
-    }
-
-    h2 {
-      margin: 0 0 0.5rem;
-      text-shadow: none;
-    }
-
-    a {
-      text-decoration: underline;
     }
 
     label {
@@ -27,13 +18,24 @@
       align-items: center;
       justify-content: center;
 
+      &:hover {
+        :is(.progress.spinner, .progress.check) {
+          color: var(--color-light-1);
+        }
+      }
+
       .progress {
         visibility: hidden;
         flex: 0 24px;
         margin: 0;
 
         &.spinner {
-          animation: pf1-constant-spin 2.5s infinite linear;
+          animation: pf1-v2-constant-spin 2.5s infinite linear;
+          color: var(--pf1-v2-text-highlight);
+        }
+
+        &.check {
+          color: var(--pf1-v2-text-success);
         }
       }
 
@@ -52,62 +54,6 @@
       button {
         .progress.spinner {
           visibility: visible;
-        }
-      }
-    }
-  }
-}
-
-.theme-light {
-  .pf1-v2.troubleshooter {
-    .form-body {
-      h2 {
-        color: var(--color-dark-1);
-      }
-
-      a {
-        color: var(--color-warm-2);
-      }
-
-      button {
-        .progress.spinner {
-          color: var(--color-dark-1);
-        }
-
-        .progress.check {
-          color: var(--color-level-success);
-        }
-
-        &:hover {
-          :is(.progress.spinner, .progress.check) {
-            color: var(--color-light-1);
-          }
-        }
-      }
-    }
-  }
-}
-
-.theme-dark {
-  .pf1-v2.troubleshooter {
-    .form-body {
-      a {
-        color: var(--color-warm-1);
-      }
-
-      button {
-        .progress.spinner {
-          color: var(--color-light-5);
-        }
-
-        .progress.check {
-          color: var(--color-level-success);
-        }
-
-        &:hover {
-          :is(.progress.spinner, .progress.check) {
-            color: var(--color-light-1);
-          }
         }
       }
     }

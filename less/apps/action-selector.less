@@ -1,11 +1,4 @@
-.pf1-v2.action-selector {
-  h2 {
-    margin-bottom: 0.5rem;
-    border: none;
-    font-size: var(--font-size-24);
-    text-shadow: none;
-  }
-
+.pf1-v2.application.action-selector {
   .actions {
     display: flex;
     flex-flow: row wrap;
@@ -17,46 +10,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      border: 1px solid transparent;
+      border: var(--pf1-v2-border-width) solid transparent;
+      gap: 0.25rem;
+
+      &:hover {
+        border-color: var(--pf1-v2-border-primary);
+      }
 
       img {
         width: 76px;
         height: 76px;
         object-fit: cover;
-        border: none;
       }
 
       span {
         text-align: center;
         width: 76px;
-      }
-    }
-  }
-}
-
-.theme-light {
-  .pf1-v2.action-selector {
-    h2 {
-      color: var(--color-dark-1);
-    }
-
-    .actions {
-      .action:hover {
-        border-color: var(--color-warm-2);
-      }
-    }
-  }
-}
-
-.theme-dark {
-  .pf1-v2.action-selector {
-    h2 {
-      color: var(--color-light-1);
-    }
-
-    .actions {
-      .action:hover {
-        border-color: var(--color-warm-1);
       }
     }
   }

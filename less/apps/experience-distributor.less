@@ -1,4 +1,4 @@
-.pf1-v2.experience-distributor {
+.pf1-v2.application.experience-distributor {
   .form-body {
     display: flex;
     flex-flow: column nowrap;
@@ -7,12 +7,7 @@
 
     .selectors {
       overflow-y: auto;
-      .scrollbar();
       flex: 1;
-
-      h3 {
-        margin: 0.5rem 0;
-      }
 
       .actor-selector {
         display: grid;
@@ -22,7 +17,7 @@
 
         .actor {
           grid-template-rows: 96px 36px 16px;
-          border: 1px solid transparent;
+          border: var(--pf1-v2-border-width) solid transparent;
           position: relative;
 
           cursor: pointer;
@@ -48,6 +43,8 @@
           }
 
           &.selected {
+            border-color: var(--pf1-v2-border-primary);
+
             img.portrait {
               opacity: 1;
             }
@@ -60,6 +57,7 @@
 
             &.xp {
               font-size: var(--font-size-10);
+              color: var(--pf1-v2-text-muted);
             }
           }
         }
@@ -68,74 +66,9 @@
 
     .footer {
       flex: 0;
-      line-height: 24px;
-      margin-bottom: 5px;
-
       display: flex;
       flex-flow: column;
-      gap: 3px;
-    }
-
-    fieldset {
-      padding: 0 0.5rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid transparent;
-
-      .form-group {
-        margin: unset;
-      }
-
-      legend {
-        font-size: var(--font-size-16);
-      }
-    }
-  }
-}
-
-.theme-light {
-  .pf1-v2.experience-distributor {
-    .form-body {
-      fieldset {
-        border-color: var(--color-dark-5);
-      }
-
-      .selectors {
-        .actor-selector {
-          .actor {
-            &.selected {
-              border-color: var(--color-warm-2);
-            }
-
-            span.xp {
-              color: var(--color-dark-4);
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-.theme-dark {
-  .pf1-v2.experience-distributor {
-    .form-body {
-      fieldset {
-        border-color: var(--color-light-5);
-      }
-
-      .selectors {
-        .actor-selector {
-          .actor {
-            &.selected {
-              border-color: var(--color-warm-1);
-            }
-
-            span.xp {
-              color: var(--color-light-4);
-            }
-          }
-        }
-      }
+      gap: 0.25rem;
     }
   }
 }
