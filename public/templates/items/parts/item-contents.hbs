@@ -72,8 +72,10 @@
           data-tooltip-extended="item.{{id}}.resources">
           {{#if isCharged}}
           <input type="text" class="select-on-click blended" data-wheel-step="1" value="{{system.uses.value}}" data-dtype="Number">
+          {{#unless noMaxCharges}}
           <span class="sep"> / </span>
-          <span class="max">{{system.uses.max}}</span>
+          <span class="max">{{maxCharges}}</span>
+          {{/unless}}
           {{/if}}
         </div>
 

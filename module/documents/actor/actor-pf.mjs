@@ -4609,7 +4609,7 @@ export class ActorPF extends ActorBasePF {
             return item.isSingleUse;
           },
           get haveAnyCharges() {
-            return this.item.isCharged && Number.isFinite(this.maxCharge);
+            return this.item.isCharged && this.maxCharge > 0;
           },
           get maxCharge() {
             return item.maxCharges;
@@ -4624,15 +4624,17 @@ export class ActorPF extends ActorBasePF {
         if (qi.isCharged) {
           let chargeCost =
             item.defaultAction?.getChargeCostSync({ maximize: true })?.total ?? item.getDefaultChargeCost();
-          if (chargeCost == 0) qi.isCharged = false;
+          //if (chargeCost == 0) qi.isCharged = false;
 
           qi.recharging = chargeCost < 0;
           chargeCost = Math.abs(chargeCost);
 
-          if (chargeCost != 0) {
-            qi.max = qi.maxCharge;
-            qi.uses = qi.charges;
+          qi.uses = qi.charges;
+          qi.max = qi.maxCharge;
 
+          if (!Number.isFinite(qi.max)) {
+            delete qi.max; // Infinite
+          } else if (chargeCost != 0) {
             // Maximum charging
             if (qi.recharging) {
               qi.uses = Math.ceil((qi.max - qi.uses) / chargeCost);

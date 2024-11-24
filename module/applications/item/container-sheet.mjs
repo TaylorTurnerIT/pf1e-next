@@ -176,6 +176,11 @@ export class ItemSheetPF_Container extends ItemSheetPF {
         if (i.charges <= 0) i.isEmpty = true;
       }
 
+      if (i.isCharged) {
+        i.maxCharges = item.maxCharges;
+        i.noMaxCharges = !Number.isFinite(i.maxCharges);
+      }
+
       i.disabled = i.isEmpty || i.destroyed || false;
 
       return i;

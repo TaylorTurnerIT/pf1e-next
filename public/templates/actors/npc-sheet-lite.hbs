@@ -268,8 +268,10 @@
                 <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{item.id}}.resources">
                   {{#if item.isCharged}}
                   <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{item.uses.value}}</span>
+                  {{#unless item.noMaxCharges}}
                   <span class="sep"> / </span>
                   <span class="max">{{item.uses.max}}</span>
+                  {{/unless}}
                   {{/if}}
                 </div>
 

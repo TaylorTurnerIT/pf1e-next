@@ -480,6 +480,10 @@ export class ItemPF extends ItemBasePF {
   /**
    * Maximum possible charges this item can have.
    *
+   * @remarks
+   * - Can return zero. Usually signifying something has reduced the potential uses below usabiltiy.
+   * - Can return infinity, signifying lack of limits.
+   *
    * @type {number}
    */
   get maxCharges() {
@@ -492,7 +496,7 @@ export class ItemPF extends ItemBasePF {
     // Get own charges
     if (this.isSingleUse) return this.system.quantity || 0;
 
-    return this.system.uses?.max ?? 0;
+    return this.system.uses?.max ?? Infinity;
   }
 
   /**
@@ -560,8 +564,9 @@ export class ItemPF extends ItemBasePF {
     if (!staticValue) {
       const formula = uses.rechargeFormula || "";
       // Default to maximizing value
-      if (!formula) maximize = true;
-      else {
+      if (!formula) {
+        if (uses.max > 0) maximize = true;
+      } else {
         rollData ??= this.getRollData();
         const roll = await RollPF.safeRoll(formula, rollData, "recharge");
         value = roll.total;
@@ -574,6 +579,9 @@ export class ItemPF extends ItemBasePF {
 
     // Maximize value regardless what value is
     if (maximize) value = uses.max;
+
+    // No recharge value established
+    if (!Number.isFinite(value)) return;
 
     // Clamp charge value to
     value = Math.clamp(value, 0, uses.max);
@@ -1317,7 +1325,7 @@ export class ItemPF extends ItemBasePF {
     if (per === "single") {
       this.system.uses.max = 1;
     } else if (!maxFormula) {
-      this.system.uses.max = 0;
+      this.system.uses.max = null;
     } else {
       try {
         const isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);

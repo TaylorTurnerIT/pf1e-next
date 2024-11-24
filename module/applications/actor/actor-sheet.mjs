@@ -435,6 +435,7 @@ export class ActorSheetPF extends ActorSheet {
     result.hasResource = result.isCharged && !result.isSingleUse;
     result.charges = item.charges;
     result.maxCharges = item.maxCharges;
+    result.noMaxCharges = !Number.isFinite(result.maxCharges);
     result.hasUses = result.maxCharges > 0;
 
     const defaultAction = item.defaultAction;
@@ -1766,11 +1767,11 @@ export class ActorSheetPF extends ActorSheet {
             }
             break;
           case "resources": {
-            if (item.isCharged && item.system.uses?.max > 0) {
-              paths.push(
-                { path: `@resources.${item.system.tag}.value`, value: item.system.uses?.value },
-                { path: `@resources.${item.system.tag}.max`, value: item.system.uses?.max }
-              );
+            if (!item.isCharged) return;
+
+            paths.push({ path: `@resources.${item.system.tag}.value`, value: item.system.uses?.value });
+            if (item.system.uses?.max > 0) {
+              paths.push({ path: `@resources.${item.system.tag}.max`, value: item.system.uses?.max });
             }
             break;
           }

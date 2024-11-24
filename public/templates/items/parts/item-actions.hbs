@@ -56,7 +56,11 @@
     {{#if isCharged}}
     <input type="text" name="system.uses.value" value="{{system.uses.value}}" data-dtype="Number" data-tooltip="@resources.{{system.tag}}.value : {{system.uses.value}}" {{disabled inheritCharges}}>
     <span class="sep"> / </span>
-    <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number" data-tooltip="@resources.{{system.tag}}.max : {{system.uses.max}}">
+      {{#if (eq system.uses.max null)}}
+      <i class="fa-solid fa-infinity fa-fw"></i>
+      {{else}}
+      <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number" data-tooltip="@resources.{{system.tag}}.max : {{system.uses.max}}">
+      {{/if}}
     {{/if}}
     <select name="system.uses.per" {{disabled inheritCharges}}>
       <option value="">{{localize "PF1.Unlimited"}}</option>
@@ -75,7 +79,10 @@
 </div>
 {{else}}
 <div class="form-group uses-per">
-  <input class="formula" type="text" name="system.uses.maxFormula" value="{{system.uses.maxFormula}}" placeholder="{{localize "PF1.MaximumUsesFormula"}}">
+  <label>{{localize "PF1.MaximumUsesFormula"}}</label>
+  <div class="form-fields">
+    <input class="formula" type="text" name="system.uses.maxFormula" value="{{system.uses.maxFormula}}" placeholder="{{localize "PF1.MaximumUsesFormula"}}">
+  </div>
 </div>
 {{/if}}
 <div class="form-group charges-per-use" data-tooltip="PF1.ChargeCostItemFormulaHint">
@@ -88,7 +95,13 @@
 <div class="form-group charges-per-recharge" data-tooltip="PF1.RechargeFormulaHint">
   <label>{{localize "PF1.RechargeFormula"}}</label>
   <div class="form-fields">
-    <input class="formula roll" type="text" name="system.uses.rechargeFormula" value="{{system.uses.rechargeFormula}}" placeholder="@item.uses.max" {{disabled inheritCharges}}>
+    <input class="formula roll" type="text" name="system.uses.rechargeFormula" value="{{system.uses.rechargeFormula}}"
+      {{#if (eq system.uses.max null)}}
+      placeholder="@item.uses.value"
+      {{else}}
+      placeholder="@item.uses.max"
+      {{/if}}
+      {{disabled inheritCharges}}>
   </div>
 </div>
 {{/if}}

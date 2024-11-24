@@ -1,0 +1,5 @@
+{
+  "message": "Item limited uses can now have infinite max uses if max use formula is not defined.",
+  "type": "Changelog",
+  "issue": "3827"
+}
