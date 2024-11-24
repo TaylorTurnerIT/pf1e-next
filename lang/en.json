@@ -315,6 +315,8 @@
     "WeaponHoldTypeTwoHanded": "Two-handed",
     "WeaponHoldTypeOffhand": "Off-hand",
 
+    "Hands": "Hands Needed",
+
     "WeaponGroup": {
       "axes": "Axes",
       "bladesHeavy": "Blades, Heavy",

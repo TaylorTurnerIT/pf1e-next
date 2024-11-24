@@ -992,7 +992,8 @@
       },
       "hasAttack": {
         "proficient": false,
-        "held": "normal"
+        "held": "normal",
+        "hands": 1
       }
     },
     "class": {
