@@ -2817,7 +2817,8 @@ export class ActorPF extends ActorBasePF {
     // Alter attack ability
     const atkAbl = this.system.attributes?.attack?.[`${ranged ? "ranged" : "melee"}Ability`];
     atkData.ability ??= {};
-    atkData.ability.attack = ability ?? (atkAbl || (ranged ? "dex" : "str"));
+    if (maneuver) atkData.ability.attack = ability || this.system.attributes?.cmbAbility;
+    atkData.ability.attack ||= ability || atkAbl || (ranged ? "dex" : "str");
 
     // Alter activation type
     atkData.activation ??= {};
