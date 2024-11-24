@@ -272,14 +272,16 @@ export function registerSystemSettings() {
   // VISION
 
   /**
-   * Low-light Vision Mode
+   * Special Vision Needs Selection
+   *
+   * Formerly: "Low-light Vision Mode"
    */
   game.settings.register("pf1", "lowLightVisionMode", {
     name: "PF1.SETTINGS.Vision.RequiresSelection",
     hint: "PF1.SETTINGS.Vision.RequiresSelectionHint",
     scope: "world",
     config: true,
-    default: false,
+    default: true,
     type: Boolean,
     onChange: () => {
       // Refresh canvas sight

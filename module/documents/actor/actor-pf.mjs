@@ -2195,27 +2195,34 @@ export class ActorPF extends ActorBasePF {
    * @param {boolean} refreshLighting - Refresh lightning
    */
   updateVision(initializeVision = false, refreshLighting = false) {
-    if (this.testUserPermission(game.user, "OBSERVER")) {
-      const visionUpdate = {
-        refreshLighting: true,
-        refreshVision: true,
-      };
+    if (!this.testUserPermission(game.user, "OBSERVER")) return;
 
-      // Ensure vision immediately updates
-      if (initializeVision) {
-        for (const token of this.getActiveTokens(false, true)) {
-          token._syncSenses();
-        }
-        visionUpdate.initializeVision = true;
+    const visionUpdate = {
+      refreshLighting: true,
+      refreshVision: true,
+    };
+
+    let tokens = this.getActiveTokens(false, true).filter((t) => t.sight.enabled);
+    const needSelection = game.settings.get("pf1", "lowLightVisionMode");
+    if (needSelection) tokens = tokens.filter((t) => t.object?.controlled ?? false);
+
+    // Skip refresh if no tokens with vision present on scene
+    if (tokens.length == 0) return;
+
+    // Ensure vision immediately updates
+    if (initializeVision) {
+      for (const token of tokens) {
+        token._syncSenses();
       }
-
-      // Ensure LLV functions correctly
-      if (refreshLighting) {
-        visionUpdate.initializeLighting = true;
-      }
-
-      canvas.perception.update(visionUpdate, true);
+      visionUpdate.initializeVision = true;
     }
+
+    // Ensure LLV functions correctly
+    if (refreshLighting) {
+      visionUpdate.initializeLighting = true;
+    }
+
+    canvas.perception.update(visionUpdate);
   }
 
   /**

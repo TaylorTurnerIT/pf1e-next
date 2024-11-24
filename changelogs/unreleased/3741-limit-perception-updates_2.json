@@ -1,0 +1,5 @@
+{
+  "message": "Canvas vision is no longer refreshed if observed but not present actor is updated.",
+  "type": "Bug Fixes",
+  "issue": "3741"
+}
