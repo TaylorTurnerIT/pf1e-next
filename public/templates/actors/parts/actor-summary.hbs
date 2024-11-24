@@ -220,19 +220,25 @@
       <div class="combat-stats">
         {{! BAB }}
         <div class="info-box attribute bab" data-attribute="bab" data-tooltip-extended="bab">
-          <h5><a class="rollable"><i class="fas fa-dice"></i> <span>{{localize "PF1.BABAbbr"}}</span></a></h5>
+          <h5><a class="rollable"><span>{{localize "PF1.BABAbbr"}}</span></a></h5>
           <span class="value">{{numberFormat system.attributes.bab.total sign=true}}</span>
         </div>
 
         {{! CMB }}
-        <div class="info-box attribute attack cmb" data-attribute="cmb" data-tooltip-extended="cmb">
-          <h5><a class="rollable"><i class="fas fa-dice"></i><span>{{localize "PF1.CMBAbbr"}}</span></a></h5>
-          <span class="value">{{numberFormat system.attributes.cmb.total decimals=0 sign=true}}</span>
+        <div class="info-box attribute attack cmb" data-attribute="cmb" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb"{{/unless}}>
+          <h5><a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}">{{localize "PF1.CMBAbbr"}}</a></h5>
+          <span class="value">
+            {{#if system.config.noManeuvers}}
+            <i class="fa-solid fa-minus"></i>
+            {{else}}
+            {{numberFormat system.attributes.cmb.total decimals=0 sign=true}}
+            {{/if}}
+          </span>
         </div>
 
         {{! Initiative }}
         <div class="info-box attribute initiative" data-attribute="initiative" data-tooltip-extended="init">
-          <h5><a class="rollable"><i class="fas fa-dice"></i><span>{{localize "PF1.Initiative"}}</span></a></h5>
+          <h5><a class="rollable">{{localize "PF1.Initiative"}}</a></h5>
           <span class="value">{{numberFormat system.attributes.init.total sign=true}}</span>
         </div>
       </div>

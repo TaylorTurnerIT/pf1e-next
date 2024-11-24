@@ -13,15 +13,27 @@
 
     <div class="info-box-joined cmd-ff">
       {{! CMD }}
-      <div class="info-box cmd" data-tooltip-extended="cmd.total">
+      <div class="info-box cmd" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmd.total"{{/unless}}>
         <h5>{{localize "PF1.CMDAbbr"}}</h5>
-        <span class="value">{{system.attributes.cmd.total}}</span>
+        <span class="value">
+          {{#if system.config.noManeuvers}}
+          <i class="fa-solid fa-minus"></i>
+          {{else}}
+          {{system.attributes.cmd.total}}
+          {{/if}}
+        </span>
       </div>
 
       {{! FF CMD }}
-      <div class="info-box ffcmd" data-tooltip-extended="cmd.flatFootedTotal">
+      <div class="info-box ffcmd" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmd.flatFootedTotal"{{/unless}}>
         <h5>{{localize "PF1.CMDFFAbbr"}}</h5>
-        <span class="value">{{system.attributes.cmd.flatFootedTotal}}</span>
+        <span class="value">
+          {{#if system.config.noManeuvers}}
+          <i class="fa-solid fa-minus"></i>
+          {{else}}
+          {{system.attributes.cmd.flatFootedTotal}}
+          {{/if}}
+        </span>
       </div>
     </div>
   </div>
@@ -32,7 +44,7 @@
     <div class="info-box-joined saves">
       {{#each system.attributes.savingThrows as |savingThrow id|}}
       <div class="info-box saving-throw {{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
-        <h5><a class="rollable"><i class="fas fa-dice"></i><span>{{label}}</span></a></h5>
+        <h5><a class="rollable">{{label}}</a></h5>
         <span class="value">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
       </div>
       {{/each}}

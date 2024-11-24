@@ -1236,6 +1236,7 @@
       "NoActorPermission": "You are not authorized to control this actor",
       "NoActorPermissionAlt": "You are not authorized to control actor \"{name}\"",
       "NoItemPermission": "You are not authorized to modify this item.",
+      "DisallowedActionType": "Actor \"{name}\" is not permitted to perform this kind of action.",
       "NoFormula": "{name} does not have a formula to roll!",
       "TooManyConditionSources": "Too many condition sources to edit.",
       "ItemNoOwner": "This item has no owner",
@@ -2916,6 +2917,7 @@
     },
 
     "SETTINGS": {
+      "NoManeuvers": "No Maneuvers",
       "DisableLLV": {
         "Label": "Disable LLV",
         "Hint": "Prevent Low-light Vision from affecting this light source's radius."

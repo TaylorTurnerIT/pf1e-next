@@ -1,0 +1,5 @@
+{
+  "message": "Actors can now be marked as having no maneuvers on their settings tab, disabling CMD and CMB.",
+  "type": "Changelog",
+  "issue": "397"
+}

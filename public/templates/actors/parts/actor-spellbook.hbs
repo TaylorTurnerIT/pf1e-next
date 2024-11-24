@@ -2,13 +2,13 @@
   <div class="summary">
     {{! Concentration }}
     <div class="info-box spellcasting-concentration rollable" data-drag="concentration" data-tooltip-extended="spellbook.{{bookId}}.concentration">
-      <h5><i class="fas fa-dice"></i> {{localize "PF1.Concentration"}}</h5>
+      <h5><a class="rollable">{{localize "PF1.Concentration"}}</a></h5>
       <span class="value">{{numberFormat spellbook.concentration.total sign=true decimals=0}}</span>
     </div>
 
     {{! Caster Level }}
     <div class="info-box spellcasting-cl rollable" data-drag="cl" data-tooltip-extended="spellbook.{{bookId}}.level">
-      <h5><i class="fas fa-dice"></i> {{localize "PF1.CasterLevel"}}</h5>
+      <h5><a class="rollable">{{localize "PF1.CasterLevel"}}</a></h5>
       <span class="value">{{numberFormat spellbook.cl.total sign=true decimals=0}}</span>
     </div>
 

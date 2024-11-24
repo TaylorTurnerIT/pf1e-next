@@ -149,10 +149,7 @@
         <div class="info-box-joined saves">
           {{#each system.attributes.savingThrows as |savingThrow id|}}
           <div class="info-box saving-throw rollable" data-savingthrow="{{id}}">
-            <h5 class="rollable">
-              <i class="fas fa-dice"></i>
-              <span>{{savingThrow.label}}</span>
-            </h5>
+            <h5><a class="rollable">{{savingThrow.label}}</a></h5>
             <div class="value">
               <span class="text-box direct savingthrow-{{id}}-input" name="system.attributes.savingThrows.{{id}}.base">
                 {{savingThrow.total}}
@@ -176,10 +173,7 @@
 
         {{!-- Initiative --}}
         <div class="info-box attribute initiative">
-          <h5 class="rollable">
-            <i class="fas fa-dice"></i>
-            <span>{{localize "PF1.Initiative"}}</span>
-          </h5>
+          <h5><a class="rollable">{{localize "PF1.Initiative"}}</a></h5>
           <div class="value">
             <span class="text-box direct allow-relative" name="system.attributes.init.value" data-dtype="Number">
               {{system.attributes.init.total}}

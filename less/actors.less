@@ -712,6 +712,13 @@
     a.rollable {
       display: inline-flex;
       gap: 2px;
+
+      &::before {
+        content: "\f522";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        pointer-events: none;
+      }
     }
 
     /* ----------------------------------------- */

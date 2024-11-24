@@ -20,6 +20,7 @@ export const ERR_REQUIREMENT = Object.freeze({
   INSUFFICIENT_CHARGES: 4,
   MISSING_AMMO: 5,
   INSUFFICIENT_AMMO: 6,
+  DISALLOWED_ACTION_TYPE: 7,
 });
 
 export class ActionUse {
@@ -78,6 +79,11 @@ export class ActionUse {
    * @returns {Promise<number>} - 0 when successful, otherwise one of the ERR_REQUIREMENT constants.
    */
   checkRequirements() {
+    if (this.action.isCombatManeuver && this.actor.system.config?.noManeuvers) {
+      ui.notifications.warn(game.i18n.format("PF1.Error.DisallowedActionType", { name: actor.name }));
+      return ERR_REQUIREMENT.DISALLOWED_ACTION_TYPE;
+    }
+
     const actor = this.item.actor;
     if (actor && !actor.isOwner) {
       ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: actor.name }));

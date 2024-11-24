@@ -26,6 +26,7 @@
 
   {{#if (or cmd misc.sr)}}
   <div class="defense">
+    {{#if cmd}}
     <div class="info-box-joined cmd">
       <div class="info-box cmd normal">
         <h5>{{localize "PF1.CMDAbbr"}}</h5>
@@ -36,6 +37,7 @@
         <span class="value">{{cmd.flatFooted}}</span>
       </div>
     </div>
+    {{/if}}
     {{#if misc.sr}}
     <div class="info-box sr">
       <h5>{{localize "PF1.SpellResistanceAbbr"}}</h5>

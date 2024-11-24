@@ -1,7 +1,7 @@
 <header>
   {{! BAB }}
   <div class="info-box attribute bab" data-attribute="bab" data-tooltip-extended="bab">
-    <h5><a class="rollable"><i class="fas fa-dice"></i> <span>{{localize "PF1.BABAbbr"}}</span></a></h5>
+    <h5><a class="rollable"><span>{{localize "PF1.BABAbbr"}}</span></a></h5>
     <span class="value">
       {{#if iteratives}}
       {{iteratives}}
@@ -12,28 +12,34 @@
   </div>
 
   {{! CMB }}
-  <div class="info-box attribute attack cmb" data-attribute="cmb" data-tooltip-extended="cmb">
-    <h5><a class="rollable" data-type="cmb" data-ranged="false"><i class="fas fa-dice"></i> <span>{{localize "PF1.CMBAbbr"}}</span></a></h5>
-    <span class="value">{{numberFormat system.attributes.cmb.total decimals=0 sign=true}}</span>
+  <div class="info-box attribute attack cmb" data-attribute="cmb" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb"{{/unless}}>
+    <h5><a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}" data-type="cmb" data-ranged="false">{{localize "PF1.CMBAbbr"}}</a></h5>
+    <span class="value">
+      {{#if system.config.noManeuvers}}
+      <i class="fa-solid fa-minus"></i>
+      {{else}}
+      {{numberFormat system.attributes.cmb.total decimals=0 sign=true}}
+      {{/if}}
+    </span>
   </div>
 
   <div class="info-box-joined generic-attacks">
     {{! Melee }}
     <div class="info-box attribute attack melee weapon" data-tooltip-extended="generic.attack.melee">
-      <h5><a class="rollable" data-type="weapon" data-ranged="false"><i class="fas fa-dice"></i> <span>{{localize "PF1.Melee"}}</span></a></h5>
+      <h5><a class="rollable" data-type="weapon" data-ranged="false"><span>{{localize "PF1.Melee"}}</span></a></h5>
       <span class="value">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
     </div>
 
     {{! Ranged }}
     <div class="info-box attribute attack ranged weapon" data-tooltip-extended="generic.attack.ranged">
-      <h5><a class="rollable" data-type="weapon" data-ranged="true"><i class="fas fa-dice"></i> <span>{{localize "PF1.Ranged"}}</span></a></h5>
+      <h5><a class="rollable" data-type="weapon" data-ranged="true"><span>{{localize "PF1.Ranged"}}</span></a></h5>
       <span class="value">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
     </div>
   </div>
 
   {{! Initiative }}
   <div class="info-box attribute initiative" data-attribute="initiative" data-tooltip-extended="init">
-    <h5><a class="rollable"><i class="fas fa-dice"></i> <span>{{localize "PF1.Initiative"}}</span></a></h5>
+    <h5><a class="rollable"><span>{{localize "PF1.Initiative"}}</span></a></h5>
     <span class="value">{{numberFormat system.attributes.init.total sign=true}}</span>
   </div>
 </header>

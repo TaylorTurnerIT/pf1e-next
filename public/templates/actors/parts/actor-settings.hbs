@@ -27,3 +27,13 @@
 </div>
 
 {{> "systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs"}}
+
+<div class="misc-settings">
+  <h2>{{localize "PF1.Misc"}}</h2>
+  <div class="form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.config.noManeuvers" {{checked system.config.noManeuvers}}>
+      {{localize "PF1.SETTINGS.NoManeuvers"}}
+    </label>
+  </div>
+</div>

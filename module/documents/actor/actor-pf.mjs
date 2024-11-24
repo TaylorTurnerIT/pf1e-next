@@ -2805,6 +2805,8 @@ export class ActorPF extends ActorBasePF {
       return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
     }
 
+    if (maneuver && this.system.config?.noManeuvers) throw new Error("Manuevers are disabled for this actor.");
+
     let actionType;
     if (!maneuver) actionType = ranged ? "rwak" : "mwak";
     else actionType = ranged ? "rcman" : "mcman";
@@ -3375,6 +3377,11 @@ export class ActorPF extends ActorBasePF {
         notes: saveNotes,
       },
     };
+
+    if (this.system.config?.noManeuvers) {
+      delete templateData.cmd;
+    }
+
     // Add regeneration and fast healing
     if ((actorData.traits?.fastHealing || "").length || (actorData.traits?.regen || "").length) {
       templateData.regen = {
