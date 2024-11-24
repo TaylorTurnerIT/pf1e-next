@@ -58,10 +58,13 @@ export function registerCurrencyTests() {
 
       const cc = pf1.config.currency;
       const currency = { cp: 500, gp: 2, pp: 10, sp: 7 };
-      const actor = new Actor.implementation({ type: "character", name: "currency test", system: { currency: { ...currency } } });
+      const actor = new Actor.implementation({
+        type: "character",
+        name: "currency test",
+        system: { currency: { ...currency } },
+      });
 
       describe("actor", function () {
-
         it("base rates", () => {
           const baseCp = actor.getTotalCurrency();
           expect(baseCp).to.equal(10770);
@@ -71,7 +74,6 @@ export function registerCurrencyTests() {
         });
 
         describe("custom (pp*0.8, gp*1.2, sp*2.5)", () => {
-
           let backup;
           before(() => {
             backup = foundry.utils.deepClone(cc);
@@ -89,11 +91,16 @@ export function registerCurrencyTests() {
 
           it("copper", () => {
             const customCp = actor.getTotalCurrency();
-            expect(customCp).to.equal(currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp);
+            expect(customCp).to.equal(
+              currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp
+            );
           });
           it("gold", () => {
             const customGp = actor.getTotalCurrency({ inLowestDenomination: false });
-            expect(customGp).to.equal((currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp) / cc.rate.gp);
+            expect(customGp).to.equal(
+              (currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp) /
+                cc.rate.gp
+            );
           });
         });
       });

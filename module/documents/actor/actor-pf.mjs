@@ -253,8 +253,8 @@ export class ActorPF extends ActorBasePF {
                 key,
                 tag,
               });
-              ui.notifications.warn(msg, { console: false });
               console.warn(msg, item);
+              ui.notifications?.warn(msg, { console: false });
             }
 
             dFlags[tag][key] = item.isActive ? value : 0;
@@ -301,7 +301,7 @@ export class ActorPF extends ActorBasePF {
    * @param {ItemChange[]} changes - Array of changes
    */
   // eslint-disable-next-line no-unused-vars
-  _prepareTypeChanges(changes) { }
+  _prepareTypeChanges(changes) {}
 
   /**
    * @internal
@@ -542,7 +542,7 @@ export class ActorPF extends ActorBasePF {
    * @protected
    * @abstract
    */
-  _prepareTraits() { }
+  _prepareTraits() {}
 
   /**
    * Finalize preparing armor, weapon, and language proficiencies and other traits.
@@ -552,7 +552,7 @@ export class ActorPF extends ActorBasePF {
    * @protected
    * @abstract
    */
-  _finalizeTraits() { }
+  _finalizeTraits() {}
 
   _prepareSenses() {
     // Refresh senses
@@ -915,7 +915,7 @@ export class ActorPF extends ActorBasePF {
       if (!Number.isSafeInteger(classLevel)) {
         const msg = `Actor ${this.id} has invalid caster class level.`;
         console.error(msg, classLevel);
-        ui.notifications?.error(msg);
+        ui.notifications?.error(msg, { console: false });
         classLevel = Math.floor(classLevel);
       }
 
@@ -938,9 +938,9 @@ export class ActorPF extends ActorBasePF {
         const max =
           (level === 0 && book.hasCantrips) || Number.isFinite(spellsForLevel)
             ? spellsForLevel +
-            getAbilityBonus(level) +
-            allLevelMod +
-            (RollPF.safeRollSync(offsetFormula, rollData).total ?? 0)
+              getAbilityBonus(level) +
+              allLevelMod +
+              (RollPF.safeRollSync(offsetFormula, rollData).total ?? 0)
             : NaN;
 
         levelData.max = max;
@@ -1835,8 +1835,8 @@ export class ActorPF extends ActorBasePF {
             src.value != null
               ? src.value
               : RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
-                suppressError: !this.isOwner,
-              }).total;
+                  suppressError: !this.isOwner,
+                }).total;
           if (src.operator === "set") {
             let displayValue = srcValue;
             if (src.change?.isDistance) displayValue = pf1.utils.convertDistance(displayValue)[0];
@@ -2489,8 +2489,8 @@ export class ActorPF extends ActorBasePF {
         item: item.name,
         tag,
       });
-      ui.notifications.warn(msg, { console: false });
       console.warn(msg, item);
+      ui.notifications?.warn(msg, { console: false });
     }
 
     const res = new Resource(item);
@@ -4381,7 +4381,7 @@ export class ActorPF extends ActorBasePF {
       this.getCurrency("currency", { inLowestDenomination: true }) +
       this.getCurrency("altCurrency", { inLowestDenomination: true });
 
-    return inLowestDenomination ? total : (total / pf1.config.currency.standardRate);
+    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 
   /**

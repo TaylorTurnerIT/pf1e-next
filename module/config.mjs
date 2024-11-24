@@ -1207,7 +1207,7 @@ export const currency = /** @type {const} */ ({
    */
   get standardRate() {
     return this.rate[this.standard] || 1;
-  }
+  },
 });
 
 /**
