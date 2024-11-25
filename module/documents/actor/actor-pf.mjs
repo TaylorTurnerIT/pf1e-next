@@ -4461,8 +4461,10 @@ export class ActorPF extends ActorBasePF {
 
     // Clear certain fields if not refreshing
     if (skipRefresh) {
-      for (const path of pf1.config.temporaryRollDataFields.actor) {
-        foundry.utils.setProperty(result, path, undefined);
+      for (const key of pf1.config.temporaryRollDataFields.actor) {
+        // Cleanup has no deep paths, so we can directly delete them
+        // TODO: Move this cleanup to whatever adds the data
+        delete result[key];
       }
     }
 

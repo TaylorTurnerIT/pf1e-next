@@ -206,8 +206,8 @@ export class ActorVehiclePF extends ActorPF {
 
     // Clear certain fields if not refreshing
     if (skipRefresh) {
-      for (const path of pf1.config.temporaryRollDataFields.actor) {
-        foundry.utils.setProperty(result, path, undefined);
+      for (const key of pf1.config.temporaryRollDataFields.actor) {
+        delete result[key];
       }
     }
 
