@@ -12,5 +12,11 @@
   "entryPoints": ["hooks.d.ts", "pf1.mjs"],
   "compilerOptions": {
     "checkJs": false
+  },
+  "sidebarLinks": {
+    "Repository": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1"
+  },
+  "navigationLinks": {
+    "Repository": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1"
   }
 }
