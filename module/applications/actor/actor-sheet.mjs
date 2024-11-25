@@ -1248,14 +1248,15 @@ export class ActorSheetPF extends ActorSheet {
    * @throws {Error} - If provided ID is invalid.
    */
   async _getTooltipContext(fullId, context) {
+    /** @type {ActorPF} */
     const actor = this.actor,
       system = actor.system;
 
     // Lazy roll data
     const lazy = {
       get rollData() {
-        this._rollData ??= actor.getRollData();
-        return this._rollData;
+        this._cache ??= actor.getRollData();
+        return this._cache;
       },
     };
 

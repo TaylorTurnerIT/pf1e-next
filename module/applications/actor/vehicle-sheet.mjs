@@ -115,8 +115,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     // Lazy roll data
     const lazy = {
       get rollData() {
-        this._rollData ??= actor.getRollData();
-        return this._rollData;
+        this._cache ??= actor.getRollData();
+        return this._cache;
       },
     };
 

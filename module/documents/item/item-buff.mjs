@@ -279,8 +279,8 @@ export class ItemBuffPF extends ItemPF {
   /**
    * @override
    */
-  getRollData() {
-    const result = super.getRollData();
+  getRollData(options) {
+    const result = super.getRollData(options);
 
     result.item.level = this.system.level;
 

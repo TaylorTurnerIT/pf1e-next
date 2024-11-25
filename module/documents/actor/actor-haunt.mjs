@@ -130,9 +130,9 @@ export class ActorHauntPF extends ActorPF {
     );
   }
 
-  getRollData(options = { refresh: false }) {
+  getRollData(options = { refresh: false, cache: true }) {
     // Return cached data, if applicable
-    const skipRefresh = !options.refresh && this._rollData;
+    const skipRefresh = !options.refresh && this._rollData && options.cache;
 
     const result = { ...(skipRefresh ? this._rollData : foundry.utils.deepClone(this.system)) };
 

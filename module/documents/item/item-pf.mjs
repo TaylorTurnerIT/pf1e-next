@@ -1859,11 +1859,12 @@ export class ItemPF extends ItemBasePF {
   /* -------------------------------------------- */
 
   /**
+   * @param {object} [options] - Additional options
    * @returns {object} An object with data to be used in rolls in relation to this item.
    */
-  getRollData() {
+  getRollData(options) {
     const actor = this.actor;
-    const result = { ...(actor?.getRollData() ?? {}) };
+    const result = { ...(actor?.getRollData(options) ?? {}) };
 
     if (!actor) pf1.utils.rollData.addStatic(result);
 

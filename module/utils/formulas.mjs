@@ -261,10 +261,9 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
   const parts = [];
 
   const lazy = {
-    _rollData: null,
     get rollData() {
-      this._rollData ??= action.getRollData();
-      return this._rollData;
+      this._cache ??= action.getRollData();
+      return this._cache;
     },
   };
 

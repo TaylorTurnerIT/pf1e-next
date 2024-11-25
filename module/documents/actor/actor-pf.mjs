@@ -4449,11 +4449,13 @@ export class ActorPF extends ActorBasePF {
    *
    * @override
    * @param {object} [options] - Additional options
+   * @param {boolean} [options.refresh] - Refresh cache
+   * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.
    * @returns {object} - Roll data object
    */
-  getRollData(options = { refresh: false }) {
+  getRollData(options = { refresh: false, cache: true }) {
     // Return cached data, if applicable
-    const skipRefresh = !options.refresh && this._rollData;
+    const skipRefresh = !options.refresh && this._rollData && options.cache;
 
     const result = { ...(skipRefresh ? this._rollData : foundry.utils.deepClone(this.system)) };
 
@@ -4563,7 +4565,9 @@ export class ActorPF extends ActorBasePF {
     // @since PF1 v10
     result.alignment = pf1.utils.parseAlignment(this.system.details?.alignment || "tn");
 
-    this._rollData = result;
+    if (options.cache) {
+      this._rollData = result;
+    }
 
     // Call hook
     if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);

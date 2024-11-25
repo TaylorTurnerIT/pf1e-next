@@ -122,7 +122,8 @@ export class ActionUse {
    * @returns {Promise<object>} The roll data object for this attack.
    */
   getRollData() {
-    const rollData = foundry.utils.deepClone(this.shared.action.getRollData());
+    const rollData = this.shared.action.getRollData({ cache: false });
+
     const d20 = this.shared.dice;
     // TODO: Move this standard roll obfuscation to dialog handling
     rollData.d20 = d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20;
@@ -134,7 +135,7 @@ export class ActionUse {
 
     rollData.critMultBonus ||= 0;
 
-    return rollData;
+    this.shared.rollData = rollData;
   }
 
   /**
@@ -1549,7 +1550,7 @@ export class ActionUse {
     await this.autoSelectAmmo();
 
     // Get new roll data
-    shared.rollData = this.getRollData();
+    this.getRollData();
 
     // let modules modify the ActionUse before attacks are rolled
     Hooks.callAll("pf1CreateActionUse", this);

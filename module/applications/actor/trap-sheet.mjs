@@ -91,14 +91,14 @@ export class ActorSheetPFTrap extends ActorSheetPFNPC {
    * @throws {Error} - If provided ID is invalid.
    */
   async _getTooltipContext(fullId, context) {
-    const actor = this.actor,
-      system = actor.system;
+    /** @type {pf1.documents.actor.ActorTrapPF} */
+    const actor = this.actor;
 
     // Lazy roll data
     const lazy = {
       get rollData() {
-        this._rollData ??= actor.getRollData();
-        return this._rollData;
+        this._cache ??= actor.getRollData();
+        return this._cache;
       },
     };
 
