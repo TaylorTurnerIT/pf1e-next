@@ -3769,31 +3769,14 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     // Apply section filters
-    for (const { key, sections } of categories) {
-      const set = this._filters.sections[key];
+    for (const cat of categories) {
+      const set = this._filters.sections[cat.key];
       if (!set) continue;
-      for (const section of sections) {
+
+      for (const section of cat.sections) {
         if (!section) continue;
 
-        // Prepare special filters
-        let min = 0;
-        section._preparedOnly = set.has("prepared");
-        section._hideEmpty = set.has("empty");
-        if (section._preparedOnly) min += 1;
-        if (section._hideEmpty) min += 1;
-
-        const inSet = set.has(section.id);
-
-        section._hidden = set.size > min && !inSet;
-
-        // Special handling for prepared filter
-        if (section._preparedOnly) {
-          section.items = section.items.filter((i) => i.maxCharges > 0);
-        }
-        // Hide empty section if filtered for it
-        if (section._hideEmpty && !inSet && !(section.items?.length > 0)) {
-          section._hidden = true;
-        }
+        this._filterSection(cat, section, set);
       }
     }
 
@@ -3805,6 +3788,38 @@ export class ActorSheetPF extends ActorSheet {
     data.attacks = attackSections;
     data.classes = classSections;
     data.quickActions = this.actor.getQuickActions();
+  }
+
+  /**
+   * Filter inventory section
+   *
+   * Called in {@link _prepareItems()}
+   *
+   * @internal
+   * @param {object} category - Category data
+   * @param {object} section - Section data
+   * @param {Set<string>} filters - Active filters
+   */
+  _filterSection(category, section, filters) {
+    // Prepare special filters
+    let min = 0;
+    section._preparedOnly = filters.has("prepared");
+    section._hideEmpty = filters.has("empty");
+    if (section._preparedOnly) min += 1;
+    if (section._hideEmpty) min += 1;
+
+    const inFilters = filters.has(section.id);
+
+    section._hidden = filters.size > min && !inFilters;
+
+    // Special handling for prepared filter
+    if (section._preparedOnly) {
+      section.items = section.items.filter((i) => i.maxCharges > 0);
+    }
+    // Hide empty section if filtered for it
+    if (section._hideEmpty && !inFilters && !(section.items?.length > 0)) {
+      section._hidden = true;
+    }
   }
 
   /**

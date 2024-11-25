@@ -385,19 +385,22 @@ export class ItemSpellPF extends ItemPF {
     const isSpontaneous = spellbook?.spontaneous ?? false,
       spellLevel = itemData.level;
 
+    const maxPrepared = itemData.preparation?.max ?? 0,
+      prepared = itemData.preparation?.value ?? 0;
+
     if (this.useSpellPoints()) {
-      if (max) return spellbook.spellPoints?.max ?? 0;
-      return spellbook.spellPoints?.value ?? 0;
-    } else {
-      if (isSpontaneous) {
-        if (itemData.preparation.value > 0) {
-          if (max) return spellbook.spells?.[`spell${spellLevel}`]?.max || 0;
-          return spellbook.spells?.[`spell${spellLevel}`]?.value || 0;
-        }
-      } else {
-        if (max) return itemData.preparation?.max ?? 0;
-        return itemData.preparation?.value ?? 0;
+      if (prepared > 0) {
+        if (max) return Math.max(spellbook.spellPoints?.max ?? 0, prepared);
+        return spellbook.spellPoints?.value ?? 0;
       }
+    } else if (isSpontaneous) {
+      if (prepared > 0) {
+        if (max) return Math.max(spellbook.spells?.[`spell${spellLevel}`]?.max || 0, prepared);
+        return spellbook.spells?.[`spell${spellLevel}`]?.value || 0;
+      }
+    } else {
+      if (max) return maxPrepared;
+      return prepared;
     }
 
     return 0;
