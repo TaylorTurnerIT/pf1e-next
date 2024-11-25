@@ -1,5 +1,4 @@
 import path from "node:path/posix";
-import url from "node:url";
 
 import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
