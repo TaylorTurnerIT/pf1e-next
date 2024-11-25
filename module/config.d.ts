@@ -37,3 +37,13 @@ type ActorStature = keyof typeof pf1.config.actorStatures;
  * Used e.g. in actors' `system.attributes.currency`.
  */
 type CoinType = keyof typeof pf1.config.currencies;
+
+/**
+ * Ability IDs
+ */
+type AbilityId = keyof typeof pf1.config.abilities;
+
+/**
+ * Saving throw IDs
+ */
+type SaveId = keyof typeof pf1.config.savingThrows;

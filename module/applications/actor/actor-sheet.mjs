@@ -10,6 +10,8 @@ import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
+/** @import {AbilityScoreData} from "@documents/actor/actor.d.ts" */
+
 /**
  * Extend the basic ActorSheet class to do all the PF things!
  * This sheet is an Abstract layer which is not used.
@@ -228,6 +230,7 @@ export class ActorSheetPF extends ActorSheet {
     // Generic melee and ranged attack bonuses, only present for sheet.
     {
       const attributes = context.system.attributes,
+        /** @type {Record<string, AbilityScoreData>} */
         abilities = context.system.abilities,
         sizeModifier = Object.values(pf1.config.sizeMods)[context.system.traits.size.value],
         baseBonus = attributes.attack.shared + attributes.attack.general + sizeModifier,
@@ -360,8 +363,8 @@ export class ActorSheetPF extends ActorSheet {
             id: item.id,
             cl: item.system.cl,
             aura: {
-              strength: CONFIG.PF1.auraStrengths[item.auraStrength],
-              school: CONFIG.PF1.spellSchools[item.system.aura?.school] || item.system.aura?.school,
+              strength: pf1.config.auraStrengths[item.auraStrength],
+              school: pf1.config.spellSchools[item.system.aura?.school] || item.system.aura?.school,
             },
             identifyDC: 15 + item.system.cl,
             identified: item.system.identified === true,
@@ -3511,22 +3514,33 @@ export class ActorSheetPF extends ActorSheet {
   /**
    * Handle rolling an Ability check, either a test or a saving throw
    *
+   * @protected
    * @param {Event} event   The originating click event
-   * @private
    */
   _onRollAbilityTest(event) {
     event.preventDefault();
+
+    /** @type {AbilityId} */
     const ability = event.currentTarget.closest(".ability").dataset.ability;
     this.actor.rollAbilityTest(ability, { token: this.token });
   }
 
+  /**
+   * Roll basic BAB check
+   *
+   * @protected
+   * @param {Event} event
+   */
   _onRollBAB(event) {
     event.preventDefault();
+
     this.actor.rollBAB({ token: this.token });
   }
 
   /**
-   * @internal
+   * Roll generic attack
+   *
+   * @protected
    * @param {Event} event
    */
   _onRollAttack(event) {
@@ -3541,8 +3555,15 @@ export class ActorSheetPF extends ActorSheet {
     this.actor.rollAttack({ maneuver, ranged, token: this.token });
   }
 
+  /**
+   * Roll initiative
+   *
+   * @protected
+   * @param {Event} event
+   */
   _onRollInitiative(event) {
     event.preventDefault();
+
     this.actor.rollInitiative({
       createCombatants: true,
       rerollInitiative: game.user.isGM,
@@ -3550,10 +3571,18 @@ export class ActorSheetPF extends ActorSheet {
     });
   }
 
+  /**
+   * Roll saving throw
+   *
+   * @protected
+   * @param {Event} event
+   */
   _onRollSavingThrow(event) {
     event.preventDefault();
-    const savingThrow = event.currentTarget.closest(".saving-throw").dataset.savingthrow;
-    this.actor.rollSavingThrow(savingThrow, { token: this.token });
+
+    /** @type {SaveId} */
+    const saveId = event.currentTarget.closest(".saving-throw").dataset.savingthrow;
+    this.actor.rollSavingThrow(saveId, { token: this.token });
   }
 
   /* -------------------------------------------- */

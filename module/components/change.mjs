@@ -6,18 +6,55 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 /**
  * Change datamodel
- *
- * @property {string} formula
- * @property {"add"|"set"} operator
- * @property {BuffTarget} target
- * @property {string} type - Bonus type
- * @property {string} priority
- * @property {number} value
- * @property {string} flavor
- * @property {boolean} continuous
- * @property {ItemPF|ActorPF} parent
  */
 export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
+  /**
+   * @type {string}
+   */
+  _id;
+  /**
+   * @type {string}
+   */
+  formula;
+  /**
+   * @type {"add"|"set"}
+   */
+  operator;
+  /**
+   * @type {BuffTarget}
+   */
+  target;
+  /**
+   *  Bonus type
+   *
+   * @type {string}
+   */
+  type;
+  /**
+   *  Priority
+   *
+   *  @type {number}
+   */
+  priority;
+  /**
+   * Value
+   *
+   * @type {number}
+   */
+  value;
+  /**
+   * Flavor
+   *
+   * @type {string}
+   */
+  flavor;
+  /**
+   * Continuously applied change
+   *
+   * @type {boolean}
+   */
+  continuous;
+
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -211,6 +248,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     return getChangeFlat(actor, this.target, this.type);
   }
 
+  /**
+   * @internal
+   * @param {object} data - Data to update with
+   */
   _preUpdate(data) {
     // Make sure sub-target is valid
     /*

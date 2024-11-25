@@ -1,4 +1,3 @@
-import { SemanticVersion } from "./semver.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
@@ -57,12 +56,15 @@ export function createTag(
 /**
  * Turn some fractional numbers into pretty strings.
  *
- * @param {number} v
- * @returns {string|undefined}
+ * @remarks
+ * - Only supports the following fracitons: 1/4, 1/3, 1/2, 2/3, 3/4
+ *
+ * @param {number} n - Number to transform
+ * @returns {string} - Representation of the fraction
  */
-export const fractionalToString = (v) => {
-  const base = Math.floor(v);
-  const f = pf1.utils.limitPrecision(v - base, 3, "round");
+export const fractionalToString = (n) => {
+  const base = Math.floor(n);
+  const f = pf1.utils.limitPrecision(n - base, 3, "round");
   if (f === 0) return `${base}`;
   const rv = [];
   if (base !== 0) rv.push(base);
@@ -83,8 +85,8 @@ export class CR {
    *
    * Parses 1/8, 1/6, 1/4, 1/3, and 1/2 as exact decimals. Everything else is treated as regular number string and passed through parseFloat().
    *
-   * @param {string} value
-   * @returns {number}
+   * @param {string} value - String to transform
+   * @returns {number} - Transformed number
    */
   static fromString(value) {
     if (value === "1/8") return 0.125;
@@ -98,8 +100,8 @@ export class CR {
   /**
    * Convert number to string representation.
    *
-   * @param {number} value
-   * @returns {string}
+   * @param {number} value - Number to transform
+   * @returns {string} - String representation
    */
   static fromNumber(value = 0) {
     if (value === 0.125) return "1/8";
@@ -458,7 +460,7 @@ export async function openJournal(uuid, options = {}) {
  * @param {object} options - Additional options
  * @param {Actor} [options.actor] - Actor to test
  * @param {Item} [options.item] - Item to test
- * @returns {{actor:boolean,item:boolean,valid:boolean}}
+ * @returns {{actor:boolean,item:boolean,valid:boolean}} - Validity statement
  */
 export function isValidChangeTarget(data, { actor, item } = {}) {
   const { filters } = data;
@@ -501,7 +503,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * @param {object} context - Additional context
  * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
  * @param {Item} [context.item] - Item on which this change is on.
- * @returns {Object<string, BuffTargetItem>} The resulting array of buff targets.
+ * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
  */
 export function getBuffTargets(type, { actor, item } = {}) {
   const buffTargets = foundry.utils.deepClone(
@@ -541,7 +543,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
   const spellTargets = actor?._spellbookTargets ?? [];
 
   // Add spell school DCs and CLs
-  for (const schoolId of Object.keys(CONFIG.PF1.spellSchools)) {
+  for (const schoolId of Object.keys(pf1.config.spellSchools)) {
     spellTargets.push(`dc.school.${schoolId}`, `cl.school.${schoolId}`);
   }
 
@@ -551,7 +553,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
     const { key, category, subKey } = re.groups;
 
     let subLabel;
-    if (category === "school") subLabel = CONFIG.PF1.spellSchools[subKey];
+    if (category === "school") subLabel = pf1.config.spellSchools[subKey];
     else subLabel = books[subKey]?.label || subKey;
 
     const fullKey = category ? `${key}.${category}` : key;
@@ -774,9 +776,9 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
  *
  * {@inheritDoc TextEditor._createInlineRoll}
  *
- * @param match
- * @param rollData
- * @param _options
+ * @param {string[]} match - RegExp match
+ * @param {object} rollData - Roll data
+ * @param {object} _options - Parser options
  */
 export function createInlineFormula(match, rollData, _options) {
   let [command, formula, closing, label] = match.slice(1, 5);
@@ -1158,7 +1160,6 @@ export function* getActors({
 
   const testUsers = (actor) => (users.length ? users.some((user) => actor.testUserPermission(user, ownership)) : true);
 
-  let actors;
   if (base) {
     for (const actor of [...game.actors]) {
       if (types && !types.includes(actor.type)) continue;
@@ -1233,9 +1234,9 @@ export function limitPrecision(number, decimals = 2, method = "floor") {
  *
  * This does not test main grouping (that is, item type itself).
  *
- * @param {ItemPF} item0
- * @param {ItemPF} item1
- * @returns {boolean}
+ * @param {ItemPF} item0 - First item to test
+ * @param {ItemPF} item1 - Second item to test
+ * @returns {boolean} - Equivalency
  */
 export function isItemSameSubGroup(item0, item1) {
   if (item0.type === "spell") {
@@ -1271,6 +1272,16 @@ export function deepClone(original, { strict = false, source = false } = {}) {
   return _deepClone(original, strict, source);
 }
 
+/**
+ * Faster deepClone() without destructuring.
+ *
+ * @internal
+ * @param {*} original - Original data
+ * @param {boolean} strict - Strict mode
+ * @param {boolean} source - Clone source data
+ * @param {number} _depth - Recursion depth
+ * @returns {*} - Cloned data
+ */
 function _deepClone(original, strict = false, source = false, _depth = 0) {
   if (_depth > 100) {
     throw new Error("Maximum depth exceeded. Be sure your object does not contain cyclical data structures.");

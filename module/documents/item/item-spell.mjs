@@ -443,7 +443,7 @@ export class ItemSpellPF extends ItemPF {
     if (srcComponents.thought) components.push(labels.thought);
     if (srcComponents.emotion) components.push(labels.emotion);
 
-    // Reverse mapping of CONFIG.PF1.divineFocus for readability
+    // Reverse mapping of pf1.config.divineFocus for readability
     const dfVariants = { DF: 1, MDF: 2, FDF: 3 };
 
     let df = srcComponents.divineFocus;

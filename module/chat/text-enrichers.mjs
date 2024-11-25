@@ -662,7 +662,7 @@ export const enrichers = [
     (match, { rollData } = {}) => {
       const { save, options, label } = match.groups;
       const a = createElement({ label, click: true, handler: "save", options });
-      const name = CONFIG.PF1.savingThrows[save];
+      const name = pf1.config.savingThrows[save];
 
       let dc = a.dataset.dc;
 
@@ -694,7 +694,7 @@ export const enrichers = [
     (match, _options) => {
       const { ability, label, options } = match.groups;
       const a = createElement({ label, click: true, handler: "ability", options });
-      const title = CONFIG.PF1.abilities[ability] ?? ability;
+      const title = pf1.config.abilities[ability] ?? ability;
       a.dataset.ability = ability;
       a.append(title);
 
@@ -714,7 +714,7 @@ export const enrichers = [
     (match, _options) => {
       const { skill, label, options } = match.groups;
       const a = createElement({ label, click: true, handler: "skill", options });
-      const title = CONFIG.PF1.skills[skill] ?? skill;
+      const title = pf1.config.skills[skill] ?? skill;
       a.dataset.skill = skill;
 
       if (a.dataset.info) {

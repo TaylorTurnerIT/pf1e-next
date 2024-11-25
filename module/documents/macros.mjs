@@ -213,7 +213,7 @@ export const createMiscActorMacro = async (type, uuid, slot, data) => {
       command += `.rollAbilityTest("${ability}");`;
       name = game.i18n.format("PF1.RollAbilityMacroName", {
         actor: actor.name,
-        ability: CONFIG.PF1.abilities[ability],
+        ability: pf1.config.abilities[ability],
       });
       img = "systems/pf1/icons/skills/blue_35.jpg";
       break;

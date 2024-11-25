@@ -8,6 +8,15 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
  * Conditional modifier bundle.
  */
 export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
+  /** @type {string} */
+  _id;
+  /** @type {string} */
+  name;
+  /** @type {boolean} */
+  default;
+  /** @type {Collection<ItemConditionalModifier>} */
+  modifiers;
+
   constructor(data, options) {
     if (options instanceof pf1.components.ItemAction) {
       foundry.utils.logCompatibilityWarning(
@@ -163,6 +172,21 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
  * Individual modifier in a conditional bundle.
  */
 export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
+  /** @type {string} */
+  _id;
+  /** @type {string} */
+  formula;
+  /** @type {string} */
+  target;
+  /** @type {string} */
+  subTarget;
+  /** @type {string} */
+  type;
+  /** @type {Set<string>} */
+  damageType;
+  /** @type {string} */
+  critical;
+
   /**
    * @param {object} data
    * @param {object} options
@@ -259,7 +283,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    *
    * @param {object} updateData
    * @param {object} [options]
-   * @returns - Updated action
+   * @returns {ItemAction} - Updated action
    */
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
@@ -273,7 +297,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /**
    * Delete this individual modifier.
    *
-   * @returns - Updated action
+   * @returns {ItemAction} - Updated action
    */
   async delete() {
     const modifiers = this.parent.toObject().modifiers ?? [];

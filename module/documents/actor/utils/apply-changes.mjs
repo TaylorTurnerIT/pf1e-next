@@ -7,6 +7,7 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export const applyChanges = (actor, { simple = false } = {}) => {
   actor.changeOverrides = {};
+  /** @type {ItemChange[]} */
   const changes = Array.from(actor.changes).filter((change) => {
     const changeTargetData = pf1.config.buffTargets[change.target];
     return !!changeTargetData?.simple === simple;

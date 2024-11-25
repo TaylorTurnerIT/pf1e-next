@@ -11,8 +11,8 @@ export class ActorBasePF extends Actor {
    *
    * @internal
    * @override
-   * @param {object} [actorData]
-   * @returns {object}
+   * @param {object} [actorData] - Actor data to guide creation if any
+   * @returns {object} - Resulting data alterations
    */
   static getDefaultArtwork(actorData) {
     const result = super.getDefaultArtwork(actorData);
@@ -152,8 +152,8 @@ export class ActorBasePF extends Actor {
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
    *
    * @override
-   * @param {string} statusId
-   * @param {object} options
+   * @param {string} statusId - Status effect ID
+   * @param {object} options - Additional options
    */
   toggleStatusEffect(statusId, { active, overlay = false } = {}) {
     // Support toggling buffs via token  HUD
@@ -220,16 +220,18 @@ export class ActorBasePF extends Actor {
 /**
  * All items sorted by type.
  *
+ * Also includes any module introduced types.
+ *
  * @typedef ItemTypesMap
- * @property {ItemAttackPF[]} attack
- * @property {ItemBuffPF[]} buff
- * @property {ItemClassPF[]} class
- * @property {ItemConsumablePF[]} consumable
- * @property {ItemContainerPF[]} container
- * @property {ItemEquipmentPF[]} equipment
- * @property {ItemFeatPF[]} feat
- * @property {ItemLootPF[]} loot
- * @property {ItemRacePF[]} race
- * @property {ItemSpellPF[]} spell
- * @property {ItemWeaponPF[]} weapon
+ * @property {ItemAttackPF[]} attack - Attacks
+ * @property {ItemBuffPF[]} buff - Buffs
+ * @property {ItemClassPF[]} class - Classes
+ * @property {ItemConsumablePF[]} consumable - Consumables
+ * @property {ItemContainerPF[]} container - Containers
+ * @property {ItemEquipmentPF[]} equipment - Equipment
+ * @property {ItemFeatPF[]} feat - Features
+ * @property {ItemLootPF[]} loot - Loot
+ * @property {ItemRacePF[]} race - Race
+ * @property {ItemSpellPF[]} spell - Spells
+ * @property {ItemWeaponPF[]} weapon - Weapons
  */

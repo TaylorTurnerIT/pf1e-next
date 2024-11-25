@@ -119,7 +119,7 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
   /**
    * Get macro delegate for executing this script call with.
    *
-   * @returns {Macro}
+   * @returns {Macro} - Actual macro or its delegate
    */
   async getDelegate() {
     if (this.type === "script") {

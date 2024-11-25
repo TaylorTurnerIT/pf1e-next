@@ -11,7 +11,7 @@ interface RechargeActorItemsOptions
 /**
  * Raw skill data saved in actor.system.skills
  */
-interface SkillData {
+export type SkillData = {
   ability: "str" | "dex" | "con" | "wis" | "int" | "cha";
 
   /** Whether or not Armor Check Penalty applies to this skill */
@@ -41,12 +41,12 @@ interface SkillData {
   rt: boolean;
 
   subSkills?: { [key: string]: SkillData };
-}
+};
 
 /**
  * SkillInfo returned by actor.getSkillInfo()
  */
-declare type SkillInfo = SkillData & {
+export type SkillInfo = SkillData & {
   id: string;
 
   /**
@@ -59,4 +59,58 @@ declare type SkillInfo = SkillData & {
    * Info for that parent skill, if this is a sub-skill
    */
   parentSkill?: SkillInfo;
+};
+
+/**
+ * Ability Score
+ */
+export type AbilityScoreData = {
+  /**
+   * Base value.
+   */
+  base: number | null;
+  /**
+   * Modifier derived from `base`.
+   */
+  baseMod: number;
+  /**
+   * Modifier with checks only.
+   */
+  checkMod: number;
+  /**
+   * Damage.
+   */
+  damage: number;
+  /**
+   * Drain.
+   */
+  drain: number;
+  /**
+   * Final ability modifier.
+   */
+  mod: number;
+  /**
+   * Penalty.
+   */
+  penalty: number;
+  /**
+   * Total ability score.
+   */
+  total: number;
+  /**
+   * Undrained total ability score.
+   */
+  undrained: number;
+  /**
+   * Undrained ability modifier.
+   */
+  unmod: number;
+  /**
+   * Manual penalty input.
+   */
+  userPenalty: number;
+  /**
+   * User entered value.
+   */
+  value: number;
 };

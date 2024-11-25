@@ -12,6 +12,9 @@ import { Spellbook, SpellRanges, SpellbookMode, SpellbookSlots } from "./utils/s
 import { VisionSharingSheet } from "module/applications/vision-sharing.mjs";
 import { Resource } from "./components/resource.mjs";
 
+/** @import { TraitData } from "@models/supporting-types.d.ts" */
+/** @import { AbilityScoreData, SkillInfo, SkillData } from "@documents/actor/actor.d.ts" */
+
 /**
  * Extend the base Actor class to implement additional game system logic.
  */
@@ -141,6 +144,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {string} - Label for source
    */
   static _getSourceLabel(src) {
+    /** @type {ItemPF} */
     const item = src.change?.parent;
     if (item) {
       const subtype = item.subType;
@@ -197,6 +201,7 @@ export class ActorPF extends ActorBasePF {
    * @internal
    */
   _prepareContainerItems() {
+    /** @type {Array<ItemPF>} */
     const collection = [];
 
     /**
@@ -205,7 +210,7 @@ export class ActorPF extends ActorBasePF {
     function getContainerContents(item) {
       if (item.type !== "container") return;
 
-      item.items.forEach((i) => {
+      item.items.forEach((/** @type {ItemPF} */ i) => {
         collection.push(i);
         getContainerContents(i);
       });
@@ -630,17 +635,18 @@ export class ActorPF extends ActorBasePF {
    * @protected
    */
   _prepareClassSkills() {
+    /** @type {Record<string,SkillData>} */
     const skills = this.system.skills;
     if (!skills) return;
 
     const skillSet = new Set();
-    this.items
-      .filter((item) => ["class", "race", "feat"].includes(item.type))
-      .forEach((item) => {
-        for (const [classSkillName, isClassSkill] of Object.entries(item.system.classSkills || {})) {
-          if (isClassSkill === true) skillSet.add(classSkillName);
-        }
-      });
+    const csSources = this.items.filter((item) => ["class", "race", "feat"].includes(item.type));
+    for (const csItem of csSources) {
+      for (const [classSkillName, isClassSkill] of Object.entries(csItem.system.classSkills || {})) {
+        if (isClassSkill === true) skillSet.add(classSkillName);
+      }
+    }
+    if (skillSet.size == 0) return;
 
     for (const [skillKey, skillData] of Object.entries(skills)) {
       if (!skillData) {
@@ -664,6 +670,7 @@ export class ActorPF extends ActorBasePF {
     // Check for item type
     if (item.type !== "equipment" || !["armor", "shield"].includes(item.system.subType)) return true;
 
+    /** @type {TraitData} */
     const aprof = this.system.traits?.armorProf;
     if (!aprof) return false;
 
@@ -672,6 +679,8 @@ export class ActorPF extends ActorBasePF {
 
     // Base types with custom proficiencies
     if (aprof.custom.size == 0) return false;
+
+    /** @type {string[]} */
     const baseTypes = item.system.baseTypes ?? [];
     return baseTypes.some((type) => aprof.custom.has(type));
   }
@@ -689,6 +698,7 @@ export class ActorPF extends ActorBasePF {
   hasWeaponProficiency(item, { override = true } = {}) {
     if (override && item.system.proficient) return true; // Explicitly marked as proficient
 
+    /** @type {TraitData} */
     const wprof = this.system.traits?.weaponProf;
     if (!wprof) return false;
 
@@ -752,6 +762,7 @@ export class ActorPF extends ActorBasePF {
 
     const bookInfo = cache.books[bookId];
 
+    /** @type {AbilityScoreData} */
     const spellbookAbility = actorData.abilities[book.ability];
 
     // Add spell slots based on ability bonus slot formula
@@ -1324,20 +1335,21 @@ export class ActorPF extends ActorBasePF {
     this.refreshDerivedData();
 
     const attributes = this.system.attributes,
+      /** @type {Record<string,AbilityScoreData>} */
       abilities = this.system.abilities;
 
     // Set base ability modifier
     for (const ab of Object.keys(abilities)) {
-      const total = abilities[ab].base;
-      const penalty = abilities[ab].penalty || 0;
-      const damage = abilities[ab].damage;
-      abilities[ab].baseMod = pf1.utils.getAbilityModifier(total, { penalty, damage });
+      const abl = abilities[ab];
+      const total = abl.base;
+      const penalty = abl.penalty || 0;
+      const damage = abl.damage;
+      abl.baseMod = pf1.utils.getAbilityModifier(total, { penalty, damage });
       // Save also unmodified modifier
-      abilities[ab].unmod = pf1.utils.getAbilityModifier(total);
+      abl.unmod = pf1.utils.getAbilityModifier(total);
     }
 
     const actorData = this.system;
-    const data = actorData;
 
     // Round health
     const healthConfig = game.settings.get("pf1", "healthConfig");
@@ -1366,8 +1378,9 @@ export class ActorPF extends ActorBasePF {
 
     // Create arbitrary skill slots
     for (const skillId of pf1.config.arbitrarySkills) {
-      if (data.skills[skillId] == null) continue;
-      const skill = data.skills[skillId];
+      if (actorData.skills[skillId] == null) continue;
+      /** @type {SkillData} */
+      const skill = actorData.skills[skillId];
       skill.subSkills = skill.subSkills || {};
       for (const subSkillId of Object.keys(skill.subSkills)) {
         if (skill.subSkills[subSkillId] == null) delete skill.subSkills[subSkillId];
@@ -1375,17 +1388,17 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Delete removed skills
-    for (const skillId of Object.keys(data.skills)) {
-      const skl = data.skills[skillId];
+    for (const skillId of Object.keys(actorData.skills)) {
+      const skl = actorData.skills[skillId];
       if (skl == null) {
-        delete data.skills[skillId];
+        delete actorData.skills[skillId];
       }
     }
 
     // Mark background skills
-    for (const skillId of Object.keys(data.skills)) {
+    for (const skillId of Object.keys(actorData.skills)) {
       if (pf1.config.backgroundSkills.includes(skillId)) {
-        const skill = data.skills[skillId];
+        const skill = actorData.skills[skillId];
         skill.background = true;
         for (const subSkillId of Object.keys(skill.subSkills ?? {})) skill.subSkills[subSkillId].background = true;
       }
@@ -2856,7 +2869,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollCL(bookId, options = {}) {
     const spellbook = this.system.attributes.spells.spellbooks[bookId];
-    const rollData = options.rollData || this.getRollData();
+    const rollData = options.rollData ?? this.getRollData();
     rollData.cl = spellbook.cl.total;
 
     // Set up roll parts
@@ -2902,7 +2915,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollConcentration(bookId, options = {}) {
     const spellbook = this.system.attributes.spells.spellbooks[bookId];
-    const rollData = options.rollData || this.getRollData();
+    const rollData = options.rollData ?? this.getRollData();
     rollData.cl = spellbook.cl.total;
     rollData.mod = this.system.abilities[spellbook.ability]?.mod ?? 0;
 
@@ -3109,7 +3122,7 @@ export class ActorPF extends ActorBasePF {
    * @example
    * await actor.rollSavingThrow("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
    *
-   * @param {"ref"|"fort"|"will"} savingThrowId Identifier for saving throw type.
+   * @param {SaveId} savingThrowId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
@@ -3134,9 +3147,7 @@ export class ActorPF extends ActorBasePF {
     {
       // Get damage bonus
       changeBonus = getHighestChanges(
-        changes.filter((c) => {
-          return c.operator !== "set";
-        }),
+        changes.filter((c) => c.operator !== "set"),
         { ignoreTarget: true }
       ).reduce((cur, c) => {
         if (c.value)
@@ -3174,9 +3185,12 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties: props },
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
     };
+
     if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
+
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);
+
     return result;
   }
 
@@ -3189,8 +3203,8 @@ export class ActorPF extends ActorBasePF {
    * @example
    * await actor.rollAbilityTest("str");
    *
-   * @param {string} abilityId - The ability ID (e.g. "str")
-   * @param {object} [options={}] - Additional options
+   * @param {AbilityId} abilityId - The ability ID (e.g. "str")
+   * @param {ActorRollOptions} [options={}] - Additional options
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollAbilityTest(abilityId, options = {}) {
@@ -3262,9 +3276,13 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties: props },
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
     };
+
     if (Hooks.call("pf1PreActorRollAbility", this, rollOptions, abilityId) === false) return;
+
     const result = await pf1.dice.d20Roll(rollOptions);
+
     Hooks.callAll("pf1ActorRollAbility", this, result, abilityId);
+
     return result;
   }
 
@@ -3979,6 +3997,7 @@ export class ActorPF extends ActorBasePF {
   getWoundThresholdData({ healthConfig } = {}) {
     healthConfig ??= game.settings.get("pf1", "healthConfig").variants[this.type === "npc" ? "npc" : "pc"];
 
+    /** @type {{level:number,mod:number}} */
     const wt = this.system.attributes?.woundThresholds ?? {};
 
     const woundMult = this.getWoundThresholdMultiplier({ healthConfig }),
@@ -4003,6 +4022,7 @@ export class ActorPF extends ActorBasePF {
     const variant = this.type === "npc" ? hpconf.npc : hpconf.pc;
     const usage = variant.useWoundThresholds;
     const vigor = variant.useWoundsAndVigor;
+    /** @type {{mod:number,penalty:number}} */
     const wt = this.system.attributes.woundThresholds;
     // Null if WT is not in use, or it is combined with Wounds & Vigor
     if (!usage || vigor) {
@@ -4012,6 +4032,7 @@ export class ActorPF extends ActorBasePF {
       wt.mod = 0;
       return;
     }
+    /** @type {{value:number,temp:number,max:number}} */
     const hp = this.system.attributes.hp,
       curHP = hp.value,
       tempHP = hp.temp ?? 0,
@@ -4179,6 +4200,7 @@ export class ActorPF extends ActorBasePF {
             noteSource.notes = noteSource.notes.filter((n) => n.target === "cl").map((n) => n.text);
           }
 
+          /** @type {string} */
           const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.clNotes;
           if (spellbookNotes?.length) {
             result.push({ notes: spellbookNotes.split(/[\n\r]+/), item: null });
@@ -4886,6 +4908,7 @@ export class ActorPF extends ActorBasePF {
     const { hours, longTermCare } = options;
     const updateData = {};
 
+    /** @type {number} */
     const hd = actorData.attributes.hd.total;
 
     // Base healing

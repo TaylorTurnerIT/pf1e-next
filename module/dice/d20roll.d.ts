@@ -151,6 +151,11 @@ interface D20ActorRollOptions
    * Additional data to add to the chat message.
    */
   messageData?: object;
+
+  /**
+   * Associated token if any.
+   */
+  token?: TokenDocument;
 }
 
 interface ActorRollOptions

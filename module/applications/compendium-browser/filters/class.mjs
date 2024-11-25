@@ -36,7 +36,10 @@ export class ClassSkillPointsFilter extends CheckboxFilter {
 
 class ClassSavingThrowFilter extends CheckboxFilter {
   static type = "class";
+
+  /** @type {SaveId} */
   static savingThrow = "";
+
   static localizeLabel = false;
 
   static get label() {
