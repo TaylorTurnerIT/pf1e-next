@@ -1767,7 +1767,7 @@ export class ActorSheetPF extends ActorSheet {
             }
             break;
           case "resources": {
-            if (!item.isCharged) return;
+            if (!item.isCharged || item.isSingleUse) return;
 
             paths.push({ path: `@resources.${item.system.tag}.value`, value: item.system.uses?.value });
             if (item.system.uses?.max > 0) {
