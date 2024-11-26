@@ -102,12 +102,11 @@ export class ContentSourceEditor extends DocumentSheet {
           const name =
             src.title || pf1.registry.sources.get(src.id)?.name || game.i18n.localize("PF1.ContentSource.NewEntry");
 
-          const confirm = await Dialog.prompt({
-            title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }),
+          const confirm = await foundry.applications.api.DialogV2.confirm({
+            window: { title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }) },
             content: game.i18n.format("PF1.ContentSource.DelEntryDesc", { entry: name }),
-            callback: () => true,
-            close: () => false,
             rejectClose: false,
+            modal: true, // Wait for user confirm
           });
 
           if (confirm !== true) return;

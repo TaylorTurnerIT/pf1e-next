@@ -78,11 +78,12 @@ export class CombatPF extends Combat {
         rollMode,
         name: rollerName,
       });
+      if (!dialogData) return this;
+
       rollMode = dialogData.rollMode;
       messageOptions.rollMode = rollMode;
       bonus = dialogData.bonus || "";
       d20 = dialogData.d20;
-      if (dialogData.stop) return this;
     }
 
     // Iterate over Combatants, performing an initiative roll for each
@@ -187,29 +188,23 @@ export class CombatPF extends Combat {
 
     // Show dialog
     // TODO: Use D20RollPF's prompt instead
-    return Dialog.wait(
-      {
-        title: (name ? name + " – " : "") + game.i18n.format("PF1.InitiativeCheck"),
-        content: await renderTemplate(template, dialogData),
-        buttons: {
-          normal: {
-            icon: "<i class='fa-solid fa-dice-d20'></i>",
-            label: game.i18n.localize("PF1.Roll"),
-            callback: (html) => new FormDataExtended(html.querySelector("form")).object,
-          },
+    return foundry.applications.api.DialogV2.wait({
+      window: { title: (name ? name + " – " : "") + game.i18n.format("PF1.InitiativeCheck") },
+      position: { width: 420 },
+      content: await renderTemplate(template, dialogData),
+      buttons: [
+        {
+          icon: "fa-solid fa-dice-d20",
+          label: game.i18n.localize("PF1.Roll"),
+          action: "roll",
+          callback: (event, button, html) => new FormDataExtended(html.querySelector("form")).object,
         },
-        default: "normal",
-        close: () => ({ stop: true }),
-      },
-      {
-        subject: { core: "init" },
-        classes: [...Dialog.defaultOptions.classes, "pf1", "roll-prompt", "roll-initiative"],
-        jQuery: false,
-      },
-      {
-        focus: true,
-      }
-    );
+      ],
+      close: () => null,
+      classes: ["pf1-v2", "roll-prompt", "roll-initiative"],
+      subject: { core: "init" },
+      rejectClose: false,
+    });
   }
 
   /**

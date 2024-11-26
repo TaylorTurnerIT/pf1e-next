@@ -204,7 +204,7 @@ export class D20RollPF extends RollPF {
   async promptDialog(options = {}) {
     const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
     const d20 = this.options.staticRoll === null ? this.d20.formula : this.options.staticRoll;
-    const renderData = {
+    const templateData = {
       data: this.data,
       rollMode: options.rollMode || rollMode,
       rollModes: CONFIG.Dice.rollModes,
@@ -213,45 +213,42 @@ export class D20RollPF extends RollPF {
       bonus: this.options.bonus,
     };
 
-    const dialogOptions = options.dialogOptions || {};
-    dialogOptions.classes ??= [];
-    dialogOptions.classes.push(...Dialog.defaultOptions.classes, "pf1", "roll-prompt");
-
-    const html = await renderTemplate(template, renderData);
-
-    return Dialog.wait(
-      {
-        title: options.title || game.i18n.localize("PF1.Roll"),
-        content: html,
-        buttons: {
-          normal: {
-            label: game.i18n.localize("PF1.Normal"),
-            callback: (html) => this._onDialogSubmit(html, null),
-          },
-          takeTen: {
-            label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TEN }),
-            callback: (html) => this._onDialogSubmit(html, this.constructor.STATIC_ROLL.TEN),
-          },
-          takeTwenty: {
-            label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TWENTY }),
-            callback: (html) => this._onDialogSubmit(html, this.constructor.STATIC_ROLL.TWENTY),
-          },
+    const dialogData = {
+      window: { title: options.title || game.i18n.localize("PF1.Roll") },
+      position: { width: 420 },
+      classes: ["pf1-v2", "roll-prompt"],
+      content: await renderTemplate(template, templateData),
+      buttons: [
+        {
+          default: true,
+          action: "normal",
+          icon: "fa-solid fa-dice-d20",
+          label: game.i18n.localize("PF1.Normal"),
+          callback: (event, button, html) => this._onDialogSubmit(html, null),
         },
-        default: "normal",
-        close: () => null,
-      },
-      {
-        ...dialogOptions,
-        jQuery: false,
-        subject: options.subject,
-        speaker: options.speaker,
-        roll: this,
-      },
-      {
-        ...(options.renderOptions || {}),
-        focus: true,
-      }
-    );
+        {
+          action: "take10",
+          label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TEN }),
+          callback: (event, button, html) => this._onDialogSubmit(html, this.constructor.STATIC_ROLL.TEN),
+        },
+        {
+          aciton: "take20",
+          label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TWENTY }),
+          callback: (event, button, html) => this._onDialogSubmit(html, this.constructor.STATIC_ROLL.TWENTY),
+        },
+      ],
+      close: () => null,
+      rejectClose: false,
+      subject: options.subject,
+      speaker: options.speaker,
+      roll: this,
+    };
+
+    if (options.dialogOptions) {
+      foundry.utils.mergeObject(dialogData, options.dialogOptions);
+    }
+
+    return foundry.applications.api.DialogV2.wait(dialogData);
   }
 
   /**
