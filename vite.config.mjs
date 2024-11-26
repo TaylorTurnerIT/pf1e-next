@@ -9,6 +9,7 @@ import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
 import handlebarsReload from "./tools/handlebars-reload.mjs";
 import langReload from "./tools/lang-reload.mjs";
 import forceMinifyEsm from "./tools/minify.mjs";
+import syncStaticFiles from "./tools/sync-static-files.mjs";
 
 const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "help"];
 
@@ -82,6 +83,7 @@ const config = defineConfig(({ command, mode }) => {
       copy({ targets: [{ src: COPY_FILES, dest: path.resolve("dist") }], hook: "writeBundle" }),
       handlebarsReload(),
       langReload(),
+      syncStaticFiles(),
     ],
   };
 });
