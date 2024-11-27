@@ -11,11 +11,10 @@ system:
       target: nac
       type: enh
   description:
+    instructions: <p>Set the buff's level to the caster level of Barkskin.</p>
     value: >-
       <p>Your skin is toughened, granting you an enhancement bonus to your
-      natural armor as per the barkskin spell.</p><section class="secret"
-      id="secret-dPhO7p7pRd9PZCeL"><p><strong>Usage</strong>: Set the buff's
-      level to the caster level of Barkskin.</p></section>
+      natural armor as per the barkskin spell.</p>
   duration:
     units: minute
     value: '@item.level * 10'

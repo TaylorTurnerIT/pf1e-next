@@ -77,6 +77,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the smoke created by an alchemist’s bomb duplicates the
       effects of @Compendium[pf1.spells.ppeb97nxg1rmdpme]{Contagion} instead of
@@ -84,9 +85,7 @@ system:
       to twice the bomb’s splash area for 1 round per level. An alchemist must
       be at least 8th level and must have the
       @UUID[Compendium.pf1.class-abilities.Item.pT7c2VLJk8Pq4YgK]{smoke bomb}
-      discovery before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      discovery before selecting this discovery.</p>
   sources:
     - id: PZO1117
       pages: '16'

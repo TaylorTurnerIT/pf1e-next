@@ -51,12 +51,11 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>A target hit by the alchemist’s bomb loses the split special quality
       for 1d4 rounds. In addition, against creatures with the ooze type, this
-      bomb deals untyped damage that bypasses all resistances.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      bomb deals untyped damage that bypasses all resistances.</p>
   sources:
     - id: PZO9478
       pages: '17'

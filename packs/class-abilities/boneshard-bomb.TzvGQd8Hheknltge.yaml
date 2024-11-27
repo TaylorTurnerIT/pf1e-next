@@ -69,6 +69,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>This discovery is popular among necromancers and necrologists alike;
       aside from its offensive potential, necrologists sometimes use it to turn
@@ -84,9 +85,7 @@ system:
       purposes of determining how many undead the alchemist can
       control.</p><p>An alchemist must possess the
       @UUID[Compendium.pf1.class-abilities.Item.6ANPEvygaIVogxOf]{alchemical
-      zombie} discovery to select this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      zombie} discovery to select this discovery.</p>
   sources:
     - id: PZO9444
       pages: '21'

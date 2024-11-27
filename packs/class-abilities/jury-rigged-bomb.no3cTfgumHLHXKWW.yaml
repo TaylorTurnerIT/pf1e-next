@@ -50,6 +50,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Unlike normal bombs, jury-rigged bombs can be created from whatever
       materials the alchemist has on hand; this makes them particularly handy in
@@ -65,8 +66,7 @@ system:
       direct hit.</p>
 
       <p>An alchemist must be at least 4th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO9484
       pages: '29'

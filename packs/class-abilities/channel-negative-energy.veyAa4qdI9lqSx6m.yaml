@@ -66,6 +66,10 @@ system:
     classes:
       - Antipaladin
   description:
+    instructions: >-
+      <p>Link this class feat to
+      @UUID[Compendium.pf1.class-abilities.Item.aabyB4FV9OH7hcYZ]{touch of
+      corruption} charges.</p>
     value: >-
       <p>When an antipaladin reaches 4th level, he gains the supernatural
       ability to
@@ -73,10 +77,7 @@ system:
       negative energy} like a Cleric. Using this ability consumes two uses of
       his touch of corruption ability. An antipaladin uses his level as his
       effective cleric level when channeling negative energy. This is a
-      Charisma-based ability.</p><hr /><p><strong>Usage</strong>: link this
-      class feat to
-      @UUID[Compendium.pf1.class-abilities.Item.aabyB4FV9OH7hcYZ]{touch of
-      corruption} charges.</p>
+      Charisma-based ability.</p>
   subType: classFeat
   tag: classFeat_channelNegativeEnergy
 type: feat

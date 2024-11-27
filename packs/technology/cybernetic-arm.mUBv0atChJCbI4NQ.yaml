@@ -19,6 +19,9 @@ system:
     - target: cmd
       text: +5 bonus to CMD against disarming a weapon held with a cybernetic arm
   description:
+    instructions: >-
+      <p>The changes maintained are set up for two arms. Adjust accordingly if
+      only one arm is installed.</p>
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       arm</p><p><strong>Install</strong> DC 28; <strong>Implantation</strong>
@@ -33,9 +36,7 @@ system:
       who wields a onehanded or light weapon with a cybernetic arm gains a +5
       bonus to CMD against disarm attempts; two cybernetic arms do not increase
       this bonus, but do allow the bonus to apply to two-handed
-      weapons.</p><p><strong>Usage</strong>: The changes maintained are set up
-      for two arms. Adjust accordingly if only one arm is
-      installed.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
+      weapons.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
       <strong>Cost</strong> 2,375
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>

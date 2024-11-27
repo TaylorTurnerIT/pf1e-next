@@ -26,6 +26,7 @@ system:
   baseTypes:
     - Handwraps
   description:
+    instructions: <p>Adjust attack action according to your unarmed attack</p>
     value: >-
       <p>Many unarmed fighters wrap their hands in cloth to minimize injuries to
       their fists. Some martial artists also weave small coins or metal bars
@@ -36,8 +37,7 @@ system:
       benefit from both handwraps and other items that provide enhancement
       bonuses or weapon special abilities (such as an
       @UUID[Compendium.pf1.items.z53icVRLBTR7A4Nq]{amulet of mighty fists}) on
-      the same attack.</p><hr /><p><strong>Usage</strong>: Adjust attack action
-      according to your unarmed attack</p>
+      the same attack.</p>
   hardness: 10
   hp:
     base: 2

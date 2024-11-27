@@ -76,6 +76,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the alchemist’s
       @UUID[Compendium.pf1.class-abilities.Item.NYCJPKxtOT6baDxb]{plague bomb}
@@ -87,8 +88,7 @@ system:
       (minimum 1). The save DC to avoid contracting the disease from the vector
       is the same as the DC used for this discovery.</p><p>An alchemist must be
       at least 14th level and must have the plague bomb discovery to select this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO9450
       pages: '26'

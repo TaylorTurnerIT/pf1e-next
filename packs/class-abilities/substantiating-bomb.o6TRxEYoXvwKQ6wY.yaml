@@ -35,6 +35,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Your bombs are infused with ectoplasm and a longing for life, lending
       ethereal creatures a measure of substance. You can throw a bomb that
@@ -48,9 +49,7 @@ system:
       affected by the cloud can attempt a Will saving throw to negate the
       substantiating effects of this bomb.</p>
 
-      <p>An alchemist must be 10th level before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      <p>An alchemist must be 10th level before selecting this discovery.</p>
   sources:
     - id: PZO92109
       pages: '53'

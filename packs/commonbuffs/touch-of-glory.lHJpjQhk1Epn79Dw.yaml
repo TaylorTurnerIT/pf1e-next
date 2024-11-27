@@ -15,14 +15,14 @@ system:
         +[[@item.level]] to a single charisma ability check. The receiver of the
         buff must elect to use the buff before the roll.
   description:
+    instructions: >-
+      <p>Set this buff's level equal to the caster level of touch of
+      glory.</p><p>Current value: [[@item.level]]</p>
     value: >-
       <p><strong>Effect</strong>: You gain a bonus equal to the caster cleric
       level on a single Charisma-based skill check or Charisma ability
       check.</p><p><strong>Duration</strong>: One hour or until the creature
-      elects to apply the bonus to a roll.</p><section
-      id="secret-ElKbF7VDmLb6GwVt" class="secret"><p><strong>Usage</strong>: Set
-      this buff's level equal to the caster level of touch of
-      glory.</p><p>Current value: [[@item.level]]</p></section>
+      elects to apply the bonus to a roll.</p>
   sources:
     - id: PZO1110
       pages: '44'

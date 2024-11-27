@@ -87,6 +87,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the smoke created by an alchemist's bomb duplicates the
       effects of @Compendium[pf1.spells.im8z5kfg8ohowie9]{Cloudkill} instead of
@@ -94,9 +95,7 @@ system:
       to twice the bomb's splash radius for 1 round per level.</p>
 
       <p>An alchemist must be at least 12th level and must possess the smoke
-      bomb discovery before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      bomb discovery before selecting this discovery.</p>
   sources:
     - id: PZO1115
       pages: '31'

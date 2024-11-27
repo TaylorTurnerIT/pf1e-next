@@ -25,6 +25,7 @@ system:
     classes:
       - Swashbuckler
   description:
+    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 1st level, when an opponent attempts a melee attack against the
       swashbuckler, the swashbuckler can as an immediate action spend 1 panache
@@ -35,8 +36,7 @@ system:
       a 5-foot step; it provokes attacks of opportunity from creatures other
       than the one who triggered this deed. The swashbuckler can only perform
       this deed while wearing light or no armor, and while carrying no heavier
-      than a light load.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>Panache</em> class feature</p>
+      than a light load.</p>
   sources:
     - id: PZO1129
       pages: '57'

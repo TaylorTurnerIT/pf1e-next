@@ -63,12 +63,11 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it inflict
       acid damage. Creatures that take a direct hit from an acid bomb take an
-      additional 1d6 points of acid damage 1 round later.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      additional 1d6 points of acid damage 1 round later.</p>
   sources:
     - id: PZO1115
       pages: '29'

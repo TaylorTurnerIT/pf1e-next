@@ -49,6 +49,9 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: >-
+      <p>Link charges to <em>bomb</em> class feature</p><p>Roll poison dose for
+      poison effect after using bombs throw action.</p>
     value: >-
       <p>When an alchemist creates a bomb, he can apply a dose of contact or
       injury poison to it, as if applying poison to a weapon. If the poisoned
@@ -57,10 +60,7 @@ system:
       poison. No other creatures are affected by the poison.</p><p>An alchemist
       must be at least 4th level and have the
       @UUID[Compendium.pf1.class-abilities.Item.kKaz5A6XbuxgVvhO]{poison use}
-      class feature before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p><p>Roll poison dose for poison effect after using bombs throw
-      action.</p>
+      class feature before selecting this discovery.</p>
   sources:
     - id: PZO9459
       pages: '7'

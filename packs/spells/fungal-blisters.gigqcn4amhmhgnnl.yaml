@@ -52,6 +52,7 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: <p>Setup max charges of burst blister action after cast</p>
     value: >-
       <p>When you cast this spell, horrible, fungal growths sprout forth all
       over your body. You develop 1d2+1 of these blisters per 2 caster levels.
@@ -67,8 +68,7 @@ system:
       cumulative amount of damage. You are not able to cast this spell while
       wearing heavy armor. If you don heavy armor during the spell's duration,
       all remaining blisters burst as if you had been reduced to 0 or fewer hit
-      points.</p><hr /><p><strong>Usage</strong>: setup max charges of burst
-      blister action after cast</p>
+      points.</p>
   learnedAt:
     class:
       alchemist: 2

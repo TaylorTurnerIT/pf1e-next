@@ -19,6 +19,7 @@ system:
     - target: cmd
       text: +5 against trip
   description:
+    instructions: <p>Remove changes if only one leg is installed</p>
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong> legs; <strong>Weight</strong>
       12 lbs.</p><p><strong>Install</strong> DC 28;
@@ -35,8 +36,7 @@ system:
       listed implantation value, but no significant bonus is granted to a
       creature with only one cybernetic leg. Both legs (or all legs, in the case
       of multilegged creatures) must be replaced for the above benefits to take
-      effect.</p><p><strong>Usage</strong>: Remove changes if only one leg is
-      installed</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
+      effect.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
       <strong>Cost</strong> 4,250
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>

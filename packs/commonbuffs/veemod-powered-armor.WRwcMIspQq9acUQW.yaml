@@ -12,13 +12,14 @@ system:
       target: skill.per
       type: competence
   description:
+    instructions: >-
+      <p>Low light vision, darkvision up to 120 feet, and all-around vision need
+      to be set up on actor.</p>
     value: >-
       <p><strong>Used by</strong>:
       @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5]{Powered
       Armor}</p><p><strong>Benefit</strong>: Grants +10 competence bonus on
-      Perception checks while active.</p><hr /><p><strong>Usage</strong>: low
-      light vision, darkvision up to 120 feet, and all-around vision need to be
-      set up on actor.</p>
+      Perception checks while active.</p>
   duration:
     end: initiative
     units: hour

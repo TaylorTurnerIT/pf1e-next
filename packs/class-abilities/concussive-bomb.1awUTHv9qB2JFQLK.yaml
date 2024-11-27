@@ -66,6 +66,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it inflict
       sonic damage. Concussive bombs deal 1d4 points of sonic damage, plus 1d4
@@ -74,8 +75,7 @@ system:
       minute unless they succeed at a Fortitude save.</p>
 
       <p>An alchemist must be at least 6th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO1115
       pages: '29'

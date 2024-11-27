@@ -65,6 +65,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can infuse it with cytillesh
       extract. Cytillesh bombs deal 1d4 points of damage, plus 1d4 points of
@@ -77,8 +78,7 @@ system:
       might return later as dreams, and can be restored with a
       @Compendium[pf1.spells.anya5qwdjhdfyk8u]{Restoration} spell. This
       discovery doesn’t stack with other discoveries that alter an alchemist’s
-      bomb.</p><hr /><p><strong>Usage</strong>: link charges to <em>bomb</em>
-      class feature</p>
+      bomb.</p>
   sources:
     - id: PZO1130
       pages: '23'

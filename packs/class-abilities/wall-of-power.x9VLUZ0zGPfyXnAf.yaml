@@ -23,6 +23,7 @@ system:
     classes:
       - Occultist
   description:
+    instructions: <p>Link charges to <em>mental focus</em> class feature</p>
     value: >-
       <p>By expending 1 point of
       @UUID[Compendium.pf1.class-abilities.Item.dv8TDGs9c7h4awY2]{mental focus}
@@ -35,9 +36,7 @@ system:
       create the wall to determine the type of damage it deals. The wall must be
       straight, and can’t pass through a creature’s space when created. The wall
       lasts for 1 round per occultist level you possess.</p><p>You must be at
-      least 9th level to select this focus power.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>mental focus</em> class
-      feature</p>
+      least 9th level to select this focus power.</p>
   sources:
     - id: PZO1132
       pages: '54'

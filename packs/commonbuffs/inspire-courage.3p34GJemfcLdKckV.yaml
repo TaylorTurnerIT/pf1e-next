@@ -20,12 +20,13 @@ system:
         +[[1 + max(0, floor((@item.level + 1) / 6))]] Morale vs Fear and Charm
         effects
   description:
+    instructions: >-
+      <p>Set the buff's level to the bard level of the person using Inspire
+      Courage.</p>
     value: >-
       <p>Someone is inspiring you with courage. You gain a morale bonus on saves
       vs charm and fear effects, and a competence bonus on attack rolls and
-      weapon damage rolls.</p><section id="secret-224pphWv0pEHOXYu"
-      class="secret"><p><strong>Usage</strong>: Set the buff's level to the bard
-      level of the person using Inspire Courage.</p></section>
+      weapon damage rolls.</p>
   level: 1
   sources:
     - id: PZO1110

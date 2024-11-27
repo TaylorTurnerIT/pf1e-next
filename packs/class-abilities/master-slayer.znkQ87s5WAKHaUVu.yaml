@@ -23,6 +23,9 @@ system:
     classes:
       - Slayer
   description:
+    instructions: >-
+      <p>Roll attack and damage with your weapon of choice. Afterwards prompt
+      save via action for secondary effect.</p>
     value: >-
       <p>At 20th level, the slayer becomes a master at capturing or killing his
       studied targets. As a standard action, he can make a single attack against
@@ -32,9 +35,7 @@ system:
       succeed at a Fortitude saving throw or suffer the additional effect. The
       DC for this save is 10 + 1/2 the slayer’s level + the slayer’s
       Intelligence modifier. Whether or not the target succeeds, it cannot be
-      targeted by this ability again (by any slayer) for 24 hours.</p><hr
-      /><p><strong>Usage</strong>: Roll attack and damage with your weapon of
-      choice. Afterwards prompt save via action for secondary effect.</p>
+      targeted by this ability again (by any slayer) for 24 hours.</p>
   sources:
     - id: PZO1129
       pages: '55'

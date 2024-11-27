@@ -105,6 +105,9 @@ system:
     school: con
   cl: 8
   description:
+    instructions: >-
+      <p>Spells cast via staves can use characters caster level. Adjust saving
+      throws and other caster level dependend variables in that case.</p>
     unidentified: <p>This white ash staff is decorated with inlaid silver runes.</p>
     value: >-
       <p>This white ash staff is decorated with inlaid silver runes. It allows
@@ -120,10 +123,7 @@ system:
       charges)</li></ul><h3>Construction</h3><p><strong>Requirements</strong>
       @UUID[Compendium.pf1.feats.Item.lIlQnrRkC3YJ1V6t]{Craft Staff}, cure
       serious wounds, lesser restoration, remove blindness/deafness, remove
-      disease; <strong>Cost</strong> 14,800 gp</p><hr
-      /><p><strong>Usage</strong>: Spells cast via staves can use characters
-      caster level. Adjust saving throws and other caster level dependend
-      variables in that case.</p>
+      disease; <strong>Cost</strong> 14,800 gp</p>
   hp:
     base: 10
   price: 29600

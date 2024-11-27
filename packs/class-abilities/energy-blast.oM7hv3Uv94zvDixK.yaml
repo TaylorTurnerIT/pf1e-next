@@ -134,6 +134,7 @@ system:
     classes:
       - Occultist
   description:
+    instructions: <p>Link charges to <em>mental focus</em> class feature</p>
     value: >-
       <p>As a standard action that provokes attacks of opportunity, you can
       expend 2 points of
@@ -146,8 +147,7 @@ system:
       a Reflex save to halve the damage. When you unleash an energy blast, you
       must decide what type of damage it deals (acid, cold, electricity, or
       fire).</p><p>You must be at least 5th level to select this focus
-      power.</p><hr /><p><strong>Usage</strong>: link charges to <em>mental
-      focus</em> class feature</p>
+      power.</p>
   sources:
     - id: PZO1132
       pages: '54'

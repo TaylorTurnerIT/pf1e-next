@@ -10,13 +10,14 @@ system:
     - target: ac
       text: +[[@item.level]] to touch AC against beam weapons and rays.
   description:
+    instructions: >-
+      <p>Set Item Level according to color code for correct amount of touch AC
+      Bonus</p><table><thead><tr><th>Level</th><th>Color</th><th>Bonus</th></tr></thead><tbody><tr><td>1</td><td>Brown</td><td>+1</td></tr><tr><td>2</td><td>Black</td><td>+2</td></tr><tr><td>3</td><td>White</td><td>+3</td></tr><tr><td>4</td><td>Gray</td><td>+4</td></tr><tr><td>5</td><td>Green</td><td>+5</td></tr><tr><td>6</td><td>Red</td><td>+6</td></tr><tr><td>7</td><td>Blue</td><td>+7</td></tr><tr><td>8</td><td>Orange</td><td>+8</td></tr><tr><td>9</td><td>Prismatic</td><td>+9</td></tr></tbody></table>
     value: >-
       <p><strong>Used by</strong>: Various
       @UUID[Compendium.pf1.technology.Item.gTyNHqZf2jkmtTbC]{Scatterlight
       suits}</p><p><strong>Benefit</strong>: Grants touch AC against beam
-      weapons and rays.</p><hr /><p><strong>Usage</strong>: Set Item Level
-      according to color code for correct amount of touch AC
-      Bonus</p><table><thead><tr><th>Level</th><th>Color</th><th>Bonus</th></tr></thead><tbody><tr><td>1</td><td>Brown</td><td>+1</td></tr><tr><td>2</td><td>Black</td><td>+2</td></tr><tr><td>3</td><td>White</td><td>+3</td></tr><tr><td>4</td><td>Gray</td><td>+4</td></tr><tr><td>5</td><td>Green</td><td>+5</td></tr><tr><td>6</td><td>Red</td><td>+6</td></tr><tr><td>7</td><td>Blue</td><td>+7</td></tr><tr><td>8</td><td>Orange</td><td>+8</td></tr><tr><td>9</td><td>Prismatic</td><td>+9</td></tr></tbody></table>
+      weapons and rays.</p>
   duration:
     end: initiative
     units: hour

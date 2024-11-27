@@ -12,11 +12,11 @@ system:
       target: flySpeed
       type: untyped
   description:
+    instructions: <p>Set poor maneuverability on actor.</p>
     value: >-
       <p><strong>Used by</strong>:
       @UUID[Compendium.pf1.technology.Item.4FRBfHoD1W9SsrDr]{Jetpack}</p><p><strong>Benefit</strong>:
-      Grants a fly speed of 60 feet.</p><hr /><p><strong>Usage</strong>: Set
-      poor maneuverability on actor.</p>
+      Grants a fly speed of 60 feet.</p>
   duration:
     end: initiative
     units: round

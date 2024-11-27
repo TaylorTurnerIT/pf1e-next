@@ -10,13 +10,13 @@ system:
     classes:
       - Oracle
   description:
+    instructions: <p>Adjust formula of medium's haunt channeler by -2</p>
     value: >-
       <p>You gain the medium's
       @UUID[Compendium.pf1.class-abilities.Item.ik9VVXE4jfndGa7f]{haunt
       channeler} class feature with an effective medium level equal to your
       oracle level –2.</p><p>You must be at least 5th level to select this
-      revelation.</p><hr /><p><strong>Usage</strong>: Adjust formula of medium's
-      haunt channeler by -2</p>
+      revelation.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.ik9VVXE4jfndGa7f

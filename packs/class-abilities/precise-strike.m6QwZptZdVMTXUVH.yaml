@@ -41,6 +41,7 @@ system:
     classes:
       - Swashbuckler
   description:
+    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 3rd level, while she has at least 1 panache point, a swashbuckler
       gains the ability to strike precisely with a light or one-handed piercing
@@ -58,8 +59,7 @@ system:
       next attack. This benefit must be used before the end of her turn, or it
       is lost. This deed's cost cannot be reduced by any ability or effect that
       reduces the amount of panache points a deed costs (such as the Signature
-      Deed feat).</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>Panache</em> class feature</p>
+      Deed feat).</p>
   sources:
     - id: PZO1129
       pages: '57'

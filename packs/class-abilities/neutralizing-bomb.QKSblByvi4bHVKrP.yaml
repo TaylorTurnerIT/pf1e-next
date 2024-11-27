@@ -37,6 +37,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to give it the
       potential to end certain ongoing effects instead of dealing damage. Each
@@ -49,8 +50,7 @@ system:
       harmless. A creature with poison abilities that is directly struck by the
       bomb finds those abilities useless for 1d4 rounds unless it succeeds at a
       Fortitude saving throw.</p><p>This discovery doesn’t stack with any other
-      that modifies bombs.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      that modifies bombs.</p>
   sources:
     - id: PZO9475
       pages: '11'

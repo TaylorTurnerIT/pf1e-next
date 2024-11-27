@@ -72,6 +72,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it deal
       chaotic divine damage. Lawful creatures that take a direct hit from an
@@ -79,9 +80,7 @@ system:
       next turn. Against neutral creatures, anarchic bombs deal half damage, and
       such targets are not affected by their staggering effect. Anarchic bombs
       have no effect on chaotic-aligned creatures.</p><p>An alchemist must be at
-      least 8th level before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      least 8th level before selecting this discovery.</p>
   sources:
     - id: PZO9443
       pages: '20'

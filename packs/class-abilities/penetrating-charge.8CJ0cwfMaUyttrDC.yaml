@@ -21,6 +21,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>A penetrating charge is a bomb specifically designed to disable locks
       and similar mechanisms, though not other means of sealing a door, a
@@ -30,8 +31,7 @@ system:
       it, granting a +5 circumstance bonus on any subsequent Disable Device
       checks against the mechanism. A creature can spend 10 minutes and attempt
       an appropriate Craft check (DC 15) to fix the lock and remove this
-      bonus.</p><hr /><p><strong>Usage</strong>: link charges to <em>bomb</em>
-      class feature</p>
+      bonus.</p>
   sources:
     - id: PZO1136
       pages: '236'

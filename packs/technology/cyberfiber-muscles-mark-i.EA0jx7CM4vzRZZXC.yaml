@@ -21,11 +21,12 @@ system:
       creature. Once installed, cyberfiber muscles grant an enhancement bonus to
       Strength. This enhancement bonus alters price, implantation value, install
       DCs, and Craft DCs as listed
-      below.</p><table><tbody><tr><td><strong>Cyberfiber</strong></td><td><strong>Enhancement</strong></td><td><strong>Implantation</strong></td><td><strong>Install</strong></td></tr><tr><td>Mark
-      I</td><td>+2 Str</td><td>2</td><td>DC 24</td></tr><tr><td>Mark
-      II</td><td>+4 Str</td><td>4</td><td>DC 28</td></tr><tr><td>Mark
-      III</td><td>+6 Str</td><td>8</td><td>DC
-      36</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
+      below.</p><table><tbody><tr><td><p><strong>Cyberfiber</strong></p></td><td><p><strong>Enhancement</strong></p></td><td><p><strong>Implantation</strong></p></td><td><p><strong>Install</strong></p></td></tr><tr><td><p>Mark
+      I</p></td><td><p>+2 Str</p></td><td><p>2</p></td><td><p>DC
+      24</p></td></tr><tr><td><p>Mark II</p></td><td><p>+4
+      Str</p></td><td><p>4</p></td><td><p>DC 28</p></td></tr><tr><td><p>Mark
+      III</p></td><td><p>+6 Str</p></td><td><p>8</p></td><td><p>DC
+      36</p></td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
       DC 24; <strong>Cost</strong> 4,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>

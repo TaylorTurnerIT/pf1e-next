@@ -66,6 +66,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it deal damage
       to an object as if by a sunder combat maneuver. If the item is worn or
@@ -74,8 +75,7 @@ system:
       unattended, a demolition charge deals an additional 2d6 points of damage
       on a direct hit. This bonus doesn’t affect the bomb’s splash
       damage.</p><p>An alchemist must be at least 8th level before selecting
-      this discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      this discovery.</p>
   sources:
     - id: PZO9430
       pages: '27'

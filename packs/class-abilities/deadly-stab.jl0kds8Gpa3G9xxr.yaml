@@ -24,6 +24,7 @@ system:
     classes:
       - Swashbuckler
   description:
+    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 19th level, when the swashbuckler confirms a critical hit with a
       light or one-handed piercing melee weapon, in addition to the normal
@@ -31,8 +32,7 @@ system:
       must succeed at a Fortitude saving throw or die. The DC of this save is 10
       + 1/2 the swashbuckler's level + the swashbuckler's Dexterity modifier.
       This is a death attack. Performing this deed does not grant the
-      swashbuckler a panache point.</p><hr /><p><strong>Usage</strong>: link
-      charges to <em>Panache</em> class feature</p>
+      swashbuckler a panache point.</p>
   sources:
     - id: PZO1129
       pages: '59'

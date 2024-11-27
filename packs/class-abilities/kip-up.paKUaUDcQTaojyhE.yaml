@@ -34,12 +34,12 @@ system:
     classes:
       - Swashbuckler
   description:
+    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 3rd level, while the swashbuckler has at least 1 panache point, she
       can kip-up from prone as a move action without provoking an attack of
       opportunity. She can kip-up as a swift action instead by spending 1
-      panache point.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>Panache</em> class feature</p>
+      panache point.</p>
   sources:
     - id: PZO1129
       pages: '57'

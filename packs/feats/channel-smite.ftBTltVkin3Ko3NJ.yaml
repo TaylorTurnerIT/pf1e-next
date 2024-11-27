@@ -50,6 +50,7 @@ system:
       target:
         value: Living creature hit
   description:
+    instructions: <p>Link this feat to Channel Energy charges.</p>
     value: >-
       <p><em>You can channel your divine energy through a melee weapon you
       wield.</em></p><p><strong>Prerequisites</strong>: Channel energy class
@@ -68,8 +69,7 @@ system:
       you spend in this way, add an additional 1d6 points of positive or
       negative energy damage to your Channel Smite attack. This damage is also
       halved if the target succeeds at its Will save against the Channel Smite
-      attack.</p><hr /><p><strong>Usage</strong>: link this feat to Channel
-      Energy charges.</p>
+      attack.</p>
   sources:
     - id: PZO1110
       pages: 114, 119

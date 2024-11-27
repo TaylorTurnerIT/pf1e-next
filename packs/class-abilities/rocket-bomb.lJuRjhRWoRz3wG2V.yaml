@@ -42,6 +42,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p><strong>Prerequisites</strong>: Goblin</p><p>Alchemists with this
       discovery can prepare special rockets to deliver their bombs. Rocket bombs
@@ -53,8 +54,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.UGsZPQqUYwvkKeBq]{precise bomb}
       or @UUID[Compendium.pf1.class-abilities.Item.Q20Fw7BBHmTWmfXg]{fast bomb}
       discoveries.</p><p>An alchemist must be at least 6th level before
-      selecting this discovery.</p><hr /><p><strong>Usage</strong>: link charges
-      to <em>bomb</em> class feature</p>
+      selecting this discovery.</p>
   sources:
     - id: PZO1121
       pages: '116'

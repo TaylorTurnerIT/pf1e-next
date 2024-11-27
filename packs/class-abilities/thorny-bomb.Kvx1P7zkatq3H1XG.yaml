@@ -50,11 +50,11 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it deal
       piercing damage. Thorny bombs count as magic weapons for the purpose of
-      overcoming damage reduction.</p><hr /><p><strong>Usage</strong>: link
-      charges to <em>bomb</em> class feature</p>
+      overcoming damage reduction.</p>
   sources:
     - id: PZO1140
       pages: '34'

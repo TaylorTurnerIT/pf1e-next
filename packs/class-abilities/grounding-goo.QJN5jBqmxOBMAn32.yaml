@@ -50,13 +50,12 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist’s bomb applies a sticky residue after any damage from the
       bomb is resolved. If a creature damaged by the bomb has a nonmagical fly
       speed, its flight is severely impaired, and it takes a penalty equal to
-      the alchemist’s level on Fly checks for 1 minute.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      the alchemist’s level on Fly checks for 1 minute.</p>
   sources:
     - id: PZO1140
       pages: '34'

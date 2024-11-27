@@ -72,6 +72,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it deal good
       divine damage. Evil creatures that take a direct hit from a holy bomb must
@@ -79,8 +80,7 @@ system:
       neutral creatures, holy bombs deal half damage, and such targets are not
       affected by their staggering effect. Holy bombs have no effect on
       good-aligned creatures.</p><p>An alchemist must be at least 8th level
-      before selecting this discovery.</p><hr /><p><strong>Usage</strong>: link
-      charges to <em>bomb</em> class feature</p>
+      before selecting this discovery.</p>
   sources:
     - id: PZO9431
       pages: '24'

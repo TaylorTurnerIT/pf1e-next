@@ -27,6 +27,7 @@ system:
         description: Will negates
         type: will
   description:
+    instructions: <p>Link this feat to Channel Energy charges.</p>
     value: >-
       <p><em>Using foul powers of necromancy, you can command undead creatures,
       making them into your servants.</em><p><strong>Prerequisites</strong>:
@@ -42,8 +43,7 @@ system:
       If you use channel energy in this way, it has no other effect (it does not
       heal or harm nearby creatures). If an undead creature is under the control
       of another creature, you must make an opposed Charisma check whenever your
-      orders conflict.</p><p><strong>Usage</strong>: link this feat to Channel
-      Energy charges.</p>
+      orders conflict.</p>
   sources:
     - id: PZO1110
       pages: 114, 120

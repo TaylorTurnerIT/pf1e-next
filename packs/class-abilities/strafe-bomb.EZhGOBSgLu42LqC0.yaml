@@ -90,6 +90,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can throw bombs that splash in a 40-foot line rather than
       affecting a radius. The line starts at the alchemist and extends away from
@@ -99,9 +100,7 @@ system:
       splash damage. If the alchemist has the
       @UUID[Compendium.pf1.class-abilities.Item.aD2JhzW6M813epJg]{explosive
       bomb} discovery and throws an explosive strafe bomb, the line of splash
-      damage is 80 feet long instead of 40 feet.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      damage is 80 feet long instead of 40 feet.</p>
   sources:
     - id: PZO1117
       pages: '17'

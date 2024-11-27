@@ -54,6 +54,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can place a bomb so that it explodes a number of rounds
       after the alchemist ceases contact with the bomb. This delay can be any
@@ -72,8 +73,7 @@ system:
       alchemist's level + the alchemist's Intelligence modifier).</p>
 
       <p>An alchemist must be at least 8th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO1115
       pages: '29'

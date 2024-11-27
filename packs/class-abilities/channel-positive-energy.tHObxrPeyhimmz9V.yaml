@@ -66,15 +66,17 @@ system:
     classes:
       - Paladin
   description:
+    instructions: >-
+      <p>Link this class feat to
+      @UUID[Compendium.pf1.class-abilities.Item.WhE4j0Jc82npdMCP]{lay on hands}
+      charges.</p>
     value: >-
       <p>When a paladin reaches 4th level, she gains the supernatural ability to
       @UUID[Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9]{channel
       positive energy} like a cleric. Using this ability consumes two uses of
       her lay on hands ability. A paladin uses her level as her effective cleric
       level when channeling positive energy. This is a <em>Charisma</em>-based
-      ability.</p><hr /><p><strong>Usage</strong>: link this class feat to
-      @UUID[Compendium.pf1.class-abilities.Item.WhE4j0Jc82npdMCP]{lay on hands}
-      charges.</p>
+      ability.</p>
   subType: classFeat
   tag: classFeat_channelPositiveEnergy
 type: feat

@@ -50,6 +50,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Psychoactive bombs are mixed with neurotoxic extracts that heighten
       certain sensations. A creature struck by a psychoactive bomb takes a –1
@@ -61,8 +62,7 @@ system:
       normal.</p>
 
       <p>An alchemist must be at least 6th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO9439
       pages: '15'

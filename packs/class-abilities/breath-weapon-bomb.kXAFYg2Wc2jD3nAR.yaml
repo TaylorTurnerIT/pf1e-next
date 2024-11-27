@@ -41,6 +41,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Instead of drawing the components of, creating, and throwing a bomb,
       the alchemist can draw the components, drink them, mix them within his
@@ -53,8 +54,7 @@ system:
       breath weapon bombs does not provoke attacks of opportunity.</p>
 
       <p>An alchemist must be at least 6th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO1118
       pages: '24'

@@ -51,6 +51,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>These poisonous bombs clear away foliage, dealing extra damage to plant
       creatures.<p>When the alchemist creates a bomb, he can choose to have it
@@ -62,9 +63,7 @@ system:
       points of damage for every odd-numbered level, instead of 1d6. This is a
       poison effect. A defoliant bomb kills all normal vegetation in the
       target's square and its splash area; any plant-based difficult terrain in
-      the affected area becomes normal terrain.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      the affected area becomes normal terrain.</p>
   sources:
     - id: PZO1121
       pages: '44'

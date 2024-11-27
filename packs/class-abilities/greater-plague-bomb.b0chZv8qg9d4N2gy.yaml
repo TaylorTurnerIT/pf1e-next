@@ -79,6 +79,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the smoke created by an alchemist’s bomb duplicates the
       effects of @Compendium[pf1.spells.hv1vqeuh5eji28rz]{Contagion, Greater}
@@ -87,9 +88,7 @@ system:
       alchemist must be at least 16th level and must possess the
       @UUID[Compendium.pf1.class-abilities.Item.NYCJPKxtOT6baDxb]{plague bomb}
       and @UUID[Compendium.pf1.class-abilities.Item.pT7c2VLJk8Pq4YgK]{smoke
-      bomb} discoveries before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      bomb} discoveries before selecting this discovery.</p>
   sources:
     - id: PZO1121
       pages: '153'

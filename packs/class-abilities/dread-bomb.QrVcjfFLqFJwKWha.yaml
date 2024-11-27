@@ -61,6 +61,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Your anguish bombs are tainted with fear and dread. Creatures who take
       damage from your anguish bombs become frightened for 1d6 rounds. A target
@@ -68,9 +69,7 @@ system:
       round.</p><p>An alchemist must be 6th level and have the anguish bomb
       class feature or the
       @UUID[Compendium.pf1.class-abilities.Item.PqGYXj1wsBYl0fv2]{anguish bomb}
-      discovery before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      discovery before selecting this discovery.</p>
   sources:
     - id: PZO92109
       pages: '52'

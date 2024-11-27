@@ -64,6 +64,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it create a
       grease slick upon detonation. When a grease bomb detonates, it coats an
@@ -75,8 +76,7 @@ system:
       armor.</p>
 
       <p>An alchemist must be at least 6th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO9430
       pages: '27'

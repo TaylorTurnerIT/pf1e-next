@@ -50,6 +50,9 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: >-
+      <p>Link charges to <em>bomb</em> class feature for standard bombs or
+      create extra action for other bomb types</p>
     value: >-
       <p>An alchemist with this discovery and a pool of inspiration (by way of a
       class feature, a feat, or the
@@ -58,9 +61,7 @@ system:
       bomb’s damage by 1d6. The type of damage the bomb deals does not change.
       Unlike other a discoveries that affect bombs, this one can be applied to a
       bomb with another bomb discovery, though it cannot be applied to the same
-      bomb more than once.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature for standard bombs or create extra action for
-      other bomb types</p>
+      bomb more than once.</p>
   sources:
     - id: PZO1129
       pages: '75'

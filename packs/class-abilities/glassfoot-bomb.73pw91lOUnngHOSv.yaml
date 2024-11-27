@@ -49,14 +49,13 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it cover the
       ground in volatile jagged crystals in addition to its normal
       effects.</p><p>These crystals act like
       @UUID[Compendium.pf1.items.Item.yGrLgCtNMMV9cUvt]{caltrops}, evaporating
-      into a smelly but harmless gas in 2d6 rounds.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      into a smelly but harmless gas in 2d6 rounds.</p>
   sources:
     - id: PZO1121
       pages: '205'

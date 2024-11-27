@@ -38,6 +38,7 @@ system:
       - Barbarian (Unchained)
       - Skald
   description:
+    instructions: <p>Add damage formula according to object size.</p>
     value: >-
       <p>As a full-round action while raging, the barbarian can lift and hurl an
       object up to one size category smaller than herself with both hands or two
@@ -50,9 +51,7 @@ system:
       the barbarian’s level + the barbarian’s Strength modifier) for half
       damage. The barbarian may apply
       @Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack} to this attack as a
-      one- or two-handed weapon, as appropriate.</p><hr
-      /><p><strong>Usage</strong>: Add damage formula according to object
-      size.</p>
+      one- or two-handed weapon, as appropriate.</p>
   sources:
     - id: PZO1115
       pages: '76'

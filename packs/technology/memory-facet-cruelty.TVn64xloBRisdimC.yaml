@@ -13,6 +13,7 @@ system:
       target: damage
       type: untyped
   description:
+    instructions: <p>Adjust sneak attack damage formula to 2d6</p>
     unidentified: >-
       <p>This crystal is about the size of a human thumb that's adorned at one
       end by a metal cap fitted with prongs and plugs. The crystal's interior
@@ -26,8 +27,7 @@ system:
       rogue's @UUID[Compendium.pf1.class-abilities.Item.6pjr8jMFSKqXkBKk]{sneak
       attack} ability (+2d6) and
       @UUID[Compendium.pf1.class-abilities.Item.iGo5EQHzwfFmyJ0w]{bleeding
-      strike} talent.</p><hr /><p><strong>Usage</strong>: Adjust sneak attack
-      damage formula to 2d6</p>
+      strike} talent.</p>
   hp:
     base: 10
   links:

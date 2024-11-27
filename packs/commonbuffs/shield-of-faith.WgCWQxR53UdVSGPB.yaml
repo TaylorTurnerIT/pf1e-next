@@ -11,11 +11,8 @@ system:
       target: ac
       type: deflection
   description:
-    value: >-
-      <p>You have a deflection bonus to AC.</p><section
-      id="secret-ipy3YdCZwljX1c3T" class="secret"><p><strong>Usage</strong>: Set
-      this buff's level equal to the caster level of Shield of
-      Faith.</p></section>
+    instructions: <p>Set this buff's level equal to the caster level of Shield of Faith.</p>
+    value: <p>You have a deflection bonus to AC.</p>
   duration:
     units: minute
     value: '@item.level'

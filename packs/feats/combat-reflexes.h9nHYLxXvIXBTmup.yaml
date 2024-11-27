@@ -17,6 +17,7 @@ system:
     - target: attack
       text: 'Combat Reflexes: [[@resources.feat_combatReflexes.value]] AoO available.'
   description:
+    instructions: <p>Spend 1 charge after use. Charges tracks total AoOs.</p>
     value: >-
       <p><em>You can make additional attacks of
       opportunity.</em></p><p><strong>Benefits</strong>: You may make a number
@@ -30,8 +31,7 @@ system:
       attack of opportunity, you can spend 5 stamina points to make a second
       attack for the same provoking action. That second attack of opportunity
       takes a -5 penalty on the attack roll and costs one of your attacks of
-      opportunity for the round.</p><p><strong>Usage</strong>: Spend 1 charge
-      after use. Charges tracks total AoOs.</p>
+      opportunity for the round.</p>
   sources:
     - id: PZO1110
       pages: 114, 119-120

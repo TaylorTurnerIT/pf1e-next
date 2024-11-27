@@ -73,15 +73,14 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When an alchemist creates a bomb, he can choose to have it deliver a
       debilitating curse. A creature that takes a direct hit from a cursed bomb
       must succeed at a Will save or be affected by
       @Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse}.</p>
 
-      <p>An alchemist must be at least 12th level to select this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      <p>An alchemist must be at least 12th level to select this discovery.</p>
   sources:
     - id: PZO9450
       pages: '26'

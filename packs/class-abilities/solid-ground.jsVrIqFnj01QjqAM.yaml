@@ -33,15 +33,14 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist launches an explosive paste bomb that bonds with any
       earthen surface. Each application of this paste deals no damage and
       affects a 5-foot-cube of dirt, loose soil, or stone, transmuting the earth
       for a number of minutes equal to the alchemist’s level. Creatures cannot
       use burrow, earthmeld, or similar abilities (such as the meld into stone
-      spell) while the ground remains transmuted in this way.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      spell) while the ground remains transmuted in this way.</p>
   sources:
     - id: PZO1115
       pages: '34'

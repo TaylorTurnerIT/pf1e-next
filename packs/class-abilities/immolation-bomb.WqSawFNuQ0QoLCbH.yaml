@@ -78,6 +78,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have its substance
       coat the direct target’s body, causing the bomb to deal its damage over
@@ -99,8 +100,7 @@ system:
       it from burning. These bombs can be used underwater.</p>
 
       <p>An alchemist must be at least 3rd level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO1118
       pages: '24'

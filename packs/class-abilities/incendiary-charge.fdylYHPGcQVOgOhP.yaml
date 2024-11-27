@@ -39,6 +39,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>An incendiary charge is a bomb specifically designed to overcome the
       effects of any nonmagical object’s hardness. As a full-round action, the
@@ -47,8 +48,7 @@ system:
       against an object with hardness, unlike most energy damage.) Furthermore,
       the incendiary charge ignores the first 5 points of hardness of the
       material being damaged.</p><p>The alchemist must be at least 4th level
-      before selecting this discovery.</p><hr /><p><strong>Usage</strong>: link
-      charges to <em>bomb</em> class feature</p>
+      before selecting this discovery.</p>
   sources:
     - id: PZO1136
       pages: '236'

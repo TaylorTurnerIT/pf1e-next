@@ -57,6 +57,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>This bomb crushes the target like a
       @UUID[Compendium.pf1.class-abilities.Item.tdevhSAiiOchinl7]{void bomb},
@@ -67,9 +68,7 @@ system:
       modifier in place of his Strength or Dexterity modifier to resolve the
       bull rush attempts. Creatures moved by a blackstar bomb are pushed
       directly away from the target’s square. An alchemist must have the void
-      bomb discovery to create blackstar bombs.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      bomb discovery to create blackstar bombs.</p>
   sources:
     - id: PZO1130
       pages: '32'

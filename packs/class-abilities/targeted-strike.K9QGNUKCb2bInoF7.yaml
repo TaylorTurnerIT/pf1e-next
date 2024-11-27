@@ -23,6 +23,7 @@ system:
     classes:
       - Swashbuckler
   description:
+    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 7th level, as a full-round action the swashbuckler can spend 1
       panache point to make an attack with a single light or one-handed piercing
@@ -40,9 +41,7 @@ system:
       confused for 1 round. This is a mind-affecting effect.</li><li>Legs: The
       target is knocked prone. Creatures with four or more legs or that are
       immune to trip attacks are immune to this effect.</li><li>Torso or Wings:
-      The target is staggered for 1 round.</li></ul><hr
-      /><p><strong>Usage</strong>: link charges to <em>Panache</em> class
-      feature</p>
+      The target is staggered for 1 round.</li></ul>
   sources:
     - id: PZO1129
       pages: '58'

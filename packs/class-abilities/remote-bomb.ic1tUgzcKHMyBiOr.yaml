@@ -58,6 +58,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can spend two uses of his daily bombs to create a special
       bomb that is manually detonated. When the bomb is created, the alchemist
@@ -68,8 +69,7 @@ system:
       the distillate to successfully trigger the bomb. A catalyst distillate can
       detonate a bomb even if the bomb has already been hurled at a target.
       Triggering the distillate outside of the 60-foot range or after 1 hour has
-      no effect.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      no effect.</p>
   sources:
     - id: PZO9476
       pages: '11'

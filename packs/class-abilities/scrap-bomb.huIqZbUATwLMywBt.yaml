@@ -51,13 +51,13 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p><strong>Prerequisites</strong>: Goblin</p><p>When the alchemist creates
       a bomb, he can choose to have it explode into shards of shrapnel that deal
       piercing damage. A creature that takes a direct hit from a scrap bomb
       takes 1 point of bleed damage per die of bomb damage unless it succeeds at
-      a Reflex save.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      a Reflex save.</p>
   sources:
     - id: PZO1121
       pages: '116'

@@ -122,6 +122,10 @@ system:
     classes:
       - Warpriest
   description:
+    instructions: >-
+      <p>Link this class feat to
+      @UUID[Compendium.pf1.class-abilities.Item.Rzexvt4z8taA8dCu]{fervor}
+      charges.</p>
     value: >-
       <p>Starting at 4th level, a warpriest can release a wave of energy by
       channeling the power of his faith through his holy (or unholy) symbol.
@@ -145,10 +149,7 @@ system:
       DC is 10 + 1/2 the warpriest’s level + the warpriest’s Wisdom modifier.
       Creatures healed by channeled energy cannot exceed their maximum hit point
       total—all excess healing is lost. A warpriest can choose whether or not to
-      include himself in this effect.</p><hr /><p><strong>Usage</strong>: link
-      this class feat to
-      @UUID[Compendium.pf1.class-abilities.Item.Rzexvt4z8taA8dCu]{fervor}
-      charges.</p>
+      include himself in this effect.</p>
   subType: classFeat
   tag: classFeat_channelEnergyWar
 type: feat

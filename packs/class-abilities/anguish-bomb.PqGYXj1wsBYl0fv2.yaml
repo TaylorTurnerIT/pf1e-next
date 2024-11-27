@@ -61,11 +61,11 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>You can throw bombs infused with psychic trauma. This discovery allows
       other alchemists to duplicate the <em>anguish bombs</em> used by
-      mnemostillers.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      mnemostillers.</p>
   sources:
     - id: PZO92109
       pages: '52'

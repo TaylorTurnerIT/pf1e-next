@@ -25,6 +25,7 @@ system:
     classes:
       - Occultist
   description:
+    instructions: <p>Link charges to <em>mental focus</em> class feature</p>
     value: >-
       <p>As a standard action, you can expend 1 point of
       @UUID[Compendium.pf1.class-abilities.Item.dv8TDGs9c7h4awY2]{mental focus}
@@ -37,8 +38,7 @@ system:
       levels, the resistance granted by this ward increases by 5, to a maximum
       of resistance 20 at 19th level.</p><p>The energy ward lasts for 1 round
       per occultist level.</p><p>You must be at least 7th level to select this
-      focus power.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>mental focus</em> class feature</p>
+      focus power.</p>
   sources:
     - id: PZO1132
       pages: '54'

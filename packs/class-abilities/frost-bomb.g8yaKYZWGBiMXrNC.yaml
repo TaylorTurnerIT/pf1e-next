@@ -66,12 +66,11 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it inflict
       cold damage. Creatures that take a direct hit from a frost bomb are
-      staggered on their next turn unless they succeed on a Fortitude
-      save.</p><hr /><p><strong>Usage</strong>: link charges to <em>bomb</em>
-      class feature</p>
+      staggered on their next turn unless they succeed on a Fortitude save.</p>
   sources:
     - id: PZO1115
       pages: '30'

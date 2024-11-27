@@ -42,6 +42,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>As a standard action, the alchemist infuses a single piece of
       ammunition on a loaded siege weapon with the power of his bomb. As long as
@@ -55,9 +56,7 @@ system:
       provides the target with a +2 bonus on the save. Dousing the target with
       at least 2 gallons of water automatically extinguishes the
       flames.</p><p>An alchemist must be at least 12th level and must possess
-      the explosive bomb discovery before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      the explosive bomb discovery before selecting this discovery.</p>
   sources:
     - id: PZO1118
       pages: '24'

@@ -31,13 +31,13 @@ system:
     - target: skill.fly
       text: Fly speed increases to 60 feet (average) in area of no gravity
   description:
+    instructions: <p>Set poor maneuverability on actor.</p>
     value: >-
       <p><strong>Used by</strong>:
       @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5]{Powered
       Armor}</p><p><strong>Benefits</strong>: Grants:</p><ul><li>+2 to strength
       checks</li><li>+6 enh. to strength</li><li>+6 enh. to
-      dexterity</li><li>+10 ft. land speed</li><li>20 ft. fly speed</li></ul><hr
-      /><p><strong>Usage</strong>: Set poor maneuverability on actor.</p>
+      dexterity</li><li>+10 ft. land speed</li><li>20 ft. fly speed</li></ul>
   duration:
     end: initiative
     units: hour

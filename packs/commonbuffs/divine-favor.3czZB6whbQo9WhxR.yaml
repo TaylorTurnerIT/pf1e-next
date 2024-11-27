@@ -15,11 +15,8 @@ system:
       target: wdamage
       type: luck
   description:
-    value: >-
-      <p>You have a luck bonus to attack rolls and weapon damage
-      rolls.</p><section id="secret-2SDii1er6JLdsQYS"
-      class="secret"><p><strong>Usage</strong>: Set the buff's level equal to
-      the caster level Divine Favor.</p></section>
+    instructions: <p>Set the buff's level equal to the caster level Divine Favor.</p>
+    value: <p>You have a luck bonus to attack rolls and weapon damage rolls.</p>
   duration:
     units: minute
     value: '1'

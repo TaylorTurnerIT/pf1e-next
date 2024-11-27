@@ -65,6 +65,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p><strong>Prerequisites</strong>: Tiefling Alchemist</p><p>When the
       alchemist creates a bomb, he can have it act as an
@@ -72,8 +73,7 @@ system:
       bomb}, but deal half of its damage as fire damage and half as unholy
       damage that is not subject to fire resistance or immunity. An alchemist
       must be at least 9th level and have the explosive bomb discovery before
-      selecting this discovery.</p><hr /><p><strong>Usage</strong>: link charges
-      to <em>bomb</em> class feature</p>
+      selecting this discovery.</p>
   sources:
     - id: PZO9464
       pages: '25'

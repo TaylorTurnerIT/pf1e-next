@@ -50,6 +50,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist's bombs do more than sear flesh—they sear the mind. A
       creature that takes a direct hit from a madness bomb takes damage from the
@@ -61,8 +62,7 @@ system:
       damage.</p>
 
       <p>An alchemist must be at least 12th level before selecting this
-      discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      discovery.</p>
   sources:
     - id: PZO1115
       pages: '31'

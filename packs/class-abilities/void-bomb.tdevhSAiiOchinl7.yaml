@@ -46,6 +46,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>By combining the spores from strange fungi with slivers from
       extradimensional voids, some drow alchemists create bombs that cause
@@ -58,8 +59,7 @@ system:
       5 feet of the bomb’s target take no damage, but must succeed at a Reflex
       save against the bomb’s DC or have all their movement speeds reduced to 5
       feet for 1 round.</p><p>An alchemist must be 6th level before selecting
-      this discovery.</p><hr /><p><strong>Usage</strong>: link charges to
-      <em>bomb</em> class feature</p>
+      this discovery.</p>
   sources:
     - id: PZO1130
       pages: '32'

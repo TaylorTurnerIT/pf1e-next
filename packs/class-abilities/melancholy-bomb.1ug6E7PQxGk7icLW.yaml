@@ -70,6 +70,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Your anguish bombs are filled with memories of sadness and regret.
       Creatures who take damage from your anguish bombs are also affected as per
@@ -78,9 +79,7 @@ system:
       throw. An alchemist must be 10th level and have the anguish bomb class
       feature or the
       @UUID[Compendium.pf1.class-abilities.Item.PqGYXj1wsBYl0fv2]{anguish bomb}
-      discovery before selecting this discovery.</p><hr
-      /><p><strong>Usage</strong>: link charges to <em>bomb</em> class
-      feature</p>
+      discovery before selecting this discovery.</p>
   sources:
     - id: PZO92109
       pages: '53'
