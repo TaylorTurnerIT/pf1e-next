@@ -8,8 +8,11 @@
   {{else}}
   <label class="placeholder">{{localize "PF1.NoInstrutions"}}</label>
   {{/if}}
+
   <div class="controls">
-    <a class="text-editor control" data-action="text-editor" data-path="system.description.instructions" data-tooltip="PF1.Edit"><i class="fas fa-edit"></i></a>
+    {{#if @root.editable}}
+    <a class="html-editor control" data-action="html-editor" data-path="system.description.instructions" data-tooltip="PF1.Edit"><i class="fas fa-edit"></i></a>
+    {{/if}}
   </div>
 </fieldset>
 {{/if}}

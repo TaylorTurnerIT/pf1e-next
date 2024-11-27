@@ -1361,7 +1361,7 @@ export class ItemSheetPF extends ItemSheet {
     html.find(".actions .action-controls a").on("click", this._onActionControl.bind(this));
 
     // Instructions control
-    html.find(".tab.description .instructions .controls a.text-editor").on("click", this._onOpenTextEditor.bind(this));
+    html.find(".tab.description .instructions .controls a.html-editor").on("click", this._onOpenTextEditor.bind(this));
 
     // Open help browser
     html.find("a.help-browser[data-url]").click(this._openHelpBrowser.bind(this));
@@ -2135,6 +2135,8 @@ export class ItemSheetPF extends ItemSheet {
    */
   async _onOpenTextEditor(event) {
     event.preventDefault();
+
+    if (!this.isEditable) throw new Error("Document is not editable!");
 
     const app = new pf1.applications.HTMLEditor({
       document: this.item,
