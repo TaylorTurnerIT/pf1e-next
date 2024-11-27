@@ -13,13 +13,10 @@ system:
       type: enh
   description:
     value: >-
-      <h3>Statistics</h3><p><strong>Slot</strong>
-      body</p><p><strong>Install</strong> DC
-      28</p><p><strong>Implantation</strong> 4</p><h3>Description</h3><p>A
-      thoracic nanite chamber augments the vital organs within a creature's
-      chest, particularly its heart, lungs, and pulmonary system. Once
-      installed, a thoracic nanite chamber grants an enhancement bonus to
-      Constitution. This enhancement bonus alters the implant's price,
+      <h3>Description</h3><p>A thoracic nanite chamber augments the vital organs
+      within a creature's chest, particularly its heart, lungs, and pulmonary
+      system. Once installed, a thoracic nanite chamber grants an enhancement
+      bonus to Constitution. This enhancement bonus alters the implant's price,
       implantation value, install DCs, and Craft DCs as listed
       below.</p><table><tbody><tr><td><strong>Chamber</strong></td><td><strong>Enhancement</strong></td><td><strong>Implantation</strong></td><td><strong>Install</strong></td></tr><tr><td>Mark
       I</td><td>+2 Con</td><td>2</td><td>DC 24</td></tr><tr><td>Mark

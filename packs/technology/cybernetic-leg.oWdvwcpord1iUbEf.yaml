@@ -21,21 +21,19 @@ system:
   description:
     instructions: <p>Remove changes if only one leg is installed</p>
     value: >-
-      <h3>Statistics</h3><p><strong>Slot</strong> legs; <strong>Weight</strong>
-      12 lbs.</p><p><strong>Install</strong> DC 28;
-      <strong>Implantation</strong> 4</p><h3>Description</h3><p>A cybernetic leg
-      completely replaces a normal leg, from the hip to the foot. It can take
-      the place of a leg lost to a severing wound. The leg is fully functional
-      and no different in appearance from a regular leg, although cyberart can
-      be added to the leg at no additional cost. A cybernetic leg does not
-      increase a user's Strength score. If both legs are replaced, they increase
-      the user's base land speed by 10 feet and grant a +5 bonus to CMD against
-      trip attempts and a +5 circumstance bonus on Acrobatics checks.</p><p>The
-      listed price, implantation, and install DC are for having two legs
-      installed. A single cybernetic leg costs half the price and half the
-      listed implantation value, but no significant bonus is granted to a
-      creature with only one cybernetic leg. Both legs (or all legs, in the case
-      of multilegged creatures) must be replaced for the above benefits to take
+      <h3>Description</h3><p>A cybernetic leg completely replaces a normal leg,
+      from the hip to the foot. It can take the place of a leg lost to a
+      severing wound. The leg is fully functional and no different in appearance
+      from a regular leg, although cyberart can be added to the leg at no
+      additional cost. A cybernetic leg does not increase a user's Strength
+      score. If both legs are replaced, they increase the user's base land speed
+      by 10 feet and grant a +5 bonus to CMD against trip attempts and a +5
+      circumstance bonus on Acrobatics checks.</p><p>The listed price,
+      implantation, and install DC are for having two legs installed. A single
+      cybernetic leg costs half the price and half the listed implantation
+      value, but no significant bonus is granted to a creature with only one
+      cybernetic leg. Both legs (or all legs, in the case of multilegged
+      creatures) must be replaced for the above benefits to take
       effect.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
       <strong>Cost</strong> 4,250
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft

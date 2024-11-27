@@ -8,14 +8,12 @@ name: Cyberart
 system:
   description:
     value: >-
-      <h3>Statistics</h3><p><strong>Slot</strong>
-      none</p><p><strong>Install</strong> DC 20; <strong>Implantation</strong>
-      0</p><h3>Description</h3><p>Cyberart is the least invasive of all
-      cybertech. This implant is similar in appearance to a tattoo, except that
-      it can glow softly if desired, providing illumination equal to that
-      provided by a candle. Some cyberart is animated, providing a short looping
-      scene that replays over and over. Cyberart is installed in a body with a
-      small metallic stylus that injects low-grade nanites into a body part; the
+      <h3>Description</h3><p>Cyberart is the least invasive of all cybertech.
+      This implant is similar in appearance to a tattoo, except that it can glow
+      softly if desired, providing illumination equal to that provided by a
+      candle. Some cyberart is animated, providing a short looping scene that
+      replays over and over. Cyberart is installed in a body with a small
+      metallic stylus that injects low-grade nanites into a body part; the
       quality of the art relies on the installer's Craft (painting or tattoo)
       check.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
       <strong>Cost</strong> 50

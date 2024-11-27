@@ -13,13 +13,10 @@ system:
       type: enh
   description:
     value: >-
-      <h3>Statistics</h3><p><strong>Slot</strong>
-      body</p><p><strong>Install</strong> DC
-      32</p><p><strong>Implantation</strong> 10</p><h3>Description</h3><p>Dermal
-      plating consists of sheets of highly resistant bioplastics anchored
-      directly onto the patient's skin. These armored plates grant an
-      enhancement bonus to natural armor; this bonus influences other elements
-      of the dermal plating, as detailed
+      <h3>Description</h3><p>Dermal plating consists of sheets of highly
+      resistant bioplastics anchored directly onto the patient's skin. These
+      armored plates grant an enhancement bonus to natural armor; this bonus
+      influences other elements of the dermal plating, as detailed
       below.</p><table><tbody><tr><td><strong>Plating</strong></td><td><strong>Enhancement</strong></td><td><strong>Implantation</strong></td><td><strong>Install</strong></td></tr><tr><td>Mark
       I</td><td>+1</td><td>2</td><td>DC 24</td></tr> <tr><td>Mark
       II</td><td>+2</td><td>4</td><td>DC 26</td></tr> <tr><td>Mark

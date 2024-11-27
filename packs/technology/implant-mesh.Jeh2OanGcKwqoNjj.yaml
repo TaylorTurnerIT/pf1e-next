@@ -8,10 +8,8 @@ name: Implant Mesh
 system:
   description:
     value: >-
-      <h3>Statistics</h3><p><strong>Slot</strong>
-      none</p><p><strong>Install</strong> DC 30; <strong>Implantation</strong>
-      2</p><h3>Description</h3><p>An implant mesh is a cybernetic augmentation
-      that enhanced other cybernetic implants, notably those that heighten their
+      <h3>Description</h3><p>An implant mesh is a cybernetic augmentation that
+      enhanced other cybernetic implants, notably those that heighten their
       wearers' physical abilities. If used to enhance cyberfiber
       muscles<sup>TG</sup>, a thoracic nanite chamber<sup>TG</sup>, or wirejack
       tendons<sup>TG</sup>, an implant mesh must be installed on that piece of

@@ -16,11 +16,9 @@ system:
       text: +4 resistance bonus on saving throws against blindness or visual effects
   description:
     value: >-
-      <h3>Statistics</h3><p><strong>Slot</strong>
-      eyes</p><p><strong>Install</strong> DC 28; <strong>Implantation</strong>
-      1</p><h3>Description</h3><p>A cybernetic eye can be enhanced by cyber art
-      for no additional cost, giving it an unusual color or pattern. When a pair
-      of eyes is installed, the user gains a +2 circumstance bonus on Perception
+      <h3>Description</h3><p>A cybernetic eye can be enhanced by cyber art for
+      no additional cost, giving it an unusual color or pattern. When a pair of
+      eyes is installed, the user gains a +2 circumstance bonus on Perception
       checks and a +4 resistance bonus on saving throws against blindness or
       visual effects. The bonus on Perception checks stacks with circumstance
       bonuses on Perception checks from other cybernetic sources. A pair of
