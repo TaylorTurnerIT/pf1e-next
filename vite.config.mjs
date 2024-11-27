@@ -45,10 +45,6 @@ const config = defineConfig(({ command, mode }) => {
             if (relative.startsWith("../")) relative = relative.replace("../", "");
             return relative;
           },
-          assetFileNames: (assetInfo) => {
-            // Forcibly rename style file so that it does not share Foundry's CSS file name
-            if (assetInfo.name === "style.css") return "pf1.css";
-          },
         },
       },
       reportCompressedSize: true,
@@ -57,6 +53,7 @@ const config = defineConfig(({ command, mode }) => {
         entry: "pf1.mjs",
         formats: ["es"],
         fileName: () => "pf1.js",
+        cssFileName: "pf1",
       },
     },
     css: {
