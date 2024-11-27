@@ -10,6 +10,8 @@ import { ExtraAttackModel } from "@models/action/extra-attack-mode.mjs";
 
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
+import { FormulaField } from "@datafields/formula-field.mjs";
+
 /**
  * Action pseudo-document
  */
@@ -95,21 +97,21 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         perAttack: new fields.BooleanField({ initial: false }),
         self: new fields.SchemaField({
           value: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: 0 }),
-          maxFormula: new fields.StringField(),
+          maxFormula: new FormulaField(),
           per: new fields.StringField(),
         }),
       }),
       measureTemplate: new fields.SchemaField({
         type: new fields.StringField(),
-        size: new fields.StringField(), // Formula field
+        size: new FormulaField(),
         color: new fields.ColorField(),
         texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"], initial: null, blank: false }),
       }),
-      bab: new fields.StringField(), // Formula
+      bab: new FormulaField(),
       attackName: new fields.StringField(),
       actionType: new fields.StringField({ initial: "other" }), // pf1.config.itemActionTypes
-      attackBonus: new fields.StringField(), // Formula
-      critConfirmBonus: new fields.StringField(), // Formula,
+      attackBonus: new FormulaField(),
+      critConfirmBonus: new FormulaField(),
       damage: new fields.SchemaField({
         parts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel)),
         critParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel)),
@@ -119,8 +121,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         type: new fields.StringField(), // pf1.config.extraAttacks
         manual: new fields.ArrayField(new fields.EmbeddedDataField(ExtraAttackModel)),
         formula: new fields.SchemaField({
-          count: new fields.StringField(), // Formula
-          bonus: new fields.StringField(), // Formula
+          count: new FormulaField(),
+          bonus: new FormulaField(),
           label: new fields.StringField(),
         }),
       }),
@@ -133,7 +135,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         critMult: new fields.NumberField({ initial: 2, nullable: true }), // null => 1
       }),
       save: new fields.SchemaField({
-        dc: new fields.StringField(), // Formula,
+        dc: new FormulaField(),
         type: new fields.StringField(), // pf1.config.savingThrows
         description: new fields.StringField(),
         harmless: new fields.BooleanField({ initial: false }),
@@ -151,7 +153,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       naturalAttack: new fields.SchemaField({
         primary: new fields.BooleanField({ initial: true }),
         secondary: new fields.SchemaField({
-          attackBonus: new fields.StringField(), // Formula,
+          attackBonus: new FormulaField(),
           damageMult: new fields.NumberField({ initial: 0.5 }),
         }),
       }),

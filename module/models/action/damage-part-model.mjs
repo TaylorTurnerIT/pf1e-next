@@ -1,10 +1,12 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
+import { FormulaField } from "@datafields/formula-field.mjs";
+
 export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel) {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
-      formula: new fields.StringField(),
+      formula: new FormulaField(),
       types: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
     };
   }

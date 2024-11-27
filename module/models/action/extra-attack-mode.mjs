@@ -1,5 +1,7 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
+import { FormulaField } from "@datafields/formula-field.mjs";
+
 /**
  * Manual Extra Attack data model
  */
@@ -8,7 +10,7 @@ export class ExtraAttackModel extends CompactingMixin(foundry.abstract.DataModel
     const fields = foundry.data.fields;
     return {
       name: new fields.StringField(),
-      formula: new fields.StringField(), // Formula
+      formula: new FormulaField(),
     };
   }
 

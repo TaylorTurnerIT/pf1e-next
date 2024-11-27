@@ -1,5 +1,7 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
+import { FormulaField } from "@datafields/formula-field.mjs";
+
 export class ExperienceConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -8,7 +10,7 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
       disable: new fields.BooleanField({ initial: false }),
       track: new fields.StringField({ initial: "medium", choices: ["fast", "medium", "slow", "custom"] }),
       custom: new fields.SchemaField({
-        formula: new fields.StringField({ initial: "", nullable: false }),
+        formula: new FormulaField(),
       }),
       openDistributor: new fields.BooleanField({ initial: true }),
     };

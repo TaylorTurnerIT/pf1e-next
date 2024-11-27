@@ -4,6 +4,8 @@ import { RollPF } from "@dice/roll.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
+import { FormulaField } from "@datafields/formula-field.mjs";
+
 /**
  * Change datamodel
  */
@@ -17,7 +19,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
         required: true,
         readonly: true,
       }),
-      formula: new fields.StringField({ blank: true, required: false }),
+      formula: new FormulaField(),
       operator: new fields.StringField({ blank: false, initial: "add", choices: ["add", "set"] }),
       target: new fields.StringField({ blank: true, required: false }),
       type: new fields.StringField({ blank: true, required: false }),

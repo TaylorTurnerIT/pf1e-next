@@ -4,6 +4,8 @@ import { IDField } from "@datafields/id-field.mjs";
 
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
+import { FormulaField } from "@datafields/formula-field.mjs";
+
 /**
  * Conditional modifier bundle.
  */
@@ -186,7 +188,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
 
     return {
       _id: new IDField(),
-      formula: new fields.StringField(),
+      formula: new FormulaField(),
       target: new fields.StringField(), // modifier on what?
       subTarget: new fields.StringField(), // which attack is this targeting?
       type: new fields.StringField({ initial: "untyped" }), // Bonus type
