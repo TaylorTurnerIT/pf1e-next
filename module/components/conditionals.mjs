@@ -6,17 +6,13 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
  * Conditional modifier bundle.
+ *
+ * @property {string} _id - ID
+ * @property {string} name - Name
+ * @property {boolean} default - Default enabled
+ * @property {Collection<ItemConditionalModifier>} modifiers - Conditional Modifiers
  */
 export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
-  /** @type {string} */
-  _id;
-  /** @type {string} */
-  name;
-  /** @type {boolean} */
-  default;
-  /** @type {Collection<ItemConditionalModifier>} */
-  modifiers;
-
   constructor(data, options) {
     if (options instanceof pf1.components.ItemAction) {
       foundry.utils.logCompatibilityWarning(
@@ -170,23 +166,16 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
 
 /**
  * Individual modifier in a conditional bundle.
+ *
+ * @property {string} _id - ID
+ * @property {string} formula - Formula
+ * @property {string} target - Target
+ * @property {string} subTarget - Sub-target
+ * @property {string} type - Type
+ * @property {Set<string>} damageType - Damage types
+ * @property {string} critical - Critical type
  */
 export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
-  /** @type {string} */
-  _id;
-  /** @type {string} */
-  formula;
-  /** @type {string} */
-  target;
-  /** @type {string} */
-  subTarget;
-  /** @type {string} */
-  type;
-  /** @type {Set<string>} */
-  damageType;
-  /** @type {string} */
-  critical;
-
   /**
    * @param {object} data
    * @param {object} options
