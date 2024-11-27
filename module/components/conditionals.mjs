@@ -6,11 +6,6 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
  * Conditional modifier bundle.
- *
- * @property {string} _id - ID
- * @property {string} name - Name
- * @property {boolean} default - Default enabled
- * @property {Collection<ItemConditionalModifier>} modifiers - Conditional Modifiers
  */
 export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   constructor(data, options) {
@@ -166,14 +161,6 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
 
 /**
  * Individual modifier in a conditional bundle.
- *
- * @property {string} _id - ID
- * @property {string} formula - Formula
- * @property {string} target - Target
- * @property {string} subTarget - Sub-target
- * @property {string} type - Type
- * @property {Set<string>} damageType - Damage types
- * @property {string} critical - Critical type
  */
 export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
   /**

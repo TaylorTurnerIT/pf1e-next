@@ -6,16 +6,6 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 /**
  * Change datamodel
- *
- * @property {string} _id - ID
- * @property {string} formula - Formula
- * @property {"add"|"set"} operator - Operator
- * @property {BuffTarget} target - Target
- * @property {string} type - Bonus type
- * @property {number} priority - Priority
- * @property {number} value - Value
- * @property {string} flavor - Flavor
- * @property {boolean} continuous - Continuously applied change
  */
 export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
   static defineSchema() {
