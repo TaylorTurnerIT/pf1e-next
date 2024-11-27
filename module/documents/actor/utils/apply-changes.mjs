@@ -1372,15 +1372,14 @@ export function addDefaultChanges(actor, changes) {
   for (const [con, v] of Object.entries(system.conditions)) {
     if (!v) continue;
     const condition = pf1.registry.conditions.get(con);
-    if (!condition) continue;
-
-    const mechanic = condition.mechanics;
-    if (!mechanic) continue;
+    const mechanics = condition?.mechanics;
+    if (!mechanics) continue;
 
     // Add changes
-    for (const change of mechanic.changes ?? []) {
+    for (const change of mechanics.changes) {
       // Alter change data
-      const changeData = { ...change, flavor: condition.name };
+      const changeData = { ...change.toObject(true, true), flavor: condition.name };
+      delete changeData._id;
 
       // Create change object
       const changeObj = new pf1.components.ItemChange(changeData);
@@ -1388,7 +1387,7 @@ export function addDefaultChanges(actor, changes) {
     }
 
     // Set flags
-    for (const flag of mechanic.flags ?? []) {
+    for (const flag of mechanics.flags) {
       actor.changeFlags[flag] = true;
     }
   }

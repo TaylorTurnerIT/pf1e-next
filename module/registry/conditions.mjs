@@ -1,6 +1,11 @@
 import { Registry, RegistryEntry } from "./base-registry.mjs";
 
-const fields = foundry.data.fields;
+import { ItemChange } from "@component/change.mjs";
+
+const omitFields = (obj, keys) => {
+  for (const key of keys) delete obj[key];
+  return obj;
+};
 
 /**
  * Condition's status HUD behaviour configuration.
@@ -9,6 +14,8 @@ const fields = foundry.data.fields;
  */
 export class StatusHudModel extends foundry.abstract.DataModel {
   static defineSchema() {
+    const fields = foundry.data.fields;
+
     return {
       show: new fields.BooleanField({ required: false, initial: true, label: "Show in token status HUD" }),
       include: new fields.SetField(new fields.StringField({ choices: () => Object.keys(game.model.Actor) }), {
@@ -46,6 +53,8 @@ export class StatusHudModel extends foundry.abstract.DataModel {
  */
 export class Condition extends RegistryEntry {
   static defineSchema() {
+    const fields = foundry.data.fields;
+
     return {
       ...super.defineSchema(),
       texture: new fields.StringField({ required: true, initial: "" }),
@@ -58,16 +67,9 @@ export class Condition extends RegistryEntry {
       mechanics: new fields.SchemaField(
         {
           changes: new fields.ArrayField(
-            new fields.SchemaField({
-              formula: new fields.StringField({ required: true }),
-              target: new fields.StringField({ required: true }),
-              type: new fields.StringField({ required: true }),
-              operator: new fields.StringField({ required: false, initial: undefined }),
-              priority: new fields.NumberField({ required: false, initial: undefined }),
-              continuous: new fields.BooleanField({ required: false, initial: undefined }),
-            })
+            new fields.SchemaField({ ...omitFields(ItemChange.defineSchema(), ["_id", "value", "flavor"]) })
           ),
-          flags: new fields.ArrayField(new fields.StringField({})),
+          flags: new fields.SetField(new fields.StringField()),
         },
         {
           required: false,
