@@ -1,0 +1,27 @@
+_id: IwthEw2sCUq4GfxY
+_key: '!items!IwthEw2sCUq4GfxY'
+_stats:
+  coreVersion: '12.331'
+folder: abSp08elNrsecBYc
+img: icons/creatures/eyes/humanoid-single-blind.webp
+name: Darkvision, Greater
+system:
+  changes:
+    - _id: I9WS5kKI
+      formula: '120'
+      operator: set
+      target: sensedv
+      type: untyped
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants darkvision 120 ft. for 1 Hour per item level as per
+      @UUID[Compendium.pf1.spells.Item.nntvnla4qnawr0xn]{Darkvision, Greater}
+      spell.</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '@item.level'
+  level: 7
+  subType: spell
+type: buff
