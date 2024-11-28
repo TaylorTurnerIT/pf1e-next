@@ -2,6 +2,7 @@ _id: 3czZB6whbQo9WhxR
 _key: '!items!3czZB6whbQo9WhxR'
 _stats:
   coreVersion: '12.331'
+folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/weapon_42.jpg
 name: Divine Favor
 system:
@@ -18,6 +19,7 @@ system:
     instructions: <p>Set the buff's level equal to the caster level Divine Favor.</p>
     value: <p>You have a luck bonus to attack rolls and weapon damage rolls.</p>
   duration:
+    end: turnStart
     units: minute
     value: '1'
   level: 1

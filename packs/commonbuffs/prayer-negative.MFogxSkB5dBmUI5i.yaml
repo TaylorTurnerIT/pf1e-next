@@ -2,6 +2,7 @@ _id: MFogxSkB5dBmUI5i
 _key: '!items!MFogxSkB5dBmUI5i'
 _stats:
   coreVersion: '12.331'
+folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/yellow_13.jpg
 name: Prayer (Negative)
 system:
@@ -27,6 +28,7 @@ system:
       <p>You have a +1 luck bonus on attack rolls, weapon damage rolls, saves
       and skill checks.</p>
   duration:
+    end: turnStart
     units: round
     value: '@item.level'
   level: 5

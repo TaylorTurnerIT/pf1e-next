@@ -2,6 +2,7 @@ _id: D2huasedfGMSetP7
 _key: '!items!D2huasedfGMSetP7'
 _stats:
   coreVersion: '12.331'
+folder: abSp08elNrsecBYc
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Bane
 system:
@@ -18,6 +19,7 @@ system:
       <p>You take a -1 penalty on attack rolls and saving throws vs fear
       effects.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level'
   level: 1

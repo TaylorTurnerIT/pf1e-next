@@ -6,20 +6,25 @@ folder: HKTsCi1OUug346MZ
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Powered Armor)
 system:
+  changeFlags:
+    lowLightVision: true
   changes:
     - _id: eA8BYlpw
       formula: '5'
       target: skill.per
       type: competence
+    - _id: U9dvj5SC
+      formula: '120'
+      operator: set
+      target: sensedv
+      type: untyped
   description:
-    instructions: >-
-      <p>Low light vision, darkvision up to 120 feet, and all-around vision need
-      to be set up on actor.</p>
     value: >-
       <p><strong>Used by</strong>:
       @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5]{Powered
       Armor}</p><p><strong>Benefit</strong>: Grants +10 competence bonus on
-      Perception checks while active.</p>
+      Perception checks, Low-Light Vision and Darkvision 120 ft. while
+      active.</p>
   duration:
     end: initiative
     units: hour
