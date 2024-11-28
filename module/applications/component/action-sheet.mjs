@@ -124,6 +124,10 @@ export class ItemActionSheet extends FormApplication {
     context.abilityActivationTypes = context.unchainedActionEconomy
       ? pf1.config.abilityActivationTypes_unchained
       : pf1.config.abilityActivationTypes;
+    // TODO: Make these types configurable?
+    context.costlessActivation = ["special", "full", "free", "nonaction", "passive", ""].includes(
+      context.activation.type
+    );
 
     // Add description
     const description = action.description;

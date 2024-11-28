@@ -1,0 +1,5 @@
+{
+  "message": "Free, Nonaction, Passive and Full-round activation no longer allow pointless number specifier. Minimum value for others increased to `1` from `0`.",
+  "type": "Changelog",
+  "issue": ""
+}
