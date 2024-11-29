@@ -6,29 +6,31 @@ Formulas are an important aspect in the Pathfinder 1e system. They can be as sim
 
 ## Variables
 
+### General Actor Variables
+
 For a quick reference, you can find a lot of this information in tooltips on actor sheets as well.
 
-### `@abilities.X.total`
+#### `@abilities.X.total`
 
 The total value of an ability score. Replace `X` with one of the following: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 
-### `@abilities.X.mod`
+#### `@abilities.X.mod`
 
 The modifier of an ability score. Replace `X` with one of the following: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 
-### `@attributes.hd.total`
+#### `@attributes.hd.total`
 
 The total hit die the actor has. This is a combination of class levels and racial hit die, and it excludes mythic tiers.
 
-### `@attributes.savingThrows.X.total`
+#### `@attributes.savingThrows.X.total`
 
 The total bonus of the appropriate saving throw for that actor. X can be either 'fort' (Fortitude), 'ref' (Reflex) or 'will' (Will)
 
-### `@attributes.savingThrows.X.base`
+#### `@attributes.savingThrows.X.base`
 
 The total bonus of the appropriate saving throw for that actor. X can be either 'fort' (Fortitude), 'ref' (Reflex) or 'will' (Will)
 
-### `@attributes.encumbrance.level`
+#### `@attributes.encumbrance.level`
 
 The current encumbrance level of the actor.
 
@@ -36,7 +38,7 @@ The current encumbrance level of the actor.
 - `1`: Medium Load
 - `2`: Heavy Load
 
-### `@armor.type`
+#### `@armor.type`
 
 The type of armor the actor is wearing.
 
@@ -45,7 +47,7 @@ The type of armor the actor is wearing.
 - `2`: Medium Armor
 - `3`: Heavy Armor
 
-### `@shield.type`
+#### `@shield.type`
 
 The type of shield the actor is holding.
 
@@ -55,26 +57,32 @@ The type of shield the actor is holding.
 - `3`: Heavy Shield
 - `4`: Tower Shield
 
-### `@combat.round`
+#### `@combat.round`
 
 The current round of combat, or `0` if not in combat.
 
-### `@critMult`
+### Attack & Damage Variables
+
+These are only available in attack and damage rolls. Some may be more limited in availability than others.
+
+These are not documented or easily discoverable otherwise than this documentation.
+
+#### `@critMult`
 
 The critical multiplier of the attack, or `1` if the attack is not a critical threat.
 Only appropriate for use in damage rolls and attack and effect notes.
 
-### `@sizeBonus`
+#### `@sizeBonus`
 
 Effective attack roll bonus or penalty from size.
 
-### `@powerAttackBonus`
+#### `@powerAttackBonus`
 
 Base bonus damage given by power attack to individual damage. E.g. two-handed attack at level 2 would always give 3 for this.
 
 Defaults to `0` if power attack is disabled.
 
-### `@powerAttackPenalty`
+#### `@powerAttackPenalty`
 
 Attack penalty power attacking causes. Goes hand in hand with `@powerAttackBonus`.
 
@@ -82,11 +90,31 @@ For example furious focus is easy to implement with conditional attack roll modi
 
 Defaults to `0` if power attack is disabled.
 
-### `@attackCount`
+#### `@attackCount`
 
 Zero-indexed counter for which attack is being processed. So if this was placed as damage bonus, it would give you `0`, `1`, `2`, `3`, etc. bonus to damage as the attacks progress.
 
 Can also be used for ternaries to add modifications to specific attack, e.g. `@attackCount == 0 ? 4 : 0` would add 4 to first attack but no other.
+
+#### `@base` & `@previous`
+
+Damage rolls have additional `@base` and `@previous` data. Both have identical format, but `@base` records the first damage roll instance, while `@previous` is always the one preceding the one currently being processed.
+
+Following is with the example damage formula of `sizeRoll(2, 6, @size)` for medium creature.
+
+| Variable          | Description                                                        | Example Output |
+| :---------------- | :----------------------------------------------------------------- | :------------- |
+| `@base.total`     | Total damage rolled with base dice.                                | `9`            |
+| `@base.dice`      | Dice used for the base roll. Only first die expression is counted. | `2d6`          |
+| `@base.die.size`  | Die size in `@base.dice`.                                          | `6`            |
+| `@base.die.count` | Dice count in `@base.dice`.                                        | `2`            |
+
+So, for example, if you have `sizeRoll(2, 6, @size)` as the first one, second one having plain `1d8` as baseline.
+
+Entering your third damage instance:
+
+- `@base.dice` would give `2d6` since it is referring to the base damage declared in the first instance.
+- `@previous.dice` would give `1d8` since that was the one preceding the current one.
 
 ## Functions
 

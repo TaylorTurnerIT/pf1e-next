@@ -1591,6 +1591,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       parts[0].extra.push(`@ablDamage[${ablLabel}]`);
     }
 
+    // Ensure previous data does not infect things here
+    delete rollData.previous;
+    delete rollData.base;
+
     // Create roll
     const rolls = [];
     for (let a = 0; a < parts.length; a++) {
@@ -1600,8 +1604,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const formula = [part.base, ...rollParts].join(" + ");
       // Skip empty formulas instead of erroring on them
       if (formula.length == 0) continue;
+      let roll;
       try {
-        const roll = await new DamageRoll(formula, rollData, {
+        roll = await new DamageRoll(formula, rollData, {
           damageType: part.damageType,
           type: part.type,
         }).evaluate();
@@ -1611,6 +1616,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         console.error("Error with damage formula:", formula, this);
         throw err;
       }
+
+      const firstDie = roll.dice[0];
+
+      // Add first normal damage instance as @base damage data in roll data
+      if (a === 0 && !critical) {
+        rollData.base = {
+          total: roll.total,
+          dice: firstDie?.expression,
+          die: { size: firstDie?.faces, count: firstDie?.number },
+        };
+      }
+
+      // Store some details as @previous
+      rollData.previous = {
+        total: roll.total,
+        dice: firstDie?.expression,
+        die: { size: firstDie?.faces, count: firstDie?.number },
+      };
     }
 
     return rolls;

@@ -1,0 +1,5 @@
+{
+  "message": "Damage roll data now includes `@base.total`, `@base.dice`, `@base.die.size`, `@base.die.count`, `@previous.total`, `@previous.dice`, `@previous.die.size`, and `@previous.die.count`.",
+  "type": "Changelog",
+  "issue": "2212"
+}
