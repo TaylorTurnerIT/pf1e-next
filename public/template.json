@@ -1145,6 +1145,10 @@
       },
       "showInQuickbar": false,
       "crOffset": "",
+      "inherited": false,
+      "acquired": false,
+      "simple": false,
+      "summons": false,
       "links": {
         "charges": []
       },

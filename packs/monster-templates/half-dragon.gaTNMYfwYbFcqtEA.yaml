@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Dragon
 system:
+  acquired: true
   changes:
     - _id: 3zdmu6az
       formula: '4'
@@ -124,5 +125,7 @@ system:
       +8, Con +6, Int +2, Cha +2.<p><b>Skills:</b> A half-dragon with racial Hit
       Dice has skill points per racial Hit Die equal to 6 + its Intelligence
       modifier. Racial class skills are unchanged from the base creature's.</p>
+  inherited: true
   subType: template
+  summons: true
 type: feat

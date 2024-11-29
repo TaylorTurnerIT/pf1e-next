@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Giant (Rebuild)
 system:
+  acquired: true
   changes:
     - _id: eeekz08l
       formula: '4'

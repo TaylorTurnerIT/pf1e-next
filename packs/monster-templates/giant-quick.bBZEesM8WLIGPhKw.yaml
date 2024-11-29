@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Giant (Quick)
 system:
+  acquired: true
   changes:
     - _id: qxkfuu5q
       formula: 2 * @attributes.hd.total

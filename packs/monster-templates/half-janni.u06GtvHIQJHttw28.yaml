@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Janni
 system:
+  acquired: true
   changes:
     - _id: r3lmmxht
       formula: '1'
@@ -144,4 +145,5 @@ system:
       Dex +2, Int +2, Wis +4, Cha +4<p><b>Challenge Rating:</b> Same as base
       creature +2</p>
   subType: template
+  summons: true
 type: feat

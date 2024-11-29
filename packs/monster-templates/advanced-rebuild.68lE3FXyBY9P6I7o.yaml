@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Advanced (Rebuild)
 system:
+  acquired: true
   changes:
     - _id: guj5108e
       formula: '2'
@@ -44,5 +45,6 @@ system:
       and special ability DCs; +4 to AC and CMD; +2 hp/HD.<p><b>Rebuild
       Rules</b>: <b>AC</b> increase natural armor by +2; <b>Ability Scores</b>
       +4 to all ability scores (except Int scores of 2 or less).</p>
+  simple: true
   subType: template
 type: feat

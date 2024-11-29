@@ -1,0 +1,5 @@
+{
+  "message": "Added info fields for template inheritance, simple template, and usable with summons.",
+  "type": "Changelog",
+  "issue": "3836"
+}

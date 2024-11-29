@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghost
 system:
+  acquired: true
   changes:
     - _id: 0wwuebw6
       formula: '@abilities.cha.mod'
@@ -101,4 +102,5 @@ system:
       Perception, Sense Motive, Spellcraft, and Stealth as class skills.
       Otherwise, skills are the same as the base creature.</p>
   subType: template
+  summons: true
 type: feat

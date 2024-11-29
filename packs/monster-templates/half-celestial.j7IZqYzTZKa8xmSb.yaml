@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Celestial
 system:
+  acquired: true
   changes:
     - _id: morbn1sa
       formula: '1'
@@ -169,5 +170,7 @@ system:
       equal to 6 + its Intelligence modifier. Racial class skills are unchanged
       from the base creature's. Skill ranks from class levels are
       unaffected.</p>
+  inherited: true
   subType: template
+  summons: true
 type: feat

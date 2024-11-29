@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Fiend
 system:
+  acquired: true
   changes:
     - _id: jdt8zqbm
       formula: '1'
@@ -169,5 +170,7 @@ system:
       with racial HD has skill points per racial HD equal to 6 + Int mod. Racial
       class skills are unchanged, and class level skill ranks are
       unaffected.</p>
+  inherited: true
   subType: template
+  summons: true
 type: feat

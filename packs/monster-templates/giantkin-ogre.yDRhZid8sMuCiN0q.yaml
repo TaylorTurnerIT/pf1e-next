@@ -87,5 +87,6 @@ system:
       </tbody>
 
       </table>
+  inherited: true
   subType: template
 type: feat

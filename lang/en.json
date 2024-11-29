@@ -1031,6 +1031,13 @@
       "drawback": "Drawback"
     },
 
+    "Template": {
+      "Acquired": "Acquired",
+      "Inherited": "Inherited",
+      "Simple": "Simple",
+      "UsableWithSummons": "Usable with summons"
+    },
+
     "RacePoints": "Race Points",
     "RacialTraitCategories": {
       "defense": "Defense",

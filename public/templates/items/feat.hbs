@@ -153,6 +153,24 @@
           <input type="text" name="system.crOffset" class="formula" value="{{system.crOffset}}" placeholder="{{localize "PF1.Formula"}}">
         </div>
       </div>
+      <div class="form-group stacked">
+        <label class="checkbox">
+            <input type="checkbox" name="system.inherited" {{checked system.inherited}}>
+            {{localize "PF1.Template.Inherited"}}
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="system.acquired" {{checked system.acquired}}>
+            {{localize "PF1.Template.Acquired"}}
+          </label>
+        <label class="checkbox">
+          <input type="checkbox" name="system.simple"  {{checked system.simple}} >
+          {{localize "PF1.Template.Simple"}}
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" name="system.summons" {{checked system.summons}} >
+          {{localize "PF1.Template.UsableWithSummons"}}
+        </label>
+      </div>
       {{/if}}
 
       {{!-- Proficiencies --}}

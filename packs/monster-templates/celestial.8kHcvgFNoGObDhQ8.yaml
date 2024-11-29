@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Celestial
 system:
+  acquired: true
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
@@ -71,5 +72,7 @@ system:
       </tbody>
 
       </table>
+  simple: true
   subType: template
+  summons: true
 type: feat

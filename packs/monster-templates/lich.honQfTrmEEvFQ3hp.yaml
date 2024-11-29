@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich
 system:
+  acquired: true
   changes:
     - _id: 0arrqztl
       formula: '5'
@@ -94,4 +95,5 @@ system:
       Motive, Spellcraft, and Stealth as class skills. Otherwise, skills are the
       same as the base creature.</p>
   subType: template
+  summons: true
 type: feat
