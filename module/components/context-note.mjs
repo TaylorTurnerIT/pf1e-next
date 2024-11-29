@@ -1,13 +1,4 @@
-/**
- * @property {string} text - Note contents
- * @property {string} subTaget - Note subject
- */
 export class ContextNote extends foundry.abstract.DataModel {
-  /** @type {string} */
-  text;
-  /** @type {string} */
-  target;
-
   static defineSchema() {
     const fields = foundry.data.fields;
     return {

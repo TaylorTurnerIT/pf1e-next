@@ -767,8 +767,7 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare stuff for items with context notes
     if (system.contextNotes) {
-      // TODO: Remove .toObject() and move the supporting data to the datamodel
-      context.contextNotes = system.contextNotes.map((cn) => cn.toObject());
+      context.contextNotes = system.contextNotes;
       const noteTargets = getBuffTargets("contextNotes", { actor, item });
       context.contextNotes.forEach((n) => {
         const target = noteTargets[n.target];
