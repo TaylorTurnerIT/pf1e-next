@@ -16,7 +16,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Melee)
+      name: Melee
     - _id: ErUeOySBbq9org5u
       ability:
         attack: con
@@ -25,7 +25,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Ranged)
+      name: Ranged
   associations:
     classes:
       - Kineticist

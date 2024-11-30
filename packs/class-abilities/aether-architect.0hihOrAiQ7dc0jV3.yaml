@@ -17,7 +17,7 @@ system:
           type: minute
       duration:
         units: seeText
-      name: Use (Concentration)
+      name: Concentration
       uses:
         autoDeductChargesCost: '0'
     - _id: Mi6fmdpHJvUjdA22
@@ -29,7 +29,7 @@ system:
           type: minute
       duration:
         units: seeText
-      name: Use (Until Destroyed)
+      name: Until Destroyed
   associations:
     classes:
       - Kineticist

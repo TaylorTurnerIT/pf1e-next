@@ -15,7 +15,7 @@ system:
         type: move
         unchained:
           type: action
-      name: Use (willing target)
+      name: Willing Target
       target:
         value: one willing target
       touch: true
@@ -28,7 +28,7 @@ system:
         unchained:
           cost: 2
           type: action
-      name: Use (unwilling target)
+      name: Unwilling Target
       target:
         value: one unwilling target
       touch: true

@@ -30,7 +30,7 @@ system:
       measureTemplate:
         size: '30'
         type: circle
-      name: Use (Positive blast)
+      name: Positive blast
       notes:
         effect:
           - >-
@@ -59,7 +59,7 @@ system:
       measureTemplate:
         size: '30'
         type: circle
-      name: Use (Physical blast)
+      name: Physical blast
       notes:
         effect:
           - >-
@@ -88,7 +88,7 @@ system:
       measureTemplate:
         size: '30'
         type: circle
-      name: Use (Energy blast)
+      name: Energy blast
       notes:
         effect:
           - >-

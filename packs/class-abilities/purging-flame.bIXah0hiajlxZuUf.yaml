@@ -16,7 +16,7 @@ system:
           type: action
       duration:
         units: inst
-      name: Use (I take burn)
+      name: I take burn
       target:
         value: one creature
     - _id: 49ZTAM5r0LEMeFap
@@ -27,7 +27,7 @@ system:
           type: action
       duration:
         units: inst
-      name: Use (You take burn)
+      name: You take burn
       target:
         value: one creature
       uses:

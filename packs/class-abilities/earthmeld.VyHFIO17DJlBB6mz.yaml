@@ -17,7 +17,7 @@ system:
       duration:
         units: minute
         value: 10 * @class.level
-      name: Use (Minutes)
+      name: Minutes
       target:
         value: one willing ally
       uses:
@@ -30,7 +30,7 @@ system:
           type: action
       duration:
         units: seeText
-      name: Use (Until burn is removed)
+      name: Until burn is removed
       target:
         value: one willing ally
   associations:

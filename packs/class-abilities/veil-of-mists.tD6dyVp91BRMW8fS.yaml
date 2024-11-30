@@ -29,7 +29,7 @@ system:
       duration:
         dismiss: true
         units: seeText
-      name: Use (Extended)
+      name: Extended
   associations:
     classes:
       - Kineticist

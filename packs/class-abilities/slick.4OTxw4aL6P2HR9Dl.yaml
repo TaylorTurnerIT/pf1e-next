@@ -38,7 +38,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Use (Extend duration)
+      name: Extend duration
       range:
         units: personal
       target:

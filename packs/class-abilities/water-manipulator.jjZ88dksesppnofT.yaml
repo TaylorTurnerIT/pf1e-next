@@ -17,7 +17,7 @@ system:
       duration:
         concentration: true
         units: perm
-      name: Use (Water)
+      name: Water
       uses:
         autoDeductChargesCost: '0'
     - _id: aMC44uQogIUlavf4
@@ -29,7 +29,7 @@ system:
       duration:
         units: round
         value: '@class.level'
-      name: Use (Creature)
+      name: Creature
       save:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
@@ -45,7 +45,7 @@ system:
       duration:
         units: minute
         value: 10 * @class.level
-      name: Use (Extend)
+      name: Extend
       save:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates

@@ -17,7 +17,7 @@ system:
       duration:
         concentration: true
         units: seeText
-      name: Use (Concentate)
+      name: Concentate
       uses:
         autoDeductChargesCost: '0'
     - _id: JrpkrmJSJAqfAWum
@@ -29,7 +29,7 @@ system:
       duration:
         concentration: true
         units: seeText
-      name: Use (Until burn removed)
+      name: Until burn removed
   associations:
     classes:
       - Kineticist

@@ -17,7 +17,7 @@ system:
       duration:
         units: hour
         value: '@class.level'
-      name: Use (Self)
+      name: Self
       range:
         units: personal
       target:
@@ -33,7 +33,7 @@ system:
       duration:
         units: hour
         value: '@class.level'
-      name: Use (Other Creature)
+      name: Other Creature
       range:
         units: touch
       target:

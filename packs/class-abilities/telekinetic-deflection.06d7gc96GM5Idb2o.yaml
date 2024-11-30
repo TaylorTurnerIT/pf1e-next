@@ -17,7 +17,7 @@ system:
       duration:
         units: round
         value: '1'
-      name: Use (1 Round)
+      name: 1 Round
       range:
         units: personal
       target:
@@ -33,7 +33,7 @@ system:
       duration:
         units: round
         value: '@class.level'
-      name: Use (Rounds)
+      name: Rounds
       range:
         units: personal
       target:

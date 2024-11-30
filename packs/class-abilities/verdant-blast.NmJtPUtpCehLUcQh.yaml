@@ -67,7 +67,7 @@ system:
               - positive
       duration:
         units: inst
-      name: Use (with Positive)
+      name: with Positive
       range:
         units: ft
         value: '30'

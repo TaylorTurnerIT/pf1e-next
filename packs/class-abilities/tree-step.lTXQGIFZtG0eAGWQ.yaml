@@ -27,7 +27,7 @@ system:
           type: nonaction
       duration:
         units: seeText
-      name: Use (All jumps)
+      name: All jumps
       range:
         units: personal
       target:

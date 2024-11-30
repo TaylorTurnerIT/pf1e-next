@@ -20,7 +20,7 @@ system:
         units: hour
         value: '@cl'
       effect: one set of restraints; see text
-      name: Use (1 Target)
+      name: 1 Target
       notes:
         effect:
           - 'Disable Device DC: [[15 + @cl + @ablMod]]'
@@ -47,7 +47,7 @@ system:
         formula:
           count: '1'
         type: custom
-      name: Use (2 Targets)
+      name: 2 Targets
       notes:
         effect:
           - 'Disable Device DC: [[15 + @cl + @ablMod]]'

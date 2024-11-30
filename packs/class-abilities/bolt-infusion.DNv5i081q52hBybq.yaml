@@ -54,7 +54,7 @@ system:
               (ceil(@class.level / 2))[Storm Bonus]
             types:
               - electric
-      name: Use (in a storm)
+      name: in a storm
       save:
         dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex half

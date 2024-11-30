@@ -30,7 +30,7 @@ system:
       duration:
         units: minute
         value: 10 * @class.level
-      name: Use (Long-lasting)
+      name: Long-lasting
       range:
         units: personal
       target:

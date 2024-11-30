@@ -16,7 +16,7 @@ system:
           type: action
       duration:
         units: inst
-      name: Use (Normal)
+      name: Normal
       range:
         units: touch
       target:
@@ -34,7 +34,7 @@ system:
               - fire
       duration:
         units: inst
-      name: Use (Reduce DC)
+      name: Reduce DC
       range:
         units: touch
       target:

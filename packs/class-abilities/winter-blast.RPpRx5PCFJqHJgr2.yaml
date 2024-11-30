@@ -38,7 +38,7 @@ system:
               - bludgeoning
       duration:
         units: inst
-      name: Use (Cold/Bludgeoning)
+      name: Cold/Bludgeoning
       range:
         units: ft
         value: '30'
@@ -74,7 +74,7 @@ system:
               - piercing
       duration:
         units: inst
-      name: Use (Cold/Piercing)
+      name: Cold/Piercing
       range:
         units: ft
         value: '30'
@@ -110,7 +110,7 @@ system:
               - slashing
       duration:
         units: inst
-      name: Use (Cold/Slashing)
+      name: Cold/Slashing
       range:
         units: ft
         value: '30'

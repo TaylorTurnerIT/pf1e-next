@@ -14,7 +14,7 @@ system:
         unchained:
           cost: 2
           type: action
-      name: Use (Message)
+      name: Message
       notes:
         footer:
           - >-
@@ -33,7 +33,7 @@ system:
         unchained:
           cost: 2
           type: action
-      name: Use (Whispering Wind)
+      name: Whispering Wind
       notes:
         footer:
           - >-

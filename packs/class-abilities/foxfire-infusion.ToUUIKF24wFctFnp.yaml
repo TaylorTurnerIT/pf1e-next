@@ -27,7 +27,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Half Damage)
+      name: Half Damage
       save:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con] + 2[Bonus]
         description: Will partial

@@ -13,7 +13,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Controlled)
+      name: Controlled
       uses:
         autoDeductChargesCost: '0'
     - _id: 6NA2ot1JlpmaFzPA
@@ -21,7 +21,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Self-guided)
+      name: Self-guided
   associations:
     classes:
       - Kineticist

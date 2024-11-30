@@ -14,7 +14,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Root)
+      name: Root
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
@@ -25,7 +25,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Sacral)
+      name: Sacral
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
@@ -38,7 +38,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Navel)
+      name: Navel
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
@@ -51,7 +51,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Heart)
+      name: Heart
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
@@ -64,7 +64,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Throat)
+      name: Throat
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
@@ -77,7 +77,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Brow)
+      name: Brow
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
@@ -90,7 +90,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Crown)
+      name: Crown
       save:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial

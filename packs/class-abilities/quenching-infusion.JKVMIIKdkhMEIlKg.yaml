@@ -13,13 +13,13 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Normal fires)
+      name: Normal fires
     - _id: hiOLVnlcsjlkUdtk
       activation:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Magical fires, extra burn)
+      name: Magical fires, extra burn
       uses:
         autoDeductChargesCost: '2'
     - _id: YxEjfEMZwhE4BwD9
@@ -27,7 +27,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Magical fires, no damage)
+      name: Magical fires, no damage
   associations:
     classes:
       - Kineticist

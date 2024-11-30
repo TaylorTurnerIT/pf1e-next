@@ -17,7 +17,7 @@ system:
       duration:
         units: minute
         value: '1'
-      name: Use (Swift Action)
+      name: Swift Action
       range:
         units: touch
       touch: true
@@ -32,7 +32,7 @@ system:
       duration:
         units: minute
         value: '1'
-      name: Use (Free Action)
+      name: Free Action
       range:
         units: touch
       touch: true

@@ -17,7 +17,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Use (Location)
+      name: Location
       uses:
         autoDeductChargesCost: '0'
     - _id: vQgMoHMtsV2UsFNe
@@ -29,7 +29,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Use (Creature)
+      name: Creature
       save:
         dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Will negates

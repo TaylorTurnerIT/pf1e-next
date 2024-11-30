@@ -16,7 +16,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Melee)
+      name: Melee
       uses:
         autoDeductChargesCost: '2'
     - _id: gLGK1Du7mHSaHD4Y
@@ -27,7 +27,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use (Ranged)
+      name: Ranged
       uses:
         autoDeductChargesCost: '2'
   associations:

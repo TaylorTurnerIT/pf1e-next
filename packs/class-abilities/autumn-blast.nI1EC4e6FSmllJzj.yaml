@@ -38,7 +38,7 @@ system:
               - piercing
       duration:
         units: inst
-      name: Use (Bludgeoning/Piercing)
+      name: Bludgeoning/Piercing
       range:
         units: ft
         value: '30'
@@ -74,7 +74,7 @@ system:
               - slashing
       duration:
         units: inst
-      name: Use (Bludgeoning/Slashing)
+      name: Bludgeoning/Slashing
       range:
         units: ft
         value: '30'
@@ -110,7 +110,7 @@ system:
               - slashing
       duration:
         units: inst
-      name: Use (Piercing/Slashing)
+      name: Piercing/Slashing
       range:
         units: ft
         value: '30'

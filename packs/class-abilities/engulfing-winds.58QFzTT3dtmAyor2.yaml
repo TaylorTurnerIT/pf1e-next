@@ -17,7 +17,7 @@ system:
       duration:
         units: round
         value: '1'
-      name: Use (1 Round)
+      name: 1 Round
       notes:
         footer:
           - >-
@@ -34,7 +34,7 @@ system:
       duration:
         units: round
         value: '@class.level'
-      name: Use (Multiple Rounds)
+      name: Multiple Rounds
       notes:
         footer:
           - >-

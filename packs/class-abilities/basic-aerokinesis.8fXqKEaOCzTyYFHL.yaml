@@ -16,7 +16,7 @@ system:
           type: action
       duration:
         units: seeText
-      name: Use (Breeze)
+      name: Breeze
       target:
         value: one creature
       uses:
@@ -30,7 +30,7 @@ system:
       duration:
         units: hour
         value: '1'
-      name: Use (Scent)
+      name: Scent
       target:
         value: a number of creatures or objects up to your CON modifier
       uses:

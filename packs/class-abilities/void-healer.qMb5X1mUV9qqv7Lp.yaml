@@ -24,7 +24,7 @@ system:
               - negative
       duration:
         units: inst
-      name: Use (Self burn, Energy blast)
+      name: Self burn, Energy blast
       notes:
         effect:
           - >-
@@ -51,7 +51,7 @@ system:
               - negative
       duration:
         units: inst
-      name: Use (Self burn, Physical blast)
+      name: Self burn, Physical blast
       notes:
         effect:
           - >-
@@ -77,7 +77,7 @@ system:
               - negative
       duration:
         units: inst
-      name: Use (Target burn, Energy blast)
+      name: Target burn, Energy blast
       notes:
         effect:
           - >-
@@ -106,7 +106,7 @@ system:
               - negative
       duration:
         units: inst
-      name: Use (Target burn, Physical blast)
+      name: Target burn, Physical blast
       notes:
         effect:
           - >-

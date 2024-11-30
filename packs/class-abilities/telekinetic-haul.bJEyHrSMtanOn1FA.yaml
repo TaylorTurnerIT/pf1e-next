@@ -16,7 +16,7 @@ system:
       duration:
         concentration: true
         units: seeText
-      name: Use (Concentration)
+      name: Concentration
       uses:
         autoDeductChargesCost: '0'
     - _id: 9YBeWR7jcyxNnbNQ
@@ -27,7 +27,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Use (Minutes)
+      name: Minutes
       uses:
         autoDeductChargesCost: '1'
   associations:

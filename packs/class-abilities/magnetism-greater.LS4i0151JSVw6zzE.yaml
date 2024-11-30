@@ -14,7 +14,7 @@ system:
         unchained:
           cost: 2
           type: action
-      name: Use (1 Round)
+      name: 1 Round
       uses:
         autoDeductChargesCost: '0'
     - _id: WLn1pHSQ5TAcouhU
@@ -23,7 +23,7 @@ system:
         unchained:
           cost: 2
           type: action
-      name: Use (Multiple Rounds)
+      name: Multiple Rounds
   associations:
     classes:
       - Kineticist

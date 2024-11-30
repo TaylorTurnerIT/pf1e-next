@@ -14,7 +14,7 @@ system:
         unchained:
           cost: 2
           type: action
-      name: Use (Guided)
+      name: Guided
       uses:
         autoDeductChargesCost: '0'
     - _id: dp1YWVxW95uChAo0
@@ -26,7 +26,7 @@ system:
       duration:
         units: round
         value: '@class.level'
-      name: Use (Self-controlled)
+      name: Self-controlled
   associations:
     classes:
       - Kineticist

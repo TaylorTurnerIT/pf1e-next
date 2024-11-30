@@ -17,7 +17,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Use (Self)
+      name: Self
       target:
         value: self
       uses:
@@ -32,7 +32,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Use (Multiple People)
+      name: Multiple People
       notes:
         footer:
           - >-

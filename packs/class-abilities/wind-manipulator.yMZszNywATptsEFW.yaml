@@ -17,7 +17,7 @@ system:
       duration:
         concentration: true
         units: seeText
-      name: Use (Concentrate)
+      name: Concentrate
       uses:
         autoDeductChargesCost: '0'
     - _id: DLxA8jZV2HrWBR7z
@@ -29,7 +29,7 @@ system:
       duration:
         units: minute
         value: 10 * @class.level
-      name: Use (Minutes)
+      name: Minutes
   associations:
     classes:
       - Kineticist

@@ -29,7 +29,7 @@ system:
           type: free
       duration:
         units: inst
-      name: Use (Double distance)
+      name: Double distance
       range:
         units: personal
       target:

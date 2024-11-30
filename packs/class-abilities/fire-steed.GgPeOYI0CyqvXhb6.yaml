@@ -17,7 +17,7 @@ system:
       duration:
         units: round
         value: '1'
-      name: Use (1 Round)
+      name: 1 Round
       uses:
         autoDeductChargesCost: '0'
     - _id: ml5dnc0j8qr4lz5b
@@ -29,7 +29,7 @@ system:
       duration:
         units: round
         value: '@class.level'
-      name: Use (Multiple Rounds)
+      name: Multiple Rounds
   associations:
     classes:
       - Kineticist
