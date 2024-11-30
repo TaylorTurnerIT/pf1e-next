@@ -7,7 +7,7 @@ name: Greater Dirty Trick
 system:
   contextNotes:
     - target: cmb
-      text: +2 to attempt a dirty trick
+      text: +[[2]] to attempt a dirty trick
   description:
     value: >-
       <p><em>When you pull a dirty trick, your foe is truly
@@ -32,7 +32,11 @@ system:
   sources:
     - id: PZO1115
       pages: '161'
+    - id: PZO1131
+      pages: '120'
   tags:
     - Combat
+    - Offensive
+    - Combat Maneuver
     - Combat Trick
 type: feat

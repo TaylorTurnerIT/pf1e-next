@@ -5,6 +5,9 @@ _stats:
 img: systems/pf1/icons/feats/greater-sunder.jpg
 name: Greater Sunder
 system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] to Sunder
   description:
     value: >-
       <p><em>Your devastating strikes cleave through weapons and armor and into
@@ -17,12 +20,19 @@ system:
       granted by Improved Sunder. Whenever you sunder to destroy a weapon,
       shield, or suit of armor, any excess damage is applied to the item's
       wielder. No damage is transferred if you decide to leave the item with 1
-      hit point.</p>
+      hit point.</p><h3>Combat Trick</h3><p>When you succeed at a sunder combat
+      maneuver check, you can spend a number of stamina points up to your
+      Strength bonus to deal an amount of extra damage to the target equal to
+      double the number of stamina points you spent. The damage type is the same
+      as that of the weapon you used to attempt the maneuver.</p>
   sources:
     - id: PZO1110
-      pages: 116, 125-126
+      pages: 125-126
+    - id: PZO1131
+      pages: '121'
   tags:
     - Combat
-    - Combat Maneuver
     - Offensive
+    - Combat Maneuver
+    - Combat Trick
 type: feat

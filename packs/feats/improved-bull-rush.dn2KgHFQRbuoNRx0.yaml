@@ -5,6 +5,11 @@ _stats:
 img: systems/pf1/icons/feats/improved-bull-rush.jpg
 name: Improved Bull Rush
 system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] and no AoO on Bull Rush.
+    - target: cmd
+      text: +[[2]] vs Bull Rush
   description:
     value: >-
       <p><em>You are skilled at pushing your foes
@@ -19,9 +24,12 @@ system:
       maneuver.</p>
   sources:
     - id: PZO1110
-      pages: 116, 126
+      pages: '126'
+    - id: PZO1131
+      pages: '122'
   tags:
     - Combat
-    - Combat Maneuver
     - Offensive
+    - Combat Maneuver
+    - Combat Trick
 type: feat

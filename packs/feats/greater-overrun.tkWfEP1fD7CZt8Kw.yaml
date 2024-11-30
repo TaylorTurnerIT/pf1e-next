@@ -5,6 +5,9 @@ _stats:
 img: systems/pf1/icons/feats/greater-overrun.jpg
 name: Greater Overrun
 system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] to overrun
   description:
     value: >-
       <p><em>Enemies must dive to avoid your dangerous
@@ -16,12 +19,18 @@ system:
       granted by Improved Overrun. Whenever you overrun opponents, they provoke
       attacks of opportunity if they are knocked prone by your
       overrun.</p><p><strong>Normal</strong>: Creatures knocked prone by your
-      overrun do not provoke an attack of opportunity.</p>
+      overrun do not provoke an attack of opportunity.</p><h3>Combat
+      Trick</h3><p>If you succeed at a combat maneuver check to overrun an
+      opponent, but do not exceed your opponent’s CMD by 5 or more, you can
+      spend 2 stamina points to knock the target prone anyway.</p>
   sources:
     - id: PZO1110
-      pages: 116, 125
+      pages: '125'
+    - id: PZO1131
+      pages: '121'
   tags:
     - Combat
-    - Combat Maneuver
     - Offensive
+    - Combat Maneuver
+    - Combat Trick
 type: feat

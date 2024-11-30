@@ -7,9 +7,9 @@ name: Improved Dirty Trick
 system:
   contextNotes:
     - target: cmb
-      text: +2 to attempt a dirty trick
+      text: +[[2]] and no AoO to attempt a dirty trick
     - target: cmd
-      text: +2 against dirty trick on you
+      text: +[[2]] vs. dirty tricks on you
   description:
     value: >-
       <p><em>You are skilled at pulling dirty tricks on your
@@ -31,7 +31,11 @@ system:
   sources:
     - id: PZO1115
       pages: '162'
+    - id: PZO1131
+      pages: '123'
   tags:
     - Combat
+    - Offensive
+    - Combat Maneuver
     - Combat Trick
 type: feat

@@ -5,6 +5,9 @@ _stats:
 img: systems/pf1/icons/feats/greater-grapple.jpg
 name: Greater Grapple
 system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] on Grapple
   description:
     value: >-
       <p><em>Maintaining a grapple is second nature to
@@ -19,12 +22,20 @@ system:
       opponent), but you are not required to make two checks. You only need to
       succeed at one of these checks to maintain the
       grapple.</p><p><strong>Normal</strong>: Maintaining a grapple is a
-      standard action.</p>
+      standard action.</p><h3>Combat Trick</h3><p>After you take a move action
+      to successfully maintain a grapple, you can spend 5 stamina points before
+      the end of your turn to maintain that grapple as a swift action. This
+      allows you to make up to three grapple checks to maintain a grapple during
+      a round, but you still can’t maintain a grapple until the round after you
+      initiate it.</p>
   sources:
     - id: PZO1110
-      pages: 115, 125
+      pages: '125'
+    - id: PZO1131
+      pages: '121'
   tags:
     - Combat
-    - Combat Maneuver
     - Offensive
+    - Combat Maneuver
+    - Combat Trick
 type: feat

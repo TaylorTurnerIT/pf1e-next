@@ -7,9 +7,9 @@ name: Improved Trip
 system:
   contextNotes:
     - target: cmb
-      text: No AoO from Trip. +2 to Trip.
+      text: +[[2]] and no AoO on Trip.
     - target: cmd
-      text: +2 CMD vs. Trip
+      text: +[[2]] vs. Trip
   description:
     value: >-
       <p><em>You are skilled at sending your opponents to the
@@ -29,8 +29,12 @@ system:
       against that trip attempt increases by that number.</p>
   sources:
     - id: PZO1110
-      pages: 114, 128
+      pages: '128'
+    - id: PZO1131
+      pages: '124'
   tags:
     - Combat
+    - Offensive
+    - Combat Maneuver
     - Combat Trick
 type: feat

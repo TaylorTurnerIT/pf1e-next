@@ -5,6 +5,11 @@ _stats:
 img: systems/pf1/icons/feats/improved-overrrun.jpg
 name: Improved Overrun
 system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] and no AoO to overrun
+    - target: cmd
+      text: +[[2]] vs. overrun
   description:
     value: >-
       <p><em>You are skilled at running down your
@@ -16,12 +21,19 @@ system:
       also receive a +2 bonus to your Combat Maneuver Defense whenever an
       opponent tries to overrun you. Targets of your overrun attempt may not
       chose to avoid you.</p><p><strong>Normal</strong>: You provoke an attack
-      of opportunity when performing an overrun combat maneuver.</p>
+      of opportunity when performing an overrun combat maneuver.</p><h3>Combat
+      Trick</h3><p>When you are the target of an overrun combat maneuver, you
+      can spend a number of stamina points up to your Strength or Dexterity
+      bonus, whichever is greater. Your CMD against that overrun attempt
+      increases by that number.</p>
   sources:
     - id: PZO1110
-      pages: 116, 127
+      pages: '127'
+    - id: PZO1131
+      pages: '123'
   tags:
     - Combat
-    - Combat Maneuver
     - Offensive
+    - Combat Maneuver
+    - Combat Trick
 type: feat

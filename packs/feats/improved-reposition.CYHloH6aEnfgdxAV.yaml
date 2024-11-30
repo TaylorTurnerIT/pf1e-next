@@ -1,0 +1,41 @@
+_id: CYHloH6aEnfgdxAV
+_key: '!items!CYHloH6aEnfgdxAV'
+_stats:
+  coreVersion: '12.331'
+img: icons/magic/time/arrows-circling-pink.webp
+name: Improved Reposition
+system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] and no AoO when repositioning someone
+    - target: cmd
+      text: +[[2]] vs. reposition
+  description:
+    value: >-
+      <p><em>You have learned how to force your enemies to move around the
+      battlefield.</em></p><p><strong>Prerequisites:</strong> Int 13,
+      @UUID[Compendium.pf1.feats.Item.NFxHebU1XhEs5WJh]{Combat
+      Expertise}.</p><p><strong>Benefit:</strong> You do not provoke an attack
+      of opportunity when performing a reposition combat maneuver. In addition,
+      you receive a +2 bonus on checks made to reposition a foe. You also
+      receive a +2 bonus to your Combat Maneuver Defense when an opponent tries
+      to reposition you.</p><p><strong>Normal:</strong> You provoke an attack of
+      opportunity when performing a reposition combat maneuver.</p><h3>Combat
+      Trick</h3><p>You can select this feat even if you don’t meet the ability
+      score prerequisite (Intelligence 13). You gain the benefits of this feat
+      only as long as you have at least 1 stamina point in your stamina pool.
+      When you are the target of a reposition combat maneuver, you can spend a
+      number of stamina points up to your Strength or Dexterity bonus, whichever
+      is greater. Your CMD against that reposition attempt increases by that
+      number.</p>
+  sources:
+    - id: PZO1115
+      pages: '163'
+    - id: PZO1131
+      pages: '123'
+  tags:
+    - Combat
+    - Offensive
+    - Combat Maneuver
+    - Combat Trick
+type: feat

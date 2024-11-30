@@ -5,6 +5,9 @@ _stats:
 img: systems/pf1/icons/feats/greater-bull-rush.jpg
 name: Greater Bull Rush
 system:
+  contextNotes:
+    - target: cmb
+      text: +[[2]] on Bull Rush
   description:
     value: >-
       <p><em>Your bull rush attacks throw enemies off
@@ -16,12 +19,18 @@ system:
       granted by Improved Bull Rush. Whenever you bull rush an opponent, his
       movement provokes attacks of opportunity from all of your allies (but not
       you).</p><p><strong>Normal</strong>: Creatures moved by bull rush do not
-      provoke attacks of opportunity.</p>
+      provoke attacks of opportunity.</p><h3>Combat Trick</h3><p>When you bull
+      rush an opponent, you can spend 5 stamina points to have the opponent’s
+      movement from the bull rush provoke an attack of opportunity from you as
+      well.</p>
   sources:
     - id: PZO1110
-      pages: 116, 125
+      pages: '125'
+    - id: PZO1131
+      pages: '120'
   tags:
     - Combat
-    - Combat Maneuver
     - Offensive
+    - Combat Maneuver
+    - Combat Trick
 type: feat
