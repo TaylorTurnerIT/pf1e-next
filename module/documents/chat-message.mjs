@@ -1,3 +1,6 @@
+/**
+ * Chat Message document extension
+ */
 export class ChatMessagePF extends ChatMessage {
   /** @override */
   async _preCreate(data, context, user) {

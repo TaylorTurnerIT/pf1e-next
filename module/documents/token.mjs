@@ -1,3 +1,6 @@
+/**
+ * Token Document extension
+ */
 export class TokenDocumentPF extends TokenDocument {
   /**
    * @internal

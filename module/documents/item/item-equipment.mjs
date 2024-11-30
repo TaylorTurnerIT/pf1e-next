@@ -213,12 +213,13 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
   }
 
   /**
-   * Retrieve profiency type required by this tem.
+   * Retrieve armor profiency type required by this item.
    *
    * @remarks
    * - Null if no relevant proficiency found. Possibly an error.
    *
    * @type {keyof typeof pf1.config.armorProficiencies | null}
+   * @throws - If used on item that is not an armor or a shield.
    * @since PF1 v10
    */
   get baseArmorProficiency() {

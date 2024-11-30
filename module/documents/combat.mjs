@@ -32,6 +32,9 @@ Hooks.on("getCombatTrackerEntryContext", function addCombatTrackerContextOptions
   });
 });
 
+/**
+ * Combat manager extension
+ */
 export class CombatPF extends Combat {
   /**
    * @override
