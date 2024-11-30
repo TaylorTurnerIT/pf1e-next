@@ -11,7 +11,7 @@ system:
       - Magus
   description:
     value: >-
-      <p>At 2nd level, whenever a magus casts a spell with a range of “touch”
+      <p>At 2nd level, whenever a magus casts a spell with a range of "touch"
       from the magus spell list, he can deliver the spell through any weapon he
       is wielding as part of a melee attack. Instead of the free melee touch
       attack normally allowed to deliver the spell, a magus can make one free

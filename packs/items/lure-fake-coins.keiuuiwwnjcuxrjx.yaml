@@ -8,7 +8,7 @@ system:
   description:
     value: >-
       <p>Among Darklanders, the process of luring surface dwellers into danger
-      is known as “deepbaiting.” This practice is highly refined in kobold
+      is known as "deepbaiting." This practice is highly refined in kobold
       culture, and requires a substantial amount of psychological subtlety. Many
       kobold trappers use physical lures to draw victims into such ambushes.
       These lures are most often replica items, chosen to appeal to the intended
@@ -18,7 +18,7 @@ system:
       rough-hewn discs of metal are covered in highly reflective, gold-colored
       plating, which catches the light and causes them to shimmer. At a distance
       greater than 5 feet, fake coins require a DC 20 Sense Motive check to
-      identify. However, because these “coins” aren’t molded and have no
+      identify. However, because these "coins" aren’t molded and have no
       embellishment on either side, any creature within 5 feet can clearly
       identify them as spurious.</p>
   equipped: false

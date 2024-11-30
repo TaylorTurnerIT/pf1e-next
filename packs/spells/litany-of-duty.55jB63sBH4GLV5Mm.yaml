@@ -31,7 +31,7 @@ system:
       enchantment effects for 1 round. You can use this spell to reroll only a
       saving throw that you failed within the past round. While subject to this
       spell, the target cannot be the target of another spell that has the word
-      “litany” in the title.</p>
+      "litany" in the title.</p>
   descriptors:
     - lawful
   learnedAt:

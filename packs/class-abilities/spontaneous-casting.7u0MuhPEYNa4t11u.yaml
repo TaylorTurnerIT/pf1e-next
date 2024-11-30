@@ -14,9 +14,9 @@ system:
       stored spell energy into healing spells that he did not prepare ahead of
       time. The warpriest can expend any prepared spell that isn’t an orison to
       cast any cure spell of the same spell level or lower. A cure spell is any
-      spell with “cure” in its name.<p>An evil warpriest (or a neutral warpriest
+      spell with "cure" in its name.<p>An evil warpriest (or a neutral warpriest
       of an evil deity) can’t convert spells to cure spells, but can convert
-      them to inflict spells. An inflict spell is any spell with “inflict” in
+      them to inflict spells. An inflict spell is any spell with "inflict" in
       its name.<p>A warpriest that is neither good nor evil and whose deity is
       neither good nor evil chooses whether he can convert spells into either
       cure spells or inflict spells. Once this choice is made, it cannot be

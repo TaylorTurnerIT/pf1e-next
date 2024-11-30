@@ -33,7 +33,7 @@ system:
       <p>By uttering this litany, you cause one creature to take the average
       result of its next attack roll, saving throw, skill check, or ability
       check. While subject to this spell, the target cannot be the target of
-      another spell that has the word “litany” in the title.</p>
+      another spell that has the word "litany" in the title.</p>
   learnedAt:
     class:
       inquisitor: 4

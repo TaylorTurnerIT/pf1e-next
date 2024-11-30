@@ -15,7 +15,7 @@ system:
       substances such as alchemist’s fire and smokesticks, but also of
       fashioning magical potion-like extracts in which they can store spell
       effects. In effect, an alchemist prepares his spells by mixing ingredients
-      into a number of extracts, and then “casts” his spells by drinking the
+      into a number of extracts, and then "casts" his spells by drinking the
       extract. When an alchemist creates an extract or bomb, he infuses the
       concoction with a tiny fraction of his own magical power—this enables the
       creation of powerful effects, but also binds the effects to the
@@ -42,7 +42,7 @@ system:
       magical aura. An extract immediately becomes inert if it leaves the
       alchemist’s possession, reactivating as soon as it returns to his
       keeping—an alchemist cannot normally pass out his extracts for allies to
-      use (but see the “infusion” discovery below). An extract, once created,
+      use (but see the "infusion" discovery below). An extract, once created,
       remains potent for 1 day before losing its magic, so an alchemist must
       re-prepare his extracts every day. Mixing an extract takes 1 minute of
       work—most alchemists prepare many extracts at the start of the day or just
@@ -53,7 +53,7 @@ system:
       determines what extracts he can create. An alchemist can utilize
       spell-trigger items if the spell appears on his formuale list, but not
       spell-completion items (unless he uses Use Magic Device to do so). An
-      extract is “cast” by drinking it, as if imbibing a potion—the effects of
+      extract is "cast" by drinking it, as if imbibing a potion—the effects of
       an extract exactly duplicate the spell upon which its formula is based,
       save that the spell always affects only the drinking alchemist. An
       alchemist can draw and drink an extract as a standard action. The

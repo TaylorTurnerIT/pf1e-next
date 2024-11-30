@@ -15,7 +15,7 @@ system:
       <p>Choose an energy type from the following: acid, cold, fire, or
       electricity. While raging, the barbarian gains resistance 5 against the
       chosen energy type and a +1 natural armor bonus.</p><p>The middle blood
-      rage power (the one without “lesser” or “greater” in the title) can be
+      rage power (the one without "lesser" or "greater" in the title) can be
       taken only by a barbarian of 6th level or higher who already has the
       lesser blood rage power of its group.</p>
   subType: classFeat

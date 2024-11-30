@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p>A druid can channel stored spell energy into summoning spells that she
-      hasn’t prepared ahead of time. She can “lose” a prepared spell in order to
+      hasn’t prepared ahead of time. She can "lose" a prepared spell in order to
       cast any <em>summon nature’s ally</em> spell of the same level or
       lower.</p>
   sources:

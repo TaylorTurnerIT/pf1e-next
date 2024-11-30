@@ -11,10 +11,10 @@ system:
   description:
     value: >-
       <p>Your knowledge of the secret history of the world has unveiled the
-      mysterious symbols that govern reality. You can cast any “symbol” spell
+      mysterious symbols that govern reality. You can cast any "symbol" spell
       using a spell slot of the appropriate level, even if the spell is not on
       your list of spells known. A symbol spell is any spell with the word
-      “symbol” in its name.</p>
+      "symbol" in its name.</p>
 
       <p>You must be at least 11th level to select this revelation.</p>
   subType: classFeat

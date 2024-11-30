@@ -32,7 +32,7 @@ system:
     value: >-
       <p>You point out your target’s faults and failures, staggering the target
       for 1 round. While subject to this spell, the target cannot be the target
-      of another spell that has the word “litany” in the title.</p>
+      of another spell that has the word "litany" in the title.</p>
   descriptors:
     - languageDependent
   learnedAt:

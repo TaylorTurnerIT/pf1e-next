@@ -39,7 +39,7 @@ system:
       also sickened for 1 round. If this spell targets a nonchaotic creature (or
       one that lacks the chaotic subtype), it has no effect and the spell is
       wasted. While subject to this spell, the target cannot be the target of
-      another spell that has the word “litany” in the title.</p>
+      another spell that has the word "litany" in the title.</p>
   descriptors:
     - lawful
     - languageDependent

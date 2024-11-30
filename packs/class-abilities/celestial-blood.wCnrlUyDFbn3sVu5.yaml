@@ -13,8 +13,8 @@ system:
   description:
     value: >-
       <p>While raging, the barbarian gains resistance 5 to acid and
-      cold.</p><p>The middle blood rage power (the one without “lesser” or
-      “greater” in the title) can be taken only by a barbarian of 6th level or
+      cold.</p><p>The middle blood rage power (the one without "lesser" or
+      "greater" in the title) can be taken only by a barbarian of 6th level or
       higher who already has the lesser blood rage power of its group.</p>
   subType: classFeat
   tags:

@@ -178,7 +178,7 @@ results:
       A random number of creatures not to exceed the event’s CR become confused
       unless they succeed at a Will save (DC = 10 + CR). For each affected
       creature, this effect persists until that creature’s confusion effect
-      results in “act normally,” at which point the effect ends for the
+      results in "act normally," at which point the effect ends for the
       creature. This is a mind-affecting effect.
     type: text
     weight: 1
@@ -218,7 +218,7 @@ results:
       - 88
     text: >-
       Choose two random creatures in the area, then randomly pick one to be the
-      “wielder” and one to be the “target.” Roll on the rod of wonder table
+      "wielder" and one to be the "target." Roll on the rod of wonder table
       (Core Rulebook 489) to determine what sort of strange effect occurs
       between these two creatures.
     type: text

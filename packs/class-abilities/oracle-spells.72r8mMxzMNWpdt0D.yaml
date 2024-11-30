@@ -33,7 +33,7 @@ system:
       are fixed.</p><p>In addition to the spells gained by oracles as they gain
       levels, each oracle also adds all of either the cure spells or the inflict
       spells to her list of spells known (cure spells include all spells with
-      “cure” in the name, inflict spells include all spells with “inflict” in
+      "cure" in the name, inflict spells include all spells with "inflict" in
       the name). These spells are added as soon as the oracle is capable of
       casting them. This choice is made when the oracle gains her first level
       and cannot be changed.</p><p>Unlike a cleric, an oracle need not prepare
