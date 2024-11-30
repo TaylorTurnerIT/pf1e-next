@@ -33,6 +33,8 @@ system:
       type: racial
   creatureSubtypes:
     - munavri
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>–2 Strength, +4 Dexterity,

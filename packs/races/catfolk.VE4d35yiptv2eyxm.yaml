@@ -33,6 +33,8 @@ system:
       type: racial
   creatureSubtypes:
     - catfolk
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

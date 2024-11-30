@@ -32,6 +32,8 @@ system:
       text: +[[2]] Racial vs. Shadow Subschool
   creatureSubtypes:
     - wayang
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

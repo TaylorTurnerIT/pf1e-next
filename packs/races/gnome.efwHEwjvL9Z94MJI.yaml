@@ -32,6 +32,8 @@ system:
       text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
   creatureSubtypes:
     - gnome
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

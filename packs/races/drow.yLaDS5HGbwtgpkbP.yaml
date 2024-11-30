@@ -30,6 +30,8 @@ system:
         Immune to Magic Sleep
   creatureSubtypes:
     - elf
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

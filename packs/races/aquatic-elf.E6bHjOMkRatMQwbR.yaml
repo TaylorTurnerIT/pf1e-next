@@ -35,6 +35,8 @@ system:
   creatureSubtypes:
     - elf
     - aquatic
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

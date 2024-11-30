@@ -25,6 +25,8 @@ system:
       type: racial
   creatureSubtypes:
     - orc
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

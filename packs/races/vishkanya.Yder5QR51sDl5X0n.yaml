@@ -36,6 +36,8 @@ system:
       text: +[[@attributes.hd.total]] Racial vs Poison
   creatureSubtypes:
     - vishkanya
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

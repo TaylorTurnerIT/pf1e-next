@@ -34,6 +34,8 @@ system:
       text: +[[2]] Racial vs. Reptiles
   creatureSubtypes:
     - Nagaji
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

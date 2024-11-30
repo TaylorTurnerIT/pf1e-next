@@ -33,6 +33,8 @@ system:
       type: racial
   creatureSubtypes:
     - Tengu
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score

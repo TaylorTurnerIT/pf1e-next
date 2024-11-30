@@ -48,6 +48,8 @@ system:
       text: +[[1]] vs. Reptilian and Dwarf
   creatureSubtypes:
     - gnome
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

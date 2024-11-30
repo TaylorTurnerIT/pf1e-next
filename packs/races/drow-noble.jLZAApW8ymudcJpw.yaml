@@ -31,6 +31,11 @@ system:
       formula: '2'
       target: wis
       type: racial
+    - _id: MXFE8R4X
+      formula: 11 + @details.level.value
+      operator: set
+      target: spellResist
+      type: racial
   contextNotes:
     - target: allSavingThrows
       text: |-
@@ -38,6 +43,8 @@ system:
         Immune to Magic Sleep
   creatureSubtypes:
     - elf
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

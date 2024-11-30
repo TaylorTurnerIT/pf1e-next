@@ -28,6 +28,8 @@ system:
         -[[2]] Racial vs Enchantment Effects (aboleths)
   creatureSubtypes:
     - aquatic
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

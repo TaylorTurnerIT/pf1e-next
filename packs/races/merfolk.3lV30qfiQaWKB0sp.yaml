@@ -27,6 +27,8 @@ system:
     swm: true
   creatureSubtypes:
     - aquatic
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

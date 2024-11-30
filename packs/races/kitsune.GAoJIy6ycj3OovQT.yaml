@@ -26,6 +26,8 @@ system:
   creatureSubtypes:
     - shapechanger
     - kitsune
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

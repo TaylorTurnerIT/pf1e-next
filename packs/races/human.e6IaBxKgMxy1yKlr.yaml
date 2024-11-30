@@ -17,6 +17,8 @@ system:
       type: untyped
   creatureSubtypes:
     - human
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

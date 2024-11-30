@@ -23,6 +23,8 @@ system:
   creatureSubtypes:
     - human
     - elf
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

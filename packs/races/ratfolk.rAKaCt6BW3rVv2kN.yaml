@@ -32,6 +32,8 @@ system:
       text: +[[4]] to Influence Rodents
   creatureSubtypes:
     - ratfolk
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

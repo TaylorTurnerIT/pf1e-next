@@ -24,6 +24,8 @@ system:
       text: +[[4]] Racial in Marshes and Forested Areas
   creatureSubtypes:
     - grippli
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

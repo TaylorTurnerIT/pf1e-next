@@ -29,6 +29,8 @@ system:
       type: racial
   creatureSubtypes:
     - Dhampir
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

@@ -29,6 +29,8 @@ system:
       text: +[[4]] Racial vs Bull Rush and Trip while on ground
   creatureSubtypes:
     - dwarf
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

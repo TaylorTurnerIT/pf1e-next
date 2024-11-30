@@ -25,6 +25,8 @@ system:
       type: base
   creatureSubtypes:
     - changeling
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

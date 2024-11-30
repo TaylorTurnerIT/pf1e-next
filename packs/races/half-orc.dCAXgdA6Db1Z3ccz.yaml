@@ -14,6 +14,8 @@ system:
   creatureSubtypes:
     - human
     - orc
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

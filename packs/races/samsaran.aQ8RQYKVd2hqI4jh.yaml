@@ -21,6 +21,8 @@ system:
       type: racial
   creatureSubtypes:
     - samsaran
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

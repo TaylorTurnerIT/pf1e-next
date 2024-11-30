@@ -40,6 +40,8 @@ system:
       text: +[[2]] Racial vs Fear
   creatureSubtypes:
     - halfling
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Starting

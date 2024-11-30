@@ -28,6 +28,8 @@ system:
       text: +[[4]] Racial vs. Apes and Monkeys
   creatureSubtypes:
     - Orang-Pendak
+  creatureTypes:
+    - humanoid
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
