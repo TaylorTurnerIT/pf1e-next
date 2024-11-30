@@ -46,6 +46,7 @@ system:
       as you would a normal crossbow of the same size. However, you must fire
       the weapon with two hands in order to use the reloading lever, and you
       must use two hands to load a new case of bolts.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

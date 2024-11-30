@@ -40,6 +40,7 @@ system:
       can be wielded like a standard spear (though it isn't balanced for
       throwing), or it can be used as a double weapon, alternately thrusting and
       bashing.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

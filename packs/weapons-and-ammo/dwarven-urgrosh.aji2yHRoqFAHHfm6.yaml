@@ -42,6 +42,7 @@ system:
       the other becomes the off-hand weapon. If you use an urgrosh against a
       charging character, the spear head is the part of the weapon that deals
       damage. Dwarves treat dwarven urgroshes as martial weapons.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

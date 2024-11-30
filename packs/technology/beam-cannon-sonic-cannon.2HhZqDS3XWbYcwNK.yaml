@@ -103,6 +103,7 @@ system:
       <strong>Cost</strong> 29,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
+  hands: 2
   hardness: 10
   hp:
     base: 10

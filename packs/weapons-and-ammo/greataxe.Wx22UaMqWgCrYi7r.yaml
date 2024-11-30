@@ -38,6 +38,7 @@ system:
       one hand. The head may have one blade or two, and may be "bearded"
       (meaning hooked or trailing at the bottom) to increase cleaving power and
       help pull down enemy shields. The haft is usually 3 to 4 feet long.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

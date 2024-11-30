@@ -38,6 +38,7 @@ system:
       cutting through wooden weapons. If you are proficient with this weapon,
       you gain a +4 bonus on any sunder attempts made against weapons with a
       wooden haft; otherwise you may use this sword as a bastard sword.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -37,6 +37,7 @@ system:
       the size of a large fist. By adjusting the slack of the chain, the weapon
       can be used either with or without reach. Changing between using it as a
       normal weapon and a reach weapon is a move action.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

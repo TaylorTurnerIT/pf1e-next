@@ -47,6 +47,7 @@ system:
       Strength, apply it to damage rolls when you use a longbow. You can apply
       your Strength modifier to damage rolls when you use a composite longbow,
       but not a regular longbow. A longbow fires arrows.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

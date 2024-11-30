@@ -65,6 +65,7 @@ system:
       50 feet of hemp rope. The weight can be reduced by using shorter or
       lighter rope. If you are not proficient with a harpoon, treat it like a
       spear.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

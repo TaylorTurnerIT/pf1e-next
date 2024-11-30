@@ -83,6 +83,7 @@ system:
       fire damage, and all creatures within a 20-foot radius take 3d6 points of
       fire damage (Reflex DC 20 for half ). Any creatures who take damage must
       succeed at a DC 20 Reflex save or catch on fire.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

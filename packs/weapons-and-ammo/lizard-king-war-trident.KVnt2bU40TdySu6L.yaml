@@ -68,6 +68,7 @@ system:
       feat as a bonus feat. A war trident is worth 20 gp, although most are
       masterwork and many are inlaid with precious metals and fetch higher
       prices.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

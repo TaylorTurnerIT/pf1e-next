@@ -32,6 +32,7 @@ system:
       <p>This stubby-looking crossbow has a cup-like attachment rather than a
       groove for a bolt. It is designed to launch splash weapons. Loading a
       launching crossbow is a full-round action.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

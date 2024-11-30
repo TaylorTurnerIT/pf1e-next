@@ -37,6 +37,7 @@ system:
       <p>A two-bladed sword is a double weapon-twin blades extend from either
       side of a central, short haft, allowing the wielder to attack with
       graceful but deadly flourishes.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

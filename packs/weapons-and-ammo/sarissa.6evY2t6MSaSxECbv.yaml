@@ -46,6 +46,7 @@ system:
       with the sarissa until your next turn. While you carry the sarissa pointed
       upward (typical for overland movement), you threaten only squares in the
       sarissa's reach in a cone pointed upward.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

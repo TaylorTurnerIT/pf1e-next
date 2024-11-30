@@ -39,6 +39,7 @@ system:
       flexibility than a normal staff and allowing the weapon to be swung
       rapidly to create a defensive block, wrap and catch weapons, or harness
       momentum via a whipping motion for powerful strikes.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

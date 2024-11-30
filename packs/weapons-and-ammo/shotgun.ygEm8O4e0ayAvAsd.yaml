@@ -52,6 +52,7 @@ system:
 
       <p>A shotgun uses metal cartridges (loaded with either a bullet or
       pellets) as ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -63,6 +63,7 @@ system:
       beneath the crosspiece. A successful hit with the spear injects the liquid
       contents of the container (typically poison or a potion) into the target.
       Refilling a syringe spear takes 1 minute.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

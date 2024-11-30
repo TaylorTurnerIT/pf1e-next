@@ -40,6 +40,7 @@ system:
       weapon, you receive a -2 penalty on attack rolls with it, but when you
       make attacks of opportunity provoked by movement, you receive a +2 bonus
       on attack rolls instead of the penalty.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

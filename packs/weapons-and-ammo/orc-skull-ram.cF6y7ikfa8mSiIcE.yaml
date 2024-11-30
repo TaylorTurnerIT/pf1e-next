@@ -39,6 +39,7 @@ system:
       ram's head out of a large skull. On a successful critical hit with a skull
       ram, you can attempt a combat maneuver check to bull rush your opponent as
       a free action.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

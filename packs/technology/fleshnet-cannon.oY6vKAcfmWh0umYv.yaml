@@ -66,6 +66,7 @@ system:
       <strong>Cost</strong> 1,500
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, nanotech lab</p>
+  hands: 2
   hardness: 10
   hp:
     base: 10

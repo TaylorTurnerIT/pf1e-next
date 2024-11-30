@@ -42,6 +42,7 @@ system:
     value: >-
       <p>This polished rosewood bow is studded with thorns and tiny flowers;
       treat it as a shortbow.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

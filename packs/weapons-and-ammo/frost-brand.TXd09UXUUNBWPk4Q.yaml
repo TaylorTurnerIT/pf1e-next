@@ -73,6 +73,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk]{protection from
       energy}; <strong>Cost</strong> 27,375 gp</p>
   enh: 3
+  hands: 2
   hardness: 10
   held: 2h
   hp:

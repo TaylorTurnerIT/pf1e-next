@@ -39,6 +39,7 @@ system:
       bone. Often a weapon of convenience for commoners, the pickaxe is also a
       favorite among brutes and thugs who value the intimidation factor afforded
       by the immense weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

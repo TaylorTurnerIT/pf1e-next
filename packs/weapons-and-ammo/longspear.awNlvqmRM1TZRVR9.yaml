@@ -34,6 +34,7 @@ system:
     - Longspear
   description:
     value: <p>A longspear is about 8 feet in length.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -50,6 +50,7 @@ system:
       magazine.</p>
 
       <p>Like most machine guns, it is only capable of automatic fire.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

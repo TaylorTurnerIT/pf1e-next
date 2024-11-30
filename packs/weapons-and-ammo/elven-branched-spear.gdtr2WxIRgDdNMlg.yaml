@@ -42,6 +42,7 @@ system:
       of your Strength modifier on attack rolls with an elven branched spear
       sized for you, even though it isn't a light weapon. Elves treat elven
       branched spears as martial weapons.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

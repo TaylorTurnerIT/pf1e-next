@@ -39,6 +39,7 @@ system:
       crudely fashioned-often from metal torn from previous victims' weapons and
       armor. Despite their poor workmanship, the rarity and peril involved in
       getting ogre hooks make such items quite valuable.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

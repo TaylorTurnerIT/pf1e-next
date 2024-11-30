@@ -39,6 +39,7 @@ system:
       the wielder can whip the kama about to disarm or trip opponents.
       Furthermore, if one of the weapons is dropped, the wielder can retrieve it
       as a free action by pulling on the chain.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -49,6 +49,7 @@ system:
       fire lance is always treated as having the broken condition for the
       purpose of determining the effects of a misfire. A fire lance uses a
       javelin and 2 doses of black powder as ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

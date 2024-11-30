@@ -58,6 +58,7 @@ system:
       and the axe are considered broken. An axe musket uses either a bullet and
       a single dose of black powder or an alchemical cartridge as
       ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

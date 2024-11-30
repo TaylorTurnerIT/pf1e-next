@@ -39,6 +39,7 @@ system:
       counterbalances its weight. If your Strength is less than 19 (or 17 for a
       Small or smaller butchering axe), you take a -2 penalty on attacks with
       it, as you're unable to maneuver its daunting size and weight.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

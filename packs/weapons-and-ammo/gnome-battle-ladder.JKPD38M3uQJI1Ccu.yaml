@@ -37,6 +37,7 @@ system:
       Fighting with a battle ladder is like fighting with a quarterstaff, except
       that the spaces in the ladder can be used to entangle limbs, granting the
       ladder the trip weapon feature.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

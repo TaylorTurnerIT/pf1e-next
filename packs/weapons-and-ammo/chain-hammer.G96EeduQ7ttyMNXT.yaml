@@ -71,6 +71,7 @@ system:
       maximum throwing range is 10 feet. Dwarf rangers are fond of using
       chain-hammers, often using a locked gauntlet to make sure one of the
       hammers remains secure.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

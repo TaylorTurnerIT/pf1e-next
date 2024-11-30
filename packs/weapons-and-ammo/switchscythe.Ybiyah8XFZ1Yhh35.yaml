@@ -44,6 +44,7 @@ system:
       disguise is ruined when the weapon is opened and must be reapplied to hide
       the weapon again. Any effects that apply to a scythe also apply to a
       switchscythe.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -40,6 +40,7 @@ system:
       bonus. While the blade is spinning, you gain a +2 bonus on damage rolls
       with the weapon. When the blade is not spinning, treat this weapon as a
       glaive.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -41,6 +41,7 @@ system:
       chain, often spiked, with a hook at the end. The hook and chain may be
       used to make trip attacks. If your trip attack fails by 10 or more, you
       may drop the chain spear to avoid being knocked prone.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -41,6 +41,7 @@ system:
       to apply your Dexterity modifier instead of your Strength modifier on
       attack rolls with an elven curve blade that is sized for you, even though
       it isn't a light weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

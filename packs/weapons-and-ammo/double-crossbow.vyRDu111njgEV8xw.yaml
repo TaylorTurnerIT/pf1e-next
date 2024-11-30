@@ -47,6 +47,7 @@ system:
       feat reduces this to a move action. Crossbow Mastery (<em>Advanced
       Player's Guide</em>) allows you to reload both bolts as a move action. A
       double crossbow fires crossbow bolts.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

@@ -39,6 +39,7 @@ system:
       block and parry. When fighting defensively or with full defense, this
       weapon gives you a +1 shield bonus to AC. A mounted opponent hit by a bill
       takes a -1 penalty on his Ride check to stay mounted.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -38,6 +38,7 @@ system:
       <p>The head of this wooden Stone Age polearm is edged with jagged bits of
       obsidian, glass, teeth, or similar materials. The wide head serves well
       for both piercing and slashing attacks.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

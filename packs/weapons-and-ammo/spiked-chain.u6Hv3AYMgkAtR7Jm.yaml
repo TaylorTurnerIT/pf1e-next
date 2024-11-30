@@ -38,6 +38,7 @@ system:
       feat to apply your Dexterity modifier instead of your Strength modifier to
       attack rolls with a spiked chain sized for you, even though it isn't a
       light weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

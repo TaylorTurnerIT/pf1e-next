@@ -47,6 +47,7 @@ system:
       hornbows are composite bows and can be modified to benefit from high
       Strength scores in the same way as other composite bows. Any effect that
       applies to both longbows and shortbows also applies to hornbows.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

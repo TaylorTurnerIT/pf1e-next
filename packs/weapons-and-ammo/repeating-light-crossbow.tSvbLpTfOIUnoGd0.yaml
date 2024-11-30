@@ -43,6 +43,7 @@ system:
       light crossbow instead of a heavy crossbow. Its significantly lighter
       construction and pull make it both more portable and more useful to those
       who rely on stealth or speed.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

@@ -40,6 +40,7 @@ system:
       greatclub. Inserting a thunderstone into the weapon's compartment is a
       standard action, and powers the weapon for 24 hours, after which the
       thunderstone is consumed.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

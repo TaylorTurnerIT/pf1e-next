@@ -76,6 +76,7 @@ system:
       as a normal two-handed weapon and without the danger of being knocked
       prone, but takes the normal penalty for firing an inappropriately sized
       weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

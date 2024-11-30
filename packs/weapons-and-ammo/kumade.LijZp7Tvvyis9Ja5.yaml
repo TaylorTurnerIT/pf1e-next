@@ -38,6 +38,7 @@ system:
       pole topped with a metal claw. The rake head doubles as a grappling hook.
       When a kumade is secured to a surface, such as a rafter or window sill,
       its handle can be climbed as a 5-foot length of rope.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

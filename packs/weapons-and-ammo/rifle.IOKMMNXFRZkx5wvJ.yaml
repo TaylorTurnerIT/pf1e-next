@@ -53,6 +53,7 @@ system:
       more accuracy than early long-bore firearms.</p>
 
       <p>A rifle uses metal cartridges as ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

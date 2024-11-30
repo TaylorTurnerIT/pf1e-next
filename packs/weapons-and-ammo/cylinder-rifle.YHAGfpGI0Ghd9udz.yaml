@@ -63,6 +63,7 @@ system:
       of the number of slots being loaded. The
       @Compendium[pf1.feats.11ClnanF4PdEPd9g]{Rapid Reload} feat reduces this to
       a single full-round action.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

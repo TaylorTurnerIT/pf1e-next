@@ -41,6 +41,7 @@ system:
       does many types of damage. The type of damage it deals depends on how it
       is wielded, with the spade side able to bludgeon and slash and the
       crescent side able to slash and pierce.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

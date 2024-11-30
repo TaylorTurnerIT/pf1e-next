@@ -39,6 +39,7 @@ system:
       the hammer head is slightly blunter and the spike is stouter and more
       hooked. You primarily attack with the spike. You gain a +2 bonus on combat
       maneuver checks to sunder medium or heavy armor with a bec de corbin.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

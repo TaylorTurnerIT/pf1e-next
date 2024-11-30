@@ -40,6 +40,7 @@ system:
       point. The blade is often very long, sometimes almost as long as the haft.
       You gain a +2 bonus to your CMD to resist sunder attempts made against a
       bardiche.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

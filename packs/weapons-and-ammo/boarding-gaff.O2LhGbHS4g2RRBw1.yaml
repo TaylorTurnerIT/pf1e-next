@@ -38,6 +38,7 @@ system:
       fish. Pirates often add extra, heavier hooks to both ends of boarding
       gaffs to assist with boarding actions, giving the weapon its common name.
       A boarding gaff can also be used for fishing.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -51,6 +51,7 @@ system:
       bow. All reflex bows are composite bows and can be modified to benefit
       from high Strength scores in the same way as composite bows. Effects that
       apply to both longbows and shortbows also apply to reflex bows.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

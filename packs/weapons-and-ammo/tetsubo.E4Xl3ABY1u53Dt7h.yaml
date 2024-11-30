@@ -38,6 +38,7 @@ system:
       long, slender length of wood or metal whose upper half is shod with a
       thick sheet of studded iron. The iron gives added weight and strength to
       the club, while the studs are designed to crack helmets and armor.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

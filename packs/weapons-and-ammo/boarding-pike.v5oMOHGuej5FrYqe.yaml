@@ -41,6 +41,7 @@ system:
       mainly used defensively, to repel boarding actions. The pikes are kept in
       brackets around the mast, so sailors can quickly grab pikes and brace them
       against the gunwale to repel boarders.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

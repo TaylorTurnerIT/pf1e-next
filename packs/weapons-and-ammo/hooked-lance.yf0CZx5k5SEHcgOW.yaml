@@ -38,6 +38,7 @@ system:
       the head that is used to snag the clothing and armor of opponents. A
       hooked lance, unlike a lance, can't be wielded in one hand while mounted
       and doesn't deal extra damage if used while mounted.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

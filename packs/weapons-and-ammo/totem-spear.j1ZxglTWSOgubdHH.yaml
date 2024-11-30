@@ -40,6 +40,7 @@ system:
       shovel-like heads of these broad spears are decorated with variously
       oriented hollows. In addition to its use as a weapon, a totem spear can be
       played using the Perform (wind instrument) skill.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

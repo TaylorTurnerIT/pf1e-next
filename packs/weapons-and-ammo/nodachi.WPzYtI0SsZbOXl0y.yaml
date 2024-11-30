@@ -39,6 +39,7 @@ system:
       4-foot-long blade at one end. It is predominantly used by ground troops to
       attack mounted warriors, and can be used to hack riders from their mounts
       or set to receive a charge.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

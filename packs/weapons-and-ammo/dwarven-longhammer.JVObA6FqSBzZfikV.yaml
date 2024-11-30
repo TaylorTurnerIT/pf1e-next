@@ -37,6 +37,7 @@ system:
       <p>These heavy-headed bludgeons are often carved or cast with monstrous
       faces or drilled with tiny holes to create a menacing whistling as they
       are swung through the air.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

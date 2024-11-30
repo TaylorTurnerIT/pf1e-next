@@ -46,6 +46,7 @@ system:
       precisely than other muskets but is slightly less damaging on a critical
       hit. It can fire only dragoon cartridges or specially modified <em>mage
       shot</em>.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

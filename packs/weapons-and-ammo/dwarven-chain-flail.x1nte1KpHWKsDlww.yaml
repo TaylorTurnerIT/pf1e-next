@@ -38,6 +38,7 @@ system:
       <p>By adjusting the slack of the chain, the weapon can be used either with
       or without reach. Changing between using it as a normal weapon and a reach
       weapon is a <em>move action</em>.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

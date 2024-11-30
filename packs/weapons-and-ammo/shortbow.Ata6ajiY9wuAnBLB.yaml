@@ -44,6 +44,7 @@ system:
       to damage rolls when you use a shortbow. If you have a bonus for high
       Strength, you can apply it to damage rolls when you use a composite
       shortbow, but not a regular shortbow. A shortbow fires arrows.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

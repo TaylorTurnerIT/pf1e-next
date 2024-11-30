@@ -52,6 +52,7 @@ system:
       <p>This long-barreled firearm has a much greater range than a pistol. A
       musket uses either a bullet and 1 dose of black powder or a single
       alchemical cartridge as its ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

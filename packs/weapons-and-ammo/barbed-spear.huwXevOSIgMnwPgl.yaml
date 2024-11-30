@@ -47,6 +47,7 @@ system:
       may not work against unusual opponents. A barbed spear that embeds its
       caltrop-like head into a target's foot gains the broken condition, and
       can't be used as a weapon until it's repaired.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

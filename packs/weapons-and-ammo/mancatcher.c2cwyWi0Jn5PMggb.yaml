@@ -44,6 +44,7 @@ system:
       a move or damage grapple action against him. The mancatcher has hardness
       10 and 5 hit points; breaking it requires a DC 26 Strength check. If you
       drop the mancatcher, the target can free himself as a standard action.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

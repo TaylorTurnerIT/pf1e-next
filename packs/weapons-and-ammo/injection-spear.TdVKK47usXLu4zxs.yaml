@@ -41,6 +41,7 @@ system:
       spear but cannot trigger the injection. An injection spear is otherwise
       identical to a normal spear, save that it cannot be thrown, weighs 8
       pounds, cannot be used to brace, and costs 60 gp.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

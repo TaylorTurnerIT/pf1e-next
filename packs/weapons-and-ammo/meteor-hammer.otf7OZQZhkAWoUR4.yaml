@@ -41,6 +41,7 @@ system:
       double weapon, while in fortress mode you cannot use it as a double weapon
       but gain reach and a +1 shield bonus to AC. Switching between these two
       modes is a free action decided at the start of your turn.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

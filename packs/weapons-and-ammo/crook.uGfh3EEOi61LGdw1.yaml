@@ -37,6 +37,7 @@ system:
       using a crook, you can ignore the penalty for not having two hands free
       when making a combat maneuver check to initiate a grapple against a
       creature you threaten.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

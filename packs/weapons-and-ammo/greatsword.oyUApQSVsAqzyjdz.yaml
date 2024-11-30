@@ -36,6 +36,7 @@ system:
     value: >-
       <p>This immense two-handed sword is about 5 feet in length. A greatsword
       may have a dulled lower blade that can be gripped.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

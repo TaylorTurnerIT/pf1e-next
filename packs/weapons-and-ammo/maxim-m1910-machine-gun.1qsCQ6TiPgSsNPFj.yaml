@@ -62,6 +62,7 @@ system:
 
       <p>The armored shield provides cover when firing the weapon from the prone
       position.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

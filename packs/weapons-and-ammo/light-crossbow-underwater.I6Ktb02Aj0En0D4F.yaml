@@ -42,6 +42,7 @@ system:
       above water, and can be used underwater. When fired underwater, the
       crossbow has a range increment of 20 feet. Anyone proficient with a normal
       light crossbow can use an underwater light crossbow.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

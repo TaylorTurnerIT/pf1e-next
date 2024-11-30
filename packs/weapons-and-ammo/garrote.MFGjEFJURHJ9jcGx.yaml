@@ -49,6 +49,7 @@ system:
       on page 108). Any round you do not maintain the choke, your opponent can
       take a breath and restart when he has to begin making Constitution
       checks.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

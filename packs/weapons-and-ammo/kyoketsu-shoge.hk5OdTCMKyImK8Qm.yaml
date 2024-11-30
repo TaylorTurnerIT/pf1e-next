@@ -40,6 +40,7 @@ system:
       The blade can be used as an off-handed melee weapon or thrown like a
       dagger, while the rope and circlet can be whipped around and swung at
       opponents as a bludgeoning reach weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

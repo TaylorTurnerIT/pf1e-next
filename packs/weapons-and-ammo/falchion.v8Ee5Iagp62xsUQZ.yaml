@@ -37,6 +37,7 @@ system:
       <p>This sword has one curved, sharp edge like a scimitar, with the back
       edge unsharpened and either flat or slightly curved. Its weight is greater
       toward the end, making it better for chopping rather than stabbing.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

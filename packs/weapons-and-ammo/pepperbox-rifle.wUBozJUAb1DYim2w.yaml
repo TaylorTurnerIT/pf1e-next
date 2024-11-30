@@ -50,6 +50,7 @@ system:
       <p>The four barrels of this rifle are set into a turnable housing that can
       be quickly rotated by hand (a free action) between shots. A pepperbox
       rifle uses metal cartridges as ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

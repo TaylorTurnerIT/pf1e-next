@@ -37,6 +37,7 @@ system:
       you can't wield it with one hand. It may be ornate and carved, reinforced
       with metal, or a simple branch from a tree. Like simple clubs, greatclubs
       have many names, such as cudgels, bludgeons, shillelaghs, and more.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

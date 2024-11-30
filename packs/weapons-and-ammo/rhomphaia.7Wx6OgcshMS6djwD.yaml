@@ -38,6 +38,7 @@ system:
       <p>This Bronze Age weapon is an early polearm consisting of a long,
       single-edged blade attached to a sturdy staff, sometimes slightly curved.
       It serves as both a cutting and a thrusting weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -37,6 +37,7 @@ system:
       <p>Like a glaive, the fauchard is a curved blade at the end of a pole.
       However, the cutting edge of a fauchard is along the concave side, like
       that of a sickle or scythe.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

@@ -37,6 +37,7 @@ system:
       <p>This polearm combines the blade of a glaive with a wicked hook. A
       mounted opponent hit by a glaive-guisarme takes a -2 penalty on her Ride
       check to stay mounted.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

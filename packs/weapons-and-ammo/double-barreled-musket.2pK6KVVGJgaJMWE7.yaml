@@ -72,6 +72,7 @@ system:
       penalty on each shot. Each barrel of a double-barreled musket uses either
       a bullet and 1 dose of black powder or a single alchemical cartridge as
       ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

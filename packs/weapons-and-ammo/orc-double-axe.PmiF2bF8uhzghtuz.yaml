@@ -42,6 +42,7 @@ system:
       must hold an orc double axe in the middle of its haft, and utilize a
       weaving, slashing fighting style more akin to that of a quarterstaff than
       to that of a greataxe or battleaxe.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

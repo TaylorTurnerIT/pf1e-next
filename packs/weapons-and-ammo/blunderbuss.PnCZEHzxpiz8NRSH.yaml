@@ -54,6 +54,7 @@ system:
       has a 10-foot range increment when firing a bullet. A blunderbuss uses a
       bullet or pellets and a single dose of black powder or a single alchemical
       cartridge as ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

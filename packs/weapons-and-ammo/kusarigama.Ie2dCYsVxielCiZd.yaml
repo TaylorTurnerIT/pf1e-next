@@ -40,6 +40,7 @@ system:
       at high speeds and then smashed into the opponent, or used to tangle an
       opponent's sword or spear, allowing the wielder to then attack with the
       sickle.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

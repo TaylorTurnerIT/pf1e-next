@@ -41,6 +41,7 @@ system:
       capable of inflicting grievous wounds. Its connotations as a symbol of
       death due to its association with reaping also make the scythe a
       particularly intimidating weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

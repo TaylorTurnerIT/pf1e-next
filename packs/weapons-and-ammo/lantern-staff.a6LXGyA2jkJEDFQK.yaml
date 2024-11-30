@@ -40,6 +40,7 @@ system:
       point of fire damage in addition to the normal damage. Any effects that
       apply to a quarterstaff, except those that require it be used as a double
       weapon, also apply to a lantern staff.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

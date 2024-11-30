@@ -58,6 +58,7 @@ system:
     - Spear
   description:
     value: <p>A spear is 5 feet in length and can be thrown.</p>
+  hands: 2
   hardness: 5
   held: 2h
   hp:

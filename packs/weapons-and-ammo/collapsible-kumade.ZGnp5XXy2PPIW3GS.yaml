@@ -40,6 +40,7 @@ system:
       opportunity and causes the weapon to collapse into a bundle that fits into
       a backpack. Reassembling the collapsible kumade requires a full-round
       action that provokes attacks of opportunity.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

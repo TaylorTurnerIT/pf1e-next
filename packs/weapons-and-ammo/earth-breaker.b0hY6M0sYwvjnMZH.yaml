@@ -40,6 +40,7 @@ system:
       greater ease. Due to the tremendous size and weight of its head, an earth
       breaker is poorly balanced, and requires two hands to properly lift and
       control.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

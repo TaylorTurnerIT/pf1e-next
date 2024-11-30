@@ -41,6 +41,7 @@ system:
       damage (critical multiplier x3). Its hook is a piercing weapon that deals
       1d4 points of damage (critical multiplier x4). You can use either head as
       the primary weapon. Gnomes treat hooked hammers as martial weapons.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

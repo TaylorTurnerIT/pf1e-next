@@ -43,6 +43,7 @@ system:
       bolts. It comes in both light and heavy varieties (but not double, hand,
       or repeating crossbow varieties) with the same reload action as a
       conventional crossbow of its type.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

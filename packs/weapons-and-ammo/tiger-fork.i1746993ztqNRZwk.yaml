@@ -37,6 +37,7 @@ system:
       set upon an 8-foot-long shaft. It is wielded much like a staff, with the
       wielder grasping the shaft from the center and jabbing with its forked
       end. A tiger fork can be set to receive a charge.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

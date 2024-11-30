@@ -67,6 +67,7 @@ system:
       it underwater, where it has a range increment of 20 feet. It counts as a
       heavy crossbow for the purposes of proficiencies and special
       abilities.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

@@ -39,6 +39,7 @@ system:
       wielder to put amazing force behind the head of this weapon. You gain a +2
       bonus on combat maneuver checks to sunder medium or heavy armor with a
       lucerne hammer.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

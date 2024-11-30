@@ -38,6 +38,7 @@ system:
       <p>Crafted by goblins for battling horses, this weapon is essentially a
       long-handled halberd with an enlarged hook on the blade. Most
       horsechoppers are sized for Small creatures.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

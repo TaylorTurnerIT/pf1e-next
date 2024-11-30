@@ -56,6 +56,7 @@ system:
       air repeater comes with three air reservoirs. Replacing the air reservoir
       requires 1 minute. The @Compendium[pf1.feats.11ClnanF4PdEPd9g]{Rapid
       Reload} feat reduces this to a full-round action.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

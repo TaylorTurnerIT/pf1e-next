@@ -68,6 +68,7 @@ system:
       (Medium) for a total of 4d6 or 4d8 points of damage. A doublebarreled
       shotgun uses metal cartridges (loaded with either a bullet or pellets) as
       ammunition.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

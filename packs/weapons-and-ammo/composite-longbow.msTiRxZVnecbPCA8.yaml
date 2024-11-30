@@ -57,6 +57,7 @@ system:
       composite longbow fires arrows.</p><p>For the purposes of Weapon
       Proficiency and similar feats, a composite longbow is treated as if it
       were a longbow.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

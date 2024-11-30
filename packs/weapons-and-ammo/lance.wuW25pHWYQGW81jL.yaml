@@ -36,6 +36,7 @@ system:
     value: >-
       <p>A lance deals double damage when used from the back of a charging
       mount. While mounted, you can wield a lance with one hand.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

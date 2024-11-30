@@ -37,6 +37,7 @@ system:
       muzzles of crossbows and firearms. They allow you to make melee attacks
       with these weapons but render them temporarily useless as ranged weapons.
       Attaching or removing a bayonet is a move action.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

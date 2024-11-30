@@ -46,6 +46,7 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4]{Climb}
       checks and grapple combat maneuver checks to pull the target toward
       you.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

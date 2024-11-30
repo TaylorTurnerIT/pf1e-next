@@ -38,6 +38,7 @@ system:
       <p>This heavy bladed spear is specifically designed for use against
       giants, who have long reach and the ability to soak up large amounts of
       damage.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

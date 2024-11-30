@@ -42,6 +42,7 @@ system:
       wield the scarf. You can use the Weapon Finesse feat to apply your
       Dexterity modifier instead of your Strength modifier on attack rolls with
       a bladed scarf sized for you, even though it isn't a light weapon.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

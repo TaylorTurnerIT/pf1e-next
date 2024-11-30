@@ -37,6 +37,7 @@ system:
       attackers. If you ready a boar spear against a charge and your attack
       hits, you gain a +2 shield bonus to your AC against that creature until
       your next turn.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

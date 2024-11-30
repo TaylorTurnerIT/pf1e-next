@@ -37,6 +37,7 @@ system:
       <p>These ornate and heavy blades are mounted atop a long, steel-shod haft
       for greater reach. They are rare among cave-dwelling dwarves but common in
       mountain dwarf clans that commonly feud with giants.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:

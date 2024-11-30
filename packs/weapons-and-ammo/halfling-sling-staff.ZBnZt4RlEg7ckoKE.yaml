@@ -52,6 +52,7 @@ system:
       used as a simple weapon that deals bludgeoning damage equal to that of a
       club of its size. Halflings treat halfling sling staves as martial
       weapons.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

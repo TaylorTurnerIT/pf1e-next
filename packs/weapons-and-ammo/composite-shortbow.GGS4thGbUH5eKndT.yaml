@@ -57,6 +57,7 @@ system:
       shortbow fires arrows.</p><p>For the purposes of Weapon Proficiency,
       Weapon Focus, and similar feats, a composite shortbow is treated as if it
       were a shortbow.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

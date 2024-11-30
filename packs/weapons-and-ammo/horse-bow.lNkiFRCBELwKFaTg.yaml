@@ -48,6 +48,7 @@ system:
       penalty on attack rolls when her mount is running. The price of this item
       is for a default horse bow; each point of Strength bonus granted by the
       horse bow adds 150 gp to its cost.</p>
+  hands: 2
   hardness: 5
   hp:
     base: 5

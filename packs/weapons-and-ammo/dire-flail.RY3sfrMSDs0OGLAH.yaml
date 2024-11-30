@@ -38,6 +38,7 @@ system:
       powerful strikes, and is typically swung in a constant churning motion.
       The wielder of a dire flail must have great strength, both to use the
       weapon effectively and to keep from tiring out.</p>
+  hands: 2
   hardness: 10
   held: 2h
   hp:
