@@ -1,11 +1,10 @@
-@navHeight: 30px;
-@headerHeight: 100px;
-
 /* ----------------------------------------- */
 /*  All PF1 Apps                           */
 /* ----------------------------------------- */
 
 .pf1 {
+  --pf1-header-height: 100px;
+
   header {
     flex: 0;
   }
@@ -14,6 +13,7 @@
     color: var(--pf1-tan);
   }
 
+  // Ammunition container in attack cards
   div.group-container {
     position: relative;
     border: 1px solid var(--color-border-dark-2);
@@ -65,16 +65,6 @@
   input[type="text"]:disabled,
   input[type="text"][disabled] {
     color: var(--pf1-tan);
-  }
-
-  .align-left {
-    text-align: start;
-  }
-  .align-center {
-    text-align: center;
-  }
-  .align-right {
-    text-align: end;
   }
 
   li {
@@ -159,63 +149,12 @@
       }
     }
 
-    .buff-flags {
-      display: flex;
-      flex-wrap: wrap;
-      min-width: 100%;
-      max-height: 76px;
-      overflow-y: auto;
-      .scrollbar();
-
-      label.checkbox {
-        flex: 0 0 50%;
-        text-align: left;
-      }
-    }
-
     .form-fields {
       gap: 3px;
     }
-
-    .group {
-      flex: 1 1 96px;
-
-      label {
-        flex: 1;
-        font-weight: normal;
-      }
-
-      a {
-        flex: 0 0 16px;
-      }
-    }
   }
 
-  // Stacked Groups
-  .form-group.stacked {
-    label {
-      flex: 0 0 100%;
-
-      &.checkbox {
-        text-align: left;
-      }
-    }
-
-    .data-selector {
-      flex: 1;
-
-      label {
-        font-weight: normal;
-        flex: 1;
-      }
-
-      .entry-selector {
-        flex: 0 0 16px;
-      }
-    }
-  }
-
-  // Form Headers
+  // Item Sheet Subheaders
   .form-header {
     margin: 0;
     padding: 0 2px;
@@ -256,13 +195,7 @@
     border-radius: 3px;
     background: var(--pf1-bg-dark-0);
 
-    &.type1 {
-      background: rgba(255, 0, 0, 0.1);
-    }
-    &.type2 {
-      background: rgba(0, 255, 0, 0.1);
-    }
-    &.type3 {
+    &.creature-type {
       background: rgba(0, 0, 255, 0.1);
     }
   }
@@ -290,23 +223,6 @@
     border-radius: 2px;
     white-space: nowrap;
     word-break: break-all;
-  }
-}
-
-/* ----------------------------------------- */
-/*  Resistance Selectors Specifically             */
-/* ----------------------------------------- */
-
-.pf1.resistance-selector {
-  form {
-    max-height: 720px;
-    height: 100%;
-  }
-
-  ol li {
-    display: grid;
-    grid-template-columns: 25% 75%;
-    grid-template-rows: fit-content 2em 2em;
   }
 }
 
@@ -421,7 +337,7 @@
   /*  Sheet Header                             */
   /* ----------------------------------------- */
   .sheet-header {
-    flex: 0 0 @headerHeight;
+    flex: 0 0 var(--pf1-header-height);
     border-bottom: var(--pf1-border-groove);
     align-items: center;
 
@@ -445,9 +361,9 @@
 
     /* Profile Image */
     img.profile {
-      flex: 0 0 @headerHeight;
-      width: @headerHeight;
-      height: @headerHeight;
+      flex: 0 0 var(--pf1-header-height);
+      width: var(--pf1-header-height);
+      height: var(--pf1-header-height);
       object-fit: contain;
       border: none;
       border-right: var(--pf1-border-groove);
@@ -608,103 +524,6 @@
   }
 }
 
-/* ----------------------------------------- */
-/* Trait Selector
-/* ----------------------------------------- */
-
-.resistance-selector {
-  .trait-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    overflow: auto;
-    .scrollbar();
-  }
-
-  a.resistance-control.add-entry {
-    margin: 0.5em 0 0.7em 1em;
-    display: block;
-  }
-}
-
-.pf1.resistance {
-  table {
-    border: 1px solid rgb(136, 136, 136);
-    font-weight: normal;
-    table-layout: fixed;
-
-    thead {
-      background-color: #3c6d98;
-    }
-
-    tbody {
-      tr {
-        background-color: white;
-      }
-
-      tr:nth-child(even) {
-        background-color: #f3f3f3;
-      }
-    }
-
-    th.resistance-control,
-    td.resistance-control {
-      width: 16px;
-    }
-
-    tr {
-      height: 16px;
-    }
-  }
-}
-
-.pf1.entry,
-.notes {
-  table {
-    border: 1px solid rgb(136, 136, 136);
-    font-weight: normal;
-    table-layout: fixed;
-
-    th.entry-control,
-    td.entry-control {
-      width: 16px;
-    }
-
-    tr {
-      height: 16px;
-    }
-  }
-
-  a.entry-control.add-entry {
-    margin: 0.5em 0 0.7em 1em;
-    display: block;
-  }
-}
-
-.pf1.entry {
-  thead {
-    background-color: #3c6d98;
-  }
-
-  tbody {
-    tr {
-      background-color: white;
-    }
-
-    tr:nth-child(even) {
-      background-color: #f3f3f3;
-    }
-  }
-}
-
-.config .config-icon {
-  opacity: 0;
-}
-.config:hover .config-icon {
-  color: rgb(136, 136, 136);
-  opacity: 1;
-}
-
 .pf1 .currency-transfer {
   .form-group:nth-child(5) {
     background-color: rgba(170, 170, 170, 0.3);
@@ -799,16 +618,6 @@
       width: 16px;
       height: 16px;
     }
-  }
-}
-
-.pf1.custom-skill {
-  .compendium-controls {
-    flex: 0;
-  }
-
-  .compendium-page {
-    overflow-x: hidden;
   }
 }
 

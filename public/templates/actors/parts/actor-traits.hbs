@@ -55,7 +55,7 @@
     <a class="resistance-selector" data-for="system.traits.eres" data-options="eres" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}}" data-dtypes="Number;String;Boolean;String"><i class="fas fa-edit"></i></a>
   </div>
 
-  <div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}} data-selector" data-tooltip-extended="damageReduction">
+  <div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
     <label>{{localize "PF1.DamRed"}}</label>
     <ul class="traits-list tooltip tag-list">
       {{#each dr}}
