@@ -1,5 +1,7 @@
 /**
  * See invisibility detection mode with respect to sight (light & darkvision)
+ *
+ * Replacement for `CONFIG.Canvas.detectionModes.seeInvisibility`
  */
 export class DetectionModeInvisibilityPF extends DetectionModeInvisibility {
   static ID = "seeInvisibility";
@@ -34,6 +36,8 @@ export class DetectionModeInvisibilityPF extends DetectionModeInvisibility {
 
 /**
  * Blindsense
+ *
+ * Registered at `CONFIG.Canvas.detectionModes.blindSense`
  */
 export class DetectionModeBlindSensePF extends DetectionMode {
   static ID = "blindSense";
@@ -63,6 +67,8 @@ export class DetectionModeBlindSensePF extends DetectionMode {
 
 /**
  * Blindsight
+ *
+ * Registered at `CONFIG.Canvas.detectionModes.blindSight`
  */
 export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
   static ID = "blindSight";
@@ -84,6 +90,8 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
  * Tremorsense
  *
  * Unlike base implementation, does not block with walls.
+ *
+ * Replacement for `CONFIG.Canvas.detectionModes.feelTremor`
  */
 export class DetectionModeTremorPF extends DetectionModeTremor {
   static ID = "feelTremor";

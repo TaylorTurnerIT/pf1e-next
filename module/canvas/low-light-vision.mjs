@@ -36,8 +36,10 @@ export function addLowLightVisionToLightConfig(app, html) {
 /**
  * LLV support mixin for AmbientLight and Token
  *
- * @param {*} Base - Base class
- * @returns {*} - Mixin class
+ * Adds light-radius multiplication effect to both light sources.
+ *
+ * @param {class} Base - Base class
+ * @returns {class} - Mixin class
  */
 export const LLVMixin = (Base) =>
   class extends Base {
@@ -129,7 +131,7 @@ export function reinitLightSources() {
 }
 
 /**
- * @see {@link reinitLightSources}
+ * Debounced call to {@link reinitLightSources}
  */
 export const debouncedLightSourceReInit = foundry.utils.debounce(reinitLightSources, 100);
 

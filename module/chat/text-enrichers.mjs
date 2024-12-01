@@ -295,11 +295,10 @@ export function generateTooltip(el, allowed = {}) {
  * @param {string} options Options string
  */
 export function setElementOptions(el, options) {
-  if (options) {
-    for (const option of options.split(";")) {
-      const [key, value] = option.split("=", 2);
-      el.dataset[key] = value ?? true;
-    }
+  if (!options) return;
+  for (const option of options.split(";")) {
+    const [key, value] = option.split("=", 2);
+    el.dataset[key] = value ?? true;
   }
 }
 

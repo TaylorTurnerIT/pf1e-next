@@ -1,5 +1,5 @@
 /**
- * Handle custom roll command
+ * Handle custom chat commands
  *
  * @param {string} command - Command
  * @param {string} message - Message
