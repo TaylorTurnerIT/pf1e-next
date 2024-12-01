@@ -370,8 +370,7 @@
         .scrollbar();
 
         // Links, description and changes tabs use different scrolling
-        &[data-group="description"],
-        &[data-tab="links"] {
+        &:is([data-tab="description"], [data-tab="links"]) {
           overflow: hidden;
         }
 
