@@ -1378,8 +1378,7 @@ export function addDefaultChanges(actor, changes) {
     // Add changes
     for (const change of mechanics.changes) {
       // Alter change data
-      const changeData = { ...change.toObject(true, true), flavor: condition.name };
-      delete changeData._id;
+      const changeData = { ...change, flavor: condition.name };
 
       // Create change object
       const changeObj = new pf1.components.ItemChange(changeData);
