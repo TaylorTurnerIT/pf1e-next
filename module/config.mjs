@@ -2090,7 +2090,7 @@ export const weaponTypes = /** @type {const} */ ({
 
 // Weapon hold types
 export const weaponHoldTypes = /** @type {const} */ ({
-  normal: "PF1.WeaponHoldTypeNormal",
+  normal: "PF1.WeaponHoldTypeOneHanded",
   "2h": "PF1.WeaponHoldTypeTwoHanded",
   oh: "PF1.WeaponHoldTypeOffhand",
 });
