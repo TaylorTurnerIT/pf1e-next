@@ -283,7 +283,8 @@ export class ActionUse {
       this.shared.rollData.item.subType === "natural" &&
       this.shared.rollData.action?.naturalAttack.primary === false
     ) {
-      const attackBonus = this.shared.rollData.action.naturalAttack?.secondary?.attackBonus || "-5";
+      const attackBonus =
+        this.shared.rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.secondaryNaturalPenalty;
       let damageMult = this.shared.rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       // Allow dialog override to work
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;

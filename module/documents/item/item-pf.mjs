@@ -2620,7 +2620,7 @@ export class ItemPF extends ItemBasePF {
 
     // Add secondary natural attack penalty
     if (action.naturalAttack.primary !== true && itemData.subType === "natural") {
-      const attackBonus = action.naturalAttack?.secondary?.attackBonus || "-5";
+      const attackBonus = action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       const secondaryModifier = RollPF.safeRollSync(`${attackBonus}`, rollData).total ?? 0;
       describePart(secondaryModifier, game.i18n.localize("PF1.SecondaryAttack"), "untyped", -400);
     }

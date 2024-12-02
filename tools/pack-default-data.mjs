@@ -95,7 +95,7 @@ export function getActionDefaultData() {
     naturalAttack: {
       primary: true,
       secondary: {
-        attackBonus: "-5",
+        attackBonus: "",
         damageMult: 0.5,
       },
     },

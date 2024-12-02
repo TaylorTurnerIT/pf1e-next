@@ -1395,7 +1395,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Add secondary natural attack penalty
     const isNatural = this.item.subType === "natural";
     const isNaturalSecondary = isNatural && primary === false;
-    config.secondaryPenalty = isNaturalSecondary ? -5 : 0;
+    config.secondaryPenalty = isNaturalSecondary ? pf1.config.naturalAttacks.secondary.penalty : "0";
 
     // Add bonus
     rollData.bonus = 0;
@@ -1437,6 +1437,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Convert config to roll part
     if (config.secondaryPenalty != 0) {
+      const terms = RollPF.parse(config.secondaryPenalty);
+      if (terms.length > 1) config.secondaryPenalty = `(${config.secondaryPenalty})`;
       parts.push(`${config.secondaryPenalty}[${game.i18n.localize("PF1.SecondaryAttack")}]`);
     }
 

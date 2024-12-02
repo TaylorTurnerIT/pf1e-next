@@ -2285,6 +2285,17 @@ export const iterativeExtraAttacks = "min(3, ceil(@bab / 5) - 1)";
 export const iterativeAttackModifier = "@attackCount * -5";
 
 /**
+ * Natural attack configuration.
+ *
+ * @todo Move more hardcoded definitions here.
+ */
+export const naturalAttacks = /** @type {const} */ ({
+  secondary: {
+    penalty: "-5",
+  },
+});
+
+/**
  * Extra Attacks configurations
  *
  * @example
