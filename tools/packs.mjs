@@ -26,20 +26,22 @@ const PACK_DIST = "dist/packs";
  */
 const TEMPLATE_EXCEPTION_PATHS = {
   Actor: ["attributes.spells.spellbooks", "skills"],
-  Item: [
-    "classSkills",
-    "links.supplements",
-    "flags",
-    "casting",
-    "learnedAt",
-    "properties",
-    "source",
-    "items",
-    "ammo",
-    "recoverChance",
-  ],
+  Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo"],
   Component: [],
   Token: [],
+};
+
+/**
+ * Same as TEMPLATE_EXCEPTION_PATHS but limited to type.
+ */
+const TEMPLATE_EXCEPTION_PATHS_BY_TYPE = {
+  Item: {
+    attack: ["weapon"],
+    loot: ["recoverChance"],
+    container: ["items"],
+    class: ["casting"],
+    spell: ["learnedAt"],
+  },
 };
 
 /**
@@ -579,6 +581,13 @@ function enforceTemplate(object, template, options = {}) {
         utils.isDefined(flattened[path]) &&
         (TEMPLATE_EXCEPTION_PATHS_ALT[options.documentName]?.some((exceptionPath) => path.startsWith(exceptionPath)) ??
           false);
+    }
+
+    if (!isExempt && options.documentName && options.type) {
+      isExempt ||=
+        TEMPLATE_EXCEPTION_PATHS_BY_TYPE[options.documentName]?.[options.type]?.some((exception) =>
+          path.startsWith(exception)
+        ) ?? false;
     }
 
     // Force removal of certain data that is never desired to be stored
