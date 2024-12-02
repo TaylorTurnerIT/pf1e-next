@@ -174,6 +174,25 @@ function triTermOps(terms, operators, simpleOnly = false) {
 }
 
 /**
+ * Replace 0dX with 0
+ *
+ * Alters terms in-place.
+ *
+ * @param {foundry.dice.terms.RollTerm[]} terms - Term array
+ * @returns {foundry.dice.terms.RollTerm[]} - Same term array as it was given.
+ */
+function replaceZeroDice(terms) {
+  for (let i = 0; i < terms.length; i++) {
+    const term = terms[i];
+    if (term instanceof foundry.dice.terms.Die && term.number === 0) {
+      terms.splice(i, 1, foundry.dice.terms.RollTerm.fromData({ number: 0, class: "NumericTerm", _evaluated: true }));
+    }
+  }
+
+  return terms;
+}
+
+/**
  * Simplifies formula to very basic level.
  *
  * @param {string} formula - Formula
@@ -216,9 +235,10 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
     if (strict) throw err;
     else return compress(formula);
   }
+
   // Old evaluation, fails with parenthetical terms followed by d6 or the like
   //terms.forEach((term) => term.evaluateSync({ minimize: true }));
-  let terms = roll.terms;
+  let terms = replaceZeroDice(roll.terms);
 
   // Negatives (combine - with the following term)
   terms = negativeTerms(terms);
