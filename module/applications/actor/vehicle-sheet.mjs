@@ -201,6 +201,13 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       }
     }
 
+    // Apply user filters
+    const invCat = { key: "inventory", sections: inventory };
+    const set = this._filters.sections.inventory ?? new Set();
+    for (const section of inventory) {
+      this._filterSection(invCat, section, set);
+    }
+
     context.inventory = inventory;
   }
 
