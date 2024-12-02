@@ -584,6 +584,12 @@ Hooks.on(
     // Hide GM sensitive info
     chatUtils.hideGMSensitiveInfo(cm, jq, options);
 
+    // Display placeholder if no description is present.
+    const desc = jq.find(".card-content .item-description")[0];
+    if (desc && !desc.textContent.trim()) {
+      desc.append(game.i18n.localize("PF1.NoDescription"));
+    }
+
     // Hide non-visible targets for players
     if (!game.user.isGM) chatUtils.hideInvisibleTargets(cm, jq[0]);
 

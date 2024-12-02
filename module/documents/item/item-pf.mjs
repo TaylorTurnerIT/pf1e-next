@@ -29,7 +29,7 @@ export class ItemPF extends ItemBasePF {
       /**
        * A {@link Collection} of {@link ItemAction}s.
        *
-       * @type {Collection<string, ItemAction>}
+       * @type {Collection<pf1.components.ItemAction>}
        */
       this.actions = new Collection();
     }
@@ -1035,7 +1035,7 @@ export class ItemPF extends ItemBasePF {
       collection.set(action.id, action);
     }
 
-    /** @type {Map<string, pf1.components.ItemAction>} */
+    /** @type {Collection<pf1.components.ItemAction>} */
     this.actions = collection;
 
     for (const action of prior ?? []) {
@@ -1442,8 +1442,7 @@ export class ItemPF extends ItemBasePF {
       name: this.getName(true),
       description: identified ? itemChatData.identifiedDescription : itemChatData.unidentifiedDescription,
       rollData,
-      hasExtraProperties: false,
-      extraProperties: [],
+      properties: [],
     };
 
     const enrichOptions = {
@@ -1463,6 +1462,14 @@ export class ItemPF extends ItemBasePF {
       };
     }
 
+    if (itemChatData.properties) {
+      templateData.properties.push({
+        header: game.i18n.localize("PF1.InfoShort"),
+        value: itemChatData.properties,
+        css: "info-properties",
+      });
+    }
+
     // Add combat info
     if (game.combat) {
       system.combat = game.combat.id;
@@ -1472,12 +1479,11 @@ export class ItemPF extends ItemBasePF {
       combatProps.push(game.i18n.format("PF1.CombatInfo_Round", { round: game.combat.round }));
 
       if (combatProps.length > 0) {
-        templateData.extraProperties.push({
+        templateData.properties.push({
           header: game.i18n.localize("PF1.CombatInfo_Header"),
           value: combatProps,
           css: "combat-properties",
         });
-        templateData.hasExtraProperties = true;
       }
     }
 
@@ -1597,6 +1603,8 @@ export class ItemPF extends ItemBasePF {
 
     const harmless = actionData.save?.harmless;
     if (harmless) props.push(game.i18n.localize("PF1.Harmless"));
+
+    if (this.isBroken) props.push(game.i18n.localize("PF1.Broken"));
 
     data.properties = props;
 

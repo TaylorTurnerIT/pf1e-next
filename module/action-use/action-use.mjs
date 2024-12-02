@@ -1206,11 +1206,6 @@ export class ActionUse {
 
     if (conditions.length) properties.push(...conditions);
 
-    // Add info for broken state
-    if (this.shared.rollData.item.broken) {
-      properties.push(game.i18n.localize("PF1.Broken"));
-    }
-
     // Nonlethal
     if (this.action.nonlethal) properties.push(game.i18n.localize("PF1.Nonlethal"));
 

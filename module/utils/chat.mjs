@@ -34,7 +34,7 @@ export function hideRollInfo(cm, jq) {
  * @returns {string} HTML string containing the info block
  */
 function getIdentifiedBlock(info) {
-  const hasUniqueActionName = info.action.name && info.item.name !== info.action.name;
+  const hasUniqueActionName = info.action?.name && info.item.name !== info.action?.name;
   return (
     Handlebars.partials["systems/pf1/templates/chat/parts/gm-description.hbs"]?.(
       { ...info, hasUniqueActionName },
