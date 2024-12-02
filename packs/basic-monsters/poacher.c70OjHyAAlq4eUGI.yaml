@@ -1019,6 +1019,7 @@ items:
             units: ft
             value: '120'
       ammo:
+        default: YbzEaDiXWTCHs6EK
         type: bolt
       baseTypes:
         - Heavy Crossbow
@@ -1042,6 +1043,7 @@ items:
         base:
           value: steel
       price: 350
+      showInCombat: false
       showInQuickbar: false
       sources:
         - id: PZO1110
@@ -1245,11 +1247,17 @@ items:
             maxIncrements: 10
             units: ft
             value: '120'
+      ammo:
+        default: YbzEaDiXWTCHs6EK
+        type: bolt
       baseTypes:
         - Heavy Crossbow
       masterwork: true
       proficient: true
       subType: weapon
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - crossbows
     type: attack
@@ -1445,6 +1453,7 @@ system:
           hasCantrips: false
           inUse: true
           kind: divine
+          noAbilityLimit: false
           spellPreparationMode: prepared
   currency:
     gp: 63

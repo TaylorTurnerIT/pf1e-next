@@ -33,10 +33,10 @@ system:
     - Bite
   description:
     value: >-
-      <p>A primary natural weapon that crushes, tears and tears with teeth and
-      jaws.</p><p>It deals bludgeoning, slashing or piercing damage, whichever
-      is most beneficial one.</p><hr><p>For general rules on natural attacks,
-      see:
+      <p>A primary natural weapon that crushes, punctures and tears with teeth
+      and jaws.</p><p>It deals bludgeoning, slashing or piercing damage,
+      whichever is most beneficial one.</p><hr /><p>For general rules on natural
+      attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
   held: null

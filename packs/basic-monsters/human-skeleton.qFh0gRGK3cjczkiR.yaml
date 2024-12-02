@@ -403,6 +403,9 @@ items:
       broken: true
       proficient: true
       subType: weapon
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - bladesHeavy
     type: attack

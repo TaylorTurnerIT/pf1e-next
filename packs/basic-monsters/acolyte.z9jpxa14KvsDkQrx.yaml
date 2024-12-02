@@ -1717,6 +1717,7 @@ system:
           class: cleric
           inUse: true
           kind: divine
+          noAbilityLimit: false
           spellPreparationMode: prepared
   details:
     alignment: ln

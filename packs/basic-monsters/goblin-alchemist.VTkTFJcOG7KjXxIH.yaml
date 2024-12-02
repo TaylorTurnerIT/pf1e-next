@@ -339,6 +339,7 @@ items:
             unchained:
               cost: 2
               type: action
+          attackBonus: 1[Throw Anything]
           damage:
             nonCritParts:
               - formula: (ceil(@class.level / 2) - 1)d6
@@ -413,6 +414,7 @@ items:
           <p>Alchemists can learn new types of bombs as discoveries (see the
           <em>Discovery</em> ability) as they level up. An alchemist’s bomb,
           like an extract, becomes inert if used or carried by anyone else.</p>
+      showInCombat: true
       sources:
         - id: PZO1115
           pages: '28'
@@ -656,6 +658,7 @@ items:
           bonus on attack rolls made with thrown splash
           weapons.</p><p><strong>Normal</strong>: You take a -4 penalty on
           attack rolls made with an improvised weapon.</p>
+      showInCombat: false
       sources:
         - id: PZO1110
           pages: '135'
@@ -726,6 +729,7 @@ items:
             units: ft
             value: '80'
       ammo:
+        default: LAbTx5lWIMrCu0WU
         type: bolt
       baseTypes:
         - Light Crossbow
@@ -749,6 +753,7 @@ items:
         base:
           value: steel
       price: 35
+      showInCombat: false
       showInQuickbar: false
       size: sm
       sources:
@@ -1242,6 +1247,7 @@ items:
           value: steel
       price: 10
       proficient: true
+      showInCombat: true
       size: sm
       sources:
         - id: PZO9445
@@ -1355,6 +1361,7 @@ items:
       price: 20
       proficient: true
       quantity: 2
+      showInCombat: true
       size: sm
       sources:
         - id: PZO9445
@@ -1688,10 +1695,16 @@ items:
             maxIncrements: 10
             units: ft
             value: '80'
+      ammo:
+        default: LAbTx5lWIMrCu0WU
+        type: bolt
       baseTypes:
         - Light Crossbow
       proficient: true
       subType: weapon
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - crossbows
     type: attack
@@ -1733,6 +1746,7 @@ system:
           hasCantrips: false
           inUse: true
           kind: alchemy
+          noAbilityLimit: false
           spellPreparationMode: prepared
   currency:
     gp: 55

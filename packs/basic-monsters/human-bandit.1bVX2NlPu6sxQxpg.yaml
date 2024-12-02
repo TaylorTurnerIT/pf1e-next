@@ -508,6 +508,7 @@ items:
         base:
           value: steel
       price: 100
+      showInCombat: false
       showInQuickbar: false
       sources:
         - id: PZO1110
@@ -643,6 +644,9 @@ items:
       subType: weapon
       tags:
         - Composite
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - bows
     type: attack

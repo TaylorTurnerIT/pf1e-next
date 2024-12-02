@@ -335,6 +335,7 @@ items:
             units: ft
             value: '60'
       ammo:
+        default: JVyVrbzcgixIso9N
         type: arrow
       baseTypes:
         - Shortbow
@@ -357,6 +358,7 @@ items:
         base:
           value: steel
       price: 30
+      showInCombat: false
       showInQuickbar: false
       size: sm
       sources:
@@ -465,8 +467,10 @@ items:
       baseTypes:
         - Shortsword
       proficient: true
-      showInQuickbar: false
       subType: weapon
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - bladesLight
     type: attack
@@ -482,6 +486,8 @@ items:
           ability:
             attack: dex
             critMult: 3
+            damage: str
+            max: 0
           actionType: rwak
           activation:
             type: attack
@@ -491,7 +497,7 @@ items:
             type: arrow
           damage:
             parts:
-              - formula: sizeRoll(1, 6, @size) + min(@abilities.str.mod, 0)[Strength]
+              - formula: sizeRoll(1, 6, @size)
                 types:
                   - piercing
           duration:
@@ -503,11 +509,16 @@ items:
             maxIncrements: 10
             units: ft
             value: '60'
+      ammo:
+        default: JVyVrbzcgixIso9N
+        type: arrow
       baseTypes:
         - Shortbow
       proficient: true
-      showInQuickbar: false
       subType: weapon
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - bows
     type: attack

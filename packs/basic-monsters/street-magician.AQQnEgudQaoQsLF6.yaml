@@ -1225,6 +1225,7 @@ items:
         base:
           value: steel
       price: 35
+      showInCombat: false
       showInQuickbar: false
       size: sm
       sources:
@@ -1644,6 +1645,7 @@ items:
         max: 1
         value: 1
       school: ill
+      showInCombat: true
       spellbook: primary
       subschool:
         - pattern
@@ -1721,6 +1723,7 @@ items:
         max: 1
         value: 1
       school: con
+      showInCombat: true
       spellbook: primary
       sr: false
       subschool:
@@ -1795,6 +1798,7 @@ items:
         max: 1
         value: 1
       school: enc
+      showInCombat: true
       spellbook: primary
       subschool:
         - compulsion
@@ -2412,10 +2416,16 @@ items:
             maxIncrements: 10
             units: ft
             value: '80'
+      ammo:
+        default: ubUUwGCkAmuoyjOH
+        type: bolt
       baseTypes:
         - Light Crossbow
       masterwork: true
       subType: weapon
+      weapon:
+        category: simple
+        type: light
       weaponGroups:
         - crossbows
     type: attack
