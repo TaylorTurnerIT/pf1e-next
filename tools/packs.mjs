@@ -36,6 +36,8 @@ const TEMPLATE_EXCEPTION_PATHS = {
     "source",
     "items",
     "ammo",
+    "showInQuickbar",
+    "showInCombat",
     "recoverChance",
     "creatureTypes",
     "creatureSubtypes",

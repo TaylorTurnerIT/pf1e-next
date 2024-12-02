@@ -560,9 +560,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
             </p>
           </div>
@@ -621,9 +621,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;you<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>10 min./level</span><br />
             </p>
           </div>
@@ -688,9 +688,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;you<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
             </p>
           </div>
@@ -755,9 +755,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
             </p>
           </div>
@@ -838,8 +838,8 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;20 ft<br />
-            
-            
+
+
             <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br />
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
               <strong>Saving Throw</strong>&nbsp;None;
@@ -1491,6 +1491,8 @@ items:
           for 1 round as a melee touch attack. Creatures with more Hit Dice than
           your wizard level are unaffected. You can use this ability a number of
           times per day equal to 3 + your <em>Intelligence</em> modifier.</p>
+      showInQuickbar: true
+      showInCombat: true
       sources:
         - id: PZO1110
           pages: '81'
@@ -2453,6 +2455,7 @@ system:
           class: wizard
           inUse: true
           kind: arcane
+          noAbilityLimit: false
           spellPreparationMode: prepared
         spelllike:
           autoSpellLevelCalculation: false
@@ -2460,6 +2463,7 @@ system:
           domainSlotValue: null
           inUse: true
           kind: arcane
+          noAbilityLimit: false
           spellPreparationMode: prepared
           spells:
             spell0:

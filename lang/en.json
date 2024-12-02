@@ -2884,7 +2884,157 @@
         "MigrateModulesHint": "In case you have modules with compendiums that have not been migrated on their end to be fully compatible with current version."
       }
     },
-
+    "Tours": {
+      "RestartTutorialWarning": "Something went wrong during the tutorial. Please restart the tour.",
+      "ActorSheet": {
+        "Title": "Overview of the Actor Sheet",
+        "Description": "An quick glance at what a character sheet looks like in the Pathfinder 1e for Foundry and where's everything.",
+        "GoToBasicMonsters": {
+          "Title": "Ready-to-use Basic Monsters",
+          "Content": "Pathfinder 1e comes with some ready-to-use basic monsters.<br />We'll use one of them in order to review the sheet and how it has been configured."
+        },
+        "HighlightStreetMagicianInCompendium": {
+          "Title": "Street Magician",
+          "Content": "This is one of the most complete NPCs in the compendium.<br />It has a lot of abilities and features as well as some Spell-like abilities and some magic items with scripts."
+        },
+        "HighlightSheet": {
+          "Title": "The sheet",
+          "Content": "This is the sheet of the NPC.<br />It seems complicated at first glance, but you will understand it soon."
+        },
+        "TooltipsWithDefinitions": {
+          "Title": "Data references",
+          "Content": "You can hover over any entry in the sheet and a tooltip will be showed listing how to reference the data in formulas (<code>@attributes.hp.max</code> among others by hovering Max HP for example)."
+        },
+        "RollButtons": {
+          "Title": "Roll buttons",
+          "Content": "Keep in mind the icons <i class='fas fa-dice-d20'></i> and <i class='fas fa-dice'></i>.<br />They are all over the sheet and you can click on them to roll saves, attacks, display defenses, etc..."
+        },
+        "OtherCommonButtons": {
+          "Title": "Other common buttons",
+          "Content": "Also keep an eye for the following buttons, since they all share common <em>item</em> (race, class, weapon, feat, class ability...) functionality across the sheet. If you are not a GM you won't be able see these icons in <strong>this specific sheet</strong>.<br /><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Search for an <em>item</em> in the <code>CompendiumBrowser</code>.</li><li><i class='fas fa-edit'></i> Edit an <em>item</em>.</li><li><i class='fas fa-trash'></i> Delete an <em>item</em>.</li><li><i class='fas fa-copy'></i> Clone the <em>item</em>.</li><li><i class='fas fa-plus'></i> Add an <em>item</em> from scratch.</li></ul>"
+        },
+        "SheetTabs": {
+          "Title": "Sheet tabs",
+          "Content": "The sheet contains many different tabs that store different parts of data.<br />You can think of them as different sections of the sheet."
+        },
+        "DetailsInSheet": {
+          "Title": "Details section",
+          "Content": "The summary tab is made up of many different sections.<br /><br />In this part you'll declare the details such as <em>Gender</em>, <em>Age</em>, etc... as well as the race.<br />We'll come back to this later."
+        },
+        "HdCrAndExperience": {
+          "Title": "Hit Dice, CR and Experience",
+          "Content": "This is only for <strong>NPC sheets</strong>. For <strong>PC sheets</strong> it will display instead a experience bar if enabled (as per default).<br /><br />The hit dice and the experience this NPC gives it's calculated automatically. The hit dice is base on the classes section while the experience in based on the CR.<br /><br />The GM can manually edit the CR."
+        },
+        "RestButton": {
+          "Title": "Rest",
+          "Content": "The rest button will automatically fill all the charges for the daily abilities and items.<br />It will also add the hit points for resting based on the hours rested."
+        },
+        "Race": {
+          "Title": "Race",
+          "Content": "Here's the display of the race.<br />When the actor doesn't have a race yet you'll be able to select one from the <code>CompendiumBrowser</code> by clicking on <i class='fas fa-folder-plus'></i> or create a custom one by clicking <i class='fas fa-plus'></i>.<br /><br />Additionally you can edit the race and add the missing bits if needed (such as Human's +2 to any ability score) by clicking on <i class='fas fa-edit'></i> or delete it by clicking on <i class='fas fa-trash'></i>."
+        },
+        "HitPointsAndSpeed": {
+          "Title": "Hit Points and Speed",
+          "Content": "You can manually edit all the inputs in here but <strong>Maximum</strong> that it's calculated based on the Constitution modifier and the hit dice."
+        },
+        "QuickActionsInSummary": {
+          "Title": "Quick Actions and Rolls",
+          "Content": "You can roll from here everything with <i class='fas fa-dice'></i> icon by clicking it, as well as any of the quick actions."
+        },
+        "Classes": {
+          "Title": "Classes",
+          "Content": "In the same way as Race you can click on <i class='fas fa-folder-plus'></i> to add a class from the <code>CompendiumBrowser</code>, click on <i class='fas fa-edit'></i> to edit the class or delete it by clicking on <i class='fas fa-trash'></i>.<br /><br />Whenever a class is added or an existing class is leveled up, a Wizard Level Up dialog will pop up to help you configure the changes.<br /><br />Additionally you can clone an existing class by clicking on <i class='fas fa-copy'></i>."
+        },
+        "AttributesTab": {
+          "Title": "Attributes tab",
+          "Content": "Here's a display of the ability scores and traits.<br />We call traits to the combination of Senses, Size, Languages, Resistances, Immunities... We'll go over them quickly."
+        },
+        "AbilityScoresSection": {
+          "Title": "Ability Scores",
+          "Content": "The ability score <em>Total</em> is editable, as well as <em>Damage</em>, <em>Drain</em> and <em>Penalty</em>.<br />The <em>modifiers</em>, <em>ACP <small>(Armor Class Penalty)</small></em> and <em>ASF <small>(Arcane Spell Failure)</small></em> are automatically calculated."
+        },
+        "TraitsSection": {
+          "Title": "Traits",
+          "Content": "Size, Senses, Resistances Immunities... all the entries here are editable by clicking on <i class='fas fa-edit'></i>, directly typing in the input or selecting from a dropdown.<br /><br />Senses work automatically with Foundry light system except for those that are not supported and marked as such (<code>*</code>)."
+        },
+        "ResistancesAndImmunitiesDialog": {
+          "Title": "Resistances and Immunities dialog",
+          "Content": "Whenever you are about to apply damage you can use <code>Shift+Click</code> to display your resistances and immunities and reduce damage from such."
+        },
+        "CombatTab": {
+          "Title": "Combat tab",
+          "Content": "Here you'll find all the shortcuts you might need for an encounter. As you can see the items are grouped by type.<br /><br />You can edit the entries by clicking on <i class='fas fa-edit'></i>, delete them by clicking on <i class='fas fa-trash'></i> or clone them by clicking on <i class='fas fa-copy'></i>.<br />Aditionally you can add an item from scratch by clicking on <code><i class='fas fa-plus'></i>Add</code>."
+        },
+        "FilterOptions": {
+          "Title": "Filter options",
+          "Content": "Notice the filter options. These options are used to filter the entries. And they are available in other tabs as well.<br /><br />Each tab will have filters for its own specific items types."
+        },
+        "InventoryTab": {
+          "Title": "Inventory tab",
+          "Content": "Here you'll be able to see all the items you have in your inventory.<br />Same as with the <em>Combat tab</em> the entries are grouped by type.<br /><br />You can add items from the <code>CompendiumBrowser</code> by clicking on <i class='fas fa-folder-plus'></i>.<br />You also have the <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options."
+        },
+        "ItemsDetails": {
+          "Title": "Items details and options",
+          "Content": "You can hover over each of the icons in the group header (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-quill-ink'></i>, ...) to find more information about what they mean."
+        },
+        "FeaturesTab": {
+          "Title": "Feats & Class Abilities tab",
+          "Content": "Everything related to feats or abilities granted by class, race die or other effects can be found here.<br /><br />As before, you'll find the filter on top as well as the <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options.<br /><br />You can also hover the icons for information."
+        },
+        "Charges": {
+          "Title": "Charges",
+          "Content": "This is the amount of charges an item has (<strong>not the amount of uses left</strong>; for example 4 remaining <em>Lay on hands</em> don't mean 4 remaining <em>Channel positive energy</em>). Followed by the maximum amount.<br /><br />You can manually edit the charges by typing in the input or clicking on <i class='fas fa-edit'></i>.<br /><br />You can also edit charge cost by clicking on <i class='fas fa-edit'></i>."
+        },
+        "SkillsTab": {
+          "Title": "Skills tab",
+          "Content": "Here lays all the Pathfinder skills.<br />If you hover over any of the it will show a <i class='fas fa-book'></i> icon that will open the compendium entry for the skill.<br /><br />Additionally you can add custom skills by clicking on <code><i class='fas fa-plus'></i> Add skill</code> at the bottom of the list."
+        },
+        "UnlockSkills": {
+          "Title": "Unlock skills for edit",
+          "Content": "You can unlock the skills for editing by clicking on <i class='fas fa-lock'></i>.<br />After that you'll see the <i class='fas fa-edit'></i> icon. You can also lock the skills again by clicking on <i class='fas fa-lock-open'></i>."
+        },
+        "AddSubskill": {
+          "Title": "Add subskill",
+          "Content": "You can add a subskill from an skill (such as <em>Alchemy</em> for <em>Craft</em>) by clicking on <i class='fas fa-plus'></i> for the skill."
+        },
+        "BuffsTab": {
+          "Title": "Buffs & Conditons tab",
+          "Content": "All the conditions and buffs can be found here.<br />Once a buff is added you'll see <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options. You can also create one with the <i class='fas fa-folder-plus'></i> and <i class='fas fa-plus'></i> options.<br /><br/>Most of the Pathfinder 1e conditions are displayed above, if not you can search for them in the <code>CompendiumBrowser</code>."
+        },
+        "ConditionDuration": {
+          "Title": "Condition duration",
+          "Content": "As expected you can activate/deactivate the condition by clicking over the icon.<br /><br />You can also set a duration for the condition by <em>right clicking</em> on them."
+        },
+        "SpellsTab": {
+          "Title": "Spells tab",
+          "Content": "If your class is a caster or you have configured Spell-like abilities they will be shown here.<br />As usual you can find the <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options."
+        },
+        "SpellbooksTab": {
+          "Title": "Spellbooks",
+          "Content": "Depending on where do your spells come from or how have you configured the spellbooks you'll see multiple tabs in here. You can switch between them in order to add/modify/delete spells."
+        },
+        "SpellbooksConfiguration": {
+          "Title": "Spellbooks configuration",
+          "Content": "You can configure the spellbooks here by clicking on the <i class='fas fa-cogs'></i> icon. Here you'll be able to tweak at need the many options of the spellbooks.<br /><br />If your spellbook comes from caster from the <code>CompendiumBrowser</code> it's already configured except for some minor tweaks (such as extra spells for Sorcerer)."
+        },
+        "BiographyTab": {
+          "Title": "Biography tab",
+          "Content": "This is a free text field that you can use to write your character's biography, perks, etc.<br /><br />The only thing to keep in mind is that the text here is <strong>visible to everyone with <code>Limited</code> permission</strong>."
+        },
+        "NotesTab": {
+          "Title": "Notes tab",
+          "Content": "Free text field that you can use to write notes about your character such as NPC tactics, backstory (to avoid spoilers), etc."
+        },
+        "MagicItemsTable": {
+          "Title": "Magic Items",
+          "Content": "In here the GM would also be able to see all the magic items of the character, as well as the DC for identifying, school and a shortcut to set them as identified."
+        },
+        "SettingsTab": {
+          "Title": "Settings",
+          "Content": "Here you'll be able to configure which abilities to use for specific calculations (for example <em>Charisma</em> instead of <em>Constitution</em> for Undead) as well as the spellbooks.<br /><br />Additionally you can make use of the <code>Point Buy Calculator</code> at any time, not only on character creation."
+        }
+      }
+    },
     "Help": {
       "Label": "Documentation",
       "GoForward": "Click to go forward",

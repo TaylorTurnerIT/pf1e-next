@@ -140,6 +140,7 @@ export default [
         SearchFilter: "readonly",
         TooltipManager: "readonly",
         showdown: "readonly",
+        Tour: "readonly",
       },
 
       ecmaVersion: 2022,
