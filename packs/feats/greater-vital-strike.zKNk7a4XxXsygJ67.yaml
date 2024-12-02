@@ -6,6 +6,9 @@ img: systems/pf1/icons/feats/greater-vital-strike.jpg
 name: Greater Vital Strike
 system:
   description:
+    instructions: >-
+      <p>Add conditional modifier with <code>@base.dice</code> as damage formula
+      where desired.</p>
     value: >-
       <i>You can make a single attack that deals incredible
       damage.</i><p><strong>Prerequisites</strong>:
