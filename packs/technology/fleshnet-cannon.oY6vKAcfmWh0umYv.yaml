@@ -73,7 +73,6 @@ system:
   price: 3000
   properties:
     slf: true
-  showInQuickbar: false
   sources:
     - id: PZO9088
       pages: '63'

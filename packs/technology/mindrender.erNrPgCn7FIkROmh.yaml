@@ -62,7 +62,6 @@ system:
   price: 56000
   properties:
     slf: true
-  showInQuickbar: false
   sources:
     - id: PZO9272
       pages: '21'

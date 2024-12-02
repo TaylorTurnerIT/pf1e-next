@@ -179,7 +179,6 @@ system:
     normal:
       value: adamantine
   price: 59135
-  showInQuickbar: false
   sources:
     - id: PZO9272
       pages: '20'

@@ -83,7 +83,6 @@ system:
     base:
       value: steel
   price: 54475
-  showInQuickbar: false
   sources:
     - id: PZO1123
       pages: '155'

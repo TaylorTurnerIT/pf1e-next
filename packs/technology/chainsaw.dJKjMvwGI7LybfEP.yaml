@@ -65,7 +65,6 @@ system:
   properties:
     dea: true
     dst: true
-  showInQuickbar: false
   sources:
     - id: PZO9272
       pages: '21'

@@ -40,7 +40,6 @@ system:
       id="secret-QK39LbVHekafjpba"><p><strong>Use:</strong> change the
       description above, then on <em>Use</em> (Details tab) change effect and
       the save DC.</p></section>
-  showInQuickbar: true
   sources:
     - id: PZO1112
       pages: '302'

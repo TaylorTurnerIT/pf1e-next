@@ -115,7 +115,6 @@ system:
   price: 58000
   properties:
     ato: true
-  showInQuickbar: false
   sources:
     - id: PZO9089
       pages: '62'

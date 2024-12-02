@@ -56,7 +56,6 @@ system:
   hp:
     base: 10
   price: 12000
-  showInQuickbar: false
   sources:
     - id: PZO90100
       pages: '105'

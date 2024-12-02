@@ -1491,8 +1491,8 @@ items:
           for 1 round as a melee touch attack. Creatures with more Hit Dice than
           your wizard level are unaffected. You can use this ability a number of
           times per day equal to 3 + your <em>Intelligence</em> modifier.</p>
-      showInQuickbar: true
       showInCombat: true
+      showInQuickbar: true
       sources:
         - id: PZO1110
           pages: '81'

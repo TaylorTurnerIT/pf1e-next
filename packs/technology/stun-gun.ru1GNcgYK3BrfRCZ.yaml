@@ -61,7 +61,6 @@ system:
   properties:
     nnl: true
     sma: true
-  showInQuickbar: false
   sources:
     - id: PZO9272
       pages: '21'

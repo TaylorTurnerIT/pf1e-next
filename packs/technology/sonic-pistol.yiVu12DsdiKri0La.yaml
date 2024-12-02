@@ -56,7 +56,6 @@ system:
   price: 13000
   properties:
     sma: true
-  showInQuickbar: false
   sources:
     - id: PZO9272
       pages: '21'
