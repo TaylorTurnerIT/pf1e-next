@@ -120,6 +120,7 @@ export class ItemAttackPF extends ItemPF {
         artifact: srcData.artifact,
         baseTypes: srcData.baseTypes,
         tags: srcData.tags,
+        ammo: srcData.ammo,
         weaponGroups: srcData.weaponGroups,
         actions: srcData.actions ?? [],
         material: srcData.material,
