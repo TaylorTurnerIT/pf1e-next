@@ -36,20 +36,29 @@ const TEMPLATE_EXCEPTION_PATHS = {
     "source",
     "items",
     "ammo",
-    "showInQuickbar",
-    "showInCombat",
     "recoverChance",
-    "creatureTypes",
-    "creatureSubtypes",
-    "hp.base",
   ],
   Component: [],
   Token: [],
 };
 
-// Template exceptions only when the document is in actor
+/**
+ * Alternate exception paths, but only accepted if they validate with {@link utils.isDefined}.
+ */
+const TEMPLATE_EXCEPTION_PATHS_ALT = {
+  Item: ["hp.base", "creatureTypes", "creatureSubtypes"],
+};
+
+// Template exceptions only when the document is owned by an actor
 const TEMPLATE_ACTOR_EXCEPTION_PATHS = {
-  Item: ["class"],
+  Item: ["class", "showInQuickbar", "showInCombat"],
+};
+
+/**
+ * Inverted exception paths. These must always be cleared unless the document is child of another or in other excemption list.
+ */
+const TEMPLATE_ENFORCED_CLEARING = {
+  Item: ["showInQuickbar", "showInCombat"],
 };
 
 const templateData = loadDocumentTemplates();
@@ -563,6 +572,22 @@ function enforceTemplate(object, template, options = {}) {
       isExempt =
         TEMPLATE_ACTOR_EXCEPTION_PATHS[options.documentName]?.some((exceptionPath) => path.startsWith(exceptionPath)) ??
         false;
+
+    // Additional exceptions that want some kind of content instead of any value
+    if (!isExempt && options.documentName) {
+      isExempt =
+        utils.isDefined(flattened[path]) &&
+        (TEMPLATE_EXCEPTION_PATHS_ALT[options.documentName]?.some((exceptionPath) => path.startsWith(exceptionPath)) ??
+          false);
+    }
+
+    // Force removal of certain data that is never desired to be stored
+    if (options.childDocument !== true && !isExempt) {
+      if (TEMPLATE_ENFORCED_CLEARING[options.documentName]?.some((exception) => path.startsWith(exception))) {
+        delete flattened[path];
+        continue;
+      }
+    }
 
     const value = flattened[path];
     if (!inTemplate && (!isExempt || (isExempt && (value === "" || value === null)))) {

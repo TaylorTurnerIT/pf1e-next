@@ -94,6 +94,19 @@ export function isEmpty(object) {
 }
 
 /**
+ * Determine whether value has content and isn't falsy.
+ *
+ * @param {*} value - Anything
+ * @param path
+ * @returns {boolean} - Has content
+ */
+export function isDefined(value) {
+  if (Array.isArray(value)) return value.length > 0;
+  else if (value instanceof Object) return value.keys(value).length > 0;
+  else return !!value;
+}
+
+/**
  * Generate an object containing all properties in `other` that differ from those in `original`.
  * If a property is an object, the function will recurse into that object.
  * If a property is an array, the function will consider empty arrays to be equal; otherwise, it will consider arrays to be different.
