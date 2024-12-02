@@ -24,6 +24,18 @@ export class ItemAttackPF extends ItemPF {
     }
   }
 
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    // Init weapon-like type if missing
+    if (this.subType === "weapon") {
+      this.system.weapon ??= {};
+      this.system.weapon.category ||= "simple";
+      this.system.weapon.type ||= "light";
+    }
+  }
+
   /**
    * Pretend-physical item.
    *
