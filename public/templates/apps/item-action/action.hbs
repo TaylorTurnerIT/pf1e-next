@@ -57,6 +57,8 @@
     </select>
   </div>
 </div>
+{{else}}
+<input type="hidden" name="held" value="">
 {{/if}}
 
 {{#if hasAttack}}
@@ -91,6 +93,8 @@
     <input type="text" class="formula" name="naturalAttack.secondary.attackBonus" value="{{data.naturalAttack.secondary.attackBonus}}" data-dtype="String" placeholder="{{@root.config.naturalAttacks.secondary.penalty}}">
   </div>
 </div>
+{{else}}
+<input type="hidden" name="naturalAttack.secondary.attackBonus" value="">
 {{/if}}
 
 {{#unless isCombatManeuver}}

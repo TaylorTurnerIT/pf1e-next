@@ -993,7 +993,7 @@
       },
       "hasAttack": {
         "proficient": false,
-        "held": "normal",
+        "held": "1h",
         "hands": 1
       }
     },

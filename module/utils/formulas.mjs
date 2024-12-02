@@ -321,7 +321,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
   if (dmgAbl) {
     const ablMax = action.ability?.max ?? Infinity;
     const dmgAblBaseMod = Math.min(actorData?.abilities[dmgAbl]?.mod ?? 0, ablMax);
-    const held = action.held || item?.system.held || "normal";
+    const held = action.held || item?.system.held || "1h";
     let ablDmgMult =
       action.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
     if (isNatural && !(action.naturalAttack?.primary ?? true)) {

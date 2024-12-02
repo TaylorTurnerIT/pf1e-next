@@ -975,11 +975,12 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemTraits(itemData, updateData);
   _migrateItemChangeFlags(itemData, updateData);
   _migrateItemMaterials(itemData, updateData);
-  _migrateItemUnusedData(itemData, updateData);
   _migrateSpellSubschool(itemData, updateData);
   _migrateItemDefaultAmmo(itemData, updateData);
   _migrateCreatureType(itemData, updateData);
   _migrateItemDurability(itemData, updateData);
+  _migrateItemHeld(itemData, updateData);
+  _migrateItemUnusedData(itemData, updateData);
 
   // Migrate action data
   const alreadyHasActions = itemData.system.actions instanceof Array && itemData.system.actions.length > 0;
@@ -3233,6 +3234,19 @@ function _migrateItemMaterials(itemData, updateData) {
 
     const newMat = materialChanges[material?.normal?.value];
     if (newMat) updateData[`system.${materialPath}.normal.value`] = newMat;
+  }
+}
+
+/**
+ * Migrate item held option.
+ *
+ * @param {object} itemData
+ * @param {object} updateData
+ * @since PF1 vNEXT
+ */
+function _migrateItemHeld(itemData, updateData) {
+  if (itemData.system.held === "normal") {
+    updateData["system.held"] = "1h";
   }
 }
 

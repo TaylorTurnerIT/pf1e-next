@@ -154,6 +154,8 @@ export class ActionUse {
    * @param {object} formData - The attack dialog's form data
    */
   alterRollData(formData = {}) {
+    const rollData = this.shared.rollData;
+
     const useOptions = this.shared.useOptions;
     formData["power-attack"] ??= useOptions.powerAttack;
     formData["primary-attack"] ??= useOptions.primaryAttack;
@@ -165,7 +167,7 @@ export class ActionUse {
     formData["damage-ability-multiplier"] ??= useOptions.abilityMult;
     formData.fullAttack ??= true;
 
-    if (formData["d20"]) this.shared.rollData.d20 = formData["d20"];
+    if (formData["d20"]) rollData.d20 = formData["d20"];
     const atkBonus = formData["attack-bonus"];
     if (atkBonus) {
       this.shared.attackBonus.push(atkBonus);
@@ -200,7 +202,7 @@ export class ActionUse {
     }
 
     this.shared.fullAttack = formData.fullAttack;
-    this.shared.rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
+    rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Many-shot
     if (this.shared.fullAttack && formData["manyshot"]) {
@@ -214,28 +216,28 @@ export class ActionUse {
 
     // Primary attack
     if (formData["primary-attack"] != null)
-      foundry.utils.setProperty(this.shared.rollData, "action.naturalAttack.primary", formData["primary-attack"]);
+      foundry.utils.setProperty(rollData, "action.naturalAttack.primary", formData["primary-attack"]);
 
     // Use measure template
     if (formData["measure-template"] != null) this.shared.useMeasureTemplate = formData["measure-template"];
 
     // Set held type
-    const held = formData["held"] || this.shared.rollData.action.held || this.shared.rollData.item.held || "normal";
-    this.shared.rollData.action.held = held;
+    const held = formData["held"] || rollData.action.held || rollData.item.held || "1h";
+    rollData.action.held = held;
 
     // Damage multiplier
     const abilityDamageMultOverride = formData["damage-ability-multiplier"];
     if (abilityDamageMultOverride != null) {
-      this.shared.rollData.action.ability.damageMult = abilityDamageMultOverride;
+      rollData.action.ability.damageMult = abilityDamageMultOverride;
     }
 
     // Power Attack
     if (formData["power-attack"]) {
-      const basePowerAttackBonus = this.shared.rollData.action?.powerAttack?.damageBonus ?? 2;
-      let powerAttackBonus = (1 + Math.floor(this.shared.rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
+      const basePowerAttackBonus = rollData.action?.powerAttack?.damageBonus ?? 2;
+      let powerAttackBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
 
       // Get multiplier
-      const paMult = this.shared.action.getPowerAttackMult({ rollData: this.shared.rollData });
+      const paMult = this.shared.action.getPowerAttackMult({ rollData });
 
       // Apply multiplier
       powerAttackBonus = Math.floor(powerAttackBonus * paMult);
@@ -246,19 +248,17 @@ export class ActionUse {
         : game.i18n.localize("PF1.PowerAttack");
 
       // Get penalty
-      const powerAttackPenalty = -(
-        1 + Math.floor(foundry.utils.getProperty(this.shared.rollData, "attributes.bab.total") / 4)
-      );
+      const powerAttackPenalty = -(1 + Math.floor(rollData.bab / 4));
 
       // Add bonuses
-      this.shared.rollData.powerAttackPenalty = powerAttackPenalty;
+      rollData.powerAttackPenalty = powerAttackPenalty;
       this.shared.attackBonus.push(`${powerAttackPenalty}[${label}]`);
       this.shared.powerAttack = true;
-      this.shared.rollData.powerAttackBonus = powerAttackBonus;
-      this.shared.rollData.powerAttackPenalty = powerAttackPenalty;
+      rollData.powerAttackBonus = powerAttackBonus;
+      rollData.powerAttackPenalty = powerAttackPenalty;
     } else {
-      this.shared.rollData.powerAttackBonus = 0;
-      this.shared.rollData.powerAttackPenalty = 0;
+      rollData.powerAttackBonus = 0;
+      rollData.powerAttackPenalty = 0;
     }
 
     // Conditionals
@@ -279,17 +279,13 @@ export class ActionUse {
     }
 
     // Apply secondary attack penalties
-    if (
-      this.shared.rollData.item.subType === "natural" &&
-      this.shared.rollData.action?.naturalAttack.primary === false
-    ) {
-      const attackBonus =
-        this.shared.rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.secondaryNaturalPenalty;
-      let damageMult = this.shared.rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
+    if (rollData.item.subType === "natural" && rollData.action?.naturalAttack.primary === false) {
+      const attackBonus = rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.secondaryNaturalPenalty;
+      let damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       // Allow dialog override to work
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;
       this.shared.attackBonus.push(`(${attackBonus})[${game.i18n.localize("PF1.SecondaryAttack")}]`);
-      this.shared.rollData.action.ability.damageMult = damageMult;
+      rollData.action.ability.damageMult = damageMult;
     }
 
     // CL check enabled

@@ -119,7 +119,7 @@
         <label>{{localize "PF1.Held"}}</label>
         <div class="form-fields">
           <select name="system.held">
-            {{selectOptions config.weaponHoldTypes selected=system.held}}
+            {{selectOptions @root.config.weaponHoldTypes selected=system.held}}
           </select>
         </div>
       </div>

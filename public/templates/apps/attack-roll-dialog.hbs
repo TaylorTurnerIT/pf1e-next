@@ -104,7 +104,7 @@
     <div class="form-fields">
       <i class="fa-solid fa-hands fa-fw"></i>
       <select name="held">
-        {{selectOptions config.weaponHoldTypes selected=attributes.held}}
+        {{selectOptions @root.config.weaponHoldTypes selected=attributes.held}}
       </select>
     </div>
   </div>

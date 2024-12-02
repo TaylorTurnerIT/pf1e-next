@@ -214,7 +214,7 @@ export class ItemActionSheet extends FormApplication {
     this.alignments = context.alignmentTypes?.values; // Use a deep clone we've already made to track our progress.
 
     // Ability damage multiplier from held
-    const held = context.rollData.action.held || context.rollData.item.held || "normal";
+    const held = context.rollData.action.held || context.rollData.item.held || "1h";
     context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
 
     // Key ability score

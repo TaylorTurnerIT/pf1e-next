@@ -157,7 +157,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           damageMult: new fields.NumberField({ initial: 0.5 }),
         }),
       }),
-      held: new fields.StringField(), // pf1.config.abilityDamageHeldMultipliers
+      held: new fields.StringField({ choices: () => pf1.config.weaponHoldTypes, initial: undefined, blank: true }),
       nonlethal: new fields.BooleanField({ initial: false }),
       splash: new fields.BooleanField({ initial: false }),
       touch: new fields.BooleanField({ initial: false }),
@@ -197,6 +197,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       source.activation ??= {};
       source.activation.unchained = source.unchainedAction.activation;
     }
+
+    // Inconsistent held option (PF1 vNEXT)
+    if (source.held === "normal") source.held = "1h";
 
     // Migrate invalid string activation cost to 1.
     if (typeof source.activation?.cost === "string") source.activation.cost = 1;
@@ -2009,6 +2012,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         delete data.save.dc;
       }
     }
+    if (!data.held) delete data.held;
     if (!data.duration?.units) delete data.duration;
     if (data.duration?.dismiss === false) delete data.duration.dismiss;
     if (data.duration?.concentration === false) delete data.duration.concentration;

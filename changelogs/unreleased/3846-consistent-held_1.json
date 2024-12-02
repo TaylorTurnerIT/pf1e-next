@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.config.weaponHoldTypes`, `pf1.config.abilityDamageHeldMultipliers`, and all other hold related data no longer have `normal` option and instead have `1h`, no backwards compatibility provided.",
+  "type": "API",
+  "issue": "3846"
+}

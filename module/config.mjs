@@ -883,8 +883,17 @@ export const abilityDamageMultipliers = /** @type {const} */ ([
  */
 export const abilityDamageHeldMultipliers = /** @type {const} */ ({
   oh: 0.5,
-  normal: 1,
+  "1h": 1,
   "2h": 1.5,
+});
+
+/**
+ * Weapon hold types
+ */
+export const weaponHoldTypes = /** @type {const} */ ({
+  "1h": "PF1.WeaponHoldTypeOneHanded",
+  "2h": "PF1.WeaponHoldTypeTwoHanded",
+  oh: "PF1.WeaponHoldTypeOffhand",
 });
 
 /* -------------------------------------------- */
@@ -2086,13 +2095,6 @@ export const weaponTypes = /** @type {const} */ ({
     splash: "PF1.WeaponTypeSplash",
     other: "PF1.Other",
   },
-});
-
-// Weapon hold types
-export const weaponHoldTypes = /** @type {const} */ ({
-  normal: "PF1.WeaponHoldTypeOneHanded",
-  "2h": "PF1.WeaponHoldTypeTwoHanded",
-  oh: "PF1.WeaponHoldTypeOffhand",
 });
 
 /**

@@ -1831,7 +1831,7 @@ export class ActorSheetPF extends ActorSheet {
               });
             }
 
-            const held = rollData.action?.held || rollData.item?.held || "normal";
+            const held = rollData.action?.held || rollData.item?.held || "1h";
 
             const abl = action.ability?.damage;
             if (abl) {
