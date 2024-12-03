@@ -2038,7 +2038,9 @@ export class ActorPF extends ActorBasePF {
    * Return reduced movement speed.
    *
    * @example
+   * ```js
    * pf1.documents.actor.ActorPF.getReducedMovementSpeed(30); // => 20
+   * ```
    *
    * @param {number} value - The non-reduced movement speed.
    * @returns {number} The reduced movement speed.
@@ -2051,9 +2053,11 @@ export class ActorPF extends ActorBasePF {
    * Return increased amount of spell slots by ability score modifier.
    *
    * @example
+   * ```js
    * pf1.documents.actor.ActorPF.getSpellSlotIncrease(2, 1); // => 1
    * pf1.documents.actor.ActorPF.getSpellSlotIncrease(6, 1); // => 2
    * pf1.documents.actor.ActorPF.getSpellSlotIncrease(6, 7); // => 0
+   * ```
    *
    * @param {number} mod - The associated ability modifier.
    * @param {number} level - Spell level.
@@ -2527,8 +2531,18 @@ export class ActorPF extends ActorBasePF {
    * Enable and configure a new spellbook.
    *
    * @example
-   * // Create spellbook for inquisitor
-   * actor.createSpellbook({ type: "spontaneous", progression: "med", ability: "wis", spells: "divine", class: "inquisitor", cantrips: true, domain: 0 });
+   * Create spellbook for inquisitor
+   * ```js
+   * actor.createSpellbook({
+   *   type: "spontaneous",
+   *   progression: "med",
+   *   ability: "wis",
+   *   spells: "divine",
+   *   class: "inquisitor",
+   *   cantrips: true,
+   *   domain: 0
+   * });
+   * ```
    *
    * @param {object} [casting] - Book casting configuration
    * @param {"prepared"|"spontaneous"|"hybrid"} [casting.type="prepared"] - Spellbook type
@@ -2598,8 +2612,10 @@ export class ActorPF extends ActorBasePF {
    * Retrieve information about a skill.
    *
    * @example
+   * ```js
    * actor.getSkillInfo("per"); // Perception skill info
    * actor.getSkillInfo("crf.alchemy"); // Craft (Alchemy) subskill info
+   * ```
    *
    * @param {string} skillId - Skill ID
    * @param {object} [options] - Additional options
@@ -2646,7 +2662,9 @@ export class ActorPF extends ActorBasePF {
    * Roll a Skill Check
    *
    * @example
+   * ```js
    * await actor.rollSkill("per", { skipDialog: true, bonus: "1d6", dice: "2d20kh" });
+   * ```
    *
    * @param {string} skillId      The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
    * @param {ActorRollOptions} [options={}]      Options which configure how the skill check is rolled
@@ -2804,8 +2822,14 @@ export class ActorPF extends ActorBasePF {
    * Roll a generic attack
    *
    * @example
-   * await actor.rollAttack({ ranged: true }); // Basic ranged attack
-   * await actor.rollAttack({ maneuver: true }); // Basic melee maneuver
+   * Basic ranged attack
+   * ```js
+   * await actor.rollAttack({ ranged: true });
+   * ```
+   * Basic melee maneuver
+   * ```js
+   * await actor.rollAttack({ maneuver: true });
+   * ```
    *
    * @param {ActorRollOptions} [options={}] - Roll options
    * @param {boolean} [options.maneuver=false] - Whether this is weapon or maneuver check.
@@ -2861,7 +2885,10 @@ export class ActorPF extends ActorBasePF {
    * Roll a Caster Level check using a particular spellbook of this actor
    *
    * @example
+   * Roll caster level check for primary spellbook.
+   * ```js
    * await actor.rollCL("primary");
+   * ```
    *
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
@@ -3030,7 +3057,9 @@ export class ActorPF extends ActorBasePF {
    * If viewing a synthetic Token actor, only that particular Token will be targeted for an initiative roll.
    *
    * @example
+   * ```js
    * await actor.rollInitiative({ dice: "2d20kh", createCombatants: true, skipDialog: true });
+   * ```
    *
    * @override
    * @see {@link pf1.documents.CombatPF#rollInitiative}
@@ -3120,7 +3149,9 @@ export class ActorPF extends ActorBasePF {
    * Roll a specific saving throw
    *
    * @example
+   * ```js
    * await actor.rollSavingThrow("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
+   * ```
    *
    * @param {SaveId} savingThrowId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
@@ -3201,7 +3232,9 @@ export class ActorPF extends ActorBasePF {
    * Prompt the user for input regarding Advantage/Disadvantage and any Situational Bonus
    *
    * @example
+   * ```js
    * await actor.rollAbilityTest("str");
+   * ```
    *
    * @param {AbilityId} abilityId - The ability ID (e.g. "str")
    * @param {ActorRollOptions} [options={}] - Additional options
@@ -3434,7 +3467,14 @@ export class ActorPF extends ActorBasePF {
    * Easy way to toggle a condition.
    *
    * @example
+   * Toggle Dazzled
+   * ```js
    * await actor.toggleCondition("dazzled");
+   * ```
+   * Toggle Blinded, set duration for 3 rounds if it's being enabled.
+   * ```js
+   * await actor.toggleCondition("blinded", { duration: { seconds: 18 } });
+   * ```
    *
    * @param {boolean} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object} [aeData] - Extra data to add to the AE if it's being enabled
@@ -3450,8 +3490,14 @@ export class ActorPF extends ActorBasePF {
    * Easy way to set a condition.
    *
    * @example
+   * Enable Dazzled
+   * ```js
    * await actor.setCondition("dazzled", true);
+   * ```
+   * Enable Sleep for 10 rounds
+   * ```js
    * await actor.setCondition("sleep", { duration: { seconds: 60 } });
+   * ```
    *
    * @param {string} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object|boolean} enabled - Whether to enable (true) the condition, or disable (false) it. Or object for merging into the active effect as part of enabling.
@@ -3469,7 +3515,10 @@ export class ActorPF extends ActorBasePF {
    * Also handles condition tracks to minimize number of updates.
    *
    * @example
+   * Enable Blinded and Shaken conditions but disable Sleeping
+   * ```js
    * await actor.setConditions({ blind: true, sleep: false, shaken:true });
+   * ```
    *
    * @param {object} conditions Condition ID to boolean (or update data) mapping of new condition states. See {@link setCondition()}
    * @param {object} [context] Update context
@@ -3576,13 +3625,23 @@ export class ActorPF extends ActorBasePF {
    * Easy way to determine whether this actor has a condition.
    *
    * @example
+   * Test if user is grappled
+   * ```js
    * actor.hasCondition("grappled");
+   * ```
    *
    * @deprecated This is identical to `actor.statuses.has("conditionId")`
    * @param {string} conditionId - A direct condition key, as per pf1.registry.conditions, such as `shaken` or `dazed`.
    * @returns {boolean} Condition state
    */
   hasCondition(conditionId) {
+    foundry.utils.logCompatibilityWarning(
+      "ActorPF.hasCondition() is deprecated in favor of actor.statuses.has(conditionId)",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+2",
+      }
+    );
     return this.statuses.has(conditionId);
   }
 
@@ -3663,9 +3722,18 @@ export class ActorPF extends ActorBasePF {
    * @see {@link ActorPF.applyDamage}
    *
    * @example
-   * await actor.applyDamage(10); // Cause 10 damage
-   * await actor.applyDamage(-10): // Heal 10 damage
-   * await actor.applyDamage(3, { asWounds: true }); // Apply 3 damage directly to Wounds instead of Vigor
+   * Cause 10 damage
+   * ```js
+   * await actor.applyDamage(10);
+   * ```
+   * Heal 10 damage
+   * ```js
+   * await actor.applyDamage(-10);
+   * ```
+   * Apply 3 damage directly to Wounds instead of Vigor
+   * ```js
+   * await actor.applyDamage(3, { asWounds: true });
+   * ```
    *
    * @param {number} value Value to adjust health by.
    * @param {object} options Additional options.
@@ -3950,10 +4018,17 @@ export class ActorPF extends ActorBasePF {
    * Adjust temporary hit points.
    *
    * @example
+   * Gain 50 THP
    * ```js
-   * actor.addTempHP(50); // Gain 50 THP
-   * actor.addTempHP(-10); // Lose 10 THP
-   * actor.addTempHP(0, {set:true}); // Set THP to zero
+   * actor.addTempHP(50);
+   * ```
+   * Lose 10 THP
+   * ```js
+   * actor.addTempHP(-10);
+   * ```
+   * Set THP to zero
+   * ```js
+   * actor.addTempHP(0, { set: true });
    * ```
    *
    * @param {number} value - Value to add to temp HP
@@ -4867,8 +4942,14 @@ export class ActorPF extends ActorBasePF {
    * @see {@link pf1.documents.item.ItemPF.recharge}
    *
    * @example
-   * await actor.rechargeItems(); // Recharge items with default settings.
-   * await actor.rechargeItems({ period: "week" }); // Recharge items as if week had passed.
+   * Recharge items with default settings.
+   * ```js
+   * await actor.rechargeItems();
+   * ```
+   * Recharge items as if week had passed.
+   * ```js
+   * await actor.rechargeItems({ period: "week" });
+   * ```
    *
    * @param {RechargeActorItemsOptions} [options] - Additional options
    * @returns {Promise<Item[]|object[]>} - Result of an update or the update data.
@@ -4959,7 +5040,10 @@ export class ActorPF extends ActorBasePF {
    * Perform all changes related to an actor resting, including restoring HP, ability scores, item uses, etc.
    *
    * @example
+   * Rest with default settings
+   * ```js
    * await actor.performRest();
+   * ```
    *
    * @see {@link hookEvents!pf1PreActorRest pf1PreActorRest hook}
    * @see {@link hookEvents!pf1ActorRest pf1ActorRest hook}

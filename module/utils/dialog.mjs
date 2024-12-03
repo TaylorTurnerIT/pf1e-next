@@ -53,11 +53,13 @@ export async function getItem(options) {
  * Query for a number from current user.
  *
  * @example
+ * ```js
  * const num = await pf1.utils.dialog.getNumber({
  *   placeholder: "NaN",
  *   hint: "Amazing",
  *   label: "Gimme a number",
  * });
+ * ```
  *
  * @param {object} [options={}] Additional options
  * @param {number} [options.min=null] Minimum value

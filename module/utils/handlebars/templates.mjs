@@ -120,12 +120,9 @@ const templatePaths = /** @type {const} */ ([
  *
  * @internal
  * @private
- * @returns {Promise<Function[]>} - A Promise resolving to an array of template functions
+ * @returns {Promise<void>} - A Promise resolving once the templates are loaded.
  */
-export const preloadHandlebarsTemplates = async () => {
-  // Load the template parts
-  return loadTemplates(templatePaths);
-};
+export const preload = async () => void loadTemplates(templatePaths);
 
 /**
  * Synchronously render a cached Handlebars template using provided data.

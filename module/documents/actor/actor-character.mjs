@@ -74,7 +74,9 @@ export class ActorCharacterPF extends BaseCharacterPF {
    * Amount of experience required to gain next level at specific character level.
    *
    * @example
-   * getLevelExp(1) // -> 3000, the XP needed for level 2
+   * ```js
+   * getLevelExp(1); // -> 3000, the XP needed for level 2
+   * ```
    *
    * @param {number} level - Desired level to level-up.
    * @param {object} [options] - Additional options

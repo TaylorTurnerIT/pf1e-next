@@ -11,6 +11,7 @@ import { RollPF } from "@dice/roll.mjs";
  * pf1.utils.createTag("d'Artagnan"); // => dartagnan
  * pf1.utils.createTag("d'Artagnan", {allowUpperCase:true}); // => dArtagnan
  * ```
+ *
  * @param {string} str - String to convert
  * @param {object} [options] - Additional options
  * @param {boolean} [options.allowUpperCase=false] - Do not forcibly lowercase everything.
@@ -129,8 +130,10 @@ export class CR {
  * Converts feet to what the world is using as a measurement unit.
  *
  * @example
- * // With metric enabled
+ * With metric enabled
+ * ```js
  * pf1.utils.convertDistance(30); // => [9, "m"]
+ * ```
  *
  * @param {number} value - The value (in feet) to convert.
  * @param {"ft"|"mi"} type - The original type to convert from. Either 'ft' (feet, default) or 'mi' (miles, in which case the result is in km (metric))
@@ -230,10 +233,14 @@ export function swapWeight(value, type) {
  * @see {@link https://www.aonprd.com/Rules.aspx?Name=Movement&Category=Exploration Exploration Movement rules}
  *
  * @example
- * // metric
- * overlandSpeed(9) // => {speed:6, unit:'km'}
- * // imperial
- * overlandSpeed(40) // => {speed:4, unit:'mi'}
+ * With metric metric enabled
+ * ```js
+ * overlandSpeed(9); // => {speed:6, unit:'km'}
+ * ```
+ * With imperial
+ * ```js
+ * overlandSpeed(40); // => {speed:4, unit:'mi'}
+ * ```
  *
  * @param {number} speed - Tactical speed
  * @returns {{speed:number,unit:string}} - Object with overland speed and unit.
@@ -351,10 +358,14 @@ export const convertWeight = (value) => {
  * Converts back to lbs from what the world is using as a measurement unit.
  *
  * @example
- * // Assuming metric is enabled
+ * With metric enabled
+ * ```js
  * pf1.utils.convertWeightBack(10); // => 20
- * // With metric disabled
+ * ```
+ * With default imperial
+ * ```js
  * pf1.utils.convertWeightBack(10); // => 10
+ * ```
  *
  * @param {number} value - The value to convert back to lbs.
  * @returns {number} The converted value. In the case of the metric system, converts from kg.
@@ -1053,8 +1064,10 @@ export const diffObjectAndArray = (original, other, { inner = false, keepLength 
  * Determines what ability modifier is appropriate for a given score.
  *
  * @example
+ * ```js
  * pf1.utils.getAbilityModifier(15); // => 2
  * pf1.utils.getAbilityModifier(6, { damage: 1 }); // => -2
+ * ```
  *
  * @param {number} [score] - The score to find the modifier for.
  * @param {object} [options={}] - Options for this function.

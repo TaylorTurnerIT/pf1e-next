@@ -415,11 +415,15 @@ export class ItemSpellPF extends ItemPF {
    * Spell components
    *
    * @example
+   * Example with Discern Lies on Cleric
    * ```js
-   * // Discern Lies on Cleric
-   * spell.getSpellComponents(); // V S M/DF
-   * spell.getSpellComponents({compact:true}); // V S DF
+   * spell.getSpellComponents(); // => ["V", "S", "M/DF"]
    * ```
+   * Same with compacted components
+   * ```js
+   * spell.getSpellComponents({compact:true}); // => ["V","S", "DF"]
+   * ```
+   *
    * @param {object} options - Additional options
    * @param {boolean} [options.compact] - Remove redundant components (e.g. M/DF becomes DF for divine caster)
    * @returns {string[]} - Component keys

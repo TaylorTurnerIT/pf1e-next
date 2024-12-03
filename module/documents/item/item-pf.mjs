@@ -1142,6 +1142,7 @@ export class ItemPF extends ItemBasePF {
    * _transformContainerUpdateData({ name: "new name" })
    * // => { system: { items: { [itemID]: { name: "new name" } } } }
    * ```
+   *
    * @internal
    * @param {object} data Update data
    * @param {object} [options] - Additional options
@@ -2310,7 +2311,10 @@ export class ItemPF extends ItemBasePF {
    * Intended mainly for fetching child or charge links quickly.
    *
    * @example
+   * ```js
    * const childItems = item.getLinkedItemsSync("children");
+   * ```
+   *
    * @param {string} type Link type, e.g. "children", "charges", or "classAssociations"
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.recursive=false] - Retrieve links recursively.

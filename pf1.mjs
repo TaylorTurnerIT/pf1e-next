@@ -175,8 +175,9 @@ Hooks.once("init", function () {
   setDefaultSceneScaling();
 
   // Preload Handlebars Templates
-  utils.handlebars.preloadHandlebarsTemplates();
-  utils.handlebars.registerHandlebarsHelpers();
+  utils.handlebars.preload();
+  // Register helpers
+  utils.handlebars.helpers.register();
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
