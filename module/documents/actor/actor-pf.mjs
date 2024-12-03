@@ -4467,7 +4467,9 @@ export class ActorPF extends ActorBasePF {
    * Retrieve data used to fill in roll variables.
    *
    * @example
-   * await new Roll("1d20 + \@abilities.wis.mod[Wis]", actor.getRollData()).toMessage();
+   * ```js
+   * await new Roll("1d20 + @abilities.wis.mod[Wis]", actor.getRollData()).toMessage();
+   * ```
    *
    * @override
    * @param {object} [options] - Additional options

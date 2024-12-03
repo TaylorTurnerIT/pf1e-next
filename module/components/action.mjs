@@ -972,7 +972,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   getRollData(options) {
     const item = this.item;
-    const result = item?.getRollData(options) ?? {};
+    const result = item?.getRollData({ ...options, cache: false }) ?? {};
 
     result.action = pf1.utils.deepClone(this);
     result.dc = this.hasSave ? this.getDC(result) : 0;
