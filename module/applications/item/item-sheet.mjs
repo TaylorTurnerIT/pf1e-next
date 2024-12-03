@@ -335,6 +335,7 @@ export class ItemSheetPF extends ItemSheet {
       } else if (context.showUnidentifiedData) {
         context.descriptionAttributes.push({
           isNumber: true,
+          isRelative: true,
           name: "system.unidentified.price",
           fakeName: true,
           label: game.i18n.localize("PF1.Price"),
@@ -350,6 +351,7 @@ export class ItemSheetPF extends ItemSheet {
       } else {
         context.descriptionAttributes.push({
           isNumber: true,
+          isRelative: true,
           name: "system.price",
           label: game.i18n.localize("PF1.Price"),
           value: item.getValue({ sellValue: 1 }),
@@ -1135,16 +1137,16 @@ export class ItemSheetPF extends ItemSheet {
       let newValue;
 
       // Relative input
-      if (value.match(/(\+|-)(\d+)/)) {
+      if (value.match(/(\+|-)([.\d]+)/)) {
         const operator = RegExp.$1;
-        let value = parseInt(RegExp.$2);
+        let value = parseFloat(RegExp.$2);
         if (operator === "-") value = -value;
         current ??= foundry.utils.getProperty(oldData.system, key);
         newValue = current + value;
       }
       // Exact value
       else if (value.match(/^=?-?\d+(\.\d+)?$/)) {
-        newValue = parseInt(value.replace(/^=/, ""));
+        newValue = parseFloat(value.replace(/^=/, ""));
       }
       // Cleared
       else if (value === "") {
