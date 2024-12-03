@@ -19,6 +19,8 @@ export const ReplaceableSourceMixin = (Base) => {
     replaceSource(source) {
       source = foundry.utils.deepClone(source); // Prevent mutations to source data
 
+      this.constructor.migrateData(source);
+
       // Clear values not present in new data
       // Does not do deep comparisons
       for (const [key, schema] of Object.entries(this.schema.fields)) {
