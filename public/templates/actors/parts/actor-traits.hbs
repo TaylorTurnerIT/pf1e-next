@@ -1,25 +1,41 @@
+<div class="base-traits">
+  <div class="info-box reach" data-tooltip-extended="reach">
+    <h5>{{localize "PF1.Reach"}}</h5>
+    <span class="value">
+      <span class="distance">{{convertDistance system.traits.reach.total.melee}}</span>
+      <span class="unit">{{units.distance.tactical}}</span>
+    </span>
+  </div>
+
+  <div class="info-box size" data-tooltip-extended="size">
+    <h5>{{localize "PF1.Size"}}</h5>
+    <span class="value">
+      <select name="system.traits.size">
+        {{selectOptions config.actorSizes selected=system.traits.size.base}}
+      </select>
+    </span>
+  </div>
+
+  <div class="info-box stature" data-tooltip-extended="stature">
+    <h5>{{localize "PF1.Stature"}}</h5>
+    <span class="value">
+      <select name="system.traits.stature">
+        {{selectOptions config.actorStatures selected=system.traits.stature}}
+      </select>
+    </span>
+  </div>
+
+  <div class="info-box age-category" data-tooltip-extended="age-category">
+    <h5>{{localize "PF1.AgeCategory.Base"}}</h5>
+    <span class="value">
+      <select name="system.traits.ageCategory">
+        {{selectOptions config.ageCategories selected=system.traits.ageCategory.base labelAttr="label"}}
+      </select>
+    </span>
+  </div>
+</div>
+
 <div class="traits flexcol">
-  <div class="form-group size" data-tooltip-extended="size">
-    <label>{{localize "PF1.Size"}}</label>
-    <select name="system.traits.size">
-      {{selectOptions config.actorSizes selected=system.traits.size.base}}
-    </select>
-  </div>
-
-  <div class="form-group stature" data-tooltip-extended="stature">
-    <label>{{localize "PF1.Stature"}}</label>
-    <select name="system.traits.stature">
-      {{selectOptions config.actorStatures selected=system.traits.stature}}
-    </select>
-  </div>
-
-  <div class="form-group age-category" data-tooltip-extended="age-category">
-    <label>{{localize "PF1.AgeCategory.Base"}}</label>
-    <select name="system.traits.ageCategory">
-      {{selectOptions config.ageCategories selected=system.traits.ageCategory.base labelAttr="label"}}
-    </select>
-  </div>
-
   <div class="form-group senses" data-tooltip-extended="senses">
     <label>{{localize "PF1.Senses"}}</label>
     <ul class="traits-list tag-list">

@@ -1672,7 +1672,16 @@ export class ActorSheetPF extends ActorSheet {
         );
         break;
       case "stature":
-        paths.push({ path: "@traits.stature", value: system.traits.stature });
+        paths.push({ path: "@traits.stature", value: lazy.rollData.traits.stature });
+        break;
+      case "reach":
+        paths.push(
+          { path: "@traits.reach.total.melee", value: lazy.rollData.traits.reach.total.melee },
+          { path: "@traits.reach.total.reach", value: lazy.rollData.traits.reach.total.reach },
+          { path: "@traits.reach.natural.melee", value: lazy.rollData.traits.reach.natural.melee },
+          { path: "@traits.reach.natural.reach", value: lazy.rollData.traits.reach.natural.reach }
+        );
+        sources.push({ sources: getSource("system.traits.reach.total.melee") });
         break;
       case "senses":
         for (const i of ["dv", "ts", "bse", "bs", "sc", "tr"]) {
