@@ -829,9 +829,10 @@ export class ActionUse {
    * Add effect notes for each individual attack.
    */
   async addEffectNotes() {
-    /** @type {ChatAttack[]} */
-    const attacks = this.shared.chatAttacks;
-    await Promise.all(attacks.filter((attack) => attack.type !== "manyshot").map((attack) => attack.addEffectNotes()));
+    const promises = this.shared.chatAttacks
+      .filter((attack) => attack.type !== "manyshot")
+      .map((attack) => attack.addEffectNotes({ rollData: this.shared.rollData }));
+    await Promise.all(promises);
   }
 
   /**
