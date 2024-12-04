@@ -1,0 +1,5 @@
+{
+  "message": "Added support for fly, burrow and hover conditions like with Foundry v12. Also added swim condition.",
+  "type": "Changelog",
+  "issue": "1976,1977,1978"
+}

@@ -57,12 +57,13 @@ export class Condition extends RegistryEntry {
 
     return {
       ...super.defineSchema(),
-      texture: new fields.StringField({ required: true, initial: "" }),
+      texture: new fields.StringField({ required: true }),
       track: new fields.StringField({
         required: false,
-        blank: true,
-        initial: "",
-        choices: Conditions.TRACKS,
+        blank: false,
+        nullable: true,
+        initial: null,
+        choices: () => Conditions.TRACKS,
       }),
       mechanics: new fields.SchemaField(
         {
@@ -116,7 +117,7 @@ export class Conditions extends Registry {
   /**
    * An array of allowed tracks of condition advancement.
    */
-  static TRACKS = /** @type {const} */ (["dying", "fear", "lethargy"]);
+  static TRACKS = /** @type {const} */ (["dying", "fear", "lethargy", "movement"]);
 
   /**
    * @internal
@@ -794,6 +795,30 @@ export class Conditions extends Registry {
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
+    },
+    {
+      _id: "burrow",
+      name: "EFFECT.StatusBurrow",
+      texture: "icons/svg/mole.svg",
+      track: "movement",
+    },
+    {
+      _id: "fly",
+      name: "EFFECT.StatusFlying",
+      texture: "icons/svg/wing.svg",
+      track: "movement",
+    },
+    {
+      _id: "hover",
+      name: "EFFECT.StatusHover",
+      texture: "icons/svg/wingfoot.svg",
+      track: "movement",
+    },
+    {
+      _id: "swim",
+      name: "EFFECT.StatusSwim",
+      texture: "systems/pf1/icons/actions/swim.svg",
+      track: "movement",
     },
   ];
 

@@ -36,10 +36,6 @@ People and credits are listed in no particular order.
 
 - [Frightened](https://game-icons.net/1x1/cathelineau/dread.html)
 
-#### Caro Asercion's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
-
-- [Squeezing](https://game-icons.net/1x1/caro-asercion/mole.html)
-
 #### Delapouite's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
 - [Coins](https://game-icons.net/1x1/delapouite/coins.html)
@@ -52,6 +48,7 @@ People and credits are listed in no particular order.
 - [Sickened](https://game-icons.net/1x1/delapouite/medical-thermometer.html)
 - [Skills](https://game-icons.net/1x1/delapouite/skills.html)
 - [Spellbook](https://game-icons.net/1x1/delapouite/spell-book.html)
+- [Squeezing](https://game-icons.net/1x1/delapouite/contract.html)
 - [Stable](https://game-icons.net/1x1/delapouite/heart-beats.html)
 - [Upgrade](https://game-icons.net/1x1/delapouite/upgrade.html)
 - [Weight](https://game-icons.net/1x1/delapouite/weight.html)
@@ -74,6 +71,10 @@ People and credits are listed in no particular order.
 #### Daniela Howe and Ivan Montiel
 
 - Created the [RPG Awesome font and CSS toolkit](https://github.com/nagoshiashumari/Rpg-Awesome)
+
+#### Public Domain (CC0)
+
+- [Swim](https://www.svgrepo.com/svg/110063/swimming-figure)
 
 ### System Code
 

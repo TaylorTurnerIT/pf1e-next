@@ -295,6 +295,8 @@ Hooks.once("init", function () {
 
   //Calculate conditions for world
   CONFIG.statusEffects = pf1.utils.init.getConditions();
+  // Add swim as special condition
+  CONFIG.specialStatusEffects.SWIM = "swim";
 
   // Register controls
   documents.controls.registerSystemControls();

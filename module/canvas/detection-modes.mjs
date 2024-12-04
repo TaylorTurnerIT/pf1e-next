@@ -89,7 +89,7 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
 /**
  * Tremorsense
  *
- * Unlike base implementation, does not block with walls.
+ * Unlike base implementation, does not block with walls but also does not detect swimming.
  *
  * Replacement for `CONFIG.Canvas.detectionModes.feelTremor`
  */
@@ -102,5 +102,17 @@ export class DetectionModeTremorPF extends DetectionModeTremor {
   constructor(data = {}, ...args) {
     data.walls = false;
     super(data, ...args);
+  }
+
+  /** @override */
+  _canDetect(visionSource, target) {
+    const rv = super._canDetect(visionSource, target);
+
+    if (rv) {
+      // Do not detect swimming
+      if (target.document.hasStatusEffect(CONFIG.specialStatusEffects.SWIM)) return false;
+    }
+
+    return rv;
   }
 }

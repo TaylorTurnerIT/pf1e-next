@@ -3255,5 +3255,8 @@
       "implant": "Implant",
       "container": "Container"
     }
+  },
+  "EFFECT": {
+    "StatusSwim": "Swimming"
   }
 }
