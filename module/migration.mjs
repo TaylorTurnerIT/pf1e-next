@@ -3,6 +3,8 @@ import { ItemChange } from "./components/change.mjs";
 import { MigrationDialog } from "@app/migration/migration-dialog.mjs";
 import { MigrationState } from "./migration/migration-state.mjs";
 
+export { movedAssets as assets } from "./migration/asset-moves.mjs";
+
 import { SemanticVersion } from "@utils/semver.mjs";
 
 /**
