@@ -2531,9 +2531,7 @@ export class ActorSheetPF extends ActorSheet {
         button.disabled = false;
       }
     } else {
-      const app = Object.values(this.actor.apps).find((o) => {
-        return o instanceof ActorRestDialog;
-      });
+      const app = Object.values(this.actor.apps).find((app) => app instanceof ActorRestDialog);
       if (app) {
         app.render(true);
         app.bringToFront();
@@ -3136,9 +3134,7 @@ export class ActorSheetPF extends ActorSheet {
   async _onPointBuyCalculator(event) {
     event.preventDefault();
 
-    const app = Object.values(this.actor.apps).find((o) => {
-      return o instanceof PointBuyCalculator;
-    });
+    const app = Object.values(this.actor.apps).find((app) => app instanceof PointBuyCalculator);
     if (app) {
       app.render(true);
       app.bringToFront();
@@ -3148,9 +3144,7 @@ export class ActorSheetPF extends ActorSheet {
   async _onSensesSelector(event) {
     event.preventDefault();
 
-    const app = Object.values(this.actor.apps).find((o) => {
-      return o instanceof pf1.applications.SensesSelector;
-    });
+    const app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.SensesSelector);
     if (app) {
       app.render(true);
       app.bringToFront();
@@ -3991,9 +3985,9 @@ export class ActorSheetPF extends ActorSheet {
       choices,
     };
 
-    const app = Object.values(this.actor.apps).find((o) => {
-      return o instanceof ActorTraitSelector && o.options.name === options.name;
-    });
+    const app = Object.values(this.actor.apps).find(
+      (app) => app instanceof ActorTraitSelector && app.options.name === options.name
+    );
     if (app) {
       app.render(true);
       app.bringToFront();
@@ -4019,9 +4013,9 @@ export class ActorSheetPF extends ActorSheet {
       isDR: a.dataset.options === "dr",
     };
 
-    const app = Object.values(this.actor.apps).find((o) => {
-      return o instanceof DamageResistanceSelector && o.options.name === options.name;
-    });
+    const app = Object.values(this.actor.apps).find(
+      (app) => app instanceof DamageResistanceSelector && app.options.name === options.name
+    );
 
     if (app) {
       app.render(true);
