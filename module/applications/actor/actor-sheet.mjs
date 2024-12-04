@@ -4035,20 +4035,7 @@ export class ActorSheetPF extends ActorSheet {
     obj[key] = value;
   }
 
-  async _render(...args) {
-    // Trick to avoid error on elements with changing name
-    let focus = this.element.find(":focus");
-    focus = focus.length ? focus[0] : null;
-    if (focus?.name?.match(/^system\.skills\.(?:[a-zA-Z0-9]*)\.name$/)) focus.blur();
-
-    const result = await super._render(...args);
-
-    // Create placeholders
-    this._createPlaceholders(this.element);
-
-    return result;
-  }
-
+  /** @override */
   async _renderInner(...args) {
     const html = await super._renderInner(...args);
 
@@ -4416,16 +4403,6 @@ export class ActorSheetPF extends ActorSheet {
       return cur + i.getValue({ recursive, sellValue: sellMultiplier, inLowestDenomination: true });
     }, 0);
     return inLowestDenomination ? total : total / 100;
-  }
-
-  _createPlaceholders(html) {
-    const elems = html.find("span[data-placeholder]");
-    for (const el of elems) {
-      if (!el.innerText) {
-        el.classList.add("placeholder");
-        el.innerText = el.dataset.placeholder;
-      }
-    }
   }
 
   /**
