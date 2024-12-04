@@ -18,7 +18,9 @@
  * @param {string} [type]
  */
 export function convertDistance(value, type) {
-  Number.isFinite(value) ? pf1.utils.convertDistance(value, typeof type === "string" ? type : undefined)[0] : value;
+  return Number.isFinite(value)
+    ? pf1.utils.convertDistance(value, typeof type === "string" ? type : undefined)[0]
+    : value;
 }
 
 /**
