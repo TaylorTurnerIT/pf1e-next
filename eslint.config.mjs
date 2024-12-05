@@ -73,6 +73,7 @@ export default [
         Sidebar: "readonly",
         SidebarTab: "readonly",
         Actor: "readonly",
+        ActorDelta: "readonly",
         Actors: "readonly",
         Combat: "readonly",
         Combatant: "readonly",

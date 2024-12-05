@@ -94,7 +94,7 @@ export class ItemBasePF extends Item {
 
     if (!user.isSelf) return;
     const actor = operation.parent;
-    if (!(actor instanceof Actor)) return;
+    if (!(actor instanceof Actor || actor instanceof ActorDelta)) return;
 
     // Create spellbook if the class has spellcasting defined
     const promises = [];
