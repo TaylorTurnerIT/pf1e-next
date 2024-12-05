@@ -45,12 +45,12 @@
             </div>
           </td>
           <td>
-            <input type="number" min="0.1" step="0.1" max="1" data-dtype="Number"
-                   name="hitdice.{{@key}}.rate" value="{{rate}}">
+            <input type="number" min="0.1" step="0.1" max="1"
+              name="hitdice.{{@key}}.rate" value="{{rate}}">
           </td>
           <td>
             <input type="checkbox" data-dtype="Boolean"
-                   name="hitdice.{{@key}}.maximized" {{checked maximized}}>
+              name="hitdice.{{@key}}.maximized" {{checked maximized}}>
           </td>
         </tr>
       {{/each}}
@@ -62,7 +62,7 @@
         {{localize "PF1.Application.Settings.Health.MaximizedLimit"}}
       </label>
       <div class="form-fields">
-        <input id="maximize-hd-limit" type="number" data-dtype="Number" value="{{settings.maximized}}" min="0" step="1">
+        <input id="maximize-hd-limit" type="number" name="maximized" value="{{settings.maximized}}" min="0" step="1">
       </div>
     </div>
 
@@ -133,7 +133,7 @@
       </label>
       <div class="form-fields">
         <select id="pc-use-wound-thresholds" data-dtype="Number"
-                name="variants.pc.useWoundThresholds" data-conflict="#pc-use-wounds-and-vigor">
+          name="variants.pc.useWoundThresholds" data-conflict="#pc-use-wounds-and-vigor">
           {{selectOptions model.woundThresholdOptions selected=settings.variants.pc.useWoundThresholds}}
         </select>
       </div>
@@ -152,7 +152,7 @@
       </label>
       <div class="form-fields">
         <select id="npc-use-wound-thresholds" data-dtype="Number"
-                name="variants.npc.useWoundThresholds" data-conflict="#npc-use-wounds-and-vigor">
+          name="variants.npc.useWoundThresholds" data-conflict="#npc-use-wounds-and-vigor">
           {{selectOptions model.woundThresholdOptions selected=settings.variants.npc.useWoundThresholds}}
         </select>
       </div>
