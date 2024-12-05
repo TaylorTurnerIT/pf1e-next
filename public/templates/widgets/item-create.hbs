@@ -1,4 +1,4 @@
-<form id="document-create" autocomplete="off" data-tooltip-class="pf1">
+<section data-tooltip-class="pf1">
   <div class="form-group">
     <label>{{localize "Name"}}</label>
     <div class="form-fields">
@@ -10,37 +10,30 @@
     <label>{{localize "Type"}}</label>
     <div class="form-fields">
       <select name="type">
-        {{selectOptions types selected=type localize=true}}
+        {{selectOptions choices.types selected=type localize=true}}
       </select>
     </div>
   </div>
 
-  {{#if subtypes}}
+  {{#if choices.subtypes}}
   <div class="form-group">
     <label>{{localize "PF1.Subtype"}}</label>
     <div class="form-fields">
       <select name="system.subType">
-        {{selectOptions subtypes selected=subtype localize=true}}
+        {{selectOptions choices.subtypes selected=subtype localize=true}}
       </select>
     </div>
   </div>
   {{/if}}
 
-  {{#if hasFolders}}
+  {{#if choices.folders}}
   <div class="form-group">
     <label>{{ localize "DOCUMENT.Folder" }}</label>
     <div class="form-fields">
       <select name="folder">
-        {{selectOptions folders selected=folder blank=""}}
+        {{selectOptions choices.folders selected=folder blank=""}}
       </select>
     </div>
   </div>
   {{/if}}
-
-  <div class="buttons">
-    <button type="submit" class="create-document">
-      <i class="fas fa-check"></i>
-        {{localize "DOCUMENT.Create" type=(localize "DOCUMENT.Item")}}
-    </button>
-  </div>
-</form>
+</section>

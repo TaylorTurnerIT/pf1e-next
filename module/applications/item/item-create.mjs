@@ -1,9 +1,11 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
 /**
  * Derivate of Foundry's Item.createDialog() functionality.
  */
-export class ItemCreateDialog extends FormApplication {
+export class ItemCreateDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
-   * @param {object} [data] - Initial item data
+   * @param {object} [options.data] - Initial item data
    * @param {object} [options] - Optional configuration
    * @param {Function} [options.resolve] - Resolve callback
    * @param {*} [options.pack=null] - Pack reference given to Item.create()
@@ -11,23 +13,20 @@ export class ItemCreateDialog extends FormApplication {
    * @param {object} [options.options] - FormApplication options
    * @param {Array<string>} options.types - Array of types to limit the choices to.
    */
-  constructor(data = {}, { resolve, pack = null, parent = null, types = null, options = {} } = {}) {
-    super(data, options);
+  constructor({ data = {}, resolve, ...options } = {}) {
+    if (options.types) options.types = new Set(options.types);
+
+    super(options);
 
     this.resolve = resolve;
-    this.pack = pack;
-    this.parent = parent;
-    this.types = types;
+    this.object = data;
 
     this._updateCreationData(data);
   }
 
+  /** @override */
   get title() {
     return game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") });
-  }
-
-  get template() {
-    return "systems/pf1/templates/widgets/item-create.hbs";
   }
 
   getDefaultName(form = true) {
@@ -37,20 +36,28 @@ export class ItemCreateDialog extends FormApplication {
     const type = formData.type;
     const subType = formData.system?.subType;
 
-    return Item.implementation.defaultName({ type, subType, pack: this.pack, parent: this.parent });
+    return Item.implementation.defaultName({ type, subType, pack: this.options.pack, parent: this.options.parent });
   }
 
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      closeOnSubmit: false,
-      submitOnChange: true,
-      submitOnClose: false,
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    form: {
+      handler: this._onSubmit,
+    },
+    position: {
       height: "auto",
-      classes: [...options.classes, "pf1", "create-document", "create-item"],
-    };
-  }
+    },
+    classes: ["pf1-v2", "create-document", "create-item"],
+  };
+
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/widgets/item-create.hbs",
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
 
   get initialData() {
     return this.object;
@@ -59,6 +66,11 @@ export class ItemCreateDialog extends FormApplication {
   /** @type {object} */
   createData = {};
 
+  /**
+   *
+   * @param {string} type - Item type
+   * @returns {Record<string,string>|null} - Option mapping
+   */
   getSubtypes(type) {
     switch (type) {
       case "class":
@@ -96,12 +108,20 @@ export class ItemCreateDialog extends FormApplication {
     }
   }
 
-  getData() {
-    const lang = game.settings.get("core", "language");
+  /**
+   * Called by {@link _preparePartContext}
+   *
+   * @internal
+   * @param {object} context - Context
+   * @param {object} options - Options
+   * @returns {object} - Same as context param
+   */
+  _prepareFormContext(context, options) {
+    const lang = game.i18n.lang;
 
     let collection;
-    if (!this.parent) {
-      if (this.pack) collection = game.packs.get(this.pack);
+    if (!this.options.parent) {
+      if (this.options.pack) collection = game.packs.get(this.options.pack);
       else collection = game.items;
     }
 
@@ -132,55 +152,83 @@ export class ItemCreateDialog extends FormApplication {
       )
     );
     delete types.base; // base is Foundry's unusable default
-    if (this.types) {
+    if (this.options.types) {
       for (const type of Object.keys(types)) {
-        if (!this.types.includes(type)) delete types[type];
+        if (!this.options.types.has(type)) delete types[type];
       }
     }
 
-    return {
+    context.name = createData.name;
+    context.defaultName = this.getDefaultName(false);
+    context.folder = createData.folder;
+    context.type = createData.type;
+    context.subtype = createData.system?.subType || null;
+    context.choices = {
       folders,
-      name: createData.name,
-      defaultName: this.getDefaultName(false),
-      folder: createData.folder,
-      hasFolders: Object.keys(folders).length > 0,
-      type: createData.type,
       types,
-      subtype: createData.system?.subType || null,
       subtypes,
     };
+
+    if (Object.keys(folders).length == 0) delete context.choices.folders;
+
+    return context;
   }
 
   /**
-   * @param {JQuery} jq jQuery HTML instance
+   * @override
+   * @param {string} partId
+   * @param {object} context
+   * @param {object} options
+   * @returns {object}
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
+  _preparePartContext(partId, context, options) {
+    switch (partId) {
+      case "footer": {
+        // Footer buttons
+        context.buttons = [
+          {
+            action: "create",
+            default: true,
+            type: "submit",
+            icon: "fa-solid fa-check",
+            label: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") }),
+          },
+        ];
+        break;
+      }
+      case "form": {
+        return this._prepareFormContext(context, options);
+      }
+    }
 
-    this.form.querySelector("button.create-document").addEventListener("click", this._createItem.bind(this));
-
-    this.form
-      .querySelector("select[name='system.subType']")
-      ?.addEventListener("change", this._onTypeChange.bind(this), { passive: true });
+    return context;
   }
 
-  _onTypeChange(_event) {
-    this.form.querySelector("input[name='name']").placeholder = this.getDefaultName();
+  /**
+   * @override
+   * @param {object} formConfig
+   * @param {Event} event
+   */
+  _onChangeForm(formConfig, event) {
+    this._updateCreationData(new FormDataExtended(event.currentTarget).object);
+
+    super._onChangeForm(formConfig, event);
+
+    // HACK: Don't re-render on input changes, we have no reactive elements for them.
+    if (event.target.tagName === "INPUT") return;
+
+    this.render({ parts: ["form"] });
   }
 
-  _updateObject(event, formData) {
-    const data = foundry.utils.expandObject(formData);
-
-    this._updateCreationData(data);
-
-    this.render();
-  }
-
+  /**
+   * @internal
+   * @param {object} data
+   */
   _updateCreationData(data = {}) {
     // Fill in default type if missing
     data.type ||= CONFIG.Item.defaultType || game.documentTypes.Item[1];
     // If type does not match restrictions, assume first type is correct
-    if (this.types && !this.types.includes(data.type)) data.type = this.types[0];
+    if (this.options.types && !this.options.types.has(data.type)) data.type = this.options.types.first();
 
     this.createData = foundry.utils.mergeObject(this.initialData, data, { inplace: false });
     this.createData.system ??= {};
@@ -195,33 +243,31 @@ export class ItemCreateDialog extends FormApplication {
   }
 
   /**
-   * @param {Event} event
+   * @override
+   * @param {SubmitEvent} event
+   * @param {HTMLFormElement} form
+   * @param {FormDataExtended} formData
    */
-  async _createItem(event) {
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-
-    await this.submit({ preventRender: true });
-
-    let createData = this._updateCreationData(this.createData);
+  static async _onSubmit(event, form, formData) {
+    const createData = this._updateCreationData(formData.object);
     createData.name ||= this.getDefaultName(false);
-    createData = new Item.implementation(createData).toObject();
 
     const options = {};
-    if (this.pack) options.pack = this.pack;
-    if (this.parent) options.parent = this.parent;
+    if (this.options.pack) options.pack = this.options.pack;
+    if (this.options.parent) options.parent = this.options.parent;
     options.renderSheet = true;
 
     const promise = Item.implementation.create(createData, options);
 
     this.resolve?.(promise);
+
     this.close();
   }
 
-  close(options = {}) {
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
     this.resolve?.(null);
-    return super.close(options);
   }
 
   /**
@@ -231,10 +277,10 @@ export class ItemCreateDialog extends FormApplication {
    * @param {object} [options] Options to pass to the constructor.
    * @returns {Promise<Item|null>} Created item or null.
    */
-  static waitPrompt(data, options = {}) {
+  static waitPrompt(options = {}) {
     return new Promise((resolve) => {
       options.resolve = resolve;
-      new this(data, options).render(true, { focus: true });
+      new this(options).render(true);
     });
   }
 }

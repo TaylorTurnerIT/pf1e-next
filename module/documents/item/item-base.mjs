@@ -36,7 +36,10 @@ export class ItemBasePF extends Item {
    * Synchronized with Foundry VTT v12.331
    */
   static async createDialog(data = {}, { parent = null, pack = null, types, ...options } = {}) {
-    return pf1.applications.item.CreateDialog.waitPrompt(data, { parent, pack, types, options });
+    // Transform AppV1 position to AppV2
+    const { width, left, top } = options;
+    const position = { width, left, top };
+    return pf1.applications.item.CreateDialog.waitPrompt({ data, parent, pack, types, position, options });
   }
 
   /**
