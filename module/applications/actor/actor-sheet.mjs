@@ -3503,7 +3503,17 @@ export class ActorSheetPF extends ActorSheet {
       title: game.i18n.format("PF1.Dialog.SplitItem.Title", { name: item.name }),
     };
 
-    const result = await pf1.applications.SplitStack.wait(options);
+    // Position the dialog near click location
+    const clickEl = event.target.getBoundingClientRect();
+    const renderOpts = {
+      position: {
+        width: 320,
+        left: clickEl.left - 350,
+        top: clickEl.top - 80,
+      },
+    };
+
+    const result = await pf1.applications.SplitStack.wait(options, renderOpts);
     if (!result) return;
 
     const [keep, split] = result;
