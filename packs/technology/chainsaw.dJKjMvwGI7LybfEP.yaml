@@ -10,7 +10,6 @@ system:
     - _id: zj18wuk042omt7dp
       ability:
         attack: str
-        critMult: 4
         critRange: 18
         damage: str
         damageMult: 1
@@ -26,6 +25,8 @@ system:
               - slashing
       duration:
         units: inst
+      extraAttacks:
+        type: standard
       name: Attack
       range:
         units: melee
@@ -58,7 +59,9 @@ system:
       20; <strong>Cost</strong> 1,350
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
+  hands: 2
   hardness: 10
+  held: 2h
   hp:
     base: 10
   price: 2700
