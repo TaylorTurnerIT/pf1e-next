@@ -47,6 +47,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           icon: "fa-solid fa-people-arrows",
           label: game.i18n.localize("PF1.Split"),
           action: "split",
+          default: true,
           callback: (event, target, html) => {
             const splitValue = Math.clamp(html.querySelector("form input.split").valueAsNumber, 1, max);
             if (Number.isNumeric(splitValue)) {

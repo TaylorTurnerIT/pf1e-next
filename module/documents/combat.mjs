@@ -197,9 +197,10 @@ export class CombatPF extends Combat {
       content: await renderTemplate(template, dialogData),
       buttons: [
         {
+          action: "roll",
+          default: true,
           icon: "fa-solid fa-dice-d20",
           label: game.i18n.localize("PF1.Roll"),
-          action: "roll",
           callback: (event, button, html) => new FormDataExtended(html.querySelector("form")).object,
         },
       ],

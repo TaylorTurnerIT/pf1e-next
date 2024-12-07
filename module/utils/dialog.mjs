@@ -103,6 +103,7 @@ export async function getNumber({
         icon: "fa-solid fa-check",
         label: "PF1.Application.GetNumber.Confirm",
         action: "confirm",
+        default: true,
         callback: (event, target, html) => html.querySelector("form input[name='number']").valueAsNumber,
       },
     ],

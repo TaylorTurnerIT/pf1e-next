@@ -188,7 +188,6 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(ApplicationV2) 
         context.buttons = [
           {
             action: "create",
-            default: true,
             type: "submit",
             icon: "fa-solid fa-check",
             label: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") }),
