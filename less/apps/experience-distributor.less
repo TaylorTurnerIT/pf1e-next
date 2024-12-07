@@ -1,4 +1,7 @@
 .pf1-v2.application.experience-distributor {
+  min-width: 360px;
+  min-height: 580px;
+
   .form-body {
     display: flex;
     flex-flow: column nowrap;
@@ -69,6 +72,13 @@
       display: flex;
       flex-flow: column;
       gap: 0.25rem;
+    }
+  }
+
+  // TODO: Standardize the styling here
+  .form-footer {
+    button[type="submit"] {
+      outline: 1px brown solid;
     }
   }
 }

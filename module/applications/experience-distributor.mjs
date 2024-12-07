@@ -9,12 +9,6 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsApplicationMixin(ApplicationV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
-    form: {
-      handler: ExperienceDistributor._giveAll,
-      submitOnChange: false,
-      submitOnClose: false,
-      closeOnSubmit: false,
-    },
     classes: ["pf1-v2", "experience-distributor"],
     window: {
       title: "PF1.Application.XPDistributor.Title",
@@ -22,16 +16,14 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
       resizable: true,
     },
     actions: {
-      cancel: ExperienceDistributor._cancel,
-      split: ExperienceDistributor._split,
-      give: ExperienceDistributor._giveAll,
+      split: this._doSplitReward,
+      full: this._doFullReward,
     },
     dragDrop: [{ dragSelector: null, dropSelector: "form" }],
     position: {
       width: 450,
       height: 690,
     },
-    sheetConfig: false,
   };
 
   static PARTS = {
@@ -59,57 +51,63 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
   _actors = [];
 
   constructor(options) {
-    let actors = [];
-    if (options?.actors) {
+    if (Array.isArray(options)) {
       foundry.utils.logCompatibilityWarning(
-        "ExperienceDistributor first parameter is no longer directly actor array. Please provide options object with actors property instead.",
+        "ExperienceDistributor constructor first parameter is no longer directly actor array. Please provide options object with actors property instead.",
         {
           since: "PF1 vNEXT",
           until: "PF1 vNEXT+1",
         }
       );
-      actors = options.actors ?? [];
-      delete options.actors;
+      options = { actors: options };
     }
 
     super(options);
 
-    this._actors = actors.map((o) => this.constructor.getActorData(o)).filter((o) => !!o);
+    const actors = options.actors ?? [];
+    this._actors = actors.map((actor) => this.constructor.getActorData(actor)).filter((o) => !!o);
   }
 
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
+   * @override
    * @internal
-   * @async
    */
-  async _prepareContext() {
-    return {
-      // Add combatants
-      actors: {
-        characters: this.characters,
-        npcs: this.npcs,
-      },
+  _preparePartContext(partId, context) {
+    switch (partId) {
+      case "footer":
+        context.buttons = [
+          {
+            action: "split",
+            label: "PF1.Application.XPDistributor.SplitEvenly",
+            type: "button", // non-default
+            icon: "fas fa-people-arrows",
+          },
+          {
+            action: "full",
+            label: "PF1.Application.XPDistributor.GiveToAll",
+            type: "submit", // default
+            icon: "fas fa-star",
+          },
+        ];
+        break;
+      case "form":
+        // Add combatants
+        context.actors = {
+          characters: this.characters,
+          npcs: this.npcs,
+        };
+        // Add labels
+        context.xp = {
+          total: this.totalExperience.toLocaleString(),
+          split: this.splitExperience.toLocaleString(),
+        };
+        context.bonusXP = this._bonusXP;
+        break;
+    }
 
-      // Add labels
-      xp: {
-        total: this.totalExperience.toLocaleString(),
-        split: this.splitExperience.toLocaleString(),
-      },
-
-      bonusXP: this._bonusXP,
-      buttons: [
-        { type: "button", label: "PF1.Cancel", icon: "fas fa-ban", action: "cancel" },
-        {
-          type: "button",
-          label: "PF1.Application.XPDistributor.SplitEvenly",
-          icon: "fas fa-people-arrows",
-          action: "split",
-        },
-        { type: "button", label: "PF1.Application.XPDistributor.GiveToAll", icon: "fas fa-star", action: "give" },
-      ],
-    };
+    return context;
   }
 
   /* -------------------------------------------- */
@@ -197,85 +195,72 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
   /* -------------------------------------------- */
 
   /**
+   * Split reward for each
+   *
+   * @param {Event} event
+   * @returns
+   */
+  static _doSplitReward(event) {
+    event.preventDefault();
+    return this._giveExperience(true);
+  }
+
+  /**
+   * Full reward for each
+   *
+   * @internal
+   * @param {Event} event
+   * @returns
+   */
+  static _doFullReward(event) {
+    event.preventDefault();
+    return this._giveExperience(false);
+  }
+
+  /**
    * Distributes experience to all PC actors
    *
    * @internal
+   * @this {ExperienceDistributor} - XP distributor instance rather than the class.
    * @param {boolean} splitEvenly - Should XP be split evenly?
    * @returns {void}
    */
   async _giveExperience(splitEvenly = false) {
-    const value = splitEvenly ? this.splitExperience : this.totalExperience;
+    const total = this.totalExperience;
+    const split = this.splitExperience;
+    const value = splitEvenly ? split : total;
+    const characters = this.characters.filter((o) => o.selected);
 
-    if (value > 0) {
-      const characters = this.characters.filter((o) => o.selected);
-
-      for (const actorData of characters) {
-        const result = { value };
-        Hooks.callAll("pf1GainXp", actorData.actor, result);
-        actorData.value = Math.floor(result.value);
-      }
-
-      const updates = characters
-        .filter((o) => o.value > 0 && Number.isSafeInteger(o.value))
-        .map((o) => ({
-          _id: o.actor.id,
-          "system.details.xp.value": o.actor.system.details.xp.value + o.value,
-        }));
-
-      Actor.implementation.updateDocuments(updates);
+    if (characters.length == 0) {
+      return ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoRecipients", { localize: true });
     }
 
+    if (!(value > 0)) {
+      return ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoReward", { localize: true });
+    }
+
+    if (splitEvenly)
+      console.debug("PF1 | XP Reward |", total, "split evenly as", split, "to", characters.length, "characters");
+    else console.debug("PF1 | XP Reward |", total, "to all");
+
+    for (const actorData of characters) {
+      const result = { value };
+      Hooks.callAll("pf1GainXp", actorData.actor, result);
+      actorData.value = Math.floor(result.value);
+    }
+
+    const updates = characters
+      .filter((o) => o.value > 0 && Number.isSafeInteger(o.value))
+      .map((o) => ({
+        _id: o.actor.id,
+        "system.details.xp.value": o.actor.system.details.xp.value + o.value,
+      }));
+
     this.close();
-  }
 
-  /* -------------------------------------------- */
+    await Actor.implementation.updateDocuments(updates);
 
-  /**
-   * Distribute XP evenly between actors
-   *
-   * @param event
-   * @static
-   * @internal
-   * @this {ApplicationV2&ExperienceDistributor}
-   * @returns {Promise<void>}
-   */
-  static async _split(event) {
-    event.preventDefault();
-    await this._giveExperience(true);
-    this.close();
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Give all XP to all actors
-   *
-   * @param event
-   * @static
-   * @internal
-   * @this {ApplicationV2&ExperienceDistributor}
-   * @returns {Promise<void>}
-   */
-  static async _giveAll(event) {
-    event.preventDefault();
-    await this._giveExperience(false);
-    this.close();
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Cancel distribution and close dialog
-   *
-   * @param event
-   * @static
-   * @internal
-   * @this {ApplicationV2&ExperienceDistributor}
-   * @returns {Promise<void>}
-   */
-  static _cancel(event) {
-    event.preventDefault();
-    this.close();
+    ui.notifications.info(game.i18n.format("PF1.Application.XPDistributor.Result", { xp: value }), { console: false });
   }
 
   /* -------------------------------------------- */
@@ -322,7 +307,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
       actor,
       selected: this._shouldActorBeSelected(actor),
       xp,
-      xpString: xp.toLocaleString(),
+      xpLabel: xp.toLocaleString(),
     };
   }
 
@@ -373,5 +358,5 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
  * @property {boolean} isNPC - Is this an NPC?
  * @property {boolean} selected - Is the actor selected
  * @property {number} xp
- * @property {string} xpString
+ * @property {string} xpLabel
  */

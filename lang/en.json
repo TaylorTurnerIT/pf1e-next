@@ -2631,6 +2631,11 @@
         "Options": {
           "BonusExperience": "Bonus Experience"
         },
+        "Warnings": {
+          "NoRecipients": "No recipients selected.",
+          "NoReward": "No reward defined."
+        },
+        "Result": "{xp} XP rewarded.",
         "Reward": "Reward",
         "SplitEvenly": "Split Evenly",
         "GiveToAll": "Give to All",

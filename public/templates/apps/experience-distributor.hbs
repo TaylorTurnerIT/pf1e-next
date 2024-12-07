@@ -19,7 +19,7 @@
         <label class="actor {{#if selected}}selected{{/if}}" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
           <span class="name">{{actor.name}}</span>
-          <span class="xp">{{localize "PF1.XPValue" value=xpString}}</span>
+          <span class="xp">{{localize "PF1.XPValue" value=xpLabel}}</span>
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
         </label>
       {{/each}}
