@@ -215,6 +215,7 @@ export class D20RollPF extends RollPF {
     const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
     const d20 = this.options.staticRoll === null ? this.d20.formula : this.options.staticRoll;
     const templateData = {
+      check: true,
       data: this.data,
       rollMode: options.rollMode || rollMode,
       rollModes: CONFIG.Dice.rollModes,
