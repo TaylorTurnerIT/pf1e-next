@@ -26,19 +26,29 @@ export class D20RollPF extends RollPF {
 
     this.context = context;
 
-    // No dice in the formula
-    if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
-      if (this.options.check === false) return; // Don't spoof if check is disabled
+    // Spoof only if check isn't disabled
+    if (this.options.check !== false) {
+      this._staticRoll();
+    }
+  }
 
-      // If the first term is a number, use it as the static roll
-      if (this.terms[0] instanceof foundry.dice.terms.NumericTerm && this.options.staticRoll === null) {
-        this.options.staticRoll = this.terms[0].total;
-        this.terms[0] = new foundry.dice.terms.Die({ number: 1, faces: 20 });
-        this._formula = this.constructor.getFormula(this.terms);
-      } else {
-        // Conflict between numeric term and static roll
-        throw new Error(`Invalid D20RollPF formula provided: ${this._formula}`);
-      }
+  /**
+   * Apply static roll
+   *
+   * @protected
+   */
+  _staticRoll() {
+    // First term is already a die, nothing to do here
+    if (this.terms[0] instanceof foundry.dice.terms.Die) return;
+
+    // If the first term is a number, use it as the static roll
+    if (this.terms[0] instanceof foundry.dice.terms.NumericTerm && this.options.staticRoll === null) {
+      this.options.staticRoll = this.terms[0].total;
+      this.terms[0] = new foundry.dice.terms.Die({ number: 1, faces: 20 });
+      this._formula = this.constructor.getFormula(this.terms);
+    } else {
+      // Conflict between numeric term and static roll
+      throw new Error(`Invalid D20RollPF formula provided: ${this._formula}`);
     }
   }
 
