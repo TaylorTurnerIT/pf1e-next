@@ -1,4 +1,3 @@
-import { getBuffTargetDictionary, getBuffTargets } from "@utils";
 import { Widget_CategorizedItemPicker } from "./categorized-item-picker.mjs";
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -118,7 +117,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       actor = this.actor,
       item = this.item;
 
-    const buffTargets = getBuffTargets("buffs", { actor, item });
+    const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
     const target = buffTargets[change.target];
 
     return {
@@ -146,7 +145,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   _onChangeTargetControl(event) {
     event.preventDefault();
     // Prepare categories and changes to display
-    const categories = getBuffTargetDictionary("buffs", { actor: this.item.actor, item: this.item });
+    const categories = pf1.utils.internal.getBuffTargetDictionary("buffs", { actor: this.item.actor, item: this.item });
 
     // Sort specific categories
     const sortable = new Set(["skill"]);

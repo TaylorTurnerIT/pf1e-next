@@ -1,5 +1,3 @@
-import { naturalSort } from "@utils";
-
 export class ItemActionSheet extends FormApplication {
   constructor(...args) {
     super(...args);
@@ -247,7 +245,7 @@ export class ItemActionSheet extends FormApplication {
   _prepareMaterialsAndAddons() {
     const materialList = {};
     const addonList = [];
-    naturalSort([...pf1.registry.materials], "name").forEach((material) => {
+    pf1.utils.naturalSort([...pf1.registry.materials], "name").forEach((material) => {
       if (
         material.allowed.lightBlade ||
         material.allowed.oneHandBlade ||

@@ -1,4 +1,3 @@
-import { naturalSort } from "@utils";
 import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 
 /**
@@ -51,7 +50,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     this.entries = resistances.value;
 
     /** Processing Damage sources */
-    const damageOBJ = naturalSort([...pf1.registry.damageTypes], "name").filter((dType) => !dType.isModifier);
+    const damageOBJ = pf1.utils.naturalSort([...pf1.registry.damageTypes], "name").filter((dType) => !dType.isModifier);
     const damages = {};
 
     // Loop through the registry to filter not-applicable damage sources
@@ -76,7 +75,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
         damages[dType] = pf1.config.damageResistances[dType];
       });
 
-      naturalSort([...pf1.registry.materials], "name").forEach((material) => {
+      pf1.utils.naturalSort([...pf1.registry.materials], "name").forEach((material) => {
         if (
           material.dr &&
           !material.treatedAs &&

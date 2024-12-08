@@ -1,16 +1,8 @@
-import {
-  adjustNumberByStringCommand,
-  getBuffTargetDictionary,
-  getBuffTargets,
-  enrichHTMLUnrolled,
-  naturalSort,
-} from "@utils";
 import { ActorTraitSelector } from "@app/trait-selector.mjs";
 import { SpeedEditor } from "@app/speed-editor.mjs";
 import { Widget_CategorizedItemPicker } from "@app/categorized-item-picker.mjs";
 import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
-import { getItem } from "@utils/dialog.mjs";
 import { FlagSelector } from "@app/flag-selector.mjs";
 
 /**
@@ -739,7 +731,7 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare stuff for changes
     if (item.changes?.size) {
-      const buffTargets = getBuffTargets("buffs", { actor, item });
+      const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
       let showPriority = false;
       context.changes =
         item.changes?.map((/** @type {ItemChange} */ ch) => {
@@ -770,7 +762,7 @@ export class ItemSheetPF extends ItemSheet {
     // Prepare stuff for items with context notes
     if (system.contextNotes) {
       context.contextNotes = system.contextNotes;
-      const noteTargets = getBuffTargets("contextNotes", { actor, item });
+      const noteTargets = pf1.utils.internal.getBuffTargets("contextNotes", { actor, item });
       context.contextNotes.forEach((n) => {
         const target = noteTargets[n.target];
         n.isValid = !!target;
@@ -822,8 +814,8 @@ export class ItemSheetPF extends ItemSheet {
     // Prepare speeds
     if (item.type === "race") {
       // Creature types
-      context.raceCreatureTypes = naturalSort(system.creatureTypes?.names ?? []);
-      context.raceCreatureSubtypes = naturalSort(system.creatureSubtypes?.names ?? []);
+      context.raceCreatureTypes = pf1.utils.naturalSort(system.creatureTypes?.names ?? []);
+      context.raceCreatureSubtypes = pf1.utils.naturalSort(system.creatureSubtypes?.names ?? []);
 
       // Speeds
       context.speeds = [];
@@ -865,10 +857,10 @@ export class ItemSheetPF extends ItemSheet {
       rollData,
       relativeTo: this.actor,
     };
-    const pIdentDesc = description ? enrichHTMLUnrolled(description, enrichOptions) : Promise.resolve();
+    const pIdentDesc = description ? pf1.utils.enrichHTMLUnrolled(description, enrichOptions) : Promise.resolve();
     pIdentDesc.then((html) => (context.descriptionHTML.identified = html));
     const unidentDesc = system.description?.unidentified;
-    const pUnidentDesc = unidentDesc ? enrichHTMLUnrolled(unidentDesc, enrichOptions) : Promise.resolve();
+    const pUnidentDesc = unidentDesc ? pf1.utils.enrichHTMLUnrolled(unidentDesc, enrichOptions) : Promise.resolve();
     pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html));
     const pTopDesc = topDescription ? TextEditor.enrichHTML(topDescription, enrichOptions) : Promise.resolve();
     pTopDesc.then((html) => (context.topDescription = html));
@@ -937,7 +929,7 @@ export class ItemSheetPF extends ItemSheet {
     const addonList = [];
     const basicList = {};
 
-    naturalSort([...pf1.registry.materials], "name").forEach((material) => {
+    pf1.utils.naturalSort([...pf1.registry.materials], "name").forEach((material) => {
       if (material.basic) {
         // Filter basic materials
         basicList[material.id] = material.name;
@@ -1537,7 +1529,12 @@ export class ItemSheetPF extends ItemSheet {
       if (event.key !== "Enter") return;
       changed = true;
       if (allowRelative) {
-        const number = adjustNumberByStringCommand(parseFloat(prevValue), newEl.value, maxValue, clearValue);
+        const number = pf1.utils.internal.adjustNumberByStringCommand(
+          parseFloat(prevValue),
+          newEl.value,
+          maxValue,
+          clearValue
+        );
         newEl.value = number;
       }
 
@@ -1551,7 +1548,12 @@ export class ItemSheetPF extends ItemSheet {
       if (!changed) {
         changed = true;
         if (allowRelative && parseFloat(prevValue) !== parseFloat(newEl.value)) {
-          const number = adjustNumberByStringCommand(parseFloat(prevValue), newEl.value, maxValue, clearValue);
+          const number = pf1.utils.internal.adjustNumberByStringCommand(
+            parseFloat(prevValue),
+            newEl.value,
+            maxValue,
+            clearValue
+          );
           newEl.value = number;
         }
 
@@ -2028,7 +2030,7 @@ export class ItemSheetPF extends ItemSheet {
         properties,
       };
       let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
-      content = await enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
+      content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
 
       const div = $(content);
       div.hide();
@@ -2245,7 +2247,10 @@ export class ItemSheetPF extends ItemSheet {
     const li = a.closest(".context-note");
     const noteIndex = Number(li.dataset.note);
     const note = this.item.system.contextNotes[noteIndex];
-    const categories = getBuffTargetDictionary("contextNotes", { actor: this.item.actor, item: this.item });
+    const categories = pf1.utils.internal.getBuffTargetDictionary("contextNotes", {
+      actor: this.item.actor,
+      item: this.item,
+    });
 
     // Sort specific categories
     const sortable = new Set(["skill"]);
@@ -2430,7 +2435,7 @@ export class ItemSheetPF extends ItemSheet {
       selected,
     };
 
-    const item = await getItem(options);
+    const item = await pf1.utils.dialog.getItem(options);
     if (item === null) return;
 
     this.item.update({ [name]: item });

@@ -1,5 +1,3 @@
-import { SemanticVersion } from "@utils/semver.mjs";
-
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -108,7 +106,7 @@ export class ChangeLogWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   _processChangelog(md) {
     const converter = new showdown.Converter();
 
-    const latestVersion = SemanticVersion.fromString(game.system.version);
+    const latestVersion = pf1.utils.SemanticVersion.fromString(game.system.version);
     const latestMajor = latestVersion.major;
     const latest = [];
     const major = [];
@@ -123,7 +121,7 @@ export class ChangeLogWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       if (/^#\s/.test(line)) continue; // Ignore H1
 
       if (line.match(/##\s+([0-9]+\.[0-9]+(\.[0-9]+)?)/)) {
-        currentVersion = SemanticVersion.fromString(RegExp.$1);
+        currentVersion = pf1.utils.SemanticVersion.fromString(RegExp.$1);
         if (currentVersion.major === latestMajor) {
           majorPatches.push(currentVersion);
         }

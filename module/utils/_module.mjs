@@ -11,32 +11,6 @@ export * as rollData from "./roll-data.mjs";
 export * as i18n from "./i18n.mjs";
 export * as packs from "./packs.mjs";
 export * as party from "./party.mjs";
+export * as internal from "./internal.mjs";
 
-export {
-  binarySearch,
-  calculateRange,
-  convertDistance,
-  convertDistanceBack,
-  convertWeight,
-  convertWeightBack,
-  createTag,
-  diffObjectAndArray,
-  enrichHTMLUnrolled,
-  findInCompendia,
-  getAbilityModifier,
-  getActors,
-  getDistanceSystem,
-  getWeightSystem,
-  isItemSameSubGroup,
-  limitPrecision,
-  measureDistance,
-  overlandSpeed,
-  parseAlignment,
-  refreshActors,
-  refreshSheets,
-  sortArrayByName,
-  swapDistance,
-  swapWeight,
-  CR,
-  deepClone,
-} from "./lib.mjs";
+export * from "./lib.mjs";

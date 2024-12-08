@@ -402,41 +402,6 @@ export const naturalSort = (arr, propertyKey = "", { numeric = true, ignorePunct
 };
 
 /**
- * Adjusts a string to a number, allowing relative adjustments.
- *
- * @param {number} initialValue - The initial number to use for relative operations.
- * @param {string} cmdStr - The exact string inputted by the user.
- * @param {number} [maxValue=null] - The maximum allowed value for this variable.
- * @param {number} [clearValue=null] - What to change the variable to if the user simply erased the value.
- * @returns {number} The resulting new value.
- */
-export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue = null, clearValue = null) => {
-  let result = initialValue;
-  const re = cmdStr.match(/(?<abs>=)?(?<op>[+-]+)?(?<value>\d+)/);
-  if (re) {
-    const { op: operator, abs, value: rawValue } = re.groups;
-    const isAbsolute = abs == "=" || ["--", "++"].includes(operator) || (!abs && !operator);
-    const isNegative = ["-", "--"].includes(operator);
-    let value = parseInt(rawValue);
-    if (isNegative) value = -value;
-    result = isAbsolute ? value : initialValue + value;
-  } else if (cmdStr === "" && clearValue !== null) {
-    result = clearValue;
-  } else {
-    result = parseFloat(cmdStr || "0");
-  }
-
-  if (Number.isFinite(maxValue)) result = Math.min(result, maxValue);
-
-  if (Number.isNaN(result)) {
-    console.warn("Input resulted in NaN", { initial: initialValue, command: cmdStr });
-    result = initialValue;
-  }
-
-  return result;
-};
-
-/**
  * Opens journal or journal page.
  *
  * Pages are opened in collapsed state.
@@ -465,199 +430,9 @@ export async function openJournal(uuid, options = {}) {
 }
 
 /**
- * Determine if buff target or buff target category is valid for the defined actor and item.
- *
- * @param {object} data - Buff target or category data
- * @param {object} options - Additional options
- * @param {Actor} [options.actor] - Actor to test
- * @param {Item} [options.item] - Item to test
- * @returns {{actor:boolean,item:boolean,valid:boolean}} - Validity statement
- */
-export function isValidChangeTarget(data, { actor, item } = {}) {
-  const { filters } = data;
-  if (!filters) return { actor: true, item: true, valid: true };
-
-  let ar = true;
-  if (filters.actor && actor) {
-    const { include, exclude, fn } = filters.actor;
-    if (exclude && exclude.includes(actor.type)) ar = false;
-    else if (include && !include.includes(actor.type)) ar = false;
-    else if (typeof fn === "function") ar = fn(data, { actor, item });
-  }
-
-  let ir = true;
-  if (filters.item && item) {
-    const { include, exclude, fn } = filters.item;
-    if (exclude && exclude.includes(item.type)) ir = false;
-    else if (include && !include.includes(item.type)) ir = false;
-    else if (typeof fn === "function") ir = fn(data, { actor, item });
-  }
-
-  return {
-    actor: actor ? ar : undefined,
-    item: item ? ir : undefined,
-    valid: ar && ir,
-  };
-}
-
-/**
- * @typedef {object} BuffTargetItem
- * @property {string} [label] - The buff target's label.
- * @property {string} category - The buff target's category.
- * @property {string} [icon] - The URL to an icon.
- */
-/**
- * Assembles an array of all possible buff targets.
- *
- * @internal
- * @param {"buffs"|"contextNotes"} type - Type of targets to fetch
- * @param {object} context - Additional context
- * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
- * @param {Item} [context.item] - Item on which this change is on.
- * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
- */
-export function getBuffTargets(type, { actor, item } = {}) {
-  const buffTargets = foundry.utils.deepClone(
-    {
-      buffs: pf1.config.buffTargets,
-      contextNotes: pf1.config.contextNoteTargets,
-    }[type]
-  );
-
-  // Append individual skills to buff targets
-  const allowSkills = isValidChangeTarget(pf1.config.buffTargetCategories.skills, { actor, item }).valid;
-
-  if (actor) {
-    const skillTargets = actor._skillTargets ?? [];
-    for (const s of skillTargets) {
-      const skillId = s.split(".").slice(1).join(".");
-      const skill = actor.getSkillInfo(skillId);
-      buffTargets[s] = { label: skill.fullName, category: "skill", valid: allowSkills };
-    }
-  } else {
-    for (const [key, label] of Object.entries(pf1.config.skills)) {
-      buffTargets[`skill.${key}`] = { label, category: "skill", valid: allowSkills };
-    }
-  }
-
-  // Append spell targets
-  const allowSpells = isValidChangeTarget(pf1.config.buffTargetCategories.spell, { actor, item }).valid;
-
-  const books = actor?.system.attributes?.spells?.spellbooks ?? {
-    primary: { label: game.i18n.localize("PF1.SpellBookPrimary") },
-    secondary: { label: game.i18n.localize("PF1.SpellBookSecondary") },
-    tertiary: { label: game.i18n.localize("PF1.SpellBookTertiary") },
-    spelllike: { label: game.i18n.localize("PF1.SpellBookSpelllike") },
-  };
-
-  // Get actor specific spell targets
-  const spellTargets = actor?._spellbookTargets ?? [];
-
-  // Add spell school DCs and CLs
-  for (const schoolId of Object.keys(pf1.config.spellSchools)) {
-    spellTargets.push(`dc.school.${schoolId}`, `cl.school.${schoolId}`);
-  }
-
-  for (const s of spellTargets) {
-    const re = /^(?<key>\w+)(?:\.(?<category>\w+))?\.(?<subKey>\w+)$/.exec(s);
-    if (!re) continue;
-    const { key, category, subKey } = re.groups;
-
-    let subLabel;
-    if (category === "school") subLabel = pf1.config.spellSchools[subKey];
-    else subLabel = books[subKey]?.label || subKey;
-
-    const fullKey = category ? `${key}.${category}` : key;
-    const mainLabel = game.i18n.localize(
-      {
-        "dc.school": "PF1.DC",
-        concn: "PF1.Concentration",
-        "cl.book": "PF1.CasterLevel",
-        "cl.school": "PF1.CasterLevelAbbr",
-      }[fullKey]
-    );
-
-    buffTargets[s] = {
-      label: `${mainLabel} (${subLabel})`,
-      category: "spell",
-      valid: allowSpells,
-    };
-  }
-
-  return buffTargets;
-}
-
-/**
- * @typedef {object} BuffTargetCategory
- * @property {string} label - The category's label.
- */
-/**
- * Assembles an array of buff targets and their categories, ready to be inserted into a Widget_CategorizedItemPicker.
- *
- * @internal
- * @param {"buffs"|"contextNotes"} type - Type of targets to retrieve
- * @param {object} context - Additional context
- * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
- * @param {Item} [context.item] - Item on which this change is on.
- * @returns {Widget_CategorizedItemPicker~Category[]}
- */
-export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
-  const buffTargets = getBuffTargets(type, { actor, item });
-
-  // Assemble initial categories and items
-  const targetCategories = foundry.utils.deepClone(
-    {
-      buffs: pf1.config.buffTargetCategories,
-      contextNotes: pf1.config.contextNoteCategories,
-    }[type]
-  );
-
-  const categories = Object.values(
-    Object.entries(buffTargets).reduce((cur, [key, { label, category, icon, ...options }]) => {
-      if (!key.startsWith("~")) {
-        cur[category] ??= {
-          key: category,
-          label: targetCategories[category].label,
-          items: [],
-          validity: isValidChangeTarget(targetCategories[category], { actor, item }),
-        };
-
-        cur[category].items.push({
-          key,
-          label,
-          icon,
-          validity: isValidChangeTarget({ key, label, category, icon, ...options }, { actor, item }),
-        });
-      }
-      return cur;
-    }, {})
-  );
-
-  naturalSort(categories, "label");
-
-  // Return result
-  return categories;
-}
-
-/**
- * A locale-safe insertion sort of an Array of Objects, not in place. Ignores punctuation and capitalization.
- * `name` properties in objects will be lowercased.
- *
- * @template T
- * @param {Array.<T & {name: string}>} inputArr - Array to be sorted. Each element must have a name property set
- * @returns {T[]} - New sorted Array
- */
-export const sortArrayByName = (inputArr) => {
-  inputArr = foundry.utils.deepClone(inputArr);
-  for (const elem of inputArr) {
-    elem.name = elem.name.toLocaleLowerCase();
-  }
-  return naturalSort(inputArr, "name", { numeric: true, ignorePunctuation: true });
-};
-
-/**
  * A simple binary search to be used on sorted arrays
  *
+ * @internal
  * @template T
  * @param {T[]} searchArr - Sorted Array to be searched
  * @param {T} el - Element to be compared to array values
@@ -685,6 +460,7 @@ export const binarySearch = (searchArr, el, compare_fn) => {
  * Generate permutations of an array. Complexity is O(n!).
  * Should be safe up to 7, though you should probably consider something else if you're reaching that high often.
  *
+ * @internal
  * @template T
  * @param {T[]} perm - The Array to be generated upon
  * @returns {Array.<T[]>|false} An Array containing all Array permutations or false if failed.
@@ -733,7 +509,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
   searchTerm = searchTerm.toLocaleLowerCase();
 
   for (const pack of packs) {
-    if (!pack.fuzzyIndex) pack.fuzzyIndex = sortArrayByName([...pack.index]);
+    if (!pack.fuzzyIndex) pack.fuzzyIndex = pf1.utils.internal.sortArrayByName([...pack.index]);
     let filteredIndex = pack.fuzzyIndex;
     if (docType) filteredIndex = filteredIndex.filter((e) => e.type === docType);
 
@@ -781,61 +557,6 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 };
 
 /**
- * Variant of TextEditor._createInlineRoll for creating unrolled inline rolls.
- *
- * Synchronized with Foundry VTT v12.331
- *
- * {@inheritDoc TextEditor._createInlineRoll}
- *
- * @param {string[]} match - RegExp match
- * @param {object} rollData - Roll data
- * @param {object} _options - Parser options
- */
-export function createInlineFormula(match, rollData, _options) {
-  let [command, formula, closing, label] = match.slice(1, 5);
-  const rollCls = Roll.defaultImplementation;
-
-  // Handle the possibility of the roll formula ending with a closing bracket
-  if (closing.length === 3) formula += "]";
-
-  command ||= "/r "; // spoof basic roll command if none exist
-
-  const chatCommand = `${command}${formula}`;
-  let parsedCommand = null;
-  try {
-    parsedCommand = ChatLog.parse(chatCommand);
-    command = parsedCommand[0];
-  } catch {
-    // Something went wrong
-    return null;
-  }
-  const [cmd, matches] = parsedCommand;
-
-  // Extract components of the matched command
-  if (command) {
-    const matchedCommand = ChatLog.MULTILINE_COMMANDS.has(cmd) ? matches.pop() : matches;
-    const matchedFormula = rollCls.replaceFormulaData(matchedCommand[2].trim(), rollData || {});
-    formula = matchedFormula;
-    const flavor = matchedCommand[3]?.trim();
-    if (flavor) label = flavor;
-  }
-
-  // Construct the roll element
-  const a = document.createElement("a");
-  a.classList.add("inline-preroll", "inline-formula");
-  if (command) {
-    a.classList.add(command);
-    a.dataset.mode = command;
-  }
-  a.dataset.flavor = label ?? "";
-  a.dataset.formula = formula;
-  a.dataset.tooltip = formula;
-  a.innerHTML = `<i class="fas fa-dice-d20"></i>${label || formula}`;
-
-  return a;
-}
-
-/**
  * enrichHTML but with inline rolls not rolled
  *
  * {@inheritDoc TextEditor.enrichHTML}
@@ -870,7 +591,7 @@ export async function enrichHTMLUnrolled(
     const text = TextEditor._getTextNodes(html);
     rollData = rollData instanceof Function ? rollData() : rollData || {};
     const rgx = /\[\[(\/[a-zA-Z]+\s)?(.*?)(]{2,3})(?:{([^}]+)})?/gi;
-    await TextEditor._replaceTextContent(text, rgx, (match) => createInlineFormula(match, rollData));
+    await TextEditor._replaceTextContent(text, rgx, (match) => pf1.utils.internal.createInlineFormula(match, rollData));
     pcontent = html.innerHTML;
   }
 
@@ -936,6 +657,7 @@ export function calculateRange(formula, type = "ft", rollData = {}) {
 /**
  * Refreshes all actor data and re-renders sheets.
  *
+ * @internal
  * @param {object} [options] - Additional options
  * @param {boolean} [options.renderOnly=false] - If false, actors are reset also.
  * @param {boolean} [options.renderForEveryone=false] - If true, other players are told to re-render, too.
@@ -966,6 +688,7 @@ export function refreshActors({ renderOnly = false, renderForEveryone = false } 
 /**
  * Refresh all actor, item and action sheets.
  *
+ * @internal
  * @param {object} [options] Additional options
  * @param {boolean} [options.reset=true] Reset underlying document.
  * @param {boolean} [options.actor] Include actor sheets
@@ -986,35 +709,10 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
 }
 
 /**
- * Turns dictionaries with numbered keys into arrays.
- *
- * @param {object} sourceObj The source object which contains the full array in the same path as targetObj.
- * @param {object} targetObj The target object to alter. The array doesn't have to be immediately in this object.
- * @param {string} keepPath A path to the array to keep, separated with dots. e.g. "system.damageParts".
- */
-export function keepUpdateArray(sourceObj, targetObj, keepPath) {
-  const newValue = foundry.utils.getProperty(targetObj, keepPath);
-  if (newValue == null) return;
-  if (Array.isArray(newValue)) return;
-
-  const newArray = foundry.utils.deepClone(foundry.utils.getProperty(sourceObj, keepPath) || []);
-
-  for (const [key, value] of Object.entries(newValue)) {
-    if (foundry.utils.getType(value) === "Object") {
-      const subData = foundry.utils.expandObject(value);
-      newArray[key] = foundry.utils.mergeObject(newArray[key], subData);
-    } else {
-      newArray[key] = value;
-    }
-  }
-
-  foundry.utils.setProperty(targetObj, keepPath, newArray);
-}
-
-/**
  * Deeply difference an object against some other, returning the update keys and values.
  * Unlike foundry.utils.diffObject, this function also deeply compares arrays.
  *
+ * @internal
  * @param {object} original       An object comparing data against which to compare
  * @param {object} other          An object containing potentially different data
  * @param {object} [options={}]   Additional options which configure the diff operation
@@ -1082,44 +780,6 @@ export function getAbilityModifier(score = null, options = {}) {
     return Math.max(-5, Math.floor((score - 10) / 2) - Math.floor(penalty / 2) - Math.floor(damage / 2));
   }
   return 0;
-}
-
-/**
- * Recursively transforms an ES module to a regular, writable object.
- *
- * @internal
- * @template T
- * @param {T} module - The ES module to transform.
- * @returns {T} The transformed module.
- */
-export function moduleToObject(module) {
-  const result = {};
-  for (const key in module) {
-    if (Object.prototype.toString.call(module[key]) === "[object Module]") {
-      result[key] = moduleToObject(module[key]);
-    } else {
-      result[key] = module[key];
-    }
-  }
-  return result;
-}
-
-/**
- * Set default scene scaling.
- *
- * `imperial` sets scaling to 5 ft, `metric` sets scaling to 1.5 m
- *
- * @param {UnitSystem | undefined} [system] System of units. Pull current setting if undefined.
- */
-export function setDefaultSceneScaling(system) {
-  system ??= getDistanceSystem();
-  if (system == "metric") {
-    game.system.grid.units = "m";
-    game.system.grid.distance = 1.5;
-  } else {
-    game.system.grid.units = "ft";
-    game.system.grid.distance = 5;
-  }
 }
 
 /**

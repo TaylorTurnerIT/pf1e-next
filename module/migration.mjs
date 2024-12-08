@@ -5,8 +5,6 @@ import { MigrationState } from "./migration/migration-state.mjs";
 
 export { movedAssets as assets } from "./migration/asset-moves.mjs";
 
-import { SemanticVersion } from "@utils/semver.mjs";
-
 /**
  * Moved compendium content.
  */
@@ -72,8 +70,8 @@ export let isMigrating = false; // eslint-disable-line prefer-const -- pf1.migra
 export function isMigrated(doc) {
   const migration = doc.flags?.pf1?.migration; // No getFlag() to support pack index entries
   if (migration) {
-    const v = SemanticVersion.fromString(migration);
-    return !v.isLowerThan(SemanticVersion.fromString(game.system.version));
+    const v = pf1.utils.SemanticVersion.fromString(migration);
+    return !v.isLowerThan(pf1.utils.SemanticVersion.fromString(game.system.version));
   }
   return false;
 }

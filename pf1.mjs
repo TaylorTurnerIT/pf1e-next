@@ -12,7 +12,7 @@ import "module/compendium-directory.mjs";
 import "./module/chatlog.mjs";
 
 // Import Modules
-import { moduleToObject, setDefaultSceneScaling } from "./module/utils/lib.mjs";
+import { moduleToObject } from "./module/utils/internal.mjs";
 import { initializeSocket } from "./module/socket.mjs";
 import { SemanticVersion } from "./module/utils/semver.mjs";
 import * as macros from "./module/documents/macros.mjs";
@@ -172,7 +172,7 @@ Hooks.once("init", function () {
 
   // Register System Settings
   documents.settings.registerSystemSettings();
-  setDefaultSceneScaling();
+  pf1.utils.internal.setDefaultSceneScaling();
 
   // Preload Handlebars Templates
   utils.handlebars.preload();

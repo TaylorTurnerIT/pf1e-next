@@ -1,5 +1,4 @@
 import { MeasuredTemplatePF } from "./measure.mjs";
-import { throttle } from "@utils";
 
 /**
  * A helper class for building MeasuredTemplates for PF1 spells and abilities
@@ -114,7 +113,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
         this.destroy();
       };
 
-      const throttleRefresh = throttle(() => {
+      const throttleRefresh = pf1.utils.throttle(() => {
         this.refresh();
         canvas.app.render();
       }, this.constructor.RENDER_THROTTLE);

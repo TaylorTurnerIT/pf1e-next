@@ -1,5 +1,4 @@
 import { RollPF } from "module/dice/roll.mjs";
-import { openJournal } from "@utils";
 
 /**
  * Basic item filter function for {@link findItem}
@@ -368,7 +367,7 @@ export function onSkill(event, target) {
   if (info) {
     const journal = pf1.config.skillCompendiumEntries[skill];
     if (!journal) throw new Error(`Journal entry not found for skill "${skill}"`);
-    return void openJournal(journal);
+    return void pf1.utils.openJournal(journal);
   }
 
   if (roll) options.staticRoll = roll;
@@ -555,7 +554,7 @@ export function onCondition(event, target) {
   if (info) {
     const journal = pf1.registry.conditions.get(condition)?.journal;
     if (!journal) throw new Error(`Journal entry not found for condition "${condition}"`);
-    return void openJournal(journal);
+    return void pf1.utils.openJournal(journal);
   }
 
   const actors = getRelevantActors(target);

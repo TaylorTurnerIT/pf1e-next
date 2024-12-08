@@ -1,4 +1,3 @@
-import { calculateRange } from "@utils";
 import { getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "../dice/roll.mjs";
 import { DamageRoll } from "../dice/damage-roll.mjs";
@@ -675,7 +674,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     rollData ??= this.getRollData();
-    const singleIncrementRange = calculateRange(range, rangeType, rollData)[0];
+    const singleIncrementRange = pf1.utils.calculateRange(range, rangeType, rollData)[0];
 
     if (["single", "min"].includes(type)) return singleIncrementRange;
     return singleIncrementRange * this.range.maxIncrements;

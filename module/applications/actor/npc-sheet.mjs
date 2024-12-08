@@ -1,5 +1,4 @@
 import { ActorSheetPF } from "./actor-sheet.mjs";
-import { CR } from "@utils";
 
 /**
  * An Actor sheet for NPC type characters in the game system.
@@ -45,7 +44,7 @@ export class ActorSheetPFNPC extends ActorSheetPF {
     const data = await super.getData();
 
     // Challenge Rating
-    data.labels.cr = CR.fromNumber(this.actor.system.details?.cr?.total ?? 0);
+    data.labels.cr = pf1.utils.CR.fromNumber(this.actor.system.details?.cr?.total ?? 0);
 
     const hpSettings = game.settings.get("pf1", "healthConfig");
     data.woundThresholds = hpSettings.variants.npc;
@@ -83,7 +82,7 @@ export class ActorSheetPFNPC extends ActorSheetPF {
     event.preventDefault();
     const el = event.currentTarget;
 
-    const value = CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
+    const value = pf1.utils.CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
     const name = el.getAttribute("name");
     let updateData;
     if (name) {

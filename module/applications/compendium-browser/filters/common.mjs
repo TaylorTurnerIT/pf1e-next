@@ -1,5 +1,4 @@
 import { CheckboxFilter } from "./checkbox.mjs";
-import { naturalSort } from "@utils";
 
 export class PackFilter extends CheckboxFilter {
   static label = "PF1.Compendium";
@@ -14,7 +13,7 @@ export class PackFilter extends CheckboxFilter {
         const label = pack.metadata.label;
         return { key: pack.collection, label: game.i18n.has(label) ? game.i18n.localize(label) : label };
       });
-    const orderedPacks = naturalSort(usedPacks, "label").map((pack) => [pack.key, pack]);
+    const orderedPacks = pf1.utils.naturalSort(usedPacks, "label").map((pack) => [pack.key, pack]);
     this.choices = new foundry.utils.Collection(orderedPacks);
   }
 }

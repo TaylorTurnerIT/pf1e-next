@@ -1,4 +1,3 @@
-import { naturalSort } from "@utils";
 import { BaseFilter } from "./filters/base.mjs";
 import fuzzysort from "fuzzysort";
 
@@ -277,7 +276,9 @@ export class CompendiumBrowser extends Application {
     this.entries?.clear();
     await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
     const unorderedEntries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
-    naturalSort(unorderedEntries.flat(), "name").forEach((entry) => this.entries.set(`${entry.__uuid}`, entry));
+    pf1.utils
+      .naturalSort(unorderedEntries.flat(), "name")
+      .forEach((entry) => this.entries.set(`${entry.__uuid}`, entry));
     await Promise.all(this.filters.map((filter) => filter.setup()));
     this.#setup = true;
   }

@@ -1,5 +1,4 @@
 import { CheckboxFilter } from "./checkbox.mjs";
-import { CR } from "@utils";
 
 export class CreatureCRFilter extends CheckboxFilter {
   static label = "PF1.ChallengeRatingShort";
@@ -14,7 +13,7 @@ export class CreatureCRFilter extends CheckboxFilter {
       .map((choice) => Number(choice.key))
       .sort((a, b) => a - b)
       .map((cr) => {
-        const label = CR.fromNumber(cr);
+        const label = pf1.utils.CR.fromNumber(cr);
         return [cr.toString(), { key: cr, label }];
       });
     this.choices = new foundry.utils.Collection(choices);

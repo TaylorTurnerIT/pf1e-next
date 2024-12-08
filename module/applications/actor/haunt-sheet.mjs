@@ -1,5 +1,4 @@
 import { ActorSheetPFNPC } from "./npc-sheet.mjs";
-import { CR } from "@utils/lib.mjs";
 
 /**
  * An Actor sheet for Vehicle type characters in the game system.
@@ -57,7 +56,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
 
     // Challenge Rating
     data.labels = {
-      cr: CR.fromNumber(data.system.details.cr.total),
+      cr: pf1.utils.CR.fromNumber(data.system.details.cr.total),
     };
 
     const notes = data.system.details?.notes?.value ?? "";

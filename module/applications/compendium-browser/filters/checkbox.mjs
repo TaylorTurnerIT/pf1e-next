@@ -1,5 +1,4 @@
 import * as baseFilter from "./base.mjs";
-import { naturalSort } from "@utils";
 import fuzzysort from "fuzzysort";
 
 export class CheckboxFilter extends baseFilter.BaseFilter {
@@ -130,10 +129,12 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     };
 
     this.choices = new foundry.utils.Collection(
-      naturalSort(
-        [...observedValues].map((key) => ({ key, label: localize(key) })),
-        "label"
-      ).map((choice) => [`${choice.key}`, choice])
+      pf1.utils
+        .naturalSort(
+          [...observedValues].map((key) => ({ key, label: localize(key) })),
+          "label"
+        )
+        .map((choice) => [`${choice.key}`, choice])
     );
   }
 

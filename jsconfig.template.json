@@ -20,7 +20,6 @@
       "@dice/*": ["./module/dice/*"],
       "@config": ["./module/config.mjs"],
       "@actionUse/*": ["./module/action-use/*"],
-      "@utils": ["./module/utils/lib.mjs"],
       "@utils/*": ["./module/utils/*"]
     },
     "types": ["@league-of-foundry-developers/foundry-vtt-types", "@ethaks/fvtt-quench"]

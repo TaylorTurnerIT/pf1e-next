@@ -1,5 +1,3 @@
-import { openJournal } from "@utils";
-
 export class SkillEditor extends DocumentSheet {
   constructor(actor, skillId, subSkillId, options = {}) {
     super(actor, options);
@@ -204,7 +202,7 @@ export class SkillEditor extends DocumentSheet {
     event.preventDefault();
     const elem = event.currentTarget.closest(".compendium-entry");
 
-    openJournal(elem.dataset.compendiumEntry);
+    pf1.utils.openJournal(elem.dataset.compendiumEntry);
   }
 
   async _onCompendiumControls(event) {

@@ -1,5 +1,4 @@
 import { ActorBasePF } from "./actor-base.mjs";
-import { fractionalToString, enrichHTMLUnrolled, openJournal } from "@utils";
 import {
   applyChanges,
   getChangeFlat,
@@ -112,7 +111,7 @@ export class ActorPF extends ActorBasePF {
     }
     // Show compendium entry
     else if (action === "open-compendium-entry") {
-      openJournal(button.dataset.compendiumEntry);
+      pf1.utils.openJournal(button.dataset.compendiumEntry);
     }
   }
 
@@ -519,7 +518,7 @@ export class ActorPF extends ActorBasePF {
           if (bab !== 0) {
             getSourceInfo(this.sourceInfo, k).positive.push({
               name: cls.name,
-              value: fractionalToString(bab),
+              value: pf1.utils.fractionalToString(bab),
             });
           }
           return cur + bab;
@@ -4338,7 +4337,7 @@ export class ActorPF extends ActorBasePF {
         enriched.push(
           ...note
             .split(/[\n\r]+/)
-            .map((subnote) => enrichHTMLUnrolled(subnote, { rollData, rolls: roll, relativeTo: this }))
+            .map((subnote) => pf1.utils.enrichHTMLUnrolled(subnote, { rollData, rolls: roll, relativeTo: this }))
         );
       }
 

@@ -1,7 +1,6 @@
 import { ActorTraitSelector } from "@app/trait-selector.mjs";
 import { DamageResistanceSelector } from "@app/damage-resistance-selector.mjs";
 import { ActorRestDialog } from "./actor-rest.mjs";
-import { adjustNumberByStringCommand, openJournal, enrichHTMLUnrolled, naturalSort } from "@utils";
 import { PointBuyCalculator } from "@app/point-buy-calculator.mjs";
 import { Widget_ItemPicker } from "@app/item-picker.mjs";
 import { getSkipActionPrompt } from "@documents/settings.mjs";
@@ -211,10 +210,10 @@ export class ActorSheetPF extends ActorSheet {
       relativeTo: this.actor,
     };
     const bio = context.system.details?.biography?.value;
-    const pBio = bio ? enrichHTMLUnrolled(bio, enrichHTMLOptions) : Promise.resolve();
+    const pBio = bio ? pf1.utils.enrichHTMLUnrolled(bio, enrichHTMLOptions) : Promise.resolve();
     pBio.then((html) => (context.biographyHTML = html));
     const notes = context.system.details?.notes?.value;
-    const pNotes = notes ? enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
+    const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));
     await Promise.all([pBio, pNotes]);
 
@@ -393,7 +392,7 @@ export class ActorSheetPF extends ActorSheet {
     const inheritedEffects = this.actor.appliedEffects.filter((ae) => ae.parent instanceof Item && ae.statuses.size);
     const condImmunities = this.actor.getConditionImmunities();
 
-    context.conditions = naturalSort(
+    context.conditions = pf1.utils.naturalSort(
       pf1.registry.conditions
         .filter((cond) => cond.showInBuffsTab)
         .map((cond) => ({
@@ -2396,7 +2395,7 @@ export class ActorSheetPF extends ActorSheet {
 
         let newValue;
         if (allowRelative) {
-          newValue = adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
+          newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
           newEl.value = newValue;
         } else {
           newValue = parseFloat(newEl.value || "0");
@@ -2863,7 +2862,7 @@ export class ActorSheetPF extends ActorSheet {
   async _onOpenCompendiumEntry(event) {
     const uuid = event.currentTarget.dataset.compendiumEntry;
 
-    openJournal(uuid);
+    pf1.utils.openJournal(uuid);
   }
 
   _onRollConcentration(event) {

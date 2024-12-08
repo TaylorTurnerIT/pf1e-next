@@ -1,5 +1,4 @@
 import { ItemBasePF } from "@item/item-base.mjs";
-import { keepUpdateArray } from "@utils";
 import { getHighestChanges } from "@documents/actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { ActionUse } from "@actionUse/action-use.mjs";
@@ -185,7 +184,7 @@ export class ItemPF extends ItemBasePF {
 
     const itemData = this.toObject();
     for (const path of keepPaths) {
-      keepUpdateArray(itemData, changed, path);
+      pf1.utils.internal.keepUpdateArray(itemData, changed, path);
     }
 
     await this._chargePreUpdate(changed, context);
