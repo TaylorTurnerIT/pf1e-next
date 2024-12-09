@@ -552,6 +552,7 @@ export function onCondition(event, target) {
   */
 
   if (info) {
+    /** @type {JournalEntry} */
     const journal = pf1.registry.conditions.get(condition)?.journal;
     if (!journal) throw new Error(`Journal entry not found for condition "${condition}"`);
     return void pf1.utils.openJournal(journal);

@@ -3734,8 +3734,8 @@ export class ActorPF extends ActorBasePF {
    * await actor.applyDamage(3, { asWounds: true });
    * ```
    *
-   * @param {number} value Value to adjust health by.
-   * @param {object} options Additional options.
+   * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
+   * @param {ApplyDamageOptions} options Additional options.
    * @returns {Promise<Actor[]|false>} - Updated actor array or false.
    */
   async applyDamage(value, options = {}) {
@@ -3748,30 +3748,19 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Apply rolled dice damage to the token or tokens which are currently controlled.
-   * This allows for damage to be scaled by a multiplier to account for healing, critical hits, or resistance
-   * If Shift is held, will prompt for adjustments based on damage reduction and energy resistances
+   * Apply damage to the token or tokens which are currently controlled.
    *
-   * @param {number} value - The amount of damage to deal.
-   * @param {object} [options] - Object containing default settings for overriding
-   * @param {boolean} [options.forceDialog=true] - Forces the opening of a Dialog as if Shift was pressed
-   * @param {string} [options.reductionDefault] - Default value for Damage Reduction
-   * @param {boolean} [options.asNonlethal] - Marks the damage as non-lethal
-   * @param {Array.<Token|Actor>} [options.targets=null] - Override the targets to apply damage to
-   * @param {number} [options.critMult=0] - Critical multiplier as needed for Wounds & Vigor variant health rule. Set to 0 for non-critical hits.
-   * @param {boolean} [options.asWounds=false] - Apply damage to wounds directly instead of vigor, as needed for Wounds & Vigor variant health rule.
-   * @param {Event} [options.event] - Triggering event, if any
-   * @param {Element} [options.element] - Triggering element, if any.
-   * @param {ChatMessage} [options.message] - Chat message reference if any. This is to help modules, the system does not use it.
-   * @param {DamageInstance[]} [options.instances] - Individual instances of damage. This is not processed currently.
-   * @param {boolean} [options.dualHeal] - Is this dual dealing? If enabled, healing affects both normal health and nonlethal.
+   * If Shift is held, will prompt for adjustments based on damage reduction and energy resistances.
+   *
+   * @param {number} value - The amount of damage to deal. Negative values heal instead.
+   * @param {ApplyDamageOptions} [options] - Object containing default settings for overriding
    * @returns {Promise<false|Actor[]>} - False if cancelled or array of updated actors.
    */
   static async applyDamage(
     value = 0,
     {
       forceDialog = false,
-      reductionDefault = "",
+      reductionDefault,
       asNonlethal = false,
       targets = null,
       critMult = 0,
@@ -3787,7 +3776,10 @@ export class ActorPF extends ActorBasePF {
       message = null,
     } = {}
   ) {
-    if (value == 0 || !Number.isFinite(value)) return void console.warn("Attempting to apply 0 damage.");
+    if (value == 0 || !Number.isFinite(value)) {
+      console.warn("Attempting to apply 0 damage.");
+      return false;
+    }
 
     const isHealing = value < 0;
 
