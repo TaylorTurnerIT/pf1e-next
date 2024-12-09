@@ -53,8 +53,8 @@ class FormulaPart {
 
     const f = this.terms
       .map((t) => {
-        if (t instanceof foundry.dice.terms.FunctionTerm) return `${t.simplify || t.expression}`;
-        else if (t.isDeterministic) return `${t.total}`;
+        if (t.isDeterministic) return `${t.total}`;
+        else if (t instanceof foundry.dice.terms.FunctionTerm) return `${t.simplify || t.expression}`;
         // Dice eat up prefix parentheticals in v12
         else if (
           t instanceof foundry.dice.terms.Die &&
