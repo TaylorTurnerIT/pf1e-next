@@ -44,8 +44,8 @@ system:
       not, however, provide cover against targeted spells; a spellcaster can
       cast a spell on you by targeting the shield you are holding. You cannot
       bash with a tower shield, nor can you use your shield hand for anything
-      else.<p>When employing a tower shield in combat, you take a –2 penalty on
-      attack rolls because of the shield’s encumbrance.</p>
+      else.</p><p>When employing a tower shield in combat, you take a –2 penalty
+      on attack rolls because of the shield's encumbrance.</p>
   equipmentSubtype: towerShield
   hardness: 5
   hp:
