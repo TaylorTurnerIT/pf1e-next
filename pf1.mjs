@@ -301,6 +301,9 @@ Hooks.once("init", function () {
   // Register controls
   documents.controls.registerSystemControls();
 
+  // Register compendium browsers
+  pf1.applications.compendiumBrowser.CompendiumBrowser.registerDefault();
+
   // Call post-init hook
   Hooks.callAll("pf1PostInit");
 });

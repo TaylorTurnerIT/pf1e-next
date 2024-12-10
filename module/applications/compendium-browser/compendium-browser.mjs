@@ -137,19 +137,40 @@ export class CompendiumBrowser extends Application {
   }
 
   /**
+   * Known browsers.
+   *
+   * Initialized in {@link initializeBrowsers}
+   *
+   * @internal
+   */
+  static BROWSERS = {};
+
+  /**
+   * Fill {@link BROWSERS}
+   *
+   * Called in `init` hook.
+   *
+   * @internal
+   */
+  static registerDefault() {
+    this.BROWSERS.items = pf1.applications.compendiumBrowser.ItemBrowser;
+    this.BROWSERS.feats = pf1.applications.compendiumBrowser.FeatBrowser;
+    this.BROWSERS.spells = pf1.applications.compendiumBrowser.SpellBrowser;
+    this.BROWSERS.classes = pf1.applications.compendiumBrowser.ClassBrowser;
+    this.BROWSERS.races = pf1.applications.compendiumBrowser.RaceBrowser;
+    this.BROWSERS.bestiary = pf1.applications.compendiumBrowser.CreatureBrowser;
+    this.BROWSERS.buffs = pf1.applications.compendiumBrowser.BuffBrowser;
+  }
+
+  /**
    * Initialize all {@link CompendiumBrowser}s found in {@link pf1.applications.compendiumBrowser}
    * and register them in {@link pf1.applications.compendiums}.
    */
   static initializeBrowsers() {
     const compendiums = pf1.applications.compendiums;
-    const compendiumClasses = pf1.applications.compendiumBrowser;
-    compendiums.items = new compendiumClasses.ItemBrowser();
-    compendiums.feats = new compendiumClasses.FeatBrowser();
-    compendiums.spells = new compendiumClasses.SpellBrowser();
-    compendiums.classes = new compendiumClasses.ClassBrowser();
-    compendiums.races = new compendiumClasses.RaceBrowser();
-    compendiums.bestiary = new compendiumClasses.CreatureBrowser();
-    compendiums.buffs = new compendiumClasses.BuffBrowser();
+    for (const [id, cls] of Object.entries(this.BROWSERS)) {
+      compendiums[id] = new cls();
+    }
   }
 
   /**

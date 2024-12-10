@@ -1,0 +1,5 @@
+{
+  "message": "`@Browse` enricher broke on world load on chat messages.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

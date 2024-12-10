@@ -820,15 +820,14 @@ export const enrichers = [
       a.dataset.category = category;
 
       let mainlabel;
-      const browser = pf1.applications.compendiums[category];
-      // BUG: Fails on world load
+      const browser = pf1.applications.compendiumBrowser.CompendiumBrowser.BROWSERS[category];
       if (!browser) {
         setIcon(a, "fa-solid fa-link-slash");
         a.classList.add("invalid");
         mainlabel = category;
       } else {
         setIcon(a, "fa-solid fa-book");
-        mainlabel = game.i18n.localize(browser.constructor.typeName);
+        mainlabel = game.i18n.localize(browser.typeName);
       }
 
       mainlabel = game.i18n.format("PF1.EnrichedText.Browse", { value: mainlabel });
