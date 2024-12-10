@@ -246,7 +246,7 @@ items:
             units: melee
           tag: bite
       attackNotes:
-        - plus poison
+        - plus @Use[Poison]
       baseTypes:
         - Bite
       description:
@@ -257,6 +257,7 @@ items:
           natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
+      held: null
       proficient: true
       subType: natural
       weaponGroups:
@@ -399,24 +400,10 @@ items:
             type: fort
       description:
         value: >-
-          <p>A creature with this ability can poison those it attacks. The
-          effects of the poison, including its save, frequency, and cure, are
-          included in the creature's description. The saving throw to resist a
-          poison is usually a Fortitude save (DC = 10 + 1/2 poisoning creature’s
-          racial HD + that creature’s Constitution modifier; the exact DC is
-          given in the creature’s descriptive text). Poisons can be removed
-          through neutralize poison and similar effects.</p><p><em>Format:</em>
-          <strong>Poison Name (Ex)</strong> Sting - injury; save Fort DC 22,
-          frequency 1/round for 6 rounds, effect 1d4 Con damage, cure 2
-          consecutive saves</p><p><em>Location:</em> Special Attacks and
-          individual attacks.</p><section class="secret"
-          id="secret-sCgoWOfowByja0kp"><p>Bite - injury; save Fort DC 13;
-          frequency 1/minute for 60 minutes; effect sleep for 1 minute; cure 1
-          save. The save DC is Constitution-based and includes a +2 racial
-          bonus.</p></section><section class="secret"
-          id="secret-QK39LbVHekafjpba"><p><strong>Use:</strong> change the
-          description above, then on <em>Use</em> (Details tab) change effect
-          and the save DC.</p></section>
+          <section class="secret" id="secret-sCgoWOfowByja0kp"><p>Bite - injury;
+          save Fort DC 13; frequency 1/minute for 60 minutes; effect sleep for 1
+          minute; cure 1 save. The save DC is Constitution-based and includes a
+          +2 racial bonus.</p></section>
       showInQuickbar: true
       sources:
         - id: PZO1112

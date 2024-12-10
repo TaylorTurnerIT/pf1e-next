@@ -23,6 +23,9 @@ system:
         description: Fortitude negates
         type: fort
   description:
+    instructions: >-
+      <p>Change the description above, then on <em>Use</em> (Details tab) change
+      effect and the save DC.</p>
     value: >-
       <p>A creature with this ability can poison those it attacks. The effects
       of the poison, including its save, frequency, and cure, are included in
@@ -36,10 +39,7 @@ system:
       Attacks and individual attacks.</p><section class="secret"
       id="secret-sCgoWOfowByja0kp"><p><strong>Poison Name (Ex)</strong> Sting -
       injury; save Fort DC 22, frequency 1/round for 6 rounds, effect 1d4 Con
-      damage, cure 2 consecutive saves</p></section><section class="secret"
-      id="secret-QK39LbVHekafjpba"><p><strong>Use:</strong> change the
-      description above, then on <em>Use</em> (Details tab) change effect and
-      the save DC.</p></section>
+      damage, cure 2 consecutive saves</p></section>
   sources:
     - id: PZO1112
       pages: '302'

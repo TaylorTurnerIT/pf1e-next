@@ -18,10 +18,6 @@ system:
             types:
               - untyped
       name: Attack
-      save:
-        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
-        description: Fortitude negates nauseated condition
-        type: fort
   description:
     value: >-
       <p>Creatures with the swarm subtype don't make standard melee attacks.
@@ -46,6 +42,9 @@ system:
       area of a swarm requires a caster level check (DC 20 + spell level). Using
       skills that involve patience and concentration requires a DC 20 Will
       save.</p>
+  effectNotes:
+    - plus @Use[Distraction]
+  held: null
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf
