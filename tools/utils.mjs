@@ -102,7 +102,7 @@ export function isEmpty(object) {
  */
 export function isDefined(value) {
   if (Array.isArray(value)) return value.length > 0;
-  else if (value instanceof Object) return value.keys(value).length > 0;
+  else if (value instanceof Object) return Object.keys(value).length > 0;
   else return !!value;
 }
 
