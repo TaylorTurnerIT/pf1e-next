@@ -20,15 +20,10 @@ command: >-
   const tokens = canvas.tokens.controlled;
 
   let actors = tokens.map(o => o.actor);
-
-  if (!actors.length && c.actorNames.length) actors =
-  game.actors.entities.filter(o => c.actorNames.includes(o.name));
-
-  if (!actors.length) actors = game.actors.entities.filter(o => o.isPC &&
-  o.testUserPermission(game.user, "OWNER"));
-
-  actors = actors.filter(o => o.testUserPermission(game.user, "OWNER"));
-
+  if (!actors.length && c.actorNames.length) actors = game.actors.entities.filter(o => c.actorNames.includes(o.name));
+  if (!actors.length) actors = game.actors.entities.filter(o => o.isPC && o.isOwner);
+  actors = actors.filter(o => o.isOwner);
+  actors = actors.filter(o => o.type === "npc" || o.type === "character");
 
   if (!actors.length) ui.notifications.warn("No applicable actor(s) found");
 
@@ -51,19 +46,38 @@ command: >-
               c += `<tr><td>${a.name}</td><td>${dc}</td></tr>`;
             }
             c += "</tbody></table>";
-            // Add diplomacy DCs
-            c += `<table><thead><tr><td colspan="3">Diplomacy</td></tr><tr><td>Character</td><td>Starting Attitude</td><td>DC</td><thead><tbody>`;
+
+            // Add feint DC
+            c += `<table><thead><tr><td colspan="2">Feint (Bluff)</td><tr><td>Character</td><td>DC</td></thead><tbody>`;
             for (let a of actors) {
-              c += `<tr><td rowspan="5">${a.name}</td>`;
               const rollData = a.getRollData({ forceRefresh: false });
-              const dipArr = [{ label: "Hostile", base: 25 }, { label: "Unfriendly", base: 20 }, { label: "Indifferent", base: 15 }, { label: "Friendly", base: 10 }, { label: "Helpful", base: 0 }];
-              for (let b = 0; b < dipArr.length; b++) {
-                const o = dipArr[b];
-                if (b > 0) c += "<tr>";
-                c += `<td>${o.label}</td><td>${o.base + rollData.abilities.cha.mod}</td></tr>`;
-              }
+              const dc1 = 10 + rollData.attributes.hd.total + rollData.abilities.wis.mod;
+              const dc2 = rollData.skills.sen.rank > 0 ? 10 + rollData.skills.sen.mod : dc1;
+              c += `<tr><td>${a.name}</td><td>${Math.max(dc1, dc2)}</td></tr>`;
             }
             c += "</tbody></table>";
+
+            // Add diplomacy DCs
+            c += `<table><thead><tr><td colspan="2">Diplomacy</td></tr><tr><td>Character</td><td>DC Adjustment</td></tr></thead><tbody>`;
+            for (let a of actors) {
+              const rollData = a.getRollData({ forceRefresh: false });
+              c += `<tr><td>${a.name}</td><td>${rollData.abilities.cha.mod > -1 ? `+${rollData.abilities.cha.mod}` : rollData.abilities.cha.mod}</td></tr>`;
+            }
+            c += "</tbody></table>";
+
+            // Add Knowledge DC
+            let npcCount = actors.filter(a => a.type === "npc").length;
+            if(npcCount > 0) {
+              c += `<table><thead><tr><td colspan="3">Knowledge (NPCs only)</td></tr><tr><td colspan="2">Character</td><td>DC Adjustment</td></thead><tbody>`;
+              for (let a of actors) {
+                if(a.type !== "npc") continue;
+                const rollData = a.getRollData({ forceRefresh: false });
+                const cr = rollData.details.cr.total;
+                c += `<tr><td colspan="2">${a.name}</td><td>+${cr}</td></tr>`;
+              }
+              c += "</tbody></table>";
+            }
+
             // Render chat message
             let messageData = {
               content: c,
