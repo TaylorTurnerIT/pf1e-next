@@ -5,12 +5,26 @@ _stats:
 img: systems/pf1/icons/feats/staggering-critical.jpg
 name: Staggering Critical
 system:
+  actions:
+    - _id: h1c2xK2Nwmqxcd5G
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: >-
+        <p>Target is @Condition[staggered] for [[1d4+1]] rounds. A successful
+        Fortitude save DC reduces this to [[1]] round.</p>
+      duration:
+        units: seeText
+      name: Use
+      save:
+        dc: 10 + @attributes.bab.total
+        description: Fortitude, staggered for 1 round
+        type: fort
   contextNotes:
     - target: critical
-      text: >-
-        Staggering Critical: @Condition[staggered] for [[1d4+1]] rounds. A
-        successful Fortitude save DC [[10 +@attributes.bab.total]] reduces this
-        to [[1]] round.
+      text: '@Use[Staggering Critical;speaker]'
   description:
     value: >-
       <p><em>Your critical hits cause opponents to slow

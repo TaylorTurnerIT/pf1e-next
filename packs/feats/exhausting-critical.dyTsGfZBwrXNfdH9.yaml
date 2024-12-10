@@ -7,9 +7,7 @@ name: Exhausting Critical
 system:
   contextNotes:
     - target: critical
-      text: >-
-        Exhausting critical: your target immediately becomes
-        @Condition[exhausted].
+      text: Causes @Condition[exhausted]
   description:
     value: >-
       <p><em>Your critical hits cause opponents to become

@@ -5,12 +5,26 @@ _stats:
 img: systems/pf1/icons/feats/extra-rage.jpg
 name: Deafening Critical
 system:
+  actions:
+    - _id: m4oCKLHcQCbCOBsY
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: >-
+        <p>Permanently @Condition[deaf]{Deafened}. A successful Fortitude save
+        reduces the deafness to [[1]] round.</p>
+      duration:
+        units: seeText
+      name: Use
+      save:
+        dc: 10 + @attributes.bab.total
+        description: Fortitude, deafened for 1 round
+        type: fort
   contextNotes:
     - target: critical
-      text: >-
-        Deafening Critical: permanently @Condition[deaf]{Deafened}. A successful
-        Fortitude save DC [[10 + @attributes.bab.total]] reduces the deafness to
-        [[1]] round.
+      text: '@Use[Deafening Critical;speaker]'
   description:
     value: >-
       <p><em>Your critical hits cause enemies to lose their

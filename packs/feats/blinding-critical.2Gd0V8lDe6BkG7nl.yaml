@@ -5,12 +5,26 @@ _stats:
 img: systems/pf1/icons/skills/light_01.jpg
 name: Blinding Critical
 system:
+  actions:
+    - _id: r3uojfvY3tZlrXJK
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: >-
+        <p>Permanently @Condition[blind]{blinded}. A successful Fortitude save
+        reduces this to @Condition[dazzled] for [[1d4]] rounds.</p>
+      duration:
+        units: seeText
+      name: Use
+      save:
+        dc: 10 + @attributes.bab.total
+        description: Fortitude, dazzled
+        type: fort
   contextNotes:
     - target: critical
-      text: >-
-        Blinding Critical: permanently @Condition[blind]{blinded}. A successful
-        Fortitude save DC [[10 + @attributes.bab.total]] reduces this to
-        @Condition[dazzled] for [[1d4]] rounds.
+      text: '@Use[Blinding Critical;speaker]'
   description:
     value: >-
       <p><em>Your critical hits blind your

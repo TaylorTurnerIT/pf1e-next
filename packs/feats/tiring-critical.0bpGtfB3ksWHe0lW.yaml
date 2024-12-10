@@ -7,7 +7,7 @@ name: Tiring Critical
 system:
   contextNotes:
     - target: critical
-      text: 'Tiring Critical: Creature becomes @Condition[fatigued].'
+      text: Causes @Condition[fatigued]
   description:
     value: >-
       <p><em>Your critical hits cause opponents to become

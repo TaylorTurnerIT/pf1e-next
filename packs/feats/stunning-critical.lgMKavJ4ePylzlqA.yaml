@@ -5,12 +5,27 @@ _stats:
 img: systems/pf1/icons/feats/stunning-critical.jpg
 name: Stunning Critical
 system:
+  actions:
+    - _id: hMSI3uFHzshuGA5D
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: >-
+        <p>Target is @Condition[stunned]. A successful Fortitude save reduces
+        this to @Condition[staggered].</p>
+      duration:
+        units: round
+        value: 1d4
+      name: Use
+      save:
+        dc: 10 + @attributes.bab.total
+        description: Fortitude, staggered
+        type: fort
   contextNotes:
     - target: critical
-      text: >-
-        Stunning Critical: @Condition[stunned] for [[1d4]] rounds. A successful
-        Fortitude save DC [[10 + @attributes.bab.total]] reduces this to
-        @Condition[staggered].
+      text: '@Use[Stunning Critical;speaker]'
   description:
     value: >-
       <p><em>Your critical hits cause opponents to become
