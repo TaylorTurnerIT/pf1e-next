@@ -69,7 +69,7 @@ command: >-
     .join("</b>, <b>")}</b>`;
 
   foundry.applications.api.DialogV2.wait({
-    title: "Roll skill",
+    window: { title: "Roll skill" },
     content: `<p>${msg}</p><p style="justify-self:center;"><select name='skill'>${choices.join("")}</select></p>`,
     buttons: [
       {
