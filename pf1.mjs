@@ -385,7 +385,6 @@ Hooks.once("i18nInit", function () {
     "classSavingThrows",
     "classBAB",
     "classTypes",
-    "measureTemplateTypes",
     "creatureTypes",
     "creatureSubtypes",
     "measureUnits",
