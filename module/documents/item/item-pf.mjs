@@ -567,7 +567,7 @@ export class ItemPF extends ItemBasePF {
         if (uses.max > 0) maximize = true;
       } else {
         rollData ??= this.getRollData();
-        const roll = await RollPF.safeRoll(formula, rollData, "recharge");
+        const roll = await RollPF.safeRoll(formula, rollData, "recharge", undefined, { allowInteractive: false });
         value = roll.total;
 
         // Cancel if formula produced invalid value
@@ -1524,16 +1524,17 @@ export class ItemPF extends ItemBasePF {
   /**
    * Generates {@link ChatData} for this item, either in a default configuration or for a specific action.
    *
-   * @param {EnrichmentOptions} [options] - Options affecting how descriptions are enriched.
-   *                                              `rollData` defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
-   *                                              `secrets` defaults to {@link Item#isOwner}.
+   * @param {object} [options] - Options affecting how descriptions are enriched.
+   *                                              `rollData`
    * @param {boolean} [options.chatcard=false] - Is this actually for chat card.
    * @param {boolean} [options.extended=false] - Include extended information that may not be useful in all circumstances.
    * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for,
    *                                      defaults to {@link ItemPF.defaultAction}
+   * @param {object} [options.rollData] - Defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
+   * @param {boolean} [options.interactive=false]
    * @returns {ChatData} The chat data for this item (+action)
    */
-  async getChatData({ chatcard = false, actionId = null, rollData = {}, extended = false } = {}) {
+  async getChatData({ chatcard = false, actionId = null, rollData, extended = false, interactive = false } = {}) {
     /** @type {ChatData} */
     const data = {};
     const action = actionId ? this.actions.get(actionId) : this.defaultAction;
@@ -1584,7 +1585,9 @@ export class ItemPF extends ItemBasePF {
         if (actionData.duration.units === "spec") {
           duration = actionData.duration.value;
         } else if (!["inst", "perm"].includes(actionData.duration.units)) {
-          const roll = await RollPF.safeRoll(actionData.duration.value || "0", rollData);
+          const roll = await RollPF.safeRoll(actionData.duration.value || "0", rollData, undefined, undefined, {
+            allowInteractive: interactive,
+          });
           const value = roll.total;
           duration = [value, pf1.config.timePeriods[actionData.duration.units]].filterJoin(" ");
         }

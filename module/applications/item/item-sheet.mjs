@@ -1286,7 +1286,7 @@ export class ItemSheetPF extends ItemSheet {
     // Test if formula even works
     try {
       roll = Roll.create(formula || "0");
-      await roll.evaluate();
+      await roll.evaluate({ allowInteractive: false });
     } catch (e) {
       el.dataset.tooltip = e.message;
       el.classList.add("invalid");

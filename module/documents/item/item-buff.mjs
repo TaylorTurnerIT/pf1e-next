@@ -208,10 +208,11 @@ export class ItemBuffPF extends ItemPF {
    *
    * @internal
    * @param {object} [options] - Aditional options
+   * @param {boolean} [options.interactive=false]
    * @param {object} [options.rollData] - Roll data
    * @returns {number|null} Duration in seconds or null if if it has no duration.
    */
-  async getDuration({ rollData } = {}) {
+  async getDuration({ rollData, interactive = false } = {}) {
     const duration = this.system.duration ?? {};
     const { units, value: formula } = duration;
     if (!units) return null;
@@ -226,7 +227,7 @@ export class ItemBuffPF extends ItemPF {
       if (!formula) return;
       rollData ??= this.getRollData();
       // TODO: Make this roll somehow known
-      const droll = await RollPF.safeRoll(formula, rollData);
+      const droll = await RollPF.safeRoll(formula, rollData, undefined, undefined, { allowInteractive: interactive });
       const duration = droll.total;
       switch (units) {
         case "hour":

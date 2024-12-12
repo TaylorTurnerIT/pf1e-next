@@ -203,7 +203,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     // Test if formula even works
     try {
       roll = Roll.create(formula);
-      await roll.evaluate();
+      await roll.evaluate({ allowInteractive: false });
     } catch (e) {
       el.dataset.tooltip = e.message;
       el.setCustomValidity(e.message);

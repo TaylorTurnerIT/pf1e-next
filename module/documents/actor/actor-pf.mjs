@@ -4933,7 +4933,13 @@ export class ActorPF extends ActorBasePF {
         // Try to roll restoreFormula, fall back to restoring max spell points
         let restorePoints = spellbook.spellPoints.max;
         if (spellbook.spellPoints.restoreFormula) {
-          const restoreRoll = await RollPF.safeRoll(spellbook.spellPoints.restoreFormula, rollData);
+          const restoreRoll = await RollPF.safeRoll(
+            spellbook.spellPoints.restoreFormula,
+            rollData,
+            undefined,
+            undefined,
+            { allowInteractive: false }
+          );
           if (restoreRoll.err) console.error(restoreRoll.err, spellbook.spellPoints.restoreFormula);
           else restorePoints = Math.min(spellbook.spellPoints.value + restoreRoll.total, spellbook.spellPoints.max);
         }

@@ -567,9 +567,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} [options.rollData=null] - Pre-determined roll data to pass for determining the charge cost.
    * @param {boolean} [options.minimize=false]
    * @param {boolean} [options.maximize=false]
+   * @param {boolean} [options.interactive=false]
    * @returns {Roll|null} - Cost in charges for this action. Null if not charged.
    */
-  async getChargeCost({ minimize = false, maximize = false, rollData = null } = {}) {
+  async getChargeCost({ minimize = false, maximize = false, rollData = null, interactive = false } = {}) {
     if (!this.isCharged) return null;
 
     const isSpell = this.item.type === "spell";
@@ -585,7 +586,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     rollData ??= this.getRollData();
 
-    const roll = await RollPF.safeRoll(formula, rollData, undefined, undefined, { maximize, minimize });
+    const roll = await RollPF.safeRoll(formula, rollData, undefined, undefined, {
+      maximize,
+      minimize,
+      allowInteractive: interactive,
+    });
 
     // Clamp single use
     if (this.item.isSingleUse) roll._total = Math.clamp(roll._total, -1, 1);

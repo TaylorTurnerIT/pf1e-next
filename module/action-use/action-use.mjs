@@ -1,11 +1,12 @@
 import { ChatAttack } from "./chat-attack.mjs";
-import { RollPF } from "@dice/roll.mjs";
 
 // Documentation/type imports
 /** @typedef {import("@item/item-pf.mjs").SharedActionData} SharedActionData */
 /** @typedef {pf1.documents.item.ItemPF} ItemPF */
 /** @typedef {pf1.documents.actor.ActorPF} ActorPF */
 /** @typedef {pf1.components.ItemAction} ItemAction */
+// eslint fix
+/* global RollPF */
 
 /**
  * Error states for when an item does not meet the requirements for an attack.
@@ -488,7 +489,9 @@ export class ActionUse {
 
         // Adds a formula's result to rollData to allow referencing it.
         // Due to being its own roll, this will only correctly work for static formulae.
-        const conditionalRoll = await RollPF.safeRoll(modifier.formula, this.shared.rollData);
+        const conditionalRoll = await RollPF.safeRoll(modifier.formula, this.shared.rollData, undefined, undefined, {
+          allowInteractive: false,
+        });
         if (conditionalRoll.err) {
           ui.notifications.warn(
             game.i18n.format("PF1.Warning.ConditionalRoll", { number: modKey + 1, name: conditional.name })
@@ -1108,10 +1111,10 @@ export class ActionUse {
           `attributes.spells.spellbooks.${this.item.system.spellbook}`
         );
         if (spellbook && spellbook.arcaneSpellFailure) {
-          const roll = RollPF.safeRoll("1d100");
+          const roll = await RollPF.safeRoll("1d100");
           this.shared.templateData.spellFailure = roll.total;
           this.shared.templateData.spellFailureRoll = roll;
-          this.shared.templateData.spellFailureSuccess = this.shared.templateData.spellFailure > actor.spellFailure;
+          this.shared.templateData.spellFailureSuccess = roll.total > actor.spellFailure;
         }
       }
       // Caster Level Check
