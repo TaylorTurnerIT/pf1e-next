@@ -293,15 +293,14 @@ export class ChatAttack {
   }
 
   _createInlineRoll(roll, d20 = false, critical = false) {
-    const el = roll.toAnchor();
-    el.classList.add("inline-dsn-hidden");
+    const classes = ["inline-dsn-hidden"];
     if (d20) {
-      if (critical && roll.armorAsDR) el.classList.add("defense-dc");
-      if (roll.isNat20) el.classList.add("natural-20", "success");
-      if (roll.isNat1) el.classList.add("natural-1", "failure");
-      if (!critical && roll.isCrit) el.classList.add("critical-threat");
+      if (critical && roll.armorAsDR) classes.push("defense-dc");
+      if (roll.isNat20) classes.push("natural-20", "success");
+      if (roll.isNat1) classes.push("natural-1", "failure");
+      if (!critical && roll.isCrit) classes.push("critical-threat");
     }
-    return el;
+    return roll.toAnchor({ classes });
   }
 
   /**

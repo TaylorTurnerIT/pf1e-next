@@ -741,7 +741,7 @@ export class LevelUpForm extends FormApplication {
    * @internal
    * @param {string} type
    * @param {string} formula
-   * @returns {Roll}
+   * @returns {RollPF}
    */
   async _getHealthRoll(type, formula) {
     const roll = await Roll.defaultImplementation.safeRoll(formula);
@@ -794,7 +794,7 @@ export class LevelUpForm extends FormApplication {
     cardData.hp = {
       label: labels[cfg.health.type],
       roll,
-      add: roll.toAnchor().outerHTML,
+      add: roll.toAnchor({ classes: ["inline-dsn-hidden"] }).outerHTML,
     };
 
     const hpValue = roll.total || 0;
