@@ -24,6 +24,6 @@
     },
     "types": ["@league-of-foundry-developers/foundry-vtt-types", "@ethaks/fvtt-quench"]
   },
-  "include": ["**/*.mjs", "**/*.js", "**/*.d.ts"],
-  "exclude": ["node_modules", "dist", "foundry"]
+  "include": ["**/*.mjs", "**/*.js", "foundry/client/", "foundry/client-esm", "foundry/common", "**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
 }
