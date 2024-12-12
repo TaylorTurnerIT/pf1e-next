@@ -1,9 +1,11 @@
 /**
- * Add static data to roll data.
+ * Add static helper data to roll data.
+ *
+ * Static data:
+ * - `@step`: 5 (represents single step which is always 5 internally, even if it can be 1.5m in the final result)
  *
  * @param {object} rollData - Roll data to modify
  */
 export function addStatic(rollData) {
-  // @step (1.5m or 5ft) – the value here is always 5 since that's what all math use
   rollData.step = 5;
 }
