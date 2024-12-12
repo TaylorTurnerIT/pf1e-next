@@ -1,0 +1,5 @@
+{
+  "message": "`@Skill` enricher now supports `dc` option, for example: `@Skill[hea;dc=15]`.",
+  "type": "Changelog",
+  "issue": ""
+}

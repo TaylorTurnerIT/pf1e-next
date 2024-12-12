@@ -251,7 +251,7 @@ export function getRelevantActors(button, required = true) {
   }
 
   if (required && actors.length == 0) {
-    ui.notifications.error(game.i18n.localize("PF1.EnrichedText.Errors.NoActors"));
+    ui.notifications.error(game.i18n.localize("PF1.EnrichedText.Errors.NoActors"), { console: false });
     throw new Error("No valid actors found.");
   }
 
@@ -265,10 +265,11 @@ export function getRelevantActors(button, required = true) {
  * @param {object} allowed -
  */
 export function generateTooltip(el, allowed = {}) {
-  const { roll, formula, bonus, speaker, name, level, as, card } = el.dataset;
+  const { roll, formula, bonus, speaker, name, level, as, card, dc } = el.dataset;
 
   const tooltip = [];
   if (name) tooltip.push(name);
+  if (dc) tooltip.push(game.i18n.format("PF1.DCThreshold", { threshold: dc }));
   if (roll) {
     if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll") + `: ${roll}`);
     else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
@@ -664,16 +665,16 @@ export const enrichers = [
       const name = pf1.config.savingThrows[save];
 
       let dc = a.dataset.dc;
-
       // DC is not simple value
       // For supporting things like: @Save[ref;dc=15+@attributes.hd.total + 2]
-      if (!/^\d+$/.test(dc)) {
+      if (dc?.length && !/^\d+$/.test(dc)) {
         a.dataset.formula = dc;
         const roll = RollPF.safeRollSync(dc, rollData, { formula: dc }, {}, { minimize: true });
         dc = roll.total;
+        a.dataset.dc = dc;
       }
 
-      const title = dc !== undefined ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+      const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
       a.append(title);
       a.dataset.type = save;
 
@@ -710,10 +711,10 @@ export const enrichers = [
   new PF1TextEnricher(
     "skill",
     /@Skill\[(?<skill>\w+)(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
-    (match, _options) => {
+    (match, { rollData }) => {
       const { skill, label, options } = match.groups;
       const a = createElement({ label, click: true, handler: "skill", options });
-      const title = pf1.config.skills[skill] ?? skill;
+      const name = pf1.config.skills[skill] ?? skill;
       a.dataset.skill = skill;
 
       if (a.dataset.info) {
@@ -723,6 +724,17 @@ export const enrichers = [
       } else {
         setIcon(a, "fa-solid fa-hands-clapping");
       }
+
+      let dc = a.dataset.dc;
+      // DC is not simple value
+      // For supporting things like: @Save[ref;dc=15+@attributes.hd.total + 2]
+      if (dc?.length && !/^\d+$/.test(dc)) {
+        a.dataset.formula = dc;
+        const roll = RollPF.safeRollSync(dc, rollData, { formula: dc }, {}, { minimize: true });
+        dc = roll.total;
+        a.dataset.dc = dc;
+      }
+      const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
 
       a.append(title);
 

@@ -175,10 +175,12 @@ Skill roll button.
 | `@Skill[acr;bonus=15;roll=10]{Take 10}` | Roll acrobatics with Take 10, +15 bonus, and with extra Take 10 label, with any valid actor. |
 | `@Skill[acr;speaker]`                   | Roll acrobatics as card's speaker.                                                           |
 | `@Skill[per;info]`                      | Link to perception's compendium entry.                                                       |
+| `@Skill[hea;dc=15]`                     | Roll Heal, display DC 15 threshold.                                                          |
 
 #### Special Options
 
 - `info` - Button instead links to the compendium entry as configured in `pf1.config.skillCompendiumEntries`
+- `dc` - Defines DC for the roll. Only used for display.
 
 #### Limitations
 
