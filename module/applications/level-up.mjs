@@ -997,7 +997,7 @@ export class LevelUpForm extends FormApplication {
     const messageData = {
       content: await renderTemplate("systems/pf1/templates/chat/level-up.hbs", templateData),
       style: CONST.CHAT_MESSAGE_STYLES.OOC,
-      speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.token }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.token }),
       rolls,
       system: {
         subject: { class: "levelUp" },

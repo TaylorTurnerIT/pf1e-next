@@ -182,7 +182,7 @@ export function createElement({ label, icon, click = false, drag = false, handle
 function getSpeaker(target) {
   const speaker = getSpeakerData(target);
   if (!speaker) return;
-  return ChatMessage.getSpeakerActor(speaker);
+  return ChatMessage.implementation.getSpeakerActor(speaker);
 }
 
 /**

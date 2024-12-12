@@ -1493,7 +1493,7 @@ export class ItemPF extends ItemBasePF {
         type: "item",
         system,
         style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-        speaker: ChatMessage.implementation.getSpeaker({ actor, token, alias: token?.name }),
+        speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
         flags: {
           core: {
             canPopout: true,

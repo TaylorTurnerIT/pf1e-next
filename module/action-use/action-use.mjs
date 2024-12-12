@@ -983,7 +983,7 @@ export class ActionUse {
     // Set chat data
     this.shared.chatData = {
       type: "action",
-      speaker: ChatMessage.implementation.getSpeaker({ actor, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
       rollMode: this.shared.rollMode,
     };
 

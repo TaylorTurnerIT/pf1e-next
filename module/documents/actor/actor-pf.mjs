@@ -2779,7 +2779,7 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties: props },
       compendium: { entry: pf1.config.skillCompendiumEntries[skillId] ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       messageData: {
         system: {
           subject: { skill: skillId },
@@ -2813,7 +2813,7 @@ export class ActorPF extends ActorBasePF {
       parts: [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BABAbbr")}]`],
       subject: { core: "bab" },
       flavor: game.i18n.localize("PF1.BAB"),
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollBab", this, rollOptions) === false) return;
     const result = await pf1.dice.d20Roll(rollOptions);
@@ -2928,7 +2928,7 @@ export class ActorPF extends ActorBasePF {
       subject: { core: "cl", spellbook: bookId },
       flavor: game.i18n.localize("PF1.CasterLevelCheck"),
       chatTemplateData: { properties: props },
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollCl", this, rollOptions, bookId) === false) return;
     const result = await pf1.dice.d20Roll(rollOptions);
@@ -2982,7 +2982,7 @@ export class ActorPF extends ActorBasePF {
       subject: { core: "concentration", spellbook: bookId },
       flavor: game.i18n.localize("PF1.ConcentrationCheck"),
       chatTemplateData: { properties: props },
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;
     const result = await pf1.dice.d20Roll(rollOptions);
@@ -3220,7 +3220,7 @@ export class ActorPF extends ActorBasePF {
       flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
       subject: { save: savingThrowId },
       chatTemplateData: { properties: props },
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
@@ -3314,7 +3314,7 @@ export class ActorPF extends ActorBasePF {
       flavor: game.i18n.format("PF1.AbilityTest", { ability: label }),
       subject: { ability: abilityId },
       chatTemplateData: { properties: props },
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollAbility", this, rollOptions, abilityId) === false) return;
@@ -3452,7 +3452,7 @@ export class ActorPF extends ActorBasePF {
 
     const chatData = {
       content: await renderTemplate("systems/pf1/templates/chat/defenses.hbs", templateData),
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       rollMode,
       system: {
         subject: { info: "defenses" },
