@@ -2753,6 +2753,10 @@ export class ActorPF extends ActorBasePF {
       }
     }
 
+    // Get relevant conditions if any
+    const conds = this._getContextConditions(`skill.${skillId}`);
+    for (const cond of conds) notes.push({ text: cond.name });
+
     const props = [];
     if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
 
@@ -3199,7 +3203,10 @@ export class ActorPF extends ActorBasePF {
       parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
     }
 
-    // Roll saving throw
+    // Get relevant conditions if any
+    const conds = this._getContextConditions(`savingThrow.${savingThrowId}`);
+    for (const cond of conds) notes.push({ text: cond.name });
+
     const props = this.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
     if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
     const label = pf1.config.savingThrows[savingThrowId];
@@ -3218,6 +3225,7 @@ export class ActorPF extends ActorBasePF {
 
     if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
 
+    // Roll saving throw
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);
 
@@ -3642,6 +3650,23 @@ export class ActorPF extends ActorBasePF {
       }
     );
     return this.statuses.has(conditionId);
+  }
+
+  /**
+   * Get active conditions marked for context
+   *
+   * @internal
+   * @param {string} context - Context ID
+   * @returns {Array<pf1.registry.conditions.model>} - Array of conditions
+   */
+  _getContextConditions(context) {
+    const conditions = [];
+    for (const conditionId of this.statuses) {
+      const condition = pf1.registry.conditions.get(conditionId);
+      if (!condition) continue;
+      if (condition.mechanics.contexts.has(context)) conditions.push(condition);
+    }
+    return conditions;
   }
 
   /* -------------------------------------------- */

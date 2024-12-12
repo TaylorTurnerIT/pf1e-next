@@ -70,7 +70,8 @@ export class Condition extends RegistryEntry {
           changes: new fields.ArrayField(
             new fields.SchemaField({ ...omitFields(ItemChange.defineSchema(), ["_id", "value", "flavor"]) })
           ),
-          flags: new fields.SetField(new fields.StringField()),
+          flags: new fields.SetField(new fields.StringField({ blank: false })),
+          contexts: new fields.SetField(new fields.StringField({ blank: false })),
         },
         {
           required: false,
@@ -164,6 +165,8 @@ export class Conditions extends Registry {
           },
         ],
         flags: ["loseDexToAC"],
+        // Perception checks, and spellcraft checks for non-verbal components
+        contexts: ["skill.per", "skill.spl"],
       },
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -222,6 +225,7 @@ export class Conditions extends Registry {
             type: "untyped",
           },
         ],
+        contexts: ["skill.per"],
       },
       showInDefense: false,
       showInAction: false,
@@ -250,6 +254,9 @@ export class Conditions extends Registry {
             type: "untyped",
           },
         ],
+        // Any skills that take perception modifiers (perception itself and spellcraft when identifying spellcasting with verbal components)
+        // Language dependant saves
+        contexts: ["savingThrow.will", "skill.per", "skill.spl"],
       },
       showInAction: false, // TODO: Add configuraton that this is to be true for spells only
       hud: {
@@ -262,6 +269,7 @@ export class Conditions extends Registry {
       texture: "systems/pf1/icons/conditions/disabled.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.dtHHibCiKZzdjyvp",
       track: "dying",
+      // TODO: Add card tag whenever any "strenuous" activity performed
       showInDefense: false,
     },
     {
@@ -302,6 +310,7 @@ export class Conditions extends Registry {
             type: "untyped",
           },
         ],
+        // TODO: Tag any spellcasting to hint at potential need to roll concentration
       },
     },
     {
@@ -395,6 +404,7 @@ export class Conditions extends Registry {
             type: "untyped",
           },
         ],
+        // TODO: Include in any card
       },
       track: "fear",
       showInAction: false,
@@ -420,6 +430,8 @@ export class Conditions extends Registry {
             type: "untyped",
           },
         ],
+        // TODO: Display on spellcasting
+        // TODO: Display on using two-handed actions
       },
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -474,6 +486,7 @@ export class Conditions extends Registry {
       name: "PF1.Condition.invisible",
       texture: "icons/svg/invisible.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.Wr2ZWUZcyVWQ4GtX",
+      // TODO: Display in attack card for potential contextual +2 that was missed
       showInDefense: false,
     },
     {
@@ -481,6 +494,7 @@ export class Conditions extends Registry {
       name: "PF1.Condition.nauseated",
       texture: "systems/pf1/icons/conditions/nauseated.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ySiyyK1BMAyKPY4I",
+      // TODO: Display on any more strenuous action than move action
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
@@ -515,6 +529,7 @@ export class Conditions extends Registry {
         ],
       },
       track: "fear",
+      // TODO: Display in any attack card as the condition denies attacking but we don't enforce that
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
@@ -587,6 +602,7 @@ export class Conditions extends Registry {
         ],
         flags: ["loseDexToAC"],
       },
+      // TODO: Display in spellcasting actions
       showInAction: false,
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -784,6 +800,7 @@ export class Conditions extends Registry {
       texture: "systems/pf1/icons/conditions/unconscious.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.kHwbZ38VHCa1wkUF",
       mechanics: {
+        // TODO: Cause helpless secondary condition instead
         changes: [
           {
             ...this.SET_TO_ZERO,
