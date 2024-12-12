@@ -25,3 +25,7 @@ jsconfig.json
 
 # Local configuration
 .env.local
+
+# Potential Foundry symlink and related TS config
+foundry
+tsconfig.json
