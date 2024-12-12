@@ -293,6 +293,20 @@ Hooks.once("init", function () {
     },
   });
 
+  // @deprecated - pf1.config.measureTemplateTypes to CONFIG.MeasuredTemplate.types
+  Object.defineProperty(pf1.config, "measureTemplateTypes", {
+    get() {
+      foundry.utils.logCompatibilityWarning(
+        "pf1.config.measureTemplateTypes is deprecated in favor of CONFIG.MeasuredTemplate.types",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      return CONFIG.MeasuredTemplate.types;
+    },
+  });
+
   //Calculate conditions for world
   CONFIG.statusEffects = pf1.utils.init.getConditions();
   // Add swim as special condition

@@ -452,15 +452,6 @@ export const divineFocus = /** @type {const} */ ({
   3: "PF1.SpellComponents.DFVariants.FDF",
 });
 
-/**
- * The measure template types available for actions.
- *
- * They're the same as Foundry's measure templates, so it's copy of CONFIG.MeasuredTemplate.types.
- *
- * @deprecated - Use `CONFIG.MeasuredTemplate.types` instead.
- */
-export const measureTemplateTypes = /** @type {const} */ (CONFIG.MeasuredTemplate.types);
-
 /* -------------------------------------------- */
 
 /**
