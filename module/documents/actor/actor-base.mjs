@@ -215,6 +215,11 @@ export class ActorBasePF extends Actor {
     // TODO: Pull these from system model if possible
     return {};
   }
+
+  /**
+   * @abstract
+   */
+  expireActiveEffects() {}
 }
 
 /**

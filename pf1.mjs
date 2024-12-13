@@ -821,22 +821,16 @@ function expireFromTokens() {
     for (const t of canvas.tokens.placeables) {
       // Skip tokens in combat to avoid too early expiration
       if (t.combatant?.combat?.started) continue;
-      // Don't do anything for actors without this function (e.g. basic actors)
-      if (!t.actor?.expireActiveEffects) continue;
+
       t.actor.expireActiveEffects();
     }
   }
 }
 
 // On game time change
-Hooks.on("updateWorldTime", () => {
-  expireFromTokens();
-});
-
+Hooks.on("updateWorldTime", () => expireFromTokens());
 // On canvas render
-Hooks.on("canvasReady", () => {
-  expireFromTokens();
-});
+Hooks.on("canvasReady", () => expireFromTokens());
 
 // Refresh skip state (alleviates sticky modifier issue #1572)
 window.addEventListener("focus", () => (pf1.skipConfirmPrompt = false), { passive: true });
