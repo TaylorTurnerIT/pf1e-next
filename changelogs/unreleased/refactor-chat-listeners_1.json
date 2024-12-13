@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ItemPF.chatListeners()` and related functions have been moved to `pf1.utils.chat`",
+  "type": "API",
+  "issue": "3310"
+}

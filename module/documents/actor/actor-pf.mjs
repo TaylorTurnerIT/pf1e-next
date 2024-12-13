@@ -69,55 +69,6 @@ export class ActorPF extends ActorBasePF {
   /* -------------------------------------------- */
 
   /**
-   * Generic chatlog listener
-   *
-   * @internal
-   * @param {JQuery<HTMLElement>} html - HTML element
-   */
-  static chatListeners(html) {
-    html.on("click", "button[data-action], a[data-action]", this._onChatCardButtonAction.bind(this));
-  }
-
-  /**
-   * @internal
-   * @param {Event} event - Button event
-   */
-  static async _onChatCardButtonAction(event) {
-    event.preventDefault();
-
-    // Extract card data
-    const button = event.currentTarget;
-    const card = button.closest(".chat-card");
-    const action = button.dataset.action;
-
-    // Roll saving throw
-    if (action === "defense-save") {
-      const messageId = card.closest(".chat-message").dataset.messageId;
-      const message = game.messages.get(messageId);
-      const actor = ChatMessage.getSpeakerActor(message.speaker);
-      const saveId = button.dataset.save;
-      actor.rollSavingThrow(saveId, { event });
-    } else if (action === "save") {
-      const saveId = button.dataset.type;
-
-      let actors = canvas.tokens.controlled.map((t) => t.actor).filter((t) => !!t);
-      if (actors.length == 0 && game.user.character) actors = [game.user.character];
-
-      let noSound = false;
-      for (const actor of actors) {
-        actor?.rollSavingThrow(saveId, { event, noSound });
-        noSound = true;
-      }
-    }
-    // Show compendium entry
-    else if (action === "open-compendium-entry") {
-      pf1.utils.openJournal(button.dataset.compendiumEntry);
-    }
-  }
-
-  /* -------------------------------------------- */
-
-  /**
    * Spell Failure Percentage as number from 0 to 100.
    *
    * @type {number}

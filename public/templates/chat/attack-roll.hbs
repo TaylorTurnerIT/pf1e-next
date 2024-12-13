@@ -190,7 +190,7 @@
       </div>
       {{/each}}
       {{#if ../hasSave}}
-      <button data-action="save" data-dc="{{../save.dc}}" data-type="{{../save.type}}"
+      <button data-action="save" data-dc="{{../save.dc}}" data-save="{{../save.type}}"
         {{#if ../save.gmSensitiveLabel}} data-gm-sensitive-inner="{{../save.gmSensitiveLabel}}"{{/if}}
         data-tags="{{item.tags}}">{{../save.label}}</button>
       {{/if}}
@@ -198,7 +198,7 @@
     {{else}}
     <div class="card-button-group flexcol">
       {{#if ../hasSave}}
-      <button data-action="save" data-dc="{{../save.dc}}" data-type="{{../save.type}}"
+      <button data-action="save" data-dc="{{../save.dc}}" data-save="{{../save.type}}"
         {{#if ../save.gmSensitiveLabel}} data-gm-sensitive-inner="{{../save.gmSensitiveLabel}}"{{/if}}
         data-tags="{{item.tags}}">{{../save.label}}</button>
       {{/if}}

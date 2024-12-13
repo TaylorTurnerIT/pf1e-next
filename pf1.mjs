@@ -597,20 +597,22 @@ Hooks.on(
    * @param {object} options - Render options
    */
   (cm, jq, options) => {
+    const html = jq[0];
+
     // Hide roll info
     chatUtils.hideRollInfo(cm, jq, options);
 
     // Hide GM sensitive info
-    chatUtils.hideGMSensitiveInfo(cm, jq, options);
+    chatUtils.hideGMSensitiveInfo(cm, html, options);
 
     // Display placeholder if no description is present.
-    const desc = jq.find(".card-content .item-description")[0];
+    const desc = html.querySelector(".card-content .item-description");
     if (desc && !desc.textContent.trim()) {
       desc.append(game.i18n.localize("PF1.NoDescription"));
     }
 
     // Hide non-visible targets for players
-    if (!game.user.isGM) chatUtils.hideInvisibleTargets(cm, jq[0]);
+    if (!game.user.isGM) chatUtils.hideInvisibleTargets(cm, html);
 
     // Create target callbacks
     chatUtils.addTargetCallbacks(cm, jq);
@@ -619,30 +621,22 @@ Hooks.on(
     chatUtils.alterTargetDefense(cm, jq);
 
     // Optionally collapse the content
-    if (game.settings.get("pf1", "autoCollapseItemCards")) jq.find(".card-content").hide();
+    if (game.settings.get("pf1", "autoCollapseItemCards")) {
+      html.querySelector(".card-content")?.classList.add("hidden");
+    }
 
     // Optionally hide chat buttons
-    if (game.settings.get("pf1", "hideChatButtons")) jq.find(".card-buttons").hide();
+    if (game.settings.get("pf1", "hideChatButtons")) {
+      for (const button of html.querySelectorAll(".card-buttons")) button.remove();
+    }
 
     // Alter ammo recovery options
     chatUtils.alterAmmoRecovery(cm, jq);
   }
 );
 
-Hooks.on("renderChatPopout", (app, html) => {
-  // Optionally collapse the content
-  if (game.settings.get("pf1", "autoCollapseItemCards")) html.find(".card-content").hide();
-
-  // Optionally hide chat buttons
-  if (game.settings.get("pf1", "hideChatButtons")) html.find(".card-buttons").hide();
-});
-
-Hooks.on("renderChatLog", (_, html) => documents.item.ItemPF.chatListeners(html));
-Hooks.on("renderChatLog", (_, html) => documents.actor.ActorPF.chatListeners(html));
-Hooks.on("renderChatLog", (_, html) => _canvas.attackReach.addReachListeners(html));
-
-Hooks.on("renderChatPopout", (_, html) => documents.item.ItemPF.chatListeners(html));
-Hooks.on("renderChatPopout", (_, html) => documents.actor.ActorPF.chatListeners(html));
+Hooks.on("renderChatMessage", (cm, [html]) => pf1.utils.chat.addListeners(cm, html));
+Hooks.on("renderChatMessage", (_, html) => _canvas.attackReach.addReachListeners(html));
 
 Hooks.on("renderActorDirectory", (app, html) => {
   html.find("li.actor").each((i, li) => {
