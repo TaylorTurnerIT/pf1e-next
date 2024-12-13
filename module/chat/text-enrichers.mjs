@@ -83,7 +83,7 @@ export class PF1TextEnricher {
   /**
    * @param {string} id Unique identifier
    * @param {RegExp} pattern Pattern for content matching.
-   * @param {Function} enricher Function for generating enrichted content.
+   * @param {Function} enricher Function for generating enriched content.
    * @param {object} [interaction] Additional interaction options
    * @param {string[]} [interaction.match] CSS selectors for triggering click or drag handler
    * @param {Function} [interaction.click] Click handler
@@ -148,7 +148,7 @@ function parseDuration(duration) {
  * @param {boolean} [config.click=false] - Is this a clickable element?
  * @param {boolean} [config.drag=false] - Is this draggable element?
  * @param {string} config.handler - {@link PF1TextEnricher} ID
- * @param {Record<string,string>} [config.options] - Addional options set as dataset elements.
+ * @param {Record<string,string>} [config.options] - Additional options set as dataset elements.
  * @param {boolean} [config.broken=false] - Is this broken?
  * @returns {HTMLElement} - The element.
  */

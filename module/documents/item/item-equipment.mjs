@@ -213,7 +213,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
   }
 
   /**
-   * Retrieve armor profiency type required by this item.
+   * Retrieve armor proficiency type required by this item.
    *
    * @remarks
    * - Null if no relevant proficiency found. Possibly an error.

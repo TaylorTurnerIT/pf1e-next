@@ -25,7 +25,7 @@ export class Spellbook {
   level = {};
 
   /**
-   * @param bookKey Book key.
+   * @param {string} bookKey Book key.
    * @param {ActorPF} actor Owning actor.
    */
   constructor(bookKey, actor) {

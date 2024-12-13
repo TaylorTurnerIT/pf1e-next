@@ -127,7 +127,7 @@ export class ChangeLogWindow extends HandlebarsApplicationMixin(ApplicationV2) {
         }
       }
 
-      // Skip lines not assoociated with any version
+      // Skip lines not associated with any version
       if (!currentVersion) continue;
       // Split other lines to appropriate pools
       if (currentVersion.isSame(latestVersion)) latest.push(line);

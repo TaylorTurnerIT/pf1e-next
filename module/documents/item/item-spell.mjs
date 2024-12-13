@@ -458,7 +458,7 @@ export class ItemSpellPF extends ItemPF {
       df = dfVariants.DF;
     } else if (srcComponents.material) {
       let material = labels.material;
-      // Display indetermined M/DF only if spellcasting kind is not known
+      // Display indeterminate M/DF only if spellcasting kind is not known
       if ((!kind || !compact) && df === dfVariants.MDF) material = `${material}/${labels.divineFocus}`;
       if (srcMaterials.value && !compact) material = `${material} (${srcMaterials.value})`;
       if (material) components.push(material);

@@ -35,7 +35,7 @@ export class StatusHudModel extends foundry.abstract.DataModel {
    * Allowed actor types.
    *
    * @remarks
-   * - Undefined if no limitations are prsent.
+   * - Undefined if no limitations are present.
    *
    * @type {Array<string>|undefined}
    */
@@ -258,7 +258,7 @@ export class Conditions extends Registry {
         // Language dependant saves
         contexts: ["savingThrow.will", "skill.per", "skill.spl"],
       },
-      showInAction: false, // TODO: Add configuraton that this is to be true for spells only
+      showInAction: false, // TODO: Add configuration that this is to be true for spells only
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },

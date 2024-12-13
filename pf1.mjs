@@ -812,7 +812,7 @@ Hooks.on("controlToken", () => {
 /**
  * Expire Active Effects from Tokens
  *
- * Triggers durationend handling of active effects on currently viewed scene.
+ * Triggers duration end handling of active effects on currently viewed scene.
  *
  * Called with `updateWorldTime` and `canvasReady` events.
  */

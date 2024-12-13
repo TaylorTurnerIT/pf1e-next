@@ -292,7 +292,7 @@ export class ItemBasePF extends Item {
       const supplements = item.system.links?.supplements ?? [];
       classLink ??= item.system.class;
 
-      // Log slow fetches occasinally
+      // Log slow fetches occasionally
       const t1 = performance.now();
       if (t1 - t0 >= 2_000) {
         console.debug("Fetching", supplements.length, "supplements for", item.name);

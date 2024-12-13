@@ -416,7 +416,7 @@ class SquareGridHighlight extends AttackHighlightBase {
   }
 }
 
-/** @type {AttackHighlightbase|undefined} */
+/** @type {AttackHighlightBase|undefined} */
 let attackReachHighlight;
 
 /**

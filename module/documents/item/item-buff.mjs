@@ -207,7 +207,7 @@ export class ItemBuffPF extends ItemPF {
    * Duration of the buff in seconds.
    *
    * @internal
-   * @param {object} [options] - Aditional options
+   * @param {object} [options] - Additional options
    * @param {boolean} [options.interactive=false]
    * @param {object} [options.rollData] - Roll data
    * @returns {number|null} Duration in seconds or null if if it has no duration.

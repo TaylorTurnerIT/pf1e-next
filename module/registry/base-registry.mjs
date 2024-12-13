@@ -17,7 +17,7 @@ export class Registry extends foundry.utils.Collection {
   static model = null;
 
   /**
-   * An array of data used to initialise this registry.
+   * An array of data used to initialize this registry.
    *
    * @protected
    * @type {Array<object>}

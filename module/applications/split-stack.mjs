@@ -60,44 +60,44 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
       render: (event, html) => {
         html = html.querySelector(".dialog-content");
         const slider = html.querySelector("input.slider");
-        const oldstack = html.querySelector("input.left");
-        const newstack = html.querySelector("input.split");
+        const oldStack = html.querySelector("input.left");
+        const newStack = html.querySelector("input.split");
         slider.addEventListener(
           "input",
           (ev) => {
-            const newval = ev.target.valueAsNumber;
-            newstack.value = newval;
-            oldstack.value = total - newval;
+            const newValue = ev.target.valueAsNumber;
+            newStack.value = newValue;
+            oldStack.value = total - newValue;
           },
           { passive: true }
         );
-        newstack.addEventListener(
+        newStack.addEventListener(
           "input",
           (ev) => {
-            let newval = ev.target.valueAsNumber;
-            if (newval > max) {
-              newstack.value = max;
-              newval = max;
-            } else if (newval < 1) {
-              newstack.value = 1;
-              newval = 1;
+            let newValue = ev.target.valueAsNumber;
+            if (newValue > max) {
+              newStack.value = max;
+              newValue = max;
+            } else if (newValue < 1) {
+              newStack.value = 1;
+              newValue = 1;
             }
-            slider.value = newval;
-            oldstack.value = total - newval;
+            slider.value = newValue;
+            oldStack.value = total - newValue;
           },
           { passive: true }
         );
-        oldstack.addEventListener("input", (ev) => {
-          let newval = total - ev.target.valueAsNumber;
-          if (newval > total) {
-            oldstack.value = max;
-            newval = 1;
-          } else if (newval < 1) {
-            oldstack.value = 1;
-            newval = max;
+        oldStack.addEventListener("input", (ev) => {
+          let newValue = total - ev.target.valueAsNumber;
+          if (newValue > total) {
+            oldStack.value = max;
+            newValue = 1;
+          } else if (newValue < 1) {
+            oldStack.value = 1;
+            newValue = max;
           }
-          newstack.value = newval;
-          slider.value = newval;
+          newStack.value = newValue;
+          slider.value = newValue;
         });
       },
       close: () => null,

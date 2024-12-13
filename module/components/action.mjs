@@ -475,7 +475,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Can this action be used?
    *
-   * Returns false if any known criteria for use limitation fails. Calls owning item's canUse functinality also.
+   * Returns false if any known criteria for use limitation fails. Calls owning item's canUse functionality also.
    *
    * @see {@link pf1.documents.item.ItemBasePF.canUse}
    *
@@ -983,7 +983,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     if (item?.type === "spell") {
       // Add per school CL bonus
-      // TOOD: Move to item roll data generation?
+      // TODO: Move to item roll data generation?
       result.cl += result.attributes?.spells?.school?.[item.system.school]?.cl ?? 0;
     }
 
@@ -1043,7 +1043,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const actions = this.item.toObject().system.actions;
     actions.findSplice((a) => a._id == this.id);
 
-    // Pre-emptively close applications
+    // Preemptively close applications
     const promises = [];
     for (const app of Object.values(this.apps)) {
       promises.push(app.close({ pf1: { action: "delete" }, submit: false, force: true }));
@@ -1827,7 +1827,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         if (!countFormula || countFormula == "0") return;
 
         const exAtkCount =
-          RollPF.safeRollSync(countFormula, rollData, undefined, undefined, { minized: true })?.total ?? 0;
+          RollPF.safeRollSync(countFormula, rollData, undefined, undefined, { minimized: true })?.total ?? 0;
         if (exAtkCount <= 0) return;
 
         try {

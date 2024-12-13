@@ -58,7 +58,7 @@ export function createTag(
  * Turn some fractional numbers into pretty strings.
  *
  * @remarks
- * - Only supports the following fracitons: 1/4, 1/3, 1/2, 2/3, 3/4
+ * - Only supports the following fractions: 1/4, 1/3, 1/2, 2/3, 3/4
  *
  * @param {number} n - Number to transform
  * @returns {string} - Representation of the fraction
@@ -935,7 +935,7 @@ export function isItemSameSubGroup(item0, item1) {
  * - Unsupported objects call .toObject() when present, otherwise as references
  *
  * @param {object} original - Original data
- * @param {object} [options] - Additioanl options
+ * @param {object} [options] - Additional options
  * @param {boolean} [options.strict=false] - Throw an error if a reference would be returned.
  * @param {boolean} [options.source=false] - Return source data instead for supporting data.
  * @throws {Error} - With strict mode if reference would be returned.

@@ -41,7 +41,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
   }
 
   /**
-   * Handle conhtained item CRUD
+   * Handle contained item CRUD
    *
    * @internal
    * @param {string} itemId - Item ID

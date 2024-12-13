@@ -1323,7 +1323,7 @@ export class ItemSheetPF extends ItemSheet {
     const hasActor = !!this.actor;
 
     if (this.item.isPhysical) {
-      html.find(".details-tooptip").each((i, el) => {
+      html.find(".details-tooltip").each((i, el) => {
         el.addEventListener(
           "pointermove",
           (ev) => {
@@ -1420,7 +1420,7 @@ export class ItemSheetPF extends ItemSheet {
 
     // Changes
     html[0].querySelectorAll(".tab.changes .changes .change[data-change-id]").forEach((el) => {
-      // Sticky tooltip cotrols
+      // Sticky tooltip controls
       el.querySelector(".controls a.menu").addEventListener("pointerenter", this._onOpenChangeMenu.bind(this), {
         passive: true,
       });
@@ -2408,7 +2408,7 @@ export class ItemSheetPF extends ItemSheet {
   async _onItemSelector(event) {
     event.preventDefault();
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
-    // This functionm should never be called without an actor
+    // This function should never be called without an actor
     if (!this.actor) throw new Error("No actor to find items from.");
 
     const { type, subType, kind, empty, selected, label, name } = event.currentTarget.dataset;

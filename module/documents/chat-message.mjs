@@ -66,7 +66,7 @@ export class ChatMessagePF extends ChatMessage {
       return Roll.fromData(maybeRollObject);
     }
 
-    // If object is a regular object, recurse into it to find roll to initialise
+    // If object is a regular object, recurse into it to find roll to initialize
     if (typeof maybeRollObject === "object" && maybeRollObject != null) {
       for (const [k, v] of Object.entries(maybeRollObject)) {
         maybeRollObject[k] = this._initRollObject(v);

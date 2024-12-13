@@ -166,7 +166,7 @@ export class ActorBasePF extends Actor {
       if (state === isActive) return;
 
       buff.setActive(state);
-      // Slight deviaton from API, we do not return created AE here.
+      // Slight deviation from API, we do not return created AE here.
       return state;
     }
 

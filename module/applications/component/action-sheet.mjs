@@ -340,7 +340,7 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
-   * Foundry defauts to isGM check.
+   * Foundry defaults to isGM check.
    *
    * @override
    */
@@ -349,7 +349,7 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
-   * Foundry defauts to isGM check.
+   * Foundry defaults to isGM check.
    *
    * @override
    */
@@ -615,7 +615,7 @@ export class ItemActionSheet extends FormApplication {
 
     formData = foundry.utils.expandObject(formData);
 
-    // Handle conditionals array, merging imcomplete data with old data
+    // Handle conditionals array, merging incomplete data with old data
     if (formData.conditionals) {
       // Preserve arrays
       // Convert {0:{}} to [{}] keeping order of keys

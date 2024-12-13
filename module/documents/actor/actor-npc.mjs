@@ -90,7 +90,7 @@ export class ActorNPCPF extends BaseCharacterPF {
   }
 
   /**
-   * Get challegne rating.
+   * Get challenge rating.
    * Applies CR offset modifications from templates.
    *
    * @returns {number} - CR

@@ -220,7 +220,7 @@ export class MeasuredTemplatePF extends MeasuredTemplate {
   }
 
   /**
-   * Determine tokens residing within the template bounds, based on either grid higlight logic or token center.
+   * Determine tokens residing within the template bounds, based on either grid highlight logic or token center.
    *
    * @public
    * @returns {Promise<Token[]>} Tokens sufficiently within the template.

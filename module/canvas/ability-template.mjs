@@ -159,7 +159,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
         // Create the template
         const result = {
-          result: this.document.distance != 0, // Only if template size is creater than 0
+          result: this.document.distance != 0, // Only if template size is greater than 0
           place: async () => {
             const [doc] = await canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [
               this.document.toObject(false),

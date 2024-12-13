@@ -2810,9 +2810,9 @@ export class ActorSheetPF extends ActorSheet {
 
     if (Number.isNaN(rounds)) return;
 
-    const updatedata = { "duration.seconds": rounds * CONFIG.time.roundTime };
-    if (ae) ae.update(updatedata);
-    else this.actor.setCondition(conditionId, updatedata);
+    const updateData = { "duration.seconds": rounds * CONFIG.time.roundTime };
+    if (ae) ae.update(updateData);
+    else this.actor.setCondition(conditionId, updateData);
   }
 
   /**
@@ -3651,7 +3651,7 @@ export class ActorSheetPF extends ActorSheet {
     for (const [bookId, spellbook] of Object.entries(spellbooks)) {
       // Required for spellbook selection in settings
       spellbookSections[bookId] = { ...spellbook };
-      // The rest are unnecssary processing if spellbook is not enabled
+      // The rest are unnecessary processing if spellbook is not enabled
       if (!spellbook.inUse) continue;
       hasSpellbooks = true;
       const book = spellbookSections[bookId];

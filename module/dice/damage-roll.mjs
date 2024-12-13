@@ -31,7 +31,7 @@ export class DamageRoll extends RollPF {
   /**
    * The damage type info of this damage roll.
    *
-   * Returns damage part model to benefit from its auxillary functionality.
+   * Returns damage part model to benefit from its auxiliary functionality.
    *
    * @type {pf1.models.action.DamagePartModel}
    */

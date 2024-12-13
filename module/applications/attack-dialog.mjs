@@ -406,7 +406,7 @@ export class AttackDialog extends Application {
       return;
     }
 
-    // Don't allow overusage
+    // Don't allow overuse
     if (!abundant && this.ammoUsage[ammoId].used >= this.ammoUsage[ammoId].quantity) return;
 
     atk.ammo = this.actionUse.getAmmo().find((o) => o.id === ammoId);

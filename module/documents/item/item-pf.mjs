@@ -480,7 +480,7 @@ export class ItemPF extends ItemBasePF {
    * Maximum possible charges this item can have.
    *
    * @remarks
-   * - Can return zero. Usually signifying something has reduced the potential uses below usabiltiy.
+   * - Can return zero. Usually signifying something has reduced the potential uses below usability.
    * - Can return infinity, signifying lack of limits.
    *
    * @type {number}
@@ -711,7 +711,7 @@ export class ItemPF extends ItemBasePF {
       context.action = {};
       if (action.hasDamage) {
         const firstDamage = action.damage?.parts?.[0]?.formula;
-        // Spoof sizeRoll() to work based on weapon size insteead of actor size
+        // Spoof sizeRoll() to work based on weapon size instead of actor size
         const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
         const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
         context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
@@ -2230,7 +2230,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Creates a link to another item.
    *
-   * @param {"children"|"charges"|"supplement"|"classAssociatons"} type - The type of link.
+   * @param {"children"|"charges"|"supplement"|"classAssociations"} type - The type of link.
    * @param {Item} item - The target item to link into this.
    * @param {object} [extraData] - Additional data to store int he link
    * @returns {boolean} - Whether a link was created.
@@ -2602,7 +2602,7 @@ export class ItemPF extends ItemBasePF {
     // Attack bonus formula
     // TODO: Don't pre-eval
     const bonusRoll = RollPF.safeRollSync(action.attackBonus || "0", rollData, undefined, undefined, {
-      minimuze: true,
+      minimize: true,
     });
     if (bonusRoll.total != 0)
       describePart(bonusRoll.total, bonusRoll.flavor ?? game.i18n.localize("PF1.AttackRollBonus"), "untyped", -100);

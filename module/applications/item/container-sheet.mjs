@@ -39,7 +39,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
     /**
      * Override item sheet initial tab.
-     * Assumes first tab definitionis the main tab.
+     * Assumes first tab definition is the main tab.
      */
     this.options.tabs[0].initial = "contents"; // Doesn't actually do anything
     this._tabs[0].active = "contents"; // Actual override

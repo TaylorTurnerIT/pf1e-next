@@ -1,10 +1,8 @@
-import { MigrationState } from "./migration-state.mjs";
-
 /**
- * Migation category tracker for {@link MigrationState}
+ * Migration category tracker for {@link MigrationState}
  */
 export class MigrationCategory {
-  /** @type {MigrationState} */
+  /** @type {import("./migration-state.mjs").MigrationState} */
   state;
 
   id;
@@ -121,7 +119,7 @@ export class MigrationCategory {
    * Return name of currently processed entry.
    *
    * @remarks
-   * - Null if no entry is being prcocessed currently.
+   * - Null if no entry is being processed currently.
    *
    * @type {string|null}
    */

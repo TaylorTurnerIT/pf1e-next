@@ -1508,25 +1508,25 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Add encumbrance source details
-    let encACPPPenalty = null,
+    let encACPPenalty = null,
       encMaxDex = null;
     switch (attributes.encumbrance.level) {
       case pf1.config.encumbranceLevels.medium: {
-        encACPPPenalty = 3;
+        encACPPenalty = 3;
         encMaxDex = 3;
         break;
       }
       case pf1.config.encumbranceLevels.heavy: {
-        encACPPPenalty = 6;
+        encACPPenalty = 6;
         encMaxDex = 1;
         break;
       }
     }
     const encLabel = game.i18n.localize("PF1.Encumbrance");
-    if (encACPPPenalty !== null) {
+    if (encACPPenalty !== null) {
       getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push({
         name: encLabel,
-        value: encACPPPenalty,
+        value: encACPPenalty,
       });
     }
     if (encMaxDex !== null) {
@@ -2157,7 +2157,7 @@ export class ActorPF extends ActorBasePF {
     if (changed.system.attributes?.quadruped !== undefined) {
       const quad = changed.system.attributes.quadruped;
       const quadRace = this.race?.system.quadruped ?? false;
-      // Null if setting qudruped to same as race (no override)
+      // Null if setting quadruped to same as race (no override)
       if (quad === quadRace) changed.system.attributes.quadruped = null;
     }
 
@@ -2182,7 +2182,7 @@ export class ActorPF extends ActorBasePF {
       changed.system.attributes.energyDrain = Math.abs(energyDrain);
     }
 
-    // Never allow updates to the new condtions location
+    // Never allow updates to the new conditions location
     if (changed.system.conditions !== undefined) {
       delete changed.system.conditions;
     }
@@ -4048,7 +4048,7 @@ export class ActorPF extends ActorBasePF {
    * ```
    *
    * @param {number} value - Value to add to temp HP
-   * @param {object} [options] - Additonal optons
+   * @param {object} [options] - Additional options
    * @param {boolean} [options.set] - If true, the temporary hit points are set to the provide value instead of added to existing.
    * @returns {Promise<this|undefined>} - Updated document or undefined if no update occurred
    */

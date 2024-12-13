@@ -81,7 +81,7 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
   }
 
   /**
-   * Parsed names of alll types
+   * Parsed names of all types
    *
    * @type {Array<string>}
    */

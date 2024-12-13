@@ -39,7 +39,7 @@ export class ItemImplantPF extends ItemPhysicalPF {
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
-   * @param {string} userId - Trigering user ID
+   * @param {string} userId - Triggering user ID
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);

@@ -3,7 +3,7 @@
     <input type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
   {{else}}
     <input data-action="input-text" name="{{name}}"
-      class="select-on-click{{#if tooltip}} details-tooptip{{/if}}{{#if isRelative}} relative{{/if}}"
+      class="select-on-click{{#if tooltip}} details-tooltip{{/if}}{{#if isRelative}} relative{{/if}}"
       {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
       {{#with constraints}}
       min="{{min}}" step="{{step}}" max="{{max}}"

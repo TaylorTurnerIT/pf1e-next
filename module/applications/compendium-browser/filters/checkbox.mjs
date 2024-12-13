@@ -257,7 +257,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
   }
 }
 
-/** @typedef {typeof BOOLEAN_OPERATOR[keyof typeof BOOLEAN_OPERATOR]} BooleanOperator */
+/** @typedef {keyof typeof BOOLEAN_OPERATOR} BooleanOperator */
 /**
  * States for the boolean operator of a filter.
  */

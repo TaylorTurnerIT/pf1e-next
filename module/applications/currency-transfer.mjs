@@ -151,7 +151,7 @@ export class CurrencyTransfer extends FormApplication {
 
   static _failed(i18nKey) {
     return void ui.notifications.error(
-      game.i18n.localize("PF1.Application.CurrencyTrancer.Failed") + game.i18n.localize(i18nKey)
+      game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey)
     );
   }
 

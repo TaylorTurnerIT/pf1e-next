@@ -93,7 +93,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       hasHistoryBack: this._backwardHistory.length > 0,
       hasHistoryForward: this._forwardHistory.length > 0,
-      // Get markdown string from localisation, and parse it
+      // Get markdown string from localization, and parse it
       pageContent: this.#converter.makeHtml(game.i18n.localize(`PF1.${this.currentUrl}`)),
       url: this.currentUrl.slugify({ strict: true }),
     };
@@ -107,7 +107,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {string} url - The help URL to open
    */
   openUrl(url) {
-    // Remove leading `/`, which are okay in the wiki, but not present in localisation files
+    // Remove leading `/`, which are okay in the wiki, but not present in localization files
     if (url.startsWith("/")) url = url.slice(1);
     let header;
     // Extract header from URL
@@ -225,7 +225,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static get defaultExtensions() {
     return [
-      // Replace image paths from the wiki with localised paths available in the current Foundry context
+      // Replace image paths from the wiki with localized paths available in the current Foundry context
       {
         type: "output",
         regex: /<img.*?src="(.+?)".*?>/g,
