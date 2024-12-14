@@ -7,6 +7,8 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
   critical?: number;
   /**
    * The number and below on the d20 that is considered a misfire.
+   *
+   * @defaultValue `undefined`
    */
   misfire?: number;
   /**
@@ -21,9 +23,9 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
    * A number used as a static roll result of the d20.
    * If null, the d20 is rolled normally and the result is used.
    *
-   * @defaultValue `null`
+   * @defaultValue `undefined`
    */
-  staticRoll?: number | null;
+  staticRoll?: number;
   /**
    * Is this actually a check.
    *

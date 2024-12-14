@@ -2,7 +2,7 @@ import { getSkipActionPrompt } from "module/documents/settings.mjs";
 import { RollPF } from "./roll.mjs";
 
 /**
- * A class adding additional functionality to {@link Roll Rolls} for d20 based Pathfinder rolls.
+ * A class adding additional functionality to `Roll` class for d20 based Pathfinder rolls.
  */
 export class D20RollPF extends RollPF {
   /** @type {D20RollOptions} */
@@ -10,6 +10,8 @@ export class D20RollPF extends RollPF {
 
   /**
    * Standard roll used by the system (1d20).
+   *
+   * @readonly
    */
   static standardRoll = "1d20";
 
@@ -22,7 +24,12 @@ export class D20RollPF extends RollPF {
   constructor(formula, data, options = {}, context = {}) {
     super(formula, data, options);
     this.options = foundry.utils.mergeObject(this.constructor.defaultOptions, options);
-    if (this.options.check) delete this.options.check; // Remove redundant option
+
+    // Cleanup redundant options
+    if (this.options.check) delete this.options.check; // Keep only if set to false
+    if (!this.options.flavor) delete this.options.flavor;
+    if (!Number.isFinite(this.options.staticRoll)) delete this.options.staticRoll;
+    if (!this.options.bonus) delete this.options.bonus;
 
     this.context = context;
 
@@ -38,12 +45,13 @@ export class D20RollPF extends RollPF {
    * @protected
    */
   _staticRoll() {
+    const d20 = this.d20;
     // First term is already a die, nothing to do here
-    if (this.terms[0] instanceof foundry.dice.terms.Die) return;
+    if (d20 instanceof foundry.dice.terms.Die) return;
 
     // If the first term is a number, use it as the static roll
-    if (this.terms[0] instanceof foundry.dice.terms.NumericTerm && this.options.staticRoll === null) {
-      this.options.staticRoll = this.terms[0].total;
+    if (d20 instanceof foundry.dice.terms.NumericTerm && !this.isStatic) {
+      this.options.staticRoll = d20.total;
       this.terms[0] = new foundry.dice.terms.Die({ number: 1, faces: 20 });
       this._formula = this.constructor.getFormula(this.terms);
     } else {
@@ -58,13 +66,14 @@ export class D20RollPF extends RollPF {
    * @type {Partial<D20RollOptions>}
    */
   static get defaultOptions() {
-    return { critical: 20, flavor: "", staticRoll: null, bonus: "" };
+    return { critical: 20 };
   }
 
   /**
    * The default handlebars template used to render the roll's dialog
    *
    * @type {string}
+   * @readonly
    */
   static DIALOG_TEMPLATE = "systems/pf1/templates/chat/roll-dialog.hbs";
 
@@ -72,6 +81,7 @@ export class D20RollPF extends RollPF {
    * The default handlebars template used to render the roll's chat message
    *
    * @type {string}
+   * @readonly
    */
   static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll-ext.hbs";
 
@@ -79,6 +89,7 @@ export class D20RollPF extends RollPF {
    * Static roll results
    *
    * @enum {number}
+   * @readonly
    */
   static STATIC_ROLL = {
     TEN: 10,
@@ -96,13 +107,22 @@ export class D20RollPF extends RollPF {
   }
 
   /**
+   * Is this a proper check?
+   *
+   * @type {boolean}
+   */
+  get isCheck() {
+    return this.options.check !== false;
+  }
+
+  /**
    * Is this roll a critical success? Returns undefined if roll isn't evaluated.
    *
    * @type {boolean|void}
    */
   get isCrit() {
     if (!this._evaluated) return undefined;
-    if (!Number.isNumeric(this.options.critical)) return false;
+    if (!Number.isFinite(this.options.critical)) return false;
     return this.d20.total >= this.options.critical;
   }
 
@@ -152,7 +172,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isStatic() {
-    return this.options.staticRoll !== null;
+    return Number.isFinite(this.options.staticRoll);
   }
 
   /**
@@ -161,7 +181,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isNonRoll() {
-    return this.terms[0].constructor.name !== "Die" && this.options.check === false;
+    return this.d20.constructor.name !== "Die" && this.options.check === false;
   }
 
   /**
@@ -170,7 +190,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isNormal() {
-    return this.terms[0].formula === this.constructor.standardRoll;
+    return this.d20.formula === this.constructor.standardRoll;
   }
 
   /**
@@ -213,7 +233,7 @@ export class D20RollPF extends RollPF {
    */
   async promptDialog(options = {}) {
     const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
-    const d20 = this.options.staticRoll === null ? this.d20.formula : this.options.staticRoll;
+    const d20 = this.isStatic ? this.options.staticRoll : this.d20.formula;
     const templateData = {
       check: true,
       data: this.data,
@@ -297,11 +317,11 @@ export class D20RollPF extends RollPF {
       else if (baseDice[0] instanceof foundry.dice.terms.Die) {
         this.terms = [...baseDice, ...this.terms.slice(1)];
         // d20 input is actual dice, so Take X buttons are respected
-        if (staticRoll !== undefined) this.options.staticRoll = staticRoll;
+        this.options.staticRoll = staticRoll;
       }
     } else {
       // No d20 input, base die is default, so Take X buttons are respected
-      if (staticRoll !== undefined) this.options.staticRoll = staticRoll;
+      this.options.staticRoll = staticRoll;
     }
 
     if (formData.rollMode) {
@@ -357,6 +377,7 @@ export class D20RollPF extends RollPF {
     );
 
     const rollMode = options.rollMode || this.options.rollMode || game.settings.get("core", "rollMode");
+
     messageData = foundry.utils.mergeObject(
       {
         style: CONST.CHAT_MESSAGE_STYLES.OTHER,
@@ -428,7 +449,7 @@ export class D20RollPF extends RollPF {
   _applyStaticRoll() {
     if (!this._evaluated) throw new Error("Roll must be evaluated before applying static roll.");
 
-    if (this.options.staticRoll !== null && this.options.staticRoll >= 0) {
+    if (this.isStatic && this.options.staticRoll >= 0) {
       const d20 = this.d20;
       const diff = this.options.staticRoll - d20.total;
       const newTotal = this._total + diff;
@@ -477,7 +498,7 @@ export async function d20Roll(options = {}) {
 
   let rollMode = options.rollMode;
 
-  const formula = [dice, ...parts].join("+");
+  const formula = [dice, ...parts].join(" + ");
 
   const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus }, { speaker });
   if (!skipDialog) {

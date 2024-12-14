@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `D20RollPF` handling of several options is now more uniform and options are now undefined by default instead of null or empty string if no value is given.",
+  "type": "API",
+  "issue": ""
+}
