@@ -100,8 +100,9 @@ export class ChatMessagePF extends ChatMessage {
    * @type {ItemPF|undefined|null}
    */
   get itemSource() {
-    const itemId = this.system.item;
+    const itemId = this.system.item?.id;
     if (itemId) {
+      // fromUuidSync(this.system.actor)
       const actor = this.constructor.getSpeakerActor(this.speaker);
       return actor?.items.get(itemId);
     }
