@@ -713,6 +713,7 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
  * Unlike foundry.utils.diffObject, this function also deeply compares arrays.
  *
  * @internal
+ * @deprecated - Will be removed with PF1 vNEXT
  * @param {object} original       An object comparing data against which to compare
  * @param {object} other          An object containing potentially different data
  * @param {object} [options={}]   Additional options which configure the diff operation
@@ -721,14 +722,14 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
  * @returns {object}               An object of the data in other which differs from that in original
  */
 export const diffObjectAndArray = (original, other, { inner = false, keepLength = false } = {}) => {
-  /**
-   *
-   * @param v0
-   * @param v1
-   */
+  foundry.utils.logCompatibilityWarning("pf1.utils.diffObjectAndArray() is deprecated with no replacement.", {
+    since: "PF1 vNEXT",
+    until: "PF1 vNEXT+1",
+  });
+
   function _difference(v0, v1) {
-    const t0 = getType(v0);
-    const t1 = getType(v1);
+    const t0 = foundry.utils.getType(v0);
+    const t1 = foundry.utils.getType(v1);
     if (t0 !== t1) return [true, v1];
     if (t0 === "Array") {
       if (v0.length !== v1.length) return [true, v1];

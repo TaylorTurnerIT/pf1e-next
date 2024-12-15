@@ -211,7 +211,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
   async createContainerContent(itemsData, options = { renderSheet: false }) {
     itemsData = itemsData instanceof Array ? itemsData : [itemsData];
 
-    const itemOptions = deepClone(options);
+    const itemOptions = foundry.utils.deepClone(options);
     const user = game.user;
 
     const actuallyCreated = [];

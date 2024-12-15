@@ -25,9 +25,6 @@ declare global {
   // Roll-related classes
   export import RollPF = pf1.dice.RollPF;
 
-  // UI classes
-  export import TooltipPF = pf1.applications.TooltipPF;
-
   interface DocumentClassConfig {
     // Documents
     // Actor and Item types are not technically correct, as they are not the base classes.
