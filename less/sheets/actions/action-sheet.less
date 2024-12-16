@@ -199,22 +199,22 @@
       list-style: none;
       margin: 0;
       padding: 0;
+      gap: 2px;
 
       .damage-part,
       .attack-part {
-        flex: 0 0 100%;
-        padding: 2px;
+        flex: 0 100%;
+        gap: 3px;
 
         input {
           flex: 3;
         }
-        input:not(:first-child) {
-          margin-left: 5px;
-        }
-        select {
-          margin-left: 5px;
-          flex: 1;
-        }
+      }
+
+      .damage-type-visual {
+        //line-height: 1.7;
+        //height: 1.5rem;
+        height: inherit;
       }
     }
 

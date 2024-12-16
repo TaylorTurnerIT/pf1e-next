@@ -1423,7 +1423,6 @@ export class ActionUse {
    */
   async postMessage() {
     this.shared.chatTemplate ||= "systems/pf1/templates/chat/attack-roll.hbs";
-    this.shared.templateData.damageTypes = pf1.registry.damageTypes.toObject();
 
     if (Hooks.call("pf1PreDisplayActionUse", this) === false) return this.shared;
 

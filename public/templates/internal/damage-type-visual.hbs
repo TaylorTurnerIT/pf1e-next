@@ -1,26 +1,24 @@
+<div class="damage-type-visual{{#unless damage.types.size}} empty{{/unless}}"{{#if name}} data-name="{{name}}"{{/if}}>
 {{#if damage.types.size}}
-<div class="damage-type-visual"{{#if name}} data-name="{{name}}"{{/if}}>
   {{! Standard Damage }}
   {{#each damage.standard}}
-  <div class="damage-type" data-tooltip="{{name}}">
+  <span class="damage-type" data-tooltip="{{name}}">
     {{#if icon}}
     <i class="{{icon}} icon-pf" style="color: {{color}}"></i>
     {{else}}
     <img class="icon-pf" src="{{img}}">
     {{/if}}
-    {{#if (eq ../types.length 1)}}
+    {{#if (eq ../damage.types.size 1)}}
     <span class="name">{{name}}</span>
     {{/if}}
-  </div>
+  </span>
   {{/each}}
   {{! Custom Damage }}
   {{#with damage.custom}}
   <span class="custom">{{#each this}}{{this}}{{#unless @last}};{{/unless}}{{/each}}</span>
   {{/with}}
-</div>
 {{else}}
-{{!-- No damage type values --}}
-<div class="damage-type-visual empty"{{#if name}} data-name="{{name}}"{{/if}}>
+  {{!-- No types --}}
   <span>{{localize "PF1.Undefined"}}</span>
-</div>
 {{/if}}
+</div>
