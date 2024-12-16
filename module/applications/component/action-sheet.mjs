@@ -79,6 +79,9 @@ export class ItemActionSheet extends FormApplication {
       tag: action._source.tag, // True tag
       damageTypes: pf1.registry.damageTypes.toObject(),
       rollData: action.getRollData(),
+      choices: {
+        measureTemplateTypes: CONFIG.MeasuredTemplate.types,
+      },
     };
 
     // Action Details
