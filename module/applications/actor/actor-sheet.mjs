@@ -418,7 +418,7 @@ export class ActorSheetPF extends ActorSheet {
    * Prepare item data for display.
    *
    * @protected
-   * @param {ItemPF} item - Original document
+   * @param {pf1.documents.item.ItemPF} item - Original document
    * @returns {object} - Data fed to the sheet
    */
   _prepareItem(item) {
@@ -519,7 +519,7 @@ export class ActorSheetPF extends ActorSheet {
       else if (item.system.implanted === false) result.disabled = false;
     }
 
-    result.typeLabel = game.i18n.localize(`PF1.Subtypes.Item.${type}.${subType}.Single`);
+    result.typeLabel = subType ? game.i18n.localize(`PF1.Subtypes.Item.${type}.${subType}.Single`) : undefined;
 
     if (item.type === "class") {
       if (["mythic", "racial"].includes(item.subType)) {
