@@ -349,3 +349,29 @@ export function keepUpdateArray(sourceObj, targetObj, keepPath) {
 
   foundry.utils.setProperty(targetObj, keepPath, newArray);
 }
+
+/**
+ * Resolve UUID by fastest means possible
+ *
+ * This is partial implementation to sidestep fromUuidSync() not supporting items embedded in compendium actors that you have document for.
+ *
+ * @remarks
+ * - Does not support retrieval of other than Item documents
+ * - May or may not return an actual document.
+ *
+ * @internal
+ * @param {string} uuid - UUID
+ * @param {Actor} [parent] - Parent actor
+ * @returns {object|Item}
+ */
+export function fromUuid(uuid, parent) {
+  if (!parent?.pack) return fromUuidSync(uuid, { relative: parent });
+  const result = foundry.utils.parseUuid(uuid, { relative: parent });
+  console.log(uuid, result);
+  if (result.embedded.length) {
+    const [type, itemId] = result.embedded;
+    if (type === "Item") return parent.items.get(itemId);
+    throw new Error(`Unsupported embedded document type "${type}" for UUID: ${uuid}`);
+  }
+  return fromUuidSync(uuid, { relative: parent });
+}

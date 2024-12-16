@@ -1029,7 +1029,7 @@ export class ItemSheetPF extends ItemSheet {
         const linkData = foundry.utils.deepClone(items[index]);
         linkData.index = index; // Record index so sorted lists maintain data cohesion
 
-        const linkedItem = await fromUuid(linkData.uuid, { relative: actor });
+        const linkedItem = pf1.utils.internal.fromUuid(linkData.uuid, actor);
         if (!linkedItem) linkData.broken = true;
         linkData.img = linkedItem?.img || Item.implementation.getDefaultArtwork(linkedItem);
 
