@@ -62,16 +62,7 @@
   </div>
   {{/if}}
 
-  {{#if misc.energyResistance}}
-  <div class="flexcol property-group">
-    <label>{{localize "PF1.EnRes"}}</label>
-    <div class="flexrow tag-list">
-      {{#each misc.energyResistance}}
-      <span class="tag">{{{this}}}</span>
-      {{/each}}
-    </div>
-  </div>
-  {{/if}}
+  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.EnRes") notes=misc.erNotes}}
 
   {{#with regen}}
   <div class="defense regen">
@@ -86,16 +77,7 @@
   </div>
   {{/with}}
 
-  {{#if misc.conditions}}
-  <div class="flexcol property-group">
-    <label>{{localize "PF1.ConditionPlural"}}</label>
-    <div class="flexrow tag-list">
-      {{#each misc.conditions}}
-      <span class="tag">{{{this}}}</span>
-      {{/each}}
-    </div>
-  </div>
-  {{/if}}
+  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ConditionPlural") notes=misc.conditions}}
 
   <div class="saving-throws flexrow">
     <button data-action="save" data-save="fort" data-as="speaker">

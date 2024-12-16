@@ -2954,42 +2954,40 @@ export class ActorPF extends ActorBasePF {
 
     const reSplit = pf1.config.re.traitSeparator;
     const misc = [];
-    const damageTypes = pf1.registry.damageTypes.getLabels();
 
     if (damageResistances) {
       // Damage reduction
       if (system.traits.dr.length) {
-        headers.push({ header: game.i18n.localize("PF1.DamRed"), value: system.traits.dr.split(reSplit) });
+        headers.push({
+          header: game.i18n.localize("PF1.DamRed"),
+          value: system.traits.dr.split(reSplit).map((text) => ({ text })),
+        });
       }
       // Energy resistance
       if (system.traits.eres.length) {
-        headers.push({ header: game.i18n.localize("PF1.EnRes"), value: system.traits.eres.split(reSplit) });
+        headers.push({
+          header: game.i18n.localize("PF1.EnRes"),
+          value: system.traits.eres.split(reSplit).map((text) => ({ text })),
+        });
       }
     }
     if (damageVulnerabilities) {
       // Damage vulnerabilities
-      if (system.traits.dv.value.length || system.traits.dv.custom.length) {
-        const value = [...system.traits.dv.value.map((obj) => damageTypes[obj]), ...(system.traits.dv.custom || [])];
+      if (system.traits.dv.total.size) {
+        const value = system.traits.dv.names.map((text) => ({ text }));
         headers.push({ header: game.i18n.localize("PF1.DamVuln"), value });
       }
     }
     // Condition resistance
     if (system.traits.cres.length) {
-      headers.push({ header: game.i18n.localize("PF1.ConRes"), value: system.traits.cres.split(reSplit) });
+      headers.push({
+        header: game.i18n.localize("PF1.ConRes"),
+        value: system.traits.cres.split(reSplit).map((text) => ({ text })),
+      });
     }
     // Immunities
-    if (
-      system.traits.di.value.length ||
-      system.traits.di.custom.length ||
-      system.traits.ci.value.length ||
-      system.traits.ci.custom.length
-    ) {
-      const value = [
-        ...system.traits.di.value.map((obj) => damageTypes[obj]),
-        ...(system.traits.di.custom || []),
-        ...system.traits.ci.value.map((obj) => pf1.config.conditionTypes[obj]),
-        ...(system.traits.ci.custom || []),
-      ];
+    if (system.traits.di.total.size || system.traits.ci.total.size) {
+      const value = [...system.traits.di.names, ...system.traits.ci.names].map((text) => ({ text }));
       headers.push({ header: game.i18n.localize("PF1.ImmunityPlural"), value });
     }
     // Spell Resistance
@@ -3312,28 +3310,21 @@ export class ActorPF extends ActorBasePF {
     // Add misc data
 
     // Damage Reduction
-    const drNotes = Object.values(this.parseResistances("dr"));
+    const drNotes = Object.values(this.parseResistances("dr")).map((text) => ({ text }));
 
     // Energy Resistance
-    const energyResistance = Object.values(this.parseResistances("eres"));
-
-    const damageTypes = pf1.registry.damageTypes.getLabels();
+    const erNotes = Object.values(this.parseResistances("eres")).map((text) => ({ text }));
 
     // Damage Immunity
-    if (this.system.traits.di.value.length || this.system.traits.di.custom.length) {
-      const values = [
-        ...this.system.traits.di.value.map((obj) => damageTypes[obj]),
-        ...(this.system.traits.di.custom || []),
-      ];
-      energyResistance.push(...values.map((o) => game.i18n.format("PF1.ImmuneTo", { immunity: o })));
+    // BUG: All incorrectly clumped with ER
+    if (this.system.traits.di.total.size) {
+      const values = [...this.system.traits.di.names];
+      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.ImmuneTo", { immunity: o }) })));
     }
     // Damage Vulnerability
-    if (this.system.traits.dv.value.length || this.system.traits.dv.custom.length) {
-      const values = [
-        ...this.system.traits.dv.value.map((obj) => damageTypes[obj]),
-        ...(this.system.traits.dv.custom || []),
-      ];
-      energyResistance.push(...values.map((o) => game.i18n.format("PF1.VulnerableTo", { vulnerability: o })));
+    if (this.system.traits.dv.total.size) {
+      const values = [...this.system.traits.dv.names];
+      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.VulnerableTo", { vulnerability: o }) })));
     }
 
     // Conditions
@@ -3341,7 +3332,7 @@ export class ActorPF extends ActorBasePF {
       .filter(([_, enabled]) => enabled)
       .map(([id]) => pf1.registry.conditions.get(id))
       .filter((c) => c?.showInDefense)
-      .map((c) => c.name);
+      .map((c) => ({ text: c.name }));
 
     // Wound Threshold penalty
     const wT = this.getWoundThresholdData();
@@ -3376,7 +3367,7 @@ export class ActorPF extends ActorBasePF {
         sr: actorData.attributes.sr.total,
         srNotes,
         drNotes,
-        energyResistance,
+        erNotes,
         conditions,
       },
       saves: {
