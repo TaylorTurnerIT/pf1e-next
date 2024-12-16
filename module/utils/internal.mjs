@@ -367,11 +367,23 @@ export function keepUpdateArray(sourceObj, targetObj, keepPath) {
 export function fromUuid(uuid, parent) {
   if (!parent?.pack) return fromUuidSync(uuid, { relative: parent });
   const result = foundry.utils.parseUuid(uuid, { relative: parent });
-  console.log(uuid, result);
   if (result.embedded.length) {
     const [type, itemId] = result.embedded;
     if (type === "Item") return parent.items.get(itemId);
     throw new Error(`Unsupported embedded document type "${type}" for UUID: ${uuid}`);
   }
   return fromUuidSync(uuid, { relative: parent });
+}
+
+/**
+ * Transform UUID into its long form
+ *
+ * Converts relative UUIDs to full and old format UUIDs to current format.
+ *
+ * @param {string} uuid - UUID
+ * @param {Actor|Item} [parent] - Parent document
+ * @returns {string} - Long for UUID
+ */
+export function uniformUuid(uuid, parent) {
+  return foundry.utils.parseUuid(uuid, { relative: parent }).uuid;
 }

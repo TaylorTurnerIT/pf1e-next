@@ -2151,18 +2151,18 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
 
       // Transform non-relative UUIDs to new format
       if (link.uuid[0] !== ".") {
-        const uuidd = foundry.utils.parseUuid(link.uuid, { relative: actor });
-        if (link.uuid !== uuidd.uuid) {
-          link.uuid = uuidd.uuid;
+        const uuid = pf1.utils.internal.uniformUuid(link.uuid, actor);
+        if (link.uuid !== uuid) {
+          link.uuid = uuid;
           updated = true;
         }
       }
 
       // Handle moved compendium content
       if (link.uuid) {
-        const muuid = moved[link.uuid];
-        if (muuid) {
-          link.uuid = muuid;
+        const movedUuid = moved[link.uuid];
+        if (movedUuid) {
+          link.uuid = movedUuid;
           updated = true;
         }
       }

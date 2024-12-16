@@ -1775,11 +1775,7 @@ export class ItemSheetPF extends ItemSheet {
     if (elem.matches(".links-item .item-name")) {
       const el = elem.closest("[data-uuid]");
       const type = el.closest("[data-tab]")?.dataset.tab;
-      let uuid = el.dataset.uuid;
-      if (type === "children") {
-        // Transform relative UUID into absolute
-        uuid = fromUuidSync(uuid, { relative: this.actor })?.uuid;
-      }
+      const uuid = pf1.utils.internal.uniformUuid(el.dataset.uuid, this.actor);
       const index = Number(el.dataset.index);
       const link = this.item.system.links?.[type]?.[index];
       const obj = { type: "Item", uuid, pf1Link: {} };

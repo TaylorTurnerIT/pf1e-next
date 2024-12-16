@@ -373,9 +373,9 @@ export class ItemBasePF extends Item {
 
     /** @type {Collection<Item>} */
     for (const item of newItems) {
-      const source = item.getFlag("pf1", "source");
+      const source = pf1.utils.internal.uniformUuid(item.getFlag("pf1", "source"));
       const parent = allItems.find((i) =>
-        i.system.links?.supplements?.some((si) => foundry.utils.parseUuid(si.uuid).uuid === source)
+        i.system.links?.supplements?.some((si) => pf1.utils.internal.uniformUuid(si.uuid) === source)
       );
       if (!parent) {
         console.warn(item.name, "parent not found!", source, allItems);
