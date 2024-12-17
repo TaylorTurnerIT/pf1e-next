@@ -2241,14 +2241,14 @@ export class ActorSheetPF extends ActorSheet {
             if (item.system.subschool) {
               details.push({
                 key: game.i18n.localize("PF1.Subschool"),
-                value: pf1.utils.i18n.join([...(item.system.subschool.total ?? [])]),
+                value: pf1.utils.i18n.join([...(item.system.subschool.names ?? [])]),
               });
             }
 
             if (item.system.descriptors?.total?.size) {
               details.push({
                 key: game.i18n.localize("PF1.DescriptorPlural"),
-                value: pf1.utils.i18n.join([...(item.system.descriptors.total ?? [])], "conjunction", false),
+                value: pf1.utils.i18n.join([...(item.system.descriptors.names ?? [])], "conjunction", false),
               });
             }
 

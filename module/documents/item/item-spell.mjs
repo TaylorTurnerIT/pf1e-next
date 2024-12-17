@@ -844,8 +844,8 @@ export class ItemSpellPF extends ItemPF {
     result.labels = labels;
 
     labels.school = pf1.config.spellSchools[system.school];
-    labels.subschool = pf1.utils.i18n.join([...(system.subschool.total ?? [])]);
-    labels.descriptors = pf1.utils.i18n.join([...(system.descriptors.total ?? [])], "conjunction", false);
+    labels.subschool = pf1.utils.i18n.join([...(system.subschool.names ?? [])]);
+    labels.descriptors = pf1.utils.i18n.join([...(system.descriptors.names ?? [])], "conjunction", false);
 
     // Set information about when the spell is learned
     result.learnedAt = {};
