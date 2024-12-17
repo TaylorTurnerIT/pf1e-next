@@ -1,11 +1,11 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
   {{! Dice So Nice }}
   <div class="form-group module">
-    <label for="dice-so-nice">
+    <label for="dice-so-nice-{{appId}}">
       {{localize "PF1.Application.Settings.Integration.Modules.dice-so-nice.Label"}}
     </label>
     <div class="form-fields">
-      <input id="dice-so-nice" name="diceSoNice" type="checkbox" {{disabled (not dsnFound)}} {{checked settings.diceSoNice}}>
+      <input id="dice-so-nice-{{appId}}" name="diceSoNice" type="checkbox" {{disabled (not dsnFound)}} {{checked settings.diceSoNice}}>
     </div>
     <p class="hint">
       {{localize "PF1.Application.Settings.Integration.Modules.dice-so-nice.Info"}}
@@ -14,14 +14,27 @@
 
   {{! Drag Ruler }}
   <div class="form-group module">
-    <label for="drag-ruler">
+    <label for="drag-ruler-{{appId}}">
       {{localize "PF1.Application.Settings.Integration.Modules.drag-ruler.Label"}}
     </label>
     <div class="form-fields">
-      <input id="drag-ruler" name="dragRuler" type="checkbox" {{disabled (not drFound)}} {{checked settings.dragRuler}}>
+      <input id="drag-ruler-{{appId}}" name="dragRuler" type="checkbox" {{disabled (not drFound)}} {{checked settings.dragRuler}}>
     </div>
     <p class="hint">
       {{localize "PF1.Application.Settings.Integration.Modules.drag-ruler.Info"}}
+    </p>
+  </div>
+
+  {{! Babele }}
+  <div class="form-group module">
+    <label for="drag-ruler-{{appId}}">
+      {{localize "PF1.Application.Settings.Integration.Modules.babele.Label"}}
+    </label>
+    <div class="form-fields">
+      <input id="drag-ruler-{{appId}}" name="babele" type="checkbox" {{disabled (not bFound)}} {{checked settings.babele}}>
+    </div>
+    <p class="hint">
+      {{localize "PF1.Application.Settings.Integration.Modules.babele.Info"}}
     </p>
   </div>
 </section>

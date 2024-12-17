@@ -318,9 +318,23 @@ Hooks.once("init", function () {
   // Register compendium browsers
   pf1.applications.compendiumBrowser.CompendiumBrowser.registerDefault();
 
+  // Delay pack preparation after babele is ready if it is in use
+  if (game.modules.get("babele")?.active && game.settings.get("pf1", "integration").babele)
+    Hooks.once("babele.ready", preparePacks);
+  else Hooks.once("ready", preparePacks);
+
   // Call post-init hook
   Hooks.callAll("pf1PostInit");
 });
+
+/**
+ * Prepare pack related data.
+ */
+function preparePacks() {
+  // Pre-load class ID map for better UX
+  console.debug("PF1 | Pre-caching class ID map");
+  pf1.utils.packs.getClassIDMap();
+}
 
 // Load Quench test in development environment
 if (import.meta.env.DEV) {

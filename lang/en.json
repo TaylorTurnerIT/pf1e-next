@@ -2707,15 +2707,15 @@
           "Modules": {
             "dice-so-nice": {
               "Label": "Dice So Nice",
-              "Info": "Adds custom calls to trigger DSN rolling where the module's own detection fails and to group rolls by context."
+              "Info": "Triggers DSN where the system obfuscates roll data and groups rolls by context."
             },
             "drag-ruler": {
               "Label": "Drag Ruler",
               "Info": "Adds speed provider to Drag Ruler."
             },
-            "enhanced-terrain-layer": {
-              "Label": "Enhanced Terrain Layer",
-              "Info": "Enhances <em>Drag Ruler</em> integration support."
+            "babele": {
+              "Label": "Babele",
+              "Info": "Delays pack data preparation so Babele translations are accounted for."
             }
           }
         },

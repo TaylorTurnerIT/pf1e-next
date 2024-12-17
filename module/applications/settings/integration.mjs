@@ -6,6 +6,7 @@ export class IntegrationConfigModel extends foundry.abstract.DataModel {
     return {
       diceSoNice: new fields.BooleanField({ initial: true }),
       dragRuler: new fields.BooleanField({ initial: true }),
+      babele: new fields.BooleanField({ initial: true }),
     };
   }
 }
@@ -50,7 +51,10 @@ export class IntegrationConfig extends AbstractSettingsApplication {
     Object.assign(context, {
       dsnFound: game.modules.get("dice-so-nice")?.active,
       drFound: game.modules.get("drag-ruler")?.active,
+      bFound: game.modules.get("babele")?.active,
     });
+
+    context.appId = this.id;
 
     return context;
   }
