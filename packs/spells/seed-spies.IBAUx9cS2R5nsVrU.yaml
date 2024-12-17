@@ -43,7 +43,7 @@ system:
       sorcerer: 3
       witch: 3
       wizard: 3
-  level: 2
+  level: 3
   materials:
     value: a drop of honey
   school: div

@@ -60,7 +60,7 @@ system:
       skald: 3
       sorcerer: 3
       wizard: 3
-  level: 2
+  level: 3
   materials:
     value: ash made from burnt thorns
   school: evo

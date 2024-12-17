@@ -73,7 +73,7 @@ system:
       investigator: 6
       sorcerer: 6
       wizard: 6
-  level: 7
+  level: 6
   materials:
     value: a scale of the dragon type you plan to assume
   school: trs

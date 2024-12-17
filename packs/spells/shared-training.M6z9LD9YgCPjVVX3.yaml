@@ -52,7 +52,7 @@ system:
       sorcerer: 3
       warpriest: 3
       wizard: 3
-  level: 2
+  level: 3
   school: div
   sources:
     - id: PZO9490

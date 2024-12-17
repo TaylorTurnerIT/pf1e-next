@@ -58,7 +58,7 @@ system:
       shaman: 2
       skald: 2
       witch: 2
-  level: 3
+  level: 2
   school: abj
   sources:
     - id: PZO1132

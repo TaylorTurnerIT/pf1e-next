@@ -61,6 +61,7 @@ system:
       sorcerer: 2
       warpriest: 2
       wizard: 2
+  level: 2
   materials:
     value: piece of a mirror
   school: evo

@@ -59,6 +59,7 @@ system:
       sorcerer: 2
       witch: 2
       wizard: 2
+  level: 2
   materials:
     focus: a lump of gold worth 5 gp
   school: trs
