@@ -17,6 +17,13 @@ import { FormulaField } from "@datafields/formula-field.mjs";
 export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   static FALLBACK_IMAGE = "systems/pf1/icons/skills/gray_04.jpg";
 
+  /**
+   * Metadata mimicking Foundry documents
+   */
+  static metadata = Object.freeze({
+    label: "PF1.Action",
+  });
+
   constructor(data, options) {
     if (options instanceof Item) {
       foundry.utils.logCompatibilityWarning(
@@ -270,6 +277,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     //if (data.ability?.critRange === null) data.ability.critRange = 0;
 
     return super.migrateData(source);
+  }
+
+  get uuid() {
+    return this.parent.uuid + `.Action.${this.id}`;
   }
 
   static get defaultData() {

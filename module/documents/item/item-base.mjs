@@ -455,4 +455,16 @@ export class ItemBasePF extends Item {
   get canUse() {
     return this.isActive;
   }
+
+  /**
+   * For supporting actions in fromUuid()
+   *
+   * @override
+   *
+   * Synced with Foundry v12.331
+   */
+  getEmbeddedDocument(embeddedName, id, options) {
+    if (embeddedName === "Action") return this.actions?.get(id);
+    return super.getEmbeddedDocument(embeddedName, id, options);
+  }
 }

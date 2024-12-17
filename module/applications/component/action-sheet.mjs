@@ -41,7 +41,7 @@ export class ItemActionSheet extends FormApplication {
   }
 
   get id() {
-    return `item-${this.item.uuid.replaceAll(".", "-")}-action-${this.action.id}`;
+    return `action-sheet-${this.action.uuid.replaceAll(".", "-")}`;
   }
 
   /** @type {ItemAction} */
@@ -698,5 +698,46 @@ export class ItemActionSheet extends FormApplication {
     if (options.force && this._state <= Application.RENDER_STATES.NONE) return; // HACK: already closed, would error without
 
     return super.close(options);
+  }
+
+  /**
+   * Copy of DocumentSheet._createDocumentIdLink
+   *
+   * @internal
+   * @param {jQuery} html
+   * Synced with Foundry v12.331
+   */
+  _createDocumentIdLink(html) {
+    if (!this.object.id) return;
+    const title = html.find(".window-title");
+    const label = game.i18n.localize(this.object.constructor.metadata.label);
+    const idLink = document.createElement("a");
+    idLink.classList.add("document-id-link");
+    idLink.ariaLabel = game.i18n.localize("SHEETS.CopyUuid");
+    idLink.dataset.tooltip = `SHEETS.CopyUuid`;
+    idLink.dataset.tooltipDirection = "UP";
+    idLink.innerHTML = '<i class="fa-solid fa-passport"></i>';
+    idLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      game.clipboard.copyPlainText(this.object.uuid);
+      ui.notifications.info(
+        game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "uuid", id: this.object.uuid })
+      );
+    });
+    idLink.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      game.clipboard.copyPlainText(this.object.id);
+      ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "id", id: this.object.id }));
+    });
+    title.append(idLink);
+  }
+
+  /**
+   * @override
+   */
+  async _renderOuter() {
+    const html = await super._renderOuter();
+    this._createDocumentIdLink(html);
+    return html;
   }
 }
