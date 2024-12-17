@@ -15,15 +15,29 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * Action pseudo-document
  */
 export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
-  static FALLBACK_IMAGE = "systems/pf1/icons/skills/gray_04.jpg";
+  /**
+   * Default image if the action has no image and it is not correctly linked to an item
+   *
+   * @readonly
+   */
+  static FALLBACK_IMAGE = /** @type {const} */ ("systems/pf1/icons/skills/gray_04.jpg");
 
   /**
    * Metadata mimicking Foundry documents
+   *
+   * Required by {@link pf1.applications.ItemActionSheet#_createDocumentIdLink}
+   *
+   * @internal
+   * @readonly
    */
   static metadata = Object.freeze({
     label: "PF1.Action",
   });
 
+  /**
+   * @param {object} data - Action data
+   * @param {*} options - Data model options
+   */
   constructor(data, options) {
     if (options instanceof Item) {
       foundry.utils.logCompatibilityWarning(
@@ -39,6 +53,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     super(data, options);
   }
 
+  /** @override */
   _configure(options) {
     super._configure(options);
 
@@ -65,6 +80,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     });
   }
 
+  /** @override */
   static defineSchema() {
     const fields = foundry.data.fields;
     const blankToNull = { nullable: true, blank: false };
@@ -194,6 +210,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     };
   }
 
+  /** @override */
   static migrateData(source) {
     if (typeof source !== "object") return;
 
@@ -279,33 +296,15 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return super.migrateData(source);
   }
 
+  /**
+   * Retrieve UUID
+   *
+   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   *
+   * @type {string}
+   */
   get uuid() {
     return this.parent.uuid + `.Action.${this.id}`;
-  }
-
-  static get defaultData() {
-    foundry.utils.logCompatibilityWarning("ItemAction.defaultData has been deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    return new this().toObject(undefined, false);
-  }
-
-  /**
-   * @deprecated
-   * @returns {this}
-   */
-  get data() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemAction.data has been deprecated. Use the data directly on the action instead.",
-      {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      }
-    );
-
-    return this;
   }
 
   /**
@@ -445,15 +444,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Return resulting actions
     return data.map((o) => parent.actions.get(o._id));
-  }
-
-  static get defaultDamageType() {
-    foundry.utils.logCompatibilityWarning("ItemAction.defaultDamageType is deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    return { values: [], custom: "" };
   }
 
   /**
@@ -844,23 +834,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       result = RollPF.safeRollSync(dcFormula, rollData).total + dcBonus;
       return result;
     }
-  }
-
-  /**
-   * Has sound effect?
-   *
-   * @deprecated - Test `!!action.soundEffect` instead.
-   * @type {boolean}
-   */
-  get hasSound() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemAction.hasSound is deprecated with no replacement. Test !!action.soundEffect instead.",
-      {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      }
-    );
-    return !!this.soundEffect;
   }
 
   /**
@@ -1964,35 +1937,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
-   * Effective ammo type.
-   *
-   * @deprecated - Use `action.ammo.type` instead.
-   * @type {string|null}
-   */
-  get ammoType() {
-    foundry.utils.logCompatibilityWarning("ItemAction.ammoType is deprecated in favor of ItemAction.ammo.type", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.ammo.type;
-  }
-
-  /**
-   * Effective per-attack ammo cost.
-   *
-   * @deprecated - Use `action.ammo.cost` instead.
-   * @type {number}
-   */
-  get ammoCost() {
-    foundry.utils.logCompatibilityWarning("ItemAction.ammoCost is deprecated in favor of ItemAction.ammo.cost", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    return this.ammo.cost;
-  }
-
-  /**
    * Prune data
    *
    * @internal
@@ -2114,7 +2058,91 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
   /* DEPRECATIONS */
 
-  /** @deprecated */
+  /** @deprecated - No replacement */
+  static get defaultData() {
+    foundry.utils.logCompatibilityWarning("ItemAction.defaultData has been deprecated with no replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return new this().toObject(undefined, false);
+  }
+
+  /**
+   * @deprecated - Use the action directly instead
+   * @returns {this}
+   */
+  get data() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemAction.data has been deprecated. Use the data directly on the action instead.",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return this;
+  }
+
+  /** @deprecated - No replacement */
+  static get defaultDamageType() {
+    foundry.utils.logCompatibilityWarning("ItemAction.defaultDamageType is deprecated with no replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return { values: [], custom: "" };
+  }
+
+  /**
+   * Has sound effect?
+   *
+   * @deprecated - Test `!!action.soundEffect` instead.
+   * @type {boolean}
+   */
+  get hasSound() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemAction.hasSound is deprecated with no replacement. Test !!action.soundEffect instead.",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return !!this.soundEffect;
+  }
+
+  /**
+   * Effective ammo type.
+   *
+   * @deprecated - Use `action.ammo.type` instead.
+   * @type {string|null}
+   */
+  get ammoType() {
+    foundry.utils.logCompatibilityWarning("ItemAction.ammoType is deprecated in favor of ItemAction.ammo.type", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.ammo.type;
+  }
+
+  /**
+   * Effective per-attack ammo cost.
+   *
+   * @deprecated - Use `action.ammo.cost` instead.
+   * @type {number}
+   */
+  get ammoCost() {
+    foundry.utils.logCompatibilityWarning("ItemAction.ammoCost is deprecated in favor of ItemAction.ammo.cost", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.ammo.cost;
+  }
+
+  /**
+   * @deprecated - Use `action.effect` instead
+   */
   get spellEffect() {
     foundry.utils.logCompatibilityWarning("ItemAction.spellEffect is deprecated in favor of ItemAction.effect", {
       since: "PF1 vNEXT",
@@ -2124,7 +2152,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return this.effect;
   }
 
-  /** @deprecated */
+  /** @deprecated - Use `action.notes.footer` instead */
   get attackNotes() {
     foundry.utils.logCompatibilityWarning("ItemAction.attackNotes is deprecated in favor of ItemAction.notes.footer", {
       since: "PF1 vNEXT",
@@ -2133,7 +2161,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return this.notes?.footer;
   }
 
-  /** @deprecated */
+  /** @deprecated - Use `action.notes.effect` instead */
   get effectNotes() {
     foundry.utils.logCompatibilityWarning("ItemAction.effectNotes is deprecated in favor of ItemAction.notes.effect", {
       since: "PF1 vNEXT",

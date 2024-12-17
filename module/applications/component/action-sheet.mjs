@@ -733,6 +733,8 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
+   * Used to call {@link _createDocumentIdLink}
+   *
    * @override
    */
   async _renderOuter() {
