@@ -269,7 +269,6 @@ export function generateTooltip(el, allowed = {}) {
 
   const tooltip = [];
   if (name) tooltip.push(name);
-  if (dc) tooltip.push(game.i18n.format("PF1.DCThreshold", { threshold: dc }));
   if (roll) {
     if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll") + `: ${roll}`);
     else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
@@ -284,7 +283,7 @@ export function generateTooltip(el, allowed = {}) {
     else tooltip.push(game.i18n.localize("PF1.EnrichedText.Direct"));
   }
 
-  el.dataset.tooltip = tooltip.join("<br>");
+  if (tooltip.length) el.dataset.tooltip = tooltip.join("<br>");
 }
 
 /**
@@ -679,6 +678,7 @@ export const enrichers = [
       const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
       a.append(title);
       a.dataset.type = save;
+      if (dc?.length) a.dataset.sensitiveLabel = name;
 
       generateTooltip(a);
       setIcon(a, "fa-solid fa-shield-halved");
@@ -737,8 +737,8 @@ export const enrichers = [
         a.dataset.dc = dc;
       }
       const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
-
       a.append(title);
+      if (dc?.length) a.dataset.sensitiveLabel = name;
 
       generateTooltip(a);
 

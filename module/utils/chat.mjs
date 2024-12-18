@@ -91,9 +91,20 @@ export function hideGMSensitiveInfo(cm, html) {
   const showDCs = !game.settings.get("pf1", "obscureSaveDCs");
   if (!showDCs) for (const elem of html.querySelectorAll(".difficulty-class .threshold.sensitive")) elem.remove();
 
+  // Message author, regardless of actor ownership, sees the rest
+  if (cm.isAuthor) return;
+
   const actor = ChatMessage.getSpeakerActor(cm.speaker);
   // Exit if allowed to see, followup is for hiding info
   if (actor?.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)) return;
+
+  // Hide text enricher DCs
+  for (const elem of html.querySelectorAll(".pf1-link[data-dc][data-sensitive-label]")) {
+    for (const node of elem.childNodes) if (node.nodeName === "#text") node.remove();
+    if (elem.children.length) elem.append(" ");
+    elem.append(elem.dataset.sensitiveLabel);
+    delete elem.dataset.sensitiveLabel;
+  }
 
   // Hide info
   for (const elem of html.querySelectorAll(".gm-sensitive")) elem.remove();
