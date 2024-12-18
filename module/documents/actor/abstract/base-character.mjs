@@ -1,5 +1,5 @@
 import { ActorPF } from "@actor/actor-pf.mjs";
-import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
+import { getSourceInfo, getChangeFlat } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Shared functionality for {@link pf1.documents.actor.ActorCharacterPF PCs} and {@link pf1.documents.actor.ActorNPCPF NPCs}.
@@ -37,6 +37,65 @@ export class BaseCharacterPF extends ActorPF {
       physical: ageValue,
       mental: ageValue,
     };
+  }
+
+  /** @inheritDoc */
+  _setSourceDetails() {
+    super._setSourceDetails();
+
+    const baseLabel = game.i18n.localize("PF1.Base");
+
+    // Add base values to certain bonuses
+    this._addSourceDetail("system.attributes.ac.normal.total", baseLabel, 10);
+    this._addSourceDetail("system.attributes.ac.touch.total", baseLabel, 10);
+    this._addSourceDetail("system.attributes.ac.flatFooted.total", baseLabel, 10);
+    this._addSourceDetail("system.attributes.cmd.total", baseLabel, 10);
+    this._addSourceDetail("system.attributes.cmd.flatFootedTotal", baseLabel, 10);
+
+    // Add ability score data
+    for (const [key, abl] of Object.entries(this.system.abilities)) {
+      this._addSourceDetail(`system.abilities.${key}.total`, baseLabel, abl.value);
+      // Add ability penalty, damage and drain
+      if (abl.damage > 0) {
+        this._addSourceDetail(
+          `system.abilities.${key}.mod`,
+          game.i18n.localize("PF1.AbilityDamage", -Math.floor(Math.abs(abl.damage) / 2))
+        );
+      }
+      if (abl.userPenalty > 0) {
+        this._addSourceDetail(
+          `system.abilities.${key}.mod`,
+          game.i18n.localize("PF1.AbilityPenalty"),
+          -Math.floor(Math.abs(abl.userPenalty) / 2)
+        );
+      }
+      if (abl.drain > 0) {
+        this._addSourceDetail(
+          `system.abilities.${key}.total`,
+          game.i18n.localize("PF1.AbilityDrain"),
+          -Math.abs(abl.drain)
+        );
+      }
+    }
+
+    // Add wound threshold data
+    const hpconf = game.settings.get("pf1", "healthConfig").variants;
+    const hpconfvariant = this.type === "npc" ? hpconf.npc : hpconf.pc;
+    const wtUsage = hpconfvariant.useWoundThresholds;
+    if (wtUsage > 0) {
+      const wtData = this.getWoundThresholdData({ healthConfig: hpconfvariant });
+
+      if (wtData.level > 0) {
+        const penalty = -wtData.penalty;
+        for (const fk of pf1.config.woundThresholdChangeTargets) {
+          const paths = getChangeFlat(this, fk, "untyped", penalty);
+          for (const path of paths) {
+            if (!path) continue;
+            this._addSourceDetail(path, pf1.config.woundThresholdConditions[wtData.level], penalty);
+          }
+        }
+      }
+    }
   }
 
   /**

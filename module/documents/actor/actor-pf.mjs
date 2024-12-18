@@ -1713,73 +1713,30 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
+   * Add source detial to {@link sourceDetails}
+   *
+   * Should only be called from {@link _setSourceDetails}
+   *
+   * @internal
+   * @param {string} path
+   * @param {string} name
+   * @param {number} value
+   * @param {*} [modifier] ???
+   */
+  _addSourceDetail = (path, name, value, modifier) => {
+    this.sourceDetails[path] ??= [];
+    const source = { name, value };
+    if (modifier !== undefined) source.modifier = modifier;
+    this.sourceDetails[path].push(source);
+  };
+
+  /**
+   * @todo Refactor this to be part of Changes
    * @internal
    */
   _setSourceDetails() {
-    const actorData = this.system;
-    const sourceDetails = {};
-    // Get empty source arrays
-    for (const b of Object.keys(pf1.config.buffTargets)) {
-      const buffTargets = getChangeFlat(this, b, null);
-      for (const bt of buffTargets) {
-        if (!sourceDetails[bt]) sourceDetails[bt] = [];
-      }
-    }
-    // Add additional source arrays not covered by changes
-    sourceDetails["system.attributes.bab.total"] = [];
-
-    // Add base values to certain bonuses
-    sourceDetails["system.attributes.ac.normal.total"].push({ name: game.i18n.localize("PF1.Base"), value: 10 });
-    sourceDetails["system.attributes.ac.touch.total"].push({ name: game.i18n.localize("PF1.Base"), value: 10 });
-    sourceDetails["system.attributes.ac.flatFooted.total"].push({ name: game.i18n.localize("PF1.Base"), value: 10 });
-    sourceDetails["system.attributes.cmd.total"].push({ name: game.i18n.localize("PF1.Base"), value: 10 });
-    sourceDetails["system.attributes.cmd.flatFootedTotal"].push({ name: game.i18n.localize("PF1.Base"), value: 10 });
-
-    // Add ability score data
-    for (const [a, abl] of Object.entries(actorData.abilities)) {
-      sourceDetails[`system.abilities.${a}.total`].push({ name: game.i18n.localize("PF1.Base"), value: abl.value });
-      // Add ability penalty, damage and drain
-      if (abl.damage > 0) {
-        sourceDetails[`system.abilities.${a}.mod`].push({
-          name: game.i18n.localize("PF1.AbilityDamage"),
-          value: -Math.floor(Math.abs(abl.damage) / 2),
-        });
-      }
-      if (abl.userPenalty > 0) {
-        sourceDetails[`system.abilities.${a}.mod`].push({
-          name: game.i18n.localize("PF1.AbilityPenalty"),
-          value: -Math.floor(Math.abs(abl.userPenalty) / 2),
-        });
-      }
-      if (abl.drain > 0) {
-        sourceDetails[`system.abilities.${a}.total`].push({
-          name: game.i18n.localize("PF1.AbilityDrain"),
-          value: -Math.abs(abl.drain),
-        });
-      }
-    }
-
-    // Add wound threshold data
-    const hpconf = game.settings.get("pf1", "healthConfig").variants;
-    const hpconfvariant = this.type === "npc" ? hpconf.npc : hpconf.pc;
-    const wtUsage = hpconfvariant.useWoundThresholds;
-    if (wtUsage > 0) {
-      const wtData = this.getWoundThresholdData({ healthConfig: hpconfvariant });
-
-      if (wtData.level > 0) {
-        const penalty = -wtData.penalty;
-        for (const fk of pf1.config.woundThresholdChangeTargets) {
-          const flats = getChangeFlat(this, fk, "untyped", penalty);
-          for (const k of flats) {
-            if (!k) continue;
-            sourceDetails[k].push({
-              name: pf1.config.woundThresholdConditions[wtData.level],
-              value: penalty,
-            });
-          }
-        }
-      }
-    }
+    // Reset details
+    this.sourceDetails = {};
 
     const dexDenied = this.changeFlags.loseDexToAC === true;
 
@@ -1789,7 +1746,6 @@ export class ActorPF extends ActorBasePF {
       /** @type {Array<SourceInfo[]>} */
       const sourceGroups = Object.values(changeGrp);
       for (const grp of sourceGroups) {
-        sourceDetails[path] ||= [];
         for (const src of grp) {
           src.operator ||= "add";
           // TODO: Separate source name from item type label
@@ -1812,17 +1768,11 @@ export class ActorPF extends ActorBasePF {
             if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.operator === "add" && src.change?.isAC)
               continue;
 
-            sourceDetails[path].push({
-              name: label.replace(/[[\]]/g, ""),
-              modifier: src.modifier || "",
-              value: srcValue,
-            });
+            this._addSourceDetail(path, label.replace(/[[\]]/g, ""), srcValue, src.modifier || null);
           }
         }
       }
     }
-
-    this.sourceDetails = sourceDetails;
   }
 
   /**
