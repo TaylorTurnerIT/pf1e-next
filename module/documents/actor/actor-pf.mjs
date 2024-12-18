@@ -1723,12 +1723,12 @@ export class ActorPF extends ActorBasePF {
    * @param {number} value
    * @param {*} [modifier] ???
    */
-  _addSourceDetail = (path, name, value, modifier) => {
+  _addSourceDetail(path, name, value, modifier) {
     this.sourceDetails[path] ??= [];
     const source = { name, value };
     if (modifier !== undefined) source.modifier = modifier;
     this.sourceDetails[path].push(source);
-  };
+  }
 
   /**
    * @todo Refactor this to be part of Changes
