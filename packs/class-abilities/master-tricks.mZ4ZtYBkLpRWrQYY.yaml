@@ -3,7 +3,7 @@ _key: '!items!mZ4ZtYBkLpRWrQYY'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/items/weapons/shuriken.png
-name: Master Tricks (NIN)
+name: Master Tricks
 system:
   associations:
     classes:
@@ -11,6 +11,9 @@ system:
   description:
     value: >-
       <p>At 10th level, and every two levels thereafter, a ninja can select one
-      of the following master tricks in place of a ninja trick.</p>
+      master trick in place of a ninja trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
 type: feat
