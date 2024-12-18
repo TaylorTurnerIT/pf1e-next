@@ -993,8 +993,7 @@
       },
       "hasAttack": {
         "proficient": false,
-        "held": "1h",
-        "hands": 1
+        "held": "1h"
       }
     },
     "class": {
@@ -1098,6 +1097,7 @@
       "subType": "armor",
       "slot": "slotless",
       "equipmentSubtype": "lightArmor",
+      "hands": 0,
       "baseTypes": [],
       "armor": {
         "value": 0,
@@ -1236,6 +1236,7 @@
       ],
       "subType": "simple",
       "weaponSubtype": "light",
+      "hands": 1,
       "baseTypes": [],
       "weaponGroups": [],
       "material": {

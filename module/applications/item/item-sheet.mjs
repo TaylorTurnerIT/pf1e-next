@@ -597,6 +597,9 @@ export class ItemSheetPF extends ItemSheet {
       if (["armor", "shield"].includes(item.subType)) {
         context.materialCategories = this._prepareMaterialsAndAddons(item);
       }
+
+      // Can be held in different ways
+      context.variableHands = ["wondrous", "other"].includes(item.subType);
     }
 
     if (isImplant) {

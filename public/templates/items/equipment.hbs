@@ -135,6 +135,16 @@
       {{!-- Equipment Size --}}
       {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
 
+      {{!-- Hands Needed--}}
+      {{#if variableHands}}
+      <div class="form-group">
+        <label>{{localize "PF1.Hands"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.hands" value="{{system.hands}}" min="0" step="1" placeholder="0">
+        </div>
+      </div>
+      {{/if}}
+
       {{!-- Base Types --}}
       {{> "systems/pf1/templates/items/parts/item-base-types.hbs"}}
 
