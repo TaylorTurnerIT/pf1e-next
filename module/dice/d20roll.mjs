@@ -242,7 +242,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isStatic() {
-    return Number.isFinite(this.options.staticRoll);
+    return Number.isFinite(this.options.staticRoll) || this.d20.method === "manual";
   }
 
   /**
@@ -293,6 +293,13 @@ export class D20RollPF extends RollPF {
    */
   get flavor() {
     return this.options.flavor;
+  }
+
+  /** @override */
+  async evaluate(options = {}) {
+    if (this.isStatic) options.allowInteractive = false; // Disable interactive rolls for Take 10/20
+
+    return super.evaluate(options);
   }
 
   /**
@@ -427,6 +434,7 @@ export class D20RollPF extends RollPF {
     const chatTemplate = options.chatTemplate || this.constructor.CHAT_TEMPLATE;
     const chatTemplateData = foundry.utils.mergeObject(
       {
+        d20: this.d20.total,
         formula: this.formula,
         tooltip: await this.getTooltip(),
         total: Math.floor(this.total * 100) / 100,
@@ -448,7 +456,7 @@ export class D20RollPF extends RollPF {
           return this.isStatic || !this.isNormal;
         },
         get abnormalTooltip() {
-          if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.options.staticRoll });
+          if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.d20 });
           else if (this.isAbnormal) return "PF1.CustomRollDesc";
           else return "";
         },

@@ -1,0 +1,5 @@
+{
+  "message": "Interactive roll resolvers are visually identified in system chat cards when their use is potentially questionable.",
+  "type": "Changelog",
+  "issue": "3885"
+}

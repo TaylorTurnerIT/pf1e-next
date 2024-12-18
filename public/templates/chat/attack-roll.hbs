@@ -52,6 +52,14 @@
             {{atk.attack.flavor}}
             {{#if atk.rollData.d20}}
             <i class="fas fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
+            {{else if atk.attack.isStatic}}
+            {{#with atk.method}}
+              {{#if icon}}
+              <span class="part-method" data-tooltip="{{label}}" aria-label="{{localize label}}">
+                {{{icon}}}
+              </span>
+              {{/if}}
+            {{/with}}
             {{/if}}
           </th>
         </tr>

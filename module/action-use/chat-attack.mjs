@@ -173,7 +173,10 @@ export class ChatAttack {
       });
 
       if (critical === true) this.critConfirm = roll;
-      else this.attack = roll;
+      else {
+        this.attack = roll;
+        this.method = CONFIG.Dice.fulfillment.methods[roll.d20.method];
+      }
 
       // Add crit confirm
       const baseCritMult = this.rollData.action.ability.critMult ?? 1;

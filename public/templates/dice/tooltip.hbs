@@ -3,14 +3,19 @@
   <section class="tooltip-part">
     <div class="dice">
       <header class="part-header flexrow">
+        {{#if icon}}
+        <span class="part-method" data-tooltip="{{method}}" aria-label="{{localize method}}">
+            {{{icon}}}
+        </span>
+        {{/if}}
         <span class="part-formula">{{formula}}</span>
         <span class="part-flavor {{css}}">{{#if flavor}}{{flavor}}{{else}}{{localize "PF1.Undefined"}}{{/if}}</span>
         <span class="part-total">{{total}}</span>
       </header>
       <ol class="dice-rolls">
-      {{#each rolls}}
+        {{#each rolls}}
         <li class="roll {{classes}}">{{{result}}}</li>
-      {{/each}}
+        {{/each}}
       </ol>
     </div>
   </section>
