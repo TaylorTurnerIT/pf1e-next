@@ -1265,7 +1265,7 @@ export class ActorSheetPF extends ActorSheet {
       },
     };
 
-    const getSource = (path) => this.actor.sourceDetails[path];
+    const getSource = (path) => this.actor.sourceDetails[path] ?? [];
 
     const getNotes = async (context, all = true) =>
       (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false })).map((n) => n.text);

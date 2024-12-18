@@ -2605,7 +2605,7 @@ export class ActorPF extends ActorBasePF {
 
     // Base parts
     // Ability damage and penalty are not part of change system
-    const details = this.sourceDetails[`system.abilities.${skl.ability}.mod`];
+    const details = this.sourceDetails[`system.abilities.${skl.ability}.mod`] ?? [];
     for (const { value, name } of details) {
       parts.push(`${value}[${name}]`);
     }
@@ -3163,7 +3163,7 @@ export class ActorPF extends ActorBasePF {
 
     // Base parts
     // Ability damage and penalty are not part of change system
-    const details = this.sourceDetails[`system.abilities.${abilityId}.mod`];
+    const details = this.sourceDetails[`system.abilities.${abilityId}.mod`] ?? [];
     for (const { value, name } of details) {
       parts.push(`${value}[${name}]`);
     }
