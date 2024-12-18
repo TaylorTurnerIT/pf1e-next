@@ -19,6 +19,7 @@ export class ActionMessageModel extends ItemMessageModel {
         id: new fields.StringField(), // Action ID
         name: new fields.StringField(),
         description: new fields.HTMLField(),
+        dc: new fields.NumberField({ initial: undefined, integer: true, nullable: false }),
       }),
     };
   }
@@ -52,6 +53,7 @@ export class ActionMessageModel extends ItemMessageModel {
       if (!data.action.id) delete data.action.id;
       if (!data.action.description) delete data.action.description;
       if (!data.action.name) delete data.action.name;
+      if (!Number.isFinite(data.action.dc)) delete data.action.dc;
 
       if (foundry.utils.isEmpty(data.action)) delete data.action;
     }

@@ -12,14 +12,23 @@
   {{/if}}
 </span>
 
-{{#if formula}}
 <div class="dice-roll">
   <div class="dice-result">
-      <h4 data-natural="{{natural}}" data-bonus="{{bonus}}" class="dice-total{{#if isNat20}} natural-20{{/if}}{{#if isNat1}} natural-1 failure{{/if}}{{#if isCrit}} critical-threat success{{/if}}">{{total}}</h4>
+      <h4 data-natural="{{natural}}" data-bonus="{{bonus}}"{{#if hasDC}} data-dc="{{dc}}"{{/if}}
+        class="dice-total{{#if isNat20}} natural-20{{/if}}{{#if isNat1}} natural-1 failure{{/if}}{{#if isCrit}} critical-threat success{{/if}}{{#if isSuccess}} success{{else if isFailure}} failure{{/if}}">
+        {{total}}
+      </h4>
       {{{tooltip}}}
   </div>
+  {{#if hasDC}}
+  <div class="difficulty-class">
+    <label>{{#if isSuccess}}{{localize "PF1.Success"}}{{else}}{{localize "PF1.Failure"}}{{/if}}</label>
+    <span class='threshold sensitive'>
+      {{localize "PF1.DCThreshold" threshold=dc}}
+    </span>
+  </div>
+  {{/if}}
 </div>
-{{/if}}
 
 {{#if extraText}}
 <div class="extra-text gm-sensitive">{{{extraText}}}</div>

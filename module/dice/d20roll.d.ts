@@ -32,6 +32,10 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
    * @defaultValue `true`
    */
   check?: boolean;
+  /**
+   * Record DC for this roll.
+   */
+  dc?: number;
 }
 
 interface D20RollOptions extends D20RollConstructorOptions, Pick<D20RollChatOptions, "rollMode"> {}
@@ -158,6 +162,10 @@ interface D20ActorRollOptions
    * Associated token if any.
    */
   token?: TokenDocument;
+  /**
+   * DC threshold
+   */
+  dc?: number;
 }
 
 interface ActorRollOptions

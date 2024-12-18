@@ -2840,6 +2840,8 @@ export class ActorPF extends ActorBasePF {
   /**
    * Roll a concentration check using a particular spellbook of this actor
    *
+   * @todo Add support for concentration check type, e.g. defensive casting
+   *
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.

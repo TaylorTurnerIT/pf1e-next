@@ -146,6 +146,7 @@ Hooks.once("init", function () {
   CONFIG.ChatMessage.dataModels.base = models.chat.BaseMessageModel;
   CONFIG.ChatMessage.dataModels.item = models.chat.ItemMessageModel;
   CONFIG.ChatMessage.dataModels.action = models.chat.ActionMessageModel;
+  CONFIG.ChatMessage.dataModels.check = models.chat.CheckMessageModel;
 
   // UI classes
   CONFIG.ui.items = applications.ItemDirectoryPF;

@@ -311,10 +311,11 @@ export function onSave(event, target) {
 
   // Add additional options
   const options = {};
-  const { roll, bonus, type } = target.dataset;
+  const { roll, bonus, type, dc } = target.dataset;
   if (!type) throw new Error("No save type defined");
   if (roll) options.staticRoll = roll;
   if (bonus) options.bonus = bonus;
+  if (dc) options.dc = parseInt(dc);
 
   // Roll
   for (const actor of actors) {
@@ -362,7 +363,7 @@ export async function onDraw(_event, target) {
 export function onSkill(event, target) {
   // Add additional options
   const options = {};
-  const { skill, bonus, roll, info } = target.dataset;
+  const { skill, bonus, roll, info, dc } = target.dataset;
   if (!skill) throw new Error("No skill key defined");
 
   if (info) {
@@ -373,6 +374,7 @@ export function onSkill(event, target) {
 
   if (roll) options.staticRoll = roll;
   if (bonus) options.bonus = bonus;
+  if (dc) options.dc = parseInt(dc);
 
   const actors = getRelevantActors(target);
 

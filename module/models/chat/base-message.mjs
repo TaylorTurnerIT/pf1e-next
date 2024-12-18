@@ -6,7 +6,7 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
     const nonEmpty = { initial: undefined, blank: false, nullable: false }; // Either undefined or something, not something but nothing
     return {
       subject: new fields.ObjectField(), // Message subject data
-      reference: new fields.StringField({ ...nonEmpty }), // Reference to chat message that prompted this
+      reference: new fields.StringField({ ...nonEmpty }), // UUID reference to whatever prompted this message
       combat: new fields.StringField(), // Combat ID
       config: new fields.ObjectField(), // Details about the message use scenario
     };

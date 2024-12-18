@@ -22,6 +22,22 @@
         filter: sepia(0.5) hue-rotate(-60deg);
       }
     }
+
+    .dice-total {
+      &.success {
+        color: royalblue;
+      }
+      &.failure {
+        color: darkred;
+      }
+    }
+
+    .difficulty-class {
+      font-size: var(--font-size-14);
+      font-weight: bold;
+      order: 5; // Override Foundry styling
+      text-align: center;
+    }
   }
 
   // Take X and formula replacement

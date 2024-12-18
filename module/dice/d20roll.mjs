@@ -30,6 +30,7 @@ export class D20RollPF extends RollPF {
     if (!this.options.flavor) delete this.options.flavor;
     if (!Number.isFinite(this.options.staticRoll)) delete this.options.staticRoll;
     if (!this.options.bonus) delete this.options.bonus;
+    if (!Number.isFinite(this.options.dc)) delete this.options.dc;
 
     this.context = context;
 
@@ -147,6 +148,75 @@ export class D20RollPF extends RollPF {
   }
 
   /**
+   * Difficulty Class
+   *
+   * @type {number|undefined}
+   */
+  get dc() {
+    return this.options.dc;
+  }
+
+  /**
+   * Is this roll a success against its DC?
+   *
+   * @remarks
+   * - Returns undefined if no DC is known or if the roll is not evaluated yet.
+   *
+   * @type {boolean|undefined}
+   */
+  get isSuccess() {
+    if (!this._evaluated) return undefined;
+    const dc = this.dc;
+    if (!Number.isFinite(dc)) return undefined;
+    if (dc <= this.total) return true;
+    return false;
+  }
+
+  /**
+   * Is this roll a failure against its DC?
+   *
+   * @remarks
+   * - Returns undefined if no DC is known or if the roll is not evaluated yet.
+   *
+   * @type {boolean|undefined}
+   */
+  get isFailure() {
+    if (!this._evaluated) return undefined;
+    const dc = this.dc;
+    if (!Number.isFinite(dc)) return undefined;
+    if (dc > this.total) return true;
+    return false;
+  }
+
+  /**
+   * DC offset
+   *
+   * @remarks
+   * - Returns NaN if no DC is defined.
+   * - Returns NaN if the roll has not been evaluated.
+   *
+   * @type {number}
+   */
+  get offset() {
+    if (!this._evaluated) return NaN;
+    return this.total - this.dc;
+  }
+
+  /**
+   * How many 5s over the DC is this?
+   *
+   * Primarily meant for things like Heal check bonus healing or similar.
+   *
+   * @remarks
+   * - Returns NaN if no DC is defined.
+   *
+   * @type {number}
+   */
+  get overBy5() {
+    return Math.floor(this.offset / 5);
+  }
+
+  /**
    * Is this roll a misfire.
    *
    * @type {boolean|void}
@@ -234,6 +304,8 @@ export class D20RollPF extends RollPF {
   async promptDialog(options = {}) {
     const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
     const d20 = this.isStatic ? this.options.staticRoll : this.d20.formula;
+    const hasDC = Number.isFinite(options.dc);
+    const editDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
     const templateData = {
       check: true,
       data: this.data,
@@ -242,10 +314,16 @@ export class D20RollPF extends RollPF {
       // TODO: Move this standard roll obfuscation to dialog handling
       d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
       bonus: this.options.bonus,
+      dc: options.dc,
+      editDC,
     };
 
+    let title = options.title || game.i18n.localize("PF1.Roll");
+    // Display DC, if allowed
+    if (hasDC && editDC) title += " (" + game.i18n.format("PF1.DCThreshold", { threshold: options.dc }) + ")";
+
     const dialogData = {
-      window: { title: options.title || game.i18n.localize("PF1.Roll") },
+      window: { title },
       position: { width: 420 },
       classes: ["pf1-v2", "roll-prompt"],
       content: await renderTemplate(template, templateData),
@@ -328,6 +406,8 @@ export class D20RollPF extends RollPF {
       this.options.rollMode = formData.rollMode;
     }
 
+    if (Number.isFinite(formData.dc)) this.options.dc = formData.dc;
+
     this._formula = this.constructor.getFormula(this.terms);
 
     return this;
@@ -354,6 +434,10 @@ export class D20RollPF extends RollPF {
         isMisfire: this.isMisfire,
         isNat20: this.isNat20,
         isNat1: this.isNat1,
+        dc: this.dc,
+        hasDC: Number.isFinite(this.dc),
+        isSuccess: this.isSuccess,
+        isFailure: this.isFailure,
         natural: this.natural,
         options: this.options,
         isStatic: this.isStatic,
@@ -380,9 +464,14 @@ export class D20RollPF extends RollPF {
 
     messageData = foundry.utils.mergeObject(
       {
+        type: "check",
         style: CONST.CHAT_MESSAGE_STYLES.OTHER,
         sound: options.noSound ? undefined : CONFIG.sounds.dice,
         content: await renderTemplate(chatTemplate, chatTemplateData),
+        system: {
+          dc: this.dc,
+          reference: options.reference,
+        },
       },
       messageData
     );
@@ -494,16 +583,18 @@ export async function d20Roll(options = {}) {
     bonus = "",
     speaker,
     messageData = undefined,
+    dc,
+    reference,
   } = options;
 
   let rollMode = options.rollMode;
 
   const formula = [dice, ...parts].join(" + ");
 
-  const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus }, { speaker });
+  const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus, dc }, { speaker });
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const dialogResult = await roll.promptDialog({ title, rollMode, subject, speaker });
+    const dialogResult = await roll.promptDialog({ title, rollMode, subject, speaker, dc });
     if (dialogResult === null) return;
 
     // Move roll mode selection from roll data
@@ -515,6 +606,6 @@ export async function d20Roll(options = {}) {
 
   return roll.toMessage(
     { ...messageData, speaker },
-    { create: chatMessage, noSound, chatTemplateData, compendium, subject, rollMode }
+    { create: chatMessage, noSound, chatTemplateData, compendium, subject, dc, reference, rollMode }
   );
 }

@@ -71,7 +71,7 @@ export function hideGMSensitiveInfo(cm, html) {
 
     // Then check for stuff
     const uuid = elem.dataset.gmSensitiveUuid;
-    if (!uuid) return;
+    if (!uuid) continue;
 
     let obj = fromUuidSync(uuid);
     // If token or token document, get actor for testing user permissions
@@ -88,6 +88,9 @@ export function hideGMSensitiveInfo(cm, html) {
     }
   }
 
+  const showDCs = !game.settings.get("pf1", "obscureSaveDCs");
+  if (!showDCs) for (const elem of html.querySelectorAll(".difficulty-class .threshold.sensitive")) elem.remove();
+
   const actor = ChatMessage.getSpeakerActor(cm.speaker);
   // Exit if allowed to see, followup is for hiding info
   if (actor?.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)) return;
@@ -96,18 +99,17 @@ export function hideGMSensitiveInfo(cm, html) {
   for (const elem of html.querySelectorAll(".gm-sensitive")) elem.remove();
 
   // Alter GM inner texts
-  const obscureSaveDCs = game.settings.get("pf1", "obscureSaveDCs");
   for (const elem of html.querySelectorAll("[data-gm-sensitive-inner]")) {
-    if (!obscureSaveDCs && elem.dataset.action === "save") return;
+    if (showDCs && elem.dataset.action === "save") continue;
 
     elem.textContent = elem.dataset.gmSensitiveInner;
-    elem.dataset.remove("gm-sensitive-inner");
+    delete elem.dataset["gm-sensitive-inner"];
   }
 
   if (game.settings.get("pf1", "obscureInlineRolls")) {
     // Turn rolls into raw strings
     for (const elem of html.querySelectorAll(".inline-roll")) {
-      if (!elem.dataset.roll) return;
+      if (!elem.dataset.roll) continue;
 
       let roll;
       try {
@@ -119,7 +121,7 @@ export function hideGMSensitiveInfo(cm, html) {
 
       const nroll = Roll.defaultImplementation.safeRollSync(`${roll.total}`);
       elem.dataset.roll = escape(JSON.stringify(nroll));
-      elem.dataset.remove("tooltip");
+      delete elem.dataset.tooltip;
       elem.classList.add("obfuscated");
     }
   }
@@ -308,16 +310,17 @@ export async function targetACClick(cm, jq, actor, _event) {
  */
 export async function targetSavingThrowClick(cm, jq, actor, event) {
   const elem = event.currentTarget;
-  const save = elem.dataset.savingThrow;
+  const save = elem.dataset.save || elem.dataset.savingThrow;
 
-  const message = await actor.rollSavingThrow(save, { event });
-  const total = message?.rolls?.[0]?.total;
+  const dc = cm.system.action?.dc;
+
+  const message = await actor.rollSavingThrow(save, { event, dc, reference: cm.uuid });
+  const roll = message?.rolls[0];
+  if (!roll) return;
 
   // Replace saving throw value on original chat card's target
-  if (total != null) {
-    const actorUUID = elem.closest(".target").dataset.uuid;
-    await cm.setFlag("pf1", "targetDefense", { [actorUUID]: { save: { [save]: total } } });
-  }
+  // TODO: Move this data to system?
+  await cm.setFlag("pf1", "targetDefense", { [actor.uuid]: { save: { [save]: roll.total } } });
 }
 
 /* Card Listeners */
@@ -476,8 +479,9 @@ export async function onButton(cm, event) {
       // .dataset.type is deprecated
       const saveId = button.dataset.save || button.dataset.type;
       const as = button.dataset.as;
+      const dc = cm.system.action?.dc ?? (button.dataset.dc ? parseInt(button.dataset.dc) : undefined);
 
-      /** @type {Actor[]} */
+      /** @type {ActorPF[]} */
       let actors;
       // Defense cards want only speaker
       if (as === "speaker") actors = [ChatMessage.getSpeakerActor(cm.speaker)];
@@ -492,7 +496,8 @@ export async function onButton(cm, event) {
 
       let noSound = false;
       for (const actor of actors) {
-        actor?.rollSavingThrow(saveId, { event, noSound });
+        actor?.rollSavingThrow(saveId, { event, noSound, dc, reference: cm.uuid });
+        // TODO: Update card targets if they exist
         noSound = true;
       }
       break;
@@ -500,13 +505,17 @@ export async function onButton(cm, event) {
     case "concentration": {
       const item = getLinkedItem();
       // TODO: Apply bonuses on card if any
-      item.actor.rollConcentration(item.system.spellbook);
+      item.actor.rollConcentration(item.system.spellbook, {
+        item,
+        reference: cm.uuid,
+        dc: item.getConcentrationDC("defensive"),
+      });
       break;
     }
     case "caster-level-check": {
       const item = getLinkedItem();
       // TODO: Apply bonuses on card (e.g. CL increase in dialog, conditional modifiers, etc.)
-      item.actor.rollCL(item.system.spellbook);
+      item.actor.rollCL(item.system.spellbook, { item, reference: cm.uuid });
       break;
     }
     // Show journal entry
