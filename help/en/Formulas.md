@@ -122,9 +122,20 @@ Foundry (and by extension this system) allow using JavaScript's [`Math` function
 Information about writing formulas using such expressions and referencing actor and item data can be found in [Foundry's Knowledge Base](https://foundryvtt.com/article/dice-advanced/).
 In addition to the functions mentioned there, the Pathfinder 1e system provides some specific helpers available for use in some formulas.
 
+Note on booleans: zero (`0`) is false, any non-zero is true.
+
 ### `sizeRoll`
 
 Alters a damage roll to that of another size category.
+
+**Format**: `sizeRoll(count, size, target, origin)`
+
+| Parameter | Optional | Default | Notes                                         |
+| :-------- | :------- | :------ | :-------------------------------------------- |
+| count     | No       |         |                                               |
+| size      | No       |         |                                               |
+| target    | Yes      | `4`     | Target size to transform to.                  |
+| origin    | Yes      | `4`     | Origin size that `count` and `size` describe. |
 
 **Example:** `sizeRoll(1, 8, @size)` – Rolls 1d8 for medium actors, and alters the damage formula according to the calling actor's current size.
 
@@ -148,9 +159,22 @@ The function does not really do anything useful with less than 3 parameters prov
 
 You can also use `@item.size` to use the item's own size instead of `@size` which refers to actor's size.
 
+Example of common uses:
+
+- `sizeReach(1, 8, @size)`
+- `sizeReach(2, 6, @size, 5)`
+
 ### `sizeReach`
 
 Generates a number equal to the reach of a creature of a certain size and stature.
+
+**Format**: `sizeReach(size, reach, tall)`
+
+| Parameter | Optional | Default |
+| :-------- | :------- | :------ |
+| size      | No       |         |
+| reach     | Yes      | false   |
+| tall      | Yes      | true    |
 
 **Example:** `sizeReach(@size + 1, false, @traits.stature)` – Returns the normal melee reach as if the actor was 1 size category higher.
 
@@ -160,11 +184,26 @@ Generates a number equal to the reach of a creature of a certain size and statur
 
 If-Else logic, serving similar purpose to what ternary syntax did before, providing a method to have conditional numbers in the formulas.
 
-**Example:** `ifelse(gt(@class.level, 7), 4, 2)` – REturns 4 if class level is greater than 7, and 2 otherwise.
+**Format**: `ifelse(condition, if-true, if-false)`
+
+| Parameters | Optional | Notes               |
+| :--------- | :------- | :------------------ |
+| condition  | No       |                     |
+| if-true    | No       |                     |
+| if-false   | No       | The else condition. |
+
+**Example:** `ifelse(gt(@class.level, 7), 4, 2)` – Returns 4 if class level is greater than 7, and 2 otherwise.
 
 ### `if`
 
 Alias for `ifelse()` with `if(a, b)` being equivalent of `ifelse(a, b, 0)`, the else statement set to zero.
+
+**Format**: `if(condition, if-true)`
+
+| Parameter | Optional |
+| :-------- | :------- |
+| condition | No       |
+| if-true   | No       |
 
 **Example:** `if(gt(@attributes.hd.total, 5), 2)` – gives 2 if HD is greater than 5, and zero otherwise.
 
@@ -189,12 +228,20 @@ Alias for `ifelse()` with `if(a, b)` being equivalent of `ifelse(a, b, 0)`, the 
 
 Lookup function when none of the above provide meaningful solution.
 
-Format is approximately: `lookup(search, fallback, results...)`
+**Format**: `lookup(search, fallback, results...)`
+
+| Parameter | Optional | Notes                                          |
+| :-------- | :------- | :--------------------------------------------- |
+| search    | No       |                                                |
+| fallback  | No       | Returned if search fails or goes out of range. |
+| results   | No       | Any number of results                          |
 
 Fallback value is provided if the search formula goes off bounds. If other form of bounding is desired, include it in your formula.
 
 The results are 1-indexed, so 1 will give the first result. You can also treat the parameters as 0 indexed by using the fallback as result for 0, tho this does not strictly follow the underlying logic.
 
-**Example**: `lookup(1d6, 0, 0, 2, 2, 4, 4, 5)` – Resulting in 1d6 roll turning into [1=0, 1=2, 3=2, 4=4, 5=4, 6=5] mapping.
+**Example**: `lookup(1d6, 0, 0, 2, 2, 4, 4, 5)` -
+Resulting in 1d6 roll turning into [1=0, 1=2, 3=2, 4=4, 5=4, 6=5] mapping.
 
-**Example**: `lookup(min(@class.level, 7), 0, 1, 1, 1, 2, 2, 2, 4)` – resulting in 1 to 4 range from level being 1 to 7 or higher with 7 or higher giving 1 more than previous increments.
+**Example**: `lookup(min(@class.level, 7), 0, 1, 1, 1, 2, 2, 2, 4)` -
+Resulting in 1 to 4 range from level being 1 to 7 or higher with 7 or higher giving 1 more than previous increments.
