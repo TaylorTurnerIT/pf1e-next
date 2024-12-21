@@ -3,7 +3,7 @@ _key: '!items!7Vbnueieo9aNwBCt'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/skills/violet_07.jpg
-name: Mongrel Giant (Desert, Jungle, Wood))
+name: Mongrel Giant (Desert, Jungle, Wood)
 system:
   changes:
     - _id: 122t98wh
