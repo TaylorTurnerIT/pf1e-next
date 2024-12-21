@@ -5,8 +5,6 @@ import { ChatAttack } from "./chat-attack.mjs";
 /** @typedef {pf1.documents.item.ItemPF} ItemPF */
 /** @typedef {pf1.documents.actor.ActorPF} ActorPF */
 /** @typedef {pf1.components.ItemAction} ItemAction */
-// eslint fix
-/* global RollPF */
 
 /**
  * Error states for when an item does not meet the requirements for an attack.

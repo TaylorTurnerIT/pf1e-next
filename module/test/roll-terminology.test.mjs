@@ -5,7 +5,7 @@ export function registerSizeRollTests() {
   quench.registerBatch(
     "pf1.utils.roll",
     async (context) => {
-      const { describe, it, expect } = context;
+      const { describe, it, expect, assert } = context;
 
       /**
        * sizeRoll()
@@ -201,8 +201,8 @@ export function registerSizeRollTests() {
         const tests = [
           ["1", "1d6", "1d6"],
           ["0", "1d6", "0"],
-          ["3 < 2", "5", "0"],
-          ["2 == 2", "2", "2"],
+          ["lt(3, 2)", "5", "0"],
+          ["eq(2, 2)", "2", "2"],
         ];
         for (const [cond, ifTrue, result] of tests) {
           const formula = `if(${cond}, ${ifTrue})`;
@@ -218,8 +218,8 @@ export function registerSizeRollTests() {
         const tests = [
           ["1", "2", "3", "2"],
           ["0", "1d6", "2d6", "2d6"],
-          ["3 < 2", "5", "100", "100"],
-          ["2 == 2", "0", "2", "0"],
+          ["lt(3, 2)", "5", "100", "100"],
+          ["eq(2, 2)", "0", "2", "0"],
         ];
 
         for (const [cond, ifTrue, ifFalse, result] of tests) {
@@ -247,6 +247,50 @@ export function registerSizeRollTests() {
             expect(roll.total).to.equal(rval);
           });
         }
+      });
+
+      describe("sync evaluation", function () {
+        it("ifelse()", function () {
+          const roll = new Roll.defaultImplementation("ifelse(gt(2,3), 5, 2)");
+          expect(roll.isDeterministic, "deterministic formula").to.be.true;
+          expect(roll.terms[0].isDeterministic).to.be.true;
+
+          roll.evaluateSync();
+          expect(roll.total).to.equal(2);
+        });
+        it("ifelse() with dice errors", function () {
+          const roll = new Roll.defaultImplementation("ifelse(gt(2,3), 1d6, 2)");
+          expect(roll.isDeterministic, "deterministic formula").to.be.false;
+
+          try {
+            roll.evaluateSync();
+          } catch (error) {
+            expect(error).to.be.instanceof(Error);
+            return;
+          }
+          assert(false, "roll evaluation did not fail as expected");
+        });
+
+        it("lookup()", function () {
+          const roll = new Roll.defaultImplementation("lookup(2, 0, 10, 20, 30)");
+          expect(roll.isDeterministic, "deterministic formula").to.be.true;
+          expect(roll.terms[0].isDeterministic).to.be.true;
+
+          roll.evaluateSync();
+          expect(roll.total).to.equal(20);
+        });
+        it("lookup() with dice errors", function () {
+          const roll = new Roll.defaultImplementation("lookup(1d6, 0, 10, 20, 30)");
+          expect(roll.isDeterministic, "deterministic formula").to.be.false;
+
+          try {
+            roll.evaluateSync();
+          } catch (error) {
+            expect(error).to.be.instanceof(Error);
+            return;
+          }
+          assert(false, "roll evaluation did not fail as expected");
+        });
       });
     },
     {
