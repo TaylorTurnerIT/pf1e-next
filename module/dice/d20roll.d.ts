@@ -17,6 +17,8 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
   flavor?: string;
   /**
    * An additional bonus to be added to the roll.
+   *
+   * @deprecated - Include the bonus in the formula instead.
    */
   bonus?: string | number;
   /**
@@ -140,6 +142,10 @@ interface D20ActorRollOptions
    * @defaultValue `"1d20"`
    */
   dice?: string;
+  /**
+   * Bonus to the roll.
+   */
+  bonus?: string;
   /**
    * Whether a chat message should be created.
    *

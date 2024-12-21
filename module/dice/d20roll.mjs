@@ -34,31 +34,54 @@ export class D20RollPF extends RollPF {
 
     this.context = context;
 
-    // Spoof only if check isn't disabled
-    if (this.options.check !== false) {
-      this._staticRoll();
-    }
+    this._applyStaticRoll();
   }
 
   /**
-   * Apply static roll
+   * Apply static roll, such as Take 10/20
    *
+   * @param {boolean} [force] - Ignore evaluated state of the roll and apply static roll config anyway.
    * @protected
    */
-  _staticRoll() {
-    const d20 = this.d20;
-    // First term is already a die, nothing to do here
-    if (d20 instanceof foundry.dice.terms.Die) return;
+  _applyStaticRoll(force = false) {
+    // Spoof only if check isn't disabled
+    if (this.options.check === false) return;
+    // _evaluate() has _evaluated already set true and the override is needed
+    if (this._evaluated && force !== true) return;
 
-    // If the first term is a number, use it as the static roll
-    if (d20 instanceof foundry.dice.terms.NumericTerm && !this.isStatic) {
-      this.options.staticRoll = d20.total;
-      this.terms[0] = new foundry.dice.terms.Die({ number: 1, faces: 20 });
-      this._formula = this.constructor.getFormula(this.terms);
+    const d20 = this.d20;
+    const result = d20.total;
+
+    const isNumeric = d20 instanceof foundry.dice.terms.NumericTerm;
+    const isDie = d20 instanceof foundry.dice.terms.Die;
+
+    if (isNumeric) {
+      this.options.staticRoll = result;
+    } else if (isDie) {
+      /* NOP */
     } else {
       // Conflict between numeric term and static roll
       throw new Error(`Invalid D20RollPF formula provided: ${this._formula}`);
     }
+
+    if (!this.isStatic) return;
+
+    const die = isDie ? d20.toJSON() : {};
+
+    // Configure static roll
+    die.number = 1;
+    die.faces = 20;
+    die.results = [
+      {
+        result: this.options.staticRoll,
+        active: true,
+      },
+    ];
+    die.method = "manual"; // Spoof resolver for consistency
+    die.evaluated = true;
+
+    // Record spoofed term
+    this.terms[0] = new foundry.dice.terms.Die(die);
   }
 
   /**
@@ -295,13 +318,6 @@ export class D20RollPF extends RollPF {
     return this.options.flavor;
   }
 
-  /** @override */
-  async evaluate(options = {}) {
-    if (this.isStatic) options.allowInteractive = false; // Disable interactive rolls for Take 10/20
-
-    return super.evaluate(options);
-  }
-
   /**
    * Render a {@link Dialog} for the user to enter additional bonuses, set a static roll result, or take 10/20.
    *
@@ -320,7 +336,7 @@ export class D20RollPF extends RollPF {
       rollModes: CONFIG.Dice.rollModes,
       // TODO: Move this standard roll obfuscation to dialog handling
       d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
-      bonus: this.options.bonus,
+      bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 vNEXT+1
       dc: options.dc,
       editDC,
     };
@@ -391,9 +407,7 @@ export class D20RollPF extends RollPF {
     if (!form) return this;
     const formData = this._getFormData(form);
 
-    if (formData.bonus) {
-      this.options.bonus = formData.bonus;
-    }
+    if (formData.bonus) this.options.bonus = formData.bonus;
 
     if (formData.d20) {
       const baseDice = this.constructor.parse(formData.d20, this.data);
@@ -507,27 +521,36 @@ export class D20RollPF extends RollPF {
 
   /** @inheritDoc */
   async _evaluate(options) {
-    this._applyBonus();
+    this._applyBonus(); // deprecated
+    this._applyStaticRoll(true);
     await super._evaluate(options);
-    this._applyStaticRoll();
     return this;
   }
 
   /** @inheritDoc */
   _evaluateSync(options) {
-    this._applyBonus();
+    this._applyBonus(); // deprecated
+    this._applyStaticRoll(true);
     super._evaluateSync(options);
-    this._applyStaticRoll();
     return this;
   }
 
   /**
    * Apply the bonus the roll was created with or the user entered into the dialog.
    *
+   * @deprecated
    * @private
    */
   _applyBonus() {
     if (this.options.bonus) {
+      foundry.utils.logCompatibilityWarning(
+        "D20RollPF bonus option is deprecated in favor of including it in the base formula itself",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+
       const bonusTerms = this.constructor.parse(`${this.options.bonus}`, this.data);
       if (!(bonusTerms[0] instanceof foundry.dice.terms.OperatorTerm))
         bonusTerms.unshift(new foundry.dice.terms.OperatorTerm({ operator: "+" }));
@@ -537,23 +560,14 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Replace the rolled result of the active d20 (or its replacement) with a static value,
-   * and adjust the total accordingly.
-   *
-   * @remarks This requires the roll to be evaluated.
-   * @private
+   * @internal
+   * @param {string} bonus
    */
-  _applyStaticRoll() {
-    if (!this._evaluated) throw new Error("Roll must be evaluated before applying static roll.");
-
-    if (this.isStatic && this.options.staticRoll >= 0) {
-      const d20 = this.d20;
-      const diff = this.options.staticRoll - d20.total;
-      const newTotal = this._total + diff;
-      const activeDie = d20.results.find((r) => r.active) ?? d20.results[0];
-      activeDie.result = this.options.staticRoll;
-      this._total = newTotal;
-    }
+  addBonus(bonus) {
+    const bonusTerms = this.constructor.parse(`${bonus}`, this.data);
+    if (bonusTerms[0].operator !== "+") bonusTerms.unshift(new foundry.dice.terms.OperatorTerm({ operator: "+" }));
+    this.terms.push(...bonusTerms);
+    this._formula = this.constructor.getFormula(this.terms);
   }
 }
 
@@ -602,12 +616,18 @@ export async function d20Roll(options = {}) {
   const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus, dc }, { speaker });
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const dialogResult = await roll.promptDialog({ title, rollMode, subject, speaker, dc });
+    const dialogResult = await roll.promptDialog({ title, rollMode, bonus, subject, speaker, dc });
     if (dialogResult === null) return;
 
     // Move roll mode selection from roll data
     rollMode = roll.options.rollMode;
     delete roll.options.rollMode;
+  }
+
+  // Move deprecated roll.options.bonus out
+  if (roll.options?.bonus) {
+    roll.addBonus(roll.options.bonus);
+    delete roll.options.bonus;
   }
 
   if (Hooks.call("pf1PreD20Roll", roll, options) === false) return;

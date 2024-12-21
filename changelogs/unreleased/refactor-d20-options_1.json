@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `D20RollPF`'s `bonus` option is now deprecated in favor of including it in the formula itself.",
+  "type": "API",
+  "issue": ""
+}
