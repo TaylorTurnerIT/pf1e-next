@@ -83,6 +83,7 @@ system:
       Slavery: 5
   level: 5
   school: enc
+  showInCombat: false
   sources:
     - id: PZO1110
       pages: '274'

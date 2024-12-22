@@ -49,6 +49,7 @@
         "mythicpaths",
         "feats",
         "monster-templates",
+        "template-abilities",
         "monster-abilities"
       ],
       "color": "#996300"
@@ -198,6 +199,14 @@
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"
+      }
+    },
+    {
+      "name": "template-abilities",
+      "label": "PF1.PACKS.template-abilities",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "LIMITED"
       }
     },
     {

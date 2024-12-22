@@ -71,6 +71,7 @@ system:
   materials:
     value: a bit of gauze and a wisp of smoke
   school: trs
+  showInCombat: false
   sources:
     - id: PZO1110
       pages: '287'

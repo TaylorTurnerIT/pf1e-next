@@ -26,7 +26,7 @@ const PACK_DIST = "dist/packs";
  */
 const TEMPLATE_EXCEPTION_PATHS = {
   Actor: ["attributes.spells.spellbooks", "skills"],
-  Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo"],
+  Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo", "showInQuickbar", "showInCombat"],
   Component: [],
   Token: [],
 };

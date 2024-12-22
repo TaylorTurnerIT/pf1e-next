@@ -2,12 +2,13 @@ _id: kcCRPAHsrWouTbij
 _key: '!items!kcCRPAHsrWouTbij'
 _stats:
   coreVersion: '12.331'
-folder: ks1gs7KC2CO3U9hN
+folder: 9o23fjNC6Rsfvgm6
 img: icons/magic/death/hand-undead-skeleton-fire-green.webp
 name: Undead Traits
 system:
   abilityType: ex
   description:
+    instructions: <p>Add the immunities in the <strong>Attributes tab</strong>.</p>
     value: >-
       <p>Undead are immune to death effects, disease, mind-affecting effects
       (charms, compulsions, morale effects, patterns, and phantasms), paralysis,

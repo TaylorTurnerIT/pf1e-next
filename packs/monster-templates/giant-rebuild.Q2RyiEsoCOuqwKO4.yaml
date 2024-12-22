@@ -17,11 +17,15 @@ system:
       type: size
     - _id: mjs7jhei
       formula: '-2'
-      target: dexPen
+      target: dex
       type: untyped
     - _id: zos71i47
       formula: '3'
       target: nac
+      type: untyped
+    - _id: e7KzQhx6
+      formula: '1'
+      target: size
       type: untyped
   crOffset: '1'
   description:
@@ -34,5 +38,9 @@ system:
       Dex.<p><b>Rebuild Rules</b>: Size increase by one category; AC increase
       natural armor by +3; Attacks increase dice rolled by 1 step; Ability
       Scores +4 size bonus to Str and Con, –2 Dex.</p>
+  simple: true
+  sources:
+    - id: PZO1112
+      pages: '295'
   subType: template
 type: feat

@@ -6,10 +6,6 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Lycanthrope
 system:
   changes:
-    - _id: 6owvnqeg
-      formula: '2'
-      target: nac
-      type: untyped
     - _id: mav3o2iq
       formula: '-2'
       target: cha
@@ -18,16 +14,14 @@ system:
       formula: '2'
       target: wis
       type: untyped
-    - _id: 55nv5z8m
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: yauebhro
-      formula: '2'
-      target: con
-      type: untyped
   crOffset: '1'
+  creatureSubtypes:
+    - shapechanger
   description:
+    instructions: >-
+      <p>Add <strong>immunities</strong>, <strong>energy resistances</strong>
+      and <strong>damage resistance</strong> in the sheet <strong>Details
+      tab</strong>.</p>
     value: >-
       <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
       No<br><b>Usable with Summons</b> No<p>Lycanthropes are humanoids with the
@@ -87,5 +81,12 @@ system:
       In animal and hybrid form, the lycanthrope's ability scores are the same
       as the base creature's or the base animal's, whichever ability score is
       higher.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.commonbuffs.Item.a2JDNATmywaruaZg
+      - uuid: Compendium.pf1.commonbuffs.Item.iz2vevBMvKwfQiwa
+  sources:
+    - id: PZO1112
+      pages: '196'
   subType: template
 type: feat

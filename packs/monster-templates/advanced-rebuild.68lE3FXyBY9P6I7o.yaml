@@ -12,15 +12,15 @@ system:
       target: nac
       type: untypedPerm
     - _id: uhg21xnq
-      formula: if(gt(@abilities.str.total, 0), 4)
+      formula: '4'
       target: str
       type: untypedPerm
     - _id: zzxxz9rv
-      formula: if(gt(@abilities.dex.total, 0), 4)
+      formula: '4'
       target: dex
       type: untypedPerm
     - _id: xzfdoozh
-      formula: if(gt(@abilities.con.total, 0), 4)
+      formula: '4'
       target: con
       type: untypedPerm
     - _id: ub0w5h5m
@@ -28,11 +28,11 @@ system:
       target: int
       type: untypedPerm
     - _id: xmmu6br9
-      formula: if(gt(@abilities.wis.total, 0), 4)
+      formula: '4'
       target: wis
       type: untypedPerm
     - _id: 3cs5sd5j
-      formula: if(gt(@abilities.cha.total, 0), 4)
+      formula: '4'
       target: cha
       type: untypedPerm
   crOffset: '1'
@@ -46,5 +46,8 @@ system:
       Rules</b>: <b>AC</b> increase natural armor by +2; <b>Ability Scores</b>
       +4 to all ability scores (except Int scores of 2 or less).</p>
   simple: true
+  sources:
+    - id: PZO1112
+      pages: '294'
   subType: template
 type: feat

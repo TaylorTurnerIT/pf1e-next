@@ -17,7 +17,7 @@ system:
       type: untyped
     - _id: j71rtfd6
       formula: '2'
-      target: wdamage
+      target: mdamage
       type: untyped
     - _id: 57nhhdor
       formula: '2'
@@ -51,6 +51,14 @@ system:
       formula: '-1'
       target: dexChecks
       type: untyped
+    - _id: DCbn61cV
+      formula: '-1'
+      target: rattack
+      type: untyped
+    - _id: aRUWlQIQ
+      formula: '-1'
+      target: tattack
+      type: untyped
   crOffset: '1'
   description:
     value: >-
@@ -62,5 +70,9 @@ system:
       Dex.<p><b>Rebuild Rules</b>: Size increase by one category; AC increase
       natural armor by +3; Attacks increase dice rolled by 1 step; Ability
       Scores +4 size bonus to Str and Con, –2 Dex.</p>
+  simple: true
+  sources:
+    - id: PZO1112
+      pages: '295'
   subType: template
 type: feat

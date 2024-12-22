@@ -58,5 +58,8 @@ system:
       Rules</b>: <b>AC</b> increase natural armor by +2; <b>Ability Scores</b>
       +4 to all ability scores (except Int scores of 2 or less).</p>
   simple: true
+  sources:
+    - id: PZO1112
+      pages: '294'
   subType: template
 type: feat

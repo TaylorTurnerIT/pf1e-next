@@ -17,160 +17,94 @@ system:
       type: untyped
     - _id: v5su9w3y
       formula: '4'
-      target: str
+      target: dex
       type: untyped
     - _id: 42e071nn
       formula: '4'
-      target: str
+      target: con
       type: untyped
     - _id: z5npp1p8
       formula: '2'
-      target: str
+      target: int
       type: untyped
     - _id: z72ij8j0
       formula: '2'
-      target: str
+      target: wis
       type: untyped
     - _id: w6hnz6pc
       formula: '2'
-      target: str
+      target: cha
       type: untyped
-  crOffset: '1'
+    - _id: QCxlXkvm
+      formula: min(35, @details.cr.total + 11)
+      target: spellResist
+      type: untyped
+    - _id: 1XGcn4b4
+      formula: max(@attributes.speed.fly.total, 2 * @attributes.speed.land.total)
+      operator: set
+      target: flySpeed
+      type: base
+  crOffset: clamped(ceil(@attributes.hd.total / 5), 1, 3)
+  creatureSubtypes:
+    - native
+  creatureTypes:
+    - outsider
   description:
+    instructions: >-
+      <p>Change <strong>alignment</strong> to any evil.</p><p>Add
+      <strong>disease immunity</strong>, <strong>energy resistances</strong> and
+      <strong>damage resistance</strong> in the sheet <strong>Details
+      tab</strong>.</p><p>Change <strong>Fly Maneuverability</strong> in
+      <strong>Summary tab</strong> to <strong>Good</strong>.</p><p>Adds
+      <strong>Spell-Like Abilities</strong> if the creature fullfils the
+      requirements.</p><p>Change the <strong>modifiers</strong> in the
+      <strong>Changes tab</strong>.</p><p>If the creature has <strong>Racial Hit
+      Dice</strong> modify the entry to add 6 + its Intelligence modifier.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> Yes<p>"Half-fiend" is an inherited or
-      acquired template that can be added to a living, corporeal creature with
-      an Int score of 4 or more. A half-fiend uses all the base creature's
-      statistics and special abilities except as noted here.<p><b>CR:</b> HD 4
-      or less, as base creature + 1; HD 5 to 10, as base creature + 2; HD 11 or
-      more, as base creature + 3.<p><b>Alignment:</b> Any evil.<p><b>Type:</b>
-      The creature's type changes to outsider (native). Do not recalculate HD,
-      BAB, or saves.<p><b>Armor Class:</b> Natural armor improves by
-      +1.<p><b>Defenses/Qualities:</b> Gains darkvision 60 feet; immunity to
-      poison; acid, cold, electricity, and fire resistance 10; DR 5/magic (if HD
-      11 or less) or 10/magic (if HD 12 or more); and SR equal to creature's CR
-      + 11 (maximum 35).<p><b>Speed:</b> Unless the base creature flies better,
-      the half-fiend flies at twice the base creature's land speed
-      (good).<p><b>Melee:</b> A half-fiend gains two claw attacks and a bite
-      attack. Damage depends on its size (see pages 301–302).<p><b>Special
-      Attacks:</b> A half-fiend gains the following.<p><em>Smite Good (Su):</em>
-      Once per day as a swift action the half-fiend can smite good as the smite
-      evil ability of a paladin of the same level as the half-fiend's Hit Dice,
-      except affecting a good target. The smite persists until the target is
-      dead of the half-fiend rests.<p><b>Spell-Like Abilities:</b> A half-fiend
-      with an Int or Wis score of 8 or higher has a cumulative number of
-      spell-like abilities set by its HD. Unless otherwise noted, an ability is
-      usable 1/day. CL equals the creature's HD (or the CL of the base
-      creature's spell-like abilities, whichever is higher).</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>HD</b></td>
-
-      <td><b>Abilities</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1–2</td>
-
-      <td><em>Darkness </em>3/day</td>
-
-      </tr>
-
-      <tr>
-
-      <td>3–4</td>
-
-      <td><em>Desecrate</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>5–6</td>
-
-      <td><em>Unholy blight</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>7–8</td>
-
-      <td><em>Poison </em>3/day</td>
-
-      </tr>
-
-      <tr>
-
-      <td>9–10</td>
-
-      <td><em>Contagion</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>11–12</td>
-
-      <td><em>Blasphemy</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>13–14</td>
-
-      <td><em>Unholy aura </em>3/day, <em>unhallow</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>15–16</td>
-
-      <td><em>Horrid wilting</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>17–18</td>
-
-      <td><em>Summon monster IX </em>(fiends only)</td>
-
-      </tr>
-
-      <tr>
-
-      <td>19–20</td>
-
-      <td><em>Destruction</em></td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <hr>
-
-      <p><br><b>Abilities:</b> A half-fiend gains a +4 bonus on three ability
-      scores of its choice and a +2 bonus on the other three. (Select these
-      bonuses in the "Changes" tab of this window)<p><b>Skills:</b> A half-fiend
-      with racial HD has skill points per racial HD equal to 6 + Int mod. Racial
-      class skills are unchanged, and class level skill ranks are
-      unaffected.</p>
+      <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
+      Template</strong> No<br /><strong>Usable with Summons</strong>
+      Yes</p><p>"Half-fiend" is an inherited or acquired template that can be
+      added to a living, corporeal creature with an Int score of 4 or more. A
+      half-fiend uses all the base creature's statistics and special abilities
+      except as noted here.</p><p><strong>CR:</strong> HD 4 or less, as base
+      creature + 1; HD 5 to 10, as base creature + 2; HD 11 or more, as base
+      creature + 3.</p><p><strong>Alignment:</strong> Any
+      evil.</p><p><strong>Type:</strong> The creature's type changes to outsider
+      (native). Do not recalculate HD, BAB, or saves.</p><p><strong>Armor
+      Class:</strong> Natural armor improves by
+      +1.</p><p><strong>Defenses/Qualities:</strong> Gains darkvision 60 feet;
+      immunity to poison; acid, cold, electricity, and fire resistance 10; DR
+      5/magic (if HD 11 or less) or 10/magic (if HD 12 or more); and SR equal to
+      creature's CR + 11 (maximum 35).</p><p><strong>Speed:</strong> Unless the
+      base creature flies better, the half-fiend flies at twice the base
+      creature's land speed (good).</p><p><strong>Melee:</strong> A half-fiend
+      gains two claw attacks and a bite attack. Damage depends on its
+      size.</p><p><strong>Special Attacks:</strong> A half-fiend gains the
+      following.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.3XEQ0B8GADTxGKKD]</p></li></ul><p><strong>Spell-Like
+      Abilities:</strong> A half-fiend with an Int or Wis score of 8 or higher
+      has a cumulative number of spell-like abilities set by its HD. Unless
+      otherwise noted, an ability is usable 1/day. CL equals the creature's HD
+      (or the CL of the base creature's spell-like abilities, whichever is
+      higher).</p><hr
+      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]
+      3/day</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ffsr22oaciurke4e]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.vdh0yuzpjwhky6kr]3/day</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ppeb97nxg1rmdpme]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.baocube6vvey9zlc]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.flrn1xmm2wfrxbkf]<em>
+      </em>3/day,
+      @UUID[Compendium.pf1.spells.Item.u01yelxlhrd85181]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.e8zen5nzixnt7bde]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.mi52crelhwuy6bmp]<em>
+      </em>(fiends
+      only)</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.rlfd7f64wgjfvg6e]</p></td></tr></tbody></table><hr
+      /><p><br /><strong>Abilities:</strong> A half-fiend gains a +4 bonus on
+      three ability scores of its choice and a +2 bonus on the other
+      three.</p><p><strong>Skills:</strong> A half-fiend with racial HD has
+      skill points per racial HD equal to 6 + Int mod. Racial class skills are
+      unchanged, and class level skill ranks are unaffected.</p>
   inherited: true
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.template-abilities.Item.3XEQ0B8GADTxGKKD
+  sources:
+    - id: PZO1112
+      pages: '171'
   subType: template
   summons: true
 type: feat
