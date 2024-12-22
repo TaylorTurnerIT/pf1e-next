@@ -271,7 +271,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     html.find("a.convert-currency").click(this._convertCurrency.bind(this));
 
     // Item Rolling
-    html.find(".item .item-image").click((event) => this._onItemRoll(event));
+    html.find(".item .item-image").on("click", (event) => this._onItemCard(event));
 
     // Search box
     const sb = html.find(".search-input");
@@ -710,7 +710,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * @param event
    * @private
    */
-  _onItemRoll(event) {
+  _onItemCard(event) {
     event.preventDefault();
     const itemId = event.currentTarget.closest(".item").dataset.itemId;
     const item = this.item.items.get(itemId);

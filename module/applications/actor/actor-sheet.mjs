@@ -1021,7 +1021,7 @@ export class ActorSheetPF extends ActorSheet {
     html.find(".item-split:not(.disabled)").on("click", this._onItemSplit.bind(this));
 
     // Item Rolling
-    html.find(".item .item-image").click((event) => this._onItemRoll(event));
+    html.find(".item .item-image").on("click", (event) => this._onItemCard(event));
 
     // Quick add item quantity
     html.find("a.item-control.item-quantity-add").click((ev) => {
@@ -2546,7 +2546,7 @@ export class ActorSheetPF extends ActorSheet {
    * @param event
    * @private
    */
-  _onItemRoll(event) {
+  _onItemCard(event) {
     event.preventDefault();
     event.stopPropagation();
 
