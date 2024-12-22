@@ -2,7 +2,7 @@ _id: ELNWm6JNpR3elrJX
 _key: '!items!ELNWm6JNpR3elrJX'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Flare gun
 system:
@@ -11,8 +11,6 @@ system:
       ability:
         attack: dex
         critMult: 3
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: full

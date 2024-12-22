@@ -2,7 +2,7 @@ _id: RMj9nUiJgjU3dYkL
 _key: '!items!RMj9nUiJgjU3dYkL'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Vortex gun
 system:
@@ -11,8 +11,6 @@ system:
       ability:
         attack: dex
         critRange: 19
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: full

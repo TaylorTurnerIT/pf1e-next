@@ -2,7 +2,7 @@ _id: dJKjMvwGI7LybfEP
 _key: '!items!dJKjMvwGI7LybfEP'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: AbsmFRkZuPUQXDbF
 img: icons/commodities/tech/metal-jaws.webp
 name: Chainsaw
 system:
@@ -12,7 +12,6 @@ system:
         attack: str
         critRange: 18
         damage: str
-        damageMult: 1
       actionType: mwak
       activation:
         type: attack

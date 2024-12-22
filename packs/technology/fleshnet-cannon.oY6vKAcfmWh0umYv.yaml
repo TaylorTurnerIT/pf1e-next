@@ -2,7 +2,7 @@ _id: oY6vKAcfmWh0umYv
 _key: '!items!oY6vKAcfmWh0umYv'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Fleshnet cannon
 system:
@@ -10,8 +10,6 @@ system:
     - _id: vel0pzsax1fg08yd
       ability:
         attack: dex
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack

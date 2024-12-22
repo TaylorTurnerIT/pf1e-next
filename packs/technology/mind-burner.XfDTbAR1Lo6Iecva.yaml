@@ -2,7 +2,7 @@ _id: XfDTbAR1Lo6Iecva
 _key: '!items!XfDTbAR1Lo6Iecva'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Mind burner
 system:
@@ -10,8 +10,6 @@ system:
     - _id: eihjbivly3h093tj
       ability:
         attack: dex
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack

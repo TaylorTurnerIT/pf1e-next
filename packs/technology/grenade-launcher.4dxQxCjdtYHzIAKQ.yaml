@@ -2,7 +2,7 @@ _id: 4dxQxCjdtYHzIAKQ
 _key: '!items!4dxQxCjdtYHzIAKQ'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Grenade launcher
 system:
@@ -10,8 +10,6 @@ system:
     - _id: leq2wo3gq694y9m7
       ability:
         attack: dex
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: full

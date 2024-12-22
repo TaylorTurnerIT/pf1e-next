@@ -2,7 +2,7 @@ _id: oLILT9z1Brjmh3Uz
 _key: '!items!oLILT9z1Brjmh3Uz'
 _stats:
   coreVersion: '12.331'
-folder: 07LmOqf2qBzm5RsK
+folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Atom gun
 system:
@@ -10,10 +10,9 @@ system:
     - _id: m4fjdae0l2mof0yl
       ability:
         attack: dex
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
+        cost: null
         type: full
         unchained:
           cost: 3
