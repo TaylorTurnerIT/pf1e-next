@@ -73,6 +73,7 @@ export class ItemActionSheet extends FormApplication {
       user: game.user,
       action, // Derived data
       data: action.toObject(true, false), // Source data
+      fields: action.schema.fields,
       item,
       actor,
       img: action.img,
@@ -672,15 +673,6 @@ export class ItemActionSheet extends FormApplication {
       // Adjust Alignment Types (this is necessary to handle null values for inheritance)
       for (const [key, value] of Object.entries(this.alignments)) {
         formData.alignments[key] = value;
-      }
-    }
-
-    // Uniform style for
-    if (formData.measureTemplate) {
-      if (formData.measureTemplate.color) {
-        const c = Color.fromString(formData.measureTemplate.color);
-        if (Number.isFinite(Number(c))) formData.measureTemplate.color = c.toString();
-        else console.warn("Invalid color provided to template", formData.measureTemplate.color, this.action);
       }
     }
 

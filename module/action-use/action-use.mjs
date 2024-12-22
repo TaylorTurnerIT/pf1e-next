@@ -856,8 +856,10 @@ export class ActionUse {
     dist = pf1.utils.convertDistance(dist)[0];
 
     // Create data object
-    const templateOptions = {
+    const templateData = {
       type: mt.type,
+      color: mt.color,
+      texture: mt.texture,
       distance: dist,
       flags: {
         pf1: {
@@ -869,16 +871,9 @@ export class ActionUse {
       },
     };
 
-    if (mt.color) {
-      // Color transformation to avoid invalid colors provided by user from corrupting the template
-      const c = Color.fromString(mt.color);
-      if (Number.isFinite(Number(c))) templateOptions.color = c.toString();
-    }
-    if (mt.texture) templateOptions.texture = mt.texture;
-
     // Create template
     this.shared.template = null;
-    const template = pf1.canvas.AbilityTemplate.fromData(templateOptions);
+    const template = pf1.canvas.AbilityTemplate.fromData(templateData);
     let result;
     if (template) {
       const actorSheet = this.item.actor?.sheet;

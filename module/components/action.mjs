@@ -86,7 +86,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const blankToNull = { nullable: true, blank: false };
     return {
       ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action") }),
-      img: new fields.FilePathField({ categories: ["IMAGE"], initial: null, blank: false }),
+      img: new fields.FilePathField({ categories: ["IMAGE"] }),
       description: new fields.HTMLField(),
       tag: new fields.StringField({ blank: false, nullable: true }), // TODO: slug field
       activation: new fields.SchemaField({
@@ -127,7 +127,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         type: new fields.StringField(),
         size: new FormulaField(),
         color: new fields.ColorField(),
-        texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"], initial: null, blank: false }),
+        texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       }),
       bab: new FormulaField(),
       attackName: new fields.StringField(),
@@ -166,7 +166,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         effect: new fields.ArrayField(new fields.StringField()),
         footer: new fields.ArrayField(new fields.StringField()),
       }),
-      soundEffect: new fields.StringField(),
+      soundEffect: new fields.FilePathField({ categories: ["AUDIO"] }),
       powerAttack: new fields.SchemaField({
         multiplier: new fields.NumberField({ min: 0, initial: null, nullable: true }),
         damageBonus: new fields.NumberField({ min: 0, initial: 2, integer: true }),

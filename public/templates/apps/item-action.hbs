@@ -49,7 +49,7 @@
       <div class="form-group">
         <label>{{localize "PF1.SoundEffect"}}</label>
         <div class="form-fields">
-          <file-picker name="soundEffect" type="audio" placeholder="path/audio.m4a" value="{{data.soundEffect}}"></file-picker>
+          {{formInput fields.soundEffect value=data.soundEffect placeholder="path/to/audio.m4a"}}
         </div>
       </div>
     </div>
