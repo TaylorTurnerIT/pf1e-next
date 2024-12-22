@@ -5,8 +5,8 @@
 
     <div class="controls flexrow">
       <a class="control flag-selector" data-title="PF1.CheckFlags"
-         data-options="changeFlags" data-for="system.changeFlags">
-        <i class="fas fa-edit"></i> {{localize "PF1.Edit"}}
+         data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit">
+        <i class="fas fa-edit"></i>
       </a>
     </div>
   </div>
@@ -29,9 +29,8 @@
   <li class="item-list-header change-header flexrow">
     <h3>{{localize "PF1.Changes"}}</h3>
     <div class="controls flexrow">
-      <a class="control change-control add-change" data-target="change" data-action="add">
+      <a class="control change-control add-change" data-target="change" data-action="add"  data-tooltip="PF1.Add">
         <i class="fas fa-plus"></i>
-        {{localize "PF1.Add"}}
       </a>
     </div>
   </li>
@@ -117,9 +116,8 @@
     </div>
     {{#if @root.owner}}
     <div class="item-controls basic flexrow">
-      <a class="context-note-control add-note">
+      <a class="context-note-control add-note" data-tooltip="PF1.Add">
         <i class="fas fa-plus"></i>
-        {{localize "PF1.Add"}}
       </a>
     </div>
     {{/if}}
