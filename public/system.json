@@ -44,9 +44,9 @@
         "races",
         "classes",
         "companion-features",
-        "racialhd",
+        "racial-hd",
         "class-abilities",
-        "mythicpaths",
+        "mythic-paths",
         "feats",
         "monster-templates",
         "template-abilities",
@@ -61,12 +61,12 @@
     },
     {
       "name": "Conditions",
-      "packs": ["commonbuffs"],
+      "packs": ["buffs"],
       "color": "#792291"
     },
     {
       "name": "Macros",
-      "packs": ["sample-macros"],
+      "packs": ["macros"],
       "color": "#60747b"
     }
   ],
@@ -96,17 +96,16 @@
       }
     },
     {
-      "name": "mythicpaths",
-      "label": "PF1.PACKS.mythicpaths",
-      "path": "packs/mythic-paths",
+      "name": "mythic-paths",
+      "label": "PF1.PACKS.mythic-paths",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"
       }
     },
     {
-      "name": "commonbuffs",
-      "label": "PF1.PACKS.commonbuffs",
+      "name": "buffs",
+      "label": "PF1.PACKS.buffs",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"
@@ -169,9 +168,8 @@
       }
     },
     {
-      "name": "racialhd",
-      "path": "packs/racial-hd",
-      "label": "PF1.PACKS.racialhd",
+      "name": "racial-hd",
+      "label": "PF1.PACKS.racial-hd",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER"
@@ -210,8 +208,8 @@
       }
     },
     {
-      "name": "sample-macros",
-      "label": "PF1.PACKS.sample-macros",
+      "name": "macros",
+      "label": "PF1.PACKS.macros",
       "type": "Macro",
       "ownership": {
         "PLAYER": "OBSERVER"
@@ -234,8 +232,8 @@
       }
     },
     {
-      "name": "pf1e-rules",
-      "label": "PF1.PACKS.pf1e-rules",
+      "name": "rules",
+      "label": "PF1.PACKS.rules",
       "type": "JournalEntry",
       "ownership": {
         "PLAYER": "OBSERVER"

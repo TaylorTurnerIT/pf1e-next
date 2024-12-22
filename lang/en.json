@@ -3217,8 +3217,8 @@
     "PACKS": {
       "classes": "Classes",
       "companion-features": "Companion Features",
-      "mythicpaths": "Mythic Paths",
-      "commonbuffs": "Common Buffs",
+      "mythic-paths": "Mythic Paths",
+      "buffs": "Common Buffs",
       "spells": "Spells",
       "feats": "Feats",
       "items": "Items",
@@ -3227,15 +3227,15 @@
       "technology": "Technology",
       "monster-abilities": "Monster Abilities",
       "monsters": "Basic Monsters",
-      "racialhd": "Racial HD",
+      "racial-hd": "Racial HD",
       "races": "Races",
       "class-abilities": "Class Abilities",
       "monster-templates": "Monster Templates",
       "template-abilities": "Template Abilities",
-      "sample-macros": "Sample Macros",
+      "macros": "Sample Macros",
       "roll-tables": "Roll Tables",
       "ultimate-equipment": "Ultimate Equipment",
-      "pf1e-rules": "Pathfinder 1e Rules"
+      "rules": "Pathfinder 1e Rules"
     }
   },
 

@@ -8,7 +8,7 @@ export { movedAssets as assets } from "./migration/asset-moves.mjs";
 /**
  * Moved compendium content.
  */
-export const moved = {
+export const moved = /** @type {const} */ ({
   // Trapfinding (v10)
   "Compendium.pf1.class-abilities.Item.OhHKCLQXoMlYNodk": "Compendium.pf1.class-abilities.Item.pEODJDoTk7uhCZY7",
   // Trap Sense (v10)
@@ -24,7 +24,26 @@ export const moved = {
   "Compendium.pf1.class-abilities.Item.AmsnoKelAxLttUbj": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
   // Trap Sense (V11)
   "Compendium.pf1.class-abilities.Item.KbhRBQE5ZyYedJo6": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
-};
+});
+
+export const compendiumRenames = /** @type {const}*/ ({
+  racialhd: "racial-hd",
+  commonbuffs: "buffs",
+  mythicpaths: "mythic-paths",
+  "pf1e-rules": "rules",
+  "sample-macros": "macros",
+});
+
+export function registerRedirects() {
+  for (const [oldUuid, newUuid] of Object.entries(moved)) {
+    CONFIG.compendium.uuidRedirects[oldUuid] = newUuid;
+  }
+
+  const prefix = `Compendium.${game.system.id}`;
+  for (const [oldName, newName] of Object.entries(compendiumRenames)) {
+    CONFIG.compendium.uuidRedirects[`${prefix}.${oldName}`] = `${prefix}.${newName}`;
+  }
+}
 
 /**
  * Material ID changes done with v10.5

@@ -79,6 +79,8 @@ globalThis.pf1 = moduleToObject({
 Hooks.once("init", function () {
   console.log(`PF1 | Initializing Pathfinder 1 System`);
 
+  migrations.registerRedirects();
+
   // Temp store
   Object.defineProperty(pf1, "_temp", {
     value: {},
