@@ -106,32 +106,46 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    * @internal
    * @async
    */
-  async _prepareContext() {
-    const { standard, custom } = this.attributes;
+  async _preparePartContext(partId) {
+    const editable = this.isEditable;
 
-    // Populate choices
-    const choices = foundry.utils.deepClone(this.options.choices);
-    for (const [k, v] of Object.entries(choices)) {
-      choices[k] = {
-        label: v,
-        chosen: standard.has(k),
-      };
+    switch (partId) {
+      case "form": {
+        const { standard, custom } = this.attributes;
+
+        // Populate choices
+        const choices = foundry.utils.deepClone(this.options.choices);
+        for (const [k, v] of Object.entries(choices)) {
+          choices[k] = {
+            label: v,
+            chosen: standard.has(k),
+          };
+        }
+
+        return {
+          editable,
+          cssClass: editable ? "" : "locked",
+          choices,
+          hideSearch: Object.keys(choices).length < pf1.config.traitSelector.minChoicesForSearch,
+          custom: Array.from(new Set(custom)),
+          search: this._searchFilter,
+          hasCustom: this.options.hasCustom,
+        };
+      }
+      case "footer": {
+        if (!editable) return {}; // No update button if not editable
+
+        return {
+          buttons: [
+            {
+              type: "submit",
+              label: this.document instanceof Actor ? "PF1.UpdateActor" : "PF1.UpdateItem",
+              icon: "far fa-save",
+            },
+          ],
+        };
+      }
     }
-
-    return {
-      choices,
-      hideSearch: Object.keys(choices).length < pf1.config.traitSelector.minChoicesForSearch,
-      custom: Array.from(new Set(custom)),
-      search: this._searchFilter,
-      hasCustom: this.options.hasCustom,
-      buttons: [
-        {
-          type: "submit",
-          label: this.document instanceof Actor ? "PF1.UpdateActor" : "PF1.UpdateItem",
-          icon: "far fa-save",
-        },
-      ],
-    };
   }
 
   /* -------------------------------------------- */
@@ -182,22 +196,31 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    * @protected
    */
   _onRender(context, options) {
-    // Custom tag handling
-    const customInput = this.element.querySelector("input[name='custom']");
-    if (customInput) {
-      customInput.addEventListener("input", this._onCustomInput.bind(this), { passive: true });
-      customInput.addEventListener("keydown", this._onActiveCustomInput.bind(this));
-      this.element.querySelectorAll(".custom-tags .custom-tag > a[data-action='delete']").forEach((el) => {
-        el.addEventListener("click", this._deleteCustomTag.bind(this), { passive: true });
-      });
-    }
-
     // Search handling
     const search = this.element.querySelector("input[type='search']");
     if (search) {
       search.addEventListener("input", (ev) => this._onSearch(ev.currentTarget.value), { passive: true });
       search.addEventListener("change", (ev) => this._onSearch(ev.currentTarget.value), { passive: true });
       this._onSearch(this._searchFilter);
+    }
+
+    const editable = this.isEditable;
+
+    // Disable form if not editable
+    if (!editable) {
+      for (const el of this.element.querySelectorAll(".window-content :is(input,button)")) {
+        el.disabled = true;
+      }
+    }
+
+    // Custom tag handling
+    const customInput = this.element.querySelector("input[name='custom']");
+    if (customInput && editable) {
+      customInput.addEventListener("input", this._onCustomInput.bind(this), { passive: true });
+      customInput.addEventListener("keydown", this._onActiveCustomInput.bind(this));
+      this.element.querySelectorAll(".custom-tags .custom-tag > a[data-action='delete']").forEach((el) => {
+        el.addEventListener("click", this._deleteCustomTag.bind(this), { passive: true });
+      });
     }
   }
 

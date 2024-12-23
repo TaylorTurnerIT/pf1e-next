@@ -98,17 +98,21 @@ export class EntrySelector extends AbstractListSelector {
    * @internal
    * @async
    */
-  async _prepareContext() {
-    const entries = this.entries.map((entry) =>
-      this.isFlat ? [entry, this.dtypes[entry]] : entry.map((o2, a) => [o2, this.dtypes[a]])
-    );
+  async _preparePartContext(partId, context, options) {
+    let rv = await super._preparePartContext(partId, context, options);
 
-    return {
-      ...(await super._prepareContext()),
-      entries,
-      isFlat: this.isFlat,
-      isBoolean: this.isBoolean,
-    };
+    if (partId === "form") {
+      rv ??= {};
+      const entries = this.entries.map((entry) =>
+        this.isFlat ? [entry, this.dtypes[entry]] : entry.map((o2, a) => [o2, this.dtypes[a]])
+      );
+
+      rv.entries = entries;
+      rv.isFlat = this.isFlat;
+      rv.isBoolean = this.isBoolean;
+    }
+
+    return rv;
   }
 
   /* -------------------------------------------- */

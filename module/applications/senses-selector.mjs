@@ -10,7 +10,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: SensesSelector._save,
+      handler: this._onSave,
       submitOnChange: false,
       closeOnSubmit: true,
     },
@@ -57,31 +57,53 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @internal
    * @async
    */
-  async _prepareContext() {
-    const actor = this.document;
+  async _preparePartContext(partId) {
+    const editable = this.isEditable;
 
-    const senses = actor.toObject().system.traits?.senses ?? {};
-    for (const [key, type] of Object.entries(this.constructor.convertKeys)) {
-      const value = senses[key];
-      if (type === "distance" && value.value > 0) {
-        senses[key].value = pf1.utils.convertDistance(value.value)[0];
+    switch (partId) {
+      case "form": {
+        const actor = this.document;
+
+        const senses = actor.toObject().system.traits?.senses ?? {};
+        for (const [key, type] of Object.entries(this.constructor.convertKeys)) {
+          const value = senses[key];
+          if (type === "distance" && value.value > 0) {
+            senses[key].value = pf1.utils.convertDistance(value.value)[0];
+          }
+        }
+
+        const isMetric = pf1.utils.getDistanceSystem() !== "imperial";
+
+        return {
+          editable,
+          cssClass: editable ? "" : "locked",
+          actor: this.actor,
+          noSystemVision:
+            !game.settings.get("pf1", "systemVision") ||
+            (actor.token?.getFlag("pf1", "customVisionRules") ??
+              actor.prototypeToken?.getFlag("pf1", "customVisionRules")) ||
+            false,
+          senses,
+          isMetric,
+          gridUnits: isMetric ? game.i18n.localize("PF1.Distance.mShort") : game.i18n.localize("PF1.Distance.ftShort"),
+        };
+      }
+      case "footer": {
+        if (!editable) return {};
+        return {
+          buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
+        };
       }
     }
+  }
 
-    const isMetric = pf1.utils.getDistanceSystem() !== "imperial";
-
-    return {
-      actor: this.actor,
-      noSystemVision:
-        !game.settings.get("pf1", "systemVision") ||
-        (actor.token?.getFlag("pf1", "customVisionRules") ??
-          actor.prototypeToken?.getFlag("pf1", "customVisionRules")) ||
-        false,
-      senses,
-      isMetric,
-      gridUnits: isMetric ? game.i18n.localize("PF1.Distance.mShort") : game.i18n.localize("PF1.Distance.ftShort"),
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
-    };
+  _onRender() {
+    // Disable form if not editable
+    if (!this.isEditable) {
+      for (const el of this.element.querySelectorAll(".window-content :is(input,button)")) {
+        el.disabled = true;
+      }
+    }
   }
 
   /* -------------------------------------------- */
@@ -119,7 +141,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @param {object} formData.object           The parsed form data object
    * @returns {Promise<void>}
    */
-  static async _save(event, form, formData) {
+  static async _onSave(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
     const senses = formData.system.traits.senses;
 

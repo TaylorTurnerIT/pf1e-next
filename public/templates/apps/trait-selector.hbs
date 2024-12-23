@@ -1,4 +1,4 @@
-<section class="form-body" data-tooltip-class="pf1-v2">
+<section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
   {{#unless hideSearch}}
     <input type="search" name="search" value="{{search}}"
            placeholder="{{localize "PF1.SearchFilterPlaceholder"}}">
@@ -21,9 +21,11 @@
       <ul class="custom-tag-list">
         {{#each custom}}
           <li class="custom-tag" data-custom-tag="{{this}}">
-            <a data-custom-tag="{{this}}" data-action="delete">
+            <a data-custom-tag="{{this}}" {{#if editable}}data-action="delete"{{/if}}>
               <span>{{this}}</span>
+              {{#if editable}}
               <i class="fa-solid fa-delete-left"></i>
+              {{/if}}
             </a>
           </li>
         {{/each}}
@@ -32,6 +34,7 @@
         {{/unless}}
       </ul>
 
+      {{#if editable}}
       <input type="text" name="custom" data-dtype="String"
              placeholder="{{localize "PF1.Application.TraitSelector.CustomPlaceholder"}}">
 
@@ -39,6 +42,7 @@
         <i class="fa-solid fa-circle-info"></i>
         {{localize "PF1.Application.TraitSelector.CustomHint"}}
       </p>
+      {{/if}}
     </div>
   {{/if}}
 </section>

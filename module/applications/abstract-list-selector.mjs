@@ -137,15 +137,42 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
    * @internal
    * @async
    */
-  async _prepareContext() {
-    return {
-      document: this.document,
-      id: this.name,
-      entries: this.entries,
-      fields: this.fields,
-      dtypes: this.dtypes,
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
-    };
+  async _preparePartContext(partId) {
+    const editable = this.isEditable;
+
+    switch (partId) {
+      case "form": {
+        return {
+          editable,
+          cssClass: editable ? "" : "locked",
+          document: this.document,
+          id: this.name,
+          entries: this.entries,
+          fields: this.fields,
+          dtypes: this.dtypes,
+        };
+      }
+      case "footer": {
+        if (!editable) return {};
+        return {
+          buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
+        };
+      }
+    }
+
+    return {};
+  }
+
+  /**
+   * @override
+   */
+  _onRender() {
+    // Disable form if not editable
+    if (!this.isEditable) {
+      for (const el of this.element.querySelectorAll(".window-content :is(input,button,select)")) {
+        el.disabled = true;
+      }
+    }
   }
 
   /* -------------------------------------------- */

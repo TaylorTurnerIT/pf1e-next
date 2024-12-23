@@ -2184,7 +2184,7 @@ export class ItemSheetPF extends ItemSheet {
     const change = this.item.changes.get(changeId);
     if (change) {
       if (tooltip) game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
-      return void pf1.applications.ChangeEditor.wait(change);
+      return void pf1.applications.ChangeEditor.wait({ change, document: this.item });
     }
   }
 
@@ -2214,7 +2214,7 @@ export class ItemSheetPF extends ItemSheet {
     event.preventDefault();
 
     const [change] = await pf1.components.ItemChange.create([{ modifier: "untyped" }], { parent: this.item });
-    if (change) pf1.applications.ChangeEditor.wait(change);
+    if (change) pf1.applications.ChangeEditor.wait({ change, document: this.item });
   }
 
   async _onNoteControl(event) {

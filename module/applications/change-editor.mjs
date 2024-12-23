@@ -11,7 +11,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: ChangeEditor._updateObject,
+      handler: this._updateObject,
       submitOnChange: true,
       submitOnClose: true,
       closeOnSubmit: false,
@@ -23,12 +23,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     },
     position: {
       width: 460,
-    },
-    actions: {
-      copyUuid: {
-        ...DocumentSheetV2.DEFAULT_OPTIONS.actions.copyUuid,
-        handler: ChangeEditor.#onCopyUuid,
-      },
     },
     sheetConfig: false,
   };
@@ -42,26 +36,13 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @type {ItemChange} */
   change;
 
-  constructor(change, options) {
-    super(options);
-    this.change = change;
-  }
-
-  /* -------------------------------------------- */
-
   /**
-   * Copy the UUID of the current item to the clipboard
-   *
-   * @param {Event} event
    * @internal
-   * @this {ChangeEditor&DocumentSheetV2}
-   * @static
+   * @param options
    */
-  static #onCopyUuid(event) {
-    event.preventDefault();
-    game.clipboard.copyPlainText(this.item.id);
-    const label = game.i18n.localize("PF1.Change");
-    ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "id", id: this.change.id }));
+  constructor(options) {
+    super(options);
+    this.change = options.change;
   }
 
   /* -------------------------------------------- */
@@ -120,7 +101,11 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
     const target = buffTargets[change.target];
 
+    const editable = this.isEditable;
+
     return {
+      editable,
+      cssClass: editable ? "" : "locked",
       config: pf1.config,
       actor,
       item,
@@ -235,10 +220,14 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @protected
    */
   _onRender(context, options) {
-    // Modify changes
-    this.element
-      .querySelector(".target .change-target")
-      .addEventListener("click", this._onChangeTargetControl.bind(this));
+    const editable = this.isEditable;
+
+    if (editable) {
+      // Modify changes
+      this.element
+        .querySelector(".target .change-target")
+        .addEventListener("click", this._onChangeTargetControl.bind(this));
+    }
 
     // Open help browser
     this.element.querySelector("a.help-browser[data-url]").addEventListener("click", this._openHelpBrowser.bind(this));
@@ -247,18 +236,39 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.element.querySelectorAll("input.formula").forEach(async (el) => this._validateFormula(el));
 
     this.element.reportValidity();
+
+    // Disable form if not editable
+    if (!editable) {
+      for (const el of this.element.querySelectorAll(".window-content :is(input,select)")) {
+        el.disabled = true;
+      }
+    }
   }
 
   /* -------------------------------------------- */
 
   /**
-   * @param {ItemChange} change - Change to modify
    * @param {object} options - Application options
+   * @param {ItemChange} options.change - Change to modify
+   * @param {object} oldOptions - Deprecated application options
    * @returns {Promise<void|ChangeEditor>} - Promise that resolves when the app is closed. Returns application instance if no new instance was created.
    */
-  static async wait(change, options = {}) {
+  static async wait(options, oldOptions = {}) {
+    if (options instanceof pf1.components.ItemChange) {
+      foundry.utils.logCompatibilityWarning(
+        "ChangeEditor.wait() first parameter as change instance is deprecated. Please include it in app options instead.",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+
+      oldOptions.change = options;
+      options = oldOptions;
+    }
+
     const old = Object.values(foundry.applications.instances).find(
-      (app) => app.change === change && app instanceof this
+      (app) => app.change === options.change && app instanceof this
     );
 
     if (old) {
@@ -268,8 +278,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
 
     return new Promise((resolve) => {
-      options.document = change.parent;
-      const app = new this(change, options);
+      options.document = options.change.parent;
+      const app = new this(options);
       app.resolve = resolve;
       app.render(true);
     });

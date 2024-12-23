@@ -2,19 +2,25 @@
   <table>
     <thead>
     <tr data-drop="true" data-index="0">
+      {{#if @root.editable}}
       <th class="drag-control"></th>
+      {{/if}}
       {{#each fields as |value|}}
         <th>{{value}}</th>
       {{/each}}
+      {{#if @root.editable}}
       <th class="entry-control"></th>
+      {{/if}}
     </tr>
     </thead>
     <tbody>
     {{#each entries as |entry index|}}
       <tr class="resistance" data-drop="true" data-index="{{index}}">
+        {{#if @root.editable}}
         <td class="drag-control" data-drag="true">
           <i class="fas fa-bars"></i>
         </td>
+        {{/if}}
         <td>
           <input type="number" class="textarea" data-index="amount" value={{entry.amount}}
                  data-dtype={{@root.dtypes.[0]}} name="{{index}}-amount">
@@ -38,15 +44,19 @@
             {{selectOptions @root.damages localize=true selected=entry.types.[1] blank="PF1.None"}}
           </select>
         </td>
+        {{#if @root.editable}}
         <td class="entry-control">
           <button type="button" data-action="deleteEntry" class="entry-control icon-button delete-entry"><i
             class="fas fa-trash"></i></button>
         </td>
+        {{/if}}
       </tr>
     {{/each}}
     </tbody>
   </table>
+  {{#if editable}}
   <div class="add-entry"><a data-action="addEntry"><i class="far fa-plus"></i> {{localize "PF1.AddEntry"}}</a></div>
+  {{/if}}
 
   <div class="form-group stacked">
     <label for="resistance-custom-{{id}}-{{document.id}}">{{localize "PF1.Special"}}</label>

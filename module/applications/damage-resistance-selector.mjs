@@ -135,14 +135,16 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @internal
    * @async
    */
-  async _prepareContext() {
-    return {
-      ...(await super._prepareContext()),
-      custom: this.custom,
-      damages: this.damages,
-      operators: this.operators,
-      isDR: this.isDR,
-    };
+  async _preparePartContext(partId, context, options) {
+    const rv = await super._preparePartContext(partId, context, options);
+    if (partId === "form") {
+      rv.custom = this.custom;
+      rv.damages = this.damages;
+      rv.operators = this.operators;
+      rv.isDR = this.isDR;
+    }
+
+    return rv;
   }
 
   /* -------------------------------------------- */

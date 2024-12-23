@@ -1,8 +1,8 @@
-<section class="form-body" data-tooltip-class="pf1-v2">
+<section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
   <table>
     <colgroup>
       <col class="grip">
-      {{#if @root.isBoolean}}
+      {{#if (or @root.isBoolean @root.isFlat)}}
       <col class="key no-value">
       {{else}}
       <col class="key">
@@ -13,19 +13,25 @@
     {{#if (gt fields.length 1)}}
       <thead>
       <tr data-drop="true" data-index="0">
+        {{#if editable}}
         <th class="drag-control"></th>
+        {{/if}}
         {{#each fields}}
           <th>{{localize this}}</th>
         {{/each}}
+        {{#if editable}}
         <th class="entry-control"></th>
+        {{/if}}
       </tr>
       </thead>
     {{/if}}
     <tbody>
     {{#each entries as |entry index|}}
       <tr class="entry" data-drop="true" data-index="{{index}}">
-        <td class="drag-control" data-drag="true">
+        <td class="drag-control" {{#if @root.editable}}data-drag="true"{{/if}}>
+          {{#if @root.editable}}
           <i class="fas fa-bars"></i>
+          {{/if}}
         </td>
         {{#if @root.isFlat}}
           <td>
@@ -43,12 +49,18 @@
           {{/each}}
         {{/if}}
         <td class="entry-control">
+          {{#if @root.editable}}
           <button type="button" data-action="deleteEntry" class="entry-control icon-button delete-entry"><i
             class="fas fa-trash"></i></button>
+          {{/if}}
         </td>
       </tr>
     {{/each}}
     </tbody>
   </table>
-  <div class="add-entry"><a data-action="addEntry"><i class="far fa-plus"></i> {{localize "PF1.AddEntry"}}</a></div>
+  {{#if editable}}
+  <div class="add-entry">
+    <a data-action="addEntry"><i class="far fa-plus"></i> {{localize "PF1.AddEntry"}}</a>
+  </div>
+  {{/if}}
 </section>
