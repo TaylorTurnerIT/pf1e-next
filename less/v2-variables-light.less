@@ -26,7 +26,9 @@
 
   --pf1-v2-text: #000000;
   --pf1-v2-text-muted: #3b3b3b;
-  --pf1-v2-text-inverted: #f3efde;
+  --pf1-v2-text-light: #f3efde;
+  --pf1-v2-text-dark: var(--pf1-v2-text);
+  --pf1-v2-text-inverted: var(--pf1-v2-text-light);
 
   --pf1-v2-text-success: #26b231;
   --pf1-v2-text-warning: #ee9b3a;
@@ -36,7 +38,7 @@
   --pf1-v2-shadow-primary: hsl(var(--pf1-v2-primary-h), var(--pf1-v2-primary-s), calc(var(--pf1-v2-primary-l) + 25%));
 
   /** Form **/
-  --pf1-v2-checkbox-color: var(--pf1-v2-text-inverted);
+  --pf1-v2-checkbox-color: var(--pf1-v2-text-light);
   --pf1-v2-checkbox-background: var(--pf1-v2-background-primary);
   --pf1-v2-slider-color: var(--pf1-v2-border-input);
 
@@ -51,7 +53,7 @@
   --pf1-v2-background-app: #f8f5f0;
   --pf1-v2-background-app-header: var(--pf1-v2-background-primary);
 
-  --pf1-v2-text-app-header: var(--pf1-v2-text-inverted);
+  --pf1-v2-text-app-header: var(--pf1-v2-text-light);
 
   --pf1-v2-border-app: var(--pf1-v2-color-primary);
   --pf1-v2-border-app-header: var(--pf1-v2-border-primary);
