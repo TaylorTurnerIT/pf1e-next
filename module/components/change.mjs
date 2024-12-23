@@ -55,6 +55,17 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   }
 
   /**
+   * Retrieve UUID
+   *
+   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   *
+   * @type {string}
+   */
+  get uuid() {
+    return this.parent.uuid + `.Change.${this.id}`;
+  }
+
+  /**
    * @override
    */
   _initialize(options = {}) {

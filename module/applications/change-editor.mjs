@@ -24,6 +24,9 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     position: {
       width: 460,
     },
+    actions: {
+      copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
+    },
     sheetConfig: false,
   };
 
@@ -243,6 +246,25 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
         el.disabled = true;
       }
     }
+  }
+
+  /**
+   * Override document ID/UUID handling and redirect them to the Change
+   *
+   * @internal
+   * @override
+   * @param {PointerEvent} event - Triggering event
+   * @this {ChangeEditor}
+   */
+  static #onCopyUuid(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.detail > 1) return; // Ignore repeated clicks
+    const id = event.button === 2 ? this.change.id : this.change.uuid;
+    const type = event.button === 2 ? "id" : "uuid";
+    const label = game.i18n.localize("PF1.Change");
+    game.clipboard.copyPlainText(id);
+    ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type, id }));
   }
 
   /* -------------------------------------------- */

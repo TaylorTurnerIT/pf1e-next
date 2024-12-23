@@ -1,5 +1,5 @@
 {
   "message": "Actions now have fully functional UUIDs and action sheet header now includes ID/UUID copy button.",
-  "type": "Changelog",
+  "type": "API",
   "issue": "1473,3891"
 }
