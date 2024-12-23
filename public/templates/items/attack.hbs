@@ -41,8 +41,8 @@
     {{#if system.weaponGroups.total.size}}
     <ul class="property-list weapon-groups">
       <h5>{{localize "PF1.WeaponGroups"}}</h5>
-      {{#each system.weaponGroups.total}}
-      <li class="property weapon-group {{@key}}">{{this}}</li>
+      {{#each system.weaponGroups.names}}
+      <li class="property weapon-group weapon-group-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
     {{/if}}

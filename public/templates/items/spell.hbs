@@ -28,7 +28,7 @@
         <span>{{labels.school}}</span>
         {{#if system.subschool.total.size}}
         <span class="subschools">
-          ({{#each system.subschool.total}}{{this}}{{#if (not @last)}}, {{/if}}{{/each}})
+          ({{#each system.subschool.names}}{{this}}{{#if (not @last)}}, {{/if}}{{/each}})
         </span>
         {{/if}}
       </h4>
@@ -37,8 +37,8 @@
     {{#if system.descriptors.total.size}}
     <ul class="property-list descriptors tags">
       <h5>{{localize "PF1.DescriptorPlural"}}</h5>
-      {{#each system.descriptors.total}}
-        <li class="property generic-tag">{{this}}</li>
+      {{#each system.descriptors.names}}
+        <li class="property generic-tag descriptor-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
     {{/if}}
