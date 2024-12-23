@@ -86,6 +86,7 @@ function getPackageName() {
  */
 async function linkPackage(clean) {
   const linkDirectory = path.resolve(getDataPath(), "Data", `${PACKAGE_TYPE}s`, getPackageName());
+  console.log("Link target:", linkDirectory);
 
   if (clean) {
     console.log(`Removing link to built package at ${linkDirectory}.`);
@@ -94,5 +95,7 @@ async function linkPackage(clean) {
     console.log(`Linking built package to ${linkDirectory}.`);
     await mkdir(path.resolve(linkDirectory, ".."));
     await fsp.symlink(DIST_DIRECTORY, linkDirectory);
+  } else {
+    console.warn("Target directory or link already exists.");
   }
 }
