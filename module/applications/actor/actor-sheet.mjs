@@ -1187,6 +1187,13 @@ export class ActorSheetPF extends ActorSheet {
         this._onSpanTextInput(event, this._setBuffLevel.bind(this));
       });
 
+    html
+      .find(".item-detail.item-uses span.text-box.value")
+      .on("wheel", this._setItemUses.bind(this))
+      .on("click", (event) => {
+        this._onSpanTextInput(event, this._setItemUses.bind(this));
+      });
+
     // Toggle condition
     html.find(".condition .checkbox").click(this._onToggleCondition.bind(this));
     html.find(".condition .checkbox").on("contextmenu", this._onEditCondition.bind(this));
