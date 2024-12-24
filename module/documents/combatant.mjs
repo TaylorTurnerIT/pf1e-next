@@ -4,12 +4,13 @@
 export class CombatantPF extends Combatant {
   /**
    * Combat tracker resource update.
-   * Required to deal with 0 values disappearing with core implementation
    *
-   * Synchronized with Foundry 10.291
+   * Required to deal with 0 values disappearing with core implementation
    *
    * @override
    * @returns {*} Resource value.
+   *
+   * Synchronized with Foundry 12.331
    */
   updateResource() {
     if (!this.actor || !this.combat) return (this.resource = null);
@@ -34,11 +35,11 @@ export class CombatantPF extends Combatant {
    *
    * @override
    * @param {string} [formula] Initiative formula override
-   * @param {string} [d20=null] D20 override
-   * @param {number} [bonus=null] Bonus to initiative
+   * @param {string} [d20=null] D20 override. Non-standard option.
+   * @param {number} [bonus=null] Bonus to initiative. Non-standard option.
    * @returns {pf1.dice.D20RollPF} Initiative roll instance
    *
-   * Synchronized with Foundry VTT 10.291
+   * Synchronized with Foundry VTT 12.331
    */
   getInitiativeRoll(formula, d20 = null, bonus = null) {
     const options = this.actor?.getInitiativeOptions?.() ?? {};
@@ -55,12 +56,17 @@ export class CombatantPF extends Combatant {
 
   /**
    * Override the default Initiative formula to customize special behaviors of the game system.
+   *
    * Apply tiebreaker if desired
+   *
    * See Combat._getInitiativeFormula for more detail.
    *
    * @override
+   * @todo Build proper formula
    * @param {string} [d20=pf1.dice.D20RollPF.standardRoll] Default check roll
    * @returns {string} Initiative formula
+   *
+   * Synchronized with Foundry 12.331
    */
   _getInitiativeFormula(d20) {
     const defaultParts = [];

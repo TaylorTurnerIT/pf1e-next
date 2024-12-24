@@ -1,9 +1,9 @@
 /**
  * Base model for Active Effects
  *
- * Active Effect type: `base` (default when unspecified)
+ * Active Effect type: `base` (the default when unspecified)
  */
-export class AEBase extends foundry.abstract.TypeDataModel {
+export class AEBaseModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 

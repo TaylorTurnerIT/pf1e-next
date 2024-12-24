@@ -1,2 +1,2 @@
-export { AEBase } from "./ae-base.mjs";
-export { AEBuff } from "./ae-buff.mjs";
+export { AEBaseModel } from "./ae-base.mjs";
+export { AEBuffModel } from "./ae-buff.mjs";

@@ -147,13 +147,16 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Synced with Foundry v12.328
+   * Override to support toggling buffs from token HUD
    *
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
    *
+   * @todo Add separate listener for buffs
    * @override
    * @param {string} statusId - Status effect ID
    * @param {object} options - Additional options
+   *
+   * Synced with Foundry v12.331
    */
   toggleStatusEffect(statusId, { active, overlay = false } = {}) {
     // Support toggling buffs via token  HUD

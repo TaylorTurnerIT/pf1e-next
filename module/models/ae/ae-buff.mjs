@@ -1,11 +1,11 @@
-import { AEBase } from "./ae-base.mjs";
+import { AEBaseModel } from "./ae-base.mjs";
 
 /**
  * Buff tracking Active Effect.
  *
  * Active Effect type: `buff`
  */
-export class AEBuff extends AEBase {
+export class AEBuffModel extends AEBaseModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
