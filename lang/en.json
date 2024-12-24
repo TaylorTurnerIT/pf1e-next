@@ -2361,6 +2361,11 @@
     "Misfire": "Misfire",
     "Capacity": "Capacity",
     "Priority": "Priority",
+    "ChangePriority": {
+      "Early": "Early",
+      "Late": "Late",
+      "Normal": "Normal"
+    },
     "Creatures": "Creatures",
     "ChargeCost": "Charge Cost",
     "ChargeCostFormula": "Charge Cost Formula",

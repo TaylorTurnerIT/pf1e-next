@@ -83,9 +83,17 @@
         </div>
 
         {{#if @root.changePriority}}
-        <div class="priority">
+        <div class="priority" data-tooltip="{{localize "PF1.Priority"}}: {{numberFormat priority sign=true}}">
           <label>{{localize "PF1.Priority"}}</label>
-          <span>{{numberFormat priority sign=true}}</span>
+          <span>
+            {{#if (gt priority 0)}}
+            {{localize "PF1.ChangePriority.Early"}}
+            {{else if (lt priority 0)}}
+            {{localize "PF1.ChangePriority.Late"}}
+            {{else}}
+            {{localize "PF1.ChangePriority.Normal"}}
+            {{/if}}
+          </span>
         </div>
         {{/if}}
       </div>

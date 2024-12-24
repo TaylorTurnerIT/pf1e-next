@@ -78,8 +78,17 @@
   <div class="form-group priority">
     <label for="change-priority-{{change.id}}">{{localize "PF1.Priority"}}</label>
     <div class="form-fields">
+      <label>
+        {{#if priority.early}}
+        {{localize "PF1.ChangePriority.Early"}}
+        {{else if priority.late}}
+        {{localize "PF1.ChangePriority.Late"}}
+        {{else}}
+        {{localize "PF1.ChangePriority.Normal"}}
+        {{/if}}
+      </label>
       <input id="change-priority-{{change.id}}" type="number" value="{{change.priority}}" placeholder="0"
-             name="change.priority">
+        name="change.priority">
     </div>
   </div>
 

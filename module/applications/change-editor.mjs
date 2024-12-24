@@ -11,7 +11,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: this._updateObject,
+      handler: this._onSubmit,
       submitOnChange: true,
       submitOnClose: true,
       closeOnSubmit: false,
@@ -130,6 +130,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     const editable = this.isEditable;
 
+    const defaultPriority = change.priority == 0,
+      earlyPriority = change.priority > 0,
+      latePriority = change.priority < 0;
+
     return {
       editable,
       cssClass: editable ? "" : "locked",
@@ -137,6 +141,19 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       actor,
       item,
       change,
+      // Which kind of priority does this have
+      priority: {
+        early: earlyPriority,
+        late: latePriority,
+        normal: defaultPriority,
+      },
+      // Alternative values
+      values: {
+        priority: {
+          early: earlyPriority ? change.priority : defaultPriority ? 1 : -change.priority,
+          late: latePriority ? change.priority : defaultPriority ? -1 : -change.priority,
+        },
+      },
       isAdd: change.operator === "add",
       isSet: change.operator === "set",
       isValid: !!target,
@@ -156,6 +173,9 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   _onChangeTargetControl(event) {
     event.preventDefault();
+
+    if (!this.isEditable) return;
+
     // Prepare categories and changes to display
     const categories = pf1.utils.internal.getBuffTargetDictionary("buffs", { actor: this.item.actor, item: this.item });
 
@@ -272,14 +292,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @protected
    */
   _onRender(context, options) {
-    const editable = this.isEditable;
-
-    if (editable) {
-      // Modify changes
-      this.element
-        .querySelector(".target .change-target")
-        .addEventListener("click", this._onChangeTargetControl.bind(this));
-    }
+    // Modify changes
+    this.element
+      .querySelector(".target .change-target")
+      .addEventListener("click", this._onChangeTargetControl.bind(this));
 
     // Open help browser
     this.element.querySelector("a.help-browser[data-url]").addEventListener("click", this._openHelpBrowser.bind(this));
@@ -290,7 +306,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.element.reportValidity();
 
     // Disable form if not editable
-    if (!editable) {
+    if (!this.isEditable) {
       for (const el of this.element.querySelectorAll(".window-content :is(input,select)")) {
         el.disabled = true;
       }
@@ -368,7 +384,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @returns {Promise<void>}
    * @private
    */
-  static _updateObject(event, form, formData) {
+  static _onSubmit(event, form, formData) {
     formData = formData.object;
     const updateData = foundry.utils.expandObject(formData).change;
     this.change.update(updateData);
