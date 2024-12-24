@@ -1,11 +1,13 @@
 /**
  * Compacting Mixin
  *
+ * Provides framework for automatic data pruning.
+ *
  * @param {T} Base - Base datamodel
  * @returns {T} - Enriched class
  */
-export const CompactingMixin = (Base) => {
-  return class extends Base {
+export const CompactingMixin = (Base) =>
+  class extends Base {
     /** @override */
     toObject(source = true, clean = true) {
       const data = super.toObject(source);
@@ -26,4 +28,3 @@ export const CompactingMixin = (Base) => {
     // eslint-disable-next-line no-unused-vars
     static pruneData(data) {}
   };
-};

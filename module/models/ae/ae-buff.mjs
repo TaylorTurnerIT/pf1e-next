@@ -1,7 +1,9 @@
 import { AEBase } from "./ae-base.mjs";
 
 /**
- * Buff tracking AE.
+ * Buff tracking Active Effect.
+ *
+ * Active Effect type: `buff`
  */
 export class AEBuff extends AEBase {
   static defineSchema() {

@@ -1,3 +1,6 @@
+/**
+ * Active Effect extension for system properties.
+ */
 export class ActiveEffectPF extends ActiveEffect {
   /**
    * @internal
@@ -74,6 +77,7 @@ export class ActiveEffectPF extends ActiveEffect {
     if (game.user.id !== userId) return;
 
     if (this.isSuppressed) return;
+    if (!this.isTracker) return;
 
     if (changed.disabled !== undefined) {
       if (this.parent instanceof Item) {
@@ -157,7 +161,7 @@ export class ActiveEffectPF extends ActiveEffect {
 
   /** @override */
   get isSuppressed() {
-    if (this.parent instanceof Item) return this.parent?.isActive === false;
+    if (this.parent instanceof Item) return !this.parent.isActive;
     return false;
   }
 }

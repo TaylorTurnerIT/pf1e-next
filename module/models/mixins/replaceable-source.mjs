@@ -8,8 +8,8 @@
  * @param {T} Base - Base datamodel
  * @returns {T} - Enriched class
  */
-export const ReplaceableSourceMixin = (Base) => {
-  return class extends Base {
+export const ReplaceableSourceMixin = (Base) =>
+  class extends Base {
     /**
      * Replace datamodel source
      *
@@ -34,4 +34,3 @@ export const ReplaceableSourceMixin = (Base) => {
       return this.updateSource(source); // recursive:false,diff:false does not work here
     }
   };
-};

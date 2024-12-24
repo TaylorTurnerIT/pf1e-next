@@ -1,3 +1,8 @@
+/**
+ * ID field.
+ *
+ * Validates the field contents are alphanumeric string as expected of document IDs.
+ */
 export class IDField extends foundry.data.fields.StringField {
   constructor(options = {}, context) {
     if (options.choices) throw new Error("choices is not valid option for IDField");

@@ -1,7 +1,7 @@
 import { BaseMessageModel } from "./base-message.mjs";
 
 /**
- * Data Model for action cards.
+ * Data Model for item cards.
  */
 export class ItemMessageModel extends BaseMessageModel {
   static defineSchema() {

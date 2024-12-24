@@ -5,7 +5,7 @@ import { DamageRoll } from "../dice/damage-roll.mjs";
 import { DocumentLikeModel } from "@models/abstract/document-like-model.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 import { DamagePartModel } from "@models/action/damage-part-model.mjs";
-import { ExtraAttackModel } from "@models/action/extra-attack-mode.mjs";
+import { ExtraAttackModel } from "@models/action/extra-attack-model.mjs";
 
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
