@@ -48,6 +48,18 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.change = options.change;
   }
 
+  /**
+   * Override to fix DocumentSheet ignoring get id
+   *
+   * @override
+   * @param {object} options - App options
+   */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+    options.uniqueId = this.getID(options); // HACK: Document Sheet ignores the id getter
+    return options;
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -86,7 +98,19 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @type {string}
    */
   get id() {
-    return super.id + "-Change-" + this.change.id;
+    return this.getID();
+  }
+
+  /**
+   * HACK: To deal with AppV2 and DocumentSheetV2 behaviour
+   *
+   * @internal
+   * @param {object} options
+   * @returns {string}
+   */
+  getID(options) {
+    options ??= this.options;
+    return "change-editor-" + options.change.uuid.replaceAll(".", "-");
   }
 
   /* -------------------------------------------- */
@@ -315,7 +339,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
 
     const old = Object.values(foundry.applications.instances).find(
-      (app) => app.change === options.change && app instanceof this
+      (app) => app instanceof this && app.change === options.change
     );
 
     if (old) {
