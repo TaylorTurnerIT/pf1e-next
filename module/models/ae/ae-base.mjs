@@ -18,12 +18,14 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
       // Initiative this AE was started on
       initiative: new fields.NumberField({
         required: false,
+        initial: undefined, // HACK: Without unlinked actors start erroring about nulls
         nullable: false,
         label: "PF1.Initiative",
       }),
       // Arbitrary level
       level: new fields.NumberField({
         required: false,
+        initial: undefined, // HACK: Without unlinked actors start erroring about nulls
         integer: true,
         nullable: false,
         label: "PF1.Level",
