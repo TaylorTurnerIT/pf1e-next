@@ -33,7 +33,7 @@ export const registerActorConditionsTests = () => {
         });
 
         it("can enable", async function () {
-          expect(actor.hasCondition("shaken")).to.be.true;
+          expect(actor.statuses.has("shaken")).to.be.true;
         });
 
         describe("lowered saving throws", function () {
@@ -103,7 +103,7 @@ export const registerActorConditionsTests = () => {
         const sickenedCondition = /** @type {const} */ ({ name: "Sickened", value: -2, type: "untyped" });
 
         it("can be enabled", async function () {
-          expect(actor.hasCondition("sickened")).to.be.true;
+          expect(actor.statuses.has("sickened")).to.be.true;
         });
 
         describe("lowered saving throws", function () {

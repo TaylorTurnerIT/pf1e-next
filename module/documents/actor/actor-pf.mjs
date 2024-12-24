@@ -3382,7 +3382,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {object} Condition ID to boolean mapping of actual updates.
    */
   async toggleCondition(conditionId, aeData) {
-    let active = !this.hasCondition(conditionId);
+    let active = !this.statuses.has(conditionId);
     if (active && aeData) active = aeData;
     return this.setCondition(conditionId, active);
   }
@@ -3459,7 +3459,8 @@ export class ActorPF extends ActorBasePF {
         continue;
       }
 
-      const oldAe = this.hasCondition(conditionId) ? this.effects.find((ae) => ae.statuses.has(conditionId)) : null;
+      // BUG: Only finds conditions directly on actor, not on items
+      const oldAe = this.statuses.has(conditionId) ? this.effects.find((ae) => ae.statuses.has(conditionId)) : null;
 
       // Create
       if (value) {

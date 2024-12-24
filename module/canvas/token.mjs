@@ -14,7 +14,7 @@ export class TokenPF extends Token {
     const effectId = typeof effect === "string" ? effect : effect?.id;
 
     if (this.actor && pf1.registry.conditions.has(effectId) && typeof this.actor.toggleCondition === "function") {
-      const enable = active ?? !this.actor.hasCondition(effectId);
+      const enable = active ?? !this.actor.statuses.has(effectId);
       if (enable && this.actor.getConditionImmunities().has(effectId)) {
         if (interaction) {
           ui.notifications.warn(

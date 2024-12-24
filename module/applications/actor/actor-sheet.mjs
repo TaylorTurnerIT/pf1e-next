@@ -2749,7 +2749,7 @@ export class ActorSheetPF extends ActorSheet {
     const immunities = this.actor.getConditionImmunities();
 
     if (immunities.has(conditionId)) {
-      if (!this.actor.hasCondition(conditionId)) {
+      if (!this.actor.statuses.has(conditionId)) {
         return void ui.notifications.warn(
           game.i18n.format("PF1.Warning.ImmuneToCondition", {
             name: this.actor.name,
@@ -2772,7 +2772,7 @@ export class ActorSheetPF extends ActorSheet {
     const immunities = this.actor.getConditionImmunities();
 
     if (immunities.has(conditionId)) {
-      if (!this.actor.hasCondition(conditionId)) {
+      if (!this.actor.statuses.has(conditionId)) {
         return void ui.notifications.warn(
           game.i18n.format("PF1.Warning.ImmuneToCondition", {
             name: this.actor.name,
