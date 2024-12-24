@@ -216,6 +216,31 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
+   * Test if this Change is in its declared parent.
+   *
+   * @type {boolean}
+   */
+  get inParent() {
+    return !!this.document.changes.get(this.change.id);
+  }
+
+  /**
+   * HACK: Override to force close the dialog when the Change is deleted
+   *
+   * @override
+   * @param {object} options - Options
+   * @param {object} _options - Legacy options
+   */
+  async render(options, _options) {
+    // Despite _options being deprecated, it is the only place for render context
+    if (_options?.renderContext === "updateItem") {
+      // Close instead of rendering if the Change no longer exists, ignoring anything else
+      if (!this.inParent) return this.close();
+    }
+    return super.render(options, _options);
+  }
+
+  /**
    * Attach event listeners to the rendered application form.
    *
    * @param {ApplicationRenderContext} context      Prepared context data
