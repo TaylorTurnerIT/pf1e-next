@@ -6,7 +6,7 @@
   "logLevel": "Error",
   "emit": "docs",
   "basePath": ".",
-  "externalPattern": ["@foundry/**/*.mjs", "node_modules/**/*"],
+  "externalPattern": ["@foundry/**/*.mjs", "node_modules/**/*", "foundry/**/*.*"],
   "excludeExternals": true,
   "internalModule": "<types>",
   "entryPoints": ["hooks.d.ts", "pf1.mjs"],
