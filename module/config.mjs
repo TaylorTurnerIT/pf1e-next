@@ -673,15 +673,15 @@ export const vehicles = /** @type {const} */ ({
 });
 
 /**
- * The possible options for a creature's maneuverability
+ * The possible options for a creature's flight maneuverability
  */
-export const flyManeuverabilities = {
+export const flyManeuverabilities = /** @type {const} */ ({
   clumsy: "PF1.Movement.FlyManeuverability.Quality.clumsy",
   poor: "PF1.Movement.FlyManeuverability.Quality.poor",
   average: "PF1.Movement.FlyManeuverability.Quality.average",
   good: "PF1.Movement.FlyManeuverability.Quality.good",
   perfect: "PF1.Movement.FlyManeuverability.Quality.perfect",
-};
+});
 
 /**
  * The bonus values for a creature's maneuverability
@@ -2173,7 +2173,7 @@ export const spellSchools = /** @type {const} */ ({
 /**
  * Spell subschools
  */
-export const spellSubschools = {
+export const spellSubschools = /** @type {const} */ ({
   calling: "PF1.SpellSubschools.calling",
   charm: "PF1.SpellSubschools.charm",
   compulsion: "PF1.SpellSubschools.compulsion",
@@ -2189,7 +2189,7 @@ export const spellSubschools = {
   shadow: "PF1.SpellSubschools.shadow",
   summoning: "PF1.SpellSubschools.summoning",
   teleportation: "PF1.SpellSubschools.teleportation",
-};
+});
 
 /**
  * Dictionary of subschools per shool
