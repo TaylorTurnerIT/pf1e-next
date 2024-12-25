@@ -3281,10 +3281,10 @@ export class ActorSheetPF extends ActorSheet {
       itemData.name = searchUnusedName(itemData.name, identNames);
 
       // Alter unidentified name if it exists
-      const hasUnident = !!itemData.system.unidentified?.name;
-      if (hasUnident && CONFIG.Item.documentClasses[itemData.type]?.isPhysical) {
+      const unidentified = itemData.system.unidentified;
+      if (unidentified?.name && CONFIG.Item.documentClasses[itemData.type]?.isPhysical) {
         const unidentNames = new Set(relatedItems.map((i) => i.getName(true))); // Player visible names instead of unidentified names
-        itemData.system.unidentified.name = searchUnusedName(itemData.system.unidentified.name, unidentNames);
+        unidentified.name = searchUnusedName(unidentified.name, unidentNames);
       }
     }
   }
