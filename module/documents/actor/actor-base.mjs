@@ -158,7 +158,7 @@ export class ActorBasePF extends Actor {
    *
    * Synced with Foundry v12.331
    */
-  toggleStatusEffect(statusId, { active, overlay = false } = {}) {
+  async toggleStatusEffect(statusId, { active, overlay = false } = {}) {
     // Support toggling buffs via token  HUD
     const [_, buffId] = statusId?.split("buff-") ?? [];
     if (buffId) {
@@ -168,7 +168,7 @@ export class ActorBasePF extends Actor {
       const state = active ?? !isActive;
       if (state === isActive) return;
 
-      buff.setActive(state);
+      await buff.setActive(state);
       // Slight deviation from API, we do not return created AE here.
       return state;
     }
