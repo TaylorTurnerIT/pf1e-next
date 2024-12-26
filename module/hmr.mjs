@@ -19,10 +19,13 @@ if (import.meta.hot) {
   };
 
   // Handle hot reloading of handlebars templates
-  import.meta.hot.on("hotHandle:update", ({ file, content }) => {
-    const compiled = Handlebars.compile(content);
-    Handlebars.registerPartial(file, compiled);
-    console.log(`PF1 | Compiled template ${file}`);
+  import.meta.hot.on("hotHandle:update", async ({ updates }) => {
+    console.debug(`PF1 | Received hot reload data for ${updates.length} template(s).`);
+    for (const { file, content } of updates) {
+      const compiled = Handlebars.compile(content);
+      Handlebars.registerPartial(file, compiled);
+      console.log(`PF1 | Compiled template: ${file}`);
+    }
     renderSystemApplications();
   });
 

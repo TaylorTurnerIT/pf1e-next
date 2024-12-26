@@ -18,6 +18,18 @@ const ac = new AbortController();
  * @returns {import("vite").Plugin}
  */
 export default function handlebarsReload() {
+  let reloadTimer;
+
+  let queue = [];
+  function hotReload() {
+    server?.ws.send({
+      type: "custom",
+      event: "hotHandle:update",
+      data: { updates: [...queue] },
+    });
+    queue = [];
+  }
+
   return {
     name: "handlebars-hot-reload",
     configureServer(resolvedServer) {
@@ -55,11 +67,11 @@ export default function handlebarsReload() {
         // Trigger hot reload within dev server/Foundry
         const content = await fsp.readFile(file, { encoding: "utf8" });
         logger.info(`Hot-reloading ${file} as ${foundryPath}`);
-        server?.ws.send({
-          type: "custom",
-          event: "hotHandle:update",
-          data: { file: foundryPath, content },
-        });
+
+        // Batch debounce hot reload
+        clearTimeout(reloadTimer);
+        queue.push({ file: foundryPath, content });
+        reloadTimer = setTimeout(hotReload, 100);
 
         // Also copy template to `dist` to persist the change
         const distFile = path.join(config.build.outDir, filepathUrl);
