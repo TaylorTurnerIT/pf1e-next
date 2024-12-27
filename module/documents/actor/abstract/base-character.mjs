@@ -1,8 +1,8 @@
 import { ActorPF } from "@actor/actor-pf.mjs";
-import { getSourceInfo, getChangeFlat } from "@actor/utils/apply-changes.mjs";
+import { getSourceInfo, getChangeFlat, addDefaultChanges } from "@actor/utils/apply-changes.mjs";
 
 /**
- * Shared functionality for {@link pf1.documents.actor.ActorCharacterPF PCs} and {@link pf1.documents.actor.ActorNPCPF NPCs}.
+ * Shared functionality for {@link pf1.documents.actor.ActorCharacterPF | PCs} and {@link pf1.documents.actor.ActorNPCPF | NPCs}.
  *
  * @todo Move PC/NPC functionality from ActorPF here.
  *
@@ -37,6 +37,11 @@ export class BaseCharacterPF extends ActorPF {
       physical: ageValue,
       mental: ageValue,
     };
+  }
+
+  /** @inheritDoc  */
+  _prepareTypeChanges(changes) {
+    addDefaultChanges(this, changes);
   }
 
   /** @inheritDoc */

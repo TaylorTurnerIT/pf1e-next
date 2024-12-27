@@ -1,6 +1,5 @@
 import { BaseCharacterPF } from "./abstract/base-character.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { addDefaultChanges } from "./utils/apply-changes.mjs";
 
 export class ActorCharacterPF extends BaseCharacterPF {
   /**
@@ -113,11 +112,6 @@ export class ActorCharacterPF extends BaseCharacterPF {
     }
 
     return totalXP;
-  }
-
-  /** @inheritDoc  */
-  _prepareTypeChanges(changes) {
-    addDefaultChanges(this, changes);
   }
 
   /**

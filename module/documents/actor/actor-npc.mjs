@@ -1,6 +1,5 @@
 import { BaseCharacterPF } from "./abstract/base-character.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { addDefaultChanges } from "./utils/apply-changes.mjs";
 
 export class ActorNPCPF extends BaseCharacterPF {
   /**
@@ -43,11 +42,6 @@ export class ActorNPCPF extends BaseCharacterPF {
   prepareBaseData() {
     super.prepareBaseData();
     this.system.details.cr.total = this.getCR();
-  }
-
-  /** @inheritDoc */
-  _prepareTypeChanges(changes) {
-    addDefaultChanges(this, changes);
   }
 
   prepareSpecificDerivedData() {

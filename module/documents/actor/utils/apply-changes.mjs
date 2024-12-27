@@ -812,7 +812,9 @@ function calculateHealth(actor, allClasses, changes) {
 }
 
 /**
- * Add default changes to a PC actor
+ * Add default changes to a PC/NPC actor
+ *
+ * This must NOT be called by any other actor type unless they mimic PC/NPC.
  *
  * @param {Actor} actor - Actor to work with
  * @param {ItemChange[]} changes - Changes
