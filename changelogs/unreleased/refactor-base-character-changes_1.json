@@ -1,0 +1,5 @@
+{
+  "message": "`pf1.documents.actor.changes.addDefaultChanges()` is deprecated in favor of `Actor#_prepareTypeChanges()`",
+  "type": "API",
+  "issue": ""
+}
