@@ -179,9 +179,16 @@ export function getTokenDefaultData() {
   };
 }
 
-export function getItemMissingData() {
-  return {
-    showInCombat: false,
-    showInQuickbar: false,
-  };
+export function addMissingItemData(type, data = {}) {
+  data.showInCombat = false;
+
+  switch (type) {
+    case "race":
+    case "container":
+    case "class":
+      delete data.showInCombat;
+      break;
+  }
+
+  return data;
 }

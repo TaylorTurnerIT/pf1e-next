@@ -13,7 +13,7 @@ import {
   getActionDefaultData,
   getChangeDefaultData,
   getTokenDefaultData,
-  getItemMissingData,
+  addMissingItemData,
 } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
@@ -58,7 +58,7 @@ const TEMPLATE_EXCEPTION_PATHS_ALT = {
 
 // Template exceptions only when the document is owned by an actor
 const TEMPLATE_ACTOR_EXCEPTION_PATHS = {
-  Item: ["class", "showInQuickbar", "showInCombat"],
+  Item: ["class"],
 };
 
 /**
@@ -127,22 +127,22 @@ function loadDocumentTemplates() {
   for (const [documentName, doc] of Object.entries(templates)) {
     const isItem = documentName === "Item";
 
-    if (doc.types) delete doc.types;
+    delete doc.types;
 
-    for (const [k, v] of Object.entries(doc)) {
-      if (k === "templates") continue;
+    for (const [type, template] of Object.entries(doc)) {
+      if (type === "templates") continue;
 
-      if (v.templates instanceof Array) {
-        for (const templateKey of v.templates) {
-          doc[k] = utils.mergeObject(v, doc.templates?.[templateKey] ?? {});
+      if (template.templates) {
+        for (const templateId of template.templates) {
+          doc[type] = utils.mergeObject(template, doc.templates?.[templateId] ?? {});
         }
-        delete v.templates;
-
-        if (isItem) utils.mergeObject(doc[k], getItemMissingData());
       }
+      delete template.templates;
+
+      if (isItem) addMissingItemData(type, doc[type]);
     }
 
-    if (doc.templates) delete doc.templates;
+    delete doc.templates;
   }
 
   return templates;
@@ -510,7 +510,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
 
   // Adhere to template data
   if (templateData) {
-    const systemData = entry.system ?? entry.data;
+    const systemData = entry.system;
     const template = templateData[documentType]?.[entry.type];
     if (systemData && template) {
       entry.system = enforceTemplate(systemData, template, {
@@ -610,6 +610,7 @@ function enforceTemplate(object, template, options = {}) {
     const value = flattened[path];
     if (!inTemplate && (!isExempt || (isExempt && (value === "" || value === null)))) {
       delete flattened[path];
+      continue;
     }
 
     // Delete null values if template has empty string
@@ -617,12 +618,12 @@ function enforceTemplate(object, template, options = {}) {
     const templateValue = utils.getProperty(template, path);
     if (templateValue === "" && currentValue === null) delete flattened[path];
     // Delete empty strings in general if they don't default to something more specific
-    if (currentValue === "" && !(utils.getProperty(template, path)?.length > 0)) delete flattened[path];
+    if (currentValue === "" && !(templateValue?.length > 0)) delete flattened[path];
 
-    const templateHasArray = Array.isArray(utils.getProperty(template, path));
-    const isEmptyArray = flattened[path] instanceof Array && flattened[path].length === 0;
-    if (templateHasArray && isEmptyArray) {
-      delete flattened[path];
+    const templateHasArray = Array.isArray(templateValue);
+    if (templateHasArray) {
+      const isEmptyArray = flattened[path] instanceof Array && flattened[path].length === 0;
+      if (isEmptyArray) delete flattened[path];
     }
   }
 
