@@ -9,7 +9,12 @@ import yaml from "js-yaml";
 import * as fvtt from "@foundryvtt/foundryvtt-cli";
 
 import * as utils from "./utils.mjs";
-import { getActionDefaultData, getChangeDefaultData, getTokenDefaultData } from "./pack-default-data.mjs";
+import {
+  getActionDefaultData,
+  getChangeDefaultData,
+  getTokenDefaultData,
+  getItemMissingData,
+} from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
 import { mkdir, readJSONSync } from "./lib.mjs";
@@ -26,7 +31,7 @@ const PACK_DIST = "dist/packs";
  */
 const TEMPLATE_EXCEPTION_PATHS = {
   Actor: ["attributes.spells.spellbooks", "skills"],
-  Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo", "showInQuickbar", "showInCombat"],
+  Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo"],
   Component: [],
   Token: [],
 };
@@ -60,7 +65,7 @@ const TEMPLATE_ACTOR_EXCEPTION_PATHS = {
  * Inverted exception paths. These must always be cleared unless the document is child of another or in other excemption list.
  */
 const TEMPLATE_ENFORCED_CLEARING = {
-  Item: ["showInQuickbar", "showInCombat"],
+  Item: [],
 };
 
 const templateData = loadDocumentTemplates();
@@ -119,7 +124,9 @@ if (process.argv[1] === __filename) {
 function loadDocumentTemplates() {
   const templates = readJSONSync("public/template.json");
 
-  for (const doc of Object.values(templates)) {
+  for (const [documentName, doc] of Object.entries(templates)) {
+    const isItem = documentName === "Item";
+
     if (doc.types) delete doc.types;
 
     for (const [k, v] of Object.entries(doc)) {
@@ -130,6 +137,8 @@ function loadDocumentTemplates() {
           doc[k] = utils.mergeObject(v, doc.templates?.[templateKey] ?? {});
         }
         delete v.templates;
+
+        if (isItem) utils.mergeObject(doc[k], getItemMissingData());
       }
     }
 

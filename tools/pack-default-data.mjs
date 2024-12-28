@@ -178,3 +178,10 @@ export function getTokenDefaultData() {
     },
   };
 }
+
+export function getItemMissingData() {
+  return {
+    showInCombat: false,
+    showInQuickbar: false,
+  };
+}
