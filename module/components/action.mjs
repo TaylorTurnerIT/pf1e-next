@@ -176,7 +176,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         primary: new fields.BooleanField({ initial: true }),
         secondary: new fields.SchemaField({
           attackBonus: new FormulaField(),
-          damageMult: new fields.NumberField({ initial: 0.5 }),
+          damageMult: new fields.NumberField({ initial: 0.5, positive: true }),
         }),
       }),
       held: new fields.StringField({ choices: () => pf1.config.weaponHoldTypes, initial: undefined, blank: true }),
@@ -1015,6 +1015,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       collection.set(conditional.id, conditional);
     }
 
+    /** @type {Collection<pf1.components.ItemConditional>} */
     this.conditionals = collection;
   }
 
