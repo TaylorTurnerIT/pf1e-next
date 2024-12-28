@@ -688,7 +688,6 @@ items:
       price: 320
       properties:
         fin: true
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 142, 148
@@ -761,8 +760,6 @@ items:
         base:
           value: steel
       price: 375
-      showInCombat: false
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 143, 147

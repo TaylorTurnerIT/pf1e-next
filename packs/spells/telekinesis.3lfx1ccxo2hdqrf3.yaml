@@ -130,7 +130,6 @@ system:
       wizard: 5
   level: 5
   school: trs
-  showInCombat: false
   sources:
     - id: PZO1110
       pages: '357'

@@ -75,7 +75,6 @@ system:
   materials:
     value: a piece of the creature whose form you plan to assume
   school: trs
-  showInCombat: false
   sources:
     - id: PZO1110
       pages: '247'

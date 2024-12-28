@@ -658,7 +658,6 @@ items:
           bonus on attack rolls made with thrown splash
           weapons.</p><p><strong>Normal</strong>: You take a -4 penalty on
           attack rolls made with an improvised weapon.</p>
-      showInCombat: false
       sources:
         - id: PZO1110
           pages: '135'
@@ -753,8 +752,6 @@ items:
         base:
           value: steel
       price: 35
-      showInCombat: false
-      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -881,7 +878,6 @@ items:
       properties:
         fin: true
       quantity: 2
-      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110

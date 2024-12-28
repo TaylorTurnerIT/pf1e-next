@@ -21,8 +21,8 @@ system:
       type: morale
   description:
     instructions: >-
-      <p>Set item level to caster level and limited uses to your current remaining HP when casting
-      the spell.</p>
+      <p>Set item level to caster level and limited uses to your current
+      remaining HP when casting the spell.</p>
     value: >-
       <p><strong>Source</strong>:
       @UUID[Compendium.pf1.spells.Item.g09p4w3w8enp5tki]{Blood
@@ -33,7 +33,6 @@ system:
     units: round
     value: '@item.level'
   level: 5
-  showInQuickbar: false
   sources:
     - id: PZO9413
       pages: '28'
