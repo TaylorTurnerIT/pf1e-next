@@ -287,6 +287,7 @@ items:
       price: 10
       properties:
         fin: true
+      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -357,6 +358,7 @@ items:
         base:
           value: steel
       price: 30
+      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110

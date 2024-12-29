@@ -607,6 +607,7 @@ items:
           value: steel
       price: 1
       quantity: 2
+      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 142, 148

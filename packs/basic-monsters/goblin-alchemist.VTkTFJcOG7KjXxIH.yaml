@@ -752,6 +752,7 @@ items:
         base:
           value: steel
       price: 35
+      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -878,6 +879,7 @@ items:
       properties:
         fin: true
       quantity: 2
+      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110

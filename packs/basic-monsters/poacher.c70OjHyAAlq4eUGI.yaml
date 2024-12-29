@@ -1043,6 +1043,7 @@ items:
         base:
           value: steel
       price: 350
+      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 142, 145
@@ -1141,6 +1142,7 @@ items:
       price: 306
       properties:
         fin: true
+      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: '142'
