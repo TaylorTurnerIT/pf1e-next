@@ -4,14 +4,24 @@ _stats:
   coreVersion: '12.331'
 author: 61klraqiWb97OOLa
 command: >-
+  /**
+   * Actor Social Information
+   *
+   * Only PC and NPC actors are supported.
+   */
+
   // CONFIGURATION
 
   // Leave the actorNames array empty to guess the players
 
   // Example actorNames: `actorNames: ["Bob", "John"],`
 
+  // actorIds is alternative to avoid problems with name conflicts, much like
+  names it is array of ID strings
+
   const c = {
     actorNames: [],
+    actorIds: [],
   };
 
   // END CONFIGURATION
@@ -19,77 +29,101 @@ command: >-
 
   const tokens = canvas.tokens.controlled;
 
+  /** @type {ActorPF[]} */
+
   let actors = tokens.map(o => o.actor);
-  if (!actors.length && c.actorNames.length) actors = game.actors.entities.filter(o => c.actorNames.includes(o.name));
-  if (!actors.length) actors = game.actors.entities.filter(o => o.isPC && o.isOwner);
-  actors = actors.filter(o => o.isOwner);
-  actors = actors.filter(o => o.type === "npc" || o.type === "character");
 
-  if (!actors.length) ui.notifications.warn("No applicable actor(s) found");
+  if (!actors.length && c.actorNames.length)
+    actors = c.actorNames.map(name => game.actors.getName(name));
+  if (!actors.length && c.actorIds.length)
+    actors = c.actorIds.map(id => game.actors.get(id));
+  if (!actors.length)
+    actors = game.actors.filter(o => o.isPC && o.isOwner);
 
-  else {
-    const msg = `Choose the information you want to show for the following actor(s): <b>${actors.map(o => o.name).join("</b>, <b>")}</b>`;
-    
-    new Dialog({
-      title: "Show Actor Information",
-      content: `<p>${msg}</p>`,
-      buttons: {
-        fort: {
-          label: "Social Defenses",
-          callback: () => {
-            let c = "";
-            // Add demoralize DC
-            c += `<table><thead><tr><td colspan="2">Demoralize (Intimidate)</td><tr><td>Character</td><td>DC</td></thead><tbody>`;
-            for (let a of actors) {
-              const rollData = a.getRollData({ forceRefresh: false });
-              const dc = 10 + rollData.attributes.hd.total + rollData.abilities.wis.mod;
-              c += `<tr><td>${a.name}</td><td>${dc}</td></tr>`;
-            }
-            c += "</tbody></table>";
+  actors = actors.filter(o => o.isOwner && ["npc",
+  "character"].includes(o.type));
 
-            // Add feint DC
-            c += `<table><thead><tr><td colspan="2">Feint (Bluff)</td><tr><td>Character</td><td>DC</td></thead><tbody>`;
-            for (let a of actors) {
-              const rollData = a.getRollData({ forceRefresh: false });
-              const dc1 = 10 + rollData.attributes.hd.total + rollData.abilities.wis.mod;
-              const dc2 = rollData.skills.sen.rank > 0 ? 10 + rollData.skills.sen.mod : dc1;
-              c += `<tr><td>${a.name}</td><td>${Math.max(dc1, dc2)}</td></tr>`;
-            }
-            c += "</tbody></table>";
 
-            // Add diplomacy DCs
-            c += `<table><thead><tr><td colspan="2">Diplomacy</td></tr><tr><td>Character</td><td>DC Adjustment</td></tr></thead><tbody>`;
-            for (let a of actors) {
-              const rollData = a.getRollData({ forceRefresh: false });
-              c += `<tr><td>${a.name}</td><td>${rollData.abilities.cha.mod > -1 ? `+${rollData.abilities.cha.mod}` : rollData.abilities.cha.mod}</td></tr>`;
-            }
-            c += "</tbody></table>";
+  if (!actors.length) return void ui.notifications.warn("No applicable actor(s)
+  found");
 
-            // Add Knowledge DC
-            let npcCount = actors.filter(a => a.type === "npc").length;
-            if(npcCount > 0) {
-              c += `<table><thead><tr><td colspan="3">Knowledge (NPCs only)</td></tr><tr><td colspan="2">Character</td><td>DC Adjustment</td></thead><tbody>`;
-              for (let a of actors) {
-                if(a.type !== "npc") continue;
-                const rollData = a.getRollData({ forceRefresh: false });
-                const cr = rollData.details.cr.total;
-                c += `<tr><td colspan="2">${a.name}</td><td>+${cr}</td></tr>`;
-              }
-              c += "</tbody></table>";
-            }
 
-            // Render chat message
-            let messageData = {
-              content: c,
-              type: CONST.CHAT_MESSAGE_TYPES.OTHER,
-            };
-            messageData = ChatMessage.applyRollMode(messageData, game.settings.get("core", "rollMode"));
-            ChatMessage.create(messageData);
-          },
-        },
-      },
-    }).render(true);
+  const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always"
+  }).format;
+
+
+  let content = "";
+
+  // Add demoralize DC
+
+  content += `<table><thead><tr><td colspan="2">Demoralize
+  (Intimidate)</td><tr><td>Character</td><td>DC</td></thead><tbody>`;
+
+  for (let a of actors) {
+    const hd = a.system.attributes.hd.total;
+    const wis = a.system.abilities.wis.mod || 0;
+    const dc = 10 + hd + wis;
+    content += `<tr><td>${a.name}</td><td>${dc}</td></tr>`;
   }
+
+  content += "</tbody></table>";
+
+
+  // Add feint DC
+
+  content += `<table><thead><tr><td colspan="2">Feint
+  (Bluff)</td><tr><td>Character</td><td>DC</td></thead><tbody>`;
+
+  for (const a of actors) {
+    const bab = a.system.attributes.bab.total;
+    const wis = a.system.abilities.wis.mod || 0;
+    const dc1 = 10 + bab + wis;
+    const sen = a.getSkillInfo("sen");
+    const dc2 = 10 + sen.mod;
+    content += `<tr><td>${a.name}</td><td>${Math.max(dc1, dc2)}</td></tr>`;
+  }
+
+  content += "</tbody></table>";
+
+
+  // Add diplomacy DCs
+
+  content += `<table><thead><tr><td
+  colspan="2">Diplomacy</td></tr><tr><td>Character</td><td>DC
+  Adjustment</td></tr></thead><tbody>`;
+
+  for (const a of actors) {
+    const cha = a.system.abilities.cha.mod || 0;
+    content += `<tr><td>${a.name}</td><td>${formatter(cha)}</td></tr>`;
+  }
+
+  content += "</tbody></table>";
+
+
+  // Add Knowledge DC
+
+  if (actors.some(a => a.type === "npc")) {
+    content += `<table><thead><tr><td colspan="3">Knowledge (NPCs only)</td></tr><tr><td colspan="2">Character</td><td>DC Adjustment</td></thead><tbody>`;
+    for (const a of actors) {
+      if (a.type !== "npc") continue;
+      const cr = a.system.details.cr.total;
+      content += `<tr><td colspan="2">${a.name}</td><td>${formatter(pf1.utils.CR.fromNumber(cr))}</td></tr>`;
+    }
+    content += "</tbody></table>";
+  }
+
+
+  // Render chat message
+
+  const messageData = {
+    content,
+    style: CONST.CHAT_MESSAGE_STYLES.OOC,
+  };
+
+
+  ChatMessage.applyRollMode(messageData, game.settings.get("core", "rollMode"));
+
+  ChatMessage.create(messageData);
 img: systems/pf1/icons/skills/red_25.jpg
 name: Show Actor Information
 scope: global
