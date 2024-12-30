@@ -506,6 +506,30 @@ export class ActorPF extends ActorBasePF {
    */
   _finalizeTraits() {}
 
+  /**
+   * Prepare creature type info
+   */
+  _prepareCreatureType() {
+    const race = this.race;
+    if (race) {
+      const creatureType = race?.system.creatureType || "humanoid";
+      this.system.traits.type = creatureType;
+      // TODO: Move quadruped to traits or system roots
+      this.system.attributes.quadruped ??= race?.system.quadruped ?? false;
+    }
+
+    const types = this.system.traits.creatureTypes?.standard;
+    if (!types?.size) return;
+
+    // Add some booleans about the types
+    this.system.traits.humanoid = types.has("humanoid");
+    this.system.traits.undead = types.has("undead");
+    this.system.traits.construct = types.has("construct");
+    this.system.traits.living = !this.system.traits.undead && !this.system.traits.construct;
+
+    // Add something from this.system.traits.creatureSubtypes ?
+  }
+
   _prepareSenses() {
     // Refresh senses
     for (const [senseId, sense] of Object.entries(this.system.traits.senses)) {
@@ -1187,17 +1211,12 @@ export class ActorPF extends ActorBasePF {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    const race = this.race;
-    if (race) {
-      const creatureType = race?.system.creatureType || "humanoid";
-      this.system.traits ??= {};
-      this.system.traits.type = creatureType;
-      this.system.traits.humanoid = creatureType === "humanoid";
-      this.system.attributes ??= {};
-      this.system.attributes.quadruped ??= race?.system.quadruped ?? false;
-    }
-
     this._finalizeTraits();
+
+    this.system.traits ??= {};
+    this.system.attributes ??= {};
+
+    this._prepareCreatureType();
 
     // Reset roll data cache
     // Some changes act wonky without this
