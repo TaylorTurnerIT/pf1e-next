@@ -1722,7 +1722,25 @@
     "Haunt": {
       "Notice": "Notice",
       "Weakness": "Weakness",
-      "Destruction": "Destruction"
+      "Destruction": "Destruction",
+      "Shape": "Shape",
+      "Template": {
+        "belligerent": "Belligerent",
+        "itemBound": "Item-bound",
+        "chained": "Chained",
+        "elusive": "Elusive",
+        "fast": "Fast",
+        "freeRoaming": "Free-roaming",
+        "increasedArea": "Increased Area",
+        "latent": "Latent",
+        "persistent": "Persistent",
+        "possessing": "Possessing",
+        "spiteful": "Spiteful",
+        "tenacious": "Tenacious",
+        "unyielding": "Unyielding",
+        "vaporous": "Vaporous",
+        "variant": "Variant"
+      }
     },
 
     "Trap": {

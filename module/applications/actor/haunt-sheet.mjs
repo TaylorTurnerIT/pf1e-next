@@ -8,14 +8,14 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
   /**
    * Define default rendering options for the NPC sheet
    *
-   * @returns {object}
+   * @returns {object} The default rendering options
    */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
       ...options,
       classes: [...options.classes, "haunt"],
-      width: 820,
+      width: 880,
       height: 700,
       tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary" }],
       scrollY: [".tab.summary"],
@@ -40,45 +40,92 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
 
   /**
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
+   *
+   * @returns {Promise<object>} The data object to render the sheet
    */
   async getData() {
     const isOwner = this.document.isOwner;
-    const data = {
+    const context = {
       owner: isOwner,
       limited: this.document.limited,
       editable: this.isEditable,
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
-      system: this.document.system,
+      system: this.actor.system,
+      measureTemplateTypes: CONFIG.MeasuredTemplate.types,
       hasHD: false,
+      fields: this.actor.system.schema.fields,
+      units: game.i18n.localize(
+        pf1.utils.getDistanceSystem() === "imperial" ? "PF1.Distance.ftShort" : "PF1.Distance.mShort"
+      ),
     };
 
-    // Challenge Rating
-    data.labels = {
-      cr: pf1.utils.CR.fromNumber(data.system.details.cr.total),
+    const rollData = this.actor.getRollData();
+    context.rollData = rollData;
+
+    // Labels
+    context.labels = {
+      cr: pf1.utils.CR.fromNumber(context.system.details.cr.total),
+      alignment: context.config.alignments[context.system.details.alignment],
     };
 
-    const notes = data.system.details?.notes?.value ?? "";
-    data.notesHTML = notes
-      ? await TextEditor.enrichHTML(notes, {
-          secrets: isOwner,
-          rollData: data.rollData,
-          relativeTo: this.actor,
-        })
-      : null;
+    const auraStrength = context.rollData.auraStrength;
+    if (auraStrength) {
+      context.labels.auraStrength = pf1.config.auraStrengths[auraStrength];
+    }
+
+    // Enrich description and notes
+    const enrichHTMLOptions = {
+      secrets: isOwner,
+      rollData: context.rollData,
+      relativeTo: this.actor,
+    };
+    const destruction = context.system.details?.destruction;
+    const pDestruction = destruction ? pf1.utils.enrichHTMLUnrolled(destruction, enrichHTMLOptions) : Promise.resolve();
+    pDestruction.then((html) => (context.destructionHTML = html));
+    const effect = context.system.details?.effect;
+    const pEffect = effect ? pf1.utils.enrichHTMLUnrolled(effect, enrichHTMLOptions) : Promise.resolve();
+    pEffect.then((html) => (context.effectHTML = html));
+    const notes = context.system.details?.notes;
+    const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
+    pNotes.then((html) => (context.notesHTML = html));
+    await Promise.all([pDestruction, pEffect, pNotes]);
 
     // The Actor and its Items
-    data.actor = this.actor;
-    data.token = this.token;
-    data.items = this.document.items
+    context.actor = this.actor;
+    context.token = this.token;
+    context.items = this.document.items
       .map((item) => this._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     // Prepare owned items
-    this._prepareItems(data);
+    this._prepareItems(context);
 
-    return data;
+    // Prepare Templates
+    const trait = context.system.templates;
+    const values = trait.total;
+
+    const pTemplates = values.reduce((arr, t) => {
+      arr.push(
+        context.config.hauntTemplates[t]
+          ? TextEditor.enrichHTML(`@UUID[${context.config.hauntTemplates[t].uuid}]`)
+          : TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
+      );
+      return arr;
+    }, []);
+    const templateLinks = await Promise.all(pTemplates);
+    trait.selected = await values.reduce((obj, t, index) => {
+      const link = templateLinks[index];
+      obj[t] = {
+        name: context.config.hauntTemplateLabels[t] || t,
+        link,
+        broken: link === t,
+      };
+
+      return obj;
+    }, {});
+    return context;
   }
 
   /**
@@ -86,6 +133,8 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
+   * @override
+   * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
     const actor = this.actor;
@@ -105,7 +154,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     let notes;
 
     const re = /^(?<id>[\w-]+)(?:\.(?<detail>.*))?$/.exec(fullId);
-    const { id, detail } = re?.groups ?? {};
+    const { id } = re?.groups ?? {};
 
     switch (id) {
       case "cl":
@@ -136,9 +185,10 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
   /**
    * Organize and classify Owned Items - We just need attacks
    *
-   * @param context
+   * @param {object} context - The data object to render the sheet
    * @private
    * @override
+   * @returns {void}
    */
   _prepareItems(context) {
     const attacks = context.items.filter((i) => i.type === "attack");
@@ -157,5 +207,17 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     }
 
     context.attacks = attackSections;
+  }
+
+  _updateObject(event, formData) {
+    formData = foundry.utils.expandObject(formData);
+
+    // Convert distances back to backend imperial format
+    const value = formData.system.details.area?.size;
+    if (Number.isFinite(value)) {
+      formData.system.details.area.size = pf1.utils.convertDistanceBack(value)[0];
+    }
+
+    return super._updateObject(event, formData);
   }
 }

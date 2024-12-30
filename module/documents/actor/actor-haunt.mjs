@@ -3,6 +3,8 @@ import { applyChanges } from "./utils/apply-changes.mjs";
 
 export class ActorHauntPF extends ActorPF {
   prepareBaseData() {
+    this._resetInherentTotals();
+
     this.changeFlags = {};
     /** @type {Record<string, SourceInfo>} */
     this.sourceInfo = {};
@@ -64,8 +66,18 @@ export class ActorHauntPF extends ActorPF {
     this.system.skills ??= {};
     this.sourceDetails = {};
 
-    //  Init resources structure
+    // Init resources structure
     this.system.resources ??= {};
+
+    // Handle Health
+    this.system.attributes.hp.max = this.system.attributes.hp.base;
+  }
+
+  _getInherentTotalsKeys() {
+    return {
+      "details.carryCapacity.bonus.total": 0,
+      "details.carryCapacity.multiplier.total": 0,
+    };
   }
 
   /**
@@ -84,8 +96,8 @@ export class ActorHauntPF extends ActorPF {
 
     applyChanges(this);
 
+    this._prepareTemplates();
     this._prepareCR();
-
     this.prepareHealth();
 
     // Setup links
@@ -134,7 +146,7 @@ export class ActorHauntPF extends ActorPF {
     // Return cached data, if applicable
     const skipRefresh = !options.refresh && this._rollData && options.cache;
 
-    const result = { ...(skipRefresh ? this._rollData : foundry.utils.deepClone(this.system)) };
+    const result = { ...(skipRefresh ? this._rollData : pf1.utils.deepClone(this.system)) };
 
     // Clear certain fields if not refreshing
     if (skipRefresh) {
@@ -156,6 +168,9 @@ export class ActorHauntPF extends ActorPF {
 
     // Caster Level
     result.cl = result.details.cl;
+
+    // Aura strength
+    result.auraStrength = this.auraStrength;
 
     // Return cached data, if applicable
     if (skipRefresh) return result;
@@ -187,8 +202,24 @@ export class ActorHauntPF extends ActorPF {
   }
 
   _prepareCR() {
+    // Gather CR Offset
+    let crOffset = 0;
+    for (const key of this.system.templates.base) {
+      const crDetail = pf1.config.hauntTemplates[key];
+      if (!crDetail) continue;
+      crOffset += crDetail.cr;
+
+      // Check for bonus CR - this is a special case for when a template's
+      // CR bonus is increased by the existence of a template with a specific tag.
+      // In 1PP, this is only used for the "Elusive" template when "Persistent" is also applied.
+      const crBonusTag = crDetail.crBonusTag;
+      if (crBonusTag && this.system.templates.base.includes(crBonusTag)) {
+        crOffset += crDetail.crBonus;
+      }
+    }
+
     // Reset CR
-    foundry.utils.setProperty(this.system, "details.cr.total", this.system.details?.cr?.base ?? 0);
+    this.system.details.cr.total = this.system.details.cr.base + crOffset;
 
     // Reset experience value
     let newXP = 0;
@@ -201,10 +232,57 @@ export class ActorHauntPF extends ActorPF {
     foundry.utils.setProperty(this.system, "details.xp.value", newXP);
   }
 
+  /**
+   * Aura strength as number from 0 to 4.
+   *
+   * @see {@link pf1.config.auraStrengths}
+   *
+   * @type {number}
+   */
+  get auraStrength() {
+    const cl = this.system.details.cl || 0;
+    if (cl < 1) {
+      return 0;
+    } else if (cl < 6) {
+      return 1;
+    } else if (cl < 12) {
+      return 2;
+    } else if (cl < 21) {
+      return 3;
+    }
+    return 4;
+  }
+
   /** @inheritDoc */
   getInitiativeOptions() {
     return {
       check: false,
     };
+  }
+
+  _prepareTemplates() {
+    const templates = this.system.templates ?? {};
+    const key = "templates";
+    const labels = pf1.config.hauntTemplateLabels;
+    const template = {
+      base: templates,
+      custom: new Set(),
+      standard: new Set(),
+      get total() {
+        return this.standard.union(this.custom);
+      },
+      get names() {
+        return [...this.standard.map((t) => labels[t] || t), ...this.custom];
+      },
+    };
+
+    this.system[key] = template;
+
+    if (Array.isArray(template.base)) {
+      for (const c of template.base) {
+        if (labels[c]) template.standard.add(c);
+        else template.custom.add(c);
+      }
+    }
   }
 }

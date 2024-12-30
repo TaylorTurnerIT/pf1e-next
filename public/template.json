@@ -757,33 +757,6 @@
     "npc": {
       "templates": ["common", "notes", "cr"]
     },
-    "haunt": {
-      "templates": ["notes", "cr"],
-      "attributes": {
-        "hp": {
-          "value": 0,
-          "max": 0
-        },
-        "init": {
-          "value": 10
-        }
-      },
-      "traits": {
-        "size": "med"
-      },
-      "details": {
-        "alignment": "",
-        "area": "",
-        "aura": "",
-        "cl": 0,
-        "notice": "",
-        "weakness": "",
-        "reset": "",
-        "trigger": "",
-        "effect": "",
-        "destruction": ""
-      }
-    },
     "trap": {
       "templates": ["notes", "cr"],
       "details": {

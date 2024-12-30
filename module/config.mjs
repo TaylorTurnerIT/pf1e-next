@@ -696,6 +696,95 @@ export const vehicleMaterials = /** @type {const} */ ({
 });
 
 /**
+ * Haunt templates with CR and journal link
+ */
+export const hauntTemplates = /** @type {const} */ ({
+  belligerent: {
+    cr: 3,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.ViD7x7D2AEIUp2dQ",
+  },
+  itemBound: {
+    cr: -1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.GgK76mqrJm8iPitI",
+  },
+  chained: {
+    cr: -1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.xRk4w3d0k9a3XfoR",
+  },
+  elusive: {
+    cr: 1,
+    crBonus: 1,
+    crBonusTag: "persistent",
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.FeZDtjPSyxxqtvSP",
+  },
+  fast: {
+    cr: 2,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.gOUBR4eNOqKZrQbe",
+  },
+  freeRoaming: {
+    cr: 1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.70TeCwEEWNTqet9j",
+  },
+  increasedArea: {
+    cr: 1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.7bujYFyTIngbWcC7",
+  },
+  latent: {
+    cr: 0,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.LBvgVviZKigP49TT",
+  },
+  persistent: {
+    cr: 2,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.UJplPnsAXORwc0wG",
+  },
+  possessing: {
+    cr: 1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.POoYy22lWnkNtlrG",
+  },
+  spiteful: {
+    cr: 1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.bt61t3hOagcnoXzF",
+  },
+  tenacious: {
+    cr: 1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.NQsW2HGccyOeVFt0",
+  },
+  unyielding: {
+    cr: 2,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.F9mLugVUBaIUtU0g",
+  },
+  vaporous: {
+    cr: 1,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.eEur8JYjiDBCcpv6",
+  },
+  variant: {
+    cr: 0,
+    uuid: "Compendium.pf1.pf1e-rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.wo4WlQIj0hd4zYgn",
+  },
+});
+
+/**
+ * Haunt template labels
+ */
+export const hauntTemplateLabels = /** @type {const} */ ({
+  belligerent: "PF1.Haunt.Template.belligerent",
+  itemBound: "PF1.Haunt.Template.itemBound",
+  chained: "PF1.Haunt.Template.chained",
+  elusive: "PF1.Haunt.Template.elusive",
+  fast: "PF1.Haunt.Template.fast",
+  freeRoaming: "PF1.Haunt.Template.freeRoaming",
+  increasedArea: "PF1.Haunt.Template.increasedArea",
+  latent: "PF1.Haunt.Template.latent",
+  persistent: "PF1.Haunt.Template.persistent",
+  possessing: "PF1.Haunt.Template.possessing",
+  spiteful: "PF1.Haunt.Template.spiteful",
+  tenacious: "PF1.Haunt.Template.tenacious",
+  unyielding: "PF1.Haunt.Template.unyielding",
+  vaporous: "PF1.Haunt.Template.vaporous",
+  variant: "PF1.Haunt.Template.variant",
+});
+
+/**
  * The possible options for a creature's flight maneuverability
  */
 export const flyManeuverabilities = /** @type {const} */ ({
