@@ -67,21 +67,17 @@ export class ItemPF extends ItemBasePF {
     subtypeName: false,
   });
 
-  /**
-   * @internal
-   * @override
-   * @param {object} data - Creation data
-   * @param {object} context - Context
-   * @param {User} user - Triggering user
-   */
+  /** @inheritDoc */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
 
     // Ensure unique Change IDs
     const actor = this.actor;
     if (actor && data?.system?.changes?.length > 0) {
+      /** @type {Array<ItemChange>} */
       const changes = data.system.changes;
 
+      /** @type {Set<string>} */
       let ids = new Set();
       while (ids.size < changes.length) ids.add(foundry.utils.randomID(8));
       ids = Array.from(ids);

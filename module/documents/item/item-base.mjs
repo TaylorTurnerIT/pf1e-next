@@ -93,14 +93,19 @@ export class ItemBasePF extends Item {
     await super._onCreateOperation(documents, operation, user);
 
     if (!user.isSelf) return;
-    const actor = operation.parent;
-    if (!(actor instanceof Actor || actor instanceof ActorDelta)) return;
+
+    // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
+    /** @type {Actor} */
+    const actor = operation.parent?.syntheticActor ?? operation.parent;
+    if (!(actor instanceof Actor)) return;
 
     // Create spellbook if the class has spellcasting defined
     const promises = [];
+
     for (const item of documents) {
       // Creation data
       const data = operation.data.find((i) => i._id === item.id);
+      if (!data) continue; // Shouldn't happen
 
       // Class added
       switch (item.type) {
@@ -169,15 +174,18 @@ export class ItemBasePF extends Item {
   static async _onUpdateOperation(documents, operation, user) {
     await super._onUpdateOperation(documents, operation, user);
 
-    if (!user.isSelf) return;
-    const actor = operation.parent;
-    if (!(actor instanceof Actor)) return;
+    if (!user.isSelf) return void console.log("I did not do this!");
+
+    // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
+    /** @type {Actor} */
+    const actor = operation.parent?.syntheticActor ?? operation.parent;
+    if (!(actor instanceof Actor)) return void console.log("No actor!!");
 
     const promises = [];
 
     for (const item of documents) {
       const changed = operation.updates.find((i) => i._id === item.id);
-      if (!changed) continue;
+      if (!changed) continue; // Shouldn't happen
 
       switch (item.type) {
         case "class": {
@@ -223,7 +231,10 @@ export class ItemBasePF extends Item {
     await super._onDeleteOperation(documents, operation, user);
 
     if (!user.isSelf) return;
-    const actor = operation.parent;
+
+    // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
+    /** @type {Actor} */
+    const actor = operation.parent?.syntheticActor ?? operation.parent;
     if (!(actor instanceof Actor)) return;
 
     const promises = [];
