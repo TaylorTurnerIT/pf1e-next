@@ -1745,6 +1745,7 @@
         "Air": "Air"
       },
       "OccupiedSpace": "Occupied Space",
+      "CurrentSpeed": "Current Speed",
       "MaximumSpeed": "Maximum Speed",
       "Acceleration": "Acceleration",
       "Propulsion": "Propulsion",
@@ -1753,7 +1754,18 @@
       "DrivingDevice": "Driving Device",
       "DrivingSpace": "Driving Space",
       "Crew": "Crew",
-      "Decks": "Decks"
+      "Decks": "Decks",
+      "SelectDriver": "Select a Driver",
+      "DriverSkill": "Driver Skill",
+      "DriverSkillBonus": "Driver Skill Bonus",
+      "Passengers": "Passengers",
+      "ACStoppedMotion": "Stopped",
+      "CMDStoppedMotion": "CMD (Stopped)",
+      "Cargo": "Cargo",
+      "Metal": "Metal",
+      "MagicallyHardened": "Magically Hardened",
+      "Squares": "Squares",
+      "Full": "Full"
     },
 
     "CombatInfo_Header": "Combat",
@@ -2516,6 +2528,7 @@
     "SelectSpecific": "Select {specifier}",
     "Drink": "Drink",
     "Properties": "Properties",
+    "Driving": "Driving",
 
     "Migration": {
       "Start": "Applying PF1 System Migration for version {version}. Please stand by.",
@@ -2860,6 +2873,10 @@
         "Title": "Split item: {name}",
         "Keep": "Keep",
         "Split": "Split"
+      },
+      "VehicleSave": {
+        "Title": "Select save type",
+        "Message": "Select the type of save to make."
       }
     },
 

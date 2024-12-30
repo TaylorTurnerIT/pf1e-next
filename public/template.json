@@ -757,61 +757,6 @@
     "npc": {
       "templates": ["common", "notes", "cr"]
     },
-    "vehicle": {
-      "templates": ["notes"],
-      "abilities": {
-        "str": {
-          "value": 10
-        }
-      },
-      "attributes": {
-        "hp": {
-          "value": 0,
-          "max": 0
-        },
-        "init": {
-          "value": 0
-        },
-        "savingThrows": {
-          "save": {
-            "base": 0
-          }
-        },
-        "ac": {
-          "normal": {
-            "base": 0
-          }
-        },
-        "cmd": {
-          "value": 0
-        }
-      },
-      "details": {
-        "carryCapacity": {},
-        "acceleration": 0,
-        "cost": 0,
-        "crew": 0,
-        "decks": 1,
-        "description": "",
-        "drivingCheck": "",
-        "drivingDevice": "",
-        "drivingSpace": "",
-        "forwardFacing": "",
-        "hardness": 0,
-        "maxSpeed": 0,
-        "propulsion": ""
-      },
-      "traits": {
-        "size": "lg",
-        "type": "land"
-      },
-      "currency": {
-        "pp": 0,
-        "gp": 0,
-        "sp": 0,
-        "cp": 0
-      }
-    },
     "haunt": {
       "templates": ["notes", "cr"],
       "attributes": {

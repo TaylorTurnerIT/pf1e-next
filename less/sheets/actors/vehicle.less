@@ -3,35 +3,6 @@
   min-height: 650px;
 
   form {
-    .tab.summary {
-      overflow: hidden scroll;
-      .scrollbar();
-
-      .defenses,
-      .capacity,
-      .driving,
-      .combat,
-      .health {
-        display: flex;
-        flex-flow: row wrap;
-
-        h3 {
-          flex: 1 100%;
-        }
-      }
-
-      .capacity,
-      .driving,
-      .combat {
-        gap: 3px;
-      }
-
-      .health,
-      .defenses {
-        gap: 1px 3px;
-      }
-    }
-
     > header {
       display: flex;
       flex-flow: row;
@@ -63,6 +34,20 @@
           height: 30px;
           white-space: nowrap;
           gap: 3px;
+
+          label {
+            min-width: 35%;
+          }
+
+          input {
+            width: 64%;
+            text-align: center;
+          }
+
+          select {
+            width: 100%;
+            text-align: center;
+          }
         }
       }
 
@@ -71,8 +56,97 @@
       }
     }
 
+    .tab.summary {
+      overflow: hidden auto;
+      .scrollbar();
+
+      .defenses,
+      .combat,
+      .health,
+      .crew,
+      .driving {
+        display: flex;
+        flex-flow: row wrap;
+        gap: 1px 3px;
+
+        h3 {
+          flex: 1 100%;
+        }
+      }
+
+      .driving {
+        flex-flow: column nowrap;
+      }
+
+      .crew {
+        padding-left: 3px;
+      }
+
+      .driver {
+        padding-bottom: 2px;
+        gap: 1px 5px;
+      }
+
+      .driver-info {
+        flex-flow: nowrap;
+        padding-left: 3px;
+
+        img {
+          flex: 0 0 32px;
+          width: 32px;
+          border: none;
+        }
+
+        h3 {
+          padding-left: 5px;
+          border: unset;
+        }
+      }
+
+      .driver-skill {
+        padding-left: 5px;
+        padding-right: 5px;
+
+        select {
+          text-align: center;
+        }
+      }
+
+      .driving-info,
+      .capacity {
+        display: flex;
+        flex: 1;
+        gap: 3px;
+
+        h3 {
+          flex: 1 100%;
+        }
+      }
+
+      .combat-attacks {
+        height: 20%;
+      }
+    }
+
     .item-detail.item-type {
       flex: 0 0 100px;
+    }
+
+    .tab.actor-description {
+      overflow: hidden scroll;
+      scrollbar-width: thin;
+      scrollbar-color: var(--pf1-scrollbar-handle) var(--pf1-scrollbar-background);
+    }
+
+    .tab.actor-description,
+    .tab.actor-notes {
+      width: 100%;
+      flex-flow: column;
+
+      .editor {
+        --menu-background: rgba(0, 0, 0, 0.1);
+        --color-control-bg: #d9d8c8;
+      }
     }
   }
 }

@@ -334,6 +334,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "will":
       result.push("system.attributes.savingThrows.will.total");
       break;
+    case "vehicleSave":
+      result.push("system.attributes.savingThrows.save.total");
+      break;
     case "skills":
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;

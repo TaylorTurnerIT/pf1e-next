@@ -116,6 +116,8 @@ Hooks.once("init", function () {
     trap: documents.actor.ActorTrapPF,
     vehicle: documents.actor.ActorVehiclePF,
   };
+  CONFIG.Actor.dataModels.vehicle = models.actor.VehicleModel;
+
   CONFIG.Item.documentClass = ItemPFProxy;
   CONFIG.Item.documentClasses = {
     attack: documents.item.ItemAttackPF,
@@ -513,6 +515,7 @@ Hooks.once("i18nInit", function () {
     "contextNoteTargets",
     "contextNoteCategories",
     "ageCategories",
+    "vehicleMaterials",
   ];
   for (const l of localizeLabels) {
     for (const [k, v] of Object.entries(pf1.config[l])) {

@@ -672,6 +672,29 @@ export const vehicles = /** @type {const} */ ({
   },
 });
 
+export const vehicleMaterials = /** @type {const} */ ({
+  leather: {
+    label: "PF1.Materials.Types.leather",
+    hp: 10,
+    hardness: 0,
+  },
+  wood: {
+    label: "PF1.Materials.Types.wood",
+    hp: 15,
+    hardness: 5,
+  },
+  stone: {
+    label: "PF1.Materials.Types.stone",
+    hp: 20,
+    hardness: 8,
+  },
+  metal: {
+    label: "PF1.Vehicles.Metal",
+    hp: 20,
+    hardness: 10,
+  },
+});
+
 /**
  * The possible options for a creature's flight maneuverability
  */
