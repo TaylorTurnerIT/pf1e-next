@@ -3,7 +3,7 @@
  *
  * Built from a simple string array in source data.
  */
-export type TraitData = {
+interface TraitData {
   /**
    * Base data
    */
@@ -28,4 +28,4 @@ export type TraitData = {
    * Human readable names, if available.
    */
   readonly names: string[];
-};
+}

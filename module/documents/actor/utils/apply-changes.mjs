@@ -115,7 +115,7 @@ function createOverride() {
 }
 
 const getSortChangePriority = (actor) => {
-  /** @type {[string, {sort: number}][]}*/
+  /** @type {[string, {sort: number}][]} */
   const skillTargets = actor._skillTargets.map((target, index) => [target, { sort: 76000 + index * 10 }]);
   const buffTargets = Object.entries(pf1.config.buffTargets);
   const targets = [...skillTargets, ...buffTargets]

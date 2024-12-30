@@ -11,13 +11,13 @@ interface RechargeActorItemsOptions
 /**
  * Raw skill data saved in actor.system.skills
  */
-export type SkillData = {
-  ability: "str" | "dex" | "con" | "wis" | "int" | "cha";
+interface SkillData {
+  ability: keyof typeof pf1.config.abilities;
 
-  /** Whether or not Armor Check Penalty applies to this skill */
+  /** Whether Armor Check Penalty applies */
   acp: boolean;
 
-  /** Whether or not this a background skill for the option Background Skills rule */
+  /** Whether or not this a background skill for the optional Background Skills rule */
   background?: boolean;
 
   /** Whether or not this is a class skill */
@@ -26,13 +26,18 @@ export type SkillData = {
   /** Whether or not this is a custom skill */
   custom?: boolean;
 
-  /** Compendium UID for this skill */
+  /** Compendium UUID */
   journal?: string;
 
-  /** The modifier for this skill */
+  /** Modifier */
   mod: number;
 
-  /** Name for custom and child skills. Otherwise look up via pf1.config.skills[id].name */
+  /**
+   * Name
+   *
+   * @remarks
+   * - If not present, name is looked up from {@link pf1.config.skills}
+   */
   name?: string;
 
   rank: number;
@@ -40,13 +45,15 @@ export type SkillData = {
   /** Requires training */
   rt: boolean;
 
-  subSkills?: { [key: string]: SkillData };
-};
+  subSkills?: Record<string, SkillData>;
+}
 
 /**
  * SkillInfo returned by actor.getSkillInfo()
+ *
+ * @inheritdoc
  */
-export type SkillInfo = SkillData & {
+interface SkillInfo extends SkillData {
   id: string;
 
   /**
@@ -59,12 +66,12 @@ export type SkillInfo = SkillData & {
    * Info for that parent skill, if this is a sub-skill
    */
   parentSkill?: SkillInfo;
-};
+}
 
 /**
  * Ability Score
  */
-export type AbilityScoreData = {
+interface AbilityScoreData {
   /**
    * Base value.
    */
@@ -113,12 +120,9 @@ export type AbilityScoreData = {
    * User entered value.
    */
   value: number;
-};
+}
 
 declare module "./actor-pf.mjs" {
-  /**
-   *
-   */
   interface ApplyDamageOptions {
     text: string;
     target: string;

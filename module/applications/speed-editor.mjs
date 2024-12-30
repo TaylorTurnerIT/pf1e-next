@@ -104,11 +104,11 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * Save the movement speed data back to the item
    *
    * @internal
-   * @this {DocumentSheetV2&SpeedEditor}
-   * @param {SubmitEvent} event                                     The originating form submission event
-   * @param {HTMLFormElement} form                                  The form element that was submitted
-   * @param {FormDataExtended} formData                             Processed data for the submitted form
-   * @param {{[key: string]: string|number}} formData.object        The movement speed configuration
+   * @this {SpeedEditor}
+   * @param {SubmitEvent} event - The originating form submission event
+   * @param {HTMLFormElement} form - The form element that was submitted
+   * @param {FormDataExtended} formData - Processed data for the submitted form
+   * @param {Record<string, number|string>} formData.object - The movement speed configuration
    * @returns {Promise<void>}
    */
   static async _save(event, form, formData) {

@@ -11,9 +11,6 @@ import { Spellbook, SpellRanges, SpellbookMode, SpellbookSlots } from "./utils/s
 import { VisionSharingSheet } from "module/applications/vision-sharing.mjs";
 import { Resource } from "./components/resource.mjs";
 
-/** @import { TraitData } from "@models/supporting-types.d.ts" */
-/** @import { AbilityScoreData, SkillInfo, SkillData } from "@documents/actor/actor.d.ts" */
-
 /**
  * Extend the base Actor class to implement additional game system logic.
  */
@@ -2519,7 +2516,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @param {string} skillId - Skill ID
    * @param {object} [options] - Additional options
-   * @param {{ skills: {[key: string]: SkillData}}} [options.rollData] - Roll data instance to use.
+   * @param {{ skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
    * @throws {Error} - If defined skill is not found.
    * @returns {SkillInfo} - Skill information
    */
