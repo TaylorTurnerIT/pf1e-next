@@ -141,6 +141,23 @@ export class Widget_CategorizedItemPicker extends HandlebarsApplicationMixin(App
     }, 10);
   }
 
+  /**
+   * @override
+   * @this {Widget_CategorizedItemPicker}
+   */
+  async _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+
+    // HACK: Yield so browser can render the element. Required for scrollIntoView() to function
+    // This for once is not Foundry's fault
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    // Scroll previously  selected option into view
+    this.element
+      .querySelector(".window-content .pre-selected")
+      ?.scrollIntoView({ block: "center", behaviour: "instant" });
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -193,7 +210,3 @@ export class Widget_CategorizedItemPicker extends HandlebarsApplicationMixin(App
     return super.close(...args);
   }
 }
-
-Hooks.on("renderWidget_CategorizedItemPicker", (app, html, data) => {
-  html.querySelector(".pre-select")?.scrollIntoView({ block: "nearest" });
-});
