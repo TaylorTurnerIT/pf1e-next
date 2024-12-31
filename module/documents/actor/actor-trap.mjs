@@ -68,7 +68,6 @@ export class ActorTrapPF extends ActorNPCPF {
     };
 
     this.system.skills ??= {};
-    this.sourceDetails = {};
 
     //  Init resources structure
     this.system.resources ??= {};
@@ -116,13 +115,6 @@ export class ActorTrapPF extends ActorNPCPF {
    * @override
    */
   _resetInherentTotals() {}
-
-  /**
-   * Needed to prevent unnecessary behavior in ActorPF
-   *
-   * @override
-   */
-  _setSourceDetails() {}
 
   /** @inheritDoc */
   _prepareTypeChanges(changes) {

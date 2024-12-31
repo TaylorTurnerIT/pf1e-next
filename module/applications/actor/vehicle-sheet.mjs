@@ -130,6 +130,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
+    /** @type {ActorPF} */
     const actor = this.actor,
       system = actor.system;
 
@@ -140,8 +141,6 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         return this._cache;
       },
     };
-
-    const getSource = (path) => this.actor.sourceDetails[path];
 
     const getNotes = async (context, all = true) =>
       (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false })).map((n) => n.text);
@@ -164,7 +163,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
           { path: "@attributes.hp.bonus", value: lazy.rollData.attributes.hp.bonus }
         );
 
-        sources.push({ sources: getSource("system.attributes.hp.max"), untyped: true });
+        sources.push({ sources: actor.getSourceDetails("system.attributes.hp.max"), untyped: true });
         break;
       }
       case "ac": {
@@ -179,7 +178,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         }
 
         sources.push({
-          sources: getSource(`system.attributes.ac.${detail}.total`),
+          sources: actor.getSourceDetails(`system.attributes.ac.${detail}.total`),
           untyped: true,
         });
 
@@ -202,9 +201,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         });
 
         sources.push(
-          { sources: getSource("system.attributes.attack.general") },
-          { sources: getSource("system.attributes.cmb.bonus") },
-          { sources: getSource("system.attributes.attack.shared") }
+          { sources: actor.getSourceDetails("system.attributes.attack.general") },
+          { sources: actor.getSourceDetails("system.attributes.cmb.bonus") },
+          { sources: actor.getSourceDetails("system.attributes.attack.shared") }
         );
 
         notes = [...(await getNotes("attack")), ...(await getNotes("melee")), ...(await getNotes("cmb"))];
@@ -221,7 +220,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
           { path: "@attributes.hardness.bonus", value: lazy.rollData.attributes.hardness.bonus }
         );
 
-        sources.push({ sources: getSource("system.attributes.hardness.total"), untyped: true });
+        sources.push({ sources: actor.getSourceDetails("system.attributes.hardness.total"), untyped: true });
         break;
       }
       case "save": {
@@ -239,7 +238,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         );
 
         sources.push({
-          sources: getSource(`system.attributes.savingThrows.save.total`),
+          sources: actor.getSourceDetails(`system.attributes.savingThrows.save.total`),
           untyped: true,
         });
 
@@ -247,7 +246,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         break;
       }
       case "acceleration": {
-        sources.push({ sources: getSource(`system.details.acceleration`) });
+        sources.push({ sources: actor.getSourceDetails(`system.details.acceleration`) });
 
         // Add base speed
         const speed = system.details.acceleration;
@@ -260,7 +259,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         break;
       }
       case "currentSpeed": {
-        sources.push({ sources: getSource(`system.details.currentSpeed`) });
+        sources.push({ sources: actor.getSourceDetails(`system.details.currentSpeed`) });
 
         // Add current speed
         const speed = system.details.currentSpeed;
@@ -279,7 +278,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         break;
       }
       case "maxSpeed": {
-        sources.push({ sources: getSource(`system.details.maxSpeed`) });
+        sources.push({ sources: actor.getSourceDetails(`system.details.maxSpeed`) });
 
         // Add base speed
         const speed = system.details.maxSpeed;

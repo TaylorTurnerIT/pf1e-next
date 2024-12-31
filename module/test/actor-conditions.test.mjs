@@ -1,5 +1,12 @@
 import { createTestActor } from "./actor-utils.mjs";
 
+/**
+ * @param {string} name
+ * @param {number} value
+ * @param {string} modifier
+ */
+const createSourceInfo = (name, value, modifier) => ({ name, value, modifier });
+
 export const registerActorConditionsTests = () => {
   // ---------------------------------- //
   // Actor stats                        //
@@ -19,7 +26,7 @@ export const registerActorConditionsTests = () => {
         await actor.delete();
       });
 
-      const shakenCondition = /** @type {const} */ ({ name: "Shaken", value: -2, type: "untyped" });
+      const shakenCondition = createSourceInfo("Shaken", -2, "untyped");
 
       // ---------------------------------- //
       // Shaken                             //
@@ -39,21 +46,21 @@ export const registerActorConditionsTests = () => {
         describe("lowered saving throws", function () {
           it("lowered Fortitude", function () {
             expect(actor.system.attributes.savingThrows.fort.total).to.equal(1);
-            expect(actor.sourceDetails["system.attributes.savingThrows.fort.total"])
+            expect(actor.getSourceDetails("system.attributes.savingThrows.fort.total"))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           });
 
           it("lowered Reflex", function () {
             expect(actor.system.attributes.savingThrows.ref.total).to.equal(0);
-            expect(actor.sourceDetails["system.attributes.savingThrows.ref.total"])
+            expect(actor.getSourceDetails("system.attributes.savingThrows.ref.total"))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           });
 
           it("lowered Will", function () {
             expect(actor.system.attributes.savingThrows.will.total).to.equal(0);
-            expect(actor.sourceDetails["system.attributes.savingThrows.will.total"])
+            expect(actor.getSourceDetails("system.attributes.savingThrows.will.total"))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           });
@@ -61,7 +68,7 @@ export const registerActorConditionsTests = () => {
 
         it("lowered attack", function () {
           expect(actor.system.attributes.attack.general).to.equal(-2);
-          expect(actor.sourceDetails["system.attributes.attack.general"])
+          expect(actor.getSourceDetails("system.attributes.attack.general"))
             .to.be.an("array")
             .that.deep.includes(shakenCondition);
         });
@@ -73,7 +80,7 @@ export const registerActorConditionsTests = () => {
             ["umd", 1],
           ]) {
             expect(actor.system.skills[skill].mod).to.equal(value);
-            expect(actor.sourceDetails[`system.skills.${skill}.mod`])
+            expect(actor.getSourceDetails(`system.skills.${skill}.mod`))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           }
@@ -82,7 +89,7 @@ export const registerActorConditionsTests = () => {
         it("lowered ability checks", function () {
           for (const ability of Object.keys(pf1.config.abilities)) {
             expect(actor.system.abilities[ability].checkMod).to.equal(-2);
-            expect(actor.sourceDetails[`system.abilities.${ability}.checkMod`])
+            expect(actor.getSourceDetails(`system.abilities.${ability}.checkMod`))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           }
@@ -100,7 +107,7 @@ export const registerActorConditionsTests = () => {
           await actor.setCondition("sickened", false);
         });
 
-        const sickenedCondition = /** @type {const} */ ({ name: "Sickened", value: -2, type: "untyped" });
+        const sickenedCondition = createSourceInfo("Sickened", -2, "untyped");
 
         it("can be enabled", async function () {
           expect(actor.statuses.has("sickened")).to.be.true;
@@ -109,21 +116,21 @@ export const registerActorConditionsTests = () => {
         describe("lowered saving throws", function () {
           it("lowered Fortitude", function () {
             expect(actor.system.attributes.savingThrows.fort.total).to.equal(1);
-            expect(actor.sourceDetails["system.attributes.savingThrows.fort.total"])
+            expect(actor.getSourceDetails("system.attributes.savingThrows.fort.total"))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           });
 
           it("lowered Reflex", function () {
             expect(actor.system.attributes.savingThrows.ref.total).to.equal(0);
-            expect(actor.sourceDetails["system.attributes.savingThrows.ref.total"])
+            expect(actor.getSourceDetails("system.attributes.savingThrows.ref.total"))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           });
 
           it("lowered Will", function () {
             expect(actor.system.attributes.savingThrows.will.total).to.equal(0);
-            expect(actor.sourceDetails["system.attributes.savingThrows.will.total"])
+            expect(actor.getSourceDetails("system.attributes.savingThrows.will.total"))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           });
@@ -131,14 +138,14 @@ export const registerActorConditionsTests = () => {
 
         it("lowered attack", function () {
           expect(actor.system.attributes.attack.general).to.equal(-2);
-          expect(actor.sourceDetails["system.attributes.attack.general"])
+          expect(actor.getSourceDetails("system.attributes.attack.general"))
             .to.be.an("array")
             .that.deep.includes(sickenedCondition);
         });
 
         it("lowered weapon damage", function () {
           expect(actor.system.attributes.damage.weapon).to.equal(-2);
-          expect(actor.sourceDetails["system.attributes.damage.weapon"])
+          expect(actor.getSourceDetails("system.attributes.damage.weapon"))
             .to.be.an("array")
             .that.deep.includes(sickenedCondition);
         });
@@ -150,7 +157,7 @@ export const registerActorConditionsTests = () => {
             ["umd", 1],
           ]) {
             expect(actor.system.skills[skill].mod).to.equal(value);
-            expect(actor.sourceDetails[`system.skills.${skill}.mod`])
+            expect(actor.getSourceDetails(`system.skills.${skill}.mod`))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           }
@@ -159,7 +166,7 @@ export const registerActorConditionsTests = () => {
         it("lowered ability checks", function () {
           for (const ability of Object.keys(pf1.config.abilities)) {
             expect(actor.system.abilities[ability].checkMod).to.equal(-2);
-            expect(actor.sourceDetails[`system.abilities.${ability}.checkMod`])
+            expect(actor.getSourceDetails(`system.abilities.${ability}.checkMod`))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           }
@@ -213,11 +220,9 @@ export const registerActorConditionsTests = () => {
           for (const ability of ["str", "dex"]) {
             const baseModifier = pf1.utils.getAbilityModifier(actor.system.abilities[ability].value);
             expect(actor.system.abilities[ability].mod).to.equal(baseModifier - 1);
-            expect(actor.sourceDetails[`system.abilities.${ability}.penalty`]).to.be.an("array").that.deep.includes({
-              name: "Fatigued",
-              type: "untyped",
-              value: -2,
-            });
+            expect(actor.getSourceDetails(`system.abilities.${ability}.penalty`))
+              .to.be.an("array")
+              .that.deep.includes(createSourceInfo("Fatigued", -2, "untyped"));
           }
         });
 
@@ -231,11 +236,9 @@ export const registerActorConditionsTests = () => {
           for (const ability of ["str", "dex"]) {
             const baseModifier = pf1.utils.getAbilityModifier(actor.system.abilities[ability].value);
             expect(actor.system.abilities[ability].mod).to.equal(baseModifier - 3);
-            expect(actor.sourceDetails[`system.abilities.${ability}.penalty`]).to.be.an("array").that.deep.includes({
-              name: "Exhausted",
-              type: "untyped",
-              value: -6,
-            });
+            expect(actor.getSourceDetails(`system.abilities.${ability}.penalty`))
+              .to.be.an("array")
+              .that.deep.includes(createSourceInfo("Exhausted", -6, "untyped"));
           }
         });
       });

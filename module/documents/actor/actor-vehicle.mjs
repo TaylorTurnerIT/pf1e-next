@@ -16,7 +16,6 @@ export class ActorVehiclePF extends ActorPF {
 
     /** @type {Record<string, SourceInfo>} */
     this.sourceInfo = {};
-    this.sourceDetails = {};
     this.changeFlags = {};
     this.system.resources ??= {};
     const sizeMod = pf1.config.sizeMods[this.system.traits.size.base];
@@ -142,22 +141,24 @@ export class ActorVehiclePF extends ActorPF {
     this._prepareDriverData();
   }
 
-  /**
-   * Extended to add extra vehicle-specific details
-   *
-   * @augments ActorPF#_setSourceDetails
-   * @inheritDoc
-   */
-  _setSourceDetails() {
-    super._setSourceDetails();
+  /** @inheritDoc */
+  getSourceDetails(path) {
+    const sources = super.getSourceDetails(path);
+
     const baseLabel = game.i18n.localize("PF1.Base");
 
     // Add base values to certain bonuses
-    this._addSourceDetail("system.attributes.ac.normal.total", baseLabel, 10);
-    this._addSourceDetail("system.attributes.ac.touch.total", baseLabel, 10);
-    this._addSourceDetail("system.attributes.ac.stopped.total", baseLabel, 10);
-    this._addSourceDetail("system.attributes.cmd.total", baseLabel, 10);
-    this._addSourceDetail("system.attributes.cmd.stoppedTotal", baseLabel, 10);
+    if (
+      [
+        "system.attributes.ac.normal.total",
+        "system.attributes.ac.touch.total",
+        "system.attributes.ac.stopped.total",
+        "system.attributes.cmd.total",
+        "system.attributes.cmd.stoppedTotal",
+      ].includes(path)
+    ) {
+      sources.push({ name: baseLabel, value: 10 });
+    }
   }
 
   /**
@@ -223,8 +224,6 @@ export class ActorVehiclePF extends ActorPF {
       // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
       this.updateItemResources(item, { warnOnDuplicate: false });
     });
-
-    this._setSourceDetails();
   }
 
   _prepareDriverData() {

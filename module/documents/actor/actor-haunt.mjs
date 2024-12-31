@@ -64,7 +64,6 @@ export class ActorHauntPF extends ActorPF {
     this.system.attributes.attack ??= { general: 0, shared: 0 };
 
     this.system.skills ??= {};
-    this.sourceDetails = {};
 
     // Init resources structure
     this.system.resources ??= {};

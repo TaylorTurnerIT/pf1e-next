@@ -54,6 +54,23 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
     }
   }
 
+  /**
+   * Get actor type specific config
+   *
+   * @param {Actor} actor
+   * @returns {useWoundThresholds:boolean, useWoundsAndVigor:boolean}
+   */
+  getActorConfig(actor) {
+    switch (actor.type) {
+      case "character":
+        return this.variants.pc;
+      case "npc":
+        return this.variants.npc;
+      default:
+        return { useWoundThresholds: false, useWoundsAndVigor: false };
+    }
+  }
+
   static migrateData(source) {
     if (source.continuity) {
       source.continuous = source.continuity === "continuous";

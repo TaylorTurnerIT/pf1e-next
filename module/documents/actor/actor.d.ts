@@ -122,6 +122,38 @@ interface AbilityScoreData {
   value: number;
 }
 
+/**
+ * Source info chunk
+ *
+ * @todo data/handling to changes
+ */
+interface SourceInfo {
+  /**
+   * Bonus type
+   */
+  modifier: string;
+  /**
+   * Item name or other label
+   */
+  name: string;
+  /**
+   * Change operator
+   */
+  operator: "add" | "set";
+  /**
+   * Arbitrary type
+   */
+  type: string;
+  /**
+   * Change value
+   */
+  value: number;
+  /**
+   * Parent change
+   */
+  change: ItemChange;
+}
+
 declare module "./actor-pf.mjs" {
   interface ApplyDamageOptions {
     text: string;

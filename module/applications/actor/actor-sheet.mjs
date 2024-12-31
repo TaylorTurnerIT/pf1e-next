@@ -1272,8 +1272,6 @@ export class ActorSheetPF extends ActorSheet {
       },
     };
 
-    const getSource = (path) => this.actor.sourceDetails[path] ?? [];
-
     const getNotes = async (context, all = true) =>
       (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false })).map((n) => n.text);
 
@@ -1318,7 +1316,7 @@ export class ActorSheetPF extends ActorSheet {
           paths.push({ path: "@attributes.hp.base", value: hp.base });
         }
 
-        sources.push({ sources: getSource("system.attributes.hp.max"), untyped: true });
+        sources.push({ sources: actor.getSourceDetails("system.attributes.hp.max"), untyped: true });
         break;
       }
       case "vigor": {
@@ -1336,7 +1334,7 @@ export class ActorSheetPF extends ActorSheet {
         }
 
         sources.push({
-          sources: getSource("system.attributes.vigor.max"),
+          sources: actor.getSourceDetails("system.attributes.vigor.max"),
           untyped: true,
         });
         break;
@@ -1356,7 +1354,7 @@ export class ActorSheetPF extends ActorSheet {
         }
 
         sources.push({
-          sources: getSource("system.attributes.wounds.max"),
+          sources: actor.getSourceDetails("system.attributes.wounds.max"),
           untyped: true,
         });
         break;
@@ -1365,8 +1363,8 @@ export class ActorSheetPF extends ActorSheet {
         const mode = detail;
 
         sources.push(
-          { sources: getSource(`system.attributes.speed.${mode}.base`) },
-          { sources: getSource(`system.attributes.speed.${mode}.total`) }
+          { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.base`) },
+          { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.total`) }
         );
 
         // Add base speed
@@ -1409,7 +1407,7 @@ export class ActorSheetPF extends ActorSheet {
           { path: "@shield.type", value: lazy.rollData.shield?.type }
         );
         sources.push({
-          sources: getSource(`system.attributes.ac.${detail}.total`),
+          sources: actor.getSourceDetails(`system.attributes.ac.${detail}.total`),
         });
 
         notes = await getNotes("ac");
@@ -1422,7 +1420,7 @@ export class ActorSheetPF extends ActorSheet {
         });
 
         sources.push({
-          sources: getSource(`system.attributes.cmd.${detail}`),
+          sources: actor.getSourceDetails(`system.attributes.cmd.${detail}`),
         });
 
         notes = await getNotes("cmd");
@@ -1440,7 +1438,7 @@ export class ActorSheetPF extends ActorSheet {
         }
 
         sources.push({
-          sources: getSource(`system.attributes.savingThrows.${detail}.total`),
+          sources: actor.getSourceDetails(`system.attributes.savingThrows.${detail}.total`),
         });
 
         notes = await getNotes(`savingThrow.${detail}`);
@@ -1453,7 +1451,7 @@ export class ActorSheetPF extends ActorSheet {
         });
 
         sources.push({
-          sources: getSource("system.attributes.sr.total"),
+          sources: actor.getSourceDetails("system.attributes.sr.total"),
           untyped: true,
         });
 
@@ -1472,7 +1470,7 @@ export class ActorSheetPF extends ActorSheet {
         }
 
         sources.push({
-          sources: getSource("system.attributes.bab.total"),
+          sources: actor.getSourceDetails("system.attributes.bab.total"),
           untyped: true,
         });
         break;
@@ -1506,9 +1504,9 @@ export class ActorSheetPF extends ActorSheet {
         }
 
         sources.push(
-          { sources: getSource("system.attributes.attack.general") },
-          { sources: getSource("system.attributes.cmb.bonus") },
-          { sources: getSource("system.attributes.attack.shared") }
+          { sources: actor.getSourceDetails("system.attributes.attack.general") },
+          { sources: actor.getSourceDetails("system.attributes.cmb.bonus") },
+          { sources: actor.getSourceDetails("system.attributes.attack.shared") }
         );
 
         notes = [...(await getNotes("attack")), ...(await getNotes("melee")), ...(await getNotes("cmb"))];
@@ -1522,7 +1520,7 @@ export class ActorSheetPF extends ActorSheet {
         }
 
         sources.push({
-          sources: getSource("system.attributes.init.total"),
+          sources: actor.getSourceDetails("system.attributes.init.total"),
         });
 
         notes = await getNotes("init");
@@ -1554,15 +1552,15 @@ export class ActorSheetPF extends ActorSheet {
 
         if (hasAbility) {
           sources.push(
-            { sources: getSource(`system.abilities.${abl}.total`) },
-            { sources: getSource(`system.abilities.${abl}.penalty`) },
+            { sources: actor.getSourceDetails(`system.abilities.${abl}.total`) },
+            { sources: actor.getSourceDetails(`system.abilities.${abl}.penalty`) },
             {
               label: game.i18n.localize("PF1.ModifierOnly"),
-              sources: getSource(`system.abilities.${abl}.mod`),
+              sources: actor.getSourceDetails(`system.abilities.${abl}.mod`),
             },
             {
               label: game.i18n.localize("PF1.CheckOnly"),
-              sources: getSource(`system.abilities.${abl}.checkMod`),
+              sources: actor.getSourceDetails(`system.abilities.${abl}.checkMod`),
             }
           );
         }
@@ -1592,17 +1590,17 @@ export class ActorSheetPF extends ActorSheet {
 
         sources.push(
           {
-            sources: getSource("system.attributes.acp.total"),
+            sources: actor.getSourceDetails("system.attributes.acp.total"),
             untyped: true,
           },
           {
             label: game.i18n.localize("PF1.EquipSlots.armor"),
-            sources: getSource("system.attributes.acp.armorBonus"),
+            sources: actor.getSourceDetails("system.attributes.acp.armorBonus"),
             untyped: true,
           },
           {
             label: game.i18n.localize("PF1.EquipSlots.shield"),
-            sources: getSource("system.attributes.acp.shieldBonus"),
+            sources: actor.getSourceDetails("system.attributes.acp.shieldBonus"),
             untyped: true,
           }
         );
@@ -1616,17 +1614,17 @@ export class ActorSheetPF extends ActorSheet {
 
         sources.push(
           {
-            sources: getSource("system.attributes.maxDexBonus"),
+            sources: actor.getSourceDetails("system.attributes.maxDexBonus"),
             untyped: true,
           },
           {
             label: game.i18n.localize("PF1.EquipSlots.armor"),
-            sources: getSource("system.attributes.mDex.armorBonus"),
+            sources: actor.getSourceDetails("system.attributes.mDex.armorBonus"),
             untyped: true,
           },
           {
             label: game.i18n.localize("PF1.EquipSlots.shield"),
-            sources: getSource("system.attributes.mDex.shieldBonus"),
+            sources: actor.getSourceDetails("system.attributes.mDex.shieldBonus"),
             untyped: true,
           }
         );
@@ -1687,7 +1685,7 @@ export class ActorSheetPF extends ActorSheet {
           { path: "@traits.reach.natural.melee", value: lazy.rollData.traits.reach.natural.melee },
           { path: "@traits.reach.natural.reach", value: lazy.rollData.traits.reach.natural.reach }
         );
-        sources.push({ sources: getSource("system.traits.reach.total.melee") });
+        sources.push({ sources: actor.getSourceDetails("system.traits.reach.total.melee") });
         break;
       case "senses":
         for (const i of ["dv", "ts", "bse", "bs", "sc", "tr"]) {
@@ -1700,7 +1698,7 @@ export class ActorSheetPF extends ActorSheet {
           });
           sources.push({
             label: pf1.config.senses[i],
-            sources: getSource(`system.traits.senses.${i}.total`),
+            sources: actor.getSourceDetails(`system.traits.senses.${i}.total`),
             left: true,
             untyped: true,
           });
@@ -1740,15 +1738,15 @@ export class ActorSheetPF extends ActorSheet {
         switch (detail) {
           case "language":
             paths.push({ path: "@traits.languages.total", empty: true });
-            sources.push({ sources: getSource("system.traits.languages"), left: true, untyped: true });
+            sources.push({ sources: actor.getSourceDetails("system.traits.languages"), left: true, untyped: true });
             break;
           case "weapon":
             paths.push({ path: "@traits.weaponProf.total", empty: true });
-            sources.push({ sources: getSource("system.traits.weaponProf"), left: true, untyped: true });
+            sources.push({ sources: actor.getSourceDetails("system.traits.weaponProf"), left: true, untyped: true });
             break;
           case "armor":
             paths.push({ path: "@traits.armorProf.total", empty: true });
-            sources.push({ sources: getSource("system.traits.armorProf"), left: true, untyped: true });
+            sources.push({ sources: actor.getSourceDetails("system.traits.armorProf"), left: true, untyped: true });
             break;
         }
         break;
@@ -1944,12 +1942,12 @@ export class ActorSheetPF extends ActorSheet {
 
         sources.push({
           label: game.i18n.localize("PF1.CarryStrength"),
-          sources: getSource("system.details.carryCapacity.bonus.total"),
+          sources: actor.getSourceDetails("system.details.carryCapacity.bonus.total"),
           untyped: true,
         });
         sources.push({
           label: game.i18n.localize("PF1.CarryMultiplier"),
-          sources: [...getSource("system.details.carryCapacity.multiplier.total"), ...bonusMults],
+          sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
           decimals: 1,
           untyped: true,
         });
@@ -2088,7 +2086,7 @@ export class ActorSheetPF extends ActorSheet {
 
         sources.push(
           {
-            sources: getSource("system.details.skills.bonus"),
+            sources: actor.getSourceDetails("system.details.skills.bonus"),
             untyped: true,
           },
           {
@@ -2140,7 +2138,7 @@ export class ActorSheetPF extends ActorSheet {
           });
         }
 
-        sources.push({ sources: skillSources }, { sources: getSource(`system.skills.${path}.mod`) });
+        sources.push({ sources: skillSources }, { sources: actor.getSourceDetails(`system.skills.${path}.mod`) });
 
         notes = await getNotes(`skill.${fullSkillId}`);
         if (subSkillId) notes.push(...(await getNotes(`skill.${mainId}`, false)));
@@ -2163,7 +2161,7 @@ export class ActorSheetPF extends ActorSheet {
             if (cls) paths.push({ path: "@class.level", value: cls.level });
 
             sources.push({
-              sources: getSource(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
+              sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
             });
             break;
           }
@@ -2187,7 +2185,7 @@ export class ActorSheetPF extends ActorSheet {
               value: spellbook.cl?.total,
             });
             sources.push({
-              sources: getSource(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
+              sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
               untyped: true,
             });
             break;
@@ -2197,7 +2195,7 @@ export class ActorSheetPF extends ActorSheet {
               value: spellbook.concentration?.total,
             });
             sources.push({
-              sources: getSource(`system.attributes.spells.spellbooks.${bookId}.concentration.total`),
+              sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`),
               untyped: true,
             });
             break;
@@ -2290,7 +2288,7 @@ export class ActorSheetPF extends ActorSheet {
             const abl = system.attributes.attack[`${subTarget}Ability`];
 
             sources.push(
-              { sources: getSource("system.attributes.attack.shared") },
+              { sources: actor.getSourceDetails("system.attributes.attack.shared") },
               {
                 sources: [
                   {
@@ -2310,8 +2308,8 @@ export class ActorSheetPF extends ActorSheet {
               ],
             });
 
-            sources.push({ sources: getSource("system.attributes.attack.general") });
-            sources.push({ sources: getSource(`system.attributes.attack.${subTarget}`) });
+            sources.push({ sources: actor.getSourceDetails("system.attributes.attack.general") });
+            sources.push({ sources: actor.getSourceDetails(`system.attributes.attack.${subTarget}`) });
 
             notes = [...(await getNotes("attack")), ...(await getNotes(subTarget))];
 

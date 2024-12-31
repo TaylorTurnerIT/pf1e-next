@@ -136,7 +136,7 @@ export class ChatAttack {
 
       const ccKeys = pf1.documents.actor.changes.getChangeFlat(actor, "critConfirm");
       for (const ccKey of ccKeys) {
-        actor?.sourceDetails[ccKey]?.forEach((c) => extraParts.push(`(${c.value})[${c.name}]`));
+        actor?.getSourceDetails(ccKey)?.forEach((c) => extraParts.push(`(${c.value})[${c.name}]`));
       }
 
       // Add conditionals for critical confirmation

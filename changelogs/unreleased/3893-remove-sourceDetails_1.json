@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ActorPF.sourceDetails` has been removed. Any info it held is accessible via `ActorPF.getSourceDetails()`",
+  "type": "API",
+  "issue": "3893"
+}

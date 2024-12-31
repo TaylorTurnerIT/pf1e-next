@@ -395,7 +395,7 @@ export class ActorPF extends ActorBasePF {
     this.system.details ??= {};
     this.system.details.level ??= {};
 
-    /** @type {Record<string, SourceInfo>} */
+    /** @type {Record<string, {negative:SourceInfo[], positive:SourceInfo[]}>} */
     this.sourceInfo = {};
     this.changeFlags = {};
 
@@ -1256,8 +1256,6 @@ export class ActorPF extends ActorBasePF {
       // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
       this.updateItemResources(item, { warnOnDuplicate: false });
     });
-
-    this._setSourceDetails();
   }
 
   /**
@@ -1729,66 +1727,79 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Add source detial to {@link sourceDetails}
-   *
-   * Should only be called from {@link _setSourceDetails}
-   *
-   * @internal
-   * @param {string} path
-   * @param {string} name
-   * @param {number} value
-   * @param {*} [modifier] ???
+   * @deprecated - Use {@link getSourceDetails()} instead.
+   * @type {object}
    */
-  _addSourceDetail(path, name, value, modifier) {
-    this.sourceDetails[path] ??= [];
-    const source = { name, value };
-    if (modifier !== undefined) source.modifier = modifier;
-    this.sourceDetails[path].push(source);
+  get sourceDetails() {
+    foundry.utils.logCompatibilityWarning(
+      "ActorPF.sourceDetails is deprecated in favor of ActorPF.getSourceDetails()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    const actor = this;
+
+    // Redirect to getSourceDetails()
+    const sourceDetailsHandler = {
+      get(_, prop) {
+        return actor.getSourceDetails(prop);
+      },
+    };
+
+    return new Proxy({}, sourceDetailsHandler);
   }
 
   /**
-   * @todo Refactor this to be part of Changes
-   * @internal
+   * Retrieve source details regarding a change target.
+   *
+   * @example
+   * ```js
+   * actor.getSourceDetails("system.attributes.hp.max");
+   * ```
+   * @todo - Merge `sourceInfo` into the change system to reduce underlying system complexity
+   * @param {string} path - Change target path
+   * @returns {SourceInfo[]}
    */
-  _setSourceDetails() {
-    // Reset details
-    this.sourceDetails = {};
+  getSourceDetails(path) {
+    const sources = [];
 
     const dexDenied = this.changeFlags.loseDexToAC === true;
 
     // Add extra data
     const rollData = this.getRollData();
-    for (const [path, changeGrp] of Object.entries(this.sourceInfo)) {
-      /** @type {Array<SourceInfo[]>} */
-      const sourceGroups = Object.values(changeGrp);
-      for (const grp of sourceGroups) {
-        for (const src of grp) {
-          src.operator ||= "add";
+    const changeGrp = this.sourceInfo[path] ?? {};
+    const sourceGroups = Object.values(changeGrp);
+    for (const grp of sourceGroups) {
+      for (const src of grp) {
+        src.operator ||= "add";
+        let srcValue =
+          src.value != null
+            ? src.value
+            : RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
+                suppressError: !this.isOwner,
+              }).total;
+        if (src.operator === "set") {
+          let displayValue = srcValue;
+          if (src.change?.isDistance) displayValue = pf1.utils.convertDistance(displayValue)[0];
+          srcValue = game.i18n.format("PF1.SetTo", { value: displayValue });
+        }
+
+        // Add sources only if they actually add something else than zero
+        if (!(src.operator === "add" && srcValue === 0) || src.ignoreNull === false) {
+          // Account for dex denied denying dodge bonuses
+          if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.operator === "add" && src.change?.isAC)
+            continue;
+
           // TODO: Separate source name from item type label
           const label = this.constructor._getSourceLabel(src);
-          let srcValue =
-            src.value != null
-              ? src.value
-              : RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
-                  suppressError: !this.isOwner,
-                }).total;
-          if (src.operator === "set") {
-            let displayValue = srcValue;
-            if (src.change?.isDistance) displayValue = pf1.utils.convertDistance(displayValue)[0];
-            srcValue = game.i18n.format("PF1.SetTo", { value: displayValue });
-          }
-
-          // Add sources only if they actually add something else than zero
-          if (!(src.operator === "add" && srcValue === 0) || src.ignoreNull === false) {
-            // Account for dex denied denying dodge bonuses
-            if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.operator === "add" && src.change?.isAC)
-              continue;
-
-            this._addSourceDetail(path, label.replace(/[[\]]/g, ""), srcValue, src.modifier || null);
-          }
+          sources.push({ name: label.replace(/[[\]]/g, ""), value: srcValue, modifier: src.modifier || null });
         }
       }
     }
+
+    return sources;
   }
 
   /**
@@ -2621,7 +2632,7 @@ export class ActorPF extends ActorBasePF {
 
     // Base parts
     // Ability damage and penalty are not part of change system
-    const details = this.sourceDetails[`system.abilities.${skl.ability}.mod`] ?? [];
+    const details = this.getSourceDetails(`system.abilities.${skl.ability}.mod`);
     for (const { value, name } of details) {
       parts.push(`${value}[${name}]`);
     }
@@ -2824,7 +2835,7 @@ export class ActorPF extends ActorBasePF {
 
     const describePart = (value, label) => parts.push(`${value}[${label}]`);
     const srcDetails = (s) => s?.reverse().forEach((d) => describePart(d.value, d.name, -10));
-    srcDetails(this.sourceDetails[`system.attributes.spells.spellbooks.${bookId}.cl.total`]);
+    srcDetails(this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`));
 
     // Add contextual caster level string
     const notes = await this.getContextNotesParsed(`spell.cl.${bookId}`, { rollData });
@@ -2879,7 +2890,7 @@ export class ActorPF extends ActorBasePF {
 
     const describePart = (value, label) => parts.push(`${value}[${label}]`);
     const srcDetails = (s) => s?.reverse().forEach((d) => describePart(d.value, d.name, -10));
-    srcDetails(this.sourceDetails[`system.attributes.spells.spellbooks.${bookId}.concentration.total`]);
+    srcDetails(this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`));
 
     // Add contextual concentration string
     const notes = await this.getContextNotesParsed(`spell.concentration.${bookId}`, { rollData });
@@ -3179,7 +3190,7 @@ export class ActorPF extends ActorBasePF {
 
     // Base parts
     // Ability damage and penalty are not part of change system
-    const details = this.sourceDetails[`system.abilities.${abilityId}.mod`] ?? [];
+    const details = this.getSourceDetails(`system.abilities.${abilityId}.mod`);
     for (const { value, name } of details) {
       parts.push(`${value}[${name}]`);
     }
@@ -3983,7 +3994,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {number} Multiplier
    */
   getWoundThresholdMultiplier({ healthConfig } = {}) {
-    healthConfig ??= game.settings.get("pf1", "healthConfig").variants[this.type === "npc" ? "npc" : "pc"];
+    healthConfig ??= game.settings.get("pf1", "healthConfig").getActorConfig(this);
 
     return healthConfig.useWoundThresholds;
   }
@@ -3997,7 +4008,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {{level:number,penalty:number,multiplier:number,valid:boolean}} - Wound threshold info
    */
   getWoundThresholdData({ healthConfig } = {}) {
-    healthConfig ??= game.settings.get("pf1", "healthConfig").variants[this.type === "npc" ? "npc" : "pc"];
+    healthConfig ??= game.settings.get("pf1", "healthConfig").getActorConfig(this);
 
     /** @type {{level:number,mod:number}} */
     const wt = this.system.attributes?.woundThresholds ?? {};
@@ -4020,10 +4031,9 @@ export class ActorPF extends ActorBasePF {
    * @protected
    */
   updateWoundThreshold() {
-    const hpconf = game.settings.get("pf1", "healthConfig").variants;
-    const variant = this.type === "npc" ? hpconf.npc : hpconf.pc;
-    const usage = variant.useWoundThresholds;
-    const vigor = variant.useWoundsAndVigor;
+    const hpVariantConfig = game.settings.get("pf1", "healthConfig").getActorConfig(this);
+    const usage = hpVariantConfig.useWoundThresholds;
+    const vigor = hpVariantConfig.useWoundsAndVigor;
     /** @type {{mod:number,penalty:number}} */
     const wt = this.system.attributes.woundThresholds;
     // Null if WT is not in use, or it is combined with Wounds & Vigor
@@ -4043,7 +4053,7 @@ export class ActorPF extends ActorBasePF {
     let level = usage > 0 ? Math.clamp(4 - Math.ceil(((curHP + tempHP) / maxHP) * 4), 0, 3) : 0;
     if (Number.isNaN(level)) level = 0; // Division by 0 due to max HP on new actors.
 
-    const wtMult = this.getWoundThresholdMultiplier({ healthConfig: variant });
+    const wtMult = this.getWoundThresholdMultiplier({ healthConfig: hpVariantConfig });
     const wtMod = wt.mod ?? 0;
 
     wt.level = level;
@@ -5114,18 +5124,6 @@ export class ActorPF extends ActorBasePF {
  * @property {object} types - Damage type data
  * @property {string} types.custom - Custom damage types
  * @property {string[]} types.values - Standard damage types
- */
-
-/**
- * TODO: Merge data/handling to changes
- *
- * @typedef {object} SourceInfo
- * @property {string} modifier - Bonus type
- * @property {string} name - Item name or other label
- * @property {"add"|"set"} operator - Change operator
- * @property {string} type - Arbitrary type
- * @property {number} value - Change value
- * @property {ItemChange} change - Parent change
  */
 
 /**
