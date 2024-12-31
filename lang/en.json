@@ -1304,9 +1304,9 @@
 
     "Action_DisplayDefenses": "Display Defenses",
 
-    "Info_FirstClass": "Drag and drop from {html}\nor click the '+ Add' button above.",
+    "Info_FirstClass": "Drag and drop from {browser}<br>or click the {create} button above to start from scratch.",
     "Info_FirstClass_Compendium": "Class Compendium",
-    "Info_MissingClass": "Your character is missing a class. Go to the Classes subtab on the Summary tab of your character sheet.",
+    "Info_MissingClass": "Your character is missing a class. Go to the Classes section on the Summary tab of your character sheet.",
 
     "CMDNotes": "CMD Notes",
     "Footnotes": "Footnotes",
