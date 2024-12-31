@@ -22,6 +22,17 @@ export class DamageType extends RegistryEntry {
       }),
       isModifier: new fields.BooleanField({ required: false, initial: false }),
       color: new fields.StringField({ required: true, initial: "black" }),
+      diceSoNice: new fields.SchemaField(
+        {
+          colorset: new fields.StringField({ required: false }),
+          texture: new fields.StringField({ required: false }),
+          material: new fields.StringField({ required: false }),
+        },
+        {
+          initial: undefined,
+          required: false,
+        }
+      ),
     };
   }
 }
@@ -82,6 +93,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-fire",
       color: "orange",
       category: "energy",
+      diceSoNice: {
+        colorset: "fire",
+        texture: "fire",
+      },
     },
     {
       _id: "cold",
@@ -89,6 +104,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-frost-emblem",
       color: "aqua",
       category: "energy",
+      diceSoNice: {
+        colorset: "ice",
+        texture: "ice",
+      },
     },
     {
       _id: "electric",
@@ -96,6 +115,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-lightning-bolt",
       color: "yellow",
       category: "energy",
+      diceSoNice: {
+        colorset: "lightning",
+        texture: "ice",
+      },
     },
     {
       _id: "acid",
@@ -103,6 +126,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-acid",
       color: "lime",
       category: "energy",
+      diceSoNice: {
+        colorset: "acid",
+        texture: "marble",
+      },
     },
     {
       _id: "sonic",
@@ -110,6 +137,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-horn-call",
       color: "#00aedb",
       category: "energy",
+      diceSoNice: {
+        colorset: "astralsea",
+        texture: "astral",
+      },
     },
     {
       _id: "force",
@@ -117,6 +148,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-doubled",
       color: "#a200ff",
       category: "misc",
+      diceSoNice: {
+        colorset: "force",
+        texture: "stars",
+      },
     },
     {
       _id: "negative",
@@ -124,6 +159,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-skull",
       color: "#765898",
       category: "misc",
+      diceSoNice: {
+        colorset: "necrotic",
+        texture: "skulls",
+      },
     },
     {
       _id: "positive",
@@ -131,6 +170,10 @@ export class DamageTypes extends Registry {
       icon: "ra ra-sunbeams",
       color: "#f8ed62",
       category: "misc",
+      diceSoNice: {
+        colorset: "prism",
+        texture: "stainedglass",
+      },
     },
     {
       _id: "precision",

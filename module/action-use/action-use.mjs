@@ -915,6 +915,20 @@ export class ActionUse {
        */
       const showRoll = async (pools) => {
         const whisper = chatData.whisper?.length ? chatData.whisper : undefined; // DSN does not like empty array for whisper
+        // FIXME: DSN seems to have a bug where custom appearance is not applied
+        // See https://gitlab.com/riccisi/foundryvtt-dice-so-nice/-/issues/476
+        // In order to workaround said bug we need to apply the appearance to each die instance
+        // Add DsN flavour
+        for (const pool of pools) {
+          for (let index = 0; index < pool.dice.length; index++) {
+            const die = pool.dice[index];
+            die.options.appearance = {
+              ...die.options.appearance,
+              ...pool.rolls[index]?.options?.appearance,
+            };
+          }
+        }
+
         if (mergeRolls) {
           return Promise.all(
             pools.map((pool) => game.dice3d.showForRoll(pool, game.user, true, whisper, chatData.blind))
@@ -929,16 +943,24 @@ export class ActionUse {
       /** @type {PoolTerm[]} */
       const pools = [];
 
+      /**
+       * Clones a Roll object so when modifying (for DsN flavoring) it the original is not affected.
+       *
+       * @param {Roll} roll - Roll object to be cloned.
+       * @returns {Roll} Cloned Roll.
+       */
+      const cloneRoll = (roll) => Roll.fromData(roll.toJSON());
+
       for (const atk of this.shared.chatAttacks) {
         // Create PoolTerm for attack and damage rolls
         const attackPool = new foundry.dice.terms.PoolTerm();
-        if (atk.attack) attackPool.rolls.push(atk.attack);
-        attackPool.rolls.push(...(atk.damage?.rolls ?? []));
+        if (atk.attack) attackPool.rolls.push(cloneRoll(atk.attack));
+        attackPool.rolls.push(...(atk.damage?.rolls?.map(cloneRoll) ?? []));
 
         // Create PoolTerm for crit confirmation and crit damage rolls
         const critPool = new foundry.dice.terms.PoolTerm();
-        if (atk.chatAttack?.hasCritConfirm) critPool.rolls.push(atk.chatAttack.critConfirm);
-        critPool.rolls.push(...(atk.critDamage?.rolls ?? []));
+        if (atk.chatAttack?.hasCritConfirm) critPool.rolls.push(cloneRoll(atk.chatAttack.critConfirm));
+        critPool.rolls.push(...(atk.critDamage?.rolls.map(cloneRoll) ?? []));
 
         // Add non-empty pools to the array of rolls to be displayed
         if (attackPool.rolls.length) pools.push(attackPool);
