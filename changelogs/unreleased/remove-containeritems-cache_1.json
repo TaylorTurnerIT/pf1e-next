@@ -1,0 +1,5 @@
+{
+  "message": "`ActorPF.containerItems` is no longer a cache but rather on demand list of contained items.",
+  "type": "API",
+  "issue": ""
+}

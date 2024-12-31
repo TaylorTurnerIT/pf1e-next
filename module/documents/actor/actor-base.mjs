@@ -237,6 +237,7 @@ export class ActorBasePF extends Actor {
  * @property {ItemConsumablePF[]} consumable - Consumables
  * @property {ItemContainerPF[]} container - Containers
  * @property {ItemEquipmentPF[]} equipment - Equipment
+ * @property {ItemImplantPF[]} implant - Implants
  * @property {ItemFeatPF[]} feat - Features
  * @property {ItemLootPF[]} loot - Loot
  * @property {ItemRacePF[]} race - Race

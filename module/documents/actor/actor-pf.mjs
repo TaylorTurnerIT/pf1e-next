@@ -54,13 +54,6 @@ export class ActorPF extends ActorBasePF {
         writable: true,
       },
     });
-
-    /**
-     * All items this actor is holding in containers.
-     *
-     * @type {ItemPF[]}
-     */
-    this.containerItems ??= [];
   }
 
   /* -------------------------------------------- */
@@ -142,32 +135,6 @@ export class ActorPF extends ActorBasePF {
       }
     }
     return spellTargets;
-  }
-
-  /**
-   * @internal
-   */
-  _prepareContainerItems() {
-    /** @type {Array<ItemPF>} */
-    const collection = [];
-
-    /**
-     * @param {Item} container - Item doc
-     */
-    function getContainerContents(container) {
-      if (container.type !== "container") return;
-
-      for (const item of container.items) {
-        collection.push(item);
-        getContainerContents(item);
-      }
-    }
-
-    for (const container of this.itemTypes.container) {
-      getContainerContents(container);
-    }
-
-    this.containerItems = collection;
   }
 
   /**
@@ -265,7 +232,6 @@ export class ActorPF extends ActorBasePF {
 
     this.prepareConditions();
 
-    this._prepareContainerItems();
     this._prepareItemFlags();
     this._prepareChanges();
     applyChanges(this, { simple: true });
@@ -4120,7 +4086,36 @@ export class ActorPF extends ActorBasePF {
    * @returns {ItemPF[]} All items on this actor, including those in containers.
    */
   get allItems() {
-    return [...this.containerItems, ...Array.from(this.items)];
+    return [...this.containerItems, ...this.items];
+  }
+
+  /**
+   * All items this actor is holding in containers.
+   *
+   * @internal
+   * @type {ItemPF[]}
+   */
+  get containerItems() {
+    /** @type {Array<ItemPF>} */
+    const items = [];
+
+    /**
+     * @param {pf1.documents.item.ItemContainerPF} container - Item doc
+     */
+    function getContainerContents(container) {
+      if (container.type !== "container") return;
+
+      for (const item of container.items) {
+        items.push(item);
+        getContainerContents(item);
+      }
+    }
+
+    for (const container of this.itemTypes.container) {
+      getContainerContents(container);
+    }
+
+    return items;
   }
 
   /**
