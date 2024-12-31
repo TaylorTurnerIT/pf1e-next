@@ -175,13 +175,11 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Add movement speed(s)
-    for (const [k, s] of Object.entries(system.attributes.speed)) {
-      let base = s.base;
-      if (!base) base = 0;
+    for (const [mode, speed] of Object.entries(system.attributes.speed)) {
       changes.push(
         new pf1.components.ItemChange({
-          formula: base,
-          target: `${k}Speed`,
+          formula: speed.base || 0,
+          target: `${mode}Speed`,
           type: "base",
           operator: "set",
           priority: 1001,
@@ -191,333 +189,312 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Add base attack modifiers shared by all attacks
-    {
-      // BAB to attack
+    // BAB to attack
+    changes.push(
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+    // Negative levels to attack
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      })
+    );
+    // ACP to attack
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.acp.attackPenalty",
+        operator: "add",
+        target: "~attackCore",
+        type: "untyped",
+        flavor: game.i18n.localize("PF1.ArmorCheckPenalty"),
+      })
+    );
+
+    // Add variables to CMD
+    // BAB to CMD
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "cmd",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+    // Strength or substitute to CMD
+    const strAbl = system.attributes.cmd.strAbility;
+    if (strAbl in pf1.config.abilities) {
       changes.push(
         new pf1.components.ItemChange({
-          _id: "_bab", // HACK: Force ID to be special
-          formula: "@attributes.bab.total",
-          operator: "add",
-          target: "~attackCore",
+          formula: `@abilities.${strAbl}.mod`,
+          target: "cmd",
           type: "untypedPerm",
-          flavor: game.i18n.localize("PF1.BAB"),
+          flavor: pf1.config.abilities[strAbl],
         })
       );
-      // Negative levels to attack
+    }
+    // Negative levels to CMD
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "cmd",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      })
+    );
+
+    // Add Dexterity Modifier to Initiative
+    const abl = system.attributes.init.ability;
+    if (abl) {
       changes.push(
         new pf1.components.ItemChange({
-          formula: "-@attributes.energyDrain",
+          formula: `@abilities.${abl}.mod`,
           operator: "add",
-          target: "~attackCore",
+          target: "init",
           type: "untypedPerm",
-          flavor: game.i18n.localize("PF1.NegativeLevels"),
+          priority: -100,
+          flavor: pf1.config.abilities[abl],
         })
       );
-      // ACP to attack
+    }
+
+    // Add ACP penalty
+    if (["str", "dex"].includes(abl)) {
       changes.push(
         new pf1.components.ItemChange({
           formula: "-@attributes.acp.attackPenalty",
           operator: "add",
-          target: "~attackCore",
+          target: "init",
           type: "untyped",
+          priority: -100,
           flavor: game.i18n.localize("PF1.ArmorCheckPenalty"),
         })
       );
     }
 
-    // Add variables to CMD
-    {
-      // BAB to CMD
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: "@attributes.bab.total",
-          operator: "add",
-          target: "cmd",
-          type: "untypedPerm",
-          flavor: game.i18n.localize("PF1.BAB"),
-        })
-      );
-      // Strength or substitute to CMD
-      const strAbl = system.attributes.cmd.strAbility;
-      if (strAbl in pf1.config.abilities) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: `@abilities.${strAbl}.mod`,
-            target: "cmd",
-            type: "untypedPerm",
-            flavor: pf1.config.abilities[strAbl],
-          })
-        );
-      }
-      // Negative levels to CMD
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: "-@attributes.energyDrain",
-          operator: "add",
-          target: "cmd",
-          type: "untypedPerm",
-          flavor: game.i18n.localize("PF1.NegativeLevels"),
-        })
-      );
-    }
-
-    // Add Dexterity Modifier to Initiative
-    {
-      const abl = system.attributes.init.ability;
-      if (abl) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: `@abilities.${abl}.mod`,
-            operator: "add",
-            target: "init",
-            type: "untypedPerm",
-            priority: -100,
-            flavor: pf1.config.abilities[abl],
-          })
-        );
-      }
-
-      // Add ACP penalty
-      if (["str", "dex"].includes(abl)) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: "-@attributes.acp.attackPenalty",
-            operator: "add",
-            target: "init",
-            type: "untyped",
-            priority: -100,
-            flavor: game.i18n.localize("PF1.ArmorCheckPenalty"),
-          })
-        );
-      }
-    }
-
     // Add Ability modifiers and negative levels to saving throws
-    {
-      // Ability Mod to Fortitude
-      let abl = system.attributes.savingThrows.fort.ability;
-      if (abl) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: `@abilities.${abl}.mod`,
-            operator: "add",
-            target: "fort",
-            type: "untypedPerm",
-            flavor: pf1.config.abilities[abl],
-          })
-        );
-      }
-      // Ability Mod to Reflex
-      abl = system.attributes.savingThrows.ref.ability;
-      if (abl) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: `@abilities.${abl}.mod`,
-            operator: "add",
-            target: "ref",
-            type: "untypedPerm",
-            flavor: pf1.config.abilities[abl],
-          })
-        );
-      }
-      // Ability Mod to Will
-      abl = system.attributes.savingThrows.will.ability;
-      if (abl) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: `@abilities.${abl}.mod`,
-            operator: "add",
-            target: "will",
-            type: "untypedPerm",
-            flavor: pf1.config.abilities[abl],
-          })
-        );
-      }
-      // Negative level to saves
+    // Ability Mod to Fortitude
+    const fortAbl = system.attributes.savingThrows.fort.ability;
+    if (fortAbl) {
       changes.push(
         new pf1.components.ItemChange({
-          formula: "-@attributes.energyDrain",
+          formula: `@abilities.${fortAbl}.mod`,
           operator: "add",
-          target: "allSavingThrows",
-          type: "untyped",
-          flavor: game.i18n.localize("PF1.NegativeLevels"),
+          target: "fort",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[fortAbl],
         })
       );
     }
+    // Ability Mod to Reflex
+    const refAbl = system.attributes.savingThrows.ref.ability;
+    if (abl) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${refAbl}.mod`,
+          operator: "add",
+          target: "ref",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[refAbl],
+        })
+      );
+    }
+    // Ability Mod to Will
+    const willAbl = system.attributes.savingThrows.will.ability;
+    if (willAbl) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${willAbl}.mod`,
+          operator: "add",
+          target: "will",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[willAbl],
+        })
+      );
+    }
+    // Negative level to saves
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "allSavingThrows",
+        type: "untyped",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      })
+    );
+
     // Spell Resistance
-    {
-      const sr = system.attributes.sr.formula || 0;
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: sr,
-          target: "spellResist",
-          type: "untyped",
-          priority: 1000,
-          flavor: game.i18n.localize("PF1.CustomBonus"),
-        })
-      );
-    }
-    {
-      // Carry capacity strength bonus
-      const cStr = system.details.carryCapacity.bonus.user || 0;
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: cStr,
-          target: "carryStr",
-          type: "untyped",
-          priority: 1000,
-          flavor: game.i18n.localize("PF1.Custom"),
-        })
-      );
-      // Carry capacity multiplier
-      const cMultBase = system.details.carryCapacity.multiplier.base ?? 1;
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: cMultBase,
-          target: "carryMult",
-          type: "base",
-          priority: 1000,
-          flavor: game.i18n.localize("PF1.Base"),
-        })
-      );
-      const cMult = system.details.carryCapacity.multiplier.user || 0;
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: cMult,
-          target: "carryMult",
-          type: "untyped",
-          priority: 1000,
-          flavor: game.i18n.localize("PF1.Custom"),
-        })
-      );
-    }
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: system.attributes.sr.formula || 0,
+        target: "spellResist",
+        type: "untyped",
+        priority: 1000,
+        flavor: game.i18n.localize("PF1.CustomBonus"),
+      })
+    );
+
+    // Carry capacity strength bonus
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: system.details.carryCapacity.bonus.user || 0,
+        target: "carryStr",
+        type: "untyped",
+        priority: 1000,
+        flavor: game.i18n.localize("PF1.Custom"),
+      })
+    );
+    // Carry capacity multiplier
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: system.details.carryCapacity.multiplier.base ?? 1,
+        target: "carryMult",
+        type: "base",
+        priority: 1000,
+        flavor: game.i18n.localize("PF1.Base"),
+      })
+    );
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: system.details.carryCapacity.multiplier.user || 0,
+        target: "carryMult",
+        type: "untyped",
+        priority: 1000,
+        flavor: game.i18n.localize("PF1.Custom"),
+      })
+    );
 
     // NPC Lite Sheet Values for Init, CMD, BAB and AC
-    {
-      const liteValues = {
-        init: null,
-        cmd: null,
-        bab: null,
-        ac: (data) => data.normal,
-      };
+    const liteValues = {
+      init: null,
+      cmd: null,
+      bab: null,
+      ac: (data) => data.normal,
+    };
 
-      for (const [key, valfn] of Object.entries(liteValues)) {
-        let value = system.attributes[key];
-        if (typeof valfn === "function") value = valfn(value);
-        value = value.value;
+    for (const [key, valfn] of Object.entries(liteValues)) {
+      let value = system.attributes[key];
+      if (typeof valfn === "function") value = valfn(value);
+      value = value.value;
 
-        if (value !== undefined) {
-          changes.push(
-            new pf1.components.ItemChange({
-              formula: value,
-              trget: key,
-              type: "base",
-              flavor: game.i18n.localize("PF1.Custom"),
-              operator: "set",
-            })
-          );
-        }
+      if (value !== undefined) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: value,
+            trget: key,
+            type: "base",
+            flavor: game.i18n.localize("PF1.Custom"),
+            operator: "set",
+          })
+        );
       }
     }
 
     // Natural armor
-    {
-      const ac = system.attributes.naturalAC || 0;
+    const ac = system.attributes.naturalAC || 0;
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: ac,
+        target: "nac",
+        type: "untyped",
+        flavor: game.i18n.format("PF1.CustomBonusType", { type: game.i18n.localize("PF1.NaturalArmor") }),
+      })
+    );
+
+    // Add armor bonuses from equipment
+    for (const item of this.itemTypes.equipment) {
+      if (!item.system.equipped) continue;
+      // Ignore armor with zero value
+      const normalAC = item.system.armor?.value || 0;
+      const enhAC = item.system.armor?.enh || 0;
+      if (!(normalAC + enhAC)) continue;
+      let armorTarget = "aac";
+      if (item.system.subType === "shield") armorTarget = "sac";
+      // Push base armor
+      const baseAC = item.isBroken ? Math.floor(normalAC / 2) : normalAC;
       changes.push(
-        new pf1.components.ItemChange({
-          formula: ac,
-          target: "nac",
-          type: "untyped",
-          flavor: game.i18n.format("PF1.CustomBonusType", { type: game.i18n.localize("PF1.NaturalArmor") }),
-        })
+        new pf1.components.ItemChange(
+          {
+            formula: baseAC,
+            target: armorTarget,
+            type: "base",
+          },
+          { parent: item }
+        )
+      );
+      changes.push(
+        new pf1.components.ItemChange(
+          {
+            formula: enhAC,
+            target: armorTarget,
+            type: "enhancement",
+          },
+          { parent: item }
+        )
       );
     }
-    // Add armor bonuses from equipment
-    this.itemTypes.equipment
-      .filter((item) => item.system.equipped)
-      .forEach((item) => {
-        let armorTarget = "aac";
-        if (item.system.subType === "shield") armorTarget = "sac";
-        // Push base armor
-        if (item.system.armor.value || item.system.armor.enh) {
-          const baseAC = item.isBroken ? Math.floor(item.system.armor.value / 2) : item.system.armor.value;
-          const enhAC = item.system.armor.enh;
-          changes.push(
-            new pf1.components.ItemChange(
-              {
-                formula: baseAC,
-                target: armorTarget,
-                type: "base",
-              },
-              { parent: item }
-            )
-          );
-          changes.push(
-            new pf1.components.ItemChange(
-              {
-                formula: enhAC,
-                target: armorTarget,
-                type: "enhancement",
-              },
-              { parent: item }
-            )
-          );
-        }
-      });
 
     // Add fly bonuses or penalties based on maneuverability
-    {
-      const flyKey = system.attributes.speed.fly.maneuverability;
-      let flyValue = 0;
-      if (flyKey != null) flyValue = pf1.config.flyManeuverabilityValues[flyKey];
-      if (flyValue !== 0) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: flyValue,
-            target: "skill.fly",
-            type: "racial",
-            flavor: game.i18n.localize("PF1.Movement.FlyManeuverability.Label"),
-          })
-        );
-      }
-    }
-    // Add swim and climb skill bonuses based on having speeds for them
-    {
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: "(min(1, @attributes.speed.climb.total) * 8)",
-          operator: "add",
-          target: "skill.clm",
-          type: "racial",
-          priority: -1,
-          flavor: game.i18n.localize("PF1.Movement.Mode.climb"),
-        })
-      );
 
+    const flyKey = system.attributes.speed.fly.maneuverability;
+    let flyValue = 0;
+    if (flyKey != null) flyValue = pf1.config.flyManeuverabilityValues[flyKey];
+    if (flyValue !== 0) {
       changes.push(
         new pf1.components.ItemChange({
-          formula: "(min(1, @attributes.speed.swim.total) * 8)",
-          operator: "add",
-          target: "skill.swm",
+          formula: flyValue,
+          target: "skill.fly",
           type: "racial",
-          priority: -1,
-          flavor: game.i18n.localize("PF1.Movement.Mode.swim"),
+          flavor: game.i18n.localize("PF1.Movement.FlyManeuverability.Label"),
         })
       );
     }
+
+    // Add swim and climb skill bonuses based on having speeds for them
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "(min(1, @attributes.speed.climb.total) * 8)",
+        operator: "add",
+        target: "skill.clm",
+        type: "racial",
+        priority: -1,
+        flavor: game.i18n.localize("PF1.Movement.Mode.climb"),
+      })
+    );
+
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "(min(1, @attributes.speed.swim.total) * 8)",
+        operator: "add",
+        target: "skill.swm",
+        type: "racial",
+        priority: -1,
+        flavor: game.i18n.localize("PF1.Movement.Mode.swim"),
+      })
+    );
 
     // Negative level to skills
-    {
-      changes.push(
-        new pf1.components.ItemChange({
-          formula: "-@attributes.energyDrain",
-          operator: "add",
-          target: "skills",
-          type: "untypedPerm",
-          flavor: game.i18n.localize("PF1.NegativeLevels"),
-        })
-      );
-    }
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "skills",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      })
+    );
 
     // Add size bonuses to various attributes
     // AC

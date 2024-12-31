@@ -1035,9 +1035,9 @@ export class ItemPF extends ItemBasePF {
 
     for (const action of prior ?? []) {
       if (this.actions.get(action.id) !== action) {
-        Object.values(action.apps).forEach((app) =>
-          app.close({ pf1: { action: "delete" }, submit: false, force: true })
-        );
+        for (const app of Object.values(action.apps)) {
+          app.close({ pf1: { action: "delete" }, submit: false, force: true });
+        }
       }
     }
   }
@@ -1337,7 +1337,9 @@ export class ItemPF extends ItemBasePF {
 
           // Update any items inheriting our charges
           const linked = this.getLinkedItemsSync("charges");
-          linked.forEach((item) => item._updateInheritedCharges(this));
+          for (const item of linked) {
+            item._updateInheritedCharges(this);
+          }
         } else {
           const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
             formula: maxFormula,
@@ -2406,14 +2408,14 @@ export class ItemPF extends ItemBasePF {
     const changeSources = action.attackSources;
 
     const effectiveChanges = getHighestChanges(changeSources, { ignoreTarget: true });
-    effectiveChanges.forEach((ic) => {
+    for (const ic of effectiveChanges) {
       let value = ic.value;
       // BAB override
       if (action.bab && ic._id === "_bab") {
         value = RollPF.safeRollSync(ic.formula, rollData).total || 0;
       }
       describePart(value, ic.flavor, ic.type, -800);
-    });
+    }
 
     if (action.ability.attack) {
       const ablMod = actorData.abilities?.[action.ability.attack]?.mod ?? 0;
@@ -2461,20 +2463,21 @@ export class ItemPF extends ItemBasePF {
     }
 
     // Conditional modifiers
-    action.conditionals
-      .filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"))
-      .forEach((c) => {
-        c.modifiers.forEach((cc) => {
-          if (cc.subTarget === "allAttack") {
-            const bonusRoll = new RollPF(cc.formula, rollData);
-            bonusRoll.evaluateSync({ minimize: true });
-            const isRng = !bonusRoll.isDeterministic;
-            if (bonusRoll.total == 0 && !isRng) return;
-            const value = isRng ? bonusRoll.formula : bonusRoll.total;
-            describePart(value, c.name, cc.type, -5000);
-          }
-        });
-      });
+    const conditionals = action.conditionals.filter(
+      (c) => c.default && c.modifiers.find((sc) => sc.target === "attack")
+    );
+    for (const c of conditionals) {
+      for (const cc of c.modifiers) {
+        if (cc.subTarget === "allAttack") {
+          const bonusRoll = new RollPF(cc.formula, rollData);
+          bonusRoll.evaluateSync({ minimize: true });
+          const isRng = !bonusRoll.isDeterministic;
+          if (bonusRoll.total == 0 && !isRng) continue;
+          const value = isRng ? bonusRoll.formula : bonusRoll.total;
+          describePart(value, c.name, cc.type, -5000);
+        }
+      }
+    }
 
     return sources.sort((a, b) => b.sort - a.sort);
   }

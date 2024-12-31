@@ -506,17 +506,16 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
             // Determine whether there is an entry with a higher value; remove entries with lower values
             if (this.type) {
-              sInfo.forEach((oldEntry) => {
-                if (!oldEntry.type) return;
+              for (const oldEntry of sInfo) {
+                if (!oldEntry.type) continue;
                 const isSameType = oldEntry.change?.type === oldEntry.type;
-                if (isSameType) {
-                  if (oldEntry.value < sumValue) {
-                    sInfo.splice(sInfo.indexOf(oldEntry), 1);
-                  } else {
-                    doAdd = false;
-                  }
+                if (!isSameType) continue;
+                if (oldEntry.value < sumValue) {
+                  sInfo.splice(sInfo.indexOf(oldEntry), 1);
+                } else {
+                  doAdd = false;
                 }
-              });
+              }
             }
 
             if (doAdd) sInfo.push({ ...infoEntry });

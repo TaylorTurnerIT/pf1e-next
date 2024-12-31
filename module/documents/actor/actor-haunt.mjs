@@ -88,10 +88,10 @@ export class ActorHauntPF extends ActorPF {
     this.system.details.cr.total = this.system.details.cr.base;
     this.system.attributes.init.total = this.system.attributes.init.value;
 
-    this.items.forEach((item) => {
+    for (const item of this.items) {
       item._prepareDependentData(false);
       this.updateItemResources(item);
-    });
+    }
 
     applyChanges(this);
 
@@ -106,11 +106,11 @@ export class ActorHauntPF extends ActorPF {
     this._rollData = null;
 
     // Update item resources
-    this.items.forEach((item) => {
+    for (const item of this.items) {
       item._prepareDependentData(true);
       // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
       this.updateItemResources(item, { warnOnDuplicate: false });
-    });
+    }
   }
 
   prepareHealth() {

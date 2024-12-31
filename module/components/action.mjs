@@ -1883,18 +1883,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const condBonuses = new Array(attacks.length).fill(0);
       if (conditionals) {
         // Conditional modifiers
-        this.conditionals
-          .filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"))
-          .forEach((c) => {
-            c.modifiers.forEach((cc) => {
-              const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
-              if (bonusRoll.total == 0) return;
-              if (cc.subTarget?.match(/^attack\.(\d+)$/)) {
-                const atk = parseInt(RegExp.$1, 10);
-                if (atk in condBonuses) condBonuses[atk] += bonusRoll.total;
-              }
-            });
-          });
+        const conds = this.conditionals.filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"));
+        for (const c of conds) {
+          for (const cc of c.modifiers) {
+            const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
+            if (bonusRoll.total == 0) continue;
+            if (cc.subTarget?.match(/^attack\.(\d+)$/)) {
+              const atk = parseInt(RegExp.$1, 10);
+              if (atk in condBonuses) condBonuses[atk] += bonusRoll.total;
+            }
+          }
+        }
       }
 
       let totalBonus = 0;

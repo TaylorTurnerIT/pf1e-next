@@ -152,20 +152,20 @@ export class ActorPF extends ActorBasePF {
     const collection = [];
 
     /**
-     * @param {Item} item - Item doc
+     * @param {Item} container - Item doc
      */
-    function getContainerContents(item) {
-      if (item.type !== "container") return;
+    function getContainerContents(container) {
+      if (container.type !== "container") return;
 
-      item.items.forEach((/** @type {ItemPF} */ i) => {
-        collection.push(i);
-        getContainerContents(i);
-      });
+      for (const item of container.items) {
+        collection.push(item);
+        getContainerContents(item);
+      }
     }
 
-    this.itemTypes.container.forEach((item) => {
-      getContainerContents(item);
-    });
+    for (const container of this.itemTypes.container) {
+      getContainerContents(container);
+    }
 
     this.containerItems = collection;
   }
@@ -1121,26 +1121,27 @@ export class ActorPF extends ActorBasePF {
    * @returns {object} Spellbook cache
    */
   _generateSpellbookCache() {
-    const bookKeys = Object.keys(this.system.attributes.spells.spellbooks);
+    const bookKeys = new Set(Object.keys(this.system.attributes.spells.spellbooks));
 
     const allSpells = this.itemTypes.spell;
 
     const cache = {
       spells: allSpells,
+      /** @type {Record<string,Spellbook>} */
       books: {},
     };
 
     // Prepare spellbooks
-    bookKeys.forEach((bookKey) => {
+    for (const bookKey of bookKeys) {
       cache.books[bookKey] ??= new Spellbook(bookKey, this);
-    });
+    }
 
     // Spread out spells to books
-    allSpells.forEach((spell) => {
+    for (const spell of allSpells) {
       const bookKey = spell.system.spellbook;
-      if (!bookKeys.includes(bookKey)) return console.error("Spell has invalid book", spell);
+      if (!bookKeys.has(bookKey)) return console.error("Spell has invalid book", spell);
       cache.books[bookKey].addSpell(spell);
-    });
+    }
 
     return cache;
   }
@@ -1227,10 +1228,10 @@ export class ActorPF extends ActorBasePF {
     this.prepareItemLinks();
 
     // Update dependant data and resources
-    this.items.forEach((item) => {
+    for (const item of this.items) {
       item._prepareDependentData(false);
       this.updateItemResources(item);
-    });
+    }
 
     applyChanges(this);
 
@@ -1251,11 +1252,11 @@ export class ActorPF extends ActorBasePF {
     this._rollData = null;
 
     // Update items
-    this.items.forEach((item) => {
+    for (const item of this.items) {
       item._prepareDependentData(true);
       // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
       this.updateItemResources(item, { warnOnDuplicate: false });
-    });
+    }
   }
 
   /**
@@ -1555,123 +1556,122 @@ export class ActorPF extends ActorBasePF {
     const broken = { armor: { value: 0, item: null }, shield: { value: 0, item: null } };
     const mdex = { armor: null, shield: null };
 
-    this.itemTypes.equipment
-      .filter((item) => item.system.equipped)
-      .forEach((item) => {
-        const eqType = item.system.subType;
-        const isShieldOrArmor = ["armor", "shield"].includes(eqType);
-        let itemACP = Math.abs(item.system.armor.acp);
-        if (item.system.masterwork === true && isShieldOrArmor) itemACP = Math.max(0, itemACP - 1);
+    const equipment = this.itemTypes.equipment;
+    for (const item of equipment) {
+      if (!item.system.equipped) continue;
 
-        if (isShieldOrArmor) {
-          itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
-        }
+      const eqType = item.system.subType;
+      const isShieldOrArmor = ["armor", "shield"].includes(eqType);
+      let itemACP = Math.abs(item.system.armor.acp);
+      if (item.system.masterwork === true && isShieldOrArmor) itemACP = Math.max(0, itemACP - 1);
 
-        if (itemACP) {
-          if (item.isBroken) {
-            broken[eqType].value = itemACP;
-            broken[eqType].item = item;
+      if (isShieldOrArmor) {
+        itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
+      }
 
-            const bsInfo = getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.find(
-              (o) => o.itemId === item.id
-            );
-            if (bsInfo) bsInfo.value = itemACP;
-            else {
-              getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push({
-                name: `${item.name} (${game.i18n.localize("PF1.Broken")})`,
-                itemId: item.id,
-                value: itemACP,
-              });
-            }
-          }
+      if (itemACP) {
+        if (item.isBroken) {
+          broken[eqType].value = itemACP;
+          broken[eqType].item = item;
 
-          const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.find(
+          const bsInfo = getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.find(
             (o) => o.itemId === item.id
           );
-
-          if (sInfo) sInfo.value = itemACP;
+          if (bsInfo) bsInfo.value = itemACP;
           else {
-            getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push({
-              name: item.name,
+            getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push({
+              name: `${item.name} (${game.i18n.localize("PF1.Broken")})`,
               itemId: item.id,
               value: itemACP,
             });
           }
         }
 
-        if (isShieldOrArmor) {
-          if (itemACP > acp[eqType]) acp[eqType] = itemACP;
-          if (!item.getProficiency(false)) attackACPPenalty += itemACP;
+        const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.find(
+          (o) => o.itemId === item.id
+        );
+
+        if (sInfo) sInfo.value = itemACP;
+        else {
+          getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push({
+            name: item.name,
+            itemId: item.id,
+            value: itemACP,
+          });
         }
+      }
 
-        if (item.system.armor.dex !== null && isShieldOrArmor) {
-          const mDex = item.system.armor.dex;
-          if (Number.isInteger(mDex)) {
-            const mod = this.system.attributes?.mDex?.[`${eqType}Bonus`] ?? 0;
-            const itemMDex = mDex + mod;
-            mdex[eqType] = Math.min(itemMDex, mdex[eqType] ?? Number.POSITIVE_INFINITY);
+      if (isShieldOrArmor) {
+        if (itemACP > acp[eqType]) acp[eqType] = itemACP;
+        if (!item.getProficiency(false)) attackACPPenalty += itemACP;
+      }
 
-            const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.find(
-              (o) => o.itemId === item.id
-            );
-            if (sInfo) sInfo.value = itemMDex;
-            else {
-              getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push({
-                name: item.name,
-                itemId: item.id,
-                value: itemMDex,
-                ignoreNull: false,
-              });
-            }
+      if (item.system.armor.dex !== null && isShieldOrArmor) {
+        const mDex = item.system.armor.dex;
+        if (Number.isInteger(mDex)) {
+          const mod = this.system.attributes?.mDex?.[`${eqType}Bonus`] ?? 0;
+          const itemMDex = mDex + mod;
+          mdex[eqType] = Math.min(itemMDex, mdex[eqType] ?? Number.POSITIVE_INFINITY);
 
-            // Add max dex to AC, too.
-            let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(itemMDex);
-            maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
-            for (const p of ["system.attributes.ac.normal.total", "system.attributes.ac.touch.total"]) {
-              // Use special maxDex id to ensure only the worst is shown
-              const sInfoA = getSourceInfo(this.sourceInfo, p).negative.find((o) => o.id === "maxDexEq");
-              if (sInfoA) {
-                if (itemMDex < sInfoA.valueAsNumber) {
-                  sInfoA.value = maxDexLabel;
-                  sInfoA.valueAsNumber = itemMDex;
-                  sInfoA.itemId = item.id;
-                  sInfoA.name = item.name;
-                } else if (sInfoA.itemId == item.id) {
-                  // Update existing (armor training or the like)
-                  sInfoA.value = maxDexLabel;
-                  sInfoA.valueAsNumber = itemMDex;
-                }
-              } else {
-                getSourceInfo(this.sourceInfo, p).negative.push({
-                  name: item.name,
-                  value: maxDexLabel,
-                  valueAsNumber: itemMDex,
-                  itemId: item.id,
-                  id: "maxDexEq",
-                });
+          const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.find(
+            (o) => o.itemId === item.id
+          );
+          if (sInfo) sInfo.value = itemMDex;
+          else {
+            getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push({
+              name: item.name,
+              itemId: item.id,
+              value: itemMDex,
+              ignoreNull: false,
+            });
+          }
+
+          // Add max dex to AC, too.
+          let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(itemMDex);
+          maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+          for (const p of ["system.attributes.ac.normal.total", "system.attributes.ac.touch.total"]) {
+            // Use special maxDex id to ensure only the worst is shown
+            const sInfoA = getSourceInfo(this.sourceInfo, p).negative.find((o) => o.id === "maxDexEq");
+            if (sInfoA) {
+              if (itemMDex < sInfoA.valueAsNumber) {
+                sInfoA.value = maxDexLabel;
+                sInfoA.valueAsNumber = itemMDex;
+                sInfoA.itemId = item.id;
+                sInfoA.name = item.name;
+              } else if (sInfoA.itemId == item.id) {
+                // Update existing (armor training or the like)
+                sInfoA.value = maxDexLabel;
+                sInfoA.valueAsNumber = itemMDex;
               }
+            } else {
+              getSourceInfo(this.sourceInfo, p).negative.push({
+                name: item.name,
+                value: maxDexLabel,
+                valueAsNumber: itemMDex,
+                itemId: item.id,
+                id: "maxDexEq",
+              });
             }
           }
         }
-      });
+      }
+    }
 
     // Add Broken to sources
-    {
-      for (const eqType of Object.keys(broken)) {
-        const value = broken[eqType].value;
-        if (value == 0) continue;
-        const brokenId = broken[eqType].item.id;
-        const sInfo = getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.find(
-          (o) => o.brokenId === brokenId
-        );
-        if (sInfo) sInfo.value = value;
-        else
-          getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.push({
-            name: `${broken[eqType].item.name} (${game.i18n.localize("PF1.Broken")})`,
-            brokenId,
-            value,
-          });
-      }
+    for (const eqType of Object.keys(broken)) {
+      const value = broken[eqType].value;
+      if (value == 0) continue;
+      const brokenId = broken[eqType].item.id;
+      const sInfo = getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.find(
+        (o) => o.brokenId === brokenId
+      );
+      if (sInfo) sInfo.value = value;
+      else
+        getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.push({
+          name: `${broken[eqType].item.name} (${game.i18n.localize("PF1.Broken")})`,
+          brokenId,
+          value,
+        });
     }
 
     // Return result

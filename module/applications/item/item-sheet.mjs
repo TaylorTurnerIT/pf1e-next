@@ -766,11 +766,11 @@ export class ItemSheetPF extends ItemSheet {
     if (system.contextNotes) {
       context.contextNotes = system.contextNotes;
       const noteTargets = pf1.utils.internal.getBuffTargets("contextNotes", { actor, item });
-      context.contextNotes.forEach((n) => {
+      for (const n of context.contextNotes) {
         const target = noteTargets[n.target];
         n.isValid = !!target;
         n.label = target?.label ?? n.target;
-      });
+      }
     }
 
     // Prepare condition display
@@ -932,13 +932,13 @@ export class ItemSheetPF extends ItemSheet {
     const addonList = [];
     const basicList = {};
 
-    pf1.utils.naturalSort([...pf1.registry.materials], "name").forEach((material) => {
+    for (const material of pf1.utils.naturalSort([...pf1.registry.materials], "name")) {
       if (material.basic) {
         // Filter basic materials
         basicList[material.id] = material.name;
       } else {
         const isAllowed = material.isAllowed(item);
-        if (!isAllowed) return;
+        if (!isAllowed) continue;
 
         if (!material.addon) {
           materialList[material.id] = material.name;
@@ -946,7 +946,7 @@ export class ItemSheetPF extends ItemSheet {
           addonList.push({ key: material.id, name: material.name });
         }
       }
-    });
+    }
 
     return {
       materials: materialList,

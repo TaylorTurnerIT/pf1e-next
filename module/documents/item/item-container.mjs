@@ -141,9 +141,9 @@ export class ItemContainerPF extends ItemPhysicalPF {
     super._prepareDependentData(final);
 
     // Update dependant data and resources
-    this.items.forEach((item) => {
+    for (const item of this.items) {
       item._prepareDependentData(final);
-    });
+    }
   }
 
   /**
@@ -172,6 +172,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
       }
     }
 
+    /** @type {Collection<ItemPF>} */
     this.items = collection;
   }
 
@@ -388,9 +389,9 @@ export class ItemContainerPF extends ItemPhysicalPF {
     result += this.getTotalCurrency({ inLowestDenomination });
 
     // Add item's content items' values
-    this.items.forEach((i) => {
-      result += i.getValue(fullOptions);
-    });
+    for (const item of this.items) {
+      result += item.getValue(fullOptions);
+    }
 
     return result;
   }
