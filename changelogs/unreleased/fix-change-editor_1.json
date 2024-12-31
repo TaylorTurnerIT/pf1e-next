@@ -1,0 +1,5 @@
+{
+  "message": "Change editor target selector did not consistently select previously selected target.",
+  "type": "Bug Fixes",
+  "issue": "3900"
+}

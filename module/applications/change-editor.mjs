@@ -187,7 +187,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       category.items.sort((a, b) => a.label.localeCompare(b.label, lang));
     }
 
-    const part1 = this.change?.target?.split(".")[0];
+    let part1 = this.change?.target?.split(".")[0];
+    if (part1 === "concn") part1 = "concentration"; // HACK: Fixes spellbook concentration pointing wrong
     const category = pf1.config.buffTargets[part1]?.category ?? part1;
 
     // Show widget
