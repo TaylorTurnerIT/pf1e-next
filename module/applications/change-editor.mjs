@@ -192,7 +192,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     // Show widget
     const w = new Widget_CategorizedItemPicker(
-      { title: "PF1.Application.ChangeTargetSelector.Title", classes: ["change-target-selector"] },
+      { window: { title: "PF1.Application.ChangeTargetSelector.Title" }, classes: ["change-target-selector"] },
       categories,
       (key) => {
         if (key) {
