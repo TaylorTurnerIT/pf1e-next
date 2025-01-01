@@ -8,6 +8,8 @@ name: Thunderstomp, Greater
 system:
   actions:
     - _id: 4x3jfy76hmfeufgj
+      ability:
+        attack: _key
       actionType: rcman
       activation:
         type: standard
@@ -15,7 +17,6 @@ system:
           cost: 2
           type: action
       area: 60-ft. line
-      attackBonus: '@ablMod[Sepllcasting Ability]'
       bab: '@cl'
       duration:
         units: inst

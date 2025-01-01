@@ -29,12 +29,13 @@ system:
         description: Reflex partial (see text)
         type: ref
     - _id: yujzN7LapUkjdsGm
+      ability:
+        attack: _key
       actionType: twak
       activation:
         type: nonaction
         unchained:
           type: nonaction
-      attackBonus: '@ablMod[Caster Ability]'
       bab: '@cl'
       damage:
         parts:

@@ -8,13 +8,14 @@ name: Thunderstomp
 system:
   actions:
     - _id: zij76efglsmeeqdy
+      ability:
+        attack: _key
       actionType: rcman
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      attackBonus: '@ablMod[Sepllcasting Ability]'
       bab: '@cl'
       duration:
         units: inst

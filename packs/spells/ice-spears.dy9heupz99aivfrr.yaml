@@ -45,6 +45,7 @@ system:
         type: ref
     - _id: iHyUmzP8XzXlU7fo
       ability:
+        attack: _key
         critMult: null
         critRange: null
       actionType: rcman
@@ -52,7 +53,6 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      attackBonus: '@ablMod[Caster Ability Mod]'
       attackName: Trip
       bab: '@cl'
       name: Trip
