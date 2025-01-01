@@ -174,12 +174,12 @@ export class ItemBasePF extends Item {
   static async _onUpdateOperation(documents, operation, user) {
     await super._onUpdateOperation(documents, operation, user);
 
-    if (!user.isSelf) return void console.log("I did not do this!");
+    if (!user.isSelf) return;
 
     // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
     /** @type {Actor} */
     const actor = operation.parent?.syntheticActor ?? operation.parent;
-    if (!(actor instanceof Actor)) return void console.log("No actor!!");
+    if (!(actor instanceof Actor)) return;
 
     const promises = [];
 
