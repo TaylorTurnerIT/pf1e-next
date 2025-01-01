@@ -292,8 +292,12 @@
     },
     "ChatMessage": {
       "check": {},
-      "item": {},
-      "action": {}
+      "item": {
+        "htmlFields": ["item.description"]
+      },
+      "action": {
+        "htmlFields": ["item.description", "action.description"]
+      }
     }
   },
   "compatibility": {
