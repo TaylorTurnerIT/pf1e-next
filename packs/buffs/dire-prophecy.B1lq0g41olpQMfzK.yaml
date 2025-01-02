@@ -2,7 +2,7 @@ _id: B1lq0g41olpQMfzK
 _key: '!items!B1lq0g41olpQMfzK'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: pWAnXIA75Y5ZNsCL
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Dire Prophecy
 system:
@@ -30,7 +30,9 @@ system:
   description:
     value: >-
       <p>You suffer -4 penalty to AC, attack rolls, saves, ability checks and
-      skill checks.</p>
+      skill checks as per
+      @UUID[Compendium.pf1.class-abilities.Item.KPauZdmqDDxXj6OU]{Dire
+      Prophecy}.</p>
   level: null
   sources:
     - id: PZO1117

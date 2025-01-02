@@ -2,7 +2,7 @@ _id: UgjpRD8vtiSWRxuL
 _key: '!items!UgjpRD8vtiSWRxuL'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: GoxdX8voXN2V3OVY
 img: systems/pf1/icons/feats/extra-rage.jpg
 name: Rage
 system:
@@ -36,12 +36,11 @@ system:
         that requires patience or concentration while raging.
   description:
     value: >-
-      <p>Gain +4 morale bonus to <em>Strength</em> and <em>Constitution</em>, +2
-      morale bonus to <em>Will</em> saves, and -2 penalty to <em>Armor
-      Class</em>.</p><p>Unable to use various skills, refer to
-      @UUID[Compendium.pf1.class-abilities.WSqWT9ZIshtC5vlV]{Rage} class feature
-      for details.</p>
+      <p>Gain +4 morale bonus to Strength and Constitution, +2 morale bonus to
+      Will saves, and -2 penalty to Armor Class as per
+      @UUID[Compendium.pf1.class-abilities.WSqWT9ZIshtC5vlV]{Rage}.</p>
   duration:
+    end: turnStart
     units: round
     value: 2 + @classes.barbarian.level * 2 + @abilities.con.mod
   level: null

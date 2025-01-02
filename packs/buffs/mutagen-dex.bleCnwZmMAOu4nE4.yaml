@@ -2,7 +2,7 @@ _id: bleCnwZmMAOu4nE4
 _key: '!items!bleCnwZmMAOu4nE4'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: g1c5Qbc5VpuXHPcl
 img: icons/tools/laboratory/vial-orange.webp
 name: Mutagen, Dex
 system:
@@ -20,10 +20,13 @@ system:
       target: nac
       type: alchemical
   description:
+    instructions: <p>Set item level to class level.</p>
     value: >-
       <p>+2 natural armor bonus, +4 alchemical bonus to Dexterity, -2 penalty to
-      Wisdom.</p>
+      Wisdom as per
+      @UUID[Compendium.pf1.class-abilities.Item.zrTVb83VhkFnEv6G]{Mutagen}.</p>
   duration:
+    end: initiative
     units: minute
     value: '@item.level * 10'
   hideFromToken: true

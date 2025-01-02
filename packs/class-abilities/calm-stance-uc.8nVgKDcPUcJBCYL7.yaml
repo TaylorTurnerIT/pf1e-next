@@ -2,7 +2,7 @@ _id: 8nVgKDcPUcJBCYL7
 _key: '!items!8nVgKDcPUcJBCYL7'
 _stats:
   coreVersion: '12.331'
-img: icons/skills/social/intimidation-impressing.webp
+img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Calm Stance (UC)
 system:
   abilityType: ex
@@ -43,6 +43,9 @@ system:
       immediately ends. The stance can be intentionally ended at the beginning
       of the barbarian’s turn as a free action; otherwise, it lasts until the
       rage ends.</p>
+  sources:
+    - id: PZO1131
+      pages: '9'
   subType: classFeat
   tags:
     - Rage Power

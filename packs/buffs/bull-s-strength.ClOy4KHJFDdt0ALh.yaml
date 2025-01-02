@@ -14,6 +14,7 @@ system:
   description:
     value: <p>The subject has a +4 enhancement bonus to Strength.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level'
   level: 3

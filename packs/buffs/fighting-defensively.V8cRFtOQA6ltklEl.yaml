@@ -20,6 +20,7 @@ system:
       take a –4 penalty on all attacks in a round to gain a +2 dodge bonus to AC
       until the start of your next turn.</p>
   duration:
+    end: turnStart
     units: round
     value: '1'
   sources:

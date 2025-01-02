@@ -18,6 +18,7 @@ system:
       of the Combat Expertise feat. You can’t make attacks of opportunity while
       using total defense.</p>
   duration:
+    end: turnStart
     units: round
     value: '1'
   sources:

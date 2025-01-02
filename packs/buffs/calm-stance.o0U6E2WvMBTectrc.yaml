@@ -2,7 +2,7 @@ _id: o0U6E2WvMBTectrc
 _key: '!items!o0U6E2WvMBTectrc'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: GoxdX8voXN2V3OVY
 img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Calm Stance
 system:
@@ -34,15 +34,17 @@ system:
       text: Calm Stance removes action restriction on abilities while raging
   description:
     value: >-
-      <p>The barbarian can enter a state of calm. While in this stance, the
-      barbarian doesn’t gain any benefits from rage other than the temporary hit
-      points, but she doesn’t take any of the penalties from rage (including the
-      penalty to AC and the restriction on actions she can take). Rounds spent
-      in a calm stance still count against her total number of rounds of rage
-      per day. This is a stance rage power.</p>
+      <p>The barbarian doesn’t gain any benefits from rage other than the
+      temporary hit points, but she doesn’t take any of the penalties from rage
+      (including the penalty to AC and the restriction on actions she can
+      take).</p><p>See
+      @UUID[Compendium.pf1.class-abilities.Item.8nVgKDcPUcJBCYL7]{Calm Stance
+      (UC)} for more details.</p>
   level: null
   sources:
     - id: PZO1131
       pages: '9'
   subType: feat
+  tags:
+    - Stance Rage Power
 type: buff

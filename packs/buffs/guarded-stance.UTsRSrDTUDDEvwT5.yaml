@@ -2,7 +2,7 @@ _id: UTsRSrDTUDDEvwT5
 _key: '!items!UTsRSrDTUDDEvwT5'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: GoxdX8voXN2V3OVY
 img: icons/skills/melee/shield-block-gray-orange.webp
 name: Guarded Stance
 system:
@@ -15,11 +15,14 @@ system:
     value: >-
       <p>The barbarian can take on a more defensive posture. This grants her a
       +1 dodge bonus to her Armor Class for the duration of her current rage.
-      This bonus increases by 1 for every 4 levels the barbarian has. This is a
-      stance rage power.</p>
+      This bonus increases by 1 for every 4 levels the barbarian has.</p><p>See
+      @UUID[Compendium.pf1.class-abilities.Item.Z0EXCnJBeBUdIb4H]{Guarded Stance
+      (UC)} for more details.</p>
   level: null
   sources:
     - id: PZO1131
       pages: '11'
   subType: feat
+  tags:
+    - Stance Rage Power
 type: buff

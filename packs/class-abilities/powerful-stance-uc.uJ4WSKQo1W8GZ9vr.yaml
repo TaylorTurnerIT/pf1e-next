@@ -40,6 +40,9 @@ system:
       immediately ends. The stance can be intentionally ended at the beginning
       of the barbarian’s turn as a free action; otherwise, it lasts until the
       rage ends.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

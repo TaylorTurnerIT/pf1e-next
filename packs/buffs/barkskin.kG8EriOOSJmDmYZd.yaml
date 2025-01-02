@@ -17,6 +17,7 @@ system:
       <p>Your skin is toughened, granting you an enhancement bonus to your
       natural armor as per the barkskin spell.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level * 10'
   level: 3

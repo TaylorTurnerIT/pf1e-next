@@ -2,7 +2,7 @@ _id: 3c9wm12qx3pWhh79
 _key: '!items!3c9wm12qx3pWhh79'
 _stats:
   coreVersion: '12.331'
-img: icons/skills/social/intimidation-impressing.webp
+img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Strength Stance (UC)
 system:
   abilityType: ex
@@ -42,6 +42,9 @@ system:
       immediately ends. The stance can be intentionally ended at the beginning
       of the barbarian’s turn as a free action; otherwise, it lasts until the
       rage ends.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

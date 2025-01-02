@@ -48,6 +48,9 @@ system:
       target can only have one dire prophecy upon him at a time.</p><p>Whether
       or not the target's save against the hex is successful, a creature cannot
       be the target of this hex for 1 day.</p><p>This is a curse effect.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Grand Hex

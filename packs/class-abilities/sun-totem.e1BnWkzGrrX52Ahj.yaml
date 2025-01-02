@@ -14,10 +14,9 @@ system:
     value: >-
       <p>The touch of flame fuels and bolsters the barbarian’s rage. She gains
       fire resistance 10 when raging. In addition, for 1d6 rounds after coming
-      in direct contact with open flame, her speed increases by 10 feet.</p>
-
-      <p>A barbarian must have the lesser sun totem rage power and be at least
-      6th level to select this rage power.</p>
+      in direct contact with open flame, her speed increases by 10 feet.</p><p>A
+      barbarian must have the lesser sun totem rage power and be at least 6th
+      level to select this rage power.</p>
   subType: classFeat
   tags:
     - Rage Power

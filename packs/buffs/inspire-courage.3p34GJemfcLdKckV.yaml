@@ -2,7 +2,7 @@ _id: 3p34GJemfcLdKckV
 _key: '!items!3p34GJemfcLdKckV'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: XabT4ksgafPj4Gm7
 img: systems/pf1/icons/skills/red_01.jpg
 name: Inspire Courage
 system:
@@ -25,9 +25,10 @@ system:
       <p>Set the buff's level to the bard level of the person using Inspire
       Courage.</p>
     value: >-
-      <p>Someone is inspiring you with courage. You gain a morale bonus on saves
-      vs charm and fear effects, and a competence bonus on attack rolls and
-      weapon damage rolls.</p>
+      <p>You gain a morale bonus on saves vs charm and fear effects, and a
+      competence bonus on attack rolls and weapon damage rolls as per
+      @UUID[Compendium.pf1.class-abilities.Item.h56K6HEBOItImPPL]{Inspire
+      Courage}.</p>
   level: 1
   sources:
     - id: PZO1110

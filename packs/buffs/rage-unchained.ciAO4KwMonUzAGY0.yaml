@@ -2,7 +2,7 @@ _id: ciAO4KwMonUzAGY0
 _key: '!items!ciAO4KwMonUzAGY0'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: GoxdX8voXN2V3OVY
 img: systems/pf1/icons/feats/extra-rage.jpg
 name: Rage (Unchained)
 system:
@@ -42,11 +42,12 @@ system:
     value: >-
       <p>Gain +2 bonus to melee attack and melee damage rolls, thrown weapon
       damage rolls, and Will saving throws. Additionally you suffer -2 penalty
-      to Armor Class. You also gain 2 temporary hit points per Hit
-      Die.</p><p>Unable to use various skills, refer to
-      @UUID[Compendium.pf1.class-abilities.2Az38ZPYwjYBKZd2]{Rage} class feature
-      for details.</p>
+      to Armor Class. You also gain 2 temporary hit points per Hit Die and are
+      unable to use various skills. </p><p>See
+      @UUID[Compendium.pf1.class-abilities.2Az38ZPYwjYBKZd2]{Rage (UC)} for more
+      details.</p>
   duration:
+    end: turnStart
     units: round
     value: 2 + @classes.barbarianUnchained.level * 2 + @abilities.con.mod
   level: null

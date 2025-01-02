@@ -2,7 +2,7 @@ _id: aqCSTZjMKDXU0DeT
 _key: '!items!aqCSTZjMKDXU0DeT'
 _stats:
   coreVersion: '12.331'
-folder: ws0RqS477A2LHCan
+folder: GoxdX8voXN2V3OVY
 img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Strength Stance
 system:
@@ -21,11 +21,13 @@ system:
       type: competence
   description:
     value: >-
-      <p>The barbarian can summon mighty strength. She gains a +1 competence
-      bonus on combat maneuvers and to her CMD. These bonuses increase by 1 for
-      every 4 levels the barbarian has. In addition, she gains a +8 competence
-      bonus on Strength checks to lift, push, bend, or break objects (this does
-      not apply to combat maneuvers). This is a stance rage power.</p>
+      <p>The barbarian gains a +1 competence bonus on combat maneuvers and to
+      her CMD. These bonuses increase by 1 for every 4 levels the barbarian has.
+      In addition, she gains a +8 competence bonus on Strength checks to lift,
+      push, bend, or break objects (this does not apply to combat
+      maneuvers).</p><p>See
+      @UUID[Compendium.pf1.class-abilities.Item.3c9wm12qx3pWhh79]{Strength
+      Stance (UC)} for more details.</p>
   level: null
   sources:
     - id: PZO1131
