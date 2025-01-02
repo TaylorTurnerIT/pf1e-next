@@ -775,7 +775,7 @@ Hooks.on(
       noSystemVision: !systemVision,
     });
 
-    $(visionTab).append(visionContent);
+    visionTab.insertAdjacentHTML("after", visionContent);
 
     // Add listener for custom vision rules checkbox
     // Soft toggle to work nicer with Foundry's preview behaviour
@@ -790,25 +790,47 @@ Hooks.on(
 
 // Render Sidebar
 Hooks.on("renderSidebarTab", (app, html) => {
-  if (app instanceof Settings) {
-    // Add buttons
-    const chlogButton = $(`<button>${game.i18n.localize("PF1.Application.Changelog.Title")}</button>`);
-    const helpButton = $(`<button>${game.i18n.localize("PF1.Help.Label")}</button>`);
-    const tshooterButton = $(`<button>${game.i18n.localize("PF1.Troubleshooter.Button")}</button>`);
-    html
-      .find("#game-details")
-      .after(
-        $(`<h2>${game.i18n.localize("PF1.Title")}</h2>`),
-        $("<div id='pf1-details'>").append(chlogButton, helpButton, tshooterButton)
-      );
+  if (!(app instanceof Settings)) return;
 
-    chlogButton.click(() => {
-      const chlog = Object.values(ui.windows).find((o) => o.id == "changelog") ?? new applications.ChangeLogWindow();
-      chlog.render(true, { focus: true });
-    });
-    helpButton.click(() => pf1.applications.helpBrowser.openUrl("Help/Home"));
-    tshooterButton.click(() => pf1.applications.Troubleshooter.open());
+  html = html instanceof Element ? html : html[0];
+
+  const details = document.getElementById("game-details");
+
+  const template = document.createElement("template");
+  template.innerHTML = `<h2>${game.i18n.localize("PF1.Title")}</h2>
+  <div id='pf1-details'>
+    <button type="button" data-action="pf1-changelog">${game.i18n.localize("PF1.Application.Changelog.Title")}</button>
+    <button type="button" data-action="pf1-documentation">${game.i18n.localize("PF1.Help.Label")}</button>
+    <button type="button" data-action="pf1-troubleshooter">${game.i18n.localize("PF1.Troubleshooter.Button")}</button>
+  </div>`;
+
+  for (const button of template.content.querySelectorAll("button")) {
+    switch (button.dataset.action) {
+      case "pf1-changelog":
+        button.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          const chlog =
+            Object.values(ui.windows).find((app) => app instanceof applications.ChangeLogWindow) ??
+            new applications.ChangeLogWindow();
+          chlog.render(true, { focus: true });
+        });
+        break;
+      case "pf1-documentation":
+        button.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          pf1.applications.helpBrowser.openUrl("Help/Home");
+        });
+        break;
+      case "pf1-troubleshooter":
+        button.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          pf1.applications.Troubleshooter.open();
+        });
+        break;
+    }
   }
+
+  details.after(template.content);
 });
 
 Hooks.on("controlToken", () => {

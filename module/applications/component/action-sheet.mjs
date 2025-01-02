@@ -296,6 +296,10 @@ export class ItemActionSheet extends FormApplication {
     return editable;
   }
 
+  /**
+   * @override
+   * @param {JQuery<HTMLElement>} html
+   */
   activateListeners(html) {
     super.activateListeners(html);
 
@@ -325,8 +329,8 @@ export class ItemActionSheet extends FormApplication {
       this._onAlignmentChecked(event);
     });
 
-    const alignmentItems = $(".alignmentCheckbox.actionCheckbox").each((index, item) => {
-      const type = $(item).attr("data-type");
+    html.find(".alignmentCheckbox.actionCheckbox").each((index, item) => {
+      const type = item.dataset.type;
       if (!(this.alignments[type] || this.alignments[type] === false)) {
         item.indeterminate = true;
       }
