@@ -90,10 +90,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       description: new fields.HTMLField(),
       tag: new fields.StringField({ blank: false, nullable: true }), // TODO: slug field
       activation: new fields.SchemaField({
-        cost: new fields.NumberField({ initial: 1, nullable: true }),
+        cost: new fields.NumberField({ initial: 1, nullable: true, min: 1, integer: true }),
         type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes
         unchained: new fields.SchemaField({
-          cost: new fields.NumberField({ initial: 1, nullable: true }),
+          cost: new fields.NumberField({ initial: 1, nullable: true, min: 1, integer: true }),
           type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes_unchained
         }),
       }),
@@ -214,10 +214,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   static migrateData(source) {
     if (typeof source !== "object") return;
 
+    source.activation ??= {};
+    source.activation.unchained ??= {};
+
     // Added with v?
     // .unchainedAction.activation to .activation.unchained
     if (source.unchainedAction?.activation) {
-      source.activation ??= {};
       source.activation.unchained = source.unchainedAction.activation;
     }
 
@@ -225,8 +227,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (source.held === "normal") source.held = "1h";
 
     // Migrate invalid string activation cost to 1.
-    if (typeof source.activation?.cost === "string") source.activation.cost = 1;
-    if (typeof source.activation?.unchained?.cost === "string") source.activation.unchained.cost = 1;
+    if (typeof source.activation.cost === "string") source.activation.cost = 1;
+    if (typeof source.activation.unchained?.cost === "string") source.activation.unchained.cost = 1;
 
     if (source.enh !== undefined) {
       if (typeof source.enh !== "object") {
