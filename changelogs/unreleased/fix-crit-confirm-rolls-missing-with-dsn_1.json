@@ -1,0 +1,5 @@
+{
+  "message": "DSN did not visualize critical confirmations.",
+  "type": "Bug Fixes",
+  "issue": "3926"
+}

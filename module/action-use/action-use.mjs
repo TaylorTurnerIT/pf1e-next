@@ -959,7 +959,7 @@ export class ActionUse {
 
         // Create PoolTerm for crit confirmation and crit damage rolls
         const critPool = new foundry.dice.terms.PoolTerm();
-        if (atk.chatAttack?.hasCritConfirm) critPool.rolls.push(cloneRoll(atk.chatAttack.critConfirm));
+        if (atk.hasCritConfirm) critPool.rolls.push(cloneRoll(atk.critConfirm));
         critPool.rolls.push(...(atk.critDamage?.rolls.map(cloneRoll) ?? []));
 
         // Add non-empty pools to the array of rolls to be displayed
