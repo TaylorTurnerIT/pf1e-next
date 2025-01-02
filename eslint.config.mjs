@@ -199,6 +199,13 @@ export default [
         },
       ],
 
+      "jsdoc/check-tag-names": [
+        "warn",
+        {
+          definedTags: ["hidden", "alpha", "experimental", "since"],
+        },
+      ],
+
       "jsdoc/no-defaults": ["off"],
 
       "jsdoc/require-jsdoc": [
