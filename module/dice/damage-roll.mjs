@@ -17,7 +17,7 @@ export class DamageRoll extends RollPF {
     if (this.options.damageType instanceof Set) this.options.damageType = [...this.options.damageType];
 
     // Add DSN dice styling based on type
-    if (game.dice3d?.isEnabled() && game.user.getFlag("dice-so-nice", "settings")?.enableFlavorColorset) {
+    if (game.dice3d?.isEnabled() && game.dice3d?.constructor.CONFIG().enableFlavorColorset) {
       // FIXME: for now just randomization of the damage type since we cannot handle randomization of multiple damage types
       const typeId = this.options.damageType[Math.floor(Math.random() * this.options.damageType.length)];
       const type = pf1.registry.damageTypes.get(typeId);
