@@ -4,7 +4,7 @@
   <div class="form-fields">
     <input name="activation{{#if unchainedActionEconomy}}.unchained{{/if}}.cost"
     {{#if costlessActivation}}
-      type="hidden" data-dtype="Number" value=""
+      type="hidden" data-dtype="Number" value="1"
     {{else}}
       type="number" placeholder="1" min="1" step="1" value="{{@root.activation.cost}}"
     {{/if}}>

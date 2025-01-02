@@ -421,6 +421,26 @@ export const abilityActivationTypesPlurals_unchained = /** @type {const} */ ({
 });
 
 /**
+ * Activation types that have no meaningful cost
+ */
+export const costlessActivation = /** @type {const} */ (
+  new Set([
+    "special",
+    "full",
+    "free",
+    "aoo",
+    "attack",
+    "move",
+    "nonaction",
+    "passive",
+    "standard",
+    "swift",
+    "reaction",
+    "immediate",
+  ])
+);
+
+/**
  * The possible conditions when using Wound Threshold rules
  */
 export const woundThresholdConditions = /** @type {const} */ ({
