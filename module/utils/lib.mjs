@@ -786,7 +786,7 @@ export function getAbilityModifier(score = null, options = {}) {
 /**
  * Create throttling function.
  *
- * Returned function will execute after defined delayed. Multiple calls will be discarded until the callback is executed and new timeout can start.
+ * Returned function will execute after defined delay. Multiple calls will be discarded until the callback is executed and new timeout can start.
  *
  * @param {Function} callback - Callback function
  * @param {number} delay - Delay in milliseconds
@@ -802,6 +802,25 @@ export function throttle(callback, delay) {
       }, delay);
     }
     return timeoutId;
+  };
+}
+
+/**
+ * Create limiting function
+ *
+ * The function is called immediately, unless it was recently called in which case the call is discarded until defined amount of time has passed.
+ *
+ * @param {Function} callback - Function to call
+ * @param {number} ms - Milliseconds that must pass before the wrapped function can be called again.
+ * @returns {Function} - Limited function
+ */
+export function limit(callback, ms = 100) {
+  let lastCall = 0;
+  return (...args) => {
+    const t0 = performance.now();
+    if (t0 - lastCall < ms) return;
+    lastCall = t0;
+    callback(...args);
   };
 }
 
