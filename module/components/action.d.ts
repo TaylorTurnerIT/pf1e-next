@@ -123,5 +123,6 @@ declare module "./action.mjs" {
       good: boolean;
       evil: boolean;
     };
+    parent?: ItemPF;
   }
 }

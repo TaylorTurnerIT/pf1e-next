@@ -1254,6 +1254,7 @@
       "ItemNoOwner": "This item has no owner",
       "SpellbookExists": "Spellbook already exists",
       "NoFreeSpellbooks": "No free spellbooks",
+      "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",
       "NoInitOnDuplicateCombatant": "Could not determine which combatant to roll initiative for.",
       "InvalidContentLinkDrop": "Could not create content link from drop data.",
       "NoGiftTargets": "No valid targets to give something to.",

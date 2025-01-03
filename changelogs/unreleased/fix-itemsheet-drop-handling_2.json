@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.documents.macros.createActionMacro()` parameters changed to just uuid and slot.",
+  "type": "API",
+  "issue": ""
+}

@@ -47,30 +47,47 @@ export const createItemMacro = async (uuid, slot) => {
  * @param {string} actionId Action ID
  * @param {string} uuid UUID to parent item
  * @param {number} slot Hotbar slot to assign to
+ * @param _slot
  * @returns {Promise<User>} The updated User
  */
-export const createActionMacro = async (actionId, uuid, slot) => {
-  const item = fromUuidSync(uuid);
-
-  const action = item?.actions.get(actionId);
-
-  if (!action) {
-    return void ui.notifications.error(
-      game.i18n.format("PF1.Error.ActionNotFound", { id: actionId, item: item?.name, actor: item?.actor?.name })
+export const createActionMacro = async (uuid, slot, _slot) => {
+  /** @type {pf1.components.ItemAction} */
+  let action;
+  // @deprecated
+  if (typeof _slot === "number") {
+    foundry.utils.logCompatibilityWarning(
+      "pf1.documents.macros.createActionMacro() parameters have changed to (uuid, slot).",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
     );
+    const item = fromUuidSync(slot);
+    action = item?.actions.get(uuid);
+    uuid = action.uuid;
+    slot = _slot;
+  } else {
+    action = fromUuidSync(uuid);
   }
 
-  const command = `fromUuidSync("${uuid}")\n\t.actions.get("${actionId}")\n\t.use();`;
+  if (!action) return void ui.notifications.error(game.i18n.format("PF1.Error.UUIDNotFound", { uuid }));
 
-  let macro = findOldMacro(item.name, command);
+  /** @type {ItemPF} */
+  const item = action.parent;
+
+  const command = `fromUuidSync("${uuid}")\n\t.use();`;
+
+  const name = `${action.name} (${item.name})`;
+
+  let macro = findOldMacro(name, command);
   if (!macro) {
     macro = await Macro.create(
       {
-        name: `${action.name} (${item.name})`,
+        name,
         type: "script",
-        img: action.img || item.img,
+        img: action.img,
         command,
-        flags: { pf1: { actionMacro: { item: uuid, action: actionId } } },
+        flags: { pf1: { actionMacro: { uuid: action.uuid } } },
       },
       { displaySheet: false }
     );
