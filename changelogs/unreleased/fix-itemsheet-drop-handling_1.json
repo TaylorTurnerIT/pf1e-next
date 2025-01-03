@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `action` drag data type changed to `pf1Action` and the `uuid` points to the Action itself now instead of the parent Item.",
+  "type": "API",
+  "issue": ""
+}

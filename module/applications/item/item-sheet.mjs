@@ -1694,12 +1694,15 @@ export class ItemSheetPF extends ItemSheet {
    * @param {DragEvent} event
    */
   async _onTextAreaDrop(event) {
-    event.preventDefault();
-
     const eventData = TextEditor.getDragEventData(event.originalEvent);
     if (!eventData) return;
 
     const elem = event.currentTarget;
+    if (elem.disabled || elem.readOnly) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
     const link = await TextEditor.getContentLink(eventData, { relativeTo: this.actor });
     if (!link) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
 
@@ -1759,8 +1762,9 @@ export class ItemSheetPF extends ItemSheet {
     // Drag action
     const actionId = elem.dataset.actionId;
     if (actionId) {
+      /** @type {pf1.components.ItemAction} */
       const action = this.item.actions.get(actionId);
-      const obj = { type: "action", uuid: this.item.uuid, actionId: action.id, data: action.toObject() };
+      const obj = { type: "pf1Action", uuid: action.uuid, actionId: action.id, data: action.toObject() };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
       return;
     }
@@ -1768,8 +1772,9 @@ export class ItemSheetPF extends ItemSheet {
     // Drag Change
     const changeId = elem.dataset.changeId;
     if (changeId) {
+      /** @type {pf1.components.ItemChange} */
       const ch = this.item.changes.get(changeId);
-      const obj = { type: "pf1Change", data: ch.data, changeId, uuid: this.item.uuid };
+      const obj = { type: "pf1Change", data: ch.toObject(), changeId, uuid: ch.uuid };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
       return;
     }
@@ -1803,71 +1808,126 @@ export class ItemSheetPF extends ItemSheet {
    * @param {DragEvent} event
    */
   async _onDrop(event) {
+    if (!this.isEditable) return;
+
     event.preventDefault();
     event.stopPropagation();
 
-    if (!this.isEditable) return;
+    const dropData = TextEditor.getDragEventData(event);
+    const { type, uuid } = dropData;
+    if (!type) return; // Weird drop, just bail out on it
 
-    const data = TextEditor.getDragEventData(event);
-    const { type, uuid } = data;
     /** @type {ItemPF} */
     const item = this.item;
 
-    const srcItem = uuid ? await fromUuid(uuid) : null;
+    const srcDoc = uuid ? await fromUuid(uuid) : null;
 
     switch (type) {
       // Handle actions
-      case "action": {
-        const actionId = data.actionId;
+      case "pf1Action": {
+        let actionData;
+
+        /** @type {pf1.components.ItemAction} */
+        let parentItem;
+        // @deprecated
+        if (srcDoc instanceof Item) {
+          foundry.utils.logCompatibilityWarning(
+            "ItemSheetPF drop handler accepting Actions with UUID pointing to the Item is deprecated, please provide UUID to the Action itself",
+            {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            }
+          );
+          actionData = dropData.data;
+          parentItem = srcDoc;
+        }
+        // New functionality
+        else {
+          actionData = srcDoc.toObject();
+          parentItem = srcDoc.item;
+        }
+
+        const actionId = actionData._id || dropData.actionId;
+
+        this.activateTab("details", "primary");
+
         // Re-order
-        if (srcItem === item) {
-          const targetActionID = event.target?.closest(".item[data-action-id]")?.dataset?.actionId;
-          const prevActions = foundry.utils.deepClone(item.toObject().system.actions);
+        if (parentItem === item) {
+          const targetActionId = event.target.closest(".item[data-action-id]")?.dataset.actionId;
+          if (!targetActionId) return void console.debug("Action dropped at an indeterminate location; ignoring");
+
+          // Dropped onto self, ignore.
+          if (targetActionId === actionId) return void console.debug(`Action [${uuid}] dropped onto itself; ignoring`);
+
+          /** @type {object[]} */
+          const prevActions = item.toObject().system.actions ?? [];
 
           let targetIdx;
-          if (!targetActionID) targetIdx = prevActions.length - 1;
-          else targetIdx = prevActions.indexOf(prevActions.find((o) => o._id === targetActionID));
+          if (!targetActionId) targetIdx = prevActions.length - 1;
+          else targetIdx = prevActions.indexOf(prevActions.find((o) => o._id === targetActionId));
           const srcIdx = prevActions.indexOf(prevActions.find((o) => o._id === actionId));
 
           const [actionData] = prevActions.splice(srcIdx, 1);
           prevActions.splice(targetIdx, 0, actionData);
+
           await this.item.update({ "system.actions": prevActions });
         }
         // Add to another item
         else {
-          const prevActions = foundry.utils.deepClone(item.toObject().system.actions ?? []);
-          data.data._id = foundry.utils.randomID(16);
-          prevActions.splice(prevActions.length, 0, data.data);
-          await this.item.update({ "system.actions": prevActions });
+          delete actionData._id;
+          return pf1.components.ItemAction.create([actionData], { parent: this.item });
         }
         break;
       }
       case "pf1Change": {
-        const chData = data.data;
-        // Sort in same item
-        if (srcItem === item) {
-          const el = event.target.matches("li.change") ? event.target : event.target.closest("li.change");
-          if (!el) return;
-          const targetChangeId = el.dataset.changeId;
-          if (chData._id === targetChangeId) {
-            // Dropped onto self, ignore.
-          } else {
-            // Re-arrange
-            /** @type {Array<object>} */
-            const changes = item.toObject().system.changes ?? [];
-            const removed = changes.findSplice((c) => c._id === chData._id);
-            if (!removed) return;
-            const idx = changes.findIndex((c) => c._id === targetChangeId);
-            if (idx >= 0) {
-              changes.splice(idx, 0, removed);
-              return item.update({ "system.changes": changes });
+        let chData;
+
+        /** @type {ItemPF} */
+        let parentItem;
+        // @deprecated
+        if (srcDoc instanceof Item) {
+          foundry.utils.logCompatibilityWarning(
+            "ItemSheetPF drop handler accepting Changes with UUID pointing to the Item is deprecated, please provide UUID to the Change itself",
+            {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
             }
+          );
+          chData = dropData.data;
+          parentItem = srcDoc;
+        }
+        // New functionality
+        else {
+          chData = srcDoc.toObject();
+          parentItem = srcDoc.parent;
+        }
+
+        const changeId = chData._id || dropData.changeId;
+
+        this.activateTab("changes", "primary");
+
+        // Sort in same item
+        if (parentItem === item) {
+          const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
+          if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
+
+          // Dropped onto self, ignore.
+          if (changeId === targetChangeId) return void console.debug(`Change [${uuid}] dropped onto itself; ignoring`);
+
+          // Re-arrange
+          /** @type {Array<object>} */
+          const changes = item.toObject().system.changes ?? [];
+          const removed = changes.findSplice((c) => c._id === changeId);
+          if (!removed) return;
+          const idx = changes.findIndex((c) => c._id === targetChangeId);
+          if (idx >= 0) {
+            changes.splice(idx, 0, removed);
+            return item.update({ "system.changes": changes });
           }
         }
         // Duplicate
         else {
           delete chData._id;
-          this.activateTab("changes", "primary");
           return pf1.components.ItemChange.create([chData], { parent: item });
         }
         break;
@@ -1875,12 +1935,12 @@ export class ItemSheetPF extends ItemSheet {
       case "Item": {
         // Add drop handler to link tabs
         const linksTab = event.target.closest(".tab.links .tab[data-group='links']");
-        if (linksTab) this._onLinksDrop(event, data);
+        if (linksTab) this._onLinksDrop(event, dropData);
         break;
       }
       case "pf1ContentSourceEntry": {
-        const src = data.data;
-        const origin = await fromUuid(data.uuid);
+        const src = dropData.data;
+        const origin = await fromUuid(dropData.uuid);
         if (!origin) return;
         if (origin === this.item) return; // From same item
 

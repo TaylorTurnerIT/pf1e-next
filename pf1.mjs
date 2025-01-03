@@ -695,7 +695,7 @@ Hooks.once("ready", () => {
       case "Item":
         macro = macros.createItemMacro(uuid, slot);
         break;
-      case "action":
+      case "pf1Action":
         macro = macros.createActionMacro(data.actionId, uuid, slot);
         break;
       case "skill":
