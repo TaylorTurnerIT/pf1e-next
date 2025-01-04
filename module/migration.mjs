@@ -979,7 +979,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemProficiencies(itemData, updateData);
   _migrateItemNotes(itemData, updateData);
   _migrateScriptCalls(itemData, updateData);
-  _migrateItemActions(itemData, updateData, actor);
+  _migrateItemActionToActions(itemData, updateData, { item, actor });
   _migrateItemChargeCost(itemData, updateData);
   _migrateItemLimitedUses(itemData, updateData);
   _migrateItemWeight(itemData, updateData);
@@ -2233,44 +2233,58 @@ function _migrateItemNotes(ent, updateData) {
   }
 }
 
-function _migrateItemActions(item, updateData, actor = null) {
+function _migrateItemActionToActions(itemData, updateData, { actor, item }) {
   const hasOldAction =
-    !!item.system.actionType || !!item.system.activation?.type || !!item.system.measureTemplate?.type;
-  const alreadyHasActions = item.system.actions instanceof Array && item.system.actions.length > 0;
-  if ((!hasOldAction && item.type !== "spell") || alreadyHasActions) return;
+    !!itemData.system.actionType || !!itemData.system.activation?.type || !!itemData.system.measureTemplate;
+
+  // Cleanup old data
+  if (itemData.system.actionType !== undefined) updateData["system.-=actionType"] = null;
+  if (itemData.system.activation !== undefined) updateData["system.-=activation"] = null;
+  if (itemData.system.measureTemplate !== undefined) updateData["system.-=measureTemplate"] = null;
+
+  // Already has actions
+  if (itemData.system.actions?.length) return;
+
+  // Proceed with old action cleanup
+
+  // The following is very blunt force migration that includes lots of bad data that shouldn't be incldued
+  if (!hasOldAction) return;
 
   // Transfer data to an action
   const actionData = {};
-  const removeKeys = ["_id", "name", "img"];
-  for (const k of Object.keys(actionData)) {
-    if (!removeKeys.includes(k)) {
-      if (item.system[k] != null) actionData[k] = foundry.utils.deepClone(item.system[k]);
-    }
+  for (const k of Object.keys(itemData.system)) {
+    actionData[k] = itemData.system[k];
   }
 
   // Transfer name and image
-  if (["weapon", "attack"].includes(item.type)) {
+  if (["weapon", "attack"].includes(itemData.type)) {
     actionData.name = game.i18n.localize("PF1.Attack");
   } else {
     actionData.name = game.i18n.localize("PF1.Use");
   }
-  actionData.img = item.img;
-  // Clear description
-  actionData.description = "";
-  // Add spell data
-  if (item.type === "spell") {
-    // Make sure it has an activation type
-    actionData.activation.type ||= "standard";
 
+  // Clear description
+  delete actionData.description;
+
+  // Add spell data
+  // Make sure it has an activation type
+  actionData.activation ??= {};
+  actionData.activation.type ||= "standard";
+  actionData.activation.unchained ??= {};
+  actionData.activation.unchained.type ||= "action";
+  actionData.activation.unchained.cost ??= 2;
+
+  if (itemData.type === "spell") {
     // Transfer spell duration
-    actionData.duration.value = item.system.spellDuration;
+    actionData.duration ??= {};
+    actionData.duration.value = itemData.system.spellDuration;
 
     // Transfer spell point cost
-    if (actor != null) {
-      const spellbookKey = item.system.spellbook;
+    if (actor) {
+      const spellbookKey = itemData.system.spellbook;
       const spellbook = actor.system.attributes?.spells?.spellbooks?.[spellbookKey];
       if (spellbook.spellPoints?.useSystem) {
-        const oldSpellPointCostFormula = item.system.spellPoints?.cost;
+        const oldSpellPointCostFormula = itemData.system.spellPoints?.cost;
         if (oldSpellPointCostFormula) actionData.uses.autoDeductChargesCost = oldSpellPointCostFormula;
       }
     }

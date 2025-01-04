@@ -1,0 +1,5 @@
+{
+  "message": "Old item action migration was triggering for new items, possibly breaking items or causing migration to fail.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
