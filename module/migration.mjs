@@ -1092,31 +1092,33 @@ function _migrateActionLimitedUses(action, itemData) {
 /**
  * Migrates a single action within an item.
  *
- * @param {object} action - The action's data, which also serves as the update data to pass on.
+ * @param {object} actionData - The action's data, which also serves as the update data to pass on.
  * @param {object} updateData - Item update data
  * @param {object} [options] - Additional options
  * @param {Item} [options.item=null] - Parent item document this action is in.
  * @param {object} options.itemData - Parent item data
  * @returns {object} The resulting action data.
  */
-export function migrateItemActionData(action, updateData, { itemData, item = null } = {}) {
-  action = foundry.utils.deepClone(action);
+export function migrateItemActionData(actionData, updateData, { itemData, item = null } = {}) {
+  actionData = foundry.utils.deepClone(actionData);
+
+  const action = item?.actions.get(actionData._id);
 
   // Migrations that must be done before datamodel cleans the needed data out
-  _migrateActionDamageType(action, itemData);
-  _migrateActionLimitedUses(action, itemData);
-  _migrateActionExtraAttacks(action, itemData);
-  _migrateActionAmmunitionUsage(action, itemData, updateData);
-  _migrateActionDuration(action, itemData);
-  _migrateActionMaterials(action, itemData);
+  _migrateActionDamageType(actionData, itemData);
+  _migrateActionLimitedUses(actionData, itemData);
+  _migrateActionExtraAttacks(actionData, itemData);
+  _migrateActionAmmunitionUsage(actionData, itemData, updateData);
+  _migrateActionDuration(actionData, itemData);
+  _migrateActionMaterials(actionData, itemData);
 
-  action = new pf1.components.ItemAction(action).toObject();
+  actionData = new pf1.components.ItemAction(actionData).toObject();
 
-  _migrateActionConditionals(action, itemData);
-  _migrateActionHarmlessSpell(action, itemData);
+  _migrateActionConditionals(actionData, itemData, { action });
+  _migrateActionHarmlessSpell(actionData, itemData);
 
   // Return the migrated update data
-  return action;
+  return actionData;
 }
 
 /* -------------------------------------------- */
@@ -2607,27 +2609,26 @@ function _migrateActionDamageType(action, itemData) {
       // Convert damage types
       const damageType = damagePart.type;
       if (typeof damageType === "string") {
-        const damageTypeData = { values: [] };
-        damageTypeData.values = _Action_ConvertDamageType(damageType);
-        if (damageTypeData.values.length === 0) damageTypeData.custom = damageType;
-        damagePart.type = damageTypeData;
+        damagePart.types = _Action_ConvertDamageType(damageType);
+        if (!damagePart.types.length) damagePart.types = damageType.split(";");
       }
-      // Convert array to object
+      // Move existing array
       else if (damageType instanceof Array) {
-        const damageTypeData = { values: [] };
-        damageTypeData.values = damageType;
-        damagePart.type = damageTypeData;
+        damagePart.types = damageType;
       }
+      delete damagePart.type;
     }
   }
 }
 
 /**
- * @param {object} action - Action data
+ * @param {object} actionData - Action data
  * @param {object} itemData - Parent item data
+ * @param {object} options
+ * @param {pf1.components.ItemAction} [options.action]
  */
-function _migrateActionConditionals(action, itemData) {
-  for (const conditional of action.conditionals ?? []) {
+function _migrateActionConditionals(actionData, itemData, { action } = {}) {
+  for (const conditional of actionData.conditionals ?? []) {
     // Create conditional ID
     if (!conditional._id) conditional._id = foundry.utils.randomID(16);
 
@@ -2656,18 +2657,19 @@ function _migrateActionConditionals(action, itemData) {
       delete modifier.conditionalCritical;
 
       // Convert modifier damage type
-      if (modifier.target === "damage" && !modifier.damageType) {
-        const damageTypeData = { values: [], custom: "" };
-        damageTypeData.values = _Action_ConvertDamageType(modifier.type);
-        if (damageTypeData.values.length === 0) damageTypeData.custom = modifier.type;
-        modifier.damageType = damageTypeData;
+      if (modifier.target === "damage" && !modifier.damageType?.length && modifier.type) {
+        modifier.damageType = _Action_ConvertDamageType(modifier.type);
+        if (!modifier.damageType.length) modifier.damageType = modifier.type.split(";");
+        console.log("converted", modifier.type, "to", modifier.damageType);
         modifier.type = "";
       }
     }
   }
 
   // Filter through the datamodel
-  action.conditionals = action.conditionals.map((c) => new pf1.components.ItemConditional(c).toObject(true, true));
+  actionData.conditionals = actionData.conditionals.map((c) =>
+    new pf1.components.ItemConditional(c).toObject(true, true)
+  );
 }
 
 function _migrateActorCR(ent, updateData) {
@@ -3183,8 +3185,7 @@ function _Action_ConvertDamageType(damageTypeString) {
     }
   }
 
-  if (result.length > 0) return result;
-  return [];
+  return result;
 }
 
 function _migrateContainerPrice(item, updateData) {
