@@ -8,7 +8,7 @@ export class MigrationCategory {
   id;
   label;
   isNumber = false;
-  processed = null;
+  processed = 0;
   invalid = 0;
   errors = [];
   current = null;
@@ -32,6 +32,18 @@ export class MigrationCategory {
       this.total = 0;
       this.processed = 0;
     }
+  }
+
+  get progress() {
+    return this.ignored + this.invalid + this.processed;
+  }
+
+  get percentage() {
+    return this.progress / this.total;
+  }
+
+  get progressLabel() {
+    return `${pf1.utils.limitPrecision(this.percentage * 100, 1)} %`;
   }
 
   /**
