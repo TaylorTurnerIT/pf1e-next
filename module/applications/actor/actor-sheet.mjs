@@ -1060,15 +1060,7 @@ export class ActorSheetPF extends ActorSheet {
 
     // Set item charges
     html
-      .find(".inventory-body .item-uses span.text-box.value")
-      .on("wheel", this._setItemUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setItemUses.bind(this));
-      });
-
-    // Set attack charges
-    html
-      .find(".attacks-body .item-uses span.text-box.value")
+      .find(".item-detail.item-uses span.text-box.value")
       .on("wheel", this._setItemUses.bind(this))
       .on("click", (event) => {
         this._onSpanTextInput(event, this._setItemUses.bind(this));
@@ -1077,6 +1069,7 @@ export class ActorSheetPF extends ActorSheet {
     // Dynamic tooltips
 
     // Weight details tooltip
+    // TODO: Move to extended tooltip handling?
     html[0].querySelectorAll(".item-list .item[data-item-id] .item-detail.item-weight").forEach((el) => {
       el.addEventListener(
         "pointerenter",
@@ -1109,17 +1102,6 @@ export class ActorSheetPF extends ActorSheet {
       );
       el.addEventListener("pointerleave", () => game.tooltip.deactivate(), { passive: true });
     });
-
-    /* -------------------------------------------- */
-    /*  Feats
-    /* -------------------------------------------- */
-
-    html
-      .find(".feats-body .item-uses span.text-box.value")
-      .on("wheel", this._setItemUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setItemUses.bind(this));
-      });
 
     /* -------------------------------------------- */
     /*  Classes
@@ -1184,13 +1166,6 @@ export class ActorSheetPF extends ActorSheet {
       .on("wheel", this._setBuffLevel.bind(this))
       .on("click", (event) => {
         this._onSpanTextInput(event, this._setBuffLevel.bind(this));
-      });
-
-    html
-      .find(".item-detail.item-uses span.text-box.value")
-      .on("wheel", this._setItemUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setItemUses.bind(this));
       });
 
     // Toggle condition
@@ -2604,7 +2579,9 @@ export class ActorSheetPF extends ActorSheet {
    */
   async _commitItemUses(event) {
     const el = event.currentTarget;
+    /** @type {string} */
     const itemId = el.closest(".item").dataset.itemId;
+    /** @type {ItemPF} */
     const item = this.actor.items.get(itemId);
 
     const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
