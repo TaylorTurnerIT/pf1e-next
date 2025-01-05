@@ -1270,14 +1270,14 @@ export class ActorPF extends ActorBasePF {
       abilities = this.system.abilities;
 
     // Set base ability modifier
-    for (const ab of Object.keys(abilities)) {
-      const abl = abilities[ab];
-      const total = abl.base;
+    for (const ablKey of Object.keys(abilities)) {
+      const abl = abilities[ablKey];
+      const base = abl.base;
       const penalty = abl.penalty || 0;
       const damage = abl.damage;
-      abl.baseMod = pf1.utils.getAbilityModifier(total, { penalty, damage });
+      abl.baseMod = pf1.utils.getAbilityModifier(base, { penalty, damage });
       // Save also unmodified modifier
-      abl.unmod = pf1.utils.getAbilityModifier(total);
+      abl.unmod = pf1.utils.getAbilityModifier(abl.undrained);
     }
 
     const actorData = this.system;
