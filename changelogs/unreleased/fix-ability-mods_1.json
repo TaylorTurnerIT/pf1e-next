@@ -1,0 +1,5 @@
+{
+  "message": "Built-in conditions that were supposed to apply ability score penalties (fatigued, entangeld, etc.) applied modifiers instead.",
+  "type": "Bug Fixes",
+  "issue": "3932"
+}

@@ -301,7 +301,7 @@ export class Conditions extends Registry {
         changes: [
           {
             formula: -4,
-            target: "dex",
+            target: "dexPen",
             type: "untyped",
           },
           {
@@ -322,12 +322,12 @@ export class Conditions extends Registry {
         changes: [
           {
             formula: -6,
-            target: "str",
+            target: "strPen",
             type: "untyped",
           },
           {
             formula: -6,
-            target: "dex",
+            target: "dexPen",
             type: "untyped",
           },
         ],
@@ -347,12 +347,12 @@ export class Conditions extends Registry {
         changes: [
           {
             formula: -2,
-            target: "str",
+            target: "strPen",
             type: "untyped",
           },
           {
             formula: -2,
-            target: "dex",
+            target: "dexPen",
             type: "untyped",
           },
         ],
@@ -421,7 +421,7 @@ export class Conditions extends Registry {
         changes: [
           {
             formula: -4,
-            target: "dex",
+            target: "dexPen",
             type: "untyped",
           },
           {
