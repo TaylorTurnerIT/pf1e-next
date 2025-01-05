@@ -1281,6 +1281,7 @@
       "DuplicateDFlag": "Conflicting dictionary flag \"{key}\" for item \"{item}\" (with identifier \"{tag}\") on actor \"{actor}\".",
       "DuplicateTag": "Duplicate item identifier \"{tag}\" found in item \"{item}\" on actor \"{actor}\".",
       "NoDiceAllowedInFormula": "No dice rolls are allowed in formula '{formula}' for {context}",
+      "NoConditionalTargetOptions": "No conditional target options available.",
       "InsufficientAmmunition": "You have insufficient ammunition of type {type}",
       "MissingAmmunition": "Ammunition linked to the attack is missing.",
       "ConditionalRoll": "Rolling conditional formula № {number} of conditional {name} caused an error",

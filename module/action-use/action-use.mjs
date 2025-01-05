@@ -538,18 +538,18 @@ export class ActionUse {
     this.shared.rollData.conditionals = rollDataConds;
 
     // Add specific pre-rolled rollData entries
-    for (const target of ["effect.cl", "effect.dc", "misc.charges"]) {
+    for (const target of ["cl", "dc", "charges"]) {
       if (!this.shared.conditionalPartsCommon[target]) continue;
       const formula = this.shared.conditionalPartsCommon[target].join(" + ");
       const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
       switch (target) {
-        case "effect.cl":
+        case "cl":
           this.shared.rollData.cl += roll.total;
           break;
-        case "effect.dc":
+        case "dc":
           this.shared.rollData.dcBonus += roll.total;
           break;
-        case "misc.charges":
+        case "charges":
           this.shared.rollData.chargeCostBonus += roll.total;
           break;
       }

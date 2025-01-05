@@ -208,6 +208,21 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       source.damageType = [...standard, ...custom];
     }
 
+    // Move effect.dc and effect.cl to dc and cl
+    if (source.target === "effect") {
+      if (["dc", "cl"].includes(source.subTarget)) {
+        source.target = source.subTarget;
+        delete source.subTarget;
+      }
+    }
+    // Move misc.charges to charges
+    if (source.target === "misc") {
+      if (source.subTarget === "charges") {
+        source.target = source.subTarget;
+        delete source.subTarget;
+      }
+    }
+
     return super.migrateData(source);
   }
 

@@ -1636,69 +1636,115 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Generates a list of targets this modifier can have.
    *
-   * @param {ItemPF} item - The item for which the modifier is to be created.
-   * @returns {Object<string, string>} A list of targets
+   * @returns {Record<string, string>} Target ID to label mapping.
    */
   getConditionalTargets() {
+    const hasAttack = this.hasAttack,
+      hasDamage = this.hasDamage,
+      hasSave = this.hasSave;
+
+    const results = [
+      { id: "attack", sort: 1_000, label: pf1.config.conditionalTargets.attack._label, disabled: !hasAttack },
+      {
+        id: "critMult",
+        sort: 2_000,
+        label: pf1.config.conditionalTargets.critMult._label,
+        disabled: !hasAttack,
+        simple: true,
+      },
+      { id: "damage", sort: 3_000, label: pf1.config.conditionalTargets.damage._label, disabled: !hasDamage },
+      { id: "size", sort: 4_000, label: pf1.config.conditionalTargets.size._label, disabled: !hasDamage, simple: true },
+      { id: "dc", sort: 5_000, label: game.i18n.localize("PF1.DC"), disabled: !hasSave, simple: true },
+      {
+        id: "effect",
+        sort: 6_000,
+        label: pf1.config.conditionalTargets.effect._label,
+        choices: {},
+        get disabled() {
+          return foundry.utils.isEmpty(this.choices);
+        },
+      },
+      {
+        id: "misc",
+        sort: 7_000,
+        label: pf1.config.conditionalTargets.misc._label,
+        choices: {},
+        get disabled() {
+          return foundry.utils.isEmpty(this.choices);
+        },
+      },
+      {
+        id: "charges",
+        sort: 8_000,
+        label: game.i18n.localize("PF1.ChargeCost"),
+        disabled: this.isCharged,
+        simple: true,
+      },
+    ];
+
+    // Add additional item-specific targets
+    this.item.getConditionalTargets(results);
+
+    // Fill in sub-targets
+    for (const entry of results) {
+      this.getConditionalSubTargets(entry);
+    }
+
+    // Convert results into its final form
     const result = {};
-    if (this.hasAttack) {
-      result["attack"] = game.i18n.localize(pf1.config.conditionalTargets.attack._label);
-      result["critMult"] = game.i18n.localize(pf1.config.conditionalTargets.critMult._label);
+    for (const entry of results.sort((a, b) => a.sort - b.sort)) {
+      if (entry.disabled) continue;
+      if (!entry.simple && foundry.utils.isEmpty(entry.choices)) continue;
+      result[entry.id] = entry;
     }
-    if (this.hasDamage) result["damage"] = game.i18n.localize(pf1.config.conditionalTargets.damage._label);
-    result["size"] = game.i18n.localize(pf1.config.conditionalTargets.size._label);
-    if (this.item.type === "spell" || this.hasSave)
-      result["effect"] = game.i18n.localize(pf1.config.conditionalTargets.effect._label);
-    // Only add Misc target if subTargets are available
-    if (Object.keys(this.getConditionalSubTargets("misc")).length > 0) {
-      result["misc"] = game.i18n.localize(pf1.config.conditionalTargets.misc._label);
-    }
+
     return result;
   }
 
   /**
-   * Generates lists of conditional subtargets this attack can have.
+   * Generates lists of conditional sub-targets this action can have.
    *
-   * @param {string} target - The target key, as defined in PF1.conditionTargets.
-   * @returns {Object<string, string>} A list of conditionals
+   * @param {object} entry - The target entry
+   * @param {*} _results - Unused. Deprecated option
+   * @returns {object} - Same as the target entry parameter with added info.
    */
-  getConditionalSubTargets(target) {
-    const result = {};
+  getConditionalSubTargets(entry, _results) {
+    // @deprecated - Remove after PF1 vNEXT+1
+    if (typeof entry === "string" || _results)
+      throw new Error("ItemAction#getConditionalSubTargets() called with invalid arguments");
+
+    entry.choices ??= {};
+
+    const targetId = entry.id;
+
     // Add static targets
-    if (foundry.utils.hasProperty(pf1.config.conditionalTargets, target)) {
-      for (const [k, v] of Object.entries(pf1.config.conditionalTargets[target])) {
-        if (!k.startsWith("_") && !k.startsWith("~")) result[k] = v;
+    const subTargets = pf1.config.conditionalTargets[targetId];
+    if (subTargets) {
+      for (const [key, label] of Object.entries(subTargets)) {
+        if (!key.startsWith("_") && !key.startsWith("~")) entry.choices[key] = label;
       }
     }
+
     // Add subtargets depending on attacks
-    if (["attack", "damage"].includes(target)) {
+    if (["attack", "damage"].includes(targetId)) {
       // Add specific attacks
       if (this.hasAttack) {
-        result["attack_0"] = `${game.i18n.localize("PF1.Attack")} 1`;
+        entry.choices["attack_0"] = `${game.i18n.localize("PF1.Attack")} 1`;
 
         const exAtk = this.extraAttacks;
         if (exAtk?.manual?.length) {
           exAtk.manual.forEach((part, index) => {
-            result[`attack_${index + 1}`] = part.name;
+            entry.choices[`attack_${index + 1}`] = part.name;
           });
         }
       } else {
-        delete result["rapidShotDamage"];
+        delete entry.choices["rapidShotDamage"];
       }
     }
-    // Add subtargets affecting effects
-    if (target === "effect") {
-      if (this.hasSave) result["dc"] = game.i18n.localize("PF1.DC");
-    }
-    // Add misc subtargets
-    if (target === "misc") {
-      // Add charges subTarget with specific label
-      if (this.isCharged) result["charges"] = game.i18n.localize("PF1.ChargeCost");
-    }
 
-    this.item.getConditionalTargets?.(target, result);
+    this.item.getConditionalSubTargets?.(entry);
 
-    return result;
+    return entry;
   }
 
   /* Generates lists of conditional modifier bonus types applicable to a formula.

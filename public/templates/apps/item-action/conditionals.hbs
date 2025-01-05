@@ -1,16 +1,18 @@
 {{!-- Conditionals --}}
-<h4 class="conditional-header">
-  {{localize "PF1.Conditionals"}}
-</h4>
 <ol class="conditionals form-group">
   {{#each data.conditionals}}
   <li class="conditional" data-conditional="{{_id}}">
+    {{! Label }}
     <div class="flexrow" data-conditional="{{_id}}">
-      <input class="conditional-default" type="checkbox" data-tooltip="PF1.Default" name="conditionals.{{@key}}.default" {{checked this.default}}>
+      <input class="conditional-default" type="checkbox" data-tooltip="PF1.Default" name="conditionals.{{@key}}.default" {{checked default}}>
       <input class="conditional-name" type="text" name="conditionals.{{@key}}.name" value="{{name}}"
-      placeholder="{{localize "PF1.Name"}}">
+        placeholder="{{localize "PF1.Name"}}" required>
+
+      {{! Delete Conditional}}
       <a class="delete-conditional conditional-control delete-conditional"><i class="fas fa-trash"></i></a>
     </div>
+
+    {{! Modifiers }}
     <ol class="conditionals form-group">
       {{#each modifiers}}
       <li class="conditional-modifier flexrow" data-conditional="{{../_id}}" data-modifier="{{_id}}">
@@ -21,17 +23,19 @@
           {{selectOptions targets selected=target blank=""}}
         </select>
 
-        {{#unless (or (eq target "size") (eq target "critMult"))}}
-          <select class="conditional-sub-target" name="conditionals.{{@../key}}.modifiers.{{@key}}.subTarget">
-            {{#if target}}
+        {{#unless targetEntry.simple}}
+          {{#if (and target subTargets)}}
+          <select class="conditional-sub-target" name="conditionals.{{@../key}}.modifiers.{{@key}}.subTarget" required>
+            {{#if (and target subTargets)}}
             {{selectOptions subTargets selected=subTarget}}
             {{else}}
-            <option value=""></option>
+            <option value="">{{localize "PF1.NonApplicable"}}</option>
             {{/if}}
           </select>
+          {{/if}}
 
           {{#if (eq target "attack")}}
-          <select class="conditional-type" name="conditionals.{{@../key}}.modifiers.{{@key}}.type">
+          <select class="conditional-type" name="conditionals.{{@../key}}.modifiers.{{@key}}.type" required>
             {{#if target}}
             {{selectOptions conditionalModifierTypes selected=type}}
             {{else}}
@@ -47,7 +51,7 @@
           {{/if}}
 
           {{#if (or (eq target "attack") (eq target "damage"))}}
-          <select class="conditional-critical" name="conditionals.{{@../key}}.modifiers.{{@key}}.critical">
+          <select class="conditional-critical" name="conditionals.{{@../key}}.modifiers.{{@key}}.critical" required>
             {{#if target}}
             {{selectOptions conditionalCritical selected=critical localize=true}}
             {{else}}
@@ -56,14 +60,22 @@
           </select>
           {{/if}}
         {{/unless}}
-        {{#if ../modifiers.length}}
-        <a class="conditional-control delete-conditional-modifier"><i class="fas fa-trash"></i></a>{{/if}}
+
+        {{! Delete Modifier }}
+        <a class="conditional-control delete-conditional-modifier"><i class="fas fa-trash"></i></a>
       </li>
       {{/each}}
+
+      {{! Add Effect }}
+      {{#if @root.hasConditionalTargets}}
       <li class="flexrow"><a class="conditional-control add-conditional-modifier"><i class="fas fa-plus"></i> {{localize "PF1.AddEffect"}}</a></li>
+      {{else}}
+      <li class="info"><i class="fa-solid fa-circle-info" inert></i> {{localize "PF1.Warning.NoConditionalTargetOptions"}}</li>
+      {{/if}}
     </ol>
   </li>
   {{/each}}
+
+  {{! Add Conditional }}
   <li class="conditional flexrow"><a class="conditional-control add-conditional"><i class="fas fa-plus"></i> {{localize "PF1.AddConditional"}}</a></li>
 </ol>
-</div>

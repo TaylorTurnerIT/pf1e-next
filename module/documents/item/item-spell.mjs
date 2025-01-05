@@ -157,19 +157,23 @@ export class ItemSpellPF extends ItemPF {
     }
   }
 
-  /** @override */
-  getConditionalTargets(target, result) {
-    super.getConditionalTargets(target, result);
+  /** @inheritDoc */
+  getConditionalTargets(targets) {
+    super.getConditionalTargets(targets);
 
-    if (target === "effect") {
-      result["cl"] = game.i18n.localize("PF1.CasterLevel");
-    }
+    // Add Caster Level target
+    targets.push({
+      id: "cl",
+      label: game.i18n.localize("PF1.CasterLevel"),
+      simple: true,
+      sort: (targets.find((e) => e.id === "dc").sort ?? 5_000) + 100, // Sort after DC
+    });
 
-    // Add misc subtargets
-    if (target === "misc") {
-      if (this.useSpellPoints()) result["charges"] = game.i18n.localize("PF1.SpellPointsCost");
-      else delete result["charges"]; // Non-spellpoint spells do not use charges
-    }
+    const charges = targets.find((t) => t.id === "charges");
+
+    // Relabel for spellpoints
+    if (this.useSpellPoints()) charges.label = game.i18n.localize("PF1.SpellPointsCost");
+    else charges.disabled = true; // Non-spellpoint spells do not use charges
   }
 
   /** @inheritDoc */

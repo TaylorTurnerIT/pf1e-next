@@ -179,11 +179,15 @@ export class ItemActionSheet extends FormApplication {
 
     // Prepare stuff for actions with conditionals
     if (context.data.conditionals) {
+      const targets = action.getConditionalTargets();
+      context.conditionalTargets = targets;
+      context.hasConditionalTargets = !foundry.utils.isEmpty(targets);
       for (const conditional of context.data.conditionals) {
         if (!conditional.modifiers?.length) continue;
         for (const modifier of conditional.modifiers) {
-          modifier.targets = action.getConditionalTargets();
-          modifier.subTargets = action.getConditionalSubTargets(modifier.target);
+          modifier.targets = targets;
+          modifier.targetEntry = targets[modifier.target];
+          modifier.subTargets = modifier.targetEntry?.choices;
           modifier.conditionalModifierTypes = action.getConditionalModifierTypes(modifier.target);
           modifier.conditionalCritical = action.getConditionalCritical(modifier.target);
 

@@ -1806,11 +1806,33 @@ export class ItemPF extends ItemBasePF {
    * Item specific conditional targets.
    *
    * @abstract
+   * @param {object} results - Conditional targets
+   * @param _result
+   * @param {Record<string, string>} results - Result key to label mapping.
+   */
+
+  getConditionalTargets(results, _result) {
+    if (_result) {
+      foundry.utils.logCompatibilityWarning(
+        "ItemPF.getConditionalTargets() with two parameters is now ItemPF.getConditionalSubTargets()",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+
+      return this.getConditionalSubTargets(results, _result);
+    }
+  }
+
+  /**
+   * Item specific conditional sub targets.
+   *
+   * @abstract
    * @param {string} target - Conditional target
    * @param {Record<string, string>} result - Result key to label mapping.
    */
-  // eslint-disable-next-line no-unused-vars
-  getConditionalTargets(target, result) {}
+  getConditionalSubTargets(target, result) {}
 
   /**
    * Finds, filters and alters changes relevant to a context, and returns the result (as an array)

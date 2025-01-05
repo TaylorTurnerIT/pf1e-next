@@ -1,5 +1,3 @@
-import { ItemChange } from "./components/change.mjs";
-
 import { MigrationDialog } from "@app/migration/migration-dialog.mjs";
 import { MigrationState } from "./migration/migration-state.mjs";
 
@@ -1880,10 +1878,10 @@ function _migrateItemChanges(itemData, updateData) {
       } else {
         cd = foundry.utils.deepClone(c); // Avoid mutating source data so diff works properly
       }
-      ItemChange.migrateData(cd);
       // Value should not exist, yet it was added previously by using derived data for updates.
       delete cd.value;
-      newChanges.push(new ItemChange(cd).toObject());
+
+      newChanges.push(new pf1.components.ItemChange(cd).toObject());
     }
 
     // Alter the changes list, but only if changes actually occurred. Bidirectional to detect deletions.
@@ -1899,8 +1897,7 @@ function _migrateItemChanges(itemData, updateData) {
   const newChanges = [];
   let updateChanges = false;
   for (const change of oldChanges) {
-    const cd = foundry.utils.deepClone(change);
-    ItemChange.migrateData(cd);
+    const cd = new pf1.components.ItemChange(foundry.utils.deepClone(change)).toObject(true, true);
     if (foundry.utils.diffObject(change, cd)) {
       updateChanges = true;
     }
@@ -2634,6 +2631,7 @@ function _migrateActionConditionals(action, itemData) {
     // Create conditional ID
     if (!conditional._id) conditional._id = foundry.utils.randomID(16);
 
+    conditional.modifiers ??= [];
     if (!Array.isArray(conditional.modifiers)) {
       conditional.modifiers = Object.values(conditional.modifiers);
     }
@@ -2651,7 +2649,7 @@ function _migrateActionConditionals(action, itemData) {
         modifier.subTarget = `attack_${reResult[1]}`;
       }
 
-      // Remove excess sheet data that was previously incorretly added
+      // Remove excess sheet data that was previously incorrectly added
       delete modifier.targets;
       delete modifier.subTargets;
       delete modifier.conditionalModifierTypes;
@@ -2667,6 +2665,9 @@ function _migrateActionConditionals(action, itemData) {
       }
     }
   }
+
+  // Filter through the datamodel
+  action.conditionals = action.conditionals.map((c) => new pf1.components.ItemConditional(c).toObject(true, true));
 }
 
 function _migrateActorCR(ent, updateData) {
