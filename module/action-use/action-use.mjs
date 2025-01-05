@@ -279,7 +279,8 @@ export class ActionUse {
 
     // Apply secondary attack penalties
     if (rollData.item.subType === "natural" && rollData.action?.naturalAttack.primary === false) {
-      const attackBonus = rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.secondaryNaturalPenalty;
+      const attackBonus =
+        rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       let damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       // Allow dialog override to work
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;
