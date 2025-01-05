@@ -1444,11 +1444,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       parts.push(`@item.proficiencyPenalty[${game.i18n.localize("PF1.Proficiency.Penalty")}]`);
     }
 
-    const roll = await new pf1.dice.D20RollPF(
+    const roll = new pf1.dice.D20RollPF(
       [rollData.d20 || pf1.dice.D20RollPF.standardRoll, ...parts.filter((p) => !!p)].join("+"),
       rollData,
       rollOptions
-    ).evaluate();
+    );
+
+    try {
+      await roll.evaluate();
+    } catch (err) {
+      throw new Error(`Attack roll evaluation failed:\n${roll.formula}\n`, { cause: err });
+    }
 
     // Cleanup roll data that was altered here.
     delete rollData.bonus;

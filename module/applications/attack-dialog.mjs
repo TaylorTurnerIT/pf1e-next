@@ -34,6 +34,7 @@ export class AttackDialog extends Application {
 
     const useOptions = this.useOptions;
 
+    /** @type {Record<string,boolean>} */
     this.flags = {
       "power-attack": useOptions.powerAttack ?? false,
       "primary-attack": useOptions.primaryAttack ?? isPrimaryAttack,
@@ -47,6 +48,7 @@ export class AttackDialog extends Application {
     let damageMult = this.damageMult;
     if (useOptions.abilityMult != null) damageMult = useOptions.abilityMult;
 
+    /** @type {Record<string, string>} */
     this.attributes = {
       d20: this.rollData.d20 ?? "",
       "attack-bonus": "",
@@ -74,14 +76,19 @@ export class AttackDialog extends Application {
     this.resolve = null;
   }
 
+  /** @type {number|null} */
   get damageMult() {
     const rollData = this.rollData;
-    const held = rollData.action?.held || rollData.item?.held || "1h";
-    let damageMult = rollData.action?.ability?.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
 
-    const isPrimaryAttack = this.flags["primary-attack"];
-    if (!isPrimaryAttack) {
-      damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
+    let damageMult = rollData.action?.ability?.damageMult;
+
+    const isNatural = this.action.subType === "natural";
+    if (isNatural) {
+      damageMult ??= 1;
+      const isPrimaryAttack = this.flags["primary-attack"];
+      if (!isPrimaryAttack) {
+        damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
+      }
     }
 
     return damageMult;
@@ -119,8 +126,10 @@ export class AttackDialog extends Application {
     const action = this.action,
       item = action.item;
 
+    const rollData = this.rollData;
+
     const context = {
-      data: this.rollData,
+      data: rollData,
       item,
       action,
       config: pf1.config,
@@ -149,16 +158,19 @@ export class AttackDialog extends Application {
       ammo: this.actionUse.getAmmo(),
     };
 
-    // Determine if power attack mode should be displayed
-    context.canConfigureHeld =
-      context.flags["power-attack"] &&
-      !context.isRanged &&
-      (context.isAttack || context.isWeapon) &&
-      !context.isNaturalAttack;
+    // Configure held related data
+    const canHold = !context.isRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
 
-    if (!Number.isFinite(action.ability?.damageMult)) {
-      context.canConfigureHeld = true;
-    }
+    // Determine if power attack mode should be displayed
+    const canConfigureHeld = context.flags["power-attack"] && canHold;
+
+    const held = this.attributes.held || rollData.action.held || rollData.item.held || "1h";
+
+    context.held = {
+      inheritable: canHold,
+      configurable: canConfigureHeld,
+      mult: pf1.config.abilityDamageHeldMultipliers[held] ?? 1,
+    };
 
     return context;
   }

@@ -91,14 +91,17 @@
     <label>{{localize "PF1.DamageAbility"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-explosion fa-fw"></i>
-      <select name="damage-ability-multiplier">
+      <select name="damage-ability-multiplier" data-dtype="Number">
+        {{#if @root.held.inheritable}}
+        <option value="">{{localize "PF1.HeldMult" mult=@root.held.mult}}</option>
+        {{/if}}
         {{selectOptions config.abilityDamageMultipliers selected=attributes.damage-ability-multiplier valueAttr="value" labelAttr="label"}}
       </select>
     </div>
   </div>
   {{/if}}{{/if}}
 
-  {{#if canConfigureHeld}}
+  {{#if @root.held.configurable}}
   <div class="form-group select">
     <label>{{localize "PF1.Held"}}</label>
     <div class="form-fields">

@@ -84,15 +84,15 @@ export class ChatAttack {
    * Applies changes to the roll data.
    */
   setRollData() {
-    const data = this.rollData;
+    const rollData = this.rollData;
+
     // Set critical hit multiplier
-    data.critMult = 1;
-    data.critCount = 0;
+    rollData.critMult = 1;
+    rollData.critCount = 0;
+
     // Determine ability multiplier
-    if (data.action.ability.damageMult != null) {
-      const held = data.action?.held || data.item?.held || "1h";
-      data.ablMult = data.action.ability.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
-    }
+    const held = rollData.action?.held || rollData.item?.held || "1h";
+    rollData.ablMult = rollData.action.ability.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
   }
 
   async setEffectNotesHTML() {

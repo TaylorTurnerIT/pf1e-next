@@ -1,0 +1,5 @@
+{
+  "message": "Attack dialog now has option for inheriting ability damage multiplier from held option and adhering to the power attack oriented held option for consistency.",
+  "type": "Changelog",
+  "issue": ""
+}
