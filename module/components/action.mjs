@@ -1677,7 +1677,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         id: "charges",
         sort: 8_000,
         label: game.i18n.localize("PF1.ChargeCost"),
-        disabled: this.isCharged,
+        disabled: !this.isCharged,
         simple: true,
       },
     ];
