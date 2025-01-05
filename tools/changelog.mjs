@@ -119,30 +119,33 @@ export async function releaseLog(newVersion) {
       throw new Error(`Wrong changelog files format\nIn ${paths.unreleasedChangelogsDir}${errors}`);
     }
 
-    const data = changelogs.reduce((acc, { message, type, issue, branch }) => {
+    const entries = changelogs.reduce((acc, { message, type, issue, branch }) => {
       const issueNumber = issue ?? branch; // retrocompatibility
-      if (!acc[type]) acc[type] = [];
+      acc[type] ??= [];
       acc[type].push({ message, issueNumber });
       return acc;
     }, {});
 
-    const formattedData = config.types.reduce((text, type) => {
-      if (data[type]) {
-        text += `\n### ${type}\n\n`;
-        data[type].forEach(({ message, issueNumber }) => {
-          if (issueNumber === "" || issueNumber == null || !config.gitIssueTemplate) {
-            text = `${text}- ${message}\n`;
-          } else {
-            const link = issueNumber
-              .split(",")
-              .map((number) => config.gitIssueTemplate.replace(/NUMBER/g, number.trim()))
-              .join(", ");
-            text = `${text}- ${message} (${link})\n`;
+    const formattedData = config.types
+      .reduce((text, type) => {
+        if (entries[type]) {
+          text.push(`\n### ${type}\n`);
+          for (const { message, issueNumber } of entries[type]) {
+            if (issueNumber === "" || issueNumber == null || !config.gitIssueTemplate) {
+              text.push(`- ${message}`);
+            } else {
+              const link = issueNumber
+                .split(",")
+                .filter((n) => !!n)
+                .map((number) => config.gitIssueTemplate.replace(/NUMBER/g, number.trim()))
+                .join(", ");
+              text.push(`- ${message} (${link})`);
+            }
           }
-        });
-      }
-      return text;
-    }, "");
+        }
+        return text;
+      }, [])
+      .join("\n");
 
     const formattedChangelogs = `## ${releaseVersion} - ${date}\n${formattedData}\n`;
 
@@ -153,9 +156,9 @@ export async function releaseLog(newVersion) {
 
     // delete JSON changelog files
     changelogFiles.forEach((file) => {
-      const path = path.join(paths.unreleasedChangelogsDir, file);
-      fs.accessSync(path);
-      fs.unlinkSync(path);
+      const filepath = path.join(paths.unreleasedChangelogsDir, file);
+      fs.accessSync(filepath);
+      fs.unlinkSync(filepath);
     });
   } catch (error) {
     console.info(error);
