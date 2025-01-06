@@ -398,12 +398,12 @@
 
     {{!-- Description Tab --}}
     <div class="tab actor-description flexcol" data-group="primary" data-tab="description">
-      {{formInput fields.details.fields.description enriched=descriptionHTML value=system.details.description toggled=true disabled=(not editable)}}
+      {{formInput fields.details.fields.description enriched=descriptionHTML value=system.details.description toggled=_editorState.system.details.description disabled=(not editable)}}
     </div>
 
     {{!-- Notes Tab --}}
     <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
-      {{formInput fields.details.fields.notes enriched=notesHTML value=system.details.notes toggled=true disabled=(not editable)}}
+      {{formInput fields.details.fields.notes enriched=notesHTML value=system.details.notes toggled=_editorState.system.details.notes disabled=(not editable)}}
     </div>
   </section>
 

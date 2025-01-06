@@ -38,6 +38,9 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
 
   /* -------------------------------------------- */
 
+  /** @override */
+  static EDIT_TRACKING = ["system.details.notes", "system.details.effect", "system.details.destruction"];
+
   /**
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
    *
@@ -125,6 +128,9 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
 
       return obj;
     }, {});
+
+    context._editorState = pf1.applications.utils.restoreEditState(this, context);
+
     return context;
   }
 

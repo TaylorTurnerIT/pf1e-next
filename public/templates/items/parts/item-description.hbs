@@ -10,17 +10,17 @@
     {{#if showBothDescriptions}}
     <section class="description-body">
       <div class="tab description-group flexcol" data-group="description" data-tab="identified">
-        <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
+        <prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror>
       </div>
 
       <div class="tab description-group flexcol" data-group="description" data-tab="unidentified">
-        <prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" toggled="true">{{{descriptionHTML.unidentified}}}</prose-mirror>
+        <prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" {{#if _editorState.system.description.unidentified}}toggled{{/if}}>{{{descriptionHTML.unidentified}}}</prose-mirror>
       </div>
     </section>
     {{else if showUnidentifiedData}}
-    <prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" toggled="true">{{{descriptionHTML.unidentified}}}</prose-mirror>
+    <prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" {{#if _editorState.system.description.unidentified}}toggled{{/if}}>{{{descriptionHTML.unidentified}}}</prose-mirror>
     {{else}}
-    <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
+    <prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror>
     {{/if}}
   </div>
 

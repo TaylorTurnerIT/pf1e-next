@@ -59,6 +59,19 @@ export class ItemActionSheet extends FormApplication {
     return this.item.actor;
   }
 
+  /**
+   * @internal
+   * @type {Record<string,string>}
+   */
+  _activeEdits = {};
+
+  /**
+   * Which fields to track edits for
+   *
+   * @internal
+   */
+  static EDIT_TRACKING = ["description"];
+
   async getData() {
     const action = this.action;
     const item = this.item;
@@ -248,6 +261,9 @@ export class ItemActionSheet extends FormApplication {
     context.extraAttacksConfig = { ...pf1.config.extraAttacks[action.extraAttacks?.type] };
     context.extraAttacksConfig.allowCustom = context.extraAttacksConfig.manual || context.extraAttacksConfig.formula;
 
+    if (this.constructor.EDIT_TRACKING?.length)
+      context._editorState = pf1.applications.utils.restoreEditState(this, context.data);
+
     return context;
   }
 
@@ -309,6 +325,8 @@ export class ItemActionSheet extends FormApplication {
     super.activateListeners(html);
 
     if (!this.isEditable) return;
+
+    pf1.applications.utils.trackStaleEditors(this, html[0]);
 
     // Modify action image
     html.find("img[data-edit]").click((ev) => this._onEditImage(ev));
@@ -750,5 +768,11 @@ export class ItemActionSheet extends FormApplication {
     const html = await super._renderOuter();
     this._createDocumentIdLink(html);
     return html;
+  }
+
+  async _render(force, options = {}) {
+    pf1.applications.utils.saveEditState(this, options);
+
+    return super._render(force, options);
   }
 }

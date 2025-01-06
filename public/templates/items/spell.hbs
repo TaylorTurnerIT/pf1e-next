@@ -118,7 +118,7 @@
 
       {{!-- Spell Description --}}
       <h2>{{localize "PF1.Description"}}</h2>
-      <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
+      <prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if editors.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror>
 
       {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
     </div>

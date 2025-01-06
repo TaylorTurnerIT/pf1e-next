@@ -38,6 +38,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
   /* -------------------------------------------- */
 
+  /** @override */
+  static EDIT_TRACKING = ["system.details.description", "system.details.notes"];
+
   /**
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
    *
@@ -117,6 +120,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       }
       context.driver.skillBonus = 0;
     }
+
+    context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     return context;
   }

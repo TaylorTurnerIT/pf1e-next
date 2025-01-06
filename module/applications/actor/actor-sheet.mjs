@@ -71,6 +71,19 @@ export class ActorSheetPF extends ActorSheet {
    */
   _expandedItems = [];
 
+  /**
+   * @internal
+   * @type {Record<string,string>}
+   */
+  _activeEdits = {};
+
+  /**
+   * Which fields to track edits for
+   *
+   * @internal
+   */
+  static EDIT_TRACKING = ["system.details.biography.value", "system.details.notes.value"];
+
   /** @override */
   static get defaultOptions() {
     const options = super.defaultOptions;
@@ -407,6 +420,8 @@ export class ActorSheetPF extends ActorSheet {
         })),
       "label"
     );
+
+    context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     // Return data to the sheet
     return context;
@@ -4074,6 +4089,13 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     obj[key] = value;
+  }
+
+  /** @override */
+  _render(force, options = {}) {
+    pf1.applications.utils.saveEditState(this, options);
+
+    return super._render(force, options);
   }
 
   /** @override */

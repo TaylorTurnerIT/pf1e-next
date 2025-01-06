@@ -36,6 +36,19 @@ export class ItemSheetPF extends ItemSheet {
     }
   }
 
+  /**
+   * @internal
+   * @type {Record<string,string>}
+   */
+  _activeEdits = {};
+
+  /**
+   * Which fields to track edits for
+   *
+   * @internal
+   */
+  static EDIT_TRACKING = ["system.description.value", "system.description.unidentified"];
+
   /* -------------------------------------------- */
 
   static get defaultOptions() {
@@ -99,6 +112,13 @@ export class ItemSheetPF extends ItemSheet {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  async _render(force, options) {
+    pf1.applications.utils.saveEditState(this, options);
+
+    return super._render(force, options);
+  }
 
   /**
    * Prepare item sheet data
@@ -879,6 +899,9 @@ export class ItemSheetPF extends ItemSheet {
     const pLinks = await this._prepareLinks(context);
 
     await Promise.all([pIdentDesc, pUnidentDesc, pTopDesc, pInstrDesc, pScripts, pLinks]);
+
+    if (this.constructor.EDIT_TRACKING?.length)
+      context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     return context;
   }

@@ -13,6 +13,7 @@ export * as settings from "./settings/_module.mjs";
 export * as compendiumBrowser from "./compendium-browser/_module.mjs";
 export * as journal from "./journal/_module.mjs";
 export * as mixin from "./mixins/_module.mjs";
+export * as utils from "./utils/_module.mjs";
 
 export { ActionSelector } from "./action-selector.mjs";
 export { AttackDialog } from "./attack-dialog.mjs";

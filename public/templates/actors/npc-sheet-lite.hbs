@@ -288,7 +288,7 @@
     {{!-- Notes Tab --}}
     <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
       <div class="primary-content">
-        <prose-mirror name="system.details.notes.value" value="{{system.details.notes.value}}" toggled="true">{{{notesHTML}}}</prose-mirror>
+        <prose-mirror name="system.details.notes.value" value="{{system.details.notes.value}}" {{#if _editorState.system.details.notes.value}}toggled{{/if}}>{{{notesHTML}}}</prose-mirror>
       </div>
 
       {{#if magicItems}}

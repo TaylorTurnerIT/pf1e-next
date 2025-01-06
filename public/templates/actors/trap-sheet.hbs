@@ -150,7 +150,7 @@
       <div class="effects info-box-header">
         <h3>{{localize "PF1.Trap.Labels.EffectsDetails"}}</h3>
         <div class="effect">
-          {{formInput fields.effect enriched=effectHTML value=system.effect toggled=true disabled=(not editable)}}
+          {{formInput fields.effect enriched=effectHTML value=system.effect toggled=_editorState.system.effect disabled=(not editable)}}
         </div>
       </div>
 
@@ -267,7 +267,7 @@
 
     {{!-- Notes Tab --}}
     <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
-      {{formInput fields.notes enriched=notesHTML value=system.notes toggled=true disabled=(not editable)}}
+      {{formInput fields.notes enriched=notesHTML value=system.notes toggled=_editorState.system.notes disabled=(not editable)}}
     </div>
   </section>
 

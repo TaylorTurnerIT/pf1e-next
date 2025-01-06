@@ -40,6 +40,9 @@ export class ActorSheetPFTrap extends ActorSheetPF {
 
   /* -------------------------------------------- */
 
+  /** @override */
+  static EDIT_TRACKING = ["system.notes", "system.effect"];
+
   /**
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
    *
@@ -98,6 +101,8 @@ export class ActorSheetPFTrap extends ActorSheetPF {
 
     // Prepare owned items
     this._prepareItems(context);
+
+    context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     return context;
   }
