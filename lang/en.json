@@ -2247,6 +2247,7 @@
     "HealBonusHint": "e.g. 1d6 + 6[Incredible Healer]",
     "ActivationCost": "Activation Cost",
     "Duration": "Duration",
+    "ConcentationDuration": "concentration, up to {duration}",
     "DurationEndTiming": "End Timing",
     "EnabledCheckFlags": "Enabled Flags",
     "CheckFlags": "Flags",

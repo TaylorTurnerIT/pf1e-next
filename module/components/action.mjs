@@ -1184,8 +1184,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Dismissable, but only if special duration isn't used
     // TODO: Better i18n support
-    if (labels.duration && duration.dismiss && duration.units !== "spec") {
-      labels.duration += " " + game.i18n.localize("PF1.DismissableMark");
+    if (labels.duration && duration.units !== "spec") {
+      if (duration.dismiss) labels.duration += " " + game.i18n.localize("PF1.DismissableMark");
+      if (duration.concentration)
+        labels.duration = game.i18n.format("PF1.ConcentationDuration", { duration: labels.duration });
     }
 
     // Difficulty Class
