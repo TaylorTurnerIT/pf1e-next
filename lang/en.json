@@ -3218,9 +3218,9 @@
       },
 
       "Chat": {
-        "ObscureInlineRolls": "Obscure inline rolls",
-        "ObscureInlineRollsHint": "Hide inline rolls from those without at least observer permission.",
-        "ObscureSaveDCs": "Obscure save DCs",
+        "ObscureInlineRolls": "Obfuscate Rolls",
+        "ObscureInlineRollsHint": "Hide roll bonuses and details from those without at least observer permission.",
+        "ObscureSaveDCs": "Obscure DCs",
         "ObscureSaveDCsHint": "Hide DC values from chat cards from players.",
         "AutoCollapse": "Collapse Item Cards in Chat",
         "AutoCollapseHint": "Automatically collapse Item Card descriptions in the Chat Log",

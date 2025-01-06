@@ -14,12 +14,20 @@
 
 <div class="dice-roll">
   <div class="dice-result">
-      <h4 data-natural="{{natural}}" data-bonus="{{bonus}}"{{#if hasDC}} data-dc="{{dc}}"{{/if}}
-        class="dice-total{{#if isNat20}} natural-20{{/if}}{{#if isNat1}} natural-1 failure{{/if}}{{#if isCrit}} critical-threat success{{/if}}{{#if isSuccess}} success{{else if isFailure}} failure{{/if}}">
-        {{total}}
-      </h4>
-      {{{tooltip}}}
+    {{! Total Result }}
+    <h3 class="roll-total dice-total has-details{{#if isNat20}} natural-20{{/if}}{{#if isNat1}} natural-1 failure{{/if}}{{#if isCrit}} critical-threat success{{/if}}{{#if isSuccess}} success{{else if isFailure}} failure{{/if}}"
+      data-natural="{{natural}}" data-bonus="{{bonus}}"{{#if hasDC}} data-dc="{{dc}}"{{/if}} data-total="{{total}}">
+      <i class="fa-solid fa-dice-d20" inert></i>
+      <span class="natural">{{d20}}</span>
+      <span class="bonus">{{numberFormat bonus sign=true}}</span>
+      <span class="equals">⇒</span>
+      <span class="total">{{total}}</span>
+    </h3>
+
+    {{! Breakdown }}
+    {{{details}}}
   </div>
+
   {{#if hasDC}}
   <div class="difficulty-class">
     <label>{{#if isSuccess}}{{localize "PF1.Success"}}{{else}}{{localize "PF1.Failure"}}{{/if}}</label>

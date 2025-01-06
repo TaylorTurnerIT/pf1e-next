@@ -119,7 +119,9 @@ export function hideGMSensitiveInfo(cm, html) {
 
   if (game.settings.get("pf1", "obscureInlineRolls")) {
     // Turn rolls into raw strings
-    for (const elem of html.querySelectorAll(".inline-roll")) {
+    /** @type {HTMLElement[]} */
+    const inlineEls = html.querySelectorAll(".inline-roll");
+    for (const elem of inlineEls) {
       if (!elem.dataset.roll) continue;
 
       let roll;
@@ -134,6 +136,27 @@ export function hideGMSensitiveInfo(cm, html) {
       elem.dataset.roll = escape(JSON.stringify(nroll));
       delete elem.dataset.tooltip;
       elem.classList.add("obfuscated");
+    }
+
+    /** @type {HTMLElement[]} */
+    const results = html.querySelectorAll(".dice-roll .dice-result");
+    for (const result of results) {
+      // Hide natural roll and bonus, leaving only total
+      /** @type {HTMLElement[]} */
+      const rollEls = result.querySelectorAll(".roll-total");
+      for (const elem of rollEls) {
+        elem.replaceChildren(
+          ...[...elem.children].filter((el) => el.classList.contains("total") || el.tagName === "I")
+        );
+        elem.classList.add("obfuscated");
+        elem.classList.remove("has-details");
+      }
+
+      /** @type {HTMLElement[]} */
+      const detailEls = result.querySelectorAll(".dice-tooltip");
+      for (const elem of detailEls) {
+        elem.remove();
+      }
     }
   }
 }

@@ -33,6 +33,7 @@ export async function command(command, message, comment, options) {
           half: Math.floor(roll.total / 2) * (isHealing ? -1 : 1),
         },
         roll,
+        total: roll.total,
         details: await roll.getTooltip(),
         hasDetails: roll.terms.length > 1 || !roll.isDeterministic,
       });

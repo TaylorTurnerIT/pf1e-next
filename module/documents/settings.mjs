@@ -492,7 +492,7 @@ export function registerSystemSettings() {
   // TRANSPARENCY
 
   /**
-   * Hide inline rolls from non-observers.
+   * Obfuscate roll details from non-observers.
    */
   game.settings.register("pf1", "obscureInlineRolls", {
     name: "PF1.SETTINGS.Chat.ObscureInlineRolls",
@@ -505,7 +505,7 @@ export function registerSystemSettings() {
   });
 
   /**
-   * Hide save DCs.
+   * Hide DCs.
    */
   game.settings.register("pf1", "obscureSaveDCs", {
     name: "PF1.SETTINGS.Chat.ObscureSaveDCs",

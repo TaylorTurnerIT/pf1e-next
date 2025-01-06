@@ -448,10 +448,13 @@ export class D20RollPF extends RollPF {
     const chatTemplate = options.chatTemplate || this.constructor.CHAT_TEMPLATE;
     const chatTemplateData = foundry.utils.mergeObject(
       {
-        d20: this.d20.total,
         formula: this.formula,
-        tooltip: await this.getTooltip(),
-        total: Math.floor(this.total * 100) / 100,
+        details: await this.getTooltip(),
+        roll: this,
+        d20: this.d20.total, // Natural d20 roll
+        total: pf1.utils.limitPrecision(this.total, 2), // Total result
+        bonus: this.bonus, // Total bonus to the roll
+        precision: Math.floor((this.total - Math.floor(this.total)) * 100), // Extra precision
         isCrit: this.isCrit,
         isMisfire: this.isMisfire,
         isNat20: this.isNat20,
@@ -474,7 +477,6 @@ export class D20RollPF extends RollPF {
           else if (this.isAbnormal) return "PF1.CustomRollDesc";
           else return "";
         },
-        bonus: this.bonus,
         flavor: this.options.flavor,
         compendiumEntry: options.compendium?.entry,
         compendiumEntryType: options.compendium?.type,

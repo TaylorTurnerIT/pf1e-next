@@ -1,8 +1,11 @@
-<div class="pf1 chat-card damage-card {{css}}"{{#if token}} data-token-uuid="{{token.uuid}}"{{/if}}{{#if actor}} data-actor-uuid="{{actor.uuid}}"{{/if}}>
+<div class="pf1 chat-card damage-card dice-roll {{css}}"{{#if token}} data-token-uuid="{{token.uuid}}"{{/if}}{{#if actor}} data-actor-uuid="{{actor.uuid}}"{{/if}}>
   <h2>{{#if isHealing}}{{localize "PF1.Healing"}}{{else}}{{localize "PF1.Damage"}}{{/if}}</h2>
 
-  <div class="dice-roll">
-    <h3 class="roll-total{{#if hasDetails}} has-details{{/if}}"><i class="fa-solid fa-dice-d20"></i> {{roll.total}}</h3>
+  <div class="dice-result">
+    <h3 class="roll-total{{#if hasDetails}} has-details{{/if}}">
+      <i class="fa-solid fa-dice-d20"></i>
+      {{total}}
+    </h3>
 
     {{{details}}}
   </div>

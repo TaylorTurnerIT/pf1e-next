@@ -228,6 +228,32 @@ export class ChatMessagePF extends ChatMessage {
   }
 
   /**
+   * Chat message frame context data.
+   *
+   * @override
+   * @param {object} context
+   *
+   * Synced with Foundry v12.331
+   */
+  _renderRollContent(context) {
+    switch (this.type) {
+      case "check":
+        context.cssClass += "basic-check pf1";
+        break;
+      case "item":
+        context.cssClass += "item-card pf1";
+        break;
+      case "action":
+        context.cssClass += "action-card pf1";
+        break;
+      default:
+        if (this.isRoll) context.cssClass += "basic-roll pf1";
+        break;
+    }
+    return super._renderRollContent(context);
+  }
+
+  /**
    * @override
    * @param {boolean} source - Return source data
    * @param {boolean} clean - Clean the source data of excess data

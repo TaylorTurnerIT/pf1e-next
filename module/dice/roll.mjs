@@ -1,4 +1,6 @@
 export class RollPF extends Roll {
+  static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll.hbs";
+
   get totalHalved() {
     foundry.utils.logCompatibilityWarning("RollPF.totalHalved is deprecated with no replacement", {
       since: "PF1 vNEXT",
@@ -118,5 +120,28 @@ export class RollPF extends Roll {
     }
 
     return renderTemplate("systems/pf1/templates/dice/tooltip.hbs", { parts, numericParts });
+  }
+
+  /**
+   * @override
+   *
+   * Synced with Foundry v12.331
+   */
+  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false }) {
+    if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
+
+    const templateData = {
+      formula: isPrivate ? "???" : this.formula,
+      flavor: isPrivate ? null : (flavor ?? this.options.flavor),
+      user: game.user.id,
+      details: isPrivate ? "" : await this.getTooltip(),
+      get tooltip() {
+        return this.details;
+      },
+      total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2),
+      hasDetails: isPrivate ? false : true,
+    };
+
+    return renderTemplate(template, templateData);
   }
 }
