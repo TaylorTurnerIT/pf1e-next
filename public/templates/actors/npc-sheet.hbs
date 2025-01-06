@@ -61,13 +61,13 @@
 
       {{!-- Biography Tab --}}
       <div class="tab biography flexcol" data-group="primary" data-tab="biography">
-        {{editor biographyHTML target="system.details.biography.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+        <prose-mirror name="system.details.biography.value" value="{{system.details.biography.value}}" toggled="true">{{{biographyHTML}}}</prose-mirror>
       </div>
 
       {{!-- Notes Tab --}}
       <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
         <div class="primary-content">
-          {{editor notesHTML target="system.details.notes.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+          <prose-mirror name="system.details.notes.value" value="{{system.details.notes.value}}" toggled="true">{{{notesHTML}}}</prose-mirror>
         </div>
 
         {{#if magicItems}}

@@ -24,7 +24,7 @@
         <label>{{localize "PF1.Tag"}}</label>
         <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
       </div>
-      {{editor descriptionHTML target="description" button=true editable=owner engine="prosemirror" collaborate=false}}
+      <prose-mirror name="description" value="{{data.description}}" toggled="true">{{{descriptionHTML}}}</prose-mirror>
     </div>
 
     {{!-- Action Activation --}}

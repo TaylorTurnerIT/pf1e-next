@@ -63,7 +63,7 @@
 
     {{!-- Description Tab --}}
     <div class="tab description" data-group="primary" data-tab="description">
-      {{editor descriptionHTML.identified target="system.description.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+      <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
 
       {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
     </div>

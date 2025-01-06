@@ -10,17 +10,17 @@
     {{#if showBothDescriptions}}
     <section class="description-body">
       <div class="tab description-group flexcol" data-group="description" data-tab="identified">
-      {{editor descriptionHTML.identified target="system.description.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+        <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
       </div>
 
       <div class="tab description-group flexcol" data-group="description" data-tab="unidentified">
-      {{editor descriptionHTML.unidentified target="system.description.unidentified" button=true editable=editable engine="prosemirror" collaborate=false}}
+        <prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" toggled="true">{{{descriptionHTML.unidentified}}}</prose-mirror>
       </div>
     </section>
     {{else if showUnidentifiedData}}
-    {{editor descriptionHTML.unidentified target="system.description.unidentified" button=true editable=editable engine="prosemirror" collaborate=false}}
+    <prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" toggled="true">{{{descriptionHTML.unidentified}}}</prose-mirror>
     {{else}}
-    {{editor descriptionHTML.identified target="system.description.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+    <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
     {{/if}}
   </div>
 

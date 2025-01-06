@@ -11,7 +11,7 @@
   <section class="sheet-body tab">
     <img class="sheet-profile" src="{{actor.img}}" data-tooltip="{{actor.name}}" data-edit="img">
     <div class="tab biography">
-      {{editor biographyHTML target="system.details.biography.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+      <prose-mirror name="system.details.biography.value" value="{{system.details.biography.value}}" toggled="true">{{{biographyHTML}}}</prose-mirror>
     </div>
   </section>
 </form>

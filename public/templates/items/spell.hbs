@@ -118,7 +118,7 @@
 
       {{!-- Spell Description --}}
       <h2>{{localize "PF1.Description"}}</h2>
-      {{editor descriptionHTML.identified target="system.description.value" button=true editable=editable engine="prosemirror" collaborate=false}}
+      <prose-mirror name="system.description.value" value="{{system.description.value}}" toggled="true">{{{descriptionHTML.identified}}}</prose-mirror>
 
       {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
     </div>
