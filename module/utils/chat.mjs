@@ -333,7 +333,12 @@ export function addTargetCallbacks(cm, jq) {
  * @param {Event} _event - Triggering event
  */
 export async function targetACClick(cm, jq, actor, _event) {
-  actor.displayDefenseCard({ rollMode: "selfroll" });
+  try {
+    await actor.displayDefenseCard({ rollMode: "selfroll" });
+  } catch (err) {
+    ui.notifications.error("PF1.Error.NoDefenseCard", { localize: true, console: false });
+    throw new Error("Could not display defense card", { cause: err });
+  }
 }
 
 /**
@@ -348,7 +353,13 @@ export async function targetSavingThrowClick(cm, jq, actor, event) {
 
   const dc = cm.system.action?.dc;
 
-  const message = await actor.rollSavingThrow(save, { event, dc, reference: cm.uuid });
+  let message;
+  try {
+    message = await actor.rollSavingThrow(save, { event, dc, reference: cm.uuid });
+  } catch (err) {
+    ui.notifications.error("PF1.Error.NoSave", { localize: true, console: false });
+    throw new Error("Failed to roll saving throw", { cause: err });
+  }
   const roll = message?.rolls[0];
   if (!roll) return;
 
@@ -528,9 +539,16 @@ export async function onButton(cm, event) {
 
       if (!actors.length) return void ui.notifications.warn("PF1.Warning.NoActorSelected", { localize: true });
 
-      let noSound = false;
+      let noSound = false,
+        errored = false;
       for (const actor of actors) {
-        actor?.rollSavingThrow(saveId, { event, noSound, dc, reference: cm.uuid });
+        actor?.rollSavingThrow(saveId, { event, noSound, dc, reference: cm.uuid }).catch((err) => {
+          if (!errored) {
+            ui.notifications.error("PF1.Error.NoSave", { localize: true, console: false });
+            errored = true;
+          }
+          throw new Error("Failed to roll saving throw", { cause: err });
+        });
         // TODO: Update card targets if they exist
         noSound = true;
       }

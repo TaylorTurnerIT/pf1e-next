@@ -1248,6 +1248,8 @@
       "DisallowedActionType": "Actor \"{name}\" is not permitted to perform this kind of action.",
       "NoFormula": "{name} does not have a formula to roll!",
       "TooManyConditionSources": "Too many condition sources to edit.",
+      "NoDefenseCard": "Failed to display defense card. Actor does not support it?",
+      "NoSave": "Failed to roll saving throw. Actor does not support it?",
       "ItemNoOwner": "This item has no owner",
       "SpellbookExists": "Spellbook already exists",
       "NoFreeSpellbooks": "No free spellbooks",
