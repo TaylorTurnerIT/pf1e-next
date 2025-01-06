@@ -24,7 +24,7 @@ export class ItemBuffPF extends ItemPF {
       foundry.utils.setProperty(changed, "system.duration.start", game.time.worldTime);
     }
 
-    if (this.isActive && changed.system?.active == false) {
+    if (this.isActive && changed.system?.active === false) {
       const effect = this.effect;
       context.pf1 ??= {};
       context.pf1.startTime = effect?.duration.startTime;

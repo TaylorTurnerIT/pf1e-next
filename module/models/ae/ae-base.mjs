@@ -32,4 +32,15 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
       }),
     };
   }
+
+  /**
+   * Retrieve parent item
+   *
+   * @type {Item|null}
+   */
+  get item() {
+    const doc = this.parent?.parent;
+    if (doc instanceof Item) return doc;
+    return null;
+  }
 }
