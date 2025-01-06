@@ -2669,7 +2669,7 @@ export class ActorPF extends ActorBasePF {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.SkillCheck", { skill: skl.fullName }),
+      flavor: game.i18n.format("PF1.Check", { type: skl.fullName }),
       chatTemplateData: { properties: props },
       compendium: { entry: pf1.config.skillCompendiumEntries[skillId] ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
@@ -2706,7 +2706,7 @@ export class ActorPF extends ActorBasePF {
       ...options,
       parts: [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BABAbbr")}]`],
       subject: { core: "bab" },
-      flavor: game.i18n.localize("PF1.BAB"),
+      flavor: game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.BABAbbr") }),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollBab", this, rollOptions) === false) return;
@@ -3150,7 +3150,7 @@ export class ActorPF extends ActorBasePF {
     const rollData = options.rollData || this.getRollData();
     const notes = await this.getContextNotesParsed(`abilityChecks.${abilityId}`, { rollData });
 
-    const label = pf1.config.abilities[abilityId];
+    const label = pf1.config.abilities[abilityId] ?? abilityId;
 
     const parts = [`@abilities.${abilityId}.unmod[${label}]`];
 
@@ -3205,7 +3205,7 @@ export class ActorPF extends ActorBasePF {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.AbilityTest", { ability: label }),
+      flavor: game.i18n.format("PF1.Check", { type: label }),
       subject: { ability: abilityId },
       chatTemplateData: { properties: props },
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),

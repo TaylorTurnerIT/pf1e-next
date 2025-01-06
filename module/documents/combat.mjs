@@ -101,7 +101,7 @@ export class CombatPF extends Combat {
 
       // Produce an initiative roll for the Combatant
       const roll = combatant.getInitiativeRoll(formula, d20, bonus);
-      roll.options.flavor = game.i18n.localize("PF1.Initiative");
+      roll.options.flavor = game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative") });
 
       // Produce an initiative roll for the Combatant
       await roll.evaluate();
@@ -192,7 +192,10 @@ export class CombatPF extends Combat {
     // Show dialog
     // TODO: Use D20RollPF's prompt instead
     return foundry.applications.api.DialogV2.wait({
-      window: { title: (name ? name + " – " : "") + game.i18n.format("PF1.InitiativeCheck") },
+      window: {
+        title:
+          (name ? name + " – " : "") + game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative") }),
+      },
       position: { width: 420 },
       content: await renderTemplate(template, dialogData),
       buttons: [
