@@ -262,7 +262,7 @@
     "DeleteAction": "Delete Action",
     "DeleteActionTitle": "Delete Action: {name}",
     "DeleteActionConfirmation": "Are you sure you want to delete this action from {name}?",
-    "DeleteChildLinks": "Following item(s) will also be deleted due to child links",
+    "DeleteChildLinks": "Following item(s) will also be deleted due to child links or other associations",
     "EditSkill": "Edit Skill",
     "DeleteSkill": "Delete Skill",
     "DeleteSkillTitle": "Delete Skill: {name}",

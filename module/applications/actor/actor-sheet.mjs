@@ -3437,7 +3437,11 @@ export class ActorSheetPF extends ActorSheet {
 
     if (getSkipActionPrompt()) return item.delete();
 
+    // Find linked items that would be deleted with this
     const linked = new Set();
+    /**
+     * @param {ItemPF} item
+     */
     const findAllLinks = (item) => {
       linked.add(item);
       const links = item.getLinkedItemsSync("children");
@@ -3447,6 +3451,14 @@ export class ActorSheetPF extends ActorSheet {
       }
     };
     findAllLinks(item);
+    // Find class associations
+    if (item.type === "class") {
+      const associations = item.getFlag("pf1", "links.classAssociations") ?? {};
+      for (const itemId of Object.keys(associations)) {
+        const item = this.actor.items.get(itemId);
+        if (item) linked.add(item);
+      }
+    }
     linked.delete(item); // Don't notify about self
 
     const templateData = {
