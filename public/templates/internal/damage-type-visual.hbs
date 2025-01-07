@@ -14,9 +14,9 @@
   </span>
   {{/each}}
   {{! Custom Damage }}
-  {{#with damage.custom}}
-  <span class="custom">{{#each this}}{{this}}{{#unless @last}};{{/unless}}{{/each}}</span>
-  {{/with}}
+  {{#if damage.custom.size}}
+  <span class="custom">{{#each damage.custom}}{{this}}{{#unless @last}};{{/unless}}{{/each}}</span>
+  {{/if}}
 {{else}}
   {{!-- No types --}}
   <span>{{localize "PF1.Undefined"}}</span>

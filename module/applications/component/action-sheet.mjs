@@ -179,13 +179,13 @@ export class ItemActionSheet extends FormApplication {
 
     // Prepare stuff for actions with conditionals
     if (context.data.conditionals) {
-      context.conditionals = [...action.conditionals].map((c) => ({ ...c }));
+      context.conditionals = [...action.conditionals].map((c) => ({ ...c, _id: c.id }));
       const targets = action.getConditionalTargets();
       context.conditionalTargets = targets;
       context.hasConditionalTargets = !foundry.utils.isEmpty(targets);
       for (const conditional of context.conditionals) {
         if (!conditional.modifiers?.size) continue;
-        conditional.modifiers = [...conditional.modifiers].map((m) => ({ ...m }));
+        conditional.modifiers = [...conditional.modifiers].map((m) => ({ ...m, _id: m.id }));
         for (const modifier of conditional.modifiers) {
           modifier.targets = targets;
           modifier.targetEntry = targets[modifier.target];
@@ -510,11 +510,16 @@ export class ItemActionSheet extends FormApplication {
    */
   async _onClickDamageType(event) {
     event.preventDefault();
-    const clickedElement = event.currentTarget;
+    const elem = event.currentTarget;
+
+    console.log(elem);
 
     // Check for normal damage part
-    const damageIndex = Number(clickedElement.closest(".damage-part")?.dataset.damagePart);
-    const damagePart = clickedElement.closest(".damage")?.dataset.key;
+    const damageIndex = Number(elem.closest(".damage-part")?.dataset.damagePart);
+    const damagePart = elem.closest(".damage")?.dataset.key;
+
+    console.log(damagePart, damageIndex);
+
     if (damageIndex >= 0 && damagePart) {
       const app = new pf1.applications.DamageTypeSelector(
         this.action,
@@ -532,21 +537,24 @@ export class ItemActionSheet extends FormApplication {
     }
 
     // Check for conditional
-    const conditionalElement = clickedElement.closest(".conditional");
-    const modifierElement = clickedElement.closest(".conditional-modifier");
-    if (conditionalElement && modifierElement) {
-      /** @type {ItemConditional} */
-      const conditional = this.action.conditionals.get(conditionalElement.dataset.conditional);
-      /** @type {ItemConditionalModifier} */
-      const modifier = conditional.modifiers.get(modifierElement.dataset.modifier);
-      const app = new pf1.applications.DamageTypeSelector(modifier, "damageType", modifier.damageType, {
-        updateCallback: (update) => {
-          console.log(update, modifier);
-          modifier.update({ damageType: update });
-        },
-      });
-      return app.render(true);
-    }
+    const conditionalEl = elem.closest(".conditional");
+    const modifierEl = elem.closest(".conditional-modifier");
+
+    /** @type {ItemConditional} */
+    const conditional = this.action.conditionals.get(conditionalEl?.dataset.conditional);
+
+    /** @type {ItemConditionalModifier} */
+    const modifier = conditional?.modifiers.get(modifierEl?.dataset.modifier);
+
+    if (!modifier) return void console.warn("Conditional modifier not found!");
+
+    const app = new pf1.applications.DamageTypeSelector(modifier, "damageType", modifier.damageType, {
+      updateCallback: (update) => {
+        console.log(update, modifier);
+        modifier.update({ damageType: update });
+      },
+    });
+    return app.render(true);
   }
 
   async _onAttackControl(event) {

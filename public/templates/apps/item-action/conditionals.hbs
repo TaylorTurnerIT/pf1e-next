@@ -14,7 +14,8 @@
 
     {{! Modifiers }}
     <ol class="conditionals form-group">
-      {{#each modifiers}}
+      {{#each modifiers as |mod modKey|}}
+      {{log this}}
       <li class="conditional-modifier flexrow" data-conditional="{{../_id}}" data-modifier="{{_id}}">
         <input class="conditional-formula formula" type="text" name="conditionals.{{@../key}}.modifiers.{{@key}}.formula" value="{{formula}}"
         placeholder="{{localize "PF1.Formula"}}" required>
@@ -46,7 +47,7 @@
 
           {{#if (eq target "damage")}}
           <div class="conditional-damage-type">
-            {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage name=(concat "conditionals." a ".modifiers." m ".damageType")}}
+            {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage name=(concat "conditionals." @../key ".modifiers." @key ".damageType")}}
           </div>
           {{/if}}
 
