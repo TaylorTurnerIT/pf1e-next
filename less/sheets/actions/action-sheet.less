@@ -44,7 +44,7 @@
           flex: 3;
           border: 1px solid var(--pf1-tan);
           background: var(--pf1-bg-dark-0);
-          height: 24px;
+          height: var(--form-field-height);
         }
         input[type="text"]:invalid {
           border: var(--pf1-invalid-input-border);
@@ -59,32 +59,24 @@
           background: url(icons/misc/hazard-sign.svg) no-repeat 75% 50% var(--pf1-bg-dark-0);
           background-size: contain;
         }
-        input[type="text"]:not(:first-child),
-        select:not(:first-child),
-        span:not(:first-child),
-        button:not(:first-child) {
-          margin-left: 5px;
-        }
 
         button.edit-change-contents {
-          height: 24px;
-          line-height: 24px;
+          height: var(--form-field-height);
+          line-height: var(--form-field-height);
         }
 
-        .change-priority {
+        :is(.change-priority, .change-operator) {
           flex: 0 0 24px;
         }
-        .change-operator {
-          flex: 0 0 24px;
-        }
+
         .change-target,
         .context-note-target {
           border: 1px solid var(--pf1-tan);
           background: var(--pf1-bg-dark-0);
           white-space: nowrap;
           overflow: hidden;
-          height: 24px;
-          line-height: 24px;
+          height: var(--form-field-height);
+          line-height: var(--form-field-height);
           border-radius: 4px;
           text-align: center;
           cursor: pointer;
@@ -104,6 +96,7 @@
         }
         .conditional-modifier {
           display: flex;
+          gap: 2px;
         }
       }
     }
@@ -112,6 +105,11 @@
       .conditional,
       .conditional-modifier {
         padding: 1px;
+        gap: 2px;
+
+        > :is(select, input) {
+          height: var(--form-field-height);
+        }
 
         select {
           max-width: max-content;
@@ -120,27 +118,13 @@
           border: 1px solid var(--pf1-tan);
           background: var(--pf1-bg-dark-0);
         }
-        select:not(:first-child) {
-          margin-left: 5px;
-        }
         select:invalid {
           border: var(--pf1-invalid-input-border);
           background: url(icons/misc/hazard-sign.svg) no-repeat 80% 50% var(--pf1-bg-dark-0);
         }
-        input[type="text"] {
-          height: 24px;
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
-        }
         input[type="text"]:invalid {
           border: var(--pf1-invalid-input-border);
           background: url(icons/misc/hazard-sign.svg) no-repeat 100% 50% var(--pf1-bg-dark-0);
-        }
-        input[type="text"]:not(:first-child) {
-          margin-left: 5px;
-        }
-        input[class*="conditional-name"]:not(:first-child) {
-          margin-left: 0;
         }
         .conditional-name,
         .conditional-formula {
@@ -162,7 +146,7 @@
       margin: 0;
       padding: 0;
       font-weight: bold;
-      line-height: 24px;
+      line-height: var(--form-field-height);
       color: var(--pf1-olive);
       border: unset;
     }
@@ -178,7 +162,7 @@
     .delete-conditional-modifier {
       width: 18px;
       flex: 0 0 18px;
-      line-height: 24px;
+      line-height: var(--form-field-height);
       text-align: right;
       color: var(--pf1-tan);
     }
@@ -189,7 +173,7 @@
     .add-conditional,
     .add-conditional-modifier {
       flex: 0 0 auto;
-      line-height: 24px;
+      line-height: var(--form-field-height);
       color: var(--pf1-tan);
       margin-left: 2px;
     }
@@ -210,10 +194,10 @@
           flex: 3;
         }
       }
+    }
 
-      .damage-type-visual {
-        height: var(--form-field-height); // Match formula input height
-      }
+    .damage-type-visual {
+      height: var(--form-field-height); // Match formula input height
     }
 
     hr {
