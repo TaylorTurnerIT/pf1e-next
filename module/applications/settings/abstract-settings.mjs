@@ -85,8 +85,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
           Object.assign(context, {
             activeTab: this.tabGroups.primary,
             settings: this.settings,
+            fields: this.settings.schema.fields,
             model: this.options.model,
-            schema: this.options.model?.defineSchema(),
             config: pf1.config,
             const: pf1.const,
           });
@@ -133,7 +133,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(Appl
    * @returns {void}
    */
   _onChangeForm(formConfig, event) {
-    const input = event.target.closest("input, select, textarea");
+    const input = event.target.closest("[name]");
     this.settings.updateSource({ [input.name]: input.type === "checkbox" ? input.checked : input.value });
     this.render({ parts: ["form"] });
   }

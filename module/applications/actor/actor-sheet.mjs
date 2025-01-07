@@ -328,11 +328,8 @@ export class ActorSheetPF extends ActorSheet {
     this._prepareSkills(context);
 
     // Fetch the game settings relevant to sheet rendering.
-    {
-      const actorType = { character: "pc", npc: "npc" }[this.actor.type];
-      context.healthConfig = game.settings.get("pf1", "healthConfig");
-      context.useWoundsAndVigor = context.healthConfig.variants[actorType].useWoundsAndVigor;
-    }
+    context.healthConfig = game.settings.get("pf1", "healthConfig").getActorConfig(this.actor);
+    context.useWoundsAndVigor = context.healthConfig.rules.useWoundsAndVigor;
 
     // Determine hidden elements
     this._prepareHiddenElements();

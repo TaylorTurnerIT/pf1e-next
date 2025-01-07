@@ -3,37 +3,45 @@ import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs
 export class HealthConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
+
+    const classType = (max = false) =>
+      new fields.SchemaField({
+        auto: new fields.BooleanField({ initial: false }),
+        rate: new fields.NumberField({ positive: true, initial: 0.5, max: 1, step: 0.01, min: 0.01 }),
+        maximized: new fields.BooleanField({ initial: max }),
+      });
+
+    const variantRules = () =>
+      new fields.SchemaField({
+        useWoundsAndVigor: new fields.BooleanField({ initial: false }),
+        useWoundThresholds: new fields.NumberField({ initial: 0, choices: () => this.woundThresholdOptions }),
+      });
+
     return {
-      hitdice: new fields.SchemaField({
-        Racial: new fields.SchemaField({
-          auto: new fields.BooleanField({ initial: false }),
-          rate: new fields.NumberField({ positive: true, initial: 0.5, max: 1 }),
-          maximized: new fields.BooleanField({ initial: false }),
+      pc: new fields.SchemaField({
+        classes: new fields.SchemaField({
+          base: classType(true),
+          racial: classType(),
+          npc: classType(),
         }),
-        PC: new fields.SchemaField({
-          auto: new fields.BooleanField({ initial: false }),
-          rate: new fields.NumberField({ positive: true, initial: 0.5, max: 1 }),
-          maximized: new fields.BooleanField({ initial: true }),
-        }),
-        NPC: new fields.SchemaField({
-          auto: new fields.BooleanField({ initial: false }),
-          rate: new fields.NumberField({ positive: true, initial: 0.5, max: 1 }),
-          maximized: new fields.BooleanField({ initial: false }),
-        }),
+        rules: variantRules(),
       }),
-      maximized: new fields.NumberField({ integer: true, min: 0, initial: 1 }),
-      rounding: new fields.StringField({ blank: false, nullable: false, initial: "up" }),
+      npc: new fields.SchemaField({
+        classes: new fields.SchemaField({
+          base: classType(true),
+          racial: classType(),
+          npc: classType(),
+        }),
+        rules: variantRules(),
+      }),
+      maximized: new fields.NumberField({ integer: true, min: 0, initial: 1, step: 1 }),
+      rounding: new fields.StringField({
+        blank: false,
+        nullable: false,
+        initial: "up",
+        choices: () => this.healthRoundingOptions,
+      }),
       continuous: new fields.BooleanField({ initial: false }),
-      variants: new fields.SchemaField({
-        pc: new fields.SchemaField({
-          useWoundsAndVigor: new fields.BooleanField({ initial: false }),
-          useWoundThresholds: new fields.NumberField({ initial: 0 }),
-        }),
-        npc: new fields.SchemaField({
-          useWoundsAndVigor: new fields.BooleanField({ initial: false }),
-          useWoundThresholds: new fields.NumberField({ initial: 0 }),
-        }),
-      }),
     };
   }
 
@@ -41,42 +49,121 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    * Retrieve hit die configuration relevant to given class.
    *
    * @param {ItemClassPF} item
+   * @param {string} [actorType] - Actor type. If not provided, will be retrieved from the item parent.
    * @returns {object} -
    */
-  getClassHD(item) {
+  getClassHD(item, actorType) {
+    actorType = item.actor?.type;
+
+    const config = this.getActorConfig(actorType);
+
     switch (item.system.subType) {
       case "npc":
-        return this.hitdice.NPC;
+        return config.classes.npc;
       case "racial":
-        return this.hitdice.Racial;
+        return config.classes.racial;
       default:
-        return this.hitdice.PC;
+        return config.classes.base;
     }
   }
 
   /**
    * Get actor type specific config
    *
-   * @param {Actor} actor
+   * @param {Actor|string} actor - Actor document or type string
    * @returns {{useWoundThresholds:boolean, useWoundsAndVigor:boolean}}
    */
   getActorConfig(actor) {
-    switch (actor.type) {
+    const type = actor?.type || actor;
+
+    switch (type) {
       case "character":
-        return this.variants.pc;
+        return this.pc;
       case "npc":
-        return this.variants.npc;
+        return this.npc;
       default:
         return { useWoundThresholds: false, useWoundsAndVigor: false };
     }
   }
 
   static migrateData(source) {
+    if (!source) return;
+
     if (source.continuity) {
-      source.continuous = source.continuity === "continuous";
+      source.continuous ??= source.continuity === "continuous";
+      delete source.continuity;
     }
 
-    return super.migrateData(source);
+    if (source.hitdice) {
+      // PCs
+      source.pc ??= {};
+      source.pc.classes ??= {};
+      source.pc.classes.base ??= source.hitdice.PC;
+      source.pc.classes.npc ??= source.hitdice.NPC;
+      source.pc.classes.racial ??= source.hitdice.Racial;
+
+      // NPCs
+      source.npc ??= {};
+      source.npc.classes ??= {};
+      source.npc.classes.base ??= source.hitdice.PC;
+      source.npc.classes.npc ??= source.hitdice.NPC;
+      source.npc.classes.racial ??= source.hitdice.Racial;
+
+      delete source.hitdice;
+    }
+
+    if (source.variants) {
+      source.pc ??= {};
+      source.pc.rules ??= {};
+      source.pc.rules.useWoundsAndVigor ??= source.variants.pc?.useWoundsAndVigor;
+      source.pc.rules.useWoundThresholds ??= source.variants.pc?.useWoundThresholds;
+
+      source.npc ??= {};
+      source.npc.rules ??= {};
+      source.npc.rules.useWoundsAndVigor ??= source.variants.npc?.useWoundsAndVigor;
+      source.npc.rules.useWoundThresholds ??= source.variants.npc?.useWoundThresholds;
+
+      delete source.variants;
+    }
+  }
+
+  /**
+   * @deprecated
+   */
+  get hitdice() {
+    foundry.utils.logCompatibilityWarning("HealthConfigModel.hitdice is deprecated with no direct replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    // Hand over PC settings
+    return {
+      PC: this.pc.classes.base,
+      Racial: this.pc.classes.racial,
+      NPC: this.pc.classes.npc,
+    };
+  }
+
+  /**
+   * @deprecated
+   */
+  get variants() {
+    foundry.utils.logCompatibilityWarning("HealthConfigModel.variants is deprecated with no direct replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    // Collect variant rules
+    return {
+      pc: {
+        useWoundsAndVigor: this.pc.rules.useWoundsAndVigor,
+        useWoundThresholds: this.pc.rules.useWoundThresholds,
+      },
+      npc: {
+        useWoundsAndVigor: this.npc.rules.useWoundsAndVigor,
+        useWoundThresholds: this.npc.rules.useWoundThresholds,
+      },
+    };
   }
 
   static get woundThresholdOptions() {
@@ -114,28 +201,26 @@ export class HealthConfig extends AbstractSettingsApplication {
   };
 
   static PARTS = {
-    tabs: {
-      template: "templates/generic/tab-navigation.hbs",
-    },
     form: {
       template: "systems/pf1/templates/settings/health.hbs",
+      templates: ["systems/pf1/templates/settings/health.hbs", "templates/generic/tab-navigation.hbs"],
     },
     footer: {
       template: "templates/generic/form-footer.hbs",
     },
   };
 
-  tabGroups = { primary: "base" };
+  tabGroups = { actor: "pc" };
 
   tabs = {
-    primary: {
-      base: {
+    actor: {
+      pc: {
         icon: "fas fa-heartbeat",
-        label: "PF1.Application.Settings.Health.TabBase",
+        label: "PF1.PCs",
       },
-      variant: {
+      npc: {
         icon: "fas fa-prescription-bottle-alt",
-        label: "PF1.Application.Settings.Health.TabVariant",
+        label: "PF1.NPCs",
       },
     },
   };
@@ -155,13 +240,32 @@ export class HealthConfig extends AbstractSettingsApplication {
 
     Object.assign(context, {
       showWoundsVigorWarning: {
-        pc: this.settings.variants.pc.useWoundsAndVigor && this.settings.variants.pc.useWoundThresholds !== 0,
-        npc: this.settings.variants.npc.useWoundsAndVigor && this.settings.variants.npc.useWoundThresholds !== 0,
+        pc: this.settings.pc.rules.useWoundsAndVigor && this.settings.pc.rules.useWoundThresholds !== 0,
+        npc: this.settings.npc.rules.useWoundsAndVigor && this.settings.npc.rules.useWoundThresholds !== 0,
       },
     });
 
-    for (const [hdId, hdData] of Object.entries(context.settings.hitdice)) {
-      hdData.label = `PF1.Application.Settings.Health.Class.${hdId.toLowerCase()}`;
+    for (const actorType of ["pc", "npc"]) {
+      for (const [hdId, hdData] of Object.entries(context.settings[actorType].classes)) {
+        hdData.label = `PF1.Application.Settings.Health.Class.${hdId}`;
+        hdData.fields = context.fields[actorType].fields.classes.fields[hdId].fields;
+      }
+    }
+
+    context.settings.pc.label = "PC";
+    context.settings.npc.label = "NPC";
+
+    // Prepare tabs
+    context.activeTab = this.tabGroups.actor;
+    context.tabs = this.tabs?.actor || {};
+    for (const [id, tab] of Object.entries(context.tabs)) {
+      const active = this.tabGroups.actor === id;
+      Object.assign(tab, {
+        id,
+        group: "actor",
+        active,
+        cssClass: active ? "active" : "",
+      });
     }
 
     return context;

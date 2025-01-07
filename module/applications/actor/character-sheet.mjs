@@ -37,28 +37,28 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
    */
   async getData() {
-    const data = await super.getData();
+    const context = await super.getData();
     const xpSettings = game.settings.get("pf1", "experienceConfig");
 
     // Experience Tracking
-    data.disableExperience = xpSettings.disable;
-    data.showXpBar = !xpSettings.disable;
+    context.disableExperience = xpSettings.disable;
+    context.showXpBar = !xpSettings.disable;
     if (!xpSettings.disable) {
-      data.minimumExperience = this.actor.getLevelExp(Math.max(0, (this.actor.system.details.level.value ?? 0) - 1), {
-        rollData: data.rollData,
-      });
+      context.minimumExperience = this.actor.getLevelExp(
+        Math.max(0, (this.actor.system.details.level.value ?? 0) - 1),
+        {
+          rollData: context.rollData,
+        }
+      );
     }
 
-    data.hasClasses = this.actor.itemTypes.class.length > 0;
-
-    const hpSettings = game.settings.get("pf1", "healthConfig");
-    data.woundThresholds = hpSettings.variants.pc;
+    context.hasClasses = this.actor.itemTypes.class.length > 0;
 
     // Add level up buttons to classes
-    if (xpSettings.disable !== true && data.hasClasses) {
+    if (xpSettings.disable !== true && context.hasClasses) {
       const xp = this.actor.system.details?.xp;
       if (xp && xp.value >= xp.max) {
-        data.levelUp = true;
+        context.levelUp = true;
 
         // Max level check
         const xpTrack = xpSettings.track;
@@ -66,15 +66,15 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
           const level = this.actor.system.details.level.value;
           const levels = pf1.config.CHARACTER_EXP_LEVELS[xpTrack];
           if (level >= levels.length) {
-            data.levelUp = false;
+            context.levelUp = false;
           }
         }
       }
     } else {
-      data.levelUp = true;
+      context.levelUp = true;
     }
 
     // Return data for rendering
-    return data;
+    return context;
   }
 }

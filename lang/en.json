@@ -2782,10 +2782,7 @@
           "Title": "Health Configuration",
           "Label": "Configure Health",
           "Hint": "Configure health computations for actors.",
-          "Reset": "Reset Health configuration to default values.",
-
-          "TabBase": "Base",
-          "TabVariant": "Variant Rules",
+          "Reset": "Health configuration reset to default values. Save to confirm.",
 
           "Instructions": "Health computation for the various types of classes. For reference, Pathfinder Society uses the following configuration for player characters: automatic computation, 0.5 rate, one HD maximized, round up, discrete continuity.",
 
@@ -2795,8 +2792,9 @@
           "CanMaximizeHint": "Counts towards maximized hit dice.",
           "ComputeAuto": "Auto",
           "ComputeManual": "Manual",
-          "MaximizedLimit": "Maximized HD Limit",
 
+          "AutoConfig": "Automated Health Configuration",
+          "MaximizedLimit": "Maximized HD Limit",
           "Rounding": "Health Rounding",
           "RoundingHint": "Health values must be whole numbers. Which way to round them?",
           "RoundingUp": "Up",
@@ -2809,22 +2807,18 @@
           "Discrete": "Discrete",
 
           "Class": {
-            "pc": "PC",
+            "base": "Base",
             "npc": "NPC",
             "racial": "Racial"
           },
 
           "WoundsAndVigor": {
-            "PC": "Wounds and Vigor for PCs",
-            "PCHint": "Use the Wounds and Vigor optional ruleset for player characters.",
-            "NPC": "Wounds and Vigor for NPCs",
-            "NPCHint": "Use the Wounds and Vigor optional ruleset for nonplayer characters."
+            "Label": "Wounds and Vigor",
+            "Hint": "Use the Wounds and Vigor optional ruleset for this actor type."
           },
           "WoundThresholds": {
-            "PC": "Wound thresholds for PCs",
-            "PCHint": "Use wound threshold optional ruleset for player characters.",
-            "NPC": "Wound thresholds for NPCs",
-            "NPCHint": "Use wound threshold optional ruleset for nonplayer characters.",
+            "Label": "Wound thresholds",
+            "Hint": "Use wound threshold optional ruleset for this actor type.",
             "VigorConflict": "Wound Thresholds has no effect with Wounds & Vigor optional rule also enabled.",
             "Disabled": "Disabled",
             "Normal": "Normal",

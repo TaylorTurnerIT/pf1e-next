@@ -637,6 +637,7 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     const healthConfig = game.settings.get("pf1", "healthConfig");
+    const actorHealthConfig = healthConfig.getActorConfig(this);
 
     /**
      * @type {typeof Math.round}
@@ -761,9 +762,9 @@ export class BaseCharacterPF extends ActorPF {
       },
     };
 
-    computeHealth(racialHD, healthConfig.hitdice.Racial, state);
-    computeHealth(pcClasses, healthConfig.hitdice.PC, state);
-    computeHealth(npcClasses, healthConfig.hitdice.NPC, state);
+    computeHealth(racialHD, actorHealthConfig.classes.racial, state);
+    computeHealth(pcClasses, actorHealthConfig.classes.base, state);
+    computeHealth(npcClasses, actorHealthConfig.classes.npc, state);
   }
 
   /** @inheritDoc */
