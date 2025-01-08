@@ -3,7 +3,7 @@ _key: '!items!ulvEcJsFba6Fg4g9'
 _stats:
   coreVersion: '12.331'
 folder: abSp08elNrsecBYc
-img: systems/pf1/icons/skills/yellow_17.jpg
+img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Heroism
 system:
   changes:
@@ -22,8 +22,10 @@ system:
   description:
     value: >-
       <p>You gain a +2 <em>morale bonus</em> on attack rolls, saves, and skill
-      checks.</p>
+      checks as per @UUID[Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna]{Heroism}
+      spell.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level * 10'
   level: 5

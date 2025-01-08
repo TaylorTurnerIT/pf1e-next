@@ -2,7 +2,7 @@ _id: 3wRZrnb7itCksfhP
 _key: '!items!3wRZrnb7itCksfhP'
 _stats:
   coreVersion: '12.331'
-img: icons/skills/social/intimidation-impressing.webp
+img: icons/magic/life/heart-glowing-red.webp
 name: Regenerative Stance (UC)
 system:
   abilityType: ex
@@ -43,6 +43,9 @@ system:
       rage ends.</p>
 
       <p>A barbarian must be at least 4th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

@@ -20,11 +20,9 @@ system:
       type: untyped
   description:
     value: >-
-      <p><strong>Used by</strong>:
-      @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5]{Powered
-      Armor}</p><p><strong>Benefit</strong>: Grants +10 competence bonus on
-      Perception checks, Low-Light Vision and Darkvision 120 ft. while
-      active.</p>
+      <p>Grants +10 competence bonus on Perception checks, Low-Light Vision and
+      Darkvision 120 ft. while active as per
+      @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5]{Powered Armor}.</p>
   duration:
     end: initiative
     units: hour

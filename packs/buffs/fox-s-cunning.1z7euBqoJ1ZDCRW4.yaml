@@ -12,7 +12,9 @@ system:
       target: int
       type: enh
   description:
-    value: <p>The subject has a +4 enhancement bonus to Intelligence.</p>
+    value: >-
+      <p>The subject has a +4 enhancement bonus to Intelligence as per
+      @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}.</p>
   duration:
     end: turnStart
     units: minute

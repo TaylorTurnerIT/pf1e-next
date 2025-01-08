@@ -12,8 +12,12 @@ system:
       target: con
       type: enh
   description:
-    value: <p>The subject has a +4 enhancement bonus to Constitution.</p>
+    value: >-
+      <p>The subject has a +4 enhancement bonus to Constitution as per
+      @UUID[Compendium.pf1.spells.Item.usdv1eqvibmxun6x]{Bear's Endurance}
+      spell.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level'
   level: 3

@@ -12,7 +12,9 @@ system:
       target: dex
       type: enh
   description:
-    value: <p>The subject has a +4 enhancement bonus to Dexterity.</p>
+    value: >-
+      <p>The subject has a +4 enhancement bonus to Dexterity as per
+      @UUID[Compendium.pf1.spells.Item.ns8jbp0ilbvbvuif]{Cat's Grace} spell.</p>
   duration:
     end: turnStart
     units: minute

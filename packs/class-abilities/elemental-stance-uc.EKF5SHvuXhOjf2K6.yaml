@@ -2,7 +2,7 @@ _id: EKF5SHvuXhOjf2K6
 _key: '!items!EKF5SHvuXhOjf2K6'
 _stats:
   coreVersion: '12.331'
-img: icons/skills/social/intimidation-impressing.webp
+img: icons/weapons/axes/axe-battle-elemental-lava.webp
 name: Elemental Stance (UC)
 system:
   abilityType: ex
@@ -27,6 +27,7 @@ system:
     classes:
       - Barbarian (Unchained)
   description:
+    instructions: <p>Add conditional modifiers for the damage adjustment.</p>
     value: >-
       <p>When the barbarian adopts this stance, she chooses an energy type
       (acid, cold, electricity, or fire). Her melee attacks deal 1 additional
@@ -49,6 +50,9 @@ system:
       rage ends.</p>
 
       <p>A barbarian must be at least 4th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '10'
   subType: classFeat
   tags:
     - Rage Power

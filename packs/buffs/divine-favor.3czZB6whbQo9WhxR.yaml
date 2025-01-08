@@ -17,7 +17,10 @@ system:
       type: luck
   description:
     instructions: <p>Set the buff's level equal to the caster level Divine Favor.</p>
-    value: <p>You have a luck bonus to attack rolls and weapon damage rolls.</p>
+    value: >-
+      <p>You have a luck bonus to attack rolls and weapon damage rolls as per
+      @UUID[Compendium.pf1.spells.Item.21bxbzdaawjrnvyo]{Divine Favor}
+      spell.</p>
   duration:
     end: turnStart
     units: minute

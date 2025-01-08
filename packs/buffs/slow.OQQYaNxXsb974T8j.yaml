@@ -3,7 +3,7 @@ _key: '!items!OQQYaNxXsb974T8j'
 _stats:
   coreVersion: '12.331'
 folder: abSp08elNrsecBYc
-img: systems/pf1/icons/skills/yellow_18.jpg
+img: icons/magic/time/hourglass-brown-orange.webp
 name: Slow
 system:
   changes:
@@ -64,12 +64,13 @@ system:
       - staggered
   description:
     value: >-
-      <p>You are <em>staggered</em>, and you have a -1 penalty to attack rolls,
-      AC and Reflex saves.</p>
-
-      <p>In addition, you move at half speed (round down to the next 5-foot
-      increment).</p>
+      <p>You are @Condition[staggered], and you have a -1 penalty to attack
+      rolls, AC and Reflex saves.</p><p>In addition, you move at half speed
+      (round down to the next 5-foot increment).</p><p>See
+      @UUID[Compendium.pf1.spells.Item.jcr72piqo6g549e1]{Slow} for more
+      details.</p>
   duration:
+    end: turnStart
     units: round
     value: '@item.level'
   level: 5

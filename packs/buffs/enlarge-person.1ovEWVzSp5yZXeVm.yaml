@@ -29,9 +29,11 @@ system:
       type: untyped
   description:
     value: >-
-      <p>See @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} spell
-      for details.</p><p>Included carry capacity adjustments partially account
-      for your gear not changing in size.</p>
+      <p>Adjusts:</p><ul><li>+2 Size bonus to Strength</li><li>-2 Size penalty
+      to Dexterity</li><li>+1 Size</li></ul><p>Includes carry capacity
+      adjustments partially accounting for your gear not changing in
+      size.</p><p>See @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
+      Person} for more details.</p>
   duration:
     end: turnStart
     units: minute

@@ -13,9 +13,10 @@ system:
       type: untyped
   description:
     value: >-
-      <p>Increases natural reach by 5 feet.</p><p>For more details, see the
+      <p>Increases natural reach by 5 feet as per
       @UUID[Compendium.pf1.spells.Item.steozrynqopyxiua]{Long Arm} spell.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level'
   level: 1

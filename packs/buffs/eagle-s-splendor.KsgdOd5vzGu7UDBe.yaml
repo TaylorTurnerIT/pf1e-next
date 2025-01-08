@@ -12,7 +12,10 @@ system:
       target: cha
       type: enh
   description:
-    value: <p>The subject has a +4 enhancement bonus to Charisma.</p>
+    value: >-
+      <p>The subject has a +4 enhancement bonus to Charisma as per
+      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{Eagle's Splendor}
+      spell.</p>
   duration:
     end: turnStart
     units: minute

@@ -16,11 +16,10 @@ system:
       <p>Buff serves as placeholder to track duration. But does not grant
       effects.</p>
     value: >-
-      <p><strong>Used by</strong>:
+      <p>Grants X-ray vision while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
       with @UUID[Compendium.pf1.technology.Item.s7otjXVeYmKuS1ra]{Veemod
-      (prismatic)}</p><p><strong>Benefit</strong>: Grants X-ray vision while
-      active.</p>
+      (prismatic)}.</p>
   duration:
     end: initiative
     units: hour

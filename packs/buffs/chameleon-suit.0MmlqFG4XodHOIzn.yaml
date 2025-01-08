@@ -13,13 +13,14 @@ system:
       type: competence
   contextNotes:
     - target: skill.ste
-      text: Hide in plain sight as ranger in his favored terrain.
+      text: >-
+        @UUID[Compendium.pf1.class-abilities.Item.ytotO22rp5ji6rT1]{Hide in
+        Plain Sight} as ranger in his favored terrain.
   description:
     value: >-
-      <p><strong>Used by</strong>:
+      <p>+10 competence bonus on Stealth checks as per
       @UUID[Compendium.pf1.technology.Item.Nnrom1FPNcjBJRK8]{Chameleon
-      suit}</p><p><strong>Benefit</strong>: +10 competence bonus on Stealth
-      checks</p>
+      suit}.</p>
   duration:
     end: initiative
     units: minute

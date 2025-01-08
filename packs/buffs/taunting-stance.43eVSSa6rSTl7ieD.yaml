@@ -3,20 +3,16 @@ _key: '!items!43eVSSa6rSTl7ieD'
 _stats:
   coreVersion: '12.331'
 folder: H4f7Rs5PFd3IA3ey
-img: systems/pf1/icons/feats/deafening-critical.jpg
+img: icons/skills/melee/maneuver-greatsword-yellow.webp
 name: Taunting Stance
 system:
   description:
     value: >-
-      <p>The barbarian can leave herself open to attacks while preparing
-      devastating counterattacks. Enemies gain a +4 bonus on attack and damage
-      rolls against the barbarian while she’s in this stance, but every attack
-      against the barbarian provokes an attack of opportunity from her, which is
-      resolved prior to each provoking attack. This is a stance rage power. A
-      barbarian must be at least 12th level to select this rage
-      power.</p><hr><p><span class="notImp">This buff acts as a placeholder to
-      track buff state but currently does not modify any values on the
-      actor.</span></p>
+      <p><span class="notImp">This buff acts as a placeholder to track buff
+      state but currently does not modify any values on the
+      actor.</span></p><p>See
+      @UUID[Compendium.pf1.class-abilities.Item.uAI3k87VtkTt8hcw]{Taunting
+      Stance (UC)} for more details.</p>
   level: null
   sources:
     - id: PZO1131

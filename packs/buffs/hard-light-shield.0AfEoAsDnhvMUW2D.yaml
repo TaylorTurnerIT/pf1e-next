@@ -16,9 +16,9 @@ system:
       text: +[[2]] against touch AC from beam and ray attacks
   description:
     value: >-
-      <p><strong>Used by</strong>;
+      <p>+2 shield AC [force effect] as per
       @UUID[Compendium.pf1.technology.Item.alQVMlHc89hMxK2M]{Hard light
-      shield}</p><p><strong>Benefit</strong>: +2 shield AC [force effect] </p>
+      shield}.</p>
   duration:
     end: initiative
     units: minute

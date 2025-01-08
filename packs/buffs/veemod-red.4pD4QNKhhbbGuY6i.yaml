@@ -14,11 +14,10 @@ system:
       type: untyped
   description:
     value: >-
-      <p><strong>Used by</strong>:
+      <p>Grants Darkvision 60 ft. while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
       with @UUID[Compendium.pf1.technology.Item.dNF5qq8D1cSJHsEA]{Veemod
-      (red)}</p><p><strong>Benefit</strong>: Grants Darkvision 60 ft. while
-      active.</p>
+      (red)}.</p>
   duration:
     end: initiative
     units: hour

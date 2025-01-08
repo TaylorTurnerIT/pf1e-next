@@ -29,9 +29,11 @@ system:
       type: untyped
   description:
     value: >-
-      <p>See @UUID[Compendium.pf1.spells.2y9e1l6zso9tdg0a] spell for
-      details.</p><p>Included carry capacity adjustments partially account for
-      your gear not changing in size.</p>
+      <p>Adjusts:</p><ul><li>-2 Size penalty to Strength</li><li>+2 Size bonus
+      to Dexterity</li><li>-1 Size</li></ul><p>Included carry capacity
+      adjustments partially account for your gear not changing in
+      size.</p><p>See @UUID[Compendium.pf1.spells.2y9e1l6zso9tdg0a] spell for
+      more details.</p>
   duration:
     end: turnStart
     units: minute

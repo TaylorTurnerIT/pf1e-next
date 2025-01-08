@@ -13,12 +13,11 @@ system:
         dazzling or blindness.
   description:
     value: >-
-      <p><strong>Used by</strong>:
+      <p>Grants +1 circumstance bonus on all saving throws against bright light
+      effects that cause dazzling or blindness while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
       with @UUID[Compendium.pf1.technology.Item.jJfwLVduz8FtcgEg]{Veemod
-      (brown)}</p><p><strong>Benefit</strong>: Grants +1 circumstance bonus on
-      all saving throws against bright light effects that cause dazzling or
-      blindness while active.</p>
+      (brown)}.</p>
   duration:
     end: initiative
     units: hour

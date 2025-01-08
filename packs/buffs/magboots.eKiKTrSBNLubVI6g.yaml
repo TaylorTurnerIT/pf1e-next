@@ -11,11 +11,8 @@ system:
       text: +[[10]] circumstance bonus while climbing scaling metal surfaces.
   description:
     value: >-
-      <p><strong>Used by</strong>:
-      @UUID[Compendium.pf1.technology.Item.nK3XfCurRf9nRZiD]{Magboots} and
-      @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5]{Powered
-      Armor}</p><p><strong>Benefits</strong>: +10 circumstance bonus while
-      climbing scaling metal surfaces.</p>
+      <p>+10 circumstance bonus while climbing metal surfaces as per
+      @UUID[Compendium.pf1.technology.Item.nK3XfCurRf9nRZiD]{Magboots}.</p>
   duration:
     end: initiative
     units: hour

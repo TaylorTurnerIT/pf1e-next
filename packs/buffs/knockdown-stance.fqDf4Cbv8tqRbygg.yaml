@@ -2,21 +2,40 @@ _id: fqDf4Cbv8tqRbygg
 _key: '!items!fqDf4Cbv8tqRbygg'
 _stats:
   coreVersion: '12.331'
-folder: H4f7Rs5PFd3IA3ey
+folder: GoxdX8voXN2V3OVY
 img: icons/magic/control/silhouette-fall-slip-prone.webp
 name: Knockdown Stance
 system:
+  actions:
+    - _id: 1YmmH9sxOhyIo558
+      ability:
+        attack: str
+      actionType: mcman
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      attackName: Trip
+      duration:
+        units: inst
+      name: Trip
+      range:
+        units: melee
+  contextNotes:
+    - target: attack
+      text: Free @Use[Knockdown Stance;speaker] once per round in place of attack.
   description:
     value: >-
-      <p>The barbarian can focus on toppling her foes. Once per round, she can
-      make a trip attack against one target in place of a melee attack. If she
-      succeeds, the target is knocked prone. This trip attempt doesn’t provoke
-      an attack of opportunity. This is a stance rage power.</p><hr><p><span
-      class="notImp">This buff acts as a placeholder to track buff state but
-      currently does not modify any values on the actor.</span></p>
+      <p>Adds context note and action for free trip replacement. </p><p>See
+      @UUID[Compendium.pf1.class-abilities.Item.IO2EwSxZUfTuDJ9l]{Knockdown
+      Stance (UC)} for more details.</p>
   level: null
   sources:
     - id: PZO1131
       pages: '11'
   subType: feat
+  uses:
+    maxFormula: '1'
+    per: round
+    value: 1
 type: buff

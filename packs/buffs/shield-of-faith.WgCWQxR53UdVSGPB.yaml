@@ -3,7 +3,7 @@ _key: '!items!WgCWQxR53UdVSGPB'
 _stats:
   coreVersion: '12.331'
 folder: abSp08elNrsecBYc
-img: systems/pf1/icons/spells/protect-orange-1.jpg
+img: icons/magic/holy/barrier-shield-winged-cross.webp
 name: Shield of Faith
 system:
   changes:
@@ -13,8 +13,12 @@ system:
       type: deflection
   description:
     instructions: <p>Set this buff's level equal to the caster level of Shield of Faith.</p>
-    value: <p>You have a deflection bonus to AC.</p>
+    value: >-
+      <p>Grants deflection bonus to AC as per
+      @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4]{Shield of Faith}
+      spell.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level'
   level: 1

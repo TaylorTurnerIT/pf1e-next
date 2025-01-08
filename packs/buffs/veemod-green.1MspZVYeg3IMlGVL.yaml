@@ -13,11 +13,10 @@ system:
       type: competence
   description:
     value: >-
-      <p><strong>Used by</strong>:
+      <p>Grants +10 competence bonus on Perception checks while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
       with @UUID[Compendium.pf1.technology.Item.9dvLuZUA2Wy1TBht]{Veemod
-      (green)}</p><p><strong>Benefit</strong>: Grants +10 competence bonus on
-      Perception checks while active.</p>
+      (green)}.</p>
   duration:
     end: initiative
     units: hour

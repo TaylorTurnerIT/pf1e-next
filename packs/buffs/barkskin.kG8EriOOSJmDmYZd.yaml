@@ -15,7 +15,8 @@ system:
     instructions: <p>Set the buff's level to the caster level of Barkskin.</p>
     value: >-
       <p>Your skin is toughened, granting you an enhancement bonus to your
-      natural armor as per the barkskin spell.</p>
+      natural armor as per the
+      @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{Barkskin} spell.</p>
   duration:
     end: turnStart
     units: minute

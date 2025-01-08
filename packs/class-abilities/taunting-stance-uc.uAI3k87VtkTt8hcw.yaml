@@ -2,7 +2,7 @@ _id: uAI3k87VtkTt8hcw
 _key: '!items!uAI3k87VtkTt8hcw'
 _stats:
   coreVersion: '12.331'
-img: icons/skills/social/intimidation-impressing.webp
+img: icons/skills/melee/maneuver-greatsword-yellow.webp
 name: Taunting Stance (UC)
 system:
   abilityType: ex
@@ -44,6 +44,9 @@ system:
       rage ends.</p>
 
       <p>A barbarian must be at least 12th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

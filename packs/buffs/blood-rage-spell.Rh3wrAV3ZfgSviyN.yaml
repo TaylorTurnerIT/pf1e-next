@@ -24,10 +24,9 @@ system:
       <p>Set item level to caster level and limited uses to your current
       remaining HP when casting the spell.</p>
     value: >-
-      <p><strong>Source</strong>:
-      @UUID[Compendium.pf1.spells.Item.g09p4w3w8enp5tki]{Blood
-      Rage}</p><p><strong>Benefit</strong>: The subject has a bonus to Strength
-      and malus to AC based on it's current hp.</p>
+      <p>The subject has a bonus to Strength and malus to AC based on it's
+      current hp as per @UUID[Compendium.pf1.spells.Item.g09p4w3w8enp5tki]{Blood
+      Rage} spell.</p>
   duration:
     end: initiative
     units: round

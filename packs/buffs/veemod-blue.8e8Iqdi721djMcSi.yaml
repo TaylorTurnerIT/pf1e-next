@@ -11,11 +11,10 @@ system:
       text: Cannot be flanked.
   description:
     value: >-
-      <p><strong>Used by</strong>:
+      <p>Grants all-around vision (cannot be flanked) while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
       with @UUID[Compendium.pf1.technology.Item.vbJhd1aeLHgPsA6e]{Veemod
-      (blue)}</p><p><strong>Benefit</strong>: Grants allaround vision (cannot be
-      flacked) while active.</p>
+      (blue)}.</p>
   duration:
     end: initiative
     units: hour

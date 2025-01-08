@@ -10,11 +10,10 @@ system:
     seeInDarkness: true
   description:
     value: >-
-      <p><strong>Used by</strong>:
+      <p>Grants see in darkness while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
       with @UUID[Compendium.pf1.technology.Item.eyohSXJlccmDl3Ve]{Veemod
-      (orange)}</p><p><strong>Benefit</strong>: Grants see in darkness while
-      active.</p>
+      (orange)}.</p>
   duration:
     end: initiative
     units: hour
