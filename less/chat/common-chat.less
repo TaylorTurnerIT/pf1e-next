@@ -6,6 +6,15 @@
   font-style: normal;
   font-size: var(--font-size-12);
 
+  header {
+    .item-name {
+      cursor: pointer;
+    }
+  }
+  .identified-info header .item-name {
+    cursor: default; // GM-only identified info has no interaction
+  }
+
   .card-header {
     padding: 3px;
     border-top: 2px groove #fff;

@@ -35,12 +35,23 @@ export function hideRollInfo(cm, jq) {
  */
 function getIdentifiedBlock(info) {
   const hasUniqueActionName = info.action?.name && info.item.name !== info.action?.name;
-  return (
-    Handlebars.partials["systems/pf1/templates/chat/parts/gm-description.hbs"]?.(
-      { ...info, hasUniqueActionName },
-      { allowProtoMethodsByDefault: true, allowProtoPropertiesByDefault: true }
-    ) ?? ""
-  );
+  return renderTemplate("systems/pf1/templates/chat/parts/gm-description.hbs", { ...info, hasUniqueActionName });
+}
+
+export async function addExtraGMInfo(cm, html) {
+  if (!game.user.isGM) return;
+
+  if (!["item", "action"].includes(cm.type)) return;
+
+  // Show identified info box for GM if item was unidentified when rolled
+  const metadata = cm.system;
+  const { identified, id: itemId } = metadata.item;
+
+  if (identified === false && itemId) {
+    const cardContent = html.querySelector(".card-content");
+    if (!cardContent) return;
+    cardContent.insertAdjacentHTML("beforeEnd", await getIdentifiedBlock(metadata));
+  }
 }
 
 /**
@@ -50,19 +61,8 @@ function getIdentifiedBlock(info) {
  * @param {HTMLElement} html - Chat message content
  */
 export function hideGMSensitiveInfo(cm, html) {
-  // Handle adding of GM-sensitive info
-  if (game.user.isGM) {
-    if (["item", "action"].includes(cm.type)) {
-      // Show identified info box for GM if item was unidentified when rolled
-      const metadata = cm.system;
-      const { identified, id: itemId } = metadata.item;
-      if (!identified && !!itemId) {
-        html.querySelector(".card-content")?.append(getIdentifiedBlock(metadata));
-      }
-      // Return early, as the rest of the function handles removing already existing info
-    }
-    return; // No other processing for GMs
-  }
+  // Handle adding of GM-sensitive info. No other processing for GM
+  if (game.user.isGM) return addExtraGMInfo(cm, html);
 
   // Hide info about unowned tokens
   for (const elem of html.querySelectorAll("[data-gm-sensitive-uuid]")) {
