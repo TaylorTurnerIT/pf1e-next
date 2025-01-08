@@ -94,6 +94,11 @@ export class ItemBuffPF extends ItemPF {
     }
   }
 
+  /** @inheritDoc */
+  _activeStateChange(changed) {
+    return changed.system?.active;
+  }
+
   /**
    * Toggle active effect icon as necessary.
    *

@@ -163,6 +163,11 @@ export class ItemPhysicalPF extends ItemPF {
     }
   }
 
+  /** @inheritDoc */
+  _activeStateChange(changed) {
+    return changed.system?.equipped;
+  }
+
   /**
    * Reset charges when quantity is changed to simulate a stack.
    *

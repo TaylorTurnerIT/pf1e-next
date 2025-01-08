@@ -26,6 +26,12 @@ export class ItemFeatPF extends ItemPF {
   }
 
   /** @inheritDoc */
+  _activeStateChange(changed) {
+    const active = changed.system?.disabled;
+    if (active !== undefined) return !active;
+  }
+
+  /** @inheritDoc */
   async setActive(active, context) {
     return this.update({ "system.disabled": !active }, context);
   }

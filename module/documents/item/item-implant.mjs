@@ -52,6 +52,11 @@ export class ItemImplantPF extends ItemPhysicalPF {
   }
 
   /** @inheritDoc */
+  _activeStateChange(changed) {
+    return changed.system?.implanted;
+  }
+
+  /** @inheritDoc */
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
 

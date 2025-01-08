@@ -869,6 +869,14 @@ function expireFromTokens() {
 Hooks.on("updateWorldTime", () => expireFromTokens());
 // On canvas render
 Hooks.on("canvasReady", () => expireFromTokens());
+Hooks.on("canvasReady", async (canvas) => {
+  if (!game.user.isGM) return;
+  /** @type {ActorPF[]} */
+  const actors = canvas.scene?.tokens.map((t) => t.actor);
+  if (!actors.length) return;
+  console.debug("PF1 | Fixing token sizes");
+  for (const actor of actors) actor._updateTokenSize?.();
+});
 
 // Refresh skip state (alleviates sticky modifier issue #1572)
 window.addEventListener("focus", () => (pf1.skipConfirmPrompt = false), { passive: true });

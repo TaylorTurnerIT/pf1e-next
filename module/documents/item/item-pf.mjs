@@ -115,6 +115,12 @@ export class ItemPF extends ItemBasePF {
         this.executeScriptCalls("toggle", { state: true });
       }
     }
+
+    // Handle Size Change no longer affecting actor
+    // TODO: Move this to actor so it's done only once
+    if (this.actor && this.adjustsSize) {
+      this.actor._updateTokenSize();
+    }
   }
 
   /** @override */
@@ -243,6 +249,12 @@ export class ItemPF extends ItemBasePF {
           link.reset();
         }
       }
+    }
+
+    // Handle Size Change no longer affecting actor
+    // TODO: Move this to actor so it's done only once
+    if (this.adjustsSize) {
+      this.actor?._updateTokenSize();
     }
   }
 
@@ -1256,18 +1268,36 @@ export class ItemPF extends ItemBasePF {
       this.executeScriptCalls("toggle", { state, startTime });
     }
 
+    // Handle Size Change
+    // TODO: Move this to actor to handle it only once
+    const activeChanged = this._activeStateChange(changed);
+    const adjustsSize = this.adjustsSize;
     if (
       // Item contains a size change and active state was toggled
-      (changed?.system?.active !== undefined && this.adjustsSize) ||
+      (activeChanged !== undefined && adjustsSize) ||
       // Item contains a new or updated size change
       this.constructor._hasSizeUpdate(changed) ||
       // Item contained a size change that was removed
-      (context.adjustedSize && !this.adjustsSize)
+      (context.adjustedSize && !adjustsSize)
     ) {
-      this.actor?.updateTokenSize();
+      this.actor?._updateTokenSize();
     }
 
     if (this._memoryVariables) this._onMemorizedUpdate(changed, context);
+  }
+
+  /**
+   * Return active state change from data if present
+   *
+   * This is a hack to allow item-type agnostic active state change detection.
+   *
+   * @internal
+   * @experimental
+   * @param {object} changed
+   * @returns
+   */
+  _activeStateChange(changed) {
+    return this.system._activeStateChange?.(changed.system) ?? true;
   }
 
   _onMemorizedUpdate(changed, context) {

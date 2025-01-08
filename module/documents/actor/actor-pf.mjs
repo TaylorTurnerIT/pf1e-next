@@ -2166,8 +2166,10 @@ export class ActorPF extends ActorBasePF {
       this.updateVision(initializeVision, refreshLighting);
     }
 
+    // Handle base size change
+    // TODO: Combine this test with testing updated items to reduce updates
     if (sourceUser && changed?.system?.traits?.size) {
-      this.updateTokenSize();
+      this._updateTokenSize();
     }
   }
 
@@ -2183,7 +2185,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<TokenDocument[]>|null} - Updated token documents, or null if no update was performed.
    * @throws {Error} - On invalid parameters
    */
-  async updateTokenSize(sizeKey = undefined) {
+  async _updateTokenSize(sizeKey = undefined) {
     if (!sizeKey) {
       const sizes = Object.keys(pf1.config.tokenSizes);
       sizeKey = sizes[this.getRollData({ refresh: true }).size];
