@@ -683,6 +683,7 @@ export class ItemSheetPF extends ItemSheet {
       context.isNPCClass = system.subType === "npc";
       context.isPCClass = !context.isNPCClass && !context.isRacialHD;
 
+      /** @type {pf1.applications.settings.HealthConfigModel} */
       const healthConfig = game.settings.get("pf1", "healthConfig");
       context.healthConfig = healthConfig.getClassHD(this.item);
     }

@@ -226,7 +226,9 @@ export class ItemClassPF extends ItemPF {
 
     if (!itemData.subType) console.warn(`${this.name} lacks class type`, this);
 
-    const healthConfig = game.settings.get("pf1", "healthConfig").getClassHD(this);
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const classHpConfig = hpConfig.getClassHD(this);
 
     const isBaseClass = (itemData.subType || "base") === "base";
     const isMythic = itemData.subType === "mythic";
@@ -240,7 +242,7 @@ export class ItemClassPF extends ItemPF {
       hitDice: this.hitDice,
       mythicTier: this.mythicTier,
       bab: itemData.bab,
-      hp: healthConfig.auto,
+      hp: classHpConfig.auto,
       type: itemData.subType,
       isBase: isBaseClass,
       isMythic,

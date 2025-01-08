@@ -323,9 +323,10 @@ export class ExperienceDistributor extends DragDropApplicationMixin(HandlebarsAp
     const isPC = actor.type === "character";
     if (isPC) return true;
 
-    const healthConfig = game.settings.get("pf1", "healthConfig");
-    const actorType = { character: "pc", npc: "npc" }[actor.type];
-    const useWoundsAndVigor = healthConfig.variants[actorType]?.useWoundsAndVigor ?? false;
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const healthConfig = hpConfig.getActorConfig(actor);
+    const useWoundsAndVigor = healthConfig.rules.useWoundsAndVigor ?? false;
 
     return useWoundsAndVigor ? actor.system.attributes?.wounds?.value <= 0 : actor.system.attributes?.hp?.value < 0;
   }

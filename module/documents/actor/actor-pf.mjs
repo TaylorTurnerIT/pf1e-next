@@ -1283,6 +1283,7 @@ export class ActorPF extends ActorBasePF {
     const actorData = this.system;
 
     // Round health
+    /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get("pf1", "healthConfig");
     const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
     for (const k of ["hp", "vigor"]) {
@@ -3709,6 +3710,7 @@ export class ActorPF extends ActorBasePF {
 
     console.debug("PF1 | Apply Damage |", value, "to", this.name, `[${this.uuid}]`);
 
+    /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get("pf1", "healthConfig");
 
     if (value == 0) return void console.warn("Attempting to apply 0 damage."); // Early exit
@@ -3719,7 +3721,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     const actorType = { character: "pc", npc: "npc" }[this.type];
-    const useWoundsAndVigor = healthConfig.variants[actorType]?.useWoundsAndVigor ?? false,
+    const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
       hp = !useWoundsAndVigor ? this.system.attributes.hp : this.system.attributes.vigor;
     // Cancel if no health data is found
     if (!hp) return false;
@@ -3889,9 +3891,10 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<this|undefined>} - Updated document or undefined if no update occurred
    */
   async addTempHP(value, { set = false } = {}) {
-    const hpconf = game.settings.get("pf1", "healthConfig").variants;
-    const variant = this.type === "npc" ? hpconf.npc : hpconf.pc;
-    const vigor = variant.useWoundsAndVigor;
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const hpActorConfig = healthConfig.getActorConfig(this);
+    const vigor = hpActorConfig.rules.useWoundsAndVigor;
 
     const curTHP = (vigor ? this.system.attributes.vigor.temp : this.system.attributes.hp.temp) || 0;
     const newTHP = Math.max(0, !set ? curTHP + value : value);
@@ -3910,7 +3913,7 @@ export class ActorPF extends ActorBasePF {
   getWoundThresholdMultiplier({ healthConfig } = {}) {
     healthConfig ??= game.settings.get("pf1", "healthConfig").getActorConfig(this);
 
-    return healthConfig.useWoundThresholds;
+    return healthConfig.rules.useWoundThresholds;
   }
 
   /**
@@ -3945,9 +3948,12 @@ export class ActorPF extends ActorBasePF {
    * @protected
    */
   updateWoundThreshold() {
-    const hpVariantConfig = game.settings.get("pf1", "healthConfig").getActorConfig(this);
-    const usage = hpVariantConfig.useWoundThresholds;
-    const vigor = hpVariantConfig.useWoundsAndVigor;
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpActorConfig = hpConfig.getActorConfig(this);
+    const usage = hpActorConfig.rules.useWoundThresholds;
+    const vigor = hpActorConfig.rules.useWoundsAndVigor;
+
     /** @type {{mod:number,penalty:number}} */
     const wt = this.system.attributes.woundThresholds;
     // Null if WT is not in use, or it is combined with Wounds & Vigor
@@ -3967,7 +3973,7 @@ export class ActorPF extends ActorBasePF {
     let level = usage > 0 ? Math.clamp(4 - Math.ceil(((curHP + tempHP) / maxHP) * 4), 0, 3) : 0;
     if (Number.isNaN(level)) level = 0; // Division by 0 due to max HP on new actors.
 
-    const wtMult = this.getWoundThresholdMultiplier({ healthConfig: hpVariantConfig });
+    const wtMult = this.getWoundThresholdMultiplier({ healthConfig: hpActorConfig });
     const wtMod = wt.mod ?? 0;
 
     wt.level = level;

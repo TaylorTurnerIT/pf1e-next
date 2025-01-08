@@ -220,7 +220,9 @@ export class LevelUpForm extends FormApplication {
   }
 
   async getData() {
-    const hpOptions = game.settings.get("pf1", "healthConfig").getClassHD(this.item);
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpOptions = hpConfig.getClassHD(this.item);
 
     const itemData = this.item.toObject();
 
@@ -361,8 +363,9 @@ export class LevelUpForm extends FormApplication {
   }
 
   _prepareHealthData() {
-    const hpConf = game.settings.get("pf1", "healthConfig");
-    const clsConf = hpConf.getClassHD(this.item);
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const clsConf = hpConfig.getClassHD(this.item);
     const { auto, rate } = clsConf;
 
     this.config.health.auto = auto;
@@ -375,10 +378,10 @@ export class LevelUpForm extends FormApplication {
     }
     // Calculate auto health
     else if (auto) {
-      const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[hpConf.rounding];
+      const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[hpConfig.rounding];
       const dieHealth = 1 + (this.item.system.hd - 1) * rate;
       // Continuous
-      if (hpConf.continuous) {
+      if (hpConfig.continuous) {
         const { new: newHD, old: oldHD } = this.config.level.hd;
         const newHP = newHD + round(newHD * dieHealth);
         const oldHP = oldHD + round(oldHD * dieHealth);
@@ -672,18 +675,19 @@ export class LevelUpForm extends FormApplication {
 
     if (this.config.isMythic) return;
 
-    const hpConf = game.settings.get("pf1", "healthConfig");
-    const clsConf = hpConf.getClassHD(this.item);
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const clsConf = hpConfig.getClassHD(this.item);
 
     if (clsConf.maximized) {
-      const maxHDlimit = hpConf.maximized;
+      const maxHDlimit = hpConfig.maximized;
 
       const maximized = this.actor.itemTypes.class.reduce((maximized, cls) => {
-        if (!hpConf.getClassHD(this.item).maximized) return maximized;
+        if (!hpConfig.getClassHD(this.item).maximized) return maximized;
         return maximized + cls.hitDice;
       }, 0);
 
-      const maxLeft = hpConf.maximized - maximized;
+      const maxLeft = hpConfig.maximized - maximized;
       this.config.health.maximized = Math.max(0, maxLeft);
 
       // Maximize auto health, too.

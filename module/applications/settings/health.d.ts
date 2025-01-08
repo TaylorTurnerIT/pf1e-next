@@ -2,21 +2,50 @@ export {};
 
 declare module "./health.mjs" {
   interface HealthConfigModel {
-    hitdice: {
-      Racial: {
-        auto: boolean;
-        rate: number;
-        maximized: boolean;
+    pc: {
+      classes: {
+        base: {
+          auto: boolean;
+          rate: number;
+          maximized: boolean;
+        };
+        racial: {
+          auto: boolean;
+          rate: number;
+          maximized: boolean;
+        };
+        npc: {
+          auto: boolean;
+          rate: number;
+          maximized: boolean;
+        };
       };
-      PC: {
-        auto: boolean;
-        rate: number;
-        maximized: boolean;
+      rules: {
+        useWoundsAndVigor: boolean;
+        useWoundThresholds: 0 | 1 | 2;
       };
-      NPC: {
-        auto: boolean;
-        rate: number;
-        maximized: boolean;
+    };
+    npc: {
+      classes: {
+        base: {
+          auto: boolean;
+          rate: number;
+          maximized: boolean;
+        };
+        racial: {
+          auto: boolean;
+          rate: number;
+          maximized: boolean;
+        };
+        npc: {
+          auto: boolean;
+          rate: number;
+          maximized: boolean;
+        };
+      };
+      rules: {
+        useWoundsAndVigor: boolean;
+        useWoundThresholds: 0 | 1 | 2;
       };
     };
     maximized: number;
@@ -25,15 +54,5 @@ declare module "./health.mjs" {
      */
     rounding: string;
     continuous: boolean;
-    variants: {
-      pc: {
-        useWoundsAndVigor: boolean;
-        useWoundThresholds: number;
-      };
-      npc: {
-        useWoundsAndVigor: boolean;
-        useWoundThresholds: number;
-      };
-    };
   }
 }

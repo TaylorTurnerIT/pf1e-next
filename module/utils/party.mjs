@@ -73,9 +73,11 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static _isConscious(actor) {
-    const hpconf = game.settings.get("pf1", "healthConfig").variants;
-    const variant = actor.type === "npc" ? hpconf.npc : hpconf.pc;
-    const vigor = variant.useWoundsAndVigor;
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const actorHpConfig = hpConfig.getActorConfig(this.actor);
+
+    const vigor = actorHpConfig.rules.useWoundsAndVigor;
 
     // TODO: Wounds & Vigor
     if (vigor) {

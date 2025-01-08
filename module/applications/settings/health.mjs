@@ -71,7 +71,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    * Get actor type specific config
    *
    * @param {Actor|string} actor - Actor document or type string
-   * @returns {{useWoundThresholds:boolean, useWoundsAndVigor:boolean}}
+   * @returns {object}
    */
   getActorConfig(actor) {
     const type = actor?.type || actor;
@@ -82,7 +82,23 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       case "npc":
         return this.npc;
       default:
-        return { useWoundThresholds: false, useWoundsAndVigor: false };
+        return {
+          rules: { useWoundThresholds: false, useWoundsAndVigor: false },
+          get useWoundThresholds() {
+            foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            });
+            return false;
+          },
+          get useWoundsAndVigor() {
+            foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            });
+            return false;
+          },
+        };
     }
   }
 
@@ -187,6 +203,31 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       true: "PF1.Application.Settings.Health.Continuous",
       false: "PF1.Application.Settings.Health.Discrete",
     };
+  }
+
+  prepareDerivedData() {
+    for (const config of [this.pc, this.npc]) {
+      Object.defineProperties(config, {
+        useWoundsAndVigor: {
+          get() {
+            foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            });
+            return this.rules.useWoundsAndVigor;
+          },
+        },
+        useWoundThresholds: {
+          get() {
+            foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            });
+            return this.rules.useWoundThresholds;
+          },
+        },
+      });
+    }
   }
 }
 
