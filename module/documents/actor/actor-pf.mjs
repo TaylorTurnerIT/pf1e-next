@@ -3854,7 +3854,6 @@ export class ActorPF extends ActorBasePF {
 
     // Dialog skipped
     if (pf1.skipConfirmPrompt ? options.forceDialog : !options.forceDialog) {
-      console.debug("PF1 | Apply Damage |", value, "to", options.targets.length, "actors");
       const promises = options.targets.map((t) => t.applyDamage(value, options));
       return Promise.all(promises);
     }
