@@ -88,6 +88,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(ApplicationV2) {
       resizable: true,
       minimizable: false,
     },
+    position: {
+      width: 460,
+      height: "auto",
+    },
     actions: {
       apply: this._onApply,
     },
