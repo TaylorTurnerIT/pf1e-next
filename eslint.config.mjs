@@ -189,7 +189,6 @@ export default [
 
       "newline-per-chained-call": "off",
       "no-plusplus": "off",
-      "valid-jsdoc": "off",
 
       "jsdoc/tag-lines": [
         "error",
