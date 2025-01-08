@@ -199,20 +199,20 @@ pages:
         amount a character can use each skill unlock is limited to once per day
         or per week. This limit is for all uses of the skill unlock; if a
         character uses hypnotism to implant a suggestion, he can’t also use it
-        to recall memories on the same
-        day.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
-        @Source[PZO1131;pages=82]<br />With sufficient ranks in Appraise, you
-        earn the following.</p><p><strong>5 Ranks:</strong> A successful DC 20
-        Appraise check reveals whether an item is magical, and a second check
-        (DC = 25 + the item’s caster level) unveils its properties. You can use
-        Appraise to detect non-written forgeries and
-        counterfeits.</p><p><strong>10 Ranks:</strong> You can determine the
-        most expensive object a creature is wearing or wielding (or in a 5-foot
-        cube) as a standard action by succeeding at a DC 20 check. You never
-        make a wildly inaccurate appraisal of an item’s value.</p><p><strong>15
-        Ranks:</strong> Determining the most expensive object as above is a move
-        action. You can substitute an Appraise check at a –10 penalty for a Will
-        save to disbelieve a figment or glamer.</p><p><strong>20 Ranks:</strong>
+        to recall memories on the same day.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong> @Source[PZO1131;pages=82]<br
+        />With sufficient ranks in Appraise, you earn the
+        following.</p><p><strong>5 Ranks:</strong> A successful DC 20 Appraise
+        check reveals whether an item is magical, and a second check (DC = 25 +
+        the item’s caster level) unveils its properties. You can use Appraise to
+        detect non-written forgeries and counterfeits.</p><p><strong>10
+        Ranks:</strong> You can determine the most expensive object a creature
+        is wearing or wielding (or in a 5-foot cube) as a standard action by
+        succeeding at a DC 20 check. You never make a wildly inaccurate
+        appraisal of an item’s value.</p><p><strong>15 Ranks:</strong>
+        Determining the most expensive object as above is a move action. You can
+        substitute an Appraise check at a –10 penalty for a Will save to
+        disbelieve a figment or glamer.</p><p><strong>20 Ranks:</strong>
         Determining the most expensive object as above is a move action, and if
         the check succeeds, you gain a +2 circumstance bonus on combat maneuver
         checks to steal that object or disarm a creature of that object for 1
@@ -293,10 +293,10 @@ pages:
         Normally, you must take twice as long as normal to perform the action in
         order to make it inconspicuous. A standard action becomes a full-round
         action completed just before the start of your next turn and a free,
-        immediate, move, or swift action becomes a standard
-        action.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
-        @Source[PZO1131;pages=82]<br />With sufficient ranks in Bluff, you earn
-        the following.</p><p><strong>5 Ranks:</strong> The penalty to Bluff a
+        immediate, move, or swift action becomes a standard action.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong> @Source[PZO1131;pages=82]<br
+        />With sufficient ranks in Bluff, you earn the
+        following.</p><p><strong>5 Ranks:</strong> The penalty to Bluff a
         creature after a failed check is halved unless you failed by 5 or
         more.</p><p><strong>10 Ranks:</strong> You take no penalty to Bluff a
         creature after a failed check unless you failed by 5 or
@@ -411,8 +411,8 @@ pages:
         against it. It cannot, however, use the run action while
         climbing.</p><p>If you have the
         @Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a bonus
-        on Climb checks (see
-        Feats).</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        on Climb checks (see Feats).</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=82]</p><p>With sufficient ranks in Climb, you earn
         the following.</p><p><strong>5 Ranks:</strong> You are no longer denied
         your Dexterity bonus when climbing.</p><p><strong>10 Ranks:</strong> You
@@ -849,8 +849,8 @@ pages:
         strenuous effort, so the amount a character can use each skill unlock is
         limited to once per day or per week. This limit is for all uses of the
         skill unlock; if a character uses hypnotism to implant a suggestion, he
-        can’t also use it to recall memories on the same
-        day.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        can’t also use it to recall memories on the same day.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Diplomacy, you
         earn the following.</p><p><strong>5 Ranks:</strong> The time required to
         influence a creature’s attitude or gather information is
@@ -961,8 +961,8 @@ pages:
         explosives, but cannot take 20.</p><p><strong>Time:</strong> Arming an
         explosive device takes 1 minute or more, depending on the scope of the
         job. Disarming an explosive is treated as if the explosive were a
-        complex trap, and takes 2d4 rounds to
-        attempt.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        complex trap, and takes 2d4 rounds to attempt.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Disable Device,
         you earn the following.</p><p><strong>5 Ranks:</strong> Reduce the time
         required to disarm a trap or open a lock by taking a –5 penalty on your
@@ -1063,8 +1063,8 @@ pages:
         Disguise check when you cast a simulacrum spell to determine how good
         the likeness is.</p><p>If you have the
         @Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you gain a
-        bonus on Disguise checks (see
-        Feats).</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        bonus on Disguise checks (see Feats).</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Disguise, you
         earn the following.</p><p><strong>5 Ranks:</strong> You can create a
         disguise in 1d3 minutes.</p><p><strong>10 Ranks:</strong> You can create
@@ -1125,8 +1125,8 @@ pages:
         your Escape Artist skill bonus, you cannot escape from the bonds using
         Escape Artist.</p><p><strong>Special:</strong> If you have the
         @Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you gain a bonus
-        on Escape Artist checks (see
-        Feats).</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        on Escape Artist checks (see Feats).</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=94]</p><p>With sufficient ranks in Escape Artist,
         you earn the following.</p><p><strong>5 Ranks:</strong> If you take a
         –10 penalty, the time required to use this skill is halved; escaping a
@@ -1234,8 +1234,8 @@ pages:
         possess a reliable means of flying every day (either through a spell or
         other special ability).</p><p>If you have the
         @Compendium[pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a bonus
-        on Fly checks (see
-        Feats).</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        on Fly checks (see Feats).</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Fly, you earn
         the following.</p><p><strong>5 Ranks:</strong> A successful DC 20 Fly
         check allows you to make a 45-degree turn without sacrificing
@@ -1852,8 +1852,8 @@ pages:
         number of doses of venom in this way each day equal to its Constitution
         modifier (minimum 1). A creature that is milked of venom this many times
         in one day (whether or not the attempts are successful) loses its poison
-        special ability until the next time it
-        rests.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        special ability until the next time it rests.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Handle Animal,
         you earn the following.</p><p><strong>5 Ranks:</strong> Creatures you
         have trained gain a +2 bonus on Will saves when adjacent to
@@ -2043,8 +2043,8 @@ pages:
         to recall memories on the same day.</p><h1>Researching
         Technology</h1><p><strong>Source</strong>
         @Source[PZO9272;pages=5]</p><p>A character can use the Heal skill to
-        identify and understand
-        pharmaceuticals.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        identify and understand pharmaceuticals.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Heal, you earn
         the following.</p><p><strong>5 Ranks:</strong> When you treat deadly
         wounds, the target recovers hit points and ability damage as if it had
@@ -2523,8 +2523,8 @@ pages:
         language.</p><p><strong>Androffan:</strong> Some robots may also know it
         (either in addition to Common and Hallit or replacing these languages),
         depending on the robots’ nature. Androffan cannot be chosen as a bonus
-        language for high Intelligence without GM
-        permission.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        language for high Intelligence without GM permission.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Linguistics,
         you earn the following.</p><p><strong>5 Ranks:</strong> You can use
         Linguistics instead of
@@ -3000,7 +3000,8 @@ pages:
         @Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat},
         @Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack},
         @Compendium[pf1.feats.jKVhOxHu6VmUgFdp]{Spirited Charge}, and
-        @Compendium[pf1.feats.8mS9B8Uc8odklIpl]{Trample}.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        @Compendium[pf1.feats.8mS9B8Uc8odklIpl]{Trample}.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Ride, you earn
         the following.</p><p><strong>5 Ranks:</strong> Your mount gains a +2
         bonus on Fortitude saves or Constitution checks to avoid becoming
@@ -3116,8 +3117,8 @@ pages:
         amount a character can use each skill unlock is limited to once per day
         or per week. This limit is for all uses of the skill unlock; if a
         character uses hypnotism to implant a suggestion, he can’t also use it
-        to recall memories on the same
-        day.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        to recall memories on the same day.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Sense Motive,
         you earn the following.</p><p><strong>5 Ranks:</strong> If you were
         aware of an opponent before rolling initiative (such as when you ambush
@@ -3217,8 +3218,8 @@ pages:
         larger or longer than a light weapon (which includes potions, but not
         wands or alchemist bombs). Observers can notice you drawing the item as
         normal with opposed Perception checks. Creatures carefully observing you
-        gain a +4 bonus on this Perception
-        check.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        gain a +4 bonus on this Perception check.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Sleight of
         Hand, you earn the following.</p><p><strong>5 Ranks</strong>: When
         attempting a disarm or steal maneuver, a successful Sleight of Hand
@@ -3366,8 +3367,8 @@ pages:
         cost (one-third its market price). If you fail the check by 4 or less,
         the item is destroyed without yielding spell components, but you can try
         to salvage them again. If you fail the check by 5 or more, the item is
-        destroyed and the spell components are
-        ruined.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        destroyed and the spell components are ruined.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Spellcraft, you
         earn the following.</p><p><strong>5 Ranks:</strong> Identifying magic
         items takes 1 full round, and the time required to learn a spell from a
@@ -3436,8 +3437,8 @@ pages:
         +40 bonus on Stealth checks if you are immobile, or a +20 bonus on
         Stealth checks if you’re moving.</p><p>If you have the
         @Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you get a bonus
-        on Stealth checks (see
-        Feats).</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        on Stealth checks (see Feats).</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Stealth, you
         earn the following.</p><p><strong>5 Ranks:</strong> Reduce the Stealth
         penalty from sniping by 10.</p><p><strong>10 Ranks:</strong> Stealth
@@ -3773,8 +3774,8 @@ pages:
         with a successful DC 15 Strength check. If left unattended, a simple
         trap has a 25% chance of becoming ineffective each day.</p><p>Characters
         who wish to create more effective traps should invest skill ranks in
-        Craft (traps) or take the Learn Ranger Trap
-        feat.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        Craft (traps) or take the Learn Ranger Trap feat.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Survival, you
         earn the following.</p><p><strong>5 Ranks:</strong> You reduce all
         nonlethal damage you take from heat, cold, starvation, or thirst by 1
@@ -3838,8 +3839,8 @@ pages:
         swimming. Such a creature can use the run action while swimming,
         provided that it swims in a straight line.</p><p>If you have the
         @Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a bonus
-        on Swim checks (see
-        Feats).</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        on Swim checks (see Feats).</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Swim, you earn
         the following.</p><p><strong>5 Ranks:</strong> You gain a swim speed of
         10 feet, but only in water with a Swim DC of 15 or
@@ -3967,8 +3968,8 @@ pages:
         control. If you fail by 10 or more, nothing
         happens.</p><p><strong>Action:</strong> Attempting to create a mishap is
         like activating an item blindly, and requires a standard action during
-        which you try out magic words or other appropriate
-        actions.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
+        which you try out magic words or other appropriate actions.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Use Magic
         Device, you earn the following.</p><p><strong>5 Ranks:</strong> You can
         use the aid another action to assist another creature’s Use Magic Device
