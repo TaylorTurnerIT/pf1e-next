@@ -765,6 +765,7 @@ Hooks.on(
       }
 
       // Disable detection mode tab buttons via CSS
+      // TODO: Apply inert property instead
       dmTab.classList.toggle("disabled", !enabled);
     };
 
@@ -775,7 +776,7 @@ Hooks.on(
       noSystemVision: !systemVision,
     });
 
-    visionTab.insertAdjacentHTML("after", visionContent);
+    visionTab.insertAdjacentHTML("beforeEnd", visionContent);
 
     // Add listener for custom vision rules checkbox
     // Soft toggle to work nicer with Foundry's preview behaviour
