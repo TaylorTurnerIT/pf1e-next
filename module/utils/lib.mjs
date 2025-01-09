@@ -49,7 +49,7 @@ export function createTag(
   if (!allowUnderScore) str = str.replaceAll("_", "");
 
   // Remove number prefix
-  if (!allowInitialNumbers) str = str.replace(/^\d/, "");
+  if (!allowInitialNumbers) str = str.replace(/^\d+/, "");
 
   return str;
 }
