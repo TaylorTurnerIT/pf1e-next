@@ -16,7 +16,7 @@ export class FormulaField extends foundry.data.fields.StringField {
    */
   _toInput(config) {
     /** @type {HTMLInputElement} */
-    const input = super.toInput(config);
+    const input = super._toInput(config);
 
     input.classList.add("formula");
 
