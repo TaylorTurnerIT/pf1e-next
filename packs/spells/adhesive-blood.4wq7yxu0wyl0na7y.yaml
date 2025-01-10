@@ -36,7 +36,7 @@ system:
       pry off a stuck weapon on its turn as a standard action with a successful
       Strength check against the spell's DC. Strong alcohol or universal solvent
       dissolves the adhesive. The glue breaks down 5 rounds after you die, or
-      when the duration ends. This glue has no while underwater or in
+      when the duration ends. This glue has no effect while underwater or in
       environments that lack air.</p>
   learnedAt:
     class:
