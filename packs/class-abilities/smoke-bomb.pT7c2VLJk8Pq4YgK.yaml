@@ -6,28 +6,65 @@ img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
 name: Smoke Bomb
 system:
   actions:
-    - _id: 2GEXYgoH0vKRXNiU
+    - _id: iaK2NvBWoi7yKaAm
       ability:
         attack: dex
+        damage: int
+        damageMult: 1
       actionType: twak
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      area: 10 feet
+      damage:
+        nonCritParts:
+          - formula: (ceil(@class.level / 2) - 1)d6
+            types:
+              - fire
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        units: inst
+      img: systems/pf1/icons/items/inventory/bomb.jpg
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: Throw
+      notes:
+        effect:
+          - '[[ceil(@class.level / 2) + @abilities.int.mod]] Splash Damage'
+      range:
+        units: ft
+        value: '20'
+      save:
+        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        description: Reflex halves splash damage
+        type: ref
+      splash: true
+      touch: true
+    - _id: kC73OEt81tnprIix
+      ability:
+        critMult: null
+        critRange: null
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
       duration:
         units: round
         value: '@class.level'
-      img: systems/pf1/icons/items/inventory/bomb.jpg
+      img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
       measureTemplate:
         color: '#b0b0b0'
         size: '10'
         type: circle
-      name: Throw
-      range:
-        units: ft
-        value: '20'
+      name: Fog Cloud
+      uses:
+        autoDeductChargesCost: '0'
   associations:
     classes:
       - Alchemist

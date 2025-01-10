@@ -72,6 +72,7 @@ system:
     classes:
       - Alchemist
   description:
+    instructions: <p>Link charges to <em>bomb</em> class feature.</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it deal lawful
       divine damage. Chaotic creatures that take a direct hit from an axiomatic
@@ -79,8 +80,7 @@ system:
       Against neutral creatures, axiomatic bombs deal half damage, and such
       targets are not affected by their staggering effect. Axiomatic bombs have
       no effect on lawful creatures.</p><p>An alchemist must be at least 8th
-      level before selecting this discovery.</p><hr /><p><strong>Usage</strong>:
-      link charges to <em>bomb</em> class feature</p>
+      level before selecting this discovery.</p>
   sources:
     - id: PZO9443
       pages: '20'
