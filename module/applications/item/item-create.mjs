@@ -1,9 +1,11 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * Derivate of Foundry's Item.createDialog() functionality.
  */
-export class ItemCreateDialog extends HandlebarsApplicationMixin(ApplicationV2) {
+export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /**
    * @param {object} [options.data] - Initial item data
    * @param {object} [options] - Optional configuration

@@ -1,3 +1,4 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 import { Widget_CategorizedItemPicker } from "./categorized-item-picker.mjs";
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -7,7 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  *
  * @since PF1 v10
  */
-export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

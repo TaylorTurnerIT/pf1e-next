@@ -1,9 +1,11 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
+
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 /**
  * Party Rest Configuration Dialog
  */
-export class PartyRestConfig extends HandlebarsApplicationMixin(ApplicationV2) {
+export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   constructor(config, options) {
     super(options);
 

@@ -1,3 +1,4 @@
+import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -9,7 +10,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  *
  * Called primarily from {@link ActorPF.applyDamage}
  */
-export class ApplyDamage extends HandlebarsApplicationMixin(ApplicationV2) {
+export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /** @type {number} */
   value;
   /** @type {boolean} */

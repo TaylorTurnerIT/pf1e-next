@@ -1,3 +1,5 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -6,7 +8,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * @abstract
  * @augments {ApplicationV2&HandlebarsApplicationMixin}
  */
-export class AbstractSettingsApplication extends HandlebarsApplicationMixin(ApplicationV2) {
+export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

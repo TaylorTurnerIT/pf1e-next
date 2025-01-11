@@ -1,3 +1,5 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
+
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -6,7 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @augments {DocumentSheetV2&HandlebarsApplicationMixin}
  * @param {ActorPF} actor     The Actor instance for which to configure resting
  */
-export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

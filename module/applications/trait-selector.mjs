@@ -1,4 +1,5 @@
 import fuzzysort from "fuzzysort";
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -10,7 +11,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @property {string[]} attributes.standard - Standard choices
  * @property {string[]} attributes.custom - Custom choices
  */
-export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
+export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

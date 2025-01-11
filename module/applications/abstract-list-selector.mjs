@@ -1,4 +1,5 @@
 import { DragDropApplicationMixin } from "@app/mixins/drag-drop.mjs";
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -8,7 +9,9 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @augments {DocumentSheetV2&HandlebarsApplicationMixin}
  * @abstract
  */
-export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApplicationMixin(DocumentSheetV2)) {
+export class AbstractListSelector extends DragDropApplicationMixin(
+  HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2))
+) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

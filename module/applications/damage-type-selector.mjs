@@ -1,6 +1,8 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-export class DamageTypeSelector extends HandlebarsApplicationMixin(ApplicationV2) {
+export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
