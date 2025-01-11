@@ -1,0 +1,5 @@
+{
+  "message": "`@Condition` text enricher can now accept partial condition ID, e.g. `daz` will match `dazzled`.",
+  "type": "Changelog",
+  "issue": ""
+}

@@ -1022,7 +1022,14 @@ export const enrichers = [
       const { condition, options, label } = match.groups;
 
       // TODO: Find closest condition via Sørensen–Dice coefficient or something.
-      const cond = pf1.registry.conditions.get(condition);
+      let cond = pf1.registry.conditions.get(condition);
+      if (!cond) {
+        // No direct match, find closest matching conditions and take the one with longest ID
+        const condId = [...pf1.registry.conditions.keys()]
+          .filter((c) => c.startsWith(condition))
+          .sort((a, b) => b.length - a.length)[0];
+        cond = pf1.registry.conditions.get(condId);
+      }
       let text = label || cond?.name || condition;
 
       const broken = !cond;
@@ -1030,7 +1037,7 @@ export const enrichers = [
       const a = createElement({ click: true, handler: "condition", options, broken });
       if (!cond) a.classList.add("broken");
 
-      a.dataset.condition = condition;
+      a.dataset.condition = cond?.id || condition;
 
       if (a.dataset.disable) a.dataset.remove = true;
 
