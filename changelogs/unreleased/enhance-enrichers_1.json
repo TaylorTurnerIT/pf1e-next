@@ -1,0 +1,5 @@
+{
+  "message": "Text enricher speaker roll data retrieval now favors action and item roll data if found, instead of the actor itself.",
+  "type": "Changelog",
+  "issue": ""
+}

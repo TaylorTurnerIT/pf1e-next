@@ -55,6 +55,19 @@ export async function findItem(name, { type } = {}) {
 }
 
 /**
+ * Get most relevant roll data
+ *
+ * @param {ChatMessagePF} message
+ * @returns {object} - Roll data
+ */
+function getRollData(message) {
+  // Get action, item, or actor
+  let srcDoc = message.actionSource ?? message.itemSource;
+  srcDoc ??= message.speaker ? ChatMessage.getSpeakerActor(message.speaker) : null;
+  return srcDoc?.getRollData();
+}
+
+/**
  * Helper class for making `CONFIG.TextEditor.enrichers` usage easier.
  */
 export class PF1TextEnricher {
@@ -188,14 +201,24 @@ function getSpeaker(target) {
 /**
  * Get card's speaker data
  *
- * @param {Element} target - Element to search message card from.
+ * @param {HTMLElement} target - Element to search message card from.
+ * @param {ChatMessage} [message]
  * @returns {object|undefined} - Message's speaker data or undefined
  */
-function getSpeakerData(target) {
+function getSpeakerData(target, message) {
+  message ??= getMessage(target);
+  return message?.speaker;
+}
+
+/**
+ * Get Chat Message
+ *
+ * @param {HTMLElement} target
+ * @returns {ChatMessagePF|undefined}
+ */
+function getMessage(target) {
   const messageId = target.closest("[data-message-id]")?.dataset.messageId;
-  const message = game.messages.get(messageId);
-  if (!message) return;
-  return message.speaker;
+  return game.messages.get(messageId);
 }
 
 /**
@@ -487,13 +510,12 @@ export async function onHealth(event, target) {
   if (nonlethal) options.asNonlethal = true;
   if (dual) options.dualHeal = true;
 
-  const targetRolldata = vars === "target";
+  const targetRollData = vars === "target";
 
-  const speakerData = getSpeakerData(target);
-  const speakerActor = speakerData ? ChatMessage.getSpeakerActor(speakerData) : null;
+  const message = getMessage(target);
+  const speakerData = getSpeakerData(target, message);
 
-  let rollData;
-  if (!targetRolldata) rollData = speakerActor?.getRollData();
+  let rollData = targetRollData ? null : getRollData(message);
 
   const isHeal = command === "heal";
 
@@ -506,7 +528,7 @@ export async function onHealth(event, target) {
 
   // Apply directly
   for (const actor of actors) {
-    if (targetRolldata) rollData = actor.getRollData();
+    if (targetRollData) rollData = actor.getRollData();
     // Roll card
     if (card) {
       const tname = actor.token?.name ?? actor.name;
