@@ -3584,6 +3584,8 @@ export class ActorPF extends ActorBasePF {
 
     if (typeof res.custom === "string") {
       res.custom.split(pf1.config.re.traitSeparator).forEach((entry, counter) => {
+        entry = entry?.trim();
+        if (!entry?.length) return;
         const res = this._parseResistanceEntry(entry, resistanceType);
         result[`custom${counter + 1}`] = res.label;
       });
