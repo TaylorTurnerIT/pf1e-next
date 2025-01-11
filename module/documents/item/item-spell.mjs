@@ -769,10 +769,12 @@ export class ItemSpellPF extends ItemPF {
       });
     }
 
+    const fields = foundry.data.fields;
+
     return foundry.applications.api.DialogV2.wait({
       window: { title: game.i18n.format("PF1.CreateItemForSpell", { name: itemData.name }) },
       position: {
-        width: 420,
+        width: "auto",
         height: "auto",
       },
       classes: ["pf1-v2", "create-consumable"],
@@ -781,8 +783,14 @@ export class ItemSpellPF extends ItemPF {
         sl,
         cl,
         isGM: game.user.isGM,
-        config: pf1.config,
         spellType,
+        fields: {
+          sl: new fields.NumberField({ min: 0, integer: true }),
+          cl: new fields.NumberField({ min: 1, integer: true }),
+          spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
+          identified: new fields.BooleanField({ initial: actor?.type === "character" }),
+          unidentifiedName: new fields.StringField(),
+        },
         // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
         isNPC: actor?.type === "npc",
       }),

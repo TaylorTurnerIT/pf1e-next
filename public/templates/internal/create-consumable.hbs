@@ -1,47 +1,21 @@
 <form autocomplete="off" data-tooltip-class="pf1">
   {{!-- Spell Level --}}
-  <div class="form-group">
-    <label>{{localize "PF1.SpellLevel"}}</label>
-    <div class="form-fields">
-      <input type="number" data-dtype="Number" min="0" step="1" name="sl" value="{{sl}}" placeholder="1">
-    </div>
-  </div>
+  {{formGroup fields.sl value=sl name="sl" placeholder="1" label="PF1.SpellLevel" localize=true}}
 
   {{!-- Caster Level --}}
-  <div class="form-group">
-    <label>{{localize "PF1.CasterLevel"}}</label>
-    <div class="form-fields">
-      <input type="number" data-dtype="Number" min="1" step="1" name="cl" value="{{cl}}" placeholder="1" autofocus>
-    </div>
-  </div>
+  {{formGroup fields.cl value=cl name="cl" placeholder="1" label="PF1.CasterLevel" localize=true autofocus=true}}
 
-  <div class="form-group">
-    <label>{{localize "PF1.Spellcasting.Type.Label"}}</label>
-    <div class="form-fields">
-      <select name="spellType">
-      {{selectOptions config.spellcasting.spells selected=spellType}}
-      </select>
-    </div>
-  </div>
+  {{formGroup fields.spellType value=spellType name="spellType" label=(localize "PF1.Spellcasting.Type.Label")}}
 
   {{#if isGM}}
-  <div class="form-group">
+  <div class="form-group stacked">
     <label class="checkbox">
-      <input
-        type="checkbox"
-        data-dtype="Boolean"
-        name="identified"
-        {{checked (not isNPC)}}
-      >
+      {{formInput fields.identified value=identified name="identified"}}
       {{localize "PF1.Identified"}}
     </label>
   </div>
 
-  <div class="form-group">
-    <label>{{localize "PF1.UnidentifiedName"}}</label>
-    <div class="form-fields">
-      <input type="text" name="unidentifiedName" placeholder="{{localize "PF1.CreateItemNamePlaceholder"}}">
-    </div>
-  </div>
+  {{! Unidentified Name }}
+  {{formGroup fields.unidentifiedName name="unidentifiedName" label="PF1.UnidentifiedName" placeholder=(localize "PF1.CreateItemNamePlaceholder") localize=true}}
   {{/if}}
 </form>
