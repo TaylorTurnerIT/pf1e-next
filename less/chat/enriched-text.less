@@ -3,17 +3,20 @@ a.pf1-link {
   white-space: nowrap;
   word-break: break-all;
 
+  display: inline-block; // Instead of default inline which eats the following space
+
   &.content,
   &.button {
-    border: 1px solid var(--color-border-light-tertiary);
+    // border would cause overall size increase of the surrounding text block
+    outline: 1px solid var(--color-border-light-tertiary);
     border-radius: 5px;
-    padding: 1px 4px;
+    padding: 0 4px;
     background: #ddd;
   }
 
   &.broken {
     background: #ecc;
-    border: unset;
+    outline: unset;
     color: var(--color-level-error);
     cursor: initial;
   }
