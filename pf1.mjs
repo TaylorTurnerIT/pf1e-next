@@ -876,7 +876,7 @@ Hooks.on("canvasReady", async (canvas) => {
   const actors = canvas.scene?.tokens.map((t) => t.actor);
   if (!actors.length) return;
   console.debug("PF1 | Fixing token sizes");
-  for (const actor of actors) actor._updateTokenSize?.();
+  for (const actor of actors) actor?._updateTokenSize?.();
 });
 
 // Refresh skip state (alleviates sticky modifier issue #1572)
