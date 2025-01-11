@@ -2168,7 +2168,7 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
       }
 
       // Transform non-relative UUIDs to new format
-      if (link.uuid[0] !== ".") {
+      if (link.uuid?.[0] !== ".") {
         const uuid = pf1.utils.internal.uniformUuid(link.uuid, actor);
         if (link.uuid !== uuid) {
           link.uuid = uuid;
@@ -2186,12 +2186,8 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
       }
 
       // Remove unused data
-      if (link._index !== undefined) {
+      if (link._index !== undefined || link.hiddenLinks !== undefined) {
         delete link._index;
-        updated = true;
-      }
-
-      if (link.hiddenLinks !== undefined) {
         delete link.hiddenLinks;
         updated = true;
       }
