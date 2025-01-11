@@ -1,0 +1,5 @@
+{
+  "message": "`@Condition` text enricher now can have `duration` defined.",
+  "type": "Changelog",
+  "issue": "3937"
+}

@@ -90,6 +90,8 @@ Label replaces the entire text unlike with most enrichers.
 | `@Condition[grappled;toggle]`       | Toggle grappled condition.             |
 | `@Condition[dazed;disable]{Undaze}` | Remove dazed condition.                |
 | `@Condition[fatigued;info]`         | Link sleep condition compendium entry. |
+| `@Condition[fatigued;duration=10m]` | Add fatigued condition for 10 minutes. |
+| `@Condition[blind;duration=3d6]`    | Add blinded condition for 3d6 rounds.  |
 
 #### Special Options
 
@@ -97,6 +99,7 @@ Label replaces the entire text unlike with most enrichers.
 - `remove` - Remove condition.
 - `disable` - Alias for remove.
 - `info` - Link compendium entry as defined in
+- `duration` - Simple duration (e.g. 15s) or duration formula. Formula result is always treated as rounds.
 
 ### `@Damage`
 

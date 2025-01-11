@@ -2250,6 +2250,7 @@
     "ActivationCost": "Activation Cost",
     "Duration": "Duration",
     "ConcentationDuration": "concentration, up to {duration}",
+    "ForDuration": "{subject} for {duration}",
     "DurationEndTiming": "End Timing",
     "EnabledCheckFlags": "Enabled Flags",
     "CheckFlags": "Flags",

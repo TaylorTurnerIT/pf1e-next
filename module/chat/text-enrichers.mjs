@@ -129,27 +129,25 @@ function setIcon(el, icon) {
  * @param {string} duration
  */
 function parseDuration(duration) {
-  const re = /(?<time>\d+)(?<unit>\w+)?/.exec(duration);
+  const re = /^(?<time>\d+)(?<unit>[a-z]+)?$/.exec(duration);
   if (!re) return [];
-  let { time, unit } = re.groups;
+  const { time, unit } = re.groups;
 
-  unit = (() => {
-    switch (unit?.[0]) {
+  const unitLabel = (() => {
+    switch (unit?.[0]?.toLowerCase()) {
+      default:
       case "r":
         return game.i18n.localize("PF1.Time.Period.round.Label");
-      case undefined:
       case "s":
         return game.i18n.localize("PF1.Time.Period.second.Label");
       case "h":
         return game.i18n.localize("PF1.Time.Period.hour.Label");
       case "m":
         return game.i18n.localize("PF1.Time.Period.minute.Label");
-      default:
-        return null;
     }
   })();
 
-  return [parseInt(time), unit];
+  return [parseInt(time), unit || "r", unitLabel];
 }
 
 /**
@@ -189,11 +187,12 @@ export function createElement({ label, icon, click = false, drag = false, handle
 /**
  * Get card's speaker actor
  *
- * @param {Element} target
+ * @param {HTMLElement} target
+ * @param {ChatMessage} [message]
  * @returns {Actor|undefined}
  */
-function getSpeaker(target) {
-  const speaker = getSpeakerData(target);
+function getSpeaker(target, message) {
+  const speaker = getSpeakerData(target, message);
   if (!speaker) return;
   return ChatMessage.implementation.getSpeakerActor(speaker);
 }
@@ -510,11 +509,10 @@ export async function onHealth(event, target) {
   if (nonlethal) options.asNonlethal = true;
   if (dual) options.dualHeal = true;
 
-  const targetRollData = vars === "target";
-
   const message = getMessage(target);
   const speakerData = getSpeakerData(target, message);
 
+  const targetRollData = vars === "target";
   let rollData = targetRollData ? null : getRollData(message);
 
   const isHeal = command === "heal";
@@ -563,17 +561,31 @@ export function onBrowse(event, target) {
 }
 
 /**
+ * Handle Condition click
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
+ * @returns {void}
  */
-export function onCondition(event, target) {
-  const { condition, toggle, remove, duration, options, info } = target.dataset;
+export async function onCondition(event, target) {
+  const { condition, toggle, remove, duration, options, vars, info } = target.dataset;
 
-  /*
-  if (duration) {
+  let enableConfig = !remove;
+
+  let seconds = duration;
+  // Determine duration
+  if (duration && !info) {
     const [time, unit] = parseDuration(duration);
+    if (time) {
+      const units = {
+        s: 1,
+        r: CONFIG.time.roundTime,
+        m: 60,
+        h: 60 * 60,
+      };
+      seconds = time * (units[unit?.[0]] ?? CONFIG.time.roundTime);
+    }
   }
-  */
 
   if (info) {
     /** @type {JournalEntry} */
@@ -582,13 +594,36 @@ export function onCondition(event, target) {
     return void pf1.utils.openJournal(journal);
   }
 
+  const targetRollData = vars === "target";
+  let rollData;
+
+  if (seconds && !Number.isFinite(seconds) && !targetRollData) {
+    rollData = getRollData(getMessage(target));
+    seconds = RollPF.safeRoll(seconds, rollData).total * CONFIG.time.roundTime;
+  }
+
   const actors = getRelevantActors(target);
 
   for (const actor of actors) {
+    if (!remove && seconds) {
+      // Flat number
+      if (Number.isFinite(seconds)) {
+        enableConfig = { duration: { seconds } };
+      }
+      // Roll
+      else {
+        if (targetRollData) rollData = actor.getRollData();
+        else
+          rollData ??= enableConfig = {
+            duration: { seconds: RollPF.safeRoll(seconds, rollData).total * CONFIG.time.roundTime },
+          };
+      }
+    }
+
     if (toggle) {
-      actor.toggleCondition(condition);
+      actor.toggleCondition(condition, enableConfig);
     } else {
-      actor.setCondition(condition, !remove);
+      actor.setCondition(condition, enableConfig);
     }
   }
 }
@@ -988,7 +1023,7 @@ export const enrichers = [
 
       // TODO: Find closest condition via Sørensen–Dice coefficient or something.
       const cond = pf1.registry.conditions.get(condition);
-      const text = label || cond?.name || condition;
+      let text = label || cond?.name || condition;
 
       const broken = !cond;
 
@@ -1013,15 +1048,19 @@ export const enrichers = [
         a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Add", { value: text });
       }
 
-      /*
       if (a.dataset.duration) {
-        const [time, unit] = parseDuration(a.dataset.duration);
-        // TODO: i18n
-        const unitLabel = unit;
-        a.dataset.tooltip +=
-          "<br>" + game.i18n.format("PF1.EnrichedText.Condition.Duration", { unit: unitLabel, period: time });
+        let [period, _, unit] = parseDuration(a.dataset.duration);
+        if (!period) {
+          // On parse failing, treat it as complex formula
+          period = a.dataset.duration;
+          unit = game.i18n.localize("PF1.Time.Period.second.Label");
+        }
+        a.dataset.tooltip += "<br>" + game.i18n.format("PF1.EnrichedText.Condition.Duration", { unit, period });
+        text = game.i18n.format("PF1.ForDuration", {
+          subject: text,
+          duration: game.i18n.format("PF1.Time.Format", { value: period, unit }),
+        });
       }
-      */
 
       a.append(text);
 
