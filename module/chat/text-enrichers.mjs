@@ -599,7 +599,7 @@ export async function onCondition(event, target) {
 
   if (seconds && !Number.isFinite(seconds) && !targetRollData) {
     rollData = getRollData(getMessage(target));
-    seconds = RollPF.safeRoll(seconds, rollData).total * CONFIG.time.roundTime;
+    seconds = (await RollPF.safeRoll(seconds, rollData)).total * CONFIG.time.roundTime;
   }
 
   const actors = getRelevantActors(target);
@@ -615,7 +615,7 @@ export async function onCondition(event, target) {
         if (targetRollData) rollData = actor.getRollData();
         else
           rollData ??= enableConfig = {
-            duration: { seconds: RollPF.safeRoll(seconds, rollData).total * CONFIG.time.roundTime },
+            duration: { seconds: (await RollPF.safeRoll(seconds, rollData)).total * CONFIG.time.roundTime },
           };
       }
     }
@@ -1060,7 +1060,7 @@ export const enrichers = [
         if (!period) {
           // On parse failing, treat it as complex formula
           period = a.dataset.duration;
-          unit = game.i18n.localize("PF1.Time.Period.second.Label");
+          unit = game.i18n.localize("PF1.Time.Period.round.Label");
         }
         a.dataset.tooltip += "<br>" + game.i18n.format("PF1.EnrichedText.Condition.Duration", { unit, period });
         text = game.i18n.format("PF1.ForDuration", {
