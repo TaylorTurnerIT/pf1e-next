@@ -3,7 +3,7 @@ _key: '!items!8di89emjpop0xnw9'
 _stats:
   coreVersion: '12.331'
 folder: 4NHp2XrrZ02oHYog
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/air/air-smoke-casting.webp
 name: Calm Air
 system:
   actions:
@@ -19,6 +19,9 @@ system:
         dismiss: true
         units: minute
         value: 10 * @cl
+      measureTemplate:
+        size: '@cl * 5'
+        type: circle
       name: Use
       range:
         units: long

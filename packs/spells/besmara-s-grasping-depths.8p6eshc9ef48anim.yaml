@@ -3,7 +3,7 @@ _key: '!items!8p6eshc9ef48anim'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/unholy/hand-claw-fire-blue.webp
 name: Besmara's Grasping Depths
 system:
   actions:
@@ -23,6 +23,21 @@ system:
       save:
         description: Will partial; see text
         type: will
+    - _id: fow9yrsGFiTA2dUZ
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - nonlethal
+      description: >-
+        <p>@Skill[swm;dc=15;speaker]</p>
+      name: Haunt Effect
+      uses:
+        autoDeductChargesCost: '0'
   components:
     divineFocus: 2
     material: true

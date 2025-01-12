@@ -3,7 +3,7 @@ _key: '!items!p68lfzn3r57xxs9u'
 _stats:
   coreVersion: '12.331'
 folder: Ix6Dc5gXEobiIHKD
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/environment/traps/metal-spikes.webp
 name: Conjure Deadfall
 system:
   actions:
@@ -15,10 +15,123 @@ system:
           cost: 2
           type: action
       area: see text
+      damage:
+        parts:
+          - formula: min(@cl, 15)d6
+            types:
+              - bludgeoning
       duration:
         units: inst
       effect: one spiked, falling block
-      name: Use
+      measureTemplate:
+        color: '#8f8f8f'
+        size: '5'
+        type: rect
+      name: 5-Foot Square Block
+      range:
+        units: medium
+      save:
+        description: Reflex negates (see text)
+        type: ref
+    - _id: kqGnhLjmIrXrnSy1
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: see text
+      damage:
+        parts:
+          - formula: floor(min(@cl, 15) / 2)d6
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      effect: one spiked, falling block
+      measureTemplate:
+        color: '#8f8f8f'
+        size: '10'
+        type: rect
+      name: 10-Foot Square Block
+      range:
+        units: medium
+      save:
+        description: Reflex negates (see text)
+        type: ref
+    - _id: vhAC1X1p4OHAw4iK
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: see text
+      damage:
+        parts:
+          - formula: floor(min(@cl, 15) / 3)d6
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      effect: one spiked, falling block
+      measureTemplate:
+        color: '#8f8f8f'
+        size: '15'
+        type: rect
+      name: 15-Foot Square Block
+      range:
+        units: medium
+      save:
+        description: Reflex negates (see text)
+        type: ref
+    - _id: Mxgk8o2rqlDGKZnC
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: see text
+      damage:
+        parts:
+          - formula: floor(min(@cl, 15) / 4)d6
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      effect: one spiked, falling block
+      measureTemplate:
+        color: '#8f8f8f'
+        size: '20'
+        type: rect
+      name: 20-Foot Square Block
+      range:
+        units: medium
+      save:
+        description: Reflex negates (see text)
+        type: ref
+    - _id: PfIoAKYkaZqRBNA4
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: see text
+      damage:
+        parts:
+          - formula: floor(min(@cl, 15) / 5)d6
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      effect: one spiked, falling block
+      measureTemplate:
+        color: '#8f8f8f'
+        size: '25'
+        type: rect
+      name: 25-Foot Square Block
       range:
         units: medium
       save:

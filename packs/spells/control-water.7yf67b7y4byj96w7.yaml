@@ -18,6 +18,9 @@ system:
       duration:
         units: minute
         value: 10 * @cl
+      measureTemplate:
+        size: '@cl * 10'
+        type: rect
       name: Use
       range:
         units: long

@@ -3,7 +3,7 @@ _key: '!items!w6ki1yahqx5d52cz'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: systems/pf1/icons/skills/yellow_17.jpg
 name: Blistering Invective
 system:
   actions:
@@ -15,8 +15,17 @@ system:
           cost: 2
           type: action
       area: 30-ft. radius
+      damage:
+        parts:
+          - formula: 1d10
+            types:
+              - fire
       duration:
         units: inst
+      measureTemplate:
+        color: '#ff6600'
+        size: '30'
+        type: circle
       name: Use
       range:
         units: personal
@@ -39,6 +48,8 @@ system:
   descriptors:
     - fire
     - languageDependent
+  effectNotes:
+    - '@Skill[int;speaker]'
   learnedAt:
     class:
       alchemist: 2

@@ -3,7 +3,7 @@ _key: '!items!eufgeqnwa6mcn7vc'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/fire/explosion-embers-evade-silhouette.webp
 name: Burn Corruption
 system:
   actions:
@@ -15,6 +15,11 @@ system:
           cost: 2
           type: action
       area: 10-ft. cube/level (S)
+      damage:
+        parts:
+          - formula: min(floor(@cl / 2), 15)d8
+            types:
+              - fire
       duration:
         units: inst
       name: Use
