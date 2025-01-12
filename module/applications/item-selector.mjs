@@ -14,7 +14,7 @@ export class ItemSelector extends AbstractDocumentSelector {
     window: {
       title: "PF1.Application.ItemSelector.Title",
     },
-    includeNone: true,
+    empty: true,
   };
 
   /* -------------------------------------------- */
@@ -62,10 +62,3 @@ export class ItemSelector extends AbstractDocumentSelector {
     ];
   }
 }
-
-/**
- * @typedef ItemSelectorOptions
- * @param {object} [actor] - Actor from which to get items from.
- * @param {Item[]} [items] - Item list to get item from. Used only if actor is undefined.
- * @param {Function<Item>} [filterFunc] - Filtering callback function.
- */

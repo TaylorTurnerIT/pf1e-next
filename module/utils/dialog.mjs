@@ -21,10 +21,7 @@ export async function getActor(options) {
  *
  * This is simplified interface to {@link pf1.applications.ItemSelector}
  *
- * @param {ApplicationRenderOptions&ItemSelectorOptions} options - Options
- * @param {boolean} [options.empty=true] - Allow empty selection.
- * @param {string} [options.type] - Basic filter for item type, unused if filterFunc is provided.
- * @param {string} [options.subType] - Basic filter for item subtype, unused if filterFunc is provided.
+ * @param {getItemOptions} options - Options
  * @returns {Promise<Item|null>} - Chosen item or null.
  */
 export async function getItem(options) {

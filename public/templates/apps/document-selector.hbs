@@ -1,19 +1,19 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
   {{#*inline "documentEntry"}}
-    <li class="document-item {{#if (eq @root.selected document.id)}}selected{{/if}} {{#if document.isDisabled}}disabled{{/if}}">
+    <li class="document-item {{#if (eq @root.selected id)}}selected{{/if}} {{#if isDisabled}}disabled{{/if}}">
       <label>
-        <input type="radio" name="selected" value="{{document.id}}"
+        <input type="radio" name="selected" value="{{id}}"
           {{checked (eq @root.selected id)}}
           {{#if isDisabled}}disabled{{/if}}>
 
-        <img class="image" src="{{document.img}}" alt="{{document.name}}" height="64" loading="lazy">
+        <img class="image" src="{{img}}" alt="{{name}}" height="64" loading="lazy">
 
         <span class="item-details">
-          <span class="item-name">{{document.name}}</span>
+          <span class="item-name">{{name}}</span>
           <span class="item-extras">
-            {{#each document.extras as |extra|}}
-              {{#if extra.value}}
-                <span class="item-extra">{{#if extra.label}}{{localize extra.label}}: {{/if}}{{extra.value}}</span>
+            {{#each extras}}
+              {{#if value}}
+                <span class="item-extra">{{#if label}}{{localize label}}: {{/if}}{{value}}</span>
               {{/if}}
             {{/each}}
           </span>
@@ -28,10 +28,10 @@
   </div>
 
   <div class="document-section-wrapper">
-    {{#if none.include}}
+    {{#if empty.include}}
       <div class="documents-section">
         <ul class="document-sections-list">
-          {{> documentEntry document=none.document}}
+          {{> documentEntry empty.document}}
         </ul>
       </div>
     {{/if}}

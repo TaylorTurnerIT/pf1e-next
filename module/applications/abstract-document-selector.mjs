@@ -33,7 +33,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
       compositioning: false,
       effectiveSearch: "",
     },
-    includeNone: "",
+    empty: "",
   };
 
   static PARTS = {
@@ -80,7 +80,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
         continue;
       }
 
-      if (!this.options.includeNone) {
+      if (!this.options.empty) {
         this.selected ||= section.documents[0]?.id;
       }
     }
@@ -91,8 +91,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
       searchTerm: this.options.search.value,
       showSectionHeaders: sections.length > 1,
       sections,
-      none: {
-        include: this.options.includeNone,
+      empty: {
+        include: this.options.empty,
         document: {
           id: "",
           name: game.i18n.localize("PF1.Application.DocumentSelector.None"),
