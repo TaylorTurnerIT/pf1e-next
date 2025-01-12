@@ -278,7 +278,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       this._updateTarget(target.uuid);
 
       const cfg = hpconfig.getActorConfig(actor);
-      this.woundsAndVigor ||= cfg.useWoundsAndVigor ?? false;
+      this.woundsAndVigor ||= cfg.rules.useWoundsAndVigor ?? false;
     }
   }
 
