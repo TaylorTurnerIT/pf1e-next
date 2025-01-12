@@ -1,5 +1,8 @@
 import { RollPF } from "module/dice/roll.mjs";
 
+const affirmative = new Set(["yes", "true", "1", "y"]);
+const negatory = new Set(["no", "false", "0", "n"]);
+
 /**
  * Basic item filter function for {@link findItem}
  *
@@ -507,7 +510,7 @@ export async function onHealth(event, target) {
   // Add additional options
   const options = {};
   if (nonlethal) options.asNonlethal = true;
-  if (dual) options.dualHeal = true;
+  if (affirmative.has(dual)) options.dualHeal = true;
 
   const message = getMessage(target);
   const speakerData = getSpeakerData(target, message);

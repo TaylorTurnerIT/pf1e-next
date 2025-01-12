@@ -437,6 +437,18 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Use Dual Heal by default
+   */
+  game.settings.register("pf1", "dualHeal", {
+    name: "PF1.SETTINGS.DualHealDefault",
+    hint: "PF1.SETTINGS.DualHealDefaultHint",
+    scope: "client",
+    config: true,
+    default: false,
+    type: Boolean,
+  });
+
+  /**
    * Alternative reach corner rule
    */
   game.settings.register("pf1", "alternativeReachCornerRule", {

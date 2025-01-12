@@ -42,7 +42,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       asNonlethal: options.asNonlethal ?? false,
       asWounds: options.asWounds ?? false,
       critMult: options.critMult ?? 0,
-      dualHeal: options.dualHeal ?? false,
+      dualHeal: options.dualHeal ?? game.settings.get("pf1", "dualHeal"),
     };
 
     Object.defineProperties(this, {

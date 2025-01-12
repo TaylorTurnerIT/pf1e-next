@@ -3701,7 +3701,14 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<Actor|false>} - Updated actor or false.
    */
   async applyDamage(value, options = {}) {
-    const { asWounds = false, asNonlethal = false, critMult, dualHeal = false, reduction = 0, ratio = 1 } = options;
+    const {
+      asWounds = false,
+      asNonlethal = false,
+      critMult,
+      dualHeal = game.settings.get("pf1", "dualHeal"),
+      reduction = 0,
+      ratio = 1,
+    } = options;
     const isHealing = value < 0;
 
     // Apply ratio and reduction

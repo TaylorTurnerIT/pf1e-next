@@ -3241,6 +3241,9 @@
       "SkipActionDialogsH": "Skips action prompts (such as those from attacks and saving throws) unless you Shift-click them",
       "MeasureOnQuickUse": "Measure Template on quick use",
       "MeasureOnQuickUseHint": "Enables the placement of measure templates when skipping the action prompt.",
+      "DualHealDefault": "Dual Heal by default",
+      "DualHealDefaultHint": "Heal both hit points and nonlethal damage when healing hit points, as per the rule that magic and abilties heal both when normal hit points are healed (and as such resting is not affected).",
+
       "Sheet": {
         "InvertFilters": "Invert inventory filter behaviour",
         "InvertFiltersHint": "Inverts shift-click behaviour on type filters in (item) sections."
