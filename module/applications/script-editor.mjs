@@ -145,7 +145,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Update the object with the new change data from the form.
    *
-   * @this {ScriptEditor&ApplicationV2}
+   * @this {ScriptEditor}
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form

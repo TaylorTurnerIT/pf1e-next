@@ -2,8 +2,6 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 
 /**
  * An application that allows the user to configure change flags on an item
- *
- * @augments {AbstractListSelector}
  */
 export class EntrySelector extends AbstractListSelector {
   static DEFAULT_OPTIONS = {
@@ -153,7 +151,7 @@ export class EntrySelector extends AbstractListSelector {
    * @override
    * @internal
    * @override
-   * @this {EntrySelector&AbstractListSelector}
+   * @this {EntrySelector}
    * @returns {Promise<void>}
    */
   async _onChangeForm(formConfig, event) {

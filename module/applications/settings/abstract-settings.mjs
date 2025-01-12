@@ -6,7 +6,6 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * A generic application to render a settings modal.
  *
  * @abstract
- * @augments {ApplicationV2&HandlebarsApplicationMixin}
  */
 export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   static DEFAULT_OPTIONS = {
@@ -161,7 +160,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    * Update the game settings with the new configuration
    *
    * @internal
-   * @this {ApplicationV2&ActorRestDialog}
+   * @this {ActorRestDialog}
    * @param {SubmitEvent} event                                     The originating form submission event
    * @param {HTMLFormElement} form                                  The form element that was submitted
    * @param {FormDataExtended} formData                             Processed data for the submitted form
@@ -178,7 +177,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
  * A generic application to render a settings modal with a "Player" and a "World" tab.
  *
  * @abstract
- * @augments {AbstractSettingsApplication}
  */
 export class AbstractSplitSettingsApplication extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {
@@ -293,7 +291,7 @@ export class AbstractSplitSettingsApplication extends AbstractSettingsApplicatio
    * Update the game settings with the new configuration
    *
    * @internal
-   * @this {ApplicationV2&ActorRestDialog}
+   * @this {ActorRestDialog}
    * @param {SubmitEvent} event                                     The originating form submission event
    * @param {HTMLFormElement} form                                  The form element that was submitted
    * @param {FormDataExtended} formData                             Processed data for the submitted form

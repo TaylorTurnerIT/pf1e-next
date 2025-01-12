@@ -2,8 +2,6 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
 
 /**
  * A specialized form application for selecting an Item from a list of available choices
- *
- * @augments {AbstractDocumentSelector}
  */
 export class ItemSelector extends AbstractDocumentSelector {
   static DEFAULT_OPTIONS = {

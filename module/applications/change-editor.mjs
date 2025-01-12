@@ -379,7 +379,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
   /**
    * Update the object with the new change data from the form.
    *
-   * @this {ChangeEditor&DocumentSheetV2}
+   * @this {ChangeEditor}
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form

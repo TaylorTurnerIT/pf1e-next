@@ -6,7 +6,6 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * Offers a dynamic list selector that allows the user to add new entries and delete existing entries
  *
- * @augments {DocumentSheetV2&HandlebarsApplicationMixin}
  * @abstract
  */
 export class AbstractListSelector extends DragDropApplicationMixin(
@@ -241,10 +240,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(
   /**
    * Add a new entry to the list
    *
-   * @param event
-   * @static
    * @internal
-   * @this {AbstractListSelector&DocumentSheetV2}
+   * @param event
+   * @this {AbstractListSelector}
    * @returns {Promise<void>}
    */
   static async _onAddEntry(event) {
@@ -258,10 +256,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(
   /**
    * Delete an existing entry from the list
    *
-   * @param event
-   * @static
    * @internal
-   * @this {AbstractListSelector&DocumentSheetV2}
+   * @param event
+   * @this {AbstractListSelector}
    * @returns {Promise<void>}
    */
   static async _onDeleteEntry(event) {
@@ -283,7 +280,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(
    * @param event
    * @override
    * @internal
-   * @this {AbstractListSelector&DocumentSheetV2}
+   * @this {AbstractListSelector}
    * @returns {Promise<void>}
    */
   async _onChangeForm(formConfig, event) {}
@@ -307,7 +304,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(
    * Save the new data back to the document.
    *
    * @internal
-   * @this {AbstractListSelector&DocumentSheetV2}
+   * @this {AbstractListSelector}
    * @param {SubmitEvent} event               The originating form submission event
    * @param {HTMLFormElement} form            The form element that was submitted
    * @param {FormDataExtended} formData       Processed data for the submitted form

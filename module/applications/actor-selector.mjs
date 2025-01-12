@@ -2,8 +2,6 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
 
 /**
  * A specialized form application for selecting an Actor from a list of available choices
- *
- * @augments {AbstractDocumentSelector}
  */
 export class ActorSelector extends AbstractDocumentSelector {
   static DEFAULT_OPTIONS = {
@@ -73,11 +71,3 @@ export class ActorSelector extends AbstractDocumentSelector {
     ];
   }
 }
-
-/**
- * @typedef ActorSelectorOptions
- * @property {Actor[]} [actors] - Actor list to choose from.
- * @property {Function<Actor>} [filterFunc] - Filtering callback function.
- * @property {string} [selected] - Already selected actor ID.
- * @param {*} [options.ownership=CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED] - Minimum Ownership level.
- */

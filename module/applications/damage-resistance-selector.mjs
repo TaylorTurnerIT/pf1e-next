@@ -3,9 +3,6 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 /**
  * Extend the FormApplication to handle creating, removing, and editing
  * and Actor's Damage Reduction and Energy Resistances.
- *
- * @augments {AbstractListSelector}
- * @param {ActorPF} actor     The Actor instance
  */
 export class DamageResistanceSelector extends AbstractListSelector {
   static DEFAULT_OPTIONS = {
@@ -199,7 +196,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @param event
    * @override
    * @internal
-   * @this {EntrySelector&AbstractListSelector}
+   * @this {EntrySelector}
    * @returns {Promise<void>}
    */
   async _onChangeForm(formConfig, event) {

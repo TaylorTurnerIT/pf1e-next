@@ -36,8 +36,6 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user configure experience related settings.
- *
- * @augments {AbstractSettingsApplication}
  */
 export class ExperienceConfig extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {

@@ -3,10 +3,6 @@ import { DragDropApplicationMixin } from "@app/mixins/drag-drop.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-/**
- *
- * @augments{DragDropApplicationMixin<HandlebarsApplicationMixin<ApplicationV2>>}
- */
 export class ExperienceDistributor extends DragDropApplicationMixin(
   HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2))
 ) {

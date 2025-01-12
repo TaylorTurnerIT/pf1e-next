@@ -5,7 +5,6 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * An application that allows a user to configure an actors senses.
  *
- * @augments {DocumentSheetV2&HandlebarsApplicationMixin}
  * @param {ActorPF} actor     The Actor instance for which to configure senses
  */
 export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
@@ -136,7 +135,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
    * Save the new vision details for the actor.
    *
    * @internal
-   * @this {DocumentSheetV2&ActorRestDialog}
+   * @this {ActorRestDialog}
    * @param {SubmitEvent} event                The originating form submission event
    * @param {HTMLFormElement} form             The form element that was submitted
    * @param {FormDataExtended} formData        Processed data for the submitted form

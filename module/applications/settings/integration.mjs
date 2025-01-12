@@ -13,8 +13,6 @@ export class IntegrationConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user configure module integration related settings.
- *
- * @augments {AbstractSettingsApplication}
  */
 export class IntegrationConfig extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {

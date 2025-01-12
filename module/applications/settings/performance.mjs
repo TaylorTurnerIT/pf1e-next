@@ -12,8 +12,6 @@ export class PerformanceConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user configure performance-related settings.
- *
- * @augments {AbstractSettingsApplication}
  */
 export class PerformanceConfig extends AbstractSettingsApplication {
   static DEFAULT_OPTIONS = {

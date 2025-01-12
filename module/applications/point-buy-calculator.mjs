@@ -4,15 +4,23 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * An application offering the user an interface to use the point-buy rules
  * described in the Pathfinder CRB to determine their characters ability
  * scores.
- *
- * @augments {DocumentSheetV2&HandlebarsApplicationMixin}
- * @property {number} min                       The minimum value an ability score can be set to.
- * @property {number} max                       The maximum value an ability score can be set to.
- * @property {{key: string, name: string, value: number}[]} abilities  The actors current ability scores.
- * @property {number} spentPoints               The number of points spent on ability scores.
- * @property {ActorPF} actor                    The actor for which the ability scores are being set. Alias for document.
  */
 export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /**
+   * Minimum possible ability score value.
+   */
+  min;
+  /**
+   * Maximum possible ability score value.
+   */
+  max;
+  /**
+   * The actors current ability scores.
+   *
+   * @type {{key: string, name: string, value: number}[]}
+   */
+  abilities;
+
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -135,11 +143,10 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    * Update ability score value display and remaining points on
    * subtract/add operations.
    *
+   * @internal
    * @param event
    * @param target
-   * @static
-   * @internal
-   * @this {PointBuyCalculator&DocumentSheetV2}
+   * @this {PointBuyCalculator}
    * @returns {Promise<void>}
    */
   static async _onAbilityControl(event, target) {
@@ -160,9 +167,8 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   /**
    * Update the actors ability scores based on the current input values.
    *
-   * @static
    * @internal
-   * @this {PointBuyCalculator&DocumentSheetV2}
+   * @this {PointBuyCalculator}
    * @returns {Promise<void>}
    */
   static async _save() {

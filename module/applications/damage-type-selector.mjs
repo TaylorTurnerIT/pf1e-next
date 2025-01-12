@@ -144,7 +144,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * @param event
    * @override
    * @internal
-   * @this {DamageTypeSelector&AbstractListSelector}
+   * @this {DamageTypeSelector}
    * @returns {Promise<void>}
    */
   async _onChangeForm(formConfig, event) {

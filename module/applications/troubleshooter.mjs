@@ -66,7 +66,6 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
-   * @static
    * @param {Event} event - Triggering event
    * @param {Element} button - Source button
    */
@@ -110,7 +109,6 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
-   * @static
    * @param {Event} _event - Triggering event
    */
   static _openHelp(_event) {
@@ -172,9 +170,6 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
-  /**
-   * @static
-   */
   static open() {
     new Troubleshooter().render(true);
   }

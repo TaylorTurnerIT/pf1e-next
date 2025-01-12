@@ -6,10 +6,7 @@ import { ActorSelector } from "module/applications/actor-selector.mjs";
  *
  * This is simplified interface to {@link pf1.applications.ActorSelector}
  *
- * @param {ApplicationRenderOptions&ActorSelectorOptions} options - Options
- * @param {Function<Actor>} [options.filter] - Filtering callback function.
- * @param {Actor[]} [options.actors] - Actor list to choose from.
- * @param {string} [options.selected] - Already selected actor ID.
+ * @param {ActorSelectorOptions} options - Selection options
  * @returns {Promise<string|null>} - Actor ID or null if cancelled.
  */
 export async function getActor(options) {

@@ -158,9 +158,8 @@ export class ChangeLogWindow extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form
-   * @static
    * @internal
-   * @this {ApplicationV2&ChangeLogWindow}
+   * @this {ChangeLogWindow}
    * @returns {Promise<void>}
    */
   static async _updateObject(event, form, formData) {

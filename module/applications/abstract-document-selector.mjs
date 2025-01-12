@@ -4,10 +4,13 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * An abstract class for a document selector application.
  *
  * @abstract
- * @augments {ApplicationV2&HandlebarsApplicationMixin}
- * @property {string} selected - The currently selected document ID
  */
 export class AbstractDocumentSelector extends HandlebarsApplicationMixin(ApplicationV2) {
+  /**
+   * The currently selected document ID
+   */
+  selected;
+
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

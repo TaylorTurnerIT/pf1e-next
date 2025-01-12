@@ -1,9 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
- * An {@link Application} displaying documentation for the Pathfinder 1e system within Foundry.
- *
- * @augments Application
+ * An application for displaying system documentation.
  */
 export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
