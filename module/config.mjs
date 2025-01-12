@@ -805,6 +805,52 @@ export const hauntTemplateLabels = /** @type {const} */ ({
 });
 
 /**
+ * Trap properties with labels
+ */
+export const traps = /** @type {const} */ ({
+  bypass: {
+    lock: "PF1.Trap.Bypass.Lock",
+    hiddenSwitch: "PF1.Trap.Bypass.HiddenSwitch",
+    hiddenLock: "PF1.Trap.Bypass.HiddenLock",
+  },
+  reset: {
+    automatic: "PF1.Trap.Reset.Automatic",
+    manual: "PF1.Trap.Reset.Manual",
+    repair: "PF1.Trap.Reset.Repair",
+  },
+  trigger: {
+    location: "PF1.Trap.Triggers.Location",
+    proximity: "PF1.Trap.Triggers.Proximity",
+    sound: "PF1.Trap.Triggers.Sound",
+    spell: "PF1.Trap.Triggers.Spell",
+    timed: "PF1.Trap.Triggers.Timed",
+    touch: "PF1.Trap.Triggers.Touch",
+    visual: "PF1.Trap.Triggers.Visual",
+  },
+  types: {
+    mechanical: "PF1.Trap.Types.Mechanical",
+    magic: "PF1.Trap.Types.Magic",
+  },
+  vision: {
+    arcaneEye: "PF1.Trap.Vision.ArcaneEye",
+    clairvoyance: "PF1.Trap.Vision.Clairvoyance",
+    trueSeeing: "PF1.Trap.Vision.TrueSeeing",
+  },
+});
+
+/**
+ * Perception Modifiers for Trap's trigger detections
+ */
+export const trapPerceptionModifiers = /** @type {const} */ ({
+  sound: 15,
+  vision: {
+    arcaneEye: 20,
+    clairvoyance: 15,
+    trueSeeing: 30,
+  },
+});
+
+/**
  * The possible options for a creature's flight maneuverability
  */
 export const flyManeuverabilities = /** @type {const} */ ({

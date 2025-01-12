@@ -756,18 +756,6 @@
     },
     "npc": {
       "templates": ["common", "notes", "cr"]
-    },
-    "trap": {
-      "templates": ["notes", "cr"],
-      "details": {
-        "type": "",
-        "perception": 0,
-        "disarm": 0,
-        "trigger": "",
-        "duration": "",
-        "reset": "",
-        "effect": ""
-      }
     }
   },
   "Item": {

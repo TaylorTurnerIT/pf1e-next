@@ -4,28 +4,47 @@
   min-width: 440px;
   min-height: 200px;
 
+  .hd-level {
+    flex: unset;
+  }
+
   form {
     .tab.summary {
-      overflow: hidden scroll;
+      overflow: hidden auto;
       .scrollbar();
 
-      .details {
-        display: flex;
-        flex-flow: row;
-        gap: 3px;
+      :is(input, select) {
+        text-align: center;
+      }
+
+      .usage select {
+        flex: 0 8em;
+      }
+
+      .bypass select {
+        flex: unset;
       }
 
       .effect {
         display: contents;
       }
 
-      .effects {
-        .effect-details {
-          flex: 1;
-          display: flex;
-          flex-flow: row;
-          gap: 3px;
+      .effect-details {
+        gap: 1px 3px;
+
+        .reset {
+          flex: 3;
+          gap: 1px 3px;
+
+          .flexrow {
+            gap: 1px 3px;
+          }
         }
+      }
+
+      .full-width {
+        width: 100%;
+        gap: 1px 3px;
       }
     }
 
@@ -61,8 +80,37 @@
       }
     }
 
+    .item-groups-list {
+      overflow: hidden auto;
+    }
+
     .item-detail.item-type {
       flex: 0 0 100px;
+    }
+
+    .tab.summary .effect,
+    .tab.actor-notes {
+      display: flex;
+      width: 100%;
+      flex-flow: column;
+
+      .editor {
+        --menu-background: rgba(0, 0, 0, 0.1);
+        --color-control-bg: #d9d8c8;
+      }
+    }
+
+    .tab.summary .effect {
+      gap: 0px;
+      max-height: 120px;
+
+      .editor {
+        border: 1px solid;
+        border-top: none;
+        border-bottom-left-radius: 0.3em;
+        border-bottom-right-radius: 0.3em;
+        min-height: 120px;
+      }
     }
   }
 }

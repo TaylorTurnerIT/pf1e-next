@@ -1,65 +1,16 @@
-import { ActorNPCPF } from "./actor-npc.mjs";
+import { ActorPF } from "./actor-pf.mjs";
 import { applyChanges } from "./utils/apply-changes.mjs";
 
-export class ActorTrapPF extends ActorNPCPF {
+export class ActorTrapPF extends ActorPF {
   prepareBaseData() {
     this.changeFlags = {};
     /** @type {Record<string, SourceInfo>} */
     this.sourceInfo = {};
+    this.system.resources ??= {};
 
     // Everything below this is needed for getRollData and ActorPF, but useless for the actor
-    this.system.traits = { size: "med" };
-
-    this.system.abilities = {
-      str: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      dex: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      con: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      int: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      wis: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      cha: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-    };
+    // Necessary shim for action data prep.
+    this.system.abilities = {};
 
     this.system.attributes = {
       attack: { general: 0, shared: 0 },
@@ -68,17 +19,12 @@ export class ActorTrapPF extends ActorNPCPF {
     };
 
     this.system.skills ??= {};
-
-    //  Init resources structure
-    this.system.resources ??= {};
   }
 
   /**
    * @override
    */
   prepareDerivedData() {
-    this.system.details.cr.total = this.system.details.cr.base;
-
     for (const item of this.items) {
       item._prepareDependentData(false);
       this.updateItemResources(item);
@@ -109,12 +55,14 @@ export class ActorTrapPF extends ActorNPCPF {
    */
   refreshDerivedData() {}
 
-  /**
-   * Needed to prevent unnecessary behavior in ActorPF
-   *
-   * @override
-   */
-  _resetInherentTotals() {}
+  _prepareCR() {
+    // Reset CR
+    this.system.cr.total = this.system.cr.base;
+
+    // Reset experience value
+    const newXP = pf1.utils.CR.getXP(this.system.cr.total);
+    foundry.utils.setProperty(this.system, "xp.value", newXP);
+  }
 
   /** @inheritDoc */
   _prepareTypeChanges(changes) {
@@ -179,5 +127,56 @@ export class ActorTrapPF extends ActorNPCPF {
     }
 
     return result;
+  }
+
+  /**
+   * Get the perception modifier for the trap to detect triggers
+   *
+   * @returns {number} The perception modifier for the trap
+   */
+  getPerceptionModifier() {
+    const triggerType = this.system.trigger.type;
+    const visionType = this.system.trigger.vision;
+
+    if (triggerType !== "visual") return pf1.config.trapPerceptionModifiers[triggerType] ?? 0;
+    else return pf1.config.trapPerceptionModifiers.vision[visionType] ?? 0;
+  }
+
+  /**
+   * Roll a perception check for the trap
+   *
+   * @param {object} options Options for the roll
+   * @returns {Promise<void>}
+   * @async
+   */
+  async rollPerception(options = {}) {
+    if (!this.isOwner) {
+      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+    }
+
+    const rollData = this.getRollData();
+    const token = options.token ?? this.token;
+
+    // Add metadata about the skill
+    const metadata = { rank: 0 };
+
+    const rollOptions = {
+      ...options,
+      parts: [`(${this.getPerceptionModifier()})[${game.i18n.localize("PF1.SkillPer")}]`],
+      rollData,
+      flavor: game.i18n.format("PF1.SkillCheck", { skill: game.i18n.localize("PF1.SkillPer") }),
+      // chatTemplateData: { properties: props },
+      compendium: { entry: pf1.config.skillCompendiumEntries["per"], type: "JournalEntry" },
+      subject: { skill: "per" },
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      messageData: {
+        system: {
+          subject: { skill: "per" },
+          config: metadata,
+        },
+      },
+    };
+
+    await pf1.dice.d20Roll(rollOptions);
   }
 }

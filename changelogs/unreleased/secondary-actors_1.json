@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ _Haunt_, _Trap_, and _Vehicle_ actors now use data models and their data structures were partially revamped.",
+  "type": "API",
+  "issue": "3175, 3176"
+}

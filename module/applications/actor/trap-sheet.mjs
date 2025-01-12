@@ -1,4 +1,4 @@
-import { ActorSheetPFNPC } from "./npc-sheet.mjs";
+import { ActorSheetPF } from "./actor-sheet.mjs";
 
 /**
  * An Actor sheet for Vehicle type characters in the game system.
@@ -6,19 +6,19 @@ import { ActorSheetPFNPC } from "./npc-sheet.mjs";
  *
  * @type {ActorSheetPF}
  */
-export class ActorSheetPFTrap extends ActorSheetPFNPC {
+export class ActorSheetPFTrap extends ActorSheetPF {
   /**
    * Define default rendering options for the NPC sheet
    *
-   * @returns {object}
+   * @returns {object} The default rendering options
    */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
       ...options,
       classes: [...options.classes, "trap"],
-      width: 500,
-      height: 560,
+      width: 600,
+      height: 700,
       tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary" }],
       scrollY: [".tab.summary"],
     };
@@ -42,45 +42,64 @@ export class ActorSheetPFTrap extends ActorSheetPFNPC {
 
   /**
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
+   *
+   * @override
+   * @returns {Promise<object>} The data object to render the sheet with
    */
   async getData() {
     const isOwner = this.document.isOwner;
-    const data = {
+    const context = {
       owner: isOwner,
+      system: this.actor.system,
       limited: this.document.limited,
       editable: this.isEditable,
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
-      system: this.document.system,
       hasHD: false,
+      fields: this.actor.system.schema.fields,
+      rollData: this.actor.getRollData(),
+      perception: this.actor.getPerceptionModifier(),
     };
 
     // Challenge Rating
-    data.labels = {
-      cr: pf1.utils.CR.fromNumber(data.system.details.cr.total),
+    context.labels = {
+      cr: pf1.utils.CR.fromNumber(context.system.cr.total),
     };
 
-    const notes = data.system.details?.notes?.value ?? "";
-    data.notesHTML = notes
-      ? await TextEditor.enrichHTML(notes, {
-          secrets: isOwner,
-          rollData: data.rollData,
-          relativeTo: this.actor,
-        })
-      : null;
+    // Trigger info
+    if (["proximity", "visual", "timed"].includes(context.system.trigger.type)) {
+      context.hasTriggerRange = true;
+
+      if (context.system.trigger.type === "timed") context.hasTriggerTime = true;
+    }
+    context.hasPerceptionTrigger = ["sound", "visual"].includes(context.system.trigger.type);
+
+    // Enrich effects and notes
+    const enrichHTMLOptions = {
+      secrets: isOwner,
+      rollData: context.rollData,
+      relativeTo: this.actor,
+    };
+    const effect = context.system.details?.effect;
+    const pEffect = effect ? pf1.utils.enrichHTMLUnrolled(effect, enrichHTMLOptions) : Promise.resolve();
+    pEffect.then((html) => (context.effectHTML = html));
+    const notes = context.system.details?.notes;
+    const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
+    pNotes.then((html) => (context.notesHTML = html));
+    await Promise.all([pEffect, pNotes]);
 
     // The Actor and its Items
-    data.actor = this.actor;
-    data.token = this.token;
-    data.items = this.document.items
+    context.actor = this.actor;
+    context.token = this.token;
+    context.items = this.document.items
       .map((item) => this._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     // Prepare owned items
-    this._prepareItems(data);
+    this._prepareItems(context);
 
-    return data;
+    return context;
   }
 
   /**
@@ -88,6 +107,8 @@ export class ActorSheetPFTrap extends ActorSheetPFNPC {
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
+   * @override
+   * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
     /** @type {pf1.documents.actor.ActorTrapPF} */
@@ -108,14 +129,14 @@ export class ActorSheetPFTrap extends ActorSheetPFNPC {
     let notes;
 
     const re = /^(?<id>[\w-]+)(?:\.(?<detail>.*))?$/.exec(fullId);
-    const { id, detail } = re?.groups ?? {};
+    const { id } = re?.groups ?? {};
 
     switch (id) {
       case "detect":
-        paths.push({ path: "@details.perception", value: lazy.rollData.details.perception });
+        paths.push({ path: "@perception", value: lazy.rollData.perception });
         break;
       case "disarm":
-        paths.push({ path: "@details.disarm", value: lazy.rollData.details.disarm });
+        paths.push({ path: "@disarm", value: lazy.rollData.disarm });
         break;
       default:
         return super._getTooltipContext(fullId, context);
@@ -134,9 +155,59 @@ export class ActorSheetPFTrap extends ActorSheetPFNPC {
   /* -------------------------------------------- */
 
   /**
+   * Activate event listeners using the prepared sheet HTML
+   *
+   * @param {JQuery<HTMLElement>} jq   The prepared HTML object ready to be rendered into the DOM
+   */
+  activateListeners(jq) {
+    super.activateListeners(jq);
+
+    /** @type {Document} */
+    const html = jq[0];
+
+    // Adjust CR
+    html.querySelector("span.cr-input")?.addEventListener("click", (event) => {
+      this._onSpanTextInput(event, this._adjustCR.bind(this));
+    });
+
+    html.querySelector(".trigger .rollable[data-dtype='per']")?.addEventListener("click", (ev) => {
+      ev.preventDefault();
+
+      this.actor.rollPerception({ token: this.token });
+    });
+  }
+
+  /**
+   * Adjust the CR of the trap
+   *
+   * @param {Event} event   The originating click event
+   */
+  async _adjustCR(event) {
+    event.preventDefault();
+    const el = event.currentTarget;
+
+    const value = pf1.utils.CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
+    const name = el.getAttribute("name");
+    let updateData;
+    if (name) {
+      updateData = { [name]: value };
+    }
+
+    // Update on lose focus
+    if (event.originalEvent instanceof MouseEvent) {
+      el.addEventListener("pointerleave", async (ev) => this._updateObject(event, this._getSubmitData(updateData)), {
+        //passive: true, // Causes Foundry to error
+        once: true,
+      });
+    } else {
+      this._updateObject(event, this._getSubmitData(updateData));
+    }
+  }
+
+  /**
    * Organize and classify Owned Items - We just need attacks
    *
-   * @param context
+   * @param {object} context The rendering context
    * @private
    * @override
    */
@@ -157,5 +228,19 @@ export class ActorSheetPFTrap extends ActorSheetPFNPC {
     }
 
     context.attacks = attackSections;
+  }
+
+  _updateObject(event, formData) {
+    formData = foundry.utils.expandObject(formData);
+
+    // Convert distances back to backend imperial format
+    if (formData.system.trigger.value && ["proximity", "visual"].includes(this.actor.system.trigger.type)) {
+      const value = formData.system.trigger.value;
+      if (Number.isFinite(value)) {
+        formData.system.trigger.value = pf1.utils.convertDistanceBack(value)[0];
+      }
+    }
+
+    return super._updateObject(event, formData);
   }
 }

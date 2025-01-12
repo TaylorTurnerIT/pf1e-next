@@ -116,8 +116,9 @@ Hooks.once("init", function () {
     trap: documents.actor.ActorTrapPF,
     vehicle: documents.actor.ActorVehiclePF,
   };
-  CONFIG.Actor.dataModels.vehicle = models.actor.VehicleModel;
   CONFIG.Actor.dataModels.haunt = models.actor.HauntModel;
+  CONFIG.Actor.dataModels.trap = models.actor.TrapModel;
+  CONFIG.Actor.dataModels.vehicle = models.actor.VehicleModel;
 
   CONFIG.Item.documentClass = ItemPFProxy;
   CONFIG.Item.documentClasses = {
@@ -423,6 +424,7 @@ Hooks.once("i18nInit", function () {
     "woundThresholdConditions",
     "changeFlags",
     "hauntTemplateLabels",
+    "traps",
   ];
 
   // Localize pf1.const objects

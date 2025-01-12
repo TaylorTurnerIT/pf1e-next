@@ -1745,11 +1745,55 @@
     },
 
     "Trap": {
-      "Type": "Type",
-      "PerceptionDC": "Perception DC",
-      "DisableDeviceDC": "Disable Device DC",
-      "EffectsDetails": "Effects",
-      "Trigger": "Trigger"
+      "Labels": {
+        "Bypass": "Bypass",
+        "DisableDeviceDC": "Disable Device DC",
+        "EffectsDetails": "Effects",
+        "PerceptionDC": "Perception DC"
+      },
+      "Tooltips": {
+        "Bypass": "Bypass Type",
+        "Reset": {
+          "Period": "Reset Period",
+          "Time": "Reset Time",
+          "Type": "Reset Type"
+        },
+        "Trigger": {
+          "Period": "Trigger Period",
+          "Range": "Trigger Range",
+          "Time": "Trigger Time",
+          "Type": "Trigger Type"
+        },
+        "Vision": "Vision Type"
+      },
+      "Bypass": {
+        "HiddenLock": "Hidden Lock",
+        "HiddenSwitch": "Hidden Switch",
+        "Lock": "Lock"
+      },
+      "Reset": {
+        "Automatic": "Automatic",
+        "Manual": "Manual",
+        "Repair": "Repair"
+      },
+      "Triggers": {
+        "Location": "Location",
+        "Proximity": "Proximity",
+        "Sound": "Sound",
+        "Spell": "Spell",
+        "Timed": "Timed",
+        "Touch": "Touch",
+        "Visual": "Visual"
+      },
+      "Types": {
+        "Magic": "Magic",
+        "Mechanical": "Mechanical"
+      },
+      "Vision": {
+        "ArcaneEye": "Arcane Eye",
+        "Clairvoyance": "Clairvoyance",
+        "TrueSeeing": "True Seeing"
+      }
     },
     "Vehicles": {
       "Space": {
