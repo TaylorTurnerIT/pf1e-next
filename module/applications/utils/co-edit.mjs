@@ -74,7 +74,6 @@ export function restoreEditState(sheet, context) {
   // Re-instate data from in-progress edits
   for (const [path, text] of Object.entries(sheet._activeEdits)) {
     if (!text) continue;
-    console.log("PF1 | Restoring edit state to", path);
     if (text !== foundry.utils.getProperty(context, path)) {
       foundry.utils.setProperty(context, path, text);
       foundry.utils.setProperty(editorToggledState, path, false);
