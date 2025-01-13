@@ -3729,7 +3729,6 @@ export class ActorPF extends ActorBasePF {
       return;
     }
 
-    const actorType = { character: "pc", npc: "npc" }[this.type];
     const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
       hp = !useWoundsAndVigor ? this.system.attributes.hp : this.system.attributes.vigor;
     // Cancel if no health data is found
@@ -3841,6 +3840,12 @@ export class ActorPF extends ActorBasePF {
     if (value == 0 || !Number.isFinite(value)) {
       console.warn("Attempting to apply 0 damage.");
       return false;
+    }
+
+    // HACK: Infer nonlethal
+    if (options.instances?.length && options.asNonlethal === undefined) {
+      options.asNonlethal = options.instances.every((t) => t.types.has("nonlethal"));
+      if (options.asNonlethal) console.debug("PF1 | Damage inferred as nonlethal");
     }
 
     // Apply defaults

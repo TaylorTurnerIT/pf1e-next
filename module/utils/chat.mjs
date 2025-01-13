@@ -426,7 +426,7 @@ export async function onButton(cm, event) {
 
   switch (buttonActionId) {
     case "applyDamage": {
-      let asNonlethal = false;
+      let asNonlethal;
       if (button.dataset.tags?.split(" ").includes("nonlethal")) asNonlethal = true;
 
       const value = parseInt(button.dataset.value);
