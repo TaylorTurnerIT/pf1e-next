@@ -315,7 +315,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       res.active = false;
       res.typeIds = [res.type0?.id, res.type1?.id].filter((t) => t);
       res.enabled = true;
-      if (!res.custom && knownTypes.size) {
+      res.hasGeneric = res.isDR && (res.typeIds.length === 0 || res.typeIds.includes(""));
+      if (!res.custom && knownTypes.size && !res.hasGeneric) {
         res.enabled = res.typeIds.some((t) => knownTypes.has(t));
       }
     };

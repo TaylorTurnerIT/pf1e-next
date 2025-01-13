@@ -3649,7 +3649,7 @@ export class ActorPF extends ActorBasePF {
       return {
         type0: { name: type },
         amount,
-        label: format(amount, type || "-"),
+        label: format(amount, type || "–"),
         isDR,
         isER,
         custom: true,
