@@ -287,6 +287,9 @@ export class DamageResistanceSelector extends AbstractListSelector {
         value.types[1] = "";
       }
 
+      // Clear out empty choices
+      value.types = value.types.filter((v) => v);
+
       // Convert from string key to boolean value
       value.operator = String(value.operator).toLowerCase() === "true";
       return value;
