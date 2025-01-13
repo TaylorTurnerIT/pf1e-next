@@ -660,29 +660,64 @@ export function calculateRange(formula, type = "ft", rollData = {}) {
  * @internal
  * @param {object} [options] - Additional options
  * @param {boolean} [options.renderOnly=false] - If false, actors are reset also.
- * @param {boolean} [options.renderForEveryone=false] - If true, other players are told to re-render, too.
+ * @param {boolean} [options.renderForEveryone=false] - Deprecated. If true, other players are told to re-render, too.
  */
 export function refreshActors({ renderOnly = false, renderForEveryone = false } = {}) {
-  const resetOrRender = async (actor) => {
-    if (!actor) return;
-    if (!renderOnly) actor.reset();
-    actor.render(true);
-  };
-
   // Reset base actors
-  game.actors.forEach(resetOrRender);
+  if (!renderOnly) {
+    game.actors.forEach((a) => a.reset());
 
-  // Reset unlinked actors in all scenes
-  game.scenes.forEach((scene) =>
-    scene.tokens
-      .filter((t) => t.actor && !t.isLinked)
-      .map((t) => t.actor)
-      .forEach(resetOrRender)
-  );
+    // Reset unlinked actors in all scenes
+    game.scenes.forEach((scene) =>
+      scene.tokens
+        .filter((t) => t.actor && !t.isLinked)
+        .map((t) => t.actor)
+        .forEach((a) => a.reset())
+    );
+  }
+
+  // Render system sheets. Doesn't matter if this renders more than necessary
+  pf1.utils.renderApplications({ systemOnly: true });
 
   if (renderForEveryone) {
+    foundry.utils.logCompatibilityWarning(
+      "pf1.utils.refreshActors() renderForEveryone option is deprecated with no replacement.",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
     game.socket.emit("pf1", "refreshActorSheets");
   }
+}
+
+/**
+ * Re-render all open applications. Optionally limiting to just the the system apps.
+ *
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.systemOnly=false] - Render only system apps.
+ * @param {boolean} [options.force] - Force render
+ */
+export async function renderApplications({ systemOnly = false, force } = {}) {
+  const applications = [];
+  for (const app of Object.values(ui.windows)) {
+    if (systemOnly && !app.options.classes.includes("pf1")) continue;
+    applications.push(app);
+  }
+  for (const app of foundry.applications.instances.values()) {
+    if (systemOnly && !app.options.classes.includes("pf1-v2")) continue;
+    applications.push(app);
+  }
+
+  applications.sort((a, b) => a.position.zIndex - b.position.zIndex);
+
+  for (const app of applications) {
+    if (app.minimized) continue;
+    app.render(force, { zIndex: app.position.zIndex });
+  }
+
+  console.debug("PF1 |", applications.length, "application(s) re-rendered");
 }
 
 /**
@@ -703,7 +738,7 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
       (action && app instanceof pf1.applications.component.ItemActionSheet)
     ) {
       if (reset && app.object instanceof Document) app.object.reset();
-      else app.render();
+      app.render();
     }
   });
 }

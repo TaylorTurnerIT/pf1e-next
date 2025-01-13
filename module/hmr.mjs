@@ -1,23 +1,5 @@
 // This if enables following code to be tree-shaken away when not using the development server
 if (import.meta.hot) {
-  /**
-   * Rerender all open applications that are part of the PF1 system.
-   */
-  const renderSystemApplications = () => {
-    const applications = [];
-    for (const app of Object.values(ui.windows)) {
-      if (!app.options.classes.includes("pf1")) continue;
-      applications.push(app);
-    }
-    for (const app of foundry.applications.instances.values()) {
-      if (!app.options.classes.includes("pf1-v2")) continue;
-      applications.push(app);
-    }
-
-    applications.sort((a, b) => a.position.zIndex - b.position.zIndex);
-    applications.forEach((app) => app.render());
-  };
-
   // Handle hot reloading of handlebars templates
   import.meta.hot.on("hotHandle:update", async ({ updates }) => {
     console.debug(`PF1 | Received hot reload data for ${updates.length} template(s).`);
@@ -26,7 +8,8 @@ if (import.meta.hot) {
       Handlebars.registerPartial(file, compiled);
       console.log(`PF1 | Compiled template: ${file}`);
     }
-    renderSystemApplications();
+
+    pf1.utils.renderApplications({ systemOnly: true });
   });
 
   /**
@@ -59,7 +42,7 @@ if (import.meta.hot) {
         applyTranslation(languageData.content, true);
       }
 
-      renderSystemApplications();
+      pf1.utils.renderApplications({ systemOnly: true });
     }
   );
 
