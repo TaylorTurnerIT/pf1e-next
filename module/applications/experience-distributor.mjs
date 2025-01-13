@@ -298,7 +298,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
   static getActorData(actor) {
     if (!(actor instanceof Actor)) return null;
 
-    const xp = actor.system.details?.xp?.value ?? 0;
+    const xp = pf1.utils.CR.getXP(actor.getCR?.() ?? 0);
 
     return {
       id: foundry.utils.randomID(16),

@@ -179,4 +179,13 @@ export class ActorTrapPF extends ActorPF {
 
     await pf1.dice.d20Roll(rollOptions);
   }
+
+  /**
+   * Get challenge rating.
+   *
+   * @returns {number} - CR
+   */
+  getCR() {
+    return this.system.cr?.total ?? 0;
+  }
 }
