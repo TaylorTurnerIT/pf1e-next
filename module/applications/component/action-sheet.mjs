@@ -530,13 +530,9 @@ export class ItemActionSheet extends FormApplication {
     event.preventDefault();
     const elem = event.currentTarget;
 
-    console.log(elem);
-
     // Check for normal damage part
     const damageIndex = Number(elem.closest(".damage-part")?.dataset.damagePart);
     const damagePart = elem.closest(".damage")?.dataset.key;
-
-    console.log(damagePart, damageIndex);
 
     if (damageIndex >= 0 && damagePart) {
       const app = new pf1.applications.DamageTypeSelector(
@@ -568,7 +564,6 @@ export class ItemActionSheet extends FormApplication {
 
     const app = new pf1.applications.DamageTypeSelector(modifier, "damageType", modifier.damageType, {
       updateCallback: (update) => {
-        console.log(update, modifier);
         modifier.update({ damageType: update });
       },
     });
