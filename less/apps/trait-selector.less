@@ -47,10 +47,19 @@
             align-items: center;
             gap: 0.3em;
 
+            // Undo generic system styling
+            text-decoration: none;
+
             > span {
               background-color: rgba(0, 0, 0, 0.05);
               border-radius: 5px;
-              padding: 0 5px;
+              //padding: 0 5px;
+            }
+
+            &[data-action] {
+              > span {
+                text-decoration: underline;
+              }
             }
 
             > i {

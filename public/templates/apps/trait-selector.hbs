@@ -21,10 +21,10 @@
       <ul class="custom-tag-list">
         {{#each custom}}
           <li class="custom-tag" data-custom-tag="{{this}}">
-            <a data-custom-tag="{{this}}" {{#if editable}}data-action="delete"{{/if}}>
+            <a data-custom-tag="{{this}}" {{#if @root.editable}}data-action="delete"{{/if}}>
               <span>{{this}}</span>
-              {{#if editable}}
-              <i class="fa-solid fa-delete-left"></i>
+              {{#if @root.editable}}
+              <i class="fa-solid fa-delete-left" inert></i>
               {{/if}}
             </a>
           </li>
