@@ -3406,7 +3406,7 @@ function _migrateActorUnusedData(actor, updateData) {
     updateData["system.attributes.-=conditions"] = null;
   }
 
-  if (actor.system.details.level !== undefined) {
+  if (actor.system.details?.level !== undefined) {
     updateData["system.details.-=level"] = null;
   }
 }
