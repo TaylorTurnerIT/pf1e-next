@@ -1953,6 +1953,10 @@ export class ItemPF extends ItemBasePF {
       }
     }
 
+    // Add caster level
+    // TODO: Replace with associated class level if higher?
+    result.cl = result.item?.cl;
+
     this._addTypeRollData(result);
 
     if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);

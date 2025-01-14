@@ -1,0 +1,5 @@
+{
+  "message": "Short, Medium and Long ranges are now available for non-spells and relies on item caster level, buff level, or associated class level depending on the item.",
+  "type": "Changelog",
+  "issue": "766"
+}

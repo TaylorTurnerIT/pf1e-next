@@ -2131,6 +2131,7 @@
     "CMD": "Combat Maneuver Defense",
     "Untrained": "Untrained",
     "Range": "Range",
+    "RangeFormat": "{distance} {units}",
     "MinRange": "Minimum Range",
     "RangeNote": "Range: {distance} {units}",
     "MaxRangeNote": "Max range: {distance} {units}",

@@ -69,6 +69,12 @@ export class ItemFeatPF extends ItemPF {
   }
 
   /** @inheritDoc */
+  _addTypeRollData(result) {
+    // Add fake CL based on associated class level or HD
+    result.cl = result.class?.level || result.attributes?.hd?.total;
+  }
+
+  /** @inheritDoc */
   getTypeChatData(data, labels, props, rollData) {
     super.getTypeChatData(data, labels, props, rollData);
     // Add ability type label

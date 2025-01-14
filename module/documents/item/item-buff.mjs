@@ -189,6 +189,12 @@ export class ItemBuffPF extends ItemPF {
     return labels;
   }
 
+  /** @inheritDoc */
+  _addTypeRollData(result) {
+    // Add fake CL based on buff level
+    result.cl = result.item.level;
+  }
+
   /**
    * @inheritDoc
    */

@@ -182,11 +182,6 @@ export class ItemActionSheet extends FormApplication {
     // Add distance units
     context.distanceUnits = foundry.utils.deepClone(pf1.config.distanceUnits);
     delete context.distanceUnits.none; // same as empty selection
-    if (item.type !== "spell") {
-      for (const d of ["close", "medium", "long"]) {
-        delete context.distanceUnits[d];
-      }
-    }
     // Set whether to show minimum range input
     context.minRangeAvailable = ["reach", "ft", "mi", "seeText"].includes(action.range.units);
 

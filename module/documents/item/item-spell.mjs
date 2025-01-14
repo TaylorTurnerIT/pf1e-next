@@ -649,19 +649,11 @@ export class ItemSpellPF extends ItemPF {
     // Adjust all actions
     for (const action of itemData.system.actions) {
       // Convert ranges
+      // Special handling for potions
       if (isPotion && defaultAction === action) {
-        // Special handling for potions
+        // BUG: This is wrong for oils
         action.range.units = "personal";
         delete action.range.value;
-      } else {
-        // Convert spell-only ranges
-        if (["close", "medium", "long"].includes(action.range?.units)) {
-          // TODO: These should only replace @cl with @item.level instead of pre-resolving the scaling formula
-          const rlabel = pf1.config.distanceUnits[action.range.units];
-          const rvalue = RollPF.safeRollSync(pf1.config.spellRangeFormulas[action.range.units], rollData).total ?? 0;
-          action.range.value = `${rvalue}[${rlabel}]`;
-          action.range.units = "ft";
-        }
       }
 
       // Convert template

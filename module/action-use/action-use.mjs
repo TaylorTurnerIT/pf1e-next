@@ -1109,11 +1109,15 @@ export class ActionUse {
       if (range != null) {
         this.shared.templateData.range = range;
         const usystem = pf1.utils.getDistanceSystem();
-        this.shared.templateData.rangeLabel = usystem === "metric" ? `${range} m` : `${range} ft.`;
+        const isMetric = usystem === "metric";
+        const units = isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
 
         const rangeUnits = this.shared.action.range.units;
         if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
           this.shared.templateData.rangeLabel = pf1.config.distanceUnits[rangeUnits];
+          this.shared.templateData.rangeLabel += ` (${game.i18n.format("PF1.RangeFormat", { distance: range, units })})`;
+        } else {
+          this.shared.templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: range, units });
         }
       }
     }
