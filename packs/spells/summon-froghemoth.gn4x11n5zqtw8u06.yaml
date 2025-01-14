@@ -26,8 +26,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as summon nature's ally IX, except you summon a
-      froghemoth (<i>Bestiary</i> 136).</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.Item.x6y3kyvxf8s31jhy], except you summon a
+      froghemoth (<em>Bestiary</em> 136).</p>
   learnedAt:
     class:
       druid: 9

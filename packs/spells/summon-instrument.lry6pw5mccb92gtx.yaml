@@ -14,6 +14,7 @@ system:
           cost: 3
           type: action
       duration:
+        dismiss: true
         units: minute
         value: '@cl'
       effect: one summoned handheld musical instrument

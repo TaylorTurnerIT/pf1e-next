@@ -14,6 +14,7 @@ system:
           cost: 3
           type: action
       duration:
+        dismiss: true
         units: round
         value: '@cl'
       effect: one summoned creature
@@ -28,10 +29,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster I},
-      except that you can summon one creature from the 5th-level list, 1d3
-      creatures of the same kind from the 4th-level list, or 1d4+1 creatures of
-      the same kind from a lower-level list.</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except that you can
+      summon one creature from the 5th-level list, 1d3 creatures of the same
+      kind from the 4th-level list, or 1d4+1 creatures of the same kind from a
+      lower-level list.</p>
   learnedAt:
     class:
       arcanist: 5

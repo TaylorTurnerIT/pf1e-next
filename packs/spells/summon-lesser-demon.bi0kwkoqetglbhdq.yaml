@@ -29,11 +29,11 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster}, except
-      it allows you to summon a single brimorak (<em>Lords of Chaos</em> 56),
-      one incubus (<em>Bestiary 3</em> 73), one thoxel demon (see page 86), [[/r
-      1d3]] schir demons (<em>Bestiary 3</em> 74), or [[/r 1d4+1]] vermlek
-      demons (<em>Lords of Chaos</em> 54).</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it allows you
+      to summon a single brimorak (<em>Lords of Chaos</em> 56), one incubus
+      (<em>Bestiary 3</em> 73), one thoxel demon (see page 86), [[/r 1d3]] schir
+      demons (<em>Bestiary 3</em> 74), or [[/r 1d4+1]] vermlek demons (<em>Lords
+      of Chaos</em> 54).</p>
   descriptors:
     - chaotic
     - evil

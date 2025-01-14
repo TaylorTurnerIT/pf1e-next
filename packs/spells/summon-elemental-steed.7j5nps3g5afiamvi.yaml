@@ -15,6 +15,7 @@ system:
           cost: 10
           type: minute
       duration:
+        dismiss: true
         units: minute
         value: 10 * @cl
       effect: one chariot

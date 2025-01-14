@@ -29,10 +29,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster}, except
-      it allows you to summon a single coloxus (Pathfinder RPG Bestiary 3 pg.
-      72), an omox demon (Pathfinder RPG Bestiary 2 pg. 79), or [[/r 1d3]]
-      kalavakus demons (Bestiary 2 pg. 78).</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it allows you
+      to summon a single coloxus (Pathfinder RPG Bestiary 3 pg. 72), an omox
+      demon (Pathfinder RPG Bestiary 2 pg. 79), or [[/r 1d3]] kalavakus demons
+      (Bestiary 2 pg. 78).</p>
   descriptors:
     - chaotic
     - evil

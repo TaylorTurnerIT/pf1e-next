@@ -28,8 +28,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster}, except
-      it summons a single derghodaemon.</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it summons a
+      single derghodaemon.</p>
   descriptors:
     - evil
   learnedAt:

@@ -14,6 +14,7 @@ system:
           cost: 3
           type: action
       duration:
+        dismiss: true
         units: round
         value: '@cl'
       effect: one summoned creature
@@ -27,9 +28,8 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok]{summon nature's ally
-      I}, except that you summon one 2nd-level creature or 1d3 1st-level
-      creatures of the same kind.</p>
+      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok], except that you summon
+      one 2nd-level creature or 1d3 1st-level creatures of the same kind.</p>
   learnedAt:
     class:
       druid: 2

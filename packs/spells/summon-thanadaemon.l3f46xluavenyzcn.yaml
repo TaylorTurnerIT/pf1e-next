@@ -28,10 +28,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster}, except
-      it summons a single thanadaemon. You can only use this spell in an area
-      with enough open water to accommodate the daemon's skiff, or when on the
-      Astral Plane or Ethereal Plane.</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it summons a
+      single thanadaemon. You can only use this spell in an area with enough
+      open water to accommodate the daemon's skiff, or when on the Astral Plane
+      or Ethereal Plane.</p>
   descriptors:
     - evil
   learnedAt:

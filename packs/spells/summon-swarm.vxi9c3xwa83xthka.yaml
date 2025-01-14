@@ -15,6 +15,7 @@ system:
           type: action
       duration:
         concentration: true
+        dismiss: true
         units: spec
         value: concentration + 2 rounds
       effect: one swarm of bats, rats, or spiders

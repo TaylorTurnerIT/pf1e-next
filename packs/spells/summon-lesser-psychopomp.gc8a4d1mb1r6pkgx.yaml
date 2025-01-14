@@ -29,10 +29,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster}, except
-      that it summons [[/r 1d3]] esobok psychopomps or [[/r 1d4+1]] nosoi
-      psychopomps. Esobok psychopomps are detailed on page 84. Nosoi psychopomps
-      are detailed on page 220 of <em>Pathfinder RPG Bestiary 4</em>.</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except that it summons
+      [[/r 1d3]] esobok psychopomps or [[/r 1d4+1]] nosoi psychopomps. Esobok
+      psychopomps are detailed on page 84. Nosoi psychopomps are detailed on
+      page 220 of <em>Pathfinder RPG Bestiary 4</em>.</p>
   learnedAt:
     class:
       arcanist: 5

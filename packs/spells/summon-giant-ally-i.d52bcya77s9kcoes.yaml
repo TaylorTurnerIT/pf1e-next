@@ -28,7 +28,8 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as summon nature's ally VI, except its casting
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.Item.jktwukpp2lhxvs0a], except its casting
       time is shorter and you can summon one cave, hill, marsh, river, slag,
       stone, or wood giant.</p>
   descriptors:

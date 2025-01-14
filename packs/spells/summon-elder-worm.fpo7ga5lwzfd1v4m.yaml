@@ -26,8 +26,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as summon nature's ally VIII, except you summon a
-      purple worm with the giant creature simple template (<i>Bestiary</i>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.Item.lnpyf5gwn8m21y02], except you summon a
+      purple worm with the giant creature simple template (<em>Bestiary</em>
       295).</p>
   learnedAt:
     class:

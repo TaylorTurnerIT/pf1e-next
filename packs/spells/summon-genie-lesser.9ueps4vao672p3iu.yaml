@@ -29,8 +29,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju]{summon monster I},
-      except you can summon one janni.</p>
+      @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except you can summon
+      one janni.</p>
   learnedAt:
     class:
       arcanist: 4

@@ -14,6 +14,7 @@ system:
           cost: 2
           type: action
       duration:
+        dismiss: true
         units: round
         value: '@cl'
       effect: two summoned ancestor spirits

@@ -27,10 +27,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions like
-      @Compendium[pf1.spells.ViSMOM9zfKVQLvCQ]{summon barghest I}, save that it
-      can summon 1 greater barghest or 1d3 normal barghests with 2 growth points
-      each.</p>
+      <p>This spell functions like @Compendium[pf1.spells.ViSMOM9zfKVQLvCQ],
+      save that it can summon 1 greater barghest or 1d3 normal barghests with 2
+      growth points each.</p>
   descriptors:
     - evil
   learnedAt:

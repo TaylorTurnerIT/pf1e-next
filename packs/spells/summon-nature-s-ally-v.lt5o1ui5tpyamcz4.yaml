@@ -14,6 +14,7 @@ system:
           cost: 3
           type: action
       duration:
+        dismiss: true
         units: round
         value: '@cl'
       effect: one summoned creature
@@ -27,10 +28,9 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok]{summon nature's ally
-      I}, except that you can summon one 5th-level creature, 1d3 4th-level
-      creatures of the same kind, or 1d4+1 lower-level creatures of the same
-      kind.</p>
+      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok], except that you can
+      summon one 5th-level creature, 1d3 4th-level creatures of the same kind,
+      or 1d4+1 lower-level creatures of the same kind.</p>
   descriptors:
     - see text
   learnedAt:

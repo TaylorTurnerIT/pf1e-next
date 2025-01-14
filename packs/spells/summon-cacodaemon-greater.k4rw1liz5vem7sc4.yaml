@@ -28,8 +28,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @UUID[Compendium.pf1.spells.Item.qieqx88wbae5wgpx]{summon cacodaemon},
-      except it summons [[/r 1d4+1]] cacodaemons.</p>
+      @UUID[Compendium.pf1.spells.Item.qieqx88wbae5wgpx], except it summons [[/r
+      1d4+1]] cacodaemons.</p>
   descriptors:
     - evil
   learnedAt:

@@ -28,10 +28,10 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok]{summon nature's ally
-      I}, except you can summon 1d3 Tiny or smaller animals, such as bats,
-      lizards, monkeys, rats, ravens, toads, or weasels. The summoned animals
-      must all be the same type of creature.</p>
+      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok], except you can summon
+      1d3 Tiny or smaller animals, such as bats, lizards, monkeys, rats, ravens,
+      toads, or weasels. The summoned animals must all be the same type of
+      creature.</p>
   learnedAt:
     class:
       druid: 1

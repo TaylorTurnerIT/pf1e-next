@@ -14,6 +14,7 @@ system:
           cost: 3
           type: action
       duration:
+        dismiss: true
         units: round
         value: '@cl'
       effect: 1d4+1 lesser host devils or 1 greater host devil
@@ -28,11 +29,10 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @UUID[Compendium.pf1.spells.Item.hd7ukybisvv7j5r6]{summon monster V}, save
-      that it can only be used to summon host devils. These noxious flying
-      devils, known also as gaavs and magaavs, are detailed on page 58 of
-      <em>Pathfinder Campaign Setting: Princes of Darkness, Book of the Damned,
-      Vol. 1</em>.</p>
+      @UUID[Compendium.pf1.spells.Item.hd7ukybisvv7j5r6], save that it can only
+      be used to summon host devils. These noxious flying devils, known also as
+      gaavs and magaavs, are detailed on page 58 of <em>Pathfinder Campaign
+      Setting: Princes of Darkness, Book of the Damned, Vol. 1</em>.</p>
   descriptors:
     - evil
     - lawful
