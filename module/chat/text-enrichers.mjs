@@ -122,6 +122,7 @@ export class PF1TextEnricher {
  */
 function setIcon(el, icon) {
   const i = document.createElement("i");
+  i.inert = true;
   i.classList.add(...icon.split(" "));
   el.prepend(i, " ");
 }
@@ -505,7 +506,7 @@ export function onAction(event, target) {
 export async function onHealth(event, target) {
   const { command, formula, speaker, nonlethal, vars, dual, card } = target.dataset;
 
-  const actors = getRelevantActors(target, false);
+  const actors = getRelevantActors(target);
 
   // Add additional options
   const options = {};
