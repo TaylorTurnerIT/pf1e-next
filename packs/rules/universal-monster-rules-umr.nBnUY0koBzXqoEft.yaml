@@ -151,7 +151,7 @@ pages:
     _stats:
       coreVersion: '12.331'
     name: Trample (Ex)
-    sort: 200000
+    sort: 9700000
     text:
       content: >-
         <p><strong>Source</strong> @Source[PZO1137;pages=299],
@@ -2680,39 +2680,6 @@ pages:
         creatures, but otherwise provides no information about the creatures it
         detects.</p><p><em>format</em>: thoughtsense 60
         ft.</p><p><em>Location</em>: Senses.</p>
-      format: 1
-    title:
-      level: 1
-      show: true
-    type: text
-  - _id: yvIB55ExFeJuaZtD
-    _key: '!journal.pages!nBnUY0koBzXqoEft.yvIB55ExFeJuaZtD'
-    _stats:
-      coreVersion: '12.331'
-    name: Trample (Ex)
-    sort: 9700000
-    text:
-      content: >-
-        <p><strong>Source</strong> @Source[PZO1137;pages=299],
-        @Source[PZO1112;pages=305], @Source[PZO1116;pages=302],
-        @Source[PZO1120;pages=300], @Source[PZO1127;pages=301],
-        @Source[PZO1133;pages=300]</p><p>As a full-round action, a creature with
-        the trample ability can attempt to overrun any creature that is at least
-        one size category smaller than itself. This works just like the overrun
-        combat maneuver, but the trampling creature does not need to attempt a
-        check; it merely has to move over opponents in its path. Targets of a
-        trample take an amount of damage equal to the trampling creature’s slam
-        damage + 1-1/2 times its Strength modifier. Targets of a trample can
-        make an attack of opportunity, but at a –4 penalty. If a target forgoes
-        an attack of opportunity, it can attempt a Reflex save to avoid the
-        trampling creature and take half damage. The save DC against a
-        creature’s trample attack is 10 + 1/2 the creature’s HD + the creature’s
-        Strength modifier (the exact DC is given in the creature’s descriptive
-        text). A trampling creature can only deal its trampling damage to each
-        target once per round, no matter how many times its movement takes it
-        over a target creature. A trampling creature can move up to twice its
-        land speed as part of the trample.</p><p><em>format</em>: trample
-        (2d6+9, DC 20)</p><p><em>Location</em>: Special Attacks.</p>
       format: 1
     title:
       level: 1
