@@ -1,0 +1,5 @@
+{
+  "message": "Action attack ability now has _Default_ option that smartly takes the abiltiy score your actor has configured for melee or ranged as appropriate.",
+  "type": "Changelog",
+  "issue": "2081,3170"
+}

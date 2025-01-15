@@ -372,6 +372,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
 
+    if (this.ability?.attack === "_default") {
+      let defaultAbility;
+      switch (this.actionType) {
+        case "mwak":
+        case "msak":
+        case "mcman":
+          defaultAbility = this.actor?.system.attributes?.attack?.meleeAbility || "str";
+          break;
+        case "rwak":
+        case "twak":
+        case "rsak":
+        case "rcman":
+          defaultAbility = this.actor?.system.attributes?.attack?.rangedAbility || "dex";
+          break;
+      }
+      this.ability.attack = defaultAbility;
+    }
+
     // Prepare max personal charges
     if (this.uses.self?.per) {
       const maxFormula = this.uses.self.per === "single" ? "1" : this.uses.self.maxFormula;

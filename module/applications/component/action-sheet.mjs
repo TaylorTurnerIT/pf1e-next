@@ -232,18 +232,41 @@ export class ItemActionSheet extends FormApplication {
     const held = context.rollData.action.held || context.rollData.item.held || "1h";
     context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
 
-    // Key ability score
+    // Key and Default ability score
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
     context.choices ??= {};
     context.hasKeyAbility = this.item?.type === "spell";
     const keyAbility = this.item?.spellbook?.ability;
     const keyAbilityLabel = pf1.config.abilities[keyAbility];
+
+    let defaultAbility;
+    switch (action.actionType) {
+      case "mwak":
+      case "msak":
+      case "mcman":
+        defaultAbility = actor?.system.attributes?.attack?.meleeAbility || "str";
+        break;
+      case "rwak":
+      case "twak":
+      case "rsak":
+      case "rcman":
+        defaultAbility = actor?.system.attributes?.attack?.rangedAbility || "dex";
+        break;
+    }
+
+    const defaultAbilityChoice = game.i18n.format("PF1.DefaultRef", {
+      value: pf1.config.abilities[defaultAbility] || game.i18n.localize("PF1.None"),
+    });
     context.choices.ability = context.hasKeyAbility
       ? {
           _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+          _default: defaultAbilityChoice,
           ...pf1.config.abilities,
         }
-      : pf1.config.abilities;
+      : {
+          _default: defaultAbilityChoice,
+          ...pf1.config.abilities,
+        };
 
     // Power attack multiplier if inherited
     context.paMultiplier = action.getPowerAttackMult({ rollData: context.rollData });
