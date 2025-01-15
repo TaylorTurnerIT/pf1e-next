@@ -119,6 +119,21 @@ declare global {
       pf1RenderQuickActions: (hud: TokenHUD, token: Token, template: DocumentFragment) => void;
 
       /**
+       * Health Delta render hook
+       *
+       * Allows altering scrolling text rendered for health changes.
+       *
+       * @remarks
+       * - Return false to prevent the message from being rendered.
+       *
+       * @param actor - Actor
+       * @param options - Options, not all options are valid for modifiation
+       * @param textOptions - Options as passed to `createScrollingText(..., ..., options)`
+       * @since PF1 vNEXT
+       */
+      pf1HealthDeltaRender: (actor: ActorPF, options: object, textOptions: object) => void;
+
+      /**
        * A hook event fired by the system when an {@link ActorPF} gains XP.
        *
        * @group Actor
@@ -793,6 +808,8 @@ export declare const pf1CombatTurnSkip: Hooks.StaticCallbacks["pf1CombatTurnSkip
 
 // Canvas
 export declare const pf1RenderQuickActions: Hooks.StaticCallbacks["pf1RenderQuickActions"];
+
+export declare const pf1HealthDeltaRender: Hooks.StaticCallbacks["pf1HealthDeltaRender"];
 
 // Dynamic hooks
 

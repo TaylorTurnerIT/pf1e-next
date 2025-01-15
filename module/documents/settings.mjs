@@ -269,6 +269,24 @@ export function registerSystemSettings() {
     config: true,
   });
 
+  /**
+   * Scrolling health required permission
+   */
+  game.settings.register("pf1", "healthPermission", {
+    name: "PF1.SETTINGS.HealthDisplay.Label",
+    hint: "PF1.SETTINGS.HealthDisplay.Hint",
+    scope: "world",
+    config: true,
+    default: "OBSERVER",
+    type: String,
+    choices: {
+      NONE: "PF1.SETTINGS.HealthDisplay.AnyPermission",
+      LIMITED: "OWNERSHIP.LIMITED",
+      OBSERVER: "OWNERSHIP.OBSERVER",
+      OWNER: "OWNERSHIP.OWNER",
+    },
+  });
+
   // VISION
 
   /**

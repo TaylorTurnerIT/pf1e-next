@@ -2096,7 +2096,21 @@ export class ActorPF extends ActorBasePF {
         }
       }
     }
+
+    this._detectHealthChange(changed, context);
   }
+
+  /**
+   * Detect Health Changes
+   *
+   * Builds data for post-update handling of deltas, stored in `context.pf1.deltas`.
+   *
+   * @internal
+   * @abstract
+   * @param {object} changed
+   * @param {object} context
+   */
+  _detectHealthChange(changed, context) {}
 
   /**
    * Synchronize actor and token vision

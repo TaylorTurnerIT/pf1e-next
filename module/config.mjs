@@ -3205,6 +3205,54 @@ export const defaultIcons = /** @type {const} */ ({
 });
 
 /**
+ * Feedback configuration
+ *
+ * @todo Move this into an actual setting.
+ */
+export const feedback = {
+  /**
+   * Deltas
+   */
+  deltas: {
+    // Hit Points
+    hp: {
+      positive: "#00FF00",
+      negative: "#FF0000",
+    },
+    // Temporary HP and Temp. Vigor
+    temp: {
+      positive: "#55FF00",
+      negative: "#FF3300",
+    },
+    // Nonlethal
+    nonlethal: {
+      positive: "#AA0077",
+      negative: "#00AA33",
+    },
+    // Vigor
+    vigor: {
+      positive: "#00FF00",
+      negative: "#FF0000",
+    },
+    // Wounds
+    wounds: {
+      positive: "#00FF00",
+      negative: "#FF0000",
+    },
+    // Negative Levels
+    energyDrain: {
+      positive: "#00FF00",
+      negative: "#FF0000",
+    },
+    // All ability score changes
+    abilityScore: {
+      positive: "#00FF00",
+      negative: "#FF0000",
+    },
+  },
+};
+
+/**
  * Sheet item section configuration.
  */
 export const sheetSections = /** @type {const} */ ({

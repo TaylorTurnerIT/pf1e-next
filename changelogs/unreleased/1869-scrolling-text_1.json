@@ -1,0 +1,5 @@
+{
+  "message": "Added support for scrolling text on health-related changes. By default this requires _observer_ permission.",
+  "type": "Changelog",
+  "issue": "1869"
+}

@@ -9,6 +9,236 @@ import { getSourceInfo, getChangeFlat } from "@actor/utils/apply-changes.mjs";
  * @abstract
  */
 export class BaseCharacterPF extends ActorPF {
+  /** @inheritDoc */
+  _detectHealthChange(changed, context) {
+    super._detectHealthChange(changed, context);
+
+    const deltas = context.pf1?.deltas ?? {};
+
+    const hpData = changed.system?.attributes;
+
+    if (hpData) {
+      const oldHpData = this.system.attributes;
+
+      for (const type of ["hp", "wounds", "vigor"]) {
+        const hp = hpData[type];
+        if (!hp) continue;
+        for (const key of ["offset", "temp", "nonlethal"]) {
+          if (hp[key] === undefined) continue;
+          const diff = hp[key] - (oldHpData?.[type]?.[key] || 0);
+          if (diff && Number.isFinite(diff)) {
+            deltas[type] ??= {};
+            deltas[type][key] = diff;
+          }
+        }
+      }
+    }
+
+    const abilities = changed.system.abilities;
+    if (abilities) {
+      const oldAblData = this.system.abilities;
+      for (const [ablKey, ablData] of Object.entries(abilities)) {
+        for (const key of ["damage", "drain", "userPenalty"]) {
+          if (ablData[key] === undefined) continue;
+          const diff = ablData[key] - (oldAblData?.[ablKey]?.[key] ?? 0);
+          if (diff && Number.isFinite(diff)) {
+            deltas[ablKey] ??= {};
+            deltas[ablKey][key] = diff;
+          }
+        }
+      }
+    }
+
+    if (changed.system.attributes?.energyDrain !== undefined) {
+      const diff = changed.system.attributes?.energyDrain - this.system.attributes.energyDrain;
+      if (diff && Number.isFinite(diff)) {
+        deltas.energyDrain = diff;
+      }
+    }
+
+    if (Object.keys(deltas).length > 0) {
+      context.pf1 ??= {};
+      context.pf1.deltas = deltas;
+    }
+  }
+
+  /** @override */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    this._onDeltaUpdates(context.pf1?.deltas);
+  }
+
+  /**
+   * Handle Deltas in update context
+   *
+   * Produces scrolling text for health changes.
+   *
+   * @param {object} deltas
+   */
+  async _onDeltaUpdates(deltas) {
+    if (!deltas) return;
+
+    // TODO: Maybe allow if the token has visible HP bar regardless?
+    if (!game.user.isGM && !this.testUserPermission(game.user, game.settings.get("pf1", "healthPermission"))) return;
+
+    // TODO: Support multiple tokens?
+    let token = this.token ?? this.getActiveTokens(true, true)[0];
+
+    if (!game.user.isGM && !token.object.isVisible) token = null;
+
+    if (!token) return;
+
+    const deltaLabels = {
+      hp: {
+        offset: {
+          label: "PF1.ActiveFeedback.Deltas.Health",
+          color: pf1.config.feedback.deltas.hp,
+        },
+        temp: {
+          label: "PF1.ActiveFeedback.Deltas.TempHP",
+          color: pf1.config.feedback.deltas.temp,
+        },
+        nonlethal: {
+          label: "PF1.ActiveFeedback.Deltas.Nonlethal",
+          color: pf1.config.feedback.deltas.nonlethal,
+        },
+      },
+      wounds: {
+        offset: {
+          label: "PF1.ActiveFeedback.Deltas.Wounds",
+          color: pf1.config.feedback.deltas.wounds,
+        },
+      },
+      vigor: {
+        offset: {
+          label: "PF1.ActiveFeedback.Deltas.Vigor",
+          color: pf1.config.feedback.deltas.vigor,
+        },
+        temp: {
+          label: "PF1.ActiveFeedback.Deltas.TempVigor",
+          color: pf1.config.feedback.deltas.temp,
+        },
+      },
+      energyDrain: {
+        label: "PF1.ActiveFeedback.Deltas.NegativeLevel",
+        color: pf1.config.feedback.deltas.energyDrain,
+      },
+      ability: {
+        damage: {
+          label: "PF1.ActiveFeedback.Deltas.AbilityDamage",
+          color: pf1.config.feedback.deltas.abilityScore,
+        },
+        drain: {
+          label: "PF1.ActiveFeedback.Deltas.AbilityDrain",
+          color: pf1.config.feedback.deltas.abilityScore,
+        },
+        userPenalty: {
+          label: "PF1.ActiveFeedback.Deltas.AbilityPenalty",
+          color: pf1.config.feedback.deltas.abilityScore,
+        },
+      },
+    };
+
+    const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
+
+    for (const key of Object.keys(deltas)) {
+      const labels = [];
+      switch (key) {
+        case "hp":
+        case "wounds":
+        case "vigor":
+          for (const [hpKey, value] of Object.entries(deltas[key])) {
+            const conf = deltaLabels[key][hpKey];
+            if (conf) {
+              const positive = value > 0;
+              const color = positive ? conf.color.positive : conf.color.negative;
+              labels.push({
+                label: game.i18n.format(conf.label, { value: formatter(value) }),
+                positive,
+                color,
+                value,
+                key: `${key}.${hpKey}`,
+              });
+            } else console.debug("Unrecognized delta:", key, hpKey, value);
+          }
+          break;
+        case "energyDrain": {
+          const diff = deltas[key];
+          const conf = deltaLabels.energyDrain;
+          const positive = diff < 0;
+          const color = positive ? conf.color.positive : conf.color.negative;
+          labels.push({
+            label: game.i18n.format(conf.label, { value: formatter(diff) }),
+            positive,
+            color,
+            value: diff,
+            key,
+          });
+          break;
+        }
+        default:
+          if (key in pf1.config.abilities) {
+            for (const [dmgKey, diff] of Object.entries(deltas[key])) {
+              const ablName = pf1.config.abilities[key];
+              const conf = deltaLabels.ability[dmgKey];
+              if (ablName && conf) {
+                const positive = diff < 0;
+                const color = positive ? conf.color.positive : conf.color.negative;
+                labels.push({
+                  label: game.i18n.format(conf.label, { value: formatter(diff), ability: ablName }),
+                  positive,
+                  color,
+                  value: diff,
+                  key: `${key}.${dmgKey}`,
+                });
+              } else {
+                console.debug("Unrecognized ability score delta:", key, dmgKey, deltas[key]?.[dmgKey]);
+              }
+            }
+          } else {
+            console.warn("Unrecognized delta:", key, deltas[key]);
+          }
+          break;
+      }
+
+      // Print the actual message.
+      let t0 = 0;
+      for (const options of labels) {
+        const { positive, color } = options;
+
+        // Roughly scale based on canvas resolution with some lower end clamping
+        // TODO: Adjust size based on how "large" the change was
+        const fontSize = Math.max(canvas.grid.size / 3, 24);
+
+        const textData = {
+          anchor: CONST.TEXT_ANCHOR_POINTS.CENTER,
+          direction: positive ? CONST.TEXT_ANCHOR_POINTS.TOP : CONST.TEXT_ANCHOR_POINTS.BOTTOM,
+          // duration: 2000,
+          fontSize,
+          fill: color,
+          stroke: 0x000000,
+          strokeThickness: 2.5,
+          jitter: 0.5,
+        };
+
+        if (Hooks.call("pf1HealthDeltaRender", this, options, textData) === false) continue;
+
+        const t1 = performance.now();
+
+        // Prevent scrolling text from overlapping too much
+        const sinceLast = t1 - t0;
+        if (sinceLast < 200) {
+          await new Promise((resolve) => setTimeout(() => resolve(), Math.max(10, 200 - sinceLast)));
+        }
+        t0 = t1;
+
+        console.debug("PF1 |", options.label, "|", this.uuid);
+        canvas.interface.createScrollingText(token.object.center, options.label, textData);
+      }
+    }
+  }
+
   /**
    * @protected
    * @override

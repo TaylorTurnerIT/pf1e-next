@@ -1944,6 +1944,20 @@
     "Vigor": "Vigor",
     "HitDice": "Hit Dice",
     "HitDie": "Hit Die",
+    "ActiveFeedback": {
+      "Deltas": {
+        "Health": "{value} Hit Points",
+        "Nonlethal": "{value} Nonlethal",
+        "TempHP": "{value} Temp. HP",
+        "Wounds": "{value} Wounds",
+        "Vigor": "{value} Vigor",
+        "TempVigor": "{value} Temp. Vigor",
+        "AbilityDrain": "{value} {ability} Drain",
+        "AbilityDamage": "{value} {ability} Damage",
+        "AbilityPenalty": "{value} {ability} Penalty",
+        "NegativeLevel": "{value} Negative Level"
+      }
+    },
     "HealthPerTier": "Health Per Tier",
     "CustomHitDice": "Custom Hit Dice",
     "CustomHitDiceHint": "Enter formula, e.g. floor(@item.level / 2)",
@@ -3197,6 +3211,11 @@
       "InitTiebreaker": {
         "Label": "Initiative Tiebreaker",
         "Hint": "Append total initiative divided by 100 to break ties in Initiative."
+      },
+      "HealthDisplay": {
+        "Label": "Health Floater Permission",
+        "Hint": "Minimum permission level needed to see health-related (hit points, ability damage, negative levels, etc.) floaters on tokens.",
+        "AnyPermission": "Any, Full Transparency"
       },
       "Vision": {
         "Sharing": "Shared Vision",
