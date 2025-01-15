@@ -427,7 +427,7 @@ export async function onButton(cm, event) {
   switch (buttonActionId) {
     case "applyDamage": {
       let asNonlethal;
-      if (button.dataset.tags?.split(" ").includes("nonlethal")) asNonlethal = true;
+      if (cm.system.config?.nonlethal) asNonlethal = true;
 
       const value = parseInt(button.dataset.value);
       if (isNaN(value)) return void console.warn("Invalid damage value:", value, { button });
@@ -458,6 +458,7 @@ export async function onButton(cm, event) {
         event,
         element: button,
         message: cm,
+        reference: cm.uuid,
         isCritical,
         critMult: isCritical ? (cm.system.config.critMult ?? 0) : 0,
         instances,

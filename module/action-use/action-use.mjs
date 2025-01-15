@@ -1365,6 +1365,13 @@ export class ActionUse {
       },
     };
 
+    // Mark as nonlethal
+    if (this.action.nonlethal) metadata.config.nonlethal = true;
+
+    // Cache effective CL and SL for this action
+    metadata.config.cl = this.shared.rollData.cl;
+    if (this.item.type === "spell") metadata.config.sl = this.shared.rollData.sl;
+
     if (this.actor && game.combat?.combatants.some((c) => c.actor === this.actor)) {
       metadata.combat = game.combat.id;
     }

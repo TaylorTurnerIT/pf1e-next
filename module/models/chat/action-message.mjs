@@ -12,6 +12,9 @@ export class ActionMessageModel extends ItemMessageModel {
       ...super.defineSchema(),
       config: new fields.SchemaField({
         critMult: new fields.NumberField({ initial: undefined, min: 1, step: 1, integer: true }),
+        nonlethal: new fields.BooleanField({ initial: false, required: false }),
+        cl: new fields.NumberField({ initial: undefined, required: false, integer: true, min: 0 }),
+        sl: new fields.NumberField({ initial: undefined, required: false, integer: true, min: 0 }),
       }),
       rolls: new fields.ObjectField(),
       targets: new fields.ArrayField(new fields.StringField({ ...nonEmpty })),
@@ -48,6 +51,10 @@ export class ActionMessageModel extends ItemMessageModel {
     }
 
     if (!data.targets?.length) delete data.targets;
+
+    if (data.config?.nonlethal === false) delete data.config?.nonlethal;
+    if (!Number.isFinite(data.config?.sl)) delete data.config?.sl;
+    if (!Number.isFinite(data.config?.cl)) delete data.config?.cl;
 
     if (data.action) {
       if (!data.action.id) delete data.action.id;

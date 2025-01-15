@@ -220,6 +220,12 @@ declare module "./actor-pf.mjs" {
      */
     message?: ChatMessage;
     /**
+     * General reference to what triggered this.
+     *
+     * Value is expected to be an UUID.
+     */
+    reference?: string;
+    /**
      * Individual instances of damage.
      *
      * This is not processed currently by the system, though does affect apply damage dialog presentation.
