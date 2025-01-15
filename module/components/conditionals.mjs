@@ -31,7 +31,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
       _id: new IDField(),
       name: new fields.StringField(),
       default: new fields.BooleanField({ initial: false }),
-      modifiers: new fields.ArrayField(new fields.ObjectField()), // TODO
+      modifiers: new fields.ArrayField(new fields.EmbeddedDataField(ItemConditionalModifier)),
     };
   }
 
@@ -64,13 +64,15 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     const prior = new Collection(collection.entries());
     collection.clear(); // TODO: Remove specific entries after the loop instead of full clear here
 
-    for (const modData of this.modifiers) {
+    // HACK: this causes modifier datamodels to be re-initialized
+    // It would be better for the system if we didn't make this persistent reference guarantee
+    for (const mod of this.modifiers) {
       let modifier = null;
-      if (prior && prior.has(modData._id)) {
-        modifier = prior.get(modData._id);
-        modifier.replaceSource(modData);
+      if (prior && prior.has(mod.id)) {
+        modifier = prior.get(mod.id);
+        if (mod !== modifier) modifier.replaceSource(mod._source);
       } else {
-        modifier = new pf1.components.ItemConditionalModifier(modData, { parent: this });
+        modifier = mod;
       }
 
       collection.set(modifier.id, modifier);
