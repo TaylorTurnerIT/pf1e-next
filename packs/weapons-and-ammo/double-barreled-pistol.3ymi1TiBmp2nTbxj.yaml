@@ -9,7 +9,7 @@ system:
   actions:
     - _id: ezwf4zg3d8lg04co
       ability:
-        attack: dex
+        attack: _default
         critMult: 4
       actionType: rwak
       activation:
@@ -24,9 +24,7 @@ system:
           modifiers:
             - _id: xQOX8e0Fv6MZ89aY
               critical: normal
-              damageType:
-                custom: ''
-                values: []
+              damageType: []
               formula: '-4'
               subTarget: allAttack
               target: attack

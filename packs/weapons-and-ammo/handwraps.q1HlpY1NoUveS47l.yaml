@@ -9,7 +9,7 @@ system:
   actions:
     - _id: kcxgfajivrfrr2ve
       ability:
-        attack: str
+        attack: _default
       actionType: mwak
       activation:
         type: attack

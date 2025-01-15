@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 258bzy432g24o6bi
       ability:
-        attack: dex
+        attack: _default
         critRange: 19
       actionType: rwak
       activation:

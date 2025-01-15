@@ -9,7 +9,7 @@ system:
   actions:
     - _id: scw8j4hgqein18kr
       ability:
-        attack: dex
+        attack: _default
       actionType: twak
       activation:
         type: attack
@@ -28,7 +28,7 @@ system:
           value: 1
     - _id: 3vZULcSCAAF5HzIW
       ability:
-        attack: str
+        attack: _default
       actionType: mcman
       activation:
         type: attack

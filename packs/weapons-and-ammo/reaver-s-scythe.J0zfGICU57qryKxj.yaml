@@ -9,7 +9,7 @@ system:
   actions:
     - _id: c067qqd7r9b7lti3
       ability:
-        attack: str
+        attack: _default
         critMult: 4
         critRange: 19
         damage: str
@@ -48,10 +48,8 @@ system:
     - _id: 3lJQ7NzTNvD1RgJB
       actionType: save
       activation:
-        cost: 0
         type: nonaction
         unchained:
-          cost: 0
           type: nonaction
       name: Slay Save
       save:

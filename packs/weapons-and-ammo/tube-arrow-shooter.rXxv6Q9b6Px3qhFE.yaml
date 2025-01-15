@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 7egw5f3vnzwhmo3t
       ability:
-        attack: dex
+        attack: _default
         damage: str
         damageMult: 1
       actionType: rwak

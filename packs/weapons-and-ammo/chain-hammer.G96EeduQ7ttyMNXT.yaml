@@ -9,7 +9,7 @@ system:
   actions:
     - _id: t0dyx8rxyvcuv5h4
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:
@@ -31,7 +31,7 @@ system:
         value: '20'
     - _id: 6V5aCrATH1fZYtUy
       ability:
-        attack: dex
+        attack: _default
         damage: str
       actionType: twak
       activation:

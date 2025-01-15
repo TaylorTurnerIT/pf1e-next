@@ -9,7 +9,7 @@ system:
   actions:
     - _id: dlfa3883plfrhgsa
       ability:
-        attack: dex
+        attack: _default
         critMult: 3
       actionType: rwak
       activation:

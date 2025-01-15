@@ -9,7 +9,7 @@ system:
   actions:
     - _id: jelb63mz9vrxa43c
       ability:
-        attack: str
+        attack: _default
         critRange: 19
         damage: str
       actionType: mwak

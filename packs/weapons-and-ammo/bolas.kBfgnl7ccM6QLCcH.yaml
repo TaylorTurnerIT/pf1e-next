@@ -9,7 +9,7 @@ system:
   actions:
     - _id: l07tt3cwyysv44au
       ability:
-        attack: dex
+        attack: _default
         damage: str
         damageMult: 1
       actionType: twak

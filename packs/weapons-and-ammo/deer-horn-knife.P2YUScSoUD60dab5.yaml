@@ -9,7 +9,7 @@ system:
   actions:
     - _id: gqi658oq20oqhfus
       ability:
-        attack: str
+        attack: _default
         critMult: 3
         critRange: null
         damage: str
@@ -35,7 +35,7 @@ system:
         autoDeductChargesCost: '0'
     - _id: iCyLF9l3HUr7JsmP
       ability:
-        attack: dex
+        attack: _default
         damage: str
       actionType: twak
       activation:

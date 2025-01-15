@@ -9,7 +9,7 @@ system:
   actions:
     - _id: ziicko2d09mon115
       ability:
-        attack: dex
+        attack: _default
         critMult: 0
         critRange: 19
       actionType: rwak

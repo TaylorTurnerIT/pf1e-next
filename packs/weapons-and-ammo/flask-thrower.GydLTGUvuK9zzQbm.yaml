@@ -9,7 +9,7 @@ system:
   actions:
     - _id: ugob87eyjtdzsaby
       ability:
-        attack: dex
+        attack: _default
       actionType: twak
       activation:
         type: attack

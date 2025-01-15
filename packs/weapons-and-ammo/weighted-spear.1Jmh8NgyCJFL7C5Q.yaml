@@ -9,7 +9,7 @@ system:
   actions:
     - _id: ew4lffe60yewawks
       ability:
-        attack: str
+        attack: _default
         critMult: 0
         damage: str
       actionType: mwak

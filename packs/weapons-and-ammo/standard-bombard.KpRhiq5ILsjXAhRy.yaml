@@ -9,7 +9,7 @@ system:
   actions:
     - _id: ufc16tx5pxtm8n9m
       ability:
-        attack: dex
+        attack: _default
         critMult: 4
       actionType: rwak
       activation:

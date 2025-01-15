@@ -9,7 +9,7 @@ system:
   actions:
     - _id: auxvs2rmhnsco24u
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:

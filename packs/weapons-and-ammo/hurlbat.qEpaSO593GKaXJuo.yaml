@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 84n5f2f9gxl67dtq
       ability:
-        attack: dex
+        attack: _default
         damage: str
         damageMult: 1
       actionType: twak
@@ -32,7 +32,7 @@ system:
         value: '10'
     - _id: f09Zw2wb9NiKgkZQ
       ability:
-        attack: str
+        attack: _default
         critMult: 3
         damage: str
         damageMult: 1

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: lf2eithubn82mue5
       ability:
-        attack: str
+        attack: _default
         critRange: 19
         damage: str
       actionType: mwak

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: pn7rs9pcksa356kn
       ability:
-        attack: str
+        attack: _default
         critMult: 4
         damage: str
       actionType: mwak

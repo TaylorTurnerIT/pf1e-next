@@ -9,7 +9,7 @@ system:
   actions:
     - _id: yx8alqrgkwcot6eg
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:

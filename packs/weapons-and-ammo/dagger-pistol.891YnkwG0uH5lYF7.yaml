@@ -37,7 +37,7 @@ system:
         value: '10'
     - _id: sqCg7RufEGGAlDe8
       ability:
-        attack: dex
+        attack: _default
         critMult: 3
       actionType: rwak
       activation:

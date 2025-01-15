@@ -9,7 +9,7 @@ system:
   actions:
     - _id: n791t1nix8paa8nk
       ability:
-        attack: str
+        attack: _default
         critRange: 18
         damage: str
       actionType: mwak

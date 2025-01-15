@@ -9,7 +9,7 @@ system:
   actions:
     - _id: pjd0b7ma1ybkmq89
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:
@@ -33,7 +33,7 @@ system:
         autoDeductChargesCost: '0'
     - _id: hkZbgTdv8oulk6oe
       ability:
-        attack: dex
+        attack: _default
         damage: str
       actionType: twak
       activation:

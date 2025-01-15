@@ -9,7 +9,7 @@ system:
   actions:
     - _id: mhj67kkcolbryk99
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 9h1aer0gs8qzd958
       ability:
-        attack: str
+        attack: _default
         critMult: 4
         critRange: null
         damage: str

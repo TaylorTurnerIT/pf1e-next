@@ -9,7 +9,7 @@ system:
   actions:
     - _id: hag0ii35yc9dsb3g
       ability:
-        attack: dex
+        attack: _default
         critMult: null
       actionType: twak
       activation:

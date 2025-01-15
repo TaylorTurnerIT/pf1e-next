@@ -9,7 +9,7 @@ system:
   actions:
     - _id: uvibsibaflk41bsi
       ability:
-        attack: dex
+        attack: _default
         damage: str
         damageMult: 1
       actionType: twak

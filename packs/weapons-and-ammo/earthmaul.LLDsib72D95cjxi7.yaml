@@ -9,7 +9,7 @@ system:
   actions:
     - _id: afpr221wkoouds6b
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: rl900qy49lpjon6p
       ability:
-        attack: str
+        attack: _default
         damage: str
         damageMult: 1
       actionType: mwak

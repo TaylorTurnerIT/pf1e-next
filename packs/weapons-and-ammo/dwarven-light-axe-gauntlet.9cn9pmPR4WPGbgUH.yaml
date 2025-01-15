@@ -9,7 +9,7 @@ system:
   actions:
     - _id: zibfjeka36f3o3wh
       ability:
-        attack: str
+        attack: _default
         critMult: 3
         damage: str
       actionType: mwak
