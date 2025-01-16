@@ -1,0 +1,81 @@
+_id: vlzuiLKdvOy2UgC6
+_key: '!items!vlzuiLKdvOy2UgC6'
+_stats:
+  coreVersion: '12.331'
+folder: Xsrr4hrzufdySmSQ
+img: icons/sundries/books/book-reye-reptile-brown.webp
+name: Tome of Origami Animals
+system:
+  actions:
+    - _id: XoRECxkiFtnMZLLT
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Small
+    - _id: cMoeFk8Fiqdk8UaA
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Medium
+      uses:
+        autoDeductChargesCost: '2'
+    - _id: X8nJupMAPkvqzcUq
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Large
+      uses:
+        autoDeductChargesCost: '3'
+  aura:
+    school: trs
+  cl: 12
+  description:
+    value: >-
+      <p>This massive, metal-bound tome is filled with thin pages of beaten
+      copper, each of which is indented with arcane sigils indicating precise
+      folding points for the creation of various origami creatures. Once one or
+      more pages are torn out and folded, the copper sheets magically expand to
+      create a pleated origami approximation of the desired creature. Once
+      created, each origami creature is imbued with a semblance of life, just as
+      if animated with animate objects, and obeys the commands of its
+      creator.</p><p>The user can fold pages to craft a fantastic variety of
+      Small, Medium, and Large animated constructs. Crafting a Small creature
+      uses up one page, crafting a Medium creature uses two, and crafting a
+      Large creature uses four. Each construct crafted by the book is built with
+      the default number of Construction Points (CP) and hit points for its
+      size, though all origami animations gain the basic metal Construction
+      Point quality for free. Constructs of other metals or stone cannot be
+      built with the book, though additional CP can be otherwise added to the
+      creation at the expense of one page per point. This follows all rules for
+      creating animated objects, and origami animals can never select the same
+      CP ability more than once.</p><p>The book contains instructions for making
+      innumerable variations of fantastic creatures, limited only by the user's
+      ingenuity and imagination. For example, the user may fold a Medium
+      gorilla-like animal with two pages, then tear out an additional three
+      pages to construct it with additional attack, grab, and constrict
+      abilities, for a total of five pages. Crafting an origami animal requires
+      a full-round action. Each one lasts for 1 hour before crumbling into
+      useless copper shards. Tomes of origami animals have 50 pages when
+      created, though most have 2d20+10 intact pages when
+      found.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, animate objects; <strong>Cost</strong> 6,750 GP</p>
+  hp:
+    base: 10
+  price: 13500
+  sources:
+    - id: PZO1132
+      pages: '265'
+  subType: wondrous
+  uses:
+    maxFormula: '50'
+    per: charges
+    value: 50
+  weight:
+    value: 15
+type: equipment

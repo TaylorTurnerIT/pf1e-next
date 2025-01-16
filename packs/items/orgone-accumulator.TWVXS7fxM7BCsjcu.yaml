@@ -1,0 +1,55 @@
+_id: TWVXS7fxM7BCsjcu
+_key: '!items!TWVXS7fxM7BCsjcu'
+_stats:
+  coreVersion: '12.331'
+folder: Xsrr4hrzufdySmSQ
+img: icons/containers/misc/coffin-wood-brown.webp
+name: Orgone Accumulator
+system:
+  aura:
+    school: con
+  cl: 7
+  description:
+    value: >-
+      <p>This cold-iron-lined wooden cabinet is the size of a large upright
+      chest, with just enough room inside for a Medium-sized creature to sit
+      comfortably on a small wooden seat. The cabinet is constructed of
+      alternating layers of cold iron sheets and slats of cypress wood insulated
+      with sheep's wool, and is specially crafted to attract and focus
+      atmospheric energy to recharge the internal reservoirs of characters
+      capable of casting psychic magic.</p><p>Activating an orgone accumulator
+      requires spending hours inside it while meditating. The creature must
+      remain conscious, taking no actions other than meditating. A creature
+      inside the box that remains in this state automatically gains a +2 bonus
+      on saving throws to recover from curses, diseases, and poisons. An orgone
+      accumulator can also be used in conjunction with the faith healing occult
+      skill unlock. If the subject of the faith healing is within the orgone
+      accumulator, the creature attempting the Heal check for faith healing
+      gains a +2 circumstance bonus on the check.</p><p>In addition, a creature
+      can concentrate while within the box to gain the benefits of restorative
+      spells. Each of these spells lists a number of hours a user must remain
+      meditating inside the box. At the end of that time, the user must attempt
+      a Wisdom check with the listed DC to gain the benefits of the spell. A
+      creature with the Psychic Sensitivity feat or levels in an occult class
+      gains a +2 bonus on this Wisdom check.</p><ul><li><p>Lesser restoration (2
+      hours, DC 14)</p></li><li><p>Remove blindness/deafness (3 hours, DC
+      16)</p></li><li><p>Restoration (4 hours, DC 18, can't remove a permanent
+      negative level)</p></li></ul><p>A user with a ki pool can also focus in
+      order to regain ki points instead of reproducing a restorative spell, much
+      as if he were using a ki mat. He must succeed at a Wisdom check with a DC
+      of 10 plus his current number of ki points (note that ability checks, like
+      skill checks, do not automatically succeed on a natural 20). A user that
+      succeeds at this check regains 1 ki
+      point.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, lesser restoration, remove blindness/ deafness,
+      restoration; <strong>Cost</strong> 24,000 GP</p>
+  hp:
+    base: 10
+  price: 48000
+  sources:
+    - id: PZO1132
+      pages: '261'
+  subType: wondrous
+  weight:
+    value: 150
+type: equipment

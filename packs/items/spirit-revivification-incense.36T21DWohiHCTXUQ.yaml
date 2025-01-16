@@ -1,0 +1,31 @@
+_id: 36T21DWohiHCTXUQ
+_key: '!items!36T21DWohiHCTXUQ'
+_stats:
+  coreVersion: '12.331'
+folder: Xsrr4hrzufdySmSQ
+img: icons/tools/laboratory/bowl-powder-purple.webp
+name: Spirit Revivification Incense
+system:
+  aura:
+    school: nec
+  cl: 11
+  description:
+    value: >-
+      <p>This stick of incense is coated in the ectoplasmic residue of slain
+      spirits. A spiritualist can burn the incense as part of her ritual to
+      manifest her phantom, in which case the manifested phantom returns with
+      its maximum number of hit points, regardless of previous damage incurred.
+      A stick of spirit revivification incense can be used only once before
+      being fully
+      consumed.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, heal; <strong>Cost</strong> 400 GP</p>
+  hp:
+    base: 10
+  price: 800
+  sources:
+    - id: PZO1132
+      pages: '263'
+  subType: wondrous
+  uses:
+    per: single
+type: equipment
