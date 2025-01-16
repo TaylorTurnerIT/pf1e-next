@@ -1,0 +1,29 @@
+_id: 3XPGA2CfVJJyLF5y
+_key: '!items!3XPGA2CfVJJyLF5y'
+_stats:
+  coreVersion: '12.331'
+folder: hN7XSgK640IpD3iM
+img: icons/commodities/leather/leather-bolt-tan.webp
+name: Sweat Lodge, Portable
+system:
+  description:
+    value: >-
+      <p>This large leather wrap contains a foldable wooden framework that sits
+      on stilts, pliable slats of birch bark, additional leather rolls, and
+      consecrated stones. When assembled, the resulting hut is a small dome,
+      suitable as a tent shelter and large enough to fit two crouching Medium
+      humanoids or four Small humanoids. When the stones are heated and water is
+      poured over them to create a thick steam, the hut becomes a sweat lodge
+      for healing ceremonies, and provides a +2 circumstance bonus on Heal
+      checks for the faith healing occult skill unlock.</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 25
+  sources:
+    - id: PZO1132
+      pages: '250'
+  subType: tool
+  weight:
+    value: 25
+type: loot

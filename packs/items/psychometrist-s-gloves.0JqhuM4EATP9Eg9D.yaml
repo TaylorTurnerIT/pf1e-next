@@ -1,0 +1,29 @@
+_id: 0JqhuM4EATP9Eg9D
+_key: '!items!0JqhuM4EATP9Eg9D'
+_stats:
+  coreVersion: '12.331'
+folder: hN7XSgK640IpD3iM
+img: icons/equipment/hand/glove-ringed-cloth-brown.webp
+name: Psychometrist's Gloves
+system:
+  description:
+    value: >-
+      <p>These layered lambskin gloves are specially designed and psychically
+      attuned to increase the tactile sensitivity of the wearer's hands. To
+      provide any benefit, the gloves must be worn for 8 uninterrupted hours.
+      All Dexterity skill checks requiring the use of the hands take a -2
+      penalty as long as the gloves remain on. After this 8-hour period, the
+      user can remove the gloves to gain a +2 circumstance bonus on Appraise
+      checks for the psychometry occult skill unlock. This benefit fades after 1
+      hour.</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 10
+  sources:
+    - id: PZO1132
+      pages: '250'
+  subType: tool
+  weight:
+    value: 5
+type: loot

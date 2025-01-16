@@ -1,0 +1,25 @@
+_id: iITZOv3iYR8mM6yg
+_key: '!items!iITZOv3iYR8mM6yg'
+_stats:
+  coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
+img: icons/tools/instruments/chimes-wood-white.webp
+name: Wind Chime
+system:
+  description:
+    value: >-
+      <p>Made up of a series of suspended bells, tubes, or rods, a wind chime is
+      constructed out of metal or wood. Often hung outside buildings by the
+      superstitious to deter spirits, a wind chime can also act as a makeshift
+      alarm.</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 1
+  sources:
+    - id: PZO1132
+      pages: '251'
+  subType: adventuring
+  weight:
+    value: 1
+type: loot

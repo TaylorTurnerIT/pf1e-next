@@ -1,0 +1,25 @@
+_id: 8Uzh26Jy9VXnEgZP
+_key: '!items!8Uzh26Jy9VXnEgZP'
+_stats:
+  coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
+img: icons/equipment/head/hood-cloth-mask-red.webp
+name: Hoodwink Cowl
+system:
+  description:
+    value: >-
+      <p>This uncomfortable mask consists of a black cloth hood, padded leather
+      earmuffs, and shuttered goggles that block vision. A creature wearing a
+      hoodwink cowl is blinded and deafened, and it takes a -10 penalty on all
+      other Perception checks.</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 75
+  sources:
+    - id: PZO1132
+      pages: '249'
+  subType: adventuring
+  weight:
+    value: 3
+type: loot
