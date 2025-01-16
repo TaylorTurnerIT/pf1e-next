@@ -1,0 +1,50 @@
+_id: h0Qfttpk46Tm7mWg
+_key: '!items!h0Qfttpk46Tm7mWg'
+_stats:
+  coreVersion: '12.331'
+folder: VOvPhMVX9rdVJGdy
+img: icons/equipment/neck/pendant-rough-gold-purple.webp
+name: Talisman of Warrior's Courage, Lesser
+system:
+  actions:
+    - _id: oAju6e66TStJBeOH
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  aura:
+    school: abj
+  cl: 1
+  description:
+    unidentified: >-
+      <p>These talismans bear the names of mighty and fearless warriors and
+      symbols of power and martial prowess.</p>
+    value: >-
+      <p>These amulets are imbued with magic that allows them to protect their
+      wearer against a very specific danger. A talisman triggers automatically
+      as soon as the listed condition is fulfilled. Although talismans occupy
+      the neck slot, up to three talismans can be worn on one cord or chain.
+      Wearing multiple talismans in this way offers a greater variety of
+      protection, but a wearer can benefit from only one talisman's effect at a
+      time. If another talisman would be triggered while its wearer is under the
+      effect of another talisman, that talisman is not triggered and can still
+      be used later. A lesser talisman carries only enough magical energy to
+      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      first time that the wearer would gain the frightened or panicked
+      condition, he gains the @Condition[shaken;as=auto] condition
+      instead.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, remove fear; <strong>Cost</strong> 225 GP</p>
+  hp:
+    base: 10
+  price: 450
+  slot: neck
+  sources:
+    - id: PZO1132
+      pages: 263-264
+  subType: wondrous
+  uses:
+    per: single
+  weight:
+    value: 1
+type: equipment

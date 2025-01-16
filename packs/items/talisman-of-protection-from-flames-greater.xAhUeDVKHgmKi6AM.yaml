@@ -1,0 +1,47 @@
+_id: xAhUeDVKHgmKi6AM
+_key: '!items!xAhUeDVKHgmKi6AM'
+_stats:
+  coreVersion: '12.331'
+folder: VOvPhMVX9rdVJGdy
+img: icons/equipment/neck/pendant-rough-gold-purple.webp
+name: Talisman of Protection From Flames, Greater
+system:
+  actions:
+    - _id: qst94rM1mcvdue87
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  aura:
+    school: abj
+  cl: 5
+  description:
+    unidentified: >-
+      <p>These talismans bear symbols of fire and flames, surrounded by circles,
+      triangles, or other shapes to show the flames as being contained.</p>
+    value: >-
+      <p>A greater talisman functions as a lesser talisman of the same type, but
+      has much greater longevity. It can provide its benefits once per
+      day.</p><hr /><p>The first time that the wearer takes 5 or more points of
+      fire damage in a single round, he is automatically affected by
+      @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk], which protects him
+      from subsequent fire damage. Talismans that protect against other energy
+      types are much less
+      common.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, protection from energy; <strong>Cost</strong> 6,250 GP</p>
+  hp:
+    base: 10
+  price: 12500
+  slot: neck
+  sources:
+    - id: PZO1132
+      pages: 263-264
+  subType: wondrous
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 1
+type: equipment

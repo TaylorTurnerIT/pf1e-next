@@ -1,0 +1,45 @@
+_id: O7SF8wOMF6t4KXao
+_key: '!items!O7SF8wOMF6t4KXao'
+_stats:
+  coreVersion: '12.331'
+folder: VOvPhMVX9rdVJGdy
+img: icons/equipment/neck/pendant-rough-gold-purple.webp
+name: Talisman of Good Fortune, Greater
+system:
+  actions:
+    - _id: 887hd516YeQKI45t
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  aura:
+    school: enc
+  cl: 7
+  description:
+    unidentified: >-
+      <p>These talismans are inscribed with symbols of good luck, and protect
+      the wearer against bad fortune.</p>
+    value: >-
+      <p>A greater talisman functions as a lesser talisman of the same type, but
+      has much greater longevity. It can provide its benefits once per
+      day.</p><hr /><p>The first time that the wearer rolls a natural 1 on a d20
+      roll (such as on an ability check, attack roll, saving throw, or skill
+      check), he can immediately roll again and take the new result
+      instead.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, good hope; <strong>Cost</strong> 8,400 GP</p>
+  hp:
+    base: 10
+  price: 16800
+  slot: neck
+  sources:
+    - id: PZO1132
+      pages: 263-264
+  subType: wondrous
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 1
+type: equipment

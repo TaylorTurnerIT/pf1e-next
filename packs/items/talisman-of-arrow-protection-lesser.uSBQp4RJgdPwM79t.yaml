@@ -1,0 +1,52 @@
+_id: uSBQp4RJgdPwM79t
+_key: '!items!uSBQp4RJgdPwM79t'
+_stats:
+  coreVersion: '12.331'
+folder: VOvPhMVX9rdVJGdy
+img: icons/equipment/neck/pendant-rough-gold-purple.webp
+name: Talisman of Arrow Protection, Lesser
+system:
+  actions:
+    - _id: VsfvW0RRidEYxWtD
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  aura:
+    school: abj
+  cl: 3
+  description:
+    unidentified: >-
+      <p>These talismans bear the insignia and name of a martyred saint, who was
+      said to have survived being shot by 99 arrows, only to be slain by the
+      hundredth.</p>
+    value: >-
+      <p>These amulets are imbued with magic that allows them to protect their
+      wearer against a very specific danger. A talisman triggers automatically
+      as soon as the listed condition is fulfilled. Although talismans occupy
+      the neck slot, up to three talismans can be worn on one cord or chain.
+      Wearing multiple talismans in this way offers a greater variety of
+      protection, but a wearer can benefit from only one talisman's effect at a
+      time. If another talisman would be triggered while its wearer is under the
+      effect of another talisman, that talisman is not triggered and can still
+      be used later. A lesser talisman carries only enough magical energy to
+      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      first time that the wearer is hit by two or more ranged attacks in a
+      single round, he is immediately affected by
+      @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p><h3>Construction</h3><p><strong>Requirements</strong>
+      Craft Wondrous Item, protection from arrows; <strong>Cost</strong> 300
+      GP</p>
+  hp:
+    base: 10
+  price: 600
+  slot: neck
+  sources:
+    - id: PZO1132
+      pages: 263-264
+  subType: wondrous
+  uses:
+    per: single
+  weight:
+    value: 1
+type: equipment

@@ -1,0 +1,47 @@
+_id: o3GroXbqFrUSdlvh
+_key: '!items!o3GroXbqFrUSdlvh'
+_stats:
+  coreVersion: '12.331'
+folder: VOvPhMVX9rdVJGdy
+img: icons/equipment/neck/pendant-rough-gold-purple.webp
+name: Talisman of Sealed Summons, Greater
+system:
+  actions:
+    - _id: es3Ofu4QbUIuKCky
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  aura:
+    school: abj
+  cl: 1
+  description:
+    unidentified: >-
+      <p>These talismans bear intricate seals and symbols often used in the
+      binding of outsiders.</p>
+    value: >-
+      <p>A greater talisman functions as a lesser talisman of the same type, but
+      has much greater longevity. It can provide its benefits once per
+      day.</p><hr /><p>The first time that the wearer is hit by a natural attack
+      from an evil summoned creature, the wearer is automatically affected by
+      @UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]. Other versions of this
+      talisman, which affect chaotic, lawful, and good summoned creatures, are
+      much less common.</p><h3>Construction</h3><p><strong>Requirements</strong>
+      Craft Wondrous Item, protection from evil; <strong>Cost</strong> 2,250
+      GP</p>
+  hp:
+    base: 10
+  price: 4500
+  slot: neck
+  sources:
+    - id: PZO1132
+      pages: 263-264
+  subType: wondrous
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 1
+type: equipment
