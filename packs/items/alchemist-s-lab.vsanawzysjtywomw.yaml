@@ -12,6 +12,8 @@ system:
       target: skill.crf.alchemy
       type: circumstance
   description:
+    instructions: >-
+      <p>Sync the change skill target in Changes tab with your actor's Craft (Alchemy) skill.</p>
     value: >-
       <p>This lab is used for making alchemical items, and provides a +2
       circumstance bonus on Craft (alchemy) checks. It has no bearing on the
