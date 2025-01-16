@@ -522,7 +522,7 @@ export async function migrateCompendium(
   if (pack.locked && !unlock) return;
 
   const docType = pack.metadata.type;
-  if (!["Actor", "Item", "Scene"].includes(docType)) return;
+  if (!["Actor", "Item", "Scene", "RollTable", "Macro"].includes(docType)) return;
 
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "pack", collection: pack });
 
