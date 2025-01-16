@@ -20,15 +20,11 @@ system:
           default: true
           modifiers:
             - _id: 7PnfxjHozuehwaEo
-              critical: normal
               damageType:
-                custom: ''
-                values:
-                  - acid
+                - acid
               formula: 1d6
               subTarget: allDamage
               target: damage
-              type: ''
           name: Target is ooze?
       damage:
         parts:

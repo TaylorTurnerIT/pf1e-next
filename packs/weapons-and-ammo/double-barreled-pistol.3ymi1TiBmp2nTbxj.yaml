@@ -20,11 +20,8 @@ system:
         type: gunBullet
       conditionals:
         - _id: QibA5amUCRbyNl4q
-          default: false
           modifiers:
             - _id: xQOX8e0Fv6MZ89aY
-              critical: normal
-              damageType: []
               formula: '-4'
               subTarget: allAttack
               target: attack

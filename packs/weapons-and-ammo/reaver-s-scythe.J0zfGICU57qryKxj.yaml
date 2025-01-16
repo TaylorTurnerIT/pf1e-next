@@ -20,7 +20,6 @@ system:
           type: attack
       conditionals:
         - _id: loCUXuli0ihmYAhA
-          default: false
           modifiers:
             - _id: t60aERrzOv60B5pI
               critical: nonCrit

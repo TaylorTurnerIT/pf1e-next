@@ -20,23 +20,18 @@ system:
           type: attack
       conditionals:
         - _id: dw1k8EKznteHY7jF
-          default: false
           modifiers:
             - _id: lA7iSSQJxwWFe2AX
-              critical: normal
-              damageType: []
               formula: 2[Bane Eenhancement Bonus]
               subTarget: allAttack
               target: attack
               type: enh
             - _id: RIVJM6ySKBD3Fs75
-              critical: normal
               damageType:
                 - slashing
               formula: 2[Bane Enhancement Bonus]
               subTarget: allDamage
               target: damage
-              type: ''
             - _id: VI3OEWx1KSRzsHnR
               critical: nonCrit
               damageType:
@@ -44,32 +39,23 @@ system:
               formula: 2d6[Bane (Construct)]
               subTarget: allDamage
               target: damage
-              type: ''
           name: Bane (Construct)
         - _id: RZXtPU3dh77WxJEY
-          default: false
           modifiers:
             - _id: FcPQV7m6Ddnn2HjH
-              critical: ''
-              damageType: []
               formula: '1'
               target: charges
-              type: ''
             - _id: 7hfIzHVVIdgB9g8z
-              critical: normal
-              damageType: []
               formula: 1[Active Blade Enhancement Bonus]
               subTarget: allAttack
               target: attack
               type: enh
             - _id: Vn7fWnPGH0X44AmI
-              critical: normal
               damageType:
                 - slashing
               formula: 1[Active Blade Enhancement Bonus]
               subTarget: allDamage
               target: damage
-              type: ''
           name: Active Blade
       damage:
         parts:

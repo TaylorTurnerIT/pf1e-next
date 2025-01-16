@@ -1284,10 +1284,6 @@ items:
               default: true
               modifiers:
                 - _id: 9tdnY8P4ixpPZ6TE
-                  critical: normal
-                  damageType:
-                    custom: ''
-                    values: []
                   formula: '-2'
                   subTarget: allAttack
                   target: attack
@@ -1382,10 +1378,6 @@ items:
               default: true
               modifiers:
                 - _id: 9tdnY8P4ixpPZ6TE
-                  critical: normal
-                  damageType:
-                    custom: ''
-                    values: []
                   formula: '-2'
                   subTarget: allAttack
                   target: attack

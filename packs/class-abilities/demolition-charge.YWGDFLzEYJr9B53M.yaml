@@ -22,15 +22,11 @@ system:
           default: true
           modifiers:
             - _id: J2oFicmOJWzmKf6F
-              critical: normal
               damageType:
-                custom: ''
-                values:
-                  - fire
+                - fire
               formula: 2d6
               subTarget: allDamage
               target: damage
-              type: ''
           name: Unattended object
       damage:
         nonCritParts:

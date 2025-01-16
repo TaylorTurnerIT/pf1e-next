@@ -33,8 +33,7 @@ system:
           - formula: 1d6
             types:
               - nonlethal
-      description: >-
-        <p>@Skill[swm;dc=15;speaker]</p>
+      description: <p>@Skill[swm;dc=15;speaker]</p>
       name: Haunt Effect
       uses:
         autoDeductChargesCost: '0'

@@ -19,18 +19,13 @@ system:
           type: action
       conditionals:
         - _id: AXD43qRho0VLiIhP
-          default: false
           modifiers:
             - _id: 8dPOnJ0PXQ4dFyaj
-              critical: normal
               damageType:
-                custom: ''
-                values:
-                  - nonlethal
+                - nonlethal
               formula: floor(@class.level / 2)
               subTarget: allDamage
               target: damage
-              type: ''
           name: Damaged (24 hours)
       damage:
         nonCritParts:

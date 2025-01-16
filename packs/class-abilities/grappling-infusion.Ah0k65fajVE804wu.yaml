@@ -20,10 +20,8 @@ system:
       bab: '@class.level'
       conditionals:
         - _id: wnjXZI4LotZezMsz
-          default: false
           modifiers:
             - _id: omdXZpFRg4FepvYo
-              critical: normal
               formula: '5'
               subTarget: allAttack
               target: attack
