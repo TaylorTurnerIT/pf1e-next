@@ -9,7 +9,7 @@ system:
   actions:
     - _id: uci24ck14x580ge6
       ability:
-        attack: dex
+        attack: _default
         critRange: 19
       actionType: rwak
       activation:
@@ -46,7 +46,7 @@ system:
       touch: true
     - _id: qYndvoRp9NJdscyU
       ability:
-        attack: dex
+        attack: _default
         critRange: 19
       actionType: rwak
       activation:

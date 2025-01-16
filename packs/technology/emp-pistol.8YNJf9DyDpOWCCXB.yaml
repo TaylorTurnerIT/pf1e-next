@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 3ghbvfgo5bavnubc
       ability:
-        attack: dex
+        attack: _default
       actionType: rwak
       activation:
         type: attack

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 9n9l3Cu6h3uUfE6g
       ability:
-        attack: str
+        attack: _default
         damage: str
         damageMult: 1
       actionType: mwak
@@ -30,7 +30,7 @@ system:
         value: '5'
     - _id: gvn6wa65lqiz3u94
       ability:
-        attack: str
+        attack: _default
         damage: str
         damageMult: 1
       actionType: mwak

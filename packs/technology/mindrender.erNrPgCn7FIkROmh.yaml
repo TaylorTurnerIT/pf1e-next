@@ -9,7 +9,7 @@ system:
   actions:
     - _id: u5s5pzn9zwdad1xn
       ability:
-        attack: dex
+        attack: _default
       actionType: rwak
       activation:
         type: full

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: vnlh89v8086hzpbs
       ability:
-        attack: dex
+        attack: _default
         critRange: 18
       actionType: rwak
       activation:

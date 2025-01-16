@@ -9,7 +9,7 @@ system:
   actions:
     - _id: lymo2e1zhbs5583n
       ability:
-        attack: dex
+        attack: _default
       actionType: rwak
       activation:
         type: attack

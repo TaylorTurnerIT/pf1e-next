@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 708g631s2fjqs96l
       ability:
-        attack: str
+        attack: _default
         critMult: 3
       actionType: mwak
       activation:

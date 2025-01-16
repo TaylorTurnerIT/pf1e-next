@@ -9,7 +9,7 @@ system:
   actions:
     - _id: uwo4hcjmn1m4fi7v
       ability:
-        attack: str
+        attack: _default
         damage: str
       actionType: mwak
       activation:
@@ -39,7 +39,7 @@ system:
       touch: true
     - _id: TBcqjJM5nXEzBaT2
       ability:
-        attack: dex
+        attack: _default
       actionType: rwak
       activation:
         type: standard

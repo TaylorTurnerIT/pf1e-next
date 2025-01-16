@@ -9,7 +9,7 @@ system:
   actions:
     - _id: dx2lthbyhehphs32
       ability:
-        attack: dex
+        attack: _default
         critMult: 3
       actionType: rwak
       activation:

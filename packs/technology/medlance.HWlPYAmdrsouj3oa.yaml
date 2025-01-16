@@ -9,7 +9,7 @@ system:
   actions:
     - _id: q31XWPTImgTsfn9c
       ability:
-        attack: str
+        attack: _default
       actionType: mwak
       activation:
         type: move
@@ -21,7 +21,7 @@ system:
       touch: true
     - _id: 0g16b7uwxl61npdi
       ability:
-        attack: str
+        attack: _default
       actionType: mwak
       activation:
         type: standard

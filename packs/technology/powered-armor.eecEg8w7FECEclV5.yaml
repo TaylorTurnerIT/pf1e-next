@@ -51,7 +51,7 @@ system:
           - Repairs armor
     - _id: gBWIUHk3mblfgMRj
       ability:
-        attack: dex
+        attack: _default
       actionType: rwak
       activation:
         type: attack
@@ -77,7 +77,7 @@ system:
         perAttack: true
     - _id: NQwphPaB6wnjVnKs
       ability:
-        attack: str
+        attack: _default
       actionType: mwak
       activation:
         type: immediate

@@ -9,7 +9,7 @@ system:
   actions:
     - _id: 45arptpx51hq6tap
       ability:
-        attack: dex
+        attack: _default
       actionType: rwak
       activation:
         type: attack

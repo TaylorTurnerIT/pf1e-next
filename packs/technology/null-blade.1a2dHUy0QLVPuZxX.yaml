@@ -9,7 +9,7 @@ system:
   actions:
     - _id: j09spkb4mjkxcacj
       ability:
-        attack: str
+        attack: _default
         critRange: 19
         damage: str
         damageMult: 1
@@ -24,9 +24,7 @@ system:
           modifiers:
             - _id: lA7iSSQJxwWFe2AX
               critical: normal
-              damageType:
-                custom: ''
-                values: []
+              damageType: []
               formula: 2[Bane Eenhancement Bonus]
               subTarget: allAttack
               target: attack
@@ -34,9 +32,7 @@ system:
             - _id: RIVJM6ySKBD3Fs75
               critical: normal
               damageType:
-                custom: ''
-                values:
-                  - slashing
+                - slashing
               formula: 2[Bane Enhancement Bonus]
               subTarget: allDamage
               target: damage
@@ -44,9 +40,7 @@ system:
             - _id: VI3OEWx1KSRzsHnR
               critical: nonCrit
               damageType:
-                custom: ''
-                values:
-                  - slashing
+                - slashing
               formula: 2d6[Bane (Construct)]
               subTarget: allDamage
               target: damage
@@ -57,18 +51,13 @@ system:
           modifiers:
             - _id: FcPQV7m6Ddnn2HjH
               critical: ''
-              damageType:
-                custom: ''
-                values: []
+              damageType: []
               formula: '1'
-              subTarget: charges
-              target: misc
+              target: charges
               type: ''
             - _id: 7hfIzHVVIdgB9g8z
               critical: normal
-              damageType:
-                custom: ''
-                values: []
+              damageType: []
               formula: 1[Active Blade Enhancement Bonus]
               subTarget: allAttack
               target: attack
@@ -76,9 +65,7 @@ system:
             - _id: Vn7fWnPGH0X44AmI
               critical: normal
               damageType:
-                custom: ''
-                values:
-                  - slashing
+                - slashing
               formula: 1[Active Blade Enhancement Bonus]
               subTarget: allDamage
               target: damage
