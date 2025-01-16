@@ -1,0 +1,36 @@
+_id: 7akkjTZmcW9TIqTr
+_key: '!items!7akkjTZmcW9TIqTr'
+_stats:
+  coreVersion: '12.331'
+folder: vieW6Xp2GK6wTevp
+img: icons/weapons/staves/staff-ornate-eye.webp
+name: Traumatic Metamagic Rod, Lesser
+system:
+  actions:
+    - _id: TM1qo2cR6u7XQ2gC
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  cl: 17
+  description:
+    value: >-
+      <p>The wielder of this rod can cast up to three spells per day that cause
+      nightmares as though using the Traumatic Spell
+      feat.</p><h3>Construction</h3><p><strong>Requirements</strong>Craft Rod,
+      Traumatic Spell; <strong>Cost</strong> 4,500 GP</p>
+  hp:
+    base: 10
+  price: 9000
+  sources:
+    - id: PZO1132
+      pages: '254'
+  subType: other
+  uses:
+    maxFormula: '3'
+    per: day
+    value: 3
+  weight:
+    value: 1
+type: equipment

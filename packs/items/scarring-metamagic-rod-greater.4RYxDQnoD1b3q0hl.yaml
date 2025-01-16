@@ -1,0 +1,36 @@
+_id: 4RYxDQnoD1b3q0hl
+_key: '!items!4RYxDQnoD1b3q0hl'
+_stats:
+  coreVersion: '12.331'
+folder: vieW6Xp2GK6wTevp
+img: icons/weapons/staves/staff-animal-skull-horn-brown.webp
+name: Scarring Metamagic Rod, Greater
+system:
+  actions:
+    - _id: bnsd9mZd5i7gydFf
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  cl: 17
+  description:
+    value: >-
+      <p>The wielder of this rod can cast up to three spells per day that weaken
+      her target's will as though using the Scarring Spell
+      feat.</p><h3>Construction</h3><p><strong>Requirements</strong>Craft Rod,
+      Scarring Spell; <strong>Cost</strong> 22,250 GP</p>
+  hp:
+    base: 10
+  price: 24500
+  sources:
+    - id: PZO1132
+      pages: '254'
+  subType: other
+  uses:
+    maxFormula: '3'
+    per: day
+    value: 3
+  weight:
+    value: 1
+type: equipment
