@@ -146,7 +146,7 @@ export async function migrateWorld({ unlock = false, fast = true, systemPacks = 
   pf1.migrations.isMigrating = true;
   Hooks.callAll("pf1MigrationStarted", { scope: "world" });
 
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.World", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.World", dialog);
   state.unlock = unlock;
   state.fast = fast;
 
@@ -228,7 +228,7 @@ export async function migrateActors({ fast, state, dialog = null, noHooks = fals
 
   // Locally generated state tracker
   const localState = !state;
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Actors", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.Actors", dialog);
 
   if (localState) state.start();
 
@@ -283,7 +283,7 @@ export async function migrateItems({ fast = true, state, dialog = null, noHooks 
 
   // Locally generated state tracker
   const localState = !state;
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Items", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.Items", dialog);
 
   if (localState) state.start();
 
@@ -340,7 +340,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
 
   // Locally generated state tracker
   const localState = !state;
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Scenes", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.Scenes", dialog);
 
   if (localState) state.start();
 
@@ -391,7 +391,7 @@ export async function migrateCompendiums(
 
   // Locally generated state tracker
   const localState = !state;
-  if (dialog && !state) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Packs", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.Packs", dialog);
   if (state) {
     state.unlock = unlock;
     state.fast = fast;
@@ -445,8 +445,7 @@ export async function migrateCompendiums(
 export async function migrateSystem({ unlock = true, fast = false, server = true, state, dialog = {} } = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "system" });
 
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.System", dialog);
-
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.System", dialog);
   state.unlock = unlock;
   state.fast = fast;
 
@@ -481,7 +480,7 @@ export async function migrateSystem({ unlock = true, fast = false, server = true
 export async function migrateModules({ unlock = true, server = true, fast = true, state, dialog = {} } = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "modules" });
 
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Modules", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.Modules", dialog);
   state.unlock = unlock;
   state.fast = fast;
 
@@ -3608,7 +3607,7 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
 
   // Locally generated state tracker
   const localState = !state;
-  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Chat", dialog);
+  state = await initializeStateAndDialog(state, "PF1.Migration.Category.Chat", dialog);
 
   if (localState) state.start();
 
