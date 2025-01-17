@@ -326,5 +326,10 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       }
       if (!(data.damageType?.length > 0)) delete data.damageType;
     }
+
+    // These don't use bonus typing
+    if (["damage", "size", "charges", "critMult", "cl", "sl"].includes(data.target)) {
+      delete data.type;
+    }
   }
 }
