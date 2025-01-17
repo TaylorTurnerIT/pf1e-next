@@ -130,6 +130,7 @@ export class MigrationDialog extends Application {
 
     const app = new this(state, { autoClose: dialogOptions.autoClose ?? false });
     app.render(true, dialogOptions);
+
     return app;
   }
 }

@@ -101,9 +101,11 @@ export function isMigrated(doc) {
  * @param {object} [dialog=null] - If falsy, disable dialog. Otherwise options for the dialog.
  * @returns {MigrationState} - Original state or newly initialized one.
  */
-function initializeStateAndDialog(state, label, dialog = null) {
+async function initializeStateAndDialog(state, label, dialog = null) {
   state ??= new MigrationState(label);
   if (dialog) MigrationDialog.initialize(state, label, dialog);
+  // TODO: await dialog to finish rendering
+
   return state;
 }
 
@@ -144,7 +146,7 @@ export async function migrateWorld({ unlock = false, fast = true, systemPacks = 
   pf1.migrations.isMigrating = true;
   Hooks.callAll("pf1MigrationStarted", { scope: "world" });
 
-  state = initializeStateAndDialog(state, "PF1.Migration.Category.World", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.World", dialog);
   state.unlock = unlock;
   state.fast = fast;
 
@@ -226,7 +228,7 @@ export async function migrateActors({ fast, state, dialog = null, noHooks = fals
 
   // Locally generated state tracker
   const localState = !state;
-  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Actors", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Actors", dialog);
 
   if (localState) state.start();
 
@@ -281,7 +283,7 @@ export async function migrateItems({ fast = true, state, dialog = null, noHooks 
 
   // Locally generated state tracker
   const localState = !state;
-  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Items", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Items", dialog);
 
   if (localState) state.start();
 
@@ -338,7 +340,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
 
   // Locally generated state tracker
   const localState = !state;
-  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Scenes", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Scenes", dialog);
 
   if (localState) state.start();
 
@@ -389,7 +391,7 @@ export async function migrateCompendiums(
 
   // Locally generated state tracker
   const localState = !state;
-  if (dialog) state = initializeStateAndDialog(state, "PF1.Migration.Category.Packs", dialog);
+  if (dialog && !state) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Packs", dialog);
   if (state) {
     state.unlock = unlock;
     state.fast = fast;
@@ -443,7 +445,8 @@ export async function migrateCompendiums(
 export async function migrateSystem({ unlock = true, fast = false, server = true, state, dialog = {} } = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "system" });
 
-  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.System", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.System", dialog);
+
   state.unlock = unlock;
   state.fast = fast;
 
@@ -478,7 +481,7 @@ export async function migrateSystem({ unlock = true, fast = false, server = true
 export async function migrateModules({ unlock = true, server = true, fast = true, state, dialog = {} } = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "modules" });
 
-  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Modules", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Modules", dialog);
   state.unlock = unlock;
   state.fast = fast;
 
@@ -3605,7 +3608,7 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
 
   // Locally generated state tracker
   const localState = !state;
-  state ??= initializeStateAndDialog(state, "PF1.Migration.Category.Chat", dialog);
+  if (!state && dialog) state = await initializeStateAndDialog(state, "PF1.Migration.Category.Chat", dialog);
 
   if (localState) state.start();
 
