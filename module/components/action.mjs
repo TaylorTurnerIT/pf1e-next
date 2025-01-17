@@ -250,21 +250,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       source.uses.autoDeductChargesCost = "1";
     }
 
-    // Added with v9
-    if (source.damage) {
-      for (const part of ["parts", "critParts", "nonCritParts"]) {
-        const category = source.damage[part];
-        if (!category || category.length == 0) continue;
-
-        category.forEach((damage, index) => {
-          if (Array.isArray(damage)) {
-            const [formula, type] = damage;
-            category[index] = { formula, type };
-          }
-        });
-      }
-    }
-
     // Added with v10
     source.actionType ||= "other";
     source.area ||= source.spellArea;

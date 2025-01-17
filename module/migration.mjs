@@ -2615,17 +2615,20 @@ function _migrateActionDamageType(action, itemData) {
   for (const damageGroupPath of damageGroupPaths) {
     const damageGroup = foundry.utils.getProperty(action, damageGroupPath) ?? [];
     for (const damagePart of damageGroup) {
-      // Convert damage types
       const damageType = damagePart.type;
+      if (!damageType) continue;
+
+      // Convert damage types
       if (typeof damageType === "string") {
         damagePart.types = _Action_ConvertDamageType(damageType);
         if (!damagePart.types.length) damagePart.types = damageType.split(";");
+        delete damagePart.type;
       }
       // Move existing array
       else if (damageType instanceof Array) {
         damagePart.types = damageType;
+        delete damagePart.type;
       }
-      delete damagePart.type;
     }
   }
 }
