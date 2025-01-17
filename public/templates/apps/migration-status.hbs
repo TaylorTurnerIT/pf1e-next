@@ -1,0 +1,25 @@
+<footer>
+  <h3 class="status {{#if completed}}completed{{else}}in-progress{{/if}}">
+    {{#if completed}}
+    <i class="fa-solid fa-check-double fa-beat"></i>
+    {{localize "PF1.Migration.Dialog.Completed"}}
+    {{else}}
+    <i class="fa-regular fa-hourglass-half fa-spin"></i>
+    {{localize "PF1.Migration.Dialog.Ongoing"}}
+    {{/if}}
+  </h3>
+
+  {{#if (and completed typeChanges)}}
+  <div class="refresh-required">
+    <p class="info">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      {{localize "PF1.Migration.Dialog.RefreshRequired"}}
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </p>
+    <button type="button" data-action="reload-all">
+      <i class="fa-solid fa-arrows-rotate"></i>
+      {{localize "PF1.Migration.Dialog.ReloadAll"}}
+    </button>
+  </div>
+  {{/if}}
+</footer>

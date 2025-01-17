@@ -103,8 +103,7 @@ export function isMigrated(doc) {
  */
 async function initializeStateAndDialog(state, label, dialog = null) {
   state ??= new MigrationState(label);
-  if (dialog) MigrationDialog.initialize(state, label, dialog);
-  // TODO: await dialog to finish rendering
+  if (dialog) await MigrationDialog.initialize(state, label, dialog);
 
   return state;
 }
@@ -158,6 +157,18 @@ export async function migrateWorld({ unlock = false, fast = true, systemPacks = 
 
   if (isGM) {
     await _migrateWorldSettings();
+  }
+
+  // Pre-register  migration categories so they all show on the dialog immediately
+  if (dialog) {
+    state.createCategory("actors", "PF1.Migration.Category.Actors", true);
+    state.createCategory("items", "PF1.Migration.Category.Items", true);
+    state.createCategory("chat", "PF1.Migration.Category.Chat", true);
+    state.createCategory("packs", "PF1.Migration.Category.Packs", true);
+    state.createCategory("scenes", "PF1.Migration.Category.Scenes", true);
+
+    // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+    await new Promise((resolve) => setTimeout(resolve, 20));
   }
 
   // Migrate World Actors

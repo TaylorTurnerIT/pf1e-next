@@ -1,119 +1,144 @@
 import { MigrationState } from "../../migration/migration-state.mjs";
 import { MigrationIssuesDialog } from "./migration-issues-dialog.mjs";
 
-export class MigrationDialog extends Application {
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+/**
+ * Migration progress tracking dialog
+ */
+export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Migration state object.
    *
    * @type {MigrationState}
    */
-  state;
+  migrationState;
+  /**
+   * Autoclose migration dialog once done
+   *
+   * @type {boolean}
+   */
+  autoClose;
+  /**
+   * Ignore documents with appropriate migration marker.
+   *
+   * @type {boolean}
+   */
+  fastMigration;
 
-  constructor(state, options) {
+  constructor(options) {
     super(options);
 
-    this.state = state;
+    this.migrationState = options.stateTracker;
 
     this.autoClose = options.autoClose ?? false;
     this.fastMigration = options.fast ?? true;
 
-    state.callbacks[this.appId] = this._onMigration.bind(this);
+    this.migrationState.callbacks[this.appId] = this._onMigration.bind(this);
   }
 
   get title() {
     const label = game.i18n.localize("PF1.Migration.Dialog.Title");
-    if (this.state.label) return `${label}: ${this.state.label}`;
+    if (this.migrationState.label) return `${label}: ${this.migrationState.label}`;
     return label;
   }
 
-  get template() {
-    return "systems/pf1/templates/apps/migration.hbs";
-  }
-
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "pf1", "migration"],
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["pf1-v2", "migration"],
+    window: {
+      resizable: true,
+    },
+    position: {
+      top: 200,
       width: "auto",
       height: "auto",
-      top: 200,
-      resizable: true,
-    };
-  }
+    },
+    actions: {
+      "show-details": this._showDetails,
+      "reload-all": this._reloadClients,
+    },
+  };
 
-  getData() {
-    return this.state;
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/apps/migration-progress.hbs",
+    },
+    status: {
+      template: "systems/pf1/templates/apps/migration-status.hbs",
+    },
+  };
+
+  /**
+   * @override
+   * @param {object} options
+   * @returns {object}
+   */
+  async _prepareContext(options) {
+    await super._prepareContext(options);
+
+    return this.migrationState;
   }
 
   /**
    * @override
-   * @param {JQuery<HTMLElement>} jq
+   * @param {object} context
+   * @param {object} options
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
+  _onRender(context, options) {
+    super._onRender(context, options);
 
-    if (this.state.completed && this.state.typeChanges !== true && this.autoClose) {
-      setTimeout(() => this.close(), 2_000);
+    if (this.migrationState.completed && this.migrationState.typeChanges !== true && this.autoClose) {
+      setTimeout(() => this.close(), 5_000);
     }
-
-    const html = this.element[0].querySelector(".window-content");
-
-    html.querySelectorAll(".value.has-details").forEach((el) => {
-      el.addEventListener("click", this._onClickForDetails.bind(this));
-    });
-
-    html.querySelector("button[data-action='reload-all']")?.addEventListener("click", (ev) => {
-      ev.preventDefault();
-
-      game.socket.emit("reload");
-      foundry.utils.debouncedReload();
-    });
   }
 
-  _onClickForDetails(event) {
+  /**
+   * @param {Event} event
+   * @param {HTMLElement} target
+   * @this {MigrationDialog}
+   */
+  static _reloadClients(event) {
+    event.preventDefault();
+
+    game.socket.emit("reload");
+    foundry.utils.debouncedReload();
+  }
+
+  /**
+   * @param { Event } event
+   * @param { HTMLElement } target
+   * @this {MigrationDialog}
+   */
+  static _showDetails(event) {
     event.preventDefault();
 
     const el = event.target.closest(".category");
     const categoryId = el.dataset.category;
-    const category = this.state.categories[categoryId];
+    const category = this.migrationState.categories[categoryId];
 
     MigrationIssuesDialog.open(category);
   }
 
   /**
-   * @param {MigrationCategory|MigrationState} state
+   * @param {MigrationState} state
+   * @param {MigrationCategory} category
    * @param {object} info
    */
-  _onMigration(state, info) {
-    // Queue render if already rendering
-    if (this._state === Application.RENDER_STATES.RENDERING) this._queueRender = true;
-    else this.render();
+  _onMigration(state, category, info) {
+    const parts = ["form"];
+    if (state.completed && info.action === "finish") parts.push("status");
+    this.render({ parts });
   }
 
   /**
    * @override
+   * @param {object} options
    */
-  async _render(...args) {
-    const rv = await super._render(...args);
+  async _preClose(options) {
+    await super._preClose(options);
 
-    // Handle queued render
-    if (this._queueRender) {
-      this._queueRender = false;
-      this.render();
-    }
-
-    return rv;
-  }
-
-  /**
-   * @override
-   * @param  {...any} args
-   * @returns
-   */
-  async close(...args) {
-    delete this.state.callbacks[this.appId];
-    return super.close(...args);
+    delete this.migrationState.callbacks[this.appId];
   }
 
   /**
@@ -124,12 +149,12 @@ export class MigrationDialog extends Application {
    * @param {object} [dialogOptions={}] - Dialog options
    * @returns {MigrationDialog} - Active state tracker
    */
-  static initialize(state, label, dialogOptions = {}) {
+  static async initialize(state, label, dialogOptions = {}) {
     state ??= new MigrationState(label);
     state.label ||= label;
 
-    const app = new this(state, { autoClose: dialogOptions.autoClose ?? false });
-    app.render(true, dialogOptions);
+    const app = new this({ stateTracker: state, autoClose: dialogOptions.autoClose ?? false });
+    await app.render({ dialogOptions, force: true });
 
     return app;
   }

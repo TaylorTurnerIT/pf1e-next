@@ -42,10 +42,11 @@ export class MigrationState {
    * @returns {MigrationCategory} - Created category
    */
   createCategory(category, label, isNumber) {
-    const mc = new MigrationCategory(category, label, isNumber, this);
-    this.categories[category] = mc;
-    this.emit(mc, { action: "new" });
-    return mc;
+    if (!this.categories[category]) {
+      this.categories[category] = new MigrationCategory(category, label, isNumber, this);
+      this.emit(this.categories[category], { action: "new" });
+    }
+    return this.categories[category];
   }
 
   /**
