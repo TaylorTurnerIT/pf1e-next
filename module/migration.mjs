@@ -168,7 +168,7 @@ export async function migrateWorld({ unlock = false, fast = true, systemPacks = 
     state.createCategory("scenes", "PF1.Migration.Category.Scenes", true);
 
     // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
 
   // Migrate World Actors
@@ -251,6 +251,9 @@ export async function migrateActors({ fast, state, dialog = null, noHooks = fals
   tracker.setTotal(game.actors.size);
   tracker.setInvalid(game.actors.invalidDocumentIds.size);
 
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+
   for (const actor of game.actors) {
     if (!actor.isOwner || (fast && isMigrated(actor))) {
       tracker.ignoreEntry(actor);
@@ -305,6 +308,9 @@ export async function migrateItems({ fast = true, state, dialog = null, noHooks 
 
   tracker.setTotal(game.items.size);
   tracker.setInvalid(game.items.invalidDocumentIds.size);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
 
   for (const item of game.items) {
     if (!item.isOwner || (fast && isMigrated(item))) {
@@ -363,6 +369,9 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
   tracker.setTotal(game.scenes.size);
   tracker.setInvalid(game.scenes.invalidDocumentIds.size);
 
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+
   for (const scene of game.scenes) {
     tracker.startEntry(scene);
     await migrateScene(scene, { fast, state, tracker });
@@ -411,8 +420,12 @@ export async function migrateCompendiums(
   if (localState) state?.start();
 
   const tracker = state?.createCategory("packs", "PF1.Migration.Category.Packs", true);
+
   tracker?.start();
   tracker?.setTotal(packs.length);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
 
   for (const pack of packs) {
     if (!unlock && pack.locked) {
@@ -3640,6 +3653,9 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
   tracker.setTotal(game.messages.size);
   tracker.setInvalid(game.messages.invalidDocumentIds.size);
 
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+
   // Do actual migration
   // One by one migration, this is slow but works
   for (const msg of game.messages) {
@@ -3649,6 +3665,7 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
     }
 
     tracker.startEntry(msg);
+    let update;
     try {
       await migrateMessage(msg, { state });
     } catch (err) {
@@ -3658,6 +3675,10 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
       tracker.recordError(msg, err);
     }
     tracker.finishEntry(msg);
+
+    // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
+    // This issue probably can happen with the other document types, but is especially prone to happening with messages
+    await new Promise((resolve) => setTimeout(resolve, 0));
   }
 
   // Migration complete

@@ -120,6 +120,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     MigrationIssuesDialog.open(category);
   }
 
+  _lastProcessUpdate = 0;
   /**
    * @param {MigrationState} state
    * @param {MigrationCategory} category
@@ -127,7 +128,18 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   _onMigration(state, category, info) {
     const parts = ["form"];
-    if (state.completed && info.action === "finish") parts.push("status");
+    switch (info.action) {
+      case "finish":
+        if (state.completed) parts.push("status");
+        break;
+      case "process": {
+        // Ignore process updates if they come too frequently
+        const t0 = performance.now();
+        if (t0 - this._lastProcessUpdate < 200 && this.state !== this.constructor.RENDER_STATES.RENDERED) return;
+        this._lastProcessUpdate = t0;
+        break;
+      }
+    }
     this.render({ parts });
   }
 
