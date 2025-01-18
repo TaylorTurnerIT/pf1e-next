@@ -246,9 +246,9 @@
     "LinkTypeChildren": "Kinder",
     "LinkTypeCharges": "Aufladungen",
     "LinkTypeClassAssociations": "Klassenverbindungen",
-    "LinkHelpChildren": "Verbundene Children werden vom Aktor gelöscht wenn der verbundene Parent gelöscht wird.",
+    "LinkHelpChildren": "Verknüpfte Kinder werden vom Akteur gelöscht, wenn das übergeordnete Element (dieser Gegenstand) gelöscht wird.",
     "LinkHelpCharges": "Gegenstände die so verbunden werden teilen sich ihre Aufladungen. Füge alle Verbindungen zu einem Hauptgegenstand hinzu.",
-    "LinkHelpClassAssociations": "So verbundene Gegenstände werden automatisch zum Aktor hinzugefügt, wenn die passende Klassenstufe erreicht wird. Klassenverbindungen müssen auf Gegenstände in Kompendien verweisen.",
+    "LinkHelpClassAssociations": "Mit Klassen verknüpfte Gegenstände werden dem Akteur automatisch auf der entsprechenden Klassenstufe hinzugefügt. Im Gegensatz zu anderen Gegenstandsverknüpfungen müssen diese aus einem Kompendium verknüpft werden.",
     "HelpSellMultiplierN": "Verkaufskurs",
     "HelpSellMultiplier": "Der Kurs zu welchem Güter verkauft werden können.<br>Standard ist 0.5.<br>Handelswaren werden immer zum vollen Preis verkauft (1.0).",
     "AbilityStr": "Stärke",
@@ -422,9 +422,9 @@
     "Undefined": "Undefiniert",
     "NotificationCreatedAttack": "Angriff für {item} erstellt",
     "Action_DisplayDefenses": "Verteidigungen zeigen",
-    "Info_FirstClass": "Drag and drop aus {html}\noder drücke den '+' Knopf.",
+    "Info_FirstClass": "Drag and drop aus {browser}<br>oder drücke den {create} Knopf, um von Grund auf neu zu beginnen.",
     "Info_FirstClass_Compendium": "Klassen Kompendium",
-    "Info_MissingClass": "Dein Charakter hat keine Klasse. Gehe zum Klassen-Untertab auf dem Zusammenfassungstab deines Charakterbogens.",
+    "Info_MissingClass": "Dein Charakter hat keine Klasse. Gehe zum Bereich Klassen auf dem Zusammenfassungstab deines Charakterbogens.",
     "CMDNotes": "KMV-Notizen",
     "EffectNotes": "Effektnotizen",
     "SpellResistanceNotes": "Zauberresistenz Notizen",
@@ -785,7 +785,7 @@
     "Hardness": "Härte",
     "SituationalBonus": "Situationsbonus",
     "RollMode": "Würfelmodus",
-    "UpdateActor": "Aktor aktualisieren",
+    "UpdateActor": "Akteur aktualisieren",
     "UpdateItem": "Gegenstand aktualisieren",
     "BonusCarryStrength": "Traglastbonus",
     "BonusCarryMultiplier": "Traglastbonusmultiplikator",
@@ -1003,7 +1003,7 @@
       "Dialog": {
         "Completed": "Migration abgeschlossen!",
         "IgnoreLocked": "Ignoriere Kompendien mit Schreibschutz",
-        "Ongoing": "Migration im Vorgang!",
+        "Ongoing": "Migration läuft!",
         "ProcessLocked": "Verarbeite Kompendien mit Schreibschutz",
         "Errors": "Fehler",
         "Tooltip": {
@@ -1029,12 +1029,12 @@
         "Modules": "Modul-Kompendien",
         "System": "System",
         "Packs": "Kompendien",
-        "Actors": "Aktorenverzeichnis",
+        "Actors": "Akteurenverzeichnis",
         "Items": "Gegenstandsverzeichnis",
         "Scenes": "Szenen",
         "Chat": "Chat Nachricht"
       },
-      "InProgress": "PF1 System-Migration im Vorgang. Bitte warte bis es fertig ist.",
+      "InProgress": "PF1 System-Migration läuft. Bitte warte bis diese abgeschlossen ist.",
       "Issues": {
         "ID": "ID",
         "Message": "Nachricht",
@@ -1058,7 +1058,12 @@
         "GiveToAll": "Allen geben",
         "TotalExperience": "Gesamte Erfahrung",
         "SplitExperience": "Erfahrung aufteilen",
-        "Reward": "Belohnung"
+        "Reward": "Belohnung",
+        "Warnings": {
+          "NoRecipients": "Keine Empfänger ausgewählt.",
+          "NoReward": "Keine Belohnung definiert."
+        },
+        "Result": "{xp} EP vergeben."
       },
       "EntrySelector": {
         "Title": "Eingabeauswahl",
@@ -1083,7 +1088,9 @@
         "CombinationFormattedOr": "{type1} oder {type2}"
       },
       "ItemSelector": {
-        "Title": "Gegenstandswähler"
+        "Title": "Gegenstandsauswahl",
+        "Items": "Gegenstände",
+        "Quantity": "Anzahl"
       },
       "Integration": {
         "Title": "Modulintegration",
@@ -1143,9 +1150,11 @@
       "ActorSelector": {
         "OwnedActors": "Im Besitz",
         "UnownedActors": "Andere",
-        "NoUnownedActors": "Du hast keine Rechte um Aktoren zu sehen.",
-        "Title": "Aktorenauswahl",
-        "MinimumPermissionLevel": "Beschränkte Rechte werden mindestens benötigt."
+        "NoUnownedActors": "Du hast keine Rechte um Akteure zu sehen.",
+        "Title": "Akteurenauswahl",
+        "MinimumPermissionLevel": "Beschränkte Rechte werden mindestens benötigt.",
+        "You": "Du",
+        "Owner": "Eigentümer"
       },
       "ChangeEditor": {
         "Operator": {
@@ -1212,7 +1221,8 @@
           "Hint": "Passe an welche Module Funktionen im System ergänzen.",
           "Modules": {
             "dice-so-nice": {
-              "Label": "Dice So Nice"
+              "Label": "Dice So Nice",
+              "Info": "Löst DSN aus, wobei das System Würfeldaten verschleiert und Würfelwürfe nach Kontext gruppiert."
             },
             "drag-ruler": {
               "Info": "Fügt Geschwindigkeit zu Drag Ruler hinzu.",
@@ -1221,6 +1231,10 @@
             "enhanced-terrain-layer": {
               "Label": "Enhanced Terrain Layer",
               "Info": "Verbessert die <em>Drag Ruler</em> Integration."
+            },
+            "babele": {
+              "Label": "Babele",
+              "Info": "Verzögert die Vorbereitung der Paketdaten, damit Babele-Übersetzungen berücksichtigt werden."
             }
           }
         },
@@ -1229,8 +1243,103 @@
         "Performance": {
           "Title": "Performance Konfiguration",
           "Button": "Performance Einstellungen",
-          "Hint": "Anpassung Liestungsbeeinträchtigender Einstellungen."
+          "Hint": "Anpassung Liestungsbeeinträchtigender Einstellungen.",
+          "Reset": "Setzt die Performance-Konfiguration auf die Standardwerte zurück.",
+          "Options": {
+            "reachLimit": {
+              "Label": "Highlight-Limit erreicht",
+              "Hint": "Maximale Reichweite in Feldern, bis zu der das Reichweiten-Highlight gezeichnet wird. Standardwert ist 60 (300 Fuß). Der erste Reichweitenabschnitt wird unabhängig von dieser Einstellung vollständig angezeigt. Werte unter 10 deaktivieren das Reichweiten-Highlight vollständig."
+            }
+          }
+        },
+        "Health": {
+          "RoundingDown": "Abrunden",
+          "RoundingNearest": "Kaufmännisch",
+          "Continuity": "Kontinuität der Trefferpunkte",
+          "WoundThresholds": {
+            "VigorConflict": "Verletzungsstufen haben keinen Effekt wenn die optionalen Regeln für Wunden und Vitalität aktiv sind.",
+            "NPC": "Verletzungsstufen für NSCs",
+            "Disabled": "Deaktiviert",
+            "Normal": "Normal",
+            "Gritty": "Gnadenlos",
+            "PCHint": "Verwende die optionalen Regeln für Verletzungsstufen bei Spielercharakteren.",
+            "PC": "Verletzungsstufen für SCs (Spielercharaktere)",
+            "NPCHint": "Verwende die optionalen Regeln für Verletzungsstufen bei Nicht-Spieler-Charakteren.",
+            "Label": "Wundschwellen",
+            "Hint": "Verwende das optionale Regelwerk „Wundschwellen“ für diesen Akteurstyp."
+          },
+          "TabBase": "Basis",
+          "TabVariant": "Optionale Regeln",
+          "Compute": "Berechne",
+          "Rate": "Rate",
+          "CanMaximize": "Kann maximiert werden",
+          "CanMaximizeHint": "Zählt zu maximierten Trefferwürfeln.",
+          "Instructions": "Trefferpunkteberechnung für die verschiedenen Klassentypen. Zum Vergleich verwendet die Pathfinder Society die folgende Konfiguration für Spielercharaktere: automatische Berechnung, Rate 0,5, ein maximierter Trefferwürfel (HD), Aufrunden und diskrete Kontinuität.",
+          "Reset": "Setzt die Trefferpunktekonfiguration auf die Standardwerte zurück. Speichern, um zu bestätigen.",
+          "Title": "Trefferpunktekonfiguration",
+          "Label": "Trefferpunkte konfigurieren",
+          "Hint": "Konfiguriere Trefferpunkteberechnungen für Akteure.",
+          "ComputeAuto": "Automatisch",
+          "Rounding": "Trefferpunkterundung",
+          "RoundingHint": "Trefferpunkte müssen ganze Zahlen sein. In welche Richtung sollen sie gerundet werden?",
+          "ContinuityHint": "Trefferpunkte können diskret oder kontinuierlich berechnet werden. Bei diskreten Trefferpunkten wird auf jeder Stufe gerundet, was bedeutet, dass Kreaturen eine stabile Anzahl an Trefferpunkten pro Trefferwürfel erhalten. Bei kontinuierlichen Trefferpunkten wird nach jeder Quelle von Trefferwürfeln gerundet, was bedeutet, dass Kreaturen eine schwankende Anzahl an Trefferpunkten pro Trefferwürfel erhalten.",
+          "Continuous": "Kontinuierlich",
+          "Discrete": "Diskret",
+          "WoundsAndVigor": {
+            "NPCHint": "Verwende die optionalen Regeln für Wunden und Vitalität für Nicht-Spieler-Charaktere.",
+            "PCHint": "Verwende die optionalen Regeln für Wunden und Vitalität für Spielercharaktere.",
+            "NPC": "Wunden und Vitalität für NSCs",
+            "PC": "Wunden und Vitalität für SCs",
+            "Label": "Wunden und Vitalität",
+            "Hint": "Verwende das optionale Regelwerk „Wunden und Vitalität“ für diesen Akteurstyp."
+          },
+          "ComputeManual": "Manuell",
+          "MaximizedLimit": "Limit für maximierte TW",
+          "RoundingUp": "Aufrunden",
+          "Class": {
+            "pc": "SC",
+            "npc": "NSC",
+            "racial": "Volk",
+            "base": "Basis"
+          },
+          "AutoConfig": "Automatisierte Gesundheitskonfiguration"
+        },
+        "Experience": {
+          "Track": {
+            "Options": {
+              "Medium": "Mittel",
+              "Fast": "Schnell",
+              "Custom": "Eigen",
+              "Slow": "Langsam"
+            },
+            "Label": "Aufstiegsgeschwindigkeit",
+            "Hint": "Die Rate mit welcher dein Charakter Stufen aufsteigt",
+            "CustomUsage": "Die Formel für benutzerdefinierte Erfahrung ist kumulativ. Das bedeutet zum Beispiel, dass man, um Erfahrung im Stil von PF2 zu imitieren, einfach <code>1000</code> eingeben würde, da jede einzelne Stufe genau 1000 Erfahrung erfordert, während die Einstellung auf <code>@level * 1000</code> bedeuten würde, dass jede einzelne Stufe tausend mehr als die letzte erfordert. Verwende die normalen Wurfdaten des Charakters und fügt <code>@level</code> für die aktuelle Stufe hinzu.",
+            "CustomPlaceholder": "z.b. '@level * 1000'"
+          },
+          "Disable": "Erfahrungspunktefortschritt deaktivieren",
+          "Title": "Erfahrungskonfiguration",
+          "Name": "Erfahrungskonfiguration",
+          "Label": "Erfahrung konfigurieren",
+          "Hint": "Aspekte des Stufenaufstiegs konfigurieren.",
+          "Reset": "Setzt die Erfahrungskonfiguration auf die Standardwerte zurück.",
+          "DisableHint": "Deaktiviert Funktionen zur Erfahrungsverfolgung im System, wie z. B. Erfahrungsbalken, Stufenaufstiegs-Erkennung, XP-Schwellenwerte usw.",
+          "Distributor": "Öffne EP Verteiler",
+          "DistributorHint": "Öffnet den EP Verteiler am Ende des Kampfes, es sei den Shift wird gedrückt wenn der Kampf beendet wird"
         }
+      },
+      "DocumentSelector": {
+        "Title": "Dokumentauswahl",
+        "None": "Keine"
+      },
+      "Damage": {
+        "ApplyDamage": "Schaden auf {targets} Ziel(e) angewendet.",
+        "DualHealHint": "Heilt sowohl normale Trefferpunkte als auch nicht-tödlichen Schaden.",
+        "Instances": "Instanz",
+        "ReduceBy": "Reduziert durch",
+        "ApplyHeal": "Heilung auf {targets} Ziel(e) angewendet.",
+        "AsWounds": "Als Wunden",
+        "DualHeal": "Duale Heilung"
       }
     },
     "Dialog": {
@@ -1238,6 +1347,10 @@
         "Title": "Gegenstand aufteilen: {name}",
         "Keep": "Behalten",
         "Split": "Aufteilen"
+      },
+      "VehicleSave": {
+        "Message": "Wähle die Art des Rettungswurfs, der durchgeführt werden soll.",
+        "Title": "Wähle den Rettungswurf-Typ aus"
       }
     },
     "Info": {
@@ -1246,7 +1359,10 @@
       "NotFunctioning": "Diese Funktion wird (momentan) vom System nicht benutzt"
     },
     "Help": {
-      "Label": "Dokumentation"
+      "Label": "Dokumentation",
+      "GoBack": "Klicken, um zurückzugehen",
+      "GoHome": "Klicken, um zur Startseite zu gelangen",
+      "GoForward": "Klicken, um fortzufahren"
     },
     "CastsPerDayUsedFormula": "Zauber-pro-Tag-Kostenformel",
     "Any": "Irgendeiner",
@@ -1295,12 +1411,13 @@
         "MigrateModules": "Migriere Kompendium-Pakete von Modulen",
         "MigrateModulesHint": "Falls du Module mit Kompendiums hast, die noch nicht komplett migriert wurden, um mit der aktuellen Version kompatibel zu sein.",
         "MigrateWorldHint": "Wenn wichtige Änderungen vorliegen, dann läuft eine Migration normallerweise von selbst ab, wenn der SL sich das erste mal nach einem Update einloggt.<br>Die Migration manuell duchzuführen kann manchmal Probleme beheben, wie zum Beispiel bei Dokumenten, die von unmigrierten Quellen importiert wurden.",
-        "UnlockPacks": "Schreibschutz von Kompendien für die Migration lösen. Ansonsten werden schreibgeschützte Kompendien ignoriert."
+        "UnlockPacks": "Schreibschutz von Kompendien für die Migration lösen. Ansonsten werden schreibgeschützte Kompendien ignoriert.",
+        "Reprocess": "Alle Dokumente verarbeiten, unabhängig davon, ob sie bereits migriert wurden."
       }
     },
     "Identify": "Identifizieren",
     "Unidentify": "Unidentifizieren",
-    "InitiativeCheck": "{name}: Initiativewurf",
+    "InitiativeCheck": "Initiativewurf",
     "RollSkill": "Würfle Fertigkeitswurf",
     "UseBuff": "Benutze Buff",
     "Identifier": "Identifikator",
@@ -1319,7 +1436,25 @@
     "Haunt": {
       "Destruction": "Zerstörung",
       "Notice": "Bemerken",
-      "Weakness": "Schwäche"
+      "Weakness": "Schwäche",
+      "Template": {
+        "spiteful": "Hasserfüllt",
+        "vaporous": "Geisterhaft",
+        "tenacious": "Zäh",
+        "possessing": "Besitzergreifend",
+        "unyielding": "Unnachgiebig",
+        "elusive": "Schwer fassbar",
+        "latent": "Abwartend",
+        "chained": "Angekettet",
+        "itemBound": "Gegenstandsgebunden",
+        "freeRoaming": "Freiumherziehend",
+        "fast": "Schnell",
+        "increasedArea": "Vergrößerter Wirkungsbereich",
+        "belligerent": "Streitsüchtig",
+        "persistent": "Anhaltend",
+        "variant": "Variante"
+      },
+      "Shape": "Form"
     },
     "Vehicles": {
       "Propulsion": "Antrieb",
@@ -1342,7 +1477,19 @@
       "DrivingDevice": "Steuerung",
       "DrivingSpace": "Platz des Fahrzeuglenkers",
       "Crew": "Besatzung",
-      "Decks": "Decks"
+      "Decks": "Decks",
+      "SelectDriver": "Fahrzeuglenker auswählen",
+      "CurrentSpeed": "Aktuelle Geschwindigkeit",
+      "Cargo": "Ladung",
+      "DriverSkill": "Lenkfertigkeit",
+      "DriverSkillBonus": "Fertigkeitsbonus des Fahrzeuglenkers",
+      "ACStoppedMotion": "Gestoppt",
+      "CMDStoppedMotion": "KMV (Gestoppt)",
+      "Metal": "Metall",
+      "MagicallyHardened": "Magisch Gehärtet",
+      "Squares": "Felder",
+      "Passengers": "Passagiere",
+      "Full": "Vollzählig"
     },
     "Trigger": "Auslöser",
     "Trap": {
@@ -1350,7 +1497,56 @@
       "PerceptionDC": "Wahrnehmung SG",
       "DisableDeviceDC": "Mechanismus ausschalten SG",
       "EffectsDetails": "Effekt",
-      "Trigger": "Auslöser"
+      "Trigger": "Auslöser",
+      "Labels": {
+        "Bypass": "Umgehen",
+        "DisableDeviceDC": "Mechanismus ausschalten SG",
+        "EffectsDetails": "Effekte",
+        "PerceptionDC": "Wahrnehmungs SG"
+      },
+      "Tooltips": {
+        "Bypass": "Umgehungsmechanismen",
+        "Reset": {
+          "Time": "Rücksetzungszeit",
+          "Type": "Rücksetzungsart",
+          "Period": "Rücksetzungszeitraum"
+        },
+        "Trigger": {
+          "Period": "Auslösezeitraum",
+          "Range": "Auslöserreichweite",
+          "Time": "Auslösezeit",
+          "Type": "Art des Auslösers"
+        },
+        "Vision": "Art des visuellen Auslösers"
+      },
+      "Bypass": {
+        "HiddenLock": "Verstecktes Schloss",
+        "HiddenSwitch": "Versteckter Schalter",
+        "Lock": "Schloss"
+      },
+      "Reset": {
+        "Automatic": "Automatisch",
+        "Manual": "Manuell",
+        "Repair": "Reparieren"
+      },
+      "Triggers": {
+        "Location": "Ort",
+        "Proximity": "Nähe",
+        "Sound": "Geräusch",
+        "Spell": "Zauber",
+        "Timed": "Zeit",
+        "Touch": "Berührung",
+        "Visual": "Visuell"
+      },
+      "Types": {
+        "Magic": "Magie",
+        "Mechanical": "Mechanisch"
+      },
+      "Vision": {
+        "ArcaneEye": "Arkanes Auge",
+        "Clairvoyance": "Hellsehen",
+        "TrueSeeing": "Wahrer Blick"
+      }
     },
     "NegativeLevels": "Negative Stufen",
     "FullRestMessage": "{name} hat für {hours} Stunden gerastet und die Nutzungen/Tag wiederhergestellt.",
@@ -2074,9 +2270,9 @@
         "NPCProficienciesHint": "NSC-Akteure benutzen auch Geübheiten. Wenn dies deaktiviert ist (standard), dann sind sie geübt in allen, wie sie nach RAW haben."
       },
       "Chat": {
-        "ObscureInlineRolls": "Inline-Würfe verstecken",
-        "ObscureInlineRollsHint": "Verstecke Inline-Würfe vor Spielern ohne mindestens Beobachter-Rechte.",
-        "ObscureSaveDCs": "Rettungswurf-SGs verstecken",
+        "ObscureInlineRolls": "Würfe verschleiern",
+        "ObscureInlineRollsHint": "Verberge Wurfboni und Details vor Personen, die mindestens Beobachter-Berechtigungen benötigen.",
+        "ObscureSaveDCs": "SGs verschleiern",
         "ObscureSaveDCsHint": "Verstecke SG-Werte vor Spielern in Chat-Karten.",
         "AutoCollapse": "Gegenstände im Chat-Protokoll automatisch zusammenklappen",
         "HideButtons": "Verstecke Schaltflächen auf Chat-Karten",
@@ -2223,7 +2419,15 @@
       "DisableLLV": {
         "Hint": "Verhindert, dass der Radius dieser Lichtquelle von Dämmersicht beeinflusst wird.",
         "Label": "Deaktiviere Dämmersicht"
-      }
+      },
+      "NoManeuvers": "Keine Maneuver",
+      "HealthDisplay": {
+        "Label": "Gesundheitsanzeige-Berechtigung",
+        "AnyPermission": "Beliebig, vollständige Transparenz",
+        "Hint": "Mindestberechtigungsstufe, die erforderlich ist, um gesundheitsbezogene Anzeigen (Trefferpunkte, Attributsschaden, negative Stufen usw.) auf Tokens zu sehen."
+      },
+      "DualHealDefaultHint": "Heile sowohl Trefferpunkte als auch nicht-tödlichen Schaden, wenn Trefferpunkte geheilt werden, entsprechend der Regel, dass Magie und Fähigkeiten beide heilen, wenn normale Trefferpunkte wiederhergestellt werden (wodurch Ruhezeiten nicht beeinflusst werden).",
+      "DualHealDefault": "Standardmäßig Duale Heilung"
     },
     "TotalItemValue": "Gesamtwert aller Gegenstände: {gp} GM, {sp} SM, {cp} KM",
     "Containers": {
@@ -2326,7 +2530,7 @@
       "twak": "Wurfwaffenangriff"
     },
     "LinkTypeSupplements": "Beigaben",
-    "LinkHelpSupplements": "Beigaben sind Gegenstände, die mit diesem Gegenstand zusätzlich zum Aktor übertragen werden.",
+    "LinkHelpSupplements": "Ergänzende Gegenstände werden zusammen mit diesem Gegenstand hinzugefügt, wenn er einem Akteur hinzugefügt wird.",
     "DamageAlignment": {
       "Override": "Überschreibt Ausgangsgegenstand",
       "Inherit": "Erbt von Ausgangsgegenstand"
@@ -2348,13 +2552,16 @@
         "UnsupportedItemType": "Nicht unterstützte Gegenstandsart \"{type}\"",
         "NoItemInMessage": "Kein relevanter Gegenstand in Nachricht gefunden.",
         "BrowserNotFound": "Kein Kompendium-Browser für \"{category}\" gefunden!",
-        "NoActors": "Kein valider Aktor gefunden."
+        "NoActors": "Kein valider Akteur gefunden."
       },
       "Health": {
         "Heal": "Heile {value} {NL}",
         "Damage": "Schaden {value} {NL}",
         "NL": "NT"
-      }
+      },
+      "AsCard": "Chatkarte erstellen",
+      "Direct": "Direkt anwenden",
+      "Subject": "Betreff: {name}"
     },
     "StackDetails": {
       "Stack": "Stapel: {value}",
@@ -2710,22 +2917,22 @@
     },
     "Error": {
       "GenericPermission": "Du bist nicht authorisiert diese Aktion durchzuführen",
-      "NoActorPermission": "Du bist nicht authorisiert diesen Aktor zu kontrollieren",
-      "NoActorPermissionAlt": "Du bist nicht authorisiert Aktor \"{name}\" zu kontrollieren",
+      "NoActorPermission": "Du bist nicht berechtigt, diesen Akteur zu steuern",
+      "NoActorPermissionAlt": "Du bist nicht autorisiert, den Akteur \"{name}\" zu steuern",
       "NoFormula": "{name} hat keine Wurfformel!",
       "ItemNoOwner": "Dieser Gegenstand hat keinen Besitzer",
       "SpellbookExists": "Zauberbuch existiert schon",
       "NoFreeSpellbooks": "Keine freien Zauberbücher",
-      "ItemFormula": "Formelfehler in Gegenstand \"{item}\" bei Aktor \"{actor}\"",
-      "ActionFormula": "Formelfehler in Aktion \"{action}\" in Gegenstand \"{item}\" bei Aktor \"{actor}\"",
+      "ItemFormula": "Es liegt ein Formelfehler im Gegenstand \"{item}\" beim Akteur \"{actor}\" vor",
+      "ActionFormula": "Es liegt ein Formelfehler in der Aktion \"{action}\" im Gegenstand \"{item}\" beim Akteur \"{actor}\" vor",
       "NoCharges": "{name} hat keine Aufladungen mehr",
       "InsufficientCharges": "{name} hat nicht genug Aufladungen",
       "NoQuantity": "Du hast davon keine weiteren Gegenstände mehr",
       "NoSpellsLeft": "Du hast keine Zauber dieses Typs mehr",
-      "ActorNotFound": "Aktor mit ID {id} nicht gefunden",
+      "ActorNotFound": "Akteur mit ID {id} nicht gefunden",
       "CantIdentify": "Du bist nicht befugt Gegenstände zu identifizieren",
-      "NoApplicableActorFoundForAction": "Kein passender Aktor für Aktion '{name}' gefunden",
-      "CouldNotFindActorByName": "Kein Aktor mit Namen '{name}' gefunden",
+      "NoApplicableActorFoundForAction": "Kein passender Akteur für Aktion '{name}' gefunden",
+      "CouldNotFindActorByName": "Kein Akteur mit Namen '{name}' gefunden",
       "FeatDisabled": "Dieses Talent ist deaktiviert",
       "NoMacroID": "Kein Makro mit ID '{id}' gefunden",
       "EmptySkillTag": "Fertigkeits-Tag darf nicht leer sein",
@@ -2736,7 +2943,12 @@
       "InsufficientPreparation": "{name} wurde nicht vorbereitet oder ist nicht bekannt.",
       "InvalidContentLinkDrop": "Es konnte keine Inhaltsverknüpfung bei Drag & Drop erstellt werden.",
       "NoInitOnDuplicateCombatant": "Konnte nicht bestimmen, für welchen Kämpfer die Initiative gewürfelt werden soll.",
-      "CommandParse": "Fehler beim verarbeiten des Chat-Befehls."
+      "CommandParse": "Fehler beim verarbeiten des Chat-Befehls.",
+      "DisallowedActionType": "Akteur \"{name}\" ist es nicht gestattet, eine solche Aktion durchzuführen.",
+      "NoDefenseCard": "Fehler beim Anzeigen der Verteidigungskarte. Akteur unterstützt diese nicht?",
+      "ItemNotFound": "Gegenstand mit der ID {id} wurde nicht gefunden",
+      "NoSave": "Fehler beim rollen des Rettungswurfs. Akteur unterstützt diesen nicht?",
+      "UUIDNotFound": "Die UUID „{uuid}“ konnte keinem relevanten Eintrag zugeordnet werden."
     },
     "Warning": {
       "NoDiceAllowedInFormula": "In Formel '{formula}' für {context} sind keine Würfelwürfe erlaubt",
@@ -2744,12 +2956,12 @@
       "FormulaMustBeDeterministic": "Formel muss deterministisch sein (keine Würfelwürfe oder andere Zufallselemente).",
       "InvalidInput": "Ungültiger Wert",
       "NoSizeDie": "Konnte {formula} nicht auf die gewünschte Größe anpassen, würfle stattdessen {fallback}",
-      "DuplicateDFlag": "Konflikt im Dictionary-Flag \"{key}\" für Gegenstand \"{item}\" (mit Identifikator \"{tag}\") im Aktor \"{actor}\".",
-      "DuplicateTag": "Gegenstand \"{item}\" in Aktor \"{actor}\" hat den gleichen Identifikator \"{tag}\".",
+      "DuplicateDFlag": "Konflikt im Dictionary-Flag \"{key}\" für Gegenstand \"{item}\" (mit Identifikator \"{tag}\") im Akteur \"{actor}\".",
+      "DuplicateTag": "Gegenstand \"{item}\" in Akteur \"{actor}\" hat den gleichen Identifikator \"{tag}\".",
       "InsufficientAmmunition": "Du hast nicht genug Munition vom Typ {type}",
       "MissingAmmunition": "Zum Angriff verknüpfte Munition fehlt.",
       "ConditionalRoll": "Formel-Wurf Nr {number} von Bedingtem Modifikator {name} hat einen Fehler verursacht",
-      "NoItemOnActor": "Aktor \"{actor}\" hat keinen Gegenstand \"{item}\"",
+      "NoItemOnActor": "Akteur \"{actor}\" hat keinen Gegenstand \"{item}\"",
       "NoActionInItem": "Gegenstand \"{item}\" hat keine Aktion \"{action}\"",
       "InvalidUUID": "Ungültige UUID \"{uuid}\"",
       "CannotCreateChargeLink2": "Konnte {taget} keine Ladungen von {source} vererben, da {target} bereits von {deeptarget} erbt",
@@ -2760,7 +2972,9 @@
       "LinkOnlyUnowned": "Kann keine eigenen Gegenstände verknüpfen.",
       "LinkOnlyCompendium": "Kann keine Gegenstände außerhalb von Kompendien verknüpfen.",
       "LinkOwnerMismatch": "Kann keine Verknüpfung mit Gegenstand eines anderen Besitzers erstellen.",
-      "NoMultiLink": "Kann den selben Gegenstand nicht mehrfach verknüpfen."
+      "NoMultiLink": "Kann den selben Gegenstand nicht mehrfach verknüpfen.",
+      "NoConditionalTargetOptions": "Keine bedingten Zieloptionen verfügbar.",
+      "NoActorSelected": "Kein(e) Akteur(e) für die Aktion ausgewählt."
     },
     "NaturalArmor": "Natürliche Rüstung",
     "ModifierOnly": "Nur Modifikator",
@@ -2901,7 +3115,13 @@
       "sample-macros": "Beispielmacros",
       "roll-tables": "Würfeltabellen",
       "ultimate-equipment": "Ausrüstungskompendium",
-      "pf1e-rules": "Pathfinder 1e Regeln"
+      "pf1e-rules": "Pathfinder 1e Regeln",
+      "buffs": "Häufige Buffs",
+      "mythic-paths": "Legendenpfade",
+      "racial-hd": "Volks-TW",
+      "template-abilities": "Schablonen Fähigkeiten",
+      "macros": "Beispiel Makros",
+      "rules": "Pathfinder 1e Regeln"
     },
     "BuffTarSpellAttack": "Zauberangriffswürfe",
     "BuffTarWeaponAttack": "Waffenangriffswürfe",
@@ -3018,7 +3238,8 @@
       "reptilian": "Reptil",
       "robot": "Roboter",
       "samsaran": "Samsarer",
-      "sasquatch": "Sasquatch"
+      "sasquatch": "Sasquatch",
+      "herald": "Herold"
     },
     "AgeCategory": {
       "Base": "Altersstufen",
@@ -3041,10 +3262,206 @@
     "KeyAbility": "Hauptattribut",
     "KeyAbilityRef": "Hauptattribut ({ability})",
     "FilterEmpty": "Entferne leere Selektionen.",
-    "DeleteChildLinks": "Die folgenden Gegenstände werden auch gelöscht, aufgrund von untergeordneten Verknüpfungen",
+    "DeleteChildLinks": "Die folgenden Gegenstände werden ebenfalls gelöscht, da sie mit untergeordneten Verknüpfungen oder anderen Assoziationen verbunden sind",
     "QuickCombat": "Kampf Reiter",
     "QuickCombatHint": "Füge dieses Item auch im Kampf Reiter hinzu.",
-    "SourceNote": "Quelle: {source}"
+    "SourceNote": "Quelle: {source}",
+    "Instructions": "Anweisungen",
+    "NoInstrutions": "Keine Anleitung vorhanden.",
+    "Hands": "Notwendige Hände",
+    "Template": {
+      "Acquired": "Erworben",
+      "Inherited": "Angeboren",
+      "Simple": "Einfach",
+      "UsableWithSummons": "Verwendbar mit Beschwörungen"
+    },
+    "EditAction": "Aktion bearbeiten",
+    "DuplicateAction": "Aktion duplizieren",
+    "DeleteAction": "Aktion löschen",
+    "DeleteActionTitle": "Aktion löschen: {name}",
+    "WeaponHoldTypeOneHanded": "Einhändig",
+    "DeleteActionConfirmation": "Bist du sicher, dass du diese Aktion aus {name} löschen möchtest?",
+    "Tours": {
+      "ActorSheet": {
+        "TooltipsWithDefinitions": {
+          "Title": "Datenreferenzen",
+          "Content": "Du kannst mit der Maus über jeden Eintrag im Blatt fahren, und ein Tooltip wird angezeigt, der zeigt, wie die Daten in Formeln referenziert werden können (zum Beispiel <code>@attributes.hp.max</code>, wenn du über Max HP fährst)."
+        },
+        "RollButtons": {
+          "Title": "Würfel-Schaltflächen",
+          "Content": "Beachte die Symbole <i class='fas fa-dice-d20'></i> und <i class='fas fa-dice'></i>.<br>Sie sind überall im Blatt zu finden, und du kannst darauf klicken, um Rettungswürfe, Angriffe, Verteidigungsanzeigen usw. auszuführen."
+        },
+        "OtherCommonButtons": {
+          "Title": "Andere häufige Schaltflächen",
+          "Content": "Achte auch auf die folgenden Schaltflächen, da sie alle eine gemeinsame <em>Item</em>-Funktionalität (Rasse, Klasse, Waffe, Talent, Klassenfähigkeit usw.) im gesamten Blatt haben. Wenn du kein Spielleiter bist, kannst du diese Symbole in <strong>diesem speziellen Blatt</strong> nicht sehen.<br><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Suche nach einem <em>Item</em> im <code>CompendiumBrowser</code>.</li><li><i class='fas fa-edit'></i> Bearbeite ein <em>Item</em>.</li><li><i class='fas fa-trash'></i> Lösche ein <em>Item</em>.</li><li><i class='fas fa-copy'></i> Klone das <em>Item</em>.</li><li><i class='fas fa-plus'></i> Füge ein <em>Item</em> von Grund auf hinzu.</li></ul>"
+        },
+        "SheetTabs": {
+          "Content": "Der Bogen enthält viele verschiedene Tabs, die unterschiedliche Datenbereiche speichern.<br>Du kannst sie dir als verschiedene Abschnitte des Bogens vorstellen.",
+          "Title": "Bogenabschnitte"
+        },
+        "DetailsInSheet": {
+          "Title": "Detailabschnitt",
+          "Content": "Der Zusammenfassungs-Tab besteht aus vielen verschiedenen Abschnitten.<br><br>In diesem Teil gibst du Details wie <em>Geschlecht</em>, <em>Alter</em> usw. sowie die Rasse an.<br />Wir werden später darauf zurückkommen."
+        },
+        "HighlightSheet": {
+          "Content": "Dies ist der Bogen des NSCs.<br>Auf den ersten Blick mag es kompliziert erscheinen, aber du wirst es bald verstehen.",
+          "Title": "Der Bogen"
+        },
+        "Title": "Übersicht über den Akteurbogen",
+        "Description": "Ein schneller Überblick darüber, wie ein Charakterbogen in Pathfinder 1e für Foundry aussieht und wo sich alles befindet.",
+        "GoToBasicMonsters": {
+          "Title": "Vorkonfigurierte Basis-Monster",
+          "Content": "Pathfinder 1e enthält einige einsatzbereite Basis-Monster.<br>Wir werden eines davon verwenden, um das Akteursblatt zu überprüfen und zu sehen, wie es konfiguriert wurde."
+        },
+        "HighlightStreetMagicianInCompendium": {
+          "Title": "Straßenmagier",
+          "Content": "Dies ist einer der vollständigsten NSCs im Kompendium.<br>Er verfügt über viele Fähigkeiten und Merkmale sowie zauberähnliche Fähigkeiten und einige magische Gegenstände mit Skripten."
+        },
+        "HdCrAndExperience": {
+          "Title": "Trefferwürfel, HG und Erfahrung",
+          "Content": "Dies gilt nur für <strong>NSC-Bögen</strong>. Für <strong>SC-Bögen</strong> wird stattdessen eine Erfahrungsleiste angezeigt, wenn diese aktiviert ist (standardmäßig aktiviert).<br><br>Die Trefferwürfel und die Erfahrung, die dieser NSC gibt, werden automatisch berechnet. Die Trefferwürfel basieren auf dem Klassenabschnitt, während die Erfahrung auf dem HG basiert.<br><br>Der Spielleiter kann den HG manuell bearbeiten."
+        },
+        "RestButton": {
+          "Content": "Die Schaltfläche „Rast“ füllt automatisch alle Aufladungen für tägliche Fähigkeiten und Gegenstände auf.<br>Außerdem werden Trefferpunkte basierend auf den geruhten Stunden hinzugefügt.",
+          "Title": "Rast"
+        },
+        "HitPointsAndSpeed": {
+          "Content": "Du kannst alle Eingaben hier manuell bearbeiten, aber der <strong>Maximalwert</strong> wird basierend auf dem Konstitutionsmodifikator und den Trefferwürfeln berechnet.",
+          "Title": "Trefferpunkte und Geschwindigkeit"
+        },
+        "QuickActionsInSummary": {
+          "Title": "Schnelle Aktionen und Würfe",
+          "Content": "Du kannst von hier aus alles mit dem Symbol <i class='fas fa-dice'></i> durch Klicken würfeln sowie jede der schnellen Aktionen ausführen."
+        },
+        "Classes": {
+          "Title": "Klassen",
+          "Content": "Genau wie beim Volk kannst du auf <i class='fas fa-folder-plus'></i> klicken, um eine Klasse aus dem <code>CompendiumBrowser</code> hinzuzufügen, auf <i class='fas fa-edit'></i>, um die Klasse zu bearbeiten, oder auf <i class='fas fa-trash'></i>, um sie zu löschen.<br><br>Wann immer eine Klasse hinzugefügt oder eine bestehende Klasse aufgestuft wird, erscheint ein Dialog zur Stufenaufstiegshilfe, um dir bei der Konfiguration der Änderungen zu helfen.<br><br>Zusätzlich kannst du eine bestehende Klasse klonen, indem du auf <i class='fas fa-copy'></i> klickst."
+        },
+        "AttributesTab": {
+          "Content": "Hier siehst du die Darstellung der Attributswerte und Eigenschaften.<br>Wir nennen Eigenschaften die Kombination aus Sinnen, Größe, Sprachen, Resistenzen, Immunitäten usw. Wir werden sie kurz durchgehen.",
+          "Title": "Attribute Reiter"
+        },
+        "AbilityScoresSection": {
+          "Title": "Attributswerte",
+          "Content": "Der Attributswert <em>Gesamt</em> ist bearbeitbar, ebenso wie <em>Schaden</em>, <em>Entzug</em> und <em>Malus</em>.<br>Die <em>Modifikatoren</em>, <em>RK-Malus <small>(Rüstungsmalus)</small></em> und <em>ZMF <small>(Zauberpatzerchance)</small></em> werden automatisch berechnet."
+        },
+        "TraitsSection": {
+          "Title": "Merkmale",
+          "Content": "Größe, Sinne, Resistenzen, Immunitäten ... alle Einträge hier können bearbeitet werden, indem du auf <i class='fas fa-edit'></i> klickst, direkt in das Eingabefeld tippst oder eine Auswahl aus einem Dropdown-Menü triffst.<br><br>Sinne funktionieren automatisch mit dem Foundry-Lichtsystem, außer bei denen, die nicht unterstützt werden und entsprechend gekennzeichnet sind (<code>*</code>)."
+        },
+        "ResistancesAndImmunitiesDialog": {
+          "Title": "Dialog für Resistenzen und Immunitäten",
+          "Content": "Wann immer du Schaden anwenden möchtest, kannst du <code>Shift+Klick</code> verwenden, um deine Resistenzen und Immunitäten anzuzeigen und den Schaden entsprechend zu reduzieren."
+        },
+        "CombatTab": {
+          "Title": "Kampf Reiter",
+          "Content": "Hier findest du alle Abkürzungen, die du für eine Begegnung benötigen könntest. Wie du sehen kannst, sind die Gegenstände nach Typ gruppiert.<br><br>Du kannst die Einträge bearbeiten, indem du auf <i class='fas fa-edit'></i> klickst, sie löschen, indem du auf <i class='fas fa-trash'></i> klickst, oder sie klonen, indem du auf <i class='fas fa-copy'></i> klickst.<br />Zusätzlich kannst du einen Gegenstand von Grund auf hinzufügen, indem du auf <code><i class='fas fa-plus'></i>Hinzufügen</code> klickst."
+        },
+        "FilterOptions": {
+          "Title": "Filteroptionen",
+          "Content": "Beachte die Filteroptionen. Diese Optionen werden verwendet, um die Einträge zu filtern, und sind auch in anderen Reitern verfügbar.<br><br>Jeder Reiter verfügt über Filter für seine eigenen spezifischen Gegenstandstypen."
+        },
+        "Race": {
+          "Content": "Hier wird das Volk angezeigt.<br />Wenn der Akteur noch kein Volk hat, kannst du eines aus dem <code>CompendiumBrowser</code> auswählen, indem du auf <i class='fas fa-folder-plus'></i> klickst, oder ein eigenes erstellen, indem du auf <i class='fas fa-plus'></i> klickst.<br><br>Zusätzlich kannst du das Volk bearbeiten und fehlende Details hinzufügen (wie z. B. +2 auf ein beliebiges Attribut bei Menschen), indem du auf <i class='fas fa-edit'></i> klickst, oder es löschen, indem du auf <i class='fas fa-trash'></i> klickst.",
+          "Title": "Volk"
+        },
+        "InventoryTab": {
+          "Title": "Inventar Reiter",
+          "Content": "Hier kannst du alle Gegenstände sehen, die du in deinem Inventar hast.<br>Wie im <em>Kampf-Tab</em> sind die Einträge nach Typ gruppiert.<br><br>Du kannst Gegenstände aus dem <code>CompendiumBrowser</code> hinzufügen, indem du auf <i class='fas fa-folder-plus'></i> klickst.<br>Zusätzlich stehen dir die Optionen <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> und <i class='fas fa-copy'></i> zur Verfügung."
+        },
+        "Charges": {
+          "Content": "Dies ist die Anzahl der Aufladungen, die ein Gegenstand hat (<strong>nicht die verbleibende Anzahl an Anwendungen</strong>; zum Beispiel bedeuten 4 verbleibende <em>Handauflegungen</em> nicht 4 verbleibende <em>Positive Energie kanalisieren</em>). Danach folgt die maximale Anzahl.<br><br>Du kannst die Aufladungen manuell bearbeiten, indem du in das Eingabefeld tippst oder auf <i class='fas fa-edit'></i> klickst.<br><br>Du kannst auch die Kosten für Aufladungen bearbeiten, indem du auf <i class='fas fa-edit'></i> klickst.",
+          "Title": "Ladungen"
+        },
+        "UnlockSkills": {
+          "Content": "Du kannst die Fertigkeiten zum Bearbeiten freischalten, indem du auf <i class='fas fa-lock'></i> klickst.<br>Danach erscheint das <i class='fas fa-edit'></i>-Symbol. Du kannst die Fertigkeiten auch wieder sperren, indem du auf <i class='fas fa-lock-open'></i> klickst.",
+          "Title": "Fertigkeiten zum ändern entsperren"
+        },
+        "ItemsDetails": {
+          "Content": "Du kannst mit der Maus über jedes der Symbole in der Gruppenüberschrift fahren (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-quill-ink'></i>, ...), um mehr Informationen darüber zu erhalten, was sie bedeuten.",
+          "Title": "Gegenstandsdetails und Optionen"
+        },
+        "FeaturesTab": {
+          "Title": "Reiter Fähigkeiten & Klassenmerkmale",
+          "Content": "Alles, was mit Talenten oder Fähigkeiten zu tun hat, die durch Klassen, Völker, Würfel oder andere Effekte gewährt werden, findest du hier.<br><br>Wie zuvor findest du oben die Filter sowie die Optionen <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> und <i class='fas fa-copy'></i>.<br><br>Du kannst außerdem mit der Maus über die Symbole fahren, um Informationen zu erhalten."
+        },
+        "SkillsTab": {
+          "Title": "Fertigkeiten Reiter",
+          "Content": "Hier sind alle Pathfinder-Fertigkeiten aufgeführt.<br>Wenn du mit der Maus über eine Fertigkeit fährst, erscheint ein <i class='fas fa-book'></i>-Symbol, das den Kompendiumseintrag für die Fertigkeit öffnet.<br><br>Zusätzlich kannst du eigene Fertigkeiten hinzufügen, indem du unten in der Liste auf <code><i class='fas fa-plus'></i> Fertigkeit hinzufügen</code> klickst."
+        },
+        "AddSubskill": {
+          "Title": "Unterfertigkeit hinzufügen",
+          "Content": "Du kannst eine Unterfertigkeit zu einer Fertigkeit hinzufügen (z. B. <em>Alchemie</em> für <em>Handwerk</em>), indem du auf <i class='fas fa-plus'></i> neben der Fertigkeit klickst."
+        },
+        "ConditionDuration": {
+          "Title": "Zustandsdauer",
+          "Content": "Wie erwartet kannst du den Zustand aktivieren oder deaktivieren, indem du auf das Symbol klickst.<br><br>Du kannst auch eine Dauer für den Zustand festlegen, indem du mit der <em>rechten Maustaste</em> darauf klickst."
+        },
+        "SpellbooksConfiguration": {
+          "Content": "Du kannst die Zauberbücher hier konfigurieren, indem du auf das <i class='fas fa-cogs'></i>-Symbol klickst. Hier kannst du nach Bedarf die zahlreichen Optionen der Zauberbücher anpassen.<br><br>Wenn dein Zauberbuch von einem Zauberwirker aus dem <code>CompendiumBrowser</code> stammt, ist es bereits konfiguriert, abgesehen von einigen kleinen Anpassungen (wie zusätzlichen Zaubern für Hexenmeister).",
+          "Title": "Zauberbuch konfiguration"
+        },
+        "MagicItemsTable": {
+          "Content": "Hier kann der Spielleiter auch alle magischen Gegenstände des Charakters sehen, ebenso wie den SG zur Identifikation, die Schule und eine Abkürzung, um sie als identifiziert festzulegen.",
+          "Title": "Magische Gegenstände"
+        },
+        "BuffsTab": {
+          "Title": "Buffs- und Zustände-Tab",
+          "Content": "Alle Zustände und Buffs findest du hier.<br>Sobald ein Buff hinzugefügt wurde, siehst du die Optionen <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> und <i class='fas fa-copy'></i>. Du kannst auch einen Buff mit den Optionen <i class='fas fa-folder-plus'></i> und <i class='fas fa-plus'></i> erstellen.<br><br>Die meisten Zustände aus Pathfinder 1e werden oben angezeigt. Falls nicht, kannst du sie im <code>CompendiumBrowser</code> suchen."
+        },
+        "NotesTab": {
+          "Content": "Freitextfeld, das du verwenden kannst, um Notizen zu deinem Charakter zu schreiben, wie z. B. NSC-Taktiken, Hintergrundgeschichte (um Spoiler zu vermeiden) usw.",
+          "Title": "Notizen Reiter"
+        },
+        "BiographyTab": {
+          "Content": "Dies ist ein Freitextfeld, das du verwenden kannst, um die Biografie, Besonderheiten usw. deines Charakters zu schreiben.<br><br>Das Einzige, was du beachten musst, ist, dass der Text hier <strong>für alle mit <code>Begrenzter</code> Berechtigung sichtbar</strong> ist.",
+          "Title": "Biographie Reiter"
+        },
+        "SpellbooksTab": {
+          "Title": "Zauberbücher",
+          "Content": "Je nachdem, woher deine Zauber stammen oder wie du die Zauberbücher konfiguriert hast, werden hier mehrere Tabs angezeigt. Du kannst zwischen ihnen wechseln, um Zauber hinzuzufügen, zu bearbeiten oder zu löschen."
+        },
+        "SpellsTab": {
+          "Title": "Zauber Reiter",
+          "Content": "Wenn deine Klasse ein Zauberwirker ist oder du zauberähnliche Fähigkeiten konfiguriert hast, werden diese hier angezeigt.<br>Wie üblich findest du die Optionen <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> und <i class='fas fa-copy'></i>."
+        },
+        "SettingsTab": {
+          "Title": "Einstellungen",
+          "Content": "Hier kannst du konfigurieren, welche Attribute für bestimmte Berechnungen verwendet werden sollen (z. B. <em>Charisma</em> statt <em>Konstitution</em> für Untote) sowie die Zauberbücher anpassen.<br><br>Zusätzlich kannst du den <code>Punkt-Kauf-Rechner</code> jederzeit nutzen, nicht nur bei der Charaktererstellung."
+        }
+      },
+      "RestartTutorialWarning": "Etwas ist während des Tutorials schiefgelaufen. Bitte starte die Tour neu."
+    },
+    "DifficultyClass": "Schwierigkeitsgrad",
+    "ConcentationDuration": "Konzentration, bis zu {duration}",
+    "ChangePriority": {
+      "Normal": "Normal",
+      "Early": "Früh",
+      "Late": "Spät"
+    },
+    "RecoveredAmmo": "{count} Geschosse wiedererlangt",
+    "Driving": "Lenken",
+    "Reach": "Reichweite",
+    "Check": "{type} Probe",
+    "Success": "Erfolg",
+    "Failure": "Fehlschlag",
+    "ActiveFeedback": {
+      "Deltas": {
+        "Health": "{value} Trefferpunkte",
+        "Nonlethal": "{value} Nichttödlich",
+        "TempHP": "{value} Temp. Trefferpunkte",
+        "Wounds": "{value} Wunden",
+        "Vigor": "{value} Vitalität",
+        "TempVigor": "{value} Temp. Vitalität",
+        "AbilityDrain": "{value} {ability} Entzug",
+        "AbilityPenalty": "{value} {ability} Malus",
+        "NegativeLevel": "{value} Negative Stufe/n",
+        "AbilityDamage": "{value} {ability} Schaden"
+      }
+    },
+    "ForDuration": "{subject} für {duration}",
+    "RangeFormat": "{distance} {units}",
+    "DefaultRef": "Standard ({value})"
   },
   "TOKEN": {
     "VisionLowLight": "Dämmersicht",
@@ -3073,5 +3490,8 @@
       "feat": "Fähigkeit",
       "implant": "Implantat"
     }
+  },
+  "EFFECT": {
+    "StatusSwim": "Schwimmend"
   }
 }
