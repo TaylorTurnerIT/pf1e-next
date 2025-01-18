@@ -4031,8 +4031,14 @@ export class ActorSheetPF extends ActorSheet {
     event.preventDefault();
     const a = event.currentTarget;
     const label = a.parentElement.querySelector("label");
-    const choices =
-      a.dataset.options in pf1.registry ? pf1.registry[a.dataset.options].getLabels() : pf1.config[a.dataset.options];
+    let choices;
+    if (a.dataset.options in pf1.registry) {
+      let entries = pf1.registry[a.dataset.options];
+      if (a.dataset.resist) entries = entries.filter((e) => e.resist);
+      choices = Object.fromEntries(entries.map((e) => [e.id, e.name]));
+    } else {
+      choices = pf1.config[a.dataset.options];
+    }
 
     const path = a.dataset.for;
 

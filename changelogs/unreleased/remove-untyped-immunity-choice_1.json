@@ -1,0 +1,5 @@
+{
+  "message": "Untyped was incorrectly a choice in damage immunities.",
+  "type": "Bug Fixes",
+  "issue": "3948"
+}

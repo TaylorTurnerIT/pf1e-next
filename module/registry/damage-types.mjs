@@ -22,6 +22,7 @@ export class DamageType extends RegistryEntry {
       }),
       isModifier: new fields.BooleanField({ required: false, initial: false }),
       color: new fields.StringField({ required: true, initial: "black" }),
+      resist: new fields.BooleanField({ initial: true }),
       diceSoNice: new fields.SchemaField(
         {
           colorset: new fields.StringField({ required: false }),
@@ -61,6 +62,7 @@ export class DamageTypes extends Registry {
       _id: "untyped",
       name: "PF1.DamageTypes.untyped.Label",
       icon: "ra ra-uncertainty",
+      resist: false,
       category: "misc",
     },
     {
