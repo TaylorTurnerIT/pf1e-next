@@ -16,14 +16,18 @@
         <span class="label">{{label}}</span>
         <span class="current">{{currentName}}</span>
       </h4>
+      {{#if (and (eq total 0) hasTotal)}}
+      <progress value="1" max="1">{{progressLabel}}</progress>
+      {{else}}
       <progress value="{{progress}}" max="{{total}}">{{progressLabel}}</progress>
+      {{/if}}
 
       <span class="padding"> </span>
 
       {{#if isNumber}}
         <span class="value processed">{{processed}}</span>
         <span class="delimiter">/</span>
-        <span class="value total">{{total}}</span>
+        <span class="value total">{{#if hasTotal}}{{total}}{{else}}???{{/if}}</span>
         <span class="value ignored {{#if ignored}}found{{/if}}" data-tooltip="PF1.Migration.Dialog.Tooltip.Ignored">{{ignored}}</span>
         <a class="value" {{#if errors.length}}data-action="show-details"{{/if}}><span class="value errors {{#if errors.length}}found has-details{{/if}}"
           data-tooltip="PF1.Migration.Dialog.Tooltip.Errors">{{errors.length}}</span></a>

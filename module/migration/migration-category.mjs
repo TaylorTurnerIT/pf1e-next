@@ -39,7 +39,12 @@ export class MigrationCategory {
   }
 
   get percentage() {
+    if (this.total === 0) return 1;
     return this.progress / this.total;
+  }
+
+  get hasTotal() {
+    return this.total !== null;
   }
 
   get progressLabel() {
@@ -109,6 +114,11 @@ export class MigrationCategory {
   setInvalid(total) {
     this.invalid = total;
     this.state.emit(this, { action: "info", total: this.total, ignored: this.ignored, invalid: this.invalid });
+  }
+
+  setProgress(value) {
+    this.current = null;
+    this.processed = value;
   }
 
   /**
