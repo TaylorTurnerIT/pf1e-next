@@ -30,16 +30,16 @@
           </li>
         {{/each}}
         {{#unless custom.length}}
-          <li class="info">{{localize "PF1.Application.TraitSelector.NoCustomEntries"}}</li>
+          <li class="info" inert>{{localize "PF1.Application.TraitSelector.NoCustomEntries"}}</li>
         {{/unless}}
       </ul>
 
       {{#if editable}}
       <input type="text" name="custom" data-dtype="String"
-             placeholder="{{localize "PF1.Application.TraitSelector.CustomPlaceholder"}}">
+        placeholder="{{localize "PF1.Application.TraitSelector.CustomPlaceholder"}}">
 
       <p class="hint">
-        <i class="fa-solid fa-circle-info"></i>
+        <i class="fa-solid fa-circle-info" inert></i>
         {{localize "PF1.Application.TraitSelector.CustomHint"}}
       </p>
       {{/if}}

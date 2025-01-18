@@ -6,7 +6,7 @@
     <div class="controls flexrow">
       <a class="control flag-selector" data-title="PF1.CheckFlags"
          data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit">
-        <i class="fas fa-edit"></i>
+        <i class="fas fa-edit" inert></i>
       </a>
     </div>
   </div>
@@ -30,7 +30,7 @@
     <h3>{{localize "PF1.Changes"}}</h3>
     <div class="controls flexrow">
       <a class="control change-control add-change" data-target="change" data-action="add"  data-tooltip="PF1.Add">
-        <i class="fas fa-plus"></i>
+        <i class="fas fa-plus" inert></i>
       </a>
     </div>
   </li>
@@ -41,10 +41,10 @@
       <span class="operator"
         {{#if isAdd}}
         data-tooltip="PF1.Application.ChangeEditor.Operator.AddHint">
-        <i class="fa-solid fa-plus-minus fa-fw"></i>
+        <i class="fa-solid fa-plus-minus fa-fw" inert></i>
         {{else if isSet}}
         data-tooltip="PF1.Application.ChangeEditor.Operator.SetHint">
-        <i class="fa-solid fa-equals fa-fw"></i>
+        <i class="fa-solid fa-equals fa-fw" inert></i>
         {{else}}
         data-tooltip="PF1.Application.ChangeEditor.Operator.InvalidHint">
         {{operator}}
@@ -64,7 +64,7 @@
             {{#if isValid}}
             {{label}}
             {{else}}
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <i class="fa-solid fa-triangle-exclamation" inert></i>
             {{localize "PF1.Application.ChangeEditor.Invalid"}}{{#if target}} ({{target}}){{/if}}
             {{/if}}
           </span>
@@ -76,7 +76,7 @@
             {{#if isValidType}}
             {{typeLabel}}
             {{else}}
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <i class="fa-solid fa-triangle-exclamation" inert></i>
             {{localize "PF1.Application.ChangeEditor.Invalid"}}{{#if modifier}} ({{modifier}}){{/if}}
             {{/if}}
           </span>
@@ -105,7 +105,7 @@
 
       <div class="controls">
         <a class="menu" data-change-id="{{id}}">
-          <i class="fa-solid fa-ellipsis-vertical fa-fw"></i>
+          <i class="fa-solid fa-ellipsis-vertical fa-fw" inert></i>
         </a>
       </div>
     </li>
@@ -125,7 +125,7 @@
     {{#if @root.owner}}
     <div class="item-controls basic flexrow">
       <a class="context-note-control add-note" data-tooltip="PF1.Add">
-        <i class="fas fa-plus"></i>
+        <i class="fas fa-plus" inert></i>
       </a>
     </div>
     {{/if}}
@@ -144,7 +144,7 @@
 
       <div class="item-controls flexrow basic">
         {{#if @root.owner}}
-        <a class="context-note-control delete-note"><i class="fas fa-trash"></i></a>
+        <a class="context-note-control delete-note"><i class="fas fa-trash" inert></i></a>
         {{/if}}
       </div>
     </li>

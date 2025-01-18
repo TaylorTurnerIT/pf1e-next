@@ -9,7 +9,7 @@
         placeholder="{{localize "PF1.Name"}}" required>
 
       {{! Delete Conditional}}
-      <a class="delete-conditional conditional-control delete-conditional"><i class="fas fa-trash"></i></a>
+      <a class="delete-conditional conditional-control delete-conditional"><i class="fas fa-trash" inert></i></a>
     </div>
 
     {{! Modifiers }}
@@ -62,13 +62,13 @@
         {{/unless}}
 
         {{! Delete Modifier }}
-        <a class="conditional-control delete-conditional-modifier"><i class="fas fa-trash"></i></a>
+        <a class="conditional-control delete-conditional-modifier"><i class="fas fa-trash" inert></i></a>
       </li>
       {{/each}}
 
       {{! Add Effect }}
       {{#if @root.hasConditionalTargets}}
-      <li class="flexrow"><a class="conditional-control add-conditional-modifier"><i class="fas fa-plus"></i> {{localize "PF1.AddEffect"}}</a></li>
+      <li class="flexrow"><a class="conditional-control add-conditional-modifier"><i class="fas fa-plus" inert></i> {{localize "PF1.AddEffect"}}</a></li>
       {{else}}
       <li class="info"><i class="fa-solid fa-circle-info" inert></i> {{localize "PF1.Warning.NoConditionalTargetOptions"}}</li>
       {{/if}}
@@ -77,5 +77,5 @@
   {{/each}}
 
   {{! Add Conditional }}
-  <li class="conditional flexrow"><a class="conditional-control add-conditional"><i class="fas fa-plus"></i> {{localize "PF1.AddConditional"}}</a></li>
+  <li class="conditional flexrow"><a class="conditional-control add-conditional"><i class="fas fa-plus" inert></i> {{localize "PF1.AddConditional"}}</a></li>
 </ol>

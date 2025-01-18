@@ -15,9 +15,9 @@
     </div>
 
     <div class="action-controls item-controls">
-      <a class="edit-action" data-tooltip="PF1.EditAction"><i class="fas fa-edit"></i></a>
-      <a class="duplicate-action" data-tooltip="PF1.DuplicateAction"><i class="fas fa-copy"></i></a>
-      <a class="delete-action" data-tooltip="PF1.DeleteAction"><i class="fas fa-trash"></i></a>
+      <a class="edit-action" data-tooltip="PF1.EditAction"><i class="fas fa-edit" inert></i></a>
+      <a class="duplicate-action" data-tooltip="PF1.DuplicateAction"><i class="fas fa-copy" inert></i></a>
+      <a class="delete-action" data-tooltip="PF1.DeleteAction"><i class="fas fa-trash" inert></i></a>
     </div>
   </li>
 {{/inline}}
@@ -34,8 +34,8 @@
       <div class="item-detail item-uses"><i class="icon-pf icon-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
 
       <div class="action-controls item-controls">
-        <a class="action-control add-action" data-tooltip="PF1.Add"> 
-          <i class="fas fa-plus"></i>
+        <a class="action-control add-action" data-tooltip="PF1.Add">
+          <i class="fas fa-plus" inert></i>
         </a>
       </div>
     </li>
@@ -56,7 +56,7 @@
     <input type="text" name="system.uses.value" value="{{system.uses.value}}" data-dtype="Number" data-tooltip="@resources.{{system.tag}}.value : {{system.uses.value}}" {{disabled inheritCharges}}>
     <span class="sep"> / </span>
       {{#if (eq system.uses.max null)}}
-      <i class="fa-solid fa-infinity fa-fw"></i>
+      <i class="fa-solid fa-infinity fa-fw" inert></i>
       {{else}}
       <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number" data-tooltip="@resources.{{system.tag}}.max : {{system.uses.max}}">
       {{/if}}

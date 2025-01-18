@@ -2,13 +2,13 @@
   <div class="categories">
     <div class="category header">
       <span class="label">{{localize "PF1.Migration.Dialog.Category"}}</span>
-      <label class="value processed" data-tooltip="PF1.Migration.Dialog.Tooltip.Processed"><i class="fa-solid fa-arrow-up-wide-short"></i></label>
+      <label class="value processed" data-tooltip="PF1.Migration.Dialog.Tooltip.Processed"><i class="fa-solid fa-arrow-up-wide-short" inert></i></label>
       <label class="delimiter"> </label>
-      <label class="value total" data-tooltip="PF1.Migration.Dialog.Tooltip.Total"><i class="fa-solid fa-layer-group"></i></label>
-      <label class="value ignored" data-tooltip="PF1.Migration.Dialog.Tooltip.Ignored"><i class="fa-solid fa-ban"></i></label>
-      <label class="value errors" data-tooltip="PF1.Migration.Dialog.Tooltip.Errors"><i class="fa-solid fa-solid fa-triangle-exclamation"></i></label>
-      <label class="value invalid" data-tooltip="PF1.Migration.Dialog.Tooltip.Invalid"><i class="fa-solid fa-link-slash"></i></label>
-      <label class="value status" data-tooltip="PF1.Migration.Dialog.Tooltip.Status"><i class="fa-solid fa-heart-pulse"></i></label>
+      <label class="value total" data-tooltip="PF1.Migration.Dialog.Tooltip.Total"><i class="fa-solid fa-layer-group" inert></i></label>
+      <label class="value ignored" data-tooltip="PF1.Migration.Dialog.Tooltip.Ignored"><i class="fa-solid fa-ban" inert></i></label>
+      <label class="value errors" data-tooltip="PF1.Migration.Dialog.Tooltip.Errors"><i class="fa-solid fa-solid fa-triangle-exclamation" inert></i></label>
+      <label class="value invalid" data-tooltip="PF1.Migration.Dialog.Tooltip.Invalid"><i class="fa-solid fa-link-slash" inert></i></label>
+      <label class="value status" data-tooltip="PF1.Migration.Dialog.Tooltip.Status"><i class="fa-solid fa-heart-pulse" inert></i></label>
     </div>
     {{#each categories}}
     <div class="category item" data-category="{{id}}">
@@ -49,19 +49,19 @@
   <div class="migration-info">
     <p>
     {{#if unlock}}
-    <i class="fa-solid fa-unlock-keyhole"></i>
+    <i class="fa-solid fa-unlock-keyhole" inert></i>
     {{localize "PF1.Migration.Dialog.ProcessLocked"}}
     {{else}}
-    <i class="fa-solid fa-lock"></i>
+    <i class="fa-solid fa-lock" inert></i>
     {{localize "PF1.Migration.Dialog.IgnoreLocked"}}
     {{/if}}
     </p>
     <p>
     {{#if fast}}
-    <i class="fa-solid fa-forward-fast"></i>
+    <i class="fa-solid fa-forward-fast" inert></i>
     {{localize "PF1.Migration.Dialog.FastMode"}}
     {{else}}
-    <i class="fa-solid fa-snowplow"></i>
+    <i class="fa-solid fa-snowplow" inert></i>
     {{localize "PF1.Migration.Dialog.SlowMode"}}
     {{/if}}
     </p>
@@ -69,7 +69,7 @@
 
   {{#if (or errors invalid)}}
   <div class="error-info">
-    <i class="fa-solid fa-solid fa-triangle-exclamation"></i>
+    <i class="fa-solid fa-solid fa-triangle-exclamation" inert></i>
     {{#if errors}}
     <span class="detail"><label>{{localize "PF1.Migration.Dialog.Errors"}}</label>: <span>{{errors}}</span></span>
     {{~/if}}

@@ -2,14 +2,14 @@
   <aside class="sidebar flexcol">
     <div class="entry-filter search-form formgroup flexrow">
       <input type="search" name="filter" value="{{query}}" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}" autocomplete="off" autofocus>
-      <i class="fas fa-search"></i>
+      <i class="fas fa-search" inert></i>
     </div>
 
     <div class="filter-container">
       {{#each filters as |filter|}}
         <div class="filter" data-filter-id="{{filter.id}}">
           <h3>{{filter.label}}
-            {{#if filter.active}}<span class="filter-count"><i class="fas fa-filter"></i>×{{filter.activeCount}}</span>{{/if}}
+            {{#if filter.active}}<span class="filter-count"><i class="fas fa-filter" inert></i>×{{filter.activeCount}}</span>{{/if}}
           </h3>
           <div class="filter-content flexcol {{filter.collapsed}}">
             {{> (lookup . "template") filter=filter}}
@@ -34,7 +34,7 @@
     <ol class="directory-list">
       {{#if loading}}
         <li class="compendium-loading flexcol">
-          <i class="fas fa-spinner fa-spin"></i>
+          <i class="fas fa-spinner fa-spin" inert></i>
           {{localize "PF1.LoadingItemsFromIndexes" items=loadingInfo.entryCount indexes=loadingInfo.indexCount}}
         </li>
       {{else}}

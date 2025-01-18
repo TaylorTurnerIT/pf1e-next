@@ -35,7 +35,7 @@
           </span>
           {{#if uuid}}
           <a class="source-item" data-uuid="{{uuid}}" data-tooltip="UUID: {{uuid}}">
-            <i class="fas fa-book compendium-icon"></i>
+            <i class="fas fa-book compendium-icon" inert></i>
           </a>
           {{/if}}
         </td>
@@ -50,7 +50,7 @@
         <td class="controls">
           {{#if @root.owner}}
           <a class="link-control delete-link" data-uuid="{{uuid}}" data-index="{{@index}}" data-type="{{../id}}"
-            data-tooltip="PF1.DeleteItem"><i class="fas fa-trash"></i></a>
+            data-tooltip="PF1.DeleteItem"><i class="fas fa-trash" inert></i></a>
           {{/if}}
         </td>
       </tr>

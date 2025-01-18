@@ -15,7 +15,7 @@
     {{localize "PF1.Level"}}
     {{/if}}
     <span class="level-previous">{{level.previous}}</span>
-    <i class="fas fa-arrow-right"></i>
+    <i class="fas fa-arrow-right" inert></i>
     <span class="level-new">{{level.new}}</span>
   </div>
 
@@ -34,7 +34,7 @@
     <h2>{{localize "PF1.LevelUp.Chat.FC.Header"}}</h2>
 
     <span>
-      <i class="fas {{lookup config.favouredClassBonusIcons fc.type}}"></i>
+      <i class="fas {{lookup config.favouredClassBonusIcons fc.type}}" inert></i>
       {{localize fc.label}}
     </span>
   </div>

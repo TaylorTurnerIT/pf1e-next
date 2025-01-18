@@ -28,15 +28,15 @@
         <td>
           <div class="switch">
             <input class="switch-check" type="checkbox" {{#if auto}}checked{{/if}}
-                    name="{{../id}}.classes.{{@key}}.auto" id="{{../id}}.classes.{{@key}}.auto">
+              name="{{../id}}.classes.{{@key}}.auto" id="{{../id}}.classes.{{@key}}.auto">
             <label class="switch-label" for="{{../id}}.classes.{{@key}}.auto">
               <span class="switch-auto button">
-                <i class="fas fa-gears"></i>
+                <i class="fas fa-gears" inert></i>
                 {{localize 'PF1.Application.Settings.Health.ComputeAuto'}}
               </span>
               <span class="switch-manual button">
-                <i class="fas fa-dice-d20"></i>
-                  {{localize 'PF1.Application.Settings.Health.ComputeManual'}}
+                <i class="fas fa-dice-d20" inert></i>
+                {{localize 'PF1.Application.Settings.Health.ComputeManual'}}
               </span>
             </label>
           </div>
@@ -62,7 +62,7 @@
 
     {{#if (and settings.rules.useWoundsAndVigor settings.rules.useWoundThresholds)}}
     <p class="warning">
-      <i class="fa-solid fa-triangle-exclamation"></i>
+      <i class="fa-solid fa-triangle-exclamation" inert></i>
       {{localize "PF1.Application.Settings.Health.WoundThresholds.VigorConflict"}}
     </p>
     {{/if}}

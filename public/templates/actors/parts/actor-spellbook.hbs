@@ -43,7 +43,7 @@
     </div>
 
     <div class="spellcasting-config">
-      <a class="hide-show" data-for="spellbook-info_{{bookId}}"><i class="fas fa-cogs"></i></a>
+      <a class="hide-show" data-for="spellbook-info_{{bookId}}"><i class="fas fa-cogs" inert></i></a>
     </div>
   </div>
 
@@ -369,10 +369,10 @@
       <div class="item-controls">
         {{#if interface.create}}
         <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}" data-level="{{section.level}}" data-book="{{../bookId}}">
-          <i class="fas fa-plus"></i>
+          <i class="fas fa-plus" inert></i>
         </a>
         {{/if}}
-        <a data-action="browse" data-source="spells.spell" data-level="{{section.level}}" data-tooltip="PF1.BrowseSpells"><i class="fas fa-folder-plus"></i></a>
+        <a data-action="browse" data-source="spells.spell" data-level="{{section.level}}" data-tooltip="PF1.BrowseSpells"><i class="fas fa-folder-plus" inert></i></a>
       </div>
     </li>
 
@@ -386,7 +386,7 @@
       <div class="item-detail spell-uses flexrow">
         {{#unless item.atWill}}
         {{!-- Domain Marker --}}
-        <div>
+        <div class="domain-slots">
           {{#if item.domain}}
           <i class="fas fa-hand-sparkles spell-icon domain" data-tooltip="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
           {{/if}}
@@ -403,7 +403,7 @@
         {{else}}
         <a class="item-control item-toggle-prepared {{#if item.preparation.value}}enabled{{/if}}" data-name="preparation.value"
           data-tooltip="{{#if item.preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
-          <i class="fas fa-cog spell-icon prepared"></i>
+          <i class="fas fa-cog spell-icon prepared" inert></i>
         </a>
         {{/unless}}
         {{else}}
@@ -417,7 +417,7 @@
             data-tooltip="{{localize "PF1.UseSpell"}}
               {{#if labels.range}}<br>{{labels.range}}{{/if}}
               {{#if labels.save}}<br>{{labels.save}}{{/if}}">
-            <i class="fa-solid fa-dice-d20"></i>
+            <i class="fa-solid fa-dice-d20" inert></i>
           </a>
         </div>
       </div>
@@ -433,9 +433,9 @@
 
       {{#if @root.owner}}
       <div class="item-controls">
-        <a class="item-control item-edit" data-tooltip="PF1.EditItem"><i class="fas fa-edit"></i></a>
-        <a class="item-control item-duplicate" data-tooltip="PF1.DuplicateItem"><i class="fas fa-copy"></i></a>
-        <a class="item-control item-delete" data-tooltip="PF1.DeleteItem"><i class="fas fa-trash"></i></a>
+        <a class="item-control item-edit" data-tooltip="PF1.EditItem"><i class="fas fa-edit" inert></i></a>
+        <a class="item-control item-duplicate" data-tooltip="PF1.DuplicateItem"><i class="fas fa-copy" inert></i></a>
+        <a class="item-control item-delete" data-tooltip="PF1.DeleteItem"><i class="fas fa-trash" inert></i></a>
       </div>
       {{/if}}
     </li>

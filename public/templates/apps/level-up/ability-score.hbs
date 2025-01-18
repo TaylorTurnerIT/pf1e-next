@@ -8,8 +8,8 @@
     <span class="value disabled">—</span>
     {{/if}}
     <div class="controls {{#if isNull}}disabled{{/if}}">
-      <a class="operator {{#if isAvailable}}enabled{{else}}disabled{{/if}}" data-operator="add"><i class="fas fa-plus fa-fw"></i></a>
-      <a class="operator {{#if isModified}}enabled{{else}}disabled{{/if}}" data-operator="subtract"><i class="fas fa-minus fa-fw"></i></a>
+      <a class="operator {{#if isAvailable}}enabled{{else}}disabled{{/if}}" data-operator="add"><i class="fas fa-plus fa-fw" inert></i></a>
+      <a class="operator {{#if isModified}}enabled{{else}}disabled{{/if}}" data-operator="subtract"><i class="fas fa-minus fa-fw" inert></i></a>
     </div>
   </li>
   {{/each}}
@@ -19,9 +19,9 @@
   <span class="points-left">
     {{localize "PF1.LevelUp.AbilityScore.PointsLeft" value=abilityScore.available}}
     {{#if (eq abilityScore.available 0)}}
-    <span class="ready"><i class="fa-solid fa-check fa-fw"></i></span>
+    <span class="ready"><i class="fa-solid fa-check fa-fw" inert></i></span>
     {{else}}
-    <span class="unused"><i class="fa-solid fa-hourglass-half fa-fw"></i></i></span>
+    <span class="unused"><i class="fa-solid fa-hourglass-half fa-fw" inert></i></i></span>
     {{/if}}
   </span>
 </footer>

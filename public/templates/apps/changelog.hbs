@@ -29,7 +29,7 @@
       {{#if error}}
         <div class="tab error active">
           <h2>
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <i class="fa-solid fa-triangle-exclamation" inert></i>
             <span class='status-code'>{{error.number}}</span>
             <span class='message'>{{error.message}}</span>
           </h2>
@@ -46,7 +46,7 @@
     </label>
 
     <a href="{{{link}}}" target="_blank">
-      <i class="fas fa-up-right-from-square"></i>
+      <i class="fas fa-up-right-from-square" inert></i>
       {{localize "PF1.Application.Changelog.OpenInBrowser"}}
     </a>
   </footer>

@@ -43,7 +43,7 @@
       <li class="tag {{k}}">{{v}}</li>
       {{/each}}
     </ul>
-    <a class="senses-selector"><i class="fas fa-edit"></i></a>
+    <a class="senses-selector"><i class="fas fa-edit" inert></i></a>
   </div>
 
   <div class="form-group aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
@@ -68,7 +68,7 @@
       <li class="tag {{@key}}">{{this}}</li>
     {{/each}}
     </ul>
-    <a class="resistance-selector" data-for="system.traits.eres" data-options="eres" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}}" data-dtypes="Number;String;Boolean;String"><i class="fas fa-edit"></i></a>
+    <a class="resistance-selector" data-for="system.traits.eres" data-options="eres" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}}" data-dtypes="Number;String;Boolean;String"><i class="fas fa-edit" inert></i></a>
   </div>
 
   <div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
@@ -78,7 +78,7 @@
         <li class="tag {{@key}}">{{this}}</li>
       {{/each}}
     </ul>
-    <a class="resistance-selector" data-for="system.traits.dr" data-options="dr" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Bypassed"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Bypassed"}}" data-dtypes="Number;String;Boolean;String"><i class="fas fa-edit"></i></a>
+    <a class="resistance-selector" data-for="system.traits.dr" data-options="dr" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Bypassed"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Bypassed"}}" data-dtypes="Number;String;Boolean;String"><i class="fas fa-edit" inert></i></a>
   </div>
 
   <div class="form-group damage-immunity {{system.traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
@@ -88,7 +88,7 @@
       <li class="tag {{@key}}">{{this}}</li>
     {{/each}}
     </ul>
-    <a class="trait-selector" data-for="system.traits.di" data-options="damageTypes" data-resist="true"><i class="fas fa-edit"></i></a>
+    <a class="trait-selector" data-for="system.traits.di" data-options="damageTypes" data-resist="true"><i class="fas fa-edit" inert></i></a>
   </div>
 
   <div class="form-group hardness {{#unless system.traits.hardness}}inactive{{/unless}}" data-tooltip-extended="hardness">
@@ -103,7 +103,7 @@
       <li class="tag {{@key}}">{{this}}</li>
     {{/each}}
     </ul>
-    <a class="trait-selector" data-for="system.traits.dv" data-options="damageTypes"><i class="fas fa-edit"></i></a>
+    <a class="trait-selector" data-for="system.traits.dv" data-options="damageTypes"><i class="fas fa-edit" inert></i></a>
   </div>
 
   <div class="form-group condition-resistance {{#unless system.traits.cres}}inactive{{/unless}}" data-tooltip-extended="conditionResistance">
@@ -118,7 +118,7 @@
       <li class="tag {{@key}}">{{this}}</li>
     {{/each}}
     </ul>
-    <a class="trait-selector" data-for="system.traits.ci" data-options="conditionTypes"><i class="fas fa-edit"></i></a>
+    <a class="trait-selector" data-for="system.traits.ci" data-options="conditionTypes"><i class="fas fa-edit" inert></i></a>
   </div>
 
   <div class="form-group language {{system.traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
@@ -128,7 +128,7 @@
       <li class="tag {{@key}}">{{this}}</li>
     {{/each}}
     </ul>
-    <a class="trait-selector" data-for="system.traits.languages" data-options="languages"><i class="fas fa-edit"></i></a>
+    <a class="trait-selector" data-for="system.traits.languages" data-options="languages"><i class="fas fa-edit" inert></i></a>
   </div>
 
   {{#if hasProficiencies}}
@@ -139,7 +139,7 @@
         <li class="tag {{@key}}">{{this}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fas fa-edit"></i></a>
+      <a class="trait-selector" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fas fa-edit" inert></i></a>
     </div>
 
     <div class="form-group armor-proficiency {{system.traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
@@ -149,7 +149,7 @@
         <li class="tag {{@key}}">{{this}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fas fa-edit"></i></a>
+      <a class="trait-selector" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fas fa-edit" inert></i></a>
     </div>
   {{/if}}
 

@@ -30,7 +30,7 @@
       <tr class="entry" data-drop="true" data-index="{{index}}">
         <td class="drag-control" {{#if @root.editable}}data-drag="true"{{/if}}>
           {{#if @root.editable}}
-          <i class="fas fa-bars"></i>
+          <i class="fas fa-bars" inert></i>
           {{/if}}
         </td>
         {{#if @root.isFlat}}
@@ -50,8 +50,9 @@
         {{/if}}
         <td class="entry-control">
           {{#if @root.editable}}
-          <button type="button" data-action="deleteEntry" class="entry-control icon-button delete-entry"><i
-            class="fas fa-trash"></i></button>
+          <button type="button" data-action="deleteEntry" class="entry-control icon-button delete-entry">
+            <i class="fas fa-trash" inert></i>
+          </button>
           {{/if}}
         </td>
       </tr>

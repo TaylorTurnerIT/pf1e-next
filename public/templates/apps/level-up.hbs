@@ -31,7 +31,7 @@
 
   <footer class="buttons">
     <button type="button" data-action="skip" data-tooltip="PF1.LevelUp.SkipHint">
-      <i class="fa-solid fa-pen"></i>
+      <i class="fa-solid fa-pen" inert></i>
       {{localize "PF1.Manual"}}
     </button>
 
@@ -42,7 +42,7 @@
     </select>
 
     <button type="submit" {{#unless ready}}disabled{{/unless}} data-action="commit">
-      <i class="fa-solid fa-floppy-disk"></i>
+      <i class="fa-solid fa-floppy-disk" inert></i>
       {{localize "PF1.Finish"}}
     </button>
   </footer>

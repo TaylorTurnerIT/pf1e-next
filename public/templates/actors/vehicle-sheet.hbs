@@ -199,8 +199,8 @@
               <img src="{{driver.img}}" title="{{driver.name}}">
               <h3>{{driver.name}}</h3>
               <div class="controls">
-                <a class="edit" data-edit="actor" data-actor-id="{{driver.uuid}}"><i class="fas fa-edit"></i></a>
-                <a class="delete" data-delete="actor" data-actor-id="{{driver.uuid}}"><i class="fas fa-trash"></i></a>
+                <a class="edit" data-edit="actor" data-actor-id="{{driver.uuid}}"><i class="fas fa-edit" inert></i></a>
+                <a class="delete" data-delete="actor" data-actor-id="{{driver.uuid}}"><i class="fas fa-trash" inert></i></a>
               </div>
             {{else}}
               <button class="select-driver" type="button" data-tooltip="{{localize "PF1.Vehicles.SelectDriver"}}">{{localize "PF1.Vehicles.SelectDriver"}}</button>
@@ -314,7 +314,7 @@
                 <div class="item-controls">
                   {{#if interface.create}}
                   <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}">
-                    <i class="fas fa-plus"></i>
+                    <i class="fas fa-plus" inert></i>
                   </a>
                   {{/if}}
                 </div>
@@ -356,7 +356,7 @@
                   <div class="item-action">
                     {{#if item.hasAction}}
                     <a class="item-control item-action action roll" data-tooltip="PF1.PerformAttack">
-                      <i class="fa-solid fa-dice-d20"></i>
+                      <i class="fa-solid fa-dice-d20" inert></i>
                     </a>
                     {{/if}}
                   </div>
@@ -374,10 +374,10 @@
 
                 {{#if @root.owner}}
                 <div class="item-controls">
-                  <a class="item-control item-edit" data-tooltip="PF1.EditItem"><i class="fas fa-edit"></i></a>
+                  <a class="item-control item-edit" data-tooltip="PF1.EditItem"><i class="fas fa-edit" inert></i></a>
                   {{#if ../interface.create}}
-                  <a class="item-control item-duplicate" data-tooltip="PF1.DuplicateItem"><i class="fas fa-copy"></i></a>
-                  <a class="item-control item-delete" data-tooltip="PF1.DeleteItem"><i class="fas fa-trash"></i></a>
+                  <a class="item-control item-duplicate" data-tooltip="PF1.DuplicateItem"><i class="fas fa-copy" inert></i></a>
+                  <a class="item-control item-delete" data-tooltip="PF1.DeleteItem"><i class="fas fa-trash" inert></i></a>
                   {{/if}}
                 </div>
                 {{/if}}

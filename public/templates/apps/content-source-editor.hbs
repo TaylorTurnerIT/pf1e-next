@@ -12,14 +12,14 @@
         </span>
         {{#unless stub}}
         <a class="control" data-action="delete" data-index="{{@key}}" data-tooltip="PF1.ContentSource.DelEntry">
-          <i class="fa-solid fa-trash-can"></i>
+          <i class="fa-solid fa-trash-can" inert></i>
         </a>
         {{/unless}}
       </div>
       {{/each}}
     </nav>
 
-    <a class="control {{#unless canAdd}}disabled{{/unless}}" data-action="add" data-tooltip="PF1.ContentSource.AddEntry"><i class="fa-solid fa-plus"></i></a>
+    <a class="control {{#unless canAdd}}disabled{{/unless}}" data-action="add" data-tooltip="PF1.ContentSource.AddEntry"><i class="fa-solid fa-plus" inert></i></a>
   </header>
 
   <section data-group="sources" class="content">
