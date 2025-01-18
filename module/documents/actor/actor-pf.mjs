@@ -500,6 +500,7 @@ export class ActorPF extends ActorBasePF {
     // Refresh senses
     for (const [senseId, sense] of Object.entries(this.system.traits.senses)) {
       if (typeof sense !== "object") continue;
+      if (!sense) continue;
 
       switch (senseId) {
         case "ll":
@@ -1669,7 +1670,7 @@ export class ActorPF extends ActorBasePF {
         for (const link of links[type]) {
           // HACK: fromUuid[Sync]() causes recursive synth actor initialization at world launch, so we do this instead
           if (!link.uuid) {
-            console.error(`"${item.name}" on "${this.name}" has invalid "${type}" link`, { link, item });
+            console.warn(`"${item.name}" on "${this.name}" has invalid link in "${type}"`, { link, item });
             continue;
           }
           const linkData = foundry.utils.parseUuid(link.uuid, { relative: this });

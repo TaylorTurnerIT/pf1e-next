@@ -1153,7 +1153,12 @@ export class BaseCharacterPF extends ActorPF {
         const itemTrait = item.system[traitKey];
         // Check only items able to grant proficiencies
         if (!itemTrait) continue;
-        if (!itemTrait.total) console.error(item.name, "missing total!", itemTrait, item);
+
+        // Lack of migration or prep failure elsewhere
+        if (!itemTrait.total) {
+          //console.error(item.name, "missing total!", itemTrait, item);
+          continue;
+        }
         if (itemTrait.total.size == 0) continue;
 
         // Get existing sourceInfo for item with this name, create sourceInfo if none is found
