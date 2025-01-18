@@ -3641,6 +3641,12 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
   tracker.setInvalid(game.messages.invalidDocumentIds.size);
 
   // Do actual migration
+  // Batch migration to avoid chat message migration being too slow
+  await game.messages.updateAll((doc) => migrateMessageData(doc.toObject()));
+  tracker.setProgress(game.messages.size);
+
+  /*
+  // One by one migration
   for (const msg of game.messages) {
     if (fast && isMigrated(msg)) {
       tracker.ignoreEntry(msg);
@@ -3651,11 +3657,14 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
     try {
       await migrateMessage(msg, { state });
     } catch (err) {
-      console.error(err, msg);
+      // HACK: Do not log errors that occur from type shift, which currently is expected to error
+      if (!/object is not extensible/i.test(err.message))
+        console.error(err, msg);
       tracker.recordError(msg, err);
     }
     tracker.finishEntry(msg);
   }
+  */
 
   // Migration complete
   console.log("PF1 | Migration | Chat log complete!");
