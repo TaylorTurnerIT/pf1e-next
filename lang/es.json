@@ -110,9 +110,9 @@
     "ReduceBy": "Reducir en",
     "SwapSelected": "Intercambiar Seleccionados",
     "ClearReduction": "Limpiar Reducción",
-    "Flags": "Banderas",
+    "Flags": "Indicadores",
     "FlagsBoolean": "Indicadores booleanos",
-    "FlagsDictionary": "Diccionario de Flags",
+    "FlagsDictionary": "Diccionario de indicadores (Flags)",
     "AbilityDamage": "Daño de Característica",
     "AbilityDrain": "Consunción de característica",
     "CreateItem": "Crear Objeto",
@@ -281,9 +281,9 @@
     "InventoryContainers": "Contenedores",
     "NotificationCreatedAttack": "Ataque creado para {item}",
     "Action_DisplayDefenses": "Tirar Defensas",
-    "Info_FirstClass": "Arrastra y suelta desde {html}\n o haz clic en el botón '+ Agregar' arriba.",
+    "Info_FirstClass": "Arrastra y suelta desde {browser}<br>o haz clic en el botón {create} de arriba para empezar de cero.",
     "Info_FirstClass_Compendium": "Compendio de Clases",
-    "Info_MissingClass": "A tu personaje le falta una Clase. Ve al subtab de Clases en la pestaña de Resumen en tu ficha de personaje.",
+    "Info_MissingClass": "A tu personaje le falta una Clase. Ve a la sección Clases en la pestaña de Resumen en tu ficha de personaje.",
     "CMDNotes": "Notas de DMC",
     "EffectNotes": "Notas de Efecto",
     "SpellResistanceNotes": "Notas de Resistencia a Conjuros",
@@ -444,7 +444,8 @@
         "simple": "Armas simples",
         "martial": "Armas marciales",
         "firearm": "Armas de fuego",
-        "siege": "Máquinas de asedio"
+        "siege": "Máquinas de asedio",
+        "heavy": "Armamento pesado"
       },
       "Granted": "Competencias adquiridas",
       "Penalty": "Penalizador por competencia"
@@ -623,12 +624,12 @@
         "overwhelming": "Abrumadora"
       }
     },
-    "SpellRangeShort": "(25 ft. + 5 ft./2 niveles)",
-    "SpellRangeMedium": "(100 ft. + 10 ft./nivel)",
-    "SpellRangeLong": "(400 ft. + 40 ft./nivel)",
-    "SpellRangeShortMetric": "(7.5 m + 1.5 m/2 niveles)",
-    "SpellRangeMediumMetric": "(30 m + 3 m/nivel)",
-    "SpellRangeLongMetric": "(120 m + 12 m/nivel)",
+    "SpellRangeShort": "25 ft. + 5 ft./2 niveles",
+    "SpellRangeMedium": "100 ft. + 10 ft./nivel",
+    "SpellRangeLong": "400 ft. + 40 ft./nivel",
+    "SpellRangeShortMetric": "7.5 m + 1.5 m/2 niveles",
+    "SpellRangeMediumMetric": "30 m + 3 m/nivel",
+    "SpellRangeLongMetric": "120 m + 12 m/nivel",
     "ElementalSchool": "Escuela Elemental",
     "Bloodline": "Linaje",
     "ConcentrationCheck": "Prueba de Concentración",
@@ -679,7 +680,8 @@
         "LabelDefault": "Ataque #{0}",
         "LabelTooltip": "Inserta <code>{0}</code> para mostrar el número de iteración actual.",
         "Count": "Formula de conteo de ataques"
-      }
+      },
+      "FlurryAttack": "Ráfaga #{0}"
     },
     "HPAbility": "Característica para los PG",
     "Name": "Nombre",
@@ -727,6 +729,9 @@
       },
       "positive": {
         "Label": "Positiva"
+      },
+      "areaOfEffect": {
+        "Label": "Área de efecto"
       }
     },
     "DamageBonus": "Bonus al Daño",
@@ -745,7 +750,7 @@
       }
     },
     "MaximumUsesFormula": "Fórmula de Usos Máximos",
-    "CheckFlags": "Banderas",
+    "CheckFlags": "Indicadores",
     "Quantity": "Cantidad",
     "Price": "Precio",
     "HPShort": "PG",
@@ -952,7 +957,11 @@
           "Processed": "Procesados",
           "Total": "Total",
           "Status": "Estado"
-        }
+        },
+        "ReloadAll": "Recargar todos los clientes",
+        "FastMode": "Omisión de documentos migrados.",
+        "SlowMode": "Procesamiento de todos los documentos.",
+        "RefreshRequired": "¡Es necesario actualizar para finalizar la migración!"
       },
       "Category": {
         "World": "Mundo",
@@ -961,7 +970,8 @@
         "Actors": "Actores",
         "Items": "Objetos",
         "Scenes": "Escenas",
-        "Packs": "Compendios"
+        "Packs": "Compendios",
+        "Chat": "Mensajes de chat"
       },
       "Issues": {
         "ID": "ID",
@@ -986,7 +996,12 @@
         "GiveToAll": "Dar a todos",
         "TotalExperience": "Experiencia total",
         "SplitExperience": "Dividir experiencia",
-        "Reward": "Recompensa"
+        "Reward": "Recompensa",
+        "Warnings": {
+          "NoRecipients": "No se han seleccionado destinatarios.",
+          "NoReward": "No hay recompensa definida."
+        },
+        "Result": "{xp} PX recompensados."
       },
       "EntrySelector": {
         "Title": "Cambiar objetivo",
@@ -1014,7 +1029,9 @@
         "Title": "{actor} usando {item}"
       },
       "ItemSelector": {
-        "Title": "Selector de objeto"
+        "Title": "Selector de objeto",
+        "Items": "Artículos",
+        "Quantity": "Cantidad"
       },
       "CurrencyTransfer": {
         "Send": "Enviar divisas",
@@ -1030,22 +1047,24 @@
         "AddChange": "Añadir cambio",
         "Invalid": "Inválido",
         "Operator": {
-          "Add": "Añadir",
+          "Add": "Ajustar",
           "AddVerb": "Ajustar",
-          "AddHint": "Añadir el valor a una propiedad del objetivo.",
+          "AddHint": "Ajustar el valor a una propiedad del objetivo.",
           "Set": "Fijar",
           "SetVerb": "Fijar",
-          "SetHint": "Fijar el valor a una propiedad del objetivo.",
+          "SetHint": "Fijar propiedad objetivo en fórmula",
           "InvalidHint": "Operador desconocido."
         },
         "Help": {
           "Link": "Información sobre Cambios",
           "Deterministic": "Determinista",
           "DeterministicHint": "El objetivo especificado no soporta valores aleatorios, como dados.",
-          "RollHint": "Permite elementos aleatorios, como los dados.",
+          "RollHint": "Permite elementos aleatorios, como las tiradas dados.",
           "Value": "Valor",
-          "ValueHint": "Debe ser determinista, sin elementos aleatorios involucrados, como los dados.",
-          "Roll": "Tirada"
+          "ValueHint": "Debe ser determinista, sin elementos aleatorios involucrados, como las tiradas de dados.",
+          "Roll": "Tirada",
+          "Simple": "Simple",
+          "SimpleHint": "Sólo admite términos numéricos, sin variables ni tiradas de dados."
         },
         "AsType": "Como",
         "CopyId": "Copiar el ID del Cambio"
@@ -1104,7 +1123,9 @@
         "OwnedActors": "En propiedad",
         "UnownedActors": "Otros",
         "NoUnownedActors": "No tienes permiso para ver ninguno de estos actores.",
-        "MinimumPermissionLevel": "El permiso mínimo requerido es Limitado."
+        "MinimumPermissionLevel": "El permiso mínimo requerido es Limitado.",
+        "Owner": "Propietario/a",
+        "You": "Tú"
       },
       "Changelog": {
         "Title": "Registro de cambios",
@@ -1113,6 +1134,135 @@
         "Latest": "Últimos cambios",
         "Major": "Mayor",
         "Legacy": "Heredado (Legacy)"
+      },
+      "Settings": {
+        "Performance": {
+          "Options": {
+            "reachLimit": {
+              "Hint": "Alcance máximo en cuadrículas en las que se dibuja el resaltado de alcance. Por defecto es 60 (300 pies [90 m]). El primer incremento se muestra completamente independientemente de este ajuste. Los valores inferiores a 10 desactivan completamente el resaltado de alcance.",
+              "Label": "Límite del resaltado del alcance"
+            }
+          },
+          "Title": "Configuración de rendimiento",
+          "Button": "Ajustes de rendimiento",
+          "Hint": "Ajusta la configuración de impacto en el rendimiento.",
+          "Reset": "Restablecer la configuración de rendimiento a los valores por defecto."
+        },
+        "Health": {
+          "Hint": "Configurar cálculos de salud para actores.",
+          "Instructions": "Configura los parámetros para el cálculo de salud para varios tipos de personaje. Como referencia, la Sociedad Pathfinder usa la siguiente configuración para sus personajes jugadores: cálculo automático, escala de 0,5, un dado de golpe maximizado, redondeado hacia arriba, continuidad discreta.",
+          "Title": "Configuración de Salud",
+          "Label": "Configurar Salud",
+          "Rate": "Proporción",
+          "Compute": "Calcular",
+          "CanMaximizeHint": "Cuenta hacia el dado de golpe maximizado.",
+          "MaximizedLimit": "Límite del DG maximizado",
+          "Rounding": "Redondeo de Salud",
+          "RoundingHint": "La Salud debe ser un valor entero. ¿Hacia dónde se deben redondear?",
+          "ComputeAuto": "Automático",
+          "ComputeManual": "Manual",
+          "RoundingUp": "Hacia arriba",
+          "RoundingDown": "Hacia abajo",
+          "RoundingNearest": "Al más cercano",
+          "Continuity": "Continuidad de Salud",
+          "ContinuityHint": "La Salud se puede calcular de forma Discreta o Continua.  Discreta redondea la salud a cada nivel, otorgándole a las criaturas una cantidad estable de salud con cada DG.  Continuamente se redondea luego de que cada fuente del dado de golpe es evaluada, es decir, que las criaturas reciben una cantidad fluctuante de Salud con cada DG.",
+          "Continuous": "Continua",
+          "Class": {
+            "npc": "PNJ",
+            "racial": "Racial",
+            "base": "Base"
+          },
+          "Reset": "Restablecer la configuración de salud a los valores por defecto. Guardar para confirmar.",
+          "CanMaximize": "Se puede maximizar",
+          "AutoConfig": "Configuración de Salud automatizada",
+          "Discrete": "Discreta",
+          "WoundsAndVigor": {
+            "Label": "Heridas y vigor",
+            "Hint": "Utiliza las reglas opcionales de Heridas y Vigor para este tipo de actor."
+          },
+          "WoundThresholds": {
+            "Label": "Umbrales de heridas",
+            "Hint": "Utilizar el conjunto de reglas opcionales de umbral de heridas para este tipo de actor.",
+            "VigorConflict": "Los Umbrales de Herida no tienen efecto con la regla opcional de Heridas y Vigor también activada.",
+            "Disabled": "Desactivado",
+            "Normal": "Normal",
+            "Gritty": "Áspero"
+          }
+        },
+        "Experience": {
+          "Track": {
+            "Options": {
+              "Fast": "Rápido",
+              "Slow": "Lento",
+              "Medium": "Medio",
+              "Custom": "Personalizado"
+            },
+            "CustomUsage": "La fórmula de experiencia personalizada es acumulativa. Esto significa que, por ejemplo, para imitar la experiencia al estilo de PF2, simplemente tendrías que introducir <code>1000</code>, ya que cada nivel requiere 1000 de experiencia exactamente, mientras que establecerlo en <code>@nivel * 1000</code> significaría que cada nivel requiere mil más que el anterior. Utiliza los datos de la tirada normal del personaje añadiendo <code>@nivel</code> para el nivel actual.",
+            "Hint": "La velocidad a la que los personajes suben de nivel",
+            "CustomPlaceholder": "ej: '@level * 1000'",
+            "Label": "Seguimiento de Experiencia"
+          },
+          "Title": "Configuración de Experiencia",
+          "Name": "Configuración de Experiencia",
+          "Label": "Configurar Experiencia",
+          "Hint": "Configurar aspectos sobre subida de nivel.",
+          "Reset": "Restablecer la configuración de la experiencia a los valores por defecto.",
+          "Disable": "Desactivar el seguimiento de experiencia",
+          "DisableHint": "Desactiva el Seguimiento de Experiencia del sistema, así como barras de experiencia, detectores de subida de nivel, categorías de avance de personaje, etc.",
+          "Distributor": "Abrir el distribuidor de experiencia",
+          "DistributorHint": "Abre el distribuidor de PX al final del combate a menos que se mantenga presionada la tecla de Shift cuando se confirme la eliminación del combate."
+        },
+        "Integration": {
+          "Reset": "Restablecer la configuración de integración a los valores por defecto.",
+          "Modules": {
+            "dice-so-nice": {
+              "Label": "Dice So Nice",
+              "Info": "Activa DSN donde el sistema ofusca los datos de las tiradas y las agrupa por contexto."
+            },
+            "drag-ruler": {
+              "Label": "Drag Ruler",
+              "Info": "Añade un proveedor de velocidad para el módulo Drag Ruler."
+            },
+            "babele": {
+              "Label": "Babele",
+              "Info": "Retrasa la preparación de los datos para que se tengan en cuenta las traducciones de Babele."
+            }
+          },
+          "Title": "Integración con módulos",
+          "Label": "Configurar integración",
+          "Hint": "Modifica los módulos para los que el sistema añade funciones especiales."
+        },
+        "Player": "Jugador",
+        "World": "Mundo"
+      },
+      "Damage": {
+        "Instances": "Instancias",
+        "ReduceBy": "Reducir en",
+        "ApplyDamage": "Daño aplicado a objetivo(s) {targets}.",
+        "ApplyHeal": "Curación aplicada a objetivo(s) {targets}.",
+        "DualHeal": "Curar doble",
+        "DualHealHint": "Curar tanto la salud normal como el daño no letal no letal.",
+        "AsWounds": "Como heridas"
+      },
+      "PartyRest": {
+        "Watches": {
+          "None": "Sin vigilancia",
+          "Label": "Vigila",
+          "PerShift": "Horas por turno",
+          "Length": "Duración de la vigilancia",
+          "NoneHint": "Nadie vigila.",
+          "Solo": "Solo",
+          "SoloHint": "Una persona sola vigila.",
+          "Duo": "Dúo",
+          "DuoHint": "Dos personas vigilan simultáneamente.<br>Requiere al menos 4 personas."
+        },
+        "Title": "Descansar el grupo",
+        "Watch": "Vigilar",
+        "Rested": "¡El grupo de {people} ha descansado completamente! {hours} hora(s) transcurrida(s)."
+      },
+      "DocumentSelector": {
+        "Title": "Selector de documentos",
+        "None": "Ninguno"
       }
     },
     "Info": {
@@ -1121,7 +1271,10 @@
       "NotFunctioning": "El sistema (actualmente) no utiliza esta función"
     },
     "Help": {
-      "Label": "Documentación"
+      "Label": "Documentación",
+      "GoForward": "Haga clic para avanzar",
+      "GoBack": "Haz clic para volver",
+      "GoHome": "Haga clic para ir a la página de inicio"
     },
     "Sheet": {
       "PC": "Personaje Jugador (PJ)",
@@ -1130,9 +1283,10 @@
       "NPCLoot": "Botín",
       "Item": "Objeto genérico",
       "Container": "Contenedor",
-      "Haunt": "Guarida",
+      "Haunt": "Aparición",
       "Trap": "Trampa",
-      "Vehicle": "Vehiculo"
+      "Vehicle": "Vehiculo",
+      "TextPage": "Página de texto (PF1)"
     },
     "Disposition": {
       "None": "Ninguno",
@@ -1147,7 +1301,8 @@
         "MigrateWorldHint": "Normalmente, la migración se ejecuta automáticamente, si hay migraciones pertinentes pendientes, cada vez que se realiza una actualización de PF1 y GM inicia sesión por primera vez.<br>Ejecutar la migración manualmente a veces puede resolver problemas, como con documentos importados de fuentes no migradas.",
         "MigrateModules": "Migrar packs de modulos",
         "MigrateModulesHint": "En caso de que tenga módulos con compendios que no hayan sido migrados en su extremo para que sean totalmente compatibles con la versión actual.",
-        "UnlockPacks": "Desbloquear compendios para la migración, sino los compendios bloqueados son ignorados."
+        "UnlockPacks": "Desbloquear compendios para la migración, sino los compendios bloqueados son ignorados.",
+        "Reprocess": "Procesar todos los documentos independientemente de si ya se han migrado."
       },
       "Button": "Solucionador",
       "Title": "Solución de problemas del sistema Pathfinder 1e",
@@ -1219,6 +1374,10 @@
         "Title": "Dividir objeto: {name}",
         "Keep": "Mantener",
         "Split": "Dividir"
+      },
+      "VehicleSave": {
+        "Title": "Seleccione el tipo de salvación",
+        "Message": "Seleccione el tipo de salvación que desea realizar."
       }
     },
     "Identifier": "Identificador",
@@ -1282,7 +1441,8 @@
         "HighHint": "Los niveles de hechizo suben a 9.",
         "Label": "Progresión",
         "MediumHint": "Los niveles de hechizo suben a 6.",
-        "LowHint": "Los niveles de hechizo suben a 4."
+        "LowHint": "Los niveles de hechizo suben a 4.",
+        "Hint": "Alto va hasta nivel 9.<br>Intermedio va hasta nivel 6.<br>Bajo va hasta nivel 4."
       }
     },
     "CompendiumBrowser": {
@@ -1295,7 +1455,7 @@
     "CompendiumBrowserTitle": "Navegadores de Compendio: {type}",
     "FilterBooleanOperatorHint": "Cambie entre requerir que un elemento coincida con todos los filtros o con uno solo.",
     "FilterNoChoices": "No se encontraron opciones coincidentes.",
-    "LoadingItemsFromIndexes": "Cargando {items} elementos de{indexes} indices…",
+    "LoadingItemsFromIndexes": "Cargando {items} elementos de {indexes} indices…",
     "CopyUuidToClipboard": "Copiar UUID al portapapeles",
     "TraitType": "Tipo de trazo",
     "Trait": {
@@ -1350,16 +1510,83 @@
     "SpellBookSecondary": "Secundario",
     "SpellBookSpelllike": "Aptitudes sortílegas",
     "Haunt": {
-      "Notice": "Noticia",
+      "Notice": "Advertir",
       "Weakness": "Debilidad",
-      "Destruction": "Destrucción"
+      "Destruction": "Destrucción",
+      "Shape": "Forma",
+      "Template": {
+        "belligerent": "Beligerante",
+        "itemBound": "Objeto poseído",
+        "chained": "Encadenada",
+        "elusive": "Elusiva",
+        "fast": "Rápida",
+        "freeRoaming": "Libre",
+        "increasedArea": "Superficie aumentada",
+        "latent": "Lantente",
+        "persistent": "Persistente",
+        "possessing": "Poseída",
+        "spiteful": "Reencorosa",
+        "tenacious": "Tenaz",
+        "unyielding": "Inquebrantable",
+        "vaporous": "Vaporosa",
+        "variant": "Variante"
+      }
     },
     "Trap": {
       "Type": "Tipo",
       "DisableDeviceDC": "CD de Inutilizar mecanismo",
       "EffectsDetails": "Efectos",
       "Trigger": "Disparador",
-      "PerceptionDC": "CD Percepción"
+      "PerceptionDC": "CD Percepción",
+      "Tooltips": {
+        "Reset": {
+          "Period": "Periodo de rearme",
+          "Time": "Tiempo de rearme",
+          "Type": "Tipo de rearme"
+        },
+        "Bypass": "Omitir tipo",
+        "Trigger": {
+          "Period": "Periodo de disparador",
+          "Range": "Rango de disparador",
+          "Time": "Tiempo de disparador",
+          "Type": "Tipo de disparador"
+        },
+        "Vision": "Tipo de visión"
+      },
+      "Labels": {
+        "Bypass": "Omitir",
+        "DisableDeviceDC": "CD de Inutilizar mecanismo",
+        "EffectsDetails": "Efectos",
+        "PerceptionDC": "CD de Percepción"
+      },
+      "Bypass": {
+        "HiddenLock": "Cerradura oculta",
+        "HiddenSwitch": "Interruptor oculto",
+        "Lock": "Cerradura"
+      },
+      "Reset": {
+        "Automatic": "Automática",
+        "Manual": "Manual",
+        "Repair": "Reparar"
+      },
+      "Triggers": {
+        "Location": "Localización",
+        "Proximity": "Proximidad",
+        "Sound": "Sonido",
+        "Spell": "Conjuro",
+        "Timed": "Cronometrada",
+        "Touch": "Toque",
+        "Visual": "Visual"
+      },
+      "Types": {
+        "Magic": "Mágica",
+        "Mechanical": "Mecánica"
+      },
+      "Vision": {
+        "ArcaneEye": "Ojo arcano",
+        "Clairvoyance": "Clarividencia",
+        "TrueSeeing": "Visión verdadera"
+      }
     },
     "Vehicles": {
       "Space": {
@@ -1382,7 +1609,19 @@
       "DrivingSpace": "Espacio de conducción",
       "Crew": "Tripulación",
       "Decks": "Cubiertas",
-      "OccupiedSpace": "Espacio ocupado"
+      "OccupiedSpace": "Espacio ocupado",
+      "CurrentSpeed": "Velocidad actual",
+      "SelectDriver": "Seleccione un conductor",
+      "DriverSkill": "Habilidad del conductor",
+      "DriverSkillBonus": "Bonificador por habilidad del conductor",
+      "Passengers": "Pasajeros",
+      "ACStoppedMotion": "Parado",
+      "CMDStoppedMotion": "DMC (Parado)",
+      "Cargo": "Carga",
+      "Metal": "Metal",
+      "MagicallyHardened": "Endurecido mágicamente",
+      "Squares": "Casillas",
+      "Full": "Lleno"
     },
     "Trigger": "Disparador",
     "SpellDescriptors": {
@@ -2059,7 +2298,11 @@
       "NoMediumEncumbrance": "No se ve afectado/a por la impendimeta intermedia",
       "NoHeavyEncumbrance": "No se ve afectado/a por la impendimeta pesada",
       "MediumArmorFullSpeed": "Velocidad completa con armadura intermedia",
-      "HeavyArmorFullSpeed": "Velocidad completa con armadura pesada"
+      "HeavyArmorFullSpeed": "Velocidad completa con armadura pesada",
+      "SeeInvisibility": "Ver lo invisible",
+      "LowLightVision": "Visión en la penumbra",
+      "ImmuneToMoraleEffects": "Inmune a los efectos de moral",
+      "SeeInDarkness": "Ver en la oscuridad"
     },
     "Error": {
       "GenericPermission": "No estás autorizado/a para realizar esta acción",
@@ -2088,7 +2331,13 @@
       "EmptySkillTag": "La etiqueta de habilidad no puede estar vacía",
       "SkillTagAlreadyExists": "La etiqueta de habilidad '{tag}' ya existe",
       "InvalidContentLinkDrop": "No se ha podido crear un enlace de contenido al soltar el objeto.",
-      "NoInitOnDuplicateCombatant": "No se pudo determinar por qué combatiente tirar iniciativa."
+      "NoInitOnDuplicateCombatant": "No se pudo determinar por qué combatiente tirar iniciativa.",
+      "ItemNotFound": "Artículo con ID {id} no encontrado",
+      "CommandParse": "No se ha podido analizar el comando de chat.",
+      "DisallowedActionType": "El actor \"{name}\" no puede realizar este tipo de acción.",
+      "NoDefenseCard": "Error al intentar mostrar la tarjeta de defensas. ¿Puede ser que el actor no tenga soporte?",
+      "NoSave": "Error al realizar una tirada de salvación. ¿Puede ser que el actor no tenga soporte para esta?",
+      "UUIDNotFound": "UUID \"{uuid}\" no resolvió nada relevante."
     },
     "Warning": {
       "NoSizeDie": "No se pudo determinar el dado del tamaño apropiado para {formula}, estandarizando la tirada a {fallback}",
@@ -2101,12 +2350,20 @@
       "NoItemOnActor": "El Personaje {actor} no posee el objeto {item}",
       "NoActionInItem": "El item \"{item}\" no posee la acción \"{action}\"",
       "InvalidUUID": "UUID Invalido \"{uuid}\"",
-      "CannotCreateChargeLink": "No se pudo crear un enlace de Carga entre {source} y {target} porque {target} ya posee cargas enlazadas por su cuenta",
-      "CannotCreateChargeLink2": "No se pudo crear un enlace de Carga entre {source} y {target} porque {target} ya está enlazado a {deeptarget}",
+      "CannotCreateChargeLink": "No se pudo hacer que {target} heredara las Cargas de {source} porque {target} ya está compartiendo sus cargas.",
+      "CannotCreateChargeLink2": "No se pudo hacer que {target} heredara Cargas de {source} porque {target} ya está heredand de {deeptarget}",
       "NoCombatantFound": "No se encontró un combatiente",
       "FormulaMustBeDeterministic": "La fórmula debe ser determinista (sin dados ni ningún elemento aleatorio).",
       "InvalidInput": "Valor inválido",
-      "ImmuneToCondition": "{name} es inmune al estado {condition}."
+      "ImmuneToCondition": "{name} es inmune al estado {condition}.",
+      "InvalidItemSheetDrop": "Se ha recibido un tipo \"{type}\" inválido.",
+      "NoActorSelected": "No hay actor(es) seleccionado(s) para la acción.",
+      "LinkOnlyUnowned": "No se pueden vincular artículos propios.",
+      "LinkOwnerMismatch": "No se puede vincular un artículo con un dueño diferente.",
+      "LinkOnlyCompendium": "No se pueden vincular objetos fuera de los compendios.",
+      "NoMultiLink": "No se puede vincular el mismo artículo varias veces.",
+      "FormulaMustBeSimple": "La fórmula debe ser simple (sin variables, tiradas de dados u otros elementos no matemáticos).",
+      "NoConditionalTargetOptions": "No hay opciones de objetivo condicional disponibles."
     },
     "Footnotes": "Notas",
     "FootnotesHint": "Notas que solo se reflejan en la parte inferior de los mensajes del chat.",
@@ -2178,7 +2435,9 @@
       "vegepygmy": "Pigmeo",
       "vishkanya": "Vishkanya",
       "vudrani": "Vudrano",
-      "yaddithian": "Yaddithiano"
+      "yaddithian": "Yaddithiano",
+      "ib": "Ib",
+      "kuru": "Kuru"
     },
     "CreatureTypes": {
       "aberration": "Aberración",
@@ -2193,7 +2452,9 @@
       "outsider": "Ajeno",
       "plant": "Planta",
       "undead": "Muerto viviente",
-      "vermin": "Sabandija"
+      "vermin": "Sabandija",
+      "Single": "Tipo de criatura",
+      "Plural": "Tipos de criatura"
     },
     "RestMessage": "{name} ha descansado durante {hours} horas.",
     "FullRestMessage": "{name} ha descansado durante {hours} horas y ha recuperado todos sus usos diarios.",
@@ -2363,7 +2624,8 @@
         "obsidian": "Obsidiana",
         "stone": "Piedra",
         "wood": "Madera",
-        "magic": "Mágica"
+        "magic": "Mágica",
+        "paueliel": "Paueliel"
       }
     },
     "NaturalArmor": "Armadura natural",
@@ -2557,7 +2819,10 @@
         "Heal": "Sanar {value} {NL}",
         "Damage": "Daño {value} {NL}",
         "NL": "NL"
-      }
+      },
+      "Direct": "Aplicar directamente",
+      "AsCard": "Generar tarjeta de chat",
+      "Subject": "Asunto: {name}"
     },
     "Chat": {
       "Visibility": {
@@ -2657,9 +2922,9 @@
         "NPCProficienciesHint": "Los actores NPC también usan competencias. Con esta configuración deshabilitada (predeterminada), se consideran competentes con todo lo que tienen, como se establece en las reglas."
       },
       "Chat": {
-        "ObscureInlineRolls": "Ocultar lanzamientos en línea",
-        "ObscureInlineRollsHint": "Oculte los lanzamientos (inline rolls) en línea de los jugadores sin al menos permisos de observador.",
-        "ObscureSaveDCs": "Ocultar tiradas de salvación CD",
+        "ObscureInlineRolls": "Ofuscar las tiradas",
+        "ObscureInlineRollsHint": "Ocultar las tiradas y detalles de los jugadores sin al menos permisos de observador.",
+        "ObscureSaveDCs": "Ocultar CDs",
         "ObscureSaveDCsHint": "Oculte los valores de CD de los mensajes de chat de los jugadores.",
         "AutoCollapse": "Contraer mensajes de Objetos",
         "AutoCollapseHint": "Contraer automáticamente las descripciones de los mensajes de Objetos en el Chat",
@@ -2778,7 +3043,19 @@
       "OverlandVariantN": "Variante de velocidad por tierra",
       "OverlandVariantL": "Variante de cómo se calcula la velocidad por tierra con distancias métricas.",
       "OverlandMetricRounded": "Redondeado (Alemás & Francés)",
-      "OverlandMetricExact": "Exacto (Español)"
+      "OverlandMetricExact": "Exacto (Español)",
+      "NoManeuvers": "Sin maniobras",
+      "DisableLLV": {
+        "Label": "Desactivar visión en la penumbra",
+        "Hint": "Evita que la visión en la penumbra afecte al radio de esta fuente de luz."
+      },
+      "DualHealDefault": "Curar dos veces por defecto",
+      "DualHealDefaultHint": "Curar tanto puntos de golpe como daño no letal al curar puntos de golpe, según la regla de que la magia y las habilidades curan ambos cuando se curan puntos de golpe normales (y como tal el descanso no se ve afectado).",
+      "HealthDisplay": {
+        "Label": "Permiso de flotante de salud",
+        "AnyPermission": "Cualquiera, transparencia total",
+        "Hint": "Nivel de permiso mínimo necesario para ver los flotantes relacionados con la salud (puntos de vida, daño de característica, niveles negativos, etc.) en las fichas."
+      }
     },
     "RacePoints": "Puntos de raza",
     "RacialTraitCategories": {
@@ -2823,7 +3100,13 @@
       "monster-templates": "Plantillas de los monstruos",
       "sample-macros": "Macros de ejemplo",
       "roll-tables": "Tablas aleatorias",
-      "pf1e-rules": "Reglas de Pathfinder 1e"
+      "pf1e-rules": "Reglas de Pathfinder 1e",
+      "template-abilities": "Aptitudes de plantilla",
+      "macros": "Macros de ejemplo",
+      "mythic-paths": "Sendas Míticas",
+      "buffs": "Buffs comunes",
+      "racial-hd": "DG raciales",
+      "rules": "Reglas de Pathfinder 1e"
     },
     "MaxRangeNote": "Rango máximo: {distance} {units}",
     "CustomSkill": "Habilidad personalizada",
@@ -2849,7 +3132,321 @@
       "summoning": "Convocación"
     },
     "WeaponSubtypeDirect": "Fuego directo",
-    "WeaponSubtypeIndirect": "Fuego indirecto"
+    "WeaponSubtypeIndirect": "Fuego indirecto",
+    "AbilityPenalty": "Penalizador de característica",
+    "DeleteChildLinks": "Los siguientes objetos serán borrados también debido a enlaces hijos u otras asociaciones.",
+    "Hands": "Manos necesarias",
+    "EditAction": "Editar acción",
+    "DuplicateAction": "Duplicar acción",
+    "DeleteAction": "Borrar acción",
+    "DeleteActionTitle": "Borrar acción: {name}",
+    "DeleteActionConfirmation": "¿Está seguro/a de que quiere borrar esta acción de {name}?",
+    "SourceNote": "Fuente: {source}",
+    "CreatureSubTypes": {
+      "Single": "Subtipo de criatura",
+      "adlet": "Adlet",
+      "aeon": "Eón",
+      "aether": "Éter",
+      "agathion": "Agathion",
+      "air": "Aire",
+      "android": "Androide",
+      "angel": "Ángel",
+      "aquatic": "Acuático",
+      "archon": "Arconte",
+      "cold": "Frío",
+      "colossus": "Coloso",
+      "daemon": "Daimonion",
+      "darkFolk": "Pueblo sombrío",
+      "deepOne": "Profundo",
+      "demodand": "Demodand",
+      "demon": "Demonio",
+      "derro": "Derro",
+      "devil": "Diablo",
+      "div": "Div",
+      "dwarf": "Enano",
+      "earth": "Tierra",
+      "elemental": "Elemental",
+      "elf": "Elfo",
+      "evil": "Maligno",
+      "extraplanar": "Extraplanario",
+      "fire": "Fuego",
+      "giant": "Gigante",
+      "gnome": "Gnomo",
+      "goblinoid": "Goblinoide",
+      "good": "Bueno",
+      "gray": "Gris",
+      "greatOldOne": "Gran antiguo",
+      "kami": "Kami",
+      "kasatha": "Kasata",
+      "kitsune": "Kitsune",
+      "kyton": "Kiton",
+      "mortic": "Mortic",
+      "munavri": "Munavrio",
+      "mythic": "Mítico",
+      "native": "Nativo",
+      "oni": "Oni",
+      "orc": "Orco",
+      "nightshade": "Nocturna",
+      "sahkil": "Sahkil",
+      "phantom": "Fantasma",
+      "protean": "Proteano",
+      "psychopomp": "Psicopompo",
+      "rakshasa": "Rakshasa",
+      "ratfolk": "Rátido",
+      "reptilian": "Reptiliano",
+      "robot": "Robot",
+      "samsaran": "Samsarano",
+      "sasquatch": "Sasquatch",
+      "shapechanger": "Cambiaformas",
+      "skinwalker": "Cambiapieles",
+      "spawnOfRovagug": "Engendro de Rovagug",
+      "swarm": "Plaga",
+      "troop": "Tropa",
+      "vanara": "Vanara",
+      "vishkanya": "Vishkanya",
+      "herald": "Heraldo",
+      "qlippoth": "Qlippoth",
+      "astomoi": "Astomoi",
+      "asura": "Asura",
+      "augmented": "Mejorado",
+      "behemoth": "Bahamut",
+      "azata": "Azata",
+      "blight": "Tizón (Blight)",
+      "catfolk": "Félido",
+      "changeling": "Changeling",
+      "chaotic": "Caótico",
+      "clockwork": "Relojería",
+      "grippli": "Gripo",
+      "halfling": "Mediano",
+      "hive": "Colmena",
+      "human": "Humano",
+      "incorporeal": "Incorpóreo",
+      "inevitable": "Inevitable",
+      "kaiju": "Kaiju",
+      "water": "Agua",
+      "wayang": "Wayang",
+      "wildHunt": "Cacería salvaje",
+      "Plural": "Subtipos de criatura",
+      "lawful": "Legal",
+      "leshy": "Leshy",
+      "manasaputra": "Manasaputra"
+    },
+    "WeaponHoldTypeOneHanded": "A una mano",
+    "Template": {
+      "Inherited": "Heredada",
+      "Simple": "Simple",
+      "UsableWithSummons": "Se puede utilizar con convocaciones",
+      "Acquired": "Adquirida"
+    },
+    "Tours": {
+      "ActorSheet": {
+        "HighlightStreetMagicianInCompendium": {
+          "Content": "Este es uno de los PNJs más completos del compendio.<br/>Tiene un montón de aptitudes y dotes, así como algunas Aptitudes sortílegas y algunos objetos mágicos con scripts.",
+          "Title": "Mago callejero"
+        },
+        "RollButtons": {
+          "Content": "Recuerda los iconos <i class='fas fa-dice-d20'></i> y <i class='fas fa-dice'></i>.<br/>Están por toda la hoja de personaje y puedes hacer clic en ellos para tirar salvaciones, ataques, mostrar defensas, etc....",
+          "Title": "Botones de tiradas"
+        },
+        "OtherCommonButtons": {
+          "Content": "Presta atención también a los siguientes botones, ya que todos comparten la misma funcionalidad en los <em>artículos</em> (raza, clase, arma, dote, habilidad de clase...) en toda la hoja de personaje. Si no eres DJ no podrás ver estos iconos en <strong>esta hoja de personaje en concreto</strong>.<br/><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Busca un <em>artículo</em> en el <code>CompendiumBrowser</code>. </li><li><i class='fas fa-edit'></i> Editar un <em>artículo</em>.</li><li><i class='fas fa-trash'></i> Eliminar un <em>artículo</em>. </li><li><i class='fas fa-copy'></i> Clonar el <em>artículo</em>.</li><li><i class='fas fa-plus'></i> Añadir un <em>artículo</em> desde cero.</li></ul>",
+          "Title": "Otros botones comunes"
+        },
+        "HdCrAndExperience": {
+          "Content": "Esto es sólo para <strong>hojas de PNJ</strong>. Para <strong>hojas de PJ</strong> se mostrará en su lugar una barra de experiencia si está activada (por defecto).<br/><br/>Los dados de golpe y la experiencia que da este PNJ se calculan automáticamente. Los dados de golpe se basan en la sección de clases mientras que la experiencia se basa en el VD.<br/><br/>El DJ puede editar manualmente el VD.",
+          "Title": "Dados de Golpe, VD y Experiencia"
+        },
+        "SheetTabs": {
+          "Title": "Pestañas de la hoja de personaje",
+          "Content": "La hoja de personaje contiene muchas pestañas diferentes que almacenan diferentes partes de información.<br/>Puede pensar en ellas como diferentes secciones de la hoja."
+        },
+        "NotesTab": {
+          "Title": "Pestaña de notas",
+          "Content": "Campo de texto libre que puedes utilizar para escribir notas sobre tu personaje, como tácticas de los PNJ, historia de trasfondo (para evitar spoilers), etc."
+        },
+        "BiographyTab": {
+          "Title": "Pestaña de biografía",
+          "Content": "Este es un campo de texto libre que puedes usar para escribir la biografía de tu personaje, ventajas, etc.<br/><br/>Lo único que hay que tener en cuenta es que el texto aquí es <strong>visible para todo el mundo con permiso <code>limitado</code></strong>."
+        },
+        "SkillsTab": {
+          "Title": "Pestaña de habilidades",
+          "Content": "Aquí están todas las habilidades de Pathfinder.<br/>Si pasas el ratón por encima de cualquiera de ellas aparecerá un icono <i class='fas fa-book'></i> que abrirá la entrada del compendio de la habilidad.<br/><br/>Además, puedes añadir habilidades personalizadas haciendo clic en <code><i class='fas fa-plus'></i> Añadir habilidad</code> al final de la lista."
+        },
+        "Description": "Un vistazo rápido a cómo es una hoja de personaje en Pathfinder 1e para Foundry y dónde está todo.",
+        "GoToBasicMonsters": {
+          "Title": "Monstruos básicos listos para usar",
+          "Content": "Pathfinder 1e viene con algunos monstruos básicos listos para usar.<br/>Utilizaremos uno de ellos para revisar la hoja de personaje y cómo se ha configurado."
+        },
+        "Title": "Visión general de la hoja de personaje del actor",
+        "HighlightSheet": {
+          "Title": "La hoja de personaje",
+          "Content": "Esta es la hoja del PNJ.<br/>Parece complicada a primera vista, pero pronto la entenderás."
+        },
+        "TooltipsWithDefinitions": {
+          "Title": "Referencias de datos",
+          "Content": "Puedes pasar el ratón por encima de cualquier entrada de la hoja de personaje y se mostrará un mensaje que indica cómo hacer referencia a los datos en las fórmulas (<code>@attributes.hp.max</code>, entre otros, pasando el ratón por encima de PG Máx., por ejemplo)."
+        },
+        "DetailsInSheet": {
+          "Title": "Sección de detalles",
+          "Content": "La pestaña de resumen se compone de muchas secciones diferentes.<br/><br/>En esta parte declararás los detalles como <em>Género</em>, <em>Edad</em>, etc... así como la raza.<br/>Volveremos a esto más adelante."
+        },
+        "RestButton": {
+          "Title": "Descansar",
+          "Content": "El botón de descanso rellenará automáticamente todas las cargas de las habilidades y objetos diarios.<br/>También añadirá los puntos de golpe por descansar en función de las horas descansadas."
+        },
+        "Race": {
+          "Title": "Raza",
+          "Content": "Aquí se muestra la raza.<br/>Cuando el actor aún no tenga una raza, podrás seleccionar una del <code>CompendiumBrowser</code> haciendo clic en <i class='fas fa-folder-plus'></i> o crear una personalizada haciendo clic en <i class='fas fa-plus'></i>. <br/><br/>Además, puedes editar la raza y añadir las partes que falten (como el +2 de Humano a cualquier puntuación de característica) haciendo clic en <i class='fas fa-edit'></i> o eliminarla haciendo clic en <i class='fas fa-trash'></i>."
+        },
+        "HitPointsAndSpeed": {
+          "Title": "Puntos de golpe y velocidad",
+          "Content": "Puedes editar manualmente todas las entradas aquí pero <strong>Máximo</strong> que se calcula en base al modificador de Constitución y los dados de golpe."
+        },
+        "QuickActionsInSummary": {
+          "Title": "Acciones rápidas y tiradas",
+          "Content": "Puedes tirar desde aquí todo lo que tenga el icono <i class='fas fa-dice'></i> haciendo clic en él, así como cualquiera de las acciones rápidas."
+        },
+        "Classes": {
+          "Title": "Clases",
+          "Content": "Al igual que con la raza, puedes hacer clic en <i class='fas fa-folder-plus'></i> para añadir una clase desde el <code>CompendiumBrowser</code>, hacer clic en <i class='fas fa-edit'></i> para editar la clase o eliminarla haciendo clic en <i class='fas fa-trash'></i>. <br/><br/>Cada vez que se añada una clase o se suba de nivel una clase existente, aparecerá un cuadro de diálogo del Asistente para subir de nivel que te ayudará a configurar los cambios.<br/><br/>Además, puedes clonar una clase existente haciendo clic en <i class='fas fa-copy'></i>."
+        },
+        "AttributesTab": {
+          "Title": "Pestaña de atributos",
+          "Content": "Aquí se muestran las puntuaciones de característica y rasgos.<br/>Llamamos rasgos a la combinación de Sentidos, Tamaño, Idiomas, Resistencias, Inmunidades... Los repasaremos rápidamente."
+        },
+        "AbilityScoresSection": {
+          "Title": "Puntuaciones de característica",
+          "Content": "La puntuación de característica <em>Total</em> es editable, así como <em>Daño</em>, <em>Drenaje</em> y <em>Penalizador</em>.<br/>Los <em>modificadores</em>, <em>PdA <small>(Penalizador de armadura)</small></em> y <em>FdCA <small>(Fallo de conjuro arcano)</small></em> se calculan automáticamente."
+        },
+        "TraitsSection": {
+          "Title": "Rasgos",
+          "Content": "Tamaño, Sentidos, Resistencias, Inmunidades... todas las entradas aquí son editables haciendo clic en <i class='fas fa-edit'></i>, escribiendo directamente la entrada o seleccionando de un desplegable.<br/><br/>Los sentidos funcionan automáticamente con el sistema de luces de Foundry excepto aquellos que no son compatibles y están marcados como tales (<code>*</code>)."
+        },
+        "ResistancesAndImmunitiesDialog": {
+          "Title": "Diálogo Resistencias e inmunidades",
+          "Content": "Siempre que estés a punto de aplicar daño puedes usar <code>Shift+Click</code> para mostrar tus resistencias e inmunidades y reducir el daño de las mismas."
+        },
+        "CombatTab": {
+          "Title": "Pestaña de combate",
+          "Content": "Aquí encontrarás todos los atajos que puedas necesitar para un encuentro. Como puedes ver, los objetos están agrupados por tipo.<br/><br/>Puedes editar las entradas haciendo clic en <i class='fas fa-edit'></i>, borrarlas haciendo clic en <i class='fas fa-trash'></i> o clonarlas haciendo clic en <i class='fas fa-copy'></i>.<br/>Además, puedes añadir un objeto desde cero haciendo clic en <code><i class='fas fa-plus'></i>Añadir</code>."
+        },
+        "FilterOptions": {
+          "Title": "Opciones de filtrado",
+          "Content": "Observe las opciones de filtrado. Estas opciones se utilizan para filtrar las entradas. Y también están disponibles en otras pestañas.<br/><br/>Cada pestaña tendrá filtros para sus propios tipos de artículos específicos."
+        },
+        "InventoryTab": {
+          "Title": "Pestaña de inventario",
+          "Content": "Aquí podrás ver todos los objetos que tienes en tu inventario.<br/>Al igual que en la <em>pestaña de combate</em> las entradas están agrupadas por tipo.<br/><br/>Puedes añadir objetos desde el <code>CompendiumBrowser</code> haciendo clic en <i class='fas fa-folder-plus'></i>. <br/>También tienes las opciones <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>."
+        },
+        "ItemsDetails": {
+          "Title": "Detalles y opciones de los artículos",
+          "Content": "Puede pasar el ratón por encima de cada uno de los iconos de la cabecera del grupo (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-quill-ink'></i>, ...) para obtener más información sobre su significado."
+        },
+        "FeaturesTab": {
+          "Title": "Pestaña de dotes y habilidades de clase",
+          "Content": "Todo lo relacionado con dotes o habilidades otorgadas por clase, dado de raza u otros efectos se puede encontrar aquí. <br/><br/>Como antes, encontrarás el filtro en la parte superior, así como las opciones <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>.<br/><br/>También puedes pasar el ratón por los iconos para obtener información."
+        },
+        "Charges": {
+          "Title": "Cargas",
+          "Content": "Esta es la cantidad de cargas que tiene un objeto (<strong>no la cantidad de usos restantes</strong>; por ejemplo 4 <em>Imposiciones de manos</em> restantes no significan 4 <em>Canalizar energía positiva</em> restantes). Seguido de la cantidad máxima.<br/><br/>Puedes editar manualmente las cargas escribiendo en la entrada o haciendo clic en <i class='fas fa-edit'></i>.<br/><br/>También puedes editar el coste de las cargas haciendo clic en <i class='fas fa-edit'></i>."
+        },
+        "UnlockSkills": {
+          "Title": "Desbloquear habilidades para editar",
+          "Content": "Puedes desbloquear las habilidades para editarlas haciendo clic en <i class='fas fa-lock'></i>.<br/>Después verás el icono <i class='fas fa-edit'></i>. También puedes volver a bloquear las habilidades haciendo clic en <i class='fas fa-lock-open'></i>."
+        },
+        "AddSubskill": {
+          "Title": "Añadir habilidad secundaria",
+          "Content": "Puedes añadir una habilidad secundaria de una habilidad (como <em>Alquimia</em> para <em>Artesanía</em>) haciendo clic en <i class='fas fa-plus'></i> para la habilidad."
+        },
+        "BuffsTab": {
+          "Title": "Pestaña potenciadores (buffs) y estados",
+          "Content": "Todos los estados y potenciadores se pueden encontrar aquí.<br/>Una vez añadido un potenciador verás las opciones <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>. También puedes crear uno con las opciones <i class='fas fa-folder-plus'></i> y <i class='fas fa-plus'></i>.<br/><br/>La mayoría de las condiciones de Pathfinder 1e se muestran arriba, si no puedes buscarlas en el <code>CompendiumBrowser</code>."
+        },
+        "ConditionDuration": {
+          "Title": "Duración del estado",
+          "Content": "Como era de esperar, puede activar/desactivar el estado haciendo clic sobre el icono.<br/><br/>También puede establecer una duración para el estado haciendo <em>clic con el botón derecho del ratón</em> sobre ellos."
+        },
+        "SpellsTab": {
+          "Title": "Pestaña de conjuros",
+          "Content": "Si tu clase es un lanzador o has configurado Aptitudes sortílegas se mostrarán aquí.<br/>Como es habitual puedes encontrar las opciones <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>."
+        },
+        "SpellbooksTab": {
+          "Title": "Libros de Conjuros",
+          "Content": "Dependiendo de dónde vienen tus conjuros o cómo has configurado los libros de conjuros verás múltiples pestañas aquí. Puedes cambiar entre ellas para añadir/modificar/eliminar conjuros."
+        },
+        "SpellbooksConfiguration": {
+          "Title": "Configuración de libros de conjuros",
+          "Content": "Puedes configurar los libros de conjuros aquí haciendo clic en el icono <i class='fas fa-cogs'></i>. Aquí podrás ajustar las muchas opciones de los libros de conjuros.<br/><br/>Si tu libro de conjuros viene de un lanzador del <code>CompendiumBrowser</code> ya está configurado excepto por algunos ajustes menores (como conjuros extra para el hechicero)."
+        },
+        "MagicItemsTable": {
+          "Title": "Objetos Mágicos",
+          "Content": "Aquí el DJ también podría ver todos los objetos mágicos del personaje, así como la CD para identificarlos, la escuela y un atajo para marcarlos como identificados."
+        },
+        "SettingsTab": {
+          "Title": "Opciones",
+          "Content": "Aquí podrás configurar qué características usar para cálculos específicos (por ejemplo <em>Carisma</em> en lugar de <em>Constitución</em> para Muertos vivientes) así como los libros de conjuros.<br/><br/>Además podrás hacer uso de la <code>Calculadora de Puntos de Compra</code> en cualquier momento, no sólo en la creación del personaje."
+        }
+      },
+      "RestartTutorialWarning": "Algo ha ido mal durante el tutorial. Por favor, reinicie el tour."
+    },
+    "KeyAbility": "Característica clave",
+    "ChangePriority": {
+      "Early": "Pronto",
+      "Late": "Tarde",
+      "Normal": "Normal"
+    },
+    "DifficultyClass": "Clase de dificultad",
+    "FilterPrepared": "Filtrar a los no preparados.",
+    "Driving": "Conduciendo",
+    "Subschool": "Subescuela",
+    "SubschoolExample": "ej. convocación, compulsión",
+    "Reach": "Alcance",
+    "AgeCategory": {
+      "Base": "Categoría de edad",
+      "Mental": "Categoría de edad mental",
+      "Physical": "Categoría de edad física"
+    },
+    "EnabledCheckFlags": "Indicadores activos",
+    "Success": "Éxito",
+    "Failure": "Fallo",
+    "Flanking": "Flanqueo",
+    "HighGround": "Terreno elevado",
+    "Charge": "Carga",
+    "QuickCombat": "Pestaña de combate",
+    "QuickCombatHint": "Incluye este elemento también en la pestaña de combate.",
+    "FilterEmpty": "Filtra las secciones vacías.",
+    "RecoveredAmmo": "Munición recuperada {count}",
+    "Instructions": "Instrucciones",
+    "NoInstrutions": "No se proporcionan instrucciones.",
+    "AgeCategories": {
+      "young": "Joven",
+      "adult": "Adulto",
+      "middleAge": "Mediana edad",
+      "old": "Viejo",
+      "venerable": "Venerable"
+    },
+    "JoinAnd": "y",
+    "JoinOr": "o",
+    "KeyAbilityRef": "Característica clave ({ability})",
+    "Check": "{type} Prueba",
+    "ConcentationDuration": "concentración, hasta {duration}",
+    "ActiveFeedback": {
+      "Deltas": {
+        "Wounds": "{value} heridas",
+        "TempHP": "{value} PG temporales",
+        "Nonlethal": "{value} no letal",
+        "Health": "{value} puntos de golpe",
+        "Vigor": "{value} vigor",
+        "TempVigor": "{value} vigor temporal",
+        "AbilityDrain": "{value} {ability} drenado de energía",
+        "AbilityDamage": "{value} {ability} daño de caract.",
+        "AbilityPenalty": "{value} {ability} penalizador",
+        "NegativeLevel": "{value} niveles negativos"
+      }
+    },
+    "RangeFormat": "{distance} {units}",
+    "DefaultRef": "Por defecto ({value})",
+    "ForDuration": "{subject} durante {duration}"
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
@@ -2859,7 +3456,7 @@
     "Actor": {
       "character": "Personaje jugador (PJ)",
       "npc": "Personaje no jugador (PNJ)",
-      "haunt": "Guarida",
+      "haunt": "Aparición",
       "trap": "Trampa",
       "vehicle": "Vehículo",
       "basic": "Básico (para módulos)"
@@ -2878,5 +3475,8 @@
       "implant": "Implante",
       "container": "Contenedor, Mochila, Kit, etc."
     }
+  },
+  "EFFECT": {
+    "StatusSwim": "Nadando"
   }
 }
