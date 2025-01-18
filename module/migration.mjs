@@ -1734,25 +1734,32 @@ function _migrateSpellDescriptors(item, updateData) {
 function _migrateSpellSubschool(item, updateData) {
   if (item.type !== "spell" || item.system.subschool === undefined || typeof item.system.subschool !== "string") return;
 
-  const current = item.system.subschool
+  // Split current custom string into options
+  const customSubschools = item.system.subschool
     .split(",")
     .flatMap((x) => x.split(";"))
     .map((x) => x.trim())
     .filter((x) => x);
 
-  const value = [];
-  const custom = [];
+  // Attempt to parse custom entries
+  const values = [];
   const entries = Object.entries(pf1.config.spellSubschools);
-  current.forEach((c) => {
-    const exists = entries.find(([k, v]) => c.toLowerCase() === k.toLowerCase() || c.toLowerCase() === v.toLowerCase());
-    if (exists) {
-      value.push(exists[0]);
-    } else {
-      custom.push(c);
+  ssLoop: for (const subschool of customSubschools) {
+    for (const [ssId, ssLabel] of entries) {
+      if (subschool in pf1.config.spellSubschools) {
+        values.push(ssId);
+        continue ssLoop;
+      }
+      const re = new RegExp(ssLabel, "i");
+      if (re.test(subschool)) {
+        values.push(ssId);
+        continue ssLoop;
+      }
     }
-  });
+    values.push(subschool);
+  }
 
-  updateData["system.subschool"] = { value, custom };
+  updateData["system.subschool"] = values;
 }
 
 function _migrateItemDefaultAmmo(itemData, updateData) {
