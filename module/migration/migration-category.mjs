@@ -29,7 +29,7 @@ export class MigrationCategory {
     this.label = game.i18n.localize(label);
     this.isNumber = isNumber;
     if (isNumber) {
-      this.total = 0;
+      //this.total = 0;
       this.processed = 0;
     }
   }
