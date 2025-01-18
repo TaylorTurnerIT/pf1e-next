@@ -1485,7 +1485,7 @@ export class ActorSheetPF extends ActorSheet {
             sources: [
               {
                 name: pf1.config.abilities[system.attributes.cmbAbility],
-                value: system.abilities[system.attributes.cmbAbility]?.mod,
+                value: system.abilities?.[system.attributes.cmbAbility]?.mod,
               },
             ],
           });
@@ -1834,15 +1834,18 @@ export class ActorSheetPF extends ActorSheet {
 
             const held = rollData.action?.held || rollData.item?.held || "1h";
 
-            const abl = action.ability?.damage;
-            if (abl) {
-              const max = action.ability?.max ?? Infinity;
-              const mod = Math.min(rollData.abilities[abl]?.mod ?? 0, max);
-              const mult = action.ability?.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
-              dmgSources.push({
-                value: mod >= 0 ? Math.floor(mod * mult) : mod,
-                type: pf1.config.abilities[abl],
-              });
+            const ablKey = action.ability?.damage;
+            if (ablKey) {
+              const abl = rollData.abilities?.[ablKey];
+              if (abl) {
+                const max = action.ability?.max ?? Infinity;
+                const mod = Math.min(abl.mod || 0, max);
+                const mult = action.ability?.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
+                dmgSources.push({
+                  value: mod >= 0 ? Math.floor(mod * mult) : mod,
+                  type: pf1.config.abilities[ablKey],
+                });
+              }
             }
 
             sources.push({ sources: dmgSources });
@@ -2122,7 +2125,7 @@ export class ActorSheetPF extends ActorSheet {
         if (skill.ability) {
           skillSources.push({
             name: pf1.config.abilities[skill.ability],
-            value: lazy.rollData.abilities[skill.ability]?.mod ?? 0,
+            value: lazy.rollData.abilities?.[skill.ability]?.mod ?? 0,
           });
         }
 
@@ -2281,7 +2284,7 @@ export class ActorSheetPF extends ActorSheet {
                 sources: [
                   {
                     name: pf1.config.abilities[abl] || abl,
-                    value: lazy.rollData.abilities[abl]?.mod,
+                    value: lazy.rollData.abilities?.[abl]?.mod ?? 0,
                   },
                 ],
               }
