@@ -2188,7 +2188,7 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
       }
 
       // Transform non-relative UUIDs to new format
-      if (link.uuid?.[0] !== ".") {
+      if (link.uuid?.[0] !== "." && link.uuid) {
         const uuid = pf1.utils.internal.uniformUuid(link.uuid, actor);
         if (link.uuid !== uuid) {
           link.uuid = uuid;
