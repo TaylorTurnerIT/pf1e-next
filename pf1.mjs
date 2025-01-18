@@ -681,7 +681,10 @@ Hooks.on("renderItemDirectory", (app, html) => {
 });
 
 Hooks.on("dropActorSheetData", (act, sheet, data) => {
-  if (data.type === "Currency") sheet._onDropCurrency(event, data);
+  if (data.type === "Currency") {
+    sheet._onDropCurrency(event, data);
+    return false;
+  }
 });
 
 /* -------------------------------------------- */
