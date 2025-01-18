@@ -84,10 +84,10 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       rollData: context.rollData,
       relativeTo: this.actor,
     };
-    const effect = context.system.details?.effect;
+    const effect = context.system.effect;
     const pEffect = effect ? pf1.utils.enrichHTMLUnrolled(effect, enrichHTMLOptions) : Promise.resolve();
     pEffect.then((html) => (context.effectHTML = html));
-    const notes = context.system.details?.notes;
+    const notes = context.system.notes;
     const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));
     await Promise.all([pEffect, pNotes]);
@@ -179,6 +179,12 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       ev.preventDefault();
 
       this.actor.rollPerception({ token: this.token });
+    });
+
+    html.querySelectorAll("input[name='system.trigger.value'], input[name='system.reset.value']").forEach((el) => {
+      el.addEventListener("click", (ev) => {
+        ev.target.select();
+      });
     });
   }
 

@@ -84,11 +84,16 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
     }
 
     // Migrate flat fields
-    ["disarm", "effect", "perception", "type"].forEach((key) => {
+    ["disarm", "effect", "perception"].forEach((key) => {
       if (source.details[key]) {
         source[key] = source.details[key];
       }
     });
+
+    // Make sure the type is lowercase (actor breaks if type was "Magic" instead of "magic", for example)
+    if (source.details.type) {
+      source.type = source.details.type.toLowerCase();
+    }
 
     // Migrate Duration
     if (source.details.duration) {

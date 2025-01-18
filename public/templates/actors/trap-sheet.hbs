@@ -90,12 +90,10 @@
                 {{selectOptions @root.config.traps.vision selected=system.trigger.vision blank=(localize "PF1.None")}}
               </select>
 
-              <span class="value text-box direct">
-                <input class="formula" type="text" name="system.trigger.value"
-                        value="{{system.trigger.value}}" placeholder="{{localize "PF1.Formula"}}"
-                        {{#if (not hasTriggerRange)}}disabled{{/if}}
-                        data-tooltip="PF1.Trap.Tooltips.Trigger.{{#if (ne system.trigger.type "timed")}}Range{{else}}Time{{/if}}">
-              </span>
+              <input class="formula" type="text" name="system.trigger.value"
+                      value="{{system.trigger.value}}" placeholder="{{localize "PF1.Formula"}}"
+                      {{#if (not hasTriggerRange)}}disabled{{/if}}
+                      data-tooltip="PF1.Trap.Tooltips.Trigger.{{#if (ne system.trigger.type "timed")}}Range{{else}}Time{{/if}}">
 
               <select name="system.trigger.units" {{#if (ne system.trigger.type "timed")}}disabled{{/if}} data-tooltip="PF1.Trap.Tooltips.Trigger.Period">
                 {{selectOptions @root.config.timePeriods selected=system.trigger.units blank=""}}
@@ -122,12 +120,10 @@
                   {{selectOptions config.traps.reset selected=system.reset.type blank=(localize "PF1.None")}}
                 </select>
 
-                <span class="value text-box direct">
-                  <input class="{{#if (eq system.reset.units "spec")}}text-input{{else}}formula{{/if}}"
-                        type="text" name="system.reset.value" value="{{system.reset.value}}"
-                        placeholder="{{localize "PF1.Formula"}}" {{#if (ne system.reset.type "automatic")}}disabled{{/if}}
-                        data-tooltip="PF1.Trap.Tooltips.Reset.Time">
-                </span>
+                <input class="{{#if (eq system.reset.units "spec")}}text-input{{else}}formula{{/if}}"
+                      type="text" name="system.reset.value" value="{{system.reset.value}}"
+                      placeholder="{{localize "PF1.Formula"}}" {{#if (ne system.reset.type "automatic")}}disabled{{/if}}
+                      data-tooltip="PF1.Trap.Tooltips.Reset.Time">
 
                 <select name="system.reset.units"  {{#if (ne system.reset.type "automatic")}}disabled{{/if}}
                     data-tooltip="PF1.Trap.Tooltips.Reset.Period">
