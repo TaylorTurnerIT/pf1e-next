@@ -1198,7 +1198,7 @@
         "Major": "Hauptversion"
       },
       "PartyRest": {
-        "Rested": "Gruppe von {people} sind voll ausgeruht! {hours} stunde(n) sind vergangen.",
+        "Rested": "Gruppe von {people} sind voll ausgeruht! {hours} Stunde(n) sind vergangen.",
         "Title": "Gruppenrast",
         "Watches": {
           "Length": "Wachlänge",
