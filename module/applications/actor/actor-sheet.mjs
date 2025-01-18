@@ -403,6 +403,12 @@ export class ActorSheetPF extends ActorSheet {
     const inheritedEffects = this.actor.appliedEffects.filter((ae) => ae.parent instanceof Item && ae.statuses.size);
     const condImmunities = this.actor.getConditionImmunities();
 
+    const racial = {};
+    if (this.actor.statuses.has("incorporeal")) {
+      if (this.actor.system.traits.creatureSubtypes.standard.has("incorporeal"))
+        racial["incorporeal"] = game.i18n.localize("PF1.Race");
+    }
+
     context.conditions = pf1.utils.naturalSort(
       pf1.registry.conditions
         .filter((cond) => cond.showInBuffsTab)
@@ -415,6 +421,7 @@ export class ActorSheetPF extends ActorSheet {
           get inherited() {
             return this.items.size > 0;
           },
+          racial: racial[cond.id],
           label: cond.name,
           compendium: cond.journal,
         })),

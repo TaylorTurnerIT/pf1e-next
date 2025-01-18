@@ -6,11 +6,15 @@
       <img src="{{img}}" width="32" height="32">
       <div class="details">
         <span class="name">{{label}}</span>
-        {{#if inherited}}
+        {{#if racial}}
         <div class="sources">
-        {{#each items}}
-        <span class="source">{{name}}</span>
-        {{/each}}
+          <span class="source">{{racial}}</span>
+        </div>
+        {{else if inherited}}
+        <div class="sources">
+          {{#each items}}
+          <span class="source">{{name}}</span>
+          {{/each}}
         </div>
         {{else if immune}}
         <div class="note">{{localize "PF1.Immune"}}</div>

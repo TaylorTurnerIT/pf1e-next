@@ -1090,7 +1090,7 @@ export class BaseCharacterPF extends ActorPF {
 
     for (const [key, labels] of Object.entries(traitsMap)) {
       const trait = {
-        base: traits[key],
+        base: traits[key] ?? [],
         custom: new Set(),
         standard: new Set(),
         get total() {

@@ -523,17 +523,10 @@ export class ActorPF extends ActorBasePF {
     this.system.conditions = {};
     const conditions = this.system.conditions;
 
-    // Populate condition base values
+    // Populate conditions
+    // @deprecated - This should be only done in getRollData()
     for (const condition of pf1.registry.conditions.keys()) {
-      conditions[condition] = false;
-    }
-
-    // Fill in actual state
-    // ??[] is to deal with the set not being available yet for some actors
-    for (const status of this.statuses) {
-      if (status in conditions) {
-        conditions[status] = true;
-      }
+      conditions[condition] = this.statuses.has(condition);
     }
   }
 
@@ -1178,9 +1171,15 @@ export class ActorPF extends ActorBasePF {
   prepareDerivedData() {
     super.prepareDerivedData();
 
+    this.system.traits ??= {};
     this._finalizeTraits();
 
-    this.system.traits ??= {};
+    // Add incorporeal status if they have incorporeal creature type
+    if (this.system.traits?.creatureSubtypes?.standard?.has("incorporeal")) {
+      this.statuses.add("incorporeal");
+      this.system.conditions.incorporeal = true;
+    }
+
     this.system.attributes ??= {};
 
     this._prepareCreatureType();
