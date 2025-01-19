@@ -49,11 +49,11 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    * Retrieve hit die configuration relevant to given class.
    *
    * @param {ItemClassPF} item
-   * @param {string} [actorType] - Actor type. If not provided, will be retrieved from the item parent.
+   * @param {string} [actorType] - Actor type. If not provided, will be retrieved from the item parent or fall back to `character`.
    * @returns {object} -
    */
   getClassHD(item, actorType) {
-    actorType = item.actor?.type;
+    actorType ||= item.actor?.type || "character";
 
     const config = this.getActorConfig(actorType);
 

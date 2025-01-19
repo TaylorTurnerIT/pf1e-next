@@ -705,7 +705,7 @@ export class ItemSheetPF extends ItemSheet {
 
       /** @type {pf1.applications.settings.HealthConfigModel} */
       const healthConfig = game.settings.get("pf1", "healthConfig");
-      context.healthConfig = healthConfig.getClassHD(this.item);
+      context.healthConfig = actor ? healthConfig.getClassHD(this.item, actor.type) : null;
     }
 
     if (item.type === "consumable") {
