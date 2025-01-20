@@ -2348,7 +2348,7 @@ export class ItemSheetPF extends ItemSheet {
 
     // Show widget
     const w = new Widget_CategorizedItemPicker(
-      { title: "PF1.Application.ContextNoteTargetSelector.Title" },
+      { window: { title: "PF1.Application.ContextNoteTargetSelector.Title" } },
       categories,
       (key) => {
         if (key) {
