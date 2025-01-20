@@ -3670,9 +3670,12 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
       await migrateMessage(msg, { state });
     } catch (err) {
       // HACK: Do not log errors that occur from type shift, which currently is expected to error
-      if (!/object is not extensible/i.test(err.message)) console.error(err, msg);
-      else console.debug("PF1 | Migration | Ignored an expected chat message update error from type shifting", msg.id);
-      tracker.recordError(msg, err);
+      if (/object is not extensible/i.test(err.message)) {
+        //console.debug("PF1 | Migration | Ignored an expected chat message update error from type shifting", msg.id);
+      } else {
+        console.error(err, msg);
+        tracker.recordError(msg, err);
+      }
     }
     tracker.finishEntry(msg);
 
