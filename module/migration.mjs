@@ -2180,9 +2180,11 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
 
       // Convert ID to relative UUID
       if (link.id !== undefined && actor) {
-        link.uuid = actor?.items?.get(link.id)?.getRelativeUUID(actor);
-        delete link.id;
-        updated = true;
+        link.uuid = actor.items?.get(link.id)?.getRelativeUUID(actor);
+        if (link.uuid) {
+          delete link.id;
+          updated = true;
+        }
       }
 
       if (actor && link.uuid) {
@@ -2224,10 +2226,17 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
         delete link.hiddenLinks;
         updated = true;
       }
+
+      // Clear out invalid links with just a name or no info at all
+      const keys = Object.keys(link);
+      if (keys.length < 1 || (keys.length === 1 && keys.includes("name"))) {
+        link._delete = true;
+        updated = true;
+      }
     }
 
     if (updated) {
-      updateData[`system.links.${linkType}`] = links;
+      updateData[`system.links.${linkType}`] = links.filter((i) => i._delete !== true);
     }
   }
 };
