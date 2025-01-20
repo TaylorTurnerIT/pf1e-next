@@ -389,8 +389,9 @@ export class ActorSheetPF extends ActorSheet {
 
     // Prepare (interactive) labels
     if (this.actor.itemTypes.class.length === 0) {
+      const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
       context.labels.firstClass = game.i18n.format("PF1.Info_FirstClass", {
-        browser: `<a data-action="browse" data-category="classes" data-filters="classType=base" data-tooltip="PF1.BrowseClasses"><i class="fas fa-folder-plus"></i> ${game.i18n.localize(
+        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.BrowseClasses"><i class="fas fa-folder-plus"></i> ${game.i18n.localize(
           "PF1.Info_FirstClass_Compendium"
         )}</a>`,
         create: `<i class="fas fa-plus"></i>`,
@@ -2870,6 +2871,9 @@ export class ActorSheetPF extends ActorSheet {
     for (const [key, value] of Object.entries(cfg)) {
       if (["level", "category"].includes(key)) continue;
       filters[key] = (Array.isArray(value) ? value : [value]).filter((i) => i);
+      if (key === "classType" && this.actor.type === "npc") {
+        filters[key] = [...filters[key], "npc", "racial"];
+      }
     }
 
     // Inline filter customization
@@ -2878,7 +2882,7 @@ export class ActorSheetPF extends ActorSheet {
       const parts = custom.split(";");
       for (const part of parts) {
         const [key, value] = part.split("=");
-        filters[key] = value;
+        filters[key] = value.split(",");
       }
     }
 
