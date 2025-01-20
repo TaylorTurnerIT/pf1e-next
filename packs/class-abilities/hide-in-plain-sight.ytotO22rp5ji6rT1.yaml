@@ -3,7 +3,7 @@ _key: '!items!ytotO22rp5ji6rT1'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/skills/emerald_09.jpg
-name: Hide in Plain Sight (RNG)
+name: Hide in Plain Sight
 system:
   abilityType: ex
   associations:
@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>While in any of his favored terrains, a ranger of 17th level or higher
-      can use the <em>Stealth</em> skill even while being observed.</p>
+      can use the Stealth skill even while being observed.</p>
   sources:
     - id: PZO1110
       pages: '67'
