@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>+10 circumstance bonus while climbing metal surfaces as per
-      @UUID[Compendium.pf1.technology.Item.nK3XfCurRf9nRZiD]{Magboots}.</p>
+      @UUID[Compendium.pf1.technology.Item.nK3XfCurRf9nRZiD].</p>
   duration:
     end: initiative
     units: hour

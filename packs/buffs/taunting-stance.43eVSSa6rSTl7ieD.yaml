@@ -11,8 +11,8 @@ system:
       <p><span class="notImp">This buff acts as a placeholder to track buff
       state but currently does not modify any values on the
       actor.</span></p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.uAI3k87VtkTt8hcw]{Taunting
-      Stance (UC)} for more details.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.uAI3k87VtkTt8hcw] for more
+      details.</p>
   level: null
   sources:
     - id: PZO1131

@@ -22,8 +22,8 @@ system:
   description:
     value: >-
       <p>You gain a +4 <em>morale bonus</em> on attack rolls, saves, and skill
-      checks as per @UUID[Compendium.pf1.spells.Item.z0duc2v2n3ioynta]{Heroism,
-      Greater} spell.</p>
+      checks as per @UUID[Compendium.pf1.spells.Item.z0duc2v2n3ioynta]
+      spell.</p>
   duration:
     end: initiative
     units: minute

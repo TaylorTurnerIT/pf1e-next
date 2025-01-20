@@ -14,8 +14,7 @@ system:
   description:
     value: >-
       <p>The subject has a +4 enhancement bonus to Constitution as per
-      @UUID[Compendium.pf1.spells.Item.usdv1eqvibmxun6x]{Bear's Endurance}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.usdv1eqvibmxun6x] spell.</p>
   duration:
     end: turnStart
     units: minute

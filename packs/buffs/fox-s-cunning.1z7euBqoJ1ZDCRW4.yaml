@@ -14,7 +14,7 @@ system:
   description:
     value: >-
       <p>The subject has a +4 enhancement bonus to Intelligence as per
-      @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}.</p>
+      @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd] spell.</p>
   duration:
     end: turnStart
     units: minute

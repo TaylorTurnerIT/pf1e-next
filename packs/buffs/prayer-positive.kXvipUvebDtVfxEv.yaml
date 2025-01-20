@@ -26,8 +26,8 @@ system:
   description:
     value: >-
       <p>You have a +1 luck bonus on attack rolls, weapon damage rolls, saves
-      and skill checks as per
-      @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj]{Prayer} spell.</p>
+      and skill checks as per @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj]
+      spell.</p>
   duration:
     end: turnStart
     units: round

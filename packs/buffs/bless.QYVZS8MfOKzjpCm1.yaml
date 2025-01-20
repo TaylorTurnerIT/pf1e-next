@@ -17,7 +17,7 @@ system:
   description:
     value: >-
       <p>You have a +1 morale bonus to attack rolls and saves against fear
-      effects as per @UUID[Compendium.pf1.spells.Item.wa0zb2pncesmm9lz]{Bless}
+      effects as per @UUID[Compendium.pf1.spells.Item.wa0zb2pncesmm9lz]
       spell.</p>
   duration:
     end: turnStart

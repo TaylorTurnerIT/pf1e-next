@@ -16,7 +16,7 @@ system:
     value: >-
       <p>Your skin is toughened, granting you an enhancement bonus to your
       natural armor as per the
-      @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{Barkskin} spell.</p>
+      @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt] spell.</p>
   duration:
     end: turnStart
     units: minute

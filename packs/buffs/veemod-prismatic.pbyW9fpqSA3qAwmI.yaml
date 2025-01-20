@@ -17,9 +17,8 @@ system:
       effects.</p>
     value: >-
       <p>Grants X-ray vision while active as per
-      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
-      with @UUID[Compendium.pf1.technology.Item.s7otjXVeYmKuS1ra]{Veemod
-      (prismatic)}.</p>
+      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
+      @UUID[Compendium.pf1.technology.Item.s7otjXVeYmKuS1ra].</p>
   duration:
     end: initiative
     units: hour

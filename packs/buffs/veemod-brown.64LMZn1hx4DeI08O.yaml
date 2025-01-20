@@ -15,9 +15,8 @@ system:
     value: >-
       <p>Grants +1 circumstance bonus on all saving throws against bright light
       effects that cause dazzling or blindness while active as per
-      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
-      with @UUID[Compendium.pf1.technology.Item.jJfwLVduz8FtcgEg]{Veemod
-      (brown)}.</p>
+      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
+      @UUID[Compendium.pf1.technology.Item.jJfwLVduz8FtcgEg].</p>
   duration:
     end: initiative
     units: hour

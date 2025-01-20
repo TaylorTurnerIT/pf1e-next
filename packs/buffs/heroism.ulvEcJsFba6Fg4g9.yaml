@@ -22,7 +22,7 @@ system:
   description:
     value: >-
       <p>You gain a +2 <em>morale bonus</em> on attack rolls, saves, and skill
-      checks as per @UUID[Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna]{Heroism}
+      checks as per @UUID[Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna]
       spell.</p>
   duration:
     end: turnStart

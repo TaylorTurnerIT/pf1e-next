@@ -19,9 +19,8 @@ system:
     value: >-
       <p>The barbarian gains a +1 bonus on melee damage rolls and thrown weapon
       damage rolls. This bonus increases by 1 for every 4 levels the barbarian
-      has.</p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.uJ4WSKQo1W8GZ9vr]{Powerful
-      Stance (UC)} for more details.</p>
+      has.</p><p>See @UUID[Compendium.pf1.class-abilities.Item.uJ4WSKQo1W8GZ9vr]
+      for more details.</p>
   level: null
   sources:
     - id: PZO1131

@@ -3,7 +3,7 @@ _key: '!items!olTpyao476hOEzzm'
 _stats:
   coreVersion: '12.331'
 folder: abSp08elNrsecBYc
-img: systems/pf1/icons/spells/protect-blue-1.jpg
+img: icons/magic/defensive/shield-barrier-deflect-teal.webp
 name: Shield
 system:
   changes:
@@ -14,18 +14,12 @@ system:
   description:
     value: >-
       <p>An invisible shield of force hovers in front of you, with the following
-      effects:</p>
-
-      <ul>
-
-      <li>+4 Shield Bonus to AC</li>
-
-      <li>Negates Magic Missile attacks direct at you</li>
-
-      </ul>
-
-      <p>These bonuses apply to incorporeal touch attacks.</p>
+      effects:</p><ul><li>+4 Shield Bonus to AC</li><li>Negates Magic Missile
+      attacks direct at you</li></ul><p>These bonuses apply to incorporeal touch
+      attacks.</p><p>See @UUID[Compendium.pf1.spells.Item.sz7j540uypmqqvti]
+      spell for more details.</p>
   duration:
+    end: turnStart
     units: minute
     value: '@item.level'
   level: 1

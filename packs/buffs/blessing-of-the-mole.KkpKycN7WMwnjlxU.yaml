@@ -20,8 +20,7 @@ system:
     instructions: <p>Set item level to caster level</p>
     value: >-
       <p>Grants darkvision 30 feet and a +2 competence bonus on Stealth as per
-      @UUID[Compendium.pf1.spells.Item.mnsqk035k4hr8vjs]{Blessing of the
-      Mole}.</p>
+      @UUID[Compendium.pf1.spells.Item.mnsqk035k4hr8vjs] spell.</p>
   duration:
     end: initiative
     units: minute

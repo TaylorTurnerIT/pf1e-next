@@ -26,9 +26,9 @@ system:
       text: Free @Use[Knockdown Stance;speaker] once per round in place of attack.
   description:
     value: >-
-      <p>Adds context note and action for free trip replacement. </p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.IO2EwSxZUfTuDJ9l]{Knockdown
-      Stance (UC)} for more details.</p>
+      <p>Adds context note and action for free trip replacement.</p><p>See
+      @UUID[Compendium.pf1.class-abilities.Item.IO2EwSxZUfTuDJ9l] for more
+      details.</p>
   level: null
   sources:
     - id: PZO1131

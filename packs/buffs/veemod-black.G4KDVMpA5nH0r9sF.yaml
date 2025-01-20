@@ -14,9 +14,8 @@ system:
   description:
     value: >-
       <p>Grants +2 competence bonus on Perception checks while active as per
-      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
-      with @UUID[Compendium.pf1.technology.Item.jhIfmOlvPbwZwCq1]{Veemod
-      (black)}.</p>
+      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
+      @UUID[Compendium.pf1.technology.Item.jhIfmOlvPbwZwCq1].</p>
   duration:
     end: initiative
     units: hour

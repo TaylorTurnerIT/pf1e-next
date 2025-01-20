@@ -17,8 +17,7 @@ system:
   description:
     value: >-
       <p>+2 shield AC [force effect] as per
-      @UUID[Compendium.pf1.technology.Item.alQVMlHc89hMxK2M]{Hard light
-      shield}.</p>
+      @UUID[Compendium.pf1.technology.Item.alQVMlHc89hMxK2M].</p>
   duration:
     end: initiative
     units: minute

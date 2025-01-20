@@ -11,9 +11,8 @@ system:
   description:
     value: >-
       <p>Grants Low-Light Vision while active as per
-      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
-      with @UUID[Compendium.pf1.technology.Item.djUaPaLmCemzz8eu]{Veemod
-      (gray)}.</p>
+      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
+      @UUID[Compendium.pf1.technology.Item.djUaPaLmCemzz8eu].</p>
   duration:
     end: initiative
     units: hour

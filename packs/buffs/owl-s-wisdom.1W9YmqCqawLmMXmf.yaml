@@ -14,8 +14,7 @@ system:
   description:
     value: >-
       <p>The subject has a +4 enhancement bonus to Wisdom as per
-      @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{Owl's Wisdom}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut] spell.</p>
   duration:
     end: turnStart
     units: minute

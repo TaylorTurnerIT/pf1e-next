@@ -20,8 +20,8 @@ system:
       <p>The barbarian can focus her ferocity. She gains a +1 bonus on melee
       damage rolls and thrown weapon damage rolls. This bonus increases by 1 for
       every 4 levels the barbarian has.</p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.isntpKkbAc8v2SuT]{Reckless
-      Stance (UC)} for more details.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.isntpKkbAc8v2SuT] for more
+      details.</p>
   level: null
   sources:
     - id: PZO1131

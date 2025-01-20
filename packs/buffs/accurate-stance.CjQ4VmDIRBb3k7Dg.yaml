@@ -20,8 +20,8 @@ system:
       <p>The barbarian gains a +1 competence bonus on melee attack rolls and
       thrown weapon attack rolls. This bonus increases by 1 for every 4 levels
       the barbarian has.</p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.042BafLhw5SsMsg6]{Accurate
-      Stance (UC)} for more details.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.042BafLhw5SsMsg6] for more
+      details.</p>
   level: null
   sources:
     - id: PZO1131

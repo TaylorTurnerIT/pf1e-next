@@ -14,8 +14,7 @@ system:
   description:
     value: >-
       <p>The subject has a +4 enhancement bonus to Strength as per
-      @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{Bull's Strength}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu] spell.</p>
   duration:
     end: turnStart
     units: minute

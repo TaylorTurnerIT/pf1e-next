@@ -67,8 +67,7 @@ system:
       <p>You are @Condition[staggered], and you have a -1 penalty to attack
       rolls, AC and Reflex saves.</p><p>In addition, you move at half speed
       (round down to the next 5-foot increment).</p><p>See
-      @UUID[Compendium.pf1.spells.Item.jcr72piqo6g549e1]{Slow} for more
-      details.</p>
+      @UUID[Compendium.pf1.spells.Item.jcr72piqo6g549e1] for more details.</p>
   duration:
     end: turnStart
     units: round

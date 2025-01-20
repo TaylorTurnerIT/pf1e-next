@@ -38,8 +38,8 @@ system:
       temporary hit points, but she doesn’t take any of the penalties from rage
       (including the penalty to AC and the restriction on actions she can
       take).</p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.8nVgKDcPUcJBCYL7]{Calm Stance
-      (UC)} for more details.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.8nVgKDcPUcJBCYL7] for more
+      details.</p>
   level: null
   sources:
     - id: PZO1131

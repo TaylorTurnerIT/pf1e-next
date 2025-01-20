@@ -27,8 +27,7 @@ system:
     value: >-
       <p>You gain a morale bonus on saves vs charm and fear effects, and a
       competence bonus on attack rolls and weapon damage rolls as per
-      @UUID[Compendium.pf1.class-abilities.Item.h56K6HEBOItImPPL]{Inspire
-      Courage}.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.h56K6HEBOItImPPL].</p>
   level: 1
   sources:
     - id: PZO1110

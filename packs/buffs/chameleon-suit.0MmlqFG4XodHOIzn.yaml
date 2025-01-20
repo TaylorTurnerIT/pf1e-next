@@ -19,8 +19,7 @@ system:
   description:
     value: >-
       <p>+10 competence bonus on Stealth checks as per
-      @UUID[Compendium.pf1.technology.Item.Nnrom1FPNcjBJRK8]{Chameleon
-      suit}.</p>
+      @UUID[Compendium.pf1.technology.Item.Nnrom1FPNcjBJRK8].</p>
   duration:
     end: initiative
     units: minute

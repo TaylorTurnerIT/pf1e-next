@@ -12,9 +12,8 @@ system:
   description:
     value: >-
       <p>Grants all-around vision (cannot be flanked) while active as per
-      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
-      with @UUID[Compendium.pf1.technology.Item.vbJhd1aeLHgPsA6e]{Veemod
-      (blue)}.</p>
+      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
+      @UUID[Compendium.pf1.technology.Item.vbJhd1aeLHgPsA6e].</p>
   duration:
     end: initiative
     units: hour

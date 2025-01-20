@@ -31,8 +31,7 @@ system:
     value: >-
       <p>You suffer -4 penalty to AC, attack rolls, saves, ability checks and
       skill checks as per
-      @UUID[Compendium.pf1.class-abilities.Item.KPauZdmqDDxXj6OU]{Dire
-      Prophecy}.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.KPauZdmqDDxXj6OU].</p>
   level: null
   sources:
     - id: PZO1117

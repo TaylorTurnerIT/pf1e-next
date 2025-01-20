@@ -16,11 +16,14 @@ system:
     instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Grants true seeing 120 ft. for 1 Minute per item level as per
-      @UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv]{True Seeing} spell.</p>
+      @UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv] spell.</p>
   duration:
     end: initiative
     units: minute
     value: '@item.level'
   level: 9
+  sources:
+    - id: PZO1110
+      pages: '363'
   subType: spell
 type: buff

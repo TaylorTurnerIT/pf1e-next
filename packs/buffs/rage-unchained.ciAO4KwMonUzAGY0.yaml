@@ -44,7 +44,7 @@ system:
       damage rolls, and Will saving throws. Additionally you suffer -2 penalty
       to Armor Class. You also gain 2 temporary hit points per Hit Die and are
       unable to use various skills. </p><p>See
-      @UUID[Compendium.pf1.class-abilities.2Az38ZPYwjYBKZd2]{Rage (UC)} for more
+      @UUID[Compendium.pf1.class-abilities.2Az38ZPYwjYBKZd2] for more
       details.</p>
   duration:
     end: turnStart

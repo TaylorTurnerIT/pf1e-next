@@ -14,8 +14,7 @@ system:
   description:
     value: >-
       <p>The subject has a +4 enhancement bonus to Charisma as per
-      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{Eagle's Splendor}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev] spell.</p>
   duration:
     end: turnStart
     units: minute

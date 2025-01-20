@@ -12,12 +12,14 @@ system:
     instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Grants see invisibility for 10 Minutes per item level as per
-      @UUID[Compendium.pf1.spells.Item.nokru6mxk9p3r513]{See Invisibility}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.nokru6mxk9p3r513] spell.</p>
   duration:
     end: initiative
     units: minute
     value: '@item.level * 10'
   level: 3
+  sources:
+    - id: PZO1110
+      pages: '339'
   subType: spell
 type: buff

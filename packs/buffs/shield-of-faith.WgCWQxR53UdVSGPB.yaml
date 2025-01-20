@@ -15,8 +15,7 @@ system:
     instructions: <p>Set this buff's level equal to the caster level of Shield of Faith.</p>
     value: >-
       <p>Grants deflection bonus to AC as per
-      @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4]{Shield of Faith}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4] spell.</p>
   duration:
     end: turnStart
     units: minute

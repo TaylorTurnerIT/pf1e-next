@@ -12,8 +12,7 @@ system:
   description:
     value: >-
       <p>Adds context note that target is immune to inhaled toxins or diseases
-      as per @UUID[Compendium.pf1.technology.Item.3SHwrxfV7GG51ajY]{Filter
-      mask}.</p>
+      as per @UUID[Compendium.pf1.technology.Item.3SHwrxfV7GG51ajY].</p>
   duration:
     end: initiative
     units: hour

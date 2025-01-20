@@ -15,7 +15,7 @@ system:
     instructions: <p>Set poor maneuverability on actor.</p>
     value: >-
       <p>Grants a fly speed of 60 feet as per
-      @UUID[Compendium.pf1.technology.Item.4FRBfHoD1W9SsrDr]{Jetpack}.</p>
+      @UUID[Compendium.pf1.technology.Item.4FRBfHoD1W9SsrDr].</p>
   duration:
     end: initiative
     units: round

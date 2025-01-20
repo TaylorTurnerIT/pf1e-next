@@ -24,7 +24,7 @@ system:
     value: >-
       <p>+2 natural armor bonus, +4 alchemical bonus to Strength, -2 penalty to
       Intelligence as per
-      @UUID[Compendium.pf1.class-abilities.Item.zrTVb83VhkFnEv6G]{Mutagen}.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.zrTVb83VhkFnEv6G].</p>
   duration:
     end: initiative
     units: minute

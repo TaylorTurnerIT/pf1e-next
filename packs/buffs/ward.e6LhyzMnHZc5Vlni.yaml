@@ -20,7 +20,7 @@ system:
       <p>Gain +2 deflection bonus to AC and +2 resistance bonus to saving
       throws.</p><p>This lasts until you are hit or you fail a saving
       throw.</p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.etzfM5q6bFFSnRjU]{Ward} for more
+      @UUID[Compendium.pf1.class-abilities.Item.etzfM5q6bFFSnRjU] for more
       details.</p>
   level: 1
   sources:

@@ -14,7 +14,7 @@ system:
   description:
     value: >-
       <p>Grants +4 armor bonus to AC which also apply against incorporeal as per
-      @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh]{Mage Armor} spell.</p>
+      @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh] spell.</p>
   duration:
     end: turnStart
     units: hour

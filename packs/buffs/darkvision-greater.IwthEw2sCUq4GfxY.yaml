@@ -16,8 +16,7 @@ system:
     instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Grants darkvision 120 ft. for 1 Hour per item level as per
-      @UUID[Compendium.pf1.spells.Item.nntvnla4qnawr0xn]{Darkvision, Greater}
-      spell.</p>
+      @UUID[Compendium.pf1.spells.Item.nntvnla4qnawr0xn] spell.</p>
   duration:
     end: initiative
     units: hour

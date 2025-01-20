@@ -17,7 +17,7 @@ system:
   description:
     value: >-
       <p>You take a -1 penalty on attack rolls and saving throws vs fear effects
-      as per @UUID[Compendium.pf1.spells.Item.3etxlex8u32g0hrx]{Bane} spell.</p>
+      as per @UUID[Compendium.pf1.spells.Item.3etxlex8u32g0hrx] spell.</p>
   duration:
     end: turnStart
     units: minute

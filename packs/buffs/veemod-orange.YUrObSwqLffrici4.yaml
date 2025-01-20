@@ -11,9 +11,8 @@ system:
   description:
     value: >-
       <p>Grants see in darkness while active as per
-      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH]{Veemod goggles}
-      with @UUID[Compendium.pf1.technology.Item.eyohSXJlccmDl3Ve]{Veemod
-      (orange)}.</p>
+      @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
+      @UUID[Compendium.pf1.technology.Item.eyohSXJlccmDl3Ve].</p>
   duration:
     end: initiative
     units: hour
