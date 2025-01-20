@@ -838,6 +838,8 @@ export const traps = /** @type {const} */ ({
   vision: {
     arcaneEye: "PF1.Trap.Vision.ArcaneEye",
     clairvoyance: "PF1.Trap.Vision.Clairvoyance",
+    darkvision: "PF1.Sense.darkvision",
+    seeInDarkness: "PF1.Sense.seeInDark",
     trueSeeing: "PF1.Trap.Vision.TrueSeeing",
   },
 });
