@@ -100,7 +100,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
         throw new Error(`Unrecognized migration target: "${target}"`);
     }
 
-    this.element.querySelector(".form-body").classList.remove("migrating");
+    this.element?.querySelector(".form-body").classList.remove("migrating");
     button.disabled = false;
     button.classList.remove("active");
     button.classList.add("finished");
