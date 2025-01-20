@@ -68,7 +68,10 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
         }),
       }),
       type: new fields.StringField({
-        choices: () => pf1.config.traps.types,
+        initial: "mechanical",
+      }),
+      technology: new fields.BooleanField({
+        initial: false,
       }),
     };
   }
@@ -92,7 +95,14 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
 
     // Make sure the type is lowercase (actor breaks if type was "Magic" instead of "magic", for example)
     if (source.details.type) {
-      source.type = source.details.type.toLowerCase();
+      const old = source.details.type;
+      for (const [key, value] of Object.entries(pf1.config.traps.types)) {
+        if (value === old) {
+          source.type = key;
+          break;
+        }
+      }
+      if (!source.type) source.type = old;
     }
 
     // Migrate Duration

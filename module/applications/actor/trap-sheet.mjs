@@ -65,6 +65,16 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       perception: this.actor.getPerceptionModifier(),
     };
 
+    // Trigger Types
+    if (!(context.system.type in pf1.config.traps.types)) {
+      context.trapTypes = foundry.utils.mergeObject(
+        { [`${context.system.type}`]: context.system.type },
+        pf1.config.traps.types
+      );
+    } else {
+      context.trapTypes = pf1.config.traps.types;
+    }
+
     // Challenge Rating
     context.labels = {
       cr: pf1.utils.CR.fromNumber(context.system.cr.total),
@@ -76,7 +86,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
 
       if (context.system.trigger.type === "timed") context.hasTriggerTime = true;
     }
-    context.hasPerceptionTrigger = ["sound", "visual"].includes(context.system.trigger.type);
+    context.hasPerceptionTrigger = ["electricEyes", "genetic", "sound", "visual"].includes(context.system.trigger.type);
 
     // Enrich effects and notes
     const enrichHTMLOptions = {

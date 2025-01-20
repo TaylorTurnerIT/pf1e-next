@@ -49,8 +49,11 @@
         <div class="info-box type">
           <h5>{{localize "PF1.Type"}}</h5>
           <select name="system.type">
-            {{selectOptions config.traps.types selected=system.type}}
+            {{selectOptions trapTypes selected=system.type}}
           </select>
+          <label class="checkbox" data-tooltip="PF1.Trap.Tooltips.Technology">
+            <input type="checkbox" name="system.technology" {{checked system.technology}}> {{localize "PF1.Trap.Labels.Technology"}}
+          </label>
         </div>
 
         {{!-- Perception DC --}}

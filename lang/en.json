@@ -1745,11 +1745,22 @@
     },
 
     "Trap": {
+      "Bypass": {
+        "HiddenLock": "Hidden Lock",
+        "HiddenSwitch": "Hidden Switch",
+        "Lock": "Lock"
+      },
       "Labels": {
         "Bypass": "Bypass",
         "DisableDeviceDC": "Disable Device DC",
         "EffectsDetails": "Effects",
-        "PerceptionDC": "Perception DC"
+        "PerceptionDC": "Perception DC",
+        "Technology": "Technology"
+      },
+      "Reset": {
+        "Automatic": "Automatic",
+        "Manual": "Manual",
+        "Repair": "Repair"
       },
       "Tooltips": {
         "Bypass": "Bypass Type",
@@ -1758,6 +1769,7 @@
           "Time": "Reset Time",
           "Type": "Reset Type"
         },
+        "Technology": "Is this a technological trap?",
         "Trigger": {
           "Period": "Trigger Period",
           "Range": "Trigger Range",
@@ -1766,17 +1778,9 @@
         },
         "Vision": "Vision Type"
       },
-      "Bypass": {
-        "HiddenLock": "Hidden Lock",
-        "HiddenSwitch": "Hidden Switch",
-        "Lock": "Lock"
-      },
-      "Reset": {
-        "Automatic": "Automatic",
-        "Manual": "Manual",
-        "Repair": "Repair"
-      },
       "Triggers": {
+        "ElectricEyes": "Electric Eyes",
+        "Genetic": "Genetic",
         "Location": "Location",
         "Proximity": "Proximity",
         "Sound": "Sound",

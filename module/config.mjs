@@ -819,6 +819,8 @@ export const traps = /** @type {const} */ ({
     repair: "PF1.Trap.Reset.Repair",
   },
   trigger: {
+    electricEyes: "PF1.Trap.Triggers.ElectricEyes",
+    genetic: "PF1.Trap.Triggers.Genetic",
     location: "PF1.Trap.Triggers.Location",
     proximity: "PF1.Trap.Triggers.Proximity",
     sound: "PF1.Trap.Triggers.Sound",
@@ -828,8 +830,10 @@ export const traps = /** @type {const} */ ({
     visual: "PF1.Trap.Triggers.Visual",
   },
   types: {
-    mechanical: "PF1.Trap.Types.Mechanical",
     magic: "PF1.Trap.Types.Magic",
+    magicTech: "PF1.Trap.Types.MagicTech",
+    mechanical: "PF1.Trap.Types.Mechanical",
+    mechanicalTech: "PF1.Trap.Types.MechanicalTech",
   },
   vision: {
     arcaneEye: "PF1.Trap.Vision.ArcaneEye",
@@ -842,6 +846,7 @@ export const traps = /** @type {const} */ ({
  * Perception Modifiers for Trap's trigger detections
  */
 export const trapPerceptionModifiers = /** @type {const} */ ({
+  electricEyes: 15,
   sound: 15,
   vision: {
     arcaneEye: 20,
