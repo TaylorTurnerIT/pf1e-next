@@ -1662,6 +1662,9 @@ export class ActorSheetPF extends ActorSheet {
           { path: "@traits.size.base", value: system.traits.size.base },
           { path: "@size", value: lazy.rollData.size }
         );
+        sources.push({
+          sources: actor.getSourceDetails("system.traits.size.value"),
+        });
         break;
       case "age-category":
         paths.push(
