@@ -4600,8 +4600,6 @@ export class ActorPF extends ActorBasePF {
     // https://www.aonprd.com/Rules.aspx?ID=179
     if (stature !== "tall" && effectiveSize > 4) effectiveSize -= 1;
 
-    console.log({ size, effectiveSize, stature });
-
     const reachStruct = (melee, reach) => ({ melee, reach });
 
     switch (effectiveSize) {
