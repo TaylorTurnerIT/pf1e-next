@@ -132,7 +132,7 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
     }
 
     // Migrate Notes
-    if (source.details?.notes?.value) {
+    if (typeof source.details?.notes?.value === "string") {
       source.details.notes = source.details.notes.value;
     }
   }

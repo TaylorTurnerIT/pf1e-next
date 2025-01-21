@@ -81,7 +81,7 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
 
     // Migrate CR
     if (source.details.cr) {
-      source.cr = {
+      source.cr ??= {
         base: source.details.cr.base,
       };
     }
@@ -89,7 +89,7 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
     // Migrate flat fields
     ["disarm", "effect", "perception"].forEach((key) => {
       if (source.details[key]) {
-        source[key] = source.details[key];
+        source[key] ??= source.details[key];
       }
     });
 
@@ -98,16 +98,16 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
       const old = source.details.type;
       for (const [key, value] of Object.entries(pf1.config.traps.types)) {
         if (value === old) {
-          source.type = key;
+          source.type ??= key;
           break;
         }
       }
-      if (!source.type) source.type = old;
+      source.type ??= old;
     }
 
     // Migrate Duration
     if (source.details.duration) {
-      source.duration = {
+      source.duration ??= {
         value: source.details.duration,
         units: "",
       };
@@ -115,7 +115,7 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
 
     // Migrate Reset
     if (source.details.reset) {
-      source.reset = {
+      source.reset ??= {
         type: "automatic",
         value: source.details.reset,
         units: "",
@@ -124,7 +124,7 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
 
     // Migrate Trigger
     if (source.details.trigger) {
-      source.duration = {
+      source.duration ??= {
         type: "location",
         value: source.details.trigger,
         units: "",
@@ -132,7 +132,7 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
     }
 
     // Migrate Notes
-    if (source.details.notes?.value) {
+    if (typeof source.details?.notes?.value === "string") {
       source.notes = source.details.notes.value;
     }
 

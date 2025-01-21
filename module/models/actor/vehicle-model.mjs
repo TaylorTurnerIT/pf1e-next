@@ -188,7 +188,7 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
 
     // Migrate Hardess
     if (typeof source.details.hardness === "number") {
-      source.attributes.hardness = {
+      source.attributes.hardness ??= {
         base: source.details.hardness,
         bonus: 0,
       };
@@ -206,7 +206,7 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
     }
 
     // Migrate Notes
-    if (source.details.notes?.value) {
+    if (typeof source.details?.notes?.value === "string") {
       source.details.notes = source.details.notes.value;
     }
   }
