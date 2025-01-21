@@ -379,8 +379,6 @@ export class ActorPF extends ActorBasePF {
 
     this._resetInherentTotals();
 
-    this._prepareNaturalReach();
-
     this._prepareTraits();
 
     if (Hooks.events.pf1PrepareBaseActorData?.length) {
@@ -541,7 +539,7 @@ export class ActorPF extends ActorBasePF {
     this.system.traits.reach ??= {};
     const reach = this.system.traits.reach;
 
-    reach.base = this.constructor.getReach(this.system.traits.size, this.system.traits.stature);
+    reach.base = this.constructor.getReach(this.system.traits?.size?.value, this.system.traits?.stature);
 
     // Reset values
     reach.natural = reach.base;
@@ -1171,6 +1169,8 @@ export class ActorPF extends ActorBasePF {
    */
   prepareDerivedData() {
     super.prepareDerivedData();
+
+    this._prepareNaturalReach();
 
     this.system.traits ??= {};
     this._finalizeTraits();
@@ -4599,6 +4599,8 @@ export class ActorPF extends ActorBasePF {
     // Long creatures larger than medium count as one size smaller
     // https://www.aonprd.com/Rules.aspx?ID=179
     if (stature !== "tall" && effectiveSize > 4) effectiveSize -= 1;
+
+    console.log({ size, effectiveSize, stature });
 
     const reachStruct = (melee, reach) => ({ melee, reach });
 
