@@ -766,6 +766,7 @@ export class ItemSheetPF extends ItemSheet {
             isValid: !!target,
             label: target?.label ?? ch.target,
             isDeferred: ch.isDeferred,
+            isCustom: ["skill", "cl", "sl", "concn"].includes(ch.target?.split(".")?.[0]),
             isSimple: ch.isSimple,
             cssClass: ch.cssClass,
             isAdd: ch.operator === "add",

@@ -65,7 +65,12 @@
             {{label}}
             {{else}}
             <i class="fa-solid fa-triangle-exclamation" inert></i>
-            {{localize "PF1.Application.ChangeEditor.Invalid"}}{{#if target}} ({{target}}){{/if}}
+              {{#if isCustom}}
+              {{localize "PF1.Missing"}}
+              {{else}}
+              {{localize "PF1.Application.ChangeEditor.Invalid"}}
+              {{/if}}
+              {{#if target}} ({{target}}){{/if}}
             {{/if}}
           </span>
         </div>

@@ -158,6 +158,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
       isAdd: change.operator === "add",
       isSet: change.operator === "set",
       isValid: !!target,
+      isCustom: ["skill", "cl", "sl", "concn"].includes(change.target?.split(".")?.[0]),
       isValidType: !!pf1.config.bonusTypes[change.type],
       isValidOp: ["add", "set"].includes(change.operator),
       isSimple: change.isSimple,
