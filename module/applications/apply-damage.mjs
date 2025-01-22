@@ -349,16 +349,16 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Update value
     target.value = Math.floor(this.value * (target.ratio ?? 0));
     // Reduction input
-    const reduction = (target.reduction || 0) + (this.reduction || 0);
+    const baseReduction = (target.reduction || 0) + (this.reduction || 0);
     // Reduction choices
-    let xreduction = 0;
-    xreduction += target.dr.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
-    xreduction += target.eres.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
+    let reductionChoices = 0;
+    reductionChoices += target.dr.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
+    reductionChoices += target.eres.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
 
-    target.reductionChoices = xreduction;
+    target.reductionChoices = reductionChoices;
 
     // Reduce and clamp
-    target.value -= reduction + xreduction;
+    target.value -= baseReduction + reductionChoices;
     if (target.value < 0) target.value = 0;
   }
 

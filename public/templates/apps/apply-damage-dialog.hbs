@@ -138,6 +138,8 @@
                   {{label}}
                 </label>
               </li>
+              {{else}}
+                <input type="hidden" name="targets.{{targetIdx}}.eres.{{@index}}.active" data-dtype="Boolean" value="false">
               {{/if}}
             {{/each}}
             </ul>
