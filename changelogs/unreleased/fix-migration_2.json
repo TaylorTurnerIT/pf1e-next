@@ -1,0 +1,5 @@
+{
+  "message": "Migration could cause pointless updates or repeatedly migrate same data.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

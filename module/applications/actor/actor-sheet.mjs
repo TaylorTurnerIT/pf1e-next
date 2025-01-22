@@ -1307,7 +1307,7 @@ export class ActorSheetPF extends ActorSheet {
           { path: "@attributes.hp.temp", value: hp.temp },
           { path: "@attributes.hp.nonlethal", value: hp.nonlethal }
         );
-        if (hp.base) {
+        if (hp.base > 0) {
           // npc lite sheet forced max
           paths.push({ path: "@attributes.hp.base", value: hp.base });
         }

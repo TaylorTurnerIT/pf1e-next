@@ -788,7 +788,6 @@ export async function migrateActorData(actorData, token, { actor, marker = true 
 
   const updateData = {};
 
-  _migrateCharacterLevel(actorData, updateData);
   _migrateActorEncumbrance(actorData, updateData);
   _migrateActorNoteArrays(actorData, updateData);
   _migrateActorSpeed(actorData, updateData);
@@ -1232,17 +1231,6 @@ export async function migrateSceneActors(scene, { fast = true, state = null, tra
 
 /* -------------------------------------------- */
 
-function _migrateCharacterLevel(ent, updateData) {
-  const arr = ["details.level.value", "details.level.min", "details.level.max", "details.mythicTier"];
-
-  for (const k of arr) {
-    const value = foundry.utils.getProperty(ent.system, k);
-    if (value == null) {
-      updateData["system." + k] = 0;
-    }
-  }
-}
-
 function _migrateActorEncumbrance(ent, updateData) {
   const arr = {
     "system.attributes.encumbrance.level": "attributes.encumbrance.-=level",
@@ -1416,24 +1404,24 @@ function _migrateActorSpellbookKind(actorData, updateData, actor) {
   }
 }
 
-function _migrateActorBaseStats(ent, updateData) {
-  const keys = [
-    "system.attributes.hp.base",
-    "system.attributes.hd.base",
-    "system.attributes.savingThrows.fort.value",
-    "system.attributes.savingThrows.ref.value",
-    "system.attributes.savingThrows.will.value",
-  ];
-  for (const k of keys) {
-    if (
-      k === "system.attributes.hp.base" &&
-      !(foundry.utils.getProperty(ent, "items") || []).filter((o) => o.type === "class").length
-    )
-      continue;
-    if (foundry.utils.getProperty(ent, k) !== undefined) {
-      const kList = k.split(".");
-      kList[kList.length - 1] = `-=${kList[kList.length - 1]}`;
-      updateData[kList.join(".")] = null;
+function _migrateActorBaseStats(actorData, updateData) {
+  const deleteEntries = {
+    "system.attributes.hd.base": "system.attributes.hd.-=base",
+    "system.attributes.savingThrows.fort.value": "system.attributes.savingThrows.fort.-=value",
+    "system.attributes.savingThrows.ref.value": "system.attributes.savingThrows.ref.-=value",
+    "system.attributes.savingThrows.will.value": "system.attributes.savingThrows.will.-=value",
+  };
+
+  for (const [path, dPath] of Object.entries(deleteEntries)) {
+    if (foundry.utils.getProperty(actorData, path) !== undefined) {
+      updateData[dPath] = null;
+    }
+  }
+
+  // Delete HP base if it's not non-zero or actor has any classes
+  if (actorData.system.attributes?.hp?.base !== undefined) {
+    if (!(actorData.system.attributes?.hp?.base > 0) || actorData.items.some((i) => i.type === "class")) {
+      updateData["system.attributes.hp.-=base"] = null;
     }
   }
 }
@@ -1933,7 +1921,8 @@ function _migrateItemChanges(itemData, updateData) {
   let updateChanges = false;
   for (const change of oldChanges) {
     const cd = new pf1.components.ItemChange(foundry.utils.deepClone(change)).toObject(true, true);
-    if (foundry.utils.diffObject(change, cd)) {
+    const diff = foundry.utils.diffObject(change, cd);
+    if (!foundry.utils.isEmpty(diff)) {
       updateChanges = true;
     }
 
@@ -2701,7 +2690,6 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
       if (modifier.target === "damage" && !modifier.damageType?.length && modifier.type) {
         modifier.damageType = _Action_ConvertDamageType(modifier.type);
         if (!modifier.damageType.length) modifier.damageType = modifier.type.split(";");
-        console.log("converted", modifier.type, "to", modifier.damageType);
         modifier.type = "";
       }
     }
@@ -3451,6 +3439,7 @@ function _migrateActorUnusedData(actor, updateData) {
     updateData["system.attributes.-=conditions"] = null;
   }
 
+  // details.level is derived data
   if (actor.system.details?.level !== undefined) {
     updateData["system.details.-=level"] = null;
   }

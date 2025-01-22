@@ -95,18 +95,15 @@
             }
           },
           "hp": {
-            "base": 0,
             "temp": 0,
             "nonlethal": 0,
             "offset": 0
           },
           "wounds": {
-            "base": 0,
             "offset": 0
           },
           "vigor": {
             "temp": 0,
-            "base": 0,
             "offset": 0
           },
           "init": {

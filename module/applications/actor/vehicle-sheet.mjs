@@ -163,7 +163,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       case "hp": {
         paths.push(
           { path: "@attributes.hp.max", value: lazy.rollData.attributes.hp.max },
-          { path: "@attributes.hp.base", value: lazy.rollData.attributes.hp.base },
+          { path: "@attributes.hp.base", value: lazy.rollData.attributes.hp.base || 0 },
           { path: "@attributes.hp.value", value: lazy.rollData.attributes.hp.value },
           { path: "@attributes.hp.bonus", value: lazy.rollData.attributes.hp.bonus }
         );
