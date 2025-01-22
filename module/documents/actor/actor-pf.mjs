@@ -2954,7 +2954,7 @@ export class ActorPF extends ActorBasePF {
     }
     // Spell Resistance
     if (system.attributes.sr.total > 0) {
-      misc.push(game.i18n.format("PF1.SpellResistanceNote", { value: system.attributes.sr.total }));
+      misc.push({ text: game.i18n.format("PF1.SpellResistanceNote", { value: system.attributes.sr.total }) });
     }
 
     if (misc.length > 0) {
