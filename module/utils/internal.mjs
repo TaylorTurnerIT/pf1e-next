@@ -242,44 +242,35 @@ export const sortArrayByName = (inputArr) => {
  */
 export function createInlineFormula(match, rollData, _options) {
   let [command, formula, closing, label] = match.slice(1, 5);
-  const rollCls = Roll.defaultImplementation;
+
+  if (command) return TextEditor._createInlineRoll(match, rollData);
 
   // Handle the possibility of the roll formula ending with a closing bracket
   if (closing.length === 3) formula += "]";
 
-  command ||= "/r "; // spoof basic roll command if none exist
-
-  const chatCommand = `${command}${formula}`;
-  let parsedCommand = null;
-  try {
-    parsedCommand = ChatLog.parse(chatCommand);
-    command = parsedCommand[0];
-  } catch {
-    // Something went wrong
-    return null;
-  }
-  const [cmd, matches] = parsedCommand;
+  const rollCls = Roll.defaultImplementation;
 
   // Extract components of the matched command
-  if (command) {
-    const matchedCommand = ChatLog.MULTILINE_COMMANDS.has(cmd) ? matches.pop() : matches;
-    const matchedFormula = rollCls.replaceFormulaData(matchedCommand[2].trim(), rollData || {});
-    formula = matchedFormula;
-    const flavor = matchedCommand[3]?.trim();
-    if (flavor) label = flavor;
+  const pFormula = rollCls.replaceFormulaData(formula.trim() || "0", rollData || {});
+
+  let pLabel;
+  if (!label) {
+    /** @type {RollPF} */
+    const roll = new rollCls(pFormula);
+    if (roll.isDeterministic) {
+      roll.evaluateSync();
+      pLabel = roll.total;
+    } else {
+      pLabel = pf1.utils.formula.simplify(pFormula);
+    }
   }
 
   // Construct the roll element
   const a = document.createElement("a");
   a.classList.add("inline-preroll", "inline-formula");
-  if (command) {
-    a.classList.add(command);
-    a.dataset.mode = command;
-  }
-  a.dataset.flavor = label ?? "";
   a.dataset.formula = formula;
-  a.dataset.tooltip = formula;
-  a.innerHTML = `<i class="fas fa-dice-d20"></i>${label || formula}`;
+  a.dataset.tooltip = pFormula;
+  a.innerHTML = `<i class="fas fa-dice-d20"></i>${label || pLabel || pFormula}`;
 
   return a;
 }
