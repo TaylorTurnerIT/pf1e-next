@@ -831,9 +831,7 @@ export const traps = /** @type {const} */ ({
   },
   types: {
     magic: "PF1.Trap.Types.Magic",
-    magicTech: "PF1.Trap.Types.MagicTech",
     mechanical: "PF1.Trap.Types.Mechanical",
-    mechanicalTech: "PF1.Trap.Types.MechanicalTech",
   },
   vision: {
     arcaneEye: "PF1.Trap.Vision.ArcaneEye",
