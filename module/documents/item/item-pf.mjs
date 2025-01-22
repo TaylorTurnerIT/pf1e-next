@@ -872,6 +872,7 @@ export class ItemPF extends ItemBasePF {
    */
   prepareBaseData() {
     super.prepareBaseData();
+
     this._prepareIdentifier();
     this._prepareTraits();
 

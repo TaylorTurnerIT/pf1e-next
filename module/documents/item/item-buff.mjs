@@ -201,15 +201,15 @@ export class ItemBuffPF extends ItemPF {
   _prepareDependentData(final = false) {
     super._prepareDependentData(final);
 
-    this._prepareTraits();
+    this._prepareConditions();
   }
 
   /**
-   * Prepare trait selector managed data.
+   * Prepare conditions.
    *
    * @internal
    */
-  _prepareTraits() {
+  _prepareConditions() {
     const conds = (this.system.conditions ??= {});
     conds.all = new Set([...(conds.value ?? []), ...(conds.custom ?? [])]);
   }
