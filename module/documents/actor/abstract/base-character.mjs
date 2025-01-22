@@ -782,7 +782,7 @@ export class BaseCharacterPF extends ActorPF {
           target: key,
           type: "untyped",
           flavor: game.i18n.localize("PF1.Age"),
-          priority: -1000,
+          priority: 0,
         })
       );
     }
