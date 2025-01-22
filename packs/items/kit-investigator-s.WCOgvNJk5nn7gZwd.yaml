@@ -12,7 +12,7 @@ system:
     29RvN3tcHNV64oko:
       _id: 29RvN3tcHNV64oko
       _stats:
-        compendiumSource: Compendium.pf1.items.ygmrcisvftnvjyob
+        compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -23,7 +23,7 @@ system:
               unchained:
                 cost: 3
                 type: action
-            name: Light torch
+            name: Light any fire
         description:
           value: >-
             <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
@@ -35,15 +35,15 @@ system:
         price: 1
         sources:
           - id: PZO1123
-            pages: '56'
+            pages: 56, 64
           - id: PZO1110
-            pages: '158'
+            pages: 155, 158
         subType: adventuring
       type: loot
     5jWCYvOhlQgvqvhC:
       _id: 5jWCYvOhlQgvqvhC
       _stats:
-        compendiumSource: Compendium.pf1.items.xkunfssqoyoupryi
+        compendiumSource: Compendium.pf1.items.Item.xkunfssqoyoupryi
       img: systems/pf1/icons/items/inventory/chest-stone.jpg
       name: Kit, Alchemy Crafting
       system:
@@ -72,7 +72,7 @@ system:
     JMHrxQq6hdwZwftk:
       _id: JMHrxQq6hdwZwftk
       _stats:
-        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+        compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -93,9 +93,9 @@ system:
     OAbLzr9hFeSxOxBZ:
       _id: OAbLzr9hFeSxOxBZ
       _stats:
-        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
+        compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
-      name: Rations, Trail
+      name: Trail Rations
       system:
         actions:
           - _id: VdYbDgVtRRoWmGoA
@@ -130,7 +130,7 @@ system:
     UFPQwcncWV0RPmFn:
       _id: UFPQwcncWV0RPmFn
       _stats:
-        compendiumSource: Compendium.pf1.items.zopwdgykghmkpulz
+        compendiumSource: Compendium.pf1.items.Item.zopwdgykghmkpulz
       img: icons/tools/scribal/ink-quill-red.webp
       name: Ink
       system:
@@ -144,15 +144,15 @@ system:
         price: 8
         sources:
           - id: PZO1123
-            pages: '57'
+            pages: 57, 67
           - id: PZO1110
-            pages: '158'
+            pages: 156, 158
         subType: adventuring
       type: loot
     VR2qTALuYQMDqV44:
       _id: VR2qTALuYQMDqV44
       _stats:
-        compendiumSource: Compendium.pf1.items.habofoapdifirevm
+        compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -179,7 +179,7 @@ system:
     X0V8PnrLk8BrHFbo:
       _id: X0V8PnrLk8BrHFbo
       _stats:
-        compendiumSource: Compendium.pf1.items.iegwwsarycqwoezj
+        compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -207,7 +207,7 @@ system:
     eXdIQpSgbBNQezAs:
       _id: eXdIQpSgbBNQezAs
       _stats:
-        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
+        compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -219,6 +219,7 @@ system:
                 cost: 3
                 type: action
             name: Enlight (using flint and steal)
+            tag: ignite
           - _id: KNOoanyFVJlRjrdg
             ability:
               attack: str
@@ -229,7 +230,7 @@ system:
               type: attack
               unchained:
                 type: attack
-            attackBonus: '-2[improvised weapon]'
+            attackBonus: '-2[Improvised Weapon]'
             damage:
               parts:
                 - formula: sizeRoll(1, 3, @size)
@@ -243,6 +244,13 @@ system:
             name: Attack
             uses:
               autoDeductChargesCost: '0'
+          - _id: shc8HOmsOaDPbFKX
+            activation:
+              type: nonaction
+              unchained:
+                type: nonaction
+            name: Extinguish
+            tag: extinguish
         description:
           value: >-
             <p>A torch burns for 1 hour, shedding normal light in a 20-foot
@@ -258,21 +266,61 @@ system:
           base: 10
         price: 0.01
         quantity: 10
+        scriptCalls:
+          - _id: X6fUtOgays06HuzF
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn on light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "ignite") return;
+
+              const light = token.document.light;
+
+              // Set lamp light as Foundry light configuration
+              const flameAnimation = {
+                type: "flame",
+                speed: 2,
+                intensity: 1,
+              };
+              const lightSource = {
+                bright: 20,
+                dim: 40,
+                color: "#fcba03",
+                alpha: 0.3,
+                angle: 360,
+                animation: {...flameAnimation},
+              };
+
+              token.document.update({light: {...lightSource}});
+          - _id: B7q2csNBZkQnLMYQ
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn off light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "extinguish") return;
+
+              // Lights off as it comes from Foundry default
+              const lightOff = new foundry.data.LightData().toObject();
+              token.document.update({light: {...lightOff}});
         sources:
           - id: PZO1123
-            pages: '58'
+            pages: 58, 74
           - id: PZO1110
-            pages: '158'
+            pages: 157, 158
         subType: adventuring
-        uses:
-          per: single
         weight:
           value: 1
       type: loot
     g5GuNEKZIsEpNCrR:
       _id: g5GuNEKZIsEpNCrR
       _stats:
-        compendiumSource: Compendium.pf1.items.gbrjebshlzusiqwz
+        compendiumSource: Compendium.pf1.items.Item.gbrjebshlzusiqwz
       img: icons/tools/scribal/ink-quill-red.webp
       name: Inkpen
       system:
@@ -294,7 +342,7 @@ system:
     lEEWZwF3KEKua5j5:
       _id: lEEWZwF3KEKua5j5
       _stats:
-        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
+        compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -324,7 +372,7 @@ system:
     t36evq0c5UR7ZSjn:
       _id: t36evq0c5UR7ZSjn
       _stats:
-        compendiumSource: Compendium.pf1.items.Ueae6c2qqJJGpncA
+        compendiumSource: Compendium.pf1.items.Item.Ueae6c2qqJJGpncA
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -339,7 +387,7 @@ system:
           75V6g53wDWtG50uT:
             _id: 75V6g53wDWtG50uT
             _stats:
-              compendiumSource: Compendium.pf1.items.jzu5QqK20bW9gkN1
+              compendiumSource: Compendium.pf1.items.Item.jzu5QqK20bW9gkN1
             img: icons/tools/cooking/fork-steel-tan.webp
             name: Fork
             system:
@@ -356,7 +404,7 @@ system:
           B5gFNbiUqEKlkI3d:
             _id: B5gFNbiUqEKlkI3d
             _stats:
-              compendiumSource: Compendium.pf1.items.fASUzJozDXZldwNT
+              compendiumSource: Compendium.pf1.items.Item.fASUzJozDXZldwNT
             img: icons/containers/kitchenware/bowl-clay-brown.webp
             name: Bowl
             system:
@@ -373,7 +421,7 @@ system:
           G0t7OoDwQXQgSuli:
             _id: G0t7OoDwQXQgSuli
             _stats:
-              compendiumSource: Compendium.pf1.items.GZtAdQ7gJlCe9z64
+              compendiumSource: Compendium.pf1.items.Item.GZtAdQ7gJlCe9z64
             img: icons/tools/cooking/knife-chef-steel-brown.webp
             name: Knife
             system:
@@ -392,7 +440,7 @@ system:
           HrXDTu0yJArUbpYe:
             _id: HrXDTu0yJArUbpYe
             _stats:
-              compendiumSource: Compendium.pf1.items.tVkpdPfIJomoFjUl
+              compendiumSource: Compendium.pf1.items.Item.tVkpdPfIJomoFjUl
             img: icons/consumables/meat/plate-hock-bone-pink.webp
             name: Plate
             system:
@@ -409,7 +457,7 @@ system:
           ssTkq1uXfAO6KeFH:
             _id: ssTkq1uXfAO6KeFH
             _stats:
-              compendiumSource: Compendium.pf1.items.QqdYeaj0M8e5FWWK
+              compendiumSource: Compendium.pf1.items.Item.QqdYeaj0M8e5FWWK
             img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
             name: Cup
             system:
@@ -425,7 +473,7 @@ system:
           wPKymHrQQpgJ2oYO:
             _id: wPKymHrQQpgJ2oYO
             _stats:
-              compendiumSource: Compendium.pf1.items.Asg5Ek4CFqb80P7C
+              compendiumSource: Compendium.pf1.items.Item.Asg5Ek4CFqb80P7C
             img: icons/tools/cooking/soup-ladle.webp
             name: Spoon
             system:
@@ -447,7 +495,7 @@ system:
     urZ5VIK2WoHZIMbX:
       _id: urZ5VIK2WoHZIMbX
       _stats:
-        compendiumSource: Compendium.pf1.items.yMoclCylbCRKyaZF
+        compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:

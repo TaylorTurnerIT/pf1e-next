@@ -36,7 +36,9 @@ system:
         sources:
           - id: PZO1123
             pages: '57'
-        subType: gear
+          - id: PZO1110
+            pages: 158, 161
+        subType: adventuring
       type: loot
     784cuDiKXBP4aZdT:
       _id: 784cuDiKXBP4aZdT
@@ -54,6 +56,7 @@ system:
           base: 10
         sources:
           - id: PZO1110
+            pages: 158, 161
         subType: gear
       type: loot
     U2683ND01AayRwR4:
@@ -126,7 +129,7 @@ system:
       _stats:
         compendiumSource: Compendium.pf1.items.Item.TtDnjdwDQAlfWGQ6
       img: systems/pf1/icons/items/equipment/cloak-plain.jpg
-      name: Outfit, Scholar's
+      name: Scholar's outfit
       system:
         armor:
           material:
@@ -146,7 +149,7 @@ system:
           - id: PZO1123
             pages: '89'
           - id: PZO1110
-            pages: '159'
+            pages: 159, 162
         subType: clothing
         weight:
           value: 6
@@ -161,13 +164,23 @@ system:
         actions:
           - _id: su42oeevO8Sw3cKi
             activation:
-              type: nonaction
+              type: special
               unchained:
                 type: nonaction
             duration:
               units: hour
               value: '1'
-            name: Use
+            name: Ignite
+            tag: ignite
+            uses:
+              autoDeductChargesCost: '1'
+          - _id: jhOeLTBf4RwThzDe
+            activation:
+              type: nonaction
+              unchained:
+                type: nonaction
+            name: Extinguish
+            tag: extinguish
         description:
           value: >-
             <p>A candle dimly illuminates a small area, increasing the light
@@ -179,14 +192,54 @@ system:
           base: 10
         price: 0.01
         quantity: 10
+        scriptCalls:
+          - _id: H62XLSB8fS11kyM9
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn on light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "ignite") return;
+
+              const light = token.document.light;
+
+              // Set lamp light as Foundry light configuration
+              const flameAnimation = {
+                type: "flame",
+                speed: 2,
+                intensity: 1,
+              };
+              const lightSource = {
+                bright: 5,
+                dim: 0,
+                color: "#fcba03",
+                alpha: 0.3,
+                angle: 360,
+                animation: {...flameAnimation},
+              };
+
+              token.document.update({light: {...lightSource}});
+          - _id: 2Ru4FFdAZ4vzHqM2
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn off light
+            type: script
+            value: |
+              if (!token) return;
+              if (action.tag !== "extinguish") return;
+
+              // Lights off as it comes from Foundry default
+              const lightOff = new foundry.data.LightData().toObject();
+              token.document.update({ light: { ...lightOff } });
         sources:
           - id: PZO1123
-            pages: '56'
+            pages: 56, 61
           - id: PZO1110
-            pages: '158'
+            pages: 155, 158
         subType: adventuring
-        uses:
-          per: single
       type: loot
     rQJdSiQDz1ew5uNx:
       _id: rQJdSiQDz1ew5uNx
@@ -237,7 +290,7 @@ system:
           - id: PZO1123
             pages: '77'
           - id: PZO1110
-            pages: '158'
+            pages: 158, 161
         weight:
           value: 2
       type: container

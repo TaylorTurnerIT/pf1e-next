@@ -13,7 +13,8 @@ system:
       type: circumstance
   description:
     instructions: >-
-      <p>Sync the change skill target in Changes tab with your actor's Craft (Alchemy) skill.</p>
+      <p>Sync the change skill target in Changes tab with your actor's Craft
+      (Alchemy) skill.</p>
     value: >-
       <p>This compact version of a
       @UUID[Compendium.pf1.items.Item.vsanawzysjtywomw]{full-sized alchemist's

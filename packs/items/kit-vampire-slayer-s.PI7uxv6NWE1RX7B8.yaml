@@ -22,14 +22,14 @@ system:
     110cWpBoK3oSO9WM:
       _id: 110cWpBoK3oSO9WM
       _stats:
-        compendiumSource: Compendium.pf1.weapons-and-ammo.7zvBqNNlc5i5EtFd
+        compendiumSource: Compendium.pf1.weapons-and-ammo.Item.7zvBqNNlc5i5EtFd
       img: systems/pf1/icons/items/weapons/wooden-stake.png
       name: Wooden Stake
       system:
         actions:
           - _id: zye4zhg9qsamhdqz
             ability:
-              attack: str
+              attack: _default
               damage: str
             actionType: mwak
             activation:
@@ -60,7 +60,7 @@ system:
           base: 2
         material:
           base:
-            value: steel
+            value: wood
         properties:
           fin: true
         sources:
@@ -74,7 +74,7 @@ system:
     SDIBRi9UbnNzejZF:
       _id: SDIBRi9UbnNzejZF
       _stats:
-        compendiumSource: Compendium.pf1.items.gjtuklwkrbqykmdk
+        compendiumSource: Compendium.pf1.items.Item.gjtuklwkrbqykmdk
       img: icons/tools/scribal/lens-grey-brown.webp
       name: Mirror
       system:
@@ -99,14 +99,33 @@ system:
     Yp9AF9EirbemACOQ:
       _id: Yp9AF9EirbemACOQ
       _stats:
-        compendiumSource: Compendium.pf1.items.ieedspgjoepqnfqj
+        compendiumSource: Compendium.pf1.items.Item.ieedspgjoepqnfqj
       img: icons/tools/smithing/hammer-maul-steel-grey.webp
       name: Hammer
       system:
+        actions:
+          - _id: otQ1Ww3XKlKVywfm
+            ability:
+              attack: str
+              damage: str
+            actionType: mwak
+            activation:
+              type: attack
+              unchained:
+                type: nonaction
+            attackBonus: '-2[Improvised Weapon]'
+            damage:
+              parts:
+                - formula: sizeRoll(1, 4, @size)
+                  types:
+                    - bludgeoning
+            duration:
+              units: inst
+            name: Attack
+            range:
+              units: melee
         description:
           value: >-
-            <p><b>Price</b> 5 sp; <b>Weight</b> 2 lbs.</p>
-
             <p>If a <em>hammer</em> is used in combat, treat it as a one-handed
             improvised weapon that deals bludgeoning damage equal to that of a
             spiked gauntlet of its size.</p>
@@ -114,6 +133,9 @@ system:
         hp:
           base: 10
         price: 0.5
+        sources:
+          - id: PZO1110
+            pages: 156, 158
         subType: gear
         weight:
           value: 2
@@ -121,7 +143,7 @@ system:
     jrEKDhyBCQppknEw:
       _id: jrEKDhyBCQppknEw
       _stats:
-        compendiumSource: Compendium.pf1.items.CmjSKOVJuQnV8o3S
+        compendiumSource: Compendium.pf1.items.Item.CmjSKOVJuQnV8o3S
       img: systems/pf1/icons/items/potions/grand-blue.jpg
       name: Holy water
       system:
@@ -150,6 +172,7 @@ system:
               maxIncrements: 5
               units: ft
               value: '10'
+            splash: true
             target:
               value: Undead and evil outsiders
             touch: true
@@ -182,7 +205,7 @@ system:
           - id: PZO1123
             pages: '107'
           - id: PZO1110
-            pages: '158'
+            pages: 158, 160
         subType: misc
         uses:
           per: single
@@ -193,7 +216,7 @@ system:
     mBi2tDZYb8e0rrxH:
       _id: mBi2tDZYb8e0rrxH
       _stats:
-        compendiumSource: Compendium.pf1.items.s5KkeKPLnneb0WR4
+        compendiumSource: Compendium.pf1.items.Item.s5KkeKPLnneb0WR4
       img: icons/equipment/neck/amulet-engraved-wood.webp
       name: Holy symbol (Wood)
       system:
@@ -215,12 +238,14 @@ system:
         sources:
           - id: PZO1123
             pages: '57'
-        subType: gear
+          - id: PZO1110
+            pages: 158, 161
+        subType: adventuring
       type: loot
     p3A1lmYFPjbujRzw:
       _id: p3A1lmYFPjbujRzw
       _stats:
-        compendiumSource: Compendium.pf1.items.pzoofblizyixlcoc
+        compendiumSource: Compendium.pf1.items.Item.pzoofblizyixlcoc
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Silversheen
       system:
@@ -243,7 +268,7 @@ system:
     sitIOP5Yl449GrO6:
       _id: sitIOP5Yl449GrO6
       _stats:
-        compendiumSource: Compendium.pf1.items.vqwyugaticvrbzhn
+        compendiumSource: Compendium.pf1.items.Item.vqwyugaticvrbzhn
       img: icons/commodities/flowers/lily-white.webp
       name: Garlic
       system:

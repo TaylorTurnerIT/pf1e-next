@@ -16,7 +16,7 @@ system:
     75V6g53wDWtG50uT:
       _id: 75V6g53wDWtG50uT
       _stats:
-        compendiumSource: Compendium.pf1.items.jzu5QqK20bW9gkN1
+        compendiumSource: Compendium.pf1.items.Item.jzu5QqK20bW9gkN1
       img: icons/tools/cooking/fork-steel-tan.webp
       name: Fork
       system:
@@ -33,7 +33,7 @@ system:
     B5gFNbiUqEKlkI3d:
       _id: B5gFNbiUqEKlkI3d
       _stats:
-        compendiumSource: Compendium.pf1.items.fASUzJozDXZldwNT
+        compendiumSource: Compendium.pf1.items.Item.fASUzJozDXZldwNT
       img: icons/containers/kitchenware/bowl-clay-brown.webp
       name: Bowl
       system:
@@ -50,7 +50,7 @@ system:
     G0t7OoDwQXQgSuli:
       _id: G0t7OoDwQXQgSuli
       _stats:
-        compendiumSource: Compendium.pf1.items.GZtAdQ7gJlCe9z64
+        compendiumSource: Compendium.pf1.items.Item.GZtAdQ7gJlCe9z64
       img: icons/tools/cooking/knife-chef-steel-brown.webp
       name: Knife
       system:
@@ -69,7 +69,7 @@ system:
     HrXDTu0yJArUbpYe:
       _id: HrXDTu0yJArUbpYe
       _stats:
-        compendiumSource: Compendium.pf1.items.tVkpdPfIJomoFjUl
+        compendiumSource: Compendium.pf1.items.Item.tVkpdPfIJomoFjUl
       img: icons/consumables/meat/plate-hock-bone-pink.webp
       name: Plate
       system:
@@ -86,7 +86,7 @@ system:
     ssTkq1uXfAO6KeFH:
       _id: ssTkq1uXfAO6KeFH
       _stats:
-        compendiumSource: Compendium.pf1.items.QqdYeaj0M8e5FWWK
+        compendiumSource: Compendium.pf1.items.Item.QqdYeaj0M8e5FWWK
       img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
       name: Cup
       system:
@@ -102,7 +102,7 @@ system:
     wPKymHrQQpgJ2oYO:
       _id: wPKymHrQQpgJ2oYO
       _stats:
-        compendiumSource: Compendium.pf1.items.Asg5Ek4CFqb80P7C
+        compendiumSource: Compendium.pf1.items.Item.Asg5Ek4CFqb80P7C
       img: icons/tools/cooking/soup-ladle.webp
       name: Spoon
       system:

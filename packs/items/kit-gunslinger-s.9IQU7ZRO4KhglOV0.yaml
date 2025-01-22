@@ -12,7 +12,7 @@ system:
     46tZEtKhioYYe9eR:
       _id: 46tZEtKhioYYe9eR
       _stats:
-        compendiumSource: Compendium.pf1.items.etmrlhlbyoahuunz
+        compendiumSource: Compendium.pf1.items.Item.etmrlhlbyoahuunz
       img: icons/containers/ammunition/bullets-belt.webp
       name: Gunsmith's Kit
       system:
@@ -38,7 +38,7 @@ system:
     5XUiijYNKWIGuK38:
       _id: 5XUiijYNKWIGuK38
       _stats:
-        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+        compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -59,7 +59,7 @@ system:
     5qtfOpwiHld0tlCj:
       _id: 5qtfOpwiHld0tlCj
       _stats:
-        compendiumSource: Compendium.pf1.items.ygmrcisvftnvjyob
+        compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -70,7 +70,7 @@ system:
               unchained:
                 cost: 3
                 type: action
-            name: Light torch
+            name: Light any fire
         description:
           value: >-
             <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
@@ -82,15 +82,15 @@ system:
         price: 1
         sources:
           - id: PZO1123
-            pages: '56'
+            pages: 56, 64
           - id: PZO1110
-            pages: '158'
+            pages: 155, 158
         subType: adventuring
       type: loot
     G6Wo9aP75lOACiar:
       _id: G6Wo9aP75lOACiar
       _stats:
-        compendiumSource: Compendium.pf1.items.yMoclCylbCRKyaZF
+        compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -127,7 +127,7 @@ system:
     LM2y0zmbNS6quR93:
       _id: LM2y0zmbNS6quR93
       _stats:
-        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
+        compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -139,6 +139,7 @@ system:
                 cost: 3
                 type: action
             name: Enlight (using flint and steal)
+            tag: ignite
           - _id: KNOoanyFVJlRjrdg
             ability:
               attack: str
@@ -149,7 +150,7 @@ system:
               type: attack
               unchained:
                 type: attack
-            attackBonus: '-2[improvised weapon]'
+            attackBonus: '-2[Improvised Weapon]'
             damage:
               parts:
                 - formula: sizeRoll(1, 3, @size)
@@ -163,6 +164,13 @@ system:
             name: Attack
             uses:
               autoDeductChargesCost: '0'
+          - _id: shc8HOmsOaDPbFKX
+            activation:
+              type: nonaction
+              unchained:
+                type: nonaction
+            name: Extinguish
+            tag: extinguish
         description:
           value: >-
             <p>A torch burns for 1 hour, shedding normal light in a 20-foot
@@ -178,21 +186,61 @@ system:
           base: 10
         price: 0.01
         quantity: 10
+        scriptCalls:
+          - _id: X6fUtOgays06HuzF
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn on light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "ignite") return;
+
+              const light = token.document.light;
+
+              // Set lamp light as Foundry light configuration
+              const flameAnimation = {
+                type: "flame",
+                speed: 2,
+                intensity: 1,
+              };
+              const lightSource = {
+                bright: 20,
+                dim: 40,
+                color: "#fcba03",
+                alpha: 0.3,
+                angle: 360,
+                animation: {...flameAnimation},
+              };
+
+              token.document.update({light: {...lightSource}});
+          - _id: B7q2csNBZkQnLMYQ
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn off light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "extinguish") return;
+
+              // Lights off as it comes from Foundry default
+              const lightOff = new foundry.data.LightData().toObject();
+              token.document.update({light: {...lightOff}});
         sources:
           - id: PZO1123
-            pages: '58'
+            pages: 58, 74
           - id: PZO1110
-            pages: '158'
+            pages: 157, 158
         subType: adventuring
-        uses:
-          per: single
         weight:
           value: 1
       type: loot
     S7NWX1S8aAQQSgSn:
       _id: S7NWX1S8aAQQSgSn
       _stats:
-        compendiumSource: Compendium.pf1.items.Ueae6c2qqJJGpncA
+        compendiumSource: Compendium.pf1.items.Item.Ueae6c2qqJJGpncA
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -316,7 +364,7 @@ system:
     SaSJnfHHNMGdz9Gq:
       _id: SaSJnfHHNMGdz9Gq
       _stats:
-        compendiumSource: Compendium.pf1.items.qlmtnppwxkubqyhp
+        compendiumSource: Compendium.pf1.items.Item.qlmtnppwxkubqyhp
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -330,9 +378,9 @@ system:
         price: 1
         sources:
           - id: PZO1123
-            pages: '58'
+            pages: 58, 70
           - id: PZO1110
-            pages: '158'
+            pages: 157, 158
         subType: adventuring
         weight:
           value: 10
@@ -340,7 +388,7 @@ system:
     WMAhtRNPyv5dJCd7:
       _id: WMAhtRNPyv5dJCd7
       _stats:
-        compendiumSource: Compendium.pf1.items.habofoapdifirevm
+        compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -367,9 +415,9 @@ system:
     ZP1Si8BPywuAuAUA:
       _id: ZP1Si8BPywuAuAUA
       _stats:
-        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
+        compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
-      name: Rations, Trail
+      name: Trail Rations
       system:
         actions:
           - _id: VdYbDgVtRRoWmGoA
@@ -404,7 +452,7 @@ system:
     co9R8e8NvNurnDwQ:
       _id: co9R8e8NvNurnDwQ
       _stats:
-        compendiumSource: Compendium.pf1.items.iegwwsarycqwoezj
+        compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -432,7 +480,7 @@ system:
     iMDFGr7R5zInp2Au:
       _id: iMDFGr7R5zInp2Au
       _stats:
-        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
+        compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -462,7 +510,7 @@ system:
     jfQAYJE1A50HsUU2:
       _id: jfQAYJE1A50HsUU2
       _stats:
-        compendiumSource: Compendium.pf1.items.PtMcbl9zBVnwn0mA
+        compendiumSource: Compendium.pf1.items.Item.PtMcbl9zBVnwn0mA
       img: icons/containers/ammunition/powder-horn-leather.webp
       name: Powder horn
       system:

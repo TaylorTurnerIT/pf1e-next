@@ -12,7 +12,7 @@ system:
     1yrz5fBludeDIVzZ:
       _id: 1yrz5fBludeDIVzZ
       _stats:
-        compendiumSource: Compendium.pf1.items.snfogneawzopfzzl
+        compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -24,6 +24,7 @@ system:
                 cost: 3
                 type: action
             name: Enlight (using flint and steal)
+            tag: ignite
           - _id: KNOoanyFVJlRjrdg
             ability:
               attack: str
@@ -34,7 +35,7 @@ system:
               type: attack
               unchained:
                 type: attack
-            attackBonus: '-2[improvised weapon]'
+            attackBonus: '-2[Improvised Weapon]'
             damage:
               parts:
                 - formula: sizeRoll(1, 3, @size)
@@ -48,6 +49,13 @@ system:
             name: Attack
             uses:
               autoDeductChargesCost: '0'
+          - _id: shc8HOmsOaDPbFKX
+            activation:
+              type: nonaction
+              unchained:
+                type: nonaction
+            name: Extinguish
+            tag: extinguish
         description:
           value: >-
             <p>A torch burns for 1 hour, shedding normal light in a 20-foot
@@ -63,14 +71,54 @@ system:
           base: 10
         price: 0.01
         quantity: 10
+        scriptCalls:
+          - _id: X6fUtOgays06HuzF
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn on light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "ignite") return;
+
+              const light = token.document.light;
+
+              // Set lamp light as Foundry light configuration
+              const flameAnimation = {
+                type: "flame",
+                speed: 2,
+                intensity: 1,
+              };
+              const lightSource = {
+                bright: 20,
+                dim: 40,
+                color: "#fcba03",
+                alpha: 0.3,
+                angle: 360,
+                animation: {...flameAnimation},
+              };
+
+              token.document.update({light: {...lightSource}});
+          - _id: B7q2csNBZkQnLMYQ
+            category: use
+            hidden: false
+            img: icons/svg/dice-target.svg
+            name: Turn off light
+            type: script
+            value: |-
+              if (!token) return;
+              if (action.tag !== "extinguish") return;
+
+              // Lights off as it comes from Foundry default
+              const lightOff = new foundry.data.LightData().toObject();
+              token.document.update({light: {...lightOff}});
         sources:
           - id: PZO1123
-            pages: '58'
+            pages: 58, 74
           - id: PZO1110
-            pages: '158'
+            pages: 157, 158
         subType: adventuring
-        uses:
-          per: single
         weight:
           value: 1
       type: loot
@@ -140,7 +188,7 @@ system:
     DoJpwVrx5tEhViAH:
       _id: DoJpwVrx5tEhViAH
       _stats:
-        compendiumSource: Compendium.pf1.items.bsztkhkrhgmsbqpt
+        compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -170,9 +218,9 @@ system:
     IwhhoRHT4Rdrppxn:
       _id: IwhhoRHT4Rdrppxn
       _stats:
-        compendiumSource: Compendium.pf1.items.manvtbznrwjmnrua
+        compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
       img: systems/pf1/icons/items/inventory/meat.jpg
-      name: Rations, Trail
+      name: Trail Rations
       system:
         actions:
           - _id: VdYbDgVtRRoWmGoA
@@ -380,7 +428,7 @@ system:
               unchained:
                 cost: 3
                 type: action
-            name: Light torch
+            name: Light any fire
         description:
           value: >-
             <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
@@ -392,15 +440,15 @@ system:
         price: 1
         sources:
           - id: PZO1123
-            pages: '56'
+            pages: 56, 64
           - id: PZO1110
-            pages: '158'
+            pages: 155, 158
         subType: adventuring
       type: loot
     wqO8CPWPykVGlAEX:
       _id: wqO8CPWPykVGlAEX
       _stats:
-        compendiumSource: Compendium.pf1.items.lSCPUK5Ea6R0t4fz
+        compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
