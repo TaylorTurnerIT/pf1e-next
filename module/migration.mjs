@@ -1015,11 +1015,11 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateEquipmentCategories(itemData, updateData);
   _migrateSpellDescriptors(itemData, updateData);
   _migrateItemTraits(itemData, updateData);
+  _migrateRaceItemCreatureType(itemData, updateData);
   _migrateItemChangeFlags(itemData, updateData);
   _migrateItemMaterials(itemData, updateData);
   _migrateSpellSubschool(itemData, updateData);
   _migrateItemDefaultAmmo(itemData, updateData);
-  _migrateCreatureType(itemData, updateData);
   _migrateItemDurability(itemData, updateData);
   _migrateItemHeld(itemData, updateData);
   _migrateItemUnusedData(itemData, updateData);
@@ -1772,28 +1772,25 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
   updateData["flags.pf1.-=defaultAmmo"] = null;
 }
 
-function _migrateCreatureType(itemData, updateData) {
+function _migrateRaceItemCreatureType(itemData, updateData) {
   if (itemData.type !== "race") return;
 
   if (itemData.system.creatureType) {
-    updateData["system.creatureTypes"] = { value: [itemData.system.creatureType] };
+    if (!itemData.system.creatureTypes?.length) updateData["system.creatureTypes"] = [itemData.system.creatureType];
     updateData["system.-=creatureType"] = null;
   }
 
   if (itemData.system.subTypes) {
-    const subTypeData = {
-      value: [],
-      custom: [],
-    };
+    const subtypes = [];
     for (const subType of itemData.system.subTypes) {
       const lowerCaseKey = subType.charAt(0).toLowerCase() + subType.slice(1).replace(" ", "");
-      if (pf1.config.creatureSubtypes[lowerCaseKey]) {
-        subTypeData.value.push(lowerCaseKey);
+      if (lowerCaseKey in pf1.config.creatureSubtypes) {
+        subtypes.push(lowerCaseKey);
       } else {
-        subTypeData.custom.push(subType);
+        subtypes.push(subType);
       }
     }
-    updateData["system.creatureSubtypes"] = subTypeData;
+    if (!itemData.system.creatureSubtypes?.length) updateData["system.creatureSubtypes"] = subtypes;
     updateData["system.-=subTypes"] = null;
   }
 }
@@ -3102,10 +3099,10 @@ function _migrateActorTraits(actor, updateData) {
 }
 
 /**
- * @param item
+ * @param itemData
  * @param updateData
  */
-function _migrateItemTraits(item, updateData) {
+function _migrateItemTraits(itemData, updateData) {
   const keys = [
     "armorProf",
     "descriptors",
@@ -3118,7 +3115,7 @@ function _migrateItemTraits(item, updateData) {
   ];
 
   for (const key of keys) {
-    const trait = item.system?.[key];
+    const trait = itemData.system?.[key];
     if (!trait) continue; // Missing
     if (Array.isArray(trait)) continue; // Already in final format
 
