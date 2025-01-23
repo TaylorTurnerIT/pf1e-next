@@ -138,6 +138,7 @@ export default [
         TooltipManager: "readonly",
         showdown: "readonly",
         Tour: "readonly",
+        ProseMirror: "readonly",
       },
 
       ecmaVersion: 2022,

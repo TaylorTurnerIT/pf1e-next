@@ -451,14 +451,39 @@
     /* ----------------------------------------- */
 
     div[data-tab="description"][data-group="primary"] {
-      nav {
-        flex: 0;
-      }
-
-      .description-container {
+      // Fix editor size being odd for item sheet descriptions
+      section.description-body {
         flex: 1;
-        //height: 100%;
-        overflow: hidden auto;
+
+        display: flex;
+        flex-flow: column nowrap;
+
+        .description-content {
+          //min-height: 10em;
+          flex: 1;
+          overflow: hidden;
+
+          &.identified-description {
+            flex: 4;
+          }
+
+          display: flex;
+          flex-flow: column nowrap;
+
+          .editor {
+            min-height: 10em;
+
+            // Increase size when editor is active
+            &.prosemirror {
+              min-height: 16em;
+              flex: 4;
+            }
+          }
+
+          &:has(.editor.prosemirror) {
+            overflow: unset;
+          }
+        }
       }
     }
 

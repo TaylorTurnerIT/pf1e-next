@@ -39,7 +39,8 @@
     {{!-- Notes Tab --}}
     <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
       <div class="primary-content">
-        <prose-mirror name="system.details.notes.value" value="{{system.details.notes.value}}" {{#if _editorState.system.details.notes.value}}toggled{{/if}}>{{{notesHTML}}}</prose-mirror>
+        {{editor notesHTML target="system.details.notes.value" toggle=_editorState.system.details.notes.value button=_editorState.system.details.notes.value engine="prosemirror"}}
+        <!-- prose-mirror name="system.details.notes.value" value="{{system.details.notes.value}}" {{#if _editorState.system.details.notes.value}}toggled{{/if}}>{{{notesHTML}}}</prose-mirror -->
       </div>
 
       {{#if magicItems}}

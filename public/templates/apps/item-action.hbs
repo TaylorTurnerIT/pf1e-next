@@ -24,7 +24,8 @@
         <label>{{localize "PF1.Tag"}}</label>
         <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
       </div>
-      <prose-mirror name="description" value="{{data.description}}" {{#if _editorState.description}}toggled{{/if}}>{{{descriptionHTML}}}</prose-mirror>
+      {{editor descriptionHTML target="description" button=_editorState.description engine="prosemirror"}}
+      <!--prose-mirror name="description" value="{{data.description}}" {{#if _editorState.description}}toggled{{/if}}>{{{descriptionHTML}}}</prose-mirror-->
     </div>
 
     {{!-- Action Activation --}}

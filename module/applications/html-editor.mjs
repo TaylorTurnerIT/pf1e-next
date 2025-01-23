@@ -19,6 +19,7 @@ export class HTMLEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
   /** @override */
   static DEFAULT_OPTIONS = {
+    tag: "form",
     classes: ["pf1-v2", "html-editor"],
     window: {
       minimizable: false,
@@ -54,6 +55,7 @@ export class HTMLEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       content: foundry.utils.getProperty(this.document, this.options.path),
       path: this.options.path,
       editable: this.isEditable,
+      field: new foundry.data.fields.HTMLField(),
     };
   }
 

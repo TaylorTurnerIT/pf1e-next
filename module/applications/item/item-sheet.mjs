@@ -53,7 +53,7 @@ export class ItemSheetPF extends ItemSheet {
 
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
-      width: 620,
+      width: 800,
       classes: ["pf1", "sheet", "item"],
       scrollY: [".tab", ".buff-flags", ".editor-content"],
       dragDrop: [

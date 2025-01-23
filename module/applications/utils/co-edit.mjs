@@ -39,6 +39,16 @@ export function saveEditState(sheet, options) {
   sheet._activeEdits = {};
 
   // Save active editor data
+  // Save {{editor}} state
+  for (const [path, editor] of Object.entries(sheet.editors)) {
+    if (!editor.active) {
+      delete sheet._activeEdits[path];
+    } else {
+      sheet._activeEdits[path] = ProseMirror.dom.serializeString(editor.instance.view.state.doc.content);
+    }
+  }
+  // Save <prose-mirror> state, for whenever it works correctly
+  /*
   const formData = new FormDataExtended(sheet.form).object;
   for (const path of paths) {
     if (isUpdate && foundry.utils.hasProperty(options.renderData, path)) continue;
@@ -48,6 +58,7 @@ export function saveEditState(sheet, options) {
       sheet.element[0].classList.add("stale-data");
     }
   }
+  */
 }
 
 /**
@@ -78,6 +89,10 @@ export function restoreEditState(sheet, context) {
       foundry.utils.setProperty(context, path, text);
       foundry.utils.setProperty(editorToggledState, path, false);
       console.debug("PF1 | Restored interrupted edit state to", path);
+
+      // Mark {{editor}} as changed
+      const editor = sheet.editors[path];
+      if (editor) editor.changed = true;
     }
     delete sheet._activeEdits[path];
   }
