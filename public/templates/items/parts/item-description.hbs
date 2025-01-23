@@ -1,14 +1,18 @@
 <div class="tab description{{#if @root.showIdentified}} identified{{/if}}" data-group="primary" data-tab="description">
   <section class="description-body">
+    {{#if showBothDescriptions}}
     <div class="unidentified-description description-content">
       <h3 class="form-header">{{localize "PF1.Unidentified"}}</h3>
       {{editor descriptionHTML.unidentified target="system.description.unidentified" toggle=_editorState.system.description.unidentified button=_editorState.system.description.unidentified engine="prosemirror"}}
       <!-- prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" {{#if _editorState.system.description.unidentified}}toggled{{/if}}>{{{descriptionHTML.unidentified}}}</prose-mirror -->
     </div>
+    {{/if}}
 
     {{#if showIdentified}}
     <div class="identified-description description-content">
+      {{#if showBothDescriptions}}
       <h3 class="form-header">{{localize "PF1.Identified"}}</h3>
+      {{/if}}
       {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror"}}
       <!-- prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror -->
     </div>
