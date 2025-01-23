@@ -7,7 +7,7 @@ name: Critical Mastery
 system:
   contextNotes:
     - target: effect
-      text: 'Critical Mastery: apply to effects to your critical hits.'
+      text: Apply two effects to your critical hits.
   description:
     value: >-
       <p><em>Your critical hits cause two additional

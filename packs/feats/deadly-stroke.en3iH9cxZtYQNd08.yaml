@@ -8,12 +8,12 @@ system:
   contextNotes:
     - target: meleeWeapon
       text: >-
-        Deadly Stroke: against a stunned or flat-footed opponent, deal double
-        damage plus [[1]] Con bleed.
+        Against a stunned or flat-footed opponent, deal double damage plus [[1]]
+        Con bleed.
     - target: rangedWeapon
       text: >-
-        Deadly Stroke: against a stunned or flat-footed opponent, deal double
-        damage plus [[1]] Con bleed.
+        Against a stunned or flat-footed opponent, deal double damage plus [[1]]
+        Con bleed.
   description:
     value: >-
       <p><em>With a well-placed strike, you can bring a swift and painful end to

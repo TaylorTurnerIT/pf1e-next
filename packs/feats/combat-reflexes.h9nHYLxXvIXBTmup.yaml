@@ -15,7 +15,7 @@ system:
       name: Use
   contextNotes:
     - target: attack
-      text: 'Combat Reflexes: [[@resources.feat_combatReflexes.value]] AoO available.'
+      text: '[[@resources.feat_combatReflexes.value]] AoO available.'
   description:
     instructions: <p>Spend 1 charge after use. Charges tracks total AoOs.</p>
     value: >-

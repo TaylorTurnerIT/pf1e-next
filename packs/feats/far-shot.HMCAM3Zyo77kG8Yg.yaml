@@ -7,7 +7,7 @@ name: Far Shot
 system:
   contextNotes:
     - target: rangedWeapon
-      text: 'Far Shot: decrease ranged penalties by half.'
+      text: Decrease ranged penalties by half.
   description:
     value: >-
       <p><em>You are more accurate at longer

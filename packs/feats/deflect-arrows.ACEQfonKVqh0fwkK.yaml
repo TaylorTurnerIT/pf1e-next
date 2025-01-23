@@ -15,8 +15,8 @@ system:
   contextNotes:
     - target: ac
       text: >-
-        Deflect Arrows: avoid one ranged attack per round. You must have at
-        least one free hand.
+        Avoid [[1]] ranged attack per round. You must have at least one free
+        hand.
   description:
     value: >-
       <p><em>You can knock arrows and other projectiles off course, preventing

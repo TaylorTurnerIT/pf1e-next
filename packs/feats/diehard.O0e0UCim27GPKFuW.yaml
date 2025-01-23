@@ -7,7 +7,7 @@ name: Diehard
 system:
   contextNotes:
     - target: conChecks
-      text: 'Diehard: you automatically stabilize.'
+      text: You automatically stabilize.
   description:
     value: >-
       <p><em>You are especially hard to kill. Not only do your wounds

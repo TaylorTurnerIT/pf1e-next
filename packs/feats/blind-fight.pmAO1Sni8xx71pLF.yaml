@@ -7,11 +7,9 @@ name: Blind-Fight
 system:
   contextNotes:
     - target: attack
-      text: 'Blind-Fight: reroll miss chances for concealment'
+      text: Reroll miss chances for concealment
     - target: ac
-      text: >-
-        Blind-Fight: invisible attacker gets no advantages related to hitting
-        you in melee
+      text: Invisible attacker gets no advantages related to hitting you in melee
   description:
     value: >-
       <p><em>You are skilled at attacking opponents that you cannot clearly

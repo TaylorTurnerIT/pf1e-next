@@ -8,8 +8,8 @@ system:
   contextNotes:
     - target: attack
       text: >-
-        Catch Off-Guard: unarmed opponents are flat-footed against any attacks
-        you make with an improvised melee weapon.
+        Unarmed opponents are flat-footed against any attacks you make with an
+        improvised melee weapon.
   description:
     value: >-
       <p><em>Foes are surprised by your skilled use of unorthodox and improvised
