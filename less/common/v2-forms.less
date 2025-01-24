@@ -113,23 +113,26 @@
       }
     }
 
-    :is(button, .button) {
+    .switch .button {
       background: var(--pf1-v2-background-input);
       color: var(--pf1-v2-text);
-      border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-input);
-      font-family: var(--pf1-v2-font-button);
-      font-variant: var(--pf1-v2-font-button-variant);
-      transition:
-        background-color 0.5s,
-        border-color 0.5s,
-        color 0.5s;
+      border: 1px solid var(--button-border-color);
       border-radius: var(--pf1-v2-border-radius);
       cursor: pointer;
+      padding: 0 0.5rem;
 
-      &:is(:hover, :active, :focus) {
+      &:is(:active, :focus) {
         border-color: var(--pf1-v2-border-primary);
         box-shadow: unset;
         outline: var(--pf1-v2-border-width) solid var(--pf1-v2-border-primary);
+      }
+
+      // Match Foundry's hover style
+      &:hover {
+        background: var(--button-hover-background-color);
+        color: var(--button-hover-text-color);
+        border-color: var(--button-hover-border-color);
+        transition: background-color 0.5s, border-color 0.5s;
       }
 
       &:is(:disabled, .disabled) {
@@ -137,15 +140,16 @@
         background: var(--pf1-v2-background-fade-15);
         color: var(--pf1-v2-text-muted);
       }
+    }
 
-      &.icon-button {
-        padding: 0.5rem;
+    .entry-control button.icon-button {
+      padding: 0.5rem;
 
-        > i {
-          margin-right: unset;
-        }
+      > i {
+        margin-right: unset;
       }
     }
+
 
     .radio {
       display: flex;

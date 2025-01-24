@@ -63,5 +63,14 @@
       width: unset;
       margin: 0;
     }
+
+    code {
+      // Monospace fonts are generally larger than normal fonts
+      font-size: var(--font-size-12);
+    }
+
+    :is(h2, h3, h4) code {
+      font-size: inherit;
+    }
   }
 }
