@@ -29,8 +29,7 @@ export const registerItemWeightTests = () => {
         const acid = await fetchPackEntryData("pf1.items", "Acid");
         const pack = game.packs.get("pf1.items");
         items.worldAcid = await game.items.importFromCompendium(pack, acid.id);
-        const embeddedDocs = await actor.createEmbeddedDocuments("Item", acid.toObject());
-        items.embeddedAcid = embeddedDocs[0];
+        items.embeddedAcid = await Item.implementation.create(acid.toObject(), { parent: actor });
 
         settingUnits = game.settings.get("pf1", "units");
         settingWeightUnits = game.settings.get("pf1", "weightUnits");
