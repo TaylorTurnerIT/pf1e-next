@@ -27,7 +27,7 @@
  * @param {FormApplication} sheet
  * @param {object} options
  */
-export function saveEditState(sheet, options) {
+export function saveEditState(sheet, options = {}) {
   if (!sheet.form || !sheet.rendered) return;
 
   const paths = sheet.constructor.EDIT_TRACKING;
