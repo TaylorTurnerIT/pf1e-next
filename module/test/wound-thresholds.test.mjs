@@ -24,10 +24,11 @@ export function registerWoundThresholdsTests() {
         // Backup & Adjust settings
         const h = game.settings.get("pf1", "healthConfig");
         hpCfgOrig = h.toObject();
+
         if (h.variants.pc.useWoundThresholds !== 1) {
           const cfg = h.toObject();
-          cfg.variants.pc.useWoundsAndVigor = false;
-          cfg.variants.pc.useWoundThresholds = 1;
+          cfg.pc.rules.useWoundsAndVigor = false;
+          cfg.pc.rules.useWoundThresholds = 1;
           await game.settings.set("pf1", "healthConfig", cfg);
         }
 
@@ -68,8 +69,8 @@ export function registerWoundThresholdsTests() {
       it("Rule configuration", function () {
         const h = game.settings.get("pf1", "healthConfig");
 
-        expect(h.variants.pc.useWoundsAndVigor, "Wounds & Vigor is disabled").to.be.false;
-        expect(h.variants.pc.useWoundThresholds, "Wound Thresholds set to normal").to.equal(1);
+        expect(h.pc.rules.useWoundsAndVigor, "Wounds & Vigor is disabled").to.be.false;
+        expect(h.pc.rules.useWoundThresholds, "Wound Thresholds set to normal").to.equal(1);
       });
 
       // Make sure actor is correctly initialized
@@ -88,8 +89,9 @@ export function registerWoundThresholdsTests() {
       // Things affected by WT
       describe("Actor baseline confirmation", function () {
         it("Attack modifier of +2", async function () {
-          const atk = await actor.rollAttack({ ability: "str", chatMessage: false, skipDialog: true });
-          const roll = atk.attacks[0].chatAttack.attack;
+          const usage = await actor.rollAttack({ ability: "str", chatMessage: false, skipDialog: true });
+          console.log(usage);
+          const roll = usage.shared.attacks[0].chatAttack.attack;
           const mod = roll.total - roll.d20.total; // get modifier
           expect(mod).to.equal(2);
         });
@@ -142,8 +144,8 @@ export function registerWoundThresholdsTests() {
 
         describe("Afflictions", function () {
           it("Attack modifier of +2 down to -1", async function () {
-            const atk = await actor.rollAttack({ ability: "str", chatMessage: false, skipDialog: true });
-            const roll = atk.attacks[0].chatAttack.attack;
+            const usage = await actor.rollAttack({ ability: "str", chatMessage: false, skipDialog: true });
+            const roll = usage.shared.attacks[0].chatAttack.attack;
             const mod = roll.total - roll.d20.total; // get modifier
             expect(mod).to.equal(2 + critMod);
           });
