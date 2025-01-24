@@ -23,11 +23,15 @@ export const registerActorBasicTests = () => {
         actor = await createTestActor({});
         shared.actor = actor;
       });
+
       after(async () => {
         await actor.delete();
 
+        // Ensure deletion happens for valid targets no matter if the tests return something else
+        const msgIds = messages.filter((msg) => msg instanceof ChatMessagePF).map((msg) => msg.id);
+
         // Clean messages
-        ChatMessage.implementation.deleteDocuments(messages.map((o) => o.id));
+        ChatMessage.implementation.deleteDocuments(msgIds);
       });
 
       describe("ActorPF basic rolls", function () {
@@ -66,7 +70,8 @@ export const registerActorBasicTests = () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
-              msg = await actor.rollAttack({ skipDialog: true });
+              const usage = await actor.rollAttack({ skipDialog: true });
+              msg = usage.shared.message;
               messages.push(msg);
             });
 
@@ -88,7 +93,8 @@ export const registerActorBasicTests = () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
-              msg = await actor.rollAttack({ maneuver: true, skipDialog: true });
+              const usage = await actor.rollAttack({ maneuver: true, skipDialog: true });
+              msg = usage.shared.message;
               messages.push(msg);
             });
 
@@ -181,8 +187,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", function () {
-              expect(msg?.system?.category).to.equal("skill");
-              expect(msg?.system?.subject).to.equal("per");
+              expect(msg.system.subject.skill).to.equal("per");
             });
           });
 
@@ -204,22 +209,21 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", function () {
-              expect(msg?.system?.category).to.equal("skill");
-              expect(msg?.system?.subject).to.equal("crf.crf1");
+              expect(msg.system.subject.skill).to.equal("crf.crf1");
             });
           });
 
           describe("with ACP and ranks and class skill", function () {
             /** @type {ChatMessagePF} */
-            let roll;
+            let msg;
             /** @type {Item} */
             const items = [];
             before(async () => {
               items.push(await addCompendiumItemToActor(actor, "pf1.armors-and-shields", "Full Plate"));
               items.push(await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest"));
               await actor.update({ "system.skills.clm.rank": 3 });
-              roll = await actor.rollSkill("clm", { skipDialog: true });
-              messages.push(roll);
+              msg = await actor.rollSkill("clm", { skipDialog: true });
+              messages.push(msg);
             });
             after(async () => {
               await actor.deleteEmbeddedDocuments(
@@ -230,18 +234,17 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct formula", function () {
-              expect(roll.rolls[0].formula).to.equal(
-                "1d20 + 1[Strength] + 3[Skill Ranks] + 3[Class Skill] +  - 6[Armor Check Penalty]"
+              expect(msg.rolls[0].formula).to.equal(
+                "1d20 + 1[Strength] + 3[Skill Ranks] + 3[Class Skill] - 6[Armor Check Penalty]"
               );
             });
 
             it("should be a ChatMessage", function () {
-              expect(roll).to.be.instanceOf(ChatMessagePF);
+              expect(msg).to.be.instanceOf(ChatMessagePF);
             });
 
             it("should have the correct subject", function () {
-              expect(roll?.system?.category).to.equal("skill");
-              expect(roll?.system?.subject).to.equal("clm");
+              expect(msg.system.subject.skill).to.equal("clm");
             });
           });
         });
