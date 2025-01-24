@@ -57,10 +57,10 @@ export const registerContainerItemTests = () => {
         });
 
         it("should be able to be added to an actor", function () {
-          expect(items.container instanceof CONFIG.Item.documentClasses.container).to.be.true;
+          expect(items.container).to.be.instanceOf(CONFIG.Item.documentClasses.container);
         });
         it("should have an empty 'items' collection", function () {
-          expect(items.container.items instanceof Collection).to.be.true;
+          expect(items.container.items).to.be.instanceOf(Collection);
           expect(items.container.items.contents.length).to.equal(0);
         });
         it("should add no weight to actor", function () {
@@ -68,7 +68,7 @@ export const registerContainerItemTests = () => {
         });
         it("should render a sheet", async function () {
           await items.container.sheet._render(true);
-          expect(items.container.sheet.rendered).to.be.true;
+          expect(items.container.sheet.rendered, "sheet is rendered").to.be.true;
           items.container.sheet.close({ submit: false });
         });
       });
@@ -100,7 +100,7 @@ export const registerContainerItemTests = () => {
 
             it("should be able to be added to the container", function () {
               expect(items.container.items.contents.length).to.equal(1);
-              expect(items.alchemistsFire instanceof CONFIG.Item.documentClasses.weapon).to.be.true;
+              expect(items.alchemistsFire).to.be.instanceOf(CONFIG.Item.documentClasses.weapon);
             });
             it("should add to the container's weight", function () {
               expect(items.container.system.weight.total).to.equal(10);
@@ -122,12 +122,13 @@ export const registerContainerItemTests = () => {
             describe("should be usable from inside the container and", function () {
               let msg;
               before(async () => {
-                msg = await items.alchemistsFire.use({ skipDialog: true, options: { measureTemplate: false } });
+                const usage = await items.alchemistsFire.use({ skipDialog: true, options: { measureTemplate: false } });
+                msg = usage.shared.message;
                 messages.push(msg);
               });
 
               it("create a message", function () {
-                expect(msg instanceof ChatMessage.implementation).to.be.true;
+                expect(msg).to.be.instanceOf(ChatMessage.implementation);
               });
               it("have the right formula", function () {
                 expect(msg.system.rolls.attacks[0].attack.formula).to.equal("1d20 + 2[Dexterity]");
