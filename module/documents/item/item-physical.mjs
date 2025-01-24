@@ -79,7 +79,7 @@ export class ItemPhysicalPF extends ItemPF {
     }
 
     // No HP defined, old or new
-    if (data.system.hp?.base === undefined && data.system.hp?.max === undefined) {
+    if (data.system?.hp?.base === undefined && data.system?.hp?.max === undefined) {
       extraData["system.hp.base"] = 10;
     }
 
