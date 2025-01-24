@@ -1,4 +1,4 @@
-const ignorePaths = [/^sheetSections\./, /^currency\.(standard|base)$/];
+const ignorePaths = [/^sheetSections\./, /^currency\.(standard|base)$/, /^extraAttacks\..*attackName$/];
 
 /**
  * `pf1.config` tests
@@ -36,7 +36,7 @@ export function registerConfigTests() {
 
         it("Valid translations", function () {
           // Ignore paths, these include mostly internal IDs.
-          const ignore = [
+          const ignoreForTranslation = [
             /buffTargets\..*category$/,
             /contextNoteTargets\..*category$/,
             /^classCasterType\./,
@@ -47,6 +47,8 @@ export function registerConfigTests() {
             /measureTemplateTypes\./, // Foundry doesn't provide translations for these
             /sizeChart\./,
             /^sheetSections\./, // gives false positives for raw item data
+            /^feedback\.deltas/, // Only colors
+            /^hauntTemplates/, // Only UUIDs
           ];
 
           const sysi18n = new Set(Object.values(foundry.utils.flattenObject(game.i18n.translations)));
@@ -56,20 +58,20 @@ export function registerConfigTests() {
 
             if (value.length === 0) return false;
 
-            if (ignore.some((re) => re.test(path))) return false;
+            if (ignoreForTranslation.some((re) => re.test(path))) return false;
 
             // Catch paths
             if (/\/.*\.\w+$/.test(value)) return false;
 
             try {
-              if (fromUuidSync(value)) return false;
+              if (foundry.utils.parseUuid(value)) return false;
             } catch {
               return false; // Embedded document link
             }
 
             // Assume strings that can be parsed as formulas are not i18n strings
             try {
-              Roll.defaultImplementation.create(value).evaluateSync({ maximize: true });
+              Roll.defaultImplementation.parse(value);
               return false;
             } catch {
               /* nop */
