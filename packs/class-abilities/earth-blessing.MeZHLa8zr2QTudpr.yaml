@@ -29,5 +29,6 @@ system:
       pages: '65'
   subType: classFeat
   tags:
+    - Blessing
     - Earth Domain
 type: feat

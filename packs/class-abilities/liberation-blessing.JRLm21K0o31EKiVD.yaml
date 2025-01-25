@@ -27,5 +27,6 @@ system:
       pages: '66'
   subType: classFeat
   tags:
+    - Blessing
     - Liberation Domain
 type: feat

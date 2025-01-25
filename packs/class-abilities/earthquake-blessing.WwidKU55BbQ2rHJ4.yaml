@@ -30,6 +30,7 @@ system:
       pages: '97'
   subType: classFeat
   tags:
+    - Blessing
     - Earth Domain
     - Disaster Blessing
 type: feat

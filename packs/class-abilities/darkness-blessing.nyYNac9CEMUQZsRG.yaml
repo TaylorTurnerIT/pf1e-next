@@ -27,5 +27,6 @@ system:
       pages: '65'
   subType: classFeat
   tags:
+    - Blessing
     - Darkness Domain
 type: feat

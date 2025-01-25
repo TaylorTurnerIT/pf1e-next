@@ -30,6 +30,7 @@ system:
       pages: '97'
   subType: classFeat
   tags:
+    - Blessing
     - Air Domain
     - Disaster Blessing
 type: feat

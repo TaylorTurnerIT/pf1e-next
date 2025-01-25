@@ -32,5 +32,6 @@ system:
       pages: '63'
   subType: classFeat
   tags:
+    - Blessing
     - Animal Domain
 type: feat

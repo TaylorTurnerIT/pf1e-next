@@ -30,5 +30,6 @@ system:
       pages: '63'
   subType: classFeat
   tags:
+    - Blessing
     - Air Domain
 type: feat

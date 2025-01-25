@@ -32,5 +32,6 @@ system:
       pages: '14'
   subType: classFeat
   tags:
+    - Blessing
     - Godclaw Domain
 type: feat

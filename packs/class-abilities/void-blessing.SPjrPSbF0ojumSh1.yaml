@@ -35,5 +35,6 @@ system:
       pages: '25'
   subType: classFeat
   tags:
+    - Blessing
     - Void Domain
 type: feat

@@ -36,5 +36,6 @@ system:
       pages: '64'
   subType: classFeat
   tags:
+    - Blessing
     - Artifice Domain
 type: feat

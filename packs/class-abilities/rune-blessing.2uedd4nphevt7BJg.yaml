@@ -33,5 +33,6 @@ system:
       pages: '67'
   subType: classFeat
   tags:
+    - Blessing
     - Rune Domain
 type: feat

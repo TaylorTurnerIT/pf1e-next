@@ -29,5 +29,6 @@ system:
       pages: '68'
   subType: classFeat
   tags:
+    - Blessing
     - Strength Domain
 type: feat

@@ -32,5 +32,6 @@ system:
       pages: '68'
   subType: classFeat
   tags:
+    - Blessing
     - Travel Domain
 type: feat

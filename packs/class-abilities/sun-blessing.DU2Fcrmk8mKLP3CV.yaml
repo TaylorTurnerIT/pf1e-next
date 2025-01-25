@@ -30,5 +30,6 @@ system:
       pages: '68'
   subType: classFeat
   tags:
+    - Blessing
     - Sun Domain
 type: feat

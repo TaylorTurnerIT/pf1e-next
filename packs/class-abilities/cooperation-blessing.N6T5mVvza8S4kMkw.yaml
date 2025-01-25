@@ -37,5 +37,6 @@ system:
       pages: '13'
   subType: classFeat
   tags:
+    - Blessing
     - Cooperation Subdomain
 type: feat

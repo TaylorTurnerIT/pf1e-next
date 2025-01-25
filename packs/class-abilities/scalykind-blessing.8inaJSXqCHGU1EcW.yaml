@@ -32,5 +32,6 @@ system:
       pages: '25'
   subType: classFeat
   tags:
+    - Blessing
     - Scalykind Domain
 type: feat

@@ -28,5 +28,6 @@ system:
       pages: '65'
   subType: classFeat
   tags:
+    - Blessing
     - Glory Domain
 type: feat

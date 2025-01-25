@@ -34,5 +34,6 @@ system:
       pages: '13'
   subType: classFeat
   tags:
+    - Blessing
     - Resurrection Subdomain
 type: feat

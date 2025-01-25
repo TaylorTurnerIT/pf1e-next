@@ -29,5 +29,6 @@ system:
       pages: '67'
   subType: classFeat
   tags:
+    - Blessing
     - Nobility Domain
 type: feat

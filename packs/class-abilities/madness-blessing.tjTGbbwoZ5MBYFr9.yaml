@@ -32,5 +32,6 @@ system:
       pages: '66'
   subType: classFeat
   tags:
+    - Blessing
     - Madness Domain
 type: feat

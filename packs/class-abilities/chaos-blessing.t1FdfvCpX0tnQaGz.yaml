@@ -34,5 +34,6 @@ system:
       pages: '64'
   subType: classFeat
   tags:
+    - Blessing
     - Chaos Domain
 type: feat

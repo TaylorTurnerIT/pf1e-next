@@ -30,5 +30,6 @@ system:
       pages: '67'
   subType: classFeat
   tags:
+    - Blessing
     - Repose Domain
 type: feat

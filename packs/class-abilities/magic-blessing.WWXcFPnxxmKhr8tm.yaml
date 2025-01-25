@@ -36,5 +36,6 @@ system:
       pages: '67'
   subType: classFeat
   tags:
+    - Blessing
     - Magic Domain
 type: feat

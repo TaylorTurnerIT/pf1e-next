@@ -31,5 +31,6 @@ system:
       pages: '68'
   subType: classFeat
   tags:
+    - Blessing
     - War Domain
 type: feat

@@ -32,5 +32,6 @@ system:
       pages: '13'
   subType: classFeat
   tags:
+    - Blessing
     - Restoration Subdomain
 type: feat

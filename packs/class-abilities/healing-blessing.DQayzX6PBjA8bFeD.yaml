@@ -27,5 +27,6 @@ system:
       pages: '66'
   subType: classFeat
   tags:
+    - Blessing
     - Healing Domain
 type: feat

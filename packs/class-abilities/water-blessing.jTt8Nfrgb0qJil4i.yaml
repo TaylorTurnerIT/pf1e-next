@@ -28,5 +28,6 @@ system:
       pages: '68'
   subType: classFeat
   tags:
+    - Blessing
     - Water Domain
 type: feat

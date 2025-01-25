@@ -34,5 +34,6 @@ system:
       pages: '66'
   subType: classFeat
   tags:
+    - Blessing
     - Law Domain
 type: feat

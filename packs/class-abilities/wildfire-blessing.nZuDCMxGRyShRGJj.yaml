@@ -32,6 +32,7 @@ system:
       pages: '97'
   subType: classFeat
   tags:
+    - Blessing
     - Fire Domain
     - Disaster Blessing
 type: feat

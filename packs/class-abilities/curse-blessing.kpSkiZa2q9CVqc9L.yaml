@@ -34,5 +34,6 @@ system:
       pages: '22'
   subType: classFeat
   tags:
+    - Blessing
     - Curse Domain
 type: feat

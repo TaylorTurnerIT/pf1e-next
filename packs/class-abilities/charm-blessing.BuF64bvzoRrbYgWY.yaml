@@ -31,5 +31,6 @@ system:
       pages: '64'
   subType: classFeat
   tags:
+    - Blessing
     - Charm Domain
 type: feat
