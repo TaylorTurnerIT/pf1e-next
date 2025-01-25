@@ -35,5 +35,6 @@ system:
       pages: '35'
   subType: classFeat
   tags:
+    - Domain
     - Plains Domain
 type: feat

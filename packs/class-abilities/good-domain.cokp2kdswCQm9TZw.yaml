@@ -45,5 +45,6 @@ system:
       pages: '44'
   subType: classFeat
   tags:
+    - Domain
     - Good Domain
 type: feat

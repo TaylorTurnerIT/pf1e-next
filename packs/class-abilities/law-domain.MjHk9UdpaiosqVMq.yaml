@@ -51,5 +51,6 @@ system:
       - uuid: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
   subType: classFeat
   tags:
+    - Domain
     - Law Domain
 type: feat

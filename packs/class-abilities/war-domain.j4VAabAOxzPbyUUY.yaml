@@ -46,5 +46,6 @@ system:
       pages: '48'
   subType: classFeat
   tags:
+    - Domain
     - War Domain
 type: feat

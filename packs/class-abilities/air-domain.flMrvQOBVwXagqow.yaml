@@ -47,5 +47,6 @@ system:
       pages: '41'
   subType: classFeat
   tags:
+    - Domain
     - Air Domain
 type: feat

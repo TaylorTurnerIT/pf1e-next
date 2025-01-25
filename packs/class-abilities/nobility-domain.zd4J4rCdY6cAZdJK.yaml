@@ -43,5 +43,6 @@ system:
       pages: '46'
   subType: classFeat
   tags:
+    - Domain
     - Nobility Domain
 type: feat

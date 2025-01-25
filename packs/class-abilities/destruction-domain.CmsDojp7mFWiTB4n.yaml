@@ -42,5 +42,6 @@ system:
       pages: '43'
   subType: classFeat
   tags:
+    - Domain
     - Destruction Domain
 type: feat

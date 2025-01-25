@@ -42,5 +42,6 @@ system:
       pages: '36'
   subType: classFeat
   tags:
+    - Domain
     - Wolf Domain
 type: feat

@@ -38,5 +38,6 @@ system:
       pages: '35'
   subType: classFeat
   tags:
+    - Domain
     - Vermin Domain
 type: feat

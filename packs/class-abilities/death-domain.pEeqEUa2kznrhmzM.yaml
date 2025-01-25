@@ -56,5 +56,6 @@ system:
       pages: '42'
   subType: classFeat
   tags:
+    - Domain
     - Death Domain
 type: feat

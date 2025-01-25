@@ -39,5 +39,6 @@ system:
       pages: '35'
   subType: classFeat
   tags:
+    - Domain
     - Ruins Domain
 type: feat

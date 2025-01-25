@@ -44,5 +44,6 @@ system:
       pages: '42'
   subType: classFeat
   tags:
+    - Domain
     - Charm Domain
 type: feat

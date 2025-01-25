@@ -46,5 +46,6 @@ system:
       pages: '6'
   subType: classFeat
   tags:
+    - Domain
     - Plane of Air Domain
 type: feat

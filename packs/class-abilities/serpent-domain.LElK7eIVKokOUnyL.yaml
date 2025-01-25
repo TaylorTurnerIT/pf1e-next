@@ -43,5 +43,6 @@ system:
       pages: '35'
   subType: classFeat
   tags:
+    - Domain
     - Serpent Domain
 type: feat

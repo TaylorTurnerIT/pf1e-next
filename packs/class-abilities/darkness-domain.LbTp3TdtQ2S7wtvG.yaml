@@ -54,5 +54,6 @@ system:
       pages: '42'
   subType: classFeat
   tags:
+    - Domain
     - Darkness Domain
 type: feat

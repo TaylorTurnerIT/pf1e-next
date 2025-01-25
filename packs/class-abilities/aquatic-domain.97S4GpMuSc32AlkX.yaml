@@ -42,5 +42,6 @@ system:
       pages: '33'
   subType: classFeat
   tags:
+    - Domain
     - Aquatic Domain
 type: feat

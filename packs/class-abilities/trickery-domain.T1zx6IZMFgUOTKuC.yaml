@@ -51,5 +51,6 @@ system:
       pages: '48'
   subType: classFeat
   tags:
+    - Domain
     - Trickery Domain
 type: feat

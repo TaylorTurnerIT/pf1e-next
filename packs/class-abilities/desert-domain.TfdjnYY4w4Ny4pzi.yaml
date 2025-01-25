@@ -41,5 +41,6 @@ system:
       pages: '34'
   subType: classFeat
   tags:
+    - Domain
     - Desert Domain
 type: feat

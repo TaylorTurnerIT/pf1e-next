@@ -42,5 +42,6 @@ system:
       pages: '46'
   subType: classFeat
   tags:
+    - Domain
     - Erosion Domain
 type: feat

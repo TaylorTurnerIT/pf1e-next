@@ -34,5 +34,6 @@ system:
       pages: '33'
   subType: classFeat
   tags:
+    - Domain
     - Cave Domain
 type: feat

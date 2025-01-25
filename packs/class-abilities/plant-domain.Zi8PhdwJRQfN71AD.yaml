@@ -48,5 +48,6 @@ system:
       pages: '46'
   subType: classFeat
   tags:
+    - Domain
     - Plant Domain
 type: feat

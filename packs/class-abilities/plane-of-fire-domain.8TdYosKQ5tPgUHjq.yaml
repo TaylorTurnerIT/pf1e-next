@@ -44,5 +44,6 @@ system:
       pages: '7'
   subType: classFeat
   tags:
+    - Domain
     - Plane of Fire Domain
 type: feat

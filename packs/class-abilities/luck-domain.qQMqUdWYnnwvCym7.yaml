@@ -43,5 +43,6 @@ system:
       pages: '45'
   subType: classFeat
   tags:
+    - Domain
     - Luck Domain
 type: feat

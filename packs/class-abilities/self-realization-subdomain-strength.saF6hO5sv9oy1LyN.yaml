@@ -48,5 +48,6 @@ system:
       pages: '26'
   subType: classFeat
   tags:
+    - Subdomain
     - Self-Realization Subdomain
 type: feat

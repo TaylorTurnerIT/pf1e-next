@@ -53,5 +53,6 @@ system:
       pages: '46'
   subType: classFeat
   tags:
+    - Domain
     - Protection Domain
 type: feat

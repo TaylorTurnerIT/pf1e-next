@@ -46,5 +46,6 @@ system:
       pages: '47'
   subType: classFeat
   tags:
+    - Domain
     - Sun Domain
 type: feat

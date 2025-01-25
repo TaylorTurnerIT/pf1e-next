@@ -45,5 +45,6 @@ system:
       pages: '88'
   subType: classFeat
   tags:
+    - Subdomain
     - Cloud Subdomain
 type: feat

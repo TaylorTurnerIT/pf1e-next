@@ -46,5 +46,6 @@ system:
       pages: '43'
   subType: classFeat
   tags:
+    - Domain
     - Earth Domain
 type: feat

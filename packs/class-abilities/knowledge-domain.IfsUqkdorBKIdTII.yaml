@@ -57,5 +57,6 @@ system:
       pages: '45'
   subType: classFeat
   tags:
+    - Domain
     - Knowledge Domain
 type: feat

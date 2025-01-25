@@ -39,5 +39,6 @@ system:
       pages: '96'
   subType: classFeat
   tags:
+    - Subdomain
     - Revolution Subdomain
 type: feat

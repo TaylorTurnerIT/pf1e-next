@@ -48,5 +48,6 @@ system:
       pages: '48'
   subType: classFeat
   tags:
+    - Domain
     - Weather Domain
 type: feat

@@ -49,5 +49,6 @@ system:
       pages: '41'
   subType: classFeat
   tags:
+    - Domain
     - Animal Domain
 type: feat

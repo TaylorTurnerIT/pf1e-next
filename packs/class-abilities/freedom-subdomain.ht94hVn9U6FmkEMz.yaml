@@ -44,5 +44,6 @@ system:
       pages: '91'
   subType: classFeat
   tags:
+    - Subdomain
     - Freedom Subdomain
 type: feat

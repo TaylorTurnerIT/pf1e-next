@@ -53,5 +53,6 @@ system:
       pages: '182'
   subType: classFeat
   tags:
+    - Domain
     - Void Domain
 type: feat

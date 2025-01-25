@@ -50,5 +50,6 @@ system:
       pages: '46'
   subType: classFeat
   tags:
+    - Domain
     - Repose Domain
 type: feat

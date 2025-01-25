@@ -48,5 +48,6 @@ system:
       pages: '45'
   subType: classFeat
   tags:
+    - Domain
     - Madness Domain
 type: feat

@@ -44,5 +44,6 @@ system:
       pages: '45'
   subType: classFeat
   tags:
+    - Domain
     - The Uskbond Domain
 type: feat

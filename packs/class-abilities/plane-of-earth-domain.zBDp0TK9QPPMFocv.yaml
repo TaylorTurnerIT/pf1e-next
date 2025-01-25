@@ -39,5 +39,6 @@ system:
       pages: '6'
   subType: classFeat
   tags:
+    - Domain
     - Plane of Earth Domain
 type: feat

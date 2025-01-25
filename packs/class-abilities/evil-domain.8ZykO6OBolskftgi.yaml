@@ -53,5 +53,6 @@ system:
       pages: '43'
   subType: classFeat
   tags:
+    - Domain
     - Evil Domain
 type: feat

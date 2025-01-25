@@ -42,5 +42,6 @@ system:
       pages: '35'
   subType: classFeat
   tags:
+    - Domain
     - Swamp Domain
 type: feat

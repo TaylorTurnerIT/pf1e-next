@@ -42,5 +42,6 @@ system:
       pages: '97'
   subType: classFeat
   tags:
+    - Subdomain
     - Wind Subdomain
 type: feat

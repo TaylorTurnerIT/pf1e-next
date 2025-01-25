@@ -49,5 +49,6 @@ system:
       pages: '47'
   subType: classFeat
   tags:
+    - Domain
     - Strength Domain
 type: feat

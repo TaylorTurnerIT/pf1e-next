@@ -50,5 +50,6 @@ system:
       pages: '24'
   subType: classFeat
   tags:
+    - Subdomain
     - Lightning Subdomain
 type: feat

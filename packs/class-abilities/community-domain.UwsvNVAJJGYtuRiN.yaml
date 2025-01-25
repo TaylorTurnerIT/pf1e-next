@@ -48,5 +48,6 @@ system:
       pages: '42'
   subType: classFeat
   tags:
+    - Domain
     - Community Domain
 type: feat

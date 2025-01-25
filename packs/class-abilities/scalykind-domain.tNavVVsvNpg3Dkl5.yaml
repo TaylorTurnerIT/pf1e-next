@@ -48,5 +48,6 @@ system:
       pages: '181'
   subType: classFeat
   tags:
+    - Domain
     - Scalykind Domain
 type: feat

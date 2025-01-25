@@ -51,5 +51,6 @@ system:
       pages: '42'
   subType: classFeat
   tags:
+    - Domain
     - Chaos Domain
 type: feat

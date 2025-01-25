@@ -37,5 +37,6 @@ system:
       pages: '24'
   subType: classFeat
   tags:
+    - Domain
     - Crocodile Domain
 type: feat
