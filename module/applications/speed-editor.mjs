@@ -55,13 +55,14 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
 
     speeds.flyManeuverability = itemData.speeds.flyManeuverability || "average";
 
+    const isMetric = pf1.utils.getDistanceSystem() === "metric";
+
     return {
       speeds,
       item: this.document,
       system: itemData,
-      units: game.i18n.localize(
-        pf1.utils.getDistanceSystem() === "imperial" ? "PF1.Distance.ftShort" : "PF1.Distance.mShort"
-      ),
+      units: game.i18n.localize(isMetric ? "PF1.Distance.mShort" : "PF1.Distance.ftShort"),
+      step: isMetric ? 1.5 : 5,
       flyManeuverability: {
         clumsy: "PF1.Movement.FlyManeuverability.Quality.clumsy",
         poor: "PF1.Movement.FlyManeuverability.Quality.poor",
