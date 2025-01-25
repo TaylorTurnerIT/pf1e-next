@@ -541,10 +541,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   }
 
   static pruneData(data) {
-    // Cleanup: Following are never meant to be stored
-    delete data.value;
-    delete data.continuous;
-
     // Null priority is pointless
     if (data.priority === null) delete data.priority;
 
@@ -552,5 +548,15 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     for (const [key, value] of Object.entries(data)) {
       if (value === undefined) delete data[key];
     }
+  }
+
+  toObject(source, prune) {
+    const data = super.toObject(source, prune);
+
+    // Cleanup: Following are never meant to be stored
+    delete data.value;
+    delete data.continuous;
+
+    return data;
   }
 }
