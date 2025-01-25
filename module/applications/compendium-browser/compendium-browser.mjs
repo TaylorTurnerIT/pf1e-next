@@ -289,6 +289,7 @@ export class CompendiumBrowser extends Application {
       featType: "FeatTypeFilter",
       lootType: "MiscItemTypeFilter",
       equipmentType: "EquipmentTypeFilter",
+      tags: "TagFilter",
     };
 
     for (const [filterId, choices] of Object.entries(this.#filterQueue)) {

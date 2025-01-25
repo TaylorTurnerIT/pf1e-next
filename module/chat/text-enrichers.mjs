@@ -323,7 +323,8 @@ export function setElementOptions(el, options) {
   if (!options) return;
   for (const option of options.split(";")) {
     const [key, value] = option.split("=", 2);
-    el.dataset[key] = value ?? true;
+    if (el.dataset[key]) el.dataset[key] += ";" + value;
+    else el.dataset[key] = value ?? true;
   }
 }
 
@@ -560,6 +561,12 @@ export function onBrowse(event, target) {
   // TODO: Find closest browser via Sørensen–Dice coefficient or something.
 
   const browser = pf1.applications.compendiums[category];
+
+  const filters = {};
+
+  filters.tags = target.dataset.tag?.split(";").map((f) => f?.trim());
+  if (filters.tags?.length) browser._queueFilters(filters);
+
   if (browser) browser.render(true, { focus: true });
   else ui.notifications.error(game.i18n.format("PF1.EnrichedText.Errors.BrowserNotFound", { category }));
 }

@@ -68,11 +68,17 @@ Currently only supports raw IDs as they appear in `pf1.applications.compendiums`
 
 Unlike other enrichers, custom label replaces the text entirely.
 
+#### Special Options
+
+- `tag` for a tag to filter by. Can be repeated for multiple tags.
+
 #### Examples
 
-| Input            | Explanation         |
-| :--------------- | :------------------ |
-| `@Browse[feats]` | Open feats browser. |
+| Input                                             | Explanation                                                                                                                    |
+| :------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
+| `@Browse[feats]`                                  | Open feats browser.                                                                                                            |
+| `@Browse[items;tag=Mundane]`                      | Open items browser for mundane items.                                                                                          |
+| `@Browse[feats;tag=Sneak Attack;tag=Ninja Trick]` | Open feats browser for sneak attack talents that are also ninja tricks. Plus is used here since comma is present in some tags. |
 
 ### `@Condition`
 
