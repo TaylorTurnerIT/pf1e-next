@@ -592,10 +592,10 @@ export const sizeChart = /** @type {const} */ ({
  * @type {Record<string,TokenSize>}
  */
 export const tokenSizes = /** @type {const} */ ({
-  fine: { w: 1, h: 1, scale: 0.45 },
-  dim: { w: 1, h: 1, scale: 0.6 },
-  tiny: { w: 1, h: 1, scale: 0.75 },
-  sm: { w: 1, h: 1, scale: 0.9 },
+  fine: { w: 1, h: 1, scale: 0.25 },
+  dim: { w: 1, h: 1, scale: 0.4 },
+  tiny: { w: 1, h: 1, scale: 0.55 },
+  sm: { w: 1, h: 1, scale: 0.75 },
   med: { w: 1, h: 1, scale: 1 },
   lg: { w: 2, h: 2, scale: 1 },
   huge: { w: 3, h: 3, scale: 1 },
