@@ -1313,6 +1313,11 @@ function _migrateActorSpeed(ent, updateData) {
       updateData[`system.${k}.maneuverability`] = "average";
     }
   }
+
+  // Remove bad fly maneuverability entry if it exists
+  if (ent.system.attributes?.speed?.flyManeuverability !== undefined) {
+    updateData["system.attributes.speed.-=flyManeuverability"] = null;
+  }
 }
 
 function _migrateActorSpellbookSlots(ent, updateData) {

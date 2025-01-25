@@ -25,3 +25,8 @@ export const messageVisibility = /** @type {const} */ ({
   blindroll: "PF1.Chat.Visibility.Blind",
   selfroll: "PF1.Chat.Visibility.Self",
 });
+
+/**
+ * Movement speed keys
+ */
+export const movementKeys = /** @type {const} */ (["land", "swim", "fly", "climb", "burrow"]);

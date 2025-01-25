@@ -138,10 +138,10 @@ export class ItemBasePF extends Item {
           // TODO: Make this derived data on the actor instead, eliminating the update.
           if (item.system.speeds) {
             const speedUpdates = {};
-            for (const [key, value] of Object.entries(item.system.speeds ?? {})) {
-              speedUpdates[key] = { base: value };
+            for (const key of pf1.const.movementKeys) {
+              speedUpdates[key] = { base: item.system.speeds[key] ?? null };
             }
-            if (item.system.speeds?.fly > 0) {
+            if (speedUpdates.fly) {
               speedUpdates.fly.maneuverability = item.system.speeds.flyManeuverability || "average";
             }
             const p = actor.update({ "system.attributes.speed": speedUpdates });

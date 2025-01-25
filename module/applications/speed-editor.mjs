@@ -47,11 +47,11 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
     const itemData = this.document.system;
     const speeds = {};
 
-    this.constructor.movementKeys.forEach((key) => {
+    for (const key of pf1.const.movementKeys) {
       let value = itemData.speeds?.[key];
       if (value > 0) value = pf1.utils.convertDistance(value)[0];
       speeds[key] = value;
-    });
+    }
 
     speeds.flyManeuverability = itemData.speeds.flyManeuverability || "average";
 
@@ -87,17 +87,6 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
     let title = `${game.i18n.localize("PF1.Movement.Label")}: ${this.document.name}`;
     if (actor) title += ` — ${actor.name}`;
     return title;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Provide a list of movement speed keys
-   *
-   * @type {string[]}
-   */
-  static get movementKeys() {
-    return ["land", "swim", "fly", "climb", "burrow"];
   }
 
   /* -------------------------------------------- */
