@@ -15,7 +15,9 @@ system:
       <p><em>This creature's hide is tougher than
       most.</em></p><p><strong>Prerequisites</strong>: Natural armor, Con
       13.</p><p><strong>Benefits</strong>: The creature's natural armor bonus
-      increases by +1.</p>
+      increases by +1.</p><p><strong>Special</strong>: A creature can gain this
+      feat multiple times. Each time the creature takes the feat, its natural
+      armor bonus increases by another point.</p>
   sources:
     - id: PZO1112
       pages: '315'
