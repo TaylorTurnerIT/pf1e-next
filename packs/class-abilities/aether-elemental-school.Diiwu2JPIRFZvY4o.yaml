@@ -39,5 +39,6 @@ system:
       pages: '20'
   subType: classFeat
   tags:
+    - Wizard School
     - Aether School
 type: feat

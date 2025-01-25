@@ -42,5 +42,6 @@ system:
       pages: '142'
   subType: classFeat
   tags:
+    - Wizard School
     - Fire School
 type: feat

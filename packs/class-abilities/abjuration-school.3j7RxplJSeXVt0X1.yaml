@@ -35,4 +35,6 @@ system:
     - id: PZO1110
       pages: 79-80
   subType: classFeat
+  tags:
+    - Wizard School
 type: feat

@@ -41,5 +41,6 @@ system:
       pages: '29'
   subType: classFeat
   tags:
+    - Wizard School
     - Void School
 type: feat
