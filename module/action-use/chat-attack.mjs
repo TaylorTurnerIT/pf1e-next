@@ -123,6 +123,8 @@ export class ChatAttack {
     this.hasAttack = true;
     this.notesOnly = false;
 
+    const extraChanges = [];
+
     /** @type {D20RollPF} */
     if (critical === true) {
       if (this.action.critConfirmBonus) {
@@ -134,10 +136,7 @@ export class ChatAttack {
         else extraParts.push(`${critConfirm}[${game.i18n.localize("PF1.CriticalConfirmation")}]`);
       }
 
-      const ccKeys = pf1.documents.actor.changes.getChangeFlat(actor, "critConfirm");
-      for (const ccKey of ccKeys) {
-        actor?.getSourceDetails(ccKey)?.forEach((c) => extraParts.push(`(${c.value})[${c.name}]`));
-      }
+      extraChanges.push(...actor.changes.filter((c) => c.target === "critConfirm"));
 
       // Add conditionals for critical confirmation
       if (conditionalParts["attack.crit"]?.length) extraParts.push(...conditionalParts["attack.crit"]);
@@ -170,6 +169,7 @@ export class ChatAttack {
         data: this.rollData,
         bonus,
         extraParts,
+        extraChanges,
       });
 
       if (critical === true) this.critConfirm = roll;

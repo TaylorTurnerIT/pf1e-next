@@ -1,0 +1,5 @@
+{
+  "message": "Changes targeting critical confirmation would incorrectly stack regardless of bonus type.",
+  "type": "Bug Fixes",
+  "issue": "3757"
+}

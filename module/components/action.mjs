@@ -1300,9 +1300,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {Array<string>} [options.extraParts] - Additional attack parts
    * @param {string} [options.bonus] - Additional attack bonus
    * @param {boolean} [options.primary=true] - Treat as primary natural attack
+   * @param {pf1.components.ItemChange[]} [options.extraChanges] - Additional changes
    * @returns {D20RollPF}
    */
-  async rollAttack({ data = null, extraParts = [], bonus = null, primary = true, ...options } = {}) {
+  async rollAttack({ data = null, extraParts = [], extraChanges = [], bonus = null, primary = true, ...options } = {}) {
     if (typeof options.primaryAttack === "boolean") {
       foundry.utils.logCompatibilityWarning(
         "ItemAttack.rollAttack()'s `primaryAttack` option is deprecated in favor of `primary`",
@@ -1342,6 +1343,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Get relevant changes
     const changes = this.attackSources;
+    changes.push(...extraChanges);
 
     // Add masterwork bonus to changes (if applicable)
     if (["mwak", "rwak", "twak", "mcman", "rcman"].includes(this.actionType) && this.item.system.masterwork) {
