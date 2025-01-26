@@ -170,7 +170,7 @@ export function registerD20RollTests() {
 
           // BUG: Foundry masks message.sound in v12 and onward for some reason. It exists in source data however.
           it("message sound should be the default sound", function () {
-            expect(msg.sound).to.equal(CONFIG.sounds.dice);
+            expect(msg.sound, "message sound").to.equal(CONFIG.sounds.dice);
           });
 
           it("should create a chat message with options", async function () {
@@ -190,7 +190,7 @@ export function registerD20RollTests() {
             expect(message.rolls[0].total).to.equal(17);
             expect(message.whisper).to.include(game.user.id);
             expect(message.system.subject).to.deep.equal({ test: true });
-            expect(message.sound).to.equal(undefined);
+            expect(message.sound, "message sound").to.equal(undefined);
 
             // HTML
             const element = document.createElement("div");
