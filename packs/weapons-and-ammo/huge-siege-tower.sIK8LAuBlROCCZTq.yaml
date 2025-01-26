@@ -48,7 +48,7 @@ system:
       towers have a hardness of 5, and hit points based on their size. A Large
       siege tower has 60 hit points, a Huge one has 240 hit points, a Gargantuan
       one has 640 hit points, and a Colossal one has 1,250 hit
-      points.</p><p></p><h3>Table 3-17: Siege Tower
+      points.</p><h3>Table 3-17: Siege Tower
       Complement</h3><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Soldiers</strong></p></td></tr><tr><td><p>Large</p></td><td><p>5</p></td></tr><tr><td><p>Huge</p></td><td><p>10</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>50</p></td></tr><tr><td><p>Colossal</p></td><td><p>200</p></td></tr></tbody></table>
   hardness: 5
   hp:

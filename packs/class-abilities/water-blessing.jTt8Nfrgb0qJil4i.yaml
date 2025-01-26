@@ -22,7 +22,7 @@ system:
       abilities.</p><p>@UUID[Compendium.pf1.class-abilities.Item.q3rgdQbJwcdB4gNt]{Armor
       of Ice} (major): At 10th level, you can touch any one ally and wreath it
       in freezing mist. This works as fire shield (chill shield only) with a
-      duration 1 minute.</p><p></p>
+      duration 1 minute.</p>
   sources:
     - id: PZO1129
       pages: '68'

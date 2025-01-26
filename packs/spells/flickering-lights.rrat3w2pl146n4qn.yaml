@@ -39,13 +39,13 @@ system:
       darkness</td></tr><tr><td>11-25</td><td>Darkness</td></tr><tr><td>26-50</td><td>Dim
       light</td></tr><tr><td>51-90</td><td>Normal
       light</td></tr><tr><td>91-00</td><td>Bright
-      light</td></tr></tbody></table> Even darkvision can't see through
+      light</td></tr></tbody></table><p>Even darkvision can't see through
       supernatural darkness (as <i>deeper</i> darkness). Bright light affects
       creatures with light blindness or light sensitivity. For the purpose of
       superseding its effects with higher-level light or darkness spells,
       <i>flickering lights</i> counts as a light spell when it increases the
       ambient light level and a darkness spell when it decreases the ambient
-      light level.<p></p>
+      light level.</p>
   descriptors:
     - darkness
     - light

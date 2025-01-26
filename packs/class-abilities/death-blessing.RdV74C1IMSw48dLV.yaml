@@ -27,7 +27,7 @@ system:
       can activate this ability as a swift action upon hitting an opponent with
       a melee attack. These temporary negative levels stack. You gain no benefit
       from imposing these negative levels (such as the temporary hit points
-      undead gain from enervation).</p><p></p>
+      undead gain from enervation).</p>
   sources:
     - id: PZO1129
       pages: '65'

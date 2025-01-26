@@ -39,12 +39,12 @@ system:
       sickened condition ignores the penalties of those conditions for the
       duration of this spell. A target with one of the following conditions is
       treated as having the associated lesser condition for the duration of the
-      spell, as shown by the following table.</p><p></p><table
+      spell, as shown by the following table.</p><table
       border="1"><tbody><tr><th>Condition</th><th>Lesser
-      Condition</th></tr><tr><td>Blinded</td><td>Dazzled</td></tr><tr><td>Exhausted</td><td>Fatigued</td></tr><tr><td>Frightened</td><td>Shaken</td></tr><tr><td>Nauseated</td><td>Sickened</td></tr></tbody></table>
+      Condition</th></tr><tr><td>Blinded</td><td>Dazzled</td></tr><tr><td>Exhausted</td><td>Fatigued</td></tr><tr><td>Frightened</td><td>Shaken</td></tr><tr><td>Nauseated</td><td>Sickened</td></tr></tbody></table><p>
       At the end of the spell's duration, the targets are again subject to the
       appropriate penalties if the original conditions affecting the target are
-      still in effect.<p></p>
+      still in effect.</p>
   learnedAt:
     class:
       cleric: 2

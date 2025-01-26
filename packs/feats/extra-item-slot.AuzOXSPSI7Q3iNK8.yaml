@@ -11,7 +11,7 @@ system:
       of your kind.</em></p><p><strong>Prerequisites</strong>: Non-humanoid body
       shape.</p><p><strong>Benefit</strong>: Choose one magic item slot not
       normally available to creatures with your shape. You can now use magic
-      items in that slot.</p><p></p>
+      items in that slot.</p>
   sources:
     - id: PZO9429
       pages: '18'

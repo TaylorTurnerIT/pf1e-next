@@ -49,10 +49,10 @@ system:
       Plane</td></tr><tr><td>85-90</td><td>Random
       demiplane</td></tr><tr><td>91-95</td><td>Material Plane (random
       world)</td></tr><tr><td>96-100</td><td>GM's
-      choice</td></tr></tbody></table> A creature that is transported by
+      choice</td></tr></tbody></table><p>A creature that is transported by
       <i>Anywhere but Here</i> cannot be affected by a subsequent casting of
       <i>Anywhere but Here</i> for 24 hours afterward (but can be affected
-      normally by other forms of planar travel).<p></p>
+      normally by other forms of planar travel).</p>
   learnedAt:
     class:
       arcanist: 4

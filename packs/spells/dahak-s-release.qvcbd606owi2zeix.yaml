@@ -39,7 +39,7 @@ system:
       d100]]</th><th>Behavior</th></tr><tr><td>1-25</td><td>Target attacks the
       creature nearest to it.</td></tr><tr><td>26-75</td><td>Target attacks its
       nearest ally.</td></tr><tr><td>76-100</td><td>Target always attacks the
-      last creature to attack it.</td></tr></tbody></table> Beginning on its
+      last creature to attack it.</td></tr></tbody></table><p>Beginning on its
       next turn, the target attacks the subject determined by the chart with a
       melee weapon, natural weapon, or supernatural ability that deals damage.
       If necessary, it moves to or charges to the subject in order to make this
@@ -54,7 +54,7 @@ system:
       ends <i>confusion</i> or <i>rage</i> (such as <i>calm</i> emotions) can
       end this spell.  Antipaladins, blood<i>rage</i>rs, clerics, and
       inquisitors who worship Dahak add Dahak's release to their spell lists as
-      a 4th-level spell.<p></p>
+      a 4th-level spell.</p>
   descriptors:
     - draconic
     - evil

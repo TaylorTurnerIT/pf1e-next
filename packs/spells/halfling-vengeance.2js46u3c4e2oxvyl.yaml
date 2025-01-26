@@ -49,7 +49,7 @@ system:
       against attacks made with daggers or slings. </li><li> The attacked foe
       takes a -2 penalty on attacks against creatures smaller than it. </li><li>
       The attacked foe can't take 5-foot steps.  A creature can benefit from
-      only one <i>halfling vengeance</i> spell at a time.</li></ul><p></p>
+      only one <i>halfling vengeance</i> spell at a time.</li></ul>
   learnedAt:
     class:
       antipaladin: 1

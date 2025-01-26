@@ -111,14 +111,14 @@ system:
       the destination plane; otherwise, it is a random hostile
       outsider).</td></tr><tr><td>5</td><td>Creature is affected as
       feeblemind.</td></tr><tr><td>6</td><td>Creature is affected as
-      insanity.</td></tr></tbody></table> Traveling to a different planar
+      insanity.</td></tr></tbody></table><p>Traveling to a different planar
       destination decreases the accuracy of your dream transit. If you exit a
       creature's dream onto a plane different from the plane you started on, you
       end up in a random location on the destination plane.  If the target of
       your <i>dream travel</i> isn't dreaming, you and the other travelers can
       wait on the Dimension of Dreams until that creature begins sleeping. For
       each hour that passes during this wait, each <i>dream travel</i>er must
-      attempt a Will save as if it were traveling to reach another plane.<p></p>
+      attempt a Will save as if it were traveling to reach another plane.</p>
   descriptors:
     - mindAffecting
   learnedAt:

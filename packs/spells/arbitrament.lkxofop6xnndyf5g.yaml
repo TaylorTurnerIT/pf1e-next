@@ -37,12 +37,12 @@ system:
       1</td><td>Sickened, staggered</td></tr><tr><td>Up to caster level -
       5</td><td>Nauseated, sickened, staggered</td></tr><tr><td>Up to caster
       level - 10</td><td>Killed, nauseated, sickened,
-      staggered</td></tr></tbody></table> The effects are concurrent. A creature
-      can attempt a Will save to reduce or negate the effects. If subject to
-      multiple effects, the creature rolls once and applies the result to each
-      effect. <br /><b>Sickened</b>: The creature is sickened for 1d4 rounds
-      (Will negates). <br /><b>Staggered</b>: The creature is staggered for 2d4
-      rounds, or for 1d4 rounds on a successful Will save. <br
+      staggered</td></tr></tbody></table><p>The effects are concurrent. A
+      creature can attempt a Will save to reduce or negate the effects. If
+      subject to multiple effects, the creature rolls once and applies the
+      result to each effect. <br /><b>Sickened</b>: The creature is sickened for
+      1d4 rounds (Will negates). <br /><b>Staggered</b>: The creature is
+      staggered for 2d4 rounds, or for 1d4 rounds on a successful Will save. <br
       /><b>Nauseated</b>: The creature is nauseated for 1d10 minutes, or for 1d4
       rounds on a successful Will save. <br /><b>Killed</b>: Living creatures
       die, and undead creatures are destroyed. On a successful Will save, the
@@ -53,7 +53,7 @@ system:
       (Will negates, at a -4 penalty). Creatures so banished cannot return for
       at least 24 hours. This effect takes place regardless of whether the
       creatures hear the <i>arbitrament</i>.  Creatures whose Hit Dice exceed
-      your caster level are unaffected by <i>arbitrament</i>.<p></p>
+      your caster level are unaffected by <i>arbitrament</i>.</p>
   descriptors:
     - sonic
   learnedAt:

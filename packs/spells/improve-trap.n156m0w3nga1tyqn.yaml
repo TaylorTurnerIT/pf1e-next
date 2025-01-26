@@ -37,7 +37,7 @@ system:
       throw by +2.  To cast this on a trap, you must know that the trap exists
       and its precise location. A trap can only have one improvement from this
       spell at a time. A second casting changes the improvement on the trap, but
-      does not add another improvement.</li></ul><p></p>
+      does not add another improvement.</li></ul>
   learnedAt:
     class:
       antipaladin: 2

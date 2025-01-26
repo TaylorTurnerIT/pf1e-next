@@ -12,8 +12,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.JZlCwRBCgOeFxIk7]{Mesmerist
       trick} class feature.</p><p><strong>Benefit</strong>: You can implant two
       additional mesmerist tricks per day.</p><p><strong>Special</strong>: You
-      can gain Extra Mesmerist Tricks multiple times. Its effects
-      stack.</p><p></p>
+      can gain Extra Mesmerist Tricks multiple times. Its effects stack.</p>
   sources:
     - id: PZO1132
       pages: '133'

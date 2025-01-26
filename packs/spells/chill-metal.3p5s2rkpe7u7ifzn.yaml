@@ -51,12 +51,13 @@ system:
       Damage</th></tr><tr><td>1</td><td>Cold None</td></tr><tr><td>2</td><td>Icy
       1d4 points</td></tr><tr><td>3-5</td><td>Freezing 2d4
       points</td></tr><tr><td>6</td><td>Icy 1d4
-      points</td></tr><tr><td>7</td><td>Cold None</td></tr></tbody></table> Any
-      heat intense enough to damage the creature negates cold damage from the
-      spell (and vice versa) on a point-for-point basis.<p></p><p>Underwater,
-      <i>chill metal</i> deals no damage, but ice immediately forms around the
-      affected metal, making it float if unattended.</p><p><i>Chill metal</i>
-      counters and dispels <i>heat metal</i>.</p>
+      points</td></tr><tr><td>7</td><td>Cold
+      None</td></tr></tbody></table><p>Any heat intense enough to damage the
+      creature negates cold damage from the spell (and vice versa) on a
+      point-for-point basis.</p><p>Underwater, <i>chill metal</i> deals no
+      damage, but ice immediately forms around the affected metal, making it
+      float if unattended.</p><p><i>Chill metal</i> counters and dispels <i>heat
+      metal</i>.</p>
   descriptors:
     - cold
   learnedAt:

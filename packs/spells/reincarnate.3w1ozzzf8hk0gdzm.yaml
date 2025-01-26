@@ -69,11 +69,12 @@ system:
       be reincarnated. The spell can bring back a creature that has died of old
       age.</p><table><tbody><tr><th>d% [[/r
       d100]]</th><th>Incarnation</th><th>Str</th><th>Dex</th><th>Con</th></tr><tr><td>01</td><td>Bugbear</td><td>+4</td><td>+2</td><td>+2</td></tr><tr><td>02-13</td><td>Dwarf</td><td>+0</td><td>+0</td><td>+2</td></tr><tr><td>14-25</td><td>Elf</td><td>+0</td><td>+2</td><td>-2</td></tr><tr><td>26</td><td>Gnoll</td><td>+4</td><td>+0</td><td>+2</td></tr><tr><td>27-38</td><td>Gnome</td><td>-2</td><td>+0</td><td>+2</td></tr><tr><td>39-42</td><td>Goblin</td><td>-2</td><td>+2</td><td>+0</td></tr><tr><td>43-52</td><td>Half-elf</td><td>+0</td><td>+2</td><td>+0</td></tr><tr><td>53-62</td><td>Half-orc</td><td>+2</td><td>+0</td><td>+0</td></tr><tr><td>63-74</td><td>Halfling</td><td>-2</td><td>+2</td><td>+0</td></tr><tr><td>75-89</td><td>Human</td><td>+0</td><td>+0</td><td>+2</td></tr><tr><td>90-93</td><td>Kobold</td><td>-4</td><td>+2</td><td>-2</td></tr><tr><td>94</td><td>Lizardfolk</td><td>+2</td><td>+0</td><td>+2</td></tr><tr><td>95-98</td><td>Orc</td><td>+4</td><td>+0</td><td>+0</td></tr><tr><td>99</td><td>Troglodyte</td><td>+0</td><td>-2</td><td>+4</td></tr><tr><td>100</td><td>Other
-      (GM's choice)</td><td>?</td><td>?</td><td>?</td></tr></tbody></table> The
+      (GM's
+      choice)</td><td>?</td><td>?</td><td>?</td></tr></tbody></table><p>The
       reincarnated creature gains all abilities associated with its new form,
       including forms of movement and speeds, natural armor, natural attacks,
       extraordinary abilities, and the like, but it doesn't automatically speak
-      the language of the new form.<p></p><p>A <i>wish</i> or a <i>miracle</i>
+      the language of the new form.</p><p>A <i>wish</i> or a <i>miracle</i>
       spell can restore a reincarnated character to his or her original
       form.</p>
   effectNotes:

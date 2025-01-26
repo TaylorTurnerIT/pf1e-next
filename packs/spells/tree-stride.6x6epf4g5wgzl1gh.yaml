@@ -41,14 +41,14 @@ system:
       feet</td></tr><tr><td>Elm, linden</td><td>2,000
       feet</td></tr><tr><td>Other deciduous</td><td>1,500
       feet</td></tr><tr><td>Any coniferous</td><td>1,000
-      feet</td></tr></tbody></table> You may move into a tree up to one time per
-      caster level (passing from one tree to another counts only as moving into
-      one tree). The spell lasts until the duration expires or you exit a tree.
-      Each transport is a full-round action.<p></p><p>You can, at your option,
-      remain within a tree without transporting yourself, but you are forced out
-      when the spell ends. If the tree in which you are concealed is chopped
-      down or burned, you are slain if you do not exit before the process is
-      complete.</p>
+      feet</td></tr></tbody></table><p>You may move into a tree up to one time
+      per caster level (passing from one tree to another counts only as moving
+      into one tree). The spell lasts until the duration expires or you exit a
+      tree. Each transport is a full-round action.</p><p>You can, at your
+      option, remain within a tree without transporting yourself, but you are
+      forced out when the spell ends. If the tree in which you are concealed is
+      chopped down or burned, you are slain if you do not exit before the
+      process is complete.</p>
   learnedAt:
     bloodline:
       Fey: 5

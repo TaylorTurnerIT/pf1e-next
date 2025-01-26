@@ -38,7 +38,7 @@ system:
       an ability score (minimum 1). </li><li> -2 penalty on attack rolls or
       saving throws. </li><li> Land speed reduced by 5 feet.  You may also
       invent other effects, but they should be no more powerful than those
-      described above.</li></ul><p></p>
+      described above.</li></ul>
   descriptors:
     - curse
   learnedAt:

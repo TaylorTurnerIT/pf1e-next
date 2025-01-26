@@ -10,7 +10,7 @@ system:
       <p><em>You support your allies and help them recover from crippling
       effects.</em></p><p><strong>Benefit</strong>: When you are adjacent to one
       or more allies who also have this feat, you gain a +1 bonus on saving
-      throws per such ally (maximum +4).</p><p></p>
+      throws per such ally (maximum +4).</p>
   sources:
     - id: PZO1118
       pages: '118'

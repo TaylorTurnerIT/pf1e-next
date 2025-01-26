@@ -23,7 +23,7 @@ system:
       This ability can summon only one animal, regardless of the list used, and
       the creature’s type changes to plant instead of animal. For every 2 levels
       beyond 10th, the level of the summon nature’s ally spell increases by 1,
-      to a maximum of summon nature’s ally IX at 20th level.</p><p></p>
+      to a maximum of summon nature’s ally IX at 20th level.</p>
   sources:
     - id: PZO1129
       pages: '67'

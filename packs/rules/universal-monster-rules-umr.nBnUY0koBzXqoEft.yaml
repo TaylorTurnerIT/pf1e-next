@@ -508,7 +508,7 @@ pages:
         breath weapon (60-ft. cone, 8d6 fire damage, Reflex DC 20 for half,
         usable every 1d4 rounds)</p><p><em>Location</em>: Special Attacks; if
         the breath does more than just deal damage, it also appears under
-        Special Abilities with its own entry.</p><p></p>
+        Special Abilities with its own entry.</p>
       format: 1
     title:
       level: 1
@@ -2164,7 +2164,7 @@ pages:
         reattached wither and die normally.</p><p>A creature must have a
         Constitution score to have the regeneration
         ability.</p><p><em>format</em>: regeneration 5 (acid,
-        fire)</p><p><em>Location</em>: hp.</p><p></p>
+        fire)</p><p><em>Location</em>: hp.</p>
       format: 1
     title:
       level: 1

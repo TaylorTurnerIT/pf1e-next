@@ -41,7 +41,7 @@ system:
       to AC, and 2d8 temporary hit points. These temporary hit points disappear
       at the end of the spell's duration. </li></ul> When the spell ends, each
       affected creature must succeed at a Will saving throw or take 1d4 points
-      of Intelligence drain and 1d4 points of Charisma damage.<p></p>
+      of Intelligence drain and 1d4 points of Charisma damage.</p>
   descriptors:
     - mindAffecting
   learnedAt:

@@ -13,7 +13,7 @@ system:
       class feature.</p><p><strong>Benefit</strong>: You gain one additional
       rage power. You must meet all of the prerequisites for this rage
       power.</p><p><strong>Special</strong>: You can gain Extra Rage Power
-      multiple times.</p><p></p>
+      multiple times.</p>
   sources:
     - id: PZO1115
       pages: '160'

@@ -42,13 +42,13 @@ system:
       gp</td></tr><tr><td><i>Read magic</i></td><td>9th</td><td>2,500
       gp</td></tr><tr><td><i>See invisibility</i></td><td>10th</td><td>5,000
       gp</td></tr><tr><td><i>Tongues</i></td><td>11th</td><td>7,500
-      gp</td></tr></tbody></table> You cannot cast these spells on other
+      gp</td></tr></tbody></table><p>You cannot cast these spells on other
       creatures. This application of <i>permanency</i> can be dispelled only by
-      a caster of higher level than you were when you cast the
-      spell.<p></p><p>In addition to personal use, <i>permanency</i> can be used
-      to make the following spells permanent on yourself, another creature, or
-      an object (as appropriate).</p><table><tbody><tr><th>Spell</th><th>Minimum
-      Caster Level</th><th>GP Cost</th></tr><tr><td><i>Enlarge
+      a caster of higher level than you were when you cast the spell.</p><p>In
+      addition to personal use, <i>permanency</i> can be used to make the
+      following spells permanent on yourself, another creature, or an object (as
+      appropriate).</p><table><tbody><tr><th>Spell</th><th>Minimum Caster
+      Level</th><th>GP Cost</th></tr><tr><td><i>Enlarge
       person</i></td><td>9th</td><td>2,500 gp</td></tr><tr><td><i>Magic
       fang</i></td><td>9th</td><td>2,500 gp</td></tr><tr><td><i>Magic fang,
       greater</i></td><td>11th</td><td>7,500 gp</td></tr><tr><td><i>Reduce
@@ -88,9 +88,9 @@ system:
       Fire</i></td><td>12th</td><td>10,000 gp</td></tr><tr><td><i>Wall of
       Force</i></td><td>13th</td><td>12,500
       gp</td></tr><tr><td><i>Web</i></td><td>10th</td><td>5,000
-      gp</td></tr></tbody></table> Spells cast on other targets are vulnerable
+      gp</td></tr></tbody></table><p>Spells cast on other targets are vulnerable
       to <i>dispel magic</i> as normal. The GM may allow other spells to be made
-      permanent.<p></p>
+      permanent.</p>
   learnedAt:
     class:
       arcanist: 5

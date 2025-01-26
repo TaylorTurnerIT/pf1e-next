@@ -12,7 +12,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.7gHiZBNHjwefbBLI]{Bomb} class
       feature.</p><p><strong>Benefit</strong>: You can throw two additional
       bombs per day.</p><p><strong>Special</strong>: You can gain Extra Bombs
-      multiple times. Its effects stack.</p><p></p>
+      multiple times. Its effects stack.</p>
   sources:
     - id: PZO1115
       pages: '159'

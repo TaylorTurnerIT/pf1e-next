@@ -41,7 +41,7 @@ system:
       of Undead</th><th>Touch Spells Infused</th></tr><tr><td>5 or
       lower</td><td>One 1st-level spell</td></tr><tr><td>6-10</td><td>One or two
       1st-level spells</td></tr><tr><td>11 or higher</td><td>One or two
-      1st-level spells and one 2nd-level spell</td></tr></tbody></table> Once
+      1st-level spells and one 2nd-level spell</td></tr></tbody></table><p>Once
       you cast <i>infuse decay</i>, you can't prepare a new 4th-level spell to
       replace it (see <i>imbue with spell ability</i> on page 299 of the
       <i>Pathfinder RPG Core Rulebook</i> for further details). The infused
@@ -52,7 +52,7 @@ system:
       spell to trigger if it has more than one infused spell. A nonintelligent
       undead triggers a random spell when it hits with a natural weapon. Only
       one spell can be triggered per round, regardless of the number of attacks
-      the undead makes.<p></p>
+      the undead makes.</p>
   descriptors:
     - evil
   learnedAt:

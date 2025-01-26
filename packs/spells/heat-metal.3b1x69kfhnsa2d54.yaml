@@ -52,12 +52,12 @@ system:
       Damage</th></tr><tr><td>1</td><td>Warm None</td></tr><tr><td>2</td><td>Hot
       1d4 points</td></tr><tr><td>3-5</td><td>Searing 2d4
       points</td></tr><tr><td>6</td><td>Hot 1d4
-      points</td></tr><tr><td>7</td><td>Warm None</td></tr></tbody></table> Any
-      cold intense enough to damage the creature negates fire damage from the
-      spell (and vice versa) on a point-for-point basis.<p></p><p>If cast
-      underwater, <i>heat metal</i> deals half damage and boils the surrounding
-      water.</p><p><i>Heat metal</i> counters and dispels <i>chill
-      metal</i>.</p>
+      points</td></tr><tr><td>7</td><td>Warm
+      None</td></tr></tbody></table><p>Any cold intense enough to damage the
+      creature negates fire damage from the spell (and vice versa) on a
+      point-for-point basis.</p><p>If cast underwater, <i>heat metal</i> deals
+      half damage and boils the surrounding water.</p><p><i>Heat metal</i>
+      counters and dispels <i>chill metal</i>.</p>
   descriptors:
     - fire
   learnedAt:

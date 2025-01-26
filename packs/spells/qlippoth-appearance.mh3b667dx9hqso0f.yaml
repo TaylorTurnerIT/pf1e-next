@@ -43,7 +43,7 @@ system:
       </li><li> The affected creature is paralyzed with revulsion for 1 round.
       </li><li> The affected creature is sickened with disgust for 1d6 rounds.
       </li><li> The affected creature takes 1d6 points of nonlethal damage as
-      its senses are overwhelmed.</li></ul><p></p>
+      its senses are overwhelmed.</li></ul>
   descriptors:
     - mindAffecting
   learnedAt:

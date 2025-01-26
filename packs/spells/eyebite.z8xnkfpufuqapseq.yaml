@@ -36,7 +36,7 @@ system:
       </p><table><tbody><tr><th>hd</th><th>Effect</th></tr><tr><td>10 or
       more</td><td>Sickened</td></tr><tr><td>5-9</td><td>Panicked,
       sickened</td></tr><tr><td>4 or less</td><td>Comatose, panicked,
-      sickened</td></tr></tbody></table> The effects are cumulative and
+      sickened</td></tr></tbody></table><p>The effects are cumulative and
       concurrent. <i>Sickened:</i> Sudden pain and fever sweeps over the
       subject's body. A creature affected by this spell remains sickened for 10
       minutes per caster level. The effects cannot be negated by a <i>remove
@@ -49,7 +49,7 @@ system:
       During this time, it cannot be awakened by any means short of dispelling
       the effect. This is not a <i>sleep</i> effect, and thus elves are not
       immune to it. You must spend a swift action each round after the first to
-      target a foe.<p></p>
+      target a foe.</p>
   descriptors:
     - emotion
     - pain

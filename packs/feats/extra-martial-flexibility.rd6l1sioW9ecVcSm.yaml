@@ -11,8 +11,7 @@ system:
       fight.</em></p><p><strong>Prerequisites</strong>:
       @UUID[Compendium.pf1.class-abilities.Item.sOwXPOtI5IlEBKwr]{Martial
       flexibility} class feature.</p><p><strong>Benefit</strong>: You can use
-      your martial flexibility ability three additional times per
-      day.</p><p></p>
+      your martial flexibility ability three additional times per day.</p>
   sources:
     - id: PZO1129
       pages: '147'

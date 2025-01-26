@@ -12,7 +12,7 @@ system:
       feature.</p><p><strong>Benefit</strong>: You gain one additional slayer
       talent. You must meet the prerequisites for this slayer
       talent.</p><p><strong>Special</strong>: You can take this feat multiple
-      times. Each time you do, you gain another slayer talent.</p><p></p>
+      times. Each time you do, you gain another slayer talent.</p>
   sources:
     - id: PZO1129
       pages: '147'

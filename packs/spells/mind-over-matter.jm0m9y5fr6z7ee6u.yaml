@@ -31,14 +31,14 @@ system:
     value: >-
       <p>You blur the lines between mind and body, reassigning ability damage or
       drain your target has taken to a corresponding ability score, as per the
-      following table. </p><table border="1"><tbody><tr><th>Physical Ability
+      following table.</p><table border="1"><tbody><tr><th>Physical Ability
       Score</th><th>Mental Ability
-      Score</th></tr><tr><td>Strength</td><td>Intelligence</td></tr><tr><td>Dexterity</td><td>Wisdom</td></tr><tr><td>Constitution</td><td>Charisma</td></tr></tbody></table>
+      Score</th></tr><tr><td>Strength</td><td>Intelligence</td></tr><tr><td>Dexterity</td><td>Wisdom</td></tr><tr><td>Constitution</td><td>Charisma</td></tr></tbody></table><p>
       The transfer of damage can go either way-you can convert Intelligence
       damage to Strength damage and vice versa. You can transfer any number of
       points of damage or drain in a single casting, though only from one
       ability score to the corresponding ability score. You cannot transfer
-      enough ability damage or drain to reduce an ability score to 0.<p></p>
+      enough ability damage or drain to reduce an ability score to 0.</p>
   learnedAt:
     class:
       mesmerist: 2
