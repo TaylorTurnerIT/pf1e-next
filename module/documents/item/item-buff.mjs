@@ -106,7 +106,7 @@ export class ItemBuffPF extends ItemPF {
    */
   async _updateTrackingEffect(changed) {
     // Toggle icon if active state has changed
-    const isActive = changed.system.active;
+    const isActive = changed.system?.active;
     if (isActive === undefined) return;
 
     const oldEffect = this.effect;
