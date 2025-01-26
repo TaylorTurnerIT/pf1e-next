@@ -856,6 +856,15 @@ export class ActionUse {
     // Apply system of units conversion
     dist = pf1.utils.convertDistance(dist)[0];
 
+    // Abort template placement when it exceeds scene size
+    const { distancePixels, width, height } = canvas.scene.dimensions;
+    const maxDist = Math.max(width / distancePixels, height / distancePixels);
+    if (dist > maxDist) {
+      // TODO: Print notification about template placement skipping due to excessive size
+      console.debug("PF1 | Action-Use | Template size exceeds maximum size", { distance: dist, maximum: maxDist });
+      return;
+    }
+
     // Create data object
     const templateData = {
       type: mt.type,
@@ -1640,7 +1649,7 @@ export class ActionUse {
     let measureResult;
     if (shared.useMeasureTemplate && canvas.scene) {
       measureResult = await this.promptMeasureTemplate();
-      if (!measureResult.result) return;
+      if (measureResult && !measureResult.result) return;
     }
 
     await this.getTargets();
