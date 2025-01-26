@@ -1014,7 +1014,7 @@ export class BaseCharacterPF extends ActorPF {
         "system.attributes.cmd.flatFootedTotal",
       ].includes(path)
     ) {
-      sources.push({ name: baseLabel, value: 10 });
+      sources.push({ name: baseLabel, value: 10, enabled: true });
     }
 
     const ablRE = /^system\.abilities\.(?<key>\w+)\.(?<detail>\w+)$/.exec(path);

@@ -1738,6 +1738,9 @@ export class ActorPF extends ActorBasePF {
     const rollData = this.getRollData();
     const changeGrp = this.sourceInfo[path] ?? {};
     const sourceGroups = Object.values(changeGrp);
+
+    const typeBonuses = {};
+
     for (const grp of sourceGroups) {
       for (const src of grp) {
         src.operator ||= "add";
@@ -1761,9 +1764,23 @@ export class ActorPF extends ActorBasePF {
 
           // TODO: Separate source name from item type label
           const label = this.constructor._getSourceLabel(src);
-          sources.push({ name: label.replace(/[[\]]/g, ""), value: srcValue, modifier: src.modifier || null });
+          const info = { name: label.replace(/[[\]]/g, ""), value: srcValue, modifier: src.modifier || null };
+          typeBonuses[src.modifier || "untyped"] ??= [];
+          typeBonuses[src.modifier || "untyped"].push(info);
+          sources.push(info);
         }
       }
+    }
+
+    // Sort and disable entries
+    const stacking = new Set(pf1.config.stackingBonusTypes);
+    for (const [type, entries] of Object.entries(typeBonuses)) {
+      if (stacking.has(type)) continue;
+      entries.sort((a, b) => b.value - a.value);
+      for (const entry of entries) {
+        entry.disabled = entry.value >= 0 || typeof entry.value !== "number";
+      }
+      entries[0].disabled = false;
     }
 
     return sources;
