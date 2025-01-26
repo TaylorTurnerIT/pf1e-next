@@ -3346,6 +3346,16 @@ export const sheetSections = /** @type {const} */ ({
       create: { type: "attack", system: { subType: "item" } },
       sort: 10_000,
     },
+    equipment: {
+      label: "PF1.InventoryEquipment",
+      hideEmpty: true,
+      sort: 10_500,
+    },
+    consumable: {
+      label: "PF1.InventoryConsumables",
+      hideEmpty: true,
+      sort: 10_700,
+    },
     misc: {
       label: "PF1.Subtypes.Item.attack.misc.Plural",
       filters: [{ type: "attack", subTypes: ["misc"] }],

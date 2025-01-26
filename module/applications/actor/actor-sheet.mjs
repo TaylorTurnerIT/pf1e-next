@@ -3810,6 +3810,8 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     // Add secondary references to items in certain sections
+    // Unlike others, these are in addition to the normal locations instead of exclusive
+    // TODO: Refactor this to be controlled by the sections config
     const cweapons = attackSections.find((c) => c.id === "weapon");
     if (cweapons) cweapons.items = items.filter((i) => i.type === "weapon" && i.document.system.showInCombat);
     const cspells = attackSections.find((c) => c.id === "spell");
@@ -3821,6 +3823,11 @@ export class ActorSheetPF extends ActorSheet {
     if (classfeat) classfeat.items = feats.filter((i) => i.subType === "classFeat");
     const racefeat = attackSections.find((c) => c.id === "racial");
     if (racefeat) racefeat.items = feats.filter((i) => i.subType === "racial");
+    const cequipment = attackSections.find((c) => c.id === "equipment");
+    if (cequipment) cequipment.items = items.filter((i) => i.type === "equipment" && i.document.system.showInCombat);
+    const cconsumables = attackSections.find((c) => c.id === "consumable");
+    if (cconsumables)
+      cconsumables.items = items.filter((i) => i.type === "consumable" && i.document.system.showInCombat);
 
     // Hide empty sections if they're marked to be hidden
     attackSections = attackSections.filter((i) => !(i.hideEmpty && !(i.items?.length > 0)));
