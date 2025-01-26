@@ -73,13 +73,22 @@ export const registerAttackIterativesTests = () => {
   quench.registerBatch(
     "pf1.attacks.iteratives",
     async (context) => {
-      const { describe, it, expect, before } = context;
+      const { describe, it, expect, before, after } = context;
 
+      /** @type {pf1.documents.item.ItemAttackPF} */
       let unarmed;
+      /** @type {ActorPF} */
       let actor;
+      /** @type {pf1.documents.item.ItemClassPF} */
       let cls;
 
+      let unchainedWasEnabled;
+
       before(async () => {
+        unchainedWasEnabled = game.settings.get("pf1", "unchainedActionEconomy");
+        // These tests fail if unchained is enabled
+        await game.settings.set("pf1", "unchainedActionEconomy", false);
+
         // Monk
         const baseCls = await fromUuid("Compendium.pf1.classes.Item.W8dxwZ1CZiwLKsqr");
         // Unarmed Strike
@@ -101,16 +110,20 @@ export const registerAttackIterativesTests = () => {
         actor.reset();
       });
 
+      after(async () => {
+        game.settings.set("pf1", "unchainedActionEconomy", unchainedWasEnabled);
+      });
+
       describe("flurry (chained)", function () {
         before(() => {
           cls.updateSource({ system: { level: 1, bab: "med" } });
 
-          const data = unarmed.toObject();
-          const act = data.system.actions[0];
+          const atkData = unarmed.toObject();
+          const act = atkData.system.actions[0];
           act.bab = "@class.level";
           act.extraAttacks ??= {};
           act.extraAttacks.type = "flurry";
-          unarmed.updateSource({ system: { actions: data.system.actions } });
+          unarmed.updateSource({ system: { actions: atkData.system.actions } });
 
           actor.reset();
         });
@@ -122,11 +135,12 @@ export const registerAttackIterativesTests = () => {
             cls.updateSource({ system: { level } });
             actor.reset();
 
+            /** @type {number[]} */
             const attacks = unarmed.defaultAction
               .getAttacks({ full: true, resolve: true, bonuses: true })
               .map((i) => i.bonus);
 
-            expect(attacks.sort()).to.deep.equal(expectedProg.sort());
+            expect(attacks.sort((a, b) => b - a)).to.deep.equal(expectedProg.sort((a, b) => b - a));
           });
         }
       });
@@ -153,11 +167,12 @@ export const registerAttackIterativesTests = () => {
             cls.updateSource({ system: { level } });
             actor.reset();
 
+            /** @type {number[]} */
             const attacks = unarmed.defaultAction
               .getAttacks({ full: true, resolve: true, bonuses: true })
               .map((i) => i.bonus);
 
-            expect(attacks.sort()).to.deep.equal(expectedProg.sort());
+            expect(attacks.sort((a, b) => b - a)).to.deep.equal(expectedProg.sort((a, b) => b - a));
           });
         }
       });
