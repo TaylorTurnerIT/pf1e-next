@@ -1856,8 +1856,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     };
 
     const flavor = game.i18n.localize(exAtkCfg.flavor || "");
-    const formula = `(${exAtkCfg.bonus || "0"} + ${bonusToAll || "0"})` + (flavor ? `[${flavor}]` : "");
-    const attacks = [{ bonus: replaceSpecificRollData(formula, _rollData), label: getUniqueName(this.attackName) }];
+    let formula = `(${exAtkCfg.bonus || "0"} + ${bonusToAll || "0"})` + (flavor ? `[${flavor}]` : "");
+    formula = replaceSpecificRollData(formula, _rollData);
+    formula = pf1.utils.formula.simplify(formula); // Reduce (0 + 0) to 0 or other similar cases
+    const attacks = [{ bonus: formula, label: getUniqueName(this.attackName) }];
 
     // Extra attacks
     if (full) {
