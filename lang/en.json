@@ -97,6 +97,7 @@
 
     "OptionalAndVariantRules": "Optional & Variant Rules",
 
+    "WoundThreshold": "Wound Threshold",
     "WoundThresholdOverride": "Wound Threshold override",
 
     "WoundLevel": {

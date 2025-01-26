@@ -267,6 +267,21 @@ export class BaseCharacterPF extends ActorPF {
       physical: ageValue,
       mental: ageValue,
     };
+
+    // Prepare skills
+    const skills = system.skills;
+    for (const skill of Object.values(skills)) {
+      if (!skill) continue; // Shouldn't happen
+
+      skill.rank ||= 0;
+      skill.mod = 0;
+
+      for (const subSkill of Object.values(skill.subSkills || {})) {
+        if (!subSkill) continue; // Shouldn't happen
+        subSkill.rank ||= 0;
+        subSkill.mod = 0;
+      }
+    }
   }
 
   /** @inheritDoc  */
@@ -401,6 +416,67 @@ export class BaseCharacterPF extends ActorPF {
             flavor: game.i18n.localize("PF1.AbilityDrain"),
           })
         );
+      }
+    }
+
+    // Add skill changes
+    const addSKillChanges = (skill, target) => {
+      if (skill.rank > 0) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: skill.rank,
+            target: `skill.${target}`,
+            type: "base",
+            operator: "add",
+            flavor: game.i18n.localize("PF1.SkillRankPlural"),
+          })
+        );
+        if (skill.cs) {
+          changes.push(
+            new pf1.components.ItemChange({
+              formula: pf1.config.classSkillBonus,
+              target: `skill.${target}`,
+              type: "untyped",
+              operator: "add",
+              flavor: game.i18n.localize("PF1.CSTooltip"),
+            })
+          );
+        }
+      }
+
+      if (skill.ability) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: `@abilities.${skill.ability}.mod`,
+            target: `skill.${target}`,
+            operator: "add",
+            type: "untyped",
+            flavor: pf1.config.abilities[skill.ability] || skill.ability,
+          })
+        );
+
+        if (skill.acp) {
+          changes.push(
+            new pf1.components.ItemChange({
+              formula: "-@attributes.acp.skill",
+              target: `skill.${target}`,
+              type: "untyped",
+              operator: "add",
+              flavor: game.i18n.localize("PF1.ACPLong"),
+            })
+          );
+        }
+      }
+    };
+
+    const skills = system.skills;
+    for (const [skillId, skill] of Object.entries(skills)) {
+      if (!skill) continue; // Shouldn't happen
+      addSKillChanges(skill, skillId);
+
+      for (const [subSkillId, subSkill] of Object.entries(skill.subSkills || {})) {
+        if (!subSkill) continue; // Shouldn't happen
+        addSKillChanges(skill, `${skillId}.${subSkillId}`);
       }
     }
 
@@ -723,6 +799,18 @@ export class BaseCharacterPF extends ActorPF {
         target: "skills",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
+      })
+    );
+
+    // Wound Threshold to all skills
+    // BUG: This does nothing since the penalty is calculated independent of the change system
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.woundThresholds.penalty",
+        operator: "add",
+        target: "skills",
+        type: "untyped",
+        flavor: game.i18n.localize("PF1.WoundThreshold"),
       })
     );
 

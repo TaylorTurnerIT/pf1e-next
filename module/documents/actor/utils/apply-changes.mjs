@@ -60,8 +60,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
   // Determine continuous changes
   const continuousChanges = changes.filter((o) => o.continuous === true);
 
-  if (!simple) resetSkills(actor);
-
   // Apply all changes
   for (const change of changes) {
     if (actor.changeFlags.immuneToMorale && change.type === "morale") continue;
@@ -91,8 +89,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
   for (const change of changes) {
     change.applySourceInfo(actor);
   }
-
-  if (!simple) finalizeSkills(actor);
 };
 
 /**
@@ -676,70 +672,6 @@ export function addDefaultChanges(actor, changes) {
       until: "PF1 vNEXT+1",
     }
   );
-}
-
-/**
- * Set actor skill baseline values.
- *
- * @param {Actor} actor - Actor to work on
- */
-function resetSkills(actor) {
-  const system = actor.system;
-  const skills = system.skills;
-
-  const csBonus = pf1.config.classSkillBonus;
-
-  const resetSkill = (skill) => {
-    const rank = skill.rank || 0;
-    skill.mod = rank + (skill.cs && rank > 0 ? csBonus : 0);
-  };
-
-  for (const [skillKey, skill] of Object.entries(skills)) {
-    if (!skill) {
-      console.warn(`Bad skill data for "${skillKey}"`, actor);
-      continue;
-    }
-
-    resetSkill(skill);
-
-    for (const [subSkillKey, subSkill] of Object.entries(skill.subSkills || {})) {
-      if (!subSkill) {
-        console.warn(`Bad subskill data for "${skillKey}.${subSkillKey}"`, actor);
-      } else {
-        resetSkill(subSkill);
-      }
-    }
-  }
-}
-
-/**
- * Finalize actor skill values.
- *
- * @param {Actor} actor - Actor to work on
- */
-function finalizeSkills(actor) {
-  const system = actor.system;
-  const skills = system.skills;
-  if (!skills) return; // Vehicles, Traps and Haunts have no skills
-
-  const abilities = system.abilities;
-
-  const acpPenaltyValue = system.attributes?.acp?.skill ?? 0;
-
-  const finalizeSkill = (skill) => {
-    const acpPenalty = skill.acp ? acpPenaltyValue : 0;
-    const abilityModifier = abilities[skill.ability]?.mod || 0;
-    skill.mod += abilityModifier - acpPenalty;
-  };
-
-  for (const skill of Object.values(skills)) {
-    if (!skill) continue;
-    finalizeSkill(skill);
-    for (const subSkill of Object.values(skill.subSkills || {})) {
-      if (!subSkill) continue;
-      finalizeSkill(subSkill);
-    }
-  }
 }
 
 /**

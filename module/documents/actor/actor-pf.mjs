@@ -1134,31 +1134,29 @@ export class ActorPF extends ActorBasePF {
     this.system.attributes.maxDexBonus = null;
     this.system.abilities.dex.maxBonus = this.system.abilities.dex.mod;
 
-    {
-      // Compute encumbrance
-      const encPen = this._computeEncumbrance();
+    // Compute encumbrance
+    const encPen = this._computeEncumbrance();
 
-      // Apply armor penalties
-      const gearPen = this._applyArmorPenalties();
+    // Apply armor penalties
+    const gearPen = this._applyArmorPenalties();
 
-      // Set armor check penalty
-      this.system.attributes.acp.encumbrance = encPen.acp;
-      this.system.attributes.acp.gear = gearPen.acp;
-      this.system.attributes.acp.total = Math.max(encPen.acp, gearPen.acp);
-      // Broken gear affects only skills
-      this.system.attributes.acp.skill = Math.max(encPen.acp, gearPen.acpSkill);
+    // Set armor check penalty
+    this.system.attributes.acp.encumbrance = encPen.acp;
+    this.system.attributes.acp.gear = gearPen.acp;
+    this.system.attributes.acp.total = Math.max(encPen.acp, gearPen.acp);
+    // Broken gear affects only skills
+    this.system.attributes.acp.skill = Math.max(encPen.acp, gearPen.acpSkill);
 
-      // Set maximum dexterity bonus
-      if (encPen.maxDexBonus != null || gearPen.maxDexBonus != null) {
-        this.system.attributes.maxDexBonus = Math.min(
-          encPen.maxDexBonus ?? Number.POSITIVE_INFINITY,
-          gearPen.maxDexBonus ?? Number.POSITIVE_INFINITY
-        );
-        this.system.abilities.dex.maxBonus = Math.min(
-          this.system.abilities.dex.maxBonus,
-          this.system.attributes.maxDexBonus
-        );
-      }
+    // Set maximum dexterity bonus
+    if (encPen.maxDexBonus != null || gearPen.maxDexBonus != null) {
+      this.system.attributes.maxDexBonus = Math.min(
+        encPen.maxDexBonus ?? Number.POSITIVE_INFINITY,
+        gearPen.maxDexBonus ?? Number.POSITIVE_INFINITY
+      );
+      this.system.abilities.dex.maxBonus = Math.min(
+        this.system.abilities.dex.maxBonus,
+        this.system.attributes.maxDexBonus
+      );
     }
   }
 
@@ -2593,9 +2591,9 @@ export class ActorPF extends ActorBasePF {
    * await actor.rollSkill("per", { skipDialog: true, bonus: "1d6", dice: "2d20kh" });
    * ```
    *
-   * @param {string} skillId      The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
-   * @param {ActorRollOptions} [options={}]      Options which configure how the skill check is rolled
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
+   * @param {ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
+   * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollSkill(skillId, options = {}) {
     if (!this.isOwner) {
@@ -2625,29 +2623,11 @@ export class ActorPF extends ActorBasePF {
     // Add parts
     const parts = [];
 
-    // Add ability modifier
-    if (skl.ability) {
-      parts.push(`@abilities.${skl.ability}.unmod[${pf1.config.abilities[skl.ability]}]`);
-    }
-
     // Base parts
     // Ability damage and penalty are not part of change system
     const details = this.getSourceDetails(`system.abilities.${skl.ability}.mod`);
     for (const { value, name } of details) {
       parts.push(`${value}[${name}]`);
-    }
-
-    // Add rank
-    if (skl.rank > 0) {
-      parts.push(`${skl.rank}[${game.i18n.localize("PF1.SkillRankPlural")}]`);
-      if (skl.cs) {
-        parts.push(`${pf1.config.classSkillBonus}[${game.i18n.localize("PF1.CSTooltip")}]`);
-      }
-    }
-
-    // Add armor check penalty
-    if (skl.acp && rollData.attributes.acp.skill !== 0) {
-      parts.push(`-@attributes.acp.skill[${game.i18n.localize("PF1.ACPLong")}]`);
     }
 
     // Add Wound Thresholds info
@@ -4327,6 +4307,9 @@ export class ActorPF extends ActorBasePF {
         result.maxDexBonus = 1;
         break;
     }
+
+    encumbrance.acp = result.acp;
+    encumbrance.maxDex = result.maxDexBonus;
 
     return result;
   }

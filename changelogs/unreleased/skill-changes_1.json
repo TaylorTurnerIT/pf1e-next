@@ -1,0 +1,5 @@
+{
+  "message": "Skill total modifier is now more controlled by the change system, no longer requiring hacky additions of various pieces of info to it.",
+  "type": "API",
+  "issue": ""
+}

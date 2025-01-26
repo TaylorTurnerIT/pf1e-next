@@ -2114,33 +2114,7 @@ export class ActorSheetPF extends ActorSheet {
           { path: `@skills.${path}.rank`, value: skill.rank }
         );
 
-        const acp = system.attributes?.acp?.skill || 0;
-
-        const skillSources = [];
-        // Add skill rank source
-        if (skill.rank > 0) {
-          skillSources.push({ name: game.i18n.localize("PF1.SkillRankPlural"), value: skill.rank });
-
-          // Add class skill bonus source
-          if (skill.cs) {
-            skillSources.push({ name: game.i18n.localize("PF1.CSTooltip"), value: pf1.config.classSkillBonus });
-          }
-        }
-
-        // Add ACP source
-        if (skill.acp && acp > 0) {
-          skillSources.push({ name: game.i18n.localize("PF1.ACPLong"), value: -acp });
-        }
-
-        // Add ability modifier source
-        if (skill.ability) {
-          skillSources.push({
-            name: pf1.config.abilities[skill.ability],
-            value: lazy.rollData.abilities?.[skill.ability]?.mod ?? 0,
-          });
-        }
-
-        sources.push({ sources: skillSources }, { sources: actor.getSourceDetails(`system.skills.${path}.mod`) });
+        sources.push({ sources: actor.getSourceDetails(`system.skills.${path}.mod`) });
 
         notes = await getNotes(`skill.${fullSkillId}`);
         if (subSkillId) notes.push(...(await getNotes(`skill.${mainId}`, false)));
