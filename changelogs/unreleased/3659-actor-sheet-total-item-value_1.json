@@ -1,0 +1,5 @@
+{
+  "message": "Total item value in actor sheet inventory did not account for container contents.",
+  "type": "Bug Fixes",
+  "issue": "3659"
+}

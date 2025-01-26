@@ -265,7 +265,7 @@ export class ActorSheetPF extends ActorSheet {
 
     // Add inventory value
     {
-      const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true });
+      const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
       const totalValue = pf1.utils.currency.split(cpValue, { pad: true });
       context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", totalValue);
     }
