@@ -460,11 +460,37 @@
 
         .description-content {
           //min-height: 10em;
-          flex: 1;
-          overflow: hidden;
+          flex: 0 2em;
+          overflow: hidden scroll;
+          position: relative;
+
+          transition: all 0.2s;
+
+          &[open] {
+            flex: 1;
+          }
+
+          > summary {
+            position: sticky;
+            top: 0;
+
+            background: #cecec4;
+            z-index: 1;
+
+            padding: 0 0.5rem;
+
+            cursor: pointer;
+
+            > h3 {
+              display: inline-block;
+              border: none;
+            }
+          }
 
           &.identified-description {
-            flex: 4;
+            &[open] {
+              flex: 3;
+            }
           }
 
           display: flex;
@@ -478,10 +504,6 @@
               min-height: 16em;
               flex: 4;
             }
-          }
-
-          &:has(.editor.prosemirror) {
-            overflow: unset;
           }
         }
       }
