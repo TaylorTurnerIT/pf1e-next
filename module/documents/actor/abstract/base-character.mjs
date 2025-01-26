@@ -1051,7 +1051,7 @@ export class BaseCharacterPF extends ActorPF {
     // Add wound threshold data
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
-    const actorHpConfig = hpConfig.getActorConfig(this.actor);
+    const actorHpConfig = hpConfig.getActorConfig(this);
 
     if (actorHpConfig.rules.useWoundThresholds != 0) {
       const wtData = this.getWoundThresholdData({ healthConfig: actorHpConfig });
