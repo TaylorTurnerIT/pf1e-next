@@ -65,16 +65,19 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
 
     const showIdentified = !this.showUnidentifiedData;
 
+    const isArmor = ["armor", "shield"].includes(this.subType);
+    const isOrdinary = isArmor || ["clothing"].includes(this.subType);
+
     const subtypeLabels = pf1.config.equipmentTypes[eType];
     labels.subType = subtypeLabels._label;
-    if (showIdentified) {
+    if (showIdentified || isOrdinary) {
       labels.childType = subtypeLabels[eSubtype];
     } else {
       // Obfuscate wondrous as other
       if (this.subType === "wondrous") labels.subType = pf1.config.equipmentTypes.other._label;
     }
 
-    if (["armor", "shield"].includes(this.subType) && labels.childType) {
+    if (isArmor && labels.childType) {
       labels.childTypeDistinct = true;
     }
 
