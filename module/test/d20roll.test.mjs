@@ -156,6 +156,7 @@ export function registerD20RollTests() {
             await ChatMessage.deleteDocuments(messages.map((m) => m.id));
           });
 
+          /** @type {ChatMessagePF} */
           let msg;
           it("should create a chat message", async function () {
             const roll = new D20RollPF("1d20");
@@ -180,7 +181,7 @@ export function registerD20RollTests() {
               {
                 rollMode: "selfroll",
                 subject: { test: true },
-                chatTemplateData: { properties: [{ header: "Tprops", value: ["proptest"] }] },
+                chatTemplateData: { properties: [{ header: "Tprops", value: [{ text: "proptest" }] }] },
                 noSound: true,
               }
             );
@@ -190,7 +191,7 @@ export function registerD20RollTests() {
             expect(message.rolls[0].total).to.equal(17);
             expect(message.whisper).to.include(game.user.id);
             expect(message.system.subject).to.deep.equal({ test: true });
-            expect(message.sound, "message sound").to.equal(undefined);
+            expect(message.sound, "message sound").to.equal(null);
 
             // HTML
             const element = document.createElement("div");
