@@ -458,10 +458,18 @@
         display: flex;
         flex-flow: column nowrap;
 
-        .description-content {
-          //min-height: 10em;
+        div.description-content {
+          flex: 1;
+          overflow: hidden;
+        }
+
+        details.description-content {
           flex: 0 2em;
           overflow: hidden scroll;
+        }
+
+        .description-content {
+          //min-height: 10em;
           position: relative;
 
           transition: all 0.2s;

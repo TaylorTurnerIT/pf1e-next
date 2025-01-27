@@ -10,13 +10,19 @@
     {{/if}}
 
     {{#if showIdentified}}
-    <details class="identified-description description-content" open>
       {{#if showBothDescriptions}}
-      <summary><h3 class="form-header">{{localize "PF1.Identified"}}</h3></summary>
+      <details class="identified-description description-content" open>
+        <summary><h3 class="form-header">{{localize "PF1.Identified"}}</h3></summary>
+        {{else}}
+        <div class="identified-description description-content">
       {{/if}}
-      {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror"}}
-      <!-- prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror -->
-    </details>
+        {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror"}}
+        <!-- prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror -->
+      {{#if showBothDescriptions}}
+      </details>
+      {{else}}
+      </div>
+      {{/if}}
     {{/if}}
   </section>
 
