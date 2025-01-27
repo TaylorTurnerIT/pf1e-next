@@ -97,6 +97,7 @@
       {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
 
       {{!-- Equipment Type --}}
+      {{#if showIdentified}}
       <div class="form-group">
         <label>{{localize "PF1.Type"}}</label>
         <div class="form-fields">
@@ -130,6 +131,7 @@
       </div>
       {{else}}
       <input type="hidden" name="system.slot" value="{{system.subType}}">
+      {{/if}}
       {{/if}}
 
       {{!-- Equipment Size --}}
