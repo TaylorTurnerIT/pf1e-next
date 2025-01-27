@@ -2640,15 +2640,10 @@ export class ActorPF extends ActorBasePF {
     // Gather changes
     const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
 
-    const changes = getHighestChanges(
-      this.changes.filter((/** @type {ItemChange} */ c) => {
-        const cf = c.getTargets(this);
-
-        if (haveParentSkill && cf.includes(`system.skills.${mainSkillId}.mod`)) return true;
-        return cf.includes(`system.skills.${skillDataPathPart}.mod`);
-      }),
-      { ignoreTarget: true }
+    const validChanges = this.changes.filter((/** @type {ItemChange} */ c) =>
+      c.getTargets(this).includes(`system.skills.${skillDataPathPart}.mod`)
     );
+    const changes = getHighestChanges(validChanges, { ignoreTarget: true });
 
     // Add changes
     for (const c of changes) {

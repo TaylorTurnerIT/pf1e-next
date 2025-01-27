@@ -631,20 +631,29 @@ export function getChangeFlat(actor, target, modifierType, value) {
 
   if (/^skill\./.test(target)) {
     const parts = target.split(".").slice(1);
-    const sklKey = parts.shift();
-    const subSklKey = parts.pop();
+    let sklKey = parts.shift();
 
-    if (subSklKey) {
-      if (system.skills[sklKey]?.subSkills?.[subSklKey] != null) {
-        result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
-      }
-    } else {
-      const skillData = system.skills[sklKey];
-      if (skillData != null) {
-        result.push(`system.skills.${sklKey}.mod`);
-        // Apply to subskills also
-        for (const subSklKey of Object.keys(skillData.subSkills ?? {})) {
+    let spread = true;
+    if (sklKey[0] === "~") {
+      spread = false;
+      sklKey = sklKey.slice(1);
+    }
+
+    const skillData = system.skills[sklKey];
+    if (skillData) {
+      const subSklKey = parts.pop();
+
+      if (subSklKey) {
+        // Apply to all skills in this tree, including parent
+        if (skillData.subSkills?.[subSklKey]) {
           result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
+        }
+      } else {
+        result.push(`system.skills.${sklKey}.mod`);
+        if (spread) {
+          for (const subSklKey of Object.keys(skillData.subSkills ?? {})) {
+            result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
+          }
         }
       }
     }

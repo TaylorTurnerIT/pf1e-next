@@ -425,7 +425,8 @@ export class BaseCharacterPF extends ActorPF {
         changes.push(
           new pf1.components.ItemChange({
             formula: skill.rank,
-            target: `skill.${target}`,
+            value: skill.rank,
+            target: `skill.~${target}`,
             type: "base",
             operator: "add",
             flavor: game.i18n.localize("PF1.SkillRankPlural"),
@@ -435,7 +436,8 @@ export class BaseCharacterPF extends ActorPF {
           changes.push(
             new pf1.components.ItemChange({
               formula: pf1.config.classSkillBonus,
-              target: `skill.${target}`,
+              value: pf1.config.classSkillBonus,
+              target: `skill.~${target}`,
               type: "untyped",
               operator: "add",
               flavor: game.i18n.localize("PF1.CSTooltip"),
@@ -448,7 +450,7 @@ export class BaseCharacterPF extends ActorPF {
         changes.push(
           new pf1.components.ItemChange({
             formula: `@abilities.${skill.ability}.mod`,
-            target: `skill.${target}`,
+            target: `skill.~${target}`,
             operator: "add",
             type: "untyped",
             flavor: pf1.config.abilities[skill.ability] || skill.ability,
@@ -459,7 +461,7 @@ export class BaseCharacterPF extends ActorPF {
           changes.push(
             new pf1.components.ItemChange({
               formula: "-@attributes.acp.skill",
-              target: `skill.${target}`,
+              target: `skill.~${target}`,
               type: "untyped",
               operator: "add",
               flavor: game.i18n.localize("PF1.ACPLong"),
@@ -476,7 +478,7 @@ export class BaseCharacterPF extends ActorPF {
 
       for (const [subSkillId, subSkill] of Object.entries(skill.subSkills || {})) {
         if (!subSkill) continue; // Shouldn't happen
-        addSKillChanges(skill, `${skillId}.${subSkillId}`);
+        addSKillChanges(subSkill, `${skillId}.${subSkillId}`);
       }
     }
 
