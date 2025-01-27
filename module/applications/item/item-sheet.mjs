@@ -231,6 +231,7 @@ export class ItemSheetPF extends ItemSheet {
     context.showBothDescriptions = context.isGM && context.isPhysical;
     context.showUnidentifiedData = item.showUnidentifiedData;
     context.showIdentified = !item.showUnidentifiedData;
+    context.isIdentified = item.system.identified !== false;
     context.showIdentifiedData = context.showIdentified;
     if (context.showIdentified && context.isPhysical) context.showBothDescriptions = true;
     context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");

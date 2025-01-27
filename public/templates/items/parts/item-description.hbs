@@ -1,30 +1,24 @@
-<div class="tab description{{#if @root.showIdentified}} identified{{/if}}" data-group="primary" data-tab="description">
-  <section class="description-body">
+<div class="tab description{{#if @root.isIdentified}} identified{{/if}}" data-group="primary" data-tab="description">
+  {{#if isPhysical}}
+    <div class="unidentified-description description-content">
     {{#if showBothDescriptions}}
-    <details class="unidentified-description description-content" open>
-      <summary><h3 class="form-header">{{localize "PF1.Unidentified"}}</h3></summary>
+      <h3 class="form-header">{{localize "PF1.Unidentified"}}</h3>
+    {{/if}}
 
       {{editor descriptionHTML.unidentified target="system.description.unidentified" toggle=_editorState.system.description.unidentified button=_editorState.system.description.unidentified engine="prosemirror"}}
       <!-- prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" {{#if _editorState.system.description.unidentified}}toggled{{/if}}>{{{descriptionHTML.unidentified}}}</prose-mirror -->
-    </details>
-    {{/if}}
+    </div>
+  {{/if}}
 
-    {{#if showIdentified}}
-      {{#if showBothDescriptions}}
-      <details class="identified-description description-content" open>
-        <summary><h3 class="form-header">{{localize "PF1.Identified"}}</h3></summary>
-        {{else}}
-        <div class="identified-description description-content">
-      {{/if}}
-        {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror"}}
-        <!-- prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror -->
-      {{#if showBothDescriptions}}
-      </details>
-      {{else}}
-      </div>
-      {{/if}}
+  {{#if showIdentified}}
+    {{#if showBothDescriptions}}
+    <h3 class="form-header">{{localize "PF1.Identified"}}{{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}</h3>
     {{/if}}
-  </section>
+    <div class="identified-description description-content">
+      {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror"}}
+      <!-- prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror -->
+    </div>
+  {{/if}}
 
   {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
 </div>

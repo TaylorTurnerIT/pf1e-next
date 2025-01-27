@@ -452,67 +452,31 @@
 
     div[data-tab="description"][data-group="primary"] {
       // Fix editor size being odd for item sheet descriptions
-      section.description-body {
-        flex: 1;
+      flex: 1;
 
+      .description-content {
+        flex: 1;
+        overflow: hidden;
+
+        &.identified-description {
+          flex: 3;
+        }
+      }
+
+      .description-content {
+        // Ensure content is shown and scrollable
         display: flex;
         flex-flow: column nowrap;
 
-        div.description-content {
-          flex: 1;
-          overflow: hidden;
+        &:has(.editor.prosemirror) {
+          // Increase size when editor is active
+          flex: 3;
         }
+      }
 
-        details.description-content {
-          flex: 0 2em;
-          overflow: hidden scroll;
-        }
-
-        .description-content {
-          //min-height: 10em;
-          position: relative;
-
-          transition: all 0.2s;
-
-          &[open] {
-            flex: 1;
-          }
-
-          > summary {
-            position: sticky;
-            top: 0;
-
-            background: #cecec4;
-            z-index: 1;
-
-            padding: 0 0.5rem;
-
-            cursor: pointer;
-
-            > h3 {
-              display: inline-block;
-              border: none;
-            }
-          }
-
-          &.identified-description {
-            &[open] {
-              flex: 3;
-            }
-          }
-
-          display: flex;
-          flex-flow: column nowrap;
-
-          .editor {
-            min-height: 10em;
-
-            // Increase size when editor is active
-            &.prosemirror {
-              min-height: 16em;
-              flex: 4;
-            }
-          }
+      > h3 {
+        .unidentified {
+          font-size: 70%;
         }
       }
     }
