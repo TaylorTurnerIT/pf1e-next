@@ -67,9 +67,9 @@ export class ActorSheetPF extends ActorSheet {
    *
    * @internal
    * @private
-   * @type {Array<string>}
+   * @type {Set<string>}
    */
-  _expandedItems = [];
+  _expandedItems = new Set();
 
   /**
    * @internal
@@ -2945,11 +2945,16 @@ export class ActorSheetPF extends ActorSheet {
     const itemId = elem.dataset.itemId;
     const item = this.actor.items.get(itemId);
 
+    const listEl = elem.closest(".item-list[data-list]");
+    const list = listEl?.dataset.list;
+    const tab = listEl?.closest(".tab[data-tab]").dataset.tab;
+    const expandedId = `${tab}.${list}.${itemId}`;
+
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
     // Toggle summary
-    this._expandedItems = this._expandedItems.filter((o) => o !== itemId);
     if (elem.classList.contains("expanded")) {
+      this._expandedItems.delete(expandedId);
       const summary = elem.querySelector(".item-summary");
       summary.inert = true;
       if (instant) summary.remove();
@@ -2958,18 +2963,16 @@ export class ActorSheetPF extends ActorSheet {
       const chatData = await item.getChatData({ chatcard: false, rollData });
       const templateData = chatData;
 
-      let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
-      content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
+      const content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
+      let div = document.createElement("div");
+      div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
+      div = div.firstElementChild; // The template has only one root element
 
-      const div = $(content);
+      if (!instant) $(div).hide();
+      elem.append(div);
+      if (!instant) $(div).slideDown(200);
 
-      if (instant) elem.append(...div);
-      else {
-        div.hide();
-        elem.append(...div);
-        div.slideDown(200);
-      }
-      this._expandedItems.push(itemId);
+      this._expandedItems.add(expandedId);
     }
     elem.classList.toggle("expanded");
   }
@@ -3240,6 +3243,7 @@ export class ActorSheetPF extends ActorSheet {
 
   async _quickIdentifyItem(event) {
     event.preventDefault();
+
     if (!game.user.isGM) {
       return void ui.notifications.error(game.i18n.localize("PF1.Error.CantIdentify"));
     }
@@ -4102,21 +4106,27 @@ export class ActorSheetPF extends ActorSheet {
 
   /** @override */
   async _renderInner(...args) {
-    const html = await super._renderInner(...args);
+    const jq = await super._renderInner(...args);
+
+    const html = jq[0];
 
     // Re-open item summaries
-    for (const itemId of this._expandedItems) {
+    for (const expandedId of this._expandedItems) {
+      const [tab, listId, itemId] = expandedId.split(".");
       // Only display summaries of items that are still present
+      let elem;
       if (this.actor.items.has(itemId)) {
-        const elem = html.find(`.item-list>.item[data-item-id="${itemId}"]`)[0];
-        if (elem) this.openItemSummary(elem, { instant: true });
-      } else {
-        // Delete itemIds belonging to items no longer found in the actor
-        this._expandedItems.findSplice((o) => o === itemId);
+        let parent = html.querySelector(`.tab[data-tab='${tab}']`);
+        if (listId) parent = parent.querySelector(`.item-list[data-list='${listId}']`);
+        elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
       }
+
+      if (elem) this.openItemSummary(elem, { instant: true });
+      // Delete IDs belonging to items no longer found in the actor
+      else this._expandedItems.delete(expandedId);
     }
 
-    return html;
+    return jq;
   }
 
   async _onSubmit(event, { updateData = null, preventClose = false, preventRender = false } = {}) {
