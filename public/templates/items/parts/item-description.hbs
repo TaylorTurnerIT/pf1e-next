@@ -5,7 +5,7 @@
       <h3 class="form-header">{{localize "PF1.Unidentified"}}</h3>
     {{/if}}
 
-      {{editor descriptionHTML.unidentified target="system.description.unidentified" toggle=_editorState.system.description.unidentified button=_editorState.system.description.unidentified engine="prosemirror"}}
+      {{editor descriptionHTML.unidentified target="system.description.unidentified" toggle=_editorState.system.description.unidentified button=_editorState.system.description.unidentified engine="prosemirror" editable=@root.editable}}
       <!-- prose-mirror name="system.description.unidentified" value="{{system.description.unidentified}}" {{#if _editorState.system.description.unidentified}}toggled{{/if}}>{{{descriptionHTML.unidentified}}}</prose-mirror -->
     </div>
   {{/if}}
@@ -15,7 +15,7 @@
     <h3 class="form-header">{{localize "PF1.Identified"}}{{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}</h3>
     {{/if}}
     <div class="identified-description description-content">
-      {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror"}}
+      {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror" editable=@root.editable}}
       <!-- prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror -->
     </div>
   {{/if}}
