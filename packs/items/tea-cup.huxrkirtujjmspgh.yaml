@@ -3,7 +3,7 @@ _key: '!items!huxrkirtujjmspgh'
 _stats:
   coreVersion: '12.331'
 img: icons/consumables/drinks/tea-jug-glowing-brown-pink.webp
-name: Tea
+name: Tea (cup)
 system:
   description:
     value: >-
@@ -15,7 +15,10 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 0.02
   sources:
     - id: PZO9410
   subType: gear
+  weight:
+    value: 0.5
 type: loot

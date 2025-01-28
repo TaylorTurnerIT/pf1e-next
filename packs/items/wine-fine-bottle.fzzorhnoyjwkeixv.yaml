@@ -2,6 +2,7 @@ _id: fzzorhnoyjwkeixv
 _key: '!items!fzzorhnoyjwkeixv'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Fine (Bottle)
 system:
@@ -20,7 +21,7 @@ system:
   sources:
     - id: PZO1123
       pages: '95'
-  subType: gear
+  subType: food
   weight:
     value: 1.5
 type: loot

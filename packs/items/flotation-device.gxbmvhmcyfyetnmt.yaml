@@ -5,6 +5,11 @@ _stats:
 img: icons/tools/fishing/bobber-round-green.webp
 name: Flotation Device
 system:
+  changes:
+    - _id: Ut04pcNf
+      formula: '1'
+      target: skill.swm
+      type: circumstance
   description:
     value: >-
       <p>Usually composed of an inflated animal bladder sealed with pitch, a
@@ -13,7 +18,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 1
   sources:
     - id: PZO9410
+      pages: '19'
   subType: gear
+  weight:
+    value: 2
 type: loot

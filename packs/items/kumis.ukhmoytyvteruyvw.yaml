@@ -2,6 +2,7 @@ _id: ukhmoytyvteruyvw
 _key: '!items!ukhmoytyvteruyvw'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kumis
 system:
@@ -13,7 +14,7 @@ system:
   hp:
     base: 10
   price: 0.5
-  subType: gear
+  subType: food
   weight:
     value: 1.5
 type: loot

@@ -7,8 +7,6 @@ name: Cushioned Inserts
 system:
   description:
     value: >-
-      <p><b>Price</b> 5 SP; <b>Weight</b> -</p>
-
       <p>These rubber boot or shoe inserts cushion your feet and improve your
       gait, granting you a +1 <em>circumstance bonus</em> on
       <em>Constitution</em> checks to continue running and to avoid
@@ -16,5 +14,6 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 0.5
   subType: gear
 type: loot

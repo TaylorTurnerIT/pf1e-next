@@ -1,9 +1,10 @@
-_id: imjzvhkbuulcbype
-_key: '!items!imjzvhkbuulcbype'
+_id: BAFpvpvhdioTgWtH
+_key: '!items!BAFpvpvhdioTgWtH'
 _stats:
   coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/dice.jpg
-name: Fetters
+name: Fetters, masterwork
 system:
   description:
     value: >-
@@ -12,12 +13,15 @@ system:
       creature in fetters is <em>entangled</em> and can only move at half speed.
       In addition, a fettered creature must succeed at a DC 15
       <em>Acrobatics</em> check to move more than its (reduced) speed in a
-      round. If it fails the check by 5 or more, the creature falls
-      <em>prone</em>.</p>
+      round. If it fails the check by 5 or more, the creature falls prone.</p>
   equipped: false
   hp:
     base: 10
+  price: 50
   sources:
     - id: PZO1121
-  subType: gear
+      pages: '123'
+  subType: adventuring
+  weight:
+    value: 2
 type: loot

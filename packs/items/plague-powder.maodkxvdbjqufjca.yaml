@@ -40,5 +40,6 @@ system:
     base: 10
   sources:
     - id: PZO1135
+      pages: '213'
   subType: gear
 type: loot

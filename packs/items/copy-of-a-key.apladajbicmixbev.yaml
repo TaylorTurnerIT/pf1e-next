@@ -3,7 +3,7 @@ _key: '!items!apladajbicmixbev'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
-name: Key, Copy
+name: Copy of a key
 system:
   description:
     value: >-
@@ -13,7 +13,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 1
   sources:
     - id: PZO9410
+      pages: '19'
+    - id: PZO1123
+      pages: '56'
   subType: gear
 type: loot

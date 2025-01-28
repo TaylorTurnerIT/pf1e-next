@@ -1,0 +1,28 @@
+_id: imjzvhkbuulcbype
+_key: '!items!imjzvhkbuulcbype'
+_stats:
+  coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
+img: systems/pf1/icons/items/inventory/dice.jpg
+name: Fetters, common
+system:
+  description:
+    value: >-
+      <p>Fetters are manacles fitted around the ankles rather than the wrists,
+      and use the same rules for breaking, escape, and cost relative to size. A
+      creature in fetters is <em>entangled</em> and can only move at half speed.
+      In addition, a fettered creature must succeed at a DC 15
+      <em>Acrobatics</em> check to move more than its (reduced) speed in a
+      round. If it fails the check by 5 or more, the creature falls
+      <em>prone</em>.</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 15
+  sources:
+    - id: PZO1121
+      pages: '123'
+  subType: adventuring
+  weight:
+    value: 2
+type: loot

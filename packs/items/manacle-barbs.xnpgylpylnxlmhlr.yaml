@@ -35,7 +35,10 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 15
   sources:
     - id: PZO1121
   subType: gear
+  weight:
+    value: 1
 type: loot

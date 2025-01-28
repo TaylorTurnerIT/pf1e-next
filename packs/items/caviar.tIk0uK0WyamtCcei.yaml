@@ -2,6 +2,7 @@ _id: tIk0uK0WyamtCcei
 _key: '!items!tIk0uK0WyamtCcei'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: icons/environment/creatures/fish-spotted-tan.webp
 name: Caviar
 system:
@@ -22,4 +23,5 @@ system:
   sources:
     - id: PZO1123
       pages: '95'
+  subType: food
 type: loot

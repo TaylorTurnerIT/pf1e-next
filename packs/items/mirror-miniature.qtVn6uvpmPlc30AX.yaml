@@ -2,17 +2,18 @@ _id: qtVn6uvpmPlc30AX
 _key: '!items!qtVn6uvpmPlc30AX'
 _stats:
   coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/lens-grey-brown.webp
 name: Mirror, Miniature
 system:
   description:
-    value: <p>A tiny steel mirror.</p>
+    unidentified: <p>A tiny steel mirror.</p>
   equipped: false
   hp:
     base: 10
   sources:
     - id: PZO1110
-  subType: tradeGoods
+  subType: adventuring
   tags:
     - Mundane
     - Grooming

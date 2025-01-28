@@ -2,6 +2,7 @@ _id: detecfeexzqvpogf
 _key: '!items!detecfeexzqvpogf'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mead, Linnorm
 system:
@@ -17,5 +18,5 @@ system:
     base: 10
   sources:
     - id: PZO9410
-  subType: gear
+  subType: food
 type: loot

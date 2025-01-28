@@ -2,6 +2,7 @@ _id: nYB3tL0Fs6nRPS46
 _key: '!items!nYB3tL0Fs6nRPS46'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Haggis
 system:
@@ -19,6 +20,7 @@ system:
   sources:
     - id: PZO1123
       pages: '95'
+  subType: food
   weight:
     value: 1.5
 type: loot

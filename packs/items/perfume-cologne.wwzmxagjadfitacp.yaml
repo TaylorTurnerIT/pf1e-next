@@ -2,8 +2,9 @@ _id: wwzmxagjadfitacp
 _key: '!items!wwzmxagjadfitacp'
 _stats:
   coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/dice.jpg
-name: Perfume Or Cologne
+name: Perfume/Cologne
 system:
   description:
     value: >-
@@ -17,7 +18,8 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 5
   sources:
     - id: PZO9410
-  subType: gear
+  subType: adventuring
 type: loot

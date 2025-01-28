@@ -2,6 +2,7 @@ _id: zbatwdzffpwkuimf
 _key: '!items!zbatwdzffpwkuimf'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Sangwine
 system:
@@ -27,7 +28,7 @@ system:
   price: 200
   sources:
     - id: PZO9440
-  subType: gear
+  subType: food
   weight:
     value: 2
 type: loot

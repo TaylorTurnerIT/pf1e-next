@@ -3,7 +3,7 @@ _key: '!items!aefgevdyfhgevgup'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
-name: Fleshgem
+name: Fleshgem, decorative
 system:
   description:
     value: >-
@@ -30,6 +30,7 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 1
   sources:
     - id: PZO1121
   subType: gear

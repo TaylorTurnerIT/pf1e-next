@@ -2,6 +2,7 @@ _id: kufxykxfevwmibqj
 _key: '!items!kufxykxfevwmibqj'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Meat
 system:
@@ -14,5 +15,5 @@ system:
     base: 10
   sources:
     - id: PZO1110
-  subType: gear
+  subType: food
 type: loot

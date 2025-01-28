@@ -7,8 +7,6 @@ name: Diving Suit
 system:
   description:
     value: >-
-      <p><b>Price</b> 10 gp; <b>Weight</b> 2 lbs.</p>
-
       <p>This one-piece suit of clothing reduces one's drag in the water, making
       swimming easier. It provides a +1 <em>circumstance bonus</em> on
       <em>Swim</em> checks. The suit only grants this bonus if it is the
@@ -19,5 +17,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 10
+  sources:
+    - id: PZO1123
+      pages: '89'
   subType: gear
+  weight:
+    value: 2
 type: loot

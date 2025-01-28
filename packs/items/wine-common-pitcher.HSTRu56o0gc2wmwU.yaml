@@ -2,6 +2,7 @@ _id: HSTRu56o0gc2wmwU
 _key: '!items!HSTRu56o0gc2wmwU'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-red.webp
 name: Wine, Common (Pitcher)
 system:
@@ -17,7 +18,7 @@ system:
   sources:
     - id: PZO1123
       pages: '95'
-  subType: gear
+  subType: food
   weight:
     value: 6
 type: loot

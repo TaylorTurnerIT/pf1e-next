@@ -15,8 +15,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 600
   sources:
     - id: PZO9210
       pages: '36'
   subType: gear
+  tags:
+    - D&D 3.5
 type: loot

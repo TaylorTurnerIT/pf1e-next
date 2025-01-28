@@ -7,8 +7,6 @@ name: Oil, Stink
 system:
   description:
     value: >-
-      <p><b>Price</b> 15 gp; <b>Weight</b> 1 lb.</p>
-
       <p>This glass container of foul-smelling oil shatters easily upon impact.
       You can throw a vial of stink oil as a <em>splash weapon</em> with a range
       increment of 10 feet. If a creature with the <em>scent</em> ability is
@@ -20,7 +18,10 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 15
   sources:
     - id: PZO9410
   subType: gear
+  weight:
+    value: 1
 type: loot

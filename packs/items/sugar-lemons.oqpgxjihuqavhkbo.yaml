@@ -2,6 +2,7 @@ _id: oqpgxjihuqavhkbo
 _key: '!items!oqpgxjihuqavhkbo'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Sugar Lemons
 system:
@@ -21,7 +22,7 @@ system:
   price: 1
   sources:
     - id: PZO9440
-  subType: gear
+  subType: food
   weight:
     value: 1
 type: loot

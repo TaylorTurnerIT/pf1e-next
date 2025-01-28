@@ -2,13 +2,12 @@ _id: rgtekmzusxufhcuf
 _key: '!items!rgtekmzusxufhcuf'
 _stats:
   coreVersion: '12.331'
+folder: cAy9ZJ6s0itRwD7c
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ointment, Loping
 system:
   description:
     value: >-
-      <p><b>Price</b> 60 gp; <b>Weight</b> 1 lb.</p>
-
       <p>This gray, greasy topical lotion strengthens and straightens the leg
       muscles of bandy-legged <em>hobgoblins</em>. Applying loping ointment
       requires 1 <em>full-round action</em>. A <em>hobgoblin</em> under the
@@ -22,7 +21,10 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 60
   sources:
     - id: PZO90115
-  subType: gear
+  subType: remedy
+  weight:
+    value: 1
 type: loot

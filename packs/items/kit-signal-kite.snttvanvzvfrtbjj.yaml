@@ -22,7 +22,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 5
   sources:
     - id: PZO1121
-  subType: gear
+      pages: '165'
+  subType: entertainment
 type: loot

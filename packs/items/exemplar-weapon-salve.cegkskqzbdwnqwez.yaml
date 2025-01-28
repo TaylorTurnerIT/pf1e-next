@@ -3,14 +3,10 @@ _key: '!items!cegkskqzbdwnqwez'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
-name: Salve Exemplar Weapon
+name: Exemplar weapon salve
 system:
   description:
     value: >-
-      <p><b>Price</b> 350 gp; <b>Weight</b> 1 lb.</p>
-
-      <p>DESCRIPTION</p>
-
       <p>This alchemical salve strengthens the material of a weapon, improves
       its balance, gives it greater flexibility without sacrificing resilience,
       and enhances its ability to hold an edge or point and survive an impact.
@@ -21,7 +17,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 350
   sources:
     - id: PZO9455
+      pages: '20'
   subType: gear
+  weight:
+    value: 1
 type: loot

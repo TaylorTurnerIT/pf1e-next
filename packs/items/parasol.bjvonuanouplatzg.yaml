@@ -72,5 +72,8 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 1
   subType: gear
+  weight:
+    value: 2
 type: loot

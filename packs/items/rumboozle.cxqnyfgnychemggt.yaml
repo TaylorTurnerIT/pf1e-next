@@ -2,6 +2,7 @@ _id: cxqnyfgnychemggt
 _key: '!items!cxqnyfgnychemggt'
 _stats:
   coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Rumboozle
 system:
@@ -15,7 +16,13 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 0.1
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+    - id: PZO1123
+      pages: '95'
+  subType: food
+  weight:
+    value: 0.5
 type: loot

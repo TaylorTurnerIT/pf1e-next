@@ -6,9 +6,8 @@ img: icons/weapons/axes/pickaxe-stone-green.webp
 name: Sky Mine
 system:
   description:
+    unidentified: <p>20-foot-diameter cloth balloon.</p>
     value: >-
-      <p><b>Price</b> 1,000 gp; <b>Weight</b> 500 lbs.</p>
-
       <p><em>Dwarves</em> fill these 20-foot-diameter cloth balloons with a
       secret and highly flammable gas (included in the price) and then release
       them into the sky over their enemies. To transform the balloons into
@@ -24,7 +23,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 1000
   sources:
     - id: PZO9257
+      pages: '40'
   subType: gear
+  weight:
+    value: 500
 type: loot

@@ -7,8 +7,6 @@ name: Censer, Celestial
 system:
   description:
     value: >-
-      <p><b>Price</b> 20 gp; <b>Weight</b> 1/2 lb.</p>
-
       <p>This blessed thurible holds up to 10 pieces of incense, and burns at a
       rate of 1 stick per hour. If a <em>smokestick</em> is added to the incense
       in the censer while it burns, creatures with the <em>evil</em> subtype are
@@ -17,7 +15,11 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 50
   sources:
     - id: PZO1121
+      pages: '87'
   subType: gear
+  weight:
+    value: 3
 type: loot

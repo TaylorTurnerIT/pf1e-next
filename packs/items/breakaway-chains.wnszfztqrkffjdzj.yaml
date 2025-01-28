@@ -3,7 +3,7 @@ _key: '!items!wnszfztqrkffjdzj'
 _stats:
   coreVersion: '12.331'
 img: icons/commodities/metal/chain-steel.webp
-name: Chain, Breakaway
+name: Breakaway chains
 system:
   description:
     value: >-
@@ -13,7 +13,13 @@ system:
   equipped: false
   hp:
     base: 10
+  price: 65
   sources:
     - id: PZO9410
+      pages: '19'
+    - id: PZO1123
+      pages: '56'
   subType: gear
+  weight:
+    value: 2
 type: loot

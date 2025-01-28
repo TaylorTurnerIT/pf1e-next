@@ -2,7 +2,8 @@ _id: vqwyugaticvrbzhn
 _key: '!items!vqwyugaticvrbzhn'
 _stats:
   coreVersion: '12.331'
-img: icons/commodities/flowers/lily-white.webp
+folder: HgoXgv3wPvnAB4ZR
+img: icons/consumables/vegetable/garlic-white.webp
 name: Garlic
 system:
   description:
@@ -18,7 +19,7 @@ system:
   price: 0.1
   sources:
     - id: PZO9410
-  subType: gear
+  subType: food
   weight:
     value: 1
 type: loot
