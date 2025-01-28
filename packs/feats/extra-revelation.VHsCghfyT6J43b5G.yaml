@@ -8,8 +8,9 @@ system:
   description:
     value: >-
       <p><em>You have discovered a new aspect of your
-      mystery.</em></p><p><strong>Prerequisites</strong>: Revelation class
-      feature.</p><p><strong>Benefit</strong>: You gain one additional
+      mystery.</em></p><p><strong>Prerequisites</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.adu4NROFqgwv70sw]{Revelation}
+      class feature.</p><p><strong>Benefit</strong>: You gain one additional
       revelation. You must meet all of the prerequisites for this
       revelation.</p><p><strong>Special</strong>: You can gain Extra Revelation
       multiple times.</p>

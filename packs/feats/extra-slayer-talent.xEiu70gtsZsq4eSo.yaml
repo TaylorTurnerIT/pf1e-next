@@ -8,9 +8,10 @@ system:
   description:
     value: >-
       <p><em>Through long practice, you have learned how to perform a special
-      talent.</em></p><p><strong>Prerequisites</strong>: Slayer talent class
-      feature.</p><p><strong>Benefit</strong>: You gain one additional slayer
-      talent. You must meet the prerequisites for this slayer
+      talent.</em></p><p><strong>Prerequisites</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.Zn9ecDCXShBK4vj8]{Slayer talent}
+      class feature.</p><p><strong>Benefit</strong>: You gain one additional
+      slayer talent. You must meet the prerequisites for this slayer
       talent.</p><p><strong>Special</strong>: You can take this feat multiple
       times. Each time you do, you gain another slayer talent.</p>
   sources:
