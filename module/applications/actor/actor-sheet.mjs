@@ -2947,19 +2947,17 @@ export class ActorSheetPF extends ActorSheet {
 
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-    const { description, properties } = await item.getChatData({ chatcard: false, rollData });
-
     // Toggle summary
     this._expandedItems = this._expandedItems.filter((o) => o !== itemId);
     if (elem.classList.contains("expanded")) {
       const summary = elem.querySelector(".item-summary");
+      summary.inert = true;
       if (instant) summary.remove();
       else $(summary).slideUp(200, () => summary.remove());
     } else {
-      const templateData = {
-        description: description || game.i18n.localize("PF1.NoDescription"),
-        properties,
-      };
+      const chatData = await item.getChatData({ chatcard: false, rollData });
+      const templateData = chatData;
+
       let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
       content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
 

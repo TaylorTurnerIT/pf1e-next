@@ -1577,7 +1577,9 @@ export class ItemPF extends ItemBasePF {
     data.identifiedDescription = await this.getDescription({ chatcard, rollData, isolated: extended });
 
     data.unidentifiedDescription = this.system.description.unidentified;
-    data.description = this.showUnidentifiedData ? data.unidentifiedDescription : data.identifiedDescription;
+    data.isIdentified = this.system.identified ?? true;
+    data.showIdentified = !this.showUnidentifiedData;
+    data.description = data.showIdentified ? data.identifiedDescription : data.unidentifiedDescription;
     data.actionDescription = actionData.description;
 
     // General equipment properties
