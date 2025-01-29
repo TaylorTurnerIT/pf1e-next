@@ -84,12 +84,15 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
       rollData: context.rollData,
       relativeTo: this.actor,
     };
+
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
     const destruction = context.system.details?.destruction;
     const pDestruction = destruction ? pf1.utils.enrichHTMLUnrolled(destruction, enrichHTMLOptions) : Promise.resolve();
-    pDestruction.then((html) => (context.destructionHTML = html));
+    pDestruction.then((html) => (context.destructionHTML = html || noDesc));
     const effect = context.system.details?.effect;
     const pEffect = effect ? pf1.utils.enrichHTMLUnrolled(effect, enrichHTMLOptions) : Promise.resolve();
-    pEffect.then((html) => (context.effectHTML = html));
+    pEffect.then((html) => (context.effectHTML = html || noDesc));
     const notes = context.system.details?.notes;
     const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));

@@ -143,6 +143,8 @@ export class ItemActionSheet extends FormApplication {
     // Activation types that don't benefit from activation cost field being shown
     context.costlessActivation = !context.activation.type || pf1.config.costlessActivation.has(context.activation.type);
 
+    const noDesc = "<p>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
     // Add description
     const description = action.description;
     context.descriptionHTML = description
@@ -151,7 +153,7 @@ export class ItemActionSheet extends FormApplication {
           rollData: context.rollData,
           relativeTo: this.actor,
         })
-      : null;
+      : noDesc;
 
     // Show additional ranged properties
     context.showMaxRangeIncrements = action.range.units === "ft";

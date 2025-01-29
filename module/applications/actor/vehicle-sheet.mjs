@@ -75,9 +75,12 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       rollData: context.rollData,
       relativeTo: this.actor,
     };
+
+    const noDesc = "<p>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
     const desc = context.system.details?.description;
     const pDesc = desc ? pf1.utils.enrichHTMLUnrolled(desc, enrichHTMLOptions) : Promise.resolve();
-    pDesc.then((html) => (context.descriptionHTML = html));
+    pDesc.then((html) => (context.descriptionHTML = html || noDesc));
     const notes = context.system.details?.notes;
     const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));

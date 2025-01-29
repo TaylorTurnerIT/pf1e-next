@@ -451,15 +451,25 @@
     /* ----------------------------------------- */
 
     div[data-tab="description"][data-group="primary"] {
-      // Fix editor size being odd for item sheet descriptions
-      flex: 1;
-
       .description-content {
-        flex: 1;
+        flex: 2;
         overflow: hidden;
+
+        &.unidentified-description {
+          max-height: min-content;
+        }
 
         &.identified-description {
           flex: 3;
+        }
+
+        .editor {
+          flex: 1;
+          min-height: 3rem; // To fit the edit button
+
+          &.prosemirror {
+            min-height: 10rem; // Too high min height (e.g. 16rem) causes the layout to break
+          }
         }
       }
 
@@ -474,7 +484,7 @@
         }
       }
 
-      > h3 {
+      h3 {
         .unidentified {
           font-size: 70%;
         }

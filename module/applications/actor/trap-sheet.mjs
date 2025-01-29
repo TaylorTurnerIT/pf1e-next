@@ -94,9 +94,12 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       rollData: context.rollData,
       relativeTo: this.actor,
     };
+
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
     const effect = context.system.effect;
     const pEffect = effect ? pf1.utils.enrichHTMLUnrolled(effect, enrichHTMLOptions) : Promise.resolve();
-    pEffect.then((html) => (context.effectHTML = html));
+    pEffect.then((html) => (context.effectHTML = html || noDesc));
     const notes = context.system.notes;
     const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));

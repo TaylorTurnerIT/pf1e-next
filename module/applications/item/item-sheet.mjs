@@ -883,11 +883,14 @@ export class ItemSheetPF extends ItemSheet {
       rollData,
       relativeTo: this.actor,
     };
+
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
     const pIdentDesc = description ? pf1.utils.enrichHTMLUnrolled(description, enrichOptions) : Promise.resolve();
-    pIdentDesc.then((html) => (context.descriptionHTML.identified = html));
+    pIdentDesc.then((html) => (context.descriptionHTML.identified = html || noDesc));
     const unidentDesc = system.description?.unidentified;
     const pUnidentDesc = unidentDesc ? pf1.utils.enrichHTMLUnrolled(unidentDesc, enrichOptions) : Promise.resolve();
-    pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html));
+    pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html || noDesc));
     const pTopDesc = topDescription ? TextEditor.enrichHTML(topDescription, enrichOptions) : Promise.resolve();
     pTopDesc.then((html) => (context.topDescription = html));
     const instrDesc = system.description?.instructions;
