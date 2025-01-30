@@ -685,12 +685,24 @@ export class ItemPF extends ItemBasePF {
    * @param {object} [options.rollData] - Roll data for transforming description
    * @param {boolean} [options.header] - Include header if such exists.
    * @param {boolean} [options.body] - Include main description body if such exists.
+   * @param {boolean} [options.identified] - Enforce identified description retrieval
    * @param {boolean} [options.isolated] - Passed to {@link getDescriptionData}
    * @returns {string} - Full description.
    */
-  // eslint-disable-next-line no-unused-vars
-  async getDescription({ chatcard = false, data = {}, rollData, header = true, body = true, isolated = false } = {}) {
-    if (body) return this.system.description.value;
+
+  async getDescription({
+    chatcard = false,
+    data = {},
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+    identified = false,
+  } = {}) {
+    if (body) {
+      if (identified) return this._source.system.description?.value || "";
+      return this.system.description?.value || "";
+    }
     return "";
   }
 
@@ -1480,15 +1492,18 @@ export class ItemPF extends ItemBasePF {
       relativeTo: this.actor,
     };
 
-    // If the item is unidentified, store data for GM info box containing identified info
+    // If the item was unidentified, store data for GM info box containing identified info
     const system = {};
+    system.item = {
+      identified,
+      id: this.id,
+    };
+
     if (identified === false) {
-      system.item = {
-        identified,
-        id: this.id,
-        name: this._source.name,
-        description: await TextEditor.enrichHTML(itemChatData.identifiedDescription, enrichOptions),
-      };
+      system.item.name = this._source.name;
+      // TODO: Remove storage of description?
+      // It should not be relevant after the item is deleted and the description can be fetched from the item.
+      system.item.description = await TextEditor.enrichHTML(itemChatData.identifiedDescription, enrichOptions);
     }
 
     if (itemChatData.properties) {
@@ -1574,9 +1589,14 @@ export class ItemPF extends ItemBasePF {
     const labels = this.getLabels({ actionId, rollData });
 
     // Rich text descriptions
-    data.identifiedDescription = await this.getDescription({ chatcard, rollData, isolated: extended });
-
+    data.identifiedDescription = await this.getDescription({
+      chatcard,
+      rollData,
+      isolated: extended,
+      identified: true,
+    });
     data.unidentifiedDescription = this.system.description.unidentified;
+
     data.isIdentified = this.system.identified ?? true;
     data.showIdentified = !this.showUnidentifiedData;
     data.description = data.showIdentified ? data.identifiedDescription : data.unidentifiedDescription;
