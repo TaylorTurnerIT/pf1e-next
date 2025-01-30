@@ -1943,6 +1943,8 @@
     "Identified": "Identified",
     "Iterative": "Iterative",
     "Unidentified": "Unidentified",
+    "UnidentifiedDescription": "Superficial Details",
+    "IdentifiedDescription": "Identified Properties",
     "Health": "Health",
     "Healing": "Healing",
     "Wounds": "Wounds",

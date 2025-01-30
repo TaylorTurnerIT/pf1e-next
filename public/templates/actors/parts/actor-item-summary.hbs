@@ -5,6 +5,9 @@
 
   {{#if unidentifiedDescription}}
   <div class="description unidentified">
+    {{#if identifiedDescription}}
+    <h3>{{localize "PF1.UnidentifiedDescription"}}</h3>
+    {{/if}}
     {{{unidentifiedDescription}}}
   </div>
   {{/if}}
@@ -13,7 +16,7 @@
   {{#if identifiedDescription}}
   <div class="description identified">
     {{#if unidentifiedDescription}}
-    <h3>{{localize "PF1.Identified"}}{{#unless isIdentified}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/unless}}</h3>
+    <h3>{{localize "PF1.IdentifiedDescription"}}{{#unless isIdentified}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/unless}}</h3>
     {{/if}}
     {{{identifiedDescription}}}
   </div>
