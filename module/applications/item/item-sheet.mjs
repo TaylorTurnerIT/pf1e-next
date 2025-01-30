@@ -2448,7 +2448,7 @@ export class ItemSheetPF extends ItemSheet {
     await item.update({ "system.showInQuickbar": false });
 
     // Create link
-    await item.createItemLink("children", newAttack, newAttack.getRelativeUUID(this.actor));
+    await item.createItemLink("children", newAttack);
 
     // Notify user
     ui.notifications.info(game.i18n.format("PF1.NotificationCreatedAttack", { item: item.name }));
