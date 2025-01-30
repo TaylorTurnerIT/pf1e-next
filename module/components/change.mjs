@@ -22,7 +22,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       formula: new FormulaField(),
       operator: new fields.StringField({ blank: false, initial: "add", choices: ["add", "set"] }),
       target: new fields.StringField({ blank: true, required: false }),
-      type: new fields.StringField({ blank: true, required: false }),
+      type: new fields.StringField({ blank: false, required: false, initial: "untyped" }),
       priority: new fields.NumberField({ initial: 0, required: false }),
       value: new fields.NumberField({ initial: 0, required: false }),
       flavor: new fields.StringField({ blank: true, initial: undefined, required: false }),
