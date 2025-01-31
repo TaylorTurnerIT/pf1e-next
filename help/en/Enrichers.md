@@ -60,6 +60,23 @@ If name is defined instead of UUID, item is searched from items directory and co
 
 - `level` for setting buff level.
 
+### `@Toggle`
+
+Toggle existing buff by defined name on selected actors.
+
+#### Examples
+
+| Input                                     | Explanation                                                                       |
+| :---------------------------------------- | :-------------------------------------------------------------------------------- |
+| `@Toggle[Mage Armor;level=@cl;type=buff]` | Toggle existing Mage Armor buff and set its level to `@cl` if it's being enabled. |
+| `@Toggle[Rage;type=buff;disable]`         | Toggle off Rage buff.                                                             |
+| `@Toggle[Bless;enable;level=5;type=buff]` | Toggle on Bless buff with level of 5.                                             |
+
+#### Special Options
+
+- `level` for setting buff level.
+- `type` item type to toggle
+
 ### `@Browse`
 
 Open specified compendium browser.

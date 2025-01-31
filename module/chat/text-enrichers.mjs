@@ -688,6 +688,59 @@ export async function onApply(event, target) {
 }
 
 /**
+ * @param {Event} event - Triggering event
+ * @param {HTMLElement} target - Triggered element
+ */
+export async function onToggle(event, target) {
+  const { name, level, enable, disable, type, vars } = target.dataset;
+
+  const actors = getRelevantActors(target);
+  if (actors.length == 0) return;
+
+  let state;
+  if (enable) state = true;
+  else if (disable) state = false;
+
+  const targetRollData = vars === "target";
+  const message = getMessage(target);
+  let rollData = targetRollData ? null : getRollData(message);
+
+  for (const actor of actors) {
+    //
+    let items = actor.items;
+    if (type) items = actor.itemTypes[type];
+    const item = items?.getName(name);
+
+    // TODO: Attempt to find item based on source UUID
+
+    if (item) {
+      console.debug(
+        `PF1 | @Toggle | Setting ${name} state to`,
+        state ?? !item.activeState,
+        `on ${actor.name} [${actor.uuid}]`
+      );
+      // Special handling for buffs to assign level
+      if (type === "buff" && level) {
+        if (targetRollData) rollData = actor.getRollData();
+        const roll = await RollPF.safeRoll(level, rollData);
+
+        item.update({
+          system: {
+            active: state ?? !item.activeState,
+            level: roll.total,
+          },
+        });
+      } else {
+        item.setActive(state ?? !item.activeState);
+      }
+    } else {
+      console.debug(`PF1 | @Toggle | ${name} not found on ${actor.name} [${actor.uuid}]`);
+      if (actors.size === 1) ui.notifications.error("PF1.EnrichedText.Errors.ItemNotFound", { localize: true });
+    }
+  }
+}
+
+/**
  * Text enrichers
  */
 export const enrichers = [
@@ -722,6 +775,31 @@ export const enrichers = [
     },
     {
       click: onApply,
+    }
+  ),
+  // @Toggle
+  new PF1TextEnricher(
+    "toggle",
+    /@Toggle\[(?<ident>.*?)(?:;(?<options>.*?))?\](?:\{(?<label>.*?)})?/g,
+    async (match, _options) => {
+      const { ident, options, label } = match.groups;
+      if (!ident) throw new Error("No target");
+
+      const a = createElement({ label, click: true, handler: "toggle", options });
+
+      a.dataset.name = ident.trim();
+
+      generateTooltip(a);
+
+      a.append(label || ident);
+      if (a.dataset.enable) setIcon(a, "fa-solid fa-toggle-on");
+      else if (a.dataset.disable) setIcon(a, "fa-solid fa-toggle-off");
+      else setIcon(a, "fa-solid fa-shuffle");
+
+      return a;
+    },
+    {
+      click: onToggle,
     }
   ),
   // @Save
