@@ -111,7 +111,8 @@ export class ActorPF extends ActorBasePF {
     for (const [sklKey, skl] of Object.entries(this.system.skills)) {
       if (skl == null) continue;
       // Add main skill
-      skills.push(`skill.${sklKey}`);
+      skills.push(`skill.${sklKey}`); // Affects this and sub-skills
+      skills.push(`skill.~${sklKey}`); // Special extra target that does not affect sub-skills
       // Add subskills if present
       for (const subSklKey of Object.keys(skl.subSkills ?? [])) {
         skills.push(`skill.${sklKey}.${subSklKey}`);
