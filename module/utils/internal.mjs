@@ -102,6 +102,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
     const skillTargets = actor._skillTargets ?? [];
     for (const s of skillTargets) {
       const skillId = s.split(".").slice(1).join(".");
+      if (skillId.startsWith("~")) continue; // Skip secondary targets that affect only the parent skill
       const skill = actor.getSkillInfo(skillId);
       buffTargets[s] = { label: skill.fullName, category: "skill", valid: allowSkills };
     }
