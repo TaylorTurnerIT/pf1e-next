@@ -127,7 +127,7 @@ export class RollPF extends Roll {
    *
    * Synced with Foundry v12.331
    */
-  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false }) {
+  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
     if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
 
     const templateData = {
