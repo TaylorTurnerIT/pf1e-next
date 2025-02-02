@@ -84,7 +84,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "apply-damage"],
+    classes: ["pf1-v2", "apply-damage", "standard-form"],
     window: {
       resizable: true,
       minimizable: false,

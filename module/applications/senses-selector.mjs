@@ -15,13 +15,13 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
       submitOnChange: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "senses-selector"],
+    classes: ["pf1-v2", "senses-selector", "standard-form"],
     window: {
       minimizable: false,
       resizable: false,
     },
     position: {
-      width: 375,
+      width: 400,
     },
     sheetConfig: false,
   };

@@ -663,21 +663,23 @@ Hooks.on("renderChatMessage", (cm, [html]) => pf1.utils.chat.addListeners(cm, ht
 Hooks.on("renderChatMessage", (_, html) => _canvas.attackReach.addReachListeners(html));
 
 Hooks.on("renderActorDirectory", (app, html) => {
-  html.find("li.actor").each((i, li) => {
+  if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
+  for (const li of html.querySelectorAll("li.actor")) {
     li.addEventListener(
       "drop",
-      applications.CurrencyTransfer._directoryDrop.bind(undefined, li.getAttribute("data-document-id"))
+      pf1.applications.CurrencyTransfer._directoryDrop.bind(undefined, li.getAttribute("data-document-id"))
     );
-  });
+  }
 });
 
 Hooks.on("renderItemDirectory", (app, html) => {
-  html.find("li.item").each((i, li) => {
+  if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
+  for (const li of html.querySelectorAll("li.item")) {
     li.addEventListener(
       "drop",
       applications.CurrencyTransfer._directoryDrop.bind(undefined, li.getAttribute("data-document-id"))
     );
-  });
+  }
 });
 
 Hooks.on("dropActorSheetData", (act, sheet, data) => {
@@ -736,14 +738,14 @@ Hooks.on(
    */
   async (app, html) => {
     // Add vision inputs
-    let token = app.object;
+    let token = app.document ?? app.object;
     // Prototype token
     if (token instanceof Actor) token = token.prototypeToken;
 
     const flags = token.flags?.pf1 ?? {};
 
     // Add static size checkbox
-    const sizingTemplateData = { flags };
+    const sizingTemplateData = { flags, appId: app.id };
     const sizeContent = await renderTemplate(
       "systems/pf1/templates/foundry/token/token-sizing.hbs",
       sizingTemplateData
@@ -751,9 +753,15 @@ Hooks.on(
 
     const systemVision = game.settings.get("pf1", "systemVision");
 
-    html.find('.tab[data-tab="appearance"] > *:nth-child(3)').after(sizeContent);
+    /** @type {HTMLElement} */
+    html = html instanceof jQuery ? html[0] : html;
 
-    const visionTab = html[0].querySelector(`.tab[data-tab="vision"]`);
+    html
+      .querySelector('.tab[data-tab="appearance"] input[name="width"]')
+      .closest(".form-group")
+      .insertAdjacentHTML("afterEnd", sizeContent);
+
+    const visionTab = html.querySelector(`.tab[data-tab="vision"]`);
 
     // Disable vision elements if custom vision is disabled
     const enableCustomVision = flags.customVisionRules === true || !systemVision;
@@ -763,7 +771,11 @@ Hooks.on(
       visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
 
       // Disable detection mode tab
-      const dmTab = visionTab.querySelector(".tab[data-tab='detection']");
+      let dmTab;
+      if (game.release.generation >= 13)
+        dmTab = visionTab.querySelector(".detection-mode").parentElement; // V12 and prior
+      else dmTab = visionTab.querySelector(".tab[data-tab='detection']");
+
       for (const el of dmTab.querySelectorAll("input,select")) {
         if (el.name === "flags.pf1.customVisionRules") continue;
         el.disabled = !enabled;
@@ -779,6 +791,7 @@ Hooks.on(
     const visionContent = await renderTemplate("systems/pf1/templates/foundry/token/custom-vision.hbs", {
       enabled: enableCustomVision || !systemVision,
       noSystemVision: !systemVision,
+      appId: app.id,
     });
 
     visionTab.insertAdjacentHTML("beforeEnd", visionContent);
@@ -794,11 +807,37 @@ Hooks.on(
   }
 );
 
-// Render Sidebar
+// V13
+Hooks.on("renderSettings", (app, html) => {
+  console.log(app);
+  if (!(app instanceof CONFIG.ui.settings)) return;
+
+  const template = document.createElement("template");
+  template.innerHTML = `<section class="flexcol" id="pf1-details">
+    <h4 class="divider">${game.i18n.localize("PF1.Title")}</h4>
+    <button type="button" data-action="pf1-changelog">${game.i18n.localize("PF1.Application.Changelog.Title")}</button>
+    <button type="button" data-action="pf1-documentation">${game.i18n.localize("PF1.Help.Label")}</button>
+    <button type="button" data-action="pf1-troubleshooter">${game.i18n.localize("PF1.Troubleshooter.Button")}</button>
+  </section>`;
+
+  Object.assign(app.options.actions, {
+    "pf1-changelog": () => {
+      const chlog =
+        Object.values(ui.windows).find((app) => app instanceof applications.ChangeLogWindow) ??
+        new applications.ChangeLogWindow();
+      chlog.render(true, { focus: true });
+    },
+    "pf1-documentation": () => pf1.applications.helpBrowser.openUrl("Help/Home"),
+    "pf1-troubleshooter": () => pf1.applications.Troubleshooter.open(),
+  });
+
+  const details = html.querySelector("section.info");
+  details.after(template.content);
+});
+
+// Render Sidebar (V12 and prior)
 Hooks.on("renderSidebarTab", (app, html) => {
   if (!(app instanceof Settings)) return;
-
-  html = html instanceof Element ? html : html[0];
 
   const details = document.getElementById("game-details");
 

@@ -21,12 +21,20 @@ function compendiumButtonClick(event) {
  * Render compendium browser buttons.
  *
  * @param {CompendiumDirectory} app
- * @param {JQuery} html
+ * @param {HTMLElement|JQuery} html
  * @param {object} options
  */
-Hooks.on("renderCompendiumDirectory", async (app, [html]) => {
-  const element = html.querySelector("footer.directory-footer");
-  element.classList.add("action-buttons"); // For v10 cross-compatibility
+Hooks.on("renderCompendiumDirectory", async (app, html) => {
+  if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
+
+  let element;
+  if (game.release.generation >= 13) {
+    element = document.createElement("section");
+    html.append(element);
+  } else {
+    element = html.querySelector("footer.directory-footer");
+  }
+  element.classList.add("pf1", "action-buttons");
 
   for (const [category, info] of Object.entries(buttons)) {
     const button = document.createElement("button");

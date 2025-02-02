@@ -15,7 +15,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(NoAutocomplete(D
       submitOnChange: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "actor-rest"],
+    classes: ["pf1-v2", "actor-rest", "standard-form"],
     window: {
       minimizable: false,
       resizable: false,

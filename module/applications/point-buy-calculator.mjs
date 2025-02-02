@@ -29,7 +29,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
       submitOnClose: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "pointbuy-calculator"],
+    classes: ["pf1-v2", "pointbuy-calculator", "standard-form"],
     window: {
       minimizable: false,
       resizable: false,

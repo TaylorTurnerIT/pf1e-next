@@ -24,7 +24,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
       submitOnChange: true,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "party-rest"],
+    classes: ["pf1-v2", "party-rest", "standard-form"],
     window: {
       title: "PF1.Application.XPDistributor.Title",
       minimizable: false,

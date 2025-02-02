@@ -16,7 +16,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
       submitOnClose: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "speed-editor"],
+    classes: ["pf1-v2", "speed-editor", "standard-form"],
     window: {
       minimizable: false,
       resizable: false,

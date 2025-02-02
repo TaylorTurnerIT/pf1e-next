@@ -17,7 +17,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
       submitOnClose: true,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "change-editor"],
+    classes: ["pf1-v2", "change-editor", "standard-form"],
     window: {
       minimizable: false,
       resizable: true,

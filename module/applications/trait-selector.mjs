@@ -19,7 +19,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
       submitOnChange: false,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "trait-selector"],
+    classes: ["pf1-v2", "trait-selector", "standard-form"],
     window: {
       minimizable: false,
       resizable: false,

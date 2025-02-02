@@ -29,10 +29,16 @@ export class TokenHUDPF extends TokenHUD {
     return { ...core, ...buffs };
   }
 
+  // V12 and prior
   activateListeners(html) {
     super.activateListeners(html);
 
     this.addQuickActions(this, html[0]);
+  }
+
+  // V13
+  _onRender(context, options) {
+    this.addQuickActions(this, this.element);
   }
 
   /**
@@ -46,6 +52,7 @@ export class TokenHUDPF extends TokenHUD {
     const actor = token.actor;
 
     const quickActions = actor?.getQuickActions?.();
+
     if (!quickActions?.length) return;
 
     const templateData = {

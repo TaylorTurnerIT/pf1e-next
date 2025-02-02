@@ -8,7 +8,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
 ) {
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "experience-distributor"],
+    classes: ["pf1-v2", "experience-distributor", "standard-form"],
     window: {
       title: "PF1.Application.XPDistributor.Title",
       minimizable: true,

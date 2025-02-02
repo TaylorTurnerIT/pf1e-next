@@ -4,6 +4,10 @@
   background: rgba(0, 0, 0, 0.8);
 
   &.extended {
+    // Undo Foundry's font styling
+    --font-h4-size: var(--font-size-14);
+    --font-h4: var(--font-primary);
+
     display: grid;
     grid-template-columns: repeat(4, min-content);
     gap: 0 0.5em;
