@@ -129,7 +129,9 @@
     .directory-container {
       flex: 1;
       max-height: 100%;
-      align-self: baseline; // Fix for v13
+      // Fix for v13
+      justify-content: flex-start;
+      align-items: normal;
 
       .top {
         flex: 0;
