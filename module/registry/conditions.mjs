@@ -65,20 +65,13 @@ export class Condition extends RegistryEntry {
         initial: null,
         choices: () => Conditions.TRACKS,
       }),
-      mechanics: new fields.SchemaField(
-        {
-          changes: new fields.ArrayField(
-            new fields.SchemaField({ ...omitFields(ItemChange.defineSchema(), ["_id", "value", "flavor"]) })
-          ),
-          flags: new fields.SetField(new fields.StringField({ blank: false })),
-          contexts: new fields.SetField(new fields.StringField({ blank: false })),
-        },
-        {
-          required: false,
-          nullable: true,
-          initial: null,
-        }
-      ),
+      mechanics: new fields.SchemaField({
+        changes: new fields.ArrayField(
+          new fields.SchemaField({ ...omitFields(ItemChange.defineSchema(), ["_id", "value", "flavor"]) })
+        ),
+        flags: new fields.SetField(new fields.StringField({ blank: false })),
+        contexts: new fields.SetField(new fields.StringField({ blank: false })),
+      }),
       journal: new fields.StringField({ nullable: true, blank: false, required: false }),
       showInDefense: new fields.BooleanField({ required: false, initial: true }),
       showInAction: new fields.BooleanField({ required: false, initial: true }),
