@@ -225,6 +225,16 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       }
     }
 
+    // Initialize defaults for attack and damage modifiers if not present
+    if (source.target === "damage") {
+      if (!source.subTarget) source.subTarget = "allDamage";
+      if (!source.critical) source.critical = "normal";
+    }
+    if (source.target === "attack") {
+      if (!source.subTarget) source.subTarget = "allAttack";
+      if (!source.critical) source.critical = "normal";
+    }
+
     return super.migrateData(source);
   }
 
