@@ -1,0 +1,28 @@
+_id: 8TTGOAmFnL1LFXXn
+_key: '!items!8TTGOAmFnL1LFXXn'
+_stats:
+  coreVersion: '12.331'
+img: systems/pf1/icons/skills/violet_20.jpg
+name: Waves Spirit Manifestation
+system:
+  associations:
+    classes:
+      - Shaman
+  description:
+    value: >-
+      <p>Upon reaching 20th level, the shaman becomes a master of cold and
+      water. The shaman gains cold resistance 30. She can also apply any one of
+      the following feats to any cold or water spell she casts without
+      increasing the spell’s level or casting time:
+      @UUID[Compendium.pf1.feats.Item.9mcYid7xJY9NiySx]{Enlarge Spell},
+      @UUID[Compendium.pf1.feats.Item.btXWioB3SKJv8YEG]{Extend Spell},
+      @UUID[Compendium.pf1.feats.Item.2YuxcUNFMPNBpekG]{Silent Spell}, or
+      @UUID[Compendium.pf1.feats.Item.jVFjMIyQD6TOAsmj]{Still Spell}. She
+      doesn’t need to possess these feats to use this ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
+  subType: classFeat
+  tags:
+    - Waves Spirit
+type: feat

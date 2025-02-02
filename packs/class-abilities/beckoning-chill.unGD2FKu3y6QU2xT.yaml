@@ -14,7 +14,7 @@ system:
           cost: 2
           type: action
       duration:
-        units: round
+        units: minute
         value: '1'
       name: Use
       range:
@@ -35,5 +35,11 @@ system:
 
       <p>Once affected, the creature cannot be the target of this hex again for
       24 hours.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
   subType: classFeat
+  tags:
+    - Waves Spirit
+    - Shaman Spirit Hex
 type: feat

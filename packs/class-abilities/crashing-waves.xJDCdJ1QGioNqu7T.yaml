@@ -6,6 +6,20 @@ img: systems/pf1/icons/skills/green_03.jpg
 name: Crashing Waves
 system:
   abilityType: su
+  actions:
+    - _id: Y4GTXtXswsXRHV8G
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: Knock Prone
+      save:
+        dc: 10 + floor(@class.level / 2) + @abilities.wis.mod
+        description: Fortitude negates
+        type: fort
   associations:
     classes:
       - Shaman
@@ -22,5 +36,11 @@ system:
 
       <p>At 16th level, her ability to knock creatures prone extends to any
       spell that deals damage.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
   subType: classFeat
+  tags:
+    - Waves Spirit
+    - Shaman Spirit Hex
 type: feat

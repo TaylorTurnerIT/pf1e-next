@@ -1,0 +1,55 @@
+_id: JaNIz81B2omlNzXw
+_key: '!items!JaNIz81B2omlNzXw'
+_stats:
+  coreVersion: '12.331'
+img: systems/pf1/icons/skills/green_03.jpg
+name: Touch of Acid (SHA)
+system:
+  abilityType: su
+  actions:
+    - _id: t9vspwjlqblkd7b6
+      ability:
+        attack: str
+      actionType: mwak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6 + floor(@class.level / 2)
+            types:
+              - acid
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: touch
+      target:
+        value: creature touched
+      touch: true
+  associations:
+    classes:
+      - Shaman
+  description:
+    value: >-
+      <p>As a standard action, the shaman can make a melee touch attack that
+      deals 1d6 points of acid damage + 1 point for every 2 shaman levels she
+      possesses. A shaman can use this ability a number of times per day equal
+      to 3 + her Charisma modifier. At 11th level, any weapon she wields is
+      treated as a
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.rwcgVhbSilznrfZD]{corrosive}
+      weapon.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
+  subType: classFeat
+  tag: classFeat_touchOfAcid
+  tags:
+    - Stone Spirit
+    - Spirit Ability
+  uses:
+    maxFormula: 3 + @abilities.cha.mod
+    per: day
+type: feat

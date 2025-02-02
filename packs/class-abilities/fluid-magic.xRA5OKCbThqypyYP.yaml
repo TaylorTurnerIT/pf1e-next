@@ -16,5 +16,11 @@ system:
       regular spell slots. If the shaman changes her wandering spirit, any
       prepared spirit magic spell belonging to that spirit becomes an open spell
       slot.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
   subType: classFeat
+  tags:
+    - Waves Spirit
+    - Shaman Spirit Hex
 type: feat
