@@ -425,7 +425,15 @@
         "Name": "Changer le niveau",
         "Info": "Appelé lorsque le niveau de l'objet est modifiée. Inclut les variables 'quantity.previous' (quantité précédente) et 'quantity new' (nouvelle quantité), qui sont des nombres."
       },
-      "Create": "Créer un appel de script intégré"
+      "Create": "Créer un appel de script intégré",
+      "PostUse": {
+        "Name": "Après Utilisation",
+        "Info": "Exécuté après que l'objet ait été 'utilisé' et que tous les processus pertinents du système se sont terminés."
+      },
+      "Implant": {
+        "Name": "Implant",
+        "Info": "Exécuté après que l'objet ait été implémenté ou désimplanté. Inclut la variable booléenne <code>implanted</code>."
+      }
     },
     "Abundant": "Abondance",
     "AbundantDesc": "Ne diminue jamais cette munition lorsqu'elle est utilisée.",
@@ -497,7 +505,7 @@
     "Features": "Capacités",
     "FullRoundAttack": "Attaque à outrance",
     "Languages": "Langues",
-    "LevelDrain": "Niveaux négatifs",
+    "LevelDrain": "Diminution de niveau",
     "None": "Aucune",
     "Notes": "Notes",
     "Operator": "Opérateur",
@@ -2097,7 +2105,10 @@
       "samsaran": "Samsaran",
       "sasquatch": "Sasquatch",
       "wayang": "Wayang",
-      "ratfolk": "Hommes-rat"
+      "ratfolk": "Hommes-rat",
+      "mortic": "Mortic",
+      "nightshade": "Ténébreux",
+      "wildHunt": "Chasse Sauvage"
     },
     "ModifierType": {
       "untypedPerm": "Non typé (Permanent)",
@@ -2118,7 +2129,8 @@
       "alchemical": "Alchimique",
       "haste": "Rapidité",
       "insight": "Intuition",
-      "resistance": "Résistance"
+      "resistance": "Résistance",
+      "base": "Base"
     },
     "DamageTypes": {
       "piercing": {
@@ -2166,7 +2178,8 @@
     },
     "AbilityTypes": {
       "na": {
-        "Label": "Naturel"
+        "Label": "Naturel",
+        "Short": "Na"
       },
       "ex": {
         "Label": "Extraordinaire",
@@ -2181,7 +2194,307 @@
         "Short": "Mag"
       }
     },
-    "HalfBAB": "1/2 BBA"
+    "HalfBAB": "1/2 BBA",
+    "FullRestMessage": "{name} s'est reposé(e) pendant {hours} heures et a regagné ses utilisations quotidiennes.",
+    "Materials": {
+      "Label": "Matériaux",
+      "Base": "Matériau de base",
+      "Types": {
+        "buletteArmor": "Armure de Bulette",
+        "caphorite": "Caphorite",
+        "cloth": "Tissu",
+        "coldIron": "Fer froid",
+        "abysium": "Abysium",
+        "adamantine": "Adamantium",
+        "angelSkin": "Peau d'ange",
+        "alchemicalSilver": "Argent alchimique",
+        "aszite": "Aszite",
+        "blackwood": "Ébène",
+        "blightQuartz": "Quartz du Fléau",
+        "bloodCrystal": "Cristal de Sang",
+        "mithral": "Mithral",
+        "pyresteel": "Acier du Bucher",
+        "siccatite": "Siccatite",
+        "cryptstone": "Pierre de Crypte",
+        "darkleafCloth": "Tissu de Sombrefeuille",
+        "darkwood": "Bois sombre",
+        "eelHide": "Peau d'Anguille",
+        "inubrix": "Inubrix",
+        "irespanbasalt": "Basalte d'Irespan",
+        "lazurite": "Lazurite",
+        "leather": "Cuir",
+        "liquidGlass": "Verre Liquide",
+        "livingSteel": "Acier Vivant",
+        "nexavaranSteel": "Acier Nexavaran",
+        "noqual": "Noqual",
+        "paueliel": "Paueliel",
+        "silver": "Argent",
+        "silversheen": "Éclat d'Argent",
+        "singingSteel": "Acier Mélodieux",
+        "dragonhide": "Peau de Dragon",
+        "druchite": "Druchite",
+        "elysianBronze": "Bronze Élyséen",
+        "fireForgedSteel": "Acier Ardent",
+        "frostForgedSteel": "Acier Glacé",
+        "glaucite": "Glaucite",
+        "greenwood": "Bois Vert",
+        "griffonMane": "Crin de Griffon",
+        "heatstonePlating": "Plaquage de pierre thermique",
+        "horacalcum": "Horacalcum",
+        "spireSteel": "Acier Spirituel",
+        "steel": "Acier",
+        "sunsilk": "Soie Solaire",
+        "sunsilver": "Argent Solaire",
+        "viridium": "Viridium",
+        "throneglass": "Verre du Trône",
+        "voidglass": "Verre du vide",
+        "whipwood": "Bois Flexible",
+        "wyroot": "Racine de Wy",
+        "bone": "Os",
+        "bronze": "Bronze",
+        "glass": "Verre",
+        "gold": "Or",
+        "obsidian": "Obsidienne",
+        "stone": "Pierre",
+        "wood": "Bois",
+        "magic": "Magique",
+        "epic": "Épique"
+      },
+      "NormalOverride": "Substitution de matériau",
+      "Addon": "Complément",
+      "Normal": "Matériau",
+      "AddonOverride": "Substitution de complément"
+    },
+    "RestMessage": "{name} s'est reposé(e) pendant {hours} heures.",
+    "WoundThreshold": "Seuil de blessure",
+    "Vehicles": {
+      "ACStoppedMotion": "À l'arrêt",
+      "Space": {
+        "Large": "2-6 cases",
+        "Huge": "7-12 cases",
+        "Gargantuan": "13-20 cases",
+        "Colossal": "21+ cases"
+      },
+      "Types": {
+        "Land": "Terrestre",
+        "Sea": "Aquatique",
+        "Air": "Aérien"
+      },
+      "OccupiedSpace": "Espace occupé",
+      "CurrentSpeed": "Vitesse actuelle",
+      "MaximumSpeed": "Vitesse maximum",
+      "Acceleration": "Acceleration",
+      "Propulsion": "Propulsion",
+      "DrivingCheck": "Test de Conduite",
+      "ForwardFacing": "Orienté vers l'avant",
+      "DrivingDevice": "Méthode de propulsion",
+      "DrivingSpace": "Espace de Conduite",
+      "Crew": "Équipage",
+      "Decks": "Ponts",
+      "SelectDriver": "Sélectionnez un conducteur",
+      "DriverSkill": "Compétence du conducteur",
+      "DriverSkillBonus": "Bonus de compétence du conducteur",
+      "Passengers": "Passagers",
+      "CMDStoppedMotion": "DMD (À l'arrêt)",
+      "Cargo": "Marchandise",
+      "Metal": "Métal",
+      "MagicallyHardened": "Renforcé magiquement",
+      "Squares": "Cases",
+      "Full": "Plein"
+    },
+    "NaturalArmor": "Armure Naturelle",
+    "Movement": {
+      "FlyManeuverability": {
+        "Quality": {
+          "clumsy": "Déplorable",
+          "poor": "Médiocre",
+          "average": "Moyenne",
+          "good": "Bonne",
+          "perfect": "Parfaite"
+        },
+        "Label": "Manœuvrabilité de Vol",
+        "Abbr": "Manœuv. Vol"
+      },
+      "Speed": "Vitesse",
+      "Label": "Mouvement",
+      "Short": "{speed} {unit} {mode}",
+      "Mode": {
+        "land": "Au sol",
+        "swim": "Nage",
+        "fly": "Vol",
+        "climb": "Escalade",
+        "burrow": "Creusement"
+      }
+    },
+    "DismissableMark": "(T)",
+    "EnhancementInline": "+{bonus} Altération",
+    "ACFFAbbr": "CA Dép",
+    "Aura": {
+      "Strength": {
+        "moderate": "Modérée",
+        "faint": "Faible",
+        "strong": "Puissante",
+        "overwhelming": "Surpuissante"
+      },
+      "Single": "Aura",
+      "Plural": "Auras"
+    },
+    "Trigger": "Déclencheur",
+    "Haunt": {
+      "Destruction": "Destruction",
+      "Shape": "Forme",
+      "Template": {
+        "belligerent": "Hostile",
+        "itemBound": "Lien à un objet",
+        "chained": "Enchainé",
+        "elusive": "Évasif",
+        "fast": "Rapide",
+        "freeRoaming": "En liberté",
+        "increasedArea": "Surface augmentée",
+        "latent": "Latent",
+        "persistent": "Tenance",
+        "possessing": "Possédant",
+        "spiteful": "Malveillant",
+        "tenacious": "Tenace",
+        "unyielding": "Inébranlable",
+        "vaporous": "Vaporeux",
+        "variant": "Variante"
+      },
+      "Notice": "Détection",
+      "Weakness": "Faiblesse"
+    },
+    "Trap": {
+      "Tooltips": {
+        "Bypass": "Type de neutralisation",
+        "Reset": {
+          "Period": "Période de réarmement",
+          "Time": "Temps réarmement",
+          "Type": "Type de réarmement"
+        },
+        "Technology": "Est ce un piège technologique ?",
+        "Trigger": {
+          "Period": "Période de déclenchement",
+          "Range": "Portée de déclenchement",
+          "Time": "Temps de déclenchement",
+          "Type": "Type de déclenchement"
+        },
+        "Vision": "Type de Vision"
+      },
+      "Triggers": {
+        "ElectricEyes": "Yeux Électriques",
+        "Location": "Localisation",
+        "Proximity": "Proximité",
+        "Genetic": "Génétique",
+        "Sound": "Son",
+        "Touch": "Contact",
+        "Visual": "Visuel",
+        "Spell": "Sort",
+        "Timed": "Chronomètre"
+      },
+      "Types": {
+        "Magic": "Magique",
+        "Mechanical": "Mécanique"
+      },
+      "Vision": {
+        "Clairvoyance": "Clairvoyance",
+        "ArcaneEye": "Yeux du mage (arcanique)",
+        "TrueSeeing": "Vision Lucide"
+      },
+      "Bypass": {
+        "HiddenLock": "Serrure Secrète",
+        "HiddenSwitch": "Mécanisme Secret",
+        "Lock": "Serrure"
+      },
+      "Labels": {
+        "Bypass": "Neutralisation",
+        "DisableDeviceDC": "DD Sabotage",
+        "EffectsDetails": "Effets",
+        "PerceptionDC": "DD Perception",
+        "Technology": "Technologie"
+      },
+      "Reset": {
+        "Automatic": "Automatique",
+        "Manual": "Manuel",
+        "Repair": "Réparer"
+      }
+    },
+    "DefenseDC": "DD de Défense",
+    "NoDescription": "Aucune description.",
+    "Instructions": "Instructions",
+    "NoInstrutions": "Aucune instruction n'a été fournie.",
+    "ActiveFeedback": {
+      "Deltas": {
+        "Health": "{value} Points de Vie",
+        "Nonlethal": "{value} Non létal",
+        "TempHP": "{value} PV Temp.",
+        "Wounds": "{value} Blessures",
+        "Vigor": "{value} Vitalité",
+        "TempVigor": "{value} Vitalité Temp.",
+        "AbilityDrain": "{value} {ability} Diminution",
+        "AbilityDamage": "{value} Dégâts de {ability}",
+        "AbilityPenalty": "{value} {ability} Affaiblissement",
+        "NegativeLevel": "{value} Niveau(x) négatif(s)"
+      }
+    },
+    "DieSize": "d{size}",
+    "NegativeLevels": "Niveaux Négatifs",
+    "Reach": "Allonge",
+    "AgeCategory": {
+      "Base": "Catégorie d'Âge",
+      "Mental": "Catégorie d'Âge Mental",
+      "Physical": "Catégorie d'Âge Physique"
+    },
+    "AgeCategories": {
+      "adult": "Adulte",
+      "middleAge": "Âge Mur",
+      "young": "Jeune",
+      "old": "Grand Âge",
+      "venerable": "Âge Vénérable"
+    },
+    "StackDetails": {
+      "Base": "Base : {value}",
+      "Stack": "Pile : {value}",
+      "Contents": "Contenu : {value}",
+      "Total": "Total : {value}"
+    },
+    "Splash": "Aspersion",
+    "JoinAnd": "et",
+    "Subschool": "Sous-école",
+    "SubschoolExample": "ex : convocation, coercition",
+    "MeleeWeaponDamage": "Dégâts d'arme au corps à corps",
+    "RangedWeaponDamage": "Dégâts d'arme à distance",
+    "ThrownWeaponDamage": "Dégâts d'arme de jet",
+    "AllRangedDamage": "Tous les dégâts à distance",
+    "AllMeleeDamage": "Tous les dégâts au corps à corps",
+    "NaturalAttackDamage": "Dégâts d'attaque naturelle",
+    "CriticalHitPlural": "Coups Critiques",
+    "KeyAbility": "Caractéristique Clé",
+    "KeyAbilityRef": "Caractéristique Clé ({ability})",
+    "Immune": "Immunisé",
+    "Check": "Test de {type}",
+    "RangeFormat": "{distance} {units}",
+    "MaxRangeNote": "Portée Maximale : {distance} {units}",
+    "Radius": "Rayon",
+    "AttackAlignment": "Traits d'Alignement",
+    "AttackAlignmentOverride": "Substitution de Traits d'Alignement",
+    "Harmless": "Inoffensif",
+    "CasterLevelAbbr": "NLS",
+    "LevelOffset": "Ajustement de Niveau",
+    "Dismissable": "Terminable",
+    "JoinOr": "ou",
+    "ActorSize": {
+      "fine": "Infime",
+      "dim": "Minuscule",
+      "tiny": "Très petite",
+      "sm": "Petite",
+      "med": "Moyenne",
+      "lg": "Grande",
+      "huge": "Très grande",
+      "grg": "Gigantesque",
+      "col": "Colossale"
+    },
+    "SpellResistanceAbbr": "RM",
+    "BABOverride": "Substitution de BBA"
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
