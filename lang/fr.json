@@ -686,12 +686,12 @@
     "SubDomain": "Sous-domaine",
     "CastingTime": "Temps d’incantation",
     "Components": "Composantes",
-    "SpellRangeShort": "(7.5m + 1.5m/2 niveaux)",
-    "SpellRangeMedium": "(30m + 3m/niveau)",
-    "SpellRangeLong": "(120m + 12m/niveau)",
-    "SpellRangeShortMetric": "(7.5 m + 1.5 m/2 niveaux)",
-    "SpellRangeMediumMetric": "(30 m + 3 m/niveau)",
-    "SpellRangeLongMetric": "(120 m + 12 m/niveau)",
+    "SpellRangeShort": "7.5m + 1.5m/2 niveaux",
+    "SpellRangeMedium": "30m + 3m/niveau",
+    "SpellRangeLong": "120m + 12m/niveau",
+    "SpellRangeShortMetric": "7.5 m + 1.5 m/2 niveaux",
+    "SpellRangeMediumMetric": "30 m + 3 m/niveau",
+    "SpellRangeLongMetric": "120 m + 12 m/niveau",
     "Unknown": "Inconnu",
     "ElementalSchool": "École élémentaire",
     "Bloodline": "Lignage",
@@ -877,7 +877,7 @@
     "Ammunition": "Munitions",
     "AmmunitionAbbr": "Munition",
     "AmmoRemaining": "{0} munition(s) restante(s)",
-    "AmmoDepleted": "Plus de munitions !",
+    "AmmoDepleted": "Plus de Munitions !",
     "Priority": "Priorité",
     "Creatures": "Créatures",
     "ChargeCost": "Coût en charge",
@@ -962,7 +962,9 @@
     "StaticSize": "Taille statique",
     "CustomVisionRules": {
       "Label": "Règles de vision alternatives",
-      "Description": "Ignore les sens de l'acteur, permettant à des règles de vision personnalisés d'être appliquées correctement."
+      "Description": "Ignore les sens de l'acteur, permettant à des règles de vision personnalisés d'être appliquées correctement.",
+      "ConfigHint": "Les sens gérés par le système se règlent dans l'onglet Attributs d'une fiche d'acteur.",
+      "Warning": "Cette option n'a aucun effet tant que la vision contrôlée par le système est désactivée globalement ou sur le token. Veuillez désactiver les deux pour continuer à l'utiliser."
     },
     "DomainSlotValue": "Nombre d'emplacements de domaine/d'école",
     "DomainSlotValueDesc": "Nombre d’emplacements 'libres' un domaine/une école offre pour chaque niveau de sort.",
@@ -989,11 +991,52 @@
     "Migration": {
       "Start": "Application de la migration du Système PF1 pour la version {version}. Merci de patienter.",
       "Ongoing": "Migration en cours. Merci d'attendre qu'elle se termine.",
-      "End": "La migration du Système PF1 vers la version {version} a fonctionné !"
+      "End": "La migration du Système PF1 vers la version {version} a fonctionné !",
+      "Category": {
+        "Chat": "Messages de Chat",
+        "World": "Monde",
+        "Modules": "Modules",
+        "System": "Système",
+        "Actors": "Répertoire des Acteurs",
+        "Items": "Répertoire des Objets",
+        "Scenes": "Scènes",
+        "Packs": "Compendiums"
+      },
+      "Dialog": {
+        "IgnoreLocked": "Ignorer les compendiums verrouillés",
+        "RefreshRequired": "Une actualisation de la page est nécessaire pour finaliser la migration !",
+        "InvalidDocuments": "Documents invalides",
+        "Ongoing": "Migration en cours !",
+        "Completed": "Migration terminée !",
+        "ProcessLocked": "Traitement des compendiums verrouillés",
+        "FastMode": "Ignorer les documents migrés.",
+        "SlowMode": "Traiter tous les documents.",
+        "ReloadAll": "Actualiser tous les clients",
+        "Category": "Catégorie",
+        "Issues": "Problèmes de migration",
+        "ErrorHelp": "Cliquer les catégories d'erreurs pour afficher plus de détails.",
+        "Errors": "Erreurs",
+        "Tooltip": {
+          "Errors": "Erreurs",
+          "Ignored": "Ignorés",
+          "Invalid": "Invalides",
+          "Total": "Total",
+          "Processed": "Traités",
+          "Status": "Statut"
+        },
+        "Title": "Migration"
+      },
+      "InProgress": "Système PF1 en cours de migration. Veuillez attendre la fin du processus.",
+      "Issues": {
+        "ID": "ID",
+        "UUID": "UUID",
+        "Message": "Message"
+      }
     },
     "Application": {
       "ChangeTargetSelector": {
-        "Title": "Choisir changer de cible"
+        "Title": "Choisir changer de cible",
+        "InvalidChoice": "Choix invalide pour cet acteur."
       },
       "ContextNoteTargetSelector": {
         "Title": "Choisir cibler une note de contexte"
@@ -1006,13 +1049,23 @@
         "SplitEvenly": "Distribuer équitablement",
         "GiveToAll": "Donner à tous",
         "TotalExperience": "Expérience totale",
-        "SplitExperience": "Expérience distribuée"
+        "SplitExperience": "Expérience distribuée",
+        "Warnings": {
+          "NoRecipients": "Aucun destinataire sélectionné.",
+          "NoReward": "Aucune récompense définie."
+        },
+        "Result": "{xp} PX attribués.",
+        "Reward": "Récompense"
       },
       "EntrySelector": {
-        "Title": "Choisir changer de cible"
+        "Title": "Choisir changer de cible",
+        "TitleIsolated": "{item} – {title}",
+        "TitleOwned": "{item} – {actor} – {title}"
       },
       "TraitSelector": {
-        "CustomHint": "Vous pouvez séparer des valeurs distinctes par un point-virgule (;)."
+        "CustomHint": "Ajoutez de nouvelles entrées avec Entrée ou point-virgule (;). Appuyez deux fois sur Retour Arrière lorsque le champ est vide supprime le dernier élément.",
+        "CustomPlaceholder": "Saisir une entrée personnalisée",
+        "NoCustomEntries": "Aucune entrée personnalisée."
       },
       "DamageResistanceSelector": {
         "CombinationFormattedOr": "{type1} ou {type2}",
@@ -1025,11 +1078,223 @@
         "CombinationType": "Opérateur",
         "CombinationOr": "ou",
         "CombinationAnd": "et"
+      },
+      "PartyRest": {
+        "Watches": {
+          "Length": "Durée d'un tour de garde",
+          "PerShift": "Heures par tour",
+          "DuoHint": "Deux personnes effectuent un tour de garde. <br>Nécessite au moins quatre personnes.",
+          "Label": "Tours de Garde",
+          "None": "Pas de tour de garde",
+          "NoneHint": "Personne ne fait de tour de garde.",
+          "Solo": "Solitaire",
+          "Duo": "Double",
+          "SoloHint": "Une personne effectue un tour de garde."
+        },
+        "Watch": "Tour de Garde",
+        "Title": "Repos du Groupe",
+        "Rested": "Le groupe de {people} s'est entièrement reposé ! {hours} heure(s) écoulée(s)."
+      },
+      "ChangeEditor": {
+        "Operator": {
+          "Add": "Ajuster",
+          "SetHint": "Défini la propriété cible au résultat de la formule",
+          "AddVerb": "Ajuster",
+          "AddHint": "Ajuster la propriété cible selon la formule",
+          "Set": "Définir",
+          "SetVerb": "Définir",
+          "InvalidHint": "Opérateur inconnu."
+        },
+        "Help": {
+          "RollHint": "Prend en charge les éléments aléatoires comme les lancers de dés.",
+          "Link": "Détails des changements",
+          "Value": "Valeur",
+          "ValueHint": "Doit être déterministe sans éléments aléatoires comme les lancers de dés.",
+          "Roll": "Dés",
+          "Simple": "Simple",
+          "SimpleHint": "Accepte uniquement des termes numériques, sans variables ni dés."
+        },
+        "AsType": "Comme",
+        "Label": "Changer d'éditeur",
+        "AddChange": "Ajouter une modification",
+        "Invalid": "Invalide"
+      },
+      "Settings": {
+        "Performance": {
+          "Options": {
+            "reachLimit": {
+              "Label": "Limite de la surbrillance de la portée",
+              "Hint": "Portée maximale en cases pour l'affichage de la surbrillance de la portée d'une action. La valeur par défaut est 60 cases, soit 300 pieds ou 90 mètres. Le premier incrément est toujours affiché, quelle que soit cette valeur. Les valeurs inférieures à 10 désactivent complètement la surbrillance de portée."
+            }
+          },
+          "Title": "Configuration de performance",
+          "Button": "Options de performance",
+          "Hint": "Ajuster les paramètres affectant les performances.",
+          "Reset": "Réinitialiser les paramètres affectant les performances."
+        },
+        "Integration": {
+          "Reset": "Réinitialiser la configuration de l'intégration.",
+          "Modules": {
+            "babele": {
+              "Info": "Diffère la préparation des données de compendium afin de prendre en compte les traductions Babele.",
+              "Label": "Babele"
+            },
+            "dice-so-nice": {
+              "Label": "Dice So Nice",
+              "Info": "Déclenche DSN, ce qui permet au système d'obfuscter les données des jets et de les regrouper de façon contextuelle."
+            },
+            "drag-ruler": {
+              "Label": "Drag Ruler",
+              "Info": "Ajouter la vitesse de déplacement à Drag Ruler."
+            }
+          },
+          "Title": "Intégration de module",
+          "Label": "Configurer l'intégration",
+          "Hint": "Modifier les modules pour lesquels le système ajoute des fonctionnalités spéciales."
+        },
+        "Health": {
+          "Instructions": "Calcul des points des points de vie pour les différents types de classes. À titre de référence, Pathfinder Society utilise cette configuration les personnages joueurs : calcul automatique, taux de 0.5, 1 HD maximisé, arrondi vers le haut, continuité discrète.",
+          "Title": "Configuration des Points de Vie",
+          "Label": "Configurer les options liés à la Vie",
+          "Hint": "Configurer le calcul de la Vie pour les Acteurs.",
+          "Reset": "Configuration des points de vie réinitialisée. Sauvegarder pour confirmer.",
+          "ContinuityHint": "Les points de vie peuvent être calculés de manière discrète ou continue.  Avec la santé discrète, l'arrondi s'effectue à chaque niveau, les créatures gagneront donc une quantité prévisible de points de vie par dé de vie.  Avec la santé continue, l'arrondi est fait après l'évaluation de chaque source de dé de vie, ce qui entraîne une variation des points de vie obtenus par dé de vie.",
+          "Compute": "Calculer",
+          "Rate": "Taux",
+          "CanMaximize": "Peut être maximisé",
+          "CanMaximizeHint": "Pris en compte pour les dés de vie maximisés.",
+          "ComputeAuto": "Auto",
+          "ComputeManual": "Manuel",
+          "AutoConfig": "Configuration des points de vie automatique",
+          "MaximizedLimit": "Limite de DV maximisé",
+          "Rounding": "Arrondi des points de vie",
+          "RoundingHint": "Les points de vie doivent être des nombres entiers. Dans quel sens les arrondir ?",
+          "RoundingUp": "Vers le haut",
+          "RoundingDown": "Vers le bas",
+          "RoundingNearest": "Au plus proche",
+          "Continuity": "Continuité des points de vie",
+          "Continuous": "Continue",
+          "Discrete": "Discrète",
+          "Class": {
+            "base": "Base",
+            "npc": "PNJ",
+            "racial": "Racial"
+          },
+          "WoundsAndVigor": {
+            "Label": "Blessures et Vitalité",
+            "Hint": "Utiliser les règles alternatives Blessures et Vitalité pour ce type d'acteur."
+          },
+          "WoundThresholds": {
+            "Label": "Seuils de Blessure",
+            "Hint": "Utiliser les règles alternatives Seuils de Blessure pour ce type d'acteur.",
+            "VigorConflict": "Seuils de Blessure n'a pas d'effet lorsque les règles alternatives Wounds and Vigor sont aussi activées.",
+            "Disabled": "Désactivé",
+            "Normal": "Normal",
+            "Gritty": "Mode difficile"
+          }
+        },
+        "Player": "Joueur",
+        "World": "Monde",
+        "Experience": {
+          "Hint": "Configurer les règles de gain de niveau.",
+          "Track": {
+            "Hint": "La vitesse à laquelle les personnages gagner des niveaux",
+            "CustomUsage": "La formule de progression personnalisée est cumulative. Par exemple, pour imiter le style d'expérience de PF2, il suffit d'entrer <code>1000</code>, puisque chaque niveau nécessite exactement 1000 points d'expérience. En revanche, en définissant <code>@level * 1000</code>, chaque niveau nécessitera 1000 d'expérience de plus que le précédent. Cette formule se base sur les données du personnage, avec l'ajout de <code>@level</code> pour représenter son niveau actuel.",
+            "Label": "Progression d'Expérience",
+            "Options": {
+              "Slow": "Lente",
+              "Medium": "Moyenne",
+              "Fast": "Rapide",
+              "Custom": "Personnalisée"
+            },
+            "CustomPlaceholder": "ex. '@level * 1000'"
+          },
+          "Title": "Configuration de l'Expérience",
+          "Name": "Configuration de l'Expérience",
+          "Label": "Configurer l'Expérience",
+          "Reset": "Réinitialiser la configuration de l'expérience.",
+          "Disable": "Désactiver le suivi d'expérience",
+          "DisableHint": "Désactive les fonctionnalités de suivi de l'expérience dans le système, telles que les barres d'expérience, la détection de gain de niveau, les seuils de XP, etc.",
+          "Distributor": "Ouvrir le distributeur d'XP",
+          "DistributorHint": "Ouvrir le distributeur d'XP lorsqu'un combat se termine, sauf si la touche Maj est maintenue lors de la confirmation de la fin du combat."
+        }
+      },
+      "Damage": {
+        "Instances": "Instances",
+        "ApplyDamage": "Dégâts appliqués à/aux {targets} cible(s).",
+        "ApplyHeal": "Soins appliqués à/aux {targets} cible(s).",
+        "DualHeal": "Double soin",
+        "DualHealHint": "Soigne à la fois les PV normaux et les dégâts non létaux.",
+        "AsWounds": "Comme des Blessures",
+        "ReduceBy": "Réduit de"
+      },
+      "Changelog": {
+        "DontShowAgain": "Ne pas montrer ces notes après une mise à jour du système",
+        "OpenInBrowser": "Ouvrir dans un navigateur",
+        "Latest": "Dernière",
+        "Major": "Majeure",
+        "Legacy": "Légacy",
+        "Title": "Notes de Mise à Jour"
+      },
+      "CurrencyTransfer": {
+        "Send": "Transférer des Pièces",
+        "Failed": "Transfert de pièces échoué: ",
+        "GMRequired": "Un MJ est nécessaire pour terminer le transfert.",
+        "Insufficient": "Pas assez de pièces"
+      },
+      "VisionSharing": {
+        "Label": "Partage de Vision"
+      },
+      "ActionSelector": {
+        "Title": "{actor} utilise {item}"
+      },
+      "DocumentSelector": {
+        "Title": "Sélecteur de document",
+        "None": "Aucun"
+      },
+      "ActorSelector": {
+        "NoUnownedActors": "Vous n'avez accès à aucun acteur.",
+        "Title": "Sélecteur d'acteur",
+        "You": "Vous",
+        "Owner": "Propriétaire",
+        "UnownedActors": "Autre",
+        "OwnedActors": "En possession",
+        "MinimumPermissionLevel": "Le minimum de permission requis est Limité."
+      },
+      "GetNumber": {
+        "Title": "Saisir un nombre",
+        "Confirm": "Confirmer"
+      },
+      "PointBuy": {
+        "Title": "Calculatrice d'achat de points",
+        "SetupHint": "La calculatrice d'achat de points est présente ici temporairement. Vous pouvez toujours l'utiliser dans l'onglet des réglables.",
+        "Warning": "La calculatrice d'achat de points va ÉCRASER les caractéristiques de base du personnage.",
+        "InvalidPoints": "Utilisation de points invalide.",
+        "Spent": "Points dépensés",
+        "CampaignType": "Type de Campagne",
+        "Type": {
+          "low": "Basse Fantasy",
+          "standard": "Fantasy Standard",
+          "high": "Haute Fantasy",
+          "epic": "Fantasy Épique"
+        },
+        "Points": "Points"
+      },
+      "ItemSelector": {
+        "Title": "Sélecteur d'objet",
+        "Items": "Objets",
+        "Quantity": "Quantité"
       }
     },
     "Dialog": {
       "SplitItem": {
-        "Title": "Diviser l'objet : {name}"
+        "Title": "Diviser l'objet : {name}",
+        "Keep": "Garder",
+        "Split": "Partager"
+      },
+      "VehicleSave": {
+        "Title": "Sélectionner le type de jet de sauvegarde",
+        "Message": "Sélectionner le type de jet de sauvegarde à effectuer."
       }
     },
     "Info": {
@@ -1038,7 +1303,10 @@
       "NotFunctioning": "Le système n'utilise pas (encore) cette fonctionnalité"
     },
     "Help": {
-      "Label": "Aide"
+      "Label": "documentation",
+      "GoForward": "Cliquez pour continuer",
+      "GoBack": "Cliquez pour revenir en arrière",
+      "GoHome": "Cliquez pour retourner à la page d'accueil"
     },
     "CompendiumBrowserTitle": "Explorateur de Compendium : {type}",
     "ArcaneSpellFailureAbbr": "RE",
@@ -1062,13 +1330,15 @@
         "MigrateWorld": "Migrer le Monde",
         "Label": "Opérations",
         "MigrateModules": "Migrer les Packs de Modules",
-        "MigrateModulesHint": "Au cas où vous avez des modules avec des compendiums qui n'ont pas été migrés vers la version actuelle du système."
+        "MigrateModulesHint": "Au cas où vous avez des modules avec des compendiums qui n'ont pas été migrés vers la version actuelle du système.",
+        "UnlockPacks": "Déverrouiller le compendium pour la migration. Par défaut, les compendium déverrouillés sont ignorés.",
+        "Reprocess": "Traiter tous les documents, qu'ils aient déjà été migrés ou non."
       },
       "Button": "Outil de Dépannage",
       "Title": "Outil de dépannage du système Pathfinder 1e",
       "Steps": {
         "Label": "Étapes",
-        "HelpLink": "navigateur d'aide",
+        "HelpLink": "documentation système",
         "FAQ": "Consulter la FAQ",
         "DisableModules": "Lancer Foundry VTT en mode sans échec est un moyen rapide de désactiver tous les modules.",
         "DiscordHint": "Les messages épinglés dans ce canal incluent la plupart des informations pertinentes.",
@@ -1077,15 +1347,17 @@
         "Modules": "Assurez vous que les modules n'en soient pas la cause.",
         "Discord": "Se rendre dans le serveur Discord {link} anglais.",
         "DiscordChannel": "Le canal <code>{channel}</code> existe pour vous aider sur Pathfinder 1e.",
-        "Help": "Consultant le {link} (bouton d'aide prêt de l'endroit où vous avez ouvert cette boite de dialogue).",
+        "Help": "Consulter le {link}, qui se trouve normalement prêt du bouton de Dépannage.",
         "Log": "Consulter la console dans les outils de développement pour les erreurs (F12 [ou Option + Commande + I sur Mac], onglet console)",
-        "ModuleSuggest": "{link} peut également aider pour isoler les modules fautifs."
+        "ModuleSuggest": "{link} peut également aider pour isoler les modules fautifs.",
+        "Foundry": "Lire {link} de Foundry.",
+        "FoundryLink": "documentation utilisateur"
       },
       "Prelude": "Voici certaines choses à faire lorsque vous rencontrez des problèmes."
     },
     "UseBuff": "Utiliser Buff",
     "CompendiumBrowser": {
-      "HiddenPack": "Pack dissimulé dans le navigateur de compendium",
+      "HiddenPack": "Compendium masqué dans le navigateur de compendiums",
       "ShowPack": "Afficher dans le navigateur de compendium",
       "HidePack": "Masquer dans le navigateur de compendium",
       "ReloadPacks": "Recharger les comp.",
@@ -1383,7 +1655,7 @@
         },
         "implant": {
           "cybertech": {
-            "Single": "Cybertech"
+            "Single": "Cybertechnologie"
           }
         },
         "consumable": {
@@ -1942,7 +2214,7 @@
       "MissingAmmunition": "Munitions associées à l'attaque introuvables.",
       "ConditionalRoll": "Erreur lors du lancement de la formule conditionnelle n° {number} pour la condition {name}"
     },
-    "FootnotesHint": "Notes affichées uniquement en bas de la carte de chat.",
+    "FootnotesHint": "Notes affichées uniquement en bas de la vignette de chat.",
     "CLSchoolNotes": "Notes NLS ({school})",
     "DCSchoolNotes": "Notes DD ({school})",
     "SourceNote": "Source : {source}",
@@ -2513,8 +2785,8 @@
     "BABOverride": "Substitution de BBA",
     "HealBonusHint": "ex : 1d6 + 6[Guérison Psychique]",
     "MaxAbilityHint": "Plus haut modificateur de Caractéristique autorisé. Limite appliquée avant le multiplicateur. Illimité si non défini.",
-    "RequiresAutoSlots": "Requiert les emplacements de sorts automatiques activés",
-    "AutoSlotIncompatible": "Requiert la désactivation des emplacements automatiques de sort.",
+    "RequiresAutoSlots": "Requiert les emplacements de sorts automatiques activés.",
+    "AutoSlotIncompatible": "Requiert les emplacements de sorts automatiques désactivés.",
     "NoCastingAbilityLimit": "Ignorer la Limite de Caractéristique",
     "Infinite": "Infini",
     "Rolls": {
@@ -2550,10 +2822,456 @@
     "InheritAs": "Hérite ({inherited})",
     "Standard": "Standard",
     "Manual": "Manuel",
-    "CustomSkill": "Compétence Personnalisée"
+    "CustomSkill": "Compétence Personnalisée",
+    "ChargeCostItemFormulaHint": "Nombre de charges (ou utilisations, points de sort, etc.) consommées par défaut par cet objet. Les valeurs négatives restaurent des charges.",
+    "FromLevels": "À partir des Niveaux",
+    "AutoBroken": "Brisé automatiquement en raison des PV restants.",
+    "ContentSource": {
+      "Info": {
+        "IDHint": "Identifiant de livre ou similaire, ex. PZO1110",
+        "Title": "Titre",
+        "TitleHint": "Titre de la source, généralement un livre.",
+        "ID": "ID",
+        "Edition": "Édition",
+        "Errata": "Errata",
+        "EditionHint": "ex. 6",
+        "ErrataHint": "Version ou date de l'Errata",
+        "Release": "Publication",
+        "Pages": "Pages",
+        "PagesHint": "Numéro de page, intervalle (ex. 276-278) ou liste (ex. 124, 270)",
+        "Publisher": "Maison d'édition",
+        "PublisherHint": "ex. Paizo"
+      },
+      "NewEntry": "Nouvelle source",
+      "Autofill": "Auto-rempli à partir du registre de sources.",
+      "Missing": "Aucune source",
+      "EditHint": "Editer les détails de la source",
+      "Extras": "Sources supplémentaires",
+      "AddEntry": "Ajouter une source",
+      "DelEntry": "Supprimer la source",
+      "DelTitle": "Supprimer la source : {entry}",
+      "DelEntryDesc": "Êtes vous sûr de supprimer \"{entry}\" ?",
+      "Pages": "p. {pages}",
+      "Errors": {
+        "DuplicateID": "Une source avec le même ID existe déjà."
+      },
+      "Title": "Source du contenu : {name}",
+      "DateFormat": "YYYY-MM-DD"
+    },
+    "SelectSpecific": "Sélectionner {specifier}",
+    "AddBaseInstance": "Ajouter une instance de base",
+    "AddOnCritInstance": "Ajouter une instance en cas de critique",
+    "AddNonMultInstance": "Ajouter une instance non multiplicative",
+    "NoOverride": "Pas de Substitution",
+    "Finish": "Terminer",
+    "Quickbar": "Bar d'accès rapide",
+    "QuickbarHint": "Afficher dans le HUD du token et dans les actions rapides.",
+    "QuickCombat": "Onglet de Combat",
+    "QuickCombatHint": "Inclure également cet objet dans l'onglet de combat.",
+    "AmmunitionType": "Type de Munitions",
+    "AmmunitionPerAttack": "Coût de Munitions (par attaque)",
+    "ChargesDepleted": "Plus de Charges !",
+    "NotSelected": "Non Sélectionné",
+    "InvalidAmmoType": "Type de Minution Invalide",
+    "Misfire": "Long Feu",
+    "Capacity": "Capacité",
+    "ChangePriority": {
+      "Early": "Initial",
+      "Normal": "Normal",
+      "Late": "Final"
+    },
+    "ChargeCostActionFormulaHint": "Nombre de charges (ou utilisations, points de sort, etc.) consommées par cette action. Les valeurs négatives restaurent les charges.",
+    "PerAttack": "Par Attaque",
+    "RechargeFormulaHint": "Recharger met à jour les charges actuelles en fonction du résultat de la formule. Pour une recharge relative, utilisez <code>@item.uses.value</code> dans la formule.",
+    "SellValue": "Valeur de Vente",
+    "FilterPrepared": "Exclure les non préparés.",
+    "FilterEmpty": "Exclure les sections vides.",
+    "FromMythic": "À partir du Mythique",
+    "Missing": "Manquant",
+    "Excess": "Excès",
+    "CustomBonus": "Bonus Personnalisé",
+    "CustomBonusType": "Bonus Personnalisé ({type})",
+    "Cursed": "Maudit",
+    "Timeworn": "Vétuste",
+    "Artifact": "Artefact",
+    "RecoveredAmmo": "{count} munitions récupérées",
+    "DefaultRef": "Défaut ({value})",
+    "HeldMult": "Tenu (×{mult})",
+    "ArmorOrShield": "Armure/Bouclier",
+    "GiveItemToActor": "Donner objet à un acteur",
+    "MediumEncumbrance": "Charge Intermédiaire",
+    "HeavyEncumbrance": "Charge Lourde",
+    "IdentifyCurseDC": "DD d'Identification d'une Malédiction",
+    "XPValue": "{value} PX",
+    "MaxShort": "Max",
+    "Average": "Moyen",
+    "AverageShort": "Moy.",
+    "AbilityPlural": "Caractéristiques",
+    "StaticSizeHint": "Si activé, les dimensions et l'échelle du token ne sont pas ajustées automatiquement selon la taille du personnage.",
+    "Select": "Sélectionner",
+    "Driving": "Conduire",
+    "DefaultAmmo": "Minution par Défaut",
+    "Tours": {
+      "ActorSheet": {
+        "DetailsInSheet": {
+          "Content": "L'onglet sommaire est constitué de plusieurs sections.<br><br>Ici, vous déclarez des détails comme le <em>Genre</em>, l'<em>Âge</em>, etc... ainsi que la race..<br>Nous y reviendrons plus tard.",
+          "Title": "Détails des Sections"
+        },
+        "GoToBasicMonsters": {
+          "Content": "Pathfinder 1e inclut quelques monstres de base prêts à l'emploi.<br>Nous en utiliserons un pour examiner la fiche et voir comment elle est configurée.",
+          "Title": "Monstres de base prêts à l'emploi"
+        },
+        "HighlightStreetMagicianInCompendium": {
+          "Content": "Ce PNJ est l'un des plus complets du compendium.<br>Il possède de nombreuses capacités et caractéristiques, ainsi que des pouvoirs magiques et quelques objets avec des scripts.",
+          "Title": "Magicien des rues"
+        },
+        "OtherCommonButtons": {
+          "Content": "Gardez également un œil sur les boutons suivants, car ils partagent tous une fonctionnalité commune pour les <em>objets</em> (race, classe, arme, don, capacité de classe...) sur l'ensemble de la fiche. Si vous n'êtes pas MJ, vous ne pourrez pas voir ces icônes sur <strong>cette fiche spécifique</strong>.<br><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Rechercher un <em>objet</em> dans le <code>CompendiumBrowser</code>.</li> <li><i class='fas fa-edit'></i> Modifier un <em>objet</em>.</li> <li><i class='fas fa-trash'></i> Supprimer un <em>objet</em>.</li> <li><i class='fas fa-copy'></i> Cloner l'<em>objet</em>.</li> <li><i class='fas fa-plus'></i> Créer un <em>objet</em> manuellement.</li> </ul>",
+          "Title": "Autres boutons courants"
+        },
+        "Charges": {
+          "Content": "Il s'agit du nombre de charges qu'un objet possède (<strong>et non du nombre d'utilisations restantes</strong> ; par exemple, 4 utilisations restantes de <em>Imposition des mains</em> ne signifient pas 4 utilisations restantes de <em>Canalisation d'énergie positive</em>). Il est suivi du montant maximal.<br><br>Vous pouvez modifier manuellement les charges en saisissant une valeur ou en cliquant sur <i class='fas fa-edit'></i>.<br><br>Vous pouvez également modifier le coût en charges en cliquant sur <i class='fas fa-edit'></i>.",
+          "Title": "Charges"
+        },
+        "BuffsTab": {
+          "Content": "Tous les états et effets peuvent être trouvés ici.<br>Une fois un bonus ajouté, vous verrez les options <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> et <i class='fas fa-copy'></i>. Vous pouvez également en créer un avec les options <i class='fas fa-folder-plus'></i> et <i class='fas fa-plus'></i>.<br><br>La plupart des états de Pathfinder 1e sont affichés ci-dessus, sinon vous pouvez les rechercher dans le <code>CompendiumBrowser</code>.",
+          "Title": "Onglet Effets et États"
+        },
+        "SheetTabs": {
+          "Content": "La fiche contient plusieurs onglets qui stockent différents types de données. Vous pouvez les considérer comme différentes sections de la fiche.",
+          "Title": "Onglets de la Fiche"
+        },
+        "CombatTab": {
+          "Content": "Ici, vous trouverez tous les raccourcis dont vous pourriez avoir besoin lors d'un combat. Comme vous pouvez le voir, les attaques sont regroupées par type.<br><br>Vous pouvez modifier les attaques en cliquant sur <i class='fas fa-edit'></i>, les supprimer en cliquant sur <i class='fas fa-trash'></i> ou les cloner en cliquant sur <i class='fas fa-copy'></i>.<br>De plus, vous pouvez créer une attaque en cliquant sur <code><i class='fas fa-plus'></i>Ajouter</code>.",
+          "Title": "Onglet Combat"
+        },
+        "SettingsTab": {
+          "Content": "Ici, vous pourrez configurer quelles caractéristiques utiliser pour certains calculs (par exemple <em>Charisme</em> au lieu de <em>Constitution</em> pour le calcul des PVs pour les morts-vivants), ainsi que les grimoires.<br><br>De plus, vous pouvez utiliser le <code>Calculatrice d'achat de points</code> à tout moment, pas seulement lors de la création du personnage.",
+          "Title": "Réglages"
+        },
+        "HdCrAndExperience": {
+          "Content": "Cette section concerne uniquement les <strong>fiches de PNJ</strong>. Pour les <strong>fiches de PJ</strong>, une barre d'expérience s'affichera à la place si elle est activée (par défaut).<br><br>Les dés de vie et l'expérience donnés par ce PNJ sont calculés automatiquement. Les dés de vie sont basés sur la section des classes, tandis que l'expérience est déterminée par le FP. Le MJ peut modifier manuellement le FP.",
+          "Title": "Dés de Vie, FP et Expérience"
+        },
+        "Race": {
+          "Content": "Voici la section de la race.<br>Si l'acteur n'a pas encore de race, vous pourrez en ajouter une depuis le <code>CompendiumBrowser</code> en cliquant sur <i class='fas fa-folder-plus'></i> ou en créer une personnalisée en cliquant sur <i class='fas fa-plus'></i>.<br>De plus, vous pouvez modifier la race et ajouter les éléments manquants si nécessaire (comme le +2 aux scores d'aptitude des Humains) en cliquant sur <i class='fas fa-edit'></i> ou supprimer la race en cliquant sur <i class='fas fa-trash'></i>.",
+          "Title": "Race"
+        },
+        "Classes": {
+          "Content": "De la même manière que pour la Race, vous pouvez cliquer sur <i class='fas fa-folder-plus'></i> pour ajouter une classe depuis le <code>CompendiumBrowser</code>, cliquer sur <i class='fas fa-edit'></i> pour modifier la classe ou la supprimer en cliquant sur <i class='fas fa-trash'></i>.<br><br>Chaque fois qu'une classe est ajoutée ou qu'une classe existante gagne un niveau, une assistant de gain de niveau s'affichera pour vous aider à le configurer.<br><br>De plus, vous pouvez cloner une classe existante en cliquant sur <i class='fas fa-copy'></i>.",
+          "Title": "Classes"
+        },
+        "AbilityScoresSection": {
+          "Content": "Les caractéristiques <em>Total</em> peut être modifié, de même pour <em>dégâts</em>, <em>diminutions</em> et <em>affaiblissement</em>.<br>Les <em>modificateurs</em>, <em>MAT<small>(Malus d'Armure aux Tests)</small></em> et <em>RE<small>(Risque d'Échec des sorts profanes)</small></em> sont calculés automatiquement.",
+          "Title": "Caractéristiques"
+        },
+        "InventoryTab": {
+          "Content": "Ici, vous pourrez voir tous les objets de votre inventaire.<br>Comme dans l'onglet Combat, les objets sont regroupés par type.<br><br>Vous pouvez ajouter des objets depuis le <code>CompendiumBrowser</code> en cliquant sur <i class='fas fa-folder-plus'></i>.Vous avez également les options <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> et <i class='fas fa-copy'></i>.",
+          "Title": "Onglet Inventaire"
+        },
+        "SkillsTab": {
+          "Content": "Ici se trouvent toutes les compétences Pathfinder.<br>Si vous survolez l'une d'elles, une icône <i class='fas fa-book'></i> apparaîtra qui permet d'ouvrir l'entrée correspondante dans un compendium.<br><br>De plus, vous pouvez ajouter des compétences personnalisées en cliquant sur <code><i class='fas fa-plus'></i> Ajouter une compétence</code> en bas de la liste.",
+          "Title": "Onglet Compétences"
+        },
+        "SpellbooksConfiguration": {
+          "Content": "Vous pouvez configurer les grimoires ici en cliquant sur l'icône <i class='fas fa-cogs'></i>. Vous pourrez y ajuster de nombreuses options selon vos besoins.<br><br>Si votre grimoire provient d'un lanceur de sorts du <code>CompendiumBrowser</code>, il est déjà configuré, sauf pour quelques ajustements mineurs (comme les sorts supplémentaires de l'Ensorceleur).",
+          "Title": "Configuration des Grimoires"
+        },
+        "Title": "Aperçu de la fiche d'Acteur",
+        "Description": "Un aperçu rapide de la fiche de personnage dans Pathfinder 1e pour Foundry et de l'emplacement de ses éléments.",
+        "HighlightSheet": {
+          "Title": "La fiche",
+          "Content": "Voici la fiche du PNJ.<br>Elle semble être compliquée à première vue, mais vous allez bientôt la comprendre."
+        },
+        "TooltipsWithDefinitions": {
+          "Title": "Références des données",
+          "Content": "Vous pouvez survoler n'importe quelle entrée de la fiche, et une info-bulle s'affichera indiquant comment référencer cette donnée dans les formules (par exemple, <code>@attributes.hp.max</code> en survolant les PV max)."
+        },
+        "ResistancesAndImmunitiesDialog": {
+          "Title": "Fenêtre de résistances et d'immunités",
+          "Content": "Lorsque vous souhaitez appliquer des dégâts, vous pouvez appuyer sur les touches <code>Shift+Click</code> pour afficher vos résistances et immunités et ainsi réduire les dégâts correspondants."
+        },
+        "RestButton": {
+          "Title": "Se reposer",
+          "Content": "Le bouton \"se reposer\" réinitialise toutes les charges des capacités et objets quotidiens. Il ajoutera également les points de vie récupérés en fonction des heures de repos."
+        },
+        "HitPointsAndSpeed": {
+          "Title": "Points de Vie et Vitesse",
+          "Content": "Vous pouvez modifier manuellement toutes les entrées ici, sauf <strong>Maximum</strong> , qui est calculé en fonction du modificateur de Constitution et des dés de vie."
+        },
+        "QuickActionsInSummary": {
+          "Title": "Actions Rapides et Jets",
+          "Content": "Ici se trouvent toutes les options de jet de dès avec une icône <i class='fas fa-dice'></i>, ainsi que n'importe quelle action rapide."
+        },
+        "AttributesTab": {
+          "Title": "Onglet Attributs",
+          "Content": "Voici un affichage des caractéristiques et des traits.<br>Les traits regroupent des Sens, la Taille, les Langues, les Résistances, les Immunités... Nous allons les passer en revue rapidement."
+        },
+        "TraitsSection": {
+          "Title": "Traits",
+          "Content": "Taille, Sens, Résistances, Immunités... toutes les entrées ici sont modifiables en cliquant sur <i class='fas fa-edit'></i>, en les saisissant directement ou en les sélectionnant dans un menu déroulant.<br><br>Les Sens fonctionnent automatiquement avec le système de lumière de Foundry, sauf pour ceux qui ne sont pas pris en charge (indiqués par <code>*</code>)."
+        },
+        "FilterOptions": {
+          "Title": "Options de Filtres",
+          "Content": "Notez les options de filtre. Ces options servent à filtrer les entrées et sont également disponibles dans d'autres onglets.<br><br>Chaque onglet dispose de filtres adaptés à ses propres types d'objets."
+        },
+        "ItemsDetails": {
+          "Title": "Détails des objets et options",
+          "Content": "Vous pouvez survoler chacune des icônes dans l'en-tête de chaque groupe (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-quill-ink'></i>, ...) pour obtenir plus d'informations sur leur signification."
+        },
+        "FeaturesTab": {
+          "Content": "Ici se trouve ce qui concerne les dons ou les aptitudes accordés par une classe, la race, les dés de vie ou d'autres effets.<br><br>Comme précédemment, vous trouverez le filtre en haut ainsi que les options <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> et <i class='fas fa-copy'></i>.<br><br>Vous pouvez également survoler les icônes pour obtenir des informations.",
+          "Title": "Onglet Dons et Aptitudes de Classe"
+        },
+        "UnlockSkills": {
+          "Content": "Vous pouvez déverrouiller les compétences pour les modifier en cliquant sur <i class='fas fa-lock'></i>.<br>Ceci fera apparaitre l'icône <i class='fas fa-edit'></i>. Vous pouvez également verrouiller à nouveau les compétences en cliquant sur <i class='fas fa-lock-open'></i>.",
+          "Title": "Débloquer les compétences pour les éditer"
+        },
+        "AddSubskill": {
+          "Title": "Ajouter une forme d'une compétence",
+          "Content": "Vous pouvez ajouter une forme d'une compétence (comme <em>Alchimie</em> pour <em>Artisanat</em>) en cliquant sur <i class='fas fa-plus'></i> pour la compétence."
+        },
+        "ConditionDuration": {
+          "Content": "Sans surprise, vous pouvez activer/désactiver l'état en cliquant sur son icône.<br><br>Vous pouvez également définir une durée pour l'état avec un <em>clique droit</em> dessus.",
+          "Title": "Durée d'un État"
+        },
+        "SpellsTab": {
+          "Content": "Si votre classe est un lanceur de sorts ou si vous avez configuré des pouvoirs magiques, ils s'afficheront ici.<br>Comme d'habitude, vous trouverez les options <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> et <i class='fas fa-copy'></i>.",
+          "Title": "Onglet Sorts"
+        },
+        "SpellbooksTab": {
+          "Title": "Grimoires",
+          "Content": "Selon l'origine de vos sorts ou la configuration de vos grimoires, plusieurs onglets s'afficheront ici. Vous pouvez passer de l'un à l'autre pour ajouter, modifier ou supprimer des sorts."
+        },
+        "NotesTab": {
+          "Content": "Champ de texte libre que vous pouvez utiliser pour écrire des notes sur votre personnage, comme les tactiques de PNJ, son passé (pour éviter les spoilers), etc.",
+          "Title": "Onglet Notes"
+        },
+        "BiographyTab": {
+          "Title": "Onglet Biographie",
+          "Content": "Il s'agit d'un champ de texte libre que vous pouvez utiliser pour écrire la biographie de votre personnage, ses atouts, etc.<br><br>La seule chose à garder à l'esprit est que le texte ici est <strong>visible par toute personne ayant la permission <code>Limitée</code></strong>."
+        },
+        "MagicItemsTable": {
+          "Title": "Objets Magiques",
+          "Content": "Ici, le MJ pourra également voir tous les objets magiques du personnage, ainsi que le DD pour les identifier, leur école de magie et un raccourci pour les marquer comme identifiés."
+        },
+        "RollButtons": {
+          "Content": "Gardez en tête les icônes <i class='fas fa-dice-d20'></i> et <i class='fas fa-dice'></i>.<br>Elles sont présentes partout sur la fiche, et vous pouvez cliquer dessus pour lancer des jets de sauvegarde, des attaques, afficher les défenses, etc...",
+          "Title": "Boutons de Jet"
+        }
+      },
+      "RestartTutorialWarning": "Une erreur est survenue pendant le tutoriel. Veuillez redémarrer la présentation."
+    },
+    "SETTINGS": {
+      "InitTiebreaker": {
+        "Hint": "Ajouter l'initiative totale divisée par 100 pour départager les égalités dans l'initiative.",
+        "Label": "Séparateur d'Initiative"
+      },
+      "Vision": {
+        "SystemControlHint": "Utilise la vision de la créature pour déterminer sa vision, en prenant en charge des concepts spécifiques à Pathfinder comme la vision nocturne. Si désactivé, la vision est déterminée uniquement par les paramètres du token dans Foundry.",
+        "Sharing": "Vision Partagée",
+        "SharingHint": "Comment gérer la Vision Partagée entre les joueurs.",
+        "SharingWithoutSelection": "Sans token sélectionné",
+        "SharingWithSelection": "Toujours",
+        "Guaranteed": "Permission sur la Vision de Base",
+        "GuaranteedHint": "Permission minimum nécessaire pour toujours voir depuis un token. Le défaut de Foundry est Observateur.",
+        "PCDefault": "Vision du caractère du joueur",
+        "PCDefaultHint": "Les personnages d'un joueur ont par défaut une vision de leur token respectif, quel que soit le réglage par défaut des tokens.",
+        "RequiresSelection": "Les visions spéciaux nécessitent une sélection",
+        "RequiresSelectionHint": "Si activé, les joueurs qui n'ont pas de token sélectionné, ne bénéficieront PAS des visions de leurs tokens, comme par exemple vision nocturne ou vision dans le noir.",
+        "SystemControl": "Vision gérée par le Système"
+      },
+      "DisableLLV": {
+        "Hint": "La Vision Nocturne n'affecte pas le rayon de cette source de lumière.",
+        "Label": "Désactiver la VN"
+      },
+      "HealthDisplay": {
+        "Hint": "Niveau de permission minimum requis pour voir les indicateurs flottants liés à la santé (PV, dégâts aux caractéristiques, niveaux négatifs, etc.) sur les tokens.",
+        "Label": "Permission d'affichage flottant dans les Points de Vie",
+        "AnyPermission": "N'importe lequel, Transparence Totale"
+      },
+      "NoManeuvers": "Aucune Manœuvre",
+      "DiagonalRule": {
+        "Label": "Règle pour le mouvement diagonal",
+        "Hint": "Configurer quelle règle pour le mouvement dialogue est utilisée par le système.",
+        "Options": {
+          "Core": "1.5/3/1.5",
+          "Simple": "1.5/1.5/1.5"
+        }
+      },
+      "VariantRules": {
+        "BackgroundSkills": "Utiliser les Compétences Contextuelles",
+        "BackgroundSkillsHint": "Utiliser les règles alternatives Compétences Contextuelles",
+        "FractionalBaseBonuses": "Utiliser les Bonus de base Fractionnaires",
+        "FractionalBaseBonusesHint": "Utiliser les règles alternatives Bonus de base Fractionnaires"
+      },
+      "Canvas": {
+        "MeasureStyleHint": "Détermine si le style de mesure Pathfinder doit être utilisé plutôt que le style par défaut de FoundryVTT",
+        "MeasureStyle": "Utiliser le style de mesure de Pathfinder"
+      },
+      "CoreEffectsH": "Affiche exclusivement les états PF1 sur les tokens (désactivé) ou inclut aussi les icônes natives de FoundryVTT (activé)",
+      "CybertechHint": "Active les fonctionnalités de Cybertechnologie même sans cybertechnologie installée, comme l'affichage de la capacité d'implantation.",
+      "Token": {
+        "PCDisposition": "Disposition d'un personnage joueur",
+        "NPCDisposition": "Disposition d'un personnage non-joueur",
+        "PCDispositionHint": "Remplace la disposition par défaut des jetons pour un personnage joueur.",
+        "NPCDispositionHint": "Remplace la disposition par défaut des jetons pour un personnage non-joueur."
+      },
+      "HideTokenConditionsN": "Cacher les Effets d'un Token",
+      "HideTokenConditionsH": "Détermine si les buffs doivent masquer leurs icônes dans les effets de statut des tokens",
+      "CoreEffectsN": "Configuration par défaut des États des Tokens",
+      "UnchainedActionEconomyN": "Gestion d'Actions Révisée",
+      "UnchainedActionEconomyH": "Utiliser les règles alternatives Gestion d'Actions Révisée.",
+      "Cybertech": "Cybertechnologie",
+      "CriticalConfirmHint": "Si désactivé, les jets de confirmation des critiques sont remplacés par le DD de Défense, comme spécifié dans les règles alternatives Armure comme RD.",
+      "SkipActionDialogsN": "Ignorer les confirmations d'Action",
+      "CriticalConfirm": "Jets de confirmation de critique",
+      "SkipActionDialogsH": "Ne pas afficher les confirmations d'Action (telles que celles lors d'une attaque ou d'un jet de sauvegarde), sauf si vous appuyez sur shift lorsque vous cliquez sur ces actions",
+      "Houserules": {
+        "NPCProficiencies": "Formations PNJ",
+        "NPCProficienciesHint": "Les acteurs PNJ utilisent aussi des formations. Si désactivé, ils sont considérés comme formés à tout leurs équipements comme spécifié dans les règles officielles. Cette option est désactivée par défaut.",
+        "CoinDivisor": "Diviseur Poids des Pièces",
+        "CoinDivisorHint": "Combien de pièces pèsent 1 lbs (environs 0.5 kg). Le défaut est 50. Si la valeur est 0, les pièces n'ont pas de poids.",
+        "SpellPointCost": "Coût par défaut pour les Points de Sort",
+        "AltReachHint": "Masque les coins extérieurs pour les allonges de 3m",
+        "SpellPointCostHint": "Coût d'un sort en Point de Sort si ce dernier n'a pas de valeur configurée.",
+        "AltReach": "Règle Allonge Alternative"
+      },
+      "Units": {
+        "Weight": "Système de mesure pour le poids",
+        "SystemHint": "Système de mesure (unité) utilisé dans ce monde",
+        "Imperial": "Impérial (pieds - ft, livres - lbs)",
+        "ImperialDistance": "Impérial (pieds - ft)",
+        "ImperialWeight": "Impérial (livres - lbs)",
+        "Metric": "Métrique (mètres, kg)",
+        "MetricDistance": "Métrique (mètres)",
+        "MetricWeight": "Métrique (kg)",
+        "Distance": "Système de mesure pour la distance",
+        "WeightHint": "Écrase le système de mesure utilisé pour le poids.",
+        "DistanceHint": "Écrase le système de mesure utilisé pour les distances.",
+        "System": "Système de Mesure"
+      },
+      "Chat": {
+        "HideButtonsHint": "Détermine si les boutons des vignettes de discussion, comme ceux des jets d’attaque, doivent être masqués.",
+        "ObscureInlineRolls": "Masquer les jets",
+        "ObscureInlineRollsHint": "Masquer les bonus et détails des jets aux joueurs qui n'ont pas au point la permission Observateur.",
+        "ObscureSaveDCsHint": "Masquer les valeurs de DD aux joueurs dans le chat.",
+        "AutoCollapse": "Réduit les objets dans le Chat",
+        "AutoCollapseHint": "Réduire automatiquement les description d'objet dans le Chat",
+        "HideButtons": "Masquer les vignettes dans le chat",
+        "NoTargets": "Désactiver les cibles d'attaque",
+        "NoTargetsHint": "Désactiver l'affichage des acteurs ciblés dans les vignettes d'attaque dans le Chat.",
+        "ClearTargets": "Réinitialiser toutes les cibles après une attaque",
+        "ClearTargetsHint": "Détermine si les tokens ciblés ne sont plus ciblés après qu'un jet d'attaque soit effectué.",
+        "ObscureSaveDCs": "Masquer DDs"
+      },
+      "OverlandVariantL": "Variante du calcul de la vitesse sur de longue distance avec le système métrique.",
+      "DragRulerUseElevationName": "Utiliser l'élévation pour déterminer le type de mouvement",
+      "MeasureOnQuickUse": "Créer un gabarit lors d'une utilisation rapide",
+      "DualHealDefault": "Double soin par défaut",
+      "DualHealDefaultHint": "Restaure simultanément PV et dégâts non létaux lorsque des soins sont appliqués, suivant la règle où les capacités ou la magie de soin soignent les deux types de dégâts (sans affecter le repos).",
+      "Sheet": {
+        "InvertFilters": "Comportement de l'inversion du filtre d'inventaire",
+        "InvertFiltersHint": "Inverse le comportement d'un type de filtre lorsque l'utilisateur clique dessus en pressant shift dans les sections d'objets."
+      },
+      "DragRulerWalk": "marche",
+      "DragRulerDash": "se dépêcher",
+      "OverlandVariantN": "Variante de la vitesse sur de longue distance",
+      "OverlandMetricRounded": "Arrondi (Allemand et Français)",
+      "OverlandMetricExact": "Exact (Espagnol)",
+      "DragRulerUseElevationHint": "Utiliser l'élévation d'un token pour déterminer s'il vole ou se déplace sous terre (creusement).",
+      "MeasureOnQuickUseHint": "Permettre le placement d'un gabarit lorsque la fenêtre d'action est ignorée.",
+      "DragRulerRun": "courir"
+    },
+    "EnrichedText": {
+      "Error": "Erreur",
+      "Condition": {
+        "Duration": "Durée : {period} {unit}"
+      },
+      "Errors": {
+        "BrowserNotFound": "Navigateur de compendium pour \"{category}\" introuvable !",
+        "NoCategory": "Catégorie introuvable",
+        "ItemNotFound": "Objet spécifié introuvable.",
+        "UnsupportedItemType": "Type d'objet \"{type}\" non pris en charge",
+        "NoItemInMessage": "Aucun objet pertinent trouvé dans le message.",
+        "NoActors": "Aucun acteur valide trouvé."
+      },
+      "Remove": "Retirer {value}",
+      "Toggle": "Activer/désactiver {value}",
+      "Browse": "Naviguer {value}",
+      "AsSpeaker": "Agir en tant qu'Orateur",
+      "AsCard": "Générer une Vignette de Chat",
+      "Roll": "Lancer",
+      "Health": {
+        "Heal": "Soigne {value} {NL}",
+        "Damage": "Inflige {value} {NL}",
+        "NL": "NL"
+      },
+      "Subject": "Sujet : {name}",
+      "Direct": "Appliquer directement",
+      "Add": "Ajouter {value}"
+    },
+    "Chat": {
+      "Visibility": {
+        "Public": "Publique",
+        "Private": "Privée",
+        "Self": "Personnelle",
+        "Blind": "Cachée"
+      }
+    },
+    "PACKS": {
+      "companion-features": "Aptitudes de compagnon",
+      "mythic-paths": "Voies Mythiques",
+      "buffs": "Effets Communs",
+      "spells": "Sorts",
+      "feats": "Dons",
+      "items": "Objets",
+      "armors-and-shields": "Armures & Boucliers",
+      "weapons-and-ammo": "Armes & Munitions",
+      "technology": "Technologies",
+      "monster-abilities": "Capacités de Monstre",
+      "monsters": "Monstres de Base",
+      "racial-hd": "DV Racial",
+      "races": "Races",
+      "class-abilities": "Capacités de Classe",
+      "monster-templates": "Archétypes de Monstre",
+      "template-abilities": "Capacités d'Archétype de Monstre",
+      "macros": "Exemple de Macros",
+      "roll-tables": "Tables Aléatoires",
+      "ultimate-equipment": "Armes et équipement",
+      "rules": "Règles Pathfinder 1e",
+      "classes": "Classes"
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
     "VisionLowLightMultiplier": "Facteur de la vision nocturne"
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Personnage Joueur (PJ)",
+      "npc": "Personnage Non Joueur (PNJ)",
+      "haunt": "Hanté",
+      "trap": "Piège",
+      "vehicle": "Véhicule",
+      "basic": "Basique (pour les modules)"
+    },
+    "Item": {
+      "weapon": "Arme",
+      "equipment": "Équipement",
+      "consumable": "Consommable",
+      "loot": "Butin",
+      "class": "Classe",
+      "spell": "Sort",
+      "feat": "Don",
+      "buff": "Effet",
+      "attack": "Attaque",
+      "race": "Race",
+      "implant": "Implant",
+      "container": "Contenant"
+    }
+  },
+  "EFFECT": {
+    "StatusSwim": "Nager"
   }
 }
