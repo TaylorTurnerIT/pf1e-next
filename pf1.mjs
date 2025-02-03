@@ -809,7 +809,7 @@ Hooks.on(
 
 // V13
 Hooks.on("renderSettings", (app, html) => {
-  console.log(app);
+  if (!(game.release.generation >= 13)) return;
   if (!(app instanceof CONFIG.ui.settings)) return;
 
   const template = document.createElement("template");
