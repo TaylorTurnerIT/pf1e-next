@@ -1,4 +1,4 @@
-import fs from "node:fs";
+import fs from "node:fs/promises";
 import yargs from "yargs";
 import git from "simple-git";
 import prettier from "prettier";
