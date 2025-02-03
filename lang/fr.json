@@ -15,6 +15,10 @@
       "ForceShowItem": {
         "Name": "Forcer l'affichage d'objet",
         "Hint": "Affiche l'objet dans le chat lorsqu'une macro liée est utilisée"
+      },
+      "StickyTokenTooltip": {
+        "Name": "Infobulle de token persistante",
+        "Hint": "Persister l'infobulle du token même après avoir déplacé la souris."
       }
     },
     "OptionalAndVariantRules": "Règles optionnelles et variables",
@@ -34,7 +38,11 @@
       "NPCLite": "PNJ (Léger)",
       "NPCLoot": "Butin",
       "Item": "Objet générique",
-      "Container": "Contenant"
+      "Container": "Contenant",
+      "TextPage": "Page de texte (PF1)",
+      "Haunt": "Hanté",
+      "Trap": "Piège",
+      "Vehicle": "Véhicule"
     },
     "Disposition": {
       "None": "Aucun",
@@ -45,22 +53,44 @@
     "LevelUp": {
       "Health": {
         "Roll": {
-          "Desc": "Le nombre de points de vie gagnés pour ce niveau seront déterminés selon le nombre de faces de votre Dé de vie."
+          "Desc": "Le nombre de points de vie gagnés pour ce niveau seront déterminés selon le nombre de faces de votre Dé de vie.",
+          "Label": "Lancement de Dé"
         },
         "Manual": {
-          "Desc": "Vous déciderez du nombre de points de vie gagnés pour ce niveau."
+          "Desc": "Vous déciderez du nombre de points de vie gagnés pour ce niveau.",
+          "Label": "Manuel"
+        },
+        "Label": "Vie",
+        "Auto": {
+          "Label": "Auto",
+          "Desc": "Vos points de vie sont mis à jour automatiquement selon un taux prédéfini ({rate}%)."
+        },
+        "Static": {
+          "Label": "Statique",
+          "Desc": "Vous gagnez un nombre de PV définis par votre classe."
+        },
+        "Maximized": {
+          "Label": "Maximisé",
+          "Desc": "Vous gagnez le maximum de PV possible pour ce niveau selon votre DV."
         }
       },
       "FC": {
         "Label": "Bonus de classe de prédilection",
         "HP": {
-          "Desc": "Vous gagnerez un point de vie comme bonus de classe de prédilection pour ce niveau."
+          "Desc": "Vous gagnerez un point de vie comme bonus de classe de prédilection pour ce niveau.",
+          "Label": "Point de Vie"
         },
         "Skill": {
-          "Desc": "Vous gagnerez un rang de compétence à dépenser librement comme bonus de classe de prédilection pour ce niveau."
+          "Desc": "Vous gagnerez un rang de compétence à dépenser librement comme bonus de classe de prédilection pour ce niveau.",
+          "Label": "Point de Compétence"
         },
         "Alt": {
-          "Desc": "Vous gagnerez un avantage spécifique dépendant de votre classe et de votre race comme bonus de classe de prédilection pour ce niveau."
+          "Desc": "Vous gagnerez un avantage spécifique dépendant de votre classe et de votre race comme bonus de classe de prédilection pour ce niveau.",
+          "Label": "Bonus alternatif"
+        },
+        "None": {
+          "Label": "Aucun",
+          "Desc": "Vous ne gagnez rien, car cette classe ne peut pas être une classe de prédilection ou vous n'avez sélectionné aucun bonus."
         }
       },
       "AbilityScore": {
@@ -69,30 +99,43 @@
         "Item": {
           "Name": "Accroissement de caractéristique",
           "Desc": "<p>Cet élément traque les changements aux valeurs de caractéristique dus au gain de Dé de vie.</p>"
-        }
+        },
+        "NextLevel": "Le prochain gain de caractéristique sera disponible au niveau de personnage {level}.",
+        "NextTier": "Le prochain gain de caractéristique sera disponible au tier mythique {tier}."
       },
       "Summary": {
-        "Label": "Sommaire"
+        "Label": "Sommaire",
+        "AdventureSkills": "Rangs de compétence d'aventure",
+        "BackgroundSkills": "Rangs de compétence contextuelle"
       },
       "Chat": {
         "Header": "Rapport de montée de niveau",
         "Health": {
           "Header": "Points de vie",
           "Roll": "Lancer de dé : {add}",
-          "Manual": "Sélection manuelle : {add}"
+          "Manual": "Sélection manuelle : {add}",
+          "Auto": "Automatique : {add}",
+          "Static": "Statique : {add}"
         },
         "FC": {
           "Header": "Bonus de classe de prédilection"
         },
         "AbilityScore": {
-          "Header": "Accroissement de caractéristique"
+          "Header": "Accroissement de caractéristique",
+          "Gain": "{abl}: +{value}"
         },
         "Extra": {
           "Header": "Extra",
           "NewFeat": "Vous avez 1 nouveau don à choisir",
           "NewFeats": "Vous avez {newValue} nouveaux dons à choisir"
         }
-      }
+      },
+      "Add": "Ajouter {class}",
+      "Increase": "Gain de niveau {class}",
+      "NewTier": "Nouveau Tier",
+      "NewLevel": "Nouveau Niveau",
+      "SkipHint": "Ajouter le niveau de classe comme tel, en ignorant ce menu. Les associations de classes et les bonus de bases (comme la BBA) seront toujours ajoutés.",
+      "Action": "Gain Niv."
     },
     "General": "Général",
     "Apply": "Appliquer",
@@ -108,14 +151,14 @@
     "Roll": "Lancer",
     "TakeX": "Faire {number}",
     "Flags": "Flags",
-    "FlagsBoolean": "Flag boléen",
-    "FlagsDictionary": "Flags dictionnaire",
-    "AbilityDamage": "Affaiblissement de carac",
-    "AbilityDrain": "Diminution de carac",
+    "FlagsBoolean": "Flags Booléens",
+    "FlagsDictionary": "Flags Dictionnaire",
+    "AbilityDamage": "Dégâts de Carac",
+    "AbilityDrain": "Diminution de Carac",
     "CreateItem": "Créer un objet",
-    "EditItem": "Éditer l’objet",
-    "DuplicateItem": "Dupliquer l’objet",
-    "DeleteItem": "Effacer l’objet",
+    "EditItem": "Éditer l’Objet",
+    "DuplicateItem": "Dupliquer l’Objet",
+    "DeleteItem": "Effacer l’Objet",
     "DeleteItemTitle": "Effacer objet : {name}",
     "DeleteItemConfirmation": "Êtes vous certain de vouloir effacer cet objet ?",
     "EditSkill": "Éditer la compétence",
@@ -164,7 +207,26 @@
     "ChatReqMats": "Matériaux nécessaires",
     "ChatOtherFormula": "Autre formule",
     "Currency": {
-      "Label": "Monnaie"
+      "Label": "Monnaie",
+      "Full": {
+        "sp": "Argent",
+        "cp": "Cuivre",
+        "pp": "Platine",
+        "gp": "Or"
+      },
+      "Inline": {
+        "pp": "{value} pp",
+        "sp": "{value} pa",
+        "cp": "{value} pc",
+        "gp": "{value} po"
+      },
+      "Weightless": "Monnaie sans poids",
+      "Abbr": {
+        "pp": "PP",
+        "gp": "PO",
+        "sp": "PA",
+        "cp": "PC"
+      }
     },
     "BuffTarAC": "CA",
     "BuffTarACGeneric": "CA générique",
@@ -196,7 +258,7 @@
     "BuffTarAllAbilityChecks": "Tous les tests de carac",
     "BuffTarAllSpeeds": "Toutes les vitesses",
     "BuffTarMeleeAttack": "Jets d'attaque au corps-à-corps",
-    "BuffTarRangedAttack": "Jets d'attaque à distance",
+    "BuffTarRangedAttack": "Jets d'Attaque à Distance",
     "BuffTarSpells": "Sorts",
     "SkillAcr": "Acrobaties",
     "SkillApr": "Estimation",
@@ -248,7 +310,8 @@
         "Label": "Progression",
         "HighHint": "Les niveaux de sort vont jusqu'à 9.",
         "MediumHint": "Les niveaux de sort vont jusqu'à 6.",
-        "LowHint": "Les niveaux de sort vont jusqu'à 4."
+        "LowHint": "Les niveaux de sort vont jusqu'à 4.",
+        "Hint": "Haut va jusqu'au niveau 9.<br>Moyen va jusqu'au niveau 6.<br>Bas va jusqu'au niveau 4."
       },
       "Type": {
         "Label": "Type de magie",
@@ -284,7 +347,7 @@
     "Undefined": "Indéfini",
     "NotificationCreatedAttack": "Attaque créée pour {item}",
     "Action_DisplayDefenses": "Lancer les défenses",
-    "Info_FirstClass": "Glisser-déposer depuis {html}\nou cliquer sur le bouton '+ Ajouter' ci-dessus.",
+    "Info_FirstClass": "Glisser-déposer depuis {html}<br>ou cliquer sur le bouton '{create}' ci-dessus.",
     "Info_FirstClass_Compendium": "Compendium de classe",
     "Info_MissingClass": "Votre personnage n’a pas de classe. Allez au paragraphe Classes dans l’onglet Sommaire de votre Fiche de personnage.",
     "CMDNotes": "Notes sur le DMD",
@@ -293,7 +356,7 @@
     "ContextNotes": "Notes de contexte",
     "ACNotes": "Notes sur la CA",
     "SaveNotes": "Notes sur les Jets de sauvegarde",
-    "CLNotes": "Notes sur le NLS",
+    "CLNotes": "Notes NLS",
     "NonApplicable": "N/A",
     "SkillTypeAdventure": "Compétences d'aventure",
     "SkillTypeBackground": "Compétences contextuelles",
@@ -491,7 +554,45 @@
     "SpellLevel": "Niveau du sort",
     "SpellSchool": "École de magie",
     "SpellComponents": {
-      "Label": "Composantes du sort"
+      "Label": "Composantes du sort",
+      "Type": {
+        "emotion": {
+          "Label": "Émotionnelle",
+          "Abbr": "E"
+        },
+        "thought": {
+          "Abbr": "I",
+          "Label": "Intellectuelle"
+        },
+        "material": {
+          "Label": "Matérielle",
+          "Abbr": "M",
+          "Desc": "Description du matériel",
+          "Value": "Valeur du matériel"
+        },
+        "focus": {
+          "Label": "Focaliseur",
+          "Abbr": "F"
+        },
+        "divineFocus": {
+          "Label": "Focaliseur divin",
+          "Abbr": "FD"
+        },
+        "verbal": {
+          "Label": "Verbale",
+          "Abbr": "V"
+        },
+        "somatic": {
+          "Label": "Gestuelle",
+          "Abbr": "G"
+        }
+      },
+      "DFVariants": {
+        "DF": "FD",
+        "MDF": "M/FD",
+        "FDF": "F/FD"
+      },
+      "Misc": "Composants divers"
     },
     "SpellResistance": "Résistance à la magie",
     "SpellEffect": "Effet du sort",
@@ -635,7 +736,16 @@
     "ActivationCost": "Coût d’activation",
     "Duration": "Durée",
     "LimitedUses": {
-      "Label": "Utilisations limitées"
+      "Label": "Utilisations limitées",
+      "Periods": {
+        "single": "Unique",
+        "round": "Par Round",
+        "minute": "Par Minute",
+        "hour": "Par Heure",
+        "day": "Par Jour",
+        "week": "Par Semaine",
+        "charges": "Charges"
+      }
     },
     "MaximumUsesFormula": "Formule de Limite d’utilisations maximale",
     "CheckFlags": "À cocher",
@@ -953,7 +1063,9 @@
     "CompendiumBrowser": {
       "HiddenPack": "Pack dissimulé dans le navigateur de compendium",
       "ShowPack": "Afficher dans le navigateur de compendium",
-      "HidePack": "Masquer dans le navigateur de compendium"
+      "HidePack": "Masquer dans le navigateur de compendium",
+      "ReloadPacks": "Recharger les comp.",
+      "ClearFilters": "Effacer les filtres"
     },
     "BaseSetup": "Configuration de base",
     "UtilityFunctions": "Fonctions utilitaires",
@@ -974,7 +1086,986 @@
     "RollAbilityMacroName": "{actor } : Lance {ability}",
     "RollMeleeMacroName": "{actor} : Lance attaque au corps à corps",
     "RollRangedMacroName": "{actor} : Lance attaque à distance",
-    "HealthPerTier": "Vie par Grade"
+    "HealthPerTier": "Vie par Grade",
+    "AbilityConPen": "Affaiblissement de Constitution",
+    "Condition": {
+      "panicked": "Paniqué",
+      "deathEffects": "Effets de Mort",
+      "invisible": "Invisible",
+      "bleed": "Saignement",
+      "blind": "Aveuglé",
+      "confused": "Confus",
+      "disabled": "Hors de combat",
+      "disease": "Maladie",
+      "dying": "Mourant",
+      "energyDrain": "Diminution d'Énergie",
+      "entangled": "Enchevêtré",
+      "exhausted": "Épuisé",
+      "flatFooted": "Pris au dépourvu",
+      "frightened": "Effrayé",
+      "grappled": "Agrippé",
+      "helpless": "Sans défense",
+      "incorporeal": "Intangible",
+      "mindAffecting": "Effet Mental",
+      "nauseated": "Nauséeux",
+      "paralyzed": "Paralysé",
+      "petrified": "Pétrifié",
+      "poison": "Empoisonné",
+      "polymorph": "Métamorphose",
+      "prone": "À terre",
+      "shaken": "Secoué",
+      "sickened": "Fiévreux",
+      "sleep": "Endormi",
+      "squeezing": "Se faufiler",
+      "stable": "Stable",
+      "moraleEffects": "Effets de Moral",
+      "pinned": "Immobilisé",
+      "staggered": "Chancelant",
+      "stunned": "Étourdi",
+      "unconscious": "Inconscient",
+      "fatigued": "Fatigué",
+      "fear": "Peur",
+      "cowering": "Recroquevillé sur soi-même",
+      "dazed": "Hébété",
+      "dazzled": "Ébloui",
+      "dead": "Mort",
+      "deaf": "Assourdi"
+    },
+    "Distance": {
+      "mi": "Miles",
+      "ft": "Pieds",
+      "reach": "Allonge",
+      "personal": "Personnelle",
+      "touch": "Contact",
+      "melee": "Corps à corps",
+      "close": "Courte",
+      "long": "Longue",
+      "ftShort": "ft",
+      "miShort": "mi",
+      "m": "Mètres",
+      "mShort": "m",
+      "km": "Kilomètres",
+      "kmShort": "km",
+      "medium": "Moyenne"
+    },
+    "Subtypes": {
+      "Item": {
+        "attack": {
+          "racialAbility": {
+            "Single": "Aptitude Racial",
+            "Plural": "Aptitudes Raciaux"
+          },
+          "ability": {
+            "Plural": "Capacités de Classe",
+            "Single": "Capacité de Classe"
+          },
+          "item": {
+            "Single": "Objet",
+            "Plural": "Objets"
+          },
+          "misc": {
+            "Single": "Divers",
+            "Plural": "Divers"
+          },
+          "weapon": {
+            "Single": "Attaque avec une Arme",
+            "Plural": "Attaques avec une Arme"
+          },
+          "natural": {
+            "Single": "Attaque Naturelle",
+            "Plural": "Attaques Naturelles"
+          }
+        },
+        "loot": {
+          "adventuring": {
+            "Plural": "Équipements d'Aventurier",
+            "Single": "Équipement d'Aventurier"
+          },
+          "gear": {
+            "Single": "Équipement",
+            "Plural": "Équipements"
+          },
+          "ammo": {
+            "Single": "Munition",
+            "Plural": "Munitions"
+          },
+          "tradeGoods": {
+            "Single": "Marchandise",
+            "Plural": "Marchandises"
+          },
+          "tool": {
+            "Single": "Outil",
+            "Plural": "Outils"
+          },
+          "food": {
+            "Single": "Nourriture",
+            "Plural": "Nourritures"
+          },
+          "herb": {
+            "Single": "Herbe",
+            "Plural": "Herbes"
+          },
+          "animal": {
+            "Single": "Animal/Monture",
+            "Plural": "Animaux/Montures"
+          },
+          "animalGear": {
+            "Single": "Équipement d'Animal",
+            "Plural": "Équipement d'Animaux"
+          },
+          "reagent": {
+            "Single": "Réactif Alchimique",
+            "Plural": "Réactifs Alchimiques"
+          },
+          "remedy": {
+            "Single": "Remède alchimique",
+            "Plural": "Remèdes alchimiques"
+          },
+          "entertainment": {
+            "Single": "Jeu",
+            "Plural": "Jeux"
+          },
+          "treasure": {
+            "Single": "Trésor",
+            "Plural": "Trésors"
+          },
+          "vehicle": {
+            "Single": "Véhicule/Transport",
+            "Plural": "Véhicules/Transports"
+          },
+          "misc": {
+            "Single": "Divers",
+            "Plural": "Divers"
+          }
+        },
+        "feat": {
+          "misc": {
+            "Single": "Divers",
+            "Plural": "Divers"
+          },
+          "feat": {
+            "Single": "Don",
+            "Plural": "Dons"
+          },
+          "classFeat": {
+            "Single": "Aptitude de Classe",
+            "Plural": "Aptitudes de Classe"
+          },
+          "trait": {
+            "Plural": "Traits",
+            "Single": "Trait"
+          },
+          "racial": {
+            "Single": "Trait racial",
+            "Plural": "Traitssssssss raciaux"
+          },
+          "template": {
+            "Single": "Achétype",
+            "Plural": "Archétypes"
+          }
+        },
+        "weapon": {
+          "firearm": {
+            "Single": "Arme à Feu"
+          },
+          "martial": {
+            "Single": "De Guerre"
+          },
+          "exotic": {
+            "Single": "Exotique"
+          },
+          "heavy": {
+            "Single": "Lourd"
+          },
+          "misc": {
+            "Single": "Divers"
+          },
+          "siege": {
+            "Single": "Siège"
+          },
+          "simple": {
+            "Single": "Courante"
+          }
+        },
+        "equipment": {
+          "armor": {
+            "Types": {
+              "medium": "Armure Intermédiaire",
+              "light": "Armure Légère",
+              "heavy": "Armure Lourde"
+            },
+            "Single": "Armure",
+            "Plural": "Armures"
+          },
+          "shield": {
+            "Single": "Bouclier",
+            "Types": {
+              "light": "Rondache",
+              "heavy": "Écu",
+              "tower": "Pavois",
+              "misc": "Bouclier Divers"
+            }
+          },
+          "clothing": {
+            "Plural": "Vêtements",
+            "Single": "Vêtement"
+          },
+          "wondrous": {
+            "Single": "Merveilleux"
+          }
+        },
+        "class": {
+          "base": {
+            "Single": "Classe de Base"
+          },
+          "prestige": {
+            "Single": "Classe de Prestige"
+          },
+          "npc": {
+            "Single": "Classe de PNJ"
+          },
+          "racial": {
+            "Single": "DV Racial"
+          },
+          "mythic": {
+            "Single": "Voie Mythique"
+          }
+        },
+        "buff": {
+          "temp": {
+            "Single": "Temporaire",
+            "Plural": "Temporaires"
+          },
+          "spell": {
+            "Single": "Sort",
+            "Plural": "Sorts"
+          },
+          "feat": {
+            "Single": "Don",
+            "Plural": "Dons"
+          },
+          "perm": {
+            "Single": "Permanent",
+            "Plural": "Permanents"
+          },
+          "item": {
+            "Single": "Objet",
+            "Plural": "Objets"
+          },
+          "misc": {
+            "Plural": "Divers",
+            "Single": "Divers"
+          }
+        },
+        "implant": {
+          "cybertech": {
+            "Single": "Cybertech"
+          }
+        },
+        "consumable": {
+          "potion": {
+            "Single": "Potion/Huile"
+          },
+          "poison": {
+            "Single": "Poison"
+          },
+          "drug": {
+            "Single": "Drogue"
+          },
+          "scroll": {
+            "Single": "Parchemin"
+          },
+          "wand": {
+            "Single": "Baguette"
+          },
+          "rod": {
+            "Single": "Sceptre"
+          },
+          "staff": {
+            "Single": "Bâton"
+          },
+          "pharmaceutical": {
+            "Single": "Médicament"
+          }
+        }
+      }
+    },
+    "AmmoType": {
+      "arrow": "Flèche",
+      "slingBullet": "Projectile (Fronde)",
+      "bolt": "Carreau",
+      "repeatingBolt": "Carreau à répétition",
+      "gunBullet": "Balle (Arme à feu)",
+      "dragoonBullet": "Balle (Arme à feu Dragon)",
+      "dart": "Fléchette",
+      "siege": "Siège"
+    },
+    "Sense": {
+      "lowlight": "Vision nocturne",
+      "blindsense": "Perception aveugle",
+      "blindsight": "Vision aveugle",
+      "darkvision": "Vision dans le noir",
+      "tremorsense": "Perception des vibrations",
+      "trueseeing": "Vision lucide",
+      "seeInvis": "Détection d'invisibilité",
+      "seeInDark": "Vision dans les ténèbres",
+      "scent": "Odorat"
+    },
+    "SpellDescriptors": {
+      "curse": "malédiction",
+      "languageDependent": "langage",
+      "acid": "acide",
+      "air": "air",
+      "chaotic": "chaos",
+      "cold": "froid",
+      "death": "mort",
+      "disease": "maladie",
+      "draconic": "draconique",
+      "earth": "terre",
+      "electricity": "électricité",
+      "emotion": "émotion",
+      "evil": "mal",
+      "fear": "terreur",
+      "fire": "feu",
+      "force": "force",
+      "good": "bien",
+      "lawful": "loi",
+      "light": "lumière",
+      "meditative": "méditatif",
+      "mindAffecting": "mental",
+      "pain": "douleur",
+      "poison": "poison",
+      "ruse": "ruse",
+      "darkness": "ténèbres",
+      "shadow": "ombre",
+      "sonic": "son",
+      "water": "eau"
+    },
+    "ActionTypes": {
+      "mcman": "Manœuvre offensive au corps à corps",
+      "rcman": "Manœuvre offensive à distance",
+      "save": "Jet de Sauvegarde",
+      "spellSave": "Jet de Sauvegarde (Sort)",
+      "mwak": "Attaque avec une arme au corps à corps",
+      "rwak": "Attaque avec une arme à distance",
+      "twak": "Attaque avec une arme de jet",
+      "msak": "Attaque de sort au corps à corps",
+      "rsak": "Attaque de sort à distance",
+      "heal": "Soin",
+      "other": "Autre"
+    },
+    "QuantityAdd": "Augmenter Quantité<br><br>Clique : 1<br>Shift + Clique : 5<br>Ctrl + Clique : 10",
+    "WeaponGroup": {
+      "bladesLight": "Lames Légères",
+      "bladesHeavy": "Lames Lourdes",
+      "bows": "Arcs",
+      "firearms": "Armes à feu",
+      "flails": "Fléaux",
+      "hammers": "Marteaux",
+      "natural": "Armes naturelles",
+      "polearms": "Armes d'hast",
+      "siegeEngines": "Engins de sièges",
+      "monk": "Armes de moine",
+      "spears": "Lances",
+      "thrown": "Armes de jet",
+      "close": "Armes de combat rapproché",
+      "crossbows": "Arbalètes",
+      "double": "Armes doubles",
+      "tribal": "Armes tribales",
+      "axes": "Haches"
+    },
+    "SpellSubschools": {
+      "polymorph": "Métamorphose",
+      "calling": "Appel",
+      "charm": "Charme",
+      "compulsion": "Coercition",
+      "creation": "Création",
+      "figment": "Chimère",
+      "haunted": "Maudit",
+      "healing": "Guérison",
+      "pattern": "Mirage",
+      "glamer": "Hallucination",
+      "phantasm": "Fantasme",
+      "scrying": "Scrutation",
+      "shadow": "Ombre",
+      "summoning": "Convocation",
+      "teleportation": "Téléportation"
+    },
+    "BuffTarWeaponAttack": "Jets d'Attaque d'une Arme",
+    "Time": {
+      "Period": {
+        "turn": {
+          "Label": "Tour",
+          "Short": "tour"
+        },
+        "year": {
+          "Label": "Années"
+        },
+        "hour": {
+          "Label": "Heures",
+          "Short": "hrs"
+        },
+        "perm": {
+          "Label": "Permanant"
+        },
+        "round": {
+          "Label": "Rounds",
+          "Short": "rnds"
+        },
+        "second": {
+          "Label": "Secondes",
+          "Short": "secs"
+        },
+        "minute": {
+          "Label": "Minutes",
+          "Short": "mins"
+        },
+        "inst": {
+          "Label": "Instantané"
+        },
+        "day": {
+          "Label": "Jours"
+        },
+        "month": {
+          "Label": "Mois"
+        }
+      },
+      "Turn": {
+        "Start": "Début du Tour",
+        "End": "Fin du Tour"
+      },
+      "Format": "{value} {unit}"
+    },
+    "AbilityStrPen": "Affaiblissement de Force",
+    "TotalItemValue": "Valeur Totale des Objets : {gp} po, {sp} pa, {cp} pc",
+    "Containers": {
+      "Contents": {
+        "SellValue": "Valeur de Vente du Contenu",
+        "Label": "Contenu",
+        "Weight": "Poids du Contenu",
+        "Value": "Valeur du Contenu",
+        "Take": "Récupérer du Contenant"
+      },
+      "TotalValue": "Valeur Totale : {gp} po, {sp} pa, {cp} pc",
+      "SellValue": "Valeur de Vente : {gp} po, {sp} pa, {cp} pc"
+    },
+    "WeaponProperty": {
+      "Automatic": "Automatique",
+      "Grapple": "Lutte",
+      "Blocking": "Parade",
+      "Deadly": "Mortelle",
+      "Distracting": "Diversion",
+      "Double": "Double",
+      "Disarm": "Désarmement",
+      "Finesse": "Finesse",
+      "Improvised": "Improvisée",
+      "Monk": "Moine",
+      "NonLethal": "Non-létal",
+      "Performance": "Spectacle",
+      "Reach": "Allonge",
+      "Scatter": "Dispersion",
+      "SemiAutomatic": "Semi-automatique",
+      "SlowFiring": "Tir-lent",
+      "Sunder": "Destruction",
+      "Fragile": "Fragile",
+      "Brace": "Réception",
+      "Special": "Spéciale",
+      "Thrown": "Arme de Jet",
+      "Trip": "Croc-en-jambe"
+    },
+    "ModifierOnlyShort": "Uniq. Mod.",
+    "CheckOnly": "Uniquement Jet de Dés",
+    "ModifierOnly": "Uniquement Modificateur",
+    "Delete": "Supprimer",
+    "Duplicate": "Dupliquer",
+    "QuantitySub": "Réduire Quantité<br><br>Clique : 1<br>Shift + Clique : 5<br>Ctrl + Clique : 10",
+    "LinkTypeSupplements": "Suppléments",
+    "LinkHelpSupplements": "Les objets suppléments sont ajoutés avec cet objet lorsque ce dernier est ajouté à un acteur.",
+    "AbilityDexPen": "Affaiblissement de Dextérité",
+    "AbilityIntPen": "Affaiblissement d'Intelligence",
+    "AbilityWisPen": "Affaiblissement de Sagesse",
+    "AbilityChaPen": "Affaiblissement de Charisme",
+    "WeaponHoldTypeOneHanded": "À une main",
+    "Alignments": {
+      "l": "Loi",
+      "c": "Chaos",
+      "Short": {
+        "ne": "NM",
+        "ce": "CM",
+        "tn": "N",
+        "cn": "CN",
+        "le": "LM",
+        "lg": "LB",
+        "ng": "NB",
+        "cg": "CB",
+        "ln": "LN"
+      },
+      "e": "Mal",
+      "lg": "Loyal Bon",
+      "ng": "Neutre Bon",
+      "g": "Bien",
+      "ln": "Loyal Neutre",
+      "tn": "Neutre",
+      "cn": "Chaotique Neutre",
+      "cg": "Chaotique Bon",
+      "le": "Loyal Mauvais",
+      "ne": "Neutre Mauvais",
+      "ce": "Chaotique Mauvais"
+    },
+    "SplitValue": "{gp} po, {sp} pa, {cp} pc",
+    "BuffTarSpellAttack": "Jet d'Attaque d'un Sort",
+    "BuffTarThrownAttack": "Jet d'Attaque Arme de Jet",
+    "BuffTarSpellEffect": "Effet du Sort",
+    "AssociatedClass": "Classe associée",
+    "Spellbook": {
+      "Known": "Connu",
+      "OpenSlots": "Emplacements Libres",
+      "InsufficientAbility": "Caractéristique insuffisante",
+      "InsufficientLevel": "Niveau insuffisant"
+    },
+    "EditAction": "Éditer l'Action",
+    "DuplicateAction": "Dupliquer l'Action",
+    "DeleteAction": "Effacer l'Action",
+    "DeleteActionConfirmation": "Êtes vous certain de vouloir effacer cette action dans {name} ?",
+    "DeleteActionTitle": "Supprimer l'Action : {name}",
+    "AbilityPenalty": "Affaiblissement de Carac",
+    "WeightReduction": {
+      "Label": "Réduction du Poids",
+      "Percentage": "Pourcentage",
+      "Flat": "Absolue"
+    },
+    "Hands": "Mains nécessaires",
+    "DamageAlignment": {
+      "Override": "Écrase le parent",
+      "Inherit": "Hérite du parent"
+    },
+    "StartingWealth": "Richesse de base",
+    "DeleteChildLinks": "Le(s) objet(s) suivant(s) sera / seront aussi supprimé(s) à cause des sous liens ou autres associations",
+    "BuffTarNaturalAttack": "Jet d'Attaque Naturelle",
+    "WoundLevel": {
+      "healthy": "En bonne santé",
+      "grazed": "Égratigné",
+      "wounded": "Blessé",
+      "critical": "Grièvement blessé"
+    },
+    "BuffTarReach": "Allonge Naturelle",
+    "EquipSlots": {
+      "none": "Sans emplacement",
+      "armor": "Armure",
+      "headband": "Bandeau",
+      "shield": "Bouclier",
+      "clothing": "Vêtement",
+      "head": "Tête",
+      "eyes": "Yeux",
+      "neck": "Cou",
+      "chest": "Torse",
+      "body": "Corps",
+      "belt": "Taille",
+      "wrists": "Poignets",
+      "hands": "Mains",
+      "ring": "Anneau",
+      "feet": "Pieds",
+      "shoulders": "Épaules"
+    },
+    "WeaponSubtypeAssault": "Assaut",
+    "WeaponSubtypeDirect": "Tir Direct",
+    "WeaponSubtypeIndirect": "Tir Indirect",
+    "Cybertech": {
+      "Slots": {
+        "eyes": "Yeux",
+        "arm": "Bras",
+        "body": "Corps",
+        "ears": "Oreilles",
+        "brain": "Cerveau",
+        "head": "Tête",
+        "legs": "Jambes",
+        "none": "Aucun"
+      },
+      "Implantation": "Implantation",
+      "Install": "DD d'Installation",
+      "Disabled": "Désactivé"
+    },
+    "Trait": {
+      "exemplar": "Exemplaire",
+      "faction": "Faction",
+      "mount": "Monture",
+      "race": "Race",
+      "region": "Région",
+      "religion": "Religion",
+      "drawback": "Handicaps",
+      "family": "Famille",
+      "combat": "Combat",
+      "magic": "Magique",
+      "social": "Social",
+      "campaign": "Campagne",
+      "cosmic": "Cosmique",
+      "equipment": "Équipement",
+      "faith": "Foi"
+    },
+    "Template": {
+      "Acquired": "Acquis",
+      "Inherited": "Hérité",
+      "Simple": "Simple",
+      "UsableWithSummons": "Compatible avec les convocations"
+    },
+    "RacialTraitCategories": {
+      "defense": "Défense",
+      "magical": "Magique",
+      "movement": "Déplacement",
+      "senses": "Sens",
+      "offense": "Attaque",
+      "other": "Autre",
+      "featSkills": "Dons et Compétences",
+      "weakness": "Faiblesse"
+    },
+    "Activation": {
+      "move": {
+        "Plural": "Mouvements",
+        "Single": "Mouvement"
+      },
+      "fullRound": {
+        "Single": "Complexe",
+        "Plural": "Complexes"
+      },
+      "attack": {
+        "Single": "Attaque",
+        "Plural": "Attaques"
+      },
+      "round": {
+        "Single": "Round",
+        "Plural": "Rounds"
+      },
+      "minute": {
+        "Single": "Minute",
+        "Plural": "Minutes"
+      },
+      "hour": {
+        "Single": "Heure",
+        "Plural": "Heures"
+      },
+      "special": {
+        "Single": "Spécial",
+        "Plural": "Spéciaux"
+      },
+      "standard": {
+        "Plural": "Simples",
+        "Single": "Simple"
+      },
+      "passive": {
+        "Single": "Passif",
+        "Plural": "Passifs"
+      },
+      "free": {
+        "Single": "Libre",
+        "Plural": "Libres"
+      },
+      "swift": {
+        "Single": "Rapide",
+        "Plural": "Rapides"
+      },
+      "immediate": {
+        "Single": "Immédiate",
+        "Plural": "Immédiates"
+      },
+      "aoo": {
+        "Single": "Attaque d'Opportunité",
+        "Plural": "Attaque d'Opportunités"
+      },
+      "action": {
+        "Single": "Action",
+        "Plural": "Actions"
+      },
+      "reaction": {
+        "Single": "Réaction",
+        "Plural": "Réactions"
+      },
+      "nonaction": {
+        "Single": "Aucun"
+      }
+    },
+    "RacePoints": "Points de Race",
+    "WeaponSubtypeLight": "Légère",
+    "WeaponSubtypeOneHanded": "Une Main",
+    "WeaponSubtypeTwoHanded": "Deux Mains",
+    "RaceType": "Type de Race",
+    "RaceTypes": {
+      "advanced": "Avancée",
+      "monstrous": "Monstrueuse",
+      "standard": "Standard"
+    },
+    "Implanted": "Implanté",
+    "SpellSchools": {
+      "abj": "Abjuration",
+      "con": "Invocation",
+      "div": "Divination",
+      "enc": "Enchantement",
+      "ill": "Illusion",
+      "nec": "Nécromancie",
+      "tra": "Transmutation",
+      "uni": "École universelle",
+      "evo": "Évocation"
+    },
+    "SpellLevels": {
+      "0": "Niveau 0",
+      "1": "Niveau 1",
+      "2": "Niveau 2",
+      "3": "Niveau 3",
+      "4": "Niveau 4",
+      "5": "Niveau 5",
+      "6": "Niveau 6",
+      "7": "Niveau 7",
+      "8": "Niveau 8",
+      "9": "Niveau 9"
+    },
+    "Proficiency": {
+      "Armor": {
+        "light": "Armures Légères",
+        "medium": "Armures Intermédiaires",
+        "heavy": "Armures Lourdes",
+        "LabelPlural": "Formations aux Armures",
+        "shield": "Boucliers",
+        "tower": "Pavois"
+      },
+      "Weapon": {
+        "LabelPlural": "Formations aux Armes",
+        "simple": "Armes Courantes",
+        "martial": "Armes de Guerre",
+        "firearm": "Armes à Feu",
+        "siege": "Armes de Siège",
+        "heavy": "Armes Lourdes"
+      },
+      "Granted": "Formations accordées",
+      "Penalty": "Malus de Formation"
+    },
+    "FavouredClass": {
+      "Bonuses": {
+        "Label": "Bonus de Classe de Prédilection",
+        "hp": "Points de Vie",
+        "skill": "Compétences",
+        "alt": "Alternatif"
+      }
+    },
+    "EffectNotesHint": "Notes affichées pour chaque instance, par exemple pour chaque attaque individuelle concernant ses effets.",
+    "ChangeFlags": {
+      "LowLightVision": "Vision nocturne",
+      "SeeInDarkness": "Vision dans les ténèbres",
+      "SeeInvisibility": "Détection de l'invisibilité",
+      "ImmuneToMoraleEffects": "Immunisé aux Effets de Moral",
+      "LoseDexToAC": "Perte de la Dex à la CA",
+      "NoMediumEncumbrance": "Non affecté par une Charge intermédiaire",
+      "NoHeavyEncumbrance": "Non affecté par une Charge lourde",
+      "MediumArmorFullSpeed": "Pleine vitesse en armure intermédiaire",
+      "HeavyArmorFullSpeed": "Pleine vitesse en armure lourde"
+    },
+    "Error": {
+      "DisallowedActionType": "Acteur \"{name}\" n'est pas autorisé à effectuer ce type d'action.",
+      "NoFormula": "{name} n'a pas de formule !",
+      "TooManyConditionSources": "Trop de sources de condition à modifier.",
+      "NoDefenseCard": "Impossible d'afficher des informations de défense. L'acteur n'est pas compatible ?",
+      "NoSave": "Impossible de lancer un jet de sauvegarde. L'acteur n'est pas compatible ?",
+      "ItemNoOwner": "Cet objet n'a aucun propriétaire",
+      "NoFreeSpellbooks": "Pas de grimoire restant",
+      "UUIDNotFound": "L'UUID \"{uuid}\" ne mène à aucun élément pertinent.",
+      "NoCharges": "Aucune charge restante dans {name}",
+      "InsufficientCharges": "Il n'y a pas assez de charges dans {name}",
+      "InsufficientPreparation": "{name} n'a pas été préparé ou n'est pas connu",
+      "NoQuantity": "Vous n'avez plus cet objet",
+      "NoSpellsLeft": "Vous n'avez plus de sorts de ce type",
+      "NoInitOnDuplicateCombatant": "Impossible de déterminer pour quel combattant le jet d'initiative doit être effectué.",
+      "InvalidContentLinkDrop": "Impossible de créer un lien de contenu depuis les données déposées.",
+      "NoGiftTargets": "Aucune cible pour recevoir le contenu.",
+      "ItemFormula": "Une erreur de formule a été détectée dans l'objet \"{item}\" dans l'acteur \"{actor}\"",
+      "ActionFormula": "Une erreur de formule a été détectée dans l'action \"{action}\" dans l'objet \"{item}\" dans l'acteur \"{actor}\"",
+      "ActorNotFound": "Acteur avec l'ID {id} introuvable",
+      "ItemNotFound": "Objet avec l'ID {id} introuvable",
+      "CantIdentify": "Vous n'êtes pas autorisé d'identifier des objets",
+      "NoApplicableActorFoundForAction": "Aucun acteur compatible trouvé pour l'action '{name}'",
+      "CouldNotFindActorByName": "Aucun acteur avec le nom '{name}' trouvé",
+      "FeatDisabled": "Ce don est désactivé",
+      "CommandParse": "Cette commande ne peut pas être exécutée.",
+      "NoMacroID": "Aucune macro avec l'ID {id} trouvé",
+      "EmptySkillTag": "L'étiquette d'une compétence ne peut pas être vide",
+      "SkillTagAlreadyExists": "L'étiquette de compétence {tag} existe déjà",
+      "SpellbookExists": "Ce grimoire existe déjà",
+      "GenericPermission": "Vous n'êtes pas autorisé à faire cette action",
+      "NoActorPermission": "Vous n'êtes pas autorisé à contrôler cet acteur",
+      "NoActorPermissionAlt": "Vous n'êtes pas autorisé à contrôler l'acteur \"{name}\"",
+      "NoItemPermission": "Vous n'êtes pas autorisé à modifier cet objet."
+    },
+    "Warning": {
+      "NoConditionalTargetOptions": "Aucune selection conditionnelle de cible disponible.",
+      "NoItemOnActor": "L'acteur \"{actor}\" n'a pas d'objet \"{item}\"",
+      "NoActionInItem": "L'objet \"{item}\" n'a pas d'action \"{action}\"",
+      "InvalidUUID": "UUID \"{uuid}\" invalide",
+      "InvalidItemSheetDrop": "Butin de type \"{type}\" non valide.",
+      "ImmuneToCondition": "{name} est immunisé à l'état {condition}.",
+      "CannotCreateChargeLink": "Impossible de faire hériter les charges de {source} à {target}, car {target} partage déjà ses charges.",
+      "CannotCreateChargeLink2": "Impossible de faire hériter les charges de {source} à {target}, car {target} hérite déjà de {deeptarget}",
+      "LinkOwnerMismatch": "Impossible de créer un lien sur un objet avec un propriétaire différent.",
+      "LinkOnlyUnowned": "Impossible de créer un lien entre des objets qui vous appartient.",
+      "LinkOnlyCompendium": "Impossible de lier des objets qui ne sont pas dans un compendiums.",
+      "NoMultiLink": "Impossible de lier le même objet plusieurs fois.",
+      "NoCombatantFound": "Aucun combattant trouvé",
+      "FormulaMustBeSimple": "La formule doit être simple (aucune variable, lancer de dés ou autre élément non mathématique).",
+      "InvalidInput": "Valeur invalide",
+      "NoActorSelected": "Aucun acteur est sélectionné pour cette action.",
+      "FormulaMustBeDeterministic": "La formule doit être déterministe (aucun lancer de dé ou autre élément aléatoire).",
+      "NoSizeDie": "Impossible de déterminer un dé adapté à la taille pour {formula}, utilisation {fallback} à la place",
+      "DuplicateDFlag": "Conflit de flag de dictionnaire \"{key}\" pour l'objet \"{item}\" (avec l'identifiant \"{tag}\") sur l'acteur \"{actor}\".",
+      "DuplicateTag": "Doublon de l'identifiant \"{tag}\" dans l'objet \"{item}\" sur l'acteur \"{actor}\".",
+      "NoDiceAllowedInFormula": "Aucun lancer de dé n'est autorisé dans la formule '{formula}' pour {context}",
+      "InsufficientAmmunition": "Vous n'avez pas assez de minution de type {type}",
+      "MissingAmmunition": "Munitions associées à l'attaque introuvables.",
+      "ConditionalRoll": "Erreur lors du lancement de la formule conditionnelle n° {number} pour la condition {name}"
+    },
+    "FootnotesHint": "Notes affichées uniquement en bas de la carte de chat.",
+    "CLSchoolNotes": "Notes NLS ({school})",
+    "DCSchoolNotes": "Notes DD ({school})",
+    "SourceNote": "Source : {source}",
+    "Language": {
+      "ancientosiriani": "Ancien Osirionais",
+      "androffan": "Androffien",
+      "aquan": "Aquatique",
+      "auran": "Aérien",
+      "azlanti": "Azlant",
+      "common": "Commun",
+      "cyclops": "Cyclope",
+      "dark": "Obscurien",
+      "draconic": "Draconique",
+      "drowsign": "Langue de Signe Drow",
+      "druidic": "Druidique",
+      "dziriak": "D'ziriak",
+      "giant": "Géant",
+      "elven": "Elfe",
+      "dwarven": "Nain",
+      "abyssal": "Abyssal",
+      "aboleth": "Aboleth",
+      "aklo": "Aklo",
+      "boggard": "Bourbiérin",
+      "catfolk": "Hommes-Félin",
+      "celestial": "Celeste",
+      "infernal": "Infernal",
+      "jistka": "Jistka",
+      "kasatha": "Kasatha",
+      "kelish": "Kélesh",
+      "kuru": "Kuru",
+      "gnoll": "Gnoll",
+      "gnome": "Gnome",
+      "goblin": "Gobelin",
+      "grippli": "Grippli",
+      "halfling": "Halfelin",
+      "hallit": "Hallit",
+      "ib": "Ib",
+      "ignan": "Igneux",
+      "sasquatch": "Sasquatch",
+      "samsaran": "Samsaran",
+      "lashunta": "Lashunta",
+      "osiriani": "Osirionais",
+      "polyglot": "Polyglotte",
+      "protean": "Protéen",
+      "reptoid": "Reptoïde",
+      "munavri": "Munavri",
+      "necril": "Necril",
+      "orc": "Orque",
+      "orvian": "Orvien",
+      "rougarou": "Rougarou",
+      "shadowtongue": "Langue Sombre",
+      "shoanti": "Shoanti",
+      "skald": "Scalde",
+      "sphinx": "Sphinx",
+      "strix": "Strix",
+      "sylvan": "Sylvestre",
+      "syrinx": "Syrinx",
+      "taldane": "Taldan",
+      "tekritanin": "Tékritanin",
+      "tengu": "Tengu",
+      "terran": "Terreux",
+      "thassilonian": "Thassilonien",
+      "tien": "Tien",
+      "treant": "Ent",
+      "triaxian": "Triaxien",
+      "undercommon": "Commun des profondeurs",
+      "vanaran": "Vanarien",
+      "varisian": "Varisien",
+      "vegepygmy": "Végépygmée",
+      "vishkanya": "Vishkanya",
+      "vudrani": "Vudrani",
+      "yaddithian": "Yaddithian"
+    },
+    "SkillJournalHint": "Glissez-déposez un journal ou une page de journal ici pour créer un lien.",
+    "Footnotes": "Notes de bas de page",
+    "InventoryEquipment": "Équipement",
+    "InventoryImplants": "Implants",
+    "CreatureTypes": {
+      "Single": "Type de Créature",
+      "Plural": "Types de Créature",
+      "aberration": "Aberration",
+      "construct": "Créature artificielle",
+      "dragon": "Dragon",
+      "fey": "Fée",
+      "humanoid": "Humanoïde",
+      "magicalBeast": "Créature magique",
+      "monstrousHumanoid": "Humanoïde monstrueux",
+      "ooze": "Vase",
+      "outsider": "Extérieur",
+      "plant": "Plante",
+      "undead": "Mort-vivant",
+      "vermin": "Vermine",
+      "animal": "Animal"
+    },
+    "CreatureSubTypes": {
+      "Plural": "Sous-types de Créature",
+      "Single": "Sous-type de Créature",
+      "adlet": "Adlet",
+      "changeling": "Changelin",
+      "chaotic": "Chaotique",
+      "clockwork": "Créature mécanique",
+      "cold": "Froid",
+      "colossus": "Colosse",
+      "daemon": "Daémon",
+      "darkFolk": "Obscurien",
+      "deepOne": "Profond",
+      "demon": "Démon",
+      "derro": "Derro",
+      "div": "Div",
+      "dwarf": "Nain",
+      "earth": "Terre",
+      "elemental": "Élémentaire",
+      "evil": "Mal",
+      "extraplanar": "Extraplanaire",
+      "fire": "Feu",
+      "giant": "Géant",
+      "gnome": "Gnome",
+      "goblinoid": "Goblinoïde",
+      "good": "Bien",
+      "gray": "Petit-gris",
+      "grippli": "Grippli",
+      "halfling": "Halfelin",
+      "hive": "Ruche",
+      "herald": "Héraut",
+      "human": "Humain",
+      "incorporeal": "Incorporel",
+      "inevitable": "Inévitable",
+      "demodand": "Démodande",
+      "devil": "Diable",
+      "greatOldOne": "Grand Ancien",
+      "behemoth": "Béhémoth",
+      "aeon": "Aéon",
+      "aether": "Éther",
+      "agathion": "Agathion",
+      "air": "Air",
+      "android": "Androïde",
+      "angel": "Ange",
+      "aquatic": "Aquatique",
+      "archon": "Archon",
+      "astomoi": "Astomoï",
+      "asura": "Asura",
+      "augmented": "Amélioré",
+      "azata": "Azata",
+      "blight": "Fléau (Blight)",
+      "catfolk": "Homme Félin",
+      "elf": "Elfe"
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
