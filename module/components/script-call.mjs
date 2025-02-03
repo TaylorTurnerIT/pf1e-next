@@ -8,8 +8,8 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
   constructor(data, options) {
     if (options instanceof foundry.abstract.DataModel) {
       foundry.utils.logCompatibilityWarning("ItemScriptCall second constructor parameter is no longer plain parent.", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       });
       options = { parent: options };
     }
@@ -54,8 +54,8 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     foundry.utils.logCompatibilityWarning(
       "ItemScriptCall.data is deprecated in favor of directly accessing the data.",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
     return this;
@@ -64,8 +64,8 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
   /** @deprecated */
   static get defaultData() {
     foundry.utils.logCompatibilityWarning("ItemScriptCall.defaultData is deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
     return new this().toObject();
   }

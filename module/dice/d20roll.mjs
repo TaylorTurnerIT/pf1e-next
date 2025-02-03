@@ -336,7 +336,7 @@ export class D20RollPF extends RollPF {
       rollModes: CONFIG.Dice.rollModes,
       // TODO: Move this standard roll obfuscation to dialog handling
       d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
-      bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 vNEXT+1
+      bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 v12
       dc: options.dc,
       editDC,
     };
@@ -548,8 +548,8 @@ export class D20RollPF extends RollPF {
       foundry.utils.logCompatibilityWarning(
         "D20RollPF bonus option is deprecated in favor of including it in the base formula itself",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
 

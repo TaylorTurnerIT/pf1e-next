@@ -10,8 +10,8 @@ export function measureDistances(segments, options = {}) {
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.canvas.measureDistances() is deprecated in favor of canvas.grid.measureDistances() and canvas.grid.measurePath()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     }
   );
   return canvas.grid.measureDistances(segments, options);

@@ -307,8 +307,8 @@ export const measureDistance = (
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.measureDistance() is deprecated in favor of canvas.grid.measurePath()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     }
   );
 
@@ -683,8 +683,8 @@ export function refreshActors({ renderOnly = false, renderForEveryone = false } 
     foundry.utils.logCompatibilityWarning(
       "pf1.utils.refreshActors() renderForEveryone option is deprecated with no replacement.",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
 
@@ -748,7 +748,7 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
  * Unlike foundry.utils.diffObject, this function also deeply compares arrays.
  *
  * @internal
- * @deprecated - Will be removed with PF1 vNEXT
+ * @deprecated - Will be removed with PF1 v12
  * @param {object} original       An object comparing data against which to compare
  * @param {object} other          An object containing potentially different data
  * @param {object} [options={}]   Additional options which configure the diff operation
@@ -758,8 +758,8 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
  */
 export const diffObjectAndArray = (original, other, { inner = false, keepLength = false } = {}) => {
   foundry.utils.logCompatibilityWarning("pf1.utils.diffObjectAndArray() is deprecated with no replacement.", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v11",
+    until: "PF1 v12",
   });
 
   function _difference(v0, v1) {

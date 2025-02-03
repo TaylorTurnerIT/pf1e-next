@@ -5,7 +5,7 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 /**
  * Extension of core Token HUD
  *
- * @since PF1 vNEXT
+ * @since PF1 v11
  */
 export class TokenHUDPF extends TokenHUD {
   _getStatusEffectChoices() {

@@ -113,8 +113,8 @@ export class ActorNPCPF extends BaseCharacterPF {
    */
   getCRExp(cr) {
     foundry.utils.logCompatibilityWarning("ActorPF.getCRExp() is deprecated in favor of pf1.utils.CR.getXP()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     return pf1.utils.CR.getXP(cr);

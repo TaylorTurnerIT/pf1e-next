@@ -54,8 +54,8 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
       foundry.utils.logCompatibilityWarning(
         "ExperienceDistributor constructor first parameter is no longer directly actor array. Please provide options object with actors property instead.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       options = { actors: options };

@@ -32,8 +32,8 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
     foundry.utils.logCompatibilityWarning(
       "ChatMessagePF.flags.pf1.metadata.skill.rank has been deprecated in favor of ChatMessagePF.system.config.rank",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
 

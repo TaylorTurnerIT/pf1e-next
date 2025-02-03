@@ -43,8 +43,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       foundry.utils.logCompatibilityWarning(
         "ItemAction constructor's second parameter as parent is deprecated. Please wrap it in options object like with datamodels.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       options = { parent: options };
@@ -223,7 +223,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       source.activation.unchained = source.unchainedAction.activation;
     }
 
-    // Inconsistent held option (PF1 vNEXT)
+    // Inconsistent held option (PF1 v11)
     if (source.held === "normal") source.held = "1h";
 
     // Migrate invalid string activation cost to 1.
@@ -315,8 +315,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           foundry.utils.logCompatibilityWarning(
             "ItemAction.naturalAttack.primaryAttack is deprecated in favor of ItemAction.naturalAttack.primary",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             }
           );
           return this.primary;
@@ -1308,8 +1308,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       foundry.utils.logCompatibilityWarning(
         "ItemAttack.rollAttack()'s `primaryAttack` option is deprecated in favor of `primary`",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
 
@@ -1722,7 +1722,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @returns {object} - Same as the target entry parameter with added info.
    */
   getConditionalSubTargets(entry, _results) {
-    // @deprecated - Remove after PF1 vNEXT+1
+    // @deprecated - Remove after PF1 v12
     if (typeof entry === "string" || _results)
       throw new Error("ItemAction#getConditionalSubTargets() called with invalid arguments");
 
@@ -2124,8 +2124,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /** @deprecated - No replacement */
   static get defaultData() {
     foundry.utils.logCompatibilityWarning("ItemAction.defaultData has been deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     return new this().toObject(undefined, false);
@@ -2139,8 +2139,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     foundry.utils.logCompatibilityWarning(
       "ItemAction.data has been deprecated. Use the data directly on the action instead.",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
 
@@ -2150,8 +2150,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /** @deprecated - No replacement */
   static get defaultDamageType() {
     foundry.utils.logCompatibilityWarning("ItemAction.defaultDamageType is deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     return { values: [], custom: "" };
@@ -2167,8 +2167,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     foundry.utils.logCompatibilityWarning(
       "ItemAction.hasSound is deprecated with no replacement. Test !!action.soundEffect instead.",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
     return !!this.soundEffect;
@@ -2182,8 +2182,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   get ammoType() {
     foundry.utils.logCompatibilityWarning("ItemAction.ammoType is deprecated in favor of ItemAction.ammo.type", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
     return this.ammo.type;
   }
@@ -2196,8 +2196,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   get ammoCost() {
     foundry.utils.logCompatibilityWarning("ItemAction.ammoCost is deprecated in favor of ItemAction.ammo.cost", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     return this.ammo.cost;
@@ -2208,8 +2208,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   get spellEffect() {
     foundry.utils.logCompatibilityWarning("ItemAction.spellEffect is deprecated in favor of ItemAction.effect", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     return this.effect;
@@ -2218,8 +2218,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /** @deprecated - Use `action.notes.footer` instead */
   get attackNotes() {
     foundry.utils.logCompatibilityWarning("ItemAction.attackNotes is deprecated in favor of ItemAction.notes.footer", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
     return this.notes?.footer;
   }
@@ -2227,8 +2227,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /** @deprecated - Use `action.notes.effect` instead */
   get effectNotes() {
     foundry.utils.logCompatibilityWarning("ItemAction.effectNotes is deprecated in favor of ItemAction.notes.effect", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
     return this.notes?.effect;
   }

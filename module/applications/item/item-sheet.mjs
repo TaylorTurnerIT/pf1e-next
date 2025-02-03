@@ -1863,8 +1863,8 @@ export class ItemSheetPF extends ItemSheet {
           foundry.utils.logCompatibilityWarning(
             "ItemSheetPF drop handler accepting Actions with UUID pointing to the Item is deprecated, please provide UUID to the Action itself",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             }
           );
           actionData = dropData.data;
@@ -1918,8 +1918,8 @@ export class ItemSheetPF extends ItemSheet {
           foundry.utils.logCompatibilityWarning(
             "ItemSheetPF drop handler accepting Changes with UUID pointing to the Item is deprecated, please provide UUID to the Change itself",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             }
           );
           chData = dropData.data;

@@ -1196,8 +1196,8 @@ export class BaseCharacterPF extends ActorPF {
       Object.defineProperty(trait, "value", {
         get() {
           foundry.utils.logCompatibilityWarning(`actor.system.traits.${key}.value is deprecated.`, {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v11",
+            until: "PF1 v12",
           });
           return this.standard;
         },

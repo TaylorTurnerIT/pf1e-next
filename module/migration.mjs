@@ -127,8 +127,8 @@ export async function migrateWorld({ unlock = false, fast = true, systemPacks = 
     foundry.utils.logCompatibilityWarning(
       "pf1.migrations.migrateWorld() systemPacks parameter is deprecated in favor of pf1.migrations.migrateSystem()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
   }
@@ -3062,7 +3062,7 @@ function _migrateActorDRandER(ent, updateData) {
 
 /**
  * @param trait
- * @since PF1 vNEXT
+ * @since PF1 v11
  */
 function _migrateAnyTrait(trait) {
   if (!trait) return null; // Missing
@@ -3308,7 +3308,7 @@ function _migrateItemMaterials(itemData, updateData) {
  *
  * @param {object} itemData
  * @param {object} updateData
- * @since PF1 vNEXT
+ * @since PF1 v11
  */
 function _migrateItemHeld(itemData, updateData) {
   if (itemData.system.held === "normal") {

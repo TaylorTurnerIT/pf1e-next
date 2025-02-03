@@ -1700,8 +1700,8 @@ export class ActorPF extends ActorBasePF {
     foundry.utils.logCompatibilityWarning(
       "ActorPF.sourceDetails is deprecated in favor of ActorPF.getSourceDetails()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
 
@@ -3543,8 +3543,8 @@ export class ActorPF extends ActorBasePF {
     foundry.utils.logCompatibilityWarning(
       "ActorPF.hasCondition() is deprecated in favor of actor.statuses.has(conditionId)",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+2",
+        since: "PF1 v11",
+        until: "PF1 v13",
       }
     );
     return this.statuses.has(conditionId);
@@ -3865,8 +3865,8 @@ export class ActorPF extends ActorBasePF {
       foundry.utils.logCompatibilityWarning(
         "ActorPF.applyDamage() reductionDefault option is deprecated in favor of reduction.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
 
@@ -4104,8 +4104,8 @@ export class ActorPF extends ActorBasePF {
       foundry.utils.logCompatibilityWarning(
         "ActorPF.getcontextNotes() first parameter must be a string, support for anything else is deprecated.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       context = context.string;

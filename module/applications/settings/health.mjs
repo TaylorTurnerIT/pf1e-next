@@ -86,15 +86,15 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
           rules: { useWoundThresholds: false, useWoundsAndVigor: false },
           get useWoundThresholds() {
             foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             });
             return false;
           },
           get useWoundsAndVigor() {
             foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             });
             return false;
           },
@@ -148,8 +148,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    */
   get hitdice() {
     foundry.utils.logCompatibilityWarning("HealthConfigModel.hitdice is deprecated with no direct replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     // Hand over PC settings
@@ -165,8 +165,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    */
   get variants() {
     foundry.utils.logCompatibilityWarning("HealthConfigModel.variants is deprecated with no direct replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     // Collect variant rules
@@ -211,8 +211,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
         useWoundsAndVigor: {
           get() {
             foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             });
             return this.rules.useWoundsAndVigor;
           },
@@ -220,8 +220,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
         useWoundThresholds: {
           get() {
             foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             });
             return this.rules.useWoundThresholds;
           },

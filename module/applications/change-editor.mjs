@@ -348,8 +348,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
       foundry.utils.logCompatibilityWarning(
         "ChangeEditor.wait() first parameter as change instance is deprecated. Please include it in app options instead.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
 

@@ -3,8 +3,8 @@ export class RollPF extends Roll {
 
   get totalHalved() {
     foundry.utils.logCompatibilityWarning("RollPF.totalHalved is deprecated with no replacement", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
     return Math.floor(this.total / 2);
   }

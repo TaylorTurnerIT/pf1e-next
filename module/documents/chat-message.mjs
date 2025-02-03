@@ -14,8 +14,8 @@ export class ChatMessagePF extends ChatMessage {
       foundry.utils.logCompatibilityWarning(
         "message.flags.pf1.metadata has been deprecated in favor of message.system",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       // Migration required
@@ -25,8 +25,8 @@ export class ChatMessagePF extends ChatMessage {
       foundry.utils.logCompatibilityWarning(
         "message.flags.pf1.identifiedInfo has been deprecated in favor of message.system",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       // Migration required
@@ -36,8 +36,8 @@ export class ChatMessagePF extends ChatMessage {
       foundry.utils.logCompatibilityWarning(
         "message.flags.pf1.subject has been deprecated in favor of message.system.subject",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       // Move data to new location
@@ -119,8 +119,8 @@ export class ChatMessagePF extends ChatMessage {
     foundry.utils.logCompatibilityWarning(
       "ChatMessagePF.hasItemSource has been deprecated in favor of ChatMessagePF.itemSource",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
     return this.system.item !== undefined;
@@ -176,8 +176,8 @@ export class ChatMessagePF extends ChatMessage {
           foundry.utils.logCompatibilityWarning(
             "ChatMessagePF.flags.pf1.subject has been deprecated in favor of ChatMessagePF.system.subject",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             }
           );
 
@@ -192,8 +192,8 @@ export class ChatMessagePF extends ChatMessage {
           foundry.utils.logCompatibilityWarning(
             "ChatMessagePF.flags.pf1.metadata has been deprecated in favor of ChatMessagePF.system",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             }
           );
 
@@ -210,8 +210,8 @@ export class ChatMessagePF extends ChatMessage {
           foundry.utils.logCompatibilityWarning(
             "ChatMessagePF.flags.pf1.identifiedInfo has been deprecated in favor of ChatMessagePF.system",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             }
           );
 

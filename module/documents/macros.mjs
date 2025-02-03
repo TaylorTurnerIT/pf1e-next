@@ -58,8 +58,8 @@ export const createActionMacro = async (uuid, slot, _slot) => {
     foundry.utils.logCompatibilityWarning(
       "pf1.documents.macros.createActionMacro() parameters have changed to (uuid, slot).",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
     const item = fromUuidSync(slot);

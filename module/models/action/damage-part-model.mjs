@@ -36,8 +36,8 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
     Object.defineProperty(this, "type", {
       get() {
         foundry.utils.logCompatibilityWarning("DamagePartModel.type is deprecated in favor of DamagePartModel.types", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         });
 
         const full = this.parsed;

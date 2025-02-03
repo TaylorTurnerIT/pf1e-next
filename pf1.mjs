@@ -277,8 +277,8 @@ Hooks.once("init", function () {
       foundry.utils.logCompatibilityWarning(
         "pf1.documents.customRolls() is deprecated in favor of pf1.chat.command()",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
 
@@ -293,8 +293,8 @@ Hooks.once("init", function () {
   Object.defineProperty(pf1.registry, "materialTypes", {
     get() {
       foundry.utils.logCompatibilityWarning("pf1.registry.materialTypes has been moved to pf1.registry.materials.", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       });
       return pf1.registry.materials;
     },
@@ -306,8 +306,8 @@ Hooks.once("init", function () {
       foundry.utils.logCompatibilityWarning(
         "pf1.config.measureTemplateTypes is deprecated in favor of CONFIG.MeasuredTemplate.types",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       return CONFIG.MeasuredTemplate.types;

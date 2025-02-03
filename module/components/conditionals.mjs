@@ -15,8 +15,8 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
       foundry.utils.logCompatibilityWarning(
         "ItemConditional constructor's second parameter as parent is deprecated. Please wrap it in options object like with datamodels.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       options = { parent: options };
@@ -112,8 +112,8 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
 
   static get defaultData() {
     foundry.utils.logCompatibilityWarning("ItemConditional.defaultData has been deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11",
+      until: "PF1 v12",
     });
 
     return new this().toObject(true, false);
@@ -176,8 +176,8 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       foundry.utils.logCompatibilityWarning(
         "ItemConditionalModifier constructor's second parameter as parent is deprecated. Please wrap it in options object like with datamodels.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       options = { parent: options };
@@ -242,8 +242,8 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     foundry.utils.logCompatibilityWarning(
       "ItemConditionalModifier.defaultData has been deprecated with no replacement.",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v11",
+        until: "PF1 v12",
       }
     );
 

@@ -129,8 +129,8 @@ export class ItemPF extends ItemBasePF {
       foundry.utils.logCompatibilityWarning(
         "item.getFlag('pf1', 'defaultAmmo') is deprecated, please use item.system.ammo?.default instead",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       return this.system.ammo?.default || this.flags?.pf1?.defaultAmmo;
@@ -156,8 +156,8 @@ export class ItemPF extends ItemBasePF {
       foundry.utils.logCompatibilityWarning(
         "item.flags.pf1.defaultAmmo is no longer used, please use item.system.ammo.default instead",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
       foundry.utils.setProperty(changed.system, "ammo.default", changed.flags?.pf1?.defaultAmmo);
@@ -946,8 +946,8 @@ export class ItemPF extends ItemBasePF {
       Object.defineProperty(trait, "value", {
         get() {
           foundry.utils.logCompatibilityWarning(`item.system.${key}.value is deprecated.`, {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v11",
+            until: "PF1 v12",
           });
           return this.standard;
         },
@@ -1804,8 +1804,8 @@ export class ItemPF extends ItemBasePF {
         Object.defineProperty(shared, "chatCard", {
           get() {
             foundry.utils.logCompatibilityWarning("shared.chatCard is deprecated in favor of shared.message", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11",
+              until: "PF1 v12",
             });
 
             return this.message;
@@ -1869,8 +1869,8 @@ export class ItemPF extends ItemBasePF {
       foundry.utils.logCompatibilityWarning(
         "ItemPF.getConditionalTargets() with two parameters is now ItemPF.getConditionalSubTargets()",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v11",
+          until: "PF1 v12",
         }
       );
 
