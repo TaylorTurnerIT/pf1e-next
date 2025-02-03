@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ChatMessagePF.hasItemSource` has been deprecated in favor of `ChatMessagePF.itemSource`",
-  "type": "API",
-  "issue": "3516"
-}

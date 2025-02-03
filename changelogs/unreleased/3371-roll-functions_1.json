@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `pf1.utils.roll.sizeReach()` now returns a number instead of an array with NumericTerm.",
-  "type": "API",
-  "issue": ""
-}

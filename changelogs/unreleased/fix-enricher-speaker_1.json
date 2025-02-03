@@ -1,5 +1,0 @@
-{
-  "message": "Text enricher `speaker` shortcut still caused selected tokens to be picked as valid activating actors, too.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

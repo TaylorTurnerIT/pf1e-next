@@ -1,5 +1,325 @@
 # Changelog
 
+## 11.0 - 2025-2-3
+
+### Important Notice: Formula Syntax Changes
+
+Due to core Foundry VTT updates, some previously supported formula syntax will no longer function in the Pathfinder 1e system.
+
+- For **existing worlds**, the module [**Better Roll Formulas**](https://foundryvtt.com/packages/better-roll-formulas) (by KitKat) is recommended to ensure legacy content immediately remains compatible.
+- For **new worlds**, the system now provides additional formula functions as replacements. Refer to the system documentation (linked in the settings sidebar) for details.
+
+### Bug Fixes
+
+- ⚠️ Items inheriting charges no longer declare duplicate resource pools of their own. ([3202](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3202))
+- Post-Use script call was not executed for items with no actions. ([3602](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3602))
+- Some summoning spells were not properly dismissable ([3642](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3642))
+- Total item value in actor sheet inventory did not account for container contents. ([3659](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3659))
+- Charge cost, spell point cost, and recharge formulas incorrectly claimed they did not support dice. ([3676](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3676))
+- Critical confirmation formula crashed when including a roll flavor ([3681](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3681))
+- Image share function leaked identified names under certain circumstances, such as sharing them from compendiums. ([3714](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3714))
+- Canvas vision is no longer refreshed if observed but not present actor is updated. ([3741](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3741))
+- Changes targeting critical confirmation would incorrectly stack regardless of bonus type. ([3757](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3757))
+- Custom currency rates were not respected in certain actor and container currency functions. ([3826](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3826))
+- Concentration qualifier was not displayed with explicit durations. ([3873](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3873))
+- Chat log buttons now display error notifications when actor does not support the action. ([3878](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3878))
+- Attempting to cast unprepared spell now gives more appropriate warning. ([684](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/684))
+- Adjusted bad damage layout in action sheet.
+- Generic CMB did not respect CMB ability score in actor settings.
+- Ability penalty was not mentioned in ability score breakdown the same as ability damage. ([2201](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2201))
+- Unprepared spells could be cast if they had zero cost. ([3620](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3620))
+- Creating links in actors within compendiums would fail and generate invalid link that would prevent the item sheet from opening. ([3648](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3648))
+- Viewing item sheets in actor in a compendium would fail.
+- Spells with random duration displayed their duration as `undefined`. ([3674](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3674))
+- `@fullAttack` was always true, resulting in for example chained flurry to have -2 penalty even for single attacks. ([3735](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3735))
+- Combat tab attack column no longer displays tooltip for items that have no attack rolls. ([3738](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3738))
+- Initiative roll for hidden combatants was visible if default roll mode was set to visible, now they're always hidden. ([3745](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3745))
+- BAB override did not work on traps, haunts nor vehicles. ([3786](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3786))
+- Vehicle sheet inventory filters did not do anything. ([3847](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3847))
+- Built-in conditions that were supposed to apply ability score penalties (fatigued, entangeld, etc.) applied modifiers instead. ([3932](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3932))
+- `@abilities.X.unmod` was derived from base total rather than actual unmodified total.
+- Attack created from weapon lost did not copy ammo configuration.
+- Chat card ammo recovery chance was inverted, most notably always failing with forced recovery.
+- `@Browse` enricher broke on world load on chat messages.
+- Change editor target selector did not consistently select previously selected target. ([3900](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3900))
+- DSN did not visualize critical confirmations. ([3926](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3926))
+- Text enricher `speaker` shortcut still caused selected tokens to be picked as valid activating actors, too.
+- Incomplete conditional modifiers that could break attack processing are now ignored instead with a warning printed in the console log.
+- Migration could fail with actors in compendiums.
+- Migration could cause pointless updates or repeatedly migrate same data.
+- Effect notes did not use action's roll data.
+- Old item action migration was triggering for new items, possibly breaking items or causing migration to fail.
+- Changing certain settings did not correctly refresh item and action sheets to reflect the new configuration.
+- Actor sheet tooltips did not display number signs correctly.
+- Haunts no longer roll initiative but rather have static one as per rules. ([3785](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3785))
+- Migration did not report migration errors for documents in compendiums.
+- Chat card popouts could lose their interactivity if the card was updated by any means. ([3876](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3876))
+- Hovering over card range did nothing in card popouts.
+- Interactive rolls now work correctly with Take X options and have them pre-resolved.
+- Conditions could show up untranslated on world load.
+- Class names in spell browser and spells now can be affected by Babele translations. ([3673](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3673))
+- Untyped was incorrectly a choice in damage immunities. ([3948](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3948))
+- Adding certain items to player owned NPC actors (e.g. loot sheet) would cause them to become unidentified. ([3821](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3821))
+- Item and action sheets displayed inline rolls in rolled state, causing the values to shift with every render. ([3761](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3761), [3784](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3784))
+- Card roll breakdowns could have strange `+0 undefined` bonus if the action received no ability bonus to attack. ([3787](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3787))
+- Secret tokens were incorrectly removed from targeting data even for area effects.
+
+### Changelog
+
+- Added support for scrolling text on health-related changes. By default this requires _observer_ permission. ([1869](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1869))
+- Added natural reach display to actor sheet attributes tab. ([196](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/196))
+- Source breakdowns in actor sheet tooltips now attempt to distinguish inactive sources. ([2360](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2360))
+- Actor sheet item delete dialog now warns about child link effects. ([2374](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2374))
+- Sense ranges are now available as change targets. ([2528](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2528))
+- Low-light vision, see invisibility and see in darkness can now be granted by items. ([2407](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2407))
+- Blindsight is now represented as black & white vision. ([3245](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3245))
+- Race, feat, buff, weapon and equipment items can now add creature types and subtypes. ([2793](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2793))
+- Context notes in chat cards now display the source item name in tooltip. ([2843](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2843))
+- Spells can now link "key ability" to ability to attack and ability to damage, allowing simple reference to casting ability regardless which caster is in question. ([3159](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3159))
+- Identified and Unidentified descriptions have been renamed to Superficial Details and Identified Properties to better match their intended use and presentation. ([3182](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3182))
+- Defense card now also displays save bonuses. ([3187](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3187))
+- Roll formulas now may use variety of logic functions: `eq`, `ne`, `lt`, `lte`, `gt`, `gte`, `and`, `or`, `xor`, and `not`.
+- Added firearm, siege weapon and heavy weapon categories to deal with broad proficiencies and better weapon identification. ([3517](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3517))
+- Some conditions are now included as tags in relevant skill and save rolls. ([3586](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3586))
+- Added support for _Dice So Nice_ theming for damage dice. ([3587](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3587))
+- ⚠️ Removed token tooltip feature. ([3597](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3597))
+- Item link creation provides now better feedback about odd linking.
+- Add change flags and condition immunity for morale effects ([3611](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3611))
+- Added `@sp.value` and `@sp.max` shorthands for spellbook spell points. ([3653](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3653))
+- Age category is now selectable with accompanying ability score changes. ([3657](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3657))
+- Added per minute recharge time period ([3677](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3677))
+- Token status HUD condition selection now displays only small subset of conditions for traps, haunts and vehicles. ([3683](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3683))
+- Class association is now automatically filled for class features created from scaratch on actor sheet. The class item itself is not touched, however. ([3720](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3720))
+- Special vision needs selection setting now defaults to enabled.
+- Item hit points are now automatically adjusted with item size. ([3744](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3744))
+- Added _Hands Needed_ field to weapons. Compendium entries updated accordingly. ([3751](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3751), [3825](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3825))
+- Added `@Source` text enricher for displaying minimal book source info. ([3766](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3766))
+- Ability scores that have been disabled have their damage, drain and penalty inputs disabled and hidden. The tooltip also provides less noisy information for such. ([3769](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3769))
+- Improved roll tooltip presentation of base checks and unlabeled parts. ([3805](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3805))
+- Item default name handling improved. ([3812](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3812))
+- Item limited uses can now have infinite max uses if max use formula is not defined. ([3827](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3827))
+- Added display of item charges to buffs tab. ([3866](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3866))
+- Interactive roll resolvers are visually identified in system chat cards when their use is potentially questionable. ([3885](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3885))
+- Basic roll cards have been customized to provide nicer display of natural roll, its bonuses and the total. ([3887](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3887))
+- Incorporeal creature subtype now imposes incorporeal condition. ([3889](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3889))
+- Removed "Add" label from column header create buttons, leaving only a plus sign, for better layout with non-English localizations. ([3898](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3898))
+- Check labels have been made much more uniform. ([3915](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3915))
+- Class deletion now warns about class feature and other association deletions. ([3921](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3921))
+- Added _Dual Heal by Default_ client-side setting. Can be situationally toggled in the apply damage/healing dialog regardless of the default. ([3942](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3942))
+- Actors can now be marked as having no maneuvers on their settings tab, disabling CMD and CMB. ([397](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/397))
+- Actor size is now targetable by changes. ([527](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/527))
+- Remaining ammo is now displayed in combat tab charge column if the attack has no charges. ([743](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/743))
+- Short, Medium and Long ranges are now available for non-spells and relies on item caster level, buff level, or associated class level depending on the item. ([766](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/766))
+- Actor sheet filterable item lists now have filter empty option to hide sections with no items.
+- Actor sheet spell lists now have prepared filter that remove spells that were not prepared. ([924](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/924))
+- Added Flanking, Charge and High Ground options to attack dialog. ([500](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/500))
+- Item hardness and hit poitns are now modified by enhancement bonus automatically. ([1988](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1988))
+- Added support for fly, burrow and hover conditions like with Foundry v12. Also added swim condition. ([1976](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1976), [1977](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1977), [1978](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1978))
+- Squeezing icon changed to differentiate it from burrowing. ([1978](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1978))
+- Action roll data now has `@sizeBonus` which is the bonus to attack from size as applied to the action.
+- Size conditional modifier now adjusts `@item.size` also.
+- ⚠️ `@item.size` is now a number like `@size` instead of a string.
+- Attack dialog now has option for inheriting ability damage multiplier from held option and adhering to the power attack oriented held option for consistency.
+- Change editor now auto-closes if the change itself is deleted.
+- Added Babele integration. ([3673](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3673))
+- Damage roll data now includes `@base.total`, `@base.dice`, `@base.die.size`, `@base.die.count`, `@previous.total`, `@previous.dice`, `@previous.die.size`, and `@previous.die.count`. ([2212](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2212))
+- `@Browse` enricher now allows defining tag filters.
+- Action measure templates that exceed the scene size now skip template placement.
+- Clarified Change priority numbers with labels.
+- Most description editing is no longer interrupted by other users editing the same document at the same time. ([1076](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1076))
+- Weapons, equipment, consumables, feats, class features, spells and racial traits now have combat tab toggle that makes them also be displayed in said tab. ([522](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/522))
+- Actor sheet compendium browser buttons now automatically apply appropriate filters where possible. ([2415](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2415))
+- Basic rolls now display success against known DC and also recap that DC if not obfuscated.
+- `@Skill` enricher now supports `dc` option, for example: `@Skill[hea;dc=15]`.
+- Action attack ability now has _Default_ option that smartly takes the abiltiy score your actor has configured for melee or ranged as appropriate. ([2081](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2081), [3170](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3170))
+- Changes targeting ability checks are now deferred, allowing dice in the formulas. ([3418](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3418))
+- Changes targeting ability-based skills are now deferred, allowing dice in the formulas. ([3418](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3418))
+- Spellbook caster level is displayed directly in the nav bar with the book name.
+- Small and smaller actors are now even smaller.
+- Text enricher speaker roll data retrieval now favors action and item roll data if found, instead of the actor itself.
+- `@Condition` text enricher now can have `duration` defined. ([3937](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3937))
+- `@Condition` text enricher can now accept partial condition ID, e.g. `daz` will match `dazzled`.
+- ⚠️ `[[/heal ...]]` and `[[/damage ...]]` inline roll support removed.
+- `@Heal` and `@Damage` text enrichers now accept `card` option to generate a card instead of applying directly.
+- Migration now has fast mode option (default enabled), which skips already migrated documents.
+- Added area of effect damage type modifier. ([2924](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2924))
+- Added info fields for template inheritance, simple template, and usable with summons. ([3836](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3836))
+- Dropping a class feature onto an actor with multiple classes now tries to be smarter about the default choice.
+- Simplified formula displays now remove `0dX` parts, too.
+- Item duplication handles duplicated item's name now more reliably and consistently.
+- Added missing DCs to Kineticist abilities. ([2296](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2296))
+- Added dedicated display and editor for item instructions/usage. ([2986](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2986))
+- Item summary now shows both descriptions if they are available.
+- Entries in damage resistance, item flag, and various other selector dialogs (tags, base type, associated classes, learned at, race subtypes, etc.) dialogs can be drag & dropped to re-order and copy them.
+- World migration now does simultaneous migration of multiple categories.
+- Free, Nonaction, Passive and Full-round activation no longer allow pointless number specifier. Minimum value for others increased to `1` from `0`.
+- Health configuration now includes separate settings for NPC actors. ([3859](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3859))
+- Improved chat card button feedback.
+- Initiative handling improved to be more consistent and reliable.
+- Identified and unidentified descriptions are now on same tab.
+- Item sheet sidebar inputs for quantity, weight, price, hit points and hardness now accept relative inputs. ([3626](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3626))
+- ⚠️ Outdated localized documentation removed due to lack of contributors to keep them up-to-date.
+- ⚠️ Special activation cost no longer allows additional details.
+- Wound Threshold per-actor override has been removed.
+- Replaced grappled condition icon to something more fitting. ([3646](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3646))
+- Encumbrance tooltip now displays multipliers with single decimal and the size multiplier.
+- Added `@Toggle` text enricher for toggling items.
+- Item tag handling unified for cards, showing similar tags even when simply printing item card to chat withou using.
+
+### Compendium
+
+- Added Revised Action Economy rules to Combat journal in rules compendium. ([253](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/253))
+- Added _Spells_ class feature for all spellcasting classes. ([3027](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3027))
+- Added and updated actions of clenched fist, forceful hand and interposing hand spells. ([3161](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3161))
+- Moved _Warpriest_ blessing prefix from class feature names to tags. ([3194](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3194))
+- Added missing universal monster rules to rules compendium. ([3449](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3449))
+- Removed spell descriptions from smoke bomb and dispelling bomb. ([3490](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3490))
+- Split snorkel into common and masterwork. ([3494](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3494))
+- Harmonized trap sense for investigator with other classes. ([3499](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3499))
+- ⚠️ `racialhd`, `commonbuffs`, `mythicpaths`, `samplemacros`, and `pf1e-rules` compendiums are now `racial-hd`, `buffs`, `mythic-paths`, `macros` and `rules` respectively. ([3538](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3538))
+- Added subtype and size for siege weapons. ([3548](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3548))
+- Updated occultist's evocation implement school. ([3557](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3557))
+- Added bloodline info to ectoplasmic bloodline abilities. ([3558](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3558))
+- Replaced user-defined languages with system provided languages for races. ([3623](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3623))
+- Added icons, measure templates and enhanced actions of certain spells. ([3667](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3667))
+- Healing formula in Oracle's Energy Body ability corrected. ([3731](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3731))
+- Added primal magic roll table. ([3736](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3736))
+- Gunslinger Initiative has been corrected to grant +2 bonus instead of +1. ([3742](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3742))
+- _Poison Resistance_ no longer incorrectly grants higher bonus than `+6`. ([3743](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3743))
+- Removed outdated sample macros (create loot sheet, show defenses, toggle buff, and wild shape). ([3764](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3764))
+- Updated several sample macros (roll skill, roll save, and award XP) ([3765](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3765))
+- Added rules for artificial intelligence and memory facets. ([3796](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3796))
+- Brooch of Shielding slot corrected to neck. ([3814](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3814))
+- Removed "Use" prefix from actions. ([3818](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3818))
+- Added harm and heal undead actions to cure and inflict spells. ([3828](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3828))
+- Removed redundant statistics from cybertech descriptions. ([3838](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3838))
+- Improved and added missing _improved_ and _greater_ combat maneuver feats. ([3841](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3841))
+- Fixed description of poison feature on sample basic monsters. ([3848](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3848))
+- Removed distraction save from swarm attack entry and replaced it with enricher. ([3638](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3638))
+- Added actions to critical feats for saving throws and improved context note content. ([3858](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3858))
+- Fixed invalid content link in _Minor Phantom Object_ spell. ([3933](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3933))
+- Added Reaver's Scythe unique magic weapon.
+- Added missing actions to _Barbed Chains_ and _Shackle_ spells. ([3779](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3779), [3780](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3780))
+- Added missing _Automatic Writing_ and _Touch of Acid_ Shaman abilities. ([3982](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3982))
+- Added senses changes to universal monster rule features.
+- Added technology rules. ([3177](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3177))
+- Removed incorrect liberation subdomain.
+- Fixed incorrect AC values of scatterlight suits and added context note. ([3663](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3663))
+- Fixed incorrect prefix in floor formulas of class abilities.
+- Added missing `<h2>` header for pattern subschool in rules compendium. ([3691](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3691))
+- Harmonized aura class feature and added class association to warpriest.
+- Improved memory facets by adding missing bonus feats and improved action uses.
+- Updated Buffs to include source ability, feature or spell and harmonized icon usage. ([3905](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3905))
+- Removed incorrect Strength to damage bonus on tech guns.
+- Added Combat rules journal with Actions in Combat Attacks of Opportunity table for quick reference. ([3747](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3747))
+- Added rule reference for magical melee weapon, armor and shield abilities. ([3733](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3733))
+- Added several Feats with special move action (flyby attack, improved spring attack etc.)
+- Added amateur swashbuckler and amateur investigator feat.
+- Added "extra"-feats that grant additional selective class feature (arcane exploits, discoveries, etc.).
+- Large number of special text-only spell durations were converted to explicit durations.
+- Added druid specific domains. ([2873](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2873))
+- Added abilities used by templates in _Bestiary 1_. ([3407](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3407))
+- Added robe of the archmagi.
+- Added more monster feats.
+- _Spell Disruption_ and _Greater Spell Disruption_ arcanist exploits had invalid save DC formulas. ([3725](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3725))
+- Fixed Chainsaw having incorrect critical multiplier and lacking iteratives. ([3857](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3857))
+- Removed incorrect _Master Tricks_ rogue talent class association on _Ninja_.
+- Snag net range increment was corrected to 1 from 5. ([3754](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3754))
+- Harmonized various poison use class-abilities.
+- Harmonize timeless body class feature between druid and shifter.
+- Added missing Kineticist content and improved existing content to be more useful
+- Added missing Kineticist blast variants.
+- Added Amphibious, Light-Sensitivity and Mistsight monster abilities.
+- Added many occult items previously included in PF Content module. ([3928](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3928))
+- Added vision related monster abilities as supplement to Racial-HD compendium. ([3424](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3424))
+- Added new buffs with senses targets and updated buff compendium structure. ([3839](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3839))
+- Added spell resistance to drow noble. ([3843](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3843))
+- Updated buff durations for tech gear.
+
+### API
+
+- ⚠️ Item health is now offset-based, `value` and `max` are now derived from `base` and `offset`. ([1988](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1988))
+- ⚠️ Creature type and subtype template data format on race items changed. `creatureType` moved to `creatureTypes.values` and is now an array. `subTypes` moved to `creatureSubtypes.values`. ([2793](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2793))
+- ⚠️ `ActorPF.getContextNotesParsed()` now returns array of objects instead of array of strings. ([2843](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2843))
+- ⚠️ `ActorPF.formatContextNotes()` has been removed in favor of `ActorPF.enrichContextNotes()` ([2843](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2843))
+- ⚠️ `ActionUse` footnotes and effect notes format has changed to an object. ([2843](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2843))
+- ⚠️ `ActorPF.getContextNotesParsed()` and `ActorSheetPF._getTooltipContext()` are now async.
+- ⚠️ Conditional targets for CL (`effect.cl`), DC (`effect.dc`) and charges (`misc.charges`) have been flattened (to `cl`, `dc` and `charges` respectively). ([3084](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3084))
+- ⚠️ Conditional target functions have been rewritten and are not compatible with the old. Affected functions are `ItemPF#getConditionalTargets()`, `ItemAction#getConditionalTargets()`, and `ItemAction#getConditionalSubTargets()`. ([3084](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3084))
+- ⚠️ `ActionSelector` dialog constructor and open helper function parameters have been revised. The dialog no longer triggers action use but instead only returns selected action ID. ([3278](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3278))
+- ⚠️ `pf1.utils.roll.sizeReach()` now returns a number instead of an array with NumericTerm.
+- ⚠️ `pf1.utils.measureDistance()` and `pf1.utils.canvas.measureDistances()` have been deprecated. ([3380](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3380))
+- ⚠️ All system ActiveEffect data are now stored in `system` instead of `flags`. ([3381](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3381))
+- ⚠️ Chat message metadata (`flags.pf1.metadata`, `flags.pf1.identifiedInfo`, and `flags.pf1.subject`) moved to system. ([3382](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3382))
+- ⚠️ RollPF.safeRoll() now returns a promise as per Foundry API. ([3383](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3383))
+- ⚠️ `ActorPF.getContextNotes()` no longer takes special context strings that are only aliases of real contexts, such as `misc.*` and `attacks.*`. Simplify remove the special prefix in these cases. ([3421](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3421))
+- ⚠️ Conditionals and their modifiers are now datamodels and bring all that encompasses. ([3501](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3501))
+- Attack dialog and action use handling conditional data format has changed to be more ID oriented rather than index.
+- ⚠️ `ChatMessagePF.hasItemSource` has been deprecated in favor of `ChatMessagePF.itemSource` ([3516](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3516))
+- ⚠️ `ItemPF.use()` now returns `ActionUse` instance instead of the resulting chat message on successful use. Generated message is stored in `ActionUse.shared.message` for continued access. ([3555](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3555))
+- ⚠️ `ItemPF.use()` return value for actionless items now has message in `shared.message` to conform with rest of the API instead of `shared.chatCard`.
+- ⚠️ `ItemPF.canCreateItemLink()`, `ItemPF.canCreateItemLink()`, and `ItemPF.generateInitialLinkData()` have been renamed and the API surface redesigned. ([3604](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3604))
+- ⚠️ `getChangeFlat`, `addDefaultChanges`, and `applyChanges` must now be used without `.call()` ([3612](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3612))
+- ⚠️ Renamed `_onItemRoll` method on actor and container sheets to `_onItemCard` ([3698](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3698))
+- ⚠️ Armor & weapon proficiency, languages, and other similar traits have their data format changed. Minimal backwards compatibility provided. ([3719](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3719))
+- ⚠️ Default ammo is now stored in system data instead of flags. Use `item.system.ammo.default` instead. ([3723](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3723))
+- ⚠️ `pf1.config.weaponHoldTypes`, `pf1.config.abilityDamageHeldMultipliers`, and all other hold related data no longer have `normal` option and instead have `1h`, no backwards compatibility provided. ([3846](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3846))
+- ⚠️ `ActorPF.sourceDetails` has been removed. Any info it held is accessible via `ActorPF.getSourceDetails()` ([3893](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3893))
+- ⚠️ Active Effects no longer control active state of buffs by their presence or disabled state. ([3906](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3906))
+- ⚠️ ItemAction is now a data model. ItemAction.defaultData and ItemAction.data are deprecated.
+- ⚠️ `ItemAction.range` is now `ItemAction.rangeIncrement`. No backwards compatibility is provided as `ItemAction.range` is the range data itself.
+- ⚠️ `DamageTypeSelector` now requires update callback to be defined.
+- ⚠️ `ItemAction`'s `spellEffect`, `attackNotes`, `effectNotes`, and `naturalAttack.primaryAttack` are now `effect`, `notes.footer`, `notes.effect` and `naturalAttack.primary` respectively.
+- Actions now have fully functional UUIDs and action sheet header now includes ID/UUID copy button. ([1473](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1473), [3891](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3891))
+- Added `pf1RenderQuickActions` hook for when token HUD quick actions are rendered.
+- `D20RollPF` now allows overriding how static rolls work.
+- Actor `system.traits` now includes `living`, `undead`, and `construct` besides already existing `humanoid` and `quadruped` for trivial identification. ([3919](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3919))
+- Changes now have fully functional UUIDs and change dialog header now includes ID/UUID copy button.
+- ⚠️ `pf1.config.sheetSections.combat.weapon` id was changed to `weaponLike` to accommodate including actual weapons.
+- ⚠️ Condition `mechanics.flags` is now a `Set` instead of an `Array`.
+- Spellcasting configuration is now much more flexible in terms of progression and preparation options, allowing greater freedom with custom spellbook setups.
+- ⚠️ `pf1.utils.dialog.getNumber()` parameters `render` and `dialog` behave differently now due to the dialog being converted to AppV2. No backwards compatibility provided. ([3634](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3634))
+- Added `pf1.utils.deepClone()` as improved drop-in replacement for Foundry's `deepClone()`.
+- `D20RollPF` now supports `dc` in its options.
+- Added `ItemSpellPF.getConcentrationDC()`
+- ⚠️ Damage types is no longer a complex object with array and custom string and instead is but a single array of types.
+- On-CRUD handling moved to new on-CRUD-operation functions, allowing secondary updates to finish before the original promise returns. ([2675](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2675))
+- `pf1GetRollData` hook is no longer fired off too early. ([2122](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2122))
+- ⚠️ Measured template reference in chat message metadata is now stored as UUID instead of ID. ([3370](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3370))
+- ⚠️ `ActorPF.getInitiativeContextNotes()` has been removed, please use standard context note API instead. ([3706](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3706))
+- ⚠️ `pf1.canvas.TokenQuickActions` functionality merged into `pf1.canvas.TokenHUDPF` with no backwards compatibility.
+- `pf1.utils.createTag()` no longer incorrectly allows long number sequences at start of the string. ([3941](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3941))
+- `ActorPF.applyDamage()` instances parameter now correctly includes normal damage instances when applying critical damage.
+- ⚠️ `ItemAction.getChargeCost()` is now async and returns `Roll` instance instead of number. `ItemAction.getChargeCostSync()` added.
+- Secondary natural attack penalty is now configurable in `pf1.config.naturalAttacks`.
+- ⚠️ `action` drag data type changed to `pf1Action` and the `uuid` points to the Action itself now instead of the parent Item.
+- ⚠️ `pf1.documents.macros.createActionMacro()` parameters changed to just uuid and slot.
+- Chat message system data for actions now includes `nonlethal`, `sl` and `cl` values so effective values of them can be determined after the fact.
+- ⚠️ `ItemAction.getAttacks()` return value is slightly different when resolve parameter is false.
+- Flurry and Unchained Flurry no longer recreate iterative handling and instead re-use base iterative handling.
+- ⚠️ Health configuration format changed with minimal backwards compatibility provided. ([3859](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3859))
+- `pf1.documents.actor.changes.addDefaultChanges()` is deprecated in favor of `Actor#_prepareTypeChanges()`
+- ⚠️ `ItemPF.chatListeners()` and related functions have been moved to `pf1.utils.chat` ([3310](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3310))
+- ⚠️ `pf1.documents.customRolls()` is deprecated in favor of `pf1.chat.command()`
+- ⚠️ `D20RollPF`'s `bonus` option is now deprecated in favor of including it in the formula itself.
+- ⚠️ `Actor.getCRExp()` deprecated in favor of `pf1.utils.CR.getXP()`
+- ⚠️ `json-string`, `isNumber` and `abilityMod` hbs helpers have been removed with no replacement. ([3715](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3715), [3728](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3728))
+- Supplements are now created much more reliably and will finish creating by the time the initial item create promise completes.
+- Compendum browser filter `setup()` and `prepareChoices()` funtions are now async.
+- ⚠️ `pf1.config.classNames` has been removed in favor of `pf1.utils.packs.getClassIDMap()` function.
+- `ActorPF.containerItems` is no longer a cache but rather on demand list of contained items.
+- ⚠️ RollPF.totalHalved is deprecated with no replacement.
+- ⚠️ MaterialTypes registry was renamed to Materials, alongside with MaterialType model to Material.
+- ⚠️ `ChangeEditor.wait()` parameters changed, first param is now the app options and the change instance is part of it.
+- Added `pf1.utils.party.rest()` function and two sample macros for using it.
+- ⚠️ sizeRoll() and sizeReach() function term handling has been revamped entirely.
+- ⚠️ `ItemScriptCall` is now a data model with associated deprecations and API changes. ([1857](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1857))
+- ⚠️ _Haunt_, _Trap_, and _Vehicle_ actors now use data models and their data structures were partially revamped. ([3175](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3175), [3176](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3176))
+- Skill total modifier is now more controlled by the change system, no longer requiring hacky additions of various pieces of info to it.
+- ⚠️ SplitStack app's render related options are now passed differently with it converted to AppV2 with no backwards compatibility provided.
+- ⚠️ Spell subschool converted into traits-like model
+- ⚠️ `D20RollPF` handling of several options is now more uniform and options are now undefined by default instead of null or empty string if no value is given.
+
 ## 10.8 - 2024-10-3
 
 ### Bug Fixes

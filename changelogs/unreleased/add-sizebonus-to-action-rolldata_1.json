@@ -1,5 +1,0 @@
-{
-  "message": "Action roll data now has `@sizeBonus` which is the bonus to attack from size as applied to the action.",
-  "type": "Changelog",
-  "issue": ""
-}

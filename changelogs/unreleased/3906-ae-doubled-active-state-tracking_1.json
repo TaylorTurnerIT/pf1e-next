@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Active Effects no longer control active state of buffs by their presence or disabled state.",
-  "type": "API",
-  "issue": "3906"
-}

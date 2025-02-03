@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ActorPF.getInitiativeContextNotes()` has been removed, please use standard context note API instead.",
-  "type": "API",
-  "issue": "3706"
-}

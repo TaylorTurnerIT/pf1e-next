@@ -1,5 +1,0 @@
-{
-  "message": "Migration now has fast mode option (default enabled), which skips already migrated documents.",
-  "type": "Changelog",
-  "issue": ""
-}

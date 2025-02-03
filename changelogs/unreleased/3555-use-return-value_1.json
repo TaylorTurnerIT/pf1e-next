@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemPF.use()` now returns `ActionUse` instance instead of the resulting chat message on successful use. Generated message is stored in `ActionUse.shared.message` for continued access.",
-  "type": "API",
-  "issue": "3555"
-}

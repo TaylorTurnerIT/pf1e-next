@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ActionSelector` dialog constructor and open helper function parameters have been revised. The dialog no longer triggers action use but instead only returns selected action ID.",
-  "type": "API",
-  "issue": "3278"
-}

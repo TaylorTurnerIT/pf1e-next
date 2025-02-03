@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemAction`'s `spellEffect`, `attackNotes`, `effectNotes`, and `naturalAttack.primaryAttack` are now `effect`, `notes.footer`, `notes.effect` and `naturalAttack.primary` respectively.",
-  "type": "API",
-  "issue": ""
-}

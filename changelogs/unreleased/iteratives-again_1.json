@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemAction.getAttacks()` return value is slightly different when resolve parameter is false.",
-  "type": "API",
-  "issue": ""
-}

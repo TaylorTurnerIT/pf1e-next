@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `pf1.documents.customRolls()` is deprecated in favor of `pf1.chat.command()`",
-  "type": "API",
-  "issue": ""
-}

@@ -1,5 +1,0 @@
-{
-  "message": "Actor `system.traits` now includes `living`, `undead`, and `construct` besides already existing `humanoid` and `quadruped` for trivial identification.",
-  "type": "API",
-  "issue": "3919"
-}

@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ All system ActiveEffect data are now stored in `system` instead of `flags`.",
-  "type": "API",
-  "issue": "3381"
-}

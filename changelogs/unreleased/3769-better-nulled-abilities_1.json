@@ -1,5 +1,0 @@
-{
-  "message": "Ability scores that have been disabled have their damage, drain and penalty inputs disabled and hidden. The tooltip also provides less noisy information for such.",
-  "type": "Changelog",
-  "issue": "3769"
-}

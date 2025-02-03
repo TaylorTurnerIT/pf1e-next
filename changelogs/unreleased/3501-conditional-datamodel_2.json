@@ -1,5 +1,0 @@
-{
-  "message": "Attack dialog and action use handling conditional data format has changed to be more ID oriented rather than index.",
-  "type": "API",
-  "issue": ""
-}

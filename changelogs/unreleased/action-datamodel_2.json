@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemAction.range` is now `ItemAction.rangeIncrement`. No backwards compatibility is provided as `ItemAction.range` is the range data itself.",
-  "type": "API",
-  "issue": ""
-}

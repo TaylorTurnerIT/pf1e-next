@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `pf1.config.classNames` has been removed in favor of `pf1.utils.packs.getClassIDMap()` function.",
-  "type": "API",
-  "issue": ""
-}

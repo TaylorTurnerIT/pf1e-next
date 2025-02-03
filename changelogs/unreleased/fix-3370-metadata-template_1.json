@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Measured template reference in chat message metadata is now stored as UUID instead of ID.",
-  "type": "API",
-  "issue": "3370"
-}

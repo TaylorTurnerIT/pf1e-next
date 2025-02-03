@@ -1,5 +1,0 @@
-{
-  "message": "Image share function leaked identified names under certain circumstances, such as sharing them from compendiums.",
-  "type": "Bug Fixes",
-  "issue": "3714"
-}

@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Armor & weapon proficiency, languages, and other similar traits have their data format changed. Minimal backwards compatibility provided.",
-  "type": "API",
-  "issue": "3719"
-}

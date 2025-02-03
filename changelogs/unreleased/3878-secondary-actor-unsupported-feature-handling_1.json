@@ -1,5 +1,0 @@
-{
-  "message": "Chat log buttons now display error notifications when actor does not support the action.",
-  "type": "Bug Fixes",
-  "issue": "3878"
-}

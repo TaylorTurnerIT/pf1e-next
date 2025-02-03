@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Condition `mechanics.flags` is now a `Set` instead of an `Array`.",
-  "type": "API",
-  "issue": ""
-}

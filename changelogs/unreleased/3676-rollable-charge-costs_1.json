@@ -1,5 +1,0 @@
-{
-  "message": "Charge cost, spell point cost, and recharge formulas incorrectly claimed they did not support dice.",
-  "type": "Bug Fixes",
-  "issue": "3676"
-}

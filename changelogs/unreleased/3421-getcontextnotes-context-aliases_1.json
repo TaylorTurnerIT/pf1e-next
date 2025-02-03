@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ActorPF.getContextNotes()` no longer takes special context strings that are only aliases of real contexts, such as `misc.*` and `attacks.*`. Simplify remove the special prefix in these cases.",
-  "type": "API",
-  "issue": "3421"
-}

@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Renamed `_onItemRoll` method on actor and container sheets to `_onItemCard`",
-  "type": "API",
-  "issue": "3698"
-}

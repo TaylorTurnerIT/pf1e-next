@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `pf1.utils.dialog.getNumber()` parameters `render` and `dialog` behave differently now due to the dialog being converted to AppV2. No backwards compatibility provided.",
-  "type": "API",
-  "issue": "3634"
-}

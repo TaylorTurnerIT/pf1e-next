@@ -1,5 +1,0 @@
-{
-  "message": "Removed \"Add\" label from column header create buttons, leaving only a plus sign, for better layout with non-English localizations.",
-  "type": "Changelog",
-  "issue": "3898"
-}

@@ -1,5 +1,0 @@
-{
-  "message": "Unprepared spells could be cast if they had zero cost.",
-  "type": "Bug Fixes",
-  "issue": "3620"
-}

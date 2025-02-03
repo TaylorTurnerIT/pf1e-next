@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ RollPF.safeRoll() now returns a promise as per Foundry API.",
-  "type": "API",
-  "issue": "3383"
-}

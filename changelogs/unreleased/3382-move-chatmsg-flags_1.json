@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Chat message metadata (`flags.pf1.metadata`, `flags.pf1.identifiedInfo`, and `flags.pf1.subject`) moved to system.",
-  "type": "API",
-  "issue": "3382"
-}

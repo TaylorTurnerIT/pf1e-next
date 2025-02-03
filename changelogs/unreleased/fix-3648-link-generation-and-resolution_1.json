@@ -1,5 +1,0 @@
-{
-  "message": "Creating links in actors within compendiums would fail and generate invalid link that would prevent the item sheet from opening.",
-  "type": "Bug Fixes",
-  "issue": "3648"
-}

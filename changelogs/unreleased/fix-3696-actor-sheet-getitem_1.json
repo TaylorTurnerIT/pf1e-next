@@ -1,5 +1,0 @@
-{
-  "message": "Dropping a class feature onto an actor with multiple classes now tries to be smarter about the default choice.",
-  "type": "Changelog",
-  "issue": ""
-}

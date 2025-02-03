@@ -1,5 +1,0 @@
-{
-  "message": "Roll formulas now may use variety of logic functions: `eq`, `ne`, `lt`, `lte`, `gt`, `gte`, `and`, `or`, `xor`, and `not`.",
-  "type": "Changelog",
-  "issue": ""
-}

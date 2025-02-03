@@ -1,5 +1,0 @@
-{
-  "message": "Spells with random duration displayed their duration as `undefined`.",
-  "type": "Bug Fixes",
-  "issue": "3674"
-}

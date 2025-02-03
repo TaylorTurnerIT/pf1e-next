@@ -1,5 +1,0 @@
-{
-  "message": "`pf1.utils.createTag()` no longer incorrectly allows long number sequences at start of the string.",
-  "type": "API",
-  "issue": "3941"
-}

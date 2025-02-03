@@ -1,5 +1,0 @@
-{
-  "message": "Chat message system data for actions now includes `nonlethal`, `sl` and `cl` values so effective values of them can be determined after the fact.",
-  "type": "API",
-  "issue": ""
-}

@@ -1,5 +1,0 @@
-{
-  "message": "Class deletion now warns about class feature and other association deletions.",
-  "type": "Changelog",
-  "issue": "3921"
-}
