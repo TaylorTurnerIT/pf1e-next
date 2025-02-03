@@ -2,6 +2,13 @@
 
 ## 11.0 - 2025-2-3
 
+### Important Notice: Formula Syntax Changes
+
+Due to core Foundry VTT updates, some previously supported formula syntax will no longer function in the Pathfinder 1e system.
+
+- For **existing worlds**, the module [**Better Roll Formulas**](https://foundryvtt.com/packages/better-roll-formulas) (by KitKat) is recommended to ensure legacy content immediately remains compatible.
+- For **new worlds**, the system now provides additional formula functions as replacements. Refer to the system documentation (linked in the settings sidebar) for details.
+
 ### Bug Fixes
 
 - ⚠️ Items inheriting charges no longer declare duplicate resource pools of their own. ([3202](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3202))
