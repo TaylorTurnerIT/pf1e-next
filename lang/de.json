@@ -664,7 +664,7 @@
     "Misc": "Verschiedenes",
     "MiscShort": "Versch.",
     "HitPoints": "Trefferpunkte",
-    "VulnerableTo": "Verletzlich zu {vulnerability}",
+    "VulnerableTo": "Anfällig für {vulnerability}",
     "ImmuneTo": "Immun zu {immunity}",
     "AbilityTest": "{ability} Attributswurf",
     "SkillCheck": "{skill} Fertigkeitswurf",
@@ -1022,7 +1022,7 @@
         "FastMode": "Überspringe migrierte Dokumente.",
         "SlowMode": "Verarbeite alle Dokumente.",
         "RefreshRequired": "Auffrischen nötig um Migration zu finalisieren!",
-        "ReloadAll": "Lade alle Mandanten neu"
+        "ReloadAll": "Lade alle Sessions neu"
       },
       "Category": {
         "World": "Welt",
@@ -1032,7 +1032,7 @@
         "Actors": "Akteurenverzeichnis",
         "Items": "Gegenstandsverzeichnis",
         "Scenes": "Szenen",
-        "Chat": "Chat Nachricht"
+        "Chat": "Chat Nachrichten"
       },
       "InProgress": "PF1 System-Migration läuft. Bitte warte bis diese abgeschlossen ist.",
       "Issues": {
@@ -1081,7 +1081,7 @@
         "CombinationType": "Operator",
         "CombinationOr": "oder",
         "CombinationAnd": "und",
-        "Bypassed": "Überwindet durch",
+        "Bypassed": "Überwunden durch",
         "CombinationFormattedAnd": "{type1} und {type2}",
         "ERTitle": "Auswahl Energieresistenz",
         "DamageAmount": "Höhe",
@@ -1502,7 +1502,8 @@
         "Bypass": "Umgehen",
         "DisableDeviceDC": "Mechanismus ausschalten SG",
         "EffectsDetails": "Effekte",
-        "PerceptionDC": "Wahrnehmungs SG"
+        "PerceptionDC": "Wahrnehmungs SG",
+        "Technology": "Technologisch"
       },
       "Tooltips": {
         "Bypass": "Umgehungsmechanismen",
@@ -1517,7 +1518,8 @@
           "Time": "Auslösezeit",
           "Type": "Art des Auslösers"
         },
-        "Vision": "Art des visuellen Auslösers"
+        "Vision": "Art des visuellen Auslösers",
+        "Technology": "Ist das eine technologische Falle?"
       },
       "Bypass": {
         "HiddenLock": "Verstecktes Schloss",
@@ -1536,7 +1538,9 @@
         "Spell": "Zauber",
         "Timed": "Zeit",
         "Touch": "Berührung",
-        "Visual": "Visuell"
+        "Visual": "Visuell",
+        "ElectricEyes": "Sensorauge",
+        "Genetic": "Genetischer Sensor"
       },
       "Types": {
         "Magic": "Magie",
@@ -2966,7 +2970,7 @@
       "InvalidUUID": "Ungültige UUID \"{uuid}\"",
       "CannotCreateChargeLink2": "Konnte {taget} keine Ladungen von {source} vererben, da {target} bereits von {deeptarget} erbt",
       "NoCombatantFound": "Kein Kampfteilnehmer gefunden",
-      "ImmuneToCondition": "{name} ist immun gegen {condition} Zustand.",
+      "ImmuneToCondition": "{name} ist immun gegen den Zustand {condition}.",
       "FormulaMustBeSimple": "Formel muss einfach sein (keine Variablen, Würfelwürfe oder andere nicht mathematischen Elemente).",
       "InvalidItemSheetDrop": "Ungültiger Beutetyp \"{type}\" erhalten.",
       "LinkOnlyUnowned": "Kann keine eigenen Gegenstände verknüpfen.",
@@ -3157,8 +3161,8 @@
       "asura": "Asura",
       "skinwalker": "Halbbestie",
       "shapechanger": "Gestaltwandler",
-      "Single": "Kreatur Unterart",
-      "Plural": "Kreatur Unterarten",
+      "Single": "Unterart der Kreatur",
+      "Plural": "Unterarten der Kreatur",
       "adlet": "Adlet",
       "aeon": "Aion",
       "aether": "Aether",
@@ -3461,7 +3465,10 @@
     },
     "ForDuration": "{subject} für {duration}",
     "RangeFormat": "{distance} {units}",
-    "DefaultRef": "Standard ({value})"
+    "DefaultRef": "Standard ({value})",
+    "UnidentifiedDescription": "Oberflächliche Details",
+    "IdentifiedDescription": "Identifizierte Eigenschaften",
+    "WoundThreshold": "Verletzungsstufen"
   },
   "TOKEN": {
     "VisionLowLight": "Dämmersicht",
