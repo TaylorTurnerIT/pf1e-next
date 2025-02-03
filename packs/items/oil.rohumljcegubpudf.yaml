@@ -27,7 +27,7 @@ system:
       activation:
         type: attack
         unchained:
-          type: nonaction
+          type: attack
       damage:
         parts:
           - formula: 1d6
