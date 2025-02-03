@@ -349,7 +349,7 @@
     "Action_DisplayDefenses": "Lancer les défenses",
     "Info_FirstClass": "Glisser-déposer depuis {html}<br>ou cliquer sur le bouton '{create}' ci-dessus.",
     "Info_FirstClass_Compendium": "Compendium de classe",
-    "Info_MissingClass": "Votre personnage n’a pas de classe. Allez au paragraphe Classes dans l’onglet Sommaire de votre Fiche de personnage.",
+    "Info_MissingClass": "Votre personnage n’a pas de classe. Allez à la section Classes dans l’onglet Sommaire de votre Fiche de personnage.",
     "CMDNotes": "Notes sur le DMD",
     "EffectNotes": "Notes sur les effets",
     "SpellResistanceNotes": "Notes sur la Résistance à la magie",
@@ -380,7 +380,7 @@
     "RestoreDailyUses": "Récup. utilisations quotidiennes",
     "LongTermCare": "Repos prolongé",
     "RollSkillMacroName": "{actor}: Lance {skill}",
-    "DisplayDefensesMacroName": "{actor}: Lance Défenses",
+    "DisplayDefensesMacroName": "{actor}: Afficher Défenses",
     "RollCMBMacroName": "{actor}: Lance Bonus de manœuvre offensive",
     "RollCLMacroName": "{actor}: Lance Niveau de lanceur de sorts ({book})",
     "RollConcentrationMacroName": "{actor}: Lance Concentration ({book})",
@@ -635,7 +635,7 @@
     "CMBAbbr": "BMO",
     "CMB": "Bonus de Manœuvre Offensive",
     "CMDAbbr": "DMD",
-    "CMDFFAbbr": "DMD Dép.",
+    "CMDFFAbbr": "DMD Dép",
     "CMD": "Degré de Manœuvre Défensive",
     "Untrained": "Non-entraîné",
     "Range": "Portée",
@@ -870,7 +870,7 @@
     "Races": "Races",
     "SetTo": "Réglé à {value}",
     "Feats": "Dons",
-    "ByLevel": "Par Niv.",
+    "ByLevel": "Par Niveau",
     "ByBonus": "par bonus",
     "Total": "Total",
     "BonusFeatFormula": "Formule de Don supplémentaire",
@@ -2069,11 +2069,119 @@
       "kasatha": "Kasatha",
       "kitsune": "Kitsune",
       "kyton": "Kyton",
-      "lawful": "Loi",
+      "lawful": "Loyal",
       "leshy": "Léchi",
       "kami": "Kami",
-      "manasaputra": "Manasaputra"
-    }
+      "manasaputra": "Manasaputra",
+      "munavri": "Munavri",
+      "mythic": "Mythique",
+      "native": "Natif",
+      "oni": "Oni",
+      "orc": "Orque",
+      "sahkil": "Sahkil",
+      "phantom": "Fantôme",
+      "protean": "Protéen",
+      "psychopomp": "Psychopompe",
+      "qlippoth": "Qlippoth",
+      "rakshasa": "Rakshasa",
+      "reptilian": "Reptilien",
+      "shapechanger": "Changepeau",
+      "skinwalker": "Changepeau",
+      "spawnOfRovagug": "Rejeton de Rovagug",
+      "swarm": "Nuée",
+      "troop": "Troupe",
+      "vanara": "Vanara",
+      "vishkanya": "Vishkanya",
+      "water": "Aquatique",
+      "robot": "Robot",
+      "samsaran": "Samsaran",
+      "sasquatch": "Sasquatch",
+      "wayang": "Wayang",
+      "ratfolk": "Hommes-rat"
+    },
+    "ModifierType": {
+      "untypedPerm": "Non typé (Permanent)",
+      "enhancement": "Altération",
+      "dodge": "Esquive",
+      "inherent": "Inné",
+      "deflection": "Parade",
+      "morale": "Moral",
+      "untyped": "Non typé",
+      "luck": "Chance",
+      "sacred": "Sacré",
+      "profane": "Malfaisance",
+      "trait": "Trait",
+      "racial": "Racial",
+      "size": "Taille",
+      "competence": "Compétence",
+      "circumstance": "Circonstance",
+      "alchemical": "Alchimique",
+      "haste": "Rapidité",
+      "insight": "Intuition",
+      "resistance": "Résistance"
+    },
+    "DamageTypes": {
+      "piercing": {
+        "Abbr": "P",
+        "Label": "Perforant"
+      },
+      "slashing": {
+        "Abbr": "T",
+        "Label": "Tranchant"
+      },
+      "cold": {
+        "Label": "Froid"
+      },
+      "force": {
+        "Label": "Force"
+      },
+      "negative": {
+        "Label": "Négatif"
+      },
+      "positive": {
+        "Label": "Positif"
+      },
+      "bludgeoning": {
+        "Abbr": "C",
+        "Label": "Contondant"
+      },
+      "fire": {
+        "Label": "Feu"
+      },
+      "electricity": {
+        "Label": "Electricité"
+      },
+      "sonic": {
+        "Label": "Son"
+      },
+      "acid": {
+        "Label": "Acide"
+      },
+      "untyped": {
+        "Label": "Non typé"
+      },
+      "areaOfEffect": {
+        "Label": "Zone d'effet"
+      }
+    },
+    "AbilityTypes": {
+      "na": {
+        "Label": "Naturel"
+      },
+      "ex": {
+        "Label": "Extraordinaire",
+        "Short": "Ext"
+      },
+      "su": {
+        "Label": "Surnaturel",
+        "Short": "Sur"
+      },
+      "sp": {
+        "Label": "Pouvoir magique",
+        "Short": "Mag"
+      }
+    },
+    "HalfBAB": "1/2 BBA"
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
