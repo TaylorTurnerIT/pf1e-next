@@ -2064,7 +2064,15 @@
       "azata": "Azata",
       "blight": "Fléau (Blight)",
       "catfolk": "Homme Félin",
-      "elf": "Elfe"
+      "elf": "Elfe",
+      "kaiju": "Kaiju",
+      "kasatha": "Kasatha",
+      "kitsune": "Kitsune",
+      "kyton": "Kyton",
+      "lawful": "Loi",
+      "leshy": "Léchi",
+      "kami": "Kami",
+      "manasaputra": "Manasaputra"
     }
   },
   "TOKEN": {
