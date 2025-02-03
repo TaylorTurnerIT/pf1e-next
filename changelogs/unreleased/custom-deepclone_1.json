@@ -1,5 +1,0 @@
-{
-  "message": "Added `pf1.utils.deepClone()` as improved drop-in replacement for Foundry's `deepClone()`.",
-  "type": "API",
-  "issue": ""
-}

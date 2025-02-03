@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `pf1.utils.measureDistance()` and `pf1.utils.canvas.measureDistances()` have been deprecated.",
-  "type": "API",
-  "issue": "3380"
-}

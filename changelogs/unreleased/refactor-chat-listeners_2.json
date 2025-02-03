@@ -1,5 +1,0 @@
-{
-  "message": "Chat card popouts could lose their interactivity if the card was updated by any means.",
-  "type": "Bug Fixes",
-  "issue": "3876"
-}

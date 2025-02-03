@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ActorPF.formatContextNotes()` has been removed in favor of `ActorPF.enrichContextNotes()`",
-  "type": "API",
-  "issue": "2843"
-}

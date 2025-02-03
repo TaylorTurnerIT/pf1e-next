@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ChangeEditor.wait()` parameters changed, first param is now the app options and the change instance is part of it.",
-  "type": "API",
-  "issue": ""
-}

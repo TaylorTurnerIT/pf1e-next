@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ActorPF.getContextNotesParsed()` and `ActorSheetPF._getTooltipContext()` are now async.",
-  "type": "API",
-  "issue": ""
-}

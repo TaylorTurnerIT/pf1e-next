@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ ItemAction is now a data model. ItemAction.defaultData and ItemAction.data are deprecated.",
-  "type": "API",
-  "issue": ""
-}

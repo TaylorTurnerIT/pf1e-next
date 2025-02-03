@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `json-string`, `isNumber` and `abilityMod` hbs helpers have been removed with no replacement.",
-  "type": "API",
-  "issue": "3715,3728"
-}

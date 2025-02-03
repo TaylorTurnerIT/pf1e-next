@@ -1,5 +1,0 @@
-{
-  "message": "Compendum browser filter `setup()` and `prepareChoices()` funtions are now async.",
-  "type": "API",
-  "issue": ""
-}

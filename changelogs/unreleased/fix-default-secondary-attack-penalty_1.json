@@ -1,5 +1,0 @@
-{
-  "message": "Secondary natural attack penalty is now configurable in `pf1.config.naturalAttacks`.",
-  "type": "API",
-  "issue": ""
-}

@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `@item.size` is now a number like `@size` instead of a string.",
-  "type": "Changelog",
-  "issue": ""
-}

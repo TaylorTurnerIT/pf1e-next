@@ -1,5 +1,0 @@
-{
-  "message": "`@Heal` and `@Damage` text enrichers now accept `card` option to generate a card instead of applying directly.",
-  "type": "Changelog",
-  "issue": ""
-}

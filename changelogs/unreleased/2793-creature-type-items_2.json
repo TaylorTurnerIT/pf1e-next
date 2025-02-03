@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Creature type and subtype template data format on race items changed. `creatureType` moved to `creatureTypes.values` and is now an array. `subTypes` moved to `creatureSubtypes.values`.",
-  "type": "API",
-  "issue": "2793"
-}

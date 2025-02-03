@@ -1,5 +1,0 @@
-{
-  "message": "Adding certain items to player owned NPC actors (e.g. loot sheet) would cause them to become unidentified.",
-  "type": "Bug Fixes",
-  "issue": "3821"
-}

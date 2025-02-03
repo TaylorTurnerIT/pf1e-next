@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Conditional target functions have been rewritten and are not compatible with the old. Affected functions are `ItemPF#getConditionalTargets()`, `ItemAction#getConditionalTargets()`, and `ItemAction#getConditionalSubTargets()`.",
-  "type": "API",
-  "issue": "3084"
-}

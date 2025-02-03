@@ -1,5 +1,0 @@
-{
-  "message": "Added _Dual Heal by Default_ client-side setting. Can be situationally toggled in the apply damage/healing dialog regardless of the default.",
-  "type": "Changelog",
-  "issue": "3942"
-}

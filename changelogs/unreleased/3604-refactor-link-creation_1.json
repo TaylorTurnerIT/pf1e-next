@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemPF.canCreateItemLink()`, `ItemPF.canCreateItemLink()`, and `ItemPF.generateInitialLinkData()` have been renamed and the API surface redesigned.",
-  "type": "API",
-  "issue": "3604"
-}

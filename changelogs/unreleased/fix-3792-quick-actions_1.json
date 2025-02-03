@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `pf1.canvas.TokenQuickActions` functionality merged into `pf1.canvas.TokenHUDPF` with no backwards compatibility.",
-  "type": "API",
-  "issue": ""
-}

@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemPF.use()` return value for actionless items now has message in `shared.message` to conform with rest of the API instead of `shared.chatCard`.",
-  "type": "API",
-  "issue": ""
-}

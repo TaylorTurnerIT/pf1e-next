@@ -1,5 +1,0 @@
-{
-  "message": "On-CRUD handling moved to new on-CRUD-operation functions, allowing secondary updates to finish before the original promise returns.",
-  "type": "API",
-  "issue": "2675"
-}

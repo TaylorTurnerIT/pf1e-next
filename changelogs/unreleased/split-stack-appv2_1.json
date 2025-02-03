@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ SplitStack app's render related options are now passed differently with it converted to AppV2 with no backwards compatibility provided.",
-  "type": "API",
-  "issue": ""
-}

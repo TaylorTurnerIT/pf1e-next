@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemScriptCall` is now a data model with associated deprecations and API changes.",
-  "type": "API",
-  "issue": "1857"
-}

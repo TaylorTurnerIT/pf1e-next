@@ -1,5 +1,0 @@
-{
-  "message": "Incomplete conditional modifiers that could break attack processing are now ignored instead with a warning printed in the console log.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

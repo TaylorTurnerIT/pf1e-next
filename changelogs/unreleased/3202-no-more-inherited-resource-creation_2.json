@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Items inheriting charges no longer declare duplicate resource pools of their own.",
-  "type": "Bug Fixes",
-  "issue": "3202"
-}

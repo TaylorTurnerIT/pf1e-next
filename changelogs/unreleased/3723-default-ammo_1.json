@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ Default ammo is now stored in system data instead of flags. Use `item.system.ammo.default` instead.",
-  "type": "API",
-  "issue": "3723"
-}
