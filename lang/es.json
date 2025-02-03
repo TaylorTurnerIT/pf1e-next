@@ -1551,13 +1551,15 @@
           "Time": "Tiempo de disparador",
           "Type": "Tipo de disparador"
         },
-        "Vision": "Tipo de visión"
+        "Vision": "Tipo de visión",
+        "Technology": "¿Es una trampa tecnológica?"
       },
       "Labels": {
         "Bypass": "Omitir",
         "DisableDeviceDC": "CD de Inutilizar mecanismo",
         "EffectsDetails": "Efectos",
-        "PerceptionDC": "CD de Percepción"
+        "PerceptionDC": "CD de Percepción",
+        "Technology": "Tecnología"
       },
       "Bypass": {
         "HiddenLock": "Cerradura oculta",
@@ -1576,7 +1578,9 @@
         "Spell": "Conjuro",
         "Timed": "Cronometrada",
         "Touch": "Toque",
-        "Visual": "Visual"
+        "Visual": "Visual",
+        "ElectricEyes": "Ojos eléctricos",
+        "Genetic": "Genética"
       },
       "Types": {
         "Magic": "Mágica",
@@ -3446,7 +3450,10 @@
     },
     "RangeFormat": "{distance} {units}",
     "DefaultRef": "Por defecto ({value})",
-    "ForDuration": "{subject} durante {duration}"
+    "ForDuration": "{subject} durante {duration}",
+    "WoundThreshold": "Umbral de heridas",
+    "UnidentifiedDescription": "Detalles superficiales",
+    "IdentifiedDescription": "Propiedades identificadas"
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
