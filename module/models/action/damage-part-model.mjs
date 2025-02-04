@@ -12,12 +12,6 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
   }
 
   static migrateData(source) {
-    // Since v9, convert old array format of [formula, types] tuple into object
-    if (Array.isArray(source)) {
-      const [formula, type] = source;
-      source = { formula, type };
-    }
-
     // Since v11, merge standard and custom type IDs into single array.
     if (!source.types && source.type) {
       source.types = source.type?.values ?? [];

@@ -280,6 +280,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     //if (data.ability?.critMult === null) data.ability.critMult = 1;
     //if (data.ability?.critRange === null) data.ability.critRange = 0;
 
+    // Since v9, convert old damage array format of [formula, types] tuple into object
+    // DamagePartModel.migrateData can't handle this as DataModel trashes it before it reaches it
+    // See: https://github.com/foundryvtt/foundryvtt/issues/12125
+    if (source.damage) {
+      for (const key of ["parts", "critParts", "nonCritParts"]) {
+        const parts = source.damage[key] ?? [];
+        if (parts.some((p) => Array.isArray(p))) {
+          source.damage[key] = parts.map((p) => {
+            if (Array.isArray(p)) {
+              const [formula, type] = p;
+              return { formula, type };
+            }
+            return p;
+          });
+        }
+      }
+    }
+
     return super.migrateData(source);
   }
 
