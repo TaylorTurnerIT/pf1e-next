@@ -4695,12 +4695,11 @@ export class ActorPF extends ActorBasePF {
    * @internal
    */
   refreshAbilityModifiers() {
-    for (const k of Object.keys(this.system.abilities)) {
-      const total = this.system.abilities[k].total;
-      const penalty = Math.abs(this.system.abilities[k].penalty || 0);
-      const damage = this.system.abilities[k].damage;
-      const newMod = pf1.utils.getAbilityModifier(total, { penalty, damage });
-      this.system.abilities[k].mod = newMod;
+    for (const abl of Object.values(this.system.abilities)) {
+      const penalty = Math.abs(abl.penalty || 0);
+      const damage = abl.damage || 0;
+      const newMod = pf1.utils.getAbilityModifier(abl.total, { penalty, damage });
+      abl.mod = newMod;
     }
   }
 
