@@ -3162,7 +3162,7 @@ export class ActorPF extends ActorBasePF {
 
     const label = pf1.config.abilities[abilityId] ?? abilityId;
 
-    const parts = [`@abilities.${abilityId}.unmod[${label}]`];
+    const parts = [`@abilities.${abilityId}.mod[${label}]`];
 
     // Base parts
     // Ability damage and penalty are not part of change system
