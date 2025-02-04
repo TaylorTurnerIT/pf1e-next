@@ -3196,14 +3196,15 @@ export class ActorPF extends ActorBasePF {
 
     // Add negative levels
     if (this.system.attributes.energyDrain) {
-      parts.push("-@attributes.energyDrain");
+      const label = game.i18n.localize("PF1.NegativeLevels");
+      parts.push(`-@attributes.energyDrain[${label}]`);
     }
 
     // Wound Threshold penalty
     if (rollData.attributes.woundThresholds.penalty > 0) {
       const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
       notes.push({ text: label });
-      parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
+      parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
     }
 
     const props = [];
