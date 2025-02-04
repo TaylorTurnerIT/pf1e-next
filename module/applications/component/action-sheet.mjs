@@ -383,10 +383,16 @@ export class ItemActionSheet extends FormApplication {
   _onDragStart(event) {
     const elem = event.currentTarget;
 
+    console.log(elem);
+
     // Drag conditional
     if (elem.dataset?.conditional) {
       const conditional = this.action.conditionals.get(elem.dataset?.conditional);
-      event.dataTransfer.setData("text/plain", JSON.stringify(conditional.data));
+      const dragData = {
+        type: "pf1Conditional",
+        data: conditional.toObject(),
+      };
+      event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
     }
   }
 
@@ -412,41 +418,40 @@ export class ItemActionSheet extends FormApplication {
     event.preventDefault();
     event.stopPropagation();
 
-    const data = TextEditor.getDragEventData(event);
-    let type;
-    // Surface-level check for conditional
-    if (data.default != null && typeof data.name === "string" && Array.isArray(data.modifiers)) type = "conditional";
+    const dropData = TextEditor.getDragEventData(event);
+    const { type } = dropData;
 
     const action = this.action;
-    // Handle conditionals
-    if (type === "conditional") {
-      // Check targets and other fields for valid values, reset if necessary
-      for (const modifier of data.modifiers) {
-        if (!Object.keys(action.getConditionalTargets()).includes(modifier.target)) modifier.target = "";
-        let keys;
-        for (let [k, v] of Object.entries(modifier)) {
-          switch (k) {
-            case "subTarget":
-              keys = Object.keys(action.getConditionalSubTargets(modifier.target));
-              break;
-            case "type":
-              keys = Object.keys(action.getConditionalModifierTypes(modifier.target));
-              break;
-            case "critical":
-              keys = Object.keys(action.getConditionalCritical(modifier.target));
-              break;
+    switch (type) {
+      // Handle conditionals
+      case "pf1Conditional": {
+        const conditional = dropData.data;
+        // Check targets and other fields for valid values, reset if necessary
+        for (const modifier of conditional.modifiers) {
+          if (!Object.keys(action.getConditionalTargets()).includes(modifier.target)) {
+            delete modifier.target;
           }
-          if (!keys?.includes(v)) v = keys?.[0] ?? "";
+          if (modifier.subTarget) {
+            const results = action.getConditionalTargets();
+            const choices = results?.[modifier.target]?.choices;
+            if (!choices) delete modifier.subTarget;
+            else if (!Object.keys(choices).includes(modifier.subTarget)) delete modifier.subTarget;
+          }
+          if (modifier.type) {
+            const keys = Object.keys(action.getConditionalModifierTypes(modifier.target));
+            if (!keys.includes(modifier.type)) delete modifier.type;
+          }
+          if (modifier.critical) {
+            const keys = Object.keys(action.getConditionalCritical(modifier.target));
+            if (!keys.includes(modifier.critical)) delete modifier.critical;
+          }
         }
+
+        // Renew conditional ID
+        delete conditional._id;
+
+        await pf1.components.ItemConditional.create(conditional, { parent: this.action });
       }
-
-      // Renew conditional ID
-      data._id = foundry.utils.randomID(16);
-
-      // Append conditional
-      const conditionals = action.toObject().conditionals || [];
-      conditionals.push(data);
-      await this.action.update({ conditionals });
     }
   }
 
