@@ -22,9 +22,6 @@ declare global {
   export import TokenPF = pf1.canvas.TokenPF;
   export import MeasuredTemplatePF = pf1.canvas.MeasuredTemplatePF;
 
-  // Roll-related classes
-  export import RollPF = pf1.dice.RollPF;
-
   interface DocumentClassConfig {
     // Documents
     // Actor and Item types are not technically correct, as they are not the base classes.

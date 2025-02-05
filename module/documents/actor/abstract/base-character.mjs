@@ -1,5 +1,6 @@
 import { ActorPF } from "@actor/actor-pf.mjs";
 import { getSourceInfo, getChangeFlat } from "@actor/utils/apply-changes.mjs";
+import { RollPF } from "@dice/roll.mjs";
 
 /**
  * Shared functionality for {@link pf1.documents.actor.ActorCharacterPF | PCs} and {@link pf1.documents.actor.ActorNPCPF | NPCs}.

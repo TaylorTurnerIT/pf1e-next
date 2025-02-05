@@ -128,7 +128,6 @@ export default [
         JournalEntryPage: "readonly",
         JournalTextPageSheet: "readonly",
         pf1: "readonly",
-        RollPF: "readonly",
         DetectionMode: "readonly",
         DetectionModeInvisibility: "readonly",
         DocumentSheetConfig: "readonly",
