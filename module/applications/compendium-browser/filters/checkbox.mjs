@@ -5,6 +5,15 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
   static TEMPLATE = "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs";
 
   /**
+   * Should the choices be automatically sorted?
+   *
+   * Affects only choices retrieved from config.
+   *
+   * @type {boolean}
+   */
+  static autoSort = true;
+
+  /**
    * The minimum number of choices that must be present before the filter will show a search box.
    * Booleans can be used to override this check.
    *
@@ -60,6 +69,13 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
         }
       }
     }
+
+    if (this.autoSort) {
+      const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+      const sorted = [...choices.entries()].sort(([_0, a], [_1, b]) => collator.compare(a.label, b.label));
+      return new foundry.utils.Collection(sorted);
+    }
+
     return choices;
   }
 

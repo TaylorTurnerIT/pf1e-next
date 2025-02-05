@@ -93,6 +93,7 @@ export class SpellLevelFilter extends CheckboxFilter {
   static label = "PF1.SpellLevel";
   static indexField = "system.level";
   static type = "spell";
+  static autoSort = false; // Cantrip can appear last if true
 
   /** @override */
   prepareChoices() {

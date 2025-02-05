@@ -21,6 +21,7 @@ export class ClassBaseAttackBonusFilter extends CheckboxFilter {
   static label = "PF1.BAB";
   static type = "class";
   static indexField = "system.bab";
+  static autoSort = false; // Causes illogical order (e.g. Custom, Good, Poor, None)
 
   /** @inheritDoc */
   prepareChoices() {
@@ -41,6 +42,8 @@ class ClassSavingThrowFilter extends CheckboxFilter {
   static savingThrow = "";
 
   static localizeLabel = false;
+
+  static autoSort = false; // Causes illogical order (e.g. Custom, Good, Poor, None)
 
   static get label() {
     return pf1.config.savingThrows[this.savingThrow] ?? "";
