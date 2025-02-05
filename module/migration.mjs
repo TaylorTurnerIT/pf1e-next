@@ -2631,9 +2631,21 @@ function _migrateItemLimitedUses(itemData, updateData) {
  */
 function _migrateActionDamageType(action, itemData) {
   // Determine data paths using damage types
-  const damageGroupPaths = ["damage.parts", "damage.critParts", "damage.nonCritParts"];
-  for (const damageGroupPath of damageGroupPaths) {
-    const damageGroup = foundry.utils.getProperty(action, damageGroupPath) ?? [];
+  const damageGroupPaths = ["parts", "critParts", "nonCritParts"];
+  for (const damageGroupKey of damageGroupPaths) {
+    if (!action.damage[damageGroupKey]) continue;
+
+    // v9 migration of array damage format
+    action.damage[damageGroupKey] = action.damage[damageGroupKey].map((part) => {
+      if (Array.isArray(part)) {
+        const [formula, type] = part;
+        return { formula, type };
+      }
+      return part;
+    });
+
+    // Other old data format changes
+    const damageGroup = action.damage[damageGroupKey];
     for (const damagePart of damageGroup) {
       const damageType = damagePart.type;
       if (!damageType) continue;

@@ -1,0 +1,5 @@
+{
+  "message": "Migration could fail in certain cases where document data preparation had failed due to unmigrated data.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
