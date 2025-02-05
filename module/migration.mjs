@@ -1127,7 +1127,7 @@ function _migrateActionLimitedUses(action, itemData) {
 export function migrateItemActionData(actionData, updateData, { itemData, item = null } = {}) {
   actionData = foundry.utils.deepClone(actionData);
 
-  const action = item?.actions.get(actionData._id);
+  const action = item?.actions?.get(actionData._id);
 
   // Migrations that must be done before datamodel cleans the needed data out
   _migrateActionDamageType(actionData, itemData);
