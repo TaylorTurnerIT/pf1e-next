@@ -99,6 +99,12 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
   }
 
   static migrateData(source) {
+    // Migrate Alignment info
+    const alignment = source.details?.alignment?.toLowerCase();
+    if (alignment && Object.keys(pf1.config.alignments).includes(alignment)) {
+      source.details.alignment = alignment;
+    }
+
     // Migrate Aura info
     if (typeof source.details?.aura === "string") {
       source.details.aura = {
@@ -110,7 +116,7 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
     // Migrate Area info
     if (typeof source.details?.area === "string") {
       source.details.area = {
-        size: source.details.area,
+        size: source.details.area.match(/\d+/)?.[0] ?? 0,
         type: "circle",
       };
     }
