@@ -1,0 +1,5 @@
+{
+  "message": "Migration from extremely old senses data (from before senses dialog existed) now correctly sets senses in current format.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

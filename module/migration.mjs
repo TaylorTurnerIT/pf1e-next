@@ -2980,14 +2980,16 @@ function _migrateActorHP(ent, updateData) {
 function _migrateActorSenses(ent, updateData, token) {
   const oldSenses = ent.system.traits?.senses;
 
+  if (!oldSenses) return;
+
   if (typeof oldSenses === "string") {
     const tokenData = token ?? ent.prototypeToken;
 
     updateData["system.traits.senses"] = {
-      dv: tokenData.brightSight,
-      ts: 0,
-      bs: 0,
-      bse: 0,
+      dv: { value: tokenData.brightSight },
+      ts: { value: 0 },
+      bs: { value: 0 },
+      bse: { value: 0 },
       ll: {
         enabled: tokenData.flags?.pf1?.lowLightVision,
         multiplier: {
@@ -2996,27 +2998,25 @@ function _migrateActorSenses(ent, updateData, token) {
         },
       },
       sid: false,
-      tr: 0,
+      tr: { value: 0 },
       si: false,
-      sc: 0,
+      sc: { value: 0 },
       custom: oldSenses,
     };
   }
 
-  if (!oldSenses) return;
-
   // Migrate boolean Scent sense to number
   if (typeof oldSenses?.sc === "boolean") {
-    updateData["system.traits.senses.sc"] = oldSenses.sc ? 30 : 0;
+    updateData["system.traits.senses.sc"] = { value: oldSenses.sc ? 30 : 0 };
   }
 
   // Migrate boolean true seeing to number
   if (typeof oldSenses?.tr === "boolean") {
-    updateData["system.traits.senses.tr"] = oldSenses.tr ? 120 : 0;
+    updateData["system.traits.senses.tr"] = { value: oldSenses.tr ? 120 : 0 };
   }
 
   for (const id of ["dv", "ts", "bs", "bse", "sc", "tr"]) {
-    if (typeof oldSenses?.[id] === "number" || !oldSenses?.[id]) {
+    if (typeof oldSenses?.[id] === "number") {
       updateData[`system.traits.senses.${id}`] = { value: oldSenses[id] || 0 };
     }
   }
