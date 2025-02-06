@@ -16,7 +16,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
       closeOnSubmit: true,
       submitOnClose: false,
     },
-    classes: ["pf1-v2", "settings"],
+    classes: ["pf1-v2", "settings", "standard-form"],
     window: {
       minimizable: false,
       resizable: false,
