@@ -310,7 +310,8 @@ Hooks.once("init", function () {
           until: "PF1 v12",
         }
       );
-      return CONFIG.MeasuredTemplate.types;
+
+      return pf1.utils.internal.getTemplateTypes();
     },
   });
 

@@ -51,7 +51,7 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
           type: new fields.StringField({
             initial: "circle",
             required: true,
-            choices: () => CONFIG.MeasuredTemplate.types,
+            choices: () => pf1.utils.internal.getTemplateTypes(),
           }),
         }),
         aura: new fields.SchemaField({

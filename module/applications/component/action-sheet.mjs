@@ -94,7 +94,7 @@ export class ItemActionSheet extends FormApplication {
       damageTypes: pf1.registry.damageTypes.toObject(),
       rollData: action.getRollData(),
       choices: {
-        measureTemplateTypes: CONFIG.MeasuredTemplate.types,
+        measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
       },
     };
 
@@ -113,8 +113,8 @@ export class ItemActionSheet extends FormApplication {
     context.isSelfCharged = action.isSelfCharged;
     const chargedUsePeriods = new Set([...Object.keys(pf1.config.limitedUsePeriods), "charges"]);
     chargedUsePeriods.delete("single"); // Single is special
-    context.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
-    if (!item.isPhysical) delete context.limitedUsePeriods.single;
+    context.choices.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
+    if (!item.isPhysical) delete context.choices.limitedUsePeriods.single;
     context.showMaxChargeFormula = chargedUsePeriods.has(action.uses.self.per);
     if (action.hasRange) {
       context.canInputRange = ["ft", "mi", "spec"].includes(action.range.units);
@@ -136,7 +136,7 @@ export class ItemActionSheet extends FormApplication {
     context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
     context.activation = action.activation;
     context.hasActivationType = context.activation.type;
-    context.abilityActivationTypes = context.unchainedActionEconomy
+    context.choices.abilityActivationTypes = context.unchainedActionEconomy
       ? pf1.config.abilityActivationTypes_unchained
       : pf1.config.abilityActivationTypes;
 
@@ -173,17 +173,17 @@ export class ItemActionSheet extends FormApplication {
     }
 
     if (context.canUseAmmo) {
-      context.ammoTypes = {
+      context.choices.ammoTypes = {
         none: game.i18n.localize("PF1.None"),
         "": game.i18n.format("PF1.InheritAs", { inherited: pf1.config.ammoTypes[context.inheritedAmmoType] }),
         ...pf1.config.ammoTypes,
       };
-      if (!context.inheritedAmmoType) delete context.ammoTypes[""];
+      if (!context.inheritedAmmoType) delete context.choices.ammoTypes[""];
     }
 
     // Add distance units
-    context.distanceUnits = foundry.utils.deepClone(pf1.config.distanceUnits);
-    delete context.distanceUnits.none; // same as empty selection
+    context.choices.distanceUnits = foundry.utils.deepClone(pf1.config.distanceUnits);
+    delete context.choices.distanceUnits.none; // same as empty selection
     // Set whether to show minimum range input
     context.minRangeAvailable = ["reach", "ft", "mi", "seeText"].includes(action.range.units);
 

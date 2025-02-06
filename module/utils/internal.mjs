@@ -379,3 +379,17 @@ export function fromUuid(uuid, parent) {
 export function uniformUuid(uuid, parent) {
   return foundry.utils.parseUuid(uuid, { relative: parent }).uuid;
 }
+
+/**
+ * Return map of template ID to label.
+ *
+ * @internal
+ * @returns {Record<string,string>}
+ */
+export function getTemplateTypes() {
+  if (game.release.generation >= 13)
+    return Object.fromEntries(
+      Object.values(CONST.MEASURED_TEMPLATE_TYPES).map((id) => [id, game.i18n.localize(`TEMPLATE.TYPES.${id}`)])
+    );
+  else return CONFIG.MeasuredTemplate.types;
+}

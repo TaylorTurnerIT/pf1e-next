@@ -56,7 +56,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
       config: pf1.config,
       isGM: game.user.isGM,
       system: this.actor.system,
-      measureTemplateTypes: CONFIG.MeasuredTemplate.types,
+      measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
       hasHD: false,
       fields: this.actor.system.schema.fields,
       units: game.i18n.localize(

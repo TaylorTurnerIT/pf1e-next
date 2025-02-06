@@ -9,7 +9,7 @@
       type="number" placeholder="1" min="1" step="1" value="{{@root.activation.cost}}"
     {{/if}}>
     <select name="activation{{#if unchainedActionEconomy}}.unchained{{/if}}.type">
-      {{selectOptions @root.abilityActivationTypes selected=@root.action.activation.type}}
+      {{selectOptions @root.choices.abilityActivationTypes selected=@root.action.activation.type}}
     </select>
   </div>
 </div>
@@ -38,7 +38,7 @@
   <div class="form-fields">
     {{#if canInputRange}}<input class="formula" type="text" name="range.value" value="{{action.range.value}}" placeholder="{{#unless isSpell}}{{localize "PF1.Formula"}}{{/unless}}">{{/if}}
     <select name="range.units">
-      {{selectOptions distanceUnits selected=action.range.units blank=(localize "PF1.None")}}
+      {{selectOptions @root.choices.distanceUnits selected=action.range.units blank=(localize "PF1.None")}}
     </select>
   </div>
 </div>
@@ -51,7 +51,7 @@
   <div class="form-fields">
     {{#if canInputMinRange}}<input class="formula" type="text" name="range.minValue" value="{{data.range.minValue}}" placeholder="{{#unless isSpell}}{{localize "PF1.Formula"}}{{/unless}}">{{/if}}
     <select name="range.minUnits">
-      {{selectOptions distanceUnits selected=data.range.minUnits blank=(localize "PF1.None")}}
+      {{selectOptions @root.choices.distanceUnits selected=data.range.minUnits blank=(localize "PF1.None")}}
     </select>
   </div>
 </div>
@@ -110,7 +110,7 @@
   <label>{{localize "PF1.AmmunitionType"}}</label>
   <div class="form-fields">
     <select name="ammo.type">
-      {{selectOptions ammoTypes selected=data.ammo.type}}
+      {{selectOptions @root.choices.ammoTypes selected=data.ammo.type}}
     </select>
   </div>
 </div>
@@ -177,7 +177,7 @@
       {{/if}}
       <select name="uses.self.per">
         <option value="">{{localize "PF1.Unlimited"}}</option>
-        {{selectOptions limitedUsePeriods selected=data.uses.self.per}}
+        {{selectOptions @root.choices.limitedUsePeriods selected=data.uses.self.per}}
       </select>
     </div>
   </div>
