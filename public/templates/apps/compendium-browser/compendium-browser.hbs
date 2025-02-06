@@ -1,4 +1,4 @@
-<div class="flexrow" data-type="{{type}}">
+<div class="compendium-browser-content" data-type="{{type}}">
   <aside class="sidebar flexcol">
     <div class="entry-filter search-form formgroup flexrow">
       <input type="search" name="filter" value="{{query}}" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}" autocomplete="off" autofocus>
@@ -25,12 +25,12 @@
   </aside>
 
   <div class="directory-container flexcol">
-  {{#unless loading}}
+    {{#unless loading}}
     <div class="top flexrow">
       <span>{{localize "PF1.TotalItems" count=itemCount}}</span>
       <span>{{localize "PF1.FilteredItems" count=filteredItemCount}}</span>
     </div>
-  {{/unless}}
+    {{/unless}}
     <ol class="directory-list">
       {{#if loading}}
         <li class="compendium-loading flexcol">
