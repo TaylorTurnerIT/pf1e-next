@@ -2630,6 +2630,8 @@ function _migrateItemLimitedUses(itemData, updateData) {
  * @param {object} itemData - Parent item data
  */
 function _migrateActionDamageType(action, itemData) {
+  if (!action.damage) return;
+
   // Determine data paths using damage types
   const damageGroupPaths = ["parts", "critParts", "nonCritParts"];
   for (const damageGroupKey of damageGroupPaths) {
