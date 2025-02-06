@@ -45,9 +45,9 @@ system:
       negative levels remain as long as the garment is worn and cannot be
       overcome in any way (including through restoration spells). Negative
       levels are immediately removed if the robe is removed from the
-      wearer.</p><h3>Construction</h3><p>Requirements Craft Wondrous Item,
-      antimagic field, mage armor or shield of faith, creator must be of same
-      alignment as robe; Cost 37,500 gp</p>
+      wearer.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, antimagic field, mage armor or shield of faith, creator
+      must be of same alignment as robe; <strong>Cost</strong> 37,500 gp</p>
   hp:
     base: 10
   price: 75000
@@ -58,6 +58,8 @@ system:
     - id: PZO1110
       pages: '527'
   subType: wondrous
+  unidentified:
+    name: White Robe
   weight:
     value: 1
 type: equipment
