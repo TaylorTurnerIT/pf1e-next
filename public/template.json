@@ -953,10 +953,7 @@
         "units": "",
         "end": ""
       },
-      "conditions": {
-        "value": [],
-        "custom": []
-      },
+      "conditions": [],
       "hideFromToken": false
     },
     "consumable": {

@@ -803,12 +803,10 @@ export class ItemSheetPF extends ItemSheet {
       .flat()
       .map((s) => pf1.registry.conditions.get(s)?.name || s);
 
-    if (item.system.conditions?.all?.size) {
-      context.system.conditions.selected = item.system.conditions?.all?.map(
-        (c) => pf1.registry.conditions.get(c)?.name || c
-      );
+    if (item.system.conditions?.length) {
+      context.causedConditions = item.system.conditions.map((c) => pf1.registry.conditions.get(c)?.name || c);
 
-      context.conditions = context.conditions.concat(Array.from(context.system.conditions.selected));
+      context.conditions.push(...context.causedConditions);
     }
 
     context.conditions = new Set(context.conditions.sort((a, b) => a.localeCompare(b)));

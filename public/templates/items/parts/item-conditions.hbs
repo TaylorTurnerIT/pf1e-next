@@ -2,8 +2,8 @@
   <label>{{localize "PF1.ConditionPlural"}}</label>
   <div class="form-fields">
     <ul class="traits-list tag-list">
-    {{#if system.conditions.selected.size}}
-    {{#each system.conditions.selected}}
+    {{#if @root.causedConditions.length}}
+    {{#each @root.causedConditions}}
       <li class="tag {{@key}}">{{this}}</li>
     {{/each}}
     {{else}}

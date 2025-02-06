@@ -3129,6 +3129,7 @@ function _migrateItemTraits(itemData, updateData) {
     "weaponProf",
     "creatureTypes",
     "creatureSubtypes",
+    "conditions",
   ];
 
   for (const key of keys) {

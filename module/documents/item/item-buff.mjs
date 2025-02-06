@@ -200,18 +200,6 @@ export class ItemBuffPF extends ItemPF {
    */
   _prepareDependentData(final = false) {
     super._prepareDependentData(final);
-
-    this._prepareConditions();
-  }
-
-  /**
-   * Prepare conditions.
-   *
-   * @internal
-   */
-  _prepareConditions() {
-    const conds = (this.system.conditions ??= {});
-    conds.all = new Set([...(conds.value ?? []), ...(conds.custom ?? [])]);
   }
 
   /**
@@ -261,7 +249,7 @@ export class ItemBuffPF extends ItemPF {
 
     createData.type = "buff";
 
-    createData.statuses = Array.from(this.system.conditions.all);
+    if (this.system.conditions?.length) createData.statuses = [...this.system.conditions];
 
     // Add buff durations
     const duration = this.system.duration;
