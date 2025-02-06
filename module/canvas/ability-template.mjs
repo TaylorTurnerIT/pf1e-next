@@ -86,13 +86,21 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   async drawPreview(_event) {
     const initialLayer = canvas.activeLayer;
     await this.draw();
-    this.active = true;
     this.layer.activate();
     this.layer.preview.addChild(this);
     return this.activatePreviewListeners(initialLayer);
   }
 
   /* -------------------------------------------- */
+
+  // Use system style
+  pfStyle = true;
+
+  // Event handlers
+  #events;
+
+  // Initial layer
+  #initialLayer;
 
   /**
    * Activate listeners for the template preview
@@ -101,121 +109,153 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    * @returns {Promise<object>} Returns result object
    */
   activatePreviewListeners(initialLayer) {
-    return new Promise((resolve) => {
-      const handlers = {};
+    this.#initialLayer = initialLayer;
+    this.pfStyle = game.settings.get("pf1", "measureStyle") === true;
 
-      const pfStyle = game.settings.get("pf1", "measureStyle") === true;
-
-      const _clear = () => {
-        if (this.destroyed) return;
-        this.destroy();
+    return new Promise((resolve, reject) => {
+      // Prepare events
+      this.#events = {
+        confirm: this._onConfirm.bind(this),
+        cancel: this._onCancel.bind(this),
+        move: this._onMove.bind(this),
+        rotate: this._onRotate.bind(this),
+        resolve,
+        reject,
       };
 
-      const throttleRefresh = pf1.utils.throttle(() => {
-        this.refresh();
-        canvas.app.render();
-      }, this.constructor.RENDER_THROTTLE);
-
-      // Update placement (mouse-move)
-      handlers.mm = (event) => {
-        event.stopPropagation();
-        const center = event.data.getLocalPosition(this.layer);
-        const snapMode =
-          CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
-        const pos = canvas.grid.getSnappedPoint(center, { mode: snapMode });
-        this.document.x = pos.x;
-        this.document.y = pos.y;
-        throttleRefresh();
-      };
-
-      // Cancel the workflow (right-click)
-      handlers.rc = (event, canResolve = true) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        this.layer.preview.removeChildren();
-        canvas.stage.off("pointermove", handlers.mm);
-        canvas.stage.off("pointerdown", handlers.lc);
-        canvas.app.view.removeEventListener("contextmenu", handlers.rc);
-        canvas.app.view.removeEventListener("wheel", handlers.mw);
-        // Clear highlight
-        this.active = false;
-        const hl = canvas.interface.grid.getHighlightLayer(this.highlightId);
-        hl.clear();
-        _clear();
-
-        initialLayer.activate();
-        if (canResolve) resolve({ result: false });
-      };
-
-      // Confirm the workflow (left-click)
-      handlers.lc = async (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        handlers.rc(event, false);
-
-        // Create the template
-        const result = {
-          result: this.document.distance != 0, // Only if template size is greater than 0
-          place: async () => {
-            const [doc] = await canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [
-              this.document.toObject(false),
-            ]);
-            this.document = doc;
-            return doc;
-          },
-          delete: () => {
-            return this.document.delete();
-          },
-        };
-        _clear();
-        resolve(result);
-      };
-
-      // Rotate the template by 3 degree increments (mouse-wheel)
-      handlers.mw = (event) => {
-        event.preventDefault(); // Prevent browser zoom
-        event.stopPropagation(); // Prevent other handlers
-
-        let delta, snap;
-        if (event.ctrlKey) {
-          delta = canvas.dimensions.distance * -Math.sign(event.deltaY);
-          this.document.distance += delta;
-          if (this.document.distance < 0) this.document.distance = 0;
-        } else {
-          if (pfStyle && this.document.t === "cone") {
-            delta = game.canvas.grid.isHexagonal ? 60 : 90;
-            snap = event.shiftKey ? delta : game.canvas.grid.isHexagonal ? 30 : 45;
-          } else {
-            delta = canvas.grid.type > CONST.GRID_TYPES.SQUARE ? 30 : 15;
-            snap = event.shiftKey ? delta : 5;
-          }
-          if (this.document.t === "rect") {
-            snap = Math.sqrt(Math.pow(5, 2) + Math.pow(5, 2));
-            this.document.distance += snap * -Math.sign(event.deltaY);
-          } else {
-            this.document.direction += snap * Math.sign(event.deltaY);
-          }
-        }
-
-        throttleRefresh();
-      };
+      // Prevent interactions with control icon
+      // This also allows left and right click to work correctly
+      if (this.controlIcon) this.controlIcon.removeAllListeners();
 
       // Activate listeners
-      if (this.controlIcon) this.controlIcon.removeAllListeners();
-      canvas.stage.on("pointermove", handlers.mm);
-      canvas.stage.on("pointerdown", handlers.lc);
-      canvas.app.view.addEventListener("contextmenu", handlers.rc);
-      canvas.app.view.addEventListener("wheel", handlers.mw);
-      this.hitArea = new PIXI.Polygon([]);
+      canvas.stage.on("pointermove", this.#events.move);
+      canvas.stage.on("pointerdown", this.#events.confirm);
+      canvas.app.view.addEventListener("contextmenu", this.#events.cancel);
+      canvas.app.view.addEventListener("wheel", this.#events.rotate);
     });
   }
 
-  refresh() {
-    if (!this.template) return;
-    if (!canvas.scene) return;
+  #lastMove = 0;
 
-    return super.refresh();
+  // Update placement (mouse-move)
+  _onMove(event) {
+    event.stopPropagation();
+
+    // Throttle
+    const now = performance.now();
+    if (now - this.#lastMove <= this.constructor.RENDER_THROTTLE) return;
+
+    const snapMode =
+      CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
+
+    const center = event.data.getLocalPosition(this.layer);
+    const pos = canvas.grid.getSnappedPoint(center, { mode: snapMode });
+
+    // TODO: Adjust template size if placing in middle of a square (especially if on a token)
+
+    this.document.updateSource({
+      x: pos.x,
+      y: pos.y,
+    });
+
+    this.refresh();
+
+    this.#lastMove = now;
+  }
+
+  /**
+   * Cancel the workflow (right-click)
+   *
+   * @param {Event} event
+   */
+  _onCancel(event) {
+    console.debug("PF1 | Cancelling template placement");
+
+    this._onFinish(event);
+    this.#events.reject();
+  }
+
+  // Confirm the workflow (left-click)
+  _onConfirm(event) {
+    console.debug("PF1 | Placing template");
+
+    this._onFinish(event);
+
+    // Reject if template size is zero
+    if (!this.document.distance) return this.#events.reject();
+
+    // Create the template
+    // TODO: This should create the template directly and resolve with it.
+    const result = {
+      result: true,
+      place: async () => {
+        this.document = await MeasuredTemplateDocument.create(this.document.toObject(false), { parent: canvas.scene });
+        return this.document;
+      },
+      delete: () => {
+        return this.document.delete();
+      },
+    };
+
+    this.#events.resolve(result);
+  }
+
+  /**
+   * Rotate the template by 3 degree increments (mouse-wheel)
+   *
+   * @param {Event} event
+   */
+  _onRotate(event) {
+    event.preventDefault(); // Prevent browser zoom
+    event.stopPropagation(); // Prevent other handlers
+
+    let { distance, direction } = this.document,
+      delta;
+
+    if (event.ctrlKey) {
+      delta = canvas.dimensions.distance * -Math.sign(event.deltaY);
+      distance += delta;
+      if (distance < 0) distance = 0;
+    } else {
+      let snap;
+      if (this.pfStyle && this.document.t === "cone") {
+        delta = game.canvas.grid.isHexagonal ? 60 : 90;
+        snap = event.shiftKey ? delta : game.canvas.grid.isHexagonal ? 30 : 45;
+      } else {
+        delta = canvas.grid.type > CONST.GRID_TYPES.SQUARE ? 30 : 15;
+        snap = event.shiftKey ? delta : 5;
+      }
+      if (this.document.t === "rect") {
+        snap = Math.sqrt(Math.pow(5, 2) + Math.pow(5, 2));
+        distance += snap * -Math.sign(event.deltaY);
+      } else {
+        direction += snap * Math.sign(event.deltaY);
+      }
+    }
+
+    this.document.updateSource({ distance, direction });
+
+    this.refresh();
+  }
+
+  /** @override */
+  _onClickRight(event) {
+    event.stopPropagation(); // Prevent right click counting as left click
+  }
+
+  /**
+   * @param {Event} event
+   */
+  _onFinish(event) {
+    // Call Foundry's preview cleanup
+    this.layer._onDragLeftCancel(event);
+
+    // Remove listeners
+    canvas.stage.off("pointermove", this.#events.move);
+    canvas.stage.off("pointerdown", this.#events.confirm);
+    canvas.app.view.removeEventListener("contextmenu", this.#events.cancel);
+    canvas.app.view.removeEventListener("wheel", this.#events.rotate);
+
+    this.#initialLayer.activate();
   }
 }

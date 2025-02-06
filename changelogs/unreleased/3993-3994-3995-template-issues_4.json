@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `AbilityTemplate.drawPreview()` and `ActionUse.promptMeasureTemplate()` return values have changed to accommodate UX handling fixes.",
+  "type": "API",
+  "issue": ""
+}

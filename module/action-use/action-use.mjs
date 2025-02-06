@@ -847,7 +847,7 @@ export class ActionUse {
   /**
    * Prompts the user for an area, based on the attack's measure template.
    *
-   * @returns {Promise.<Attack_MeasureTemplateResult>} Whether an area was selected.
+   * @returns {Promise.<Attack_MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
    */
   async promptMeasureTemplate() {
     const mt = this.shared.action.measureTemplate;
@@ -863,7 +863,7 @@ export class ActionUse {
     if (dist > maxDist) {
       // TODO: Print notification about template placement skipping due to excessive size
       console.debug("PF1 | Action-Use | Template size exceeds maximum size", { distance: dist, maximum: maxDist });
-      return;
+      return false;
     }
 
     // Create data object
@@ -875,8 +875,7 @@ export class ActionUse {
       flags: {
         pf1: {
           origin: {
-            uuid: this.shared.item.uuid,
-            action: this.shared.action.id,
+            uuid: this.shared.action.uuid,
           },
         },
       },
@@ -890,14 +889,12 @@ export class ActionUse {
       const actorSheet = this.item.actor?.sheet;
       const sheetRendered = actorSheet?._element != null;
       if (sheetRendered) actorSheet.minimize();
-      result = await template.drawPreview(this.shared.event);
-      if (!result.result) {
-        if (sheetRendered) actorSheet.maximize();
-        return result;
-      }
+      result = await template.drawPreview(this.shared.event).catch((e) => null);
+      if (sheetRendered) actorSheet.maximize();
     }
 
-    this.shared.template = await result.place();
+    if (result) this.shared.template = await result.place();
+
     return result;
   }
 
@@ -1650,7 +1647,7 @@ export class ActionUse {
     let measureResult;
     if (shared.useMeasureTemplate && canvas.scene) {
       measureResult = await this.promptMeasureTemplate();
-      if (measureResult && !measureResult.result) return;
+      if (measureResult === null) return; // Cancelled
     }
 
     await this.getTargets();
