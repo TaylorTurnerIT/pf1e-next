@@ -3551,6 +3551,42 @@ const migrateActiveEffectData = async (ae, actor) => {
 };
 
 /**
+ * Migrate Roll JSON
+ *
+ * Creates clone of the roll object.
+ *
+ * @param {object} roll JSON
+ * @param {boolean} inplace - Update in-place, modifying the original object
+ * @returns {object|void} - Updated roll object or undefined if nothing was changed
+ */
+export function migrateRollData(roll, inplace = false) {
+  roll = inplace ? roll : foundry.utils.deepClone(roll);
+  let updated = false;
+
+  // Fix corrupt roll class
+  if (["RollPF2", "RollPF$1"].includes(roll.class)) {
+    roll.class = "RollPF";
+    updated = true;
+  }
+
+  // Delve deeper into the roll object
+  for (const term of roll.terms ?? []) {
+    // _number used in Die terms
+    if (typeof term._number === "object" && "class" in term._number && "terms" in term._number) {
+      const updatedRoll = migrateRollData(term._number, true);
+      if (updatedRoll) updated = true;
+    }
+    // roll used in parenthetical terms
+    if (typeof term.roll === "object" && "class" in term.roll && "terms" in term.roll) {
+      const updatedRoll = migrateRollData(term.roll, true);
+      if (updatedRoll) updated = true;
+    }
+  }
+
+  return updated ? roll : undefined;
+}
+
+/**
  * Migrate Chat Message data
  *
  * @param {object} cmData - Chat message data (such as result of msg.toObject())
@@ -3615,6 +3651,39 @@ export function migrateMessageData(cmData) {
   if (typeof updateData.system?.subject === "string") {
     updateData.system.subject = { info: updateData.system.subject };
   }
+
+  // Migrate rolls
+  if (cmData.rolls?.length) {
+    let updated = false;
+    const newRolls = [];
+    for (let roll of cmData.rolls) {
+      if (typeof roll !== "string") break; // Fail if the data is not in expected format
+      roll = JSON.parse(roll);
+      const newRoll = migrateRollData(roll);
+      if (newRoll) {
+        roll = newRoll;
+        updated = true;
+      }
+      newRolls.push(JSON.stringify(roll));
+    }
+    if (updated) {
+      updateData.rolls = newRolls;
+    }
+  }
+
+  // TODO: System rolls
+  /*
+  if (cmData.system?.rolls) {
+    for (const atk of cmData.system.rolls.attacks ?? []) {
+      const updateData = migrateRollJson(atk.attack); // D20RollPF
+      if (atk.damage) {
+        for (const dmg of atk.damage) {
+          const updateData = migrateRollJson(dmg); // DamageRoll
+        }
+      }
+    }
+  }
+  */
 
   return updateData;
 }
