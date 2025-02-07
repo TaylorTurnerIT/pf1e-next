@@ -163,7 +163,9 @@ Hooks.once("init", function () {
   CONFIG.Dice.rolls.push(dice.D20RollPF);
   CONFIG.Dice.rolls.push(dice.DamageRoll);
 
+  // Replace core terms to provide custom functionality
   CONFIG.Dice.termTypes.FunctionTerm = pf1.dice.terms.FunctionTermPF;
+  CONFIG.Dice.termTypes.StringTerm = pf1.dice.terms.StringTermPF;
 
   // Roll functions
   for (const [key, fn] of Object.entries(pf1.utils.roll.functions)) {
