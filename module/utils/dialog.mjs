@@ -67,7 +67,7 @@ export async function getItem(options) {
  * @param {string[]} [options.classes=[]] CSS classes to add.
  * @param {Function} [options.render] Render callback. Passed onto DialogV2.
  * @param {object} [options.dialog={}] Additional dialog options. Merged with the other DialogV2 options.
- * @returns {Promise<number>} Provided value
+ * @returns {Promise<number|null>} Provided value or null if dialog was cancelled.
  */
 export async function getNumber({
   title,

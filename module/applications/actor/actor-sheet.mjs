@@ -2791,7 +2791,7 @@ export class ActorSheetPF extends ActorSheet {
       },
     });
 
-    if (Number.isNaN(rounds)) return;
+    if (!Number.isFinite(rounds)) return;
 
     const updateData = { "duration.seconds": rounds * CONFIG.time.roundTime };
     if (ae) ae.update(updateData);
