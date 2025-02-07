@@ -1,0 +1,5 @@
+{
+  "message": "Compendium migration now performs updates in chunks as it progresses instead of only once all updates are generated.",
+  "type": "Changelog",
+  "issue": ""
+}

@@ -3,6 +3,8 @@ import { MigrationState } from "./migration/migration-state.mjs";
 
 export { movedAssets as assets } from "./migration/asset-moves.mjs";
 
+export const UPDATE_CHUNK_SIZE = 50;
+
 /**
  * Moved compendium content.
  */
@@ -555,6 +557,17 @@ export async function migrateCompendium(
   // Iterate over compendium entries - applying fine-tuned migration functions
   console.log(`PF1 | Migration | Pack: ${pack.collection} | Starting...`);
 
+  const wasLocked = pack.locked;
+
+  // Server-side migration; only useful for development
+  if (server) {
+    if (wasLocked) await pack.configure({ locked: false });
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration starting...`);
+    await pack.migrate();
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
+    ui.notifications.clear(); // Do aggressive clearing
+  }
+
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Fetching ${pack.index.size} document(s)`);
 
   /** @type {Actor[]|JournalEntry[]|Item[]} */
@@ -565,7 +578,22 @@ export async function migrateCompendium(
   // Collect updates
   const updates = [];
 
-  for (const document of documents) {
+  async function applyUpdates() {
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Applying update(s) to ${updates.length} document(s)`);
+
+    if (pack.locked) await pack.configure({ locked: false });
+
+    // Commit updates
+    try {
+      await getDocumentClass(docType).updateDocuments(updates, { pack: pack.collection, ...contextMarker() });
+    } catch (err) {
+      console.error(`PF1 | Migration | Pack: ${pack.collection} | Error:`, err);
+      tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
+    }
+  }
+
+  while (documents.length) {
+    const document = documents.shift();
     if (fast && isMigrated(document)) continue;
 
     try {
@@ -591,31 +619,15 @@ export async function migrateCompendium(
       tracker?.recordError(document, err);
       console.error(`PF1 | Migration | Pack: ${pack.collection} | Error!`, err);
     }
-  }
 
-  const wasLocked = pack.locked;
-
-  // Server-side migration; only useful for development
-  if (server) {
-    if (wasLocked) await pack.configure({ locked: false });
-    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration starting...`);
-    await pack.migrate();
-    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
-    ui.notifications.clear(); // Do aggressive clearing
+    if (updates.length >= pf1.migrations.UPDATE_CHUNK_SIZE) {
+      await applyUpdates();
+      updates.length = 0; // Clear update array
+    }
   }
 
   if (updates.length) {
-    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Applying update(s) to ${updates.length} document(s)`);
-
-    if (wasLocked && pack.locked) await pack.configure({ locked: false });
-
-    // Commit updates
-    try {
-      await getDocumentClass(docType).updateDocuments(updates, { pack: pack.collection, ...contextMarker() });
-    } catch (err) {
-      console.error(`PF1 | Migration | Pack: ${pack.collection} | Error:`, err);
-      tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
-    }
+    await applyUpdates();
   } else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | No updates needed`);
   }
