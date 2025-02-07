@@ -3268,13 +3268,26 @@ export class ActorSheetPF extends ActorSheet {
     item.update(updateData);
   }
 
-  _prepareDuplicateItem(itemData, { rename = true } = {}) {
+  /**
+   * Prepare duplicate item data
+   *
+   * @param {object} itemData
+   * @param {object} options
+   * @param {boolean} [options.rename]
+   * @param {ItemPF} [options.original]
+   */
+  _prepareDuplicateItem(itemData, { rename = true, original } = {}) {
     delete itemData._id;
 
     delete itemData.system.links?.children;
     delete itemData.system.links?.charges;
 
     itemData.sort = itemData.sort + 1_000;
+
+    if (original) {
+      itemData._stats ??= {};
+      itemData._stats.duplicateSource ||= original.uuid;
+    }
 
     if (rename) {
       // Build list of visible names in same general category.
@@ -3317,7 +3330,7 @@ export class ActorSheetPF extends ActorSheet {
     const item = this.actor.items.get(itemId);
     const itemData = item.toObject();
 
-    this._prepareDuplicateItem(itemData);
+    this._prepareDuplicateItem(itemData, { original: item });
 
     const items = await this.actor.createEmbeddedDocuments("Item", [itemData]);
     // Open sheet for new item
@@ -3560,7 +3573,7 @@ export class ActorSheetPF extends ActorSheet {
     const itemData = item.toObject();
     itemData.system.quantity = split;
 
-    this._prepareDuplicateItem(itemData, { rename: false });
+    this._prepareDuplicateItem(itemData, { rename: false, original: item });
 
     await Item.implementation.createDocuments([itemData], { parent: this.actor });
     await item.update({ "system.quantity": keep });

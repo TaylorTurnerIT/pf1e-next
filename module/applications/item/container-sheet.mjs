@@ -560,6 +560,9 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     delete itemData.system?.links?.children;
     delete itemData.system?.links?.charges;
 
+    itemData._stats ??= {};
+    itemData._stats.duplicateSource ||= item.uuid;
+
     delete itemData._id;
     itemData.name = `${itemData.name} (${game.i18n.localize("PF1.Copy")})`;
     if (item.isPhysical && !item.system.identified) {
