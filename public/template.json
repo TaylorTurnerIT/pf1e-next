@@ -1185,7 +1185,9 @@
         "swim": null,
         "climb": null,
         "burrow": null
-      }
+      },
+      "creatureTypes": [],
+      "creatureSubtypes": []
     },
     "implant": {
       "templates": [
