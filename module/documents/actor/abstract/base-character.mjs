@@ -1244,12 +1244,8 @@ export class BaseCharacterPF extends ActorPF {
         const itemTrait = item.system[traitKey];
         // Check only items able to grant proficiencies
         if (!itemTrait) continue;
-
         // Lack of migration or prep failure elsewhere
-        if (!itemTrait.total) {
-          //console.error(item.name, "missing total!", itemTrait, item);
-          continue;
-        }
+        if (!itemTrait.total) continue;
         if (itemTrait.total.size == 0) continue;
 
         // Get existing sourceInfo for item with this name, create sourceInfo if none is found
@@ -1259,7 +1255,7 @@ export class BaseCharacterPF extends ActorPF {
         );
         const hasInfo = !!sInfo;
         if (!sInfo) sInfo = { name: item.name, value: [] };
-        else if (typeof sInfo.value === "string") sInfo.value = sInfo.value.split(", ");
+        else if (typeof sInfo.value === "string") sInfo.value = sInfo.value.split(", "); // BUG: this is not i18n friendly
 
         // Regular proficiencies
         for (const traitId of itemTrait.standard) {
@@ -1273,6 +1269,7 @@ export class BaseCharacterPF extends ActorPF {
         // Add readable custom profs to sources and overall collection
         for (const name of itemTrait.custom) {
           if (!sInfo.value.includes(name)) sInfo.value.push(name);
+          trait.custom.add(name);
         }
 
         if (sInfo.value.length > 0) {
