@@ -1,17 +1,4 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
-  <div class="form-group">
-    <label for="reach-limit">
-      {{localize "PF1.Application.Settings.Performance.Options.reachLimit.Label"}}
-    </label>
-    <div class="form-fields form-slider">
-      <input id="reach-limit" name="reachLimit" type="range" step="1"
-             min="{{fields.reachLimit.min}}" max="260" value="{{settings.reachLimit}}">
-      <span class="range-value">
-        {{settings.reachLimit}}
-      </span>
-    </div>
-    <p class="hint">
-      {{localize "PF1.Application.Settings.Performance.Options.reachLimit.Hint"}}
-    </p>
-  </div>
+  {{formGroup fields.reachLimit value=settings.reachLimit localize=true
+    label="PF1.Application.Settings.Performance.Options.reachLimit.Label" hint="PF1.Application.Settings.Performance.Options.reachLimit.Hint"}}
 </section>

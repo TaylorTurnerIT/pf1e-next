@@ -64,6 +64,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
     if (!this.settings) {
       const settings = game.settings.get("pf1", this.options.configKey);
       this.settings = new this.options.model(settings.toObject());
+      this.fields = this.settings.fields;
     }
 
     return {};

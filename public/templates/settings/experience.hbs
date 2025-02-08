@@ -1,31 +1,10 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
-  <div class="form-group slim">
-    <label for="disable-experience-tracking">
-      {{localize "PF1.Application.Settings.Experience.Disable"}}
-    </label>
-    <div class="form-fields">
-      <input type="checkbox" id="disable-experience-tracking" name="disable"
-             data-dtype="Boolean" {{checked settings.disable}}>
-    </div>
-    <p class="hint">
-      {{localize "PF1.Application.Settings.Experience.DisableHint"}}
-    </p>
-  </div>
+  {{formGroup fields.disable value=settings.disable localize=true classes="slim disable-experience"
+    label="PF1.Application.Settings.Experience.Disable" hint="PF1.Application.Settings.Experience.DisableHint"}}
 
   <div class="{{#if (not enabled)}}hidden{{/if}}" id="experience-details">
-    <div class="form-group">
-      <label for="xp-track">
-        {{localize "PF1.Application.Settings.Experience.Track.Label"}}
-      </label>
-      <div class="form-fields">
-        <select name="track" id="xp-track">
-          {{selectOptions model.progressionOptions selected=settings.track localize=true}}
-        </select>
-      </div>
-      <p class="hint">
-        {{localize "PF1.Application.Settings.Experience.Track.Hint"}}
-      </p>
-    </div>
+    {{formGroup fields.track value=settings.track localize=true disabled=settings.disable choices=model.progressionOptions blank=false
+      label="PF1.Application.Settings.Experience.Track.Label" hint="PF1.Application.Settings.Experience.Track.Hint"}}
 
     <div class="{{#if (not hasCustomFormula)}}hidden{{/if}}" id="experience-custom">
       <div class="form-group">
@@ -33,9 +12,7 @@
           {{localize "PF1.Formula"}}
         </label>
         <div class="form-fields">
-          <input type="text" class="formula" id="xp-custom-formula"
-                 placeholder="{{localize "PF1.Application.Settings.Experience.Track.CustomPlaceholder"}}"
-                 name="custom.formula" value="{{settings.custom.formula}}">
+          {{formInput fields.custom.fields.formula value=settings.custom.formula placeholder=(localize "PF1.Application.Settings.Experience.Track.CustomPlaceholder") id="xp-custom-formula" disabled=settings.disable}}
         </div>
       </div>
       <p class="hint">
@@ -44,17 +21,7 @@
       </p>
     </div>
 
-    <div class="form-group slim">
-      <label for="open-xp-distributor">
-        {{localize "PF1.Application.Settings.Experience.Distributor"}}
-      </label>
-      <div class="form-fields">
-        <input type="checkbox" id="open-xp-distributor" name="openDistributor"
-               data-dtype="Boolean" {{checked settings.openDistributor}}>
-      </div>
-      <p class="hint">
-        {{localize "PF1.Application.Settings.Experience.DistributorHint"}}
-      </p>
-    </div>
+    {{formGroup fields.openDistributor value=settings.openDistributor disabled=settings.disable classes="slim"
+      label="PF1.Application.Settings.Experience.Distributor" hint="PF1.Application.Settings.Experience.DistributorHint" localize=true}}
   </div>
 </section>
