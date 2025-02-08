@@ -455,6 +455,7 @@ export class BaseCharacterPF extends ActorPF {
             operator: "add",
             type: "untyped",
             flavor: pf1.config.abilities[skill.ability] || skill.ability,
+            priority: -10, // Stat buffing items don't work correctly without this
           })
         );
 
