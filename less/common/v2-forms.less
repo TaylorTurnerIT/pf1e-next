@@ -27,11 +27,8 @@
       }
 
       &:disabled {
-        border-color: var(--pf1-v2-border-muted);
-
-        &:checked {
-          border-color: transparent;
-          background-color: var(--pf1-v2-background-fade-15);
+        &::before {
+          color: var(--checkbox-disabled-color);
         }
       }
     }
