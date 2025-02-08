@@ -76,11 +76,7 @@ system:
       be used in this
       manner.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, bestow curse, and a piece of the body of the humanoid to be
-      affected<span style="font-family:Signika, sans-serif">; <strong
-      style="box-sizing:border-box;user-select:text;scrollbar-width:thin;scrollbar-color:var(--color-scrollbar)
-      var(--color-scrollbar-track);color:rgb(25, 24, 19);font-family:Signika,
-      sans-serif;font-size:13px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial">Cost</strong>
-      8,000 GP</span></p>
+      affected; <strong>Cost</strong> 8,000 GP</p>
   hp:
     base: 10
   price: 16000

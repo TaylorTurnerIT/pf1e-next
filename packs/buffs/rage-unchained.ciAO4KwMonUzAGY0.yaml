@@ -60,12 +60,11 @@ system:
       type: script
       value: |-
         if (state) {
-          const oldTHP = actor.system.attributes.hp.temp ?? 0;
           const level = actor.classes.barbarianUnchained.level;
           const hpPerHD = 2 + Math.max(0, Math.floor((level - 2) / 9));
           const hd = actor.system.attributes.hd.total;
-          const newTHP = oldTHP + hd * hpPerHD;
-          actor.update({ "system.attributes.hp.temp": newTHP });
+          const addedTHP = hd * hpPerHD;
+          actor.addTempHP(addedTHP);
         }
   sources:
     - id: PZO1131

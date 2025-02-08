@@ -32,4 +32,7 @@ system:
       feet. While the animal is flying, a small nimbus of light surrounds
       it.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Heavens Spirit
 type: feat

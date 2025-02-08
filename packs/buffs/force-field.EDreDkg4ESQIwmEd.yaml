@@ -13,7 +13,7 @@ system:
       HP</th></tr></thead><tbody><tr><td>1</td><td>Brown</td><td>5</td></tr><tr><td>2</td><td>Black</td><td>10</td></tr><tr><td>3</td><td>White</td><td>15</td></tr><tr><td>4</td><td>Gray</td><td>20</td></tr><tr><td>5</td><td>Green</td><td>25</td></tr><tr><td>6</td><td>Red</td><td>30</td></tr><tr><td>7</td><td>Blue</td><td>35</td></tr><tr><td>8</td><td>Orange</td><td>40</td></tr><tr><td>10</td><td>Prismatic</td><td>60</td></tr></tbody></table>
     value: >-
       <p>Grants Temporary HP as per
-      @UUID[Compendium.pf1.technology.Item.AmUgZQmCcIxg3DhV].</p>
+      @UUID[Compendium.pf1.technology.Item.AmUgZQmCcIxg3DhV]{Force Field}.</p>
   duration:
     end: initiative
     units: minute
@@ -27,10 +27,8 @@ system:
       type: script
       value: |-
         if (state) {
-          const oldTHP = actor.system.attributes.hp.temp ?? 0;
-          const addTHP = [,5,10,15,20,25,30,35,40,60][item.system.level || 0] ?? 0;
-          const newTHP = oldTHP + addTHP;
-          actor.update({ "system.attributes.hp.temp": newTHP });
+          const addedTHP = [,5,10,15,20,25,30,35,40,60][item.system.level || 0] ?? 0;
+          actor.addTempHP(addedTHP);
         }
   sources:
     - id: PZO9272

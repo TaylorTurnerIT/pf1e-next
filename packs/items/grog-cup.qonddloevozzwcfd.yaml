@@ -1,0 +1,35 @@
+_id: qonddloevozzwcfd
+_key: '!items!qonddloevozzwcfd'
+_stats:
+  coreVersion: '12.331'
+folder: HgoXgv3wPvnAB4ZR
+img: icons/consumables/drinks/coconut-fruit-milk.webp
+name: Grog (cup)
+system:
+  description:
+    value: >-
+      <p>A foul mix of different alcohols and whatever's handy, grog was
+      invented by pirates and sailors and never managed to crawl far onto land.
+      Grog is no one's first choice of drink, but anyone who's spent enough time
+      on a ship has had at least a taste.</p><p>The listed prices are for a
+      tavern or restaurant in an average city.</p><p>Sailors, especially on
+      pirate crews, often demand daily rations of alcohol. To prevent hoarding
+      of alcohol (resulting in drunkenness and subsequent hangovers), most
+      captains mix alcohol with water and a bit of lime or lemon juice to make
+      grog. The water dilutes the alcohol and causes it to spoil more quickly,
+      while the citrus juice masks the taste of spoilage and also prevents
+      scurvy.</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 0.01
+  sources:
+    - id: PZO9410
+    - id: PZO9422
+      pages: '21'
+    - id: PZO1123
+      pages: '95'
+  subType: food
+  weight:
+    value: 1
+type: loot

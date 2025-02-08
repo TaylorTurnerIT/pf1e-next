@@ -52,4 +52,7 @@ system:
       creature of the spirit animal’s size (1d2 for a Tiny spirit animal, or 1d3
       for a Small one).</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Dark Tapestry Spirit
 type: feat

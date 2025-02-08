@@ -26,4 +26,7 @@ system:
       candle. This electricity deals no damage to the animal or any creature
       that touches the animal. The animal gains electricity resistance 10.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Wind Spirit
 type: feat

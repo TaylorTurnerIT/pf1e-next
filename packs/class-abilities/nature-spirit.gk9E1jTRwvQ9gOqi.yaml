@@ -33,4 +33,7 @@ system:
       a fly speed, it can ignore the penalty on Fly skill checks for winds up to
       windstorm strength (see page 439 of the Core Rulebook).</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Nature Spirit
 type: feat

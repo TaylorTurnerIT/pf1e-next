@@ -28,4 +28,7 @@ system:
       motionless. The animal gains freeze as per the universal monster rule
       (Pathfinder RPG Bestiary 2 297).</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Wood Spirit
 type: feat

@@ -27,4 +27,7 @@ system:
       leaner version of its species, with hungry eyes and a wiry frame. It gains
       a +4 bonus on initiative checks.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Slums Spirit
 type: feat

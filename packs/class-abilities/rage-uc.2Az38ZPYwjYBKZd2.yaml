@@ -48,6 +48,9 @@ system:
       can’t enter a new rage while fatigued or exhausted, but can otherwise
       enter a rage multiple times per day. If a barbarian falls unconscious, her
       rage immediately ends.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.ciAO4KwMonUzAGY0
   sources:
     - id: PZO1131
       pages: '8'

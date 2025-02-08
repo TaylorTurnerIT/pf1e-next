@@ -28,4 +28,7 @@ system:
       though it’s made out of earth and stone, with tiny gemstones embedded in
       its flesh. The animal gains DR 5/adamantine.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Stone Spirit
 type: feat

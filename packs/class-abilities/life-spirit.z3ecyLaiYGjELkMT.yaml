@@ -29,4 +29,7 @@ system:
       healing 1 (Bestiary 300); if the spirit animal already has fast healing,
       instead its fast healing increases by 1.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Life Spirit
 type: feat

@@ -30,4 +30,7 @@ system:
       constant effects of blur, with a caster level equal to the shaman’s
       level.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Bones Spirit
 type: feat

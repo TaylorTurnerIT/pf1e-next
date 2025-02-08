@@ -30,4 +30,7 @@ system:
       and understand a number of bonus languages equal to the shaman’s Charisma
       bonus.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Ancestors Spirit
 type: feat

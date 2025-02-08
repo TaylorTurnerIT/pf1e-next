@@ -31,4 +31,7 @@ system:
       mist regardless of the temperature. The animal has resistance 5 to cold
       and electricity.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Frost Spirit
 type: feat

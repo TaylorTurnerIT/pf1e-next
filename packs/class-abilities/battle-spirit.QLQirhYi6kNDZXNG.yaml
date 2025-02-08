@@ -31,5 +31,6 @@ system:
       a natural armor bonus, the bonus increases by 2 instead.</p>
   subType: classFeat
   tags:
+    - Shaman Spirit
     - Battle Spirit
 type: feat

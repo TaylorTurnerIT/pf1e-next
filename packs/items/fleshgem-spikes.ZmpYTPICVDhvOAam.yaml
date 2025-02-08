@@ -1,0 +1,77 @@
+_id: ZmpYTPICVDhvOAam
+_key: '!items!ZmpYTPICVDhvOAam'
+_stats:
+  coreVersion: '12.331'
+folder: BzkdxtDgGZ96mdwR
+img: icons/commodities/gems/gem-fragments-rough-green.webp
+name: Fleshgem, spikes
+system:
+  actions:
+    - _id: ys3erpgs4lt5iszd
+      ability:
+        attack: _default
+        damage: str
+        damageMult: 1
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+    - _id: nNnpAAJsB1LRh96f
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: inst
+      name: Implant
+  baseTypes:
+    - Armor Spikes
+  description:
+    value: >-
+      <p>Fleshgem spikes grow into elaborate crystalline shards that function as
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.aZ4tLZL0LIZAHnQ1]{armor
+      spikes}, but the oread wearing them cannot wear armor over the spikes and
+      even normal clothing requires special holes or seams to allow the spikes
+      to stick out. Implanting a set of fleshgem spikes takes 10 minutes, and
+      the resulting shard takes about a week to grow to full size. Removing a
+      fleshgem takes 1 minute; the person removing the gem must make a
+      successful DC 15 Heal check to avoid dealing 1d4 points of damage to the
+      oread. The fleshgem spikes can be sundered or destroyed as if the growths
+      were a worn object (hardness 1, 5 hp), but unless the embedded root of the
+      fleshgem is removed, the shards grow back 1 week later.</p>
+  hands: 0
+  hardness: 1
+  hp:
+    base: 5
+  material:
+    base:
+      value: stone
+  price: 50
+  properties:
+    fin: true
+  sources:
+    - id: PZO1121
+      pages: '147'
+  subType: martial
+  tags:
+    - Oread
+  weaponGroups:
+    - close
+  weight:
+    value: 5
+type: weapon

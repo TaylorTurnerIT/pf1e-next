@@ -28,4 +28,7 @@ system:
       to be quiet and unassuming. It gains a +2 bonus on Initiative checks and a
       +4 bonus on Stealth checks.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Lore Spirit
 type: feat

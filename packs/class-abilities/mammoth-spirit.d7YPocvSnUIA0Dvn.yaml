@@ -31,4 +31,7 @@ system:
       loses this bonus when it manifests as a megafauna companion from the true
       spirit ability.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Mammoth Spirit
 type: feat

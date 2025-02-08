@@ -29,4 +29,7 @@ system:
       doesn’t cause any damage. The animal is immune to fire damage, but is
       vulnerable to cold damage (Bestiary 305).</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Flame Spirit
 type: feat

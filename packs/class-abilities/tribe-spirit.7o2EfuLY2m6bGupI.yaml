@@ -27,4 +27,7 @@ system:
       shaman’s tribe. When the spirit animal successfully performs the aid
       another action, the bonus it provides increases by 1.</p>
   subType: classFeat
+  tags:
+    - Shaman Spirit
+    - Tribe Spirit
 type: feat
