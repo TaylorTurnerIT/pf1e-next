@@ -1,35 +1,27 @@
 .application.pf1-v2 {
   .window-content {
     input[type="checkbox"] {
-      border: var(--pf1-v2-border-width-wide) solid var(--pf1-v2-checkbox-background);
-      border-radius: var(--pf1-v2-border-radius);
-      width: var(--checkbox-size);
-      height: var(--checkbox-size);
-      position: relative;
-      line-height: var(--checkbox-size);
-      text-align: center;
+      // TODO: replace --pf1-v2-checkbox-background with --checkbox-background-color
 
       &::before {
-        content: "\f14a";
-        color: transparent;
-        position: absolute;
-        font-size: calc(var(--checkbox-size) - var(--pf1-v2-border-width-wide) * 2);
-        line-height: calc(var(--checkbox-size) - var(--pf1-v2-border-width-wide) * 2);
-        width: calc(var(--checkbox-size) - var(--pf1-v2-border-width-wide) * 2);
-        height: calc(var(--checkbox-size) - var(--pf1-v2-border-width-wide) * 2);
-        top: 0;
-        left: 0;
+        color: var(--pf1-v2-checkbox-background);
       }
 
       &::after {
         all: unset;
       }
 
-      &:checked {
-        background-color: var(--pf1-v2-checkbox-background);
-
+      &:indeterminate {
         &::before {
-          color: var(--pf1-v2-checkbox-color);
+          content: "\f0fe";
+        }
+      }
+
+      &:checked {
+        &::before {
+          font-family: var(--font-awesome); // Undo duotone which we don't have license for
+          font-weight: bold;
+          color: var(--pf1-v2-checkbox-background);
         }
       }
 
