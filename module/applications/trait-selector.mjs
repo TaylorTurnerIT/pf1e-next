@@ -196,8 +196,10 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * @protected
    */
   _onRender(context, options) {
+    const html = this.element.querySelector(".window-content");
+
     // Search handling
-    const search = this.element.querySelector("input[type='search']");
+    const search = html.querySelector("input[type='search']");
     if (search) {
       search.addEventListener("input", (ev) => this._onSearch(ev.currentTarget.value), { passive: true });
       search.addEventListener("change", (ev) => this._onSearch(ev.currentTarget.value), { passive: true });
@@ -208,19 +210,32 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
 
     // Disable form if not editable
     if (!editable) {
-      for (const el of this.element.querySelectorAll(".window-content :is(input,button)")) {
+      for (const el of html.querySelectorAll(":is(input,button)")) {
         el.disabled = true;
       }
     }
 
     // Custom tag handling
-    const customInput = this.element.querySelector("input[name='custom']");
+    const customInput = html.querySelector("input[name='custom']");
     if (customInput && editable) {
       customInput.addEventListener("input", this._onCustomInput.bind(this), { passive: true });
       customInput.addEventListener("keydown", this._onActiveCustomInput.bind(this));
       this.element.querySelectorAll(".custom-tags .custom-tag > a[data-action='delete']").forEach((el) => {
         el.addEventListener("click", this._deleteCustomTag.bind(this), { passive: true });
       });
+    }
+
+    // Mark choices gained form other sources as indeterminate
+    const attrib = foundry.utils.getProperty(this.options.document, this.attribute);
+    if (attrib?.total) {
+      const keys = new Set(attrib.base ?? []);
+      for (const key of attrib.total) {
+        if (!keys.has(key)) {
+          /** @type {HTMLInputElement} */
+          const el = html.querySelector(`input[name="choices.${key}"]`);
+          if (!el.checked) el.indeterminate = true;
+        }
+      }
     }
   }
 
