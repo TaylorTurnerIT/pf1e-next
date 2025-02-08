@@ -87,6 +87,41 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
 }
 
 /**
+ * Lifesense
+ *
+ * Registered at `CONFIG.Canvas.detectionModes.lifesense`
+ */
+export class DetectionModeLifesensePF extends DetectionMode {
+  static ID = "lifesense";
+  static LABEL = "PF1.Sense.lifesense";
+  static DETECTION_TYPE = DetectionMode.DETECTION_TYPES.OTHER;
+  static PRIORITY = 200200;
+
+  /** @override */
+  static getDetectionFilter() {
+    return (this._detectionFilter ??= OutlineOverlayFilter.create({
+      outlineColor: [1, 0.1, 0.2, 1],
+      knockout: false,
+      wave: this.ID === "lifesense",
+    }));
+  }
+
+  /** @override */
+  _canDetect(visionSource, target) {
+    const rv = super._canDetect(visionSource, target);
+
+    if (rv) {
+      const traits = target.actor?.system?.traits;
+      if (!traits?.living) {
+        return false;
+      }
+    }
+
+    return rv;
+  }
+}
+
+/**
  * Tremorsense
  *
  * Unlike base implementation, does not block with walls but also does not detect swimming.

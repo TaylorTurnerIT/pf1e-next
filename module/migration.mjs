@@ -3029,7 +3029,7 @@ function _migrateActorSenses(ent, updateData, token) {
     updateData["system.traits.senses.tr"] = { value: oldSenses.tr ? 120 : 0 };
   }
 
-  for (const id of ["dv", "ts", "bs", "bse", "sc", "tr"]) {
+  for (const id of ["dv", "ts", "ls", "bs", "bse", "sc", "tr"]) {
     if (typeof oldSenses?.[id] === "number") {
       updateData[`system.traits.senses.${id}`] = { value: oldSenses[id] || 0 };
     }

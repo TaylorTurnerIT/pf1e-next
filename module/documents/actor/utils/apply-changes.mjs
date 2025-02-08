@@ -593,6 +593,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "sensebs":
       result.push("system.traits.senses.bs.total");
       break;
+    case "sensels":
+      result.push("system.traits.senses.ls.total");
+      break;
     case "sensetr":
       result.push("system.traits.senses.tr.total");
       break;

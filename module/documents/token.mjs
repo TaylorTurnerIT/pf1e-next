@@ -181,6 +181,11 @@ export class TokenDocumentPF extends TokenDocument {
       this.detectionModes.push({ id: "feelTremor", enabled: true, range: convertDistance(senses.ts?.total) });
     }
 
+    // Lifesense
+    if (senses.ls?.total) {
+      this.detectionModes.push({ id: "lifesense", enabled: true, range: convertDistance(senses.ls?.total) });
+    }
+
     // Blind sense
     if (senses.bse?.total) {
       this.detectionModes.push({ id: "blindSense", enabled: true, range: convertDistance(senses.bse?.total) });

@@ -88,6 +88,14 @@
     </div>
   </div>
 
+  {{!-- Lifesense --}}
+  <div class="form-group">
+    <label for="senses-lifesense-{{actor.id}}">{{localize "PF1.Sense.lifesense"}} <span class="units">({{gridUnits}})</span></label>
+    <div class="form-fields">
+      <input id="senses-lifesense-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.ls.value" value="{{senses.ls.value}}" placeholder="0">
+    </div>
+  </div>
+
   {{!-- Custom --}}
   <div class="form-group">
     <label for="senses-custom-{{actor.id}}">{{localize "PF1.Custom"}}</label>

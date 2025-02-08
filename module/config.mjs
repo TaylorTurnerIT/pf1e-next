@@ -1974,6 +1974,7 @@ export const senses = /** @type {const} */ ({
   ts: "PF1.Sense.tremorsense",
   tr: "PF1.Sense.trueseeing",
   ll: "PF1.Sense.lowlight",
+  ls: "PF1.Sense.lifesense",
   si: "PF1.Sense.seeInvis",
   sid: "PF1.Sense.seeInDark",
   sc: "PF1.Sense.scent",
@@ -2706,8 +2707,9 @@ export const buffTargets = /** @type {const} */ ({
   sensets: { label: "PF1.Sense.tremorsense", category: "senses", sort: 250100 },
   sensebse: { label: "PF1.Sense.blindsense", category: "senses", sort: 250200 },
   sensebs: { label: "PF1.Sense.blindsight", category: "senses", sort: 250300 },
-  sensesc: { label: "PF1.Sense.scent", category: "senses", sort: 250400 },
-  sensetr: { label: "PF1.Sense.trueseeing", category: "senses", sort: 250500 },
+  sensels: { label: "PF1.Sense.lifesense", category: "senses", sort: 250400 },
+  sensesc: { label: "PF1.Sense.scent", category: "senses", sort: 250500 },
+  sensetr: { label: "PF1.Sense.trueseeing", category: "senses", sort: 250600 },
 });
 
 /**
