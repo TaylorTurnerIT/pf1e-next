@@ -22,6 +22,9 @@ export const applyChanges = (actor, { simple = false } = {}) => {
     const prioA = a.priority ?? 0;
     const prioB = b.priority ?? 0;
 
+    // TODO: Improve ordering logic
+    // Currently priority overrides all other considerations, making priority become its own separate processing queue
+    // Any alteration of this can however completely break how users use changes.
     return prioB - prioA || targetA - targetB || typeA - typeB;
   };
 
@@ -111,8 +114,9 @@ function createOverride() {
 }
 
 const getSortChangePriority = (actor) => {
+  const skillBasePrio = pf1.config.buffTargets.skills.sort + 100;
   /** @type {[string, {sort: number}][]} */
-  const skillTargets = actor._skillTargets.map((target, index) => [target, { sort: 76000 + index * 10 }]);
+  const skillTargets = actor._skillTargets.map((target, index) => [target, { sort: skillBasePrio + index * 10 }]);
   const buffTargets = Object.entries(pf1.config.buffTargets);
   const targets = [...skillTargets, ...buffTargets]
     .sort(([, { sort: aSort }], [, { sort: bSort }]) => aSort - bSort)

@@ -2582,7 +2582,7 @@ export const buffTargets = /** @type {const} */ ({
   acpS: { label: "PF1.ACPShield", category: "misc", sort: 11000, filters: { ...baseActorFilters() } },
   mDexA: { label: "PF1.MaxDexArmor", category: "misc", sort: 20000 },
   mDexS: { label: "PF1.MaxDexShield", category: "misc", sort: 21000 },
-  reach: { label: "PF1.BuffTarReach", category: "misc", sort: 50000 },
+  // Ability scores
   str: { label: "PF1.AbilityStr", category: "ability", sort: 30000 },
   dex: { label: "PF1.AbilityDex", category: "ability", sort: 31000 },
   con: { label: "PF1.AbilityCon", category: "ability", sort: 32000 },
@@ -2601,23 +2601,13 @@ export const buffTargets = /** @type {const} */ ({
   intPen: { label: "PF1.AbilityIntPen", category: "ability", sort: 53000 },
   wisPen: { label: "PF1.AbilityWisPen", category: "ability", sort: 54000 },
   chaPen: { label: "PF1.AbilityChaPen", category: "ability", sort: 55000 },
-  skills: {
-    label: "PF1.BuffTarAllSkills",
-    category: "skills",
-    sort: 50000,
-    deferred: true,
-    filters: { ...baseActorFilters() },
-  },
-  unskills: {
-    label: "PF1.BuffTarUntrainedSkills",
-    category: "skills",
-    sort: 100000,
-    deferred: true,
-    filters: { ...baseActorFilters() },
-  },
+  // Carrying
   carryStr: { label: "PF1.CarryStrength", category: "misc", sort: 60000, filters: { ...baseActorFilters() } },
   carryMult: { label: "PF1.CarryMultiplier", category: "misc", sort: 61000, filters: { ...baseActorFilters() } },
+  // Size
   size: { label: "PF1.Size", category: "misc", sort: 63000, filters: { ...baseActorFilters() }, simple: true },
+  reach: { label: "PF1.BuffTarReach", category: "misc", sort: 65000 },
+  // Age
   ageCategory: { label: "PF1.AgeCategory.Base", category: "misc", sort: 62000, filters: { ...baseActorFilters() } },
   ageCategoryPhysical: {
     label: "PF1.AgeCategory.Physical",
@@ -2631,31 +2621,51 @@ export const buffTargets = /** @type {const} */ ({
     sort: 62500,
     filters: { ...baseActorFilters() },
   },
-  strSkills: { label: "PF1.BuffTarStrSkills", category: "skills", sort: 70000, deferred: true },
-  dexSkills: { label: "PF1.BuffTarDexSkills", category: "skills", sort: 71000, deferred: true },
-  conSkills: { label: "PF1.BuffTarConSkills", category: "skills", sort: 72000, deferred: true },
-  intSkills: { label: "PF1.BuffTarIntSkills", category: "skills", sort: 73000, deferred: true },
-  wisSkills: { label: "PF1.BuffTarWisSkills", category: "skills", sort: 74000, deferred: true },
-  chaSkills: { label: "PF1.BuffTarChaSkills", category: "skills", sort: 75000, deferred: true },
-  allChecks: { label: "PF1.BuffTarAllAbilityChecks", category: "abilityChecks", sort: 80000, deferred: true },
-  strChecks: { label: "PF1.BuffTarStrChecks", category: "abilityChecks", sort: 81000, deferred: true },
-  dexChecks: { label: "PF1.BuffTarDexChecks", category: "abilityChecks", sort: 82000, deferred: true },
-  conChecks: { label: "PF1.BuffTarConChecks", category: "abilityChecks", sort: 83000, deferred: true },
-  intChecks: { label: "PF1.BuffTarIntChecks", category: "abilityChecks", sort: 84000, deferred: true },
-  wisChecks: { label: "PF1.BuffTarWisChecks", category: "abilityChecks", sort: 85000, deferred: true },
-  chaChecks: { label: "PF1.BuffTarChaChecks", category: "abilityChecks", sort: 86000, deferred: true },
+  // Skills
+  skills: {
+    label: "PF1.BuffTarAllSkills",
+    category: "skills",
+    sort: 75_000, // Specific skills inherit this number and go up from there
+    deferred: true,
+    filters: { ...baseActorFilters() },
+  },
+  unskills: {
+    label: "PF1.BuffTarUntrainedSkills",
+    category: "skills",
+    sort: 75_010,
+    deferred: true,
+    filters: { ...baseActorFilters() },
+  },
+  // Ability skills
+  strSkills: { label: "PF1.BuffTarStrSkills", category: "skills", sort: 80_100, deferred: true },
+  dexSkills: { label: "PF1.BuffTarDexSkills", category: "skills", sort: 80_200, deferred: true },
+  conSkills: { label: "PF1.BuffTarConSkills", category: "skills", sort: 80_300, deferred: true },
+  intSkills: { label: "PF1.BuffTarIntSkills", category: "skills", sort: 80_400, deferred: true },
+  wisSkills: { label: "PF1.BuffTarWisSkills", category: "skills", sort: 80_500, deferred: true },
+  chaSkills: { label: "PF1.BuffTarChaSkills", category: "skills", sort: 80_600, deferred: true },
+  // Ability checks
+  allChecks: { label: "PF1.BuffTarAllAbilityChecks", category: "abilityChecks", sort: 81_000, deferred: true },
+  strChecks: { label: "PF1.BuffTarStrChecks", category: "abilityChecks", sort: 81_100, deferred: true },
+  dexChecks: { label: "PF1.BuffTarDexChecks", category: "abilityChecks", sort: 81_200, deferred: true },
+  conChecks: { label: "PF1.BuffTarConChecks", category: "abilityChecks", sort: 81_300, deferred: true },
+  intChecks: { label: "PF1.BuffTarIntChecks", category: "abilityChecks", sort: 81_400, deferred: true },
+  wisChecks: { label: "PF1.BuffTarWisChecks", category: "abilityChecks", sort: 81_500, deferred: true },
+  chaChecks: { label: "PF1.BuffTarChaChecks", category: "abilityChecks", sort: 81_600, deferred: true },
+  // Movement
   landSpeed: { label: "PF1.Movement.Mode.land", category: "speed", sort: 90000 },
   climbSpeed: { label: "PF1.Movement.Mode.climb", category: "speed", sort: 91000 },
   swimSpeed: { label: "PF1.Movement.Mode.swim", category: "speed", sort: 92000 },
   burrowSpeed: { label: "PF1.Movement.Mode.burrow", category: "speed", sort: 93000 },
   flySpeed: { label: "PF1.Movement.Mode.fly", category: "speed", sort: 94000 },
   allSpeeds: { label: "PF1.BuffTarAllSpeeds", category: "speed", sort: 95000 },
+  // Defenses
   ac: { label: "PF1.BuffTarACGeneric", category: "defense", sort: 100000 },
   aac: { label: "PF1.BuffTarACArmor", category: "defense", sort: 101000 },
   sac: { label: "PF1.BuffTarACShield", category: "defense", sort: 102000 },
   nac: { label: "PF1.BuffTarACNatural", category: "defense", sort: 103000 },
   tac: { label: "PF1.BuffTarACTouch", category: "defense", sort: 104000 },
   ffac: { label: "PF1.BuffTarACFlatFooted", category: "defense", sort: 105000 },
+  // Offense
   bab: { label: "PF1.BAB", category: "attack", sort: 111000 },
   "~attackCore": { label: "", category: "attack", sort: 112000 },
   attack: { label: "PF1.BuffTarAllAttackRolls", category: "attack", sort: 110000, deferred: true },
@@ -2665,6 +2675,7 @@ export const buffTargets = /** @type {const} */ ({
   nattack: { label: "PF1.BuffTarNaturalAttack", category: "attack", sort: 114000, deferred: true },
   rattack: { label: "PF1.BuffTarRangedAttack", category: "attack", sort: 115000, deferred: true },
   tattack: { label: "PF1.BuffTarThrownAttack", category: "attack", sort: 116000, deferred: true },
+  // Damage
   damage: { label: "PF1.BuffTarAllDamageRolls", category: "damage", sort: 120000, deferred: true },
   wdamage: { label: "PF1.WeaponDamage", category: "damage", sort: 121000, deferred: true },
   mwdamage: { label: "PF1.MeleeWeaponDamage", category: "damage", sort: 121100, deferred: true },
@@ -2676,9 +2687,11 @@ export const buffTargets = /** @type {const} */ ({
   sdamage: { label: "PF1.SpellDamage", category: "damage", sort: 124000, deferred: true },
   critConfirm: { label: "PF1.CriticalConfirmation", category: "attack", sort: 130000, deferred: true },
   allSavingThrows: { label: "PF1.BuffTarAllSavingThrows", category: "savingThrows", sort: 140000, deferred: true },
+  // Saves
   fort: { label: "PF1.SavingThrowFort", category: "savingThrows", sort: 141000, deferred: true },
   ref: { label: "PF1.SavingThrowRef", category: "savingThrows", sort: 142000, deferred: true },
   will: { label: "PF1.SavingThrowWill", category: "savingThrows", sort: 143000, deferred: true },
+  // Misc
   cmb: { label: "PF1.CMB", category: "attack", sort: 150000 },
   cmd: { label: "PF1.CMD", category: "defense", sort: 151000 },
   ffcmd: { label: "PF1.CMDFlatFooted", category: "defense", sort: 152000 },
@@ -2703,6 +2716,7 @@ export const buffTargets = /** @type {const} */ ({
   },
   cl: { label: "PF1.CasterLevel", category: "spell", sort: 230000 },
   dc: { label: "PF1.SpellDC", category: "spell", sort: 240000 },
+  // Senses
   sensedv: { label: "PF1.Sense.darkvision", category: "senses", sort: 250000 },
   sensets: { label: "PF1.Sense.tremorsense", category: "senses", sort: 250100 },
   sensebse: { label: "PF1.Sense.blindsense", category: "senses", sort: 250200 },
