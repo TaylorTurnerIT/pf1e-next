@@ -297,7 +297,7 @@ export function moduleToObject(module) {
 }
 
 /**
- * Set default scene scaling.
+ * Set default scene scaling and default template scaling in scenes.
  *
  * `imperial` sets scaling to 5 ft, `metric` sets scaling to 1.5 m
  *
@@ -306,13 +306,19 @@ export function moduleToObject(module) {
  */
 export function setDefaultSceneScaling(system) {
   system ??= pf1.utils.getDistanceSystem();
+
+  let scaling, units;
   if (system == "metric") {
-    game.system.grid.units = "m";
-    game.system.grid.distance = 1.5;
+    units = "m";
+    scaling = 1.5;
   } else {
-    game.system.grid.units = "ft";
-    game.system.grid.distance = 5;
+    units = "ft";
+    scaling = 5;
   }
+
+  game.system.grid.units = units;
+  game.system.grid.distance = scaling;
+  CONFIG.MeasuredTemplate.defaults.width = scaling;
 }
 
 /**

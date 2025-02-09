@@ -23,25 +23,20 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    * @returns {AbilityTemplate|null} - The template object, or null if the data does not produce a template
    */
   static fromData(data) {
-    const type = data.type;
-    const distance = data.distance;
-    const flags = data.flags;
-    if (!type) return null;
-    if (!distance) return null;
-    if (!canvas.scene) return null;
+    const { type, distance, flags } = data;
+    if (!type || !distance || !canvas.scene) return null;
     if (!["cone", "circle", "rect", "ray"].includes(type)) return null;
 
     // Prepare template data
     const templateData = {
       t: type,
-      distance: distance || 5,
+      distance: distance || game.system.grid.distance,
       direction: 0,
       x: 0,
       y: 0,
       flags,
       fillColor: data.color ? data.color : game.user.color,
       texture: data.texture ? data.texture : null,
-      _id: foundry.utils.randomID(16),
     };
 
     // Additional type-specific data
@@ -62,7 +57,6 @@ export class AbilityTemplate extends MeasuredTemplatePF {
       case "ray":
         templateData.width = CONFIG.MeasuredTemplate.defaults.width;
         break;
-
       default:
         break;
     }
