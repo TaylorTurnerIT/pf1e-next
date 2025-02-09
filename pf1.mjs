@@ -901,12 +901,18 @@ Hooks.on("controlToken", () => {
  * Called with `updateWorldTime` and `canvasReady` events.
  */
 function expireFromTokens() {
-  if (game.users.activeGM?.isSelf) {
-    for (const t of canvas.tokens.placeables) {
-      // Skip tokens in combat to avoid too early expiration
-      if (t.combatant?.combat?.started) continue;
+  if (!game.users.activeGM?.isSelf) return;
 
+  for (const t of canvas.tokens.placeables) {
+    if (!t.actor) continue;
+
+    // Skip tokens in combat to avoid too early expiration
+    if (t.combatant?.combat?.started) continue;
+
+    try {
       t.actor.expireActiveEffects();
+    } catch (err) {
+      console.error(`PF1 | Failed to expire active effects from token: ${t.name} [${t.document?.uuid}]\n`, err);
     }
   }
 }
