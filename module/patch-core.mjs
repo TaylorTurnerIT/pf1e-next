@@ -35,7 +35,7 @@
 // Patch the `fromData` method used by Foundry to allow rolls from builds with a renamed roll class
 // to still be created from JSON for tooltips etc.
 // Introduced in v0.81.1 for Foundry v9.269
-// RollPF2 added with PF1 vNEXT for Foundry v12.331
+// RollPF2 added with PF1 v11.1 for Foundry v12.331
 {
   const origFunc = Roll.fromData;
   Roll.fromData = function (data, ...args) {

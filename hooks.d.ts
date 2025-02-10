@@ -114,7 +114,7 @@ declare global {
        * @param hud - Token HUD
        * @param token - Token placeable
        * @param template - HTML document fragment before being added to DOM.
-       * @since PF1 vNEXT
+       * @since PF1 v11
        */
       pf1RenderQuickActions: (hud: TokenHUD, token: Token, template: DocumentFragment) => void;
 
@@ -129,7 +129,7 @@ declare global {
        * @param actor - Actor
        * @param options - Options, not all options are valid for modifiation
        * @param textOptions - Options as passed to `createScrollingText(..., ..., options)`
-       * @since PF1 vNEXT
+       * @since PF1 v11
        */
       pf1HealthDeltaRender: (actor: ActorPF, options: object, textOptions: object) => void;
 
