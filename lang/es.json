@@ -2081,7 +2081,8 @@
       "lowlight": "Visión en la penumbra",
       "seeInvis": "Ver lo invisible",
       "seeInDark": "Ver en la oscuridad",
-      "scent": "Olfato"
+      "scent": "Olfato",
+      "lifesense": "Sentido de la vida"
     },
     "BuffTarReach": "Alcance natural",
     "BuffTarNaturalAttack": "Tiradas de ataques naturales",
