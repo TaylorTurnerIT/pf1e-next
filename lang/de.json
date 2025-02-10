@@ -2687,7 +2687,8 @@
       "seeInDark": "Im Dunkeln sehen",
       "blindsense": "Blindgespür",
       "scent": "Geruchssinn",
-      "trueseeing": "Wahrer Blick"
+      "trueseeing": "Wahrer Blick",
+      "lifesense": "Lebensgespür"
     },
     "BuffTarSpellEffect": "Zaubereffekt",
     "Language": {
