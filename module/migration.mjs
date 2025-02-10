@@ -3752,6 +3752,22 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
   if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
 
+  const updates = [];
+
+  const applyUpdates = async () => {
+    try {
+      console.debug("PF1 | Migration | Chat Log | Applying updates to", updates.length, "chat message(s)");
+      await ChatMessage.updateDocuments(updates);
+    } catch (err) {
+      console.error("Error migrating chat messages\n", err, "\n", { updates });
+    }
+    updates.length = 0;
+
+    // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
+    // This issue probably can happen with the other document types, but is especially prone to happening with messages
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+
   // Do actual migration
   // One by one migration, this is slow but works
   for (const msg of game.messages) {
@@ -3761,24 +3777,26 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
     }
 
     tracker.startEntry(msg);
-    let update;
     try {
-      await migrateMessage(msg, { state });
-    } catch (err) {
-      // HACK: Do not log errors that occur from type shift, which currently is expected to error
-      if (/object is not extensible/i.test(err.message)) {
-        //console.debug("PF1 | Migration | Ignored an expected chat message update error from type shifting", msg.id);
-      } else {
-        console.error(err, msg);
-        tracker.recordError(msg, err);
+      const updateData = migrateMessageData(msg.toObject());
+      if (!foundry.utils.isEmpty(updateData)) {
+        updateData._id = msg.id;
+        updates.push(updateData);
+
+        if (state && updateData.type && updateData.type !== msg.type) {
+          state.typeChanges = true;
+        }
       }
+    } catch (err) {
+      console.error(err, msg);
+      tracker.recordError(msg, err);
     }
     tracker.finishEntry(msg);
 
-    // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
-    // This issue probably can happen with the other document types, but is especially prone to happening with messages
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    if (updates.length >= pf1.migrations.UPDATE_CHUNK_SIZE) await applyUpdates();
   }
+
+  if (updates.length) await applyUpdates();
 
   // Migration complete
   console.log("PF1 | Migration | Chat log complete!");
