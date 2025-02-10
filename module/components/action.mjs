@@ -1164,9 +1164,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           const unit = pf1.config.timePeriods[duration.units];
           labels.durationFormula = duration.value;
           labels.variableDuration = /@\w/.test(duration.value);
-          const roll = new RollPF(duration.value, rollData);
-          let value;
+          let roll, value;
           try {
+            roll = new RollPF(duration.value, rollData);
             // Outside of actor
             if (isolated) {
               const _rollData = foundry.utils.deepClone(rollData);
@@ -1197,7 +1197,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
             labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
           } catch (err) {
-            console.error("Error in duration formula:", { formula: duration.value, rollData, roll }, roll.err, this);
+            console.error(
+              "Error in duration formula:",
+              { formula: duration.value, rollData, roll },
+              roll?.err ?? err,
+              this
+            );
           }
         }
         break;
