@@ -111,7 +111,7 @@
       "Chat": {
         "Header": "Rapport de montée de niveau",
         "Health": {
-          "Header": "Points de vie",
+          "Header": "Points de Vie",
           "Roll": "Lancer de dé : {add}",
           "Manual": "Sélection manuelle : {add}",
           "Auto": "Automatique : {add}",
@@ -534,7 +534,7 @@
     "ItemWeight": "Poids",
     "Base": "Base",
     "TempShort": "Temp.",
-    "TempHP": "Points de vie temporaires",
+    "TempHP": "Points de Vie Temporaires",
     "Nonlethal": "Non létal",
     "Precision": "Précision",
     "Initiative": "Initiative",
@@ -628,7 +628,7 @@
     "SavingThrowGoodFractionalBonus": "Bonus au jet de sauvegarde fort",
     "Misc": "Divers",
     "MiscShort": "Div.",
-    "HitPoints": "Points de vie",
+    "HitPoints": "Points de Vie",
     "VulnerableTo": "Vulnérable au/à {vulnerability}",
     "ImmuneTo": "Immunisé contre le/la {immunity}",
     "AbilityTest": "Test de caractéristique : {ability}",
@@ -1303,7 +1303,7 @@
       "NotFunctioning": "Le système n'utilise pas (encore) cette fonctionnalité"
     },
     "Help": {
-      "Label": "documentation",
+      "Label": "Documentation",
       "GoForward": "Cliquez pour continuer",
       "GoBack": "Cliquez pour revenir en arrière",
       "GoHome": "Cliquez pour retourner à la page d'accueil"
@@ -1705,7 +1705,8 @@
       "trueseeing": "Vision lucide",
       "seeInvis": "Détection d'invisibilité",
       "seeInDark": "Vision dans les ténèbres",
-      "scent": "Odorat"
+      "scent": "Odorat",
+      "lifesense": "Perception de la vie"
     },
     "SpellDescriptors": {
       "curse": "malédiction",
@@ -3241,7 +3242,9 @@
       "ultimate-equipment": "Armes et équipement",
       "rules": "Règles Pathfinder 1e",
       "classes": "Classes"
-    }
+    },
+    "UnidentifiedDescription": "Détails Superficiels",
+    "IdentifiedDescription": "Propriétés identifiées"
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
