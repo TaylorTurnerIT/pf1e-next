@@ -1,5 +1,0 @@
-{
-  "message": "Automatic expiration of active effects could error with tokens without actor, preventing other effects from being ended.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

@@ -1,5 +1,51 @@
 # Changelog
 
+## 11.1 - 2025-2-10
+
+### Bug Fixes
+
+- Action template placement could not be cancelled. ([3994](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3994))
+- Rotating action template preview caused it to behave in unexpected ways. ([3993](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3993))
+- Custom traits from items (e.g. weapon proficiencies) were not added to parent actor. ([4001](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4001))
+- Buff condition handling was nearly fully broken.
+- Cancelling condition duration prompt enabled the condition anyway.
+- Drag & dropping conditionals was nonfunctional.
+- Ability drain did not affect ability checks.
+- Automatic expiration of active effects could error with tokens without actor, preventing other effects from being ended.
+- Ray ability templates were too slim, causing grid highlight and template targeting to fail.
+- Ability modifier to skills was not applied correctly.
+- Damage part migration did not handle certain legacy formats.
+- Migration could fail in certain cases where document data preparation had failed due to unmigrated data.
+- Some rolls were recorded as invalid `RollPF2` instances instead of expected `RollPF`.
+- Migration from extremely old senses data (from before senses dialog existed) now correctly sets senses in current format.
+- On the fly migration of action damage parts should now be more tolerant of legacy formats.
+- Migration could fail if action lacked internal damage data entirely.
+
+### Changelog
+
+- Added _Lifesense_ to available senses. ([3930](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3930))
+- Most compendium browser filters are now alphasorted with few exceptions. ([3991](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3991))
+- Roll parsing now converts true and false to numbers 1 and 0 respectively.
+- Compendium migration now performs updates in chunks as it progresses instead of only once all updates are generated.
+- Trait selectors opened from actor sheet now display external choices alongside local ones in special manner, for example languages displays choices from race.
+- Haunts now migrate alignments and sizes more reliably
+
+### Compendium
+
+- Added lifesense as a monster ability and changes to existing feature.
+- Split Grog & Parasol into distinct variants. ([3976](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3976), [3978](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3978))
+- Added Fleshgem spikes. ([3975](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3975))
+- Renamed Dreamer's Star to Desna's Star. ([3985](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3985))
+- Rage class features now add corresponding rage buff to actor.
+- Added Spirit tags for Shaman Spirits. ([3983](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3983))
+
+### API
+
+- ⚠️ Placed template origin UUID now correctly points to the action directly. ([3995](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3995))
+- ⚠️ `AbilityTemplate.drawPreview()` and `ActionUse.promptMeasureTemplate()` return values have changed to accommodate UX handling fixes.
+- Change ordering altered, `pf1.config.buffTargets` sort values have changed to accommodate.
+- Item duplication and splitting now fills `_stats.duplicateSource`
+
 ## 11.0 - 2025-2-3
 
 ### Important Notice: Formula Syntax Changes

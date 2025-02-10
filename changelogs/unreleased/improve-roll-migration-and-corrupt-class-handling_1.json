@@ -1,5 +1,0 @@
-{
-  "message": "Some rolls were recorded as invalid `RollPF2` instances instead of expected `RollPF`.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

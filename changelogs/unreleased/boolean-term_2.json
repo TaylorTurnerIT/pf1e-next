@@ -1,5 +1,0 @@
-{
-  "message": "Roll parsing now converts true and false to numbers 1 and 0 respectively.",
-  "type": "Changelog",
-  "issue": ""
-}

@@ -2,7 +2,7 @@
   "id": "pf1",
   "title": "Pathfinder 1e",
   "description": "A comprehensive implementation of the Pathfinder 1e tabletop RPG.",
-  "version": "11.0",
+  "version": "11.1",
   "authors": [
     {
       "name": "Furyspark",
