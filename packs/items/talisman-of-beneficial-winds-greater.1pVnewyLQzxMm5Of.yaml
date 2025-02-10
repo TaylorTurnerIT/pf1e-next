@@ -18,16 +18,14 @@ system:
   cl: 1
   description:
     unidentified: >-
-      <p><span style="font-family:Signika, sans-serif">These talismans are
-      inscribed with the secret names of the four winds, and protect the wearer
-      against long falls.</span></p>
+      <p>These talismans are inscribed with the secret names of the four winds,
+      and protect the wearer against long falls.</p>
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p><span style="font-family:Signika, sans-serif">The first
-      time that the wearer falls at least 5 feet, he is automatically affected
-      by
-      @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</span></p><h3>Construction</h3><p><strong>Requirements</strong>
+      day.</p><hr /><p>The first time that the wearer falls at least 5 feet, he
+      is automatically affected by
+      @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, feather fall; <strong>Cost</strong> 250 GP</p>
   hp:
     base: 10

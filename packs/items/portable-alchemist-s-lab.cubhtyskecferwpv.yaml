@@ -4,7 +4,7 @@ _stats:
   coreVersion: '12.331'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/vials-blue-pink.webp
-name: Alchemist's Lab, portable
+name: Portable Alchemist's Lab
 system:
   changes:
     - _id: y4afj0c7

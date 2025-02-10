@@ -3,12 +3,10 @@ _key: '!items!agiqydcacgxzxinp'
 _stats:
   coreVersion: '12.331'
 img: systems/pf1/icons/items/inventory/dice.jpg
-name: Bridge, Portable
+name: Portable Bridge
 system:
   description:
     value: >-
-      <p><b>Price</b> 200 gp; <b>Weight</b> 60 lbs.</p>
-
       <p>When staked down with eight pitons (four on each side of the gap), this
       <em>rope</em> and slat bridge can support up to 1,500 pounds and span a
       30-foot gap. It rolls up into a parcel that can be carried slung over the
