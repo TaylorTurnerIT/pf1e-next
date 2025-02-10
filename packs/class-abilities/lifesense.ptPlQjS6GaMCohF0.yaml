@@ -20,6 +20,12 @@ system:
   associations:
     classes:
       - Oracle
+  changes:
+    - _id: KpwLQgan
+      formula: '30'
+      operator: set
+      target: sensels
+      type: untyped
   description:
     value: >-
       <p>You notice and locate living creatures within 30 feet, just as if you

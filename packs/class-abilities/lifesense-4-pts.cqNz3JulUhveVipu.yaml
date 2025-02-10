@@ -9,6 +9,12 @@ system:
   associations:
     classes:
       - Eidolon
+  changes:
+    - _id: R4Y4BuNu
+      formula: '60'
+      operator: set
+      target: sensels
+      type: untyped
   description:
     value: >-
       <p>An eidolon can pinpoint living creatures with ease. The eidolon notices
