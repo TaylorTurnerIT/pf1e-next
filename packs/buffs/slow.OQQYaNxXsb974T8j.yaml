@@ -60,8 +60,7 @@ system:
       target: flySpeed
       type: untyped
   conditions:
-    value:
-      - staggered
+    - staggered
   description:
     value: >-
       <p>You are @Condition[staggered], and you have a -1 penalty to attack

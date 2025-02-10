@@ -28,7 +28,6 @@ system:
               formula: 2d6
               subTarget: allDamage
               target: damage
-              type: untyped
           name: Good Target
       damage:
         parts:
