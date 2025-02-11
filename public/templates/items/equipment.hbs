@@ -47,7 +47,12 @@
       {{#if labels.armor}}
       <label class="armor-class">
         <span>{{localize "PF1.ACNormal"}}</span>
-        <span class="value">{{labels.armorValue}}</span>
+        {{#if labels.broken}}
+        <span class="value effective">{{labels.armorValueEffective}}</span>
+        <span class="value original">{{labels.armorValue}}</span>
+        {{else}}
+        <span class="value effective">{{labels.armorValue}}</span>
+        {{/if}}
       </label>
       {{/if}}
       {{#if labels.acp}}

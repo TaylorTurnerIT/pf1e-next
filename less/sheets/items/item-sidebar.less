@@ -185,16 +185,31 @@
   }
 
   label {
-    span {
+    > span {
+      flex: 2;
+
       &:first-child {
         font-weight: bold;
       }
 
       &.value {
-        flex: 1;
+        flex: 0;
         text-align: right;
         padding: 0 4px; // Align with inputs
         line-height: 1.5;
+
+        &.original {
+          &::before {
+            content: "(";
+          }
+          &::after {
+            content: ")";
+          }
+        }
+      }
+
+      &.separator {
+        flex: 0;
       }
     }
   }

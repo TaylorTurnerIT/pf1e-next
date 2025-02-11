@@ -1,0 +1,5 @@
+{
+  "message": "Armor and shield sidebar now displays effective AC when broken in addition to the total AC when not broken.",
+  "type": "Changelog",
+  "issue": ""
+}

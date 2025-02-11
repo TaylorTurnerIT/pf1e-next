@@ -473,6 +473,8 @@ export class ItemPhysicalPF extends ItemPF {
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
 
+    labels.broken = this.isBroken;
+
     const itemData = this.system;
 
     // Equipped label

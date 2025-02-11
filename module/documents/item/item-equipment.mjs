@@ -87,6 +87,9 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     if (ac > 0) {
       labels.armor = `${ac} ${game.i18n.localize("PF1.ACNormal")}`;
       labels.armorValue = ac;
+      if (labels.broken) {
+        labels.armorValueEffective = Math.floor(ac / 2);
+      }
     }
 
     const acp = itemData.armor?.acp || 0;
