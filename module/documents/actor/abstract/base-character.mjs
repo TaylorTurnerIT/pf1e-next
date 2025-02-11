@@ -730,14 +730,23 @@ export class BaseCharacterPF extends ActorPF {
       const normalAC = item.system.armor?.value || 0;
       const enhAC = item.system.armor?.enh || 0;
       if (!(normalAC + enhAC)) continue;
+
+      const isBroken = item.isBroken;
       let armorTarget = "aac";
       if (item.system.subType === "shield") armorTarget = "sac";
       // Push base armor
-      const baseAC = item.isBroken ? Math.floor(normalAC / 2) : normalAC;
+      const baseAC = isBroken ? Math.floor(normalAC / 2) : normalAC;
+      const enhACEffective = isBroken ? Math.floor(enhAC / 2) : enhAC;
+      // Adjust broken AC to not cause extra reduction from halving both
+      // Proof: 5 / 2 base + 3 / 2 enh = 3, when it should be 8 / 2 = 4
+      const brokenAdjust = isBroken ? Math.floor(((normalAC % 2) + (enhAC % 2)) / 2) : 0;
+
+      // Add changes
       changes.push(
         new pf1.components.ItemChange(
           {
             formula: baseAC,
+            value: baseAC,
             target: armorTarget,
             type: "base",
           },
@@ -747,7 +756,8 @@ export class BaseCharacterPF extends ActorPF {
       changes.push(
         new pf1.components.ItemChange(
           {
-            formula: enhAC,
+            formula: enhACEffective + brokenAdjust,
+            value: enhACEffective + brokenAdjust,
             target: armorTarget,
             type: "enhancement",
           },

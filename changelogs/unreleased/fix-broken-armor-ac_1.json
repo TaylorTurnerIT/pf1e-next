@@ -1,0 +1,5 @@
+{
+  "message": "Broken enhanced armor now correctly reduces also the armor granted by enhancement bonus.",
+  "type": "Bug Fixes",
+  "issue": "2868"
+}
