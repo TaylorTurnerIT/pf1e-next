@@ -62,6 +62,7 @@ export class ContentSourceEditor extends DocumentSheet {
     }
 
     return {
+      editable: this.isEditable,
       sources,
       registry: pf1.registry.sources,
       uuid: this.document.uuid,

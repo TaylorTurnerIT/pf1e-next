@@ -11,9 +11,11 @@
           {{/if}}
         </span>
         {{#unless stub}}
+        {{#if @root.editable}}
         <a class="control" data-action="delete" data-index="{{@key}}" data-tooltip="PF1.ContentSource.DelEntry">
           <i class="fa-solid fa-trash-can" inert></i>
         </a>
+        {{/if}}
         {{/unless}}
       </div>
       {{/each}}

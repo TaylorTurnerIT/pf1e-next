@@ -1436,6 +1436,19 @@ export class ItemSheetPF extends ItemSheet {
 
     html.find('a[data-action="browse"]').click(this._onOpenCompendiumBrowser.bind(this));
 
+    // Modify note changes
+    html.find(".context-note-control").click(this._onNoteControl.bind(this));
+    html.find(".context-note .context-note-target").click(this._onNoteTargetControl.bind(this));
+
+    // Create new change
+    html.find(".tab.changes .controls a.add-change").click(this._onCreateChange.bind(this));
+
+    // Effect notes and footnotes
+    html.find(".card-notes .controls a").click(this._onCardNoteControl.bind(this));
+
+    // Link control
+    html.find(".link-control").click(this._onLinkControl.bind(this));
+
     // Everything below here is only needed if the sheet is editable
     if (!this.isEditable) {
       html.find("span.text-box").addClass("readonly");
@@ -1444,9 +1457,6 @@ export class ItemSheetPF extends ItemSheet {
 
     // Add drop handler to textareas and text inputs
     html.find("textarea, input[type='text']").on("drop", this._onTextAreaDrop.bind(this));
-
-    // Create new change
-    html.find(".tab.changes .controls a.add-change").click(this._onCreateChange.bind(this));
 
     // Changes
     html[0].querySelectorAll(".tab.changes .changes .change[data-change-id]").forEach((el) => {
@@ -1458,10 +1468,6 @@ export class ItemSheetPF extends ItemSheet {
       el.addEventListener("contextmenu", this._onEditChange.bind(this));
     });
 
-    // Modify note changes
-    html.find(".context-note-control").click(this._onNoteControl.bind(this));
-    html.find(".context-note .context-note-target").click(this._onNoteTargetControl.bind(this));
-
     // Create attack
     if (["weapon"].includes(this.item.type)) {
       html.find("button[name='create-attack']").click(this._createAttack.bind(this));
@@ -1472,13 +1478,8 @@ export class ItemSheetPF extends ItemSheet {
       html.find("button[name='create-spellbook']").click(this._createSpellbook.bind(this));
     }
 
-    // Effect notes and footnotes
-    html.find(".card-notes .controls a").click(this._onCardNoteControl.bind(this));
-
     // Listen to field entries
     html.find(".item-selector").click(this._onItemSelector.bind(this));
-
-    html.find(".link-control").click(this._onLinkControl.bind(this));
 
     // Click to change text input
     html.find('*[data-action="input-text"]').click((event) => this._onInputText(event));
@@ -2025,6 +2026,9 @@ export class ItemSheetPF extends ItemSheet {
    */
   _onTraitSelector(event) {
     event.preventDefault();
+
+    if (!this.isEditable) return;
+
     const a = event.currentTarget;
     const options = {
       name: a.dataset.for,
@@ -2062,6 +2066,9 @@ export class ItemSheetPF extends ItemSheet {
    */
   _onFlagSelector(event) {
     event.preventDefault();
+
+    if (!this.isEditable) return;
+
     const a = event.currentTarget;
     const options = {
       name: a.dataset.for,
@@ -2465,6 +2472,9 @@ export class ItemSheetPF extends ItemSheet {
 
   _onEntrySelector(event) {
     event.preventDefault();
+
+    //if (!this.isEditable) return; // Learned at data can't be seen otherwise
+
     const a = event.currentTarget;
     const options = {
       name: a.dataset.for,
