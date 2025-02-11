@@ -27,9 +27,9 @@
         </td>
         <td>
           <div class="switch">
-            <input class="switch-check" type="checkbox" {{#if auto}}checked{{/if}}
-              name="{{../id}}.classes.{{@key}}.auto" id="{{../id}}.classes.{{@key}}.auto">
-            <label class="switch-label" for="{{../id}}.classes.{{@key}}.auto">
+            <input class="switch-check" type="checkbox" {{checked auto}}
+              name="{{fields.auto.fieldPath}}" id="hp-conf-{{fields.auto.fieldPath}}">
+            <label class="switch-label" for="hp-conf-{{fields.auto.fieldPath}}">
               <span class="switch-auto button">
                 <i class="fas fa-gears" inert></i>
                 {{localize 'PF1.Application.Settings.Health.ComputeAuto'}}
@@ -42,7 +42,7 @@
           </div>
         </td>
         <td>
-          {{formInput fields.rate value=rate}}
+          {{formInput fields.rate value=rate disabled=(not auto)}}
         </td>
         <td>
           {{formInput fields.maximized value=maximized}}
