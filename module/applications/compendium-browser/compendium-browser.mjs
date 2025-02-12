@@ -302,6 +302,7 @@ export class CompendiumBrowser extends Application {
 
       for (const [key, choice] of filter.choices.entries()) {
         choice.active = choices.includes(key);
+        if (choice.active) this.expandedFilters.add(filter.id);
       }
     }
 
