@@ -163,6 +163,9 @@ export class ChatAttack {
       }
     }
 
+    // Remove empty parts (e.g. zero iterative penalty)
+    extraParts = extraParts.filter((p) => p && p != 0);
+
     // Roll attack
     if (!noAttack) {
       const roll = await this.action.rollAttack({
