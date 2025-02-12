@@ -152,7 +152,7 @@
     "TakeX": "Faire {number}",
     "Flags": "Flags",
     "FlagsBoolean": "Flags Booléens",
-    "FlagsDictionary": "Flags Dictionnaire",
+    "FlagsDictionary": "Flags Dictionnaires",
     "AbilityDamage": "Dégâts de Carac",
     "AbilityDrain": "Diminution de Carac",
     "CreateItem": "Créer un objet",
@@ -379,13 +379,13 @@
     "RestoreHealth": "Récup. vie",
     "RestoreDailyUses": "Récup. utilisations quotidiennes",
     "LongTermCare": "Repos prolongé",
-    "RollSkillMacroName": "{actor}: Lance {skill}",
-    "DisplayDefensesMacroName": "{actor}: Afficher Défenses",
-    "RollCMBMacroName": "{actor}: Lance Bonus de manœuvre offensive",
-    "RollCLMacroName": "{actor}: Lance Niveau de lanceur de sorts ({book})",
-    "RollConcentrationMacroName": "{actor}: Lance Concentration ({book})",
-    "RollBABMacroName": "{actor}: Lance Bonus de base à l’attaque",
-    "RollSaveMacroName": "{actor}: Lance Jet de {type}",
+    "RollSkillMacroName": "{actor} : Lance {skill}",
+    "DisplayDefensesMacroName": "{actor} : Afficher Défenses",
+    "RollCMBMacroName": "{actor} : Lance Bonus de manœuvre offensive",
+    "RollCLMacroName": "{actor} : Lance Niveau de lanceur de sorts ({book})",
+    "RollConcentrationMacroName": "{actor} : Lance Concentration ({book})",
+    "RollBABMacroName": "{actor} : Lance Bonus de base à l’attaque",
+    "RollSaveMacroName": "{actor} : Lance Jet de {type}",
     "DamageTypeCategory": {
       "misc": "Divers",
       "physical": "Physique",
@@ -1553,7 +1553,7 @@
           },
           "racial": {
             "Single": "Trait racial",
-            "Plural": "Traitssssssss raciaux"
+            "Plural": "Traits raciaux"
           },
           "template": {
             "Single": "Achétype",
@@ -2148,11 +2148,11 @@
       "SeeInDarkness": "Vision dans les ténèbres",
       "SeeInvisibility": "Détection de l'invisibilité",
       "ImmuneToMoraleEffects": "Immunisé aux Effets de Moral",
-      "LoseDexToAC": "Perte de la Dex à la CA",
-      "NoMediumEncumbrance": "Non affecté par une Charge intermédiaire",
-      "NoHeavyEncumbrance": "Non affecté par une Charge lourde",
-      "MediumArmorFullSpeed": "Pleine vitesse en armure intermédiaire",
-      "HeavyArmorFullSpeed": "Pleine vitesse en armure lourde"
+      "LoseDexToAC": "Perte de la Dex. à la CA",
+      "NoMediumEncumbrance": "Non affecté par une Charge Intermédiaire",
+      "NoHeavyEncumbrance": "Non affecté par une Charge Lourde",
+      "MediumArmorFullSpeed": "Pleine vitesse en Armure Intermédiaire",
+      "HeavyArmorFullSpeed": "Pleine vitesse en Armure Lourde"
     },
     "Error": {
       "DisallowedActionType": "Acteur \"{name}\" n'est pas autorisé à effectuer ce type d'action.",
@@ -2809,7 +2809,7 @@
     "ConcentationDuration": "Concentration, jusqu'a {duration}",
     "ForDuration": "{subject} pour {duration}",
     "DurationEndTiming": "Timing de fin",
-    "EnabledCheckFlags": "Drapeaux activés",
+    "EnabledCheckFlags": "Flags activés",
     "Transferred": "Transféré",
     "DifficultyClass": "Degré de Difficulté",
     "SpellDC": "DD du Jet de Sauvegarde",
@@ -3087,7 +3087,7 @@
         "Label": "Désactiver la VN"
       },
       "HealthDisplay": {
-        "Hint": "Niveau de permission minimum requis pour voir les indicateurs flottants liés à la santé (PV, dégâts aux caractéristiques, niveaux négatifs, etc.) sur les tokens.",
+        "Hint": "Niveau de permission minimum requis pour voir les variables flottantes liées à la santé (PV, dégâts aux caractéristiques, niveaux négatifs, etc.) sur les tokens.",
         "Label": "Permission d'affichage flottant dans les Points de Vie",
         "AnyPermission": "N'importe lequel, Transparence Totale"
       },
