@@ -592,7 +592,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {boolean} [options.minimize=false]
    * @param {boolean} [options.maximize=false]
    * @param {boolean} [options.interactive=false]
-   * @returns {Roll|null} - Cost in charges for this action. Null if not charged.
+   * @returns {Promise<Roll|null>} - Cost in charges for this action. Null if not charged.
    */
   async getChargeCost({ minimize = false, maximize = false, rollData = null, interactive = false } = {}) {
     if (!this.isCharged) return null;
