@@ -256,7 +256,7 @@ export function createInlineFormula(match, rollData, _options) {
 
   let pLabel;
   if (!label) {
-    /** @type {RollPF} */
+    /** @type {pf1.dice.RollPF} */
     const roll = new rollCls(resolvedFormula);
     if (roll.isDeterministic) {
       roll.evaluateSync();

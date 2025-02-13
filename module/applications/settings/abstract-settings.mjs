@@ -74,11 +74,9 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
   /**
    * @override
-   * @inheritDoc
-   * @internal
+   * @protected
    * @param {string} partId - Part ID
    * @param {ApplicationRenderContext} context - Context
-   * @returns {Promise<ApplicationRenderContext>} - Context data
    */
   async _preparePartContext(partId, context) {
     switch (partId) {
@@ -221,11 +219,10 @@ export class AbstractSplitSettingsApplication extends AbstractSettingsApplicatio
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @internal
+   * @override
+   * @protected
    * @param {string} partId
    * @param {ApplicationRenderContext} context
-   * @returns {Promise<ApplicationRenderContext>}
    */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);
@@ -251,8 +248,8 @@ export class AbstractSplitSettingsApplication extends AbstractSettingsApplicatio
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @internal
+   * @override
+   * @protected
    */
   async _prepareContext(options) {
     if (!this.settings) {

@@ -69,7 +69,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
   /**
    * @inheritDoc
    * @internal
-   * @async
    */
   async _prepareContext() {
     const sections = await this._getSections();
@@ -209,7 +208,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    * to have their permissions correctly applied and display error messages, if they
    * are not accessible.
    *
-   * @async
    * @abstract
    * @private
    * @returns {Promise<DocumentSelectorSection[]>}

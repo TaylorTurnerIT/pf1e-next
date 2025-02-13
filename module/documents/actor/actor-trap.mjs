@@ -147,7 +147,6 @@ export class ActorTrapPF extends ActorPF {
    *
    * @param {object} options Options for the roll
    * @returns {Promise<void>}
-   * @async
    */
   async rollPerception(options = {}) {
     if (!this.isOwner) {

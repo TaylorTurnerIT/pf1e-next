@@ -55,8 +55,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;

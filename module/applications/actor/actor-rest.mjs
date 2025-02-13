@@ -39,8 +39,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(NoAutocomplete(D
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     return {

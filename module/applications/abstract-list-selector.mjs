@@ -137,7 +137,6 @@ export class AbstractListSelector extends DragDropApplicationMixin(
   /**
    * @inheritDoc
    * @internal
-   * @async
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -279,7 +278,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(
    * @param formConfig
    * @param event
    * @override
-   * @internal
+   * @protected
    * @this {AbstractListSelector}
    * @returns {Promise<void>}
    */

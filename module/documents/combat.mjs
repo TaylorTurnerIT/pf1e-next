@@ -181,7 +181,7 @@ export class CombatPF extends Combat {
    * @param {boolean} [options.check=true] - If false, no base d20 check is provided
    * @param {string} [options.bonus] Bonus formula override
    * @param {string} options.name Name of the roller
-   * @returns {object} - Result
+   * @returns {Promise<object>} - Result
    */
   static async showInitiativeDialog({ d20 = null, check = true, bonus = null, name } = {}) {
     const rollMode = game.settings.get("core", "rollMode");

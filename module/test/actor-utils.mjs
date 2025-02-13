@@ -34,7 +34,6 @@ export const createTestActor = async (data = {}) => {
 /**
  * Adds an item from a compendium to an actor
  *
- * @async
  * @param {ActorPF} actor - The actor to which the item will be added
  * @param {string} packName - The compendium's name in which the item can be found
  * @param {string} itemName - The name of the item to be added

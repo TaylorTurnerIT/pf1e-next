@@ -40,8 +40,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     const itemData = this.document.system;

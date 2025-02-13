@@ -99,7 +99,6 @@ export const createActionMacro = async (uuid, slot, _slot) => {
 /**
  * Create a Macro from skill data to roll an actor's skill, or get an existing one.
  *
- * @async
  * @param {string} skillId - The skill's identifier
  * @param {string} uuid - The actor's UUID
  * @param {number} slot - The hotbar slot to use
@@ -132,7 +131,6 @@ export const createSkillMacro = async (skillId, uuid, slot) => {
 /**
  * Create a Macro from save data to roll an actor's save, or get an existing one.
  *
- * @async
  * @param {string} saveId - The save's identifier
  * @param {string} uuid - The actor's UUID
  * @param {number} slot - The hotbar slot to use
@@ -166,7 +164,6 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
 /**
  * Create a Macro to roll one of various checks for an actor
  *
- * @async
  * @param {string} type The type of macro to create
  * @param {string} uuid The actor's UUID
  * @param {number} slot The hotbar slot to use

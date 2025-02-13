@@ -1114,9 +1114,9 @@ export class ItemSheetPF extends ItemSheet {
   /**
    * Extend the parent class _updateObject method to ensure that damage ends up in an Array
    *
+   * @protected
    * @param event
    * @param formData
-   * @private
    */
   async _updateObject(event, formData) {
     formData = foundry.utils.expandObject(formData);
@@ -2098,8 +2098,8 @@ export class ItemSheetPF extends ItemSheet {
   /**
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
+   * @protected
    * @param {JQuery.ClickEvent<HTMLElement>} event - The click event on the item
-   * @private
    */
   async _onActionSummary(event) {
     event.preventDefault();
@@ -2542,7 +2542,7 @@ export class ItemSheetPF extends ItemSheet {
    *
    * @internal
    * @param {Event} event
-   * @returns
+   * @returns {Promise<void>}
    */
   async _onCardNoteControl(event) {
     event.preventDefault();

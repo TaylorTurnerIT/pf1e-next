@@ -72,7 +72,6 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @override
    * @param {object} options
-   * @returns {object}
    */
   async _prepareContext(options) {
     await super._prepareContext(options);
@@ -159,7 +158,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {MigrationState} [state] - Existing state tracker if any
    * @param {string} [label] - Label associated with the tracker
    * @param {object} [dialogOptions={}] - Dialog options
-   * @returns {MigrationDialog} - Active state tracker
+   * @returns {Promise<MigrationDialog>} - Active state tracker
    */
   static async initialize(state, label, dialogOptions = {}) {
     state ??= new MigrationState(label);

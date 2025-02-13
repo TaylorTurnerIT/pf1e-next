@@ -88,7 +88,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * @param {object} context - Context data
    * @param {ItemAction} context.parent Parent action to add the conditional to.
    * @throws {Error} - If no valid parent is defined.
-   * @returns {ItemConditional[]} - Created conditionals
+   * @returns {Proimise<ItemConditional[]>} - Created conditionals
    */
   static async create(data, context = {}) {
     const { parent } = context;
@@ -261,7 +261,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * @param {object} data - Creation data
    * @param {object} context - Context data
    * @param {ItemConditional} context.parent - Parent conditional
-   * @returns {ItemConditionalModifier[]} - Created modifiers
+   * @returns {Promise<ItemConditionalModifier[]>} - Created modifiers
    */
   static async create(data, context = {}) {
     const { parent } = context;
@@ -288,7 +288,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    *
    * @param {object} updateData
    * @param {object} [options]
-   * @returns {ItemAction} - Updated action
+   * @returns {Promise<ItemAction>} - Updated action
    */
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
@@ -302,7 +302,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /**
    * Delete this individual modifier.
    *
-   * @returns {ItemAction} - Updated action
+   * @returns {Promise<ItemAction>} - Updated action
    */
   async delete() {
     const modifiers = this.parent.toObject().modifiers ?? [];

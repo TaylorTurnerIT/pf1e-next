@@ -483,7 +483,7 @@ export class ActorVehiclePF extends ActorPF {
    * @param {object} [options={}] Additional options
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
    * @param {TokenDocument} [options.token] Relevant token if any.
-   * @returns {ChatMessage|undefined} - Created message
+   * @returns {Promise<ChatMessage|undefined>} - Created message
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
     if (!this.isOwner) {

@@ -687,7 +687,7 @@ export class ItemPF extends ItemBasePF {
    * @param {boolean} [options.body] - Include main description body if such exists.
    * @param {boolean} [options.identified] - Enforce identified description retrieval
    * @param {boolean} [options.isolated] - Passed to {@link getDescriptionData}
-   * @returns {string} - Full description.
+   * @returns {Promise<string>} - Full description.
    */
 
   async getDescription({
@@ -712,7 +712,7 @@ export class ItemPF extends ItemBasePF {
    * @param {object} options - Additional options
    * @param {object} [options.rollData] - Roll data instance
    * @param {boolean} [options.isolated] - Include extra data to reflect it not being so easily available in context.
-   * @returns {object} - Description context data
+   * @returns {Promise<object>} - Description context data
    */
   async getDescriptionData({ rollData, isolated = false } = {}) {
     const context = {};
@@ -1099,7 +1099,7 @@ export class ItemPF extends ItemBasePF {
    * @param {string} category - The category of script calls to call.
    * @param {Record<string, *>} [extraParams={}] - A dictionary of extra parameters to pass as variables for use in the script.
    * @param {object} [shared={}] - Shared data object
-   * @returns {Promise.<object>} The shared object between calls which may have been given data.
+   * @returns {Promise<object>} The shared object between calls which may have been given data.
    */
   async executeScriptCalls(category, extraParams = {}, shared = {}) {
     /** @type {pf1.components.ItemScriptCall[]} */
@@ -1421,7 +1421,7 @@ export class ItemPF extends ItemBasePF {
    *
    * @param {object} options - Additional options
    * @param {object} options.rollData - Roll data
-   * @returns {object} - Active Effect creation data
+   * @returns {Promise<object>} - Active Effect creation data
    */
   // eslint-disable-next-line no-unused-vars
   async getRawEffectData({ rollData } = {}) {
@@ -1576,7 +1576,7 @@ export class ItemPF extends ItemBasePF {
    *                                      defaults to {@link ItemPF.defaultAction}
    * @param {object} [options.rollData] - Defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
    * @param {boolean} [options.interactive=false]
-   * @returns {ChatData} The chat data for this item (+action)
+   * @returns {Promise<ChatData>} The chat data for this item (+action)
    */
   async getChatData({ chatcard = false, actionId = null, rollData, extended = false, interactive = false } = {}) {
     /** @type {ChatData} */
@@ -2005,7 +2005,7 @@ export class ItemPF extends ItemBasePF {
    * @internal
    * @param {string} type - The type of link.
    * @param {Item} item - The target item to link to.
-   * @returns {boolean} Whether a link to the item is possible here.
+   * @returns {Promise<boolean>} Whether a link to the item is possible here.
    */
   async _canCreateItemLink(type, item) {
     if (!(item instanceof Item)) throw new Error("Item must be instance of Item document");
@@ -2135,7 +2135,7 @@ export class ItemPF extends ItemBasePF {
    * @param {"children"|"charges"|"supplement"|"classAssociations"} type - The type of link.
    * @param {Item} item - The target item to link into this.
    * @param {object} [extraData] - Additional data to store int he link
-   * @returns {boolean} - Whether a link was created.
+   * @returns {Promise<boolean>} - Whether a link was created.
    */
   async createItemLink(type, item, extraData) {
     if (!(await this._canCreateItemLink(type, item))) {
@@ -2182,7 +2182,7 @@ export class ItemPF extends ItemBasePF {
    * @param {object} [options={}] - Additional options
    * @param {Set} [options._results] - Internal use only.
    * @param {boolean} [options.recursive=false] - Retrieved linked items recursively.
-   * @returns {Item[]|object[]} - Linked items, or objects with linked items and additional data
+   * @returns {Promise<Item[]|object[]>} - Linked items, or objects with linked items and additional data
    */
   async getLinkedItems(type, includeLinkData = false, { recursive = false, _results } = {}) {
     const items = this.system.links?.[type];
@@ -2250,7 +2250,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Get all items linked by any means.
    *
-   * @returns {Item[]} - Linked items
+   * @returns {Promise<Item[]>} - Linked items
    */
   async getAllLinkedItems() {
     const result = [];

@@ -534,7 +534,7 @@ export class ItemSpellPF extends ItemPF {
    * @param {"wand"|"scroll"|"potion"} type - Consumable type
    * @param {object} [options] - Additional options
    * @param {string} [options.spellType="arcane"] - Spell type
-   * @returns {object|null} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
+   * @returns {Promise<object|null>} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
    */
   static async toConsumable(origData, type, { spellType = "arcane" } = {}) {
     const isWand = type === "wand",

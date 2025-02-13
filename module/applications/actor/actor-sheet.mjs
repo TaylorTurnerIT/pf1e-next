@@ -1250,7 +1250,7 @@ export class ActorSheetPF extends ActorSheet {
   }
 
   /**
-   * @private
+   * @protected
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
@@ -2937,6 +2937,7 @@ export class ActorSheetPF extends ActorSheet {
   /**
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
+   * @protected
    * @param {JQuery<HTMLElement>} elem - The element to open. Likely will have the `item` class in CSS.
    * @param {boolean} [instant=false] - Whether to instantly show the expansion (true), or animate it (false)
    */

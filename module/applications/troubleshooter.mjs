@@ -38,8 +38,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     return {

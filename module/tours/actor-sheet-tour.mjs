@@ -25,14 +25,14 @@ export class PF1ActorSheetTour extends PF1Tour {
     return sheet;
   }
 
-  /* @override */
+  /** @override */
   async start() {
     ui.sidebar.tabs.compendium.activate();
 
     await super.start();
   }
 
-  /* @override */
+  /** @override */
   async previous() {
     switch (this.previousStep?.id) {
       // Returning to the Compendium tab after opening the compendium
@@ -65,7 +65,7 @@ export class PF1ActorSheetTour extends PF1Tour {
     super.exit();
   }
 
-  /* @override */
+  /** @override */
   async _preStep() {
     // Based on the current step index we'll know if the character sheet needs to be opened
     // From HIGHLIGHT_SHEET onwards we'll be overseeing the character sheet

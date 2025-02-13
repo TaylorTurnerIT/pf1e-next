@@ -138,7 +138,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
   }
 
   /**
-   * @private
+   * @protected
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.

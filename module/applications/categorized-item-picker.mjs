@@ -77,8 +77,7 @@ export class Widget_CategorizedItemPicker extends HandlebarsApplicationMixin(App
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     const categories = [];

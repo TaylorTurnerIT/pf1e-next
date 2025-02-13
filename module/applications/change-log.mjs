@@ -58,7 +58,6 @@ export class ChangeLogWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @inheritDoc
    * @internal
-   * @async
    */
   async _prepareContext() {
     const context = {};

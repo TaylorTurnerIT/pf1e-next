@@ -269,11 +269,9 @@ export class HealthConfig extends AbstractSettingsApplication {
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @internal
+   * @override
+   * @protected
    * @param {string} partId
-   * @param {ApplicationRenderContext} context
-   * @returns {Promise<ApplicationRenderContext>}
    */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);

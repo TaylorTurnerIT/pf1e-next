@@ -95,8 +95,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     const types = pf1.registry.damageTypes
@@ -143,7 +142,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * @param formConfig
    * @param event
    * @override
-   * @internal
+   * @protected
    * @this {DamageTypeSelector}
    * @returns {Promise<void>}
    */

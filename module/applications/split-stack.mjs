@@ -20,7 +20,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
    * @param {number} [options.step] - Value stepping.
    * @param {string[]} [options.css] - Optional CSS selectors to add to the dialog.
    * @param {object} dialogOptions - Additional options to pass to DialogV2
-   * @returns {number[]|null} - Number tuple, to keep and to split values. Null if cancelled.
+   * @returns {Promise<number[]|null>} - Number tuple, to keep and to split values. Null if cancelled.
    */
   static async wait({ title, initial = 1, step = 1, total, css = [] } = {}, dialogOptions = {}) {
     // Can't split

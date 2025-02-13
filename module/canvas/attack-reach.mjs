@@ -452,7 +452,6 @@ export const clearHighlight = () => {
 /**
  * Returns a token belonging to either an actor's UUID or a token's UUID
  *
- * @async
  * @param {string} uuid - UUID of an actor or token
  * @returns {Promise<Token|null|undefined>} A Token, if one can be found
  */

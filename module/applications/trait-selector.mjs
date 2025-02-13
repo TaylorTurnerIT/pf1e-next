@@ -103,8 +103,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;

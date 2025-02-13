@@ -94,7 +94,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @param {object[]} data - Data to initialize the change(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the change within.
-   * @returns {ItemChange[]} The resulting changes, or an empty array if nothing was created.
+   * @returns {Promise<ItemChange[]>} The resulting changes, or an empty array if nothing was created.
    */
   static async create(data, { parent = null } = {}) {
     if (!Array.isArray(data)) data = [data];

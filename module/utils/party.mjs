@@ -209,7 +209,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    *
    * @internal
    * @param {object} config - Rest configuration
-   * @returns {boolean|void} - False if cancelled, nothing otherwise.
+   * @returns {Promise<boolean|void>} - False if cancelled, nothing otherwise.
    */
   static async _performRest(config) {
     if (Hooks.call("pf1PrePartyRest", config) === false) return false;

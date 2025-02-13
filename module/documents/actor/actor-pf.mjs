@@ -2213,7 +2213,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @internal
    * @param {string} [sizeKey] - Size key to update to. If not provided, will use actor's current size.
-   * @returns {Promise<TokenDocument[]>|null} - Updated token documents, or null if no update was performed.
+   * @returns {Promise<TokenDocument[]|null>} - Updated token documents, or null if no update was performed.
    * @throws {Error} - On invalid parameters
    */
   async _updateTokenSize(sizeKey = undefined) {
@@ -3237,7 +3237,7 @@ export class ActorPF extends ActorBasePF {
    * @param {object} [options={}] Additional options
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
    * @param {TokenDocument} [options.token] Relevant token if any.
-   * @returns {ChatMessage|undefined} - Created message
+   * @returns {Promise<ChatMessage|undefined>} - Created message
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
     if (!this.isOwner) {
@@ -3383,7 +3383,7 @@ export class ActorPF extends ActorBasePF {
    *
    * @param {boolean} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object} [aeData] - Extra data to add to the AE if it's being enabled
-   * @returns {object} Condition ID to boolean mapping of actual updates.
+   * @returns {Promise<object>} Condition ID to boolean mapping of actual updates.
    */
   async toggleCondition(conditionId, aeData) {
     let active = !this.statuses.has(conditionId);
@@ -3407,7 +3407,7 @@ export class ActorPF extends ActorBasePF {
    * @param {string} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object|boolean} enabled - Whether to enable (true) the condition, or disable (false) it. Or object for merging into the active effect as part of enabling.
    * @param {object} [context] Update context
-   * @returns {object} Condition ID to boolean mapping of actual updates.
+   * @returns {Promise<object>} Condition ID to boolean mapping of actual updates.
    */
   async setCondition(conditionId, enabled, context) {
     if (typeof enabled !== "boolean" && foundry.utils.getType(enabled) !== "Object")

@@ -8,7 +8,7 @@ export class TokenPF extends Token {
    * @param {boolean} [options.active] - Force active state
    * @param {boolean} [options.overlay=false] - Overlay effect
    * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
-   * @returns {boolean} - was it applied or removed
+   * @returns {Promise<boolean>} - was it applied or removed
    */
   async toggleEffect(effect, { active, overlay = false, interaction = true } = {}) {
     const effectId = typeof effect === "string" ? effect : effect?.id;

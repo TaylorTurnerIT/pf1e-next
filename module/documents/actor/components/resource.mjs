@@ -15,7 +15,7 @@ export class Resource {
 
   /**
    * @param {number} value Value to add to the charges.
-   * @returns {Promise} Update promise
+   * @returns {Promise<Item>} Update promise
    */
   async add(value) {
     return this.item.addCharges(value);

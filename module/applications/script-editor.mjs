@@ -86,8 +86,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     return {

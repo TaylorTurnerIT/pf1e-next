@@ -121,7 +121,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
   }
 
   /**
-   * @private
+   * @protected
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.

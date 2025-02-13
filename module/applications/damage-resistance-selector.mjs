@@ -129,8 +129,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _preparePartContext(partId, context, options) {
     const rv = await super._preparePartContext(partId, context, options);
@@ -195,7 +194,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @param formConfig
    * @param event
    * @override
-   * @internal
+   * @protected
    * @this {EntrySelector}
    * @returns {Promise<void>}
    */

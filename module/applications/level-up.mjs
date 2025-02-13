@@ -699,7 +699,7 @@ export class LevelUpForm extends FormApplication {
   }
 
   /**
-   * @internal
+   * @protected
    * @override
    */
   async close(options) {
@@ -745,7 +745,7 @@ export class LevelUpForm extends FormApplication {
    * @internal
    * @param {string} type
    * @param {string} formula
-   * @returns {RollPF}
+   * @returns {Promise<pf1.dice.RollPF>}
    */
   async _getHealthRoll(type, formula) {
     const roll = await Roll.defaultImplementation.safeRoll(formula);

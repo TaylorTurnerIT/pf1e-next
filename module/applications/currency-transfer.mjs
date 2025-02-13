@@ -145,10 +145,6 @@ export class CurrencyTransfer extends FormApplication {
     form.querySelector(".currency-total .form-fields label").textContent = Math.round(value * 100) / 100 + " gp";
   }
 
-  async close(...args) {
-    super.close(...args);
-  }
-
   static _failed(i18nKey) {
     return void ui.notifications.error(
       game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey)
@@ -189,7 +185,7 @@ export class CurrencyTransfer extends FormApplication {
    * @param {boolean} sourceAlt Use alt currency on source
    * @param {boolean} destAlt Use alt currency on destination
    * @param {number} [allowConversion=false] Attempts to make change with sourceDoc's currency limit
-   * @returns {boolean|object} false if failed, object containing amount transferred on success
+   * @returns {Promise<boolean|object>} false if failed, object containing amount transferred on success
    */
   static async transfer(sourceDoc, destDoc, amount, sourceAlt = false, destAlt = false, allowConversion = false) {
     if ((!sourceDoc && !game.user.isGM) || !destDoc || !amount) return false;

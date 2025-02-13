@@ -50,7 +50,7 @@ export class RollPF extends Roll {
    * @param {object} [options] - Additional options
    * @param {boolean} [options.suppressError] - If true, no error will be printed
    * @param {object} [evalOpts] - Options to pass to Roll.evaluate()
-   * @returns {RollPF} - Evaluated roll
+   * @returns {pf1.dice.RollPF} - Evaluated roll
    */
   static safeRollSync(formula, rollData = {}, context, { suppressError = false } = {}, evalOpts = {}) {
     let roll;

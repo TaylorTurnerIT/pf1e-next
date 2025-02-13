@@ -75,7 +75,7 @@ export class BaseCharacterPF extends ActorPF {
    *
    * Produces scrolling text for health changes.
    *
-   * @param {object} deltas
+   * @param {Promise<object>} deltas
    */
   async _onDeltaUpdates(deltas) {
     if (!deltas) return;

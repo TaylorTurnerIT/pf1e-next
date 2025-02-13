@@ -93,8 +93,7 @@ export class EntrySelector extends AbstractListSelector {
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _preparePartContext(partId, context, options) {
     let rv = await super._preparePartContext(partId, context, options);
@@ -149,8 +148,7 @@ export class EntrySelector extends AbstractListSelector {
    * @param formConfig
    * @param event
    * @override
-   * @internal
-   * @override
+   * @protected
    * @this {EntrySelector}
    * @returns {Promise<void>}
    */

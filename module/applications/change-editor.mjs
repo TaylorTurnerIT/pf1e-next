@@ -118,8 +118,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     const change = this.change,

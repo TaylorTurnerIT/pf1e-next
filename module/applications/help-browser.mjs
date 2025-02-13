@@ -84,8 +84,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     return {

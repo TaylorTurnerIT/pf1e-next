@@ -917,7 +917,6 @@ export class ActionUse {
       /**
        * Visually roll dice
        *
-       * @async
        * @param {PoolTerm[]} pools - An array of PoolTerms to be rolled together
        * @returns {Promise} A Promise that is resolved when all rolls have been displayed
        */
@@ -1180,7 +1179,7 @@ export class ActionUse {
    * @param {Array<string>} notes - Notes
    * @param {string} title - Notes section title
    * @param {string} css - CSS selectors
-   * @returns {string} - Enriched HTML as text
+   * @returns {Promise<string>} - Enriched HTML as text
    */
   async enrichNotes(notes, title, css) {
     if (notes.length === 0) return;
@@ -1519,7 +1518,7 @@ export class ActionUse {
    * - Does not account for size difference between target and attacker.
    *
    * @param {D20RollPF} attack - Attack roll
-   * @returns {RollPF} - Defense DC
+   * @returns {pf1.dice.RollPF} - Defense DC
    */
   getDefenseDC(attack) {
     const parts = this._getDefenseDCParts(attack);

@@ -68,8 +68,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
 
   /**
    * @inheritDoc
-   * @internal
-   * @async
+   * @protected
    */
   async _prepareContext() {
     const usedPoints = this.spentPoints;

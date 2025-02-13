@@ -209,7 +209,7 @@ export class ItemBuffPF extends ItemPF {
    * @param {object} [options] - Additional options
    * @param {boolean} [options.interactive=false]
    * @param {object} [options.rollData] - Roll data
-   * @returns {number|null} Duration in seconds or null if if it has no duration.
+   * @returns {Promise<number|null>} Duration in seconds or null if if it has no duration.
    */
   async getDuration({ rollData, interactive = false } = {}) {
     const duration = this.system.duration ?? {};
@@ -223,7 +223,7 @@ export class ItemBuffPF extends ItemPF {
     if (units === "turn") {
       seconds = CONFIG.time.roundTime;
     } else {
-      if (!formula) return;
+      if (!formula) return null;
       rollData ??= this.getRollData();
       // TODO: Make this roll somehow known
       const droll = await RollPF.safeRoll(formula, rollData, undefined, undefined, { allowInteractive: interactive });

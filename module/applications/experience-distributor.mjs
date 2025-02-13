@@ -138,7 +138,6 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
    *
    * @param {DragEvent} event - The originating DragEvent
    * @protected
-   * @async
    * @override
    */
   async _onDrop(event) {
@@ -222,7 +221,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
    * @internal
    * @this {ExperienceDistributor} - XP distributor instance rather than the class.
    * @param {boolean} splitEvenly - Should XP be split evenly?
-   * @returns {void}
+   * @returns {Promise<void>}
    */
   async _giveExperience(splitEvenly = false) {
     const total = this.totalExperience;
@@ -231,11 +230,11 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
     const characters = this.characters.filter((o) => o.selected);
 
     if (characters.length == 0) {
-      return ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoRecipients", { localize: true });
+      return void ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoRecipients", { localize: true });
     }
 
     if (!(value > 0)) {
-      return ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoReward", { localize: true });
+      return void ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoReward", { localize: true });
     }
 
     if (splitEvenly)

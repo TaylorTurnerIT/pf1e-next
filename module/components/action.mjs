@@ -450,7 +450,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} context - An object containing update context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the action within.
    * @throws {Error} - If the action has no parent
-   * @returns {ItemAction[]} - The resulting actions
+   * @returns {Promise<ItemAction[]>} - The resulting actions
    */
   static async create(data, context = {}) {
     const { parent, ...updateContext } = context;
@@ -1045,7 +1045,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Delete this action
    *
-   * @returns {Item} - Updated parent item document.
+   * @returns {Promise<Item>} - Updated parent item document.
    */
   async delete() {
     const actions = this.item.toObject().system.actions;
@@ -1324,7 +1324,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {string} [options.bonus] - Additional attack bonus
    * @param {boolean} [options.primary=true] - Treat as primary natural attack
    * @param {pf1.components.ItemChange[]} [options.extraChanges] - Additional changes
-   * @returns {D20RollPF}
+   * @returns {Promise<D20RollPF>}
    */
   async rollAttack({ data = null, extraParts = [], extraChanges = [], bonus = null, primary = true, ...options } = {}) {
     if (typeof options.primaryAttack === "boolean") {
