@@ -252,26 +252,26 @@ export function createInlineFormula(match, rollData, _options) {
   const rollCls = Roll.defaultImplementation;
 
   // Extract components of the matched command
-  const pFormula = rollCls.replaceFormulaData(formula.trim() || "0", rollData || {});
+  const resolvedFormula = rollCls.replaceFormulaData(formula.trim() || "0", rollData || {});
 
   let pLabel;
   if (!label) {
     /** @type {RollPF} */
-    const roll = new rollCls(pFormula);
+    const roll = new rollCls(resolvedFormula);
     if (roll.isDeterministic) {
       roll.evaluateSync();
       pLabel = roll.total;
     } else {
-      pLabel = pf1.utils.formula.simplify(pFormula);
+      pLabel = pf1.utils.formula.simplify(resolvedFormula);
     }
   }
 
   // Construct the roll element
   const a = document.createElement("a");
   a.classList.add("inline-preroll", "inline-formula");
-  a.dataset.formula = formula;
-  a.dataset.tooltip = pFormula;
-  a.innerHTML = `<i class="fas fa-dice-d20"></i>${label || pLabel || pFormula}`;
+  a.dataset.formula = resolvedFormula;
+  a.dataset.tooltip = formula;
+  a.innerHTML = `<i class="fas fa-dice-d20"></i>${label || pLabel || resolvedFormula}`;
 
   return a;
 }
