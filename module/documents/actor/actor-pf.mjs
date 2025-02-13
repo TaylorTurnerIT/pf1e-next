@@ -1206,6 +1206,7 @@ export class ActorPF extends ActorBasePF {
     if (natReach.reach < 0) natReach.reach = 0;
 
     // Prepare specific derived data
+    // Final weight, ability modifiers, etc.
     this.prepareSpecificDerivedData();
 
     // Prepare CMB total

@@ -138,12 +138,12 @@ export class ItemContainerPF extends ItemPhysicalPF {
    * @inheritDoc
    */
   _prepareDependentData(final = false) {
-    super._prepareDependentData(final);
-
     // Update dependant data and resources
     for (const item of this.items) {
       item._prepareDependentData(final);
     }
+
+    super._prepareDependentData(final);
   }
 
   /**
@@ -195,6 +195,9 @@ export class ItemContainerPF extends ItemPhysicalPF {
 
     const reductionFlat = weight.reduction?.value ?? 0;
     weight.total += Math.max(0, weight.contents * weightMult - reductionFlat);
+
+    // Apply quantity
+    weight.total *= this.system.quantity || 0;
 
     weight.converted.reduction = pf1.utils.convertWeight(reductionFlat);
     weight.converted.contents = pf1.utils.convertWeight(weight.contents);
