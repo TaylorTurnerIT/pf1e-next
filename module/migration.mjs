@@ -1797,14 +1797,16 @@ function _migrateRaceItemCreatureType(itemData, updateData) {
     updateData["system.-=creatureType"] = null;
   }
 
-  if (itemData.system.subTypes) {
+  if (Array.isArray(itemData.system.subTypes)) {
     const subtypes = [];
-    for (const subType of itemData.system.subTypes) {
-      const lowerCaseKey = subType.charAt(0).toLowerCase() + subType.slice(1).replace(" ", "");
+    const oldTypes = itemData.system.subTypes.flat();
+    for (const subtype of oldTypes) {
+      if (!subtype) continue; // Should not happen
+      const lowerCaseKey = subtype.charAt(0).toLowerCase() + subtype.slice(1).replace(" ", "");
       if (lowerCaseKey in pf1.config.creatureSubtypes) {
         subtypes.push(lowerCaseKey);
       } else {
-        subtypes.push(subType);
+        subtypes.push(subtype);
       }
     }
     if (!itemData.system.creatureSubtypes?.length) updateData["system.creatureSubtypes"] = subtypes;
@@ -3030,8 +3032,9 @@ function _migrateActorSenses(ent, updateData, token) {
   }
 
   for (const id of ["dv", "ts", "ls", "bs", "bse", "sc", "tr"]) {
-    if (typeof oldSenses?.[id] === "number") {
-      updateData[`system.traits.senses.${id}`] = { value: oldSenses[id] || 0 };
+    const sense = oldSenses?.[id];
+    if (foundry.utils.getType(sense) !== "Object") {
+      updateData[`system.traits.senses.${id}`] = { value: sense || 0 };
     }
   }
 }
