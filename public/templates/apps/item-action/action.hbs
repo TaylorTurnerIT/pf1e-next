@@ -29,7 +29,7 @@
 <div class="form-group">
   <label>{{localize "PF1.EnhancementBonusOverride"}}</label>
   <div class="form-fields">
-    <input type="number" min="0" step="1" name="enh.value" value="{{data.enh.value}}" data-dtype="Number" placeholder="{{itemEnh}}">
+    <input type="number" min="0" step="1" name="enh.value" value="{{data.enh.value}}" placeholder="{{itemEnh}}">
   </div>
 </div>
 {{/if}}
@@ -90,7 +90,7 @@
 <div class="form-group">
   <label>{{localize "PF1.SecondaryAttackModifier"}}</label>
   <div class="form-fields">
-    <input type="text" class="formula" name="naturalAttack.secondary.attackBonus" value="{{data.naturalAttack.secondary.attackBonus}}" data-dtype="String" placeholder="{{@root.config.naturalAttacks.secondary.penalty}}">
+    <input type="text" class="formula" name="naturalAttack.secondary.attackBonus" value="{{data.naturalAttack.secondary.attackBonus}}" placeholder="{{@root.config.naturalAttacks.secondary.penalty}}">
   </div>
 </div>
 {{else}}
@@ -164,19 +164,19 @@
   <div class="form-group">
     <label>{{localize 'PF1.ExtraAttacks.Formula.Count'}}</label>
     <div class="form-fields">
-      <input type="text" class="formulaic-attacks formula" name="extraAttacks.formula.count" value="{{data.extraAttacks.formula.count}}" data-dtype="String" placeholder="{{localize "PF1.Formula"}}">
+      <input type="text" class="formulaic-attacks formula" name="extraAttacks.formula.count" value="{{data.extraAttacks.formula.count}}" placeholder="{{localize "PF1.Formula"}}">
     </div>
   </div>
   <div class="form-group">
     <label>{{localize 'PF1.ExtraAttacks.ModifierFormula'}}</label>
     <div class="form-fields">
-      <input type="text" class="formula" name="extraAttacks.formula.bonus" value="{{data.extraAttacks.formula.bonus}}" data-tooltip="PF1.ExtraAttacks.ModifierTooltip" data-dtype="String" placeholder="{{localize "PF1.Formula"}}">
+      <input type="text" class="formula" name="extraAttacks.formula.bonus" value="{{data.extraAttacks.formula.bonus}}" data-tooltip="PF1.ExtraAttacks.ModifierTooltip" placeholder="{{localize "PF1.Formula"}}">
     </div>
   </div>
   <div class="form-group">
     <label>{{localize 'PF1.AttackName'}}</label>
     <div class="form-fields">
-      <input type="text" name="extraAttacks.formula.label" value="{{data.extraAttacks.formula.label}}" data-tooltip="PF1.ExtraAttacks.Formula.LabelTooltip" data-dtype="String" placeholder="{{localize 'PF1.ExtraAttacks.Formula.LabelDefault'}}">
+      <input type="text" name="extraAttacks.formula.label" value="{{data.extraAttacks.formula.label}}" data-tooltip="PF1.ExtraAttacks.Formula.LabelTooltip" placeholder="{{localize 'PF1.ExtraAttacks.Formula.LabelDefault'}}">
     </div>
   </div>
 </div>
@@ -295,21 +295,21 @@
 <div class="form-group">
   <label>{{localize "PF1.Multiplier"}}</label>
   <div class="form-fields">
-    <input type="number" name="powerAttack.multiplier" value="{{data.powerAttack.multiplier}}" data-dtype="Number" placeholder="{{localize "PF1.HeldMult" mult=paMultiplier}}">
+    <input type="number" name="powerAttack.multiplier" value="{{data.powerAttack.multiplier}}" placeholder="{{localize "PF1.HeldMult" mult=paMultiplier}}" min="0">
   </div>
 </div>
 
 <div class="form-group">
   <label>{{localize "PF1.DamageBonus"}}</label>
   <div class="form-fields">
-    <input type="number" name="powerAttack.damageBonus" value="{{data.powerAttack.damageBonus}}" data-dtype="Number">
+    <input type="number" name="powerAttack.damageBonus" value="{{data.powerAttack.damageBonus}}" min="0" step="1">
   </div>
 </div>
 
 <div class="form-group">
   <label>{{localize "PF1.CriticalMultiplier"}}</label>
   <div class="form-fields">
-    <input type="number" name="powerAttack.critMultiplier" value="{{data.powerAttack.critMultiplier}}" data-dtype="Number">
+    <input type="number" name="powerAttack.critMultiplier" value="{{data.powerAttack.critMultiplier}}" min="0" step="1">
   </div>
 </div>
 {{/if}}

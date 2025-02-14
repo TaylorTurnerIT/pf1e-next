@@ -77,7 +77,7 @@
         <div class="form-group spellcasting-class" data-tooltip-extended="spellbook.{{bookId}}.class">
           <h3>{{localize "PF1.SpellcastingClass"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.class" data-dtype="String">
+            <select name="system.attributes.spells.spellbooks.{{bookId}}.class">
               <option value="">{{localize "PF1.None"}}</option>
               {{selectOptions @root.classList selected=spellbook.classId}}
             </select>
@@ -87,7 +87,7 @@
         <div class="form-group spellcasting-ability" data-tooltip-extended="spellbook.{{bookId}}.ability">
           <h3>{{localize "PF1.SpellcastingAbility"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.ability" data-dtype="String">
+            <select name="system.attributes.spells.spellbooks.{{bookId}}.ability">
               {{selectOptions @root.config.abilities selected=spellbook.ability}}
             </select>
           </div>

@@ -29,8 +29,8 @@
           {{! Space }}
           <li data-tooltip="{{localize "PF1.Vehicles.OccupiedSpace"}}: {{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}">
               <label for="squares-{{appId}}">{{localize "PF1.Vehicles.Squares"}}</label>
-              <input id="squares-{{appId}}" name="system.squares" type="number" data-dtype="Number" value="{{system.squares}}" placeholder="{{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}"
-              data-tooltip="{{localize "PF1.Vehicles.Squares"}}">
+              <input id="squares-{{appId}}" name="system.squares" type="number" value="{{system.squares}}" placeholder="{{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}"
+              data-tooltip="{{localize "PF1.Vehicles.Squares"}}" min="1" step="1">
             </span>
           </li>
         </ul>
@@ -38,8 +38,8 @@
           {{! Cost }}
           <li>
             <label for="cost-{{appId}}">{{localize "PF1.CostGP"}}</label>
-            <input id="cost-{{appId}}" name="system.details.cost" type="number" data-dtype="Number" value="{{system.details.cost}}" placeholder="{{localize "PF1.CostGP"}}"
-              data-tooltip="{{localize "PF1.CostGP"}}">
+            <input id="cost-{{appId}}" name="system.details.cost" type="number" value="{{system.details.cost}}" placeholder="{{localize "PF1.CostGP"}}"
+              data-tooltip="{{localize "PF1.CostGP"}}" min="0" step="1">
           </li>
           {{! Material }}
           <li data-tooltip-extended="material">

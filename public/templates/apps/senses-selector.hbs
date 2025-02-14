@@ -9,7 +9,7 @@
   <div class="form-group">
     <label for="senses-ll-enabled-{{actor.id}}">{{localize "TOKEN.VisionLowLight"}}</label>
     <div class="form-fields">
-      <input id="senses-ll-enabled-{{actor.id}}" type="checkbox" name="system.traits.senses.ll.enabled" data-dtype="Boolean" {{checked senses.ll.enabled}}>
+      <input id="senses-ll-enabled-{{actor.id}}" type="checkbox" name="system.traits.senses.ll.enabled" {{checked senses.ll.enabled}}>
     </div>
   </div>
 
@@ -18,9 +18,9 @@
     <label>{{localize "TOKEN.VisionLowLightMultiplier"}}</label>
     <div class="form-fields">
       <label for="senses-ll-multiplier-dim-{{actor.id}}" class="header">{{localize "LIGHT.FIELDS.dim.label"}}</label>
-      <input id="senses-ll-multiplier-dim-{{actor.id}}" type="number" data-dtype="Number" name="system.traits.senses.ll.multiplier.dim" value="{{senses.ll.multiplier.dim}}" min="0" placeholder="2">
+      <input id="senses-ll-multiplier-dim-{{actor.id}}" type="number" name="system.traits.senses.ll.multiplier.dim" value="{{senses.ll.multiplier.dim}}" min="0" placeholder="2">
       <label for="senses-ll-multiplier-bright-{{actor.id}}" class="header">{{localize "LIGHT.FIELDS.bright.label"}}</label>
-      <input id="senses-ll-multiplier-bright-{{actor.id}}" type="number" data-dtype="Number" name="system.traits.senses.ll.multiplier.bright" value="{{senses.ll.multiplier.bright}}" min="0" placeholder="2">
+      <input id="senses-ll-multiplier-bright-{{actor.id}}" type="number" name="system.traits.senses.ll.multiplier.bright" value="{{senses.ll.multiplier.bright}}" min="0" placeholder="2">
     </div>
   </div>
 
@@ -28,7 +28,7 @@
   <div class="form-group">
     <label for="senses-darkvision-{{actor.id}}">{{localize "PF1.Sense.darkvision"}} <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-darkvision-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.dv.value" value="{{senses.dv.value}}" placeholder="0">
+      <input id="senses-darkvision-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.dv.value" value="{{senses.dv.value}}" placeholder="0">
     </div>
   </div>
 
@@ -36,7 +36,7 @@
   <div class="form-group">
     <label for="senses-tremorsense-{{actor.id}}">{{localize "PF1.Sense.tremorsense"}} <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-tremorsense-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.ts.value" value="{{senses.ts.value}}"  placeholder="0">
+      <input id="senses-tremorsense-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.ts.value" value="{{senses.ts.value}}"  placeholder="0">
     </div>
   </div>
 
@@ -44,7 +44,7 @@
   <div class="form-group">
     <label for="senses-blindsense-{{actor.id}}">{{localize "PF1.Sense.blindsense"}} <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-blindsense-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.bse.value" value="{{senses.bse.value}}" placeholder="0">
+      <input id="senses-blindsense-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.bse.value" value="{{senses.bse.value}}" placeholder="0">
     </div>
   </div>
 
@@ -52,7 +52,7 @@
   <div class="form-group">
     <label for="senses-blindsight-{{actor.id}}">{{localize "PF1.Sense.blindsight"}} <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-blindsight-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.bs.value" value="{{senses.bs.value}}" placeholder="0">
+      <input id="senses-blindsight-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.bs.value" value="{{senses.bs.value}}" placeholder="0">
     </div>
   </div>
 
@@ -60,7 +60,7 @@
   <div class="form-group">
     <label for="senses-scent-{{actor.id}}">{{localize "PF1.Sense.scent"}}* <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-scent-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.sc.value" value="{{senses.sc.value}}" placeholder="0">
+      <input id="senses-scent-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.sc.value" value="{{senses.sc.value}}" placeholder="0">
     </div>
   </div>
 
@@ -68,7 +68,7 @@
   <div class="form-group">
     <label for="senses-see-invis-{{actor.id}}">{{localize "PF1.Sense.seeInvis"}}</label>
     <div class="form-fields">
-      <input id="senses-see-invis-{{actor.id}}" type="checkbox" data-dtype="Boolean" name="system.traits.senses.si" {{checked senses.si}}>
+      <input id="senses-see-invis-{{actor.id}}" type="checkbox" name="system.traits.senses.si" {{checked senses.si}}>
     </div>
   </div>
 
@@ -76,7 +76,7 @@
   <div class="form-group">
     <label for="senses-trueseeing-{{actor.id}}">{{localize "PF1.Sense.trueseeing"}} <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-trueseeing-{{actor.id}}" type="number" data-dtype="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.tr.value" value="{{senses.tr.value}}" placeholder="0">
+      <input id="senses-trueseeing-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.tr.value" value="{{senses.tr.value}}" placeholder="0">
     </div>
   </div>
 
@@ -84,7 +84,7 @@
   <div class="form-group">
     <label for="senses-see-in-dark-{{actor.id}}">{{localize "PF1.Sense.seeInDark"}}*</label>
     <div class="form-fields">
-      <input id="senses-see-in-dark-{{actor.id}}" type="checkbox" data-dtype="Boolean" name="system.traits.senses.sid" {{checked senses.sid}}>
+      <input id="senses-see-in-dark-{{actor.id}}" type="checkbox" name="system.traits.senses.sid" {{checked senses.sid}}>
     </div>
   </div>
 
@@ -92,7 +92,7 @@
   <div class="form-group">
     <label for="senses-lifesense-{{actor.id}}">{{localize "PF1.Sense.lifesense"}} <span class="units">({{gridUnits}})</span></label>
     <div class="form-fields">
-      <input id="senses-lifesense-{{actor.id}}" type="number" data-dtype="Number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.ls.value" value="{{senses.ls.value}}" placeholder="0">
+      <input id="senses-lifesense-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.ls.value" value="{{senses.ls.value}}" placeholder="0">
     </div>
   </div>
 
@@ -100,7 +100,7 @@
   <div class="form-group">
     <label for="senses-custom-{{actor.id}}">{{localize "PF1.Custom"}}</label>
     <div class="form-fields">
-      <input id="senses-custom-{{actor.id}}" type="text" data-dtype="String" name="system.traits.senses.custom" value="{{senses.custom}}">
+      <input id="senses-custom-{{actor.id}}" type="text" name="system.traits.senses.custom" value="{{senses.custom}}">
     </div>
   </div>
 

@@ -80,7 +80,7 @@
     <label>{{localize "PF1.Conditionals"}}</label>
     {{#each conditionals}}
     <label class="checkbox">
-      <input type="checkbox" data-dtype="Boolean" name="conditionals.{{conditional.id}}" class="conditional" {{checked enabled}}> {{conditional.name}}
+      <input type="checkbox" name="conditionals.{{conditional.id}}" class="conditional" {{checked enabled}}> {{conditional.name}}
     </label>
     {{/each}}
   </div>
@@ -117,28 +117,28 @@
   <div class="form-group">
     <label>{{localize "PF1.CasterLevelOffset"}}</label>
     <div class="form-fields">
-      <input class="attribute" type="number" data-dtype="Number" value="{{attributes.cl-offset}}" name="cl-offset">
+      <input class="attribute" type="number" value="{{attributes.cl-offset}}" name="cl-offset" step="1">
     </div>
   </div>
 
   <div class="form-group">
     <label>{{localize "PF1.SpellLevelOffset"}}</label>
     <div class="form-fields">
-      <input class="attribute" type="number" data-dtype="Number" value="{{attributes.sl-offset}}" name="sl-offset">
+      <input class="attribute" type="number" value="{{attributes.sl-offset}}" name="sl-offset" step="1">
     </div>
   </div>
 
   <div class="form-group">
     <label>{{localize "PF1.ConcentrationCheck"}}</label>
     <div class="form-fields">
-      <input type="checkbox" data-dtype="Boolean" name="concentration" {{checked flags.concentration}}>
+      <input type="checkbox" name="concentration" {{checked flags.concentration}}>
     </div>
   </div>
 
   <div class="form-group">
     <label>{{localize "PF1.CasterLevelCheck"}}</label>
     <div class="form-fields">
-      <input type="checkbox" data-dtype="Boolean" name="cl-check" {{checked flags.cl-check}}>
+      <input type="checkbox" name="cl-check" {{checked flags.cl-check}}>
     </div>
   </div>
   {{/if}}

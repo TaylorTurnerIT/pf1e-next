@@ -161,7 +161,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ArmorClass"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.value" value="{{system.armor.value}}" data-dtype="Number">
+          <input type="number" name="system.armor.value" value="{{system.armor.value}}" min="0" step="1">
         </div>
       </div>
 
@@ -170,7 +170,7 @@
       <div class="form-group">
         <label>{{localize "PF1.EnhancementBonus"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.enh" value="{{system.armor.enh}}" data-dtype="Number">
+          <input type="number" name="system.armor.enh" value="{{system.armor.enh}}" min="0" step="1">
         </div>
       </div>
       {{/unless}}
@@ -179,7 +179,7 @@
       <div class="form-group">
         <label>{{localize "PF1.MaxDexterityModifier"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.dex" value="{{system.armor.dex}}" placeholder="{{localize "PF1.Unlimited"}}" data-dtype="Number">
+          <input type="number" name="system.armor.dex" value="{{system.armor.dex}}" placeholder="{{localize "PF1.Unlimited"}}" step="1">
         </div>
       </div>
 
@@ -187,7 +187,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ArmorCheckPenalty"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.acp" value="{{system.armor.acp}}" data-dtype="Number" placeholder="0">
+          <input type="number" name="system.armor.acp" value="{{system.armor.acp}}" placeholder="0" min="0" step="1">
         </div>
       </div>
 
@@ -195,7 +195,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ArcaneSpellFailure"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.spellFailure" value="{{system.spellFailure}}" data-dtype="Number" placeholder="0">
+          <input type="number" name="system.spellFailure" value="{{system.spellFailure}}" placeholder="0" min="0" step="1">
         </div>
       </div>
 

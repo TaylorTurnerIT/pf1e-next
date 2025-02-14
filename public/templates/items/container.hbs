@@ -123,7 +123,7 @@
             <li class="denomination {{@key}}" data-denomination="{{@key}}">
               <label>{{this}}</label>
               <input type="text" class="select-on-click" name="system.currency.{{@key}}"
-                value="{{#if (lookup @root.system.currency k)}}{{lookup @root.system.currency @key}}{{/if}}" data-dtype="String" placeholder="0">
+                value="{{#if (lookup @root.system.currency k)}}{{lookup @root.system.currency @key}}{{/if}}" placeholder="0">
               <a class="convert-currency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.ConvertCurrency">
                 <i class="fas fa-long-arrow-alt-left" inert></i></a>
             </li>

@@ -2,7 +2,7 @@
 <div class="form-group associated-class">
 	<label>{{localize "PF1.AssociatedClass"}}</label>
   <div class="form-fields">
-    <select data-dtype="String" name="system.class" {{#if @root.hasClassLink}}data-tooltip="@class.level : {{@root.rollData.class.level}}"{{/if}}>
+    <select name="system.class" {{#if @root.hasClassLink}}data-tooltip="@class.level : {{@root.rollData.class.level}}"{{/if}}>
       <option value="">{{localize "PF1.NonApplicable"}}</option>
       {{selectOptions @root.classes selected=@root.system.class}}
     </select>

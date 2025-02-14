@@ -23,7 +23,7 @@
         {{/if}}
         <td>
           <input type="number" class="textarea" data-index="amount" value={{entry.amount}}
-                 data-dtype={{@root.dtypes.[0]}} name="{{index}}-amount">
+            data-dtype={{@root.dtypes.[0]}} name="{{index}}-amount">
         </td>
         <td>
           <select data-index="types0" data-dtype={{@root.dtypes.[1]}} name="{{index}}-types0">
@@ -61,7 +61,6 @@
 
   <div class="form-group stacked">
     <label for="resistance-custom-{{id}}-{{document.id}}">{{localize "PF1.Special"}}</label>
-    <input id="resistance-custom-{{id}}-{{document.id}}" type="text" name="custom" value="{{@root.custom}}"
-           data-dtype="String">
+    <input id="resistance-custom-{{id}}-{{document.id}}" type="text" name="custom" value="{{@root.custom}}">
   </div>
 </section>

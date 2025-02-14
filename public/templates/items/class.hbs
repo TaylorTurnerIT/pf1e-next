@@ -102,7 +102,7 @@
         <label>{{#if isMythicPath}}{{localize "PF1.HealthPerTier"}}{{else}}{{localize "PF1.HitDie"}}{{/if}}</label>
         <div class="form-fields">
           {{#if isMythicPath}}
-          <input type="number" name="system.hd" value="{{system.hd}}" data-dtype="Number">
+          <input type="number" name="system.hd" value="{{system.hd}}" min="0" step="1">
           {{else}}
           <select name="system.hd" data-dtype="Number">
             {{selectOptions @root.hitDieSizes selected=system.hd}}
@@ -116,7 +116,7 @@
       <div class="form-group">
         <label>{{localize "PF1.CustomHitDice"}}</label>
         <div class="form-fields">
-          <input type="text" class="formula" name="system.customHD" value="{{system.customHD}}" data-dtype="String" placeholder="{{localize "PF1.CustomHitDiceHint"}}">
+          <input type="text" class="formula" name="system.customHD" value="{{system.customHD}}" placeholder="{{localize "PF1.CustomHitDiceHint"}}">
         </div>
       </div>
       {{/unless}}
@@ -250,7 +250,7 @@
 
       <div class="form-group spellcasting-cantrips">
         <label class="checkbox">
-          <input type="checkbox" name="system.casting.cantrips" data-dtype="Boolean" {{checked system.casting.cantrips}}>
+          <input type="checkbox" name="system.casting.cantrips" {{checked system.casting.cantrips}}>
           {{localize "PF1.HasCantrips"}}
         </label>
       </div>
@@ -272,12 +272,12 @@
       {{#each system.fc as |fc id|}}
       <div class="form-group" data-tooltip="@classes.{{@root.system.tag}}.fc.{{id}}.value : {{fc.value}}">
         <label>{{fc.label}}</label>
-        <input type="number" name="system.fc.{{id}}.value" value="{{fc.value}}" data-dtype="Number" min="0" step="1" placeholder="0">
+        <input type="number" name="system.fc.{{id}}.value" value="{{fc.value}}" min="0" step="1" placeholder="0">
       </div>
       {{/each}}
       <div class="form-group">
         <label>{{localize "PF1.Notes"}}</label>
-        <input type="text" name="system.fc.alt.notes" value="{{system.fc.alt.notes}}" data-dtype="String">
+        <input type="text" name="system.fc.alt.notes" value="{{system.fc.alt.notes}}">
       </div>
       {{/if}}
 

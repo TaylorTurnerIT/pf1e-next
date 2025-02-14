@@ -28,14 +28,14 @@
   </label>
   <label class="checkbox skill-acp" data-tooltip="PF1.ACPTooltip">
     <abbr>{{localize "PF1.ACP"}}</abbr>
-    <input type="checkbox" class="lockable" name="system.skills.{{path}}.acp"{{#if @root.skillsLocked}} disabled{{/if}} {{checked acp}}>
+    <input type="checkbox" class="lockable" name="system.skills.{{path}}.acp" {{disabled @root.skillsLocked}} {{checked acp}}>
   </label>
   <label class="checkbox skill-rt" data-tooltip="PF1.RTTooltip">
     <abbr>{{localize "PF1.RT"}}</abbr>
-    <input type="checkbox" class="lockable" name="system.skills.{{path}}.rt"{{#if @root.skillsLocked}} disabled{{/if}} {{checked rt}}>
+    <input type="checkbox" class="lockable" name="system.skills.{{path}}.rt" {{disabled @root.skillsLocked}} {{checked rt}}>
   </label>
   <div class="skill-ability">
-    <select class="skill-ability lockable" name="system.skills.{{path}}.ability" data-dtype="String"{{#if @root.skillsLocked}} disabled{{/if}}>
+    <select class="skill-ability lockable" name="system.skills.{{path}}.ability" {{disabled @root.skillsLocked}}>
       {{selectOptions @root.config.abilitiesShort selected=ability blank=""}}
     </select>
   </div>
