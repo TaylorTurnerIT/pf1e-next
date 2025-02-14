@@ -28,7 +28,7 @@ system:
         type: cone
       name: Use
       save:
-        dc: 10 + floor(@attribtues.hd.total / 2) + @abilities.con.mod
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Reflex half
         type: ref
   description:
