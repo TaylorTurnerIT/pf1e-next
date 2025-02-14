@@ -2,7 +2,8 @@ _id: 6PwPlGZVTqg3VUEd
 _key: '!items!6PwPlGZVTqg3VUEd'
 _stats:
   coreVersion: '12.331'
-img: systems/pf1/icons/misc/magic-swirl.png
+folder: abSp08elNrsecBYc
+img: icons/magic/time/hourglass-tilted-glowing-gold.webp
 name: Age Resistance
 system:
   changes:
@@ -19,5 +20,15 @@ system:
       target: con
       type: untyped
   description:
-    value: <p>You ignore the physical detriments of being old or middle-aged.</p>
+    value: >-
+      <p>You ignore the physical detriments of being old or middle-aged as per
+      @UUID[Compendium.pf1.spells.Item.li8zwqjorsww6o82].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '24'
+  sources:
+    - id: PZO1117
+      pages: '205'
+  subType: spell
 type: buff

@@ -2,7 +2,8 @@ _id: U067K8fH1HcnJhI1
 _key: '!items!U067K8fH1HcnJhI1'
 _stats:
   coreVersion: '12.331'
-img: systems/pf1/icons/misc/magic-swirl.png
+folder: abSp08elNrsecBYc
+img: icons/magic/time/hourglass-tilted-glowing-gold.webp
 name: Age Resistance, Greater
 system:
   changes:
@@ -21,5 +22,13 @@ system:
   description:
     value: >-
       <p>You ignore the physical detriments of being venerable, old or
-      middle-aged.</p>
+      middle-aged as per @UUID[Compendium.pf1.spells.Item.eqrqv2ofspk574d3].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '24'
+  sources:
+    - id: PZO1117
+      pages: '205'
+  subType: spell
 type: buff
