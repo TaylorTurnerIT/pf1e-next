@@ -57,6 +57,7 @@ export class Condition extends RegistryEntry {
 
     return {
       ...super.defineSchema(),
+      aliases: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
       texture: new fields.StringField({ required: true }),
       track: new fields.StringField({
         required: false,
@@ -135,6 +136,7 @@ export class Conditions extends Registry {
   static _defaultData = [
     {
       _id: "bleed",
+      aliases: ["bleeding"],
       name: "PF1.Condition.bleed",
       texture: "systems/pf1/icons/conditions/bleed.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
@@ -146,6 +148,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "blind",
+      aliases: ["blinded", "blinding"],
       name: "PF1.Condition.blind",
       texture: "icons/svg/blind.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.A9KUpd2bsdZZsQqj",
@@ -167,6 +170,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "confused",
+      aliases: ["confuse", "confusing"],
       name: "PF1.Condition.confused",
       texture: "systems/pf1/icons/conditions/confused.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.J2yma0xciBKRUh9t",
@@ -177,6 +181,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "cowering",
+      aliases: ["cower"],
       name: "PF1.Condition.cowering",
       texture: "systems/pf1/icons/conditions/cowering.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eNW5geiJqrnAjjNu",
@@ -197,6 +202,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "dazed",
+      aliases: ["daze", "dazing"],
       name: "PF1.Condition.dazed",
       texture: "systems/pf1/icons/conditions/dazed.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.2A6Gk60pLDKR2zT0",
@@ -207,6 +213,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "dazzled",
+      aliases: ["dazzle", "dazzling"],
       name: "PF1.Condition.dazzled",
       texture: "systems/pf1/icons/conditions/dazzled.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0",
@@ -236,6 +243,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "deaf",
+      aliases: ["deafen", "deafened", "deafening"],
       name: "PF1.Condition.deaf",
       texture: "icons/svg/deaf.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.3uIamlB0L1UZUwoF",
@@ -258,6 +266,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "disabled",
+      aliases: ["disable", "disabling"],
       name: "PF1.Condition.disabled",
       texture: "systems/pf1/icons/conditions/disabled.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.dtHHibCiKZzdjyvp",
@@ -287,6 +296,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "entangled",
+      aliases: ["entangle", "entangling"],
       name: "PF1.Condition.entangled",
       texture: "icons/svg/net.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.oxmugd8SoxVjvRRl",
@@ -308,6 +318,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "exhausted",
+      aliases: ["exhaust", "exhausting"],
       name: "PF1.Condition.exhausted",
       texture: "systems/pf1/icons/conditions/exhausted.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ITxxh53qgl74wWcE",
@@ -333,6 +344,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "fatigued",
+      aliases: ["fatigue", "fatiguing"],
       name: "PF1.Condition.fatigued",
       texture: "icons/svg/unconscious.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.AVaxTNildXRzYnQm",
@@ -358,6 +370,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "flatFooted",
+      aliases: ["flatfooted"],
       name: "PF1.Condition.flatFooted",
       texture: "systems/pf1/icons/conditions/flat-footed.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eSvkrrl3US7RJTai",
@@ -371,6 +384,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "frightened",
+      aliases: ["frighten", "frightening"],
       name: "PF1.Condition.frightened",
       texture: "systems/pf1/icons/conditions/frightened.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.uqpJ7ZMnWF5qjOTl",
@@ -407,6 +421,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "grappled",
+      aliases: ["grapple", "grappling"],
       name: "PF1.Condition.grappled",
       texture: "systems/pf1/icons/conditions/grappled.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.i4gHNAVajJWs4cFI",
@@ -484,6 +499,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "nauseated",
+      aliases: ["nausea", "nauseating"],
       name: "PF1.Condition.nauseated",
       texture: "systems/pf1/icons/conditions/nauseated.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ySiyyK1BMAyKPY4I",
@@ -494,6 +510,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "panicked",
+      aliases: ["panic", "panicking"],
       name: "PF1.Condition.panicked",
       texture: "icons/svg/terror.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.nGTsTfpWcJTTU3rk",
@@ -529,6 +546,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "paralyzed",
+      aliases: ["paralyze", "paralyzing"],
       name: "PF1.Condition.paralyzed",
       texture: "systems/pf1/icons/conditions/paralyzed.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.24p2Koq4FFCLDKnj",
@@ -552,6 +570,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "petrified",
+      aliases: ["petrify", "petrifying"],
       name: "PF1.Condition.petrified",
       texture: "systems/pf1/icons/conditions/petrified.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ayGQWwbrhAc99pkH",
@@ -569,6 +588,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "pinned",
+      aliases: ["pin", "pinning"],
       name: "PF1.Condition.pinned",
       texture: "systems/pf1/icons/conditions/pinned.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.poCq8gXdDi5leaMT",
@@ -621,6 +641,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "shaken",
+      aliases: ["shaking"],
       name: "PF1.Condition.shaken",
       texture: "systems/pf1/icons/conditions/shaken.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.XxLUswkCuXnXmA5T",
@@ -657,6 +678,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "sickened",
+      aliases: ["sick", "sickening"],
       name: "PF1.Condition.sickened",
       texture: "systems/pf1/icons/conditions/sickened.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.7LwCMwrX3tchvrjW",
@@ -697,6 +719,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "sleep",
+      aliases: ["sleeping"],
       name: "PF1.Condition.sleep",
       texture: "icons/svg/sleep.svg",
       journal: null,
@@ -716,6 +739,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "squeezing",
+      aliases: ["squeeze"],
       name: "PF1.Condition.squeezing",
       texture: "systems/pf1/icons/conditions/squeezing.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.jzeZ0Uf31CAMZra9",
@@ -739,6 +763,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "stable",
+      aliases: ["stabilize", "stabilized"],
       name: "PF1.Condition.stable",
       texture: "systems/pf1/icons/conditions/stable.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.krgVb43Vd62dqpYr",
@@ -760,6 +785,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "staggered",
+      aliases: ["stagger", "staggering"],
       name: "PF1.Condition.staggered",
       texture: "systems/pf1/icons/conditions/staggered.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.TTp8q9Vb2PNAujWu",
@@ -769,6 +795,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "stunned",
+      aliases: ["stun", "stunning"],
       name: "PF1.Condition.stunned",
       texture: "icons/svg/stoned.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ZgsBPY0uVCVl6SGh",
@@ -808,29 +835,45 @@ export class Conditions extends Registry {
     },
     {
       _id: "burrow",
+      aliases: ["burrowing", "burrowed"],
       name: "EFFECT.StatusBurrow",
       texture: "icons/svg/mole.svg",
       track: "movement",
     },
     {
       _id: "fly",
+      aliases: ["flying"],
       name: "EFFECT.StatusFlying",
       texture: "icons/svg/wing.svg",
       track: "movement",
     },
     {
       _id: "hover",
+      aliases: ["hovering"],
       name: "EFFECT.StatusHover",
       texture: "icons/svg/wingfoot.svg",
       track: "movement",
     },
     {
       _id: "swim",
+      aliases: ["swimming"],
       name: "EFFECT.StatusSwim",
       texture: "systems/pf1/icons/actions/swim.svg",
       track: "movement",
     },
   ];
+
+  /**
+   * Get condition by ID, including any that have it as alias.
+   *
+   * @experimental
+   * @param {string} id
+   * @returns {Condition|void}
+   */
+  getAliased(id) {
+    // TODO: Cache alias-to-condition mapping?
+    return this.get(id) ?? this.find((entry) => entry.aliases.has(id));
+  }
 
   /**
    * Get all conditions that have belong to a given track

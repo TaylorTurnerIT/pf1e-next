@@ -581,6 +581,9 @@ export function onBrowse(event, target) {
 export async function onCondition(event, target) {
   const { condition, toggle, remove, duration, options, vars, info } = target.dataset;
 
+  const cond = pf1.registry.conditions.getAliased(condition);
+  if (!cond) throw new Error(`Condition "${condition}" not found!`); // TODO: Error notification
+
   let enableConfig = !remove;
 
   let seconds = duration;
@@ -600,7 +603,7 @@ export async function onCondition(event, target) {
 
   if (info) {
     /** @type {JournalEntry} */
-    const journal = pf1.registry.conditions.get(condition)?.journal;
+    const journal = cond?.journal;
     if (!journal) throw new Error(`Journal entry not found for condition "${condition}"`);
     return void pf1.utils.openJournal(journal);
   }
@@ -1111,13 +1114,16 @@ export const enrichers = [
       const { condition, options, label } = match.groups;
 
       // TODO: Find closest condition via Sørensen–Dice coefficient or something.
-      let cond = pf1.registry.conditions.get(condition);
+      let cond = pf1.registry.conditions.getAliased(condition);
       if (!cond) {
         // No direct match, find closest matching conditions and take the one with longest ID
-        const condId = [...pf1.registry.conditions.keys()]
+        const condId = [
+          ...pf1.registry.conditions.keys(),
+          ...[...pf1.registry.conditions.values()].map((e) => [...e.aliases]).flat(),
+        ]
           .filter((c) => c.startsWith(condition))
           .sort((a, b) => b.length - a.length)[0];
-        cond = pf1.registry.conditions.get(condId);
+        cond = pf1.registry.conditions.getAliased(condId);
       }
       let text = label || cond?.name || condition;
 
