@@ -6,11 +6,6 @@ folder: HKTsCi1OUug346MZ
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Prismatic)
 system:
-  contextNotes:
-    - target: allSavingThrows
-      text: >-
-        +[[1]] circumstance bonus against bright light effects that cause
-        dazzling or blindness.
   description:
     instructions: >-
       <p>Buff serves as placeholder to track duration. But does not grant
