@@ -1358,7 +1358,7 @@ export const currencies = /** @type {const} */ ({
  */
 export const currency = /** @type {const} */ ({
   /**
-   * Conversion rates in relation to {@link currencyBase base currency}.
+   * Conversion rates in relation to {@link currency.base base currency}.
    */
   rate: {
     pp: 1_000,

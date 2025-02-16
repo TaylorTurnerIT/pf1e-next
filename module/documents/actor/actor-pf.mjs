@@ -4396,7 +4396,7 @@ export class ActorPF extends ActorBasePF {
    * Total coinage in both weighted and weightless.
    *
    * @param {object} [options] - Additional options
-   * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations and return.
+   * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
    * @returns {number} - The total amount of currency, in copper pieces.
    */
   getTotalCurrency({ inLowestDenomination = true } = {}) {
