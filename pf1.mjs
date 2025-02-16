@@ -582,7 +582,10 @@ Hooks.once("ready", async function () {
     // Omit dialog for new worlds with presumably nothing to migrate
     if (PREVIOUS_MIGRATION_VERSION === "0.0.0") options.dialog = false;
 
-    await pf1.migrations.migrateWorld(options);
+    // Use lack of actors and items as soft block against new world migration
+    if (game.actors.size || game.items.size) {
+      await pf1.migrations.migrateWorld(options);
+    }
   }
 
   // Inform users who aren't running migration
