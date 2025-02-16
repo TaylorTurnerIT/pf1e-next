@@ -458,12 +458,13 @@
       {{/if}}
       {{#if spontaneous}}
         {{#if invalidKnown}}
-          <div class="notification-box{{#if (gt known.excess 0)}} warning{{/if}}">
-            <h5>{{localize "PF1.Spellbook.Known"}}</h5>
-            <span class="value">{{numberFormat mismatchKnown sign=true}}</span>
-          </div>
+        <div class="notification-box{{#if (gt known.excess 0)}} warning{{/if}}">
+          <h5>{{localize "PF1.Spellbook.Known"}}</h5>
+          <span class="value">{{numberFormat mismatchKnown sign=true}}</span>
+        </div>
         {{/if}}
-      {{else}}
+      {{/if}}
+      {{#if prepared}}
         {{! Slot Issues }}
         {{#if invalidSlots}}
           <div class="notification-box{{#if (lt mismatchSlots 0)}} warning{{/if}}">

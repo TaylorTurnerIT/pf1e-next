@@ -1,0 +1,5 @@
+{
+  "message": "Hybrid casters (e.g. Arcanist) had their spell slots and casts tracked incorrectly and not displayed, displaying known spells like spontaneous caster instead.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

@@ -837,8 +837,10 @@ export class ActorPF extends ActorBasePF {
     const useSpellPoints = book.spellPoints.useSystem === true;
 
     // Set base "spontaneous" based on spell prep mode when using auto slots or spell points
-    book.spontaneous = mode.isSemiSpontaneous;
-    const isSpontaneous = book.spontaneous;
+    const isSpontaneous = mode.isSemiSpontaneous;
+    const isPrepared = mode.isPrepared;
+    book.spontaneous = isSpontaneous;
+    book.prepared = isPrepared;
 
     if (useAuto) {
       let casterType = book.casterType;
@@ -913,142 +915,167 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Update spellbook slots
-    {
-      const slots = {};
-      for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
-        slots[spellLevel] = new SpellbookSlots({
-          level: spellLevel,
-          max: book.spells[`spell${spellLevel}`].max || 0,
-          domain: book.domainSlotValue || 0,
-        });
-      }
+    const slots = {};
 
-      // Slot usage
-      for (let level = 0; level < 10; level++) {
-        /** @type {pf1.documents.item.ItemSpellPF[]} */
-        const levelSpells = bookInfo.level[level]?.spells ?? [];
-        const lvlSlots = slots[level];
-        const levelData = book.spells[`spell${level}`];
-        levelData.slots = { used: 0, max: lvlSlots.max };
+    for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
+      const max = book.spells[`spell${spellLevel}`].max || 0;
+      slots[spellLevel] = new SpellbookSlots({
+        level: spellLevel,
+        max,
+        domain: book.domainSlotValue || 0,
+      });
+    }
 
-        if (isSpontaneous) continue;
+    // Slot usage
+    for (let level = 0; level < 10; level++) {
+      /** @type {pf1.documents.item.ItemSpellPF[]} */
+      const levelSpells = bookInfo.level[level]?.spells ?? [];
+      const lvlSlots = slots[level];
+      const levelData = book.spells[`spell${level}`];
+      levelData.slots = { used: 0, max: lvlSlots.max };
 
-        for (const spell of levelSpells) {
-          if (Number.isFinite(spell.maxCharges)) {
-            const slotCost = spell.slotCost;
-            const slots = spell.maxCharges * slotCost;
-            if (spell.isDomain) {
-              lvlSlots.domain -= slots;
-            } else {
-              lvlSlots.used += slots;
-            }
-            lvlSlots.value -= slots;
-          }
-        }
-        levelData.value = lvlSlots.value;
+      //if (!isPrepared) continue; // Needed by Arcanist
 
-        // Add slot statistics
-        levelData.slots.used = lvlSlots.used;
-        levelData.slots.remaining = levelData.slots.max - levelData.slots.used;
-        levelData.slots.excess = Math.max(0, -levelData.slots.remaining);
-        levelData.domain = { max: lvlSlots.domainMax, remaining: lvlSlots.domain };
-        levelData.domain.excess = Math.max(0, -levelData.domain.remaining);
-        levelData.mismatchSlots = -(
-          levelData.slots.excess +
-          levelData.domain.excess -
-          Math.max(0, levelData.slots.remaining)
-        );
-        if (levelData.mismatchSlots == 0) levelData.mismatchSlots = levelData.slots.remaining;
-        levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
-      }
+      // Occupied slots
+      for (const spell of levelSpells) {
+        /** @type {number} */
+        let prepared;
+        if (isSpontaneous) prepared = spell.system.preparation?.value || 0;
+        else prepared = spell.system.preparation?.max || 0;
+        if (!prepared) continue;
 
-      // Spells available hint text if auto spell levels is enabled
-      const maxLevelByAblScore = (spellbookAbility?.total ?? 0) - 10;
+        const slotCost = spell.slotCost;
+        const slots = slotCost * prepared;
 
-      const allLevelModFormula = book.preparedAllOffsetFormula || "0";
-      const allLevelMod = RollPF.safeRollSync(allLevelModFormula, rollData).total ?? 0;
-
-      const casterType = book.casterType || "high";
-      const classLevel = Math.floor(Math.clamp(book.cl.autoSpellLevelTotal, 1, 20));
-
-      for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
-        const spellLevelData = book.spells[`spell${spellLevel}`];
-        // Insufficient ability score for the level
-        if (maxLevelByAblScore < spellLevel) {
-          const unlimit = bookInfo.data.noAbilityLimit ?? false;
-          if (!unlimit) {
-            spellLevelData.hasIssues = true;
-            spellLevelData.lowAbilityScore = true;
-          }
-        }
-
-        spellLevelData.known = { unused: 0, max: 0 };
-        const domainSlotMax = spellLevel > 0 ? (slots[spellLevel].domainMax ?? 0) : 0;
-        spellLevelData.preparation = { unused: 0, max: 0, domain: domainSlotMax };
-
-        let remaining = 0;
-        if (mode.isPrepared) {
-          // for prepared casters, just use the 'value' calculated above
-          remaining = spellLevelData.value;
-          spellLevelData.preparation.max = spellLevelData.max + domainSlotMax;
+        if (spell.isDomain) {
+          lvlSlots.domain -= slots;
         } else {
-          // spontaneous or hybrid
-          // if not prepared then base off of casts per day
-          let available = useAuto
-            ? pf1.config.casterProgression.spellsPreparedPerDay[mode.raw][casterType]?.[classLevel - 1][spellLevel]
-            : spellLevelData.max;
-          available += allLevelMod;
+          lvlSlots.used += slots;
+        }
+        lvlSlots.value -= slots;
+      }
 
-          const formula = spellLevelData.preparedOffsetFormula || "0";
-          available += RollPF.safeRollSync(formula, rollData).total ?? 0;
+      // Only true prepared reduce casts by prepared slots, arcanist and sorcerer for example do not
+      if (!isSpontaneous) levelData.value = lvlSlots.value;
 
-          // Leave record of max known
-          spellLevelData.known.max = available;
+      // Add slot statistics
+      levelData.slots.used = lvlSlots.used;
+      levelData.slots.remaining = levelData.slots.max - levelData.slots.used;
+      levelData.slots.excess = Math.max(0, -levelData.slots.remaining);
+      levelData.domain = { max: lvlSlots.domainMax, remaining: lvlSlots.domain };
+      levelData.domain.excess = Math.max(0, -levelData.domain.remaining);
+      levelData.mismatchSlots = -(
+        levelData.slots.excess +
+        levelData.domain.excess -
+        Math.max(0, levelData.slots.remaining)
+      );
+      if (levelData.mismatchSlots == 0) levelData.mismatchSlots = levelData.slots.remaining;
+      levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
+    }
 
-          if (Number.isNaN(available)) {
-            spellLevelData.hasIssues = true;
-            spellLevelData.lowLevel = true;
-          }
+    // Spells available hint text if auto spell levels is enabled
+    const maxLevelByAblScore = (spellbookAbility?.total ?? 0) - 10;
 
-          // Count spell slots used
-          let dSlots = slots[spellLevel].domain;
-          const used =
-            bookInfo.level[spellLevel]?.spells.reduce((acc, /** @type {pf1.documents.item.ItemSpellPF} */ i) => {
-              const { preparation, atWill, domain } = i.system;
-              if (!atWill && preparation.value) {
-                const slotCost = i.slotCost;
-                if (domain && dSlots > 0) dSlots -= slotCost;
-                else acc += slotCost;
-              }
-              return acc;
-            }, 0) ?? 0;
-          slots[spellLevel].domainUnused = dSlots;
-          slots[spellLevel].used = used;
+    const allLevelModFormula = book.preparedAllOffsetFormula || "0";
+    const allLevelMod = RollPF.safeRollSync(allLevelModFormula, rollData).total ?? 0;
 
-          remaining = available - used;
+    const casterType = book.casterType || "high";
+    const classLevel = Math.floor(Math.clamp(book.cl.autoSpellLevelTotal, 1, 20));
+
+    for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
+      const spellLevelData = book.spells[`spell${spellLevel}`];
+      // Insufficient ability score for the level
+      if (maxLevelByAblScore < spellLevel) {
+        const unlimit = bookInfo.data.noAbilityLimit ?? false;
+        if (!unlimit) {
+          spellLevelData.hasIssues = true;
+          spellLevelData.lowAbilityScore = true;
+        }
+      }
+
+      spellLevelData.known = { unused: 0, max: 0 };
+      const domainSlotMax = spellLevel > 0 ? (slots[spellLevel].domainMax ?? 0) : 0;
+      spellLevelData.preparation = { unused: 0, max: 0, domain: domainSlotMax };
+
+      let remaining = 0;
+      // True prepared (not hybrid either)
+      if (!isSpontaneous) {
+        remaining = spellLevelData.value;
+        spellLevelData.preparation.max = spellLevelData.max + domainSlotMax;
+      }
+      // Spontaneous
+      else {
+        // spontaneous or hybrid
+        // if not prepared then base off of casts per day
+        let available = useAuto
+          ? pf1.config.casterProgression.spellsPreparedPerDay[mode.raw][casterType]?.[classLevel - 1][spellLevel]
+          : spellLevelData.max;
+        available += allLevelMod;
+
+        const formula = spellLevelData.preparedOffsetFormula || "0";
+        available += RollPF.safeRollSync(formula, rollData).total ?? 0;
+
+        // Leave record of max known
+        spellLevelData.known.max = available;
+
+        if (Number.isNaN(available)) {
+          spellLevelData.hasIssues = true;
+          spellLevelData.lowLevel = true;
         }
 
-        const lvlSlots = slots[spellLevel];
-        // Detect domain slot problems
-        const domainSlotsRemaining = spellLevel > 0 ? lvlSlots.domain : 0;
+        // Count spell slots used
+        let dSlots = slots[spellLevel].domain;
+        const used =
+          bookInfo.level[spellLevel]?.spells.reduce((acc, /** @type {pf1.documents.item.ItemSpellPF} */ i) => {
+            const { preparation, atWill, domain } = i.system;
+            if (!atWill && preparation.value) {
+              const slotCost = i.slotCost;
+              if (domain && dSlots > 0) dSlots -= slotCost;
+              else acc += slotCost;
+            }
+            return acc;
+          }, 0) ?? 0;
+        slots[spellLevel].domainUnused = dSlots;
+        slots[spellLevel].used = used;
 
-        spellLevelData.remaining = remaining;
+        remaining = available - used;
 
-        // No more processing needed
-        if (remaining == 0 && domainSlotsRemaining <= 0) continue;
+        // Hybrid
+        if (isPrepared) {
+          spellLevelData.mismatchSlots = spellLevelData.mismatchKnown;
+        }
+      }
 
-        spellLevelData.hasIssues = true;
+      const lvlSlots = slots[spellLevel];
+      // Detect domain slot problems
+      const domainSlotsRemaining = spellLevel > 0 ? lvlSlots.domain : 0;
 
-        if (isSpontaneous) {
-          spellLevelData.known.unused = Math.max(0, remaining);
-          spellLevelData.known.excess = -Math.min(0, remaining);
-          if (useAuto) {
+      spellLevelData.remaining = remaining;
+
+      // No more processing needed
+      if (remaining == 0 && domainSlotsRemaining <= 0) continue;
+
+      spellLevelData.hasIssues = true;
+
+      // Only pure spontaneous tracks known, hybrid calculates prepared through this
+      if (isSpontaneous) {
+        spellLevelData.known.unused = Math.max(0, remaining);
+        spellLevelData.known.excess = -Math.min(0, remaining);
+        if (useAuto) {
+          // Hybrid
+          if (isPrepared) {
+            spellLevelData.mismatchSlots = remaining;
+            spellLevelData.mismatchKnown = 0;
+          }
+          // True spontaneous
+          else {
             spellLevelData.invalidKnown = spellLevelData.known.unused != 0 || spellLevelData.known.excess != 0;
             spellLevelData.mismatchKnown = remaining;
           }
-        } else {
-          spellLevelData.preparation.unused = Math.max(0, remaining);
         }
+      }
+      if (isPrepared) {
+        spellLevelData.preparation.unused = Math.max(0, remaining);
       }
     }
 
