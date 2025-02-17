@@ -686,15 +686,17 @@ export async function migrateTokenData(tokenData, { token, marker = true }) {
   // Remove data from v9 vision handling
   // Added with PF1 v9.4
   if (!flags.customVisionRules) {
+    let visionMode, range;
     // Attempt to preserve vision range after migration
     if (tokenData.sight.visionMode !== "basic") {
-      if (tokenData.sight.range !== 0) updateData["sight.range"] = 0;
-      updateData["sight.visionMode"] = "basic";
+      if (tokenData.sight.range !== 0) range = 0;
+      visionMode = "basic";
     }
-    if ("saturation" in tokenData.sight) updateData["sight.-=saturation"] = null;
-    if ("brightness" in tokenData.sight) updateData["sight.-=brightness"] = null;
-    if ("attenuation" in tokenData.sight) updateData["sight.-=attenuation"] = null;
-    if ("contrast" in tokenData.sight) updateData["sight.-=contrast"] = null;
+
+    // HACK: Foundry V13 does not allow deleting these to reset them, so we reset them via temporary document
+    const { saturation, brightness, attenuation, contrast } = new TokenDocument().toObject().sight;
+    updateData.sight = { saturation, brightness, attenuation, contrast, range, visionMode };
+
     if (tokenData.detectionModes?.length) updateData["detectionModes"] = [];
   }
 
