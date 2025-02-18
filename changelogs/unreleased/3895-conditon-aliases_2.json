@@ -1,5 +1,0 @@
-{
-  "message": "`@Condition` enricher now accepts various condition ID aliases to be more accessible.",
-  "type": "Changelog",
-  "issue": "3895"
-}

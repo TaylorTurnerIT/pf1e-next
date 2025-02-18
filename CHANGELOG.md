@@ -1,5 +1,37 @@
 # Changelog
 
+## 11.2 - 2025-2-18
+
+### Bug Fixes
+
+- Container weight was calculated inconsistently, causing their weight to fluctuate and at times not weigh anything. The weight was also unaffected by quantity. ([4015](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4015))
+- Many number inputs lacked constraints on their values, such as allowing negative ACP and fractional experience.
+- Hybrid casters (e.g. Arcanist) had their spell slots and casts tracked incorrectly and not displayed, displaying known spells like spontaneous caster instead.
+- Broken enhanced armor now correctly reduces also the armor granted by enhancement bonus. ([2868](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2868))
+- Duration label generation on invalid formula could cause actor sheet to become completely unavailable. ([4011](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4011))
+- NPC lite sheet actor size adjust was not setting size correctly. ([4009](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4009))
+- Some race items could break migration with unexpected subtype data.
+- Old sense migration could sometimes result in invalid sense data.
+- First iterative no longer has +0 undefined in the attack breakdown.
+
+### Changelog
+
+- `@Condition` enricher now accepts various condition ID aliases to be more accessible. ([3895](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3895))
+- Chat messages are migrated now in chunks like compendium content to improve migration performance.
+- Armor and shield sidebar now displays effective AC when broken in addition to the total AC when not broken.
+- Behaviour with uneditable content on sheets has been made more consistent and with slightly better feedback in parts. ([3643](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3643))
+- Opening compendium browser from actor sheet now automatically expands the pre-selected filter categories to make them more obvious.
+- Automatic migration is no longer run for new worlds.
+
+### Compendium
+
+- Studied Combat had invalid duration formula that caused actor sheets to become unavailable.
+- Updated age resistance spells and buffs.
+
+### API
+
+- Condition registry now contains aliases for conditions and an experimental `getAliased()` function to get conditions by either ID or alias. ([3895](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3895))
+
 ## 11.1 - 2025-2-10
 
 ### Bug Fixes

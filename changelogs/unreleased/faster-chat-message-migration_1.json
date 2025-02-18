@@ -1,5 +1,0 @@
-{
-  "message": "Chat messages are migrated now in chunks like compendium content to improve migration performance.",
-  "type": "Changelog",
-  "issue": ""
-}

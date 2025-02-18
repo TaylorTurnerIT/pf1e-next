@@ -1,5 +1,0 @@
-{
-  "message": "Condition registry now contains aliases for conditions and an experimental `getAliased()` function to get conditions by either ID or alias.",
-  "type": "API",
-  "issue": "3895"
-}

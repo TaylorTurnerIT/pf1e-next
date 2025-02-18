@@ -1,5 +1,0 @@
-{
-  "message": "Duration label generation on invalid formula could cause actor sheet to become completely unavailable.",
-  "type": "Bug Fixes",
-  "issue": "4011"
-}

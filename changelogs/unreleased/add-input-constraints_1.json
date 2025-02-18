@@ -1,5 +1,0 @@
-{
-  "message": "Many number inputs lacked constraints on their values, such as allowing negative ACP and fractional experience.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

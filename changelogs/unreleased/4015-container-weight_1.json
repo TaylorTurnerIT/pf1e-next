@@ -1,5 +1,0 @@
-{
-  "message": "Container weight was calculated inconsistently, causing their weight to fluctuate and at times not weigh anything. The weight was also unaffected by quantity.",
-  "type": "Bug Fixes",
-  "issue": "4015"
-}
