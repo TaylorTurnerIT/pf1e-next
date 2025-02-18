@@ -2177,7 +2177,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       until: "PF1 v12",
     });
 
-    return { values: [], custom: "" };
+    return [];
   }
 
   /**
