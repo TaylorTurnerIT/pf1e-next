@@ -889,7 +889,7 @@ export class ActionUse {
 
     // Create template
     this.shared.template = null;
-    const template = pf1.canvas.AbilityTemplate.fromData(templateData);
+    const template = pf1.canvas.AbilityTemplate.fromData(templateData, { action: this.shared.action });
     let result;
     if (template) {
       const actorSheet = this.item.actor?.sheet;

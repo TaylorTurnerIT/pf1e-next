@@ -20,9 +20,11 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    * @param {string} [data.texture=null] - Path to template texture
    * @param {string} [data.color=game.user.color] - Template color
    * @param {object} [data.flags] - Additional flags stored on the template
+   * @param {object} [options]
+   * @param {pf1.components.ItemAction} [options.action]
    * @returns {AbilityTemplate|null} - The template object, or null if the data does not produce a template
    */
-  static fromData(data) {
+  static fromData(data, { action } = {}) {
     const { type, distance, flags } = data;
     if (!type || !distance || !canvas.scene) return null;
     if (!["cone", "circle", "rect", "ray"].includes(type)) return null;
@@ -65,6 +67,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     const cls = CONFIG.MeasuredTemplate.documentClass;
     const template = new cls(templateData, { parent: canvas.scene });
     const object = new this(template);
+    object.action = action;
     return object;
   }
 
@@ -123,7 +126,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
       // Activate listeners
       canvas.stage.on("pointermove", this.#events.move);
-      canvas.stage.on("pointerdown", this.#events.confirm);
+      canvas.stage.on("click", this.#events.confirm);
       canvas.app.view.addEventListener("contextmenu", this.#events.cancel);
       canvas.app.view.addEventListener("wheel", this.#events.rotate);
     });
@@ -163,7 +166,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    * @param {Event} event
    */
   _onCancel(event) {
-    console.debug("PF1 | Cancelling template placement");
+    console.debug("PF1 | Cancelling template placement for", this.action?.item?.name ?? "unknown");
 
     this._onFinish(event);
     this.#events.reject();
@@ -171,7 +174,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
   // Confirm the workflow (left-click)
   _onConfirm(event) {
-    console.debug("PF1 | Placing template");
+    console.debug("PF1 | Placing template for", this.action?.item?.name ?? "unknown");
 
     this._onFinish(event);
 
@@ -246,7 +249,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     // Remove listeners
     canvas.stage.off("pointermove", this.#events.move);
-    canvas.stage.off("pointerdown", this.#events.confirm);
+    canvas.stage.off("click", this.#events.confirm);
     canvas.app.view.removeEventListener("contextmenu", this.#events.cancel);
     canvas.app.view.removeEventListener("wheel", this.#events.rotate);
 
