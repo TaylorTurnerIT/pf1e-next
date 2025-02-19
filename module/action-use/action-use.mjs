@@ -504,34 +504,43 @@ export class ActionUse {
         rollDataConds[tag][modKey] = conditionalRoll.total;
 
         // Create a key string for the formula array
-        const partString = `${modifier.target}.${modifier.subTarget}${
-          modifier.critical ? "." + modifier.critical : ""
-        }`;
+        const partString = modifier.partID;
 
         // Add formula in simple format
-        if (["attack", "effect", "misc"].includes(modifier.target)) {
-          const hasFlavor = /\[.*\]/.test(modifier.formula);
-          const flavoredFormula = hasFlavor ? modifier.formula : `(${modifier.formula})[${conditional.name}]`;
-          this.shared.conditionalPartsCommon[partString] = [
-            ...(this.shared.conditionalPartsCommon[partString] ?? []),
-            flavoredFormula,
-          ];
-        }
-        // Add formula as array for damage
-        else if (modifier.target === "damage") {
-          this.shared.conditionalPartsCommon[partString] = [
-            ...(this.shared.conditionalPartsCommon[partString] ?? []),
-            [modifier.formula, modifier.damageType, false],
-          ];
-        }
-        // Add formula to the size property
-        else if (modifier.target === "size") {
-          this.shared.rollData.size += conditionalRoll.total;
-          if (this.shared.rollData.item) {
-            this.shared.rollData.item.size += conditionalRoll.total;
+        switch (modifier.target) {
+          case "attack":
+          case "effect":
+          case "misc":
+          case "dc":
+          case "cl": {
+            const hasFlavor = /\[.*\]/.test(modifier.formula);
+            const flavoredFormula = hasFlavor ? modifier.formula : `(${modifier.formula})[${conditional.name}]`;
+            this.shared.conditionalPartsCommon[partString] = [
+              ...(this.shared.conditionalPartsCommon[partString] ?? []),
+              flavoredFormula,
+            ];
+            break;
           }
-        } else if (modifier.target === "critMult") {
-          this.shared.rollData.critMultBonus += conditionalRoll.total;
+          // Add formula as array for damage
+          case "damage":
+            this.shared.conditionalPartsCommon[partString] = [
+              ...(this.shared.conditionalPartsCommon[partString] ?? []),
+              [modifier.formula, modifier.damageType, false],
+            ];
+            break;
+          // Add formula to the size property
+          case "size":
+            this.shared.rollData.size += conditionalRoll.total;
+            if (this.shared.rollData.item) {
+              this.shared.rollData.item.size += conditionalRoll.total;
+            }
+            break;
+          case "critMult":
+            this.shared.rollData.critMultBonus += conditionalRoll.total;
+            break;
+          default:
+            console.warn("Invalid conditional target:", modifier.target);
+            break;
         }
       }
     }
@@ -541,8 +550,9 @@ export class ActionUse {
 
     // Add specific pre-rolled rollData entries
     for (const target of ["cl", "dc", "charges"]) {
-      if (!this.shared.conditionalPartsCommon[target]) continue;
-      const formula = this.shared.conditionalPartsCommon[target].join(" + ");
+      const cond = this.shared.conditionalPartsCommon[target];
+      if (!cond) continue;
+      const formula = cond.join(" + ");
       const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
       switch (target) {
         case "cl":
@@ -620,10 +630,6 @@ export class ActionUse {
     // Add save info
     this.shared.save = this.shared.action.save.type;
     this.shared.saveDC = this.shared.action.getDC(this.shared.rollData);
-
-    // add notes after all attack info is generated
-    await this.addEffectNotes();
-    await this.addFootnotes();
   }
 
   /**
@@ -1634,6 +1640,10 @@ export class ActionUse {
 
     // Generate chat attacks - leave this just before `pf1PreActionuse` hook call
     await this.generateChatAttacks();
+
+    // Add notes after all attack info is generated
+    await this.addEffectNotes();
+    await this.addFootnotes();
 
     // Call itemUse hook and determine whether the item can be used based off that
     if (Hooks.call("pf1PreActionUse", this) === false) {

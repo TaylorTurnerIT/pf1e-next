@@ -214,14 +214,16 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     if (source.target === "effect") {
       if (["dc", "cl"].includes(source.subTarget)) {
         source.target = source.subTarget;
-        delete source.subTarget;
+        source.subTarget = undefined;
       }
     }
+    // Remove redundant subtarget
+    if (["cl", "dc"].includes(source.target)) source.subTarget = undefined;
     // Move misc.charges to charges
     if (source.target === "misc") {
       if (source.subTarget === "charges") {
         source.target = source.subTarget;
-        delete source.subTarget;
+        source.subTarget = undefined;
       }
     }
 
@@ -253,6 +255,18 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /** @type {string} */
   get id() {
     return this._id;
+  }
+
+  /**
+   * Part ID string
+   *
+   * @type {string}
+   */
+  get partID() {
+    const parts = [this.target];
+    if (this.subTarget) parts.push(this.subTarget);
+    if (this.critical) parts.push(this.critical);
+    return parts.join(".");
   }
 
   /**
