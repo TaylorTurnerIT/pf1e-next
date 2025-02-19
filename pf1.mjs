@@ -581,10 +581,16 @@ Hooks.once("ready", async function () {
     const options = {};
     // Omit dialog for new worlds with presumably nothing to migrate
     if (PREVIOUS_MIGRATION_VERSION === "0.0.0") options.dialog = false;
+    else console.debug("PF1 | Migration |", PREVIOUS_MIGRATION_VERSION, "to", game.system.version);
 
     // Use lack of actors and items as soft block against new world migration
     if (game.actors.size || game.items.size) {
       await pf1.migrations.migrateWorld(options);
+    } else {
+      if (game.user.isGM) {
+        // Set the migration as complete
+        await game.settings.set("pf1", "systemMigrationVersion", game.system.version);
+      }
     }
   }
 

@@ -19,6 +19,7 @@ export class MigrationIssuesDialog extends Dialog {
         jQuery: false,
         width: 620,
         height: "auto",
+        resizable: true,
       },
     });
   }

@@ -24,6 +24,7 @@
 <ul class="issue-list invalid-documents">
   <li class="header">
     <h3 class="center">{{localize "PF1.Migration.Issues.ID"}}</h3>
+    <h3>{{localize "PF1.Type"}}</h3>
     <h3>{{localize "PF1.Name"}}</h3>
   </li>
   {{#each invalid}}
@@ -33,6 +34,7 @@
         <i class="fa-solid fa-passport" inert></i>
       </a>
     </span>
+    <span class="type">{{entry.type}}</span>
     <span class="name">{{entry.name}}</span>
   </li>
   {{/each}}
