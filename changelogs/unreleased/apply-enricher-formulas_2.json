@@ -1,0 +1,5 @@
+{
+  "message": "`@Apply` enricher level value was incorrectly applied to the activated buff when the buff did not previously exist on actor.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

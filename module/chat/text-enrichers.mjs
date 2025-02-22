@@ -657,7 +657,7 @@ export async function onCondition(event, target) {
  * @param {HTMLElement} target - Triggered element
  */
 export async function onApply(event, target) {
-  const { uuid, level } = target.dataset;
+  const { uuid, level, vars } = target.dataset;
 
   const actors = getRelevantActors(target);
   if (actors.length == 0) return;
@@ -678,19 +678,30 @@ export async function onApply(event, target) {
 
   // Prepare item
   const itemData = game.items.fromCompendium(item, { clearFolder: true });
-
   itemData.system.active = true;
-  if (level !== undefined) {
-    itemData.system.level = Number(level);
+
+  let roll;
+  const targetRollData = vars === "target";
+  const message = getMessage(target);
+  let rollData = targetRollData ? null : getRollData(message);
+  if (!targetRollData && level?.length) {
+    roll = await RollPF.safeRoll(level, rollData);
+    itemData.system.level = roll.total;
   }
 
   // Apply
   for (const actor of actors) {
+    if (targetRollData && level?.length) {
+      rollData = actor.getRollData();
+      roll = await RollPF.safeRoll(level, rollData);
+      itemData.system.level = roll.total;
+    }
+
     // Activate existing item with same source
     const old = actor.itemTypes[item.type].find((i) => i._stats?.compendiumSource === uuid);
     if (old) {
       const activationData = { system: { active: true } };
-      if (level !== undefined) activationData.system.level = level;
+      if (roll) activationData.system.level = roll.total;
       old.update(activationData);
     }
     // Add new
