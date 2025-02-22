@@ -61,17 +61,45 @@ export class TokenDocumentPF extends TokenDocument {
     });
   }
 
-  static getTrackedAttributes(data, path = []) {
-    const attr = super.getTrackedAttributes(data, path);
+  /**
+   * Called by getTrackedAttributes() when not dealing with data models.
+   *
+   * @override
+   */
+  static _getTrackedAttributesFromObject(data, path = []) {
+    if (path[0] === "conditions") return { bar: [], value: [] };
 
-    // BUG: This causes these keys to be duplicated in default token config
+    const attr = super._getTrackedAttributesFromObject(data, path);
+
     if (path[0] === "attributes") {
       if (path.length === 1) {
+        // These are necessary for token config inclusion which does not delve into hp, vigor or wounds for some reason
+        // This has no effect on combat tracker resources for some reason
         attr.value.push(
+          ["attributes", "hp", "value"],
+          ["attributes", "hp", "offset"],
+          ["attributes", "hp", "max"],
           ["attributes", "hp", "temp"],
           ["attributes", "hp", "nonlethal"],
-          ["attributes", "vigor", "temp"]
+          ["attributes", "vigor", "value"],
+          ["attributes", "vigor", "offset"],
+          ["attributes", "vigor", "max"],
+          ["attributes", "vigor", "temp"],
+          ["attributes", "wounds", "value"],
+          ["attributes", "wounds", "offset"],
+          ["attributes", "wounds", "max"]
         );
+      }
+
+      const hpPart = path[1];
+      // Needed by combat tracker and token resources for consistent availability of bars
+      if (path.length === 2 && ["hp", "wounds", "vigor"].includes(hpPart)) {
+        attr.value.push(
+          ["attributes", hpPart, "value"],
+          ["attributes", hpPart, "max"],
+          ["attributes", hpPart, "offset"]
+        );
+        attr.bar.push(["attributes", hpPart]);
       }
     }
 
