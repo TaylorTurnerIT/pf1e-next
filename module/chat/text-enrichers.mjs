@@ -67,7 +67,17 @@ function getRollData(message) {
   // Get action, item, or actor
   let srcDoc = message.actionSource ?? message.itemSource;
   srcDoc ??= message.speaker ? ChatMessage.getSpeakerActor(message.speaker) : null;
-  return srcDoc?.getRollData();
+  const rollData = srcDoc?.getRollData();
+
+  // Apply cached values
+  const cfg = message.system?.config;
+  if (cfg && rollData) {
+    if (cfg.cl !== undefined) rollData.cl = cfg.cl;
+    if (cfg.sl !== undefined) rollData.sl = cfg.sl;
+    if (cfg.critMult !== undefined) rollData.critMult = cfg.critMult;
+  }
+
+  return rollData;
 }
 
 /**
