@@ -2031,7 +2031,7 @@ export class ActorPF extends ActorBasePF {
     if (!this.prototypeToken.flags?.pf1?.staticSize) {
       const size = Object.values(pf1.config.tokenSizes)[this.getRollData({ refresh: true }).size];
       if (size) {
-        Object.assign(data, {
+        foundry.utils.mergeObject(data, {
           width: size.w,
           height: size.h,
           texture: {
@@ -2245,6 +2245,9 @@ export class ActorPF extends ActorBasePF {
    * @throws {Error} - On invalid parameters
    */
   async _updateTokenSize(sizeKey = undefined) {
+    const scene = canvas.scene;
+    if (!scene) return null;
+
     if (!sizeKey) {
       const sizes = Object.keys(pf1.config.tokenSizes);
       sizeKey = sizes[this.getRollData({ refresh: true }).size];
@@ -2253,25 +2256,25 @@ export class ActorPF extends ActorBasePF {
 
     const size = pf1.config.tokenSizes[sizeKey];
     if (!size) throw new Error(`Size key "${sizeKey}" is invalid`);
-    const scene = canvas.scene;
-    if (!scene) return null;
 
     // Get relevant tokens
-    const tokens = this.token
-      ? [this.token]
-      : this.getActiveTokens(false, true).filter((token) => !token.getFlag("pf1", "staticSize"));
+    const tokens = (this.token ? [this.token] : this.getActiveTokens(false, true)).filter(
+      (token) => !token.getFlag("pf1", "staticSize")
+    );
 
-    const protoTexture = this.prototypeToken?.texture ?? {};
+    const { scaleX, scaleY } = this.prototypeToken?.texture ?? {};
 
     const updates = tokens.map((t) => ({
       _id: t.id,
       width: size.w,
       height: size.h,
       texture: {
-        scaleX: size.scale * (protoTexture.scaleX || 1),
-        scaleY: size.scale * (protoTexture.scaleY || 1),
+        scaleX: size.scale * (scaleX || 1),
+        scaleY: size.scale * (scaleY || 1),
       },
     }));
+
+    if (!updates.length) return;
 
     return TokenDocument.implementation.updateDocuments(updates, { parent: scene });
   }

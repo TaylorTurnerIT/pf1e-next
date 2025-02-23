@@ -1,0 +1,5 @@
+{
+  "message": "Static size toggle on tokens was not respected properly for unlinked actors.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

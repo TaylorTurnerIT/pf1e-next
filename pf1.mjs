@@ -930,15 +930,28 @@ function expireFromTokens() {
 
 // On game time change
 Hooks.on("updateWorldTime", () => expireFromTokens());
+
 // On canvas render
 Hooks.on("canvasReady", () => expireFromTokens());
+
+// Ensure correct token sizing
 Hooks.on("canvasReady", async (canvas) => {
   if (!game.user.isGM) return;
-  /** @type {ActorPF[]} */
-  const actors = canvas.scene?.tokens.map((t) => t.actor);
-  if (!actors.length) return;
-  console.debug("PF1 | Fixing token sizes");
-  for (const actor of actors) actor?._updateTokenSize?.();
+
+  /** @type {TokenDocument[]} */
+  const tokens = canvas.scene?.tokens.filter((t) => t.actor);
+  if (!tokens.length) return;
+
+  console.debug("PF1 | Ensuring correct sizing of", tokens.length, "tokens(s)...");
+  for (const token of tokens) {
+    const actor = token.actor;
+
+    try {
+      actor._updateTokenSize?.();
+    } catch (err) {
+      console.error("PF1 | Failed to adjust token size for", token.name, "\n", actor, "\n", err);
+    }
+  }
 });
 
 // Refresh skip state (alleviates sticky modifier issue #1572)
