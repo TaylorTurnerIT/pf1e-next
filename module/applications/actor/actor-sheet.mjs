@@ -668,7 +668,8 @@ export class ActorSheetPF extends ActorSheet {
    * @returns {object} - Spellbook data
    */
   _prepareSpellbook(data, spells, bookKey) {
-    const book = this.actor.system.attributes.spells.spellbooks[bookKey];
+    const book = this.actor.system.attributes?.spells?.spellbooks?.[bookKey];
+    if (!book) return;
 
     const min = book.hasCantrips ? 0 : 1;
     let max = 9;
@@ -707,8 +708,8 @@ export class ActorSheetPF extends ActorSheet {
         label: pf1.config.spellLevels[level],
         items: [],
         uses: spellLevel.value || 0,
-        slots: spellLevel.slots || 0,
-        hasIssues: spellLevel.hasIssues,
+        slots: spellLevel.slots,
+        hasIssues: valid && spellLevel.hasIssues,
         lowAbilityScore: spellLevel.lowAbilityScore,
         lowLevel: spellLevel.lowLevel,
         known: spellLevel.known,
@@ -723,14 +724,36 @@ export class ActorSheetPF extends ActorSheet {
       };
     }
 
-    spells.forEach((spell) => {
-      const lvl = spell.level ?? min;
-      spellbook[lvl]?.items.push(spell);
-    });
+    // Add arbitrary high level for collecting invalid spells
+    const invalidLevel = 99;
+    spellbook[invalidLevel] = {
+      id: `level-invalid`,
+      level: invalidLevel,
+      label: game.i18n.localize("PF1.Unknown"),
+      valid: false,
+      items: [],
+    };
 
-    for (let a = 0; a < 10; a++) {
-      if (spellbook[a]?.items.length === 0 && (a > max || a < min)) {
-        delete spellbook[a];
+    // Sort spells into their respective levels
+    for (const spell of spells) {
+      const lvl = spell.level ?? min;
+      const levelData = spellbook[lvl] ?? spellbook[invalidLevel];
+
+      levelData.items.push(spell);
+    }
+
+    // Mark cantrips as invalid if it shouldn't exist
+    if (!book.hasCantrips) spellbook[0].valid = false;
+
+    // Delete levels that have nothing
+    for (const levelData of spellbook) {
+      if (!levelData) continue;
+
+      if (levelData.items.length > 0) continue;
+
+      const { level } = levelData;
+      if (level > max || level < min) {
+        delete spellbook[level];
       }
     }
 

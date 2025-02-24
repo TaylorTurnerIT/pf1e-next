@@ -1,5 +1,11 @@
 .pf1.sheet.actor {
   .tab.spellbook {
+    .item-list {
+      &.invalid {
+        background: rgba(255, 200, 100, 0.15); // Ugly but this should never be seen in normal circumstances
+      }
+    }
+
     nav.spellbooks {
       .caster-level {
         &::before {

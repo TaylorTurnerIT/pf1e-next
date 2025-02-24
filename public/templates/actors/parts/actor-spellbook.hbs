@@ -326,15 +326,20 @@
 <ol class="item-groups-list book-{{bookId}}-body">
   {{#each spellbook.sections as |section sid|}}
   {{#unless section._hidden}}
-  <ol class="item-list" data-list="spell-{{../bookId}}-{{section.level}}" data-type="spell" data-level="{{section.level}}" data-preparation-unused="{{section.preparation.unused}}" {{#if ../spellbook.spontaneous}}data-known-unused="{{section.known.unused}}"{{/if}}>
+  <ol class="item-list{{#unless valid}} invalid{{/unless}}" data-list="spell-{{../bookId}}-{{section.level}}" data-type="spell" data-level="{{section.level}}" data-preparation-unused="{{section.preparation.unused}}" {{#if ../spellbook.spontaneous}}data-known-unused="{{section.known.unused}}"{{/if}}>
     <li class="flexrow item-list-header spellbook-header {{#if section.lowAbilityScore}}insufficient-ability-score{{/if}}" data-level="{{section.level}}">
       <div class="item-name">
         <h3>{{section.label}}</h3>
+        {{#unless valid}}
+        <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1.InvalidSpellLevelHint"></i>
+        {{/unless}}
       </div>
 
       {{#unless ../spellbook.spellPoints.useSystem}}
       <div class="item-detail spell-uses">
-        {{#if section.usesSlots}}
+        {{#if (not valid)}}
+        <!-- Invalid -->
+        {{else if section.usesSlots}}
         {{#unless (and (eq section.level 0) ../spellbook.autoSpellLevelCalculation)}}
         <div class="spell-slots{{#if ../spellbook.spontaneous}} spontaneous{{/if}}"
           data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.LeftToPrepare{{else}}PF1.CastsLeft{{/unless}}">
@@ -367,23 +372,26 @@
       <div class="item-detail spell-school"><i class="icon-pf icon-spell-book" data-tooltip="PF1.SpellSchool"></i></div>
 
       <div class="item-controls">
+        {{#if valid}}
         {{#if interface.create}}
         <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}" data-level="{{section.level}}" data-book="{{../bookId}}">
           <i class="fas fa-plus" inert></i>
         </a>
         {{/if}}
         <a data-action="browse" data-source="spells.spell" data-level="{{section.level}}" data-tooltip="PF1.BrowseSpells"><i class="fas fa-folder-plus" inert></i></a>
+        {{/if}}
       </div>
     </li>
 
     {{#each section.items as |item i|}}
-    <li class="item flexrow {{#if item.document.canUse}}prepared{{else}}unprepared{{/if}} {{#if item.domain}}domain{{/if}}" data-item-id="{{item.id}}">
+    <li class="item flexrow{{#unless valid}} invalid{{/unless}} {{#if item.document.canUse}}prepared{{else}}unprepared{{/if}}{{#if item.domain}} domain{{/if}}" data-item-id="{{item.id}}">
       <div class="item-name rollable">
         <div class="item-image" style='background-image: url("{{item.img}}")' data-tooltip="PF1.DisplayInChat"></div>
         <h4>{{item.name}}</h4>
       </div>
 
       <div class="item-detail spell-uses flexrow">
+        {{#if section.valid}}
         {{#unless item.atWill}}
         {{!-- Domain Marker --}}
         <div class="domain-slots">
@@ -409,9 +417,11 @@
         {{else}}
         {{localize "PF1.SpellPrepAtWill"}}
         {{/unless}}
+        {{/if}}
       </div>
 
       <div class="item-detail item-actions">
+        {{#if section.valid}}
         <div class="item-action">
           <a class="item-control item-action action roll"
             data-tooltip="{{localize "PF1.UseSpell"}}
@@ -420,6 +430,7 @@
             <i class="fa-solid fa-dice-d20" inert></i>
           </a>
         </div>
+        {{/if}}
       </div>
 
       <div class="item-detail spell-activation"><span>{{labels.activation}}</span></div>

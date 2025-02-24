@@ -969,8 +969,13 @@ export class ActorPF extends ActorBasePF {
         levelData.domain.excess -
         Math.max(0, levelData.slots.remaining)
       );
+
       if (levelData.mismatchSlots == 0) levelData.mismatchSlots = levelData.slots.remaining;
-      levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
+
+      // Without auto or with any form of spontaneous, slots are impossible to calculate
+      if (useAuto || !isSpontaneous) {
+        levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
+      }
     }
 
     // Spells available hint text if auto spell levels is enabled
@@ -1074,8 +1079,17 @@ export class ActorPF extends ActorBasePF {
           }
         }
       }
+
       if (isPrepared) {
         spellLevelData.preparation.unused = Math.max(0, remaining);
+      }
+
+      // With auto slots disabled and any kind of spontaneous, we know nothing
+      if (!useAuto && isSpontaneous) {
+        spellLevelData.mismatchKnown = 0;
+        spellLevelData.mismatchSlots = 0;
+        spellLevelData.domain.remaining = 0;
+        spellLevelData.slots.remaining = 0;
       }
     }
 
