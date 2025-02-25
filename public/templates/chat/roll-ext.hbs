@@ -18,10 +18,14 @@
     <h3 class="roll-total dice-total has-details{{#if isNat20}} natural-20{{/if}}{{#if isNat1}} natural-1 failure{{/if}}{{#if isCrit}} critical-threat success{{/if}}{{#if isSuccess}} success{{else if isFailure}} failure{{/if}}"
       data-natural="{{natural}}" data-bonus="{{bonus}}"{{#if hasDC}} data-dc="{{dc}}"{{/if}} data-total="{{total}}">
       <i class="fa-solid fa-dice-d20" inert></i>
+      {{#if onDemand}}
+      <span class="total">{{total}}</span>
+      {{else}}
       <span class="natural">{{d20}}</span>
       <span class="bonus">{{numberFormat bonus sign=true}}</span>
       <span class="equals">⇒</span>
       <span class="total">{{total}}</span>
+      {{/if}}
     </h3>
 
     {{! Breakdown }}

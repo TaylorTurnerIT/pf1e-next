@@ -435,6 +435,59 @@ export class D20RollPF extends RollPF {
   }
 
   /**
+   * Render a Roll instance to HTML
+   *
+   * @override
+   * @param {object} [options={}] - Options which affect how the Roll is rendered
+   * @param {string} [options.flavor] - Flavor text to include
+   * @param {string} [options.template] - A custom HTML template path
+   * @param {boolean} [options.isPrivate=false] - Is the Roll displayed privately?
+   * @returns {Promise<string>} - The rendered HTML template as a string
+   * Synced with Foundry v12.331
+   */
+  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
+    if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
+
+    const templateData = {
+      onDemand: true,
+      isPrivate,
+      formula: isPrivate ? "???" : this._formula,
+      flavor: isPrivate ? null : (flavor ?? this.options.flavor),
+      user: game.user.id,
+      details: isPrivate ? "" : await this.getTooltip(),
+      total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2), // Total result
+      roll: this,
+      d20: this.d20.total, // Natural d20 roll
+      bonus: this.bonus, // Total bonus to the roll
+      precision: Math.floor((this.total - Math.floor(this.total)) * 100), // Extra precision
+      isCrit: this.isCrit,
+      isMisfire: this.isMisfire,
+      isNat20: this.isNat20,
+      isNat1: this.isNat1,
+      dc: this.dc,
+      hasDC: Number.isFinite(this.dc),
+      isSuccess: this.isSuccess,
+      isFailure: this.isFailure,
+      natural: this.natural,
+      options: this.options,
+      isStatic: this.isStatic,
+      isNormal: this.isNormal,
+      isNonRoll: this.isNonRoll,
+      get isAbnormal() {
+        if (this.isNonRoll) return false; // Technically abnormal but not override
+        return this.isStatic || !this.isNormal;
+      },
+      get abnormalTooltip() {
+        if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.d20 });
+        else if (this.isAbnormal) return "PF1.CustomRollDesc";
+        else return "";
+      },
+    };
+
+    return renderTemplate(template, templateData);
+  }
+
+  /**
    * Transform this roll into a {@link ChatMessage} displaying the result.
    * This function can either create a ChatMessage (by default) or return the data object that would be used to create one.
    *
