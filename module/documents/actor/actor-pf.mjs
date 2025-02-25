@@ -658,22 +658,21 @@ export class ActorPF extends ActorBasePF {
    */
   _updateSpellBook(bookId, rollData, cache) {
     const actorData = this.system;
-    const book = actorData.attributes.spells.spellbooks[bookId];
+    const book = actorData.attributes?.spells?.spellbooks?.[bookId];
     if (!book) {
       console.error(`Spellbook data not found for "${bookId} on actor`, this);
       return;
     }
-
-    book.isSchool = book.kind !== "divine";
-
-    book.hasProgressionChoices =
-      Object.keys(pf1.config.casterProgression.castsPerDay[book.spellPreparationMode] ?? {}).length > 1;
 
     // Set spellbook label
     book.label = book.name || game.i18n.localize(`PF1.SpellBook${bookId.capitalize()}`);
 
     // Do not process spellbooks that are not in use
     if (!book.inUse) return;
+
+    book.isSchool = book.kind !== "divine";
+    book.hasProgressionChoices =
+      Object.keys(pf1.config.casterProgression.castsPerDay[book.spellPreparationMode] ?? {}).length > 1;
 
     // Use custom name if present
     if (book.name) book.label = book.name;
@@ -727,7 +726,7 @@ export class ActorPF extends ActorBasePF {
         total += value;
         clTotal += value;
 
-        setSourceInfoByName(this.sourceInfo, key, rollData.classes[book.class].name, value);
+        setSourceInfoByName(this.sourceInfo, key, rollData.classes[book.class].name, value, true, "class");
       }
 
       // Set auto spell level calculation offset
@@ -755,6 +754,18 @@ export class ActorPF extends ActorBasePF {
         setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus);
       } else if (clBonus < 0) {
         setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus, false);
+      }
+
+      // HACK: Apply Wound Threshold outside of normal WT workflow since spellbook is handled outside of normal workflow
+      const penalty = this.system.attributes?.woundThresholds?.penalty || 0;
+      if (clTotal > 0 && penalty != 0) {
+        // BUG: If CL target affects more than .cl.total this fails to do so
+        // In case CL target of WT has been disabled by users
+        if (pf1.config.woundThresholdChangeTargets.includes("cl")) {
+          const newCL = Math.max(1, clTotal - penalty);
+          book.cl.woundPenalty = clTotal - newCL; // Keep record of how much WT actually reduced this
+          clTotal = newCL;
+        }
       }
 
       // Apply negative levels
@@ -1806,6 +1817,7 @@ export class ActorPF extends ActorBasePF {
           // TODO: Separate source name from item type label
           const label = this.constructor._getSourceLabel(src);
           const info = { name: label.replace(/[[\]]/g, ""), value: srcValue, modifier: src.modifier || null };
+          if (src.id) info.id = src.id;
           typeBonuses[src.modifier || "untyped"] ??= [];
           typeBonuses[src.modifier || "untyped"].push(info);
           sources.push(info);
@@ -2854,9 +2866,16 @@ export class ActorPF extends ActorBasePF {
     // Set up roll parts
     const parts = [];
 
-    const describePart = (value, label) => parts.push(`${value}[${label}]`);
-    const srcDetails = (s) => s?.reverse().forEach((d) => describePart(d.value, d.name, -10));
-    srcDetails(this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`));
+    const sources = this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`);
+    for (const src of sources.reverse()) {
+      if (src.id === "woundThreshold") {
+        // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
+        const wt = spellbook.cl.woundPenalty || 0;
+        if (wt) parts.push(`${wt}[${src.name}]`);
+        continue;
+      }
+      parts.push(`${src.value}[${src.name}]`);
+    }
 
     // Add contextual caster level string
     const notes = await this.getContextNotesParsed(`spell.cl.${bookId}`, { rollData });
@@ -2866,7 +2885,7 @@ export class ActorPF extends ActorBasePF {
     if (wT.valid) notes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
 
     const props = [];
-    if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    if (notes.length) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -4051,6 +4070,7 @@ export class ActorPF extends ActorBasePF {
     if (penalty != 0) {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
+        if (fk === "cl") continue; // HACK: Handle CL change in spellbook update
         const flats = getChangeFlat(this, fk, "untyped", -penalty);
         for (const k of flats) {
           if (!k) continue;

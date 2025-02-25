@@ -1157,12 +1157,16 @@ export class BaseCharacterPF extends ActorPF {
 
     if (actorHpConfig.rules.useWoundThresholds != 0) {
       const wtData = this.getWoundThresholdData({ healthConfig: actorHpConfig });
-      if (wtData.level > 0) {
+      if (wtData.valid) {
         const penalty = -wtData.penalty;
         for (const fk of pf1.config.woundThresholdChangeTargets) {
           const paths = getChangeFlat(this, fk, "untyped", penalty);
           if (paths.includes(path)) {
-            sources.push({ name: pf1.config.woundThresholdConditions[wtData.level], value: penalty });
+            sources.push({
+              name: pf1.config.woundThresholdConditions[wtData.level],
+              value: penalty,
+              id: "woundThreshold",
+            });
           }
         }
       }

@@ -708,17 +708,20 @@ export function getSourceInfo(obj, key) {
  * @param {string} name - Name to find
  * @param {*} value - Value to set
  * @param {boolean} [positive=true] - Is this positive or negative source
+ * @param {string} [id] - Special ID
  */
-export function setSourceInfoByName(obj, key, name, value, positive = true) {
+export function setSourceInfoByName(obj, key, name, value, positive = true, id) {
   const target = positive ? "positive" : "negative";
   const sourceInfo = getSourceInfo(obj, key)[target];
   const data = sourceInfo.find((o) => o.name === name);
   if (data) data.value = value;
   else {
-    sourceInfo.push({
+    const srcInfo = {
       name,
       value,
-    });
+    };
+    if (id) srcInfo.id = id;
+    sourceInfo.push(srcInfo);
   }
 }
 
