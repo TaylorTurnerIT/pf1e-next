@@ -41,7 +41,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * @param {object} options - Options
    * @param {Function} options.updateCallback - Update callback
    */
-  constructor(object, path, data = [], options = {}) {
+  constructor(object, path, data = new Set(), options = {}) {
     options.object = object;
     options.path = path;
     super(options);
