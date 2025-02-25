@@ -35,19 +35,13 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
   };
 
   /**
-   * @internal
-   * @type {DamageTypes}
-   */
-  damage;
-
-  /**
    * @param {object} object - Parent object
    * @param {string} path - Path to damage data in object
-   * @param {DamageTypes} data - Damage data
+   * @param {Set<string>} data - Damage types
    * @param {object} options - Options
    * @param {Function} options.updateCallback - Update callback
    */
-  constructor(object, path, data, options = {}) {
+  constructor(object, path, data = [], options = {}) {
     options.object = object;
     options.path = path;
     super(options);
@@ -55,17 +49,17 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
     // Prepare types
     const customTypes = new Set();
     const allTypes = data ? [...data] : [];
-    const types = new Set();
+    const standardTypes = new Set();
 
     for (const type of allTypes) {
       if (!type) continue;
 
       const d = pf1.registry.damageTypes.get(type);
-      if (d) types.add(type);
+      if (d) standardTypes.add(type);
       else customTypes.add(type);
     }
 
-    this.types = types;
+    this.types = standardTypes;
     this.customTypes = customTypes;
   }
 
@@ -190,9 +184,3 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
     return this.options.updateCallback(allTypes);
   }
 }
-
-/**
- * @typedef {object} DamageTypes
- * @property {string[]} values - Damage type IDs
- * @property {string} custom - Semicolon deliminated list of custom damage type.
- */
