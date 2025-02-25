@@ -4157,7 +4157,7 @@ export class ActorPF extends ActorBasePF {
       context = context.string;
     }
 
-    const formatTextNotes = (notes) => notes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
+    const formatTextNotes = (notes) => notes?.split(/[\n\r]+/) ?? [];
 
     const result = this.allNotes;
 
@@ -4218,7 +4218,7 @@ export class ActorPF extends ActorBasePF {
           /** @type {string} */
           const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.concentrationNotes;
           if (spellbookNotes?.length) {
-            result.push({ notes: formatTextNotes(spellbookNotes.split(/[\n\r]+/)), item: null });
+            result.push({ notes: formatTextNotes(spellbookNotes), item: null });
           }
 
           return result;
@@ -4233,7 +4233,7 @@ export class ActorPF extends ActorBasePF {
           /** @type {string} */
           const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.clNotes;
           if (spellbookNotes?.length) {
-            result.push({ notes: formatTextNotes(spellbookNotes.split(/[\n\r]+/)), item: null });
+            result.push({ notes: formatTextNotes(spellbookNotes), item: null });
           }
 
           return result;
