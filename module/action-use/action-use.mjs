@@ -1006,7 +1006,7 @@ export class ActionUse {
       this.shared.chatData.sound = CONFIG.sounds.dice;
 
     // Get extra text
-    const props = [];
+    const properties = [];
     const extraText = await this.enrichNotes(this.shared.templateData.footnotes, "PF1.Footnotes", "footnotes");
 
     const itemChatData = await this.item.getChatData({
@@ -1015,18 +1015,28 @@ export class ActionUse {
       rollData: this.shared.rollData,
     });
 
+    const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
+
     // Get properties
-    const properties = [...itemChatData.properties, ...this.addGenericPropertyLabels()];
-    if (properties.length > 0) props.push({ header: game.i18n.localize("PF1.InfoShort"), value: properties });
+    // TODO: Object format
+    const commonProperties = [...itemChatData.properties, ...this.addGenericPropertyLabels()];
+    if (commonProperties.length) {
+      properties.push({
+        header: game.i18n.localize("PF1.InfoShort"),
+        css: "common-notes",
+        value: formatTextNotes(commonProperties),
+      });
+    }
 
     // Get combat properties
     if (game.combat) {
+      // TODO: Object format
       const combatProps = this.addCombatPropertyLabels();
 
-      if (combatProps.length > 0) {
-        props.push({
+      if (combatProps.length) {
+        properties.push({
           header: game.i18n.localize("PF1.CombatInfo_Header"),
-          value: combatProps,
+          value: formatTextNotes(combatProps),
           css: "combat-properties",
         });
       }
@@ -1037,8 +1047,9 @@ export class ActionUse {
       const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system.spellbook}`, { rollData });
 
       if (clNotes.length) {
-        props.push({
+        properties.push({
           header: game.i18n.localize("PF1.CLNotes"),
+          css: "cl-notes",
           value: clNotes,
         });
       }
@@ -1048,16 +1059,18 @@ export class ActionUse {
         // Add DC School notes
         const dcSchoolNotes = await actor.getContextNotesParsed(`dc.school.${school}`, { rollData });
         if (dcSchoolNotes.length) {
-          props.push({
+          properties.push({
             header: game.i18n.format("PF1.DCSchoolNotes", { school: pf1.config.spellSchools[school] }),
+            css: "dc-notes",
             value: dcSchoolNotes,
           });
         }
         // Add CL School notes
         const clSchoolNotes = await actor.getContextNotesParsed(`cl.school.${school}`, { rollData });
         if (clSchoolNotes.length) {
-          props.push({
+          properties.push({
             header: game.i18n.format("PF1.CLSchoolNotes", { school: pf1.config.spellSchools[school] }),
+            css: "cl-notes",
             value: clSchoolNotes,
           });
         }
@@ -1076,7 +1089,7 @@ export class ActionUse {
       name,
       description: identified ? itemChatData.identifiedDescription : itemChatData.unidentifiedDescription,
       actionDescription: itemChatData.actionDescription,
-      properties: props,
+      properties,
       item: this.item.toObject(),
       actor,
       token,
@@ -1188,6 +1201,7 @@ export class ActionUse {
   /**
    * Adds generic property labels to an attack's chat card.
    *
+   * @todo Object format
    * @returns {string[]} The resulting property labels.
    */
   addGenericPropertyLabels() {
@@ -1326,6 +1340,7 @@ export class ActionUse {
   /**
    * Adds combat property labels to an attack's chat card.
    *
+   * @todo Object format
    * @returns {string[]} The resulting property labels.
    */
   addCombatPropertyLabels() {
