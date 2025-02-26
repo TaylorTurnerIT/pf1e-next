@@ -931,12 +931,20 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     for (const c of conds) {
       for (const m of c.modifiers) {
         if (m.target !== "damage") continue;
-        const roll = new RollPF(m.formula, rollData);
-        const isDeterministic = roll.isDeterministic;
+        let roll;
+        let isDeterministic;
         try {
+          roll = new RollPF(m.formula, rollData);
+          isDeterministic = roll.isDeterministic;
           if (isDeterministic) roll.evaluateSync();
         } catch (err) {
-          // Ignore
+          // This is very noisy but needed to help track down the problem
+          console.error(
+            "Invalid conditional formula:",
+            { formula: m.formula, conditional: c, action: this, item: this.item },
+            "\n",
+            err
+          );
         }
         const isModifier = mods.includes(m.type);
         fakeCondChanges.push({
