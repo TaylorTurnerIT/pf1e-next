@@ -1681,8 +1681,17 @@ export class ItemPF extends ItemBasePF {
     // Charges as used by most item types, except spells
     if (this.isCharged) {
       const charges = this.charges;
-      if (Number.isFinite(charges))
-        props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${this.maxCharges}`);
+      if (Number.isFinite(charges)) {
+        const max = this.maxCharges;
+        // Finite max charges
+        if (Number.isFinite(max)) {
+          props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}`);
+        }
+        // Infinite max charges
+        else {
+          props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}`);
+        }
+      }
     }
   }
 
