@@ -1280,24 +1280,35 @@ export class ItemSheetPF extends ItemSheet {
 
   _onHoverWeightTooltip(event, content) {
     const unit = game.i18n.localize(pf1.utils.getWeightSystem() === "metric" ? "PF1.Kgs" : "PF1.Lbs");
+    const value = pf1.utils.limitPrecision(this.item.system.weight.converted.value, 3);
     // TODO: better i18n support
-    const mValue = `${this.item.system.weight.converted.value} ${unit}`;
-
+    const mValue = `${value} ${unit}`;
     content.push(game.i18n.format("PF1.StackDetails.Base", { value: mValue }));
   }
 
   _onHoverPriceTooltip(event, content, identified = true) {
-    const cp = this.item.getValue({
+    let cp = this.item.getValue({
       sellValue: 1,
       single: true,
       inLowestDenomination: true,
       forceUnidentified: !identified,
     });
+
+    cp = Math.floor(cp); // getValue() can return decimals
+
     const c = pf1.utils.currency.split(cp);
     const inline = [];
-    Object.entries(c).forEach(([key, value]) => {
-      if (value > 0) inline.push(game.i18n.format(`PF1.Currency.Inline.${key}`, { value }));
-    });
+    for (const [key, rawValue] of Object.entries(c)) {
+      if (rawValue > 0) {
+        const value = pf1.utils.limitPrecision(rawValue, 2);
+        inline.push(game.i18n.format(`PF1.Currency.Inline.${key}`, { value }));
+      }
+    }
+
+    // Add base zero if no value
+    if (inline.length == 0) {
+      inline.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 }));
+    }
 
     content.push(game.i18n.format("PF1.StackDetails.Base", { value: pf1.utils.i18n.join(inline) }));
   }

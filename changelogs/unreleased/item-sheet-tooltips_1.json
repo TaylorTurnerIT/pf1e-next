@@ -1,0 +1,5 @@
+{
+  "message": "Item sheet price tooltip could give odd values due to floating point inaccuracy and lack of rounding.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
