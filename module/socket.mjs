@@ -52,7 +52,7 @@ async function runSocketFunction(msg, senderId) {
 
 export function alterChatTargetAttribute(args) {
   const message = game.messages.get(args.message);
-  const contentHTML = $(message.data.content);
+  const contentHTML = $(message.content);
 
   // Alter saving throw
   if (args.save != null) {
