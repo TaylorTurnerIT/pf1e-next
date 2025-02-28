@@ -195,13 +195,22 @@ export function alterTargetDefense(cm, jq) {
   const defenseData = cm.getFlag("pf1", "targetDefense");
   if (!defenseData) return;
 
-  jq.find(".attack-targets .saving-throws div[data-saving-throw]").each((a, el) => {
-    const actorUUID = el.closest(".target").dataset.uuid;
-    const save = el.dataset.savingThrow;
-    const value = foundry.utils.getProperty(defenseData, `${actorUUID}.save.${save}`);
-    if (value == null) return;
-    $(el).find(".value").text(value.toString());
-  });
+  const html = jq[0];
+
+  for (const targetEl of html.querySelectorAll(".attack-targets .target[data-uuid]")) {
+    const uuid = targetEl.dataset.uuid;
+    const targetDefense = foundry.utils.getProperty(defenseData, uuid)?.save;
+    if (!targetDefense) continue;
+
+    // data-saving-throw is obsolete
+    for (const saveEl of targetEl.querySelectorAll("[data-save],[data-saving-throw]")) {
+      const save = saveEl.dataset.save || saveEl.dataset.savingThrow;
+      const value = targetDefense[save];
+      if (Number.isFinite(value)) {
+        saveEl.querySelector(".value").textContent = value;
+      }
+    }
+  }
 }
 
 /**
@@ -321,7 +330,7 @@ export function addTargetCallbacks(cm, jq) {
 
       const t = fromUuidSync(uuid);
       if (!t?.actor) return;
-      pf1.utils.chat.targetSavingThrowClick(cm, jq, t.actor, event);
+      pf1.utils.chat.targetSavingThrowClick(cm, jq, t, t.actor, event);
     });
   }
 }
@@ -344,10 +353,11 @@ export async function targetACClick(cm, jq, actor, _event) {
 /**
  * @param {ChatMessage}  cm - Chat message instance
  * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {Token} token - Target token
  * @param {Actor} actor - Actor instance
  * @param {Event} event - Triggering event
  */
-export async function targetSavingThrowClick(cm, jq, actor, event) {
+export async function targetSavingThrowClick(cm, jq, token, actor, event) {
   const elem = event.currentTarget;
   const save = elem.dataset.save || elem.dataset.savingThrow;
 
@@ -365,7 +375,7 @@ export async function targetSavingThrowClick(cm, jq, actor, event) {
 
   // Replace saving throw value on original chat card's target
   // TODO: Move this data to system?
-  await cm.setFlag("pf1", "targetDefense", { [actor.uuid]: { save: { [save]: roll.total } } });
+  await cm.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [save]: roll.total } } });
 }
 
 /* Card Listeners */
