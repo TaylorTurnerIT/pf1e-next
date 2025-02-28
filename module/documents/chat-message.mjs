@@ -266,4 +266,49 @@ export class ChatMessagePF extends ChatMessage {
 
     return data;
   }
+
+  /** @override */
+  _onCreate(data, options, userId) {
+    super._onCreate(data, options, userId);
+
+    const user = game.users.get(userId);
+
+    switch (this.type) {
+      case "check":
+        this._onCreateCheck(user);
+        break;
+    }
+  }
+
+  /**
+   * On Check Message creation
+   *
+   * @protected
+   * @param {User} user - User who created the message
+   */
+  _onCreateCheck(user) {
+    // Only active GM should proceed due to ownership of reference card
+    if (!game.users.activeGM?.isSelf) return;
+
+    const saveId = this.system.subject?.save;
+    if (!saveId) return;
+
+    const { scene: sceneId, token: tokenId } = this.speaker;
+    const token = game.scenes.get(sceneId)?.tokens.get(tokenId);
+    if (!token) return;
+
+    const refMsg = fromUuidSync(this.system.reference);
+    if (!refMsg) return;
+    if (!refMsg.system.targets?.length) return; // No targets
+
+    const check = this.rolls[0]?.total;
+    if (!Number.isFinite(check)) return;
+
+    // Record the rolled save in the card that prompted it
+    //const defenses = refMsg.getFlag("pf1", "targetDefense") ?? {};
+    //const oldSave = foundry.utils.getProperty(defenses, uuid)?.save?.[saveId];
+    // This overwrites the save regardless who did it and why
+    // Valid rerolls, GM rolling, etc. make it not viable for enforcement
+    refMsg.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [saveId]: check } } });
+  }
 }

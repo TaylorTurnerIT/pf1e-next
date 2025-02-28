@@ -1,0 +1,5 @@
+{
+  "message": "Rolling saves through the large save button on cards now updates the card target rolls the same as the smaller target buttons.",
+  "type": "Changelog",
+  "issue": "1607"
+}

@@ -360,22 +360,9 @@ export async function targetACClick(cm, jq, actor, _event) {
 export async function targetSavingThrowClick(cm, jq, token, actor, event) {
   const elem = event.currentTarget;
   const save = elem.dataset.save || elem.dataset.savingThrow;
-
   const dc = cm.system.action?.dc;
 
-  let message;
-  try {
-    message = await actor.rollSavingThrow(save, { event, dc, reference: cm.uuid });
-  } catch (err) {
-    ui.notifications.error("PF1.Error.NoSave", { localize: true, console: false });
-    throw new Error("Failed to roll saving throw", { cause: err });
-  }
-  const roll = message?.rolls[0];
-  if (!roll) return;
-
-  // Replace saving throw value on original chat card's target
-  // TODO: Move this data to system?
-  await cm.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [save]: roll.total } } });
+  actor.rollSavingThrow(save, { event, dc, reference: cm.uuid });
 }
 
 /* Card Listeners */
