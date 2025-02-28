@@ -238,16 +238,16 @@ export class ChatMessagePF extends ChatMessage {
   _renderRollContent(context) {
     switch (this.type) {
       case "check":
-        context.cssClass += "basic-check pf1";
+        context.cssClass += " basic-check pf1";
         break;
       case "item":
-        context.cssClass += "item-card pf1";
+        context.cssClass += " item-card pf1";
         break;
       case "action":
-        context.cssClass += "action-card pf1";
+        context.cssClass += " action-card pf1";
         break;
       default:
-        if (this.isRoll) context.cssClass += "basic-roll pf1";
+        if (this.isRoll) context.cssClass += " basic-roll pf1";
         break;
     }
     return super._renderRollContent(context);
