@@ -2912,7 +2912,7 @@
               "Custom": "Custom"
             },
             "CustomPlaceholder": "e.g. '@level * 1000'",
-            "CustomUsage": "Custom experience formula is cumulative. Meaning for example, to mimic PF2 style experience you would simply enter <code>1000</code>, since every single level requires 1000 experience exactly, while setting it to <code>@level * 1000</code> would mean every single level requires thousand more than the last. Uses character's normal roll data with added <code>@level</code> for the current level."
+            "CustomUsage": "Custom experience formula is cumulative. Meaning for example, to mimic PF2 style experience you would simply enter <code>1000</code>, since every single level requires 1000 experience exactly, while setting it to <code>@level * 1000</code> would mean every single level requires thousand more than the last. Uses character's normal roll data with added <code>@level</code> for the level to achieve."
           },
           "Disable": "Disable Experience Tracking",
           "DisableHint": "Disables experience tracking features from the system, such as experience bars, level up detection, XP thresholds, etc.",
