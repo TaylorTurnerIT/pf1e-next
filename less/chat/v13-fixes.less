@@ -1,0 +1,24 @@
+// TODO: Formalize these better
+// These ensure stylings seen in v12 and prior persist
+#chat,
+.application.chat-popout .chat-message {
+  .message-content > .pf1.chat-card {
+    table {
+      --table-background-color: transparent;
+
+      thead {
+        --table-header-bg-color: rgba(0, 0, 0, 0.5);
+        --table-header-text-color: white;
+        --table-header-border-color: #666;
+
+        th {
+          text-shadow:
+            0 0 3px var(--color-shadow-dark),
+            1px 1px var(--color-shadow-dark);
+          line-height: 1.2;
+          font-size: var(--font-size-12);
+        }
+      }
+    }
+  }
+}
