@@ -1412,8 +1412,11 @@ export class ActionUse {
 
       // Record used ammo ID and quantity
       if (chatAttack.ammo?.id) {
-        // Quantity is included for future proofing for supporting attacks that consume more than 1.
-        attackRolls.ammo = { id: chatAttack.ammo.id, quantity: 1, misfire: chatAttack.ammo.misfire ?? false };
+        attackRolls.ammo = {
+          id: chatAttack.ammo.id,
+          quantity: this.shared.action.ammo.cost,
+          misfire: chatAttack.ammo.misfire ?? false,
+        };
       }
 
       metadata.rolls.attacks[attackIndex] = attackRolls;
@@ -1607,7 +1610,7 @@ export class ActionUse {
     await this.alterRollData(form);
 
     // Filter out attacks without ammo usage (out of ammo)
-    if (shared.action.ammo.type) {
+    if (shared.action.ammo.type && shared.action.ammo?.cost > 0) {
       shared.attacks = shared.attacks.filter((o) => o.hasAmmo);
       if (shared.attacks.length === 0) {
         ui.notifications.error(game.i18n.localize("PF1.AmmoDepleted"));

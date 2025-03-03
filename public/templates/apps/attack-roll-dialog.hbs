@@ -164,7 +164,7 @@
               <img src="{{atk.ammo.data.img}}">
               <span>{{atk.ammo.data.name}}</span>
             {{else}}
-              <span class="no-ammo-selected"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1.NotSelected"}}</span>
+              <span class="no-ammo-selected">{{#if @root.action.ammo.cost}}<i class="fa-solid fa-triangle-exclamation" inert></i>{{/if}} {{localize "PF1.NotSelected"}}</span>
             {{/if}}
             <i class="fas fa-chevron-down" inert></i>
           </div>

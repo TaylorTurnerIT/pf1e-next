@@ -1,0 +1,5 @@
+{
+  "message": "Action chat card attack data now correctly includes ammo usage per attack instead of always claiming it to be `1`.",
+  "type": "API",
+  "issue": ""
+}
