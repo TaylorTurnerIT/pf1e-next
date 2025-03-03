@@ -1,0 +1,5 @@
+{
+  "message": "Hybrid (e.g. Arcanist) spellbooks did not count normal slots correctly when domain spells were involved.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

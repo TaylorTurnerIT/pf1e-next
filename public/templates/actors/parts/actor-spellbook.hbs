@@ -468,16 +468,17 @@
         </div>
       {{/if}}
       {{#if spontaneous}}
-        {{#if invalidKnown}}
+        {{#if (and invalidKnown mismatchKnown)}}
         <div class="notification-box{{#if (gt known.excess 0)}} warning{{/if}}">
           <h5>{{localize "PF1.Spellbook.Known"}}</h5>
           <span class="value">{{numberFormat mismatchKnown sign=true}}</span>
         </div>
         {{/if}}
+
       {{/if}}
       {{#if prepared}}
         {{! Slot Issues }}
-        {{#if invalidSlots}}
+        {{#if (and invalidSlots mismatchSlots)}}
           <div class="notification-box{{#if (lt mismatchSlots 0)}} warning{{/if}}">
             <h5>{{localize "PF1.Spellbook.OpenSlots"}}</h5>
             <span class="value">
@@ -485,20 +486,21 @@
             </span>
           </div>
         {{/if}}
-        {{! Available Domain slots }}
-        {{#if (gt domain.remaining 0)}}
-          <div class="notification-box">
-            <h5>{{localize "PF1.Spellbook.OpenSlots"}}</h5>
-            <span class="value">{{numberFormat domain.remaining sign=true}}</span>
-            <span class="label">
-              {{#if isSchool}}
-              {{localize 'PF1.School'}}
-              {{else}}
-              {{localize 'PF1.Domain'}}
-              {{/if}}
-            </span>
-          </div>
-        {{/if}}
+      {{/if}}
+
+      {{! Available Domain slots }}
+      {{#if (gt domain.remaining 0)}}
+        <div class="notification-box">
+          <h5>{{#unless prepared}}{{localize "PF1.Spellbook.Known"}}{{else}}{{localize "PF1.Spellbook.OpenSlots"}}{{/unless}}</h5>
+          <span class="value">{{numberFormat domain.remaining sign=true}}</span>
+          <span class="label">
+            {{#if isSchool}}
+            {{localize 'PF1.School'}}
+            {{else}}
+            {{localize 'PF1.Domain'}}
+            {{/if}}
+          </span>
+        </div>
       {{/if}}
       </div>
     {{/if}}
