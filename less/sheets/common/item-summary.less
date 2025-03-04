@@ -1,6 +1,8 @@
 .pf1.sheet {
-  .item {
-    .item-summary {
+  :is(.item,.action) {
+    :is(.action-summary, .item-summary) {
+      flex: 0 100%;
+
       display: flex;
       flex-flow: column nowrap;
       gap: 3px;

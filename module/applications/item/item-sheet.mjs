@@ -2130,10 +2130,10 @@ export class ItemSheetPF extends ItemSheet {
       $(summary).slideUp(200, () => summary.remove());
     } else {
       const templateData = {
-        description: actionDescription || game.i18n.localize("PF1.NoDescription"),
+        description: actionDescription,
         properties,
       };
-      let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
+      let content = await renderTemplate("systems/pf1/templates/items/parts/item-action-summary.hbs", templateData);
       content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
 
       const div = $(content);
