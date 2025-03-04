@@ -349,8 +349,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-    const { description, properties } = await item.getChatData({ chatcard: false, rollData });
-
     // Toggle summary
     this._expandedItems = this._expandedItems.filter((o) => o !== itemId);
     if (elem.classList.contains("expanded")) {
@@ -358,21 +356,17 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       if (!animation) summary.remove();
       else $(summary).slideUp(200, () => summary.remove());
     } else {
-      const templateData = {
-        description: description || game.i18n.localize("PF1.NoDescription"),
-        properties,
-      };
-      let content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
-      content = await TextEditor.enrichHTML(content, { rollData, secrets: this.document.isOwner });
+      const templateData = await item.getChatData({ chatcard: false, rollData });
+      const content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
 
-      const div = $(content);
+      let div = document.createElement("div");
+      div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
+      div = div.firstElementChild; // The template has only one root element
 
-      if (!animation) elem.append(...div);
-      else {
-        div.hide();
-        elem.append(...div);
-        div.slideDown(200);
-      }
+      if (animation) $(div).hide();
+      elem.append(div);
+      if (animation) $(div).slideDown(200);
+
       this._expandedItems.push(itemId);
     }
     elem.classList.toggle("expanded");
