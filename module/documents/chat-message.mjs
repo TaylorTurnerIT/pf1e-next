@@ -86,8 +86,8 @@ export class ChatMessagePF extends ChatMessage {
    * @type {ItemAction|undefined|null}
    */
   get actionSource() {
-    const id = this.system.action;
-    return id ? this.itemSource?.actions.get(id) : null;
+    const actionId = this.system.action?.id;
+    return actionId ? this.itemSource?.actions.get(actionId) : null;
   }
 
   /**

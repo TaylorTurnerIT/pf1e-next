@@ -1,0 +1,5 @@
+{
+  "message": "`ChatMessagePF#actionSource` getter now correctly returns actions.",
+  "type": "API",
+  "issue": ""
+}
