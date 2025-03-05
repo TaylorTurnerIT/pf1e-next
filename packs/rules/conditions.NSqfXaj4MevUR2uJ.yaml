@@ -488,8 +488,8 @@ pages:
         including spells, to flee; indeed, the creature must use such means if
         they are the only way to escape.</p><p>Frightened is like
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.XxLUswkCuXnXmA5T]{shaken},
-        except that the creature must flee if possible. Panicked is a more
-        extreme state of fear.</p>
+        except that the creature must flee if possible.
+        @UUID[.nGTsTfpWcJTTU3rk]{Panicked} is a more extreme state of fear.</p>
       format: 1
     title:
       level: 1
