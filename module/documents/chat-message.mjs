@@ -153,6 +153,45 @@ export class ChatMessagePF extends ChatMessage {
     return targetIds.map((uuid) => fromUuidSync(uuid)?.object).filter((t) => !!t);
   }
 
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this._setTitle();
+  }
+
+  /**
+   * Soft assign chat card title if not present
+   *
+   * @internal
+   */
+  _setTitle() {
+    if (this.title) return;
+
+    // Speaker alias or speaker actor name
+    const user = this.speaker.alias || ChatMessage.getSpeakerActor(this.speaker)?.name;
+
+    switch (this.type) {
+      case "item": {
+        const item = this.itemSource;
+        if (user) this.title = `${item?.name} – ${user}`;
+        else this.title = `${item?.name}`;
+        break;
+      }
+      case "action": {
+        const item = this.itemSource;
+        const action = this.actionSource;
+
+        const title = `${item?.name} (${action?.name})`;
+        if (user) this.title = `${title} – ${user}`;
+        else this.title = title;
+        break;
+      }
+      case "check":
+        break;
+    }
+  }
+
   /** @inheritDoc */
   prepareDerivedData() {
     super.prepareDerivedData();
