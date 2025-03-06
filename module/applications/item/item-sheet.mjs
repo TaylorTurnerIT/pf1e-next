@@ -1255,6 +1255,16 @@ export class ItemSheetPF extends ItemSheet {
         .map(([key]) => key);
     }
 
+    // Validate max uses formula and set current uses to maximum if null
+    if (formData.system.uses?.maxFormula !== this.item.system.uses?.maxFormula) {
+      try {
+        const roll = new pf1.dice.RollPF(formData.system.uses.maxFormula, this.item.getRollData()).evaluateSync();
+        formData.system.uses.value ??= roll.total;
+      } catch (err) {
+        console.error("Max charges formula is invalid:", formData.system.uses?.maxFormula, "\n", err);
+      }
+    }
+
     // Update the Item
     return super._updateObject(event, formData);
   }
