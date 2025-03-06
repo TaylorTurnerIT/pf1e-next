@@ -1384,9 +1384,6 @@ export class ActionUse {
       metadata.combat = game.combat.id;
     }
 
-    // Record DC if it exists
-    if (this.action.hasSave) metadata.action.dc = this.shared.saveDC;
-
     // Add attack rolls
     for (let attackIndex = 0; attackIndex < this.shared.chatAttacks.length; attackIndex++) {
       const chatAttack = this.shared.chatAttacks[attackIndex];

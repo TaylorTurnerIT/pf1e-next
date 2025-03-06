@@ -360,7 +360,7 @@ export async function targetACClick(cm, jq, actor, _event) {
 export async function targetSavingThrowClick(cm, jq, token, actor, event) {
   const elem = event.currentTarget;
   const save = elem.dataset.save || elem.dataset.savingThrow;
-  const dc = cm.system.action?.dc;
+  const dc = cm.system.save?.dc;
 
   actor.rollSavingThrow(save, { event, dc, reference: cm.uuid });
 }
@@ -522,7 +522,7 @@ export async function onButton(cm, event) {
       // .dataset.type is deprecated
       const saveId = button.dataset.save || button.dataset.type;
       const as = button.dataset.as;
-      const dc = cm.system.action?.dc ?? (button.dataset.dc ? parseInt(button.dataset.dc) : undefined);
+      const dc = cm.system.save?.dc ?? (button.dataset.dc ? parseInt(button.dataset.dc) : undefined);
 
       /** @type {ActorPF[]} */
       let actors;
