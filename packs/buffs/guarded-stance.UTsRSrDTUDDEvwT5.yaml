@@ -8,7 +8,7 @@ name: Guarded Stance
 system:
   changes:
     - _id: NR6NkphX
-      formula: 1 + floor(@classes.barbarianUnchained / 4)
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: ac
       type: dodge
   description:

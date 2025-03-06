@@ -8,11 +8,11 @@ name: Accurate Stance
 system:
   changes:
     - _id: GV1FtNjh
-      formula: 1 + floor(@classes.barbarianUnchained / 4)
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: mattack
       type: competence
     - _id: AHACE8xi
-      formula: 1 + floor(@classes.barbarianUnchained / 4)
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: tattack
       type: competence
   description:

@@ -8,11 +8,11 @@ name: Reckless Stance
 system:
   changes:
     - _id: GV1FtNjh
-      formula: 1 + floor(@classes.barbarianUnchained / 4)
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: attack
       type: untyped
     - _id: 0wRibKqz
-      formula: '- (1 + floor(@classes.barbarianUnchained / 4))'
+      formula: '- (1 + floor(@classes.barbarianUnchained.level / 4))'
       target: ac
       type: untyped
   description:

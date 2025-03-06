@@ -8,11 +8,11 @@ name: Strength Stance
 system:
   changes:
     - _id: GV1FtNjh
-      formula: 1 + floor(@classes.barbarianUnchained / 4)
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: cmb
       type: competence
     - _id: YMt0Oix5
-      formula: 1 + floor(@classes.barbarianUnchained / 4)
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: cmd
       type: competence
     - _id: lhLolUDz
