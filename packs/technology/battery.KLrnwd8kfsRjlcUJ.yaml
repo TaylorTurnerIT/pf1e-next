@@ -14,6 +14,7 @@ system:
           type: action
       name: Use
   description:
+    unidentified: <p>A small glowing silver disk that's etched with strange lines.</p>
     value: >-
       <p>Most Numerian technological items are powered by electricity. While one
       can use the electricity provided by a generator, these are rare,
@@ -49,6 +50,9 @@ system:
     - id: PZO9272
       pages: '39'
   subType: gear
+  unidentified:
+    name: Glowing Silverdisk
+    price: 10
   uses:
     autoDeductChargesCost: '10'
     maxFormula: '10'

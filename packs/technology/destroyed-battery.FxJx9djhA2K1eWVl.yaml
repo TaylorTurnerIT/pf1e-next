@@ -3,9 +3,10 @@ _key: '!items!FxJx9djhA2K1eWVl'
 _stats:
   coreVersion: '12.331'
 img: icons/commodities/currency/coins-plain-stack-silver.webp
-name: Silverdisk
+name: Destroyed Battery
 system:
   description:
+    unidentified: <p>a small silver disk that's etched with strange lines.</p>
     value: >-
       <p>A silverdisk is a destroyed
       @UUID[Compendium.pf1.technology.Item.KLrnwd8kfsRjlcUJ]{Battery} that looks
@@ -23,6 +24,8 @@ system:
     - id: PZO9272
       pages: '39'
   subType: tradeGoods
+  unidentified:
+    name: Silverdisk
   weight:
     value: 1
 type: loot
