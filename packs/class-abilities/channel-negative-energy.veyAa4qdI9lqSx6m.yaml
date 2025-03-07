@@ -79,5 +79,4 @@ system:
       effective cleric level when channeling negative energy. This is a
       Charisma-based ability.</p>
   subType: classFeat
-  tag: classFeat_channelNegativeEnergy
 type: feat
