@@ -3196,6 +3196,7 @@
     },
 
     "Chat": {
+      "FocusReference": "Scroll to Referenced Message",
       "Visibility": {
         "Public": "Public",
         "Private": "Private",

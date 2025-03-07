@@ -1,0 +1,5 @@
+{
+  "message": "Added chat message context menu option to scroll to referenced message (e.g. saving throw prompted by a spell would scroll to the spell card).",
+  "type": "Changelog",
+  "issue": "4046"
+}
