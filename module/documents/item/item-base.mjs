@@ -355,6 +355,8 @@ export class ItemBasePF extends Item {
     }
 
     // Do additional preparation on collected data
+    const lastSortOrder = {};
+
     const createData = [];
     for (const supplement of allSupplements) {
       const { item, data: itemData, count } = supplement;
@@ -367,6 +369,15 @@ export class ItemBasePF extends Item {
       if (supplement.classLink && item.type === "feat" && item.system.subType === "classFeat") {
         itemData.system.class = supplement.classLink;
       }
+
+      // Sort to end of the item list of their type
+      const oldItemsOfSameType = actor.itemTypes[itemData.type] ?? [];
+      lastSortOrder[itemData.type] ??= oldItemsOfSameType.length
+        ? oldItemsOfSameType.reduce((max, i) => Math.max(i.sort || 0, max), -Number.MIN_SAFE_INTEGER) +
+          CONST.SORT_INTEGER_DENSITY
+        : 0;
+      itemData.sort = lastSortOrder[itemData.type];
+      lastSortOrder[itemData.type] += CONST.SORT_INTEGER_DENSITY;
 
       // Create item
       createData.push(itemData);
