@@ -68,8 +68,8 @@ export class ItemImplantPF extends ItemPhysicalPF {
         break;
     }
 
-    const checkYes = '<i class="fas fa-check"></i>';
-    const checkNo = '<i class="fas fa-times"></i>';
+    const checkYes = '<i class="fa-solid fa-check"></i>';
+    const checkNo = '<i class="fa-solid fa-times"></i>';
     labels.equipped = this.system.implanted ? checkYes : checkNo;
 
     return labels;

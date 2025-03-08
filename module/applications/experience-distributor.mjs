@@ -81,13 +81,13 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
             action: "split",
             label: "PF1.Application.XPDistributor.SplitEvenly",
             type: "button", // non-default
-            icon: "fas fa-people-arrows",
+            icon: "fa-solid fa-people-arrows",
           },
           {
             action: "full",
             label: "PF1.Application.XPDistributor.GiveToAll",
             type: "submit", // default
-            icon: "fas fa-star",
+            icon: "fa-solid fa-star",
           },
         ];
         break;

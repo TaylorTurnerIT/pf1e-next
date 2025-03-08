@@ -558,7 +558,7 @@ export class CompendiumBrowser extends Application {
     return [
       {
         name: "COMPENDIUM.ImportEntry",
-        icon: '<i class="fas fa-download"></i>',
+        icon: '<i class="fa-solid fa-download"></i>',
         condition: () => getDocumentClass(this.constructor.documentName).canUserCreate(game.user),
         callback: async (li) => {
           const collection = game.collections.get(this.constructor.documentName);
@@ -569,7 +569,7 @@ export class CompendiumBrowser extends Application {
       },
       {
         name: "PF1.CopyUuidToClipboard",
-        icon: '<i class="fas fa-id-badge"></i>',
+        icon: '<i class="fa-solid fa-id-badge"></i>',
         callback: (li) => {
           const uuid = li.data("uuid");
           game.clipboard.copyPlainText(uuid);

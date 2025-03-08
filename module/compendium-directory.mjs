@@ -54,7 +54,7 @@ Hooks.on("getCompendiumDirectoryEntryContext", (html, entryOptions) => {
   entryOptions.unshift(
     {
       name: game.i18n.localize("PF1.CompendiumBrowser.HidePack"),
-      icon: '<i class="fas fa-low-vision"></i>',
+      icon: '<i class="fa-solid fa-low-vision"></i>',
       condition: ([li]) => {
         const pack = game.packs.get(li.dataset.pack);
         return pack.config.pf1?.disabled !== true;
@@ -66,7 +66,7 @@ Hooks.on("getCompendiumDirectoryEntryContext", (html, entryOptions) => {
     },
     {
       name: game.i18n.localize("PF1.CompendiumBrowser.ShowPack"),
-      icon: '<i class="fas fa-eye"></i>',
+      icon: '<i class="fa-solid fa-eye"></i>',
       condition: ([li]) => {
         const pack = game.packs.get(li.dataset.pack);
         return pack.config.pf1?.disabled === true;

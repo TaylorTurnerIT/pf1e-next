@@ -1224,7 +1224,7 @@ export const enrichers = [
         a.replaceChildren(ident);
       }
 
-      setIcon(a, "fas fa-th-list");
+      setIcon(a, "fa-solid fa-th-list");
 
       return a;
     },
@@ -1255,7 +1255,7 @@ export const enrichers = [
       a.replaceChildren(ident);
     }
 
-    setIcon(a, "fas fa-bookmark");
+    setIcon(a, "fa-solid fa-bookmark");
 
     return a;
   }),

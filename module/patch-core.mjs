@@ -16,7 +16,7 @@
           }
           switch (key) {
             case "icon":
-              a.firstChild.className = "fas fa-" + value;
+              a.firstChild.className = "fa-solid fa-" + value;
               break;
             case "class":
               a.classList.add(...value.split(" "));

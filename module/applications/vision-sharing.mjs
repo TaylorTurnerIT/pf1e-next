@@ -4,7 +4,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 Hooks.on("getActorDirectoryEntryContext", function addVisionSharingContextMenu(html, menu) {
   menu.push({
     name: "PF1.Application.VisionSharing.Label",
-    icon: '<i class="fas fa-eye"></i>',
+    icon: '<i class="fa-solid fa-eye"></i>',
     condition: () => game.user.isGM,
     callback: ([li]) =>
       game.actors.get(li.dataset.documentId).visionSharingSheet.render(true, {
@@ -73,7 +73,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     }
 
     // Footer buttons
-    context.buttons = [{ type: "submit", label: "PF1.Save", icon: "fas fa-save" }];
+    context.buttons = [{ type: "submit", label: "PF1.Save", icon: "fa-solid fa-save" }];
 
     return context;
   }

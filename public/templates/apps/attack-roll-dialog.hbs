@@ -166,7 +166,7 @@
             {{else}}
               <span class="no-ammo-selected">{{#if @root.action.ammo.cost}}<i class="fa-solid fa-triangle-exclamation" inert></i>{{/if}} {{localize "PF1.NotSelected"}}</span>
             {{/if}}
-            <i class="fas fa-chevron-down" inert></i>
+            <i class="fa-solid fa-chevron-down" inert></i>
           </div>
           <ul class="ammo-list">
             {{!-- No ammo --}}
@@ -174,8 +174,8 @@
               <span>{{localize "PF1.None"}}</span>
 
               <div class="controls">
-                <a data-type="set-default" data-tooltip="PF1.Default"><i class="fas fa-cog" inert></i></a>
-                <a data-type="set-all" data-tooltip="PF1.ApplyToAll"><i class="fas fa-plus" inert></i></a>
+                <a data-type="set-default" data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a>
+                <a data-type="set-all" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
               </div>
             </li>
             {{!-- Ammo items --}}
@@ -185,8 +185,8 @@
                 <span>{{ammo.data.name}} ({{ammo.data.system.quantity}})</span>
 
                 <div class="controls">
-                  <a data-type="set-default" data-tooltip="PF1.Default"><i class="fas fa-cog" inert></i></a>
-                  <a data-type="set-all" data-tooltip="PF1.ApplyToAll"><i class="fas fa-plus" inert></i></a>
+                  <a data-type="set-default" data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a>
+                  <a data-type="set-all" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
                 </div>
               </li>
             {{/each}}

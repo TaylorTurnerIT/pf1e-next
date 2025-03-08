@@ -271,7 +271,7 @@ export function createInlineFormula(match, rollData, _options) {
   a.classList.add("inline-preroll", "inline-formula");
   a.dataset.formula = resolvedFormula;
   a.dataset.tooltip = formula;
-  a.innerHTML = `<i class="fas fa-dice-d20"></i>${label || pLabel || resolvedFormula}`;
+  a.innerHTML = `<i class="fa-solid fa-dice-d20"></i>${label || pLabel || resolvedFormula}`;
 
   return a;
 }

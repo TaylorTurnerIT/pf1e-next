@@ -25,26 +25,26 @@
       {{#if @root.action.isCombatManeuver}}
       <div class="cmd" data-gm-sensitive-uuid="{{uuid}}">
         <div class="normal" data-tooltip="PF1.CMDAbbr">
-          <i class="fas fa-shield-alt" inert></i>
+          <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.cmd.total}}</span>
         </div>
         <div class="flatFooted" data-tooltip="PF1.CMDFlatFooted">
-          <i class="fas fa-shoe-prints" inert></i>
+          <i class="fa-solid fa-shoe-prints" inert></i>
           <span class="value">{{actor.system.attributes.cmd.flatFootedTotal}}</span>
         </div>
       </div>
       {{else}}
       <div class="ac" data-gm-sensitive-uuid="{{uuid}}">
         <div class="normal" data-tooltip="PF1.ACNormal">
-          <i class="fas fa-shield-alt" inert></i>
+          <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.ac.normal.total}}</span>
         </div>
         <div class="touch" data-tooltip="PF1.ACTouch">
-          <i class="fas fa-hand-point-up" inert></i>
+          <i class="fa-solid fa-hand-point-up" inert></i>
           <span class="value">{{actor.system.attributes.ac.touch.total}}</span>
         </div>
         <div class="flatFooted" data-tooltip="PF1.ACFlatFooted">
-          <i class="fas fa-shoe-prints" inert></i>
+          <i class="fa-solid fa-shoe-prints" inert></i>
           <span class="value">{{actor.system.attributes.ac.flatFooted.total}}</span>
         </div>
       </div>

@@ -3,13 +3,13 @@
   {{!-- Apply full damage --}}
   <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.total}}" data-ratio="1" data-tooltip="{{#if isHealing}}PF1.ApplyHealing{{else}}PF1.ApplyDamage{{/if}}"
       data-tags="{{#if nonlethal}}nonlethal{{/if}}">
-    <i class="fas fa-hammer" inert></i>
-    <i class="absolute fas fa-plus" inert></i>
+    <i class="fa-solid fa-hammer" inert></i>
+    <i class="absolute fa-solid fa-plus" inert></i>
   </a>
   {{!-- Apply half damage --}}
   <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.half}}" data-ratio="0.5" data-tooltip="PF1.ApplyHalf"
       data-tags="{{#if nonlethal}}nonlethal{{/if}}">
-    <i class="fas fa-hammer" inert></i>
+    <i class="fa-solid fa-hammer" inert></i>
     <i class="absolute" inert>½</i>
   </a>
 {{/inline}}
@@ -51,7 +51,7 @@
           <th class="attack-flavor" {{#if atk.hasCritConfirm}}colspan="4"{{else}}colspan="2"{{/if}}>
             {{atk.attack.flavor}}
             {{#if atk.rollData.d20}}
-            <i class="fas fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
+            <i class="fa-solid fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
             {{else if atk.attack.isStatic}}
             {{#with atk.method}}
               {{#if icon}}
@@ -160,13 +160,13 @@
 
       {{!-- Recover --}}
       <a class="inline-action" data-action="recoverAmmo" data-tooltip="PF1.RecoverAmmunition">
-        <i class="fas fa-rocket" inert></i>
+        <i class="fa-solid fa-rocket" inert></i>
       </a>
 
       {{!-- Force Recover --}}
       <a class="inline-action" data-action="forceRecoverAmmo" data-tooltip="PF1.ForceRecover">
-        <i class="fas fa-rocket" inert></i>
-        <i class="absolute fas fa-plus" inert></i>
+        <i class="fa-solid fa-rocket" inert></i>
+        <i class="absolute fa-solid fa-plus" inert></i>
       </a>
     </div>
   {{/if}}

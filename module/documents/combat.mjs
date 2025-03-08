@@ -27,7 +27,7 @@ async function duplicateCombatantInitiativeDialog(combatantId) {
 Hooks.on("getCombatTrackerEntryContext", function addCombatTrackerContextOptions(html, menuItems) {
   menuItems.push({
     name: "PF1.DuplicateInitiative",
-    icon: '<i class="fas fa-dice-d20"></i>',
+    icon: '<i class="fa-solid fa-dice-d20"></i>',
     callback: ([li]) => duplicateCombatantInitiativeDialog(li.dataset.combatantId),
   });
 });

@@ -237,7 +237,7 @@ export class HealthConfig extends AbstractSettingsApplication {
     phraseKey: "PF1.Application.Settings.Health",
     model: HealthConfigModel,
     window: {
-      icon: "fas fa-heartbeat",
+      icon: "fa-solid fa-heartbeat",
     },
   };
 
@@ -256,11 +256,11 @@ export class HealthConfig extends AbstractSettingsApplication {
   tabs = {
     actor: {
       pc: {
-        icon: "fas fa-heartbeat",
+        icon: "fa-solid fa-heartbeat",
         label: "PF1.PCs",
       },
       npc: {
-        icon: "fas fa-prescription-bottle-alt",
+        icon: "fa-solid fa-prescription-bottle-alt",
         label: "PF1.NPCs",
       },
     },

@@ -192,11 +192,11 @@ export class AbstractSplitSettingsApplication extends AbstractSettingsApplicatio
   tabs = {
     primary: {
       player: {
-        icon: "fas fa-user",
+        icon: "fa-solid fa-user",
         label: "PF1.Application.Settings.Player",
       },
       world: {
-        icon: "fas fa-globe",
+        icon: "fa-solid fa-globe",
         label: "PF1.Application.Settings.World",
       },
     },

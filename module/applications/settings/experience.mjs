@@ -43,7 +43,7 @@ export class ExperienceConfig extends AbstractSettingsApplication {
     phraseKey: "PF1.Application.Settings.Experience",
     model: ExperienceConfigModel,
     window: {
-      icon: "fas fa-book",
+      icon: "fa-solid fa-book",
     },
   };
 

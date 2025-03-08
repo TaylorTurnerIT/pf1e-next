@@ -69,7 +69,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
         good: "PF1.Movement.FlyManeuverability.Quality.good",
         perfect: "PF1.Movement.FlyManeuverability.Quality.perfect",
       },
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "fas fa-save" }],
+      buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-solid fa-save" }],
     };
   }
 

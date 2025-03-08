@@ -56,7 +56,7 @@ export function registerSystemSettings() {
     name: "PF1.Application.Settings.Health.Title",
     label: "PF1.Application.Settings.Health.Label",
     hint: "PF1.Application.Settings.Health.Hint",
-    icon: "fas fa-heartbeat",
+    icon: "fa-solid fa-heartbeat",
     type: HealthConfig,
     restricted: true,
   });
@@ -74,7 +74,7 @@ export function registerSystemSettings() {
     name: "PF1.Application.Settings.Experience.Title",
     label: "PF1.Application.Settings.Experience.Label",
     hint: "PF1.Application.Settings.Experience.Hint",
-    icon: "fas fa-book",
+    icon: "fa-solid fa-book",
     type: ExperienceConfig,
     restricted: true,
   });

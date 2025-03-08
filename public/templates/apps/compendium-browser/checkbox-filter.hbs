@@ -3,12 +3,12 @@
     {{#if filter.hasSearch}}
       <div class="choice-filter search-form control formgroup flexrow">
         <input type="search" name="choice-query" value="{{choiceQuery}}" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}" autocomplete="off">
-        <i class="fas fa-search" inert></i>
+        <i class="fa-solid fa-search" inert></i>
       </div>
     {{/if}}
     {{#if filter.boolean}}
       <button class="control boolean" data-tooltip="PF1.FilterBooleanOperatorHint" data-tooltip-="RIGHT">
-        <i class="fas fa-ballot-check" inert></i>
+        <i class="fa-solid fa-ballot-check" inert></i>
         {{#if (eq filter.boolean "AND")}}{{localize "PF1.All"}}
         {{else}}{{localize "PF1.Any"}}
         {{/if}}

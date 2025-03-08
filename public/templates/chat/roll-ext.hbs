@@ -1,14 +1,14 @@
 <span class="flavor-text">
   {{#if compendiumEntry}}
   <a data-tooltip="PF1.OpenAssociatedCompendiumEntry" data-action="journal" data-uuid="{{compendiumEntry}}"{{#if compendiumEntryType}} data-type="{{compendiumEntryType}}"{{/if}}>
-    <i class="fas fa-book" inert></i>
+    <i class="fa-solid fa-book" inert></i>
   </a>
   {{/if}}
 
   {{flavor}}
 
   {{#if isAbnormal}}
-  <i class="fas fa-dice-d20 abnormal {{#if isStatic}}take-x{{/if}}" data-tooltip="{{abnormalTooltip}}"></i>
+  <i class="fa-solid fa-dice-d20 abnormal {{#if isStatic}}take-x{{/if}}" data-tooltip="{{abnormalTooltip}}"></i>
   {{/if}}
 </span>
 

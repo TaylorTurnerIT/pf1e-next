@@ -478,8 +478,8 @@ export class ItemPhysicalPF extends ItemPF {
     const itemData = this.system;
 
     // Equipped label
-    const checkYes = '<i class="fas fa-check"></i>';
-    const checkNo = '<i class="fas fa-times"></i>';
+    const checkYes = '<i class="fa-solid fa-check"></i>';
+    const checkNo = '<i class="fa-solid fa-times"></i>';
     labels.equipped = "";
     if (itemData.equipped === true) labels.equipped = checkYes;
     else labels.equipped = checkNo;

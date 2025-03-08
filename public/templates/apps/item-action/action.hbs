@@ -149,10 +149,10 @@
   <li class="attack-part flexrow" data-attack-part="{{idx}}">
     <input class="formula" type="text" name="extraAttacks.manual.{{idx}}.formula" placeholder="{{localize "PF1.ExtraAttacks.ModifierFormula"}}" value="{{formula}}">
     <input type="text" name="extraAttacks.manual.{{idx}}.name" placeholder="{{localize "PF1.Name"}}" value="{{name}}">
-    <a class="attack-control delete-attack"><i class="fas fa-trash" inert></i></a>
+    <a class="attack-control delete-attack"><i class="fa-solid fa-trash" inert></i></a>
   </li>
   {{/each}}
-  <li class="attack-part flexrow"><a class="attack-control add-attack"><i class="fas fa-plus" inert></i> {{localize "PF1.ExtraAttacks.Add"}}</a></li>
+  <li class="attack-part flexrow"><a class="attack-control add-attack"><i class="fa-solid fa-plus" inert></i> {{localize "PF1.ExtraAttacks.Add"}}</a></li>
 </ol>
 {{/if}}
 <hr>
@@ -226,12 +226,12 @@
     <li class="damage-part flexrow" data-damage-part="{{i}}">
       <input class="damage-formula formula" type="text" name="damage.parts.{{i}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
       {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.parts." i ".types")}}
-      <a class="damage-control delete-damage"><i class="fas fa-trash" inert></i></a>
+      <a class="damage-control delete-damage"><i class="fa-solid fa-trash" inert></i></a>
     </li>
     {{/each}}
     <li class="damage-part flexrow">
       <a class="damage-control add-damage">
-        <i class="fas fa-plus" inert></i>
+        <i class="fa-solid fa-plus" inert></i>
         {{localize "PF1.AddBaseInstance"}}
       </a>
     </li>
@@ -251,12 +251,12 @@
     <li class="damage-part flexrow" data-damage-part="{{i}}">
       <input class="damage-formula formula" type="text" name="damage.critParts.{{i}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
       {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.critParts." i ".types")}}
-      <a class="damage-control delete-damage"><i class="fas fa-trash" inert></i></a>
+      <a class="damage-control delete-damage"><i class="fa-solid fa-trash" inert></i></a>
     </li>
     {{/each}}
     <li class="damage-part flexrow">
       <a class="damage-control add-damage">
-        <i class="fas fa-plus" inert></i>
+        <i class="fa-solid fa-plus" inert></i>
         {{localize "PF1.AddOnCritInstance"}}
       </a>
     </li>
@@ -276,12 +276,12 @@
     <li class="damage-part flexrow" data-damage-part="{{i}}">
       <input class="damage-formula formula" type="text" name="damage.nonCritParts.{{i}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
       {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.nonCritParts." i ".types")}}
-      <a class="damage-control delete-damage"><i class="fas fa-trash" inert></i></a>
+      <a class="damage-control delete-damage"><i class="fa-solid fa-trash" inert></i></a>
     </li>
     {{/each}}
     <li class="damage-part flexrow">
       <a class="damage-control add-damage">
-        <i class="fas fa-plus" inert></i>
+        <i class="fa-solid fa-plus" inert></i>
         {{localize "PF1.AddNonMultInstance"}}
       </a>
     </li>
