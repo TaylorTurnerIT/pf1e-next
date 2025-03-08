@@ -350,16 +350,19 @@
   {{/if}}
 </div>
 
+{{#if data.save.type}}
 <div class="form-group input-select">
   <label>{{localize "PF1.SavingThrowEffect"}}</label>
   <div class="form-fields">
     <input type="text" name="save.description" value="{{data.save.description}}" placeholder="{{localize "PF1.DCDescriptionExample"}}">
   </div>
 </div>
+{{/if}}
 
 <div class="form-group stacked">
   <label class="checkbox">
-    <input type="checkbox" name="save.harmless" {{checked data.save.harmless}}>
+    <input type="checkbox" name="save.harmless" {{checked (and (not hasDamage) data.save.harmless)}} {{disabled hasDamage}}>
+    {{#if hasDamage}}<input type="hidden" name="save.harmless" data-dtype="Boolean" value="false">{{/if}}
     {{localize "PF1.Harmless"}}
   </label>
 </div>
