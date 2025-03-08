@@ -56,7 +56,7 @@ export class WeaponPropertyFilter extends CheckboxFilter {
 
 export class WeaponGroupFilter extends CheckboxFilter {
   static label = "PF1.WeaponGroups";
-  static indexField = "system.weaponGroups.value";
+  static indexField = "system.weaponGroups";
   static type = "weapon";
 
   /** @inheritDoc */
