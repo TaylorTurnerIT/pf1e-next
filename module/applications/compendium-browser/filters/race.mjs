@@ -3,7 +3,7 @@ import { CheckboxFilter } from "./checkbox.mjs";
 export class CreatureTypeFilter extends CheckboxFilter {
   static label = "PF1.CreatureType";
   static type = "race";
-  static indexField = "system.creatureType";
+  static indexField = "system.creatureTypes";
 
   /** @inheritDoc */
   prepareChoices() {
@@ -14,5 +14,16 @@ export class CreatureTypeFilter extends CheckboxFilter {
 export class CreatureSubTypeFilter extends CheckboxFilter {
   static label = "PF1.RaceSubtypePlural";
   static type = "race";
-  static indexField = "system.subTypes";
+  static indexField = "system.creatureSubtypes";
+
+  /** @inheritDoc */
+  prepareChoices() {
+    super.prepareChoices();
+
+    // Merge standard config choices with custom choices
+    const choices = this.choices;
+    const configChoices = this.constructor.getChoicesFromConfig(pf1.config.creatureSubtypes);
+    configChoices.forEach((choice) => choices.set(choice.key, choice));
+    this.choices = choices;
+  }
 }
