@@ -22,7 +22,8 @@ system:
       she communes with her spirit animal to regain spells, the shaman can
       select a number of creatures equal to half her shaman level to serve as
       her honorary tribe. These creatures can constantly communicate with each
-      other, as @Compendium[pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}.</p>
+      other, as @UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
+      Bond}.</p>
   subType: classFeat
   tag: classFeat_tribalBond
   uses:

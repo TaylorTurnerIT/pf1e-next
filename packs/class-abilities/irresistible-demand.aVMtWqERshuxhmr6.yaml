@@ -24,7 +24,7 @@ system:
     value: >-
       <p>At 8th level, you can force others to do your bidding. As a
       <em>standard action</em>, you attempt to dominate a creature as though
-      using the @Compendium[pf1.spells.66s5qm8kwycgobce]{Dominate Monster}
+      using the @UUID[Compendium.pf1.spells.66s5qm8kwycgobce]{Dominate Monster}
       spell, except that the creature must have a number of <em>Hit Dice</em>
       equal to or less than your wizard level. The targeted creature receives a
       <em>Will saving throw</em> each round to negate the effect. The DC is

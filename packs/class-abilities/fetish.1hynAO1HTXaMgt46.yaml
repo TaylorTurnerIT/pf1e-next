@@ -19,7 +19,7 @@ system:
       text: +4 insight bonus to identify magic items permanently
   description:
     value: >-
-      <p>The shaman receives @Compendium[pf1.feats.tD76K8QGco9scT0r]{Craft
+      <p>The shaman receives @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft
       Wondrous Item} as a bonus feat and gains a +4 insight bonus on Spellcraft
       checks to identify magic items permanently.</p>
   links:

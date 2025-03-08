@@ -29,17 +29,18 @@ system:
       special weapon quality for a number of rounds equal to 1/2 your cleric
       level. You can use this ability once per day at 8th level, and an
       additional time per day for every four levels beyond 8th.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.skgjjub1hng29nwo]{Protection
-      From Evil}</li><li>2nd—@Compendium[pf1.spells.zujht80bgjdk9cyb]{Align
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.skgjjub1hng29nwo]{Protection
+      From Evil}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
       Weapon} (good
-      only)</li><li>3rd—@Compendium[pf1.spells.1i8b1v3dngkxj6jp]{Magic Circle
-      against Evil}</li><li>4th—@Compendium[pf1.spells.erndkoe44rgj0lob]{Holy
-      Smite}</li><li>5th—@Compendium[pf1.spells.sg3eq6xpsum65fgm]{Dispel
-      Evil}</li><li>6th—@Compendium[pf1.spells.z1j8oc2291czpinh]{Blade
-      Barrier}</li><li>7th—@Compendium[pf1.spells.odcyzsuexods8ek9]{Holy
-      Word}</li><li>8th—@Compendium[pf1.spells.n0vm6or4nwaylpfa]{Holy
-      Aura}</li><li>9th—@Compendium[pf1.spells.mi52crelhwuy6bmp]{Summon Monster
-      IX} (good spell only)</li></ul>
+      only)</li><li>3rd—@UUID[Compendium.pf1.spells.1i8b1v3dngkxj6jp]{Magic
+      Circle against
+      Evil}</li><li>4th—@UUID[Compendium.pf1.spells.erndkoe44rgj0lob]{Holy
+      Smite}</li><li>5th—@UUID[Compendium.pf1.spells.sg3eq6xpsum65fgm]{Dispel
+      Evil}</li><li>6th—@UUID[Compendium.pf1.spells.z1j8oc2291czpinh]{Blade
+      Barrier}</li><li>7th—@UUID[Compendium.pf1.spells.odcyzsuexods8ek9]{Holy
+      Word}</li><li>8th—@UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]{Holy
+      Aura}</li><li>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]{Summon
+      Monster IX} (good spell only)</li></ul>
   sources:
     - id: PZO1110
       pages: '44'

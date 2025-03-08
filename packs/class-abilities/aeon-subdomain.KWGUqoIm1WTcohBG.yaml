@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}</li>
 
-      <li>5th—@Compendium[pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
+      Bond}</li>
 
-      <li>6th—@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding} (aeons
-      only)</li>
+      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
+      (aeons only)</li>
 
       </ul>
   subType: classFeat

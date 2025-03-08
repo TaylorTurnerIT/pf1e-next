@@ -20,24 +20,26 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.ud4xukzhan89qhm4]{Confusion, Lesser} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.ud4xukzhan89qhm4]{Confusion, Lesser}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.x23pz2agjub1eh89]{Make Whole} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.x23pz2agjub1eh89]{Make Whole} (5th)</li>
 
-      <li>@Compendium[pf1.spells.gvfrhibwwuar2rcf]{Shrink Item} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.gvfrhibwwuar2rcf]{Shrink Item} (7th)</li>
 
-      <li>@Compendium[pf1.spells.n0bsyxchnigkkuqo]{Confusion} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion} (9th)</li>
 
-      <li>@Compendium[pf1.spells.rxk9rk8gvqau3f3l]{Fabricate} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.rxk9rk8gvqau3f3l]{Fabricate} (11th)</li>
 
-      <li>@Compendium[pf1.spells.k9iu3d82hlo7coct]{Animate Objects} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.k9iu3d82hlo7coct]{Animate Objects}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.s6q72tw2zra9sycu]{Insanity} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity} (15th)</li>
 
-      <li>@Compendium[pf1.spells.2sa3881har33geo1]{Polymorph Any Object}
+      <li>@UUID[Compendium.pf1.spells.2sa3881har33geo1]{Polymorph Any Object}
       (17th)</li>
 
-      <li>@Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} (19th)</li>
 
       </ul>
 
@@ -47,21 +49,21 @@ system:
 
       <li><em>Craft Construct</em></li>
 
-      <li>@Compendium[pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic Arms and
+      <li>@UUID[Compendium.pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic Arms and
       Armor}</li>
 
-      <li>@Compendium[pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands}</li>
+      <li>@UUID[Compendium.pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands}</li>
 
-      <li>@Compendium[pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
+      <li>@UUID[Compendium.pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
       Proficiency}</li>
 
-      <li>@Compendium[pf1.feats.HMCAM3Zyo77kG8Yg]{Far Shot}</li>
+      <li>@UUID[Compendium.pf1.feats.HMCAM3Zyo77kG8Yg]{Far Shot}</li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
-      <li>@Compendium[pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot}</li>
+      <li>@UUID[Compendium.pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [engineering])</li>
 
       </ul>

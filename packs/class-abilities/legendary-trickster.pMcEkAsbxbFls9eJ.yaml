@@ -22,8 +22,8 @@ system:
     value: >-
       <p>Once per day, instead of rolling for a skill check, you can choose your
       d20 result. Additionally, you gain the ability to change form at will as
-      if using @Compendium[pf1.spells.t44p3oeq43jwcgwg]{Polymorph, Greater},
-      except that you can mimic the form of a specific individual.</p>
+      if using @UUID[Compendium.pf1.spells.t44p3oeq43jwcgwg]{Polymorph,
+      Greater}, except that you can mimic the form of a specific individual.</p>
   subType: classFeat
   tag: classFeat_legendaryTrickster
   uses:

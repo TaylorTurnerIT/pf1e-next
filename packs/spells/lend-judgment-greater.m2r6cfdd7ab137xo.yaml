@@ -31,7 +31,7 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This functions as @Compendium[pf1.spells.kofz5oklwt5y8v6s]{Lend
+      <p>This functions as @UUID[Compendium.pf1.spells.kofz5oklwt5y8v6s]{Lend
       Judgment}, except the ally gains the benefit of all your active
       judgments.</p>
   learnedAt:

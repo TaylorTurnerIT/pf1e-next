@@ -10,14 +10,15 @@ system:
       - Oracle
   description:
     value: >-
-      <p>You gain @Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge} as a bonus
+      <p>You gain @UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge} as a bonus
       feat.</p>
 
-      <p>At 8th level, you gain @Compendium[pf1.feats.9p0aAtCyLdcwnftS]{Wind
-      Stance} as a bonus feat.</p>
+      <p>At 8th level, you gain
+      @UUID[Compendium.pf1.feats.9p0aAtCyLdcwnftS]{Wind Stance} as a bonus
+      feat.</p>
 
       <p>At 15th level, you gain
-      @Compendium[pf1.feats.jbvXxHpu7BVbCpwr]{Lightning Stance} as a bonus
+      @UUID[Compendium.pf1.feats.jbvXxHpu7BVbCpwr]{Lightning Stance} as a bonus
       feat.</p>
 
       <p>You do not need to meet the prerequisites to receive these feats.</p>

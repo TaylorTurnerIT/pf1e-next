@@ -16,7 +16,7 @@ system:
       none of the penalties associated with climbing. The surface must be able
       to support your weight, and difficult terrain affects your speed as
       normal. You are also immune to
-      @Compendium[pf1.spells.3bdfw5f15hwcxlth]{Reverse Gravity} and similar
+      @UUID[Compendium.pf1.spells.3bdfw5f15hwcxlth]{Reverse Gravity} and similar
       effects.</p>
   subType: classFeat
 type: feat

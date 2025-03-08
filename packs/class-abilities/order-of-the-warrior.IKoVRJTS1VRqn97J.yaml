@@ -30,11 +30,11 @@ system:
       +1) as long as the check involves the nobles or politics of his
       land.</p><p><b>Order Abilities:</b> A samurai who belongs to the order of
       the warrior gains the following abilities as he increases in
-      level.</p><table><thead><tr><th>Level</th><th>Ability</th></tr></thead><tbody><tr><td>2</td><td>@Compendium[pf1.class-abilities.RH5bdKw5rLcGpqLh]{Honor
+      level.</p><table><thead><tr><th>Level</th><th>Ability</th></tr></thead><tbody><tr><td>2</td><td>@UUID[Compendium.pf1.class-abilities.RH5bdKw5rLcGpqLh]{Honor
       in All
-      Things}</td></tr><tr><td>8</td><td>@Compendium[pf1.class-abilities.xzTIam3Cx9JH5GNs]{Way
+      Things}</td></tr><tr><td>8</td><td>@UUID[Compendium.pf1.class-abilities.xzTIam3Cx9JH5GNs]{Way
       of the
-      Samurai}</td></tr><tr><td>15</td><td>@Compendium[pf1.class-abilities.WppcImIjlm7GI4wx]{Strike
+      Samurai}</td></tr><tr><td>15</td><td>@UUID[Compendium.pf1.class-abilities.WppcImIjlm7GI4wx]{Strike
       True}</td></tr></tbody></table>
   subType: classFeat
 type: feat

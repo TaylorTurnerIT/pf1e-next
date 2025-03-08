@@ -31,8 +31,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.0y3go94j3gfmkduu]{Nature's Ravages}, except the
-      target corpse ages a number of years equal to up to 1 year per caster
+      @UUID[Compendium.pf1.spells.0y3go94j3gfmkduu]{Nature's Ravages}, except
+      the target corpse ages a number of years equal to up to 1 year per caster
       level (maximum 20 years at 20th level).</p>
   learnedAt:
     class:

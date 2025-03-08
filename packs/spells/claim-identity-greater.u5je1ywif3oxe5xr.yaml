@@ -32,7 +32,7 @@ system:
   description:
     value: >-
       <p>This spell functions as per
-      @Compendium[pf1.spells.6rs8aoks1cqkr6o5]{claim identity}, except it
+      @UUID[Compendium.pf1.spells.6rs8aoks1cqkr6o5]{claim identity}, except it
       transforms its target into a helpless, inanimate porcelain mask for the
       spell's duration. The target remains aware of everything it can see or
       hear while transformed. The target can't speak or move, but can still take

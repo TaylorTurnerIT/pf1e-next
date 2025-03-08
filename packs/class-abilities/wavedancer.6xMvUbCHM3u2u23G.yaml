@@ -13,6 +13,6 @@ system:
     value: >-
       <p>At 12th level, your bloodrage directs the flow of water to assist you
       in battle. While underwater, your reach increases by 5 feet and you gain
-      the effects of @Compendium[pf1.spells.s9amdo5398alb5p0]{Haste}.</p>
+      the effects of @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste}.</p>
   subType: classFeat
 type: feat

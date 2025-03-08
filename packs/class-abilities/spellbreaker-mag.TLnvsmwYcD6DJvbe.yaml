@@ -11,8 +11,9 @@ system:
       - Magus
   description:
     value: >-
-      <p>The magus gains @Compendium[pf1.feats.yE3hVOvBq9rx6TAw]{Spellbreaker}
-      as a bonus feat.</p>
+      <p>The magus gains
+      @UUID[Compendium.pf1.feats.yE3hVOvBq9rx6TAw]{Spellbreaker} as a bonus
+      feat.</p>
 
       <p>The magus must be at least 9th level before selecting this arcana.</p>
   subType: classFeat

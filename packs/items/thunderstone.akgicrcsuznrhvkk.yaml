@@ -53,14 +53,14 @@ system:
       <strong>Type</strong> alchemical weapon</p><h3>Alchemical Power
       Component</h3><p>While they are effective enough on their own, these
       stones have useful interactions with some
-      spells.</p><ul><li>@Compendium[pf1.spells.nee6cxpoekp3aklq]{Alarm} (M): If
-      cast as a mental alarm, you may have the spell activate a mental and
-      audible alarm. If cast as an audible alarm, the alarm is as loud as a
+      spells.</p><ul><li>@UUID[Compendium.pf1.spells.nee6cxpoekp3aklq]{Alarm}
+      (M): If cast as a mental alarm, you may have the spell activate a mental
+      and audible alarm. If cast as an audible alarm, the alarm is as loud as a
       thunderstone and affects creatures in a 10-foot-radius spread as if a
       thunderstone had detonated
-      there.</li><li>@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}
-      (M): Creatures that fail their saves against a blast glyph are also
-      deafened as if by a thunderstone.</li></ul>
+      there.</li><li>@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph of
+      Warding} (M): Creatures that fail their saves against a blast glyph are
+      also deafened as if by a thunderstone.</li></ul>
   hp:
     base: 10
   material:

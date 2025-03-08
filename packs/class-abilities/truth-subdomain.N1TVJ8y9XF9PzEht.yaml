@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>3rd—@Compendium[pf1.spells.56atnwmo4s61hi45]{Wall Of Nausea}</li>
-      <li>5th—@Compendium[pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane}</li>
-      <li>6th—@Compendium[pf1.spells.cxp0vodhvuwnfmye]{Litany Of Madness}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.56atnwmo4s61hi45]{Wall Of Nausea}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.68ngvzmzvadhf6vs]{Contact Other
+      Plane}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.cxp0vodhvuwnfmye]{Litany Of
+      Madness}</li>
+
       </ul>
   subType: classFeat
 type: feat

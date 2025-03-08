@@ -28,17 +28,17 @@ system:
       cavalier issues a challenge and is astride her mount, she can charge the
       target of her challenge—moving and attacking as if with a standard
       charge—and then move again as if using
-      @Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack}. Her total
+      @UUID[Compendium.pf1.feats.liPAO5urMI9chctT]{Ride-By Attack}. Her total
       movement for the round can’t exceed her mounted speed. This maneuver
       provokes attacks of opportunity, but the cavalier gains a +1 dodge bonus
       to AC against attacks of opportunity while charging the target of her
       challenge. This bonus increases by 1 for every 4 levels the cavalier has.
       If the cavalier already has the
-      @Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack} feat, this dodge
-      bonus increases by 2.<p><b>Skills:</b> An order of the saddle cavalier
-      adds Knowledge (nature) and Perception to her list of class skills. When
-      she uses Survival to track a creature or find food and water for herself
-      and her mount, she receives a bonus on the check equal to 1/2 her cavalier
-      level (minimum +1).</p>
+      @UUID[Compendium.pf1.feats.liPAO5urMI9chctT]{Ride-By Attack} feat, this
+      dodge bonus increases by 2.<p><b>Skills:</b> An order of the saddle
+      cavalier adds Knowledge (nature) and Perception to her list of class
+      skills. When she uses Survival to track a creature or find food and water
+      for herself and her mount, she receives a bonus on the check equal to 1/2
+      her cavalier level (minimum +1).</p>
   subType: classFeat
 type: feat

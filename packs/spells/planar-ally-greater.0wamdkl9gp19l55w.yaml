@@ -30,10 +30,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.c3vws58yy0pk47gs]{Lesser Planar Ally}, except that
-      you may call a single creature of 18 HD or less, or up to three creatures
-      of the same kind whose Hit Dice total no more than 18. The creatures agree
-      to help you and request your return payment together.</p>
+      @UUID[Compendium.pf1.spells.c3vws58yy0pk47gs]{Lesser Planar Ally}, except
+      that you may call a single creature of 18 HD or less, or up to three
+      creatures of the same kind whose Hit Dice total no more than 18. The
+      creatures agree to help you and request your return payment together.</p>
   descriptors:
     - see text for lesser planar ally
   learnedAt:

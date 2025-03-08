@@ -40,11 +40,11 @@ system:
 
       <p>If you use this spell to cause the target to take on the form of an
       animal or magical beast, the spell functions as
-      @Compendium[pf1.spells.774kmgcb7ygviht0]{Beast Shape II}. If the form is
-      that of an elemental, the spell functions as
-      @Compendium[pf1.spells.pawbnw1nm4f0b98e]{Elemental Body I}<em>.</em> If
-      the form is that of a humanoid, the spell functions as
-      @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self}.</p>
+      @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{Beast Shape II}. If the form
+      is that of an elemental, the spell functions as
+      @UUID[Compendium.pf1.spells.pawbnw1nm4f0b98e]{Elemental Body I}<em>.</em>
+      If the form is that of a humanoid, the spell functions as
+      @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}.</p>
 
       <p>The subject may choose to resume its normal form as a full-round
       action; doing so ends the spell for that subject.</p>

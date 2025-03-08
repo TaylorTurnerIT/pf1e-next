@@ -32,8 +32,8 @@ system:
     verbal: true
   description:
     value: >-
-      <p>As @Compendium[pf1.spells.r6mfw5nrc2ndkacy]{Infernal Healing}, except
-      the target gains fast healing 4 and the target detects as an evil
+      <p>As @UUID[Compendium.pf1.spells.r6mfw5nrc2ndkacy]{Infernal Healing},
+      except the target gains fast healing 4 and the target detects as an evil
       cleric.</p>
   descriptors:
     - evil

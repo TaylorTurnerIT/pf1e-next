@@ -47,11 +47,11 @@ system:
       doesn’t have hands). All damage from a kinetic blast is treated as magic
       for the purpose of bypassing <em>damage reduction</em>. Kinetic blasts
       count as a type of weapon for the purpose of feats such as
-      @Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}. The kineticist is
-      never considered to be wielding or gripping the kinetic blast (regardless
-      of effects from form infusions; see Infusion), and she can’t use
-      @Compendium[pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike} feats with kinetic
-      blasts. Even the weakest kinetic blast involves a sizable mass of
+      @UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}. The kineticist
+      is never considered to be wielding or gripping the kinetic blast
+      (regardless of effects from form infusions; see Infusion), and she can’t
+      use @UUID[Compendium.pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike} feats with
+      kinetic blasts. Even the weakest kinetic blast involves a sizable mass of
       elemental matter or energy, so kinetic blasts always deal full damage to
       swarms of any size (though only area blasts deal extra damage to swarms).
       A <em>readied</em> kinetic blast can be used to <em>counterspell</em> any

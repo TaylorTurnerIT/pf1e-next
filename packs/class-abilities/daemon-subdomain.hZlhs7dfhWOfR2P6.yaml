@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.9tww9fc9049h6iqc]{Cause Fear}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]{Cause Fear}</li>
 
-      <li>3rd—@Compendium[pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}</li>
 
-      <li>6th—@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding} (daemons
-      only)</li>
+      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
+      (daemons only)</li>
 
       </ul>
   subType: classFeat

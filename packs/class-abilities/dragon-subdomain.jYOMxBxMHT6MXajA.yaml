@@ -15,11 +15,13 @@ system:
 
       <ul>
 
-      <li>3rd—@Compendium[pf1.spells.mjxpdh9jlmr92f1q]{Draconic Reservoir}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.mjxpdh9jlmr92f1q]{Draconic
+      Reservoir}</li>
 
-      <li>4th—@Compendium[pf1.spells.cdedzw5d9ui73ua7]{Dragon's Breath}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.cdedzw5d9ui73ua7]{Dragon's
+      Breath}</li>
 
-      <li>6th—@Compendium[pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon
+      <li>6th—@UUID[Compendium.pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon
       I}</li>
 
       </ul>

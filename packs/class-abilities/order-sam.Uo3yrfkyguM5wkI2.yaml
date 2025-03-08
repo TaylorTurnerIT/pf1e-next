@@ -16,8 +16,8 @@ system:
       of bonuses, class skills, and special abilities. In addition, each order
       includes a number of edicts the samurai must follow. If he violates these
       edicts, he loses the benefits of his order’s
-      @Compendium[pf1.class-abilities.AOasku7u72NB0q3J]{challenge} ability for
-      24 hours. The violation of an edict is subject to GM
+      @UUID[Compendium.pf1.class-abilities.AOasku7u72NB0q3J]{challenge} ability
+      for 24 hours. The violation of an edict is subject to GM
       interpretation.</p><p>Most samurai belong to the order of the warrior and
       are dedicated to their lord. Those without a lord, or who chose to abandon
       their lord, are ronin. A samurai may instead elect to dedicate himself to

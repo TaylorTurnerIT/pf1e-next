@@ -17,24 +17,26 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.yk5bgi6j9kbtigof]{Sanctuary} (1st), </li>
+      <li>@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]{Sanctuary} (1st), </li>
 
-      <li>@Compendium[pf1.spells.ow4t1zox6dtybgji]{Silence} (4th), </li>
+      <li>@UUID[Compendium.pf1.spells.ow4t1zox6dtybgji]{Silence} (4th), </li>
 
-      <li>@Compendium[pf1.spells.awia42zci8nufpfl]{Nondetection} (6th), </li>
-
-      <li>@Compendium[pf1.spells.zt7cje76dck9hwp9]{Crushing Despair} (8th),
+      <li>@UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection} (6th),
       </li>
 
-      <li>@Compendium[pf1.spells.dlmeq0hpxfbjtibb]{Mind Fog} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.zt7cje76dck9hwp9]{Crushing Despair} (8th),
+      </li>
 
-      <li>@Compendium[pf1.spells.z8xnkfpufuqapseq]{Eyebite} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.dlmeq0hpxfbjtibb]{Mind Fog} (10th), </li>
 
-      <li>@Compendium[pf1.spells.c3qqu6l3vdcfaoh7]{Sequester} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.z8xnkfpufuqapseq]{Eyebite} (12th), </li>
 
-      <li>@Compendium[pf1.spells.hi72gh3dlf7a1qyt]{Maze} (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.c3qqu6l3vdcfaoh7]{Sequester} (14th), </li>
 
-      <li>@Compendium[pf1.spells.esia6azb5g68tfs7]{Imprisonment} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.hi72gh3dlf7a1qyt]{Maze} (16th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.esia6azb5g68tfs7]{Imprisonment}
+      (18th).</li>
 
       </ul>
   subType: classFeat

@@ -22,8 +22,8 @@ system:
       damage he must deal to continue to act is now equal to the difference
       between his current negative hit point total and his negative Constitution
       score. Additionally, the cavalier can no longer benefit from magical
-      healing (save for a @Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} or
-      @Compendium[pf1.spells.suel7sgnztenv551]{Miracle} spell), and he
+      healing (save for a @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} or
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle} spell), and he
       immediately dies once he can no longer take an action due to this
       ability.</p>
   subType: classFeat

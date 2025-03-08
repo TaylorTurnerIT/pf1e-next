@@ -32,10 +32,10 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.66pt5ntiacbzsuov]{aggressive thundercloud}, except
-      it deals 6d6 points of electricity damage to any creature it strikes. The
-      first creature damaged by the cloud is also stunned for 1 round (Fortitude
-      negates); this is a sonic effect.</p>
+      @UUID[Compendium.pf1.spells.66pt5ntiacbzsuov]{aggressive thundercloud},
+      except it deals 6d6 points of electricity damage to any creature it
+      strikes. The first creature damaged by the cloud is also stunned for 1
+      round (Fortitude negates); this is a sonic effect.</p>
   descriptors:
     - electricity
     - sonic

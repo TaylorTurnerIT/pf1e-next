@@ -15,15 +15,15 @@ system:
       that pertains to the future.</p>
 
       <p>At 1st level, the prophetic writing manifests as an
-      @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury} spell with 90%
+      @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} spell with 90%
       effectiveness.</p>
 
       <p>At 5th level, the writing takes the form of a
-      @Compendium[pf1.spells.pwueht12qqo0268e]{Divination} with 90%
+      @UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination} with 90%
       effectiveness.</p>
 
       <p>At 8th level, the writing manifests as a casting of
-      @Compendium[pf1.spells.p2kosvizylhy8vfa]{Commune} with no material
+      @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune} with no material
       component required.</p>
   subType: classFeat
   tags:

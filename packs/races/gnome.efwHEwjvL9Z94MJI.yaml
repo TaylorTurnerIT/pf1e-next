@@ -88,10 +88,10 @@ system:
       of any saving throws against <em>illusion</em> spells that they cast.
       Gnomes with <em>Charisma</em> scores of 11 or higher also gain the
       following <em>spell-like abilities</em>: 1/day —
-      @Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
-      @Compendium[pf1.spells.mtxqp85izkb20djq]{Ghost Sound},
-      @Compendium[pf1.spells.a6isom7wx0nmhwfp]{Prestidigitation}, and
-      @Compendium[pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals}. The
+      @UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
+      @UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{Ghost Sound},
+      @UUID[Compendium.pf1.spells.a6isom7wx0nmhwfp]{Prestidigitation}, and
+      @UUID[Compendium.pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals}. The
       <em>caster level</em> for these effects is equal to the gnome's level. The
       DC for these spells is equal to 10 + the spell's level + the gnome's
       <em>Charisma</em> modifier.</li></ul><h3>Offensive Racial

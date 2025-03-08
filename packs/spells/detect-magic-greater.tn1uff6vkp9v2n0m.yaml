@@ -31,10 +31,10 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.uqh87jz757r2cb7r]{detect
-      magic}, except that you can glean much more information from the magical
-      auras that you find, and those auras can be found after a much greater
-      length of time.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{detect magic}, except that
+      you can glean much more information from the magical auras that you find,
+      and those auras can be found after a much greater length of time.</p>
 
       <p>You can detect a lingering aura for up to 1 day per caster level you
       have, regardless of the aura's original strength. Additionally, when you
@@ -58,11 +58,11 @@ system:
       succeed at a Spellcraft check when later identifying a spell to determine
       whether or not that spell was cast by the same individual.</p>
 
-      <p>The spell @Compendium[pf1.spells.3anuql2qioluspuv]{greater magic aura}
-      (see page 219) can obfuscate this information, making it seem that someone
-      else cast the spell. Greater <em>detect magic</em> grants a saving throw
-      against @Compendium[pf1.spells.l01ajd0m4xgwq3fd]{magic aura} (but not
-      <em>greater <em>magic aura</em></em>).</p>
+      <p>The spell @UUID[Compendium.pf1.spells.3anuql2qioluspuv]{greater magic
+      aura} (see page 219) can obfuscate this information, making it seem that
+      someone else cast the spell. Greater <em>detect magic</em> grants a saving
+      throw against @UUID[Compendium.pf1.spells.l01ajd0m4xgwq3fd]{magic aura}
+      (but not <em>greater <em>magic aura</em></em>).</p>
   learnedAt:
     class:
       arcanist: 2

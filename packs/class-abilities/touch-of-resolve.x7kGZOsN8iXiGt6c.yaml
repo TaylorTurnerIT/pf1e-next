@@ -26,9 +26,9 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p>You may use @Compendium[pf1.spells.eu4u4mr1naoiqohz]{Remove Fear} on a
-      single creature a number of times per day equal to your 3 + your Wisdom
-      bonus.</p>
+      <p>You may use @UUID[Compendium.pf1.spells.eu4u4mr1naoiqohz]{Remove Fear}
+      on a single creature a number of times per day equal to your 3 + your
+      Wisdom bonus.</p>
   subType: classFeat
   tag: classFeat_touchOfResolve
   tags:

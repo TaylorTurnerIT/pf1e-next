@@ -34,13 +34,15 @@ system:
       negative levels that a creature has already gained, but the negative
       levels have no effect while the creature is inside the warded area. These
       rounds do not need to be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.1hjxxr3k62rcpb5c]{Deathwatch}</li><li>2nd—@Compendium[pf1.spells.vdmsaodgnbo8wjfx]{Gentle
-      Repose}</li><li>3rd—@Compendium[pf1.spells.byn5q46du0ck592a]{Speak with
-      Dead}</li><li>4th—@Compendium[pf1.spells.e0rlki4hwu76l5ya]{Death
-      Ward}</li><li>5th—@Compendium[pf1.spells.dg3mrasygkm83c3e]{Slay
-      Living}</li><li>6th—@Compendium[pf1.spells.lllhr9py6w44cxjm]{Undeath to
-      Death}</li><li>7th—@Compendium[pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li><li>8th—@Compendium[pf1.spells.9f3hf9h3j8q8062b]{Waves
-      of Exhaustion}</li><li>9th—@Compendium[pf1.spells.wplgawb6aznjx7se]{Wail
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.1hjxxr3k62rcpb5c]{Deathwatch}</li><li>2nd—@UUID[Compendium.pf1.spells.vdmsaodgnbo8wjfx]{Gentle
+      Repose}</li><li>3rd—@UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak
+      with Dead}</li><li>4th—@UUID[Compendium.pf1.spells.e0rlki4hwu76l5ya]{Death
+      Ward}</li><li>5th—@UUID[Compendium.pf1.spells.dg3mrasygkm83c3e]{Slay
+      Living}</li><li>6th—@UUID[Compendium.pf1.spells.lllhr9py6w44cxjm]{Undeath
+      to
+      Death}</li><li>7th—@UUID[Compendium.pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li><li>8th—@UUID[Compendium.pf1.spells.9f3hf9h3j8q8062b]{Waves
+      of
+      Exhaustion}</li><li>9th—@UUID[Compendium.pf1.spells.wplgawb6aznjx7se]{Wail
       of the Banshee}</li></ul>
   links:
     supplements:

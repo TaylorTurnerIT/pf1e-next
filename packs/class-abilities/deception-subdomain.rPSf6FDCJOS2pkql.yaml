@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>2nd—@Compendium[pf1.spells.4jsss37x0pplib8f]{Mirror Image}</li>
-      <li>7th—@Compendium[pf1.spells.0w3hvcp3gb2bhtv5]{Project Image}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.4jsss37x0pplib8f]{Mirror Image}</li>
+      <li>7th—@UUID[Compendium.pf1.spells.0w3hvcp3gb2bhtv5]{Project Image}</li>
       </ul>
   subType: classFeat
 type: feat

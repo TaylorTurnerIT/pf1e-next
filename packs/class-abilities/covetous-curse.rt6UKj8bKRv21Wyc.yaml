@@ -38,8 +38,8 @@ system:
       checks.</p>
 
       <p>At 10th level, you add
-      @Compendium[pf1.spells.rxk9rk8gvqau3f3l]{Fabricate} to your list of spells
-      known.</p>
+      @UUID[Compendium.pf1.spells.rxk9rk8gvqau3f3l]{Fabricate} to your list of
+      spells known.</p>
 
       <p>At 15th level, you add half your oracle level to your CMD against steal
       combat maneuvers and to the DC of Sleight of Hand checks to take items

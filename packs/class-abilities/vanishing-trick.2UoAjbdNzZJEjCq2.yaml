@@ -27,7 +27,7 @@ system:
     value: >-
       <p>As a swift action, the ninja can disappear for 1 round per level. This
       ability functions as
-      @Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility}.</p>
+      @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}.</p>
 
       <p>Using this ability uses up 1 ki point.</p>
   subType: classFeat

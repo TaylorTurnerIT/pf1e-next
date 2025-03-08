@@ -15,21 +15,23 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
+      <li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
 
-      <li>@Compendium[pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
+      <li>@UUID[Compendium.pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
       Proficiency}</li>
 
-      <li>@Compendium[pf1.feats.IER2MzJrjSvxMlNS]{Greater Weapon Focus}*</li>
+      <li>@UUID[Compendium.pf1.feats.IER2MzJrjSvxMlNS]{Greater Weapon
+      Focus}*</li>
 
-      <li>@Compendium[pf1.feats.asmQDyDYTtuXg8b4]{Greater Weapon
+      <li>@UUID[Compendium.pf1.feats.asmQDyDYTtuXg8b4]{Greater Weapon
       Specialization}*</li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
-      <li>@Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
+      <li>@UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
 
-      <li>@Compendium[pf1.feats.YLCvMNeAF9V31m1h]{Weapon Specialization}*</li>
+      <li>@UUID[Compendium.pf1.feats.YLCvMNeAF9V31m1h]{Weapon
+      Specialization}*</li>
 
       </ul>
 
@@ -41,13 +43,16 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.xco22162bwgxn7pj]{True Strike} (7th), </li>
+      <li>@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True Strike} (7th),
+      </li>
 
-      <li>@Compendium[pf1.spells.3ze0kso9hxff5u2f]{False Life} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.3ze0kso9hxff5u2f]{False Life} (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.zpwd0f19q1lm04p3]{Phantom Steed} (13th), </li>
+      <li>@UUID[Compendium.pf1.spells.zpwd0f19q1lm04p3]{Phantom Steed} (13th),
+      </li>
 
-      <li>@Compendium[pf1.spells.isfcr7k77gppxnwq]{Enlarge Person, Mass}
+      <li>@UUID[Compendium.pf1.spells.isfcr7k77gppxnwq]{Enlarge Person, Mass}
       (16th)</li>
 
       </ul>

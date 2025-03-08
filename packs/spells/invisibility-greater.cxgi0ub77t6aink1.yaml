@@ -32,8 +32,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility}<em>,</em> except
-      that it doesn't end if the subject attacks.</p>
+      @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}<em>,</em>
+      except that it doesn't end if the subject attacks.</p>
   learnedAt:
     class:
       alchemist: 4

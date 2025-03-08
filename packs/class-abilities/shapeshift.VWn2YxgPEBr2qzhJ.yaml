@@ -28,22 +28,22 @@ system:
     value: >-
       <p>The shaman transforms herself into another form for a number of minutes
       per day equal to her level, as
-      @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self}. This duration does
-      not need to be consecutive, but must be spent in 1-minute increments.
+      @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}. This duration
+      does not need to be consecutive, but must be spent in 1-minute increments.
       Changing form (including changing back) is a standard action that doesn’t
       provoke an attack of opportunity.</p>
 
       <p>At 8th level, this ability works as
-      @Compendium[pf1.spells.tjdfluulncmqacc3]{Beast Shape I}.</p>
+      @UUID[Compendium.pf1.spells.tjdfluulncmqacc3]{Beast Shape I}.</p>
 
       <p>At 12th level, this ability works as
-      @Compendium[pf1.spells.774kmgcb7ygviht0]{Beast Shape II}.</p>
+      @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{Beast Shape II}.</p>
 
       <p>At 16th level, this ability works as
-      @Compendium[pf1.spells.w88ddxpu89qcr5c0]{Beast Shape III}.</p>
+      @UUID[Compendium.pf1.spells.w88ddxpu89qcr5c0]{Beast Shape III}.</p>
 
       <p>At 20th level, this ability works as
-      @Compendium[pf1.spells.br37848gchetel0q]{Beast Shape IV}.</p>
+      @UUID[Compendium.pf1.spells.br37848gchetel0q]{Beast Shape IV}.</p>
   sources:
     - id: PZO1129
       pages: '37'

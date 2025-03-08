@@ -11,11 +11,11 @@ system:
   description:
     value: >-
       <p><strong>Associated School:</strong>
-      @Compendium[pf1.class-abilities.1Mut8aiSxsfRO8Xd]{Conjuration}.</p><p><strong>Replacement
+      @UUID[Compendium.pf1.class-abilities.1Mut8aiSxsfRO8Xd]{Conjuration}.</p><p><strong>Replacement
       Powers:</strong> This subschool replaces the
-      @Compendium[pf1.class-abilities.yTfzAVpEYSJaPQVZ]{summoner’s charm} power
-      of the conjuration
-      school.</p><p>@Compendium[pf1.class-abilities.ExWRko4dFi2DV7ZP]{Reshape
+      @UUID[Compendium.pf1.class-abilities.yTfzAVpEYSJaPQVZ]{summoner’s charm}
+      power of the conjuration
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.ExWRko4dFi2DV7ZP]{Reshape
       Space (Su)}: Whenever you cast a spell that creates an extradimensional
       space or demiplane, increase the duration by a number of units (rounds,
       minutes, hours, etc.) equal to 1/2 your wizard level (minimum 1). At 20th

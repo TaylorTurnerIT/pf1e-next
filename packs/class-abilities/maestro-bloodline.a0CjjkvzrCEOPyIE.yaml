@@ -24,23 +24,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.5nr9o7o0it6ewf17]{Hideous Laughter} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.5nr9o7o0it6ewf17]{Hideous Laughter}
+      (5th)</li>
 
-      <li>@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion} (7th)</li>
 
-      <li>@Compendium[pf1.spells.bacuzpculp9tld48]{Shout} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.bacuzpculp9tld48]{Shout} (9th)</li>
 
-      <li>@Compendium[pf1.spells.q070n0zoq3zojpas]{Dominate Person} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate Person}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.52v3fogun1n9jzum]{Suggestion, Mass} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.52v3fogun1n9jzum]{Suggestion, Mass}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.gado7zyg5knc83ir]{Power Word Blind} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.gado7zyg5knc83ir]{Power Word Blind}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.5if5rln4qlsccrbn]{Shout, Greater} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.5if5rln4qlsccrbn]{Shout, Greater}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.wplgawb6aznjx7se]{Wail of the Banshee}
+      <li>@UUID[Compendium.pf1.spells.wplgawb6aznjx7se]{Wail of the Banshee}
       (19th)</li>
 
       </ul>
@@ -49,22 +55,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
 
-      <li>@Compendium[pf1.feats.LSykiaxYWzva2boF]{Greater Spell Focus}
+      <li>@UUID[Compendium.pf1.feats.LSykiaxYWzva2boF]{Greater Spell Focus}
       (<em>enchantment</em>)</li>
 
       <li> <em>Lingering Performance</em></li>
 
-      <li>@Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
+      <li>@UUID[Compendium.pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Perform</em>)</li>
 
-      <li>@Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}
+      <li>@UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}
       (<em>enchantment</em>), <em>Spellsong</em></li>
 
-      <li>@Compendium[pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell}</li>
 
       </ul>
 

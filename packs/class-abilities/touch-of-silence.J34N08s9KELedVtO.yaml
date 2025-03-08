@@ -28,9 +28,9 @@ system:
   description:
     value: >-
       <p>With a melee touch attack, you render a target silent (as the spell
-      @Compendium[pf1.spells.ow4t1zox6dtybgji]{Silence}, but only affecting the
-      target) for 1 round. You can use this ability a number of times per day
-      equal to 3 + your Wisdom modifier.</p>
+      @UUID[Compendium.pf1.spells.ow4t1zox6dtybgji]{Silence}, but only affecting
+      the target) for 1 round. You can use this ability a number of times per
+      day equal to 3 + your Wisdom modifier.</p>
   subType: classFeat
   tag: classFeat_touchOfSilence
   uses:

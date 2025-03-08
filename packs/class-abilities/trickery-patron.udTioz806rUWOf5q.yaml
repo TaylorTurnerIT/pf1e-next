@@ -12,24 +12,26 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.7k5ypftnzy9r7mzz]{Animate Rope}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.7k5ypftnzy9r7mzz]{Animate Rope}</li>
 
-      <li>4th — @Compendium[pf1.spells.4jsss37x0pplib8f]{Mirror Image}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.4jsss37x0pplib8f]{Mirror Image}</li>
 
-      <li>6th — @Compendium[pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
 
-      <li>8th — @Compendium[pf1.spells.a2y1yf0a4jy3610w]{Hallucinatory
+      <li>8th — @UUID[Compendium.pf1.spells.a2y1yf0a4jy3610w]{Hallucinatory
       Terrain}</li>
 
-      <li>10th — @Compendium[pf1.spells.82vi1xife3nlu8a0]{Mirage Arcana}</li>
+      <li>10th — @UUID[Compendium.pf1.spells.82vi1xife3nlu8a0]{Mirage
+      Arcana}</li>
 
-      <li>12th — @Compendium[pf1.spells.446vcsetq4ny904e]{Mislead}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.446vcsetq4ny904e]{Mislead}</li>
 
-      <li>14th — @Compendium[pf1.spells.3bdfw5f15hwcxlth]{Reverse Gravity}</li>
+      <li>14th — @UUID[Compendium.pf1.spells.3bdfw5f15hwcxlth]{Reverse
+      Gravity}</li>
 
-      <li>16th — @Compendium[pf1.spells.dsondqy4ngf1yzf3]{Screen}</li>
+      <li>16th — @UUID[Compendium.pf1.spells.dsondqy4ngf1yzf3]{Screen}</li>
 
-      <li>18th — @Compendium[pf1.spells.7mstq5c76h3e6zzx]{Time Stop}</li>
+      <li>18th — @UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time Stop}</li>
 
       </ul>
   subType: classFeat

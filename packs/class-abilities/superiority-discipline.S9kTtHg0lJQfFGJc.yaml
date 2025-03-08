@@ -14,18 +14,21 @@ system:
       The more you leverage your psychic talents to prove yourself superior, the
       more powerful you become.</p><p><strong>Phrenic Pool Ability:</strong>
       Charisma</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.6ux76jy9wbi88br0]{Moment
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.6ux76jy9wbi88br0]{Moment
       of Greatness}
-      (1st),</li><li>@Compendium[pf1.spells.wrh3m8ad4l8sbisc]{Deflect Blame}
+      (1st),</li><li>@UUID[Compendium.pf1.spells.wrh3m8ad4l8sbisc]{Deflect
+      Blame}
       (4th),</li><li>@UUID[Compendium.pf1.spells.Item.8AMmUGAADKjE3lKU]{Unflappable
-      Mien} (6th),</li><li>@Compendium[pf1.spells.qy6sn5a4wrsa36yb]{Majestic
-      Image} (8th),</li><li>@Compendium[pf1.spells.9v2s3xjlakjm1eq1]{Mage's
+      Mien}
+      (6th),</li><li>@UUID[Compendium.pf1.spells.qy6sn5a4wrsa36yb]{Majestic
+      Image} (8th),</li><li>@UUID[Compendium.pf1.spells.9v2s3xjlakjm1eq1]{Mage's
       Private Sanctum}
-      (10th),</li><li>@Compendium[pf1.spells.9pbl3ktd5oqejl19]{Transformation}
-      (12th),</li><li>@Compendium[pf1.spells.0w3hvcp3gb2bhtv5]{Project Image}
-      (14th),</li><li>@Compendium[pf1.spells.9968j68bl9x9iq7u]{Clone} (self
+      (10th),</li><li>@UUID[Compendium.pf1.spells.9pbl3ktd5oqejl19]{Transformation}
+      (12th),</li><li>@UUID[Compendium.pf1.spells.0w3hvcp3gb2bhtv5]{Project
+      Image}
+      (14th),</li><li>@UUID[Compendium.pf1.spells.9968j68bl9x9iq7u]{Clone} (self
       only)
-      (16th),</li><li>@Compendium[pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
+      (16th),</li><li>@UUID[Compendium.pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
       Presence} (18th).</li></ul>
   subType: classFeat
 type: feat

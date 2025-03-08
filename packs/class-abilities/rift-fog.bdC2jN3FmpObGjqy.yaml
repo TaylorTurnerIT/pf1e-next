@@ -32,7 +32,7 @@ system:
       any targets that are wholly or partially in its area. The fog’s
       supernaturally cold temperature causes 1d6 points of cold damage to
       affected creatures. A creature damaged by rift fog becomes slowed (as per
-      the @Compendium[pf1.spells.jcr72piqo6g549e1]{Slow} spell) for the
+      the @UUID[Compendium.pf1.spells.jcr72piqo6g549e1]{Slow} spell) for the
       following round if it fails a Will save. Once created, rift fog persists
       for 1 round per 2 arcanist levels (minimum of 1 round), or until the
       arcanist activates a new exploit.</p>

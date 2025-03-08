@@ -28,9 +28,10 @@ system:
   description:
     value: >-
       <p>A witch can change her appearance for a number of hours equal to her
-      class level, as if using @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise
-      Self}. These hours do not need to be consecutive, but they must be spent
-      in 1-hour increments.</p>
+      class level, as if using
+      @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self}. These hours
+      do not need to be consecutive, but they must be spent in 1-hour
+      increments.</p>
   sources:
     - id: PZO1115
       pages: '66'

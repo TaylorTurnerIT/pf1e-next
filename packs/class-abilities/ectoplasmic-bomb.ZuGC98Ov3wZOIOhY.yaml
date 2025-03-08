@@ -59,11 +59,11 @@ system:
       bomb begin to faintly glow in the spaces where undead creatures have
       traveled in the last minute, including undead benefiting from invisibility
       or other forms of obscurity (such as
-      @Compendium[pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}), effectively
-      creating a glowing trail. Any undead creatures in the affected area at the
-      time of the explosion likewise glow faintly. This glowing effect lasts for
-      1 minute, and is otherwise identical to
-      @Compendium[pf1.spells.bl71og1gklwncmt7]{Faerie Fire}.</p>
+      @UUID[Compendium.pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}),
+      effectively creating a glowing trail. Any undead creatures in the affected
+      area at the time of the explosion likewise glow faintly. This glowing
+      effect lasts for 1 minute, and is otherwise identical to
+      @UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire}.</p>
   sources:
     - id: PZO9444
       pages: '21'

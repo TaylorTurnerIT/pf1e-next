@@ -28,11 +28,11 @@ system:
     value: >-
       <p>You can spend a full-round action to attune yourself to the spirit
       world, gaining the benefit of a
-      @Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience} spell with
-      the insight bonus equal to one half your oracle level (minimum 1). You may
-      use this ability a number of times per day equal to your Charisma modifier
-      (minimum 1), but you may only have one connaissance effect active at a
-      time.</p>
+      @UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience} spell
+      with the insight bonus equal to one half your oracle level (minimum 1).
+      You may use this ability a number of times per day equal to your Charisma
+      modifier (minimum 1), but you may only have one connaissance effect active
+      at a time.</p>
   sources:
     - id: PZO9436
       pages: '14'

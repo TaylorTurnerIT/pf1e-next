@@ -38,15 +38,15 @@ system:
       standard action. If an ally leaves the area or makes an attack, the effect
       ends for that ally. If you make an attack, the effect ends for you and
       your allies.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.y2uhoqr4itdbw5g4]{Shield Of
-      Faith}</li><li>2nd—@Compendium[pf1.spells.hl9l92qfalq6c55z]{Bless
-      Weapon}</li><li>3rd—@Compendium[pf1.spells.dnet1tyxbsnwailm]{Searing
-      Light}</li><li>4th—@Compendium[pf1.spells.erndkoe44rgj0lob]{Holy
-      Smite}</li><li>5th—@Compendium[pf1.spells.6ax0ythzw8n4bta8]{Righteous
-      Might}</li><li>6th—@Compendium[pf1.spells.lllhr9py6w44cxjm]{Undeath to
-      Death}</li><li>7th—@Compendium[pf1.spells.osi62mwn6rpkwlm6]{Holy
-      Sword}</li><li>8th—@Compendium[pf1.spells.n0vm6or4nwaylpfa]{Holy
-      Aura}</li><li>9th—@Compendium[pf1.spells.ursm11405zobemi3]{Gate}</li></ul><hr
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.y2uhoqr4itdbw5g4]{Shield
+      Of Faith}</li><li>2nd—@UUID[Compendium.pf1.spells.hl9l92qfalq6c55z]{Bless
+      Weapon}</li><li>3rd—@UUID[Compendium.pf1.spells.dnet1tyxbsnwailm]{Searing
+      Light}</li><li>4th—@UUID[Compendium.pf1.spells.erndkoe44rgj0lob]{Holy
+      Smite}</li><li>5th—@UUID[Compendium.pf1.spells.6ax0ythzw8n4bta8]{Righteous
+      Might}</li><li>6th—@UUID[Compendium.pf1.spells.lllhr9py6w44cxjm]{Undeath
+      to Death}</li><li>7th—@UUID[Compendium.pf1.spells.osi62mwn6rpkwlm6]{Holy
+      Sword}</li><li>8th—@UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]{Holy
+      Aura}</li><li>9th—@UUID[Compendium.pf1.spells.ursm11405zobemi3]{Gate}</li></ul><hr
       /><p><strong>Usage:</strong> Add context note to
       @UUID[Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9]{Channel
       Energy} class feature with the following content: <code>+2 to save DC

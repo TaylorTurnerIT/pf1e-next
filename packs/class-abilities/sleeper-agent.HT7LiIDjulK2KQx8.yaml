@@ -18,9 +18,9 @@ system:
       as long as he is within 1 mile of the sleeper agent, the alchemist can
       activate the agent’s programming. When the sleeper agent is activated,
       treat her as if she were the target of a
-      @Compendium[pf1.spells.q070n0zoq3zojpas]{Dominate Person} spell with a
-      caster level equal to the alchemist’s level at the time the sleeper agent
-      was created. If the sleeper agent is killed or the dominate person
+      @UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate Person} spell with
+      a caster level equal to the alchemist’s level at the time the sleeper
+      agent was created. If the sleeper agent is killed or the dominate person
       effect’s duration expires, the sleeper agent is permanently released from
       the alchemist’s control. The alchemist can also release any sleeper agent
       as a free action. The alchemist can have one active sleeper agent for

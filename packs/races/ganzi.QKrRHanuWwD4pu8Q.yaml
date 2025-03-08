@@ -102,13 +102,13 @@ system:
       inhabitants often manifest an oddity that duplicates the effects of a
       specific spell. Such ganzis gain one of the following <em>spell-like</em>
       abilities, usable once per day at a <em>caster level</em> equal to the
-      ganzi's HD: @Compendium[pf1.spells.kouqz0pm1xl8xilm]{alter self},
-      @Compendium[pf1.spells.18kryvj2dfuymk9d]{blur},
-      @Compendium[pf1.spells.xllxylvvqr82o2d5]{detect thoughts},
-      @Compendium[pf1.spells.5nr9o7o0it6ewf17]{hideous laughter},
-      @Compendium[pf1.spells.27o3msobhyghmfid]{minor image},
-      @Compendium[pf1.spells.q63jn0kbrrb6t3ea]{shatter}, or
-      @Compendium[pf1.spells.3mfmhx8avu7h3iom]{spider
+      ganzi's HD: @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{alter self},
+      @UUID[Compendium.pf1.spells.18kryvj2dfuymk9d]{blur},
+      @UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{detect thoughts},
+      @UUID[Compendium.pf1.spells.5nr9o7o0it6ewf17]{hideous laughter},
+      @UUID[Compendium.pf1.spells.27o3msobhyghmfid]{minor image},
+      @UUID[Compendium.pf1.spells.q63jn0kbrrb6t3ea]{shatter}, or
+      @UUID[Compendium.pf1.spells.3mfmhx8avu7h3iom]{spider
       climb}.</li><li><strong>19–20: Weaponplay (Ex) </strong>Ganzis with
       lineages that link to the valkyries manifest their heritage in their skill
       in combat. Such ganzis are always proficient with all simple and martial

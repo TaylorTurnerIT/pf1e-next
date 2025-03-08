@@ -32,10 +32,10 @@ system:
   description:
     value: >-
       <p>The witch transforms a creature within 30 feet into an aberration. This
-      hex acts as @Compendium[pf1.spells.t8ei2mrmqg7252vw]{Baleful Polymorph},
-      except the target is transmuted into a Small, Medium, or Large aberration.
-      The target’s abilities are modified as
-      @Compendium[pf1.spells.6jc9e9qooa4c89vr]{Monstrous Physique IV}.</p>
+      hex acts as @UUID[Compendium.pf1.spells.t8ei2mrmqg7252vw]{Baleful
+      Polymorph}, except the target is transmuted into a Small, Medium, or Large
+      aberration. The target’s abilities are modified as
+      @UUID[Compendium.pf1.spells.6jc9e9qooa4c89vr]{Monstrous Physique IV}.</p>
 
       <p>Whether or not its save is successful, a creature cannot be the target
       of this hex again for 1 day.</p>

@@ -21,25 +21,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.879sdozw7ca7ci9k]{Stone Fist} (2nd), </li>
+      <li>@UUID[Compendium.pf1.spells.879sdozw7ca7ci9k]{Stone Fist} (2nd), </li>
 
-      <li>@Compendium[pf1.spells.d8yy4njnr25hacek]{Glide} (4th),</li>
+      <li>@UUID[Compendium.pf1.spells.d8yy4njnr25hacek]{Glide} (4th),</li>
 
-      <li>@Compendium[pf1.spells.lmst00dtapf4xhya]{Force Punch} (6th), </li>
-
-      <li>@Compendium[pf1.spells.h16l4lq9bzyeeosf]{Ethereal Fists} (8th), </li>
-
-      <li>@Compendium[pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane} (10th),
+      <li>@UUID[Compendium.pf1.spells.lmst00dtapf4xhya]{Force Punch} (6th),
       </li>
 
-      <li>@Compendium[pf1.spells.b5mz8voksps5g4yq]{Legend Lore} (12th), </li>
-
-      <li>@Compendium[pf1.spells.aqeaxoaozlv9vg35]{Vision} (14th), </li>
-
-      <li>@Compendium[pf1.spells.ukacuu0cvdjkqxwu]{Frightful Aspect} (16th),
+      <li>@UUID[Compendium.pf1.spells.h16l4lq9bzyeeosf]{Ethereal Fists} (8th),
       </li>
 
-      <li>@Compendium[pf1.spells.mkrjbrp57yfdqrx0]{Iron Body} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane}
+      (10th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.b5mz8voksps5g4yq]{Legend Lore} (12th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.aqeaxoaozlv9vg35]{Vision} (14th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.ukacuu0cvdjkqxwu]{Frightful Aspect}
+      (16th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.mkrjbrp57yfdqrx0]{Iron Body} (18th).</li>
 
       </ul>
   sources:

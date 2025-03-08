@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.6ho3wsspkqkhypt0]{Tree Shape}</li>
-      <li>5th—@Compendium[pf1.spells.icjrw9y6pa1uatlz]{Commune with Nature}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.6ho3wsspkqkhypt0]{Tree Shape}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.icjrw9y6pa1uatlz]{Commune with
+      Nature}</li>
+
       </ul>
   subType: classFeat
 type: feat

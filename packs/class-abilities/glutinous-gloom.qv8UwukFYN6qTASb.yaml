@@ -11,8 +11,8 @@ system:
   description:
     value: >-
       <p>The gloom creates an area in its splash radius that functions as
-      @Compendium[pf1.spells.j9qpy0d585f8lpm4]{Web}. The webbing lasts for a
-      number of rounds equal to 1/2 the alchemist’s level.</p>
+      @UUID[Compendium.pf1.spells.j9qpy0d585f8lpm4]{Web}. The webbing lasts for
+      a number of rounds equal to 1/2 the alchemist’s level.</p>
 
       <p>An alchemist must be at least 6th level before selecting this
       discovery.</p>

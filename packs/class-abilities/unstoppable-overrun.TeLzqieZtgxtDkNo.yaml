@@ -14,12 +14,13 @@ system:
       <p>You can attempt overrun combat maneuvers against opponents that are up
       to two size categories larger than you.</p>
 
-      <p>At 5th level, you gain @Compendium[pf1.feats.go4xOiSUP8R1QJ5N]{Improved
-      Overrun} as a bonus feat.</p>
+      <p>At 5th level, you gain
+      @UUID[Compendium.pf1.feats.go4xOiSUP8R1QJ5N]{Improved Overrun} as a bonus
+      feat.</p>
 
-      <p>At 10th level, you gain @Compendium[pf1.feats.tkWfEP1fD7CZt8Kw]{Greater
-      Overrun} as a bonus feat. You don’t need to meet the prerequisites to gain
-      these feats.</p>
+      <p>At 10th level, you gain
+      @UUID[Compendium.pf1.feats.tkWfEP1fD7CZt8Kw]{Greater Overrun} as a bonus
+      feat. You don’t need to meet the prerequisites to gain these feats.</p>
   sources:
     - id: PZO1130
       pages: '56'

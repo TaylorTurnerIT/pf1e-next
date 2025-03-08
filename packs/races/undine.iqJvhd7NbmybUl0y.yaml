@@ -63,17 +63,17 @@ system:
       Traits</h3><ul><li><strong>Energy Resistance</strong>: Undines have cold
       <em>resistance</em> 5.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Ability (Sp)</strong>: Undines can
-      use @Compendium[pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push} 1/day
+      use @UUID[Compendium.pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push} 1/day
       (<em>caster level</em> equals the undine's level).</li><li><strong>Water
       Affinity</strong>: undine
-      @Compendium[pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
-      @Compendium[pf1.class-abilities.hBjfCZYv4qwZr101]{elemental (water)
+      @UUID[Compendium.pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
+      @UUID[Compendium.pf1.class-abilities.hBjfCZYv4qwZr101]{elemental (water)
       bloodline} treat their <em>Charisma</em> score as 2 points higher for all
       <em>sorcerer</em> spells and class abilities. undine
-      @Compendium[pf1.classes.SjFqQceVeVBzBwgn]{clerics} with the
-      @Compendium[pf1.class-abilities.mtDcvNtXAwM66T9v]{Water domain} cast their
-      @Compendium[pf1.class-abilities.mtDcvNtXAwM66T9v]{Water domain} powers and
-      spells at +1 <em>caster level</em>.</li></ul><h3>Senses Racial
+      @UUID[Compendium.pf1.classes.SjFqQceVeVBzBwgn]{clerics} with the
+      @UUID[Compendium.pf1.class-abilities.mtDcvNtXAwM66T9v]{Water domain} cast
+      their @UUID[Compendium.pf1.class-abilities.mtDcvNtXAwM66T9v]{Water domain}
+      powers and spells at +1 <em>caster level</em>.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Undines can see perfectly
       in the dark up to 60 feet.</li></ul>
   languages:

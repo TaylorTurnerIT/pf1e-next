@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b> </p>
+
       <ul>
-      <li>4th—@Compendium[pf1.spells.6efjgs1qvmj6yxqv]{Phantasmal Killer}</li>
-      <li>6th—@Compendium[pf1.spells.pzwe3gxjz8gthyaj]{Cloak of Dreams}</li>
-      <li>9th—@Compendium[pf1.spells.3wdx7fjulsohi1lk]{Weird}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.6efjgs1qvmj6yxqv]{Phantasmal
+      Killer}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.pzwe3gxjz8gthyaj]{Cloak of
+      Dreams}</li>
+
+      <li>9th—@UUID[Compendium.pf1.spells.3wdx7fjulsohi1lk]{Weird}</li>
+
       </ul>
   subType: classFeat
 type: feat

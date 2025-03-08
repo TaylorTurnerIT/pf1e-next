@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.rue864nzo68esp30]{Qualm}</li>
-      <li>4th—@Compendium[pf1.spells.98277u53x5r925cm]{Forced Repentance}</li>
-      <li>5th—@Compendium[pf1.spells.qr6qcx8zqum6jhc4]{Atonement}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.rue864nzo68esp30]{Qualm}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.98277u53x5r925cm]{Forced
+      Repentance}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]{Atonement}</li>
+
       </ul>
   subType: classFeat
 type: feat

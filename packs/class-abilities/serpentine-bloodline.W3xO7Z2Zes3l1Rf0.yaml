@@ -23,26 +23,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.3ntxp3zun1j9mf0m]{Hypnotism} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.3ntxp3zun1j9mf0m]{Hypnotism} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.l7e01shgg8c44zfg]{Delay Poison} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.l7e01shgg8c44zfg]{Delay Poison} (5th)</li>
 
-      <li>@Compendium[pf1.spells.1zmn8vqy3s5l9kiv]{Summon Monster III} (reptiles
-      only) (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.1zmn8vqy3s5l9kiv]{Summon Monster III}
+      (reptiles only) (7th)</li>
 
-      <li>@Compendium[pf1.spells.vdh0yuzpjwhky6kr]{Poison} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.vdh0yuzpjwhky6kr]{Poison} (9th)</li>
 
-      <li>@Compendium[pf1.spells.d8hypv6zdyan3rzr]{Hold Monster} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold Monster}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.52v3fogun1n9jzum]{Suggestion, Mass} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.52v3fogun1n9jzum]{Suggestion, Mass}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.et3440o24hcgrfwl]{Summon Monster VII} (reptiles
-      only) (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.et3440o24hcgrfwl]{Summon Monster VII}
+      (reptiles only) (15th)</li>
 
-      <li>@Compendium[pf1.spells.oq3mqv5vovjkoa2p]{Irresistible Dance}
+      <li>@UUID[Compendium.pf1.spells.oq3mqv5vovjkoa2p]{Irresistible Dance}
       (17th)</li>
 
-      <li>@Compendium[pf1.spells.66s5qm8kwycgobce]{Dominate Monster} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.66s5qm8kwycgobce]{Dominate Monster}
+      (19th)</li>
 
       </ul>
 
@@ -50,22 +53,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
+      <li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
 
-      <li>@Compendium[pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands}</li>
+      <li>@UUID[Compendium.pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands}</li>
 
-      <li>@Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
+      <li>@UUID[Compendium.pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
 
-      <li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} (<em>Bluff</em>
-      )</li>
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      (<em>Bluff</em> )</li>
 
-      <li>@Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
+      <li>@UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
 
       </ul>
 

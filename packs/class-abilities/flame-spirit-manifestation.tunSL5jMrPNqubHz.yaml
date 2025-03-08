@@ -18,13 +18,13 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.9mcYid7xJY9NiySx]{Enlarge Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.9mcYid7xJY9NiySx]{Enlarge Spell}</li>
 
-      <li>@Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}</li>
 
-      <li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
 
-      <li>@Compendium[pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell}</li>
 
       </ul>
 

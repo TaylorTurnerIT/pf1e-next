@@ -15,13 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.md6ltvqh9paadsm4]{Protection From
+      <li>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]{Protection From
       Chaos}/evil/good/law,</li>
 
-      <li>3rd—@Compendium[pf1.spells.kundr7ekztiqml5t]{Remove
+      <li>3rd—@UUID[Compendium.pf1.spells.kundr7ekztiqml5t]{Remove
       Blindness/Deafness}</li>
 
-      <li>5th—@Compendium[pf1.spells.qr6qcx8zqum6jhc4]{Atonement}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]{Atonement}</li>
 
       </ul>
   subType: classFeat

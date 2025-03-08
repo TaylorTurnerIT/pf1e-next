@@ -29,10 +29,11 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.fv17a5jsmapb0wcz]{lesser
-      entice fey}, except the spell's whimsical calling can produce a single fey
-      of 18 Hit Dice or less, or up to three fey of the same kind whose Hit Dice
-      total no more than 18.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.fv17a5jsmapb0wcz]{lesser entice fey}, except
+      the spell's whimsical calling can produce a single fey of 18 Hit Dice or
+      less, or up to three fey of the same kind whose Hit Dice total no more
+      than 18.</p>
   learnedAt:
     class:
       druid: 9

@@ -12,10 +12,10 @@ system:
     value: >-
       <p><em>Those with the aspect of the boar are famously
       stubborn.</em></p><p><strong>Minor Form:</strong> You gain
-      @Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard} as a bonus feat.</p><p>At
-      8th level, you add your Hit Dice to your Constitution when determining the
-      negative number of hit points at which you die.</p><p><strong>Major
-      Form:</strong> Your shape changes to that of a <a
+      @UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard} as a bonus
+      feat.</p><p>At 8th level, you add your Hit Dice to your Constitution when
+      determining the negative number of hit points at which you
+      die.</p><p><strong>Major Form:</strong> Your shape changes to that of a <a
       href="https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Boar%20(Daeodon)">dire
       boar</a> . While in this form, you gain low-light vision, the <a
       href="https://www.aonprd.com/UMR.aspx?ItemName=Scent">scent</a> ability, a

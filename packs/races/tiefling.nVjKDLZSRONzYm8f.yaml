@@ -56,14 +56,14 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD]{Stealth}
       checks.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-like
       ability</strong>: Tieflings can use
-      @Compendium[pf1.spells.tsndfcfijmgxs37p]{Darkness} once per day as a
+      @UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{Darkness} once per day as a
       <em>spell-like ability</em>. The <em>caster level</em> for this ability
       equals the tiefling's class level.</li><li><strong>Fiendish
       Sorcery</strong>: Tiefling
-      @Compendium[pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
-      @Compendium[pf1.class-abilities.YibSkrURB0yHprQK]{Abyssal} or
-      @Compendium[pf1.class-abilities.yHDVCenLfvduBVM7]{Infernal} bloodlines
-      treat their <em>Charisma</em> score as 2 points higher for all
+      @UUID[Compendium.pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
+      @UUID[Compendium.pf1.class-abilities.YibSkrURB0yHprQK]{Abyssal} or
+      @UUID[Compendium.pf1.class-abilities.yHDVCenLfvduBVM7]{Infernal}
+      bloodlines treat their <em>Charisma</em> score as 2 points higher for all
       <em>sorcerer</em> class abilities.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Tieflings can see
       perfectly in the dark for up to 60 feet.</li></ul>

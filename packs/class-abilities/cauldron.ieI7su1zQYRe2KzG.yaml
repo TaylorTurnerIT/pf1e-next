@@ -17,8 +17,8 @@ system:
       type: untyped
   description:
     value: >-
-      <p>The witch receives @Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion}
-      as a bonus feat and a +4 insight bonus on Craft (alchemy) skill
+      <p>The witch receives @UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew
+      Potion} as a bonus feat and a +4 insight bonus on Craft (alchemy) skill
       checks.</p>
   links:
     supplements:

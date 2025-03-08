@@ -26,9 +26,10 @@ system:
       - Vigilante
   description:
     value: >-
-      <p>The vigilante can cast @Compendium[pf1.spells.ct9fhh8uawn8e4md]{Speak
-      with Animals} once per day as a spell-like ability, with a caster level
-      equal to his character level.</p>
+      <p>The vigilante can cast
+      @UUID[Compendium.pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals} once per
+      day as a spell-like ability, with a caster level equal to his character
+      level.</p>
 
       <p>The vigilante must have the songbird talent to select this talent.</p>
   subType: classFeat

@@ -38,10 +38,10 @@ system:
       The save DC to disbelive this effect is equal to 10 + 1/2 your cleric
       level + your Wisdom modifier. The rounds do not need to be
       consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise
-      Self}</li><li>2nd—@Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility}</li><li>3rd—@Compendium[pf1.spells.awia42zci8nufpfl]{Nondetection}</li><li>4th—@Compendium[pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li><li>5th—@Compendium[pf1.spells.gk8fqfvj99d46p2h]{False
-      Vision}</li><li>6th—@Compendium[pf1.spells.446vcsetq4ny904e]{Mislead}</li><li>7th—@Compendium[pf1.spells.dsondqy4ngf1yzf3]{Screen}</li><li>8th—@Compendium[pf1.spells.j2y1uga5fwg8deqq]{Invisibility,
-      Mass}</li><li>9th—@Compendium[pf1.spells.7mstq5c76h3e6zzx]{Time
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise
+      Self}</li><li>2nd—@UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}</li><li>3rd—@UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection}</li><li>4th—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li><li>5th—@UUID[Compendium.pf1.spells.gk8fqfvj99d46p2h]{False
+      Vision}</li><li>6th—@UUID[Compendium.pf1.spells.446vcsetq4ny904e]{Mislead}</li><li>7th—@UUID[Compendium.pf1.spells.dsondqy4ngf1yzf3]{Screen}</li><li>8th—@UUID[Compendium.pf1.spells.j2y1uga5fwg8deqq]{Invisibility,
+      Mass}</li><li>9th—@UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time
       Stop}</li></ul>
   links:
     supplements:

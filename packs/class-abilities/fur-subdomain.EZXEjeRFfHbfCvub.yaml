@@ -15,10 +15,10 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang}</li>
 
-      <li>3rd—@Compendium[pf1.spells.tjdfluulncmqacc3]{Beast Shape I} (animals
-      only)</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.tjdfluulncmqacc3]{Beast Shape I}
+      (animals only)</li>
 
       </ul>
   subType: classFeat

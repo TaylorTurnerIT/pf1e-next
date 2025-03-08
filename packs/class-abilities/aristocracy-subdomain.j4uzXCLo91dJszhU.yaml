@@ -15,9 +15,9 @@ system:
 
       <ul>
 
-      <li>3rd—@Compendium[pf1.spells.nznqmwpavfediten]{Enter Image}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.nznqmwpavfediten]{Enter Image}</li>
 
-      <li>9th—@Compendium[pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
+      <li>9th—@UUID[Compendium.pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
       Presence}</li>
 
       </ul>

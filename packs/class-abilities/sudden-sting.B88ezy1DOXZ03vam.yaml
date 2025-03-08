@@ -14,9 +14,9 @@ system:
       <p>At 9th level, when you are able to act in the <em>surprise</em> round,
       you can take a full round’s worth of actions rather than just a single
       <em>standard action</em>. You can also cast
-      @Compendium[pf1.spells.3fkwj6d8s65ufwar]{Accelerate Poison} and
-      @Compendium[pf1.spells.l7e01shgg8c44zfg]{Delay Poison} as <em>spell-like
-      abilities</em> a total of three times per day.</p>
+      @UUID[Compendium.pf1.spells.3fkwj6d8s65ufwar]{Accelerate Poison} and
+      @UUID[Compendium.pf1.spells.l7e01shgg8c44zfg]{Delay Poison} as
+      <em>spell-like abilities</em> a total of three times per day.</p>
   subType: classFeat
   tag: classFeat_suddenSting
   uses:

@@ -20,24 +20,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.6vx3lvbhp6h220wq]{Thorn Javelin} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.6vx3lvbhp6h220wq]{Thorn Javelin}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.3mfmhx8avu7h3iom]{Spider Climb} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.3mfmhx8avu7h3iom]{Spider Climb} (5th)</li>
 
-      <li>@Compendium[pf1.spells.vdh0yuzpjwhky6kr]{Poison} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.vdh0yuzpjwhky6kr]{Poison} (7th)</li>
 
-      <li>@Compendium[pf1.spells.pa6mgkl4caihdrhm]{Giant Vermin}
+      <li>@UUID[Compendium.pf1.spells.pa6mgkl4caihdrhm]{Giant Vermin}
       (<em>scorpions</em> only) (9th)</li>
 
-      <li>@Compendium[pf1.spells.j8fufy7sr3bty5du]{Vermin Shape II} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.j8fufy7sr3bty5du]{Vermin Shape II}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.nk37t5em8q4v1djs]{Sirocco} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.nk37t5em8q4v1djs]{Sirocco} (13th)</li>
 
-      <li>@Compendium[pf1.spells.f828mjoo5afszqnk]{Creeping Doom} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.f828mjoo5afszqnk]{Creeping Doom}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.jg2n48yy9pk9mpdr]{Transmute Blood To Acid}
+      <li>@UUID[Compendium.pf1.spells.jg2n48yy9pk9mpdr]{Transmute Blood To Acid}
       (19th)</li>
 
       </ul>
@@ -46,22 +50,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike}</li>
+      <li>@UUID[Compendium.pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike}</li>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
 
       <li> <em>Disruptive Spell</em></li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.VMVAqGze4cs3naya]{Nimble Moves}</li>
+      <li>@UUID[Compendium.pf1.feats.VMVAqGze4cs3naya]{Nimble Moves}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Climb</em>)</li>
 
-      <li>@Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
+      <li>@UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
 
       </ul>
 

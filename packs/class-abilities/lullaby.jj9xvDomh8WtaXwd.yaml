@@ -27,9 +27,9 @@ system:
   description:
     value: >-
       <p>At 1st level, you can use
-      @Compendium[pf1.spells.99xovzg8h1nh9o9a]{Lullaby} as a spell-like ability
-      a number of times per day equal to 3 + your <em>Charisma</em> modifier.
-      This effect lasts for 1 minute and does not require
+      @UUID[Compendium.pf1.spells.99xovzg8h1nh9o9a]{Lullaby} as a spell-like
+      ability a number of times per day equal to 3 + your <em>Charisma</em>
+      modifier. This effect lasts for 1 minute and does not require
       <em>concentration</em>. The penalty on saves versus sleep effects
       increases to –4.</p>
   subType: classFeat

@@ -41,7 +41,7 @@ system:
 
       <p>This spell does not affect incorporeal creatures or creatures that are
       otherwise intangible (such as a wizard using
-      @Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous Form} to fly).</p>
+      @UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form} to fly).</p>
   descriptors:
     - air
     - curse

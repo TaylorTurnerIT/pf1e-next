@@ -22,24 +22,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.7fvsn0gbv6ynlp63]{Slipstream} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.7fvsn0gbv6ynlp63]{Slipstream} (5th)</li>
 
-      <li>@Compendium[pf1.spells.a4z9yazsd7ez1p0h]{Aqueous Orb} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.a4z9yazsd7ez1p0h]{Aqueous Orb} (7th)</li>
 
-      <li>@Compendium[pf1.spells.nll8ip8348eti0ff]{Geyser} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.nll8ip8348eti0ff]{Geyser} (9th)</li>
 
-      <li>@Compendium[pf1.spells.7yf67b7y4byj96w7]{Control Water} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.7yf67b7y4byj96w7]{Control Water}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.br37848gchetel0q]{Beast Shape IV} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.br37848gchetel0q]{Beast Shape IV}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.et3440o24hcgrfwl]{Summon Monster VII}
+      <li>@UUID[Compendium.pf1.spells.et3440o24hcgrfwl]{Summon Monster VII}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.o4rwtizvdj7216qd]{Seamantle} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.o4rwtizvdj7216qd]{Seamantle} (17th)</li>
 
-      <li>@Compendium[pf1.spells.refg1teqkrdtxllg]{World Wave} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.refg1teqkrdtxllg]{World Wave} (19th)</li>
 
       </ul>
 
@@ -47,23 +50,23 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic}</li>
+      <li>@UUID[Compendium.pf1.feats.rMR6ahXEfYqASE7D]{Athletic}</li>
 
-      <li>@Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion}</li>
+      <li>@UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion}</li>
 
-      <li>@Compendium[pf1.feats.F9mKy0SmRo4bTdni]{Defensive Combat
+      <li>@UUID[Compendium.pf1.feats.F9mKy0SmRo4bTdni]{Defensive Combat
       Training}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
+      <li>@UUID[Compendium.pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
 
-      <li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill
       Focus}(<em>Swim</em>)</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 

@@ -20,9 +20,9 @@ system:
   description:
     value: >-
       <p>At 16th level, you can cast
-      @Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} three times per day
-      as a spell-like ability. You count as a hag for the purposes of joining a
-      coven; the coven must contain at least one hag.</p>
+      @UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} three times
+      per day as a spell-like ability. You count as a hag for the purposes of
+      joining a coven; the coven must contain at least one hag.</p>
   subType: classFeat
   tag: classFeat_covenguard
   uses:

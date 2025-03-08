@@ -35,15 +35,15 @@ system:
       not to the original spell effect. Part the veil is a mind-affecting
       effect. You can use this ability a number of times per day equal to 1/2
       your class level.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.68m9du7zw2di7ew6]{Feather
-      Fall}</li><li>2nd—@Compendium[pf1.spells.plou8h168bfn5hq6]{Levitate}</li><li>3rd—@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li><li>4th—@Compendium[pf1.spells.y4b1zmhmsa0gvf06]{Planar
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]{Feather
+      Fall}</li><li>2nd—@UUID[Compendium.pf1.spells.plou8h168bfn5hq6]{Levitate}</li><li>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li><li>4th—@UUID[Compendium.pf1.spells.y4b1zmhmsa0gvf06]{Planar
       Binding,
-      Lesser}</li><li>5th—@Compendium[pf1.spells.wqvy12w1xgk6l9b0]{Overland
-      Flight}</li><li>6th—@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar
-      Binding}</li><li>7th—@Compendium[pf1.spells.3bdfw5f15hwcxlth]{Reverse
-      Gravity}</li><li>8th—@Compendium[pf1.spells.bbmd0fj17jsf5300]{Planar
+      Lesser}</li><li>5th—@UUID[Compendium.pf1.spells.wqvy12w1xgk6l9b0]{Overland
+      Flight}</li><li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar
+      Binding}</li><li>7th—@UUID[Compendium.pf1.spells.3bdfw5f15hwcxlth]{Reverse
+      Gravity}</li><li>8th—@UUID[Compendium.pf1.spells.bbmd0fj17jsf5300]{Planar
       Binding,
-      Greater}</li><li>9th—@Compendium[pf1.spells.4qriqew7d2ot7wr5]{Interplanetary
+      Greater}</li><li>9th—@UUID[Compendium.pf1.spells.4qriqew7d2ot7wr5]{Interplanetary
       Teleport}</li></ul>
   links:
     supplements:

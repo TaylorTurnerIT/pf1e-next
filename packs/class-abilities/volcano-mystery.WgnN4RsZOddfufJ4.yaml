@@ -21,25 +21,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands} (2nd), </li>
-
-      <li>@Compendium[pf1.spells.3b1x69kfhnsa2d54]{Heat Metal} (4th), </li>
-
-      <li>@Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from Energy}
-      (6th), </li>
-
-      <li>@Compendium[pf1.spells.8qligfr61kotnlwx]{Volcanic Storm} (8th), </li>
-
-      <li>@Compendium[pf1.spells.nll8ip8348eti0ff]{Geyser} (10th), </li>
-
-      <li>@Compendium[pf1.spells.0cbreqkr1vp7meyi]{Contagious Flame} (12th),
+      <li>@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands} (2nd),
       </li>
 
-      <li>@Compendium[pf1.spells.9wl8ijy6argdvz5f]{Fire Storm} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.3b1x69kfhnsa2d54]{Heat Metal} (4th), </li>
 
-      <li>@Compendium[pf1.spells.h17ad4lpmphnospf]{Wall of Lava} (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection from Energy}
+      (6th), </li>
 
-      <li>@Compendium[pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.8qligfr61kotnlwx]{Volcanic Storm} (8th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.nll8ip8348eti0ff]{Geyser} (10th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.0cbreqkr1vp7meyi]{Contagious Flame}
+      (12th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.9wl8ijy6argdvz5f]{Fire Storm} (14th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.h17ad4lpmphnospf]{Wall of Lava} (16th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}
+      (18th).</li>
 
       </ul>
   subType: classFeat

@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.b8vp8fgt1o6pq1qc]{Continual Flame}</li>
-      <li>3rd—@Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.b8vp8fgt1o6pq1qc]{Continual
+      Flame}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight}</li>
+
       </ul>
   subType: classFeat
 type: feat

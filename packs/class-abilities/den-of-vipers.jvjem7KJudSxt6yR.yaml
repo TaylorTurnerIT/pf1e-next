@@ -25,10 +25,10 @@ system:
   description:
     value: >-
       <p>At 15th level, you may summon a host of writhing serpents. This power
-      acts as @Compendium[pf1.spells.f828mjoo5afszqnk]{Creeping Doom}, but the
-      swarms’ poison inflicts <em>Con</em> damage and any creature other than
-      you sharing a space with a <em>swarm</em> is <em>entangled</em>. You may
-      use this ability once per day.</p>
+      acts as @UUID[Compendium.pf1.spells.f828mjoo5afszqnk]{Creeping Doom}, but
+      the swarms’ poison inflicts <em>Con</em> damage and any creature other
+      than you sharing a space with a <em>swarm</em> is <em>entangled</em>. You
+      may use this ability once per day.</p>
   subType: classFeat
   tag: classFeat_denOfVipers
   uses:

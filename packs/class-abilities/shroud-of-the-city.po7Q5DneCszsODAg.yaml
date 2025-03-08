@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p>You can melt into the streets and alleys. You can cast
-      @Compendium[pf1.spells.fxwycv6d7xwzua4t]{Veil} once per day, but can
+      @UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil} once per day, but can
       affect only yourself and one willing ally per oracle level within 30 feet.
       You can make the targets appear only as typical members of a settlement
       with which you are familiar, and can’t match the appearance of specific

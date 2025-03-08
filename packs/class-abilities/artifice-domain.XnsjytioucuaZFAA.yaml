@@ -34,14 +34,14 @@ system:
       special weapon quality for 4 rounds. You can use this ability once per day
       at 8th level, and an additional time per day for every four levels beyond
       8th.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.7k5ypftnzy9r7mzz]{Animate
-      Rope}</li><li>2nd—@Compendium[pf1.spells.10e3iwsr5jkq4q73]{Wood
-      Shape}</li><li>3rd—@Compendium[pf1.spells.g1evszmk8wfgnsv5]{Stone
-      Shape}</li><li>4th—@Compendium[pf1.spells.jsvjsax2eabrlx8g]{Minor
-      Creation}</li><li>5th—@Compendium[pf1.spells.rxk9rk8gvqau3f3l]{Fabricate}</li><li>6th—@Compendium[pf1.spells.b8lt1275mz4ez4d8]{Major
-      Creation}</li><li>7th—@Compendium[pf1.spells.fnxgq54y02f6ri82]{Wall of
-      Iron}</li><li>8th—@Compendium[pf1.spells.o6vh3lrmi1hsdzmm]{Instant
-      Summons}</li><li>9th—@Compendium[pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.7k5ypftnzy9r7mzz]{Animate
+      Rope}</li><li>2nd—@UUID[Compendium.pf1.spells.10e3iwsr5jkq4q73]{Wood
+      Shape}</li><li>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone
+      Shape}</li><li>4th—@UUID[Compendium.pf1.spells.jsvjsax2eabrlx8g]{Minor
+      Creation}</li><li>5th—@UUID[Compendium.pf1.spells.rxk9rk8gvqau3f3l]{Fabricate}</li><li>6th—@UUID[Compendium.pf1.spells.b8lt1275mz4ez4d8]{Major
+      Creation}</li><li>7th—@UUID[Compendium.pf1.spells.fnxgq54y02f6ri82]{Wall
+      of Iron}</li><li>8th—@UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm]{Instant
+      Summons}</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
       Sphere}</li></ul>
   links:
     supplements:

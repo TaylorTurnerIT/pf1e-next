@@ -30,15 +30,15 @@ system:
       cloud to move it up to 30 feet each round. You can use this ability for a
       number of rounds per day equal to your cleric level. These rounds do not
       need to be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@Compendium[pf1.spells.xhd6734dulevnwef]{Wind
-      Wall}</li><li>3rd—@Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous
-      Form}</li><li>4th—@Compendium[pf1.spells.g0q8c0ni0rvipjpn]{Solid
-      Fog}</li><li>5th—@Compendium[pf1.spells.g9koefk7x9szoheo]{Control
-      Winds}</li><li>6th—@Compendium[pf1.spells.6vfauefzzmwl4az7]{Chain
-      Lightning}</li><li>7th—@Compendium[pf1.spells.v42t5kpxc8mvd615]{Elemental
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
+      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]{Wind
+      Wall}</li><li>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous
+      Form}</li><li>4th—@UUID[Compendium.pf1.spells.g0q8c0ni0rvipjpn]{Solid
+      Fog}</li><li>5th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control
+      Winds}</li><li>6th—@UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]{Chain
+      Lightning}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
       Body IV} (air only)</li><li>8th—
-      @Compendium[pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—@Compendium[pf1.spells.n4e35m6qu9nmkhgm]{Storm
+      @UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]{Storm
       Of Vengeance}</li></ul>
   sources:
     - id: PZO1115

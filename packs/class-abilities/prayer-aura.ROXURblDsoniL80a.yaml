@@ -25,7 +25,7 @@ system:
       bolster your allies and make your enemies less effective. You can use this
       aura for a number of rounds per day equal to your psychic level. These
       rounds don’t need to be consecutive. This functions as the
-      @Compendium[pf1.spells.hu8179fdqfkl0bqj]{Prayer} spell, granting your
+      @UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]{Prayer} spell, granting your
       allies a +1 luck bonus on attack rolls, weapon damage rolls, saves, and
       skill checks and imposing a –1 penalty on your enemies’ rolls of those
       types.</p>

@@ -27,7 +27,7 @@ system:
     value: >-
       <p>At 8th level, you can give an enemy a second chance to correct the
       error of its ways. Once per day as a standard action, you can cast
-      @Compendium[pf1.spells.qr6qcx8zqum6jhc4]{Atonement} as a spell-like
+      @UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]{Atonement} as a spell-like
       ability, targeting a creature that has violated the tenets of a religion
       you both share or that freely desires to convert to your alignment. If
       costly material components are required for the atonement, you may choose

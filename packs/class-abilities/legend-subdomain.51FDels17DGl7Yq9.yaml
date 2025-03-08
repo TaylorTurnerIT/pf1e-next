@@ -21,20 +21,23 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.ibk7jrc5rwubpia6]{Aid},
-      3rd—@Compendium[pf1.spells.3wcvosazm31i8758]{Contagious Zeal}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.ibk7jrc5rwubpia6]{Aid},
+      3rd—@UUID[Compendium.pf1.spells.3wcvosazm31i8758]{Contagious Zeal}</li>
 
-      <li>4th— @Compendium[pf1.spells.dm52jk1e37b05v9d]{Righteous Vigor}</li>
+      <li>4th— @UUID[Compendium.pf1.spells.dm52jk1e37b05v9d]{Righteous
+      Vigor}</li>
 
-      <li>6th— @Compendium[pf1.spells.p4h6ocn0axh59xrc]{Unshakable Zeal}</li>
+      <li>6th— @UUID[Compendium.pf1.spells.p4h6ocn0axh59xrc]{Unshakable
+      Zeal}</li>
 
       <li>If you are evil, replace the domain spells
-      @Compendium[pf1.spells.erndkoe44rgj0lob]{Holy Smite},
-      @Compendium[pf1.spells.osi62mwn6rpkwlm6]{Holy Sword}, and
-      @Compendium[pf1.spells.n0vm6or4nwaylpfa]{Holy Aura} with
-      @Compendium[pf1.spells.okui7mft5bquqfrg]{Unholy Blight},
-      @Compendium[pf1.spells.ftrg3ira8jwicetv]{Unholy Sword}, and
-      @Compendium[pf1.spells.flrn1xmm2wfrxbkf]{Unholy Aura} respectively.</li>
+      @UUID[Compendium.pf1.spells.erndkoe44rgj0lob]{Holy Smite},
+      @UUID[Compendium.pf1.spells.osi62mwn6rpkwlm6]{Holy Sword}, and
+      @UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]{Holy Aura} with
+      @UUID[Compendium.pf1.spells.okui7mft5bquqfrg]{Unholy Blight},
+      @UUID[Compendium.pf1.spells.ftrg3ira8jwicetv]{Unholy Sword}, and
+      @UUID[Compendium.pf1.spells.flrn1xmm2wfrxbkf]{Unholy Aura}
+      respectively.</li>
 
       </ul>
   subType: classFeat

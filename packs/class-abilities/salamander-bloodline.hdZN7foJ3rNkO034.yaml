@@ -20,24 +20,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.cvv6oimqks9n62vy]{Magic Weapon} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.cvv6oimqks9n62vy]{Magic Weapon} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.6h3p3zr2hbrjea8k]{Molten Orb} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.6h3p3zr2hbrjea8k]{Molten Orb} (5th)</li>
 
-      <li>@Compendium[pf1.spells.73han2zqxg59u18g]{Magic Vestment} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic Vestment}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield} (warm shield)
-      (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield} (warm
+      shield) (9th)</li>
 
-      <li>@Compendium[pf1.spells.d3a93wcwatqhywqy]{Fire Snake} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.d3a93wcwatqhywqy]{Fire Snake} (11th)</li>
 
-      <li>@Compendium[pf1.spells.hzkaqaa8n6ygwmub]{Tar Pool} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.hzkaqaa8n6ygwmub]{Tar Pool} (13th)</li>
 
-      <li>@Compendium[pf1.spells.hfca2lb4tlmrzoxm]{Firebrand} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.hfca2lb4tlmrzoxm]{Firebrand} (15th)</li>
 
-      <li>@Compendium[pf1.spells.h17ad4lpmphnospf]{Wall of Lava} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.h17ad4lpmphnospf]{Wall of Lava}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}
+      (19th)</li>
 
       </ul>
 
@@ -45,23 +48,23 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}</li>
+      <li>@UUID[Compendium.pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}</li>
 
-      <li>@Compendium[pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}</li>
+      <li>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}</li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}, </li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}, </li>
 
       <li><em>Prodigy</em></li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Acrobatics</em>)</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Perception</em>)</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 

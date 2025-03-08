@@ -49,8 +49,8 @@ system:
       different checks as indicated.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Ability</strong>: Skinwalkers with a
       <em>Wisdom</em> score of 11 or higher can use
-      @Compendium[pf1.spells.ct9fhh8uawn8e4md]{speak with animals} once per day
-      as a <em>spell-like ability</em>. The <em>caster level</em> for this
+      @UUID[Compendium.pf1.spells.ct9fhh8uawn8e4md]{speak with animals} once per
+      day as a <em>spell-like ability</em>. The <em>caster level</em> for this
       ability is equal to the skinwalker's character level. Skinwalkers of
       <em>specific heritages</em> gain other spell-like
       abilities.</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Low-Light

@@ -14,7 +14,7 @@ system:
     value: >-
       <p>While raging, the barbarian gains tremorsense to a range of 30 feet
       while underwater. She can attack and move underwater as if affected by
-      @Compendium[pf1.spells.lvzq2mwkqmozolpl]{Freedom of Movement}.</p>
+      @UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom of Movement}.</p>
   subType: classFeat
   tags:
     - Rage Power

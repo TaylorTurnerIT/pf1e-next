@@ -17,6 +17,6 @@ system:
       <em>bleed</em> effects, diseases, and poisons, and gain <em>DR</em> 5/—.
       At will, you can break down your body and move in a shimmering stream of
       flying nanites, as if affected by
-      @Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous Form}.</p>
+      @UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form}.</p>
   subType: classFeat
 type: feat

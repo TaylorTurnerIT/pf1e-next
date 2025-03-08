@@ -16,16 +16,17 @@ system:
       spirit are shown great respect in their communities.</em><p><em>A shaman
       who selects the frost spirit has coarse white hair and always feels cold
       to the touch.</em><p><b>Spirit Magic Spells:</b> </p><ul><li>1st -
-      @Compendium[pf1.spells.grgpvfexq2dh31fq]{Frostbite} </li><li>2nd -
-      @Compendium[pf1.spells.jgx8sur7w4k93mql]{Elemental Touch} (cold
-      only)</li><li>3rd - @Compendium[pf1.spells.q35l6m4pggb4y98v]{Elemental
-      Aura} (cold only)</li><li>4th -
-      @Compendium[pf1.spells.t1uhggjfimtabp4v]{Ice Storm} </li><li>5th -
-      @Compendium[pf1.spells.hd7ukybisvv7j5r6]{Summon Monster V} (ice elementals
-      only)</li><li>6th - @Compendium[pf1.spells.ol05jfb606v0lzj9]{Freezing
-      Sphere}</li><li>7th - @Compendium[pf1.spells.qubzqiz5mqs8tbqr]{Ice Body}
-      </li><li>8th - @Compendium[pf1.spells.8jq1atxonnerix55]{Polar Ray}
-      </li><li>9th - @Compendium[pf1.spells.ezpm33cvtlq8aswa]{Icy Prison,
+      @UUID[Compendium.pf1.spells.grgpvfexq2dh31fq]{Frostbite} </li><li>2nd -
+      @UUID[Compendium.pf1.spells.jgx8sur7w4k93mql]{Elemental Touch} (cold
+      only)</li><li>3rd -
+      @UUID[Compendium.pf1.spells.q35l6m4pggb4y98v]{Elemental Aura} (cold
+      only)</li><li>4th - @UUID[Compendium.pf1.spells.t1uhggjfimtabp4v]{Ice
+      Storm} </li><li>5th - @UUID[Compendium.pf1.spells.hd7ukybisvv7j5r6]{Summon
+      Monster V} (ice elementals only)</li><li>6th -
+      @UUID[Compendium.pf1.spells.ol05jfb606v0lzj9]{Freezing Sphere}</li><li>7th
+      - @UUID[Compendium.pf1.spells.qubzqiz5mqs8tbqr]{Ice Body} </li><li>8th -
+      @UUID[Compendium.pf1.spells.8jq1atxonnerix55]{Polar Ray} </li><li>9th -
+      @UUID[Compendium.pf1.spells.ezpm33cvtlq8aswa]{Icy Prison,
       Mass}</li></ul><p><b>Spirit Animal:</b> The shaman’s spirit animal is
       covered in a light layer of glimmering frost, and its breath comes out as
       mist regardless of the temperature. The animal has resistance 5 to cold

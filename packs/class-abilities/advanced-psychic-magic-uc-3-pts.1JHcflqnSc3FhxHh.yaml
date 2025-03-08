@@ -25,17 +25,17 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.tsndfcfijmgxs37p]{Darkness}</li>
+      <li>@UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{Darkness}</li>
 
-      <li>@Compendium[pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts}</li>
+      <li>@UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts}</li>
 
-      <li>@Compendium[pf1.spells.13pilcgm2oydyogv]{Disfiguring Touch}</li>
+      <li>@UUID[Compendium.pf1.spells.13pilcgm2oydyogv]{Disfiguring Touch}</li>
 
-      <li>@Compendium[pf1.spells.fa3oswb6t4drz74g]{Id Insinuation I}</li>
+      <li>@UUID[Compendium.pf1.spells.fa3oswb6t4drz74g]{Id Insinuation I}</li>
 
-      <li>@Compendium[pf1.spells.it1fbobapvnp5swg]{Mind Thrust II}</li>
+      <li>@UUID[Compendium.pf1.spells.it1fbobapvnp5swg]{Mind Thrust II}</li>
 
-      <li>@Compendium[pf1.spells.648x72rflah0ggyz]{Touch of Idiocy}</li>
+      <li>@UUID[Compendium.pf1.spells.648x72rflah0ggyz]{Touch of Idiocy}</li>
 
       </ul>
 

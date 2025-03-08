@@ -21,26 +21,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.7u45op4znvtkvgv3]{Decrepit Disguise} (1st),
+      <li>@UUID[Compendium.pf1.spells.7u45op4znvtkvgv3]{Decrepit Disguise}
+      (1st), </li>
+
+      <li>@UUID[Compendium.pf1.spells.5j7llv2nys5makeq]{Steal Voice} (4th),
       </li>
 
-      <li>@Compendium[pf1.spells.5j7llv2nys5makeq]{Steal Voice} (4th), </li>
-
-      <li>@Compendium[pf1.spells.ds011sdiv3d8c86w]{Cup Of Dust} (6th), </li>
-
-      <li>@Compendium[pf1.spells.bc3nc0ri47egssht]{Enervation} (8th), </li>
-
-      <li>@Compendium[pf1.spells.c7j4fxzlxyvll2t4]{Pessimism} (10th), </li>
-
-      <li>@Compendium[pf1.spells.sxyiwj0z95piv96i]{Disintegrate} (12th), </li>
-
-      <li>@Compendium[pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion} (14th),
+      <li>@UUID[Compendium.pf1.spells.ds011sdiv3d8c86w]{Cup Of Dust} (6th),
       </li>
 
-      <li>@Compendium[pf1.spells.jg3p4t3dv1a7nqvo]{Spell Immunity, Greater}
+      <li>@UUID[Compendium.pf1.spells.bc3nc0ri47egssht]{Enervation} (8th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.c7j4fxzlxyvll2t4]{Pessimism} (10th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]{Disintegrate} (12th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion}
+      (14th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.jg3p4t3dv1a7nqvo]{Spell Immunity, Greater}
       (16th), </li>
 
-      <li>@Compendium[pf1.spells.khfprkujokr9uigq]{Energy Drain} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.khfprkujokr9uigq]{Energy Drain}
+      (18th).</li>
 
       </ul>
   subType: classFeat

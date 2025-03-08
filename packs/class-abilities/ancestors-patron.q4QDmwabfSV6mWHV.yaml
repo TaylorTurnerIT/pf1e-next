@@ -12,25 +12,26 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.wa0zb2pncesmm9lz]{Bless}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless}</li>
 
-      <li>4th — @Compendium[pf1.spells.ibk7jrc5rwubpia6]{Aid}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.ibk7jrc5rwubpia6]{Aid}</li>
 
-      <li>6th — @Compendium[pf1.spells.hu8179fdqfkl0bqj]{Prayer}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]{Prayer}</li>
 
-      <li>8th — @Compendium[pf1.spells.scyklgov72pvw884]{Blessing Of
+      <li>8th — @UUID[Compendium.pf1.spells.scyklgov72pvw884]{Blessing Of
       Fervor}</li>
 
-      <li>10th — @Compendium[pf1.spells.p2kosvizylhy8vfa]{Commune}</li>
+      <li>10th — @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune}</li>
 
-      <li>12th — @Compendium[pf1.spells.z0duc2v2n3ioynta]{Heroism, Greater}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.z0duc2v2n3ioynta]{Heroism,
+      Greater}</li>
 
-      <li>14th — @Compendium[pf1.spells.080el1lfozrhf6c2]{Refuge}</li>
+      <li>14th — @UUID[Compendium.pf1.spells.080el1lfozrhf6c2]{Refuge}</li>
 
-      <li>16th — @Compendium[pf1.spells.xlzqpkl8fpm3sn4u]{Euphoric
+      <li>16th — @UUID[Compendium.pf1.spells.xlzqpkl8fpm3sn4u]{Euphoric
       Tranquility}</li>
 
-      <li>18th — @Compendium[pf1.spells.3wdx7fjulsohi1lk]{Weird}</li>
+      <li>18th — @UUID[Compendium.pf1.spells.3wdx7fjulsohi1lk]{Weird}</li>
 
       </ul>
   subType: classFeat

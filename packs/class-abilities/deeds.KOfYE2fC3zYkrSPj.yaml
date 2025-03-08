@@ -17,20 +17,20 @@ system:
       gunslinger deeds. A gunslinger can only perform deeds of her level or
       lower. Unless otherwise noted, a deed can be performed multiple successive
       times, as long as the appropriate amount of grit is spent to perform the
-      deed.</p><ul><li>@Compendium[pf1.class-abilities.D13TR3rNmjwMPXuD]{Deadeye}</li><li>@Compendium[pf1.class-abilities.qXbFw1qEdelMGNH4]{Gunslinger's
-      Dodge}</li><li>@Compendium[pf1.class-abilities.d98FdUBXU4Gimizx]{Quick
-      Clear}</li><li>@Compendium[pf1.class-abilities.ZMk7lj8hea8clAxe]{Gunslinger
-      Initiative}</li><li>@Compendium[pf1.class-abilities.i495GvOqGUcml6yW]{Pistol-Whip}</li><li>@Compendium[pf1.class-abilities.8wPhoiyqd0HQvMl5]{Utility
-      Shot}</li><li>@Compendium[pf1.class-abilities.W3RCSHE7qjDNKp7c]{Dead
-      Shot}</li><li>@Compendium[pf1.class-abilities.MoYtXZ0fYDw7If8G]{Startling
-      Shot}</li><li>@Compendium[pf1.class-abilities.HZ2oSGU7xXLjz8Rp]{Targeting}</li><li>@Compendium[pf1.class-abilities.a0jWCaAunG7XDqaE]{Bleeding
-      Wound}</li><li>@Compendium[pf1.class-abilities.L7qwZSab2Ql99gha]{Expert
-      Loading}</li><li>@Compendium[pf1.class-abilities.UcMtpUH9UqAn9429]{Lightning
-      Reload}</li><li>@Compendium[pf1.class-abilities.UXMvElITxkDl5HJW]{Evasive}</li><li>@Compendium[pf1.class-abilities.C5Th67iHrKgKss6o]{Menacing
-      Shot}</li><li>@Compendium[pf1.class-abilities.nhPZuu8E0QHjb9RK]{Slinger's
-      Luck}</li><li>@Compendium[pf1.class-abilities.SEqzaRbIn7ePwIOt]{Cheat
-      Death}</li><li>@Compendium[pf1.class-abilities.KnnoxYDiEydW3vFo]{Death's
-      Shot}</li><li>@Compendium[pf1.class-abilities.wO5J51vEaMyWpgWQ]{Stunning
+      deed.</p><ul><li>@UUID[Compendium.pf1.class-abilities.D13TR3rNmjwMPXuD]{Deadeye}</li><li>@UUID[Compendium.pf1.class-abilities.qXbFw1qEdelMGNH4]{Gunslinger's
+      Dodge}</li><li>@UUID[Compendium.pf1.class-abilities.d98FdUBXU4Gimizx]{Quick
+      Clear}</li><li>@UUID[Compendium.pf1.class-abilities.ZMk7lj8hea8clAxe]{Gunslinger
+      Initiative}</li><li>@UUID[Compendium.pf1.class-abilities.i495GvOqGUcml6yW]{Pistol-Whip}</li><li>@UUID[Compendium.pf1.class-abilities.8wPhoiyqd0HQvMl5]{Utility
+      Shot}</li><li>@UUID[Compendium.pf1.class-abilities.W3RCSHE7qjDNKp7c]{Dead
+      Shot}</li><li>@UUID[Compendium.pf1.class-abilities.MoYtXZ0fYDw7If8G]{Startling
+      Shot}</li><li>@UUID[Compendium.pf1.class-abilities.HZ2oSGU7xXLjz8Rp]{Targeting}</li><li>@UUID[Compendium.pf1.class-abilities.a0jWCaAunG7XDqaE]{Bleeding
+      Wound}</li><li>@UUID[Compendium.pf1.class-abilities.L7qwZSab2Ql99gha]{Expert
+      Loading}</li><li>@UUID[Compendium.pf1.class-abilities.UcMtpUH9UqAn9429]{Lightning
+      Reload}</li><li>@UUID[Compendium.pf1.class-abilities.UXMvElITxkDl5HJW]{Evasive}</li><li>@UUID[Compendium.pf1.class-abilities.C5Th67iHrKgKss6o]{Menacing
+      Shot}</li><li>@UUID[Compendium.pf1.class-abilities.nhPZuu8E0QHjb9RK]{Slinger's
+      Luck}</li><li>@UUID[Compendium.pf1.class-abilities.SEqzaRbIn7ePwIOt]{Cheat
+      Death}</li><li>@UUID[Compendium.pf1.class-abilities.KnnoxYDiEydW3vFo]{Death's
+      Shot}</li><li>@UUID[Compendium.pf1.class-abilities.wO5J51vEaMyWpgWQ]{Stunning
       Shot}</li></ul>
   subType: classFeat
 type: feat

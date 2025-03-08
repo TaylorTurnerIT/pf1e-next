@@ -27,8 +27,8 @@ system:
   description:
     value: >-
       <p>At 10th level, you can touch any one ally and wreath it in freezing
-      mist. This works as @Compendium[pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield}
-      (chill shield only) with a duration 1 minute.</p>
+      mist. This works as @UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire
+      Shield} (chill shield only) with a duration 1 minute.</p>
   sources:
     - id: PZO1129
       pages: '68'

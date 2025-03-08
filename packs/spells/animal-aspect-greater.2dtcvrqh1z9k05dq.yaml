@@ -30,8 +30,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.w6bdfme0t8frk73p]{animal aspect}, except you can
-      either gain two aspects at once or one aspect that adds effects to the
+      @UUID[Compendium.pf1.spells.w6bdfme0t8frk73p]{animal aspect}, except you
+      can either gain two aspects at once or one aspect that adds effects to the
       aspects that <em>animal aspect</em> grants, as described
       below.</p><ul><li><p><strong>Frog</strong>: You gain a Swim speed equal to
       half your normal speed, and all the benefits of having a swim
@@ -53,7 +53,7 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD]{Stealth}
       checks increase to +4.</p></li><li><p><strong>Raptor</strong>: Your
       enhancement bonus to speed increases to +30 feet, and you gain the benefit
-      of the @Compendium[pf1.feats.bXeW4kLCErPBFpNB]{Run}
+      of the @UUID[Compendium.pf1.feats.bXeW4kLCErPBFpNB]{Run}
       feat.</p></li><li><p><strong>Tree Lizard</strong>: You gain a +4
       competence bonus on
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD]{Stealth}

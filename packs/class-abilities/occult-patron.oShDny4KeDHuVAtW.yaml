@@ -12,24 +12,30 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.aa0w7tk852iqn3ni]{Detect Undead}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.aa0w7tk852iqn3ni]{Detect
+      Undead}</li>
 
-      <li>4th — @Compendium[pf1.spells.h1ankl1l77kmnpke]{Command Undead}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.h1ankl1l77kmnpke]{Command
+      Undead}</li>
 
-      <li>6th — @Compendium[pf1.spells.bp1j6n5r1lsok3kf]{Twilight Knife}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.bp1j6n5r1lsok3kf]{Twilight
+      Knife}</li>
 
-      <li>8th — @Compendium[pf1.spells.wralcmyi4tdcai24]{Black Tentacles}</li>
+      <li>8th — @UUID[Compendium.pf1.spells.wralcmyi4tdcai24]{Black
+      Tentacles}</li>
 
-      <li>10th — @Compendium[pf1.spells.1rhpxleafu8mi5yu]{Snake Staff}</li>
+      <li>10th — @UUID[Compendium.pf1.spells.1rhpxleafu8mi5yu]{Snake Staff}</li>
 
-      <li>12th — @Compendium[pf1.spells.c1e7f0ct04k270wy]{Create Undead}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.c1e7f0ct04k270wy]{Create
+      Undead}</li>
 
-      <li>14th — @Compendium[pf1.spells.9f3hf9h3j8q8062b]{Waves of
+      <li>14th — @UUID[Compendium.pf1.spells.9f3hf9h3j8q8062b]{Waves of
       Exhaustion}</li>
 
-      <li>16th — @Compendium[pf1.spells.xmkvpl56appk20cl]{Trap the Soul}</li>
+      <li>16th — @UUID[Compendium.pf1.spells.xmkvpl56appk20cl]{Trap the
+      Soul}</li>
 
-      <li>18th — @Compendium[pf1.spells.ursm11405zobemi3]{Gate}</li>
+      <li>18th — @UUID[Compendium.pf1.spells.ursm11405zobemi3]{Gate}</li>
 
       </ul>
   subType: classFeat

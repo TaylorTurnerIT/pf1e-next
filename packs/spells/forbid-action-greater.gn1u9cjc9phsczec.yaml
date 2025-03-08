@@ -32,9 +32,10 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.mmdypasgl5us00wb]{forbid
-      action}, except up to one creature per level may be affected. Each
-      creature must receive the same forbidden action.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.mmdypasgl5us00wb]{forbid action}, except up to
+      one creature per level may be affected. Each creature must receive the
+      same forbidden action.</p>
   descriptors:
     - languageDependent
     - mindAffecting

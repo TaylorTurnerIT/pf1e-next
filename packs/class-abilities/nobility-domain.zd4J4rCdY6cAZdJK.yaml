@@ -29,11 +29,11 @@ system:
       you gain a +2 bonus on your leadership score as long as you uphold the
       tenets of your deity (or divine concept if you do not venerate a
       deity).</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.21bxbzdaawjrnvyo]{Divine
-      Favor}</li><li>2nd—@Compendium[pf1.spells.v3d3lnjj7ks0ztii]{Enthrall}</li><li>3rd—@Compendium[pf1.spells.73han2zqxg59u18g]{Magic
-      Vestment}</li><li>4th—@Compendium[pf1.spells.9vdjohbrj896e2ot]{Discern
-      Lies}</li><li>5th—@Compendium[pf1.spells.l1zl69j95ad7l9dn]{Command,
-      Greater}</li><li>6th—@Compendium[pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li><li>7th—@Compendium[pf1.spells.5w1zrztwbvd6xkgj]{Repulsion}</li><li>8th—@Compendium[pf1.spells.21r9ptvsjo99o3yw]{Demand}</li><li>9th—@Compendium[pf1.spells.n4e35m6qu9nmkhgm]{Storm
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.21bxbzdaawjrnvyo]{Divine
+      Favor}</li><li>2nd—@UUID[Compendium.pf1.spells.v3d3lnjj7ks0ztii]{Enthrall}</li><li>3rd—@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic
+      Vestment}</li><li>4th—@UUID[Compendium.pf1.spells.9vdjohbrj896e2ot]{Discern
+      Lies}</li><li>5th—@UUID[Compendium.pf1.spells.l1zl69j95ad7l9dn]{Command,
+      Greater}</li><li>6th—@UUID[Compendium.pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li><li>7th—@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]{Repulsion}</li><li>8th—@UUID[Compendium.pf1.spells.21r9ptvsjo99o3yw]{Demand}</li><li>9th—@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]{Storm
       Of Vengeance}</li></ul>
   links:
     supplements:

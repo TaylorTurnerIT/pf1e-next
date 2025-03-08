@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>7th—@Compendium[pf1.spells.ol05jfb606v0lzj9]{Freezing Sphere}</li>
-      <li>9th—@Compendium[pf1.spells.8jq1atxonnerix55]{Polar Ray}</li>
+
+      <li>7th—@UUID[Compendium.pf1.spells.ol05jfb606v0lzj9]{Freezing
+      Sphere}</li>
+
+      <li>9th—@UUID[Compendium.pf1.spells.8jq1atxonnerix55]{Polar Ray}</li>
+
       </ul>
   subType: classFeat
 type: feat

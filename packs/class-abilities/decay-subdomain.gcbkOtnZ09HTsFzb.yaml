@@ -13,9 +13,9 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>3rd—@Compendium[pf1.spells.ppeb97nxg1rmdpme]{Contagion}</li>
-      <li>4th—@Compendium[pf1.spells.vdh0yuzpjwhky6kr]{Poison}</li>
-      <li>6th—@Compendium[pf1.spells.dvwyzofd0yifs1ac]{Harm}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.ppeb97nxg1rmdpme]{Contagion}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.vdh0yuzpjwhky6kr]{Poison}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.dvwyzofd0yifs1ac]{Harm}</li>
       </ul>
   subType: classFeat
 type: feat

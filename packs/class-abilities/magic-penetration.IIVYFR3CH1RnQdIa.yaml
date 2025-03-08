@@ -18,8 +18,8 @@ system:
     value: >-
       <p>You gain a +2 bonus on any caster level check made to dispel or remove
       a magic effect (such as when using the
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} or
-      @Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove Curse} spell).</p>
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} or
+      @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove Curse} spell).</p>
 
       <p>If you are 9th level or higher, the bonus increases to +4.</p>
   subType: classFeat

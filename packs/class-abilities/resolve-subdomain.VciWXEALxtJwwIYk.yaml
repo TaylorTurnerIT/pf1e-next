@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>1st—@Compendium[pf1.spells.wa0zb2pncesmm9lz]{Bless}</li>
-      <li>6th—@Compendium[pf1.spells.op40qjf9oohlx5nu]{Heroes' Feast}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.op40qjf9oohlx5nu]{Heroes' Feast}</li>
       </ul>
   subType: classFeat
 type: feat

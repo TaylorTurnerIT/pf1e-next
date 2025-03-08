@@ -25,7 +25,7 @@ system:
       now-alien nature. Her eyes might appear as solid spheres of blackness, her
       fingers might writhe like tentacles, or her legs might bend backward at
       the knees.<p>Once per day, the shaman can cast
-      @Compendium[pf1.spells.n3lp01euzcdmtbw5]{Shapechange} as a spell-like
+      @UUID[Compendium.pf1.spells.n3lp01euzcdmtbw5]{Shapechange} as a spell-like
       ability without requiring a material component, but the form the shaman
       assumes via this spell-like ability is never something that looks of
       natural origin to the shaman’s home world.</p>

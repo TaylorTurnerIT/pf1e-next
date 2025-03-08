@@ -21,26 +21,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.jhyb2ana8jrk2lut]{Unseen Servant} (2nd), </li>
+      <li>@UUID[Compendium.pf1.spells.jhyb2ana8jrk2lut]{Unseen Servant} (2nd),
+      </li>
 
-      <li>@Compendium[pf1.spells.oplskt3tgws8ujv8]{Spectral Hand}(4th), </li>
+      <li>@UUID[Compendium.pf1.spells.oplskt3tgws8ujv8]{Spectral Hand}(4th),
+      </li>
 
-      <li>@Compendium[pf1.spells.6kmkxepwgsbta6ui]{Clairaudience/Clairvoyance}
+      <li>@UUID[Compendium.pf1.spells.6kmkxepwgsbta6ui]{Clairaudience/Clairvoyance}
       (6th), </li>
 
-      <li>@Compendium[pf1.spells.g66w32kdup1f43bp]{Scrying} (8th), </li>
+      <li>@UUID[Compendium.pf1.spells.g66w32kdup1f43bp]{Scrying} (8th), </li>
 
-      <li>@Compendium[pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane} (10th),
+      <li>@UUID[Compendium.pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane}
+      (10th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.0w3hvcp3gb2bhtv5]{Project Image} (12th),
       </li>
 
-      <li>@Compendium[pf1.spells.0w3hvcp3gb2bhtv5]{Project Image} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.aqeaxoaozlv9vg35]{Vision} (14th), </li>
 
-      <li>@Compendium[pf1.spells.aqeaxoaozlv9vg35]{Vision} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience}
+      (16th), </li>
 
-      <li>@Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience} (16th),
-      </li>
-
-      <li>@Compendium[pf1.spells.lnahlmp5mih2ongh]{Astral Projection}
+      <li>@UUID[Compendium.pf1.spells.lnahlmp5mih2ongh]{Astral Projection}
       (18th).</li>
 
       </ul>

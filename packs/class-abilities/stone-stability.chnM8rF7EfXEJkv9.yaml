@@ -15,11 +15,12 @@ system:
       trip attempts as long as she is standing on the ground.</p>
 
       <p>At 5th level, the shaman receives
-      @Compendium[pf1.feats.gTrGPxzN054GfpkM]{Improved Trip} as a bonus
+      @UUID[Compendium.pf1.feats.gTrGPxzN054GfpkM]{Improved Trip} as a bonus
       feat.</p>
 
       <p>At 10th level, the shaman receives
-      @Compendium[pf1.feats.lNyMFFQaOxxTOW7M]{Greater Trip} as a bonus feat.</p>
+      @UUID[Compendium.pf1.feats.lNyMFFQaOxxTOW7M]{Greater Trip} as a bonus
+      feat.</p>
 
       <p>The shaman does not need to meet the prerequisites of these feats.</p>
   subType: classFeat

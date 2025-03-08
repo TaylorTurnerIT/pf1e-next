@@ -44,7 +44,7 @@ system:
       without difficulty. Other spellcasters must succeed at a caster level
       check (DC = 10 + your caster level) to restore to life a creature slain
       while under the effects of <em>malediction</em>.
-      @Compendium[pf1.spells.suel7sgnztenv551]{Miracle} or
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle} or
       @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{wish} can return the victim
       of a <em>malediction</em> to life without requiring a caster level
       check.</p><p>A soul can also be freed by the efforts of someone bodily
@@ -54,8 +54,8 @@ system:
       own <em>malediction</em> by casting the spell again and concentrating on a
       past target. Doing so only frees the past target to go to its rightful
       place in death; it does not return the target to life.</p><p>Spells such
-      as @Compendium[pf1.spells.myg2b9ww43nnlbr2]{break enchantment},
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, and
+      as @UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{break enchantment},
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, and
       @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{remove curse} negate this
       spell if successfully cast before the target dies.</p>
   descriptors:

@@ -14,7 +14,7 @@ system:
       it deals 2d6 points of damage to any creature in that space, and the
       substances mingle and then create an area of foul but harmless yellow
       smoke radiating 30 feet from the target square.</p><p>Treat the effect as
-      a @Compendium[pf1.spells.g33euis7yi9pwddy]{Fog Cloud}
+      a @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog Cloud}
       spell.</p><h3>Mishap</h3><p>On a siege engine mishap, the ammunition
       explodes before it is launched. Its effect is centered on one of the
       spaces of the siege engine (crew leader's choice).</p>

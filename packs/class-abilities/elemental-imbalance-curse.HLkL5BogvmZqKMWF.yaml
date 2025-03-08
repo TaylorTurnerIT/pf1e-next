@@ -24,28 +24,28 @@ system:
       descriptor.<p>As you advance in level, add the following spells to your
       oracle spells known based on your chosen element.</p>
 
-      <p>At 1st level, add @Compendium[pf1.spells.lndeaqm2j2nvgm6p]{Burning
-      Hands} (fire), @Compendium[pf1.spells.ik9u3eel5vfwrtb5]{Grease} (earth),
-      @Compendium[pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push} (water), or
-      @Compendium[pf1.spells.33pe0bge7b7aq3io]{Shocking Grasp} (air) to your
-      spells known.</p>
+      <p>At 1st level, add @UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning
+      Hands} (fire), @UUID[Compendium.pf1.spells.ik9u3eel5vfwrtb5]{Grease}
+      (earth), @UUID[Compendium.pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push}
+      (water), or @UUID[Compendium.pf1.spells.33pe0bge7b7aq3io]{Shocking Grasp}
+      (air) to your spells known.</p>
 
-      <p>At 5th level, add @Compendium[pf1.spells.10nnddmxvgxo78og]{Frigid
-      Touch} (water), @Compendium[pf1.spells.ec2zmvdzi4m3puh4]{Glitterdust}
-      (earth), @Compendium[pf1.spells.plou8h168bfn5hq6]{Levitate} (air), or
-      @Compendium[pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray} (fire) to your
-      spells known.</p>
+      <p>At 5th level, add @UUID[Compendium.pf1.spells.10nnddmxvgxo78og]{Frigid
+      Touch} (water), @UUID[Compendium.pf1.spells.ec2zmvdzi4m3puh4]{Glitterdust}
+      (earth), @UUID[Compendium.pf1.spells.plou8h168bfn5hq6]{Levitate} (air), or
+      @UUID[Compendium.pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray} (fire) to
+      your spells known.</p>
 
-      <p>At 10th level, add @Compendium[pf1.spells.1moeejp3mch70ys5]{Ball
-      Lightning} (air), @Compendium[pf1.spells.wvpa1pt2gyh75g3x]{Calcific Touch}
-      (earth), @Compendium[pf1.spells.t1uhggjfimtabp4v]{Ice Storm} (water), or
-      @Compendium[pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire} (fire) to your
-      spells known.</p>
+      <p>At 10th level, add @UUID[Compendium.pf1.spells.1moeejp3mch70ys5]{Ball
+      Lightning} (air), @UUID[Compendium.pf1.spells.wvpa1pt2gyh75g3x]{Calcific
+      Touch} (earth), @UUID[Compendium.pf1.spells.t1uhggjfimtabp4v]{Ice Storm}
+      (water), or @UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire}
+      (fire) to your spells known.</p>
 
-      <p>At 15th level, add @Compendium[pf1.spells.6vfauefzzmwl4az7]{Chain
-      Lightning} (air), @Compendium[pf1.spells.0cbreqkr1vp7meyi]{Contagious
-      Flame} (fire), @Compendium[pf1.spells.361rc74674l3zt9a]{Flesh to Stone}
-      (earth), or @Compendium[pf1.spells.ol05jfb606v0lzj9]{Freezing Sphere}
-      (water) to your spells known.</p>
+      <p>At 15th level, add @UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]{Chain
+      Lightning} (air), @UUID[Compendium.pf1.spells.0cbreqkr1vp7meyi]{Contagious
+      Flame} (fire), @UUID[Compendium.pf1.spells.361rc74674l3zt9a]{Flesh to
+      Stone} (earth), or @UUID[Compendium.pf1.spells.ol05jfb606v0lzj9]{Freezing
+      Sphere} (water) to your spells known.</p>
   subType: classFeat
 type: feat

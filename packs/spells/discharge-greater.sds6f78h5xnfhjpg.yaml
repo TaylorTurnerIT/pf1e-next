@@ -34,7 +34,7 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.cnn3hvm9e4bub6pr]{discharge}, except it can
+      @UUID[Compendium.pf1.spells.cnn3hvm9e4bub6pr]{discharge}, except it can
       discharge multiple technological objects and can be used to target an
       area.</p><p>You choose to use greater <em>discharge</em> in one of two
       ways: an area <em>discharge</em> or a targeted

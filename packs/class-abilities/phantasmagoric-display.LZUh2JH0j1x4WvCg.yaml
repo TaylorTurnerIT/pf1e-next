@@ -11,8 +11,9 @@ system:
       - Shaman
   description:
     value: >-
-      <p>The shaman can cast @Compendium[pf1.spells.ijwcwnt3oatnfghq]{Prismatic
-      Wall} and @Compendium[pf1.spells.mb819hvwpk0zmw53]{Prismatic Spray}, each
-      once per day with a caster level equal to her shaman level.</p>
+      <p>The shaman can cast
+      @UUID[Compendium.pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall} and
+      @UUID[Compendium.pf1.spells.mb819hvwpk0zmw53]{Prismatic Spray}, each once
+      per day with a caster level equal to her shaman level.</p>
   subType: classFeat
 type: feat

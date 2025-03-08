@@ -59,11 +59,12 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}, except that a
-      <em>greater blast glyph</em> deals up to 10d8 points of damage, and a
-      <em>greater spell glyph</em> can store a spell of 6th level or lower.</p>
+      @UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}, except
+      that a <em>greater blast glyph</em> deals up to 10d8 points of damage, and
+      a <em>greater spell glyph</em> can store a spell of 6th level or
+      lower.</p>
 
-      <p>@Compendium[pf1.spells.j0bc0iii8zp1jiwr]{Read Magic} allows you to
+      <p>@UUID[Compendium.pf1.spells.j0bc0iii8zp1jiwr]{Read Magic} allows you to
       identify a greater <em>Glyph of Warding</em> with a DC 16
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF]{Spellcraft}
       check.</p>

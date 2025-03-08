@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>The barbarian is treated as having the
-      @Compendium[pf1.feats.WKIVfdosc5SqYzmP]{Quick Draw} feat.</p>
+      @UUID[Compendium.pf1.feats.WKIVfdosc5SqYzmP]{Quick Draw} feat.</p>
   subType: classFeat
   tags:
     - Rage Power

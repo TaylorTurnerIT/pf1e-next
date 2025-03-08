@@ -63,18 +63,19 @@ system:
       Traits</h3><ul><li><strong>Swordtrained</strong>: Tengus are trained from
       birth in swordplay, and as a result are automatically proficient with
       sword-like weapons (including
-      @Compendium[pf1.weapons-and-ammo.KtgSPHGqIRTwhwZM]{bastard swords},
-      @Compendium[pf1.weapons-and-ammo.fOSuWwRSZLTrROch]{daggers},
-      @Compendium[pf1.weapons-and-ammo.iSbfuFMtzdCEhqgr]{elven curve blade},
-      @Compendium[pf1.weapons-and-ammo.v8Ee5Iagp62xsUQZ]{falchions},
-      @Compendium[pf1.weapons-and-ammo.oyUApQSVsAqzyjdz]{greatswords},
-      @Compendium[pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri},
-      @Compendium[pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longswords},
-      @Compendium[pf1.weapons-and-ammo.05NnBuNnkMsaNoXf]{punching dagger},
-      @Compendium[pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers},
-      @Compendium[pf1.weapons-and-ammo.SjYkpvZqfgvh0EAd]{scimitars},
-      @Compendium[pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{shortswords}, and
-      @Compendium[pf1.weapons-and-ammo.4nFjnETINUoBFWKX]{two-bladed
+      @UUID[Compendium.pf1.weapons-and-ammo.KtgSPHGqIRTwhwZM]{bastard swords},
+      @UUID[Compendium.pf1.weapons-and-ammo.fOSuWwRSZLTrROch]{daggers},
+      @UUID[Compendium.pf1.weapons-and-ammo.iSbfuFMtzdCEhqgr]{elven curve
+      blade},
+      @UUID[Compendium.pf1.weapons-and-ammo.v8Ee5Iagp62xsUQZ]{falchions},
+      @UUID[Compendium.pf1.weapons-and-ammo.oyUApQSVsAqzyjdz]{greatswords},
+      @UUID[Compendium.pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri},
+      @UUID[Compendium.pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longswords},
+      @UUID[Compendium.pf1.weapons-and-ammo.05NnBuNnkMsaNoXf]{punching dagger},
+      @UUID[Compendium.pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers},
+      @UUID[Compendium.pf1.weapons-and-ammo.SjYkpvZqfgvh0EAd]{scimitars},
+      @UUID[Compendium.pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{shortswords}, and
+      @UUID[Compendium.pf1.weapons-and-ammo.4nFjnETINUoBFWKX]{two-bladed
       swords}).</li><li><strong>Natural Weapons</strong>: A tengu has a bite
       attack that deals 1d3 points of damage.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Senses</strong>: Tengus have <em>low-light

@@ -31,14 +31,14 @@ system:
       want with a single standard action, but no creature can be the target of
       more than one bolt and no two targets can be more than 30 feet apart. This
       ability otherwise functions as call lightning.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@Compendium[pf1.spells.g33euis7yi9pwddy]{Fog
-      Cloud}</li><li>3rd—@Compendium[pf1.spells.rrheoc0h80mbss7z]{Call
-      Lightning}</li><li>4th—@Compendium[pf1.spells.qnp4eosajai8s3sf]{Sleet
-      Storm}</li><li>5th—@Compendium[pf1.spells.t1uhggjfimtabp4v]{Ice
-      Storm}</li><li>6th—@Compendium[pf1.spells.g9koefk7x9szoheo]{Control
-      Winds}</li><li>7th—@Compendium[pf1.spells.578t0lra5ll3aifs]{Control
-      Weather}</li><li>8th—@Compendium[pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—@Compendium[pf1.spells.n4e35m6qu9nmkhgm]{Storm
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
+      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog
+      Cloud}</li><li>3rd—@UUID[Compendium.pf1.spells.rrheoc0h80mbss7z]{Call
+      Lightning}</li><li>4th—@UUID[Compendium.pf1.spells.qnp4eosajai8s3sf]{Sleet
+      Storm}</li><li>5th—@UUID[Compendium.pf1.spells.t1uhggjfimtabp4v]{Ice
+      Storm}</li><li>6th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control
+      Winds}</li><li>7th—@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control
+      Weather}</li><li>8th—@UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]{Storm
       Of Vengeance}</li></ul>
   links:
     supplements:

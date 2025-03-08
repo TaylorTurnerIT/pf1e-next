@@ -34,8 +34,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.x2djoiwxmgh23slx]{energy siege shot}, except it can
-      target siege engines of any size, not just Large siege engines.</p>
+      @UUID[Compendium.pf1.spells.x2djoiwxmgh23slx]{energy siege shot}, except
+      it can target siege engines of any size, not just Large siege engines.</p>
   descriptors:
     - variable
   learnedAt:

@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li>3rd—@Compendium[pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}</li>
 
-      <li>5th—@Compendium[pf1.spells.nqfoy30smshc3c6w]{Wall Of Thorns}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.nqfoy30smshc3c6w]{Wall Of Thorns}</li>
 
-      <li>7th—@Compendium[pf1.spells.szrnkq08163rjmup]{Inflict Serious Wounds,
-      Mass}</li>
+      <li>7th—@UUID[Compendium.pf1.spells.szrnkq08163rjmup]{Inflict Serious
+      Wounds, Mass}</li>
 
       </ul>
   subType: classFeat

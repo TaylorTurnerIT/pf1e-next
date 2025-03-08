@@ -28,10 +28,11 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.wniqskqkk0cubu9u]{create
-      demiplane}, except the area is larger and you can add more features to the
-      plane. You can use this spell to expand a demiplane you created with
-      @Compendium[pf1.spells.r4znakt4ukpebsxg]{lesser create demiplane} or
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.wniqskqkk0cubu9u]{create demiplane}, except
+      the area is larger and you can add more features to the plane. You can use
+      this spell to expand a demiplane you created with
+      @UUID[Compendium.pf1.spells.r4znakt4ukpebsxg]{lesser create demiplane} or
       <em>create demiplane</em> (you do not need to create an entirely new plane
       using this spell), in which case it has aduration of 1 day/level.
       Alternatively, when cast within your demiplane, you may add to your
@@ -63,10 +64,11 @@ system:
       demiplane. By selecting this feature, you may make your plane have the
       erratic time, flowing time (half or double normal time), or timeless trait
       (see Time, <em>GameMastery Guide</em> 185).</p><p>You can make this spell
-      permanent with the @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanency}
-      spell, at a cost of 22,500 gp. If you have cast <em>create</em> greater
-      demiplane multiple times to enlarge the demiplane, each casting's area
-      requires its own <em>permanency</em> spell.</p>
+      permanent with the
+      @UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{permanency} spell, at a cost
+      of 22,500 gp. If you have cast <em>create</em> greater demiplane multiple
+      times to enlarge the demiplane, each casting's area requires its own
+      <em>permanency</em> spell.</p>
   learnedAt:
     class:
       arcanist: 9

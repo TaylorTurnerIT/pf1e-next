@@ -43,16 +43,17 @@ system:
       it must target one or more creatures. Regardless of the number of targets
       the spell can normally affect, it only affects the creature that triggers
       the rune.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.qvpzcjm5lmtn389j]{Erase}</li><li>2nd—@Compendium[pf1.spells.6klw6f8yrhu9z9mn]{Secret
-      Page}</li><li>3rd—@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph Of
-      Warding}</li><li>4th—@Compendium[pf1.spells.o4ywdvsm1oty8blq]{Explosive
-      Runes}</li><li>5th—@Compendium[pf1.spells.y4b1zmhmsa0gvf06]{Planar
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.qvpzcjm5lmtn389j]{Erase}</li><li>2nd—@UUID[Compendium.pf1.spells.6klw6f8yrhu9z9mn]{Secret
+      Page}</li><li>3rd—@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph Of
+      Warding}</li><li>4th—@UUID[Compendium.pf1.spells.o4ywdvsm1oty8blq]{Explosive
+      Runes}</li><li>5th—@UUID[Compendium.pf1.spells.y4b1zmhmsa0gvf06]{Planar
       Binding,
-      Lesser}</li><li>6th—@Compendium[pf1.spells.pmf5luoblkdc4zfk]{Glyph of
+      Lesser}</li><li>6th—@UUID[Compendium.pf1.spells.pmf5luoblkdc4zfk]{Glyph of
       Warding,
-      Greater}</li><li>7th—@Compendium[pf1.spells.o6vh3lrmi1hsdzmm]{Instant
-      Summons}</li><li>8th—@Compendium[pf1.spells.g0x2fnktg1553wv1]{Symbol of
-      Death}</li><li>9th—@Compendium[pf1.spells.if867t28tu6zxaei]{Teleportation
+      Greater}</li><li>7th—@UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm]{Instant
+      Summons}</li><li>8th—@UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{Symbol
+      of
+      Death}</li><li>9th—@UUID[Compendium.pf1.spells.if867t28tu6zxaei]{Teleportation
       Circle}</li></ul>
   links:
     supplements:

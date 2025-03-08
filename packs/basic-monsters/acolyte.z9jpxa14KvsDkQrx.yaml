@@ -413,7 +413,7 @@ items:
         value: >-
           <p>A cleric of a chaotic, evil, good, or lawful deity has a
           particularly powerful aura corresponding to the deity's alignment (see
-          @Compendium[pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for
+          @UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for
           details).</p>
       sources:
         - id: PZO1110
@@ -929,9 +929,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Touch<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
               <strong>Saving Throw</strong>&nbsp;Will negates;
               <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
@@ -996,9 +996,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Touch<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 round/level</span><br />
               <strong>Saving Throw</strong>&nbsp;Will negates;
               <strong>Spell Resistance</strong>&nbsp;no
@@ -1058,19 +1058,19 @@ items:
           (+50%). This does not apply to damage dealt to undead with a cure
           spell. This does not stack with the Empower Spell metamagic
           feat.</p><h3>Domain
-          Spells</h3><ul><li>1st—@Compendium[pf1.spells.xoc3vhg3btmfjauq]{Cure
+          Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]{Cure
           Light
-          Wounds},</li><li>2nd—@Compendium[pf1.spells.e67esdjp4nojtbr7]{Cure
+          Wounds},</li><li>2nd—@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]{Cure
           Moderate
-          Wounds},</li><li>3rd—@Compendium[pf1.spells.norn02g8zdsspf2j]{Cure
+          Wounds},</li><li>3rd—@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]{Cure
           Serious
-          Wounds},</li><li>4th—@Compendium[pf1.spells.sa076xymi52eq3to]{Cure
+          Wounds},</li><li>4th—@UUID[Compendium.pf1.spells.sa076xymi52eq3to]{Cure
           Critical
-          Wounds},</li><li>5th—@Compendium[pf1.spells.qiiis9ekgy3syu7j]{Breath
+          Wounds},</li><li>5th—@UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]{Breath
           Of
-          Life},</li><li>6th—@Compendium[pf1.spells.4re1j2w8wkvsvnsi]{Heal},</li><li>7th—@Compendium[pf1.spells.3fbrrckyfagfzyop]{Regenerate},</li><li>8th—@Compendium[pf1.spells.6346rs0f4sra9gt4]{Cure
+          Life},</li><li>6th—@UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]{Heal},</li><li>7th—@UUID[Compendium.pf1.spells.3fbrrckyfagfzyop]{Regenerate},</li><li>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]{Cure
           Critical Wounds,
-          Mass},</li><li>9th—@Compendium[pf1.spells.klcvk9ct1l7mhjwp]{Heal,
+          Mass},</li><li>9th—@UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal,
           Mass}.</li></ul>
       links:
         children:
@@ -1182,16 +1182,18 @@ items:
           your cleric level. You can use this ability once per day at 8th level,
           and an additional time per day for every four levels beyond
           8th.</p><h3>Domain
-          Spells</h3><ul><li>1st—@Compendium[pf1.spells.md6ltvqh9paadsm4]{Protection
-          From Chaos}</li><li>2nd—@Compendium[pf1.spells.zujht80bgjdk9cyb]{Align
+          Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]{Protection
+          From
+          Chaos}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
           Weapon} (law
-          only)</li><li>3rd—@Compendium[pf1.spells.6ne7ot8lcaiva3f9]{Magic
+          only)</li><li>3rd—@UUID[Compendium.pf1.spells.6ne7ot8lcaiva3f9]{Magic
           Circle against
-          Chaos}</li><li>4th—@Compendium[pf1.spells.8zeulunjetwrdgwj]{Order's
-          Wrath}</li><li>5th—@Compendium[pf1.spells.3lgy3s4h4087ojht]{Dispel
-          Chaos}</li><li>6th—@Compendium[pf1.spells.d8hypv6zdyan3rzr]{Hold
-          Monster}</li><li>7th—@Compendium[pf1.spells.7e22urxux6i2mua5]{Dictum}</li><li>8th—@Compendium[pf1.spells.lzj5umxjvogvpg6b]{Shield
-          of Law}</li><li>9th—@Compendium[pf1.spells.mi52crelhwuy6bmp]{Summon
+          Chaos}</li><li>4th—@UUID[Compendium.pf1.spells.8zeulunjetwrdgwj]{Order's
+          Wrath}</li><li>5th—@UUID[Compendium.pf1.spells.3lgy3s4h4087ojht]{Dispel
+          Chaos}</li><li>6th—@UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold
+          Monster}</li><li>7th—@UUID[Compendium.pf1.spells.7e22urxux6i2mua5]{Dictum}</li><li>8th—@UUID[Compendium.pf1.spells.lzj5umxjvogvpg6b]{Shield
+          of
+          Law}</li><li>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]{Summon
           Monster IX} (law spell only)</li></ul>
       links:
         children:

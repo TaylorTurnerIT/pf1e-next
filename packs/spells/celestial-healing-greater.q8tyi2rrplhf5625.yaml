@@ -32,9 +32,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>As per @Compendium[pf1.spells.6d6bgiakwmwiu7qv]{celestial healing},
-      except the target gains fast healing 4 and the target radiates the aura of
-      a good cleric.</p>
+      <p>As per @UUID[Compendium.pf1.spells.6d6bgiakwmwiu7qv]{celestial
+      healing}, except the target gains fast healing 4 and the target radiates
+      the aura of a good cleric.</p>
   descriptors:
     - good
   learnedAt:

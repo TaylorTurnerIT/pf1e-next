@@ -11,7 +11,7 @@ system:
       - Vigilante
   description:
     value: >-
-      <p>The vigilante gains @Compendium[pf1.feats.3MqcLuZfUJB8xMby]{Armor
+      <p>The vigilante gains @UUID[Compendium.pf1.feats.3MqcLuZfUJB8xMby]{Armor
       Proficiency, Heavy} as a bonus feat, if he does not have that feat
       already. The armor skin vigilante talent also applies to heavy armor.</p>
 

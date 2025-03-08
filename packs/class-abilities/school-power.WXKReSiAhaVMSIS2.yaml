@@ -13,7 +13,7 @@ system:
     value: >-
       <p>At 15th level, pick one school of magic. The DC for any spells you cast
       from that school increases by +2. This bonus stacks with the bonus granted
-      by @Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}.</p>
+      by @UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}.</p>
   sources:
     - id: PZO1110
       pages: '74'

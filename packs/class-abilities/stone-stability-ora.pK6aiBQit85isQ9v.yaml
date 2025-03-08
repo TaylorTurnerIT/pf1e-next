@@ -19,12 +19,13 @@ system:
       <p>You receive a +4 bonus to your Combat Maneuver Defense when resisting a
       bull rush or trip attempt while standing on the ground.</p>
 
-      <p>At 5th level, you gain @Compendium[pf1.feats.gTrGPxzN054GfpkM]{Improved
-      Trip} as a bonus feat.</p>
+      <p>At 5th level, you gain
+      @UUID[Compendium.pf1.feats.gTrGPxzN054GfpkM]{Improved Trip} as a bonus
+      feat.</p>
 
-      <p>At 10th level, you gain @Compendium[pf1.feats.lNyMFFQaOxxTOW7M]{Greater
-      Trip} as a bonus feat. You do not need to meet the prerequisites to gain
-      these feats.</p>
+      <p>At 10th level, you gain
+      @UUID[Compendium.pf1.feats.lNyMFFQaOxxTOW7M]{Greater Trip} as a bonus
+      feat. You do not need to meet the prerequisites to gain these feats.</p>
   subType: classFeat
   tags:
     - Revelation

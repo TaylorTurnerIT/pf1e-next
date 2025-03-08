@@ -29,8 +29,8 @@ system:
     value: >-
       <p>You can project your psyche into another vessel. Once per day, you can
       possess another creature as if using the
-      @Compendium[pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar} spell, though this
-      does not require a receptacle. You must be adjacent to the target
+      @UUID[Compendium.pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar} spell, though
+      this does not require a receptacle. You must be adjacent to the target
       creature, which receives a Will save against the effect.</p>
 
       <p>You must be at least 11th level to choose this revelation.</p>

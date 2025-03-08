@@ -12,8 +12,8 @@ system:
     value: >-
       <p>At 8th level, spells you cast that confer a morale effect upon you or
       your allies are automatically affected as if by the
-      @Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend Spell} metamagic feat, but
-      with no increase in spell level.</p>
+      @UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell} metamagic feat,
+      but with no increase in spell level.</p>
 
       <p>This power replaces the Chaos Blade power of the Chaos Domain.</p>
   subType: classFeat

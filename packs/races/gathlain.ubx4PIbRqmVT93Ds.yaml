@@ -47,7 +47,7 @@ system:
       Traits</h3><ul><li><strong>Natural Armor</strong>: Gathlains have a +1
       <em>natural armor bonus</em>.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Abilities</strong>:
-      1/day—@Compendium[pf1.spells.2nn2tshkn4p7k25l]{entangle},@Compendium[pf1.spells.bf2lu50t56iswz18]{feather
+      1/day—@UUID[Compendium.pf1.spells.2nn2tshkn4p7k25l]{entangle},@UUID[Compendium.pf1.spells.bf2lu50t56iswz18]{feather
       step} (<em>caster level</em> equals the gathlain's character
       level).</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Low-Light
       Vision</strong>: Gathlains can see twice as far as <em>humans</em> in dim

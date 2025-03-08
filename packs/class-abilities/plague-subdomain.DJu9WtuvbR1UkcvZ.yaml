@@ -10,13 +10,20 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.c3iz720zjv922b6j]{Ray of Sickening}</li>
-      <li>3rd—@Compendium[pf1.spells.ppeb97nxg1rmdpme]{Contagion}</li>
-      <li>6th—@Compendium[pf1.spells.7l7wofgz2iafjsdr]{Plague Storm}</li>
-      <li>8th—@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.c3iz720zjv922b6j]{Ray of
+      Sickening}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.ppeb97nxg1rmdpme]{Contagion}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.7l7wofgz2iafjsdr]{Plague Storm}</li>
+
+      <li>8th—@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}</li>
+
       </ul>
   subType: classFeat
 type: feat

@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b> </p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.gdyto5az5aveibsb]{Floating Disk}</li>
-      <li>5th—@Compendium[pf1.spells.wqvy12w1xgk6l9b0]{Overland Flight}</li>
-      <li>9th—@Compendium[pf1.spells.ursm11405zobemi3]{Gate}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.gdyto5az5aveibsb]{Floating Disk}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.wqvy12w1xgk6l9b0]{Overland
+      Flight}</li>
+
+      <li>9th—@UUID[Compendium.pf1.spells.ursm11405zobemi3]{Gate}</li>
+
       </ul>
   subType: classFeat
 type: feat

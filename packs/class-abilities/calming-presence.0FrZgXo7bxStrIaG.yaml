@@ -20,8 +20,9 @@ system:
   description:
     value: >-
       <p>At 5th level, you become a calming force. You can use
-      @Compendium[pf1.spells.6orhthk4g27rncuu]{Calm Emotions} as a spell-like
-      ability a number of times per day equal to your Wisdom modifier.</p>
+      @UUID[Compendium.pf1.spells.6orhthk4g27rncuu]{Calm Emotions} as a
+      spell-like ability a number of times per day equal to your Wisdom
+      modifier.</p>
   subType: classFeat
   tag: classFeat_calmingPresence
   uses:

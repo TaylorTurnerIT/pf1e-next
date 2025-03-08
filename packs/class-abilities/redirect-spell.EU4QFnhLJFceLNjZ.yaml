@@ -25,13 +25,14 @@ system:
       the spell. If the arcanist is successful, she can direct the spell as a
       free action for 1 round, making any decisions allowed by the spell. This
       only functions on spells that can be directed or changed once they have
-      been cast, such as @Compendium[pf1.spells.lzos34s87qsc620l]{Flaming
-      Sphere} or @Compendium[pf1.spells.avofn5q2v0f0qxjy]{Spiritual Weapon}. The
-      spell returns to its owner’s control at the start of the arcanist’s next
-      turn, unless the arcanist expends another point from her arcane reservoir
-      at the start of her turn to extend the duration of control by another
-      round. She can continue to control the spell for as long as the spell
-      lasts, provided she keeps spending points from her arcane reservoir.</p>
+      been cast, such as @UUID[Compendium.pf1.spells.lzos34s87qsc620l]{Flaming
+      Sphere} or @UUID[Compendium.pf1.spells.avofn5q2v0f0qxjy]{Spiritual
+      Weapon}. The spell returns to its owner’s control at the start of the
+      arcanist’s next turn, unless the arcanist expends another point from her
+      arcane reservoir at the start of her turn to extend the duration of
+      control by another round. She can continue to control the spell for as
+      long as the spell lasts, provided she keeps spending points from her
+      arcane reservoir.</p>
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

@@ -24,25 +24,26 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.xoc3vhg3btmfjauq]{Cure Light Wounds} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]{Cure Light Wounds}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.e67esdjp4nojtbr7]{Cure Moderate Wounds}
+      <li>@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]{Cure Moderate Wounds}
       (5th)</li>
 
-      <li>@Compendium[pf1.spells.norn02g8zdsspf2j]{Cure Serious Wounds}
+      <li>@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]{Cure Serious Wounds}
       (7th)</li>
 
-      <li>@Compendium[pf1.spells.qr6qcx8zqum6jhc4]{Atonement} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]{Atonement} (11th)</li>
 
-      <li>@Compendium[pf1.spells.4re1j2w8wkvsvnsi]{Heal} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]{Heal} (13th)</li>
 
-      <li>@Compendium[pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater}
+      <li>@UUID[Compendium.pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.6346rs0f4sra9gt4]{Cure Critical Wounds, Mass}
-      (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]{Cure Critical Wounds,
+      Mass} (17th)</li>
 
-      <li>@Compendium[pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass} (19th)</li>
 
       </ul>
 
@@ -50,21 +51,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
+      <li>@UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
 
-      <li>@Compendium[pf1.feats.bqoIfsrF8BF1GC28]{Animal Affinity}</li>
+      <li>@UUID[Compendium.pf1.feats.bqoIfsrF8BF1GC28]{Animal Affinity}</li>
 
-      <li>@Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion}</li>
+      <li>@UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion}</li>
 
-      <li>@Compendium[pf1.feats.BkKYCzEGNTzZRiTz]{Fleet}</li>
+      <li>@UUID[Compendium.pf1.feats.BkKYCzEGNTzZRiTz]{Fleet}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
-      <li>@Compendium[pf1.feats.V8GIvVaAofyw9xIl]{Improved Counterspell}</li>
+      <li>@UUID[Compendium.pf1.feats.V8GIvVaAofyw9xIl]{Improved
+      Counterspell}</li>
 
-      <li>@Compendium[pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient}</li>
+      <li>@UUID[Compendium.pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Heal</em>)</li>
 
       </ul>

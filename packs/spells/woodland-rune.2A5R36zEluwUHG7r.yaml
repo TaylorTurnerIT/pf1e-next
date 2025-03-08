@@ -40,10 +40,10 @@ system:
       and hindering their movement as if they were moving through <em>heavy
       undergrowth</em>, though it does not provide concealment. Plant creatures
       and creatures under the effect of
-      @Compendium[pf1.class-abilities.5iXq1igb1Cq0qobT]{woodland stride} or
-      @Compendium[pf1.spells.lvzq2mwkqmozolpl]{freedom of movement} are not
+      @UUID[Compendium.pf1.class-abilities.5iXq1igb1Cq0qobT]{woodland stride} or
+      @UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{freedom of movement} are not
       affected by this spell. In all other respects, this spell functions as
-      @Compendium[pf1.spells.g0x2fnktg1553wv1]{symbol of death}.</p>
+      @UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{symbol of death}.</p>
   learnedAt:
     class:
       druid: 3

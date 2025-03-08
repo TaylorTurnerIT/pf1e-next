@@ -68,9 +68,9 @@ system:
       and splash damage to all adjacent creatures as normal. An alchemist cannot
       have more than one delayed bomb at one time. If he creates another delayed
       bomb, the previous bomb becomes inert.
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} can neutralize a
-      delayed bomb, as can a successful Disable Device check (DC equals 10 + the
-      alchemist's level + the alchemist's Intelligence modifier).</p>
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} can neutralize
+      a delayed bomb, as can a successful Disable Device check (DC equals 10 +
+      the alchemist's level + the alchemist's Intelligence modifier).</p>
 
       <p>An alchemist must be at least 8th level before selecting this
       discovery.</p>

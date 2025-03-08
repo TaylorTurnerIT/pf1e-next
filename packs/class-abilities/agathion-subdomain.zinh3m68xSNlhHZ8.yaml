@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.y2uhoqr4itdbw5g4]{Shield Of Faith}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.y2uhoqr4itdbw5g4]{Shield Of
+      Faith}</li>
 
-      <li>3rd—@Compendium[pf1.spells.m1rmcpcaixcpz9ib]{Tongues}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues}</li>
 
-      <li>6th—@Compendium[pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally} (agathions
-      only)</li>
+      <li>6th—@UUID[Compendium.pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally}
+      (agathions only)</li>
 
       </ul>
   subType: classFeat

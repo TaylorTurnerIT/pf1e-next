@@ -12,9 +12,9 @@ system:
   description:
     value: >-
       <p>Once per day, you can request a minor
-      @Compendium[pf1.spells.suel7sgnztenv551]{Miracle}. This request must be in
-      line with the options for miracle that don’t cost powdered diamond. As
-      usual for a miracle, the deity or other being the spirit worships can
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}. This request must
+      be in line with the options for miracle that don’t cost powdered diamond.
+      As usual for a miracle, the deity or other being the spirit worships can
       choose whether or not to grant the request at its whim.</p>
   subType: classFeat
 type: feat

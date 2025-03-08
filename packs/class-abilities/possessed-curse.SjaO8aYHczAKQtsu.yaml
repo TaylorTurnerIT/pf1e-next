@@ -21,10 +21,11 @@ system:
       become confused for twice the duration the daze or stun effect would have
       normally lasted.</p>
 
-      <p>At 10th level, add @Compendium[pf1.spells.4mw83czf7b62rar3]{Possession}
-      to your list of 5th-level oracle spells known.</p>
+      <p>At 10th level, add
+      @UUID[Compendium.pf1.spells.4mw83czf7b62rar3]{Possession} to your list of
+      5th-level oracle spells known.</p>
 
-      <p>At 15th level, add @Compendium[pf1.spells.mdzc265u8qe0p41h]{Object
+      <p>At 15th level, add @UUID[Compendium.pf1.spells.mdzc265u8qe0p41h]{Object
       Possession, Greater} to your list of 7th-level oracle spells known.</p>
   subType: classFeat
 type: feat

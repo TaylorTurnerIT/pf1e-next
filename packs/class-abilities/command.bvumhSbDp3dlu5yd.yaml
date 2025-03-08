@@ -28,10 +28,10 @@ system:
     value: >-
       <p>As a standard action, you can give a creature an emotionless yet
       undeniable order, as per the spell
-      @Compendium[pf1.spells.2p6fzj5t03oivndd]{Command}. A Will save negates
-      this effect. You cannot target a creature more than once per day with this
-      ability. You can use this ability a number of times per day equal to 3 +
-      your Wisdom modifier.</p>
+      @UUID[Compendium.pf1.spells.2p6fzj5t03oivndd]{Command}. A Will save
+      negates this effect. You cannot target a creature more than once per day
+      with this ability. You can use this ability a number of times per day
+      equal to 3 + your Wisdom modifier.</p>
 
       <p>This power replaces the Touch of Law power of the Law Domain.</p>
   subType: classFeat

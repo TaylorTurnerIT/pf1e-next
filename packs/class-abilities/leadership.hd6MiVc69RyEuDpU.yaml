@@ -18,8 +18,8 @@ system:
   description:
     value: >-
       <p>At 8th level, you receive
-      @Compendium[pf1.feats.R3a1OV18RwDJftvq]{Leadership} as a bonus feat. In
-      addition, you gain a +2 bonus on your leadership score as long as you
+      @UUID[Compendium.pf1.feats.R3a1OV18RwDJftvq]{Leadership} as a bonus feat.
+      In addition, you gain a +2 bonus on your leadership score as long as you
       uphold the tenets of your deity (or divine concept if you do not venerate
       a deity).</p>
   links:

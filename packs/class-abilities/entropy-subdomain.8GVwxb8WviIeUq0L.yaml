@@ -10,13 +10,20 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.ja005kj1gh7g0dnk]{Entropic Shield}</li>
-      <li>3rd— @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic}</li>
-      <li>5th—@Compendium[pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li>
-      <li>7th—@Compendium[pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.ja005kj1gh7g0dnk]{Entropic
+      Shield}</li>
+
+      <li>3rd— @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li>
+
+      <li>7th—@UUID[Compendium.pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li>
+
       </ul>
   subType: classFeat
 type: feat

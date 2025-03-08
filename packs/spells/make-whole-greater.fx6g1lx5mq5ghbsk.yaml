@@ -43,7 +43,7 @@ system:
       technological items (items at 0 hit points or fewer), and restores the
       magic properties of the item if your caster level at least equal to that
       of the item. This spell otherwise functions as
-      @Compendium[pf1.spells.x23pz2agjub1eh89]{Make Whole}.</p>
+      @UUID[Compendium.pf1.spells.x23pz2agjub1eh89]{Make Whole}.</p>
   learnedAt:
     class:
       arcanist: 4

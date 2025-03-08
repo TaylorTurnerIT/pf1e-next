@@ -11,7 +11,7 @@ system:
       - Slayer
   description:
     value: >-
-      <p>The slayer gains @Compendium[pf1.feats.bZ1YdzkT8NtRIEJ4]{Catch
+      <p>The slayer gains @UUID[Compendium.pf1.feats.bZ1YdzkT8NtRIEJ4]{Catch
       Off-Guard} as a bonus feat.</p>
   subType: classFeat
   tags:

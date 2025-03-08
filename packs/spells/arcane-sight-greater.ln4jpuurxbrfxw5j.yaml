@@ -27,12 +27,12 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.2dc7e9wby8qpi6m0]{arcane sight}, except that you
-      automatically know which spells or magical effects are active upon any
+      @UUID[Compendium.pf1.spells.2dc7e9wby8qpi6m0]{arcane sight}, except that
+      you automatically know which spells or magical effects are active upon any
       individual or object you see.</p>
 
       <p>Unlike <em>arcane sight</em>, this spell cannot be made permanent with
-      a @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanency} spell.</p>
+      a @UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{permanency} spell.</p>
   learnedAt:
     class:
       arcanist: 7

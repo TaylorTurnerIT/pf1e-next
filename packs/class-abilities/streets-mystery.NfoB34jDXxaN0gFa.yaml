@@ -21,25 +21,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} (2nd), </li>
-
-      <li>@Compendium[pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts} (4th), </li>
-
-      <li>@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph Of Warding} (6th),
+      <li>@UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} (2nd),
       </li>
 
-      <li>@Compendium[pf1.spells.7c0l64pfdkgl7j5y]{Illusory Wall}(8th), </li>
+      <li>@UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts} (4th),
+      </li>
 
-      <li>@Compendium[pf1.spells.gk8fqfvj99d46p2h]{False Vision} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph Of Warding} (6th),
+      </li>
 
-      <li>@Compendium[pf1.spells.q5432hyeds4pncxn]{Getaway} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.7c0l64pfdkgl7j5y]{Illusory Wall}(8th),
+      </li>
 
-      <li>@Compendium[pf1.spells.dsondqy4ngf1yzf3]{Screen} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.gk8fqfvj99d46p2h]{False Vision} (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent Mansion}
-      (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.q5432hyeds4pncxn]{Getaway} (12th), </li>
 
-      <li>@Compendium[pf1.spells.9968j68bl9x9iq7u]{Clone} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.dsondqy4ngf1yzf3]{Screen} (14th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
+      Mansion} (16th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.9968j68bl9x9iq7u]{Clone} (18th).</li>
 
       </ul>
   sources:

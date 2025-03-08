@@ -11,9 +11,9 @@ system:
       - Vigilante
   description:
     value: >-
-      <p>The vigilante can cast @Compendium[pf1.spells.pg7dbmuuaksxhp3v]{Charm
-      Animal} once per day as a spell-like ability, with a caster level equal to
-      his level.</p>
+      <p>The vigilante can cast
+      @UUID[Compendium.pf1.spells.pg7dbmuuaksxhp3v]{Charm Animal} once per day
+      as a spell-like ability, with a caster level equal to his level.</p>
 
       <p>The vigilante must have the songbird talent to select this talent.</p>
   subType: classFeat

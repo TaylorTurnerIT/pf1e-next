@@ -23,8 +23,8 @@ system:
   description:
     value: >-
       <p>As a standard action, you can speed up or slow down time, as either the
-      @Compendium[pf1.spells.s9amdo5398alb5p0]{Haste} or
-      @Compendium[pf1.spells.jcr72piqo6g549e1]{Slow} spell.</p>
+      @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste} or
+      @UUID[Compendium.pf1.spells.jcr72piqo6g549e1]{Slow} spell.</p>
 
       <p>You can use this ability once per day, plus one additional time per day
       at 12th level and 17th level.</p>

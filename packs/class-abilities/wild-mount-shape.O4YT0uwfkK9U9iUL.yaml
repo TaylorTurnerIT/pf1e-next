@@ -30,8 +30,8 @@ system:
       to turn his mount into a different Medium or Large animal and back again
       once per day. His options for new forms include all creatures with the
       animal type. This ability functions as
-      @Compendium[pf1.spells.774kmgcb7ygviht0]{Beast Shape II}, except as noted
-      here. The effect lasts for 1 hour per cavalier level, or until the
+      @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{Beast Shape II}, except as
+      noted here. The effect lasts for 1 hour per cavalier level, or until the
       cavalier chooses to change his mount back. Changing the mount’s form (to a
       different animal or back to normal) requires the cavalier to touch his
       mount as a standard action that does not provoke an attack of opportunity.
@@ -44,8 +44,8 @@ system:
       <p>At 15th level, the cavalier can use wild mount shape to change his
       mount into a Medium or Large dragon. When taking this form, the cavalier’s
       wild mount shape now functions as
-      @Compendium[pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon I}, except as
-      above.</p>
+      @UUID[Compendium.pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon I},
+      except as above.</p>
   subType: classFeat
   tag: classFeat_wildMountShape
   uses:

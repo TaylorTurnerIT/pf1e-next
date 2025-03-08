@@ -15,7 +15,7 @@ system:
     value: >-
       <p>A character with this talent uses mental and emotional tricks to
       protect herself from attempts to discern her alignment. This offers her
-      the benefits of @Compendium[pf1.spells.vsr1e8ib0hfhbnxb]{Undetectable
+      the benefits of @UUID[Compendium.pf1.spells.vsr1e8ib0hfhbnxb]{Undetectable
       Alignment} whenever she chooses, though she must be conscious to maintain
       the effect.</p>
   subType: classFeat

@@ -32,10 +32,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.vqfrp8t0c1lw1jna]{Heroism}<em>,</em> except the
-      creature gains a +4 morale bonus on attack rolls, saves, and skill checks,
-      immunity to fear effects, and temporary hit points equal to your caster
-      level (maximum 20).</p>
+      @UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}<em>,</em> except
+      the creature gains a +4 morale bonus on attack rolls, saves, and skill
+      checks, immunity to fear effects, and temporary hit points equal to your
+      caster level (maximum 20).</p>
   descriptors:
     - mindAffecting
   learnedAt:

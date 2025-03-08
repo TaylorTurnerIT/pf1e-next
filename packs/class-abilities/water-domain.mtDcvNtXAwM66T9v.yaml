@@ -30,16 +30,16 @@ system:
       Resistance (Ex)}: At 6th level, you gain resist cold 10. This resistance
       increases to 20 at 12th level. At 20th level, you gain immunity to
       cold.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@Compendium[pf1.spells.g33euis7yi9pwddy]{Fog
-      Cloud}</li><li>3rd—@Compendium[pf1.spells.7m5us8d4a9lwh1ap]{Water
-      Breathing}</li><li>4th—@Compendium[pf1.spells.7yf67b7y4byj96w7]{Control
-      Water}</li><li>5th—@Compendium[pf1.spells.t1uhggjfimtabp4v]{Ice
-      Storm}</li><li>6th—@Compendium[pf1.spells.pkm8um5t1cxsn6jh]{Cone of
-      Cold}</li><li>7th—@Compendium[pf1.spells.v42t5kpxc8mvd615]{Elemental Body
-      IV} (water
-      only),</li><li>8th—@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid
-      Wilting}</li><li>9th—@Compendium[pf1.spells.pfy97qyneoa391ek]{Elemental
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
+      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog
+      Cloud}</li><li>3rd—@UUID[Compendium.pf1.spells.7m5us8d4a9lwh1ap]{Water
+      Breathing}</li><li>4th—@UUID[Compendium.pf1.spells.7yf67b7y4byj96w7]{Control
+      Water}</li><li>5th—@UUID[Compendium.pf1.spells.t1uhggjfimtabp4v]{Ice
+      Storm}</li><li>6th—@UUID[Compendium.pf1.spells.pkm8um5t1cxsn6jh]{Cone of
+      Cold}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
+      Body IV} (water
+      only),</li><li>8th—@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid
+      Wilting}</li><li>9th—@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental
       Swarm} (water spell only).</li></ul>
   links:
     supplements:

@@ -34,10 +34,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.fwbgmfya11gtko14]{eldritch conduit} save for the
-      differences listed above and that the target must be within medium range
-      (100 ft. + 10 ft./level) in order for you to use the conduit. Using a
-      creature as a conduit for a spell ends the greater <em>eldritch
+      @UUID[Compendium.pf1.spells.fwbgmfya11gtko14]{eldritch conduit} save for
+      the differences listed above and that the target must be within medium
+      range (100 ft. + 10 ft./level) in order for you to use the conduit. Using
+      a creature as a conduit for a spell ends the greater <em>eldritch
       conduit</em> effect on that creature, but does not end the effect for
       other <em>eldritch conduit</em>s.</p>
   learnedAt:

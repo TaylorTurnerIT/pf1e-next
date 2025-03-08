@@ -19,8 +19,9 @@ system:
       were 1 higher.</p>
 
       <p>At 5th level, any spells you cast only on yourself affect you as if
-      they were modified by the @Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend
-      Spell} feat. This does not increase their level or casting time.</p>
+      they were modified by the
+      @UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell} feat. This does
+      not increase their level or casting time.</p>
 
       <p>At 10th level, you are immune to charm spells and spell-like
       abilities.</p>

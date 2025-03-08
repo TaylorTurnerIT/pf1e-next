@@ -16,8 +16,8 @@ system:
       with the
       @UUID[Compendium.pf1.monster-templates.Item.yvYkW2QIxFIvStcu]{shadow
       creature template}. This revelation counts as having the
-      @Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell Focus} (conjuration) feat
-      for the purpose of meeting the prerequisites of the Augment Summoning
+      @UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell Focus} (conjuration)
+      feat for the purpose of meeting the prerequisites of the Augment Summoning
       feat, as well as any feat that lists Augment Summoning as a
       prerequisite.</p>
   subType: classFeat

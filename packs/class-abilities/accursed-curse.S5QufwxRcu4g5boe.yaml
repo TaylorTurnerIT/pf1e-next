@@ -14,10 +14,10 @@ system:
       from morale bonuses. However, you gain a +4 bonus to all saving throws
       against curse effects.</p>
 
-      <p>At 5th level, add @Compendium[pf1.spells.wjdhmfdgwrevax3w]{Ill Omen} to
-      your list of spells known.</p>
+      <p>At 5th level, add @UUID[Compendium.pf1.spells.wjdhmfdgwrevax3w]{Ill
+      Omen} to your list of spells known.</p>
 
-      <p>At 10th level, add @Compendium[pf1.spells.2qbdesr0fwtmi9tj]{Brand,
+      <p>At 10th level, add @UUID[Compendium.pf1.spells.2qbdesr0fwtmi9tj]{Brand,
       Greater} to your list of spells known.</p>
 
       <p>At 15th level, you are immune to curse effects except for your own

@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>1st—@Compendium[pf1.spells.3plb67e51webutdz]{Sleep}</li>
-      <li>6th—@Compendium[pf1.spells.siv3ub7hbmcklf8c]{Nightmare}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.3plb67e51webutdz]{Sleep}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.siv3ub7hbmcklf8c]{Nightmare}</li>
       </ul>
   subType: classFeat
 type: feat

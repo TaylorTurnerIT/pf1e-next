@@ -18,7 +18,7 @@ system:
       the effects of breathing heavy smoke. The barbarian is immune to the
       smoke’s effects, including vision obstruction. She can end this smoke as a
       free action, or it can be dispersed by wind in the same manner as a
-      @Compendium[pf1.spells.g33euis7yi9pwddy]{Fog Cloud} spell.</p>
+      @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog Cloud} spell.</p>
   subType: classFeat
   tags:
     - Rage Power

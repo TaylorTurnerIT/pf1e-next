@@ -24,13 +24,14 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.p8lm7khq3ynyif21]{Mage Hand}</li>
+      <li>@UUID[Compendium.pf1.spells.p8lm7khq3ynyif21]{Mage Hand}</li>
 
-      <li>@Compendium[pf1.spells.mtxqp85izkb20djq]{Ghost Sound}</li>
+      <li>@UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{Ghost Sound}</li>
 
-      <li>@Compendium[pf1.spells.z3ysa1xxmzgj14sd]{Grave Words}</li>
+      <li>@UUID[Compendium.pf1.spells.z3ysa1xxmzgj14sd]{Grave Words}</li>
 
-      <li>@Compendium[pf1.spells.f6k11j4pvmkka4e9]{Telekinetic Projectile}</li>
+      <li>@UUID[Compendium.pf1.spells.f6k11j4pvmkka4e9]{Telekinetic
+      Projectile}</li>
 
       </ul>
 

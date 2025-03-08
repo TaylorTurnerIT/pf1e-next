@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.ns2zo6qgd9co02uf]{Jump}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.ns2zo6qgd9co02uf]{Jump}</li>
 
-      <li>3rd—@Compendium[pf1.spells.2dtcvrqh1z9k05dq]{Animal Aspect,
+      <li>3rd—@UUID[Compendium.pf1.spells.2dtcvrqh1z9k05dq]{Animal Aspect,
       Greater}</li>
 
-      <li>6th—@Compendium[pf1.spells.z0duc2v2n3ioynta]{Heroism, Greater}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.z0duc2v2n3ioynta]{Heroism,
+      Greater}</li>
 
       </ul>
   subType: classFeat

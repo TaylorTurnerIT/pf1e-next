@@ -43,11 +43,12 @@ system:
       than 1 round. If the spell’s casting time is usually 1 round or longer,
       its casting time doubles (up until the end of <em>impede speech</em>).
       <em>Impede speech</em> cannot be dispelled, but
-      @Compendium[pf1.spells.myg2b9ww43nnlbr2]{break enchantment},
-      @Compendium[pf1.spells.s2p7a4biy7bl4ks2]{limited wish},
-      @Compendium[pf1.spells.suel7sgnztenv551]{miracle},
+      @UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{break enchantment},
+      @UUID[Compendium.pf1.spells.s2p7a4biy7bl4ks2]{limited wish},
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{miracle},
       @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{remove curse}, or
-      @Compendium[pf1.spells.nnj51dwfkwd15ngj]{wish} can end it prematurely.</p>
+      @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{wish} can end it
+      prematurely.</p>
   learnedAt:
     class:
       arcanist: 3

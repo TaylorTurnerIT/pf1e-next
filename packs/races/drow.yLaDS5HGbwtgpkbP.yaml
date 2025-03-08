@@ -75,18 +75,18 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
       checks.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-Like
       Abilities (Su)</strong>: Drow can cast
-      @Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
-      @Compendium[pf1.spells.tsndfcfijmgxs37p]{Darkness}, and
-      @Compendium[pf1.spells.bl71og1gklwncmt7]{Faerie Fire}, once each per day,
-      using their total character level as <em>caster
+      @UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
+      @UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{Darkness}, and
+      @UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire}, once each per
+      day, using their total character level as <em>caster
       level</em>.</li></ul><h3>Offensive Racial
       Traits</h3><ul><li><strong>Poison Use</strong>: Drow are skilled in the
       use of <em>poisons</em> and never risk accidentally poisoning
       themselves.</li><li><strong>Weapon Familiarity</strong>: Drow are
       proficient with the
-      @Compendium[pf1.weapons-and-ammo.BgTqaNqyS3tnLGAg]{Hand Crossbow},
-      @Compendium[pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{Rapier}, and
-      @Compendium[pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{Shortsword}.</li></ul><h3>Senses
+      @UUID[Compendium.pf1.weapons-and-ammo.BgTqaNqyS3tnLGAg]{Hand Crossbow},
+      @UUID[Compendium.pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{Rapier}, and
+      @UUID[Compendium.pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{Shortsword}.</li></ul><h3>Senses
       Racial Traits</h3><ul><li><strong>Superior Darkvision</strong>: Drow have
       superior darkvision, allowing them to see perfectly in the dark up to 120
       feet.</li></ul><h3>Weakness Racial Traits</h3><ul><li><strong>Light

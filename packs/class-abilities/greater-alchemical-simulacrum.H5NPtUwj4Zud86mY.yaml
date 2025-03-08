@@ -12,10 +12,10 @@ system:
   description:
     value: >-
       <p>The alchemist gains the ability to create a simulacrum. This works like
-      the @Compendium[pf1.spells.bvsi2gzhq49mmt2f]{Simulacrum} spell, except it
-      costs 100 gp in alchemical materials per Hit Die of the simulacrum,
-      requires 24 hours to grow, and decays into inert flesh rather than ice or
-      snow if killed.</p>
+      the @UUID[Compendium.pf1.spells.bvsi2gzhq49mmt2f]{Simulacrum} spell,
+      except it costs 100 gp in alchemical materials per Hit Die of the
+      simulacrum, requires 24 hours to grow, and decays into inert flesh rather
+      than ice or snow if killed.</p>
 
       <p>An alchemist must be at least 14th level and must have the alchemical
       simulacrum discovery before selecting this discovery. The created

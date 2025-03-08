@@ -27,8 +27,8 @@ system:
     value: >-
       <p>At 8th level, you receive divine guidance on the goals of your
       political allies and rivals. Once per day, you can use
-      @Compendium[pf1.spells.p2kosvizylhy8vfa]{Commune} as a spell-like ability
-      using your inquisitor level as your caster level, but only to ask
+      @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune} as a spell-like
+      ability using your inquisitor level as your caster level, but only to ask
       questions about others’ goals.</p>
   subType: classFeat
   tag: classFeat_heartsDesire

@@ -62,11 +62,11 @@ system:
       they remain in the affected area.</li></ul><h3>Other Racial
       Traits</h3><ul><li><strong>Advanced Object Reading (Su)</strong>: A
       munavri can instantly learn how to use almost any device. She can cast
-      @Compendium[pf1.spells.g2msiy3asviz0b1n]{object reading} at will, divining
-      secrets of an object's history and its use. Once per day, she can select
-      one weapon, suit of armor, or spell-trigger item on which she has cast
-      <em>object reading</em>. For a number of minutes that equal her level, she
-      is considered proficient with that item, or can make use of the
+      @UUID[Compendium.pf1.spells.g2msiy3asviz0b1n]{object reading} at will,
+      divining secrets of an object's history and its use. Once per day, she can
+      select one weapon, suit of armor, or spell-trigger item on which she has
+      cast <em>object reading</em>. For a number of minutes that equal her
+      level, she is considered proficient with that item, or can make use of the
       spell-trigger device as if she were a spellcaster of the appropriate
       class.</li></ul>
   languages:

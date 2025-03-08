@@ -16,7 +16,7 @@ system:
       nauseated for 1 round (though potions and similar liquids still convey
       their usual benefits as well). Affected liquids remain stagnant for 1 hour
       after leaving your presence.
-      @Compendium[pf1.spells.xi1uouy7qlpfaqlr]{Purify Food and Drink} can
+      @UUID[Compendium.pf1.spells.xi1uouy7qlpfaqlr]{Purify Food and Drink} can
       cleanse a stagnant potion or water with a successful caster level check
       (DC = 15 + double the potion’s caster level).</p>
 

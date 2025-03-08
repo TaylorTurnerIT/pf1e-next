@@ -29,11 +29,11 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.hpdynlxhfnop2wm4]{Harrowing}, except it can affect
-      an entire group of creatures and allows its subjects some measure of
-      control over their destiny. Subjects of a greater <em>harrowing</em> spell
-      record and spend their accumulated bonuses and penalties individually,
-      according to their own alignment.</p>
+      @UUID[Compendium.pf1.spells.hpdynlxhfnop2wm4]{Harrowing}, except it can
+      affect an entire group of creatures and allows its subjects some measure
+      of control over their destiny. Subjects of a greater <em>harrowing</em>
+      spell record and spend their accumulated bonuses and penalties
+      individually, according to their own alignment.</p>
 
       <p>Each participant in a greater <em>harrowing</em> can gain a special
       ability to seize control of fate if a card that matches that participant's

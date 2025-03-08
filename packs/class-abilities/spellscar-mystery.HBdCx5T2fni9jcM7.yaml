@@ -21,26 +21,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement} (2nd),
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      (2nd), </li>
+
+      <li>@UUID[Compendium.pf1.spells.x5hunybxpzhd3gcm]{Obscure Object} (4th),
       </li>
 
-      <li>@Compendium[pf1.spells.x5hunybxpzhd3gcm]{Obscure Object} (4th), </li>
+      <li>@UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic}
+      (6th),</li>
 
-      <li>@Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} (6th),</li>
+      <li>@UUID[Compendium.pf1.spells.exwa9xra4u82j0sx]{Globe of
+      Invulnerability, Lesser} (8th),</li>
 
-      <li>@Compendium[pf1.spells.exwa9xra4u82j0sx]{Globe of Invulnerability,
-      Lesser} (8th),</li>
-
-      <li>@Compendium[pf1.spells.myg2b9ww43nnlbr2]{Break Enchantment}
+      <li>@UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{Break Enchantment}
       (10th),</li>
 
-      <li>@Compendium[pf1.spells.niqxt53lhxrjfaty]{Antimagic Field} (12th),</li>
+      <li>@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]{Antimagic Field}
+      (12th),</li>
 
-      <li>@Compendium[pf1.spells.uyn64zazmaydnk7o]{Spell Turning} (14th),</li>
+      <li>@UUID[Compendium.pf1.spells.uyn64zazmaydnk7o]{Spell Turning}
+      (14th),</li>
 
-      <li>@Compendium[pf1.spells.4pryfl3cihbio5ph]{Spellscar} (16th),</li>
+      <li>@UUID[Compendium.pf1.spells.4pryfl3cihbio5ph]{Spellscar} (16th),</li>
 
-      <li>@Compendium[pf1.spells.19p4nr8rsvt42lmn]{Mage's Disjunction}
+      <li>@UUID[Compendium.pf1.spells.19p4nr8rsvt42lmn]{Mage's Disjunction}
       (18th).</li>
 
       </ul>

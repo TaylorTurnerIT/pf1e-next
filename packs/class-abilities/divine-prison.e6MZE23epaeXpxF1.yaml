@@ -27,8 +27,9 @@ system:
   description:
     value: >-
       <p>At 8th level, once per day upon making a successful melee attack, you
-      can affect your target with @Compendium[pf1.spells.d8hypv6zdyan3rzr]{Hold
-      Monster} (Will negates).</p>
+      can affect your target with
+      @UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold Monster} (Will
+      negates).</p>
   subType: classFeat
   tag: classFeat_divinePrison
   uses:

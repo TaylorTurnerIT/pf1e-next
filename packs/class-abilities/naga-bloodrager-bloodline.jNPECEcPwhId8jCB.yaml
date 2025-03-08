@@ -16,19 +16,19 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
+      <li>@UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
 
-      <li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
+      <li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
+      <li>@UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
 
       </ul>
 
@@ -36,14 +36,16 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
       (7th)</li>
 
-      <li>@Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility} (10th)</li>
+      <li>@UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}
+      (10th)</li>
 
-      <li>@Compendium[pf1.spells.m84969gni5iu4bdt]{Lightning Bolt} (13th), </li>
+      <li>@UUID[Compendium.pf1.spells.m84969gni5iu4bdt]{Lightning Bolt} (13th),
+      </li>
 
-      <li>@Compendium[pf1.spells.vdh0yuzpjwhky6kr]{Poison} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.vdh0yuzpjwhky6kr]{Poison} (16th)</li>
 
       </ul>
   subType: classFeat

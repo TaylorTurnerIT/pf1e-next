@@ -33,10 +33,11 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.3ze0kso9hxff5u2f]{false
-      life}, except you gain temporary hit points equal to 2d10 + 1 point per
-      caster level (maximum +20). The effects of this spell do not stack with
-      those of <em>false life</em>.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.3ze0kso9hxff5u2f]{false life}, except you gain
+      temporary hit points equal to 2d10 + 1 point per caster level (maximum
+      +20). The effects of this spell do not stack with those of <em>false
+      life</em>.</p>
   learnedAt:
     class:
       alchemist: 4

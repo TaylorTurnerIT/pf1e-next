@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.2p6fzj5t03oivndd]{Command}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.2p6fzj5t03oivndd]{Command}</li>
 
-      <li>3rd—@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion}</li>
 
-      <li>6th—@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding} (devils
-      only)</li>
+      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
+      (devils only)</li>
 
       </ul>
   subType: classFeat

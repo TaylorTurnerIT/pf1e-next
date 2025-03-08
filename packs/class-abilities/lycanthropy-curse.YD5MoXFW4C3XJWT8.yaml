@@ -23,15 +23,15 @@ system:
       or bears); you gain a +4 bonus on Handle Animal checks with these
       creatures.</p>
 
-      <p>At 5th level, add @Compendium[pf1.spells.pg7dbmuuaksxhp3v]{Charm
+      <p>At 5th level, add @UUID[Compendium.pf1.spells.pg7dbmuuaksxhp3v]{Charm
       Animal} to your list of 1st-level oracle spells known and
-      @Compendium[pf1.spells.0324zq42g3fu4kko]{Animal Messenger} to your list of
-      2nd-level oracle spells known.</p>
+      @UUID[Compendium.pf1.spells.0324zq42g3fu4kko]{Animal Messenger} to your
+      list of 2nd-level oracle spells known.</p>
 
-      <p>At 10th level, add @Compendium[pf1.spells.tjdfluulncmqacc3]{Beast Shape
-      I} to your list of 3rd-level oracle spells known and
-      @Compendium[pf1.spells.774kmgcb7ygviht0]{Beast Shape II} to your list of
-      5th-level oracle spells known.</p>
+      <p>At 10th level, add @UUID[Compendium.pf1.spells.tjdfluulncmqacc3]{Beast
+      Shape I} to your list of 3rd-level oracle spells known and
+      @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{Beast Shape II} to your list
+      of 5th-level oracle spells known.</p>
 
       <p>At 15th level, you gain damage reduction 5/silver, and if you already
       have this type of damage reduction, it increases in value by 5 (to a

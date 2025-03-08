@@ -89,26 +89,27 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
       checks.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-Like
       Abilities (Su)</strong>: Drow Nobles can cast
-      @Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
-      @Compendium[pf1.spells.jdsvncnna6oy189a]{Deeper Darkness},
-      @Compendium[pf1.spells.bl71og1gklwncmt7]{Faerie Fire},
-      @Compendium[pf1.spells.68m9du7zw2di7ew6]{Feather Fall} and
-      @Compendium[pf1.spells.plou8h168bfn5hq6]{Levitate} each at will, and have
-      @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic} as a constant
-      spell-like ability. A drow noble can also cast
-      @Compendium[pf1.spells.21bxbzdaawjrnvyo]{divine favor},
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, and
-      @Compendium[pf1.spells.zqj5qzyl46af27v0]{suggestion} once per day each. In
-      some cases, a drow noble's spell-like abilities might vary, although the
-      level of a particular spell-like ability does not. A drow noble's caster
-      level for her spell-like abilities is equal to her character
-      level.</li></ul><h3>Offensive Racial Traits</h3><ul><li><strong>Poison
-      Use</strong>: Drow are skilled in the use of <em>poisons</em> and never
-      risk accidentally poisoning themselves.</li><li><strong>Weapon
-      Familiarity</strong>: Drow are proficient with the
-      @Compendium[pf1.weapons-and-ammo.BgTqaNqyS3tnLGAg]{Hand Crossbow},
-      @Compendium[pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{Rapier}, and
-      @Compendium[pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{Shortsword}.</li></ul><h3>Senses
+      @UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
+      @UUID[Compendium.pf1.spells.jdsvncnna6oy189a]{Deeper Darkness},
+      @UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire},
+      @UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]{Feather Fall} and
+      @UUID[Compendium.pf1.spells.plou8h168bfn5hq6]{Levitate} each at will, and
+      have @UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{Detect Magic} as a
+      constant spell-like ability. A drow noble can also cast
+      @UUID[Compendium.pf1.spells.21bxbzdaawjrnvyo]{divine favor},
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, and
+      @UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{suggestion} once per day
+      each. In some cases, a drow noble's spell-like abilities might vary,
+      although the level of a particular spell-like ability does not. A drow
+      noble's caster level for her spell-like abilities is equal to her
+      character level.</li></ul><h3>Offensive Racial
+      Traits</h3><ul><li><strong>Poison Use</strong>: Drow are skilled in the
+      use of <em>poisons</em> and never risk accidentally poisoning
+      themselves.</li><li><strong>Weapon Familiarity</strong>: Drow are
+      proficient with the
+      @UUID[Compendium.pf1.weapons-and-ammo.BgTqaNqyS3tnLGAg]{Hand Crossbow},
+      @UUID[Compendium.pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{Rapier}, and
+      @UUID[Compendium.pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{Shortsword}.</li></ul><h3>Senses
       Racial Traits</h3><ul><li><strong>Superior Darkvision</strong>: Drow have
       superior darkvision, allowing them to see perfectly in the dark up to 120
       feet.</li></ul><h3>Weakness Racial Traits</h3><ul><li><strong>Light

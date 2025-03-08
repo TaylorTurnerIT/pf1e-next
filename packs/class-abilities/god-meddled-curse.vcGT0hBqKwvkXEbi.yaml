@@ -83,7 +83,7 @@ system:
       <td>8-10</td>
 
       <td>You shrink by one size category for 1 round, as
-      @Compendium[pf1.spells.2y9e1l6zso9tdg0a]{Reduce Person}.</td>
+      @UUID[Compendium.pf1.spells.2y9e1l6zso9tdg0a]{Reduce Person}.</td>
 
       </tr>
 
@@ -92,7 +92,7 @@ system:
       <td>11-13</td>
 
       <td>You grow by one size category for 1 round, as
-      @Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person}.</td>
+      @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person}.</td>
 
       </tr>
 
@@ -127,7 +127,7 @@ system:
       <td>20</td>
 
       <td>You gain the benefits of
-      @Compendium[pf1.spells.s9amdo5398alb5p0]{Haste} for 1 round.</td>
+      @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste} for 1 round.</td>
 
       </tr>
 

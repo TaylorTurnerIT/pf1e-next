@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>At 15th level, you gain an immersive mindscape. This functions as a
-      permanent @Compendium[pf1.spells.c14tjrds5emxk417]{Create Mindscape,
+      permanent @UUID[Compendium.pf1.spells.c14tjrds5emxk417]{Create Mindscape,
       Greater} spell, except it must appear as a lost civilization, and you do
       not target any other creatures when the mindscape is created. You can open
       a conduit to your mindscape as a <em>standard action</em> at will (per the

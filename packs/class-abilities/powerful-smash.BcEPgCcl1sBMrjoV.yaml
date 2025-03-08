@@ -32,10 +32,11 @@ system:
   description:
     value: >-
       <p>As a standard action, the shaman can attack an enemy with an unarmed
-      strike as if she had the @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved
-      Unarmed Strike} feat. If the shaman hits a creature in this way, that
-      creature must succeed at a Fortitude save (DC = 10 + half the shaman’s
-      class level + her Charisma modifier) or be dazed for 1 round.</p>
+      strike as if she had the
+      @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike}
+      feat. If the shaman hits a creature in this way, that creature must
+      succeed at a Fortitude save (DC = 10 + half the shaman’s class level + her
+      Charisma modifier) or be dazed for 1 round.</p>
 
       <p>The shaman can use this ability a number of times per day equal to 3 +
       her Charisma modifier.</p>

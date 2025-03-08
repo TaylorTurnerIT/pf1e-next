@@ -27,8 +27,8 @@ system:
   description:
     value: >-
       <p>As a standard action, the shaman assumes the form, as
-      @Compendium[pf1.spells.br37848gchetel0q]{Beast Shape IV}, of one of the
-      following animals: <a
+      @UUID[Compendium.pf1.spells.br37848gchetel0q]{Beast Shape IV}, of one of
+      the following animals: <a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Bear%20(Cave%20Bear)">dire
       bear</a>, <a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Tiger%20(Smilodon)">dire

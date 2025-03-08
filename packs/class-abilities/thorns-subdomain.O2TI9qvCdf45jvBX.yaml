@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.6vx3lvbhp6h220wq]{Thorn Javelin}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.6vx3lvbhp6h220wq]{Thorn Javelin}</li>
 
-      <li>3rd— @Compendium[pf1.spells.b433azw2m5ov8pkq]{Thorny
+      <li>3rd— @UUID[Compendium.pf1.spells.b433azw2m5ov8pkq]{Thorny
       Entanglement}</li>
 
-      <li>4th—@Compendium[pf1.spells.818uuekrao87o57u]{Thorn Body}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.818uuekrao87o57u]{Thorn Body}</li>
 
       </ul>
   subType: classFeat

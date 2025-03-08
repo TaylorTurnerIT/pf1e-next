@@ -32,7 +32,7 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.t44p3oeq43jwcgwg]{Greater Polymorph}<em>,</em>
+      @UUID[Compendium.pf1.spells.t44p3oeq43jwcgwg]{Greater Polymorph}<em>,</em>
       except that it changes one object or creature into another. You can use
       this spell to transform all manner of objects and creatures into new
       forms-you aren't limited to transforming a living creature into another

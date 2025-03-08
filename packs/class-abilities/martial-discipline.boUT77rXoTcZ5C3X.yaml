@@ -13,7 +13,7 @@ system:
     value: >-
       <p>Through meditation and study of monastic forms of combat, you have
       learned a lethal form of unarmed combat. You gain
-      @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} as a
+      @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} as a
       bonus feat, even if you do not meet the prerequisites. You gain the
       unarmed strike damage of a monk of your oracle level. If you also have
       monk levels, those levels stack for the purpose of determining your

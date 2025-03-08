@@ -26,9 +26,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.sugdl20lzrng97wp]{Path
-      of Glory}, except as noted above, and a square provides 5 points of
-      healing instead of 1.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.sugdl20lzrng97wp]{Path of Glory}, except as
+      noted above, and a square provides 5 points of healing instead of 1.</p>
   learnedAt:
     class:
       bard: 4

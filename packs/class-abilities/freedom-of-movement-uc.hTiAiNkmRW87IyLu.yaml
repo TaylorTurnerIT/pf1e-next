@@ -26,7 +26,7 @@ system:
   description:
     value: >-
       <p>A monk with this ability can spend 1 ki point as a swift action to gain
-      the effects of @Compendium[pf1.spells.lvzq2mwkqmozolpl]{Freedom of
+      the effects of @UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom of
       Movement} for 1 round.</p>
 
       <p>The monk must be at least 8th level before selecting this ki power.</p>

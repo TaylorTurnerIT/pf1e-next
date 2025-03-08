@@ -70,7 +70,7 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
       checks.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-Like
       Ability (Sp)</strong>: Aasimars can use
-      @Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight} once per day as a
+      @UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight} once per day as a
       <em>spell-like ability</em> (<em>caster level</em> equal to the aasimar's
       class level).</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Aasimar have

@@ -54,7 +54,7 @@ system:
       not cause the firearm to explode, but it does destroy the air reservoir.
       An air repeater can fire 6 shots before the air reservoir is depleted. An
       air repeater comes with three air reservoirs. Replacing the air reservoir
-      requires 1 minute. The @Compendium[pf1.feats.11ClnanF4PdEPd9g]{Rapid
+      requires 1 minute. The @UUID[Compendium.pf1.feats.11ClnanF4PdEPd9g]{Rapid
       Reload} feat reduces this to a full-round action.</p>
   hands: 2
   hardness: 10

@@ -15,10 +15,10 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.zujht80bgjdk9cyb]{Align Weapon} (chaos or
-      evil only)</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align Weapon} (chaos
+      or evil only)</li>
 
-      <li>6th—@Compendium[pf1.spells.fijw9aq7ltt8w7j6]{Corrosive
+      <li>6th—@UUID[Compendium.pf1.spells.fijw9aq7ltt8w7j6]{Corrosive
       Consumption}</li>
 
       </ul>

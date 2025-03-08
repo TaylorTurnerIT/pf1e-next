@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p>You can transform an opponent into a harmless animal as if using
-      @Compendium[pf1.spells.t8ei2mrmqg7252vw]{Baleful Polymorph}. This
+      @UUID[Compendium.pf1.spells.t8ei2mrmqg7252vw]{Baleful Polymorph}. This
       transformation lasts 1 round per oracle level. Transforming another
       creature causes the first to immediately revert to normal.</p>
 

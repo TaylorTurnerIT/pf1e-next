@@ -19,17 +19,17 @@ system:
 
       <li>Aquadynamic Focus</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
+      <li>@UUID[Compendium.pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} (Fly)</li>
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} (Fly)</li>
 
       <li>Steam Spell</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 
@@ -37,14 +37,17 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push} (7th), </li>
-
-      <li>@Compendium[pf1.spells.7fvsn0gbv6ynlp63]{Slipstream} (10th), </li>
-
-      <li>@Compendium[pf1.spells.478jgozgfbt20u0q]{Hydraulic Torrent} (13th),
+      <li>@UUID[Compendium.pf1.spells.ohy0ty2dawfaaqwd]{Hydraulic Push} (7th),
       </li>
 
-      <li>@Compendium[pf1.spells.7yf67b7y4byj96w7]{Control Water} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.7fvsn0gbv6ynlp63]{Slipstream} (10th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.478jgozgfbt20u0q]{Hydraulic Torrent}
+      (13th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.7yf67b7y4byj96w7]{Control Water}
+      (16th)</li>
 
       </ul>
   subType: classFeat

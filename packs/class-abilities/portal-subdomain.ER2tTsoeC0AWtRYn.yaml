@@ -15,13 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.jve8s6ut5yp4hht3]{Open And Shut}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.jve8s6ut5yp4hht3]{Open And Shut}</li>
 
-      <li>2nd—@Compendium[pf1.spells.2o9tacbz7tbrlhvv]{Knock}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.2o9tacbz7tbrlhvv]{Knock}</li>
 
-      <li>3rd—@Compendium[pf1.spells.v1nropy1tvj0476l]{Urban Step}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.v1nropy1tvj0476l]{Urban Step}</li>
 
-      <li>9th—@Compendium[pf1.spells.if867t28tu6zxaei]{Teleportation
+      <li>9th—@UUID[Compendium.pf1.spells.if867t28tu6zxaei]{Teleportation
       Circle}</li>
 
       </ul>

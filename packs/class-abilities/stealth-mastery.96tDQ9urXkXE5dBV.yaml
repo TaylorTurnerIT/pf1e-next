@@ -11,8 +11,8 @@ system:
       - Oracle
   description:
     value: >-
-      <p>You gain @Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} with the
-      Stealth skill.</p>
+      <p>You gain @UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} with
+      the Stealth skill.</p>
 
       <p>At 8th level, you gain Signature Skill with the Stealth skill, even if
       you don’t meet the feat’s prerequisites.</p>

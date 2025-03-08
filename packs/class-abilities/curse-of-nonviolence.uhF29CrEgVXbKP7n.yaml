@@ -34,11 +34,11 @@ system:
       If another creature takes hostile action against the cursed creature, the
       cursed creature can act normally in regard to that creature
       only.</p><p>This is an abjuration effect.</p><p>The curse is permanent but
-      can be removed with a @Compendium[pf1.spells.myg2b9ww43nnlbr2]{Break
-      Enchantment}, @Compendium[pf1.spells.suel7sgnztenv551]{Miracle}, or
-      @Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} spell.</p><p>Whether or not
-      the save is successful, a creature cannot be the target of this hex again
-      for 1 day.</p>
+      can be removed with a @UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{Break
+      Enchantment}, @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}, or
+      @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} spell.</p><p>Whether
+      or not the save is successful, a creature cannot be the target of this hex
+      again for 1 day.</p>
   subType: classFeat
   tags:
     - Grand Hex

@@ -16,19 +16,20 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.BkKYCzEGNTzZRiTz]{Fleet}</li>
+      <li>@UUID[Compendium.pf1.feats.BkKYCzEGNTzZRiTz]{Fleet}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike}</li>
+      <li>@UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed
+      Strike}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
+      <li>@UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
 
       </ul>
 
@@ -36,13 +37,15 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} (7th), </li>
+      <li>@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} (7th),
+      </li>
 
-      <li>@Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self} (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly} (13th), </li>
+      <li>@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly} (13th), </li>
 
-      <li>@Compendium[pf1.spells.knyako6zopc1chrv]{Stoneskin} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin} (16th)</li>
 
       </ul>
   subType: classFeat

@@ -17,8 +17,9 @@ system:
       older than 1 hour) from a creature of your own race, you gain a +1 morale
       bonus on all saving throws for 24 hours.</p>
 
-      <p>At 5th level, you add @Compendium[pf1.spells.5u43heihlrtuc58y]{Ghoul
-      Touch} to your list of 2nd-level oracle spells known.</p>
+      <p>At 5th level, you add
+      @UUID[Compendium.pf1.spells.5u43heihlrtuc58y]{Ghoul Touch} to your list of
+      2nd-level oracle spells known.</p>
 
       <p>At 10th level, you become immune to paralysis and disease.</p>
 

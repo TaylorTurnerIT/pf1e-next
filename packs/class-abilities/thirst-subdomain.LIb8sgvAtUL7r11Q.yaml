@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>3rd—@Compendium[pf1.spells.ds011sdiv3d8c86w]{Cup Of Dust}</li>
-      <li>9th—@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.ds011sdiv3d8c86w]{Cup Of Dust}</li>
+      <li>9th—@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}</li>
       </ul>
   subType: classFeat
 type: feat

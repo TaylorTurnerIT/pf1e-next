@@ -21,11 +21,12 @@ system:
 
       <ul>
 
-      <li>4th—@Compendium[pf1.spells.pa6mgkl4caihdrhm]{Giant Vermin}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.pa6mgkl4caihdrhm]{Giant Vermin}</li>
 
-      <li>5th—@Compendium[pf1.spells.j8fufy7sr3bty5du]{Vermin Shape II}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.j8fufy7sr3bty5du]{Vermin Shape
+      II}</li>
 
-      <li>8th—@Compendium[pf1.spells.lnpyf5gwn8m21y02]{Summon Nature's Ally
+      <li>8th—@UUID[Compendium.pf1.spells.lnpyf5gwn8m21y02]{Summon Nature's Ally
       VIII} (1d3 goliath stag beetles; Pathfinder RPG Bestiary 2 44)</li>
 
       </ul>

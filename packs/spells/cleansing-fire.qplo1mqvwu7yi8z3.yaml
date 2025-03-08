@@ -38,8 +38,8 @@ system:
       takes damage as if it passed through the ring.</p><p>The ring of flames
       attempts to dispel all ongoing spell effects with the evil descriptor
       within it, targeting each spell effect once per round as per
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}. Any attempt to
-      cast a spell with the evil descriptor inside the ring of flames is
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}. Any attempt
+      to cast a spell with the evil descriptor inside the ring of flames is
       targeted by a <em>dispel magic</em> affect that attempts to counterspell
       the <em>evil</em> spell.</p>
   descriptors:

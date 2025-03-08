@@ -22,7 +22,7 @@ system:
       of that level to prepare the spell. For example, a wizard with
       <em>evocation</em> as an opposition school must expend two of his
       available 3rd-level spell slots to prepare a
-      @Compendium[pf1.spells.6oq1wcryviik9ice]{Fireball}. In addition, a
+      @UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}. In addition, a
       specialist takes a –4 penalty on any <em>skill checks</em> made when
       crafting a magic item that has a spell from one of his opposition schools
       as a prerequisite. A <em>universalist</em> wizard can prepare spells from

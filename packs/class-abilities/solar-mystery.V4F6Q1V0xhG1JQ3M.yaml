@@ -21,24 +21,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.bl71og1gklwncmt7]{Faerie Fire} (2nd), </li>
-
-      <li>@Compendium[pf1.spells.lzos34s87qsc620l]{Flaming Sphere} (4th), </li>
-
-      <li>@Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight} (6th), </li>
-
-      <li>@Compendium[pf1.spells.ojwg1ki98tq8xyh9]{Dimension Door} (8th), </li>
-
-      <li>@Compendium[pf1.spells.evoz9r9n186nsjf0]{Planar Adaptation}n (10th),
+      <li>@UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire} (2nd),
       </li>
 
-      <li>@Compendium[pf1.spells.nk37t5em8q4v1djs]{Sirocco} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.lzos34s87qsc620l]{Flaming Sphere} (4th),
+      </li>
 
-      <li>@Compendium[pf1.spells.vax8ojz8g3oovwzu]{Sunbeam} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight} (6th), </li>
 
-      <li>@Compendium[pf1.spells.j2mwv9wfxhqch10g]{Sunburst} (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension Door} (8th),
+      </li>
 
-      <li>@Compendium[pf1.spells.lxxliyxfw9uvbxmt]{Prismatic Sphere}
+      <li>@UUID[Compendium.pf1.spells.evoz9r9n186nsjf0]{Planar Adaptation}n
+      (10th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.nk37t5em8q4v1djs]{Sirocco} (12th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.vax8ojz8g3oovwzu]{Sunbeam} (14th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]{Sunburst} (16th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]{Prismatic Sphere}
       (18th).</li>
 
       </ul>

@@ -12,24 +12,27 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.879sdozw7ca7ci9k]{Stone Fist}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.879sdozw7ca7ci9k]{Stone Fist}</li>
 
-      <li>4th — @Compendium[pf1.spells.gqtg9ruv8kkd0knf]{Stone Call}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.gqtg9ruv8kkd0knf]{Stone Call}</li>
 
-      <li>6th — @Compendium[pf1.spells.g1evszmk8wfgnsv5]{Stone Shape}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone Shape}</li>
 
-      <li>8th — @Compendium[pf1.spells.hfyycpn0wdimx1n9]{Spike Stones}</li>
+      <li>8th — @UUID[Compendium.pf1.spells.hfyycpn0wdimx1n9]{Spike Stones}</li>
 
-      <li>10th — @Compendium[pf1.spells.l83djt5019ujasjh]{Wall Of Stone}</li>
-
-      <li>12th — @Compendium[pf1.spells.361rc74674l3zt9a]{Flesh to Stone}</li>
-
-      <li>14th — @Compendium[pf1.spells.wgm8mm1za909pwch]{Stone Tell}</li>
-
-      <li>16th — @Compendium[pf1.spells.oeemcnfjod9zd7my]{Repel Metal or
+      <li>10th — @UUID[Compendium.pf1.spells.l83djt5019ujasjh]{Wall Of
       Stone}</li>
 
-      <li>18th — @Compendium[pf1.spells.o8jhvddxgunzx94i]{Clashing Rocks}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.361rc74674l3zt9a]{Flesh to
+      Stone}</li>
+
+      <li>14th — @UUID[Compendium.pf1.spells.wgm8mm1za909pwch]{Stone Tell}</li>
+
+      <li>16th — @UUID[Compendium.pf1.spells.oeemcnfjod9zd7my]{Repel Metal or
+      Stone}</li>
+
+      <li>18th — @UUID[Compendium.pf1.spells.o8jhvddxgunzx94i]{Clashing
+      Rocks}</li>
 
       </ul>
   subType: classFeat

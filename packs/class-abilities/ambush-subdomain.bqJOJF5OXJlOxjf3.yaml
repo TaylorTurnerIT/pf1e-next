@@ -19,11 +19,11 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.nee6cxpoekp3aklq]{Alarm}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.nee6cxpoekp3aklq]{Alarm}</li>
 
-      <li>5th—@Compendium[pf1.spells.7c0l64pfdkgl7j5y]{Illusory Wall}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.7c0l64pfdkgl7j5y]{Illusory Wall}</li>
 
-      <li>6th—@Compendium[pf1.spells.fxwycv6d7xwzua4t]{Veil}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil}</li>
 
       </ul>
   subType: classFeat

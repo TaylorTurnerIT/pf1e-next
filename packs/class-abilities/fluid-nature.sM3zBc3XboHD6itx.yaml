@@ -24,9 +24,9 @@ system:
       confirm a critical hit against you has a –4 penalty on its confirmation
       roll.</p>
 
-      <p>At 5th level, you gain @Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}
-      as a bonus feat. You do not need to meet the prerequisite to gain this
-      feat.</p>
+      <p>At 5th level, you gain
+      @UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge} as a bonus feat. You
+      do not need to meet the prerequisite to gain this feat.</p>
   subType: classFeat
   tags:
     - Revelation

@@ -10,13 +10,21 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.moftgchcn1d0p2t0]{Detect Secret Doors}</li>
-      <li>2nd—@Compendium[pf1.spells.nokru6mxk9p3r513]{See Invisibility}</li>
-      <li>3rd—@Compendium[pf1.spells.u5rbvasnr78ifrp7]{Banish Seeming}</li>
-      <li>5th—@Compendium[pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.moftgchcn1d0p2t0]{Detect Secret
+      Doors}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See
+      Invisibility}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.u5rbvasnr78ifrp7]{Banish Seeming}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}</li>
+
       </ul>
   subType: classFeat
 type: feat

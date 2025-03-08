@@ -31,9 +31,10 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.mgliu7tgbwazm3w1]{Interrogation}, except you may
-      ask one question per caster level and the spell deals damage equal to 1d8
-      points plus your Wisdom bonus if the target doesn't answer a question.</p>
+      @UUID[Compendium.pf1.spells.mgliu7tgbwazm3w1]{Interrogation}, except you
+      may ask one question per caster level and the spell deals damage equal to
+      1d8 points plus your Wisdom bonus if the target doesn't answer a
+      question.</p>
   descriptors:
     - evil
     - pain

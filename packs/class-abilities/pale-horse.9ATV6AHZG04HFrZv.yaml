@@ -23,7 +23,7 @@ system:
       - Oracle
   description:
     value: >-
-      <p>You can summon a @Compendium[pf1.spells.zpwd0f19q1lm04p3]{Phantom
+      <p>You can summon a @UUID[Compendium.pf1.spells.zpwd0f19q1lm04p3]{Phantom
       Steed}, as the spell, to serve you for a number of hours per day equal to
       your oracle level. This duration does not need to be consecutive, but it
       must be spent in 1-hour increments.</p><p>You must be at least 5th level

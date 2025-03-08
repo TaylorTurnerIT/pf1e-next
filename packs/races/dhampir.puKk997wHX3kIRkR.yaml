@@ -79,9 +79,9 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
       checks.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-Like
       Abilities (Su)</strong>: A dhampir can use
-      @Compendium[pf1.spells.aa0w7tk852iqn3ni]{Detect Undead} three times per
-      day as a <em>spell-like ability</em>. The <em>caster level</em> for this
-      ability equals the dhampir's class level.</li></ul><h3>Senses Racial
+      @UUID[Compendium.pf1.spells.aa0w7tk852iqn3ni]{Detect Undead} three times
+      per day as a <em>spell-like ability</em>. The <em>caster level</em> for
+      this ability equals the dhampir's class level.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Dhampir see perfectly in
       the dark up to 60 feet.</li><li><strong>Low-light vision</strong>: In
       addition to their ability to see perfectly in the dark up to 60 ft,
@@ -90,7 +90,7 @@ system:
       Traits</h3><ul><li><strong>Light Sensitivity</strong>: Dhampirs are
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0]{dazzled}
       in areas of bright sunlight or within the radius of a
-      @Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight}
+      @UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight}
       spell.</li></ul><h3>Other Racial Traits</h3><ul><li><strong>Negative
       Energy Affinity</strong>: Though a living creature, a dhampir reacts to
       positive and negative energy as if it were undead—positive energy harms

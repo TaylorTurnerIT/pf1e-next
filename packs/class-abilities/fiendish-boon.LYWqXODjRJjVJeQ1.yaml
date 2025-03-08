@@ -41,14 +41,14 @@ system:
       first. During this 30-day period, the antipaladin takes a –1 penalty on
       attack and weapon damage rolls.</p><p>The second type of bond allows an
       antipaladin to gain the service of a fiendish servant. This functions as
-      @Compendium[pf1.spells.1zmn8vqy3s5l9kiv]{Summon Monster III}, except the
-      duration is permanent and the antipaladin can only gain the service of a
-      single creature and that creature must either have the chaotic and evil
+      @UUID[Compendium.pf1.spells.1zmn8vqy3s5l9kiv]{Summon Monster III}, except
+      the duration is permanent and the antipaladin can only gain the service of
+      a single creature and that creature must either have the chaotic and evil
       subtypes or it must be a fiendish animal. Once selected, the choice is
       set, but it may be changed whenever the antipaladin gains a level. Upon
       reaching 7th level, and every two levels thereafter, the level of the
       <em>summon monster</em> spell increases by one, to a maximum of
-      @Compendium[pf1.spells.mi52crelhwuy6bmp]{Summon Monster IX} at 17th
+      @UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]{Summon Monster IX} at 17th
       level.</p><p>Once per day, as a full-round action, an antipaladin may
       magically call his servant to his side. This ability is the equivalent of
       a spell of a level equal to one-third the antipaladin's level. The servant

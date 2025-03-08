@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>You can change your appearance at will, as
-      @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} with a caster
+      @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} with a caster
       level equal to your oracle level.</p>
 
       <p>At 7th level, you can choose to actually transform, which works the
@@ -24,7 +24,7 @@ system:
 
       <p>At 15th level, when you use this ability as a polymorph effect, you can
       gain the size bonus to your ability scores and additional racial abilities
-      as if using @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self}.</p>
+      as if using @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}.</p>
   sources:
     - id: PZO1134
       pages: '69'

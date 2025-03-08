@@ -15,27 +15,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.eu2xv8klucttzqmd]{Acid Splash},</li>
+      <li>@UUID[Compendium.pf1.spells.eu2xv8klucttzqmd]{Acid Splash},</li>
 
-      <li>@Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},</li>
+      <li>@UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},</li>
 
-      <li>@Compendium[pf1.spells.hk3xhc08blqzniv0]{Daze},</li>
+      <li>@UUID[Compendium.pf1.spells.hk3xhc08blqzniv0]{Daze},</li>
 
-      <li>@Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic},</li>
+      <li>@UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{Detect Magic},</li>
 
-      <li>@Compendium[pf1.spells.eg67vvykmv9c6j7h]{Flare},</li>
+      <li>@UUID[Compendium.pf1.spells.eg67vvykmv9c6j7h]{Flare},</li>
 
-      <li>@Compendium[pf1.spells.mtxqp85izkb20djq]{Ghost Sound},</li>
+      <li>@UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{Ghost Sound},</li>
 
-      <li>@Compendium[pf1.spells.ip9onjfp6nf1vlv9]{Light},</li>
+      <li>@UUID[Compendium.pf1.spells.ip9onjfp6nf1vlv9]{Light},</li>
 
-      <li>@Compendium[pf1.spells.p8lm7khq3ynyif21]{Mage Hand},</li>
+      <li>@UUID[Compendium.pf1.spells.p8lm7khq3ynyif21]{Mage Hand},</li>
 
-      <li>@Compendium[pf1.spells.n879x6fw79jiofew]{Ray of Frost},</li>
+      <li>@UUID[Compendium.pf1.spells.n879x6fw79jiofew]{Ray of Frost},</li>
 
-      <li>@Compendium[pf1.spells.fipqx43u5blpjsvo]{Stabilize}, or</li>
+      <li>@UUID[Compendium.pf1.spells.fipqx43u5blpjsvo]{Stabilize}, or</li>
 
-      <li>@Compendium[pf1.spells.t1w2zq5fx7mislq8]{Touch of Fatigue}.</li>
+      <li>@UUID[Compendium.pf1.spells.t1w2zq5fx7mislq8]{Touch of Fatigue}.</li>
 
       </ul>
 

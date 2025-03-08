@@ -17,25 +17,25 @@ system:
       drives you along the path of good, your fate (and alignment) is your own
       to determine.</em></p><p><strong>Class Skill:</strong>
       Heal.</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.wa0zb2pncesmm9lz]{Bless}
-      (3rd)</li><li>@Compendium[pf1.spells.tkjnm3lw7ni82tag]{Resist Energy}
-      (5th)</li><li>@Compendium[pf1.spells.1i8b1v3dngkxj6jp]{Magic Circle
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless}
+      (3rd)</li><li>@UUID[Compendium.pf1.spells.tkjnm3lw7ni82tag]{Resist Energy}
+      (5th)</li><li>@UUID[Compendium.pf1.spells.1i8b1v3dngkxj6jp]{Magic Circle
       against Evil}
-      (7th)</li><li>@Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove Curse}
-      (9th)</li><li>@Compendium[pf1.spells.gmugktarbieojt59]{Flame Strike}
-      (11th)</li><li>@Compendium[pf1.spells.e5kw4dwf9qwty6tl]{Dispel Magic,
+      (7th)</li><li>@UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove Curse}
+      (9th)</li><li>@UUID[Compendium.pf1.spells.gmugktarbieojt59]{Flame Strike}
+      (11th)</li><li>@UUID[Compendium.pf1.spells.e5kw4dwf9qwty6tl]{Dispel Magic,
       Greater}
-      (13th)</li><li>@Compendium[pf1.spells.trl849bibbe760xo]{Banishment}
-      (15th)</li><li>@Compendium[pf1.spells.j2mwv9wfxhqch10g]{Sunburst}
-      (17th)</li><li>@Compendium[pf1.spells.ursm11405zobemi3]{Gate}
+      (13th)</li><li>@UUID[Compendium.pf1.spells.trl849bibbe760xo]{Banishment}
+      (15th)</li><li>@UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]{Sunburst}
+      (17th)</li><li>@UUID[Compendium.pf1.spells.ursm11405zobemi3]{Gate}
       (19th)</li></ul><p><strong>Bonus
-      Feats:</strong></p><ul><li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li><li>@Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend
-      Spell}</li><li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron
-      Will}</li><li>@Compendium[pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li><li>@Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted
-      Combat}</li><li>@Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By
-      Attack}</li><li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      Feats:</strong></p><ul><li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li><li>@UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend
+      Spell}</li><li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron
+      Will}</li><li>@UUID[Compendium.pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li><li>@UUID[Compendium.pf1.feats.0spsP9ylE3goD3jc]{Mounted
+      Combat}</li><li>@UUID[Compendium.pf1.feats.liPAO5urMI9chctT]{Ride-By
+      Attack}</li><li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em>
-      [religion])</li><li>@Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon
+      [religion])</li><li>@UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon
       Finesse}</li></ul><p><strong>Bloodline Arcana:</strong> Whenever you cast
       a spell of the <em>summoning</em> subschool, the creatures summoned gain
       <em>DR</em>/evil equal to 1/2 your sorcerer level (minimum 1). This does

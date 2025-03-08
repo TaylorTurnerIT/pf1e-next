@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.tjog6bufg5b08lvq]{Charm Person}</li>
-      <li>5th— @Compendium[pf1.spells.q070n0zoq3zojpas]{Dominate Person}</li>
-      <li>8th—@Compendium[pf1.spells.gb7pxobi1za67p7g]{Binding}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.tjog6bufg5b08lvq]{Charm Person}</li>
+
+      <li>5th— @UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate
+      Person}</li>
+
+      <li>8th—@UUID[Compendium.pf1.spells.gb7pxobi1za67p7g]{Binding}</li>
+
       </ul>
   subType: classFeat
 type: feat

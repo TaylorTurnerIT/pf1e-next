@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.5nr9o7o0it6ewf17]{Hideous Laughter}</li>
-      <li>4th—@Compendium[pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li>
-      <li>6th—@Compendium[pf1.spells.pzwe3gxjz8gthyaj]{Cloak of Dreams}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.5nr9o7o0it6ewf17]{Hideous
+      Laughter}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.pzwe3gxjz8gthyaj]{Cloak of
+      Dreams}</li>
+
       </ul>
   subType: classFeat
 type: feat

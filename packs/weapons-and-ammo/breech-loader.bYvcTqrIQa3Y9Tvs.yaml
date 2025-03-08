@@ -52,8 +52,8 @@ system:
       <p>This double-barreled pistol variant has its barrel attached to its
       stock by a hinge, enabling ammunition to be loaded quickly and easily.
       Reloading a breech-loader is a standard action that reloads both barrels;
-      the @Compendium[pf1.feats.11ClnanF4PdEPd9g]{Rapid Reload} feat reduces
-      this to a move action.</p>
+      the @UUID[Compendium.pf1.feats.11ClnanF4PdEPd9g]{Rapid Reload} feat
+      reduces this to a move action.</p>
   hardness: 10
   hp:
     base: 10

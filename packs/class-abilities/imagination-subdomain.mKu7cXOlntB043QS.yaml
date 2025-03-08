@@ -13,10 +13,10 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>1st—@Compendium[pf1.spells.kq916lznxo0ig68v]{Silent Image}</li>
-      <li>2nd—@Compendium[pf1.spells.27o3msobhyghmfid]{Minor Image}</li>
-      <li>3rd—@Compendium[pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
-      <li>5th—@Compendium[pf1.spells.ifcnx1yyw6e7ousm]{Dream}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.kq916lznxo0ig68v]{Silent Image}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.27o3msobhyghmfid]{Minor Image}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.ifcnx1yyw6e7ousm]{Dream}</li>
       </ul>
   subType: classFeat
 type: feat

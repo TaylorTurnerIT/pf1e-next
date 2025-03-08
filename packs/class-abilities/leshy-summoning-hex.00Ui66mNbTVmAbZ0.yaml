@@ -24,11 +24,11 @@ system:
       leshys</a>, and <a
       href="https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Lotus%20Leshy">lotus
       leshys</a> to the list of creatures she can summon with
-      @Compendium[pf1.spells.kyo0kwhw2jhuztju]{Summon Monster I},
-      @Compendium[pf1.spells.26vm5jhjkxpq1xm3]{Summon Monster II},
-      @Compendium[pf1.spells.1zmn8vqy3s5l9kiv]{Summon Monster III},
-      @Compendium[pf1.spells.aqri3zf6mzgd4di6]{Summon Monster IV}, and
-      @Compendium[pf1.spells.hd7ukybisvv7j5r6]{Summon Monster V},
+      @UUID[Compendium.pf1.spells.kyo0kwhw2jhuztju]{Summon Monster I},
+      @UUID[Compendium.pf1.spells.26vm5jhjkxpq1xm3]{Summon Monster II},
+      @UUID[Compendium.pf1.spells.1zmn8vqy3s5l9kiv]{Summon Monster III},
+      @UUID[Compendium.pf1.spells.aqri3zf6mzgd4di6]{Summon Monster IV}, and
+      @UUID[Compendium.pf1.spells.hd7ukybisvv7j5r6]{Summon Monster V},
       respectively.</p>
   subType: classFeat
   tags:

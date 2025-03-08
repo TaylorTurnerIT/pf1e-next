@@ -49,8 +49,8 @@ system:
       1 point of Dexterity or Charisma damage. A good-aligned divine spellcaster
       who suffers from this curse suffers a -4 penalty on all concentration
       checks. This is a curse effect, but the effect can also be instantly
-      removed with a @Compendium[pf1.spells.sg3eq6xpsum65fgm]{dispel evil} or
-      @Compendium[pf1.spells.qr6qcx8zqum6jhc4]{atonement} spell.</p>
+      removed with a @UUID[Compendium.pf1.spells.sg3eq6xpsum65fgm]{dispel evil}
+      or @UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]{atonement} spell.</p>
   descriptors:
     - chaotic
     - curse

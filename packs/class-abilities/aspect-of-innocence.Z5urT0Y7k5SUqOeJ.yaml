@@ -28,8 +28,8 @@ system:
     value: >-
       <p>An arcanist can expend 1 point from her arcane reservoir as an
       immediate action to gain the benefits of
-      @Compendium[pf1.spells.4w51afqi5d9t8nl4]{Innocence}, with a caster level
-      equal to her arcanist level.</p>
+      @UUID[Compendium.pf1.spells.4w51afqi5d9t8nl4]{Innocence}, with a caster
+      level equal to her arcanist level.</p>
   subType: classFeat
   tags:
     - Arcanist Exploit

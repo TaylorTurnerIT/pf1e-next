@@ -26,8 +26,9 @@ system:
       treated as if they had the ghost touch magic weapon special ability.</p>
 
       <p>At 13th level, the spiritualist can take a standard action to become
-      invisible (as the @Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility}
-      spell) the start of her next turn.</p>
+      invisible (as the
+      @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility} spell) the
+      start of her next turn.</p>
 
       <p>At 18th level, the spiritualist gains the incorporeal subtype and a fly
       speed of 30 feet (good) while using this form of bonded manifestation.</p>

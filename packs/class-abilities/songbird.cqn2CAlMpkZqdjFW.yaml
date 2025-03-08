@@ -12,8 +12,8 @@ system:
   description:
     value: >-
       <p>The vigilante gains the use of
-      @Compendium[pf1.spells.0324zq42g3fu4kko]{Animal Messenger} once per day as
-      a spell-like ability, with a caster level equal to his character level. He
-      also gains Handle Animal as a class skill.</p>
+      @UUID[Compendium.pf1.spells.0324zq42g3fu4kko]{Animal Messenger} once per
+      day as a spell-like ability, with a caster level equal to his character
+      level. He also gains Handle Animal as a class skill.</p>
   subType: classFeat
 type: feat

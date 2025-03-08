@@ -13,8 +13,8 @@ system:
     value: >-
       <p>You and your eidolon share an empathic connection while you ride it.
       You gain a bonus on Ride checks equal to one-half your summoner level and
-      you also gain @Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat} as a
-      bonus feat when mounted on your eidolon.</p>
+      you also gain @UUID[Compendium.pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat}
+      as a bonus feat when mounted on your eidolon.</p>
 
       <p>The eidolon must possess the mount evolution to take this
       evolution.</p>

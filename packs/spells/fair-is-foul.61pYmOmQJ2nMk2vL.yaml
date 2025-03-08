@@ -33,13 +33,13 @@ system:
     value: >-
       <p>You curse the target with a disfiguring or painful mutation. The target
       gains one random deformity from the
-      @Compendium[pf1.roll-tables.Vm8ccE6qchTx2Trn]{Arcane Malignancies} table.
-      The curse bestowed by this spell cannot be dispelled but can be removed
-      with a @Compendium[pf1.spells.myg2b9ww43nnlbr2]{Break Enchantment},
-      @Compendium[pf1.spells.s2p7a4biy7bl4ks2]{Limited Wish},
-      @Compendium[pf1.spells.suel7sgnztenv551]{Miracle},
-      @Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove Curse}, or
-      @Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} spell.</p>
+      @UUID[Compendium.pf1.roll-tables.Vm8ccE6qchTx2Trn]{Arcane Malignancies}
+      table. The curse bestowed by this spell cannot be dispelled but can be
+      removed with a @UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{Break
+      Enchantment}, @UUID[Compendium.pf1.spells.s2p7a4biy7bl4ks2]{Limited Wish},
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle},
+      @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove Curse}, or
+      @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} spell.</p>
   descriptors:
     - curse
   learnedAt:

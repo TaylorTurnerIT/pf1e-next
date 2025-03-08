@@ -23,26 +23,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.6ux76jy9wbi88br0]{Moment of Greatness}
+      <li>@UUID[Compendium.pf1.spells.6ux76jy9wbi88br0]{Moment of Greatness}
       (3rd)</li>
 
-      <li>@Compendium[pf1.spells.d4oubr5bdoo8w1ev]{Eagle's Splendor} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.d4oubr5bdoo8w1ev]{Eagle's Splendor}
+      (5th)</li>
 
-      <li>@Compendium[pf1.spells.vqfrp8t0c1lw1jna]{Heroism} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism} (7th)</li>
 
-      <li>@Compendium[pf1.spells.w2yf0ksu14e91uae]{Threefold Aspect} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.w2yf0ksu14e91uae]{Threefold Aspect}
+      (9th)</li>
 
-      <li>@Compendium[pf1.spells.l1zl69j95ad7l9dn]{Command, Greater} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.l1zl69j95ad7l9dn]{Command, Greater}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.5w1zrztwbvd6xkgj]{Repulsion} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]{Repulsion} (13th)</li>
 
-      <li>@Compendium[pf1.spells.eqrqv2ofspk574d3]{Age Resistance, Greater}
+      <li>@UUID[Compendium.pf1.spells.eqrqv2ofspk574d3]{Age Resistance, Greater}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.wyyqladj16hv7nny]{Prediction of Failure}
+      <li>@UUID[Compendium.pf1.spells.wyyqladj16hv7nny]{Prediction of Failure}
       (17th)</li>
 
-      <li>@Compendium[pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming Presence}
+      <li>@UUID[Compendium.pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming Presence}
       (19th)</li>
 
       </ul>
@@ -51,21 +54,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
+      <li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}, </li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}, </li>
 
       <li><em>Heroic Defiance</em>, </li>
 
       <li><em>Heroic Recovery</em></li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}, </li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative},
+      </li>
 
       <li><em>Lingering Spell</em></li>
 
-      <li>@Compendium[pf1.feats.CLSsMyNmdcNAOUKC]{Magical Aptitude}</li>
+      <li>@UUID[Compendium.pf1.feats.CLSsMyNmdcNAOUKC]{Magical Aptitude}</li>
 
-      <li>@Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
+      <li>@UUID[Compendium.pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
 
       </ul>
 

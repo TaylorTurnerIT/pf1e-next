@@ -16,10 +16,10 @@ system:
       <p>At 5th level, you gain channel resistance +4.</p>
 
       <p>At 10th level, you add
-      @Compendium[pf1.spells.3efy1ico48ccrzni]{Vampiric Touch} to your list of
-      3rd-level oracle spells known and
-      @Compendium[pf1.spells.joj6h1croepb9itx]{Undead Anatomy II} to your list
-      of 5th-level oracle spells known.</p>
+      @UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch} to your list
+      of 3rd-level oracle spells known and
+      @UUID[Compendium.pf1.spells.joj6h1croepb9itx]{Undead Anatomy II} to your
+      list of 5th-level oracle spells known.</p>
 
       <p>At 15th level, you gain damage reduction 5/magic.</p>
   subType: classFeat

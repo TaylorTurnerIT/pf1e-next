@@ -33,18 +33,18 @@ system:
       conditions, even in absolute darkness and magic darkness. You can use this
       ability for a number of rounds per day equal to 1/2 your cleric level.
       These rounds do not need to be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@Compendium[pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
+      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}
       (only to cause
-      blindness)</li><li>3rd—@Compendium[pf1.spells.jdsvncnna6oy189a]{Deeper
-      Darkness}</li><li>4th—@Compendium[pf1.spells.ed7fvzc2p4m6n7a2]{Shadow
-      Conjuration}</li><li>5th—@Compendium[pf1.spells.hd7ukybisvv7j5r6]{Summon
+      blindness)</li><li>3rd—@UUID[Compendium.pf1.spells.jdsvncnna6oy189a]{Deeper
+      Darkness}</li><li>4th—@UUID[Compendium.pf1.spells.ed7fvzc2p4m6n7a2]{Shadow
+      Conjuration}</li><li>5th—@UUID[Compendium.pf1.spells.hd7ukybisvv7j5r6]{Summon
       Monster V} (summons 1d3
-      shadows)</li><li>6th—@Compendium[pf1.spells.btoow6tyv39443gh]{Shadow
-      Walk}</li><li>7th—@Compendium[pf1.spells.gado7zyg5knc83ir]{Power Word
-      Blind}</li><li>8th—@Compendium[pf1.spells.967ur7a9xepd704y]{Shadow
+      shadows)</li><li>6th—@UUID[Compendium.pf1.spells.btoow6tyv39443gh]{Shadow
+      Walk}</li><li>7th—@UUID[Compendium.pf1.spells.gado7zyg5knc83ir]{Power Word
+      Blind}</li><li>8th—@UUID[Compendium.pf1.spells.967ur7a9xepd704y]{Shadow
       Evocation,
-      Greater}</li><li>9th—@Compendium[pf1.spells.xxaycxbdsmalf5ov]{Shades}</li></ul>
+      Greater}</li><li>9th—@UUID[Compendium.pf1.spells.xxaycxbdsmalf5ov]{Shades}</li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.pmAO1Sni8xx71pLF

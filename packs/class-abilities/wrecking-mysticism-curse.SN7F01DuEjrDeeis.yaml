@@ -18,14 +18,15 @@ system:
       changed. You cannot replace a bonus spell granted to you by an oracle
       archetype with Magical Tail, even if it replaces a mystery spell.</p>
 
-      <p>At 5th level, add @Compendium[pf1.spells.27o3msobhyghmfid]{Minor Image}
-      and @Compendium[pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism} to your list
+      <p>At 5th level, add @UUID[Compendium.pf1.spells.27o3msobhyghmfid]{Minor
+      Image} and @UUID[Compendium.pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism} to
+      your list of spells known.</p>
+
+      <p>At 10th level, add @UUID[Compendium.pf1.spells.8ai7fslz4zu8xe9s]{Magic
+      Jar} to your list of spells known.</p>
+
+      <p>At 15th level, add
+      @UUID[Compendium.pf1.spells.0w3hvcp3gb2bhtv5]{Project Image} to your list
       of spells known.</p>
-
-      <p>At 10th level, add @Compendium[pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar}
-      to your list of spells known.</p>
-
-      <p>At 15th level, add @Compendium[pf1.spells.0w3hvcp3gb2bhtv5]{Project
-      Image} to your list of spells known.</p>
   subType: classFeat
 type: feat

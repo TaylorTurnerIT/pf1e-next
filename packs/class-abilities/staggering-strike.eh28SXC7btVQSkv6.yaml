@@ -17,7 +17,7 @@ system:
       modifier.</p>
 
       <p>These effects stack with the
-      @Compendium[pf1.feats.nVNkWyzh4EVyxouV]{Staggering Critical} feat; the
-      target must save against each effect individually.</p>
+      @UUID[Compendium.pf1.feats.nVNkWyzh4EVyxouV]{Staggering Critical} feat;
+      the target must save against each effect individually.</p>
   subType: classFeat
 type: feat

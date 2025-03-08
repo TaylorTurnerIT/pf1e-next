@@ -37,7 +37,7 @@ system:
     verbal: true
   description:
     value: >-
-      <p>As @Compendium[pf1.spells.7x2z0i8rcx7s81fk]{daylight}, except the
+      <p>As @UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{daylight}, except the
       object touched sheds bright silvery light in a 20-foot radius. In addition
       to providing illumination, the area of bright light is painful to
       creatures that are susceptible to alchemical silver. A creature with

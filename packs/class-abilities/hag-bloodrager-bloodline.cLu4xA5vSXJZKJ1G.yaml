@@ -18,15 +18,16 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
       <li>Improved Natural Attack</li>
 
-      <li>@Compendium[pf1.feats.O0jbkTJcIji9BNiF]{Intimidating Prowess}</li>
+      <li>@UUID[Compendium.pf1.feats.O0jbkTJcIji9BNiF]{Intimidating
+      Prowess}</li>
 
       <li>Mother’s Gift</li>
 
@@ -36,14 +37,17 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.to1cdmyh5rtfyg2s]{Chill Touch} (7th), </li>
-
-      <li>@Compendium[pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness} (10th),
+      <li>@UUID[Compendium.pf1.spells.to1cdmyh5rtfyg2s]{Chill Touch} (7th),
       </li>
 
-      <li>@Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} (13th), </li>
+      <li>@UUID[Compendium.pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}
+      (10th), </li>
 
-      <li>@Compendium[pf1.spells.smbkd2yobhshbpqf]{Charm Monster} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} (13th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.smbkd2yobhshbpqf]{Charm Monster}
+      (16th)</li>
 
       </ul>
   subType: classFeat

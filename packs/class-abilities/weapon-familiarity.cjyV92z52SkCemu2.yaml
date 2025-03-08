@@ -16,8 +16,8 @@ system:
       chosen weapon or weapons.</p>
 
       <p>At 8th level, he also gains
-      @Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus} as a bonus feat for
-      his selected weapon or weapons.</p>
+      @UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus} as a bonus feat
+      for his selected weapon or weapons.</p>
 
       <p>Only an avenger vigilante can select this talent.</p>
   subType: classFeat

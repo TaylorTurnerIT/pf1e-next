@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li><b></b> 2nd - @Compendium[pf1.spells.zyfm6dq35i4hip4u]{Hypnotic
+      <li><b></b> 2nd - @UUID[Compendium.pf1.spells.zyfm6dq35i4hip4u]{Hypnotic
       Pattern}</li>
 
-      <li>7th - @Compendium[pf1.spells.vax8ojz8g3oovwzu]{Sunbeam}</li>
+      <li>7th - @UUID[Compendium.pf1.spells.vax8ojz8g3oovwzu]{Sunbeam}</li>
 
-      <li>9th - @Compendium[pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}</li>
+      <li>9th - @UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}</li>
 
       </ul>
   subType: classFeat

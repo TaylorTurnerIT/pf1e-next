@@ -28,7 +28,7 @@ system:
     value: >-
       <p>Once per day, you can touch a creature or object and plant a scrying
       sensor on it, as if you had cast
-      @Compendium[pf1.spells.b2yholbb5a0g8peg]{Vicarious View}.</p>
+      @UUID[Compendium.pf1.spells.b2yholbb5a0g8peg]{Vicarious View}.</p>
 
       <p>At 15th level, you can use this ability twice per day.</p>
 

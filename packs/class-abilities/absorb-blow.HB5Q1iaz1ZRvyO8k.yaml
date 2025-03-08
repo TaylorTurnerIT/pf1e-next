@@ -13,7 +13,7 @@ system:
     value: >-
       <p>You gain DR/— and resistance to acid, cold, electricity, fire, and
       sonic equal to 1/2 your medium level. Add
-      @Compendium[pf1.spells.uo317ywjn95w316n]{Paladin's Sacrifice} to your
+      @UUID[Compendium.pf1.spells.uo317ywjn95w316n]{Paladin's Sacrifice} to your
       medium spells known as a 2nd-level spell.</p>
   subType: classFeat
 type: feat

@@ -15,7 +15,7 @@ system:
       threat range and critical multiplier of this strike increase by 1, and the
       monk gains a +2 bonus on attack rolls to confirm a critical hit with this
       strike. This increase is not doubled by
-      @Compendium[pf1.feats.TbOPtIL8Fv8obXtP]{Improved Critical} or similar
+      @UUID[Compendium.pf1.feats.TbOPtIL8Fv8obXtP]{Improved Critical} or similar
       effects. Creatures without a discernible head are unaffected by this style
       strike (subject to GM discretion).</p>
 

@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>The alchemist learns how to create a
-      @Compendium[pf1.spells.bvsi2gzhq49mmt2f]{Simulacrum}, a soulless
+      @UUID[Compendium.pf1.spells.bvsi2gzhq49mmt2f]{Simulacrum}, a soulless
       duplicate, into which he can project his consciousness. As a full-round
       action, he may shift his consciousness from his current body to any one of
       his available doppelganger simulacra, which must be on the same plane as

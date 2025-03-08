@@ -16,28 +16,32 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.class-abilities.lyqEPQDhcr20TTLD]{Combine
+      <li>@UUID[Compendium.pf1.class-abilities.lyqEPQDhcr20TTLD]{Combine
       Extracts}</li>
 
-      <li>@Compendium[pf1.class-abilities.rl7CfuBC0yFyIC7P]{Concentrate
+      <li>@UUID[Compendium.pf1.class-abilities.rl7CfuBC0yFyIC7P]{Concentrate
       Poison}</li>
 
-      <li>@Compendium[pf1.class-abilities.RG1cy6Mqv8yk7vgE]{Dilution}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.RG1cy6Mqv8yk7vgE]{Dilution}</li>
 
-      <li>@Compendium[pf1.class-abilities.Oyxrd5pd7kkzsuJq]{Elixir of Life}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.Oyxrd5pd7kkzsuJq]{Elixir of
+      Life}</li>
 
-      <li>@Compendium[pf1.class-abilities.r6Nfpcar9v7YjfgD]{Enhance Potion}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.r6Nfpcar9v7YjfgD]{Enhance
+      Potion}</li>
 
-      <li>@Compendium[pf1.class-abilities.sBkRwnCQsOWRFv4X]{Eternal Potion}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.sBkRwnCQsOWRFv4X]{Eternal
+      Potion}</li>
 
-      <li>@Compendium[pf1.class-abilities.wTgdqbe6yI4A0WVu]{Extend Potion}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.wTgdqbe6yI4A0WVu]{Extend
+      Potion}</li>
 
-      <li>@Compendium[pf1.class-abilities.01lGus1TU5hTsrO3]{Infusion}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.01lGus1TU5hTsrO3]{Infusion}</li>
 
-      <li>@Compendium[pf1.class-abilities.ufzQpQBCyoJ8M9DD]{Mutagen
+      <li>@UUID[Compendium.pf1.class-abilities.ufzQpQBCyoJ8M9DD]{Mutagen
       (Discovery)}</li>
 
-      <li>@Compendium[pf1.class-abilities.HaLB9xLAPdNCBQRP]{Poison
+      <li>@UUID[Compendium.pf1.class-abilities.HaLB9xLAPdNCBQRP]{Poison
       Conversion}</li>
 
       </ul>

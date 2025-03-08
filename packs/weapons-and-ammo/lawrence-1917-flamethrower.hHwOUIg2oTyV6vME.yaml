@@ -62,8 +62,8 @@ system:
       fire, attempting a separate attack roll against each creature within the
       line. Each attack roll takes a -2 penalty, and its attack damage cannot be
       modified by precision damage or damage-increasing feats such as
-      @Compendium[pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike}. Effects that grant
-      concealment, such as fog or smoke, or the <em>blur</em>,
+      @UUID[Compendium.pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike}. Effects that
+      grant concealment, such as fog or smoke, or the <em>blur</em>,
       <em>invisibility</em>, or <em>mirror image</em> spells, do not foil this
       line attack. If any of the rolls threatens a critical hit, the wielder
       confirms the critical for that roll alone.</p>

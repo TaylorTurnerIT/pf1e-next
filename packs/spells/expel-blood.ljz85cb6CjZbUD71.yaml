@@ -45,9 +45,9 @@ system:
       (<em>Pathfinder RPG Bestiary</em> 2 294), which deals 1d3 points of
       Constitution damage at the end of the water elemental's turn if it
       grapples a foe. The elemental gains
-      @Compendium[pf1.feats.ZmQkRk93nbHxsQSt]{Improved Grapple} as a bonus feat.
-      You have no control over the fiendish water elemental once it is summoned,
-      though the water elemental does not attack you under any
+      @UUID[Compendium.pf1.feats.ZmQkRk93nbHxsQSt]{Improved Grapple} as a bonus
+      feat. You have no control over the fiendish water elemental once it is
+      summoned, though the water elemental does not attack you under any
       circumstances.</p>
 
       <p>This spell does not affect creatures that are Small or smaller or those

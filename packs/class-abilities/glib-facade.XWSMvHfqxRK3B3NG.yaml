@@ -14,9 +14,10 @@ system:
   description:
     value: >-
       <p>Once per day, a character with this advanced talent can use
-      @Compendium[pf1.spells.7c8nufdm0pj4bgep]{Glibness} as a spelllike ability,
-      using her rogue level as the spell’s caster level. A character must have
-      the innocent facade rogue talent before selecting this talent.</p>
+      @UUID[Compendium.pf1.spells.7c8nufdm0pj4bgep]{Glibness} as a spelllike
+      ability, using her rogue level as the spell’s caster level. A character
+      must have the innocent facade rogue talent before selecting this
+      talent.</p>
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

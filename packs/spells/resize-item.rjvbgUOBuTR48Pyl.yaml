@@ -40,9 +40,10 @@ system:
       while the armor is being worn, the armor falls off harmlessly. If the
       spell would cause an item to grow too large for the area containing it,
       its growth halts just before that point.</p><p><em>Resize item</em> can be
-      made permanent with a @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanency}
-      spell for 7,500 gp, in which case the affected object is set at one
-      specific new size within two steps of its original size.</p>
+      made permanent with a
+      @UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{permanency} spell for 7,500
+      gp, in which case the affected object is set at one specific new size
+      within two steps of its original size.</p>
   learnedAt:
     class:
       arcanist: 3

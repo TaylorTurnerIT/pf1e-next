@@ -21,26 +21,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
       (3rd)</li>
 
-      <li>@Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility} (5th)</li>
 
-      <li>@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly} (7th)</li>
 
-      <li>@Compendium[pf1.spells.smbkd2yobhshbpqf]{Charm Monster} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.smbkd2yobhshbpqf]{Charm Monster}
+      (9th)</li>
 
-      <li>@Compendium[pf1.spells.pkm8um5t1cxsn6jh]{Cone of Cold} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.pkm8um5t1cxsn6jh]{Cone of Cold}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.e5kw4dwf9qwty6tl]{Dispel Magic, Greater}
+      <li>@UUID[Compendium.pf1.spells.e5kw4dwf9qwty6tl]{Dispel Magic, Greater}
       (13th)</li>
 
-      <li>@Compendium[pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion}
+      <li>@UUID[Compendium.pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.xmkvpl56appk20cl]{Trap the Soul} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.xmkvpl56appk20cl]{Trap the Soul}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.66s5qm8kwycgobce]{Dominate Monster} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.66s5qm8kwycgobce]{Dominate Monster}
+      (19th)</li>
 
       </ul>
 
@@ -48,25 +52,26 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.NFxHebU1XhEs5WJh]{Combat Expertise}</li>
+      <li>@UUID[Compendium.pf1.feats.NFxHebU1XhEs5WJh]{Combat Expertise}</li>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}, </li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}, </li>
 
       <li><em>Enforcer</em></li>
 
       <li> <em>Fast Healer</em></li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}, </li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative},
+      </li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Intimidate</em>)</li>
 
-      <li>@Compendium[pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon Proficiency}
-      (<em>katana</em>)</li>
+      <li>@UUID[Compendium.pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
+      Proficiency} (<em>katana</em>)</li>
 
       </ul>
 

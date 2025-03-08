@@ -16,7 +16,7 @@ system:
   description:
     value: >-
       <p>At 1st level, a brawler gains
-      @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} as a
+      @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} as a
       bonus feat. A brawler may attack with fists, elbows, knees, and feet. This
       means that a brawler may make unarmed strikes with her hands full. A
       brawler applies her full Strength modifier (not half ) on damage rolls for

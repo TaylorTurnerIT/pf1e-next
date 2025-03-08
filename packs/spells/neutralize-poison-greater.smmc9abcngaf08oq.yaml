@@ -35,8 +35,8 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}, except as
-      noted here. You automatically succeed at all caster level checks to
+      @UUID[Compendium.pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}, except
+      as noted here. You automatically succeed at all caster level checks to
       neutralize any poisons affecting the target creature. The spell also
       reverses all instantaneous or permanent effects caused by poisons, such as
       temporary ability damage or permanent ability drain (it does not heal

@@ -71,19 +71,20 @@ system:
       <em>standard action</em> that provokes an attack of opportunity. Thrown
       bombs have a range of 20 feet and use the <em>Throw Splash Weapon</em>
       special attack. Bombs are considered weapons and can be selected using
-      feats such as @Compendium[pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot}
-      and @Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}. On a direct
-      hit, an alchemist’s bomb inflicts 1d6 points of fire damage + additional
-      damage equal to the alchemist’s <em>Intelligence</em> modifier. The damage
-      of an alchemist’s bomb increases by 1d6 points at every odd-numbered
-      alchemist level (this bonus damage is not multiplied on a critical hit or
-      by using feats such as @Compendium[pf1.feats.26k1Gi7t5BoqxhIj]{Vital
-      Strike}). Splash damage from an alchemist bomb is always equal to the
-      bomb’s minimum damage (so if the bomb would deal 2d6+4 points of fire
-      damage on a direct hit, its splash damage would be 6 points of fire
-      damage). Those caught in the splash damage can attempt a <em>Reflex</em>
-      save for half damage. The DC of this save is equal to 10 + 1/2 the
-      alchemist’s level + the alchemist’s <em>Intelligence</em> modifier.</p>
+      feats such as @UUID[Compendium.pf1.feats.8rsFtye3PwM6CKli]{Point-Blank
+      Shot} and @UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}. On a
+      direct hit, an alchemist’s bomb inflicts 1d6 points of fire damage +
+      additional damage equal to the alchemist’s <em>Intelligence</em> modifier.
+      The damage of an alchemist’s bomb increases by 1d6 points at every
+      odd-numbered alchemist level (this bonus damage is not multiplied on a
+      critical hit or by using feats such as
+      @UUID[Compendium.pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike}). Splash damage
+      from an alchemist bomb is always equal to the bomb’s minimum damage (so if
+      the bomb would deal 2d6+4 points of fire damage on a direct hit, its
+      splash damage would be 6 points of fire damage). Those caught in the
+      splash damage can attempt a <em>Reflex</em> save for half damage. The DC
+      of this save is equal to 10 + 1/2 the alchemist’s level + the alchemist’s
+      <em>Intelligence</em> modifier.</p>
 
       <p>Alchemists can learn new types of bombs as discoveries (see the
       <em>Discovery</em> ability) as they level up. An alchemist’s bomb, like an

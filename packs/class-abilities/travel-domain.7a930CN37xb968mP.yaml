@@ -35,12 +35,13 @@ system:
       must have line of sight to your destination to use this ability. You can
       bring other willing creatures with you, but you must expend an equal
       amount of distance for each creature brought.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.hosf489xyoexmp57]{Longstrider}</li><li>2nd—@Compendium[pf1.spells.tcnirpnzjdaym1fd]{Locate
-      Object}</li><li>3rd—@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li><li>4th—@Compendium[pf1.spells.ojwg1ki98tq8xyh9]{Dimension
-      Door}</li><li>5th—@Compendium[pf1.spells.ptqu8gtrujxsvwy1]{Teleport}</li><li>6th—@Compendium[pf1.spells.x619lrcykmmwts0f]{Find
-      the Path}</li><li>7th—@Compendium[pf1.spells.5cdmojmydhwowzy1]{Teleport,
-      Greater}</li><li>8th—@Compendium[pf1.spells.nq4txj4d0dtzscu2]{Phase
-      Door}</li><li>9th—@Compendium[pf1.spells.lnahlmp5mih2ongh]{Astral
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.hosf489xyoexmp57]{Longstrider}</li><li>2nd—@UUID[Compendium.pf1.spells.tcnirpnzjdaym1fd]{Locate
+      Object}</li><li>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li><li>4th—@UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension
+      Door}</li><li>5th—@UUID[Compendium.pf1.spells.ptqu8gtrujxsvwy1]{Teleport}</li><li>6th—@UUID[Compendium.pf1.spells.x619lrcykmmwts0f]{Find
+      the
+      Path}</li><li>7th—@UUID[Compendium.pf1.spells.5cdmojmydhwowzy1]{Teleport,
+      Greater}</li><li>8th—@UUID[Compendium.pf1.spells.nq4txj4d0dtzscu2]{Phase
+      Door}</li><li>9th—@UUID[Compendium.pf1.spells.lnahlmp5mih2ongh]{Astral
       Projection}</li></ul>
   links:
     supplements:

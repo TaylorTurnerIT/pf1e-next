@@ -16,13 +16,13 @@ system:
       category larger for the purposes of determining the size of creature it is
       maneuvering against and the mount's CMB. He also receives a bonus feat,
       chosen from the following list:
-      @Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat},
-      @Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack},
-      @Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} (Ride),
-      @Compendium[pf1.feats.jKVhOxHu6VmUgFdp]{Spirited Charge},
-      @Compendium[pf1.feats.8mS9B8Uc8odklIpl]{Trample} (the mount can make a
-      bite attack in place of a hoof attack), or
-      @Compendium[pf1.feats.4fAgch4ut1JYPBbL]{Unseat}. He must qualify for the
-      feat selected.</p>
+      @UUID[Compendium.pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat},
+      @UUID[Compendium.pf1.feats.liPAO5urMI9chctT]{Ride-By Attack},
+      @UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} (Ride),
+      @UUID[Compendium.pf1.feats.jKVhOxHu6VmUgFdp]{Spirited Charge},
+      @UUID[Compendium.pf1.feats.8mS9B8Uc8odklIpl]{Trample} (the mount can make
+      a bite attack in place of a hoof attack), or
+      @UUID[Compendium.pf1.feats.4fAgch4ut1JYPBbL]{Unseat}. He must qualify for
+      the feat selected.</p>
   subType: classFeat
 type: feat

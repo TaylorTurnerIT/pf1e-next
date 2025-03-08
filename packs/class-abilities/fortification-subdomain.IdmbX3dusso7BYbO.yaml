@@ -13,9 +13,9 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>1st—@Compendium[pf1.spells.78kwl5t99j9e8tzh]{Hold Person}</li>
-      <li>5th—@Compendium[pf1.spells.l83djt5019ujasjh]{Wall Of Stone}</li>
-      <li>9th—@Compendium[pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.78kwl5t99j9e8tzh]{Hold Person}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.l83djt5019ujasjh]{Wall Of Stone}</li>
+      <li>9th—@UUID[Compendium.pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall}</li>
       </ul>
   subType: classFeat
 type: feat

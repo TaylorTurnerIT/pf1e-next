@@ -15,11 +15,12 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.pysrx5kxfjvsjjsi]{Expeditious Retreat}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.pysrx5kxfjvsjjsi]{Expeditious
+      Retreat}</li>
 
-      <li>3rd—@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
 
-      <li>6th—@Compendium[pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally} (azata
+      <li>6th—@UUID[Compendium.pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally} (azata
       only)</li>
 
       </ul>

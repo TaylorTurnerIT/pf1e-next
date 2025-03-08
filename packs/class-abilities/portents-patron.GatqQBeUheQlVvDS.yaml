@@ -12,25 +12,27 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.wjdhmfdgwrevax3w]{Ill Omen}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.wjdhmfdgwrevax3w]{Ill Omen}</li>
 
-      <li>4th — @Compendium[pf1.spells.tcnirpnzjdaym1fd]{Locate Object}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.tcnirpnzjdaym1fd]{Locate
+      Object}</li>
 
-      <li>6th — @Compendium[pf1.spells.tfml9xp8w3xdq0e8]{Blood Biography}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.tfml9xp8w3xdq0e8]{Blood
+      Biography}</li>
 
-      <li>8th — @Compendium[pf1.spells.pwueht12qqo0268e]{Divination}</li>
+      <li>8th — @UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination}</li>
 
-      <li>10th — @Compendium[pf1.spells.68ngvzmzvadhf6vs]{Contact Other
+      <li>10th — @UUID[Compendium.pf1.spells.68ngvzmzvadhf6vs]{Contact Other
       Plane}</li>
 
-      <li>12th — @Compendium[pf1.spells.b5mz8voksps5g4yq]{Legend Lore}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.b5mz8voksps5g4yq]{Legend Lore}</li>
 
-      <li>14th — @Compendium[pf1.spells.aqeaxoaozlv9vg35]{Vision}</li>
+      <li>14th — @UUID[Compendium.pf1.spells.aqeaxoaozlv9vg35]{Vision}</li>
 
-      <li>16th — @Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of
+      <li>16th — @UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of
       Prescience}</li>
 
-      <li>18th — @Compendium[pf1.spells.vl7yer8k1leyuxld]{Foresight}</li>
+      <li>18th — @UUID[Compendium.pf1.spells.vl7yer8k1leyuxld]{Foresight}</li>
 
       </ul>
   subType: classFeat

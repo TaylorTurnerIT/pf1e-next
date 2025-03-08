@@ -26,15 +26,15 @@ system:
       meal or serving of food of the witch's choice, typically a delicious stew
       or a dough suitable for cookies, pastries, or other desserts. Cooking the
       victim takes 1 hour.</p><p>Eating the food provides one of the following
-      benefits for 1 hour: @Compendium[pf1.spells.li8zwqjorsww6o82]{Age
-      Resistance}, @Compendium[pf1.spells.usdv1eqvibmxun6x]{Bear's Endurance},
-      @Compendium[pf1.spells.05i5rxwim12hwktu]{Bull's Strength},
-      @Compendium[pf1.spells.ns8jbp0ilbvbvuif]{Cat's Grace},
-      @Compendium[pf1.spells.d4oubr5bdoo8w1ev]{Eagle's Splendor},
-      @Compendium[pf1.spells.743anqr1ahefv8zd]{Fox's Cunning},
-      @Compendium[pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}
-      (instantaneous) @Compendium[pf1.spells.b9ggsagifzk4fwut]{Owl's Wisdom},
-      @Compendium[pf1.spells.ocbjt6z7amc3yn8w]{Remove Disease}
+      benefits for 1 hour: @UUID[Compendium.pf1.spells.li8zwqjorsww6o82]{Age
+      Resistance}, @UUID[Compendium.pf1.spells.usdv1eqvibmxun6x]{Bear's
+      Endurance}, @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's
+      Strength}, @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{Cat's Grace},
+      @UUID[Compendium.pf1.spells.d4oubr5bdoo8w1ev]{Eagle's Splendor},
+      @UUID[Compendium.pf1.spells.743anqr1ahefv8zd]{Fox's Cunning},
+      @UUID[Compendium.pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}
+      (instantaneous) @UUID[Compendium.pf1.spells.b9ggsagifzk4fwut]{Owl's
+      Wisdom}, @UUID[Compendium.pf1.spells.ocbjt6z7amc3yn8w]{Remove Disease}
       (instantaneous).</p><p>Alternatively, the witch can shape the dough into a
       Small, humanlike creature, animating it as a homunculus for 1
       hour.</p><p>The witch must have the <em>cauldron</em> hex to select this

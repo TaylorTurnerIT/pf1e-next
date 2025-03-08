@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.uk340huvgyg1z8yh]{Warding Weapon}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.uk340huvgyg1z8yh]{Warding Weapon}</li>
 
-      <li>5th—@Compendium[pf1.spells.mkn0jklea8knq1lz]{Dance of a Hundred
+      <li>5th—@UUID[Compendium.pf1.spells.mkn0jklea8knq1lz]{Dance of a Hundred
       Cuts}</li>
 
-      <li>8th—@Compendium[pf1.spells.ai9o7xqyftbf9ses]{Dance of a Thousand
+      <li>8th—@UUID[Compendium.pf1.spells.ai9o7xqyftbf9ses]{Dance of a Thousand
       Cuts}</li>
 
       </ul>

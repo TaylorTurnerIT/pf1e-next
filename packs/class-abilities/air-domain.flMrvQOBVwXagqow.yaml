@@ -14,7 +14,7 @@ system:
     value: >-
       <p><strong>Granted Powers:</strong> You can manipulate lightning, mist,
       and wind, traffic with air creatures, and are resistant to electricity
-      damage.</p><p><strong>Subdomains:</strong> 
+      damage.</p><p><strong>Subdomains:</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fsDZNtCRYiKuPETc]{Cloud},
       @UUID[Compendium.pf1.class-abilities.Item.0K8W2ltmbiO71iXY]{Lightning},
       @UUID[Compendium.pf1.class-abilities.Item.Jjo1BND4tvEJnO1I]{Wind}</p><h3>Domain
@@ -28,16 +28,16 @@ system:
       Resistance (Ex)}: At 6th level, you gain resist electricity 10. This
       resistance increases to 20 at 12th level. At 20th level, you gain immunity
       to electricity.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@Compendium[pf1.spells.xhd6734dulevnwef]{Wind
-      Wall}</li><li>3rd—@Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous
-      Form}</li><li>4th—@Compendium[pf1.spells.e4v1uv8hexeu9sxj]{Air
-      Walk}</li><li>5th—@Compendium[pf1.spells.g9koefk7x9szoheo]{Control
-      Winds}</li><li>6th—@Compendium[pf1.spells.6vfauefzzmwl4az7]{Chain
-      Lightning}</li><li>7th—@Compendium[pf1.spells.v42t5kpxc8mvd615]{Elemental
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
+      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]{Wind
+      Wall}</li><li>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous
+      Form}</li><li>4th—@UUID[Compendium.pf1.spells.e4v1uv8hexeu9sxj]{Air
+      Walk}</li><li>5th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control
+      Winds}</li><li>6th—@UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]{Chain
+      Lightning}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
       Body IV} (air only)</li><li>8th—
-      @Compendium[pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—
-      @Compendium[pf1.spells.pfy97qyneoa391ek]{Elemental Swarm} (air spell
+      @UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—
+      @UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental Swarm} (air spell
       only)</li></ul>
   links:
     supplements:

@@ -28,7 +28,7 @@ system:
       <p>Upon reaching 20th level, you become a truly alien and unnatural
       creature. You gain damage reduction 5/— and immunity to acid, critical
       hits, and sneak attacks. Once per day, you can cast
-      @Compendium[pf1.spells.n3lp01euzcdmtbw5]{Shapechange} as a spell-like
+      @UUID[Compendium.pf1.spells.n3lp01euzcdmtbw5]{Shapechange} as a spell-like
       ability without requiring a material component.</p>
   sources:
     - id: PZO1117

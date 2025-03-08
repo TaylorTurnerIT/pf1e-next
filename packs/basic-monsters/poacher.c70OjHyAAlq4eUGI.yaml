@@ -548,8 +548,9 @@ items:
       class: ranger
       description:
         value: >-
-          <p>A ranger gains @Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}
-          as a bonus feat at 3rd level.</p>
+          <p>A ranger gains
+          @UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance} as a bonus
+          feat at 3rd level.</p>
       links:
         children:
           - uuid: .Item.pArjESwJZPnsG80o
@@ -787,9 +788,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
             </p>
           </div>
@@ -854,9 +855,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
             </p>
           </div>
@@ -921,9 +922,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;one creature touched/level<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>10 min./level</span><br />
             </p>
           </div>

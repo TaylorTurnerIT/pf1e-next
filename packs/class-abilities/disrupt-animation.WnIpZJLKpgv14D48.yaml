@@ -33,10 +33,10 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p>You can use @Compendium[pf1.spells.oyu8efso7sio8arn]{Disrupt Undead} as
-      a spell-like ability, adding your wisdom modifier to the damage. You can
-      use this ability a number of times per day equal to 3 + your Wisdom
-      modifier.</p>
+      <p>You can use @UUID[Compendium.pf1.spells.oyu8efso7sio8arn]{Disrupt
+      Undead} as a spell-like ability, adding your wisdom modifier to the
+      damage. You can use this ability a number of times per day equal to 3 +
+      your Wisdom modifier.</p>
   subType: classFeat
   tag: classFeat_disruptAnimation
   uses:

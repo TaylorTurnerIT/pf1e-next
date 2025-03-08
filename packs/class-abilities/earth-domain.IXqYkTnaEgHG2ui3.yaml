@@ -29,14 +29,15 @@ system:
       Resistance (Ex)}: At 6th level, you gain resist acid 10. This resistance
       increases to 20 at 12th level. At 20th level, you gain immunity to
       acid.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.fv9mgob508qv99zz]{Magic
-      Stone}</li><li>2nd—@Compendium[pf1.spells.i8yzlekyl29dm3zz]{Soften Earth
-      and Stone}</li><li>3rd—@Compendium[pf1.spells.g1evszmk8wfgnsv5]{Stone
-      Shape}</li><li>4th—@Compendium[pf1.spells.hfyycpn0wdimx1n9]{Spike
-      Stones}</li><li>5th—@Compendium[pf1.spells.l83djt5019ujasjh]{Wall Of
-      Stone}</li><li>6th—@Compendium[pf1.spells.knyako6zopc1chrv]{Stoneskin}</li><li>7th—@Compendium[pf1.spells.v42t5kpxc8mvd615]{Elemental
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.fv9mgob508qv99zz]{Magic
+      Stone}</li><li>2nd—@UUID[Compendium.pf1.spells.i8yzlekyl29dm3zz]{Soften
+      Earth and
+      Stone}</li><li>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone
+      Shape}</li><li>4th—@UUID[Compendium.pf1.spells.hfyycpn0wdimx1n9]{Spike
+      Stones}</li><li>5th—@UUID[Compendium.pf1.spells.l83djt5019ujasjh]{Wall Of
+      Stone}</li><li>6th—@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
       Body IV} (earth
-      only)</li><li>8th—@Compendium[pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake}</li><li>9th—@Compendium[pf1.spells.pfy97qyneoa391ek]{Elemental
+      only)</li><li>8th—@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake}</li><li>9th—@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental
       Swarm} (earth spell only)</li></ul>
   links:
     supplements:

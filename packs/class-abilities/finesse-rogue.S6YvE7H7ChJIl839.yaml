@@ -19,7 +19,7 @@ system:
   description:
     value: >-
       <p>A character that selects this talent gains
-      @Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse} as a bonus
+      @UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse} as a bonus
       feat.</p>
   links:
     supplements:

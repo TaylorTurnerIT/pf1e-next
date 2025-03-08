@@ -28,10 +28,10 @@ system:
     value: >-
       <p>An arcanist can expend 1 point from her arcane reservoir as a standard
       action to gain the benefits of
-      @Compendium[pf1.spells.7c8nufdm0pj4bgep]{glibness}, with a caster level
-      equal to her arcanist level. The arcanist must have the aspect of
-      @Compendium[pf1.class-abilities.Z5urT0Y7k5SUqOeJ]{innocence exploit} to
-      take this exploit.</p>
+      @UUID[Compendium.pf1.spells.7c8nufdm0pj4bgep]{glibness}, with a caster
+      level equal to her arcanist level. The arcanist must have the aspect of
+      @UUID[Compendium.pf1.class-abilities.Z5urT0Y7k5SUqOeJ]{innocence exploit}
+      to take this exploit.</p>
   subType: classFeat
   tags:
     - Arcanist Exploit

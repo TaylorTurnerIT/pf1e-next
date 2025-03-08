@@ -33,8 +33,8 @@ system:
       being and shower them with acidic bile. Creatures that make successful
       <em>Reflex</em> saves (DC 10 + 1/2 your <em>sorcerer</em> level + your
       <em>Charisma</em> modifier) take half damage. This ability otherwise
-      functions like @Compendium[pf1.spells.ojwg1ki98tq8xyh9]{Dimension Door}.
-      At 20th level, you can use this ability twice per day.</p>
+      functions like @UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension
+      Door}. At 20th level, you can use this ability twice per day.</p>
   subType: classFeat
   tag: classFeat_woundWarp
   uses:

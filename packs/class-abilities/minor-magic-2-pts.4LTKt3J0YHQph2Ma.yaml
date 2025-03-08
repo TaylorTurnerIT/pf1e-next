@@ -16,29 +16,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands}</li>
+      <li>@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands}</li>
 
-      <li>@Compendium[pf1.spells.jcs7ba5depdyitey]{Comprehend Languages}</li>
+      <li>@UUID[Compendium.pf1.spells.jcs7ba5depdyitey]{Comprehend
+      Languages}</li>
 
-      <li>@Compendium[pf1.spells.xoc3vhg3btmfjauq]{Cure Light Wounds}</li>
+      <li>@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]{Cure Light Wounds}</li>
 
-      <li>@Compendium[pf1.spells.17eskras8cjynj10]{Detect Chaos}</li>
+      <li>@UUID[Compendium.pf1.spells.17eskras8cjynj10]{Detect Chaos}</li>
 
-      <li>@Compendium[pf1.spells.tr7m97npkbgm4wp7]{Detect Evil}</li>
+      <li>@UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil}</li>
 
-      <li>@Compendium[pf1.spells.mkgysr5o92kxxn59]{Detect Good}</li>
+      <li>@UUID[Compendium.pf1.spells.mkgysr5o92kxxn59]{Detect Good}</li>
 
-      <li>@Compendium[pf1.spells.jo67xdocgdmk5hhh]{Detect Law}</li>
+      <li>@UUID[Compendium.pf1.spells.jo67xdocgdmk5hhh]{Detect Law}</li>
 
-      <li>@Compendium[pf1.spells.49yc9dpr4kvgki2s]{Magic Missile}</li>
+      <li>@UUID[Compendium.pf1.spells.49yc9dpr4kvgki2s]{Magic Missile}</li>
 
-      <li>@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring Mist}</li>
+      <li>@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring Mist}</li>
 
-      <li>@Compendium[pf1.spells.kq916lznxo0ig68v]{Silent Image}</li>
+      <li>@UUID[Compendium.pf1.spells.kq916lznxo0ig68v]{Silent Image}</li>
 
-      <li>@Compendium[pf1.spells.c11olzqztodz5o5x]{Vanish}</li>
+      <li>@UUID[Compendium.pf1.spells.c11olzqztodz5o5x]{Vanish}</li>
 
-      <li>@Compendium[pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}</li>
+      <li>@UUID[Compendium.pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}</li>
 
       </ul>
 

@@ -29,10 +29,10 @@ system:
       creature’s CMD, she moves that creature 5 feet closer to her. Once per day
       after attempting this maneuver, she can attack each adjacent creature as a
       free action as if using the
-      @Compendium[pf1.feats.UnmST9BvRhxT4vq3]{Whirlwind Attack} feat. If she has
-      the @Compendium[pf1.feats.UnmST9BvRhxT4vq3]{Whirlwind Attack} feat, she
-      can also use it as a free action in this way one additional time per
-      day.</p>
+      @UUID[Compendium.pf1.feats.UnmST9BvRhxT4vq3]{Whirlwind Attack} feat. If
+      she has the @UUID[Compendium.pf1.feats.UnmST9BvRhxT4vq3]{Whirlwind Attack}
+      feat, she can also use it as a free action in this way one additional time
+      per day.</p>
   sources:
     - id: PZO9295
       pages: '8'

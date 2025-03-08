@@ -18,8 +18,8 @@ system:
   description:
     value: >-
       <p>This hex grants the witch and her familiar a +2 natural armor bonus and
-      the constant effects of @Compendium[pf1.spells.pau0ejk30fs1eebl]{Endure
-      Elements}.</p>
+      the constant effects of
+      @UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure Elements}.</p>
 
       <p>The effect leaves the witch’s skin thick and stiff to the touch.</p>
   subType: classFeat

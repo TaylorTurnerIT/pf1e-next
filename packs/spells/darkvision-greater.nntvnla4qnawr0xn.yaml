@@ -33,8 +33,8 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.mz9yr5yhr0f3oqtp]{darkvision}, except the target's
-      <em>darkvision</em> has a range of 120 feet.</p>
+      @UUID[Compendium.pf1.spells.mz9yr5yhr0f3oqtp]{darkvision}, except the
+      target's <em>darkvision</em> has a range of 120 feet.</p>
   learnedAt:
     class:
       alchemist: 4

@@ -30,23 +30,24 @@ system:
       Embrace (Ex)}: At 8th level, you heal damage instead of taking damage from
       channeled negative energy. If the channeled negative energy targets
       undead, you heal hit points just like undead in the area.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.9tww9fc9049h6iqc]{Cause
-      Fear}</li><li>2nd—@Compendium[pf1.spells.k0k8gvqyy3rd5gke]{Death
-      Knell}</li><li>3rd—@Compendium[pf1.spells.8uwmrygxgih1fb57]{Animate
-      Dead}</li><li>4th—@Compendium[pf1.spells.e0rlki4hwu76l5ya]{Death
-      Ward}</li><li>5th—@Compendium[pf1.spells.dg3mrasygkm83c3e]{Slay
-      Living}</li><li>6th—@Compendium[pf1.spells.c1e7f0ct04k270wy]{Create
-      Undead}</li><li>7th—@Compendium[pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li><li>8th—@Compendium[pf1.spells.j209j280fyqccq61]{Create
-      Greater Undead}</li><li>9th—@Compendium[pf1.spells.wplgawb6aznjx7se]{Wail
-      of the Banshee}</li></ul><h3>Pharasma-Friendly Death Domain</h3><p>Source:
-      <a href="http://paizo.com/paizo/blog/v5748dyo5lbvp">Paizo
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]{Cause
+      Fear}</li><li>2nd—@UUID[Compendium.pf1.spells.k0k8gvqyy3rd5gke]{Death
+      Knell}</li><li>3rd—@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate
+      Dead}</li><li>4th—@UUID[Compendium.pf1.spells.e0rlki4hwu76l5ya]{Death
+      Ward}</li><li>5th—@UUID[Compendium.pf1.spells.dg3mrasygkm83c3e]{Slay
+      Living}</li><li>6th—@UUID[Compendium.pf1.spells.c1e7f0ct04k270wy]{Create
+      Undead}</li><li>7th—@UUID[Compendium.pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li><li>8th—@UUID[Compendium.pf1.spells.j209j280fyqccq61]{Create
+      Greater
+      Undead}</li><li>9th—@UUID[Compendium.pf1.spells.wplgawb6aznjx7se]{Wail of
+      the Banshee}</li></ul><h3>Pharasma-Friendly Death Domain</h3><p>Source: <a
+      href="http://paizo.com/paizo/blog/v5748dyo5lbvp">Paizo
       Blog</a></p><table><thead><tr><th>Domain Spell Level</th><th>Domain
       Spell</th><th>Replacement</th></tr></thead><tbody><tr><td>3rd</td><td>Animate
-      Dead</td><td>@Compendium[pf1.spells.byn5q46du0ck592a]{Speak with
+      Dead</td><td>@UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak with
       Dead}</td></tr><tr><td>6th</td><td>Create
-      Undead</td><td>@Compendium[pf1.spells.76t09cafayrw13ux]{Antilife
+      Undead</td><td>@UUID[Compendium.pf1.spells.76t09cafayrw13ux]{Antilife
       Shell}</td></tr><tr><td>8th</td><td>Create Greater
-      Undead</td><td>@Compendium[pf1.spells.g0x2fnktg1553wv1]{Symbol of
+      Undead</td><td>@UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{Symbol of
       Death}</td></tr></tbody></table>
   links:
     supplements:

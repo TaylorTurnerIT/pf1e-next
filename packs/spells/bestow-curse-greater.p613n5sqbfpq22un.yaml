@@ -44,12 +44,13 @@ system:
       also invent your own curse, but it should be no more powerful than those
       described above.</p><p>The curse bestowed by this spell cannot be
       dispelled, but it can be removed with a
-      @Compendium[pf1.spells.myg2b9ww43nnlbr2]{break enchantment},
-      @Compendium[pf1.spells.s2p7a4biy7bl4ks2]{limited wish},
-      @Compendium[pf1.spells.suel7sgnztenv551]{miracle}, or
-      @Compendium[pf1.spells.nnj51dwfkwd15ngj]{wish} spell. It cannot be removed
-      with @Compendium[pf1.spells.o87h8gjxevcbztgd]{remove curse} or suppressed
-      with @Compendium[pf1.spells.iwkrfp38hdgovoj7]{abeyance}. The DC to remove
+      @UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{break enchantment},
+      @UUID[Compendium.pf1.spells.s2p7a4biy7bl4ks2]{limited wish},
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{miracle}, or
+      @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{wish} spell. It cannot be
+      removed with @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{remove curse}
+      or suppressed with
+      @UUID[Compendium.pf1.spells.iwkrfp38hdgovoj7]{abeyance}. The DC to remove
       the curse with <em>break enchantment</em> increases by 5.</p>
   learnedAt:
     class:

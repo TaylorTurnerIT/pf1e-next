@@ -37,13 +37,14 @@ system:
       sonic). The deflection bonus increases by +1 for every four cleric levels
       you possess beyond 8th. At 14th level, the resistance against all elements
       increases to 10. These rounds do not need to be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@Compendium[pf1.spells.menqakfoa1ftvi3f]{Shield
-      Other}</li><li>3rd—@Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection
-      from Energy}</li><li>4th—@Compendium[pf1.spells.ui70binwqvjsgaam]{Spell
-      Immunity}</li><li>5th—@Compendium[pf1.spells.4k9bh8ny1il2oner]{Spell
-      Resistance}</li><li>6th—@Compendium[pf1.spells.niqxt53lhxrjfaty]{Antimagic
-      Field}</li><li>7th—@Compendium[pf1.spells.5w1zrztwbvd6xkgj]{Repulsion}</li><li>8th—@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind
-      Blank}</li><li>9th—@Compendium[pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield
+      Other}</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection
+      from
+      Energy}</li><li>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]{Spell
+      Immunity}</li><li>5th—@UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]{Spell
+      Resistance}</li><li>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]{Antimagic
+      Field}</li><li>7th—@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]{Repulsion}</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind
+      Blank}</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
       Sphere}</li></ul>
   links:
     supplements:

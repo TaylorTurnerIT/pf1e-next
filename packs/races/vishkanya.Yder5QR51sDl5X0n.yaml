@@ -92,9 +92,9 @@ system:
       frequency 1/round for 6 rounds; effect 1d2 <em>Dex</em>; cure 1
       save.</li></ul></li><li><strong>Weapon Familiarity</strong>: Vishkanyas
       are always proficient with
-      @Compendium[pf1.weapons-and-ammo.CUFJ4SDh7TKSrjx0]{blowguns},
-      @Compendium[pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri}, and
-      @Compendium[pf1.weapons-and-ammo.42M7kFLkyccrj1uf]{shuriken}.</li></ul>
+      @UUID[Compendium.pf1.weapons-and-ammo.CUFJ4SDh7TKSrjx0]{blowguns},
+      @UUID[Compendium.pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri}, and
+      @UUID[Compendium.pf1.weapons-and-ammo.42M7kFLkyccrj1uf]{shuriken}.</li></ul>
   languages:
     - common
     - Vishkanya

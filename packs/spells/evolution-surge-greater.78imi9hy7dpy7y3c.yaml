@@ -32,9 +32,10 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.c5ipv2mivkdb03sb]{lesser
-      evolution surge}, except that you can grant any two evolutions whose total
-      cost does not exceed 6 evolution points.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.c5ipv2mivkdb03sb]{lesser evolution surge},
+      except that you can grant any two evolutions whose total cost does not
+      exceed 6 evolution points.</p>
   learnedAt:
     class:
       summoner: 4

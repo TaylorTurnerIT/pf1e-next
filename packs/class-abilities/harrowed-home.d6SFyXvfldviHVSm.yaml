@@ -32,7 +32,8 @@ system:
       exactly the same as you left it the last time you visited the plane. Time
       continues as normal whenever you are inside your harrowed home. This
       ability is otherwise identical to
-      @Compendium[pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent Mansion}.</p>
+      @UUID[Compendium.pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
+      Mansion}.</p>
   subType: classFeat
   tag: classFeat_harrowedHome
   uses:

@@ -12,8 +12,8 @@ system:
   description:
     value: >-
       <p>The power of an antipaladin's aura of evil (see the
-      @Compendium[pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} spell) is equal to
-      his antipaladin level. A paladin who uses smite evil on an antipaladin
+      @UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} spell) is equal
+      to his antipaladin level. A paladin who uses smite evil on an antipaladin
       deals 2 points of damage per paladin level on his first successful
       attack.</p>
   subType: classFeat

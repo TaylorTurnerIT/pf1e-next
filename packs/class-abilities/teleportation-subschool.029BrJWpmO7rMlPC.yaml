@@ -11,11 +11,11 @@ system:
   description:
     value: >-
       <p><strong>Associated School:</strong>
-      @Compendium[pf1.class-abilities.1Mut8aiSxsfRO8Xd]{Conjuration}.</p><p><strong>Replacement
+      @UUID[Compendium.pf1.class-abilities.1Mut8aiSxsfRO8Xd]{Conjuration}.</p><p><strong>Replacement
       Powers:</strong> This subschool replaces the
-      @Compendium[pf1.class-abilities.biOw5dSbJGsGVFwN]{acid dart} power of the
-      conjuration
-      school.</p><p>@Compendium[pf1.class-abilities.Ox5Sq8qp4gBjQpyu]{Shift
+      @UUID[Compendium.pf1.class-abilities.biOw5dSbJGsGVFwN]{acid dart} power of
+      the conjuration
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.Ox5Sq8qp4gBjQpyu]{Shift
       (Su)}: At 1st level, you can teleport to a nearby space as a swift action
       as if using dimension door. This movement does not provoke an attack of
       opportunity. You must be able to see the space that you are moving into.

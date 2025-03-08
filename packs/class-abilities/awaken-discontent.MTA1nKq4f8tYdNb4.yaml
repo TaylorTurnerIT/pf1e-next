@@ -21,10 +21,11 @@ system:
     value: >-
       <p>At 8th level, you can deliver a stirring speech condemning the mistakes
       of those in power and calling for reform, causing the target of your
-      rhetoric to be affected by @Compendium[pf1.spells.tjog6bufg5b08lvq]{Charm
-      Person} with a caster level equal to your inquisitor level and a save DC
-      of 10 + 1/2 your inquisitor level + your Wisdom modifier. You may use this
-      ability a number of times per day equal to your Wisdom modifier.</p>
+      rhetoric to be affected by
+      @UUID[Compendium.pf1.spells.tjog6bufg5b08lvq]{Charm Person} with a caster
+      level equal to your inquisitor level and a save DC of 10 + 1/2 your
+      inquisitor level + your Wisdom modifier. You may use this ability a number
+      of times per day equal to your Wisdom modifier.</p>
   subType: classFeat
   tag: classFeat_awakenDiscontent
   uses:

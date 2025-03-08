@@ -17,24 +17,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
       (3rd)</li>
 
-      <li>@Compendium[pf1.spells.23pgt0f34obki95q]{Feast Of Ashes} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.23pgt0f34obki95q]{Feast Of Ashes}
+      (5th)</li>
 
-      <li>@Compendium[pf1.spells.3efy1ico48ccrzni]{Vampiric Touch} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.be88e90guqbi1q1z]{Fear} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.be88e90guqbi1q1z]{Fear} (9th)</li>
 
-      <li>@Compendium[pf1.spells.y2byo50vj2hrltl4]{Hungry Earth} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.y2byo50vj2hrltl4]{Hungry Earth}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.ukuyfbufbglbzfco]{Move Earth} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.ukuyfbufbglbzfco]{Move Earth} (13th)</li>
 
-      <li>@Compendium[pf1.spells.wkp8u7xl1dgpk362]{Control Undead} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.wkp8u7xl1dgpk362]{Control Undead}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.flrn1xmm2wfrxbkf]{Unholy Aura} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.flrn1xmm2wfrxbkf]{Unholy Aura} (17th)</li>
 
-      <li>@Compendium[pf1.spells.wplgawb6aznjx7se]{Wail of the Banshee}
+      <li>@UUID[Compendium.pf1.spells.wplgawb6aznjx7se]{Wail of the Banshee}
       (19th)</li>
 
       </ul>
@@ -43,23 +47,24 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike<b>}</b></li>
+      <li>@UUID[Compendium.pf1.feats.QvlxYVVsBDlykPKe]{Arcane
+      Strike<b>}</b></li>
 
-      <li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
+      <li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [religion])</li>
 
-      <li>@Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell
+      <li>@UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell
       Focus}(<em>necromancy</em>)</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       <li> <em>Warren Digger</em>*</li>
 
-      <li>@Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
+      <li>@UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
 
       </ul>
 

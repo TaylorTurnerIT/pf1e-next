@@ -26,24 +26,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.xco22162bwgxn7pj]{True Strike} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True Strike} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.3ze0kso9hxff5u2f]{False Life} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.3ze0kso9hxff5u2f]{False Life} (5th)</li>
 
-      <li>@Compendium[pf1.spells.l7tmsbg37zr1q382]{Sands of Time} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.l7tmsbg37zr1q382]{Sands of Time}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.ni93l43asrq29ytd]{Wandering Star Motes}
+      <li>@UUID[Compendium.pf1.spells.ni93l43asrq29ytd]{Wandering Star Motes}
       (9th)</li>
 
-      <li>@Compendium[pf1.spells.nsxngq65mbrzgwnm]{Permanency} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{Permanency} (11th)</li>
 
-      <li>@Compendium[pf1.spells.4br9puuneexco5hx]{Contingency} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.4br9puuneexco5hx]{Contingency} (13th)</li>
 
-      <li>@Compendium[pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.wniqskqkk0cubu9u]{Create Demiplane} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.wniqskqkk0cubu9u]{Create Demiplane}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.7mstq5c76h3e6zzx]{Time Stop} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time Stop} (19th)</li>
 
       </ul>
 
@@ -51,22 +54,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}</li>
+      <li>@UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.wFoLrh5FeeqBXsQ8]{Quicken Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.wFoLrh5FeeqBXsQ8]{Quicken Spell}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [planes])</li>
 
-      <li>@Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
+      <li>@UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
 
       </ul>
 

@@ -41,7 +41,7 @@ system:
       buoyant enough that it can carry an additional weight of up to 10 pounds
       per caster level with it, potentially allowing it to be used to carry
       small objects or creatures.</p><p><em>Mark of buoyancy</em> can be made
-      permanent with a @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanency}
+      permanent with a @UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{permanency}
       spell cast by a caster of 11th level or higher at the cost of 7,500
       gp.</p>
   learnedAt:

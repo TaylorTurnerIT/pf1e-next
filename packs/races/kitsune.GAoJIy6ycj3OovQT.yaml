@@ -72,16 +72,16 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW]{Disguise}
       checks made to appear <em>human</em>. Changing shape is a <em>standard
       action</em>. This ability otherwise functions as
-      @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self}, except that the
+      @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}, except that the
       kitsune does not adjust her ability scores and can remain in this form
       indefinitely.</li><li><strong>Kitsune Magic (Ex/Sp)</strong>: Kitsune add
       +1 to the DC of any saving throws against <em>enchantment</em> spells that
       they cast. Kitsune with a <em>Charisma</em> score of 11 or higher gain the
       following <em>spell-like ability</em>:
-      3/day—@Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights} (<em>caster
-      level</em> equals the kitsune's level).</li></ul><h3>Offensive Racial
-      Traits</h3><ul><li><strong>Natural Weapons (Ex)</strong>: In her natural
-      form, a kitsune has a bite attack that deals 1d4 points of
+      3/day—@UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights}
+      (<em>caster level</em> equals the kitsune's level).</li></ul><h3>Offensive
+      Racial Traits</h3><ul><li><strong>Natural Weapons (Ex)</strong>: In her
+      natural form, a kitsune has a bite attack that deals 1d4 points of
       damage.</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Low-Light
       Vision</strong>: Kitsune can see twice as far as <em>humans</em> in
       conditions of dim light.</li></ul>

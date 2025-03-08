@@ -28,7 +28,7 @@ system:
       <p>At 11th-level, you gain the ability to reduce a nonliving item to its
       component parts, essentially erasing the hand of artifice and rendering
       the item into a pile of raw natural materials. This effect acts as the
-      spell @Compendium[pf1.spells.2sa3881har33geo1]{Polymorph Any Object},
+      spell @UUID[Compendium.pf1.spells.2sa3881har33geo1]{Polymorph Any Object},
       working on both magical and nonmagical nonliving objects. The duration is
       always permanent. Unlike polymorph any object, it cannot be used to mimic
       the effects of other spells. Items subject to this effect receive a

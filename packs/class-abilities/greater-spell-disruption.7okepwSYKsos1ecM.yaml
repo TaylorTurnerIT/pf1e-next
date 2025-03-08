@@ -34,8 +34,8 @@ system:
     value: >-
       <p>The arcanist can disrupt a spell effect or magic item by expending 1
       point from her arcane reservoir. This acts like a targeted
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} with a range of
-      touch. The arcanist can add her Charisma modifier to the dispel
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} with a range
+      of touch. The arcanist can add her Charisma modifier to the dispel
       check.</p><p>The arcanist must have the
       @UUID[Compendium.pf1.class-abilities.1dZxb8Eii34a6YS4]{spell disruption}
       exploit to select this exploit.</p>

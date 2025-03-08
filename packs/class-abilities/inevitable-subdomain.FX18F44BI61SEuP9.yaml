@@ -15,11 +15,12 @@ system:
 
       <ul>
 
-      <li>3rd—@Compendium[pf1.spells.h1ankl1l77kmnpke]{Command Undead}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.h1ankl1l77kmnpke]{Command Undead}</li>
 
-      <li>5th—@Compendium[pf1.spells.l1zl69j95ad7l9dn]{Command, Greater}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.l1zl69j95ad7l9dn]{Command,
+      Greater}</li>
 
-      <li>6th—@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
+      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
       (inevitables only)</li>
 
       </ul>

@@ -16,7 +16,7 @@ system:
       type: untyped
   description:
     value: >-
-      <p>The vigilante gains @Compendium[pf1.feats.NFxHebU1XhEs5WJh]{Combat
+      <p>The vigilante gains @UUID[Compendium.pf1.feats.NFxHebU1XhEs5WJh]{Combat
       Expertise} as a bonus feat, even if he doesn’t meet the prerequisites. If
       he already has Combat Expertise, he instead gains another feat he
       qualified for at the level when he chose Combat Expertise. If the

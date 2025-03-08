@@ -26,15 +26,16 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.338vg8knwliacgbi]{false
-      resurrection} except that it calls a belier devil with the young simple
-      template (<em>Pathfinder RPG Bestiary 2</em> 85, 292) to possess the body
-      and all parts of <em>false resurrection</em> that function like
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.338vg8knwliacgbi]{false resurrection} except
+      that it calls a belier devil with the young simple template
+      (<em>Pathfinder RPG Bestiary 2</em> 85, 292) to possess the body and all
+      parts of <em>false resurrection</em> that function like
       <em>resurrection</em> instead function like true <em>resurrection</em>.
       Attempts to identify greater <em>false resurrection</em> with a skill
       check incorrectly identify it as
-      @Compendium[pf1.spells.mxqi375ya2rka7cp]{true resurrection} (see the ruse
-      descriptor on page 192). A fooled viewer mistakes greater <em>false
+      @UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]{true resurrection} (see the
+      ruse descriptor on page 192). A fooled viewer mistakes greater <em>false
       resurrection</em>'s aura as the lingering aura of an instantaneous
       conjuration effect.</p>
   descriptors:

@@ -28,13 +28,16 @@ system:
       the original roll. You can use this ability once per day at 6th level, and
       one additional time per day for every six cleric levels beyond
       6th.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.xco22162bwgxn7pj]{True
-      Strike}</li><li>2nd—@Compendium[pf1.spells.ibk7jrc5rwubpia6]{Aid}</li><li>3rd—@Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection
-      from Energy}</li><li>4th—@Compendium[pf1.spells.lvzq2mwkqmozolpl]{Freedom
-      of Movement}</li><li>5th—@Compendium[pf1.spells.myg2b9ww43nnlbr2]{Break
-      Enchantment}</li><li>6th—@Compendium[pf1.spells.446vcsetq4ny904e]{Mislead}</li><li>7th—@Compendium[pf1.spells.uyn64zazmaydnk7o]{Spell
-      Turning}</li><li>8th—@Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of
-      Prescience}</li><li>9th—@Compendium[pf1.spells.suel7sgnztenv551]{Miracle}</li></ul>
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True
+      Strike}</li><li>2nd—@UUID[Compendium.pf1.spells.ibk7jrc5rwubpia6]{Aid}</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection
+      from
+      Energy}</li><li>4th—@UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom
+      of
+      Movement}</li><li>5th—@UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{Break
+      Enchantment}</li><li>6th—@UUID[Compendium.pf1.spells.446vcsetq4ny904e]{Mislead}</li><li>7th—@UUID[Compendium.pf1.spells.uyn64zazmaydnk7o]{Spell
+      Turning}</li><li>8th—@UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment
+      of
+      Prescience}</li><li>9th—@UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}</li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.FcJawJG5igJPDHnQ

@@ -114,16 +114,17 @@ items:
           at 0 hit points or lower and lose 1 hit point each round as
           normal.</li><li><strong>Weapon Familiarity</strong>: Orcs are always
           proficient with
-          @Compendium[pf1.weapons-and-ammo.Wx22UaMqWgCrYi7r]{greataxes} and
-          @Compendium[pf1.weapons-and-ammo.v8Ee5Iagp62xsUQZ]{falchions}, and
-          treat any weapon with the word "orc" in its name as a martial
+          @UUID[Compendium.pf1.weapons-and-ammo.Wx22UaMqWgCrYi7r]{greataxes} and
+          @UUID[Compendium.pf1.weapons-and-ammo.v8Ee5Iagp62xsUQZ]{falchions},
+          and treat any weapon with the word "orc" in its name as a martial
           weapon.</li></ul><h3>Senses Racial
           Traits</h3><ul><li><b>Darkvision:</b> Orcs can see perfectly in the
           dark up to 60 feet.</li></ul><h3>Weakness Racial
           Traits</h3><ul><li><strong>Light Sensitivity</strong>: Orcs are
           @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0]{dazzled}
           in areas of bright sunlight or within the radius of a
-          @Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight} spell.</li></ul>
+          @UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight}
+          spell.</li></ul>
       languages:
         - common
         - orc

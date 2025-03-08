@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.xco22162bwgxn7pj]{True Strike}</li>
-      <li>3rd—@Compendium[pf1.spells.bgtmki0xl4xl4y91]{Magic Fang, Greater}</li>
-      <li>4th—@Compendium[pf1.spells.lmst00dtapf4xhya]{Force Punch}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True Strike}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.bgtmki0xl4xl4y91]{Magic Fang,
+      Greater}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.lmst00dtapf4xhya]{Force Punch}</li>
+
       </ul>
   subType: classFeat
 type: feat

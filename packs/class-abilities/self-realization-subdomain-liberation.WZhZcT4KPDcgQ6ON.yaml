@@ -35,15 +35,15 @@ system:
       effects, and they return once a creature leaves the aura or when the aura
       ends, if applicable. These rounds do not need to be
       consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.eu4u4mr1naoiqohz]{Remove
-      Fear}</li><li>2nd—@Compendium[pf1.spells.7xdn59ffjaqchhrz]{Remove
-      Paralysis}</li><li>3rd—@Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove
-      Curse}</li><li>4th—@Compendium[pf1.spells.5v3j49r4mdq9rbx6]{Paragon Surge}
-      (always matches your actual
-      race)</li><li>5th—@Compendium[pf1.spells.myg2b9ww43nnlbr2]{Break
-      Enchantment}</li><li>6th—@Compendium[pf1.spells.dckgxyd6ariois1s]{Primal
-      Scream}</li><li>7th—@Compendium[pf1.spells.9pbl3ktd5oqejl19]{Transformation}</li><li>8th—@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind
-      Blank}</li><li>9th—@Compendium[pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.eu4u4mr1naoiqohz]{Remove
+      Fear}</li><li>2nd—@UUID[Compendium.pf1.spells.7xdn59ffjaqchhrz]{Remove
+      Paralysis}</li><li>3rd—@UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove
+      Curse}</li><li>4th—@UUID[Compendium.pf1.spells.5v3j49r4mdq9rbx6]{Paragon
+      Surge} (always matches your actual
+      race)</li><li>5th—@UUID[Compendium.pf1.spells.myg2b9ww43nnlbr2]{Break
+      Enchantment}</li><li>6th—@UUID[Compendium.pf1.spells.dckgxyd6ariois1s]{Primal
+      Scream}</li><li>7th—@UUID[Compendium.pf1.spells.9pbl3ktd5oqejl19]{Transformation}</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind
+      Blank}</li><li>9th—@UUID[Compendium.pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
   sources:
     - id: PZO9472
       pages: '26'

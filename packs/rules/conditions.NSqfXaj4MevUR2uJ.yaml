@@ -80,9 +80,9 @@ pages:
         broken condition has no effect on its use. Items with the broken
         condition, regardless of type, are worth 75% of their normal value. If
         the item is magical, it can only be repaired with a
-        @Compendium[pf1.spells.24zg8a05hqum3e6j]{Mending} or
-        @Compendium[pf1.spells.x23pz2agjub1eh89]{Make Whole} spell cast by a
-        character with a <em>caster level</em> equal to or higher than the
+        @UUID[Compendium.pf1.spells.24zg8a05hqum3e6j]{Mending} or
+        @UUID[Compendium.pf1.spells.x23pz2agjub1eh89]{Make Whole} spell cast by
+        a character with a <em>caster level</em> equal to or higher than the
         item’s. Items lose the broken condition if the spell restores the object
         to half its original <em>hit points</em> or higher. Non-magical items
         can be repaired in a similar fashion, or through the
@@ -259,10 +259,10 @@ pages:
         actions doesn’t risk further injury, but performing any <em>standard
         action</em> (or any other action the GM deems strenuous, including some
         free actions such as casting a
-        @Compendium[pf1.feats.wFoLrh5FeeqBXsQ8]{Quicken Spell}) deals 1 point of
-        damage after the completion of the act. Unless the action increased the
-        disabled character’s <em>hit points</em>, he is now in negative <em>hit
-        points</em> and
+        @UUID[Compendium.pf1.feats.wFoLrh5FeeqBXsQ8]{Quicken Spell}) deals 1
+        point of damage after the completion of the act. Unless the action
+        increased the disabled character’s <em>hit points</em>, he is now in
+        negative <em>hit points</em> and
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.zG6xEGMIerpbnND0]{dying}.</p><p>A
         disabled character with negative <em>hit points</em> recovers <em>hit
         points</em> naturally if he is being helped. Otherwise, each day he can
@@ -341,9 +341,10 @@ pages:
         through spells like <em>restoration</em>. Permanent negative levels
         remain after a dead creature is restored to life. A creature whose
         permanent negative levels equal its Hit Dice cannot be brought back to
-        life through spells like @Compendium[pf1.spells.c5anior2ysy6s2xy]{raise
-        dead} and @Compendium[pf1.spells.thh46ghi51lrl3cl]{resurrection} without
-        also receiving a @Compendium[pf1.spells.anya5qwdjhdfyk8u]{restoration}
+        life through spells like
+        @UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]{raise dead} and
+        @UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{resurrection} without also
+        receiving a @UUID[Compendium.pf1.spells.anya5qwdjhdfyk8u]{restoration}
         spell, cast the round after it is restored to
         life.</p><h2>FAQ</h2><p><strong>Q</strong>: Does energy drain count as a
         death effect?<br /><strong>A</strong>: Energy drain is not a death
@@ -353,13 +354,13 @@ pages:
         energy drain.</p><p>"Energy Drain and Negative Levels" is an entirely
         separate entry in the Core Rulebook and doesn't say energy drain is a
         type of death attack, nor does it say that
-        @Compendium[pf1.spells.e0rlki4hwu76l5ya]{death ward} protects against
-        them.</p><p>The death ward spell gives a bonus against death spells and
-        magical death effects, and goes on to say that the target is immune to
-        energy drain, and suspends penalties from negative levels while the
-        spell is active.</p><p>Therefore the rules treat energy drain and death
-        effects as different things. For example, if you are immune to death
-        effects, you aren't necessarily immune to energy drain.</p>
+        @UUID[Compendium.pf1.spells.e0rlki4hwu76l5ya]{death ward} protects
+        against them.</p><p>The death ward spell gives a bonus against death
+        spells and magical death effects, and goes on to say that the target is
+        immune to energy drain, and suspends penalties from negative levels
+        while the spell is active.</p><p>Therefore the rules treat energy drain
+        and death effects as different things. For example, if you are immune to
+        death effects, you aren't necessarily immune to energy drain.</p>
       format: 1
     title:
       level: 1
@@ -461,10 +462,10 @@ pages:
         unable to react normally to the situation. A flat-footed character loses
         his <em>Dexterity</em> bonus to <em>AC</em> and Combat Maneuver Defense
         (CMD) (if any) and cannot make attacks of opportunity, unless he has the
-        @Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes} feat or Uncanny
-        Dodge class ability.</p><p>Characters with Uncanny Dodge retain their
-        <em>Dexterity</em> bonus to their <em>AC</em> and can make attacks of
-        opportunity before they have acted in the first round of
+        @UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes} feat or
+        Uncanny Dodge class ability.</p><p>Characters with Uncanny Dodge retain
+        their <em>Dexterity</em> bonus to their <em>AC</em> and can make attacks
+        of opportunity before they have acted in the first round of
         combat.</p><blockquote><p>Editor's Note: <em>reference from immediate
         action rules: You cannot take immediate actions while
         flat-footed.</em></p></blockquote>
@@ -549,15 +550,15 @@ pages:
         against a helpless target get a +4 bonus (equivalent to attacking a
         @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.VbagnIPQS523dwxa]{prone}
         target). Ranged attacks get no special bonus against helpless targets.
-        @Compendium[pf1.classes.24b0LaabeAlUx5gN]{Rogues} can sneak attack
+        @UUID[Compendium.pf1.classes.24b0LaabeAlUx5gN]{Rogues} can sneak attack
         helpless targets.</p><p>As a <em>full-round action</em>, an enemy can
         use a melee weapon to deliver a coup de grace to a helpless foe. An
         enemy can also use a bow or crossbow, provided he is adjacent to the
         target. The attacker automatically hits and scores a critical hit. (A
-        @Compendium[pf1.classes.24b0LaabeAlUx5gN]{Rogue} also gets his sneak
-        attack damage bonus against a helpless foe when delivering a coup de
-        grace.) If the defender survives, he must make a <em>Fortitude</em> save
-        (DC 10 + damage dealt) or die. Delivering a coup de grace provokes
+        @UUID[Compendium.pf1.classes.24b0LaabeAlUx5gN]{Rogue} also gets his
+        sneak attack damage bonus against a helpless foe when delivering a coup
+        de grace.) If the defender survives, he must make a <em>Fortitude</em>
+        save (DC 10 + damage dealt) or die. Delivering a coup de grace provokes
         attacks of opportunity.</p><p>Creatures that are immune to critical hits
         do not take critical damage, nor do they need to make <em>Fortitude</em>
         saves to avoid being killed by a coup de grace.</p>
@@ -790,7 +791,7 @@ pages:
         sinks completely drops to the bottom of the body of water and is
         considered destroyed. A destroyed ship cannot be repaired—it is so
         significantly damaged it cannot even be used for scrap material. Magic
-        (such as @Compendium[pf1.spells.x23pz2agjub1eh89]{Make Whole}) can
+        (such as @UUID[Compendium.pf1.spells.x23pz2agjub1eh89]{Make Whole}) can
         repair a sinking ship if the ship’s <em>hit points</em> are raised above
         0, at which point the ship loses the sinking condition. Generally,
         non-magical repairs take too long to save a ship from sinking once it

@@ -26,8 +26,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.c1e7f0ct04k270wy]{create undead}, except that you
-      can create more powerful and intelligent sorts of undead: shadows,
+      @UUID[Compendium.pf1.spells.c1e7f0ct04k270wy]{create undead}, except that
+      you can create more powerful and intelligent sorts of undead: shadows,
       wraiths, spectres, and devourers. The type or types of undead created is
       based on caster level, as shown below.</p>
 

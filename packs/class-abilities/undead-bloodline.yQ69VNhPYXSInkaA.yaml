@@ -17,23 +17,26 @@ system:
       dead before suddenly returning to life. Either way, the forces of death
       move through you and touch your every action.</em></p><p><strong>Class
       Skill:</strong> <em>Knowledge</em> (religion).</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.to1cdmyh5rtfyg2s]{Chill
-      Touch} (3rd)</li><li>@Compendium[pf1.spells.3ze0kso9hxff5u2f]{False Life}
-      (5th)</li><li>@Compendium[pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}
-      (7th)</li><li>@Compendium[pf1.spells.8uwmrygxgih1fb57]{Animate Dead}
-      (9th)</li><li>@Compendium[pf1.spells.ijvb1exko6dskalz]{Waves of Fatigue}
-      (11th)</li><li>@Compendium[pf1.spells.lllhr9py6w44cxjm]{Undeath to Death}
-      (13th)</li><li>@Compendium[pf1.spells.7toeli7vcq5a7tv1]{Finger Of Death}
-      (15th)</li><li>@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}
-      (17th)</li><li>@Compendium[pf1.spells.khfprkujokr9uigq]{Energy Drain}
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.to1cdmyh5rtfyg2s]{Chill
+      Touch} (3rd)</li><li>@UUID[Compendium.pf1.spells.3ze0kso9hxff5u2f]{False
+      Life} (5th)</li><li>@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric
+      Touch} (7th)</li><li>@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate
+      Dead} (9th)</li><li>@UUID[Compendium.pf1.spells.ijvb1exko6dskalz]{Waves of
+      Fatigue}
+      (11th)</li><li>@UUID[Compendium.pf1.spells.lllhr9py6w44cxjm]{Undeath to
+      Death} (13th)</li><li>@UUID[Compendium.pf1.spells.7toeli7vcq5a7tv1]{Finger
+      Of Death}
+      (15th)</li><li>@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid
+      Wilting}
+      (17th)</li><li>@UUID[Compendium.pf1.spells.khfprkujokr9uigq]{Energy Drain}
       (19th)</li></ul><p><strong>Bonus
-      Feats:</strong></p><ul><li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat
-      Casting}</li><li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li><li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li><li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron
-      Will}</li><li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      Feats:</strong></p><ul><li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat
+      Casting}</li><li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li><li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li><li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron
+      Will}</li><li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em>
-      [religion])</li><li>@Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell
-      Focus}</li><li>@Compendium[pf1.feats.jVFjMIyQD6TOAsmj]{Still
-      Spell}</li><li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li></ul><p><strong>Bloodline
+      [religion])</li><li>@UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell
+      Focus}</li><li>@UUID[Compendium.pf1.feats.jVFjMIyQD6TOAsmj]{Still
+      Spell}</li><li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li></ul><p><strong>Bloodline
       Arcana:</strong> Some undead are susceptible to your mind-affecting
       spells. Corporeal undead that were once humanoids are treated as humanoids
       for the purposes of determining which spells affect

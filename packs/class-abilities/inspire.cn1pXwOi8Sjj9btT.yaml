@@ -21,7 +21,7 @@ system:
     value: >-
       <p>At 15th level, your artistic magic can inspire your allies to great
       accomplishments. You can use
-      @Compendium[pf1.spells.z0duc2v2n3ioynta]{Heroism, Greater} as a
+      @UUID[Compendium.pf1.spells.z0duc2v2n3ioynta]{Heroism, Greater} as a
       <em>spell-like ability</em>. You can use this ability once per day at 15th
       level, twice per day at 17th level, and three times per day at 19th
       level.</p>

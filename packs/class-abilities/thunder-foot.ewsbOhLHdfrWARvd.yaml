@@ -16,11 +16,11 @@ system:
       attack bonus when calculating her CMB and CMD.</p>
 
       <p>At 7th level, the shaman gains
-      @Compendium[pf1.feats.go4xOiSUP8R1QJ5N]{Improved Overrun} as a bonus
+      @UUID[Compendium.pf1.feats.go4xOiSUP8R1QJ5N]{Improved Overrun} as a bonus
       feat.</p>
 
       <p>At 11th level, the shaman gains
-      @Compendium[pf1.feats.tkWfEP1fD7CZt8Kw]{Greater Overrun} as a bonus
+      @UUID[Compendium.pf1.feats.tkWfEP1fD7CZt8Kw]{Greater Overrun} as a bonus
       feat.</p>
 
       <p>The shaman doesn’t need to meet the prerequisites of these feats.</p>

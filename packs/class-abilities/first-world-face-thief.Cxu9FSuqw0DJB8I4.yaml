@@ -24,9 +24,10 @@ system:
   description:
     value: >-
       <p>The arcanist can expend 1 point from her arcane reservoir to assume an
-      illusory disguise as @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise
-      Self}. If she expends 2 points from her arcane reservoir instead of 1, the
-      duration of the effect increases to 10 minutes per level.</p>
+      illusory disguise as
+      @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self}. If she
+      expends 2 points from her arcane reservoir instead of 1, the duration of
+      the effect increases to 10 minutes per level.</p>
   subType: classFeat
   tags:
     - Arcanist Exploit

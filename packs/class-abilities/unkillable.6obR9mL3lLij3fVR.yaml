@@ -11,9 +11,9 @@ system:
       - Vigilante
   description:
     value: >-
-      <p>The vigilante gains @Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard} as
-      a bonus feat, though he does not have to meet the prerequisites for this
-      feat.</p>
+      <p>The vigilante gains
+      @UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard} as a bonus feat,
+      though he does not have to meet the prerequisites for this feat.</p>
 
       <p>At 6th level, he doesn’t lose hit points when he takes a standard
       action while disabled.</p>

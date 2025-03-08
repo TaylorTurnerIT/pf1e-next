@@ -73,8 +73,8 @@ system:
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it create a
       cloud of thick smoke when it detonates. The cloud functions as
-      @Compendium[pf1.spells.g33euis7yi9pwddy]{Fog Cloud}, filling an area equal
-      to twice the bomb's splash radius for 1 round per level.</p>
+      @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog Cloud}, filling an area
+      equal to twice the bomb's splash radius for 1 round per level.</p>
   sources:
     - id: PZO1115
       pages: '31'

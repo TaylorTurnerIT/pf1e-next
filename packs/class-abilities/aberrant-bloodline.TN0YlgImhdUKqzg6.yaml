@@ -17,29 +17,29 @@ system:
       would not expect. Over time, this taint manifests itself in your physical
       form.</em></p><p><strong>Class Skill:</strong> <em>Knowledge</em>
       (dungeoneering).</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge
-      Person} (3rd)</li><li>@Compendium[pf1.spells.nokru6mxk9p3r513]{See
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
+      Person} (3rd)</li><li>@UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See
       Invisibility}
-      (5th)</li><li>@Compendium[pf1.spells.m1rmcpcaixcpz9ib]{Tongues}(7th)</li><li>@Compendium[pf1.spells.wralcmyi4tdcai24]{Black
+      (5th)</li><li>@UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues}(7th)</li><li>@UUID[Compendium.pf1.spells.wralcmyi4tdcai24]{Black
       Tentacles}
-      (9th)</li><li>@Compendium[pf1.spells.66vvhyiy5q8yzbq2]{Feeblemind}(11th)</li><li>@Compendium[pf1.spells.fxwycv6d7xwzua4t]{Veil}
-      (13th)</li><li>@Compendium[pf1.spells.q3st18udsalnyz5v]{Plane Shift}
-      (15th)</li><li>@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind Blank}
-      (17th)</li><li>@Compendium[pf1.spells.n3lp01euzcdmtbw5]{Shapechange}
+      (9th)</li><li>@UUID[Compendium.pf1.spells.66vvhyiy5q8yzbq2]{Feeblemind}(11th)</li><li>@UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil}
+      (13th)</li><li>@UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane Shift}
+      (15th)</li><li>@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind Blank}
+      (17th)</li><li>@UUID[Compendium.pf1.spells.n3lp01euzcdmtbw5]{Shapechange}
       (19th)</li></ul><p><strong>Bonus
-      Feats:</strong></p><ul><li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat
-      Casting}</li><li>@Compendium[pf1.feats.711B9WNFgpdDKKf2]{Improved
-      Disarm}</li><li>@Compendium[pf1.feats.ZmQkRk93nbHxsQSt]{Improved
-      Grapple}</li><li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved
-      Initiative}</li><li>@Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved
-      Unarmed Strike}</li><li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron
-      Will}</li><li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent
-      Spell}</li><li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      Feats:</strong></p><ul><li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat
+      Casting}</li><li>@UUID[Compendium.pf1.feats.711B9WNFgpdDKKf2]{Improved
+      Disarm}</li><li>@UUID[Compendium.pf1.feats.ZmQkRk93nbHxsQSt]{Improved
+      Grapple}</li><li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved
+      Initiative}</li><li>@UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved
+      Unarmed Strike}</li><li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron
+      Will}</li><li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent
+      Spell}</li><li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [dungeoneering])</li></ul><p><strong>Bloodline
       Arcana:</strong> Whenever you cast a spell of the <em>polymorph</em>
       subschool, increase the duration of the spell by 50% (minimum 1 round).
       This bonus does not stack with the increase granted by the
-      @Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}
+      @UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}
       feat.</p><p><strong>Bloodline Powers:</strong> Aberrant sorcerers show
       increasing signs of their tainted heritage as they increase in level,
       although they are only visible when

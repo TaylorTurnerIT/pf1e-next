@@ -12,8 +12,8 @@ system:
   description:
     value: >-
       <p>While raging, the barbarian is treated as if she has
-      @Compendium[pf1.feats.Ee7JHADKEK37tTHs]{Two-Weapon Fighting} when making
-      unarmed strike attacks.</p>
+      @UUID[Compendium.pf1.feats.Ee7JHADKEK37tTHs]{Two-Weapon Fighting} when
+      making unarmed strike attacks.</p>
 
       <p>A barbarian must have the brawler rage power to select this rage
       power.</p>

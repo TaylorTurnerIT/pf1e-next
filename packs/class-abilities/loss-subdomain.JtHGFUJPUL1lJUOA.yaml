@@ -13,9 +13,9 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>5th—@Compendium[pf1.spells.bc3nc0ri47egssht]{Enervation}</li>
-      <li>6th—@Compendium[pf1.spells.5ll7q13p0skbgonc]{Modify Memory}</li>
-      <li>9th—@Compendium[pf1.spells.khfprkujokr9uigq]{Energy Drain}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.bc3nc0ri47egssht]{Enervation}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.5ll7q13p0skbgonc]{Modify Memory}</li>
+      <li>9th—@UUID[Compendium.pf1.spells.khfprkujokr9uigq]{Energy Drain}</li>
       </ul>
   subType: classFeat
 type: feat

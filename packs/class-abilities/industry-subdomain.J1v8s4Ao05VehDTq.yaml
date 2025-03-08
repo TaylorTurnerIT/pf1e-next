@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.4k32l03rzxgyifkx]{Crafter's Fortune}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.4k32l03rzxgyifkx]{Crafter's
+      Fortune}</li>
 
-      <li>7th—@Compendium[pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
+      <li>7th—@UUID[Compendium.pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
       Mansion}</li>
 
-      <li>9th—@Compendium[pf1.spells.9fd7mcoint902oyb]{Wooden Phalanx}</li>
+      <li>9th—@UUID[Compendium.pf1.spells.9fd7mcoint902oyb]{Wooden Phalanx}</li>
 
       </ul>
   subType: classFeat

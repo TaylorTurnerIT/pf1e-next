@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.nee6cxpoekp3aklq]{Alarm}</li>
-      <li>3rd—@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph Of Warding}</li>
-      <li>7th—@Compendium[pf1.spells.8z4tlk1fojr9t9yb]{Guards and Wards}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.nee6cxpoekp3aklq]{Alarm}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph Of
+      Warding}</li>
+
+      <li>7th—@UUID[Compendium.pf1.spells.8z4tlk1fojr9t9yb]{Guards and
+      Wards}</li>
+
       </ul>
   subType: classFeat
 type: feat

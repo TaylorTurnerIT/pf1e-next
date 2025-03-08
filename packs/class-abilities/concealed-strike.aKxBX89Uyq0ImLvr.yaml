@@ -15,8 +15,8 @@ system:
       his target wasn’t aware of, he can attempt a Bluff check to feint that
       opponent as a move action.</p>
 
-      <p>If he has the @Compendium[pf1.feats.tocde3sKG1O3GKgd]{Improved Feint}
-      feat, he attempts this check as a free action instead.</p>
+      <p>If he has the @UUID[Compendium.pf1.feats.tocde3sKG1O3GKgd]{Improved
+      Feint} feat, he attempts this check as a free action instead.</p>
 
       <p>A vigilante must be at least 6th level to select this talent.</p>
   subType: classFeat

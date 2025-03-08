@@ -94,10 +94,10 @@ items:
           DC of any saving throws against <em>illusion</em> spells that they
           cast. Gnomes with <em>Charisma</em> scores of 11 or higher also gain
           the following <em>spell-like abilities</em>: 1/day —
-          @Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
-          @Compendium[pf1.spells.mtxqp85izkb20djq]{Ghost Sound},
-          @Compendium[pf1.spells.a6isom7wx0nmhwfp]{Prestidigitation}, and
-          @Compendium[pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals}. The
+          @UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
+          @UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{Ghost Sound},
+          @UUID[Compendium.pf1.spells.a6isom7wx0nmhwfp]{Prestidigitation}, and
+          @UUID[Compendium.pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals}. The
           <em>caster level</em> for these effects is equal to the gnome's level.
           The DC for these spells is equal to 10 + the spell's level + the
           gnome's <em>Charisma</em> modifier.</li></ul><h3>Offensive Racial
@@ -275,15 +275,15 @@ items:
           if he has the required <em>Item Creation Feats</em> and if he meets
           the level prerequisites of the feat. For example, a wizard with a
           bonded dagger must be at least 5th level to add magic abilities to the
-          dagger (see @Compendium[pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic Arms
-          and Armor} feat). If the bonded object is a wand, it loses its wand
-          abilities when its last charge is consumed, but it is not destroyed
-          and it retains all of its bonded object properties and can be used to
-          craft a new wand. The magic properties of a bonded object, including
-          any magic abilities added to the object, only function for the wizard
-          who owns it. If a bonded object’s owner dies, or the item is replaced,
-          the object reverts to being an ordinary masterwork item of the
-          appropriate type.</p>
+          dagger (see @UUID[Compendium.pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic
+          Arms and Armor} feat). If the bonded object is a wand, it loses its
+          wand abilities when its last charge is consumed, but it is not
+          destroyed and it retains all of its bonded object properties and can
+          be used to craft a new wand. The magic properties of a bonded object,
+          including any magic abilities added to the object, only function for
+          the wizard who owns it. If a bonded object’s owner dies, or the item
+          is replaced, the object reverts to being an ordinary masterwork item
+          of the appropriate type.</p>
 
           <p>If a bonded object is damaged, it is restored to full hit points
           the next time the wizard prepares his spells. If the object of an
@@ -328,8 +328,8 @@ items:
           use two spell slots of that level to prepare the spell. For example, a
           wizard with <em>evocation</em> as an opposition school must expend two
           of his available 3rd-level spell slots to prepare a
-          @Compendium[pf1.spells.6oq1wcryviik9ice]{Fireball}. In addition, a
-          specialist takes a –4 penalty on any <em>skill checks</em> made when
+          @UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}. In addition,
+          a specialist takes a –4 penalty on any <em>skill checks</em> made when
           crafting a magic item that has a spell from one of his opposition
           schools as a prerequisite. A <em>universalist</em> wizard can prepare
           spells from any school without restriction.</p>
@@ -367,8 +367,9 @@ items:
       class: wizard
       description:
         value: >-
-          <p>The character gains @Compendium[pf1.feats.tlRu8SYjzA7WCHN7]{Scribe
-          Scroll} as a bonus feat.</p>
+          <p>The character gains
+          @UUID[Compendium.pf1.feats.tlRu8SYjzA7WCHN7]{Scribe Scroll} as a bonus
+          feat.</p>
       links:
         children:
           - uuid: .Item.vx2GaC8TgVOmPCwF
@@ -1039,12 +1040,12 @@ items:
           <strong>Type</strong> alchemical weapon</p><h3>Alchemical Power
           Component</h3><p>While they are effective enough on their own, these
           stones have useful interactions with some
-          spells.</p><ul><li>@Compendium[pf1.spells.nee6cxpoekp3aklq]{Alarm}
+          spells.</p><ul><li>@UUID[Compendium.pf1.spells.nee6cxpoekp3aklq]{Alarm}
           (M): If cast as a mental alarm, you may have the spell activate a
           mental and audible alarm. If cast as an audible alarm, the alarm is as
           loud as a thunderstone and affects creatures in a 10-foot-radius
           spread as if a thunderstone had detonated
-          there.</li><li>@Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph of
+          there.</li><li>@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph of
           Warding} (M): Creatures that fail their saves against a blast glyph
           are also deafened as if by a thunderstone.</li></ul>
       hp:
@@ -1382,19 +1383,19 @@ items:
         value: >-
           <p><em>The enchanter uses magic to control and manipulate the minds of
           his
-          victims.</em></p><p>@Compendium[pf1.class-abilities.wnb7IxOCmhk4SXzR]{Enchanting
+          victims.</em></p><p>@UUID[Compendium.pf1.class-abilities.wnb7IxOCmhk4SXzR]{Enchanting
           Smile (Su)}: You gain a +2 enhancement bonus on Bluff, Diplomacy, and
           Intimidate skill checks. This bonus increases by +1 for every five
           wizard levels you possess, up to a maximum of +6 at 20th level. At
           20th level, whenever you succeed at a saving throw against a spell of
           the enchantment school, that spell is reflected back at its caster, as
           per spell
-          turning.</p><p>@Compendium[pf1.class-abilities.rO2rMMlGeDdyIxJv]{Dazing
+          turning.</p><p>@UUID[Compendium.pf1.class-abilities.rO2rMMlGeDdyIxJv]{Dazing
           Touch (Sp)}: You can cause a living creature to become dazed for 1
           round as a melee touch attack. Creatures with more Hit Dice than your
           wizard level are unaffected. You can use this ability a number of
           times per day equal to 3 + your Intelligence
-          modifier.</p><p>@Compendium[pf1.class-abilities.75Y2PY8Uha3o0fHE]{Aura
+          modifier.</p><p>@UUID[Compendium.pf1.class-abilities.75Y2PY8Uha3o0fHE]{Aura
           of Despair (Su)}: At 8th level, you can emit a 30-foot aura of despair
           for a number of rounds per day equal to your wizard level. Enemies
           within this aura take a –2 penalty on ability checks, attack rolls,

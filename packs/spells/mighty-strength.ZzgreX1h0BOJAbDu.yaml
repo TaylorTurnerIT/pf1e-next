@@ -30,8 +30,9 @@ system:
       <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
       spend an hour performing a ritual in which he beseeches <b>Trudd</b>.
       Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>As @Compendium[pf1.spells.05i5rxwim12hwktu]{bulls's
-      strength}, except it grants a +8 enhancement bonus to Strength.</p>
+      Golarion.</em></p><p>As
+      @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bulls's strength}, except it
+      grants a +8 enhancement bonus to Strength.</p>
   learnedAt:
     class:
       cleric: 4

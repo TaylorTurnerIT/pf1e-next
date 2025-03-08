@@ -16,15 +16,17 @@ system:
       than before. At times, particularly when she uses her most powerful
       abilities, a ghostly image of a mammoth may seem to rise around her as a
       visible aura of ghostly power.</em><p><b>Spirit Magic Spells:</b>
-      </p><ul><li>1st - @Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person}
-      </li><li>2nd - @Compendium[pf1.spells.05i5rxwim12hwktu]{Bull's Strength}
-      </li><li>3rd - @Compendium[pf1.spells.8u1xa5javcxc6szk]{Rage} </li><li>4th
-      - @Compendium[pf1.spells.knyako6zopc1chrv]{Stoneskin} </li><li>5th -
-      @Compendium[pf1.spells.w88ddxpu89qcr5c0]{Beast Shape III} </li><li>6th -
-      @Compendium[pf1.spells.hzkaqaa8n6ygwmub]{Tar Pool} </li><li>7th -
-      @Compendium[pf1.spells.jjmoi5qbwkbguzbn]{Summon Nature's Ally
-      VII}</li><li>8th - @Compendium[pf1.spells.ukacuu0cvdjkqxwu]{Frightful
-      Aspect}</li><li>9th - @Compendium[pf1.spells.0mt9mso6wdhfafpo]{Polar
+      </p><ul><li>1st - @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
+      Person} </li><li>2nd -
+      @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's Strength}
+      </li><li>3rd - @UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]{Rage}
+      </li><li>4th - @UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}
+      </li><li>5th - @UUID[Compendium.pf1.spells.w88ddxpu89qcr5c0]{Beast Shape
+      III} </li><li>6th - @UUID[Compendium.pf1.spells.hzkaqaa8n6ygwmub]{Tar
+      Pool} </li><li>7th - @UUID[Compendium.pf1.spells.jjmoi5qbwkbguzbn]{Summon
+      Nature's Ally VII}</li><li>8th -
+      @UUID[Compendium.pf1.spells.ukacuu0cvdjkqxwu]{Frightful
+      Aspect}</li><li>9th - @UUID[Compendium.pf1.spells.0mt9mso6wdhfafpo]{Polar
       Midnight}</li></ul><p><b>Spirit Animal:</b> The shaman’s spirit animal
       appears more primal and prehistoric than an ordinary animal of its kind.
       It gains a +2 inherent bonus to its Strength score. The spirit animal

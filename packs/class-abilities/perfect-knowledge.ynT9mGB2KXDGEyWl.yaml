@@ -21,8 +21,8 @@ system:
   description:
     value: >-
       <p>The shaman gains the benefit of the
-      @Compendium[pf1.spells.m1rmcpcaixcpz9ib]{Tongues} spell permanently. She
-      also gains a +10 competence bonus on all Knowledge, Linguistics, and
+      @UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues} spell permanently.
+      She also gains a +10 competence bonus on all Knowledge, Linguistics, and
       Spellcraft checks.</p>
   subType: classFeat
 type: feat

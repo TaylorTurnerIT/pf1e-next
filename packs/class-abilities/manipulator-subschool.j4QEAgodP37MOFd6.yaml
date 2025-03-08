@@ -14,10 +14,10 @@ system:
       @UUID[Compendium.pf1.class-abilities.DtpcqOC89tTG3QkO]{Enchantment
       School}</p><p><strong>Replacement Powers:</strong> The following school
       powers replace the
-      @Compendium[pf1.class-abilities.rO2rMMlGeDdyIxJv]{dazing touch} and
-      @Compendium[pf1.class-abilities.75Y2PY8Uha3o0fHE]{aura of despair} powers
-      of the enchantment
-      school.</p><p>@Compendium[pf1.class-abilities.wa9VINqzFWWOnS6g]{Beguiling
+      @UUID[Compendium.pf1.class-abilities.rO2rMMlGeDdyIxJv]{dazing touch} and
+      @UUID[Compendium.pf1.class-abilities.75Y2PY8Uha3o0fHE]{aura of despair}
+      powers of the enchantment
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.wa9VINqzFWWOnS6g]{Beguiling
       Touch (Sp)}: You can charm a living creature by touching it. Creatures
       with more Hit Dice than your wizard level are unaffected, as are creatures
       in combat and those with an attitude of hostile toward you. Creatures
@@ -27,7 +27,7 @@ system:
       of rounds equal to 1/2 your wizard level (minimum 1). This is a
       mind-affecting effect. You can use this ability a number of times per day
       equal to 3 + your Intelligence
-      modifier.</p><p>@Compendium[pf1.class-abilities.Lz9i4zNAH50umw3s]{Shape
+      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Lz9i4zNAH50umw3s]{Shape
       Emotions (Su)}: At 8th level, you can emit a 30-foot aura to either ward
       off or welcome emotional influence for a number of rounds per day equal to
       your wizard level. If you choose to ward, you and your allies within this

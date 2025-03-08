@@ -34,7 +34,7 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.uuatu68e7gkxnfbi]{callback}, except as noted
+      @UUID[Compendium.pf1.spells.uuatu68e7gkxnfbi]{callback}, except as noted
       above.</p>
   learnedAt:
     class:

@@ -19,8 +19,8 @@ system:
       her unarmed strikes deal. For example, a 12th-level cavalier of the order
       of the hammer would deal 2d6 points of nonlethal damage with her unarmed
       strike. The cavalier must still select the
-      @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} feat if
-      she wants to deal lethal damage with her unarmed strike, and lethal damage
-      dealt with her unarmed strike is not increased by this ability.</p>
+      @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} feat
+      if she wants to deal lethal damage with her unarmed strike, and lethal
+      damage dealt with her unarmed strike is not increased by this ability.</p>
   subType: classFeat
 type: feat

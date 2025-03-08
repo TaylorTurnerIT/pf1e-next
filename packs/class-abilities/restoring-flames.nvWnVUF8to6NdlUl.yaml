@@ -25,8 +25,8 @@ system:
   description:
     value: >-
       <p>At 15th level, you can cast
-      @Compendium[pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater} once per
-      day as a <em>spell-like ability</em>.</p>
+      @UUID[Compendium.pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater} once
+      per day as a <em>spell-like ability</em>.</p>
   subType: classFeat
   tag: classFeat_restoringFlames
   uses:

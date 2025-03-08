@@ -19,16 +19,17 @@ system:
       of damage if you are a Medium creature or 1d3 points of damage if you are
       Small.</p>
 
-      <p>At 5th level, you add @Compendium[pf1.spells.cfzk3vkv1c7ncaug]{Magic
-      Fang} to your list of known spells and your bite damage increases to 1d6
-      if you are Medium or 1d4 if you are Small.</p>
+      <p>At 5th level, you add
+      @UUID[Compendium.pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang} to your list of
+      known spells and your bite damage increases to 1d6 if you are Medium or
+      1d4 if you are Small.</p>
 
       <p>At 10th level, the damage dealt by your bite attack increases to 1d8 if
       you are Medium or 1d6 if you are Small.</p>
 
-      <p>At 15th level, you add @Compendium[pf1.spells.bgtmki0xl4xl4y91]{Magic
-      Fang, Greater} to your list of known spells and the damage dealt by your
-      bite attack increases to 2d6 if you are Medium or 1d8 if you are
-      Small.</p>
+      <p>At 15th level, you add
+      @UUID[Compendium.pf1.spells.bgtmki0xl4xl4y91]{Magic Fang, Greater} to your
+      list of known spells and the damage dealt by your bite attack increases to
+      2d6 if you are Medium or 1d8 if you are Small.</p>
   subType: classFeat
 type: feat

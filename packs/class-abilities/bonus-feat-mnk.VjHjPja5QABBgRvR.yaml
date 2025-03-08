@@ -20,29 +20,29 @@ system:
       select a bonus feat. These feats must be taken from the following
       list:</p>
 
-      <p>@Compendium[pf1.feats.bZ1YdzkT8NtRIEJ4]{Catch Off-Guard},
-      @Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes},
-      @Compendium[pf1.feats.ACEQfonKVqh0fwkK]{Deflect Arrows},
-      @Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge},
-      @Compendium[pf1.feats.ZmQkRk93nbHxsQSt]{Improved Grapple},
-      @Compendium[pf1.feats.2AfSIVge3bg8r6wr]{Scorpion Style}, and
-      @Compendium[pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything}.</p>
+      <p>@UUID[Compendium.pf1.feats.bZ1YdzkT8NtRIEJ4]{Catch Off-Guard},
+      @UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes},
+      @UUID[Compendium.pf1.feats.ACEQfonKVqh0fwkK]{Deflect Arrows},
+      @UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge},
+      @UUID[Compendium.pf1.feats.ZmQkRk93nbHxsQSt]{Improved Grapple},
+      @UUID[Compendium.pf1.feats.2AfSIVge3bg8r6wr]{Scorpion Style}, and
+      @UUID[Compendium.pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything}.</p>
 
       <p>At 6th level, the following feats are added to the list:</p>
 
-      <p>@Compendium[pf1.feats.nhUawPP4jfED3CYV]{Gorgon's Fist},
-      @Compendium[pf1.feats.dn2KgHFQRbuoNRx0]{Improved Bull Rush},
-      @Compendium[pf1.feats.711B9WNFgpdDKKf2]{Improved Disarm},
-      @Compendium[pf1.feats.tocde3sKG1O3GKgd]{Improved Feint},
-      @Compendium[pf1.feats.gTrGPxzN054GfpkM]{Improved Trip}, and
-      @Compendium[pf1.feats.R7L4SlGRlnThqFrP]{Mobility}.</p>
+      <p>@UUID[Compendium.pf1.feats.nhUawPP4jfED3CYV]{Gorgon's Fist},
+      @UUID[Compendium.pf1.feats.dn2KgHFQRbuoNRx0]{Improved Bull Rush},
+      @UUID[Compendium.pf1.feats.711B9WNFgpdDKKf2]{Improved Disarm},
+      @UUID[Compendium.pf1.feats.tocde3sKG1O3GKgd]{Improved Feint},
+      @UUID[Compendium.pf1.feats.gTrGPxzN054GfpkM]{Improved Trip}, and
+      @UUID[Compendium.pf1.feats.R7L4SlGRlnThqFrP]{Mobility}.</p>
 
       <p>At 10th level, the following feats are added to the list:</p>
 
-      <p>@Compendium[pf1.feats.TbOPtIL8Fv8obXtP]{Improved Critical},
-      @Compendium[pf1.feats.sOCyCmNxe2MBbEaI]{Medusa's Wrath},
-      @Compendium[pf1.feats.bHcqTC4Lf3aVl3VO]{Snatch Arrows}, and
-      @Compendium[pf1.feats.ugQyUpqPBDsqLyra]{Spring Attack}.</p>
+      <p>@UUID[Compendium.pf1.feats.TbOPtIL8Fv8obXtP]{Improved Critical},
+      @UUID[Compendium.pf1.feats.sOCyCmNxe2MBbEaI]{Medusa's Wrath},
+      @UUID[Compendium.pf1.feats.bHcqTC4Lf3aVl3VO]{Snatch Arrows}, and
+      @UUID[Compendium.pf1.feats.ugQyUpqPBDsqLyra]{Spring Attack}.</p>
 
       <p>A monk need not have any of the prerequisites normally required for
       these feats to select them.</p>

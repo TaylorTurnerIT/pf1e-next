@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>At 16th level, when entering a bloodrage, you can assume the form of a
-      naga (as per @Compendium[pf1.spells.p8mgf91fcmsi0kdk]{Naga Shape
+      naga (as per @UUID[Compendium.pf1.spells.p8mgf91fcmsi0kdk]{Naga Shape
       III}).</p>
   subType: classFeat
 type: feat

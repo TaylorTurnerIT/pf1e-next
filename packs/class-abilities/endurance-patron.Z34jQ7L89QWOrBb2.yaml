@@ -12,26 +12,30 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.pau0ejk30fs1eebl]{Endure Elements}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure
+      Elements}</li>
 
-      <li>4th — @Compendium[pf1.spells.usdv1eqvibmxun6x]{Bear's Endurance}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.usdv1eqvibmxun6x]{Bear's
+      Endurance}</li>
 
-      <li>6th — @Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from
+      <li>6th — @UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection from
       Energy}</li>
 
-      <li>8th — @Compendium[pf1.spells.ui70binwqvjsgaam]{Spell Immunity}</li>
+      <li>8th — @UUID[Compendium.pf1.spells.ui70binwqvjsgaam]{Spell
+      Immunity}</li>
 
-      <li>10th — @Compendium[pf1.spells.4k9bh8ny1il2oner]{Spell Resistance}</li>
+      <li>10th — @UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]{Spell
+      Resistance}</li>
 
-      <li>12th — @Compendium[pf1.spells.irl69h8vnasfpak4]{Bear's Endurance,
+      <li>12th — @UUID[Compendium.pf1.spells.irl69h8vnasfpak4]{Bear's Endurance,
       Mass}</li>
 
-      <li>14th — @Compendium[pf1.spells.igmb8lisqcnsxd2d]{Restoration,
+      <li>14th — @UUID[Compendium.pf1.spells.igmb8lisqcnsxd2d]{Restoration,
       Greater}</li>
 
-      <li>16th — @Compendium[pf1.spells.mkrjbrp57yfdqrx0]{Iron Body}</li>
+      <li>16th — @UUID[Compendium.pf1.spells.mkrjbrp57yfdqrx0]{Iron Body}</li>
 
-      <li>18th — @Compendium[pf1.spells.suel7sgnztenv551]{Miracle}</li>
+      <li>18th — @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}</li>
 
       </ul>
   subType: classFeat

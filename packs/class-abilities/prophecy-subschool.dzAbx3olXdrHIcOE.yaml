@@ -16,16 +16,16 @@ system:
       @UUID[Compendium.pf1.class-abilities.ctFPHquS2GydVoZV]{Divination
       School}</p><p><strong>Replacement Powers:</strong> The following school
       powers replace the
-      @Compendium[pf1.class-abilities.S0CoHzJwn5NlgQU9]{forewarned} and
-      @Compendium[pf1.class-abilities.ID7tKA56K3gOoWBM]{scrying adept} powers of
-      the divination
-      school.</p><p>@Compendium[pf1.class-abilities.W1gEXsOJYt7oDOr7]{Inspiring
+      @UUID[Compendium.pf1.class-abilities.S0CoHzJwn5NlgQU9]{forewarned} and
+      @UUID[Compendium.pf1.class-abilities.ID7tKA56K3gOoWBM]{scrying adept}
+      powers of the divination
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.W1gEXsOJYt7oDOr7]{Inspiring
       Prediction (Su)}: A number of times per day equal to 3 + your Intelligence
       modifier, you can predict an ally’s success, bolstering others’ resolve.
       As a swift action, you can shout an inspiring prediction, granting each
       ally within 50 feet who can hear you a +4 luck bonus on her next attack
       roll, saving throw, or skill
-      check.</p><p>@Compendium[pf1.class-abilities.fOGTp6cD9Oy33dcu]{In
+      check.</p><p>@UUID[Compendium.pf1.class-abilities.fOGTp6cD9Oy33dcu]{In
       Accordance with the Prophecy (Su)}: A number of times per day equal to
       your Intelligence modifier, you can publicly declare that your next spell
       is guided by prophecy. When you do, the next spell you cast has a 20%

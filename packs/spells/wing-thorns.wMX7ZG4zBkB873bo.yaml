@@ -33,7 +33,7 @@ system:
       (unless you also attack with a weapon, in which case they are treated as a
       secondary natural weapon). A creature damaged by your wing thorns
       experiences intense itching, gaining the
-      @Compendium[pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.7LwCMwrX3tchvrjW]{sickened}
+      @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.7LwCMwrX3tchvrjW]{sickened}
       condition while the spell lasts unless it succeeds at a Fortitude saving
       throw.</p>
   descriptors:

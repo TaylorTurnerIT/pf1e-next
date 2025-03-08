@@ -15,9 +15,9 @@ system:
 
       <ul>
 
-      <li>3rd—@Compendium[pf1.spells.8u1xa5javcxc6szk]{Rage}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]{Rage}</li>
 
-      <li>6th—@Compendium[pf1.spells.8xjcrqg79ugxu5qu]{Bull's Strength,
+      <li>6th—@UUID[Compendium.pf1.spells.8xjcrqg79ugxu5qu]{Bull's Strength,
       Mass}</li>
 
       </ul>

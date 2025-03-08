@@ -13,10 +13,11 @@ system:
       <p><strong>Associated School:</strong>
       @UUID[Compendium.pf1.class-abilities.ZuFI7iaKeWv3n5pA]{Necromancy
       School}</p><p><strong>Replacement Powers:</strong> The following school
-      powers replace the @Compendium[pf1.class-abilities.jI66IOBVloeSyeGz]{power
-      over undead} and @Compendium[pf1.class-abilities.1XDvZLP9UPjr1glZ]{grave
-      touch} powers of the necromancy
-      school.</p><p>@Compendium[pf1.class-abilities.QR23m2NMKvwnLKh4]{Healing
+      powers replace the
+      @UUID[Compendium.pf1.class-abilities.jI66IOBVloeSyeGz]{power over undead}
+      and @UUID[Compendium.pf1.class-abilities.1XDvZLP9UPjr1glZ]{grave touch}
+      powers of the necromancy
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.QR23m2NMKvwnLKh4]{Healing
       Grace (Su)}: Whenever you cast a spell that has targets, affects creatures
       in an area, or requires an attack roll, you may heal creatures affected by
       the spell a total of 1 point of damage per level of the spell. This
@@ -27,7 +28,7 @@ system:
       This healing occurs when the spell is cast and has no effect on creatures
       that enter its area after the spell is in place. At 20th level, the amount
       of damage cured increases to 3 points of damage per level of the
-      spell.</p><p>@Compendium[pf1.class-abilities.YzrlG02loZdwCJwV]{Share
+      spell.</p><p>@UUID[Compendium.pf1.class-abilities.YzrlG02loZdwCJwV]{Share
       Essence (Sp)}: As a standard action, you can share your vital energy with
       a living creature that you touch. You take 1d6 points of nonlethal damage
       + 1 for every two wizard levels you possess. You cannot take an amount of

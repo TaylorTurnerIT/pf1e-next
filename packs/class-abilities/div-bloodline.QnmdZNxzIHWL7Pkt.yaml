@@ -19,23 +19,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.648x72rflah0ggyz]{Touch of Idiocy} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.648x72rflah0ggyz]{Touch of Idiocy}
+      (5th)</li>
 
-      <li>@Compendium[pf1.spells.jdsvncnna6oy189a]{Deeper Darkness} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.jdsvncnna6oy189a]{Deeper Darkness}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} (9th)</li>
 
-      <li>@Compendium[pf1.spells.jdp0mts5razk0qms]{Insect Plague} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.jdp0mts5razk0qms]{Insect Plague}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.sxyiwj0z95piv96i]{Disintegrate} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]{Disintegrate}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.s6q72tw2zra9sycu]{Insanity} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity} (15th)</li>
 
-      <li>@Compendium[pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake} (17th)</li>
 
-      <li>@Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} (19th)</li>
 
       </ul>
 
@@ -43,21 +48,21 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
 
-      <li>@Compendium[pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
+      <li>@UUID[Compendium.pf1.feats.L10V7jTzmMYz62zz]{Persuasive}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
       </ul>
 

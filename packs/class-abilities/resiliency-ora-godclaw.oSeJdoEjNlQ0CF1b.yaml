@@ -21,8 +21,9 @@ system:
       turn, unless you are brought to above 0 hit points, you immediately fall
       unconscious and begin dying.</p>
 
-      <p>At 7th level, you gain @Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}
-      as a bonus feat, even if you do not meet the prerequisite.</p>
+      <p>At 7th level, you gain
+      @UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard} as a bonus feat,
+      even if you do not meet the prerequisite.</p>
 
       <p>At 15th level, three times per day, if you are disabled and take a
       standard action (or any otherwise strenuous action), you avoid taking 1

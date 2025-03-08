@@ -19,14 +19,14 @@ system:
   description:
     value: >-
       <p>Once per day, the shaman can gain the effects of
-      @Compendium[pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane} after 1 hour
-      of meditation. No components are required in order to use this ability,
-      but the shaman does not get to select which plane she contacts. Instead,
-      this version of the spell contacts an alien mind from somewhere in the
-      Dark Tapestry, be it a hive mind of alien monstrosities, the disembodied
-      sentience of a dead planet, or even the slumbering and insane mind of a
-      Great Old One or Outer God. The shaman must succeed at a DC 16 Wisdom
-      check rather than an Intelligence check to avoid a decrease in
+      @UUID[Compendium.pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane} after 1
+      hour of meditation. No components are required in order to use this
+      ability, but the shaman does not get to select which plane she contacts.
+      Instead, this version of the spell contacts an alien mind from somewhere
+      in the Dark Tapestry, be it a hive mind of alien monstrosities, the
+      disembodied sentience of a dead planet, or even the slumbering and insane
+      mind of a Great Old One or Outer God. The shaman must succeed at a DC 16
+      Wisdom check rather than an Intelligence check to avoid a decrease in
       Intelligence or Charisma when using this ability. If she fails the check,
       her Intelligence and Charisma scores each fall to 8 for 5 weeks, as the
       alien minds thus contacted prove as destructive to mortal thoughts as

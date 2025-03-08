@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>4th—@Compendium[pf1.spells.zt7cje76dck9hwp9]{Crushing Despair}</li>
-      <li>6th—@Compendium[pf1.spells.fb38vn4hm4rur6gm]{Wall Of Force}</li>
-      <li>8th—@Compendium[pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.zt7cje76dck9hwp9]{Crushing
+      Despair}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.fb38vn4hm4rur6gm]{Wall Of Force}</li>
+
+      <li>8th—@UUID[Compendium.pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall}</li>
+
       </ul>
   subType: classFeat
 type: feat

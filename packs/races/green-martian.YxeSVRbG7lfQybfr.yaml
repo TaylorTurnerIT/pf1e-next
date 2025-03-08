@@ -46,9 +46,9 @@ system:
       Martians.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Detect
       Thoughts</strong>: Green Martians possess limited telepathy. allowing them
       to read the surface thoughts at those around them. they can use
-      @Compendium[pf1.spells.xllxylvvqr82o2d5]{detect thoughts} as a constant
-      spell-like ability. The caster level of the spell-like ability is equal to
-      the user's character level.</li></ul><h3>Offensive Racial
+      @UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{detect thoughts} as a
+      constant spell-like ability. The caster level of the spell-like ability is
+      equal to the user's character level.</li></ul><h3>Offensive Racial
       Traits</h3><ul><li><strong>Ferocity</strong>: If the hit points of a green
       Martian fall below 0 but it is not yet dead, it can continue to fight. It
       it does, it is staggered, and loses 1 hit point each round. It still dies

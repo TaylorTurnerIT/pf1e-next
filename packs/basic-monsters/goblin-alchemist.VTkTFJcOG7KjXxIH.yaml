@@ -255,7 +255,7 @@ items:
           below.</p><p>Extracts are the most varied of the three. In many ways,
           they behave like spells in potion form, and as such their effects can
           be dispelled by effects like
-          @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} using the
+          @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} using the
           alchemist’s level as the caster level. Unlike potions, though,
           extracts can have powerful effects and duplicate spells that a potion
           normally could not.</p><p>An alchemist can create only a certain
@@ -396,20 +396,20 @@ items:
           Thrown bombs have a range of 20 feet and use the <em>Throw Splash
           Weapon</em> special attack. Bombs are considered weapons and can be
           selected using feats such as
-          @Compendium[pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot} and
-          @Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}. On a direct
-          hit, an alchemist’s bomb inflicts 1d6 points of fire damage +
+          @UUID[Compendium.pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot} and
+          @UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}. On a
+          direct hit, an alchemist’s bomb inflicts 1d6 points of fire damage +
           additional damage equal to the alchemist’s <em>Intelligence</em>
           modifier. The damage of an alchemist’s bomb increases by 1d6 points at
           every odd-numbered alchemist level (this bonus damage is not
           multiplied on a critical hit or by using feats such as
-          @Compendium[pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike}). Splash damage
-          from an alchemist bomb is always equal to the bomb’s minimum damage
-          (so if the bomb would deal 2d6+4 points of fire damage on a direct
-          hit, its splash damage would be 6 points of fire damage). Those caught
-          in the splash damage can attempt a <em>Reflex</em> save for half
-          damage. The DC of this save is equal to 10 + 1/2 the alchemist’s level
-          + the alchemist’s <em>Intelligence</em> modifier.</p>
+          @UUID[Compendium.pf1.feats.26k1Gi7t5BoqxhIj]{Vital Strike}). Splash
+          damage from an alchemist bomb is always equal to the bomb’s minimum
+          damage (so if the bomb would deal 2d6+4 points of fire damage on a
+          direct hit, its splash damage would be 6 points of fire damage). Those
+          caught in the splash damage can attempt a <em>Reflex</em> save for
+          half damage. The DC of this save is equal to 10 + 1/2 the alchemist’s
+          level + the alchemist’s <em>Intelligence</em> modifier.</p>
 
           <p>Alchemists can learn new types of bombs as discoveries (see the
           <em>Discovery</em> ability) as they level up. An alchemist’s bomb,
@@ -446,11 +446,11 @@ items:
       description:
         value: >-
           <p>At 1st level, alchemists receive
-          @Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion} as a bonus feat.
-          An alchemist can brew potions of any formulae he knows (up to 3rd
-          level), using his alchemist level as his caster level. The spell must
-          be one that can be made into a potion. The alchemist does not need to
-          meet the prerequisites for this feat.</p>
+          @UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion} as a bonus
+          feat. An alchemist can brew potions of any formulae he knows (up to
+          3rd level), using his alchemist level as his caster level. The spell
+          must be one that can be made into a potion. The alchemist does not
+          need to meet the prerequisites for this feat.</p>
       links:
         children:
           - uuid: .Item.uDtRTU2Rg321Gpu9
@@ -560,7 +560,7 @@ items:
       description:
         value: >-
           <p>All alchemists gain the
-          @Compendium[pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything} feat as a
+          @UUID[Compendium.pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything} feat as a
           bonus feat at 1st level. An alchemist adds his Intelligence modifier
           to damage done with splash weapons, including the splash damage if
           any. This bonus damage is already included in the bomb class
@@ -1140,9 +1140,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
             </p>
           </div>

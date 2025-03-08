@@ -14,10 +14,10 @@ system:
       @UUID[Compendium.pf1.class-abilities.xKyCz5YIEJFBQICl]{Illusion
       School}</p><p><strong>Replacement Powers:</strong> The following school
       powers replace the
-      @Compendium[pf1.class-abilities.xHg1RuRmKpSKbSsd]{blinding ray} and
-      @Compendium[pf1.class-abilities.W7nMOLi2kXGEKe72]{invisibility field}
+      @UUID[Compendium.pf1.class-abilities.xHg1RuRmKpSKbSsd]{blinding ray} and
+      @UUID[Compendium.pf1.class-abilities.W7nMOLi2kXGEKe72]{invisibility field}
       powers of the illusion
-      school.</p><p>@Compendium[pf1.class-abilities.IeX7of9cT8M7c0xy]{Binding
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.IeX7of9cT8M7c0xy]{Binding
       Darkness (Sp)}: As a standard action, you cast a weave of shadows at any
       foe within 30 feet as a ranged touch attack. The shadows entangle your foe
       for 1 round plus 1 additional round for every five wizard levels you
@@ -26,7 +26,7 @@ system:
       without darkvision or the ability to see in darkness, and other creatures
       likewise have concealment relative to it. You can use this ability a
       number of times per day equal to 3 + your Intelligence
-      modifier.</p><p>@Compendium[pf1.class-abilities.hbttw8IQ2kKnpOnB]{Shadow
+      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.hbttw8IQ2kKnpOnB]{Shadow
       Step (Sp)}: At 8th level, you can use this ability to walk through the
       Shadow Plane and reappear as a standard action. You can travel up to 30
       feet per wizard level per day in this fashion, either in a single round or

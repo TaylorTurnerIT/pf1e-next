@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.k3a8fr763ejcm4gl]{Anonymous
+      <li>2nd—@UUID[Compendium.pf1.spells.k3a8fr763ejcm4gl]{Anonymous
       Interaction}</li>
 
-      <li>4th—@Compendium[pf1.spells.wek2dovt5lf9twu2]{Zone of Silence}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.wek2dovt5lf9twu2]{Zone of
+      Silence}</li>
 
-      <li>8th—@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind Blank}</li>
+      <li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind Blank}</li>
 
       </ul>
   subType: classFeat

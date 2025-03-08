@@ -23,25 +23,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement} (1st),
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      (1st), </li>
+
+      <li>@UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self} (4th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.nnocwsre2mckj58a]{Excruciating
+      Deformation} (6th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.wralcmyi4tdcai24]{Black Tentacles} (8th),
       </li>
 
-      <li>@Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self} (4th), </li>
+      <li>@UUID[Compendium.pf1.spells.yi0rf7b0v4lev9fl]{Explode Head} (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.nnocwsre2mckj58a]{Excruciating Deformation}
-      (6th), </li>
+      <li>@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]{Repulsion} (12th), </li>
 
-      <li>@Compendium[pf1.spells.wralcmyi4tdcai24]{Black Tentacles} (8th), </li>
+      <li>@UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity} (14th), </li>
 
-      <li>@Compendium[pf1.spells.yi0rf7b0v4lev9fl]{Explode Head} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.003tu19dpyoaj0se]{Orb Of The Void}(16th),
+      </li>
 
-      <li>@Compendium[pf1.spells.5w1zrztwbvd6xkgj]{Repulsion} (12th), </li>
-
-      <li>@Compendium[pf1.spells.s6q72tw2zra9sycu]{Insanity} (14th), </li>
-
-      <li>@Compendium[pf1.spells.003tu19dpyoaj0se]{Orb Of The Void}(16th), </li>
-
-      <li>@Compendium[pf1.spells.egbw0mba2cpe3xe5]{Telekinetic Storm}
+      <li>@UUID[Compendium.pf1.spells.egbw0mba2cpe3xe5]{Telekinetic Storm}
       (18th).</li>
 
       </ul>

@@ -18,19 +18,19 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}</li>
+      <li>@UUID[Compendium.pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
+      <li>@UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
 
       </ul>
 
@@ -38,14 +38,17 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands}* (7th), </li>
+      <li>@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands}* (7th),
+      </li>
 
-      <li>@Compendium[pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}* (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}* (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from Energy}
+      <li>@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection from Energy}
       (13th), </li>
 
-      <li>@Compendium[pf1.spells.pawbnw1nm4f0b98e]{Elemental Body I} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.pawbnw1nm4f0b98e]{Elemental Body I}
+      (16th)</li>
 
       </ul>
 

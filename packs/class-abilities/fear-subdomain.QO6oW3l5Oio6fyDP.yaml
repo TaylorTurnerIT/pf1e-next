@@ -13,9 +13,9 @@ system:
     value: |-
       <p>Replacement Domain Spells:</p>
       <ul>
-      <li>1st—@Compendium[pf1.spells.9tww9fc9049h6iqc]{Cause Fear}</li>
-      <li>3rd— @Compendium[pf1.spells.j71cjhkj0697faj3]{Scare}</li>
-      <li>4th—@Compendium[pf1.spells.be88e90guqbi1q1z]{Fear}.</li>
+      <li>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]{Cause Fear}</li>
+      <li>3rd— @UUID[Compendium.pf1.spells.j71cjhkj0697faj3]{Scare}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.be88e90guqbi1q1z]{Fear}.</li>
       </ul>
   subType: classFeat
 type: feat

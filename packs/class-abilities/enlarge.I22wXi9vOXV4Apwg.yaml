@@ -26,9 +26,9 @@ system:
   description:
     value: >-
       <p>As a swift action you can enlarge yourself for 1 round, as if you were
-      the target of the @Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person}
-      spell. You can use this ability a number of times per day equal to 3 +
-      your Wisdom modifier.</p>
+      the target of the @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
+      Person} spell. You can use this ability a number of times per day equal to
+      3 + your Wisdom modifier.</p>
 
       <p>This power replaces the Wooden Fist power of the Plant Domain.</p>
   subType: classFeat

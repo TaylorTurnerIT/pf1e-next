@@ -27,8 +27,8 @@ system:
     value: >-
       <p>A monk with this ki power can spend 1 point from his ki pool as a swift
       action to gain the ability to walk on water, as if under the effects of
-      @Compendium[pf1.spells.g2obld7y0lpyztes]{Water Walk}. Once activated, this
-      ability lasts for 1 minute per monk level.</p>
+      @UUID[Compendium.pf1.spells.g2obld7y0lpyztes]{Water Walk}. Once activated,
+      this ability lasts for 1 minute per monk level.</p>
 
       <p>A monk must be at least 6th level before selecting this ki power.</p>
   subType: classFeat

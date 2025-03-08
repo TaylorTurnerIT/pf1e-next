@@ -14,7 +14,7 @@ system:
     value: >-
       <p>Whenever a character uses the vanishing trick, she is treated as if she
       were under the effects of
-      @Compendium[pf1.spells.cxgi0ub77t6aink1]{Invisibility, Greater}.</p>
+      @UUID[Compendium.pf1.spells.cxgi0ub77t6aink1]{Invisibility, Greater}.</p>
 
       <p>The character must have the vanishing trick ninja trick before
       selecting this ninja trick.</p>

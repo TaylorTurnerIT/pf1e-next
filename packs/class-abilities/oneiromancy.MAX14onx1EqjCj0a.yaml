@@ -36,10 +36,10 @@ system:
       to the sleeping creature to use this ability.</p>
 
       <p>Alternatively, you can use this ability as part of the casting of
-      @Compendium[pf1.spells.ifcnx1yyw6e7ousm]{Dream},
-      @Compendium[pf1.spells.sbjna6uk79pysjv6]{Minor Dream}, or
-      @Compendium[pf1.spells.siv3ub7hbmcklf8c]{Nightmare}. In this case, the
-      oneiromancy effect takes place when the spell is cast.</p>
+      @UUID[Compendium.pf1.spells.ifcnx1yyw6e7ousm]{Dream},
+      @UUID[Compendium.pf1.spells.sbjna6uk79pysjv6]{Minor Dream}, or
+      @UUID[Compendium.pf1.spells.siv3ub7hbmcklf8c]{Nightmare}. In this case,
+      the oneiromancy effect takes place when the spell is cast.</p>
 
       <p>You can use this ability a number of times per day equal to 3 + your
       Charisma modifier. Creatures that don’t dream are immune to this

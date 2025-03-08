@@ -39,8 +39,8 @@ system:
   description:
     value: >-
       <p>The witch can call on her prophetic ancestors to cast
-      @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury} once per day. She can
-      spend a full hour casting the spell to negate the need for material
+      @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} once per day. She
+      can spend a full hour casting the spell to negate the need for material
       components, but this reduces the accuracy of the spell by 5%.</p>
   subType: classFeat
   tag: classFeat_minorProphecy

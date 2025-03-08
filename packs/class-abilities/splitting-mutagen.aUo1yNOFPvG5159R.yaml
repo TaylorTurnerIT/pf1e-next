@@ -27,9 +27,9 @@ system:
       dissipates. If one of the copies is destroyed before this happens, the
       remaining copy immediately becomes the alchemist, and he gains 1 permanent
       negative level. If both copies are destroyed simultaneously (such as from
-      a @Compendium[pf1.spells.6oq1wcryviik9ice]{Fireball}), both copies
+      a @UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}), both copies
       collapse into formless goo; the alchemist can only be restored to life via
-      @Compendium[pf1.spells.thh46ghi51lrl3cl]{Resurrection} or similarly
+      @UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{Resurrection} or similarly
       powerful magic.</p>
 
       <p>An alchemist must be at least 12th level before he can select this

@@ -24,10 +24,10 @@ system:
       until the start of your next turn.</p>
 
       <p>At 11th level, you gain
-      @Compendium[pf1.feats.UnmST9BvRhxT4vq3]{Whirlwind Attack} as a bonus feat,
-      and you can make bull rush combat maneuvers in place of any of the attacks
-      granted by Whirlwind Attack; you cannot move with enemies bull rushed this
-      way.</p>
+      @UUID[Compendium.pf1.feats.UnmST9BvRhxT4vq3]{Whirlwind Attack} as a bonus
+      feat, and you can make bull rush combat maneuvers in place of any of the
+      attacks granted by Whirlwind Attack; you cannot move with enemies bull
+      rushed this way.</p>
   sources:
     - id: PZO9483
       pages: '28'

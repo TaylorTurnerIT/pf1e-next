@@ -15,12 +15,14 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.g17ayjso7j8s8l2l]{Masterwork
+      <li>2nd—@UUID[Compendium.pf1.spells.g17ayjso7j8s8l2l]{Masterwork
       Transformation}</li>
 
-      <li>6th—@Compendium[pf1.spells.8z4tlk1fojr9t9yb]{Guards and Wards}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.8z4tlk1fojr9t9yb]{Guards and
+      Wards}</li>
 
-      <li>8th—@Compendium[pf1.spells.wniqskqkk0cubu9u]{Create Demiplane}</li>
+      <li>8th—@UUID[Compendium.pf1.spells.wniqskqkk0cubu9u]{Create
+      Demiplane}</li>
 
       </ul>
   subType: classFeat

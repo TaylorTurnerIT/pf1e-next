@@ -48,9 +48,9 @@ system:
       increments.</p>
 
       <p>At 11th level, you can use these wings to fly as if with
-      @Compendium[pf1.spells.wqvy12w1xgk6l9b0]{Overland Flight} once per day.
-      Used in this way, the ability lasts for up to 1 hour per level, and counts
-      as your total use of this ability for the day.</p>
+      @UUID[Compendium.pf1.spells.wqvy12w1xgk6l9b0]{Overland Flight} once per
+      day. Used in this way, the ability lasts for up to 1 hour per level, and
+      counts as your total use of this ability for the day.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
   sources:

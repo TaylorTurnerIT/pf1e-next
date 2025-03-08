@@ -42,14 +42,14 @@ system:
       he has the required <em>Item Creation Feats</em> and if he meets the level
       prerequisites of the feat. For example, a wizard with a bonded dagger must
       be at least 5th level to add magic abilities to the dagger (see
-      @Compendium[pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic Arms and Armor} feat).
-      If the bonded object is a wand, it loses its wand abilities when its last
-      charge is consumed, but it is not destroyed and it retains all of its
-      bonded object properties and can be used to craft a new wand. The magic
-      properties of a bonded object, including any magic abilities added to the
-      object, only function for the wizard who owns it. If a bonded object’s
-      owner dies, or the item is replaced, the object reverts to being an
-      ordinary masterwork item of the appropriate type.</p>
+      @UUID[Compendium.pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic Arms and Armor}
+      feat). If the bonded object is a wand, it loses its wand abilities when
+      its last charge is consumed, but it is not destroyed and it retains all of
+      its bonded object properties and can be used to craft a new wand. The
+      magic properties of a bonded object, including any magic abilities added
+      to the object, only function for the wizard who owns it. If a bonded
+      object’s owner dies, or the item is replaced, the object reverts to being
+      an ordinary masterwork item of the appropriate type.</p>
 
       <p>If a bonded object is damaged, it is restored to full hit points the
       next time the wizard prepares his spells. If the object of an arcane bond

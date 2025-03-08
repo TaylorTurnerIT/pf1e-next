@@ -11,7 +11,7 @@ system:
       - Shaman
   description:
     value: >-
-      <p>The shaman receives @Compendium[pf1.feats.bqoIfsrF8BF1GC28]{Animal
+      <p>The shaman receives @UUID[Compendium.pf1.feats.bqoIfsrF8BF1GC28]{Animal
       Affinity} as a bonus feat and gains a +4 insight bonus on Knowledge
       (nature) checks when in a cold climate.</p>
   subType: classFeat

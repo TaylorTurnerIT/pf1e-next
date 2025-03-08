@@ -12,7 +12,7 @@ system:
     value: >-
       <p><em>Wizards who do not specialize (known as as universalists) have the
       most diversity of all arcane
-      spellcasters.</em></p><p>@Compendium[pf1.class-abilities.n11lJHH3cBKXdRdj]{Hand
+      spellcasters.</em></p><p>@UUID[Compendium.pf1.class-abilities.n11lJHH3cBKXdRdj]{Hand
       of the Apprentice (Su)}: You cause your melee weapon to fly from your
       grasp and strike a foe before instantly returning to you. As a standard
       action, you can make a single attack using a melee weapon at a range of 30
@@ -21,7 +21,7 @@ system:
       of your Dexterity modifier (damage still relies on Strength). This ability
       cannot be used to perform a combat maneuver. You can use this ability a
       number of times per day equal to 3 + your Intelligence
-      modifier.</p><p>@Compendium[pf1.class-abilities.L4sgpJ5DxgYddhem]{Metamagic
+      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.L4sgpJ5DxgYddhem]{Metamagic
       Mastery (Su)}: At 8th level, you can apply any one metamagic feat that you
       know to a spell you are about to cast. This does not alter the level of
       the spell or the casting time. You can use this ability once per day at

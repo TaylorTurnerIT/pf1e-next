@@ -29,7 +29,7 @@ system:
       <em>@UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.Wr2ZWUZcyVWQ4GtX]{Invisible}</em>
       as a swift action for a number of rounds per day equal to your wizard
       level. These rounds do not need to be consecutive. This otherwise
-      functions as @Compendium[pf1.spells.cxgi0ub77t6aink1]{Invisibility,
+      functions as @UUID[Compendium.pf1.spells.cxgi0ub77t6aink1]{Invisibility,
       Greater}.</p>
   sources:
     - id: PZO1110

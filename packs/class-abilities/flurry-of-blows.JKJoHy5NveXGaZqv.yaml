@@ -16,8 +16,8 @@ system:
 
       <p>When doing so, he may make one additional attack, taking a –2 penalty
       on all of his <em>attack rolls</em>, as if using the
-      @Compendium[pf1.feats.Ee7JHADKEK37tTHs]{Two-Weapon Fighting} feat. These
-      attacks can be any combination of unarmed strikes and attacks with a
+      @UUID[Compendium.pf1.feats.Ee7JHADKEK37tTHs]{Two-Weapon Fighting} feat.
+      These attacks can be any combination of unarmed strikes and attacks with a
       <em>monk</em> special weapon (he does not need to use two weapons to
       utilize this ability).</p>
 
@@ -28,11 +28,11 @@ system:
 
       <p>At 8th level, the monk can make two additional attacks when he uses
       flurry of blows, as if using
-      @Compendium[pf1.feats.3fNdl7eIUJ5d5fwg]{Improved Two-Weapon Fighting}
+      @UUID[Compendium.pf1.feats.3fNdl7eIUJ5d5fwg]{Improved Two-Weapon Fighting}
       (even if the monk does not meet the prerequisites for the feat).</p>
 
       <p>At 15th level, the monk can make three additional attacks using flurry
-      of blows, as if using @Compendium[pf1.feats.ieltigobtFrlTXIt]{Greater
+      of blows, as if using @UUID[Compendium.pf1.feats.ieltigobtFrlTXIt]{Greater
       Two-Weapon Fighting} (even if the monk does not meet the prerequisites for
       the feat).</p>
 

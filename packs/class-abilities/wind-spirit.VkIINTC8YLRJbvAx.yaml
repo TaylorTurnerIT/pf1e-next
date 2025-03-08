@@ -12,15 +12,17 @@ system:
     value: >-
       <p><em>A shaman who selects the wind spirit appears windswept, and her
       movements seem lithe and carefree.</em><p><b>Spirit Magic Spells:</b>
-      </p><ul><li>1st - @Compendium[pf1.spells.nkd3xocluvt1rovu]{Alter Winds}
-      </li><li>2nd - @Compendium[pf1.spells.cnuin981hdq7ryit]{Gust Of Wind}
-      </li><li>3rd - @Compendium[pf1.spells.fe8jy0h1l3su2322]{Cloak of Winds}
-      </li><li>4th - @Compendium[pf1.spells.4gxx3bodf76e63en]{River of Wind}
-      </li><li>5th - @Compendium[pf1.spells.g9koefk7x9szoheo]{Control Winds}
-      </li><li>6th - @Compendium[pf1.spells.nk37t5em8q4v1djs]{Sirocco}
-      </li><li>7th - @Compendium[pf1.spells.578t0lra5ll3aifs]{Control Weather}
-      </li><li>8th - @Compendium[pf1.spells.i9greyz3c0ap32vi]{Whirlwind}
-      </li><li>9th - @Compendium[pf1.spells.lun2gymejsmkjg4g]{Winds of
+      </p><ul><li>1st - @UUID[Compendium.pf1.spells.nkd3xocluvt1rovu]{Alter
+      Winds} </li><li>2nd - @UUID[Compendium.pf1.spells.cnuin981hdq7ryit]{Gust
+      Of Wind} </li><li>3rd -
+      @UUID[Compendium.pf1.spells.fe8jy0h1l3su2322]{Cloak of Winds} </li><li>4th
+      - @UUID[Compendium.pf1.spells.4gxx3bodf76e63en]{River of Wind}
+      </li><li>5th - @UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control
+      Winds} </li><li>6th -
+      @UUID[Compendium.pf1.spells.nk37t5em8q4v1djs]{Sirocco} </li><li>7th -
+      @UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control Weather}
+      </li><li>8th - @UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}
+      </li><li>9th - @UUID[Compendium.pf1.spells.lun2gymejsmkjg4g]{Winds of
       Vengeance} </li></ul><p><b>Spirit Animal:</b> The shaman’s spirit animal
       crackles with electrical energy when it moves, giving off light like a
       candle. This electricity deals no damage to the animal or any creature

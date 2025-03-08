@@ -28,8 +28,8 @@ system:
     value: >-
       <p>Once per day the witch can, as a full round action, touch a dead
       creature and bring it back to life. This functions as
-      @Compendium[pf1.spells.thh46ghi51lrl3cl]{Resurrection}, but it does not
-      require a material component.</p>
+      @UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{Resurrection}, but it does
+      not require a material component.</p>
   sources:
     - id: PZO1115
       pages: '69'

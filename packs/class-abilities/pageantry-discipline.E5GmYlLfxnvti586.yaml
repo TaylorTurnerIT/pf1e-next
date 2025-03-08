@@ -17,25 +17,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.wa0zb2pncesmm9lz]{Bless} (1st), </li>
+      <li>@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless} (1st), </li>
 
-      <li>@Compendium[pf1.spells.6orhthk4g27rncuu]{Calm Emotions} (4th), </li>
-
-      <li>@Compendium[pf1.spells.jcr72piqo6g549e1]{Slow} (6th), </li>
-
-      <li>@Compendium[pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming Presence} (8th),
+      <li>@UUID[Compendium.pf1.spells.6orhthk4g27rncuu]{Calm Emotions} (4th),
       </li>
 
-      <li>@Compendium[pf1.spells.weyfn0mg2oifasq1]{Seeming} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.jcr72piqo6g549e1]{Slow} (6th), </li>
 
-      <li>@Compendium[pf1.spells.op40qjf9oohlx5nu]{Heroes' Feast} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming Presence}
+      (8th), </li>
 
-      <li>@Compendium[pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent Mansion}
-      (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.weyfn0mg2oifasq1]{Seeming} (10th), </li>
 
-      <li>@Compendium[pf1.spells.zi1fpl4essgw5bbc]{Divine Vessel} (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.op40qjf9oohlx5nu]{Heroes' Feast} (12th),
+      </li>
 
-      <li>@Compendium[pf1.spells.ueuz3ymuz8pxpzr6]{Heroic Invocation}
+      <li>@UUID[Compendium.pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
+      Mansion} (14th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.zi1fpl4essgw5bbc]{Divine Vessel} (16th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.ueuz3ymuz8pxpzr6]{Heroic Invocation}
       (18th).</li>
 
       </ul>

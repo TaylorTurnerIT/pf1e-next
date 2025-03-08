@@ -27,11 +27,12 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.25bv1s6jwr8imm1o]{insect
-      spies}, except it creates wafting seeds with magical intellect instead of
-      insects. The seeds can hear but not see. They fly at a speed of 10 feet
-      (good maneuverability), but they can’t crawl or climb, although they can
-      cling to rough, soft, or sticky creatures or surfaces.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.25bv1s6jwr8imm1o]{insect spies}, except it
+      creates wafting seeds with magical intellect instead of insects. The seeds
+      can hear but not see. They fly at a speed of 10 feet (good
+      maneuverability), but they can’t crawl or climb, although they can cling
+      to rough, soft, or sticky creatures or surfaces.</p>
   learnedAt:
     class:
       arcanist: 3

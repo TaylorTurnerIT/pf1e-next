@@ -11,7 +11,7 @@ system:
       - Vigilante
   description:
     value: >-
-      <p>The vigilante gains @Compendium[pf1.feats.ugQyUpqPBDsqLyra]{Spring
+      <p>The vigilante gains @UUID[Compendium.pf1.feats.ugQyUpqPBDsqLyra]{Spring
       Attack} as a bonus feat, ignoring its prerequisites. At 10th level and
       every 4 levels thereafter, the vigilante can designate one additional
       creature when he uses Spring Attack. The  vigilante’s movement this round

@@ -16,14 +16,17 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.class-abilities.gSRBNwvD3ooZ895d]{Deadly Scratch}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.gSRBNwvD3ooZ895d]{Deadly
+      Scratch}</li>
 
-      <li>@Compendium[pf1.class-abilities.kzjPnNt5iNWMyAQD]{Graceful
+      <li>@UUID[Compendium.pf1.class-abilities.kzjPnNt5iNWMyAQD]{Graceful
       Faller}</li>
 
-      <li>@Compendium[pf1.class-abilities.YuSHmEqdkDqQ08Hx]{Nimble Climber}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.YuSHmEqdkDqQ08Hx]{Nimble
+      Climber}</li>
 
-      <li>@Compendium[pf1.class-abilities.fsolfNh28jx9C33e]{Vicious Claws}</li>
+      <li>@UUID[Compendium.pf1.class-abilities.fsolfNh28jx9C33e]{Vicious
+      Claws}</li>
 
       </ul>
 

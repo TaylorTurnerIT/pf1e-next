@@ -34,8 +34,8 @@ system:
       type: untyped
   description:
     value: >-
-      <p>You gain @Compendium[pf1.feats.CjLNTqNGz4zU4zpp]{Command Undead} as a
-      bonus feat. You can channel negative energy a number of times per day
+      <p>You gain @UUID[Compendium.pf1.feats.CjLNTqNGz4zU4zpp]{Command Undead}
+      as a bonus feat. You can channel negative energy a number of times per day
       equal to 3 + your Charisma modifier, but only to use Command Undead. You
       can take other feats to add to this ability, such as Improved Channeling,
       but not feats that alter this ability, such as Alignment Channel.</p>

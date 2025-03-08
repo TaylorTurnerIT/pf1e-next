@@ -27,10 +27,11 @@ system:
       network allows you to use one of the following two effects: you can
       remotely view any familiar or obvious location within a range of 250 feet
       per psychic level, as per
-      @Compendium[pf1.spells.6kmkxepwgsbta6ui]{Clairaudience/Clairvoyance}; or
-      you can attempt to locate a creature within the area, as per
-      @Compendium[pf1.spells.g66w32kdup1f43bp]{Scrying}. You don’t need a focus
-      to use this effect, and you can’t cast spells through the sensor.</p>
+      @UUID[Compendium.pf1.spells.6kmkxepwgsbta6ui]{Clairaudience/Clairvoyance};
+      or you can attempt to locate a creature within the area, as per
+      @UUID[Compendium.pf1.spells.g66w32kdup1f43bp]{Scrying}. You don’t need a
+      focus to use this effect, and you can’t cast spells through the
+      sensor.</p>
 
       <p>This ability doesn’t function in areas of sparse vegetation, such as
       arid deserts, barren caverns, or frozen tundras. Buildings and urban areas

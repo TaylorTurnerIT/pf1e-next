@@ -13,9 +13,9 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>1st—@Compendium[pf1.spells.3etxlex8u32g0hrx]{Bane}</li>
-      <li>3rd—@Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse}</li>
-      <li>6th—@Compendium[pf1.spells.z8xnkfpufuqapseq]{Eyebite}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.3etxlex8u32g0hrx]{Bane}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.z8xnkfpufuqapseq]{Eyebite}</li>
       </ul>
   subType: classFeat
 type: feat

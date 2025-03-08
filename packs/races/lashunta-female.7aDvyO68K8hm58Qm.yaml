@@ -42,9 +42,9 @@ system:
       skill.</li></ul><h3>Spell-Like Abilities</h3><ul><li><strong>Lashunta
       Magic</strong>: A lashunta possessing an <em>Intelligence</em> score of 11
       or higher gains the following <em>spell-like abilities</em>: At
-      will–@Compendium[pf1.spells.hk3xhc08blqzniv0]{daze},
-      @Compendium[pf1.spells.p8lm7khq3ynyif21]{mage hand};
-      1/day–@Compendium[pf1.spells.xllxylvvqr82o2d5]{detect thoughts}. The
+      will–@UUID[Compendium.pf1.spells.hk3xhc08blqzniv0]{daze},
+      @UUID[Compendium.pf1.spells.p8lm7khq3ynyif21]{mage hand};
+      1/day–@UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{detect thoughts}. The
       <em>caster level</em> for these effects is equal to the lashunta's class
       levels.</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Limited
       Telepathy</strong>: A lashunta is able to mentally communicate with any

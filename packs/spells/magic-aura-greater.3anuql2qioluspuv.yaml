@@ -32,11 +32,11 @@ system:
   description:
     value: >-
       <p>If cast on an object, this spell functions as
-      @Compendium[pf1.spells.l01ajd0m4xgwq3fd]{Magic Aura}, except that if you
-      have identified the unique spellcasting signatures of a specific
-      individual with @Compendium[pf1.spells.tn1uff6vkp9v2n0m]{Greater Detect
-      Magic} (see page 212) or a similar spell, you can make the <em>magic
-      aura</em> appear to have been created by that individual.</p>
+      @UUID[Compendium.pf1.spells.l01ajd0m4xgwq3fd]{Magic Aura}, except that if
+      you have identified the unique spellcasting signatures of a specific
+      individual with @UUID[Compendium.pf1.spells.tn1uff6vkp9v2n0m]{Greater
+      Detect Magic} (see page 212) or a similar spell, you can make the
+      <em>magic aura</em> appear to have been created by that individual.</p>
 
       <p>Alternatively, you can simply obscure all identifiers, making it more
       difficult to determine who cast the spell. In either case, if the object
@@ -58,7 +58,7 @@ system:
       objects.</p>
 
       <p>If the target is a creature, you can also alter how the creature
-      registers to @Compendium[pf1.spells.2dc7e9wby8qpi6m0]{Arcane Sight},
+      registers to @UUID[Compendium.pf1.spells.2dc7e9wby8qpi6m0]{Arcane Sight},
       making the creature appear to have or not have spellcasting or spell-like
       abilities, whether those abilities are arcane, divine, or psychic in
       nature, and the strength of the most powerful spell or spell-like ability

@@ -12,26 +12,29 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.21bxbzdaawjrnvyo]{Divine Favor}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.21bxbzdaawjrnvyo]{Divine Favor}</li>
 
-      <li>4th — @Compendium[pf1.spells.25ey7spdaj72yioz]{Martyr's Bargain}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.25ey7spdaj72yioz]{Martyr's
+      Bargain}</li>
 
-      <li>6th — @Compendium[pf1.spells.73han2zqxg59u18g]{Magic Vestment}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic
+      Vestment}</li>
 
-      <li>8th — @Compendium[pf1.spells.zq7xi7l5vgpqu7rt]{Magic Weapon,
+      <li>8th — @UUID[Compendium.pf1.spells.zq7xi7l5vgpqu7rt]{Magic Weapon,
       Greater}</li>
 
-      <li>10th — @Compendium[pf1.spells.gmugktarbieojt59]{Flame Strike}</li>
+      <li>10th — @UUID[Compendium.pf1.spells.gmugktarbieojt59]{Flame
+      Strike}</li>
 
-      <li>12th — @Compendium[pf1.spells.8xjcrqg79ugxu5qu]{Bull's Strength,
+      <li>12th — @UUID[Compendium.pf1.spells.8xjcrqg79ugxu5qu]{Bull's Strength,
       Mass}</li>
 
-      <li>14th — @Compendium[pf1.spells.rzjl9l12j9ab4z6g]{Bestow Grace of the
-      Champion}</li>
+      <li>14th — @UUID[Compendium.pf1.spells.rzjl9l12j9ab4z6g]{Bestow Grace of
+      the Champion}</li>
 
-      <li>16th — @Compendium[pf1.spells.n0vm6or4nwaylpfa]{Holy Aura}</li>
+      <li>16th — @UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]{Holy Aura}</li>
 
-      <li>18th — @Compendium[pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass}</li>
+      <li>18th — @UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass}</li>
 
       </ul>
   subType: classFeat

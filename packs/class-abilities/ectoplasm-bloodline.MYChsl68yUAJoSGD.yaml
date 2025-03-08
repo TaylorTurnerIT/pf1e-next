@@ -34,26 +34,31 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.tuh5vc2bojaws3ig]{Obscuring Mist} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring Mist}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.vmamex3k9tpm5jex]{Ghost Whip} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.vmamex3k9tpm5jex]{Ghost Whip} (5th)</li>
 
-      <li>@Compendium[pf1.spells.clo5w5mow21nln10]{Ectoplasmic Snare} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.clo5w5mow21nln10]{Ectoplasmic Snare}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.c99w6rm28rpz14xu]{Spirit-Bound Blade}
+      <li>@UUID[Compendium.pf1.spells.c99w6rm28rpz14xu]{Spirit-Bound Blade}
       (9th)</li>
 
-      <li>@Compendium[pf1.spells.wc5oz0ozbazl1k6o]{Wall Of Ectoplasm}
+      <li>@UUID[Compendium.pf1.spells.wc5oz0ozbazl1k6o]{Wall Of Ectoplasm}
       (11th)</li>
 
-      <li>@Compendium[pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.8fyg16j34uruuy45]{Ectoplasmic Eruption}
+      <li>@UUID[Compendium.pf1.spells.8fyg16j34uruuy45]{Ectoplasmic Eruption}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.wniqskqkk0cubu9u]{Create Demiplane} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.wniqskqkk0cubu9u]{Create Demiplane}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.gw9bes9othfqm7mi]{Etherealness} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.gw9bes9othfqm7mi]{Etherealness}
+      (19th)</li>
 
       </ul>
 
@@ -61,23 +66,23 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}, </li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}, </li>
 
       <li><em>Ectoplasmic Spell</em></li>
 
       <li> <em>Lingering Spell</em></li>
 
-      <li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Fly</em>)</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Stealth</em>)</li>
 
-      <li>@Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}</li>
+      <li>@UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}</li>
 
       </ul>
 

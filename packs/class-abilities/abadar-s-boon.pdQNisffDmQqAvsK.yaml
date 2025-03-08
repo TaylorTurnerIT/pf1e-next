@@ -27,7 +27,7 @@ system:
     value: >-
       <p>You can spend 1 minute meditating on and communing with a masterwork
       object of any type. At the end of this time, you can speak with that item.
-      This functions as per @Compendium[pf1.spells.wgm8mm1za909pwch]{Stone
+      This functions as per @UUID[Compendium.pf1.spells.wgm8mm1za909pwch]{Stone
       Tell}, except that it works with masterwork goods, and the item cannot
       tell you what it covers or conceals if that question is not applicable to
       it.</p>

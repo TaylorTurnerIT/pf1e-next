@@ -17,10 +17,10 @@ system:
       creature gains the
       @UUID[Compendium.pf1.monster-templates.Item.nLoeB640GSsAUWYm]{zombie
       template}. Zombies that are created in this manner count as undead created
-      by @Compendium[pf1.spells.8uwmrygxgih1fb57]{Animate Dead} for the purposes
-      of determining how many undead the alchemist can control. An alchemist
-      must be at least 8th level before selecting this discovery. The created
-      zombie is a creature, not a supernatural effect.</p>
+      by @UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate Dead} for the
+      purposes of determining how many undead the alchemist can control. An
+      alchemist must be at least 8th level before selecting this discovery. The
+      created zombie is a creature, not a supernatural effect.</p>
   subType: classFeat
   tags:
     - Alchemist Discovery

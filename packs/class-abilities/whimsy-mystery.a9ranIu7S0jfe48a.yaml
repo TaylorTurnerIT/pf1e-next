@@ -22,27 +22,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.bl71og1gklwncmt7]{Faerie Fire} (2nd), </li>
-
-      <li>@Compendium[pf1.spells.5nr9o7o0it6ewf17]{Hideous Laughter} (4th),
+      <li>@UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire} (2nd),
       </li>
 
-      <li>@Compendium[pf1.spells.3ofgzglphaotmwnw]{Shamefully Overdressed}
+      <li>@UUID[Compendium.pf1.spells.5nr9o7o0it6ewf17]{Hideous Laughter} (4th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.3ofgzglphaotmwnw]{Shamefully Overdressed}
       (6th), </li>
 
-      <li>@Compendium[pf1.spells.7rx66m98dwo18fy8]{Major Image} (8th), </li>
-
-      <li>@Compendium[pf1.spells.fv17a5jsmapb0wcz]{Entice Fey, Lesser} (10th),
+      <li>@UUID[Compendium.pf1.spells.7rx66m98dwo18fy8]{Major Image} (8th),
       </li>
 
-      <li>@Compendium[pf1.spells.446vcsetq4ny904e]{Mislead} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.fv17a5jsmapb0wcz]{Entice Fey, Lesser}
+      (10th), </li>
 
-      <li>@Compendium[pf1.spells.b9klr16gssc2x0ab]{Entice Fey} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.446vcsetq4ny904e]{Mislead} (12th), </li>
 
-      <li>@Compendium[pf1.spells.oq3mqv5vovjkoa2p]{Irresistible Dance} (16th),
+      <li>@UUID[Compendium.pf1.spells.b9klr16gssc2x0ab]{Entice Fey} (14th),
       </li>
 
-      <li>@Compendium[pf1.spells.6isran0p5phoru7x]{Entice Fey, Greater}
+      <li>@UUID[Compendium.pf1.spells.oq3mqv5vovjkoa2p]{Irresistible Dance}
+      (16th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.6isran0p5phoru7x]{Entice Fey, Greater}
       (18th).</li>
 
       </ul>

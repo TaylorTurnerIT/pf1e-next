@@ -26,7 +26,7 @@ system:
       where the object was when a certain event took place. You always receive
       an answer from the psychic impressions imprinted upon the item, but they
       are sometimes cryptic or misleading. This ability otherwise functions as
-      @Compendium[pf1.spells.p2kosvizylhy8vfa]{Commune}.</p>
+      @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune}.</p>
 
       <p>You must be at least 7th level to select this focus power.</p>
   subType: classFeat

@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b> </p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.pysrx5kxfjvsjjsi]{Expeditious Retreat}</li>
-      <li>4th—@Compendium[pf1.spells.vl2mznu91c3efcam]{Locate Creature}</li>
-      <li>9th—@Compendium[pf1.spells.refg1teqkrdtxllg]{World Wave}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.pysrx5kxfjvsjjsi]{Expeditious
+      Retreat}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.vl2mznu91c3efcam]{Locate
+      Creature}</li>
+
+      <li>9th—@UUID[Compendium.pf1.spells.refg1teqkrdtxllg]{World Wave}</li>
+
       </ul>
   subType: classFeat
 type: feat

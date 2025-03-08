@@ -22,8 +22,8 @@ system:
   description:
     value: >-
       <p>As a swift action, the ninja can throw her voice as if using the spell
-      @Compendium[pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}. She can use this
-      ability for 1 minute per ninja level.</p>
+      @UUID[Compendium.pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}. She can use
+      this ability for 1 minute per ninja level.</p>
 
       <p>Each use of this ability uses up 1 ki point.</p>
   subType: classFeat

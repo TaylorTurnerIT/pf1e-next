@@ -78,11 +78,11 @@ system:
       spells of the <em>shadow</em> subschool that they cast. Wayangs with a
       <em>Charisma</em> score of 11 or higher also gain the following
       <em>spell-like abilities</em>:
-      1/day—@Compendium[pf1.spells.mtxqp85izkb20djq]{ghost sound},
-      @Compendium[pf1.spells.2zyr6klf97jyr5ng]{pass without trace}, and
-      @Compendium[pf1.spells.0onqjy8gfgop1xsi]{ventriloquism}. The <em>caster
-      level</em> for these effects is equal to the wayang's level. The DC for
-      these spells is equal to 10 + the spell's level + the wayang's
+      1/day—@UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{ghost sound},
+      @UUID[Compendium.pf1.spells.2zyr6klf97jyr5ng]{pass without trace}, and
+      @UUID[Compendium.pf1.spells.0onqjy8gfgop1xsi]{ventriloquism}. The
+      <em>caster level</em> for these effects is equal to the wayang's level.
+      The DC for these spells is equal to 10 + the spell's level + the wayang's
       <em>Charisma</em> modifier.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Wayangs can see in the
       dark up to 60 feet.</li></ul><h3>Other Racial

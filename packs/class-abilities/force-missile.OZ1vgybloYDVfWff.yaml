@@ -32,11 +32,11 @@ system:
   description:
     value: >-
       <p>As a standard action you can unleash a force missile that automatically
-      strikes a foe, as @Compendium[pf1.spells.49yc9dpr4kvgki2s]{Magic Missile}.
-      The force missile deals 1d4 points of damage plus the damage from your
-      intense spells evocation power. This is a force effect. You can use this
-      ability a number of times per day equal to 3 + your <em>Intelligence</em>
-      modifier.</p>
+      strikes a foe, as @UUID[Compendium.pf1.spells.49yc9dpr4kvgki2s]{Magic
+      Missile}. The force missile deals 1d4 points of damage plus the damage
+      from your intense spells evocation power. This is a force effect. You can
+      use this ability a number of times per day equal to 3 + your
+      <em>Intelligence</em> modifier.</p>
   sources:
     - id: PZO1110
       pages: '81'

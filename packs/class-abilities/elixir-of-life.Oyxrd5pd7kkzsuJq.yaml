@@ -15,11 +15,11 @@ system:
       concoction costs 25,000 gp to create and takes 1 hour of work. An elixir
       of life, when administered by the character who brewed it, restores life
       to a dead creature as per the spell
-      @Compendium[pf1.spells.mxqi375ya2rka7cp]{True Resurrection}.
+      @UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]{True Resurrection}.
       Alternatively, the character himself may drink the elixir of life, after
       which point he is immediately targeted with a
-      @Compendium[pf1.spells.thh46ghi51lrl3cl]{Resurrection} spell the next time
-      he is killed. Used in this manner, the effects of an elixir of life
+      @UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{Resurrection} spell the next
+      time he is killed. Used in this manner, the effects of an elixir of life
       persist only for a number of days equal to the alchemist's Intelligence
       modifier; if he does not die before that time expires, the effects of the
       elixir of life end. An alchemist must be at least 16th level before

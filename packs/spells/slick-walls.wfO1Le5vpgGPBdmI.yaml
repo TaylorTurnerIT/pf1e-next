@@ -38,7 +38,7 @@ system:
       affected surfaces, even if they have a climb speed or other ability that
       would normally allow taking 10. This spell has no effect on magical walls
       or surfaces, such as the sides of a hole created with
-      @Compendium[pf1.spells.8w67l6dzzsi6oz5f]{create pit}.</p>
+      @UUID[Compendium.pf1.spells.8w67l6dzzsi6oz5f]{create pit}.</p>
   learnedAt:
     class:
       arcanist: 2

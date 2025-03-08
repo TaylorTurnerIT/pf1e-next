@@ -86,10 +86,10 @@ system:
       skill checks made to identify the properties of magic
       items.</li></ul><h3>Offensive Racial Traits</h3><ul><li><strong>Weapon
       Familiarity</strong>: Aquatic elves are proficient with
-      @Compendium[pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers},
-      @Compendium[pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{shortswords},
-      @Compendium[pf1.weapons-and-ammo.2mw29eyL5mzZgKqR]{tridents}, and treat
-      any weapon with the word "<em>elven</em>" in its name as a martial
+      @UUID[Compendium.pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers},
+      @UUID[Compendium.pf1.weapons-and-ammo.05rD6YP5sVSrKY28]{shortswords},
+      @UUID[Compendium.pf1.weapons-and-ammo.2mw29eyL5mzZgKqR]{tridents}, and
+      treat any weapon with the word "<em>elven</em>" in its name as a martial
       weapon.</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Low-Light
       Vision</strong>: Aquatic elves can see twice as far as <em>humans</em> in
       conditions of dim light.</li></ul><h3>Other Racial

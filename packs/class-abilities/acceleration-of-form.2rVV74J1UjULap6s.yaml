@@ -29,8 +29,8 @@ system:
     value: >-
       <p>A character with this trick can spend 1 ki point as a standard action
       to gain the benefits of
-      @Compendium[pf1.spells.r190q9zxmei82lmv]{Displacement} and
-      @Compendium[pf1.spells.s9amdo5398alb5p0]{Haste} for 1 round per 2
+      @UUID[Compendium.pf1.spells.r190q9zxmei82lmv]{Displacement} and
+      @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste} for 1 round per 2
       character levels.</p>
   sources:
     - id: PZO9496

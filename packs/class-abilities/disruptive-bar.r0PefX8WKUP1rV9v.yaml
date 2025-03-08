@@ -13,7 +13,8 @@ system:
   description:
     value: >-
       <p>When raging, the barbarian gains
-      @Compendium[pf1.feats.QaMwiDFQdDwycTUO]{Disruptive} as a bonus feat.</p>
+      @UUID[Compendium.pf1.feats.QaMwiDFQdDwycTUO]{Disruptive} as a bonus
+      feat.</p>
 
       <p>The barbarian must have the superstition rage power to select this rage
       power.</p>

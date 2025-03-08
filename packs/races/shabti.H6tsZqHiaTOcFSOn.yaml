@@ -61,8 +61,8 @@ system:
       Shabti remember bits of their past lives. As a result, they treat all
       <em>Knowledge</em> skills as class skills.</p></li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Ability</strong>: Shabti can use
-      @Compendium[pf1.spells.zqj5qzyl46af27v0]{suggestion} once per day as a
-      <em>spell-like ability</em>, with the <em>caster level</em> equal to the
+      @UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{suggestion} once per day as
+      a <em>spell-like ability</em>, with the <em>caster level</em> equal to the
       shabti's class level.</li></ul><h3>Other Racial
       Traits</h3><ul><li><strong>Shattered Soul</strong>: Shabti who are killed
       are exceptionally difficult to return to life. Those who attempt to return

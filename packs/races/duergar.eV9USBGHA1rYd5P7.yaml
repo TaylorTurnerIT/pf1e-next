@@ -74,13 +74,14 @@ system:
       <em>racial bonus</em> to their <em>CMD</em> against <em>bull rush</em> or
       <em>trip</em> attempts while on solid ground.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Abilities</strong>: A duergar can
-      use @Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} and
-      @Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility} once per day, using
-      its character level as its <em>caster level</em> and affecting itself
-      only.</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Superior
-      Darkvision</strong>: Duergar have superior darkvision, allowing them to
-      see perfectly in the dark up to 120 feet.</li></ul><h3>Weakness Racial
-      Trait</h3><ul><li><strong>Light Sensitivity</strong>: Duergar are
+      use @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} and
+      @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility} once per day,
+      using its character level as its <em>caster level</em> and affecting
+      itself only.</li></ul><h3>Senses Racial
+      Traits</h3><ul><li><strong>Superior Darkvision</strong>: Duergar have
+      superior darkvision, allowing them to see perfectly in the dark up to 120
+      feet.</li></ul><h3>Weakness Racial Trait</h3><ul><li><strong>Light
+      Sensitivity</strong>: Duergar are
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0]{dazzled}
       in areas of bright light.</li></ul>
   languages:

@@ -26,10 +26,10 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.w8v617tw8wjlcl53]{lesser
-      age resistance}, except you ignore all Strength, Dexterity, and
-      Constitution penalties gained from middle age, old age, and venerable
-      age.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.w8v617tw8wjlcl53]{lesser age resistance},
+      except you ignore all Strength, Dexterity, and Constitution penalties
+      gained from middle age, old age, and venerable age.</p>
   learnedAt:
     bloodline:
       Imperious: 7

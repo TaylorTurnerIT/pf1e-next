@@ -34,7 +34,7 @@ system:
       whose volume fills one 5-foot cube per level. If you are buried, you can
       open a space around yourself and use any remaining cubes for tunneling.
       This spell is otherwise similar to
-      @Compendium[pf1.spells.3v1k7qnzd13s5dj3]{Expeditious Excavation}.
+      @UUID[Compendium.pf1.spells.3v1k7qnzd13s5dj3]{Expeditious Excavation}.
       <em>Carve passage</em> has no effect on earth creatures or solid rock or
       ice.</p>
   descriptors:

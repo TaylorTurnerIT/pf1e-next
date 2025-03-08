@@ -12,26 +12,32 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.aa0w7tk852iqn3ni]{Detect Undead}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.aa0w7tk852iqn3ni]{Detect
+      Undead}</li>
 
-      <li>4th — @Compendium[pf1.spells.nokru6mxk9p3r513]{See Invisibility}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See
+      Invisibility}</li>
 
-      <li>6th — @Compendium[pf1.spells.clo5w5mow21nln10]{Ectoplasmic Snare}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.clo5w5mow21nln10]{Ectoplasmic
+      Snare}</li>
 
-      <li>8th — @Compendium[pf1.spells.c3revq5uj4vtqzxb]{Condensed Ether}</li>
+      <li>8th — @UUID[Compendium.pf1.spells.c3revq5uj4vtqzxb]{Condensed
+      Ether}</li>
 
-      <li>10th — @Compendium[pf1.spells.jmtzhbgzqpboahhn]{Ethereal
+      <li>10th — @UUID[Compendium.pf1.spells.jmtzhbgzqpboahhn]{Ethereal
       Envelope}</li>
 
-      <li>12th — @Compendium[pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.btccs4sjo2nog1a0]{Ethereal
+      Jaunt}</li>
 
-      <li>14th — @Compendium[pf1.spells.8fyg16j34uruuy45]{Ectoplasmic
+      <li>14th — @UUID[Compendium.pf1.spells.8fyg16j34uruuy45]{Ectoplasmic
       Eruption}</li>
 
-      <li>16th — @Compendium[pf1.spells.7aq3g5gcbviba7hq]{Ethereal
+      <li>16th — @UUID[Compendium.pf1.spells.7aq3g5gcbviba7hq]{Ethereal
       Envelopment}</li>
 
-      <li>18th — @Compendium[pf1.spells.gw9bes9othfqm7mi]{Etherealness}</li>
+      <li>18th —
+      @UUID[Compendium.pf1.spells.gw9bes9othfqm7mi]{Etherealness}</li>
 
       </ul>
   subType: classFeat

@@ -10,13 +10,20 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b> </p>
+
       <ul>
-      <li>3rd—@Compendium[pf1.spells.478jgozgfbt20u0q]{Hydraulic Torrent}</li>
-      <li>4th—@Compendium[pf1.spells.7yf67b7y4byj96w7]{Control Water}</li>
-      <li>5th—@Compendium[pf1.spells.9s5oseou738k2qif]{Fickle Winds}</li>
-      <li>9th—@Compendium[pf1.spells.ltda70etgwje43x6]{Tsunami}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.478jgozgfbt20u0q]{Hydraulic
+      Torrent}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.7yf67b7y4byj96w7]{Control Water}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.9s5oseou738k2qif]{Fickle Winds}</li>
+
+      <li>9th—@UUID[Compendium.pf1.spells.ltda70etgwje43x6]{Tsunami}</li>
+
       </ul>
   subType: classFeat
 type: feat

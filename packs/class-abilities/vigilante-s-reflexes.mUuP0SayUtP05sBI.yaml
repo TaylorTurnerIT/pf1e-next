@@ -11,7 +11,7 @@ system:
       - Vigilante
   description:
     value: >-
-      <p>The vigilante gains @Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat
+      <p>The vigilante gains @UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat
       Reflexes} as a bonus feat. If he already has the Combat Reflexes feat, he
       instead gains another feat he qualified for at the level when he chose
       Combat Reflexes.</p>

@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.2p6fzj5t03oivndd]{Command}</li>
-      <li>5th—@Compendium[pf1.spells.ijvb1exko6dskalz]{Waves of Fatigue}</li>
-      <li>7th—@Compendium[pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.2p6fzj5t03oivndd]{Command}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.ijvb1exko6dskalz]{Waves of
+      Fatigue}</li>
+
+      <li>7th—@UUID[Compendium.pf1.spells.9f3hf9h3j8q8062b]{Waves of
+      Exhaustion}</li>
+
       </ul>
   subType: classFeat
 type: feat

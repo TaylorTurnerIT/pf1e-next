@@ -675,7 +675,7 @@ pages:
         that happens to you might grant you the ability to take a reaction.
         Spells and abilities that are used as immediate actions in the default
         action economy are reactions in this system. For example, the spell
-        @Compendium[pf1.spells.68m9du7zw2di7ew6]{feather fall} is cast an
+        @UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]{feather fall} is cast an
         immediate action in the default action economy—in this system, it’s a
         reaction.</p><h2>Action Types and
         Subtypes</h2><p><strong>Source</strong>
@@ -712,34 +712,35 @@ pages:
         opponent or object. They typically provoke attacks of opportunity only
         if the attack is a ranged attack or you don’t have the appropriate feat
         to take that attack action without provoking attacks of opportunity,
-        such as @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike}
-        for unarmed strikes or @Compendium[pf1.feats.gTrGPxzN054GfpkM]{Improved
-        Trip}&nbsp;for trip attempts. In the latter case, the action provokes an
-        attack of opportunity only from the creature you target. When an attack
-        action provokes an attack of opportunity, the attack of opportunity is
-        made before the provoking attack roll is made.</p><p>The first time
-        during your turn that you take an action with this subtype, you roll the
-        attack as normal. Each subsequent attack action taken during your turn
-        imposes a cumulative –5 penalty on the attack roll or combat maneuver
-        check (so the second attack action has a –5 penalty on the attack roll,
-        the third has a –10 penalty, and so on).</p><p><strong>Complex
-        Actions</strong>: These actions involve intense concentration, strenuous
-        physical manipulation of objects, or some other source of complexity. A
-        complex action always provokes attacks of opportunity, which are made
-        before the complex action is taken. Complex actions that occur over
-        multiple turns (whether consecutively or not) provoke attacks of
-        opportunity on each turn that acts are committed toward their
-        completion.</p><p><strong>Move Actions</strong>: These actions involve
-        moving through the encounter area in some way. Actions with the move
-        subtype provoke attacks of opportunity when you attempt to either leave
-        a square in an enemy’s threatened area or stand up from a prone position
-        in a space that has at least 1 square in a foe’s threatened area. Not
-        all actions that allow you to move have the move subtype. For example, a
-        step is a very slow and careful movement that doesn’t have this subtype,
-        and thus doesn’t provoke attacks of opportunity when you take that
-        action to leave a square in a threatened area.</p><p><strong>Actions
-        without a Subtype</strong>: Actions without a subtype don’t provoke
-        attacks of opportunity.</p><h3><strong>Two-Weapon Fighting and Flurry of
+        such as @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed
+        Strike} for unarmed strikes or
+        @UUID[Compendium.pf1.feats.gTrGPxzN054GfpkM]{Improved Trip}&nbsp;for
+        trip attempts. In the latter case, the action provokes an attack of
+        opportunity only from the creature you target. When an attack action
+        provokes an attack of opportunity, the attack of opportunity is made
+        before the provoking attack roll is made.</p><p>The first time during
+        your turn that you take an action with this subtype, you roll the attack
+        as normal. Each subsequent attack action taken during your turn imposes
+        a cumulative –5 penalty on the attack roll or combat maneuver check (so
+        the second attack action has a –5 penalty on the attack roll, the third
+        has a –10 penalty, and so on).</p><p><strong>Complex Actions</strong>:
+        These actions involve intense concentration, strenuous physical
+        manipulation of objects, or some other source of complexity. A complex
+        action always provokes attacks of opportunity, which are made before the
+        complex action is taken. Complex actions that occur over multiple turns
+        (whether consecutively or not) provoke attacks of opportunity on each
+        turn that acts are committed toward their completion.</p><p><strong>Move
+        Actions</strong>: These actions involve moving through the encounter
+        area in some way. Actions with the move subtype provoke attacks of
+        opportunity when you attempt to either leave a square in an enemy’s
+        threatened area or stand up from a prone position in a space that has at
+        least 1 square in a foe’s threatened area. Not all actions that allow
+        you to move have the move subtype. For example, a step is a very slow
+        and careful movement that doesn’t have this subtype, and thus doesn’t
+        provoke attacks of opportunity when you take that action to leave a
+        square in a threatened area.</p><p><strong>Actions without a
+        Subtype</strong>: Actions without a subtype don’t provoke attacks of
+        opportunity.</p><h3><strong>Two-Weapon Fighting and Flurry of
         Blows</strong></h3><p>When you fight with a second weapon in your off
         hand or with a double weapon, you can make two attacks with the first
         attack simple action you take during your turn: one with your primary
@@ -749,20 +750,20 @@ pages:
         Penalties</span></span>. Any other attack simple actions you take during
         your turn allow only one attack roll, using either the weapon in your
         primary hand or the one in your off hand.</p><p>If you have the
-        @Compendium[pf1.feats.3fNdl7eIUJ5d5fwg]{Improved Two-Weapon
+        @UUID[Compendium.pf1.feats.3fNdl7eIUJ5d5fwg]{Improved Two-Weapon
         Fighting}&nbsp;feat, you can make two attack rolls on both the first and
         second attack simple actions taken during your turn; both of the attacks
         made on the second attack action are made at a –5 penalty. Further
         attack simple actions taken during the same turn allow only one attack
         roll, using either the weapon in your primary hand or the one in your
         off hand.</p><p>If you have the
-        @Compendium[pf1.feats.ieltigobtFrlTXIt]{Greater Two-Weapon
+        @UUID[Compendium.pf1.feats.ieltigobtFrlTXIt]{Greater Two-Weapon
         Fighting}&nbsp;feat, you can make two attacks on each of your attack
         simple actions on your turn, though you take all the normal penalties
         for two-weapon fighting, as well as the cumulative –5 penalty per attack
         simple action (all attacks made as part of the same attack action have
         the same penalty).</p><p>The
-        @Compendium[pf1.class-abilities.JKJoHy5NveXGaZqv]{Flurry of
+        @UUID[Compendium.pf1.class-abilities.JKJoHy5NveXGaZqv]{Flurry of
         Blows}&nbsp;class feature works in a similar way. At 1st level, you can
         make an additional attack with a –2 penalty on your first attack simple
         action during a turn. At 8th level, you can make an additional attack on
@@ -824,7 +825,7 @@ pages:
         Flame</strong>: You ignite a torch with a tindertwig or an open f
         lame.</p><p><strong>Load a Hand Crossbow or Light Crossbow
         (Complex)</strong>: You load a hand crossbow or a light crossbow with a
-        bolt. If you have the @Compendium[pf1.feats.11ClnanF4PdEPd9g]{Rapid
+        bolt. If you have the @UUID[Compendium.pf1.feats.11ClnanF4PdEPd9g]{Rapid
         Reload} feat with the weapon you are reloading, this is a free
         action.</p><p><strong>Lower or Reactivate Spell Resistance</strong>: You
         lower any spell resistance that is active, or reactivate a spell
@@ -880,12 +881,12 @@ pages:
         defensively, you can subtract your Intelligence bonus from the result of
         the attack roll to add the same value as a circumstance bonus on the
         concentration check. You must have the
-        @Compendium[pf1.class-abilities.lj4yLDvoxGFHiwSk]{spell combat} class
-        feature to take this action, and can take this action only once per
-        turn. To take this action, you must have one hand free. You can’t also
-        take the following actions this turn: cast a standard-action spell or
-        cast a 1-round-action spell.</p><p><strong>Stand Up (Move)</strong>: You
-        stand up from being prone.</p><p><strong>Step</strong>: You move 5
+        @UUID[Compendium.pf1.class-abilities.lj4yLDvoxGFHiwSk]{spell combat}
+        class feature to take this action, and can take this action only once
+        per turn. To take this action, you must have one hand free. You can’t
+        also take the following actions this turn: cast a standard-action spell
+        or cast a 1-round-action spell.</p><p><strong>Stand Up (Move)</strong>:
+        You stand up from being prone.</p><p><strong>Step</strong>: You move 5
         feet.</p><p><strong>Sunder (Attack)</strong>: You try to sunder an item
         held or worn by your foe. Attempt a sunder combat maneuver check. If you
         succeed, you deal damage to the item normally. Damage that exceeds the
@@ -1066,8 +1067,8 @@ pages:
         making a touch attack, you make a melee attack with a weapon you are
         wielding. If the attack hits, the attack deals its normal damage as well
         as any effects of the spell. You must have the
-        @Compendium[pf1.class-abilities.OsEuRDHP7jcJ2fIJ]{spellstrike} class
-        feature to take this action.</p><p><strong>Steal (Combat; 2
+        @UUID[Compendium.pf1.class-abilities.OsEuRDHP7jcJ2fIJ]{spellstrike}
+        class feature to take this action.</p><p><strong>Steal (Combat; 2
         Acts)</strong>: You attempt a steal combat maneuver check against a foe
         within your melee reach (not counting expanded reach from reach
         weapons). You must have at least one hand free, and must select the item
@@ -1200,10 +1201,10 @@ pages:
         Considerations</h2><p><strong>Source</strong>
         @Source[PZO1131;pages=109]</p><p>Some spells and abilities in the game
         grant extra actions. The two benchmark abilities are the
-        @Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes} feat and the
-        @Compendium[pf1.spells.s9amdo5398alb5p0]{Haste} spell. The following
-        describes how to use these in this system, which should serve as a guide
-        for how to fit in similar abilities.</p><p><strong>Combat
+        @UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes} feat and
+        the @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste} spell. The
+        following describes how to use these in this system, which should serve
+        as a guide for how to fit in similar abilities.</p><p><strong>Combat
         Reflexes</strong>: If you have this feat, you can take a number of
         additional reactions between your turns equal to your Dexterity bonus,
         but those reactions can be used only to make attacks of opportunity. You

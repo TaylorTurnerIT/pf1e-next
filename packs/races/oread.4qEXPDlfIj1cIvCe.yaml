@@ -58,18 +58,19 @@ system:
       Traits</h3><ul><li><strong>Energy Resistance</strong>: Oreads have
       <em>acid resistance</em> 5.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Ability (Sp)</strong> Oread can use
-      @Compendium[pf1.spells.fv9mgob508qv99zz]{Magic Stone} 1/day (<em>caster
-      level</em> equals the <em>oread</em>'s total level; DC 11 +
+      @UUID[Compendium.pf1.spells.fv9mgob508qv99zz]{Magic Stone} 1/day
+      (<em>caster level</em> equals the <em>oread</em>'s total level; DC 11 +
       <em>Charisma</em> modifier).</li><li><strong>Earth Affinity</strong>:
-      Oread @Compendium[pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
-      @Compendium[pf1.class-abilities.hBjfCZYv4qwZr101]{elemental (earth)
+      Oread @UUID[Compendium.pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
+      @UUID[Compendium.pf1.class-abilities.hBjfCZYv4qwZr101]{elemental (earth)
       bloodline} treat their <em>Charisma</em> score as 2 points higher for all
       <em>sorcerer</em> spells and class abilities. Oread
-      @Compendium[pf1.classes.SjFqQceVeVBzBwgn]{clerics} with the
-      @Compendium[pf1.class-abilities.IXqYkTnaEgHG2ui3]{earth domain} use their
-      domain powers and spells at +1 <em>caster level</em>.</li></ul><h3>Senses
-      Racial Traits</h3><ul><li><strong>Darkvision</strong>: Oreads can see
-      perfectly in the dark up to 60 feet.</li></ul>
+      @UUID[Compendium.pf1.classes.SjFqQceVeVBzBwgn]{clerics} with the
+      @UUID[Compendium.pf1.class-abilities.IXqYkTnaEgHG2ui3]{earth domain} use
+      their domain powers and spells at +1 <em>caster
+      level</em>.</li></ul><h3>Senses Racial
+      Traits</h3><ul><li><strong>Darkvision</strong>: Oreads can see perfectly
+      in the dark up to 60 feet.</li></ul>
   languages:
     - common
     - terran

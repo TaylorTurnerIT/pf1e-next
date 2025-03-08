@@ -28,8 +28,8 @@ system:
     value: >-
       <p>At 9th level, a spiritualist gains the ability to see many things
       normally hidden from sight. She gains the ability to use
-      @Compendium[pf1.spells.nokru6mxk9p3r513]{See Invisibility} as a spell-like
-      ability once per day, with a duration of 10 minutes.</p>
+      @UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See Invisibility} as a
+      spell-like ability once per day, with a duration of 10 minutes.</p>
   subType: classFeat
   tag: classFeat_seeInvisibility
   uses:

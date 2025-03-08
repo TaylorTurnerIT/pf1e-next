@@ -22,25 +22,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.8u1xa5javcxc6szk]{Rage} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]{Rage} (5th)</li>
 
-      <li>@Compendium[pf1.spells.q35l6m4pggb4y98v]{Elemental Aura} (cold only)
-      (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.q35l6m4pggb4y98v]{Elemental Aura} (cold
+      only) (7th)</li>
 
-      <li>@Compendium[pf1.spells.ijui94bv4uzu8awb]{Wall Of Ice} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.ijui94bv4uzu8awb]{Wall Of Ice} (9th)</li>
 
-      <li>@Compendium[pf1.spells.pkm8um5t1cxsn6jh]{Cone of Cold} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.pkm8um5t1cxsn6jh]{Cone of Cold}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.9pbl3ktd5oqejl19]{Transformation} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.9pbl3ktd5oqejl19]{Transformation}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.61uvtd18e9s6zku3]{Giant Form I} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.61uvtd18e9s6zku3]{Giant Form I}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.8jq1atxonnerix55]{Polar Ray} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.8jq1atxonnerix55]{Polar Ray} (17th)</li>
 
-      <li>@Compendium[pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm} (dealing cold
-      damage) (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm} (dealing
+      cold damage) (19th)</li>
 
       </ul>
 
@@ -48,23 +52,23 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike}</li>
+      <li>@UUID[Compendium.pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike}</li>
 
-      <li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
+      <li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
 
-      <li>@Compendium[pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
 
-      <li>@Compendium[pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
+      <li>@UUID[Compendium.pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon
       Proficiency}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Intimidate</em>)</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 

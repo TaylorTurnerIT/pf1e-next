@@ -25,10 +25,10 @@ system:
       allowing you to act as the creature’s mount.</p><p>At 8th level, you gain
       @UUID[Compendium.pf1.pf1e-rules.JournalEntry.nBnUY0koBzXqoEft.JournalEntryPage.8QmI6rtxS2vcdd3M]{trample},
       as the universal monster rule, dealing your shifter claw damage.</p><p>At
-      15th level, you gain @Compendium[pf1.feats.dn2KgHFQRbuoNRx0]{Improved Bull
-      Rush} as a bonus feat, and your racial bonus to Strength and natural armor
-      increases to +4.</p><p><strong>Alternate Natural Attacks:</strong> Gore
-      (P), slam (B)</p>
+      15th level, you gain @UUID[Compendium.pf1.feats.dn2KgHFQRbuoNRx0]{Improved
+      Bull Rush} as a bonus feat, and your racial bonus to Strength and natural
+      armor increases to +4.</p><p><strong>Alternate Natural Attacks:</strong>
+      Gore (P), slam (B)</p>
   subType: classFeat
   tags:
     - Shifter Aspect

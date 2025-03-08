@@ -14,8 +14,8 @@ system:
       <p>You sit in a web of intrigue like a spider, subtly tracing the course
       of rumors and gossip in order to understand the ties that bind those
       around you. You can use the
-      @Compendium[pf1.spells.piwj11ynlsji0i7a]{Rumormonger} spell once per day
-      as a spell-like ability, using your oracle level as your caster level.
+      @UUID[Compendium.pf1.spells.piwj11ynlsji0i7a]{Rumormonger} spell once per
+      day as a spell-like ability, using your oracle level as your caster level.
       Each time you do so, it ends the duration of any previous activation.</p>
 
       <p>At 11th level, you can use this ability three times per day, and at

@@ -19,11 +19,11 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.68m9du7zw2di7ew6]{Feather Fall}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]{Feather Fall}</li>
 
-      <li>3rd—@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
 
-      <li>6th—@Compendium[pf1.spells.m6nj8x0gd1cugw6g]{Fly, Mass}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.m6nj8x0gd1cugw6g]{Fly, Mass}</li>
 
       </ul>
   subType: classFeat

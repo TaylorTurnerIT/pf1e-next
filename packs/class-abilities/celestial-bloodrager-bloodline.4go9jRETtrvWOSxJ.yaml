@@ -17,19 +17,19 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
-      <li>@Compendium[pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
+      <li>@UUID[Compendium.pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
 
-      <li>@Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat}</li>
+      <li>@UUID[Compendium.pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat}</li>
 
-      <li>@Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.liPAO5urMI9chctT]{Ride-By Attack}</li>
 
-      <li>@Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
+      <li>@UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus}</li>
 
       </ul>
 
@@ -37,13 +37,14 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.wa0zb2pncesmm9lz]{Bless} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless} (7th)</li>
 
-      <li>@Compendium[pf1.spells.tkjnm3lw7ni82tag]{Resist Energy} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.tkjnm3lw7ni82tag]{Resist Energy} (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.vqfrp8t0c1lw1jna]{Heroism} (13th), </li>
+      <li>@UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism} (13th), </li>
 
-      <li>@Compendium[pf1.spells.erndkoe44rgj0lob]{Holy Smite} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.erndkoe44rgj0lob]{Holy Smite} (16th)</li>
 
       </ul>
   subType: classFeat

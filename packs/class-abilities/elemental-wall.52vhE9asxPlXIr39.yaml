@@ -26,7 +26,7 @@ system:
       of rounds per day equal to your wizard level. These rounds do not need to
       be consecutive. This wall deals acid, cold, electricity, or fire damage,
       determined when you create it. The elemental wall otherwise functions like
-      @Compendium[pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire}.</p>
+      @UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire}.</p>
   sources:
     - id: PZO1110
       pages: '81'

@@ -17,28 +17,33 @@ system:
       in your family history or a time when you or your relatives were exposed
       to a powerful elemental force.</em></p><p><strong>Class Skill:</strong>
       <em>Knowledge</em> (planes).</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.lndeaqm2j2nvgm6p]{Burning
-      Hands}* (3rd)</li><li>@Compendium[pf1.spells.q4ixxjb4v281g2xv]{Scorching
-      Ray}* (5th)</li><li>@Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning
+      Hands}*
+      (3rd)</li><li>@UUID[Compendium.pf1.spells.q4ixxjb4v281g2xv]{Scorching
+      Ray}*
+      (5th)</li><li>@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection
       from Energy}
-      (7th)</li><li>@Compendium[pf1.spells.pawbnw1nm4f0b98e]{Elemental Body I}
-      (9th)</li><li>@Compendium[pf1.spells.yldjnorgbx4jsldz]{Elemental Body II}
-      (11th)</li><li>@Compendium[pf1.spells.hd32fuc6e7j4isbn]{Elemental Body
-      III} (13th)</li><li>@Compendium[pf1.spells.v42t5kpxc8mvd615]{Elemental
-      Body IV} (15th)</li><li>@Compendium[pf1.spells.j91n23p4tfjixp3s]{Summon
+      (7th)</li><li>@UUID[Compendium.pf1.spells.pawbnw1nm4f0b98e]{Elemental Body
+      I} (9th)</li><li>@UUID[Compendium.pf1.spells.yldjnorgbx4jsldz]{Elemental
+      Body II}
+      (11th)</li><li>@UUID[Compendium.pf1.spells.hd32fuc6e7j4isbn]{Elemental
+      Body III}
+      (13th)</li><li>@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
+      Body IV}
+      (15th)</li><li>@UUID[Compendium.pf1.spells.j91n23p4tfjixp3s]{Summon
       Monster VIII} (elementals only)
-      (17th)</li><li>@Compendium[pf1.spells.pfy97qyneoa391ek]{Elemental Swarm}
-      (19th)</li></ul><p>*These spells always deal a type of damage determined
-      by your element. In addition, the subtype of these spells changes to match
-      the energy type of your element.</p><p><strong>Bonus
-      Feats:</strong></p><ul><li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li><li>@Compendium[pf1.feats.77gXSucrxfrE9yWk]{Empower
-      Spell}</li><li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great
-      Fortitude}</li><li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved
-      Initiative}</li><li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning
-      Reflexes}</li><li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power
-      Attack}</li><li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      (17th)</li><li>@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental
+      Swarm} (19th)</li></ul><p>*These spells always deal a type of damage
+      determined by your element. In addition, the subtype of these spells
+      changes to match the energy type of your element.</p><p><strong>Bonus
+      Feats:</strong></p><ul><li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li><li>@UUID[Compendium.pf1.feats.77gXSucrxfrE9yWk]{Empower
+      Spell}</li><li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great
+      Fortitude}</li><li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved
+      Initiative}</li><li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning
+      Reflexes}</li><li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power
+      Attack}</li><li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em>
-      [planes])</li><li>@Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon
+      [planes])</li><li>@UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon
       Finesse}</li></ul><p><strong>Bloodline Arcana:</strong> Whenever you cast
       a spell that deals energy damage, you can change the type of damage to
       match the type of your bloodline. This also changes the spell’s type to

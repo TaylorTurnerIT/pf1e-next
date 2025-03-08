@@ -15,11 +15,11 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.21bxbzdaawjrnvyo]{Divine Favor}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.21bxbzdaawjrnvyo]{Divine Favor}</li>
 
-      <li>3rd—@Compendium[pf1.spells.hu8179fdqfkl0bqj]{Prayer}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]{Prayer}</li>
 
-      <li>6th—@Compendium[pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally} (archon
+      <li>6th—@UUID[Compendium.pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally} (archon
       only)</li>
 
       </ul>

@@ -15,10 +15,10 @@ system:
       to your Dexterity modifier (minimum 1). You can use these attacks of
       opportunity only against spellcasters in your threatened area who cast or
       attempt to cast defensively. The
-      @Compendium[pf1.feats.yE3hVOvBq9rx6TAw]{Spellbreaker} feat, the caster’s
-      bane bloodrage power (see below), or some similar effect is still required
-      to make attacks of opportunity against spellcasters who are casting
-      defensively. You have this ability constantly, even while not
+      @UUID[Compendium.pf1.feats.yE3hVOvBq9rx6TAw]{Spellbreaker} feat, the
+      caster’s bane bloodrage power (see below), or some similar effect is still
+      required to make attacks of opportunity against spellcasters who are
+      casting defensively. You have this ability constantly, even while not
       bloodraging.</p>
   subType: classFeat
 type: feat

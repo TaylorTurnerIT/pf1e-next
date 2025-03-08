@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b> </p>
+
       <ul>
-      <li>3rd—@Compendium[pf1.spells.vqfrp8t0c1lw1jna]{Heroism}</li>
-      <li>6th—@Compendium[pf1.spells.z0duc2v2n3ioynta]{Heroism, Greater}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.z0duc2v2n3ioynta]{Heroism,
+      Greater}</li>
+
       </ul>
   subType: classFeat
 type: feat

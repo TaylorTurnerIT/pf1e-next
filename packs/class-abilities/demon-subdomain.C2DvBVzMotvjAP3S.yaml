@@ -15,12 +15,12 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.wa7p5zwwl1p0rt92]{Doom}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.wa7p5zwwl1p0rt92]{Doom}</li>
 
-      <li>3rd—@Compendium[pf1.spells.8u1xa5javcxc6szk]{Rage}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]{Rage}</li>
 
-      <li>6th—@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding} (demons
-      only).</li>
+      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
+      (demons only).</li>
 
       </ul>
   subType: classFeat

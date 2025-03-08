@@ -75,16 +75,16 @@ system:
       <em>racial bonus</em> on <em>Knowledge</em> (planes) and <em>Stealth</em>
       checks.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-Like
       Abilities (Sp)</strong>: A fetchling can use
-      @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} once per day as a
-      <em>spell-like ability</em>. He can assume the form of any
+      @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} once per day
+      as a <em>spell-like ability</em>. He can assume the form of any
       <em>humanoid</em> creature. A fetchling's <em>caster level</em> is equal
       to his total <em>Hit Dice</em>. When a fetchling reaches 9th level in any
       combination of classes, he gains
-      @Compendium[pf1.spells.btoow6tyv39443gh]{Shadow Walk} (self only) as a
-      <em>spell-like ability</em> usable once per day as a <em>spell-like
+      @UUID[Compendium.pf1.spells.btoow6tyv39443gh]{Shadow Walk} (self only) as
+      a <em>spell-like ability</em> usable once per day as a <em>spell-like
       ability</em>. A fetchling's <em>caster level</em> is equal to his total
       <em>Hit Dice</em>. When a fetchling reaches 13th level in any combination
-      of classes, he gains @Compendium[pf1.spells.q3st18udsalnyz5v]{Plane
+      of classes, he gains @UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane
       Shift}(self only, to the <em>Shadow Plane</em> or the <em>Material
       Plane</em> only) usable once per day as a <em>spell-like ability</em>. A
       fetchling's <em>caster level</em> is equal to his total <em>Hit

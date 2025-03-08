@@ -36,14 +36,14 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.HK5dl4ECkzd6LDLY]{unhallowed blows}, except the
-      enhancement bonus is +1 per 4 caster levels (maximum +5). Alternatively,
-      you can imbue all of a creature’s natural weapons with a +1 enhancement
-      bonus (regardless of your caster level).</p><p><em>Greater unhallowed
-      blows</em> can be made permanent with a
-      @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanancy} spell. In this case,
-      the caster must be at least 11th level and must expend 7,500 gp worth of
-      diamond dust as a material component.</p>
+      @UUID[Compendium.pf1.spells.HK5dl4ECkzd6LDLY]{unhallowed blows}, except
+      the enhancement bonus is +1 per 4 caster levels (maximum +5).
+      Alternatively, you can imbue all of a creature’s natural weapons with a +1
+      enhancement bonus (regardless of your caster level).</p><p><em>Greater
+      unhallowed blows</em> can be made permanent with a
+      @UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{permanancy} spell. In this
+      case, the caster must be at least 11th level and must expend 7,500 gp
+      worth of diamond dust as a material component.</p>
   descriptors:
     - evil
   learnedAt:

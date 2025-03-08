@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.menqakfoa1ftvi3f]{Shield Other}</li>
-      <li>6th—@Compendium[pf1.spells.z1i7h2b69qfztxf9]{Sacrificial Oath}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield Other}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.z1i7h2b69qfztxf9]{Sacrificial
+      Oath}</li>
+
       </ul>
   subType: classFeat
 type: feat

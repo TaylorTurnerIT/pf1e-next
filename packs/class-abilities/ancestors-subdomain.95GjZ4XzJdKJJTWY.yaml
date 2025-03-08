@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>4th—@Compendium[pf1.spells.zaw5yh1c7ftk45tf]{Rest Eternal}</li>
-      <li>6th—@Compendium[pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.zaw5yh1c7ftk45tf]{Rest Eternal}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li>
       </ul>
   subType: classFeat
 type: feat

@@ -29,7 +29,7 @@ system:
       <p>Your copious notes contain a working model of the night sky expressed
       in artistic scribbles and arcane mathematical formulae. Once per day, you
       may spend 10 minutes contemplating your star chart to gain the benefit of
-      the spell @Compendium[pf1.spells.p2kosvizylhy8vfa]{Commune}.</p>
+      the spell @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune}.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
   sources:

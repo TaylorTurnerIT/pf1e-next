@@ -50,8 +50,8 @@ system:
       ranged touch attack, and the target may attempt a Reflex save (DC 10 + 1/2
       the barbarian’s level + the barbarian’s Strength modifier) for half
       damage. The barbarian may apply
-      @Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack} to this attack as a
-      one- or two-handed weapon, as appropriate.</p>
+      @UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack} to this attack
+      as a one- or two-handed weapon, as appropriate.</p>
   sources:
     - id: PZO1115
       pages: '76'

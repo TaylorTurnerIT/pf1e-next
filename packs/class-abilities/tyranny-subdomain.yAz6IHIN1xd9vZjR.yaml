@@ -15,11 +15,11 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.2p6fzj5t03oivndd]{Command}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.2p6fzj5t03oivndd]{Command}</li>
 
-      <li>3rd— @Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse}</li>
+      <li>3rd— @UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse}</li>
 
-      <li>7th—@Compendium[pf1.spells.1m5rpvirt48brv71]{Symbol of
+      <li>7th—@UUID[Compendium.pf1.spells.1m5rpvirt48brv71]{Symbol of
       Persuasion}</li>
 
       </ul>

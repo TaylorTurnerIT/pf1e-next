@@ -42,9 +42,9 @@ system:
       barrier},
       @UUID[Compendium.pf1.class-abilities.Item.csVfUL8RL2LUi7qF]{force
       ward}</p><hr /><p>You can create a globe of force, as the
-      @Compendium[pf1.spells.v8s6gfrhzzzhru7k]{Telekinetic Sphere} spell, that
-      lasts as long as you concentrate as a standard action, and you can move
-      the globe as a move action.</p><p>You can accept 1 point of burn to
+      @UUID[Compendium.pf1.spells.v8s6gfrhzzzhru7k]{Telekinetic Sphere} spell,
+      that lasts as long as you concentrate as a standard action, and you can
+      move the globe as a move action.</p><p>You can accept 1 point of burn to
       increase the duration to 1 minute per level and eliminate the need to
       concentrate to maintain the globe.</p>
   sources:

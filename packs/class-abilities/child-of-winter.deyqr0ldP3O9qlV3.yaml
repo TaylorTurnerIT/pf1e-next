@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>You gain the constant benefit of
-      @Compendium[pf1.spells.pau0ejk30fs1eebl]{Endure Elements}, but only
+      @UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure Elements}, but only
       against cold temperatures. You can move across regular snow without
       penalty, and heavy snow costs you only 2 squares of movement instead of 4.
       You can move across icy surfaces without penalty, and never need to make

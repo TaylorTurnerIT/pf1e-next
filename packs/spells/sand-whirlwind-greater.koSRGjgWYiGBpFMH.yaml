@@ -33,8 +33,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.xX5Xwkv4hrdbRZV3]{sand
-      whirlwind} except as noted above.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.xX5Xwkv4hrdbRZV3]{sand whirlwind} except as
+      noted above.</p>
   learnedAt:
     class:
       cleric: 5

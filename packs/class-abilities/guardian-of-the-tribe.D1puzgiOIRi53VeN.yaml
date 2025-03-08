@@ -23,7 +23,7 @@ system:
       can use this ability a number of times per day equal to her Charisma
       modifier (minimum 1). In addition, she is constantly aware of the
       condition of all members of her tribal bond ability, as
-      @Compendium[pf1.spells.4ya1fs9tyvsqnwqx]{Status}.</p>
+      @UUID[Compendium.pf1.spells.4ya1fs9tyvsqnwqx]{Status}.</p>
   subType: classFeat
   tag: classFeat_guardianOfTheTribe
   uses:

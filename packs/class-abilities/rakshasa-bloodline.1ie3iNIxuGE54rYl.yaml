@@ -23,24 +23,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.tjog6bufg5b08lvq]{Charm Person} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.tjog6bufg5b08lvq]{Charm Person} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility} (5th)</li>
 
-      <li>@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion} (7th)</li>
 
-      <li>@Compendium[pf1.spells.viq93vkjaungdbul]{Detect Scrying} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.viq93vkjaungdbul]{Detect Scrying}
+      (9th)</li>
 
-      <li>@Compendium[pf1.spells.68quvqg93a3da02z]{Prying Eyes} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.68quvqg93a3da02z]{Prying Eyes} (11th)</li>
 
-      <li>@Compendium[pf1.spells.52v3fogun1n9jzum]{Suggestion, Mass} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.52v3fogun1n9jzum]{Suggestion, Mass}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.t44p3oeq43jwcgwg]{Polymorph, Greater}
+      <li>@UUID[Compendium.pf1.spells.t44p3oeq43jwcgwg]{Polymorph, Greater}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind Blank} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind Blank} (17th)</li>
 
-      <li>@Compendium[pf1.spells.66s5qm8kwycgobce]{Dominate Monster} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.66s5qm8kwycgobce]{Dominate Monster}
+      (19th)</li>
 
       </ul>
 
@@ -48,22 +51,25 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.aUYSiYrtVHkgfHD6]{Arcane Armor Mastery}</li>
+      <li>@UUID[Compendium.pf1.feats.aUYSiYrtVHkgfHD6]{Arcane Armor
+      Mastery}</li>
 
-      <li>@Compendium[pf1.feats.3v85ul6tGGBZbtBg]{Arcane Armor Training}</li>
+      <li>@UUID[Compendium.pf1.feats.3v85ul6tGGBZbtBg]{Arcane Armor
+      Training}</li>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}, </li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}, </li>
 
       <li><em>Detect Expertise</em></li>
 
-      <li>@Compendium[pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
 
-      <li>@Compendium[pf1.feats.FszchlqR39lnNduC]{Armor Proficiency, Light}</li>
+      <li>@UUID[Compendium.pf1.feats.FszchlqR39lnNduC]{Armor Proficiency,
+      Light}</li>
 
-      <li>@Compendium[pf1.feats.IPfsLy9sWXF6IBP1]{Martial Weapon
+      <li>@UUID[Compendium.pf1.feats.IPfsLy9sWXF6IBP1]{Martial Weapon
       Proficiency}</li>
 
-      <li>@Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
+      <li>@UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
 
       </ul>
 

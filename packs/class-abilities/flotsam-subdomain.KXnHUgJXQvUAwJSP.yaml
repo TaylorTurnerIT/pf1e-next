@@ -10,12 +10,19 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.x23pz2agjub1eh89]{Make Whole}</li>
-      <li>5th— @Compendium[pf1.spells.b8lt1275mz4ez4d8]{Major Creation}</li>
-      <li>6th—@Compendium[pf1.spells.k9iu3d82hlo7coct]{Animate Objects}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.x23pz2agjub1eh89]{Make Whole}</li>
+
+      <li>5th— @UUID[Compendium.pf1.spells.b8lt1275mz4ez4d8]{Major
+      Creation}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.k9iu3d82hlo7coct]{Animate
+      Objects}</li>
+
       </ul>
   subType: classFeat
 type: feat

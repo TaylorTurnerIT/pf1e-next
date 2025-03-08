@@ -16,11 +16,11 @@ system:
       type: untyped
   description:
     value: >-
-      <p>All alchemists gain the @Compendium[pf1.feats.gGfXQq0IZrxdcZDx]{Throw
-      Anything} feat as a bonus feat at 1st level. An alchemist adds his
-      Intelligence modifier to damage done with splash weapons, including the
-      splash damage if any. This bonus damage is already included in the bomb
-      class feature.</p>
+      <p>All alchemists gain the
+      @UUID[Compendium.pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything} feat as a
+      bonus feat at 1st level. An alchemist adds his Intelligence modifier to
+      damage done with splash weapons, including the splash damage if any. This
+      bonus damage is already included in the bomb class feature.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.gGfXQq0IZrxdcZDx

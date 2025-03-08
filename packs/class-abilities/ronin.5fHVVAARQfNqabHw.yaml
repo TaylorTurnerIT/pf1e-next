@@ -40,9 +40,9 @@ system:
       A ronin adds Knowledge (local) (Int) and Survival (Wis) to his list of
       class skills.</p><p><b>Order Abilities:</b> A ronin samurai gains the
       following abilities as he increases in
-      level.</p><table><thead><tr><th>Level</th><th>Ability</th></tr></thead><tbody><tr><td>2</td><td>@Compendium[pf1.class-abilities.I1jekz0MhTB9eBO3]{Self
-      Reliant}</td></tr><tr><td>8</td><td>@Compendium[pf1.class-abilities.IAeyujyPMotxLAYF]{Without
-      Master}</td></tr><tr><td>15</td><td>@Compendium[pf1.class-abilities.UqXkF4tWmWpYIa9A]{Chosen
+      level.</p><table><thead><tr><th>Level</th><th>Ability</th></tr></thead><tbody><tr><td>2</td><td>@UUID[Compendium.pf1.class-abilities.I1jekz0MhTB9eBO3]{Self
+      Reliant}</td></tr><tr><td>8</td><td>@UUID[Compendium.pf1.class-abilities.IAeyujyPMotxLAYF]{Without
+      Master}</td></tr><tr><td>15</td><td>@UUID[Compendium.pf1.class-abilities.UqXkF4tWmWpYIa9A]{Chosen
       Destiny}</td></tr></tbody></table>
   subType: classFeat
 type: feat

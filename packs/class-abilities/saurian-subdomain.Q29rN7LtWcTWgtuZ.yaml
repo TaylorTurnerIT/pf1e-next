@@ -15,13 +15,14 @@ system:
 
       <ul>
 
-      <li>4th—@Compendium[pf1.spells.choriern682hgptb]{Summon Nature's Ally IV}
-      (deinonychus or pteranodon only),</li>
+      <li>4th—@UUID[Compendium.pf1.spells.choriern682hgptb]{Summon Nature's Ally
+      IV} (deinonychus or pteranodon only),</li>
 
-      <li>5th—@Compendium[pf1.spells.w88ddxpu89qcr5c0]{Beast Shape III}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.w88ddxpu89qcr5c0]{Beast Shape
+      III}</li>
 
-      <li>7th—@Compendium[pf1.spells.jjmoi5qbwkbguzbn]{Summon Nature's Ally VII}
-      (brachiosaurus or tyrannosaurus only).</li>
+      <li>7th—@UUID[Compendium.pf1.spells.jjmoi5qbwkbguzbn]{Summon Nature's Ally
+      VII} (brachiosaurus or tyrannosaurus only).</li>
 
       </ul>
   subType: classFeat

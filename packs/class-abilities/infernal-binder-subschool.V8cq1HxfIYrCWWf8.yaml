@@ -25,13 +25,13 @@ system:
       Neutral, Neutral Evil, or Neutral.</p><p><b>Requirements:</b> An infernal
       binder must choose a familiar as her arcane bond at 1st
       level.</p><p><b>Associated School</b>:
-      <em>@Compendium[pf1.class-abilities.1Mut8aiSxsfRO8Xd]{Conjuration}</em>.</p><p><b>Replacement
+      <em>@UUID[Compendium.pf1.class-abilities.1Mut8aiSxsfRO8Xd]{Conjuration}</em>.</p><p><b>Replacement
       Powers:</b> This subschool replaces the acid dart and dimensional steps
       powers of the <em>conjuration</em>
-      school.</p><p>@Compendium[pf1.class-abilities.w6blUIDEc7Yfr5g4]{Planar
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.w6blUIDEc7Yfr5g4]{Planar
       Knowledge (Ex)}: As an infernal binder, you gain a +3 bonus on Knowledge
       (planes)
-      checks.</p><p>@Compendium[pf1.class-abilities.EzZ8XZHjMCBwaL5o]{Assume
+      checks.</p><p>@UUID[Compendium.pf1.class-abilities.EzZ8XZHjMCBwaL5o]{Assume
       Control (Su)}: At 1st level, you can attempt to gain control over a
       summoned creature by disrupting the bond between it and the caster who
       summoned it. You must make a caster level check (1d20 + caster level)
@@ -47,7 +47,7 @@ system:
       ability to bargain with called creatures as if you were the caster who
       conjured them. You can use this ability a number of times per day equal to
       3 + your Intelligence
-      modifier.</p><p>@Compendium[pf1.class-abilities.yIVUP0keOg2PctKq]{Imp
+      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.yIVUP0keOg2PctKq]{Imp
       Familiar (Ex)}: At 7th level, you gain Improved Familiar as a bonus feat,
       and must take an imp as a familiar. The imp replaces your current
       familiar.</p>

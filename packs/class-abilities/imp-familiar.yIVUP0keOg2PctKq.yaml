@@ -11,8 +11,9 @@ system:
       - Wizard
   description:
     value: >-
-      <p>At 7th level, you gain @Compendium[pf1.feats.oRJlgRLS32fmoQpy]{Improved
-      Familiar} as a bonus feat, and must take an imp as a familiar. The imp
-      replaces your current familiar.</p>
+      <p>At 7th level, you gain
+      @UUID[Compendium.pf1.feats.oRJlgRLS32fmoQpy]{Improved Familiar} as a bonus
+      feat, and must take an imp as a familiar. The imp replaces your current
+      familiar.</p>
   subType: classFeat
 type: feat

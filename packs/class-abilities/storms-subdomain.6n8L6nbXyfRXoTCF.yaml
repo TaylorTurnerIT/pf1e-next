@@ -15,10 +15,10 @@ system:
 
       <ul>
 
-      <li>5th—@Compendium[pf1.spells.dwb03nzhbwb1b5nr]{Call Lightning
+      <li>5th—@UUID[Compendium.pf1.spells.dwb03nzhbwb1b5nr]{Call Lightning
       Storm}</li>
 
-      <li>6th—@Compendium[pf1.spells.nk37t5em8q4v1djs]{Sirocco}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.nk37t5em8q4v1djs]{Sirocco}</li>
 
       </ul>
   subType: classFeat

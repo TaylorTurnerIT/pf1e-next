@@ -34,10 +34,11 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.ecfp8vGjgZevbTJi]{shield
-      speech}, except all creatures within the dome may communicate with each
-      other as if linked by <em>shield speech</em>. If they speak with anyone
-      outside the area, those outside the area hear them normally.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.ecfp8vGjgZevbTJi]{shield speech}, except all
+      creatures within the dome may communicate with each other as if linked by
+      <em>shield speech</em>. If they speak with anyone outside the area, those
+      outside the area hear them normally.</p>
   learnedAt:
     class:
       arcanist: 4

@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang}</li>
-      <li>2nd— @Compendium[pf1.spells.wmcrke29frt5k3di]{Enemy's Heart}</li>
-      <li>3rd—@Compendium[pf1.spells.bgtmki0xl4xl4y91]{Magic Fang, Greater}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang}</li>
+
+      <li>2nd— @UUID[Compendium.pf1.spells.wmcrke29frt5k3di]{Enemy's Heart}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.bgtmki0xl4xl4y91]{Magic Fang,
+      Greater}</li>
+
       </ul>
   subType: classFeat
 type: feat

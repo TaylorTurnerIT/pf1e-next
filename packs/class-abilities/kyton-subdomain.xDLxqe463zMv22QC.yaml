@@ -10,13 +10,20 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.6zv90r375b5ha994]{Delay Pain}</li>
-      <li>2nd—@Compendium[pf1.spells.429wzxjzm1chnsq7]{Instrument of Agony}</li>
-      <li>3rd—@Compendium[pf1.spells.kna8nhxmk5b6m6e8]{Agonize}</li>
-      <li>5th—@Compendium[pf1.spells.k6nfhf1wvik082wu]{Symbol of Pain}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.6zv90r375b5ha994]{Delay Pain}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.429wzxjzm1chnsq7]{Instrument of
+      Agony}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.kna8nhxmk5b6m6e8]{Agonize}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.k6nfhf1wvik082wu]{Symbol of Pain}</li>
+
       </ul>
   subType: classFeat
 type: feat

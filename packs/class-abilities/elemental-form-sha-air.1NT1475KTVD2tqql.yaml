@@ -28,7 +28,7 @@ system:
     value: >-
       <p>As a standard action, the shaman assumes the form of a Huge (or
       smaller) lightning elemental, as if using
-      @Compendium[pf1.spells.v42t5kpxc8mvd615]{Elemental Body IV} with a
+      @UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental Body IV} with a
       duration of 1 hour per level.</p>
 
       <p>The shaman can use this ability once per day.</p>

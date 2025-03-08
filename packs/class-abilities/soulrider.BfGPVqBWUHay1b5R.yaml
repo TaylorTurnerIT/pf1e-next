@@ -32,16 +32,17 @@ system:
       the spell’s effects with a successful save or other methods (such as via
       spell resistance or by being immune to that spell’s effects) the soulrider
       automatically fails to attach to the victim.
-      @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic} and
-      @Compendium[pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} can uncover the
+      @UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{Detect Magic} and
+      @UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} can uncover the
       presence of a soulrider. As long as the soulrider persists, the arcanist
       can track the targeted creature as if it were under the effect of
-      @Compendium[pf1.spells.4ya1fs9tyvsqnwqx]{Status}, and the creature takes a
-      –2 penalty to any saving throw against a mind-affecting effect created by
-      the arcanist. While the soulrider remains bonded to the target, the
-      arcanist can spend 1 point from his arcane reservoir to communicate with
-      the target as per @Compendium[pf1.spells.d0d86z521shpman1]{Sending}.
-      Soulrider is a mind-affecting effect.</p>
+      @UUID[Compendium.pf1.spells.4ya1fs9tyvsqnwqx]{Status}, and the creature
+      takes a –2 penalty to any saving throw against a mind-affecting effect
+      created by the arcanist. While the soulrider remains bonded to the target,
+      the arcanist can spend 1 point from his arcane reservoir to communicate
+      with the target as per
+      @UUID[Compendium.pf1.spells.d0d86z521shpman1]{Sending}. Soulrider is a
+      mind-affecting effect.</p>
   subType: classFeat
   tags:
     - Arcanist Exploit, Outer Rift

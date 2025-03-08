@@ -16,19 +16,20 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
 
-      <li>@Compendium[pf1.feats.711B9WNFgpdDKKf2]{Improved Disarm}</li>
+      <li>@UUID[Compendium.pf1.feats.711B9WNFgpdDKKf2]{Improved Disarm}</li>
 
-      <li>@Compendium[pf1.feats.lpXdFoT6OqS5vi2X]{Improved Sunder}</li>
+      <li>@UUID[Compendium.pf1.feats.lpXdFoT6OqS5vi2X]{Improved Sunder}</li>
 
-      <li>@Compendium[pf1.feats.O0jbkTJcIji9BNiF]{Intimidating Prowess}</li>
+      <li>@UUID[Compendium.pf1.feats.O0jbkTJcIji9BNiF]{Intimidating
+      Prowess}</li>
 
-      <li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
+      <li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}</li>
 
       </ul>
 
@@ -36,14 +37,16 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.71g6nmvy8qnodwyz]{Protection From Good} (7th),
+      <li>@UUID[Compendium.pf1.spells.71g6nmvy8qnodwyz]{Protection From Good}
+      (7th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}
+      (10th)</li>
+
+      <li>@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion} (13th),
       </li>
 
-      <li>@Compendium[pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray} (10th)</li>
-
-      <li>@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion} (13th), </li>
-
-      <li>@Compendium[pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield} (16th)</li>
 
       </ul>
   subType: classFeat

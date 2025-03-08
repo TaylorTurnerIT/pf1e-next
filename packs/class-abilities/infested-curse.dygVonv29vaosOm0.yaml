@@ -24,14 +24,16 @@ system:
       poisons from insects, scorpions, and spiders, as well as the distraction
       ability of swarms of such creatures.</p>
 
-      <p>At 5th level, you add @Compendium[pf1.spells.zus1nsp7k2nvol9t]{Vomit
-      Swarm} to your list of spells known.</p>
+      <p>At 5th level, you add
+      @UUID[Compendium.pf1.spells.zus1nsp7k2nvol9t]{Vomit Swarm} to your list of
+      spells known.</p>
 
       <p>At 7th level, your bonus on poison and distraction saves increases to
       +4, and you gain DR 10/— against all swarm damage.</p>
 
-      <p>At 13th level, you add @Compendium[pf1.spells.25iy235izs71qlns]{Swarm
-      Skin} to your list of spells known.</p>
+      <p>At 13th level, you add
+      @UUID[Compendium.pf1.spells.25iy235izs71qlns]{Swarm Skin} to your list of
+      spells known.</p>
 
       <p>At 17th level, you become immune to the swarm damage and the
       distraction ability of insect, scorpion, and spider swarms.</p>

@@ -34,8 +34,8 @@ system:
       cannot steal, pillage, or claim, he must completely destroy or
       desecrate.<p><b>Challenge:</b> Whenever an order of the beast cavalier
       issues a challenge, he receives a +1 morale bonus on all damage rolls
-      while using @Compendium[pf1.feats.Zeq6RWYv5otvg8q7]{Cleave} or
-      @Compendium[pf1.feats.6HSMdwX1VS6nZ6Zf]{Great Cleave} so long as the
+      while using @UUID[Compendium.pf1.feats.Zeq6RWYv5otvg8q7]{Cleave} or
+      @UUID[Compendium.pf1.feats.6HSMdwX1VS6nZ6Zf]{Great Cleave} so long as the
       target of his challenge is the first creature attacked. This bonus
       increases by 1 for every 4 levels the cavalier possesses.<p><b>Skills:</b>
       An order of the beast cavalier adds Disable Device (Dex) and Stealth (Dex)

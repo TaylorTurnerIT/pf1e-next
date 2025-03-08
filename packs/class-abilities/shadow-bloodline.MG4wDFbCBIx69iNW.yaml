@@ -23,26 +23,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
       (3rd)</li>
 
-      <li>@Compendium[pf1.spells.mz9yr5yhr0f3oqtp]{Darkvision} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.mz9yr5yhr0f3oqtp]{Darkvision} (5th)</li>
 
-      <li>@Compendium[pf1.spells.jdsvncnna6oy189a]{Deeper Darkness} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.jdsvncnna6oy189a]{Deeper Darkness}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.ed7fvzc2p4m6n7a2]{Shadow Conjuration}
+      <li>@UUID[Compendium.pf1.spells.ed7fvzc2p4m6n7a2]{Shadow Conjuration}
       (9th)</li>
 
-      <li>@Compendium[pf1.spells.2q48ogrz3840xwi7]{Shadow Evocation} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.2q48ogrz3840xwi7]{Shadow Evocation}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.btoow6tyv39443gh]{Shadow Walk} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.btoow6tyv39443gh]{Shadow Walk} (13th)</li>
 
-      <li>@Compendium[pf1.spells.gado7zyg5knc83ir]{Power Word Blind} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.gado7zyg5knc83ir]{Power Word Blind}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.967ur7a9xepd704y]{Shadow Evocation, Greater}
-      (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.967ur7a9xepd704y]{Shadow Evocation,
+      Greater} (17th)</li>
 
-      <li>@Compendium[pf1.spells.xxaycxbdsmalf5ov]{Shades} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.xxaycxbdsmalf5ov]{Shades} (19th)</li>
 
       </ul>
 
@@ -50,22 +53,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic}</li>
+      <li>@UUID[Compendium.pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic}</li>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.WKIVfdosc5SqYzmP]{Quick Draw}</li>
+      <li>@UUID[Compendium.pf1.feats.WKIVfdosc5SqYzmP]{Quick Draw}</li>
 
-      <li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Stealth</em>)</li>
 
-      <li>@Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
+      <li>@UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy}</li>
 
-      <li>@Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
+      <li>@UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
 
       </ul>
 

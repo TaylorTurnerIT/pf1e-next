@@ -18,10 +18,11 @@ system:
       - Wizard
   description:
     value: >-
-      <p>At 6th level, you gain @Compendium[pf1.feats.V8GIvVaAofyw9xIl]{Improved
-      Counterspell} as a bonus feat. You may attempt to <em>counterspell</em> an
-      opponent’s spell once per day as an <em>immediate action</em> (instead of
-      a <em>readied</em> action). You must use a spell at least one level higher
+      <p>At 6th level, you gain
+      @UUID[Compendium.pf1.feats.V8GIvVaAofyw9xIl]{Improved Counterspell} as a
+      bonus feat. You may attempt to <em>counterspell</em> an opponent’s spell
+      once per day as an <em>immediate action</em> (instead of a
+      <em>readied</em> action). You must use a spell at least one level higher
       than the spell being countered to use this ability. You can use this
       ability once per day at 6th level, plus one additional time per day for
       every 4 levels beyond 6th.</p>

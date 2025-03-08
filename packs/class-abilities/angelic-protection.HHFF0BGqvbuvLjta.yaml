@@ -19,7 +19,7 @@ system:
       <p>At 16th level, you gain a +4 deflection bonus to AC and a +4 resistance
       bonus on saving throws against attacks made or effects created by evil
       creatures. In addition, you are affected as if subject to a
-      @Compendium[pf1.spells.skgjjub1hng29nwo]{Protection From Evil} spell. This
-      effect cannot be dispelled.</p>
+      @UUID[Compendium.pf1.spells.skgjjub1hng29nwo]{Protection From Evil} spell.
+      This effect cannot be dispelled.</p>
   subType: classFeat
 type: feat

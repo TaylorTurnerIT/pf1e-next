@@ -59,8 +59,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.klgbztt1jdgupsoi]{Lesser
-      Guardian Monument}, except it grants DR 4/magic.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.klgbztt1jdgupsoi]{Lesser Guardian Monument},
+      except it grants DR 4/magic.</p>
   learnedAt:
     class:
       arcanist: 5

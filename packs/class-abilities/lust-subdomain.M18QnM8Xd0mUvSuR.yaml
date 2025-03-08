@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.648x72rflah0ggyz]{Touch of Idiocy}</li>
-      <li>4th—@Compendium[pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.648x72rflah0ggyz]{Touch of
+      Idiocy}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li>
+
       </ul>
   subType: classFeat
 type: feat

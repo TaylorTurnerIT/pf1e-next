@@ -18,8 +18,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.UFCJLtUflZ8HQwzs]{force}<br
       /><strong>Saving Throw</strong> none</p><hr /><p>Your force blast hooks
       onto its target and drags you adjacent to it. This effect functions as
-      @Compendium[pf1.spells.2ew7fowmibtk5jbi]{Force Hook Charge}, except with
-      the range and damage of your force blast.</p>
+      @UUID[Compendium.pf1.spells.2ew7fowmibtk5jbi]{Force Hook Charge}, except
+      with the range and damage of your force blast.</p>
   sources:
     - id: PZO1132
       pages: '20'

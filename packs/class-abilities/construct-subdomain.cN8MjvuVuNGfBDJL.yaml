@@ -15,9 +15,9 @@ system:
 
       <ul>
 
-      <li>7th—@Compendium[pf1.spells.s2p7a4biy7bl4ks2]{Limited Wish}</li>
+      <li>7th—@UUID[Compendium.pf1.spells.s2p7a4biy7bl4ks2]{Limited Wish}</li>
 
-      <li>8th—@Compendium[pf1.spells.2sa3881har33geo1]{Polymorph Any
+      <li>8th—@UUID[Compendium.pf1.spells.2sa3881har33geo1]{Polymorph Any
       Object}</li>
 
       </ul>

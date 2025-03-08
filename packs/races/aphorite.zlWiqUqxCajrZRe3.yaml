@@ -63,9 +63,9 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft}
       skill of their choice.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Abilities</strong>: Aphorites can
-      use @Compendium[pf1.spells.md6ltvqh9paadsm4]{Protection From Chaos} once
-      per day as a <em>spell-like ability</em> (<em>caster level</em> equal to
-      the aphorite's class level).</li></ul><h3>Senses Racial
+      use @UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]{Protection From Chaos}
+      once per day as a <em>spell-like ability</em> (<em>caster level</em> equal
+      to the aphorite's class level).</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Senses</strong>: Aphorites have
       <em>darkvision</em> 60 feet.</li></ul>
   languages:

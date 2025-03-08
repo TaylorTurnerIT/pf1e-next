@@ -36,9 +36,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.nokru6mxk9p3r513]{see
-      invisibility}, except as noted here. This spell cannot be made
-      permanent.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{see invisibility}, except as
+      noted here. This spell cannot be made permanent.</p>
   learnedAt:
     class:
       alchemist: 3

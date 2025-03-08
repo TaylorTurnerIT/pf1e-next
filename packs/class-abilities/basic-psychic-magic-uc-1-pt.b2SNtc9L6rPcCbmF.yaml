@@ -16,23 +16,24 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights}</li>
+      <li>@UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights}</li>
 
-      <li>@Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic}</li>
+      <li>@UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{Detect Magic}</li>
 
-      <li>@Compendium[pf1.spells.mtxqp85izkb20djq]{Ghost Sound}</li>
+      <li>@UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{Ghost Sound}</li>
 
-      <li>@Compendium[pf1.spells.z3ysa1xxmzgj14sd]{Grave Words}</li>
+      <li>@UUID[Compendium.pf1.spells.z3ysa1xxmzgj14sd]{Grave Words}</li>
 
-      <li>@Compendium[pf1.spells.yssjgukwe3dgjhf3]{Know Direction}</li>
+      <li>@UUID[Compendium.pf1.spells.yssjgukwe3dgjhf3]{Know Direction}</li>
 
-      <li>@Compendium[pf1.spells.99xovzg8h1nh9o9a]{Lullaby}</li>
+      <li>@UUID[Compendium.pf1.spells.99xovzg8h1nh9o9a]{Lullaby}</li>
 
-      <li>@Compendium[pf1.spells.p8lm7khq3ynyif21]{Mage Hand}</li>
+      <li>@UUID[Compendium.pf1.spells.p8lm7khq3ynyif21]{Mage Hand}</li>
 
-      <li>@Compendium[pf1.spells.ug7ycubjoxgp7ppc]{Open/Close}</li>
+      <li>@UUID[Compendium.pf1.spells.ug7ycubjoxgp7ppc]{Open/Close}</li>
 
-      <li>@Compendium[pf1.spells.f6k11j4pvmkka4e9]{Telekinetic Projectile}</li>
+      <li>@UUID[Compendium.pf1.spells.f6k11j4pvmkka4e9]{Telekinetic
+      Projectile}</li>
 
       </ul>
 

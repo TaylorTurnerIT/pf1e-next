@@ -105,7 +105,7 @@ system:
       attached to an opponent, it injects your bomb into the opponent’s
       bloodstream, dealing damage as a direct hit plus the alchemist’s
       Intelligence modifier (as the
-      @Compendium[pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything} feat—this
+      @UUID[Compendium.pf1.feats.gGfXQq0IZrxdcZDx]{Throw Anything} feat—this
       injection is a direct attack and doesn’t deal splash damage. A syringe
       stirge dies immediately after injecting its bomb. A syringe stirge lasts
       for 1 minute per alchemist level or until destroyed; if it has not

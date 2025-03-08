@@ -13,8 +13,8 @@ system:
     value: >-
       <p>At 20th level, you gain <em>immunity</em> to <em>mind-affecting</em>
       effects. Whenever you successfully employ a possession effect (such as
-      @Compendium[pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar} or possession), you
-      remain in complete control of your body and the body of your possessed
+      @UUID[Compendium.pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar} or possession),
+      you remain in complete control of your body and the body of your possessed
       target.</p>
   subType: classFeat
 type: feat

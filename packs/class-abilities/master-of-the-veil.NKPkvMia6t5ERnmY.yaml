@@ -24,8 +24,8 @@ system:
       <p>At 8th level, you can create an <em>illusion</em> that hides the
       appearance of yourself and any number of allies within 30 feet for 1 round
       per <em>wizard</em> level. This ability otherwise functions like the spell
-      @Compendium[pf1.spells.fxwycv6d7xwzua4t]{Veil}. The rounds do not need to
-      be consecutive.</p>
+      @UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil}. The rounds do not
+      need to be consecutive.</p>
   subType: classFeat
   tag: classFeat_masterOfTheVeil
   uses:

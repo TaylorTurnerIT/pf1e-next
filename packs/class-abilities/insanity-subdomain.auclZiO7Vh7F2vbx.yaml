@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>4th—@Compendium[pf1.spells.2mh7g81k30bv7b5m]{Moonstruck}</li>
-      <li>6th—@Compendium[pf1.spells.zd8nh365xvrebioj]{Phantasmal Web}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.2mh7g81k30bv7b5m]{Moonstruck}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.zd8nh365xvrebioj]{Phantasmal Web}</li>
       </ul>
   subType: classFeat
 type: feat

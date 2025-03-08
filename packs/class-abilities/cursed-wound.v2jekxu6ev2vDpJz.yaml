@@ -39,7 +39,7 @@ system:
       <p>At 5th level, the victim of this hex also takes a –2 penalty on
       Fortitude saving throws to avoid contracting a disease or poison from an
       injury. This is a curse effect and can be removed by
-      @Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove Curse}.</p>
+      @UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove Curse}.</p>
   subType: classFeat
   tags:
     - Hex

@@ -27,8 +27,8 @@ system:
     value: >-
       <p>At 9th level, you can turn <em>invisible</em> for a number of rounds
       per day equal to your sorcerer level. This ability functions as
-      @Compendium[pf1.spells.cxgi0ub77t6aink1]{Invisibility, Greater}. These
-      rounds need not be consecutive.</p>
+      @UUID[Compendium.pf1.spells.cxgi0ub77t6aink1]{Invisibility, Greater}.
+      These rounds need not be consecutive.</p>
   sources:
     - id: PZO1110
       pages: '76'

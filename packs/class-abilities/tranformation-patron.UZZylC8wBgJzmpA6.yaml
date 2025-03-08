@@ -12,26 +12,30 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.ns2zo6qgd9co02uf]{Jump}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.ns2zo6qgd9co02uf]{Jump}</li>
 
-      <li>4th — @Compendium[pf1.spells.usdv1eqvibmxun6x]{Bear's Endurance}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.usdv1eqvibmxun6x]{Bear's
+      Endurance}</li>
 
-      <li>6th — @Compendium[pf1.spells.tjdfluulncmqacc3]{Beast Shape I}</li>
-
-      <li>8th — @Compendium[pf1.spells.774kmgcb7ygviht0]{Beast Shape II}</li>
-
-      <li>10th — @Compendium[pf1.spells.w88ddxpu89qcr5c0]{Beast Shape III}</li>
-
-      <li>12th — @Compendium[pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon
+      <li>6th — @UUID[Compendium.pf1.spells.tjdfluulncmqacc3]{Beast Shape
       I}</li>
 
-      <li>14th — @Compendium[pf1.spells.5icj4nasrlgqojqm]{Form of the Dragon
+      <li>8th — @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{Beast Shape
       II}</li>
 
-      <li>16th — @Compendium[pf1.spells.6qpg42rj70oi4css]{Form of the Dragon
+      <li>10th — @UUID[Compendium.pf1.spells.w88ddxpu89qcr5c0]{Beast Shape
       III}</li>
 
-      <li>18th — @Compendium[pf1.spells.n3lp01euzcdmtbw5]{Shapechange}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.iqcjiyi9leldfzxt]{Form of the
+      Dragon I}</li>
+
+      <li>14th — @UUID[Compendium.pf1.spells.5icj4nasrlgqojqm]{Form of the
+      Dragon II}</li>
+
+      <li>16th — @UUID[Compendium.pf1.spells.6qpg42rj70oi4css]{Form of the
+      Dragon III}</li>
+
+      <li>18th — @UUID[Compendium.pf1.spells.n3lp01euzcdmtbw5]{Shapechange}</li>
 
       </ul>
   subType: classFeat

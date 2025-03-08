@@ -17,22 +17,24 @@ system:
       as a child, such that your very soul now carries a blight of pestilence
       within it.</em></p><p><strong>Class Skill:</strong>
       <em>Heal</em>.</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.pg7dbmuuaksxhp3v]{Charm
-      Animal} (3rd)</li><li>@Compendium[pf1.spells.vxi9c3xwa83xthka]{Summon
-      Swarm} (5th)</li><li>@Compendium[pf1.spells.ppeb97nxg1rmdpme]{Contagion}
-      (7th)</li><li>@Compendium[pf1.spells.zonwg3yt8pswj03y]{Repel Vermin}
-      (9th)</li><li>@Compendium[pf1.spells.jdp0mts5razk0qms]{Insect Plague}
-      (11th)</li><li>@Compendium[pf1.spells.z8xnkfpufuqapseq]{Eyebite}
-      (13th)</li><li>@Compendium[pf1.spells.f828mjoo5afszqnk]{Creeping Doom}
-      (15th)</li><li>@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}
-      (17th)</li><li>@Compendium[pf1.spells.51ob5y7phwlhcuzz]{Power Word Kill}
-      (19th)</li></ul><p><strong>Bonus
-      Feats:</strong></p><ul><li>@Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew
-      Potion}</li><li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li><li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li><li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great
-      Fortitude}</li><li>@Compendium[pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient}</li><li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.pg7dbmuuaksxhp3v]{Charm
+      Animal} (3rd)</li><li>@UUID[Compendium.pf1.spells.vxi9c3xwa83xthka]{Summon
+      Swarm}
+      (5th)</li><li>@UUID[Compendium.pf1.spells.ppeb97nxg1rmdpme]{Contagion}
+      (7th)</li><li>@UUID[Compendium.pf1.spells.zonwg3yt8pswj03y]{Repel Vermin}
+      (9th)</li><li>@UUID[Compendium.pf1.spells.jdp0mts5razk0qms]{Insect Plague}
+      (11th)</li><li>@UUID[Compendium.pf1.spells.z8xnkfpufuqapseq]{Eyebite}
+      (13th)</li><li>@UUID[Compendium.pf1.spells.f828mjoo5afszqnk]{Creeping
+      Doom} (15th)</li><li>@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid
+      Wilting}
+      (17th)</li><li>@UUID[Compendium.pf1.spells.51ob5y7phwlhcuzz]{Power Word
+      Kill} (19th)</li></ul><p><strong>Bonus
+      Feats:</strong></p><ul><li>@UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew
+      Potion}</li><li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li><li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li><li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great
+      Fortitude}</li><li>@UUID[Compendium.pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient}</li><li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill
       Focus} (<em>Knowledge</em>
-      [nature])</li><li>@Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent
-      Spell}</li><li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li></ul><p><strong>Bloodline
+      [nature])</li><li>@UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent
+      Spell}</li><li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li></ul><p><strong>Bloodline
       Arcana:</strong> <em>Vermin</em> are susceptible to your mind-affecting
       spells. They are treated as <em>animals</em> for the purposes of
       determining which mind-affecting spells affect

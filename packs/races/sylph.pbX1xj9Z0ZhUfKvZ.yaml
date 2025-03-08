@@ -59,17 +59,18 @@ system:
       Resistance</strong>: Sylphs have <em>electricity resistance</em>
       5.</li></ul><h3>Magical Racial Traits</h3><ul><li><strong>Spell-Like
       Ability (Sp)</strong>: Sylphs can use
-      @Compendium[pf1.spells.68m9du7zw2di7ew6]{Feather Fall} 1/day (<em>caster
-      level</em> equals the sylph's total level).</li><li><strong>Air
-      Affinity</strong>: Sylph
-      @Compendium[pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
-      @Compendium[pf1.class-abilities.hBjfCZYv4qwZr101]{elemental (air)
+      @UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]{Feather Fall} 1/day
+      (<em>caster level</em> equals the sylph's total
+      level).</li><li><strong>Air Affinity</strong>: Sylph
+      @UUID[Compendium.pf1.classes.AoWSbnuTSGIxmv61]{sorcerers} with the
+      @UUID[Compendium.pf1.class-abilities.hBjfCZYv4qwZr101]{elemental (air)
       bloodline} treat their <em>Charisma</em> score as 2 points higher for all
       <em>sorcerer</em> spells and class abilities. Sylph spellcasters with the
-      @Compendium[pf1.class-abilities.flMrvQOBVwXagqow]{Air domain} use their
-      domain powers and spells at +1 <em>caster level</em>.</li></ul><h3>Senses
-      Racial Traits</h3><ul><li><strong>Darkvision</strong>: Sylphs can see
-      perfectly in the dark up to 60 feet.</li></ul>
+      @UUID[Compendium.pf1.class-abilities.flMrvQOBVwXagqow]{Air domain} use
+      their domain powers and spells at +1 <em>caster
+      level</em>.</li></ul><h3>Senses Racial
+      Traits</h3><ul><li><strong>Darkvision</strong>: Sylphs can see perfectly
+      in the dark up to 60 feet.</li></ul>
   languages:
     - common
     - auran

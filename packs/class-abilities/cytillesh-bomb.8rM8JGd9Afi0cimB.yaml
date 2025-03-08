@@ -76,7 +76,7 @@ system:
       the sickened condition, the victim loses all memory from the last hour and
       cannot form new memories for 8 hours. The lost and prevented memories
       might return later as dreams, and can be restored with a
-      @Compendium[pf1.spells.anya5qwdjhdfyk8u]{Restoration} spell. This
+      @UUID[Compendium.pf1.spells.anya5qwdjhdfyk8u]{Restoration} spell. This
       discovery doesn’t stack with other discoveries that alter an alchemist’s
       bomb.</p>
   sources:

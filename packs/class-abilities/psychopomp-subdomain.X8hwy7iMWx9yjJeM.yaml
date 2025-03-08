@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>3rd—@Compendium[pf1.spells.s72y6ioltjbpucz0]{Chain of Perdition}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.s72y6ioltjbpucz0]{Chain of
+      Perdition}</li>
 
-      <li>6th—@Compendium[pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally} (psychopomps
-      only)</li>
+      <li>6th—@UUID[Compendium.pf1.spells.gfvnfa5k1tnpvg8v]{Planar Ally}
+      (psychopomps only)</li>
 
-      <li>8th—@Compendium[pf1.spells.xmkvpl56appk20cl]{Trap the Soul}</li>
+      <li>8th—@UUID[Compendium.pf1.spells.xmkvpl56appk20cl]{Trap the Soul}</li>
 
       </ul>
   subType: classFeat

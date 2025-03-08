@@ -19,7 +19,7 @@ system:
       electricity 10</li><li>Resist fire 10</li><li>+4 racial bonus on saves
       against poison</li><li>Unlimited use of the Wings of Heaven
       ability</li><li>The ability to speak with any creature that has a language
-      (as per the @Compendium[pf1.spells.m1rmcpcaixcpz9ib]{Tongues}
+      (as per the @UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues}
       spell).</li></ul>
   sources:
     - id: PZO1110

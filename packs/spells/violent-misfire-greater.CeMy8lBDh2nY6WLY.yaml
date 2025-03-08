@@ -39,8 +39,8 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.aP3q2vkBQ6PnvHFk]{violent misfire} except as noted
-      above.</p>
+      @UUID[Compendium.pf1.spells.aP3q2vkBQ6PnvHFk]{violent misfire} except as
+      noted above.</p>
   learnedAt:
     class:
       arcanist: 6

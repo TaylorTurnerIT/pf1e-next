@@ -20,24 +20,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.2nn2tshkn4p7k25l]{Entangle} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.2nn2tshkn4p7k25l]{Entangle} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.la7kuehewu85ybnt]{Barkskin} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.la7kuehewu85ybnt]{Barkskin} (5th)</li>
 
-      <li>@Compendium[pf1.spells.rrsefzpm3nhztvld]{Speak with Plants} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.rrsefzpm3nhztvld]{Speak with Plants}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.wi9uvm8p12qvq616]{Command Plants} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.wi9uvm8p12qvq616]{Command Plants}
+      (9th)</li>
 
-      <li>@Compendium[pf1.spells.nqfoy30smshc3c6w]{Wall Of Thorns} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.nqfoy30smshc3c6w]{Wall Of Thorns}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.1i5uea24eq88q1kw]{Transport via Plants}
+      <li>@UUID[Compendium.pf1.spells.1i5uea24eq88q1kw]{Transport via Plants}
       (13th)</li>
 
-      <li>@Compendium[pf1.spells.sheso071mxbywlah]{Plant Shape III} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.sheso071mxbywlah]{Plant Shape III}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.qt0xmkag6ahtvesm]{Animate Plants} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.qt0xmkag6ahtvesm]{Animate Plants}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.bp4s030vn5iwwf58]{Shambler} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.bp4s030vn5iwwf58]{Shambler} (19th)</li>
 
       </ul>
 
@@ -45,22 +50,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.B6wEQOUMv2ifm2Nj]{Acrobatic Steps}</li>
+      <li>@UUID[Compendium.pf1.feats.B6wEQOUMv2ifm2Nj]{Acrobatic Steps}</li>
 
-      <li>@Compendium[pf1.feats.lIlQnrRkC3YJ1V6t]{Craft Staff}</li>
+      <li>@UUID[Compendium.pf1.feats.lIlQnrRkC3YJ1V6t]{Craft Staff}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
 
-      <li>@Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}</li>
 
-      <li>@Compendium[pf1.feats.BkKYCzEGNTzZRiTz]{Fleet}</li>
+      <li>@UUID[Compendium.pf1.feats.BkKYCzEGNTzZRiTz]{Fleet}</li>
 
-      <li>@Compendium[pf1.feats.VMVAqGze4cs3naya]{Nimble Moves}</li>
+      <li>@UUID[Compendium.pf1.feats.VMVAqGze4cs3naya]{Nimble Moves}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [nature])</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 

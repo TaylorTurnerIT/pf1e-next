@@ -33,11 +33,11 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.y4b1zmhmsa0gvf06]{Lesser Planar Binding}, except
-      that you may call a single creature of 12 HD or less, or up to three
-      creatures of the same kind whose Hit Dice total no more than 12. Each
-      creature gets a saving throw, makes an independent attempt to escape, and
-      must be individually persuaded to aid you.</p>
+      @UUID[Compendium.pf1.spells.y4b1zmhmsa0gvf06]{Lesser Planar Binding},
+      except that you may call a single creature of 12 HD or less, or up to
+      three creatures of the same kind whose Hit Dice total no more than 12.
+      Each creature gets a saving throw, makes an independent attempt to escape,
+      and must be individually persuaded to aid you.</p>
   descriptors:
     - see text for lesser planar binding
   learnedAt:

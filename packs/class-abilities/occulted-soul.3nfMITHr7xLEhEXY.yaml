@@ -28,7 +28,7 @@ system:
     value: >-
       <p>A ninja with this trick can still her mind to bypass magical detection.
       The ninja can spend 1 ki point to cast
-      @Compendium[pf1.spells.awia42zci8nufpfl]{Nondetection} on herself as a
-      spell-like ability, with a caster level equal to her ninja level.</p>
+      @UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection} on herself as
+      a spell-like ability, with a caster level equal to her ninja level.</p>
   subType: classFeat
 type: feat

@@ -15,23 +15,25 @@ system:
 
       <p><b>Class Skill:</b> <em>Knowledge</em> (history).</p>
 
-      <p><b>Bonus Spells:</b>@Compendium[pf1.spells.llxrra87kbofmyhl]{Identify}
-      (3rd), @Compendium[pf1.spells.9hi94t05i449j5ul]{Share Memory} (5th),
-      @Compendium[pf1.spells.2dc7e9wby8qpi6m0]{Arcane Sight} (7th),
-      @Compendium[pf1.spells.pyr472hvqn8c8es2]{Hypercognition} (9th),
-      @Compendium[pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond} (11th),
-      @Compendium[pf1.spells.f2awecndqcmhavq7]{Analyze Dweomer} (13th),
-      @Compendium[pf1.spells.aqeaxoaozlv9vg35]{Vision} (15th),
-      @Compendium[pf1.spells.gw2sgj93dgarpem8]{Discern Location} (17th),
-      @Compendium[pf1.spells.vl7yer8k1leyuxld]{Foresight} (19th).</p>
+      <p><b>Bonus
+      Spells:</b>@UUID[Compendium.pf1.spells.llxrra87kbofmyhl]{Identify} (3rd),
+      @UUID[Compendium.pf1.spells.9hi94t05i449j5ul]{Share Memory} (5th),
+      @UUID[Compendium.pf1.spells.2dc7e9wby8qpi6m0]{Arcane Sight} (7th),
+      @UUID[Compendium.pf1.spells.pyr472hvqn8c8es2]{Hypercognition} (9th),
+      @UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond} (11th),
+      @UUID[Compendium.pf1.spells.f2awecndqcmhavq7]{Analyze Dweomer} (13th),
+      @UUID[Compendium.pf1.spells.aqeaxoaozlv9vg35]{Vision} (15th),
+      @UUID[Compendium.pf1.spells.gw2sgj93dgarpem8]{Discern Location} (17th),
+      @UUID[Compendium.pf1.spells.vl7yer8k1leyuxld]{Foresight} (19th).</p>
 
-      <p><b>Bonus Feats:</b> @Compendium[pf1.feats.QvlxYVVsBDlykPKe]{Arcane
-      Strike}, @Compendium[pf1.feats.7bJjKqNRrvpXJ4L3]{Augment Summoning},
-      @Compendium[pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}, <em>Echoing
-      Spell</em>, @Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will},
-      @Compendium[pf1.feats.R3a1OV18RwDJftvq]{Leadership},
-      @Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus} (<em>Knowledge</em>
-      [history]), @Compendium[pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}.</p>
+      <p><b>Bonus Feats:</b> @UUID[Compendium.pf1.feats.QvlxYVVsBDlykPKe]{Arcane
+      Strike}, @UUID[Compendium.pf1.feats.7bJjKqNRrvpXJ4L3]{Augment Summoning},
+      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      <em>Echoing Spell</em>, @UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron
+      Will}, @UUID[Compendium.pf1.feats.R3a1OV18RwDJftvq]{Leadership},
+      @UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      (<em>Knowledge</em> [history]),
+      @UUID[Compendium.pf1.feats.V2zY7BltkpSXwejy]{Spell Focus}.</p>
 
       <p><b>Bloodline Arcana:</b> Whenever you cast a spell of the
       <em>divination</em> school, you see into the past. You gain an <em>insight

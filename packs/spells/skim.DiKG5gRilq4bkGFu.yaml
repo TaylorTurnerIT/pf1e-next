@@ -30,9 +30,9 @@ system:
     value: >-
       <p>This spell allows you to read written material in a quarter of the time
       it would normally take to read it. If you use this spell in conjunction
-      with @Compendium[pf1.spells.jcs7ba5depdyitey]{comprehend languages}, you
-      can read otherwise incomprehensible text four times faster than the spell
-      indicates. If the text is fragmented, is particularly difficult to
+      with @UUID[Compendium.pf1.spells.jcs7ba5depdyitey]{comprehend languages},
+      you can read otherwise incomprehensible text four times faster than the
+      spell indicates. If the text is fragmented, is particularly difficult to
       understand, or otherwise requires an ability check or skill check (such as
       a
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.SqLm3Deag2FpP8ty]{Linguistics}

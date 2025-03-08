@@ -15,29 +15,31 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.2dc7e9wby8qpi6m0]{Arcane Sight}</li>
+      <li>@UUID[Compendium.pf1.spells.2dc7e9wby8qpi6m0]{Arcane Sight}</li>
 
-      <li>@Compendium[pf1.spells.qn947hen3wrelxhz]{Create Food and Water}</li>
+      <li>@UUID[Compendium.pf1.spells.qn947hen3wrelxhz]{Create Food and
+      Water}</li>
 
-      <li>@Compendium[pf1.spells.norn02g8zdsspf2j]{Cure Serious Wounds}</li>
+      <li>@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]{Cure Serious
+      Wounds}</li>
 
-      <li>@Compendium[pf1.spells.7x2z0i8rcx7s81fk]{Daylight}</li>
+      <li>@UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight}</li>
 
-      <li>@Compendium[pf1.spells.6oq1wcryviik9ice]{Fireball}</li>
+      <li>@UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}</li>
 
-      <li>@Compendium[pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
+      <li>@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
 
-      <li>@Compendium[pf1.spells.mqdoexj35atgqafn]{Gaseous Form}</li>
+      <li>@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form}</li>
 
-      <li>@Compendium[pf1.spells.m84969gni5iu4bdt]{Lightning Bolt}</li>
+      <li>@UUID[Compendium.pf1.spells.m84969gni5iu4bdt]{Lightning Bolt}</li>
 
-      <li>@Compendium[pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
+      <li>@UUID[Compendium.pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
 
-      <li>@Compendium[pf1.spells.kjke96zd1j1jz48z]{Stinking Cloud}</li>
+      <li>@UUID[Compendium.pf1.spells.kjke96zd1j1jz48z]{Stinking Cloud}</li>
 
-      <li>@Compendium[pf1.spells.m1rmcpcaixcpz9ib]{Tongues}</li>
+      <li>@UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues}</li>
 
-      <li>@Compendium[pf1.spells.7m5us8d4a9lwh1ap]{Water Breathing}</li>
+      <li>@UUID[Compendium.pf1.spells.7m5us8d4a9lwh1ap]{Water Breathing}</li>
 
       </ul>
 

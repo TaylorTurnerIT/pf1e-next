@@ -95,15 +95,15 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
       checks.</li><li><strong>Stonecunning</strong>: Svirfneblin gain
       stonecunning (as
-      @Compendium[pf1.races.nEltI9y37rKJTeWo]{dwarves}).</li></ul><h3>Magical
+      @UUID[Compendium.pf1.races.nEltI9y37rKJTeWo]{dwarves}).</li></ul><h3>Magical
       Racial Traits</h3><ul><li><strong>Svirfneblin Magic</strong>: Svirfneblin
       add +1 to the DC of any <em>illusion</em> spells they cast. Svirfneblin
       also gain the following <em>spell-like abilities</em>:
-      Constant—@Compendium[pf1.spells.awia42zci8nufpfl]{Nondetection};
-      1/day—@Compendium[pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness} (DC 12
-      + <em>Charisma</em> modifier),
-      @Compendium[pf1.spells.18kryvj2dfuymk9d]{Blur},
-      @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self}; <em>caster
+      Constant—@UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection};
+      1/day—@UUID[Compendium.pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}
+      (DC 12 + <em>Charisma</em> modifier),
+      @UUID[Compendium.pf1.spells.18kryvj2dfuymk9d]{Blur},
+      @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self}; <em>caster
       level</em> equals the svirfneblin's class levels.</li></ul><h3>Defense
       Racial Traits</h3><ul><li><strong>Defensive Training</strong>: Svirfneblin
       gain a +2 <em>dodge bonus</em> to <em>Armor

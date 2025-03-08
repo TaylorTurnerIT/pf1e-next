@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>2nd—@Compendium[pf1.spells.snspotd2cno49ed5]{Zone of Truth}</li>
-      <li>6th—@Compendium[pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.snspotd2cno49ed5]{Zone of Truth}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li>
       </ul>
   subType: classFeat
 type: feat

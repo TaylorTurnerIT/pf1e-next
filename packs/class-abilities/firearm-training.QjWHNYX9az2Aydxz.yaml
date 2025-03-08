@@ -21,7 +21,7 @@ system:
   description:
     value: >-
       <p>A character with this talent gains
-      @Compendium[pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon Proficiency}
+      @UUID[Compendium.pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon Proficiency}
       (firearms).</p>
   links:
     supplements:

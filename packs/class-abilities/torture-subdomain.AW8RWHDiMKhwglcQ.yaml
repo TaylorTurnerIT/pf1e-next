@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.jy64xofud29j5ju6]{Pain Strike}</li>
-      <li>5th— @Compendium[pf1.spells.k6nfhf1wvik082wu]{Symbol of Pain}</li>
-      <li>8th—@Compendium[pf1.spells.21r9ptvsjo99o3yw]{Demand}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.jy64xofud29j5ju6]{Pain Strike}</li>
+
+      <li>5th— @UUID[Compendium.pf1.spells.k6nfhf1wvik082wu]{Symbol of
+      Pain}</li>
+
+      <li>8th—@UUID[Compendium.pf1.spells.21r9ptvsjo99o3yw]{Demand}</li>
+
       </ul>
   subType: classFeat
 type: feat

@@ -19,11 +19,12 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.5o8uysrb153tnvci]{Sanctify Corpse}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.5o8uysrb153tnvci]{Sanctify
+      Corpse}</li>
 
-      <li>5th—@Compendium[pf1.spells.nsxngq65mbrzgwnm]{Permanency}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{Permanency}</li>
 
-      <li>8th—@Compendium[pf1.spells.gb7pxobi1za67p7g]{Binding}</li>
+      <li>8th—@UUID[Compendium.pf1.spells.gb7pxobi1za67p7g]{Binding}</li>
 
       </ul>
   subType: classFeat

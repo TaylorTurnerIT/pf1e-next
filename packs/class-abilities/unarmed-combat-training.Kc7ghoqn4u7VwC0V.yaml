@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p>A ninja who selects this ninja trick gains
-      @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} as a
+      @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} as a
       bonus feat.</p>
   subType: classFeat
   tags:

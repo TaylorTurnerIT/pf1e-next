@@ -11,8 +11,8 @@ system:
   description:
     value: >-
       <p><b>Granted Powers:</b> You gain the
-      @Compendium[pf1.feats.QaMwiDFQdDwycTUO]{Disruptive} feat as a bonus feat
-      (even if you do not meet the prerequisites). When you defeat an enemy
+      @UUID[Compendium.pf1.feats.QaMwiDFQdDwycTUO]{Disruptive} feat as a bonus
+      feat (even if you do not meet the prerequisites). When you defeat an enemy
       (whether by reducing it to 0 or fewer hit points, taking the enemy
       captive, or accepting a truce), you gain a +2 sacred or profane bonus to
       AC for 1 minute per level. You gain a sacred bonus if you are good,

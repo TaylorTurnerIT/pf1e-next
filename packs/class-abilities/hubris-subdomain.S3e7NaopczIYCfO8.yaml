@@ -19,19 +19,20 @@ system:
 
       <ul>
 
-      <li>4th—@Compendium[pf1.spells.uv3bvuerhe0furhu]{Hollow Heroism}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.uv3bvuerhe0furhu]{Hollow Heroism}</li>
 
-      <li>7th—@Compendium[pf1.spells.nyafit6oz90jqakn]{Hollow Heroism,
+      <li>7th—@UUID[Compendium.pf1.spells.nyafit6oz90jqakn]{Hollow Heroism,
       Greater}</li>
 
-      <li>9th—@Compendium[pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
+      <li>9th—@UUID[Compendium.pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
       Presence}.</li>
 
       <li>If you are evil, replace the domain spells
-      @Compendium[pf1.spells.hl9l92qfalq6c55z]{Bless Weapon} and
-      @Compendium[pf1.spells.n0vm6or4nwaylpfa]{Holy Aura} with
-      @Compendium[pf1.spells.ibk7jrc5rwubpia6]{Aid} and
-      @Compendium[pf1.spells.flrn1xmm2wfrxbkf]{Unholy Aura} respectively.</li>
+      @UUID[Compendium.pf1.spells.hl9l92qfalq6c55z]{Bless Weapon} and
+      @UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]{Holy Aura} with
+      @UUID[Compendium.pf1.spells.ibk7jrc5rwubpia6]{Aid} and
+      @UUID[Compendium.pf1.spells.flrn1xmm2wfrxbkf]{Unholy Aura}
+      respectively.</li>
 
       </ul>
   subType: classFeat

@@ -52,8 +52,8 @@ system:
       GM might approve other animals as suitable mounts.</p><p>A cavalier does
       not take an armor check penalty on Ride checks while riding his mount. The
       mount is always considered combat trained and begins play with
-      @Compendium[pf1.feats.FszchlqR39lnNduC]{Armor Proficiency, Light} as a
-      bonus feat. A cavalier’s mount does not gain the share spells special
+      @UUID[Compendium.pf1.feats.FszchlqR39lnNduC]{Armor Proficiency, Light} as
+      a bonus feat. A cavalier’s mount does not gain the share spells special
       ability.</p><p>A cavalier’s bond with his mount is strong, with the pair
       learning to anticipate each other’s moods and moves. Should a cavalier’s
       mount die, the cavalier may find another mount to serve him after 1 week

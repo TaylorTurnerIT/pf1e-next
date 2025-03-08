@@ -14,16 +14,16 @@ system:
       @UUID[Compendium.pf1.class-abilities.Sy1M5VOCitnDDNKw]{Evocation
       School}</p><p><strong>Replacement Powers:</strong> The following school
       powers replace the
-      @Compendium[pf1.class-abilities.mv9UJny1ud4EYKTj]{intense spells} and
-      @Compendium[pf1.class-abilities.OZ1vgybloYDVfWff]{force missile} powers of
-      the evocation
-      school.</p><p>@Compendium[pf1.class-abilities.ei3z5reJYduGyrrC]{Lingering
+      @UUID[Compendium.pf1.class-abilities.mv9UJny1ud4EYKTj]{intense spells} and
+      @UUID[Compendium.pf1.class-abilities.OZ1vgybloYDVfWff]{force missile}
+      powers of the evocation
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.ei3z5reJYduGyrrC]{Lingering
       Evocations (Su)}: Any evocation spell you cast with a duration greater
       than instantaneous lasts an additional number of rounds equal to 1/2 your
       wizard level (minimum +1). At 20th level, any dispel checks made against
       your evocation spells must be rolled twice, and your opponent must use the
       less favorable
-      result.</p><p>@Compendium[pf1.class-abilities.fP8eQtvrzz3zTseu]{Wind
+      result.</p><p>@UUID[Compendium.pf1.class-abilities.fP8eQtvrzz3zTseu]{Wind
       Servant (Sp)}: As a standard action, you can generate a blast of air that
       hurls an unattended object (or objects) or an object in your possession up
       to 30 feet in a straight line. If you have a free hand, you can catch an

@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>1st—@Compendium[pf1.spells.l01ajd0m4xgwq3fd]{Magic Aura}</li>
-      <li>4th—@Compendium[pf1.spells.fmuea6pmgrylbux7]{Arcane Eye}</li>
-      <li>6th—@Compendium[pf1.spells.f2awecndqcmhavq7]{Analyze Dweomer}</li>
+
+      <li>1st—@UUID[Compendium.pf1.spells.l01ajd0m4xgwq3fd]{Magic Aura}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.fmuea6pmgrylbux7]{Arcane Eye}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.f2awecndqcmhavq7]{Analyze
+      Dweomer}</li>
+
       </ul>
   subType: classFeat
 type: feat

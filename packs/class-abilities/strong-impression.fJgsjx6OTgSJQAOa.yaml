@@ -14,8 +14,8 @@ system:
   description:
     value: >-
       <p>A character who selects this talent gains
-      @Compendium[pf1.feats.O0jbkTJcIji9BNiF]{Intimidating Prowess} as a bonus
-      feat.</p>
+      @UUID[Compendium.pf1.feats.O0jbkTJcIji9BNiF]{Intimidating Prowess} as a
+      bonus feat.</p>
   subType: classFeat
   tags:
     - Rogue Talent

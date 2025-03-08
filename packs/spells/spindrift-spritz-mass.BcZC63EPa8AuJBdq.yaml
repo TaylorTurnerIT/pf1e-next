@@ -29,7 +29,7 @@ system:
   description:
     value: >-
       <p>This spell functions as
-      @Compendium[pf1.spells.NnbDuJ1RbfbuiiY0]{spindrift spritz}, except as
+      @UUID[Compendium.pf1.spells.NnbDuJ1RbfbuiiY0]{spindrift spritz}, except as
       noted above.</p>
   descriptors:
     - water

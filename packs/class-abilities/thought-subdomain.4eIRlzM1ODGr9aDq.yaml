@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>3rd—@Compendium[pf1.spells.s7jujnadsgd9sroc]{Seek Thoughts}</li>
-      <li>5th—@Compendium[pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}</li>
-      <li>8th—@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind Blank}</li>
+
+      <li>3rd—@UUID[Compendium.pf1.spells.s7jujnadsgd9sroc]{Seek Thoughts}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
+      Bond}</li>
+
+      <li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind Blank}</li>
+
       </ul>
   subType: classFeat
 type: feat

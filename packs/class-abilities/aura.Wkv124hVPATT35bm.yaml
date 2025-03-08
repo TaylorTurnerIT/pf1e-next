@@ -14,7 +14,8 @@ system:
     value: >-
       <p>A cleric / warpriest of a chaotic, evil, good, or lawful deity has a
       particularly powerful aura corresponding to the deity's alignment (see
-      @Compendium[pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for details).</p>
+      @UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for
+      details).</p>
   sources:
     - id: PZO1110
       pages: '39'

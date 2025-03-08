@@ -25,10 +25,10 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.vdmgs1xvnnobtg9y]{bladed dash}, save that you can
-      make a single melee attack against every creature you pass during the 30
-      feet of your dash. You cannot attack an individual creature more than once
-      with spell.</p>
+      @UUID[Compendium.pf1.spells.vdmgs1xvnnobtg9y]{bladed dash}, save that you
+      can make a single melee attack against every creature you pass during the
+      30 feet of your dash. You cannot attack an individual creature more than
+      once with spell.</p>
   learnedAt:
     class:
       bard: 5

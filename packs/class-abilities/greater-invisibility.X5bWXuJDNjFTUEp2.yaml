@@ -26,7 +26,8 @@ system:
   description:
     value: >-
       <p>At 10th level, as a swift action you can become invisible for 1 round
-      (as @Compendium[pf1.spells.cxgi0ub77t6aink1]{Invisibility, Greater}).</p>
+      (as @UUID[Compendium.pf1.spells.cxgi0ub77t6aink1]{Invisibility,
+      Greater}).</p>
   sources:
     - id: PZO1129
       pages: '68'

@@ -21,26 +21,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} (2nd), </li>
-
-      <li>@Compendium[pf1.spells.g33euis7yi9pwddy]{Fog Cloud} (4th), </li>
-
-      <li>@Compendium[pf1.spells.73han2zqxg59u18g]{Magic Vestment} (6th), </li>
-
-      <li>@Compendium[pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire} (8th), </li>
-
-      <li>@Compendium[pf1.spells.6ax0ythzw8n4bta8]{Righteous Might} (10th),
+      <li>@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} (2nd),
       </li>
 
-      <li>@Compendium[pf1.spells.8xjcrqg79ugxu5qu]{Bull's Strength, Mass}
+      <li>@UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog Cloud} (4th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic Vestment} (6th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire} (8th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.6ax0ythzw8n4bta8]{Righteous Might} (10th),
+      </li>
+
+      <li>@UUID[Compendium.pf1.spells.8xjcrqg79ugxu5qu]{Bull's Strength, Mass}
       (12th), </li>
 
-      <li>@Compendium[pf1.spells.578t0lra5ll3aifs]{Control Weather} (14th),
+      <li>@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control Weather} (14th),
       </li>
 
-      <li>@Compendium[pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake} (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake} (16th),
+      </li>
 
-      <li>@Compendium[pf1.spells.n4e35m6qu9nmkhgm]{Storm Of Vengeance}
+      <li>@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]{Storm Of Vengeance}
       (18th).</li>
 
       </ul>

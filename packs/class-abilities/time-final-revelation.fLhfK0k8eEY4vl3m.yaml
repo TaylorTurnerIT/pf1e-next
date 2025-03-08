@@ -16,7 +16,7 @@ system:
       penalties that you have already accrued remain in place. You cannot die of
       old age, but you can be killed or die through accident, disease, poison,
       or other external effects. In addition, you can cast
-      @Compendium[pf1.spells.7mstq5c76h3e6zzx]{Time Stop} once per day as a
+      @UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time Stop} once per day as a
       spell-like ability.</p>
   subType: classFeat
   tags:

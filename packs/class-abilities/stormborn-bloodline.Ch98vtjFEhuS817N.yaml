@@ -19,23 +19,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.33pe0bge7b7aq3io]{Shocking Grasp} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.33pe0bge7b7aq3io]{Shocking Grasp}
+      (3rd)</li>
 
-      <li>@Compendium[pf1.spells.cnuin981hdq7ryit]{Gust Of Wind} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.cnuin981hdq7ryit]{Gust Of Wind} (5th)</li>
 
-      <li>@Compendium[pf1.spells.m84969gni5iu4bdt]{Lightning Bolt} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.m84969gni5iu4bdt]{Lightning Bolt}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.bacuzpculp9tld48]{Shout} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.bacuzpculp9tld48]{Shout} (9th)</li>
 
-      <li>@Compendium[pf1.spells.wqvy12w1xgk6l9b0]{Overland Flight} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.wqvy12w1xgk6l9b0]{Overland Flight}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.6vfauefzzmwl4az7]{Chain Lightning} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]{Chain Lightning}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.578t0lra5ll3aifs]{Control Weather} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control Weather}
+      (15th)</li>
 
-      <li>@Compendium[pf1.spells.i9greyz3c0ap32vi]{Whirlwind} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind} (17th)</li>
 
-      <li>@Compendium[pf1.spells.n4e35m6qu9nmkhgm]{Storm Of Vengeance}
+      <li>@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]{Storm Of Vengeance}
       (19th)</li>
 
       </ul>
@@ -44,22 +49,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.K4FEFu94JKOP2l51]{Deadly Aim}</li>
+      <li>@UUID[Compendium.pf1.feats.K4FEFu94JKOP2l51]{Deadly Aim}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.9mcYid7xJY9NiySx]{Enlarge Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.9mcYid7xJY9NiySx]{Enlarge Spell}</li>
 
-      <li>@Compendium[pf1.feats.HMCAM3Zyo77kG8Yg]{Far Shot}</li>
+      <li>@UUID[Compendium.pf1.feats.HMCAM3Zyo77kG8Yg]{Far Shot}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
-      <li>@Compendium[pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot}</li>
+      <li>@UUID[Compendium.pf1.feats.8rsFtye3PwM6CKli]{Point-Blank Shot}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Fly</em>)</li>
 
-      <li>@Compendium[pf1.feats.9p0aAtCyLdcwnftS]{Wind Stance}</li>
+      <li>@UUID[Compendium.pf1.feats.9p0aAtCyLdcwnftS]{Wind Stance}</li>
 
       </ul>
 

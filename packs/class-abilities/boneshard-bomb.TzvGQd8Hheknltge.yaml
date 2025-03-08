@@ -81,8 +81,8 @@ system:
       effect, its corpse immediately reanimates as an undead creature with the
       @UUID[Compendium.pf1.monster-templates.Item.pnAOF0zWjd0rrYzC]{skeleton}
       template. Skeletons that are created in this manner count as undead
-      created by @Compendium[pf1.spells.8uwmrygxgih1fb57]{Animate Dead} for the
-      purposes of determining how many undead the alchemist can
+      created by @UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate Dead} for
+      the purposes of determining how many undead the alchemist can
       control.</p><p>An alchemist must possess the
       @UUID[Compendium.pf1.class-abilities.Item.6ANPEvygaIVogxOf]{alchemical
       zombie} discovery to select this discovery.</p>

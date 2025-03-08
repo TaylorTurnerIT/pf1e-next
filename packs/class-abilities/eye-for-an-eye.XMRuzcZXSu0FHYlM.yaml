@@ -17,8 +17,8 @@ system:
   description:
     value: >-
       <p>At 8th level, the cavalier gains
-      @Compendium[pf1.feats.JNlMhMhcDO8wkXiw]{Critical Focus} as a bonus feat.
-      The cavalier can grant a <a
+      @UUID[Compendium.pf1.feats.JNlMhMhcDO8wkXiw]{Critical Focus} as a bonus
+      feat. The cavalier can grant a <a
       href="https://aonprd.com/Feats.aspx?Category=Critical">critical feat</a>
       (in place of a teamwork feat) to her allies using the tactician
       ability.</p>

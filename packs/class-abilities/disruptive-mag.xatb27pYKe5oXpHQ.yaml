@@ -11,8 +11,9 @@ system:
       - Magus
   description:
     value: >-
-      <p>The magus gains @Compendium[pf1.feats.QaMwiDFQdDwycTUO]{Disruptive} as
-      a bonus feat.</p>
+      <p>The magus gains
+      @UUID[Compendium.pf1.feats.QaMwiDFQdDwycTUO]{Disruptive} as a bonus
+      feat.</p>
 
       <p>The magus must be at least 6th level before selecting this arcana.</p>
   subType: classFeat

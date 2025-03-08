@@ -23,27 +23,27 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.wjdhmfdgwrevax3w]{Ill Omen} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.wjdhmfdgwrevax3w]{Ill Omen} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.d1wxnax51cecplm4]{Augury} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} (5th)</li>
 
-      <li>@Compendium[pf1.spells.hpdynlxhfnop2wm4]{Harrowing} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.hpdynlxhfnop2wm4]{Harrowing} (7th)</li>
 
-      <li>@Compendium[pf1.spells.ed7fvzc2p4m6n7a2]{Shadow Conjuration}
+      <li>@UUID[Compendium.pf1.spells.ed7fvzc2p4m6n7a2]{Shadow Conjuration}
       (9th)</li>
 
-      <li>@Compendium[pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane}
+      <li>@UUID[Compendium.pf1.spells.68ngvzmzvadhf6vs]{Contact Other Plane}
       (11th)</li>
 
-      <li>@Compendium[pf1.spells.b5mz8voksps5g4yq]{Legend Lore} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.b5mz8voksps5g4yq]{Legend Lore} (13th)</li>
 
-      <li>@Compendium[pf1.spells.ew8hm1fndppz1ezx]{Harrowing, Greater}
+      <li>@UUID[Compendium.pf1.spells.ew8hm1fndppz1ezx]{Harrowing, Greater}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience}
+      <li>@UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience}
       (17th)</li>
 
-      <li>@Compendium[pf1.spells.3wdx7fjulsohi1lk]{Weird} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.3wdx7fjulsohi1lk]{Weird} (19th)</li>
 
       </ul>
 
@@ -51,11 +51,11 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
+      <li>@UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
 
-      <li>@Compendium[pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}</li>
+      <li>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}</li>
 
-      <li>@Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}, </li>
+      <li>@UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell}, </li>
 
       <li><em>Fortune Teller</em>, </li>
 
@@ -63,7 +63,7 @@ system:
 
       <li><em>Mage’s Tattoo</em></li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [history])</li>
 
       </ul>

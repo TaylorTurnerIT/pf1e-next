@@ -78,8 +78,8 @@ system:
       while in forest terrain. This boon has a duration of 1 day per caster
       level (6 days for a typical dryad). You can step into any tree with a
       girth at least equal to yours and transport yourself to the dryad's tree,
-      as per @Compendium[pf1.spells.6x6epf4g5wgzl1gh]{Tree Stride}, but doing so
-      immediately ends the boon's effects.</p>
+      as per @UUID[Compendium.pf1.spells.6x6epf4g5wgzl1gh]{Tree Stride}, but
+      doing so immediately ends the boon's effects.</p>
 
       <h2>Huldra</h2>
 
@@ -130,7 +130,7 @@ system:
       her bane, although respect and diplomacy are key.</p>
 
       <p><b>Boon</b>: You gain darkvision with a range of 60 feet and the
-      @Compendium[pf1.races.nEltI9y37rKJTeWo]{Dwarf's} stonecunning racial
+      @UUID[Compendium.pf1.races.nEltI9y37rKJTeWo]{Dwarf's} stonecunning racial
       trait. In addition, when you're underground in unworked caverns, the stone
       around you speaks to you, warning you of danger and granting you a +1
       insight bonus to AC and on Reflex saving throws. This boon has a duration
@@ -157,12 +157,12 @@ system:
 
       <p><b>Boon</b>: The First World's illusions are at your command. You can
       use the following spell-like abilities three times each:
-      @Compendium[pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
-      @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self},
-      @Compendium[pf1.spells.mtxqp85izkb20djq]{Ghost Sound},
-      @Compendium[pf1.spells.7rx66m98dwo18fy8]{Major Image} (visual and auditory
-      elements only), and
-      @Compendium[pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}. Their caster
+      @UUID[Compendium.pf1.spells.zymaptg3vmnvfvxl]{Dancing Lights},
+      @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self},
+      @UUID[Compendium.pf1.spells.mtxqp85izkb20djq]{Ghost Sound},
+      @UUID[Compendium.pf1.spells.7rx66m98dwo18fy8]{Major Image} (visual and
+      auditory elements only), and
+      @UUID[Compendium.pf1.spells.0onqjy8gfgop1xsi]{Ventriloquism}. Their caster
       level is equal to your Hit Dice. This boon lasts until you have expended
       all the spell-like abilities or after 1 week, whichever is sooner.</p>
 
@@ -262,11 +262,12 @@ system:
 
       <p><b>Boon</b>: You can summon a shroud of the oceanid's water to protect
       and serve you. You gain the kineticist's
-      @Compendium[pf1.class-abilities.GLuTxCj8G5tidAhw]{Basic Hydrokinesis} wild
-      talent and @Compendium[pf1.class-abilities.fByatsQGf4x1E8Yk]{Shroud of
-      Water} defense wild talent, as a kineticist with a level equal to your Hit
-      Dice. You cannot accept burn when using these talents unless you have the
-      burn class feature. If you are a hydrokineticist, you instead gain a +2
+      @UUID[Compendium.pf1.class-abilities.GLuTxCj8G5tidAhw]{Basic Hydrokinesis}
+      wild talent and
+      @UUID[Compendium.pf1.class-abilities.fByatsQGf4x1E8Yk]{Shroud of Water}
+      defense wild talent, as a kineticist with a level equal to your Hit Dice.
+      You cannot accept burn when using these talents unless you have the burn
+      class feature. If you are a hydrokineticist, you instead gain a +2
       enhancement bonus on attack and damage rolls with water-based kinetic
       blasts. This boon has a duration of 1 day per caster level (9 days for a
       typical oceanid).</p>
@@ -292,8 +293,8 @@ system:
 
       <p><b>Boon</b>: The quickling's boon lets you muster bursts of incredible
       speed. Once per minute as a swift action, you can gain the benefits of
-      @Compendium[pf1.commonbuffs.NWImcWGTjCtw1Zf0]{Haste} for 1 round. This
-      boon has a duration of 1 hour per caster level (6 hours for a typical
+      @UUID[Compendium.pf1.commonbuffs.NWImcWGTjCtw1Zf0]{Haste} for 1 round.
+      This boon has a duration of 1 hour per caster level (6 hours for a typical
       quickling).</p>
 
       <h2>Satyr</h2>

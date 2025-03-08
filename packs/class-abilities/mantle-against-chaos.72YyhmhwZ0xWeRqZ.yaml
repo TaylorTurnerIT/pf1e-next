@@ -26,11 +26,11 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p>You can use @Compendium[pf1.spells.md6ltvqh9paadsm4]{Protection From
-      Chaos} on yourself or another creature as a spell-like ability. You can
-      use this ability for a number of minutes per day equal to your inquisitor
-      level (minimum 1). This duration does not need to be consecutive, but it
-      must be used in 1 minute increments.</p>
+      <p>You can use @UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]{Protection
+      From Chaos} on yourself or another creature as a spell-like ability. You
+      can use this ability for a number of minutes per day equal to your
+      inquisitor level (minimum 1). This duration does not need to be
+      consecutive, but it must be used in 1 minute increments.</p>
   subType: classFeat
   tag: classFeat_mantleAgainstChaos
   uses:

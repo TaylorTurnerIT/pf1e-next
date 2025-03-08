@@ -13,9 +13,9 @@ system:
     value: >-
       <p>At 12th level, when entering a bloodrage, as a swift action you can
       animate nearby plants to aid you in combat, functioning as
-      @Compendium[pf1.spells.nxbk7s19aqjsrpba]{Wilderness Soldiers}, using your
-      Charisma modifier instead of your Wisdom modifier. This effect lasts for
-      as long as you continue bloodraging, regardless of the spell’s normal
+      @UUID[Compendium.pf1.spells.nxbk7s19aqjsrpba]{Wilderness Soldiers}, using
+      your Charisma modifier instead of your Wisdom modifier. This effect lasts
+      for as long as you continue bloodraging, regardless of the spell’s normal
       duration.</p>
   subType: classFeat
 type: feat

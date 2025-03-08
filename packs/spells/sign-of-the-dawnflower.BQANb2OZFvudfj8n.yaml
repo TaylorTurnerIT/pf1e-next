@@ -26,10 +26,10 @@ system:
     somatic: true
   description:
     value: >-
-      <p>As @Compendium[pf1.spells.msaqovkgfxi6q8s8]{message}, except the only
-      information you can transmit is that you are a worshiper of Sarenrae. Once
-      notified, the target can reply that he understands your sign. The spell
-      transmits meaning, not sound, and transcends language barriers.</p>
+      <p>As @UUID[Compendium.pf1.spells.msaqovkgfxi6q8s8]{message}, except the
+      only information you can transmit is that you are a worshiper of Sarenrae.
+      Once notified, the target can reply that he understands your sign. The
+      spell transmits meaning, not sound, and transcends language barriers.</p>
   learnedAt:
     class:
       cleric: 0

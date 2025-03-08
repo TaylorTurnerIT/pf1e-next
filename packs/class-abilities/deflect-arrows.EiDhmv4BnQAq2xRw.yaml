@@ -18,10 +18,10 @@ system:
   description:
     value: >-
       <p>A character who selects this ninja trick gains the
-      @Compendium[pf1.feats.ACEQfonKVqh0fwkK]{Deflect Arrows} feat as a bonus
-      feat. The character must have the
-      @Compendium[pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} combat
-      feat before taking this trick/talent.</p>
+      @UUID[Compendium.pf1.feats.ACEQfonKVqh0fwkK]{Deflect Arrows} feat as a
+      bonus feat. The character must have the
+      @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike}
+      combat feat before taking this trick/talent.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.ACEQfonKVqh0fwkK

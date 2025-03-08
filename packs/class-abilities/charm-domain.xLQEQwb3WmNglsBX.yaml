@@ -31,10 +31,10 @@ system:
       free action. Each attempt to use this ability consumes 1 round of its
       duration, whether or not the creature succeeds on its save to resist the
       effect.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.tjog6bufg5b08lvq]{Charm
-      Person}</li><li>2nd—@Compendium[pf1.spells.6orhthk4g27rncuu]{Calm
-      Emotions}</li><li>3rd—@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion}</li><li>4th—@Compendium[pf1.spells.vqfrp8t0c1lw1jna]{Heroism}</li><li>5th—@Compendium[pf1.spells.smbkd2yobhshbpqf]{Charm
-      Monster}</li><li>6th—@Compendium[pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li><li>7th—@Compendium[pf1.spells.s6q72tw2zra9sycu]{Insanity}</li><li>8th—@Compendium[pf1.spells.21r9ptvsjo99o3yw]{Demand}</li><li>9th—@Compendium[pf1.spells.66s5qm8kwycgobce]{Dominate
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tjog6bufg5b08lvq]{Charm
+      Person}</li><li>2nd—@UUID[Compendium.pf1.spells.6orhthk4g27rncuu]{Calm
+      Emotions}</li><li>3rd—@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion}</li><li>4th—@UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}</li><li>5th—@UUID[Compendium.pf1.spells.smbkd2yobhshbpqf]{Charm
+      Monster}</li><li>6th—@UUID[Compendium.pf1.spells.pfv5zv744x9dwg38]{Geas/Quest}</li><li>7th—@UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity}</li><li>8th—@UUID[Compendium.pf1.spells.21r9ptvsjo99o3yw]{Demand}</li><li>9th—@UUID[Compendium.pf1.spells.66s5qm8kwycgobce]{Dominate
       Monster}</li></ul>
   links:
     supplements:

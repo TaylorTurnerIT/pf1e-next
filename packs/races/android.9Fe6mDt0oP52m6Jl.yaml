@@ -61,9 +61,10 @@ system:
       Motive} checks.</li></ul><h3>Other Racial
       Traits</h3><ul><li><strong>Constructed</strong>: For the purposes of
       effects targeting creatures by type (such as a ranger's
-      @Compendium[pf1.class-abilities.XmALhWqXdN9yOmtd]{Favored Enemy} and bane
-      weapons), androids count as both humanoids and constructs. Androids gain a
-      +4 racial bonus on all saving throws against mind-affecting effects,
+      @UUID[Compendium.pf1.class-abilities.XmALhWqXdN9yOmtd]{Favored Enemy} and
+      bane weapons), androids count as both humanoids and constructs. Androids
+      gain a +4 racial bonus on all saving throws against mind-affecting
+      effects,
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.24p2Koq4FFCLDKnj]{paralysis},
       poison, and
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.ZgsBPY0uVCVl6SGh]{stun}

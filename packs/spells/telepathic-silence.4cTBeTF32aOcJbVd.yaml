@@ -37,7 +37,7 @@ system:
       within the area cannot be detected, located, or read with thoughtsense,
       detect thoughts, or similar effects. <em>Telepathic silence</em> does not
       hinder spells that target a creature’s mind or that do not rely on
-      communication, such as @Compendium[pf1.spells.rvf2gxyy1d4strae]{mind
+      communication, such as @UUID[Compendium.pf1.spells.rvf2gxyy1d4strae]{mind
       thrust}.</p>
   learnedAt:
     class:

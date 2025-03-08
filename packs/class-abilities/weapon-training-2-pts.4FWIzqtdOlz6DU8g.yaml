@@ -12,8 +12,8 @@ system:
   description:
     value: >-
       <p>An eidolon learns to use a weapon, gaining
-      @Compendium[pf1.feats.y3GhqdsCdE9IyYQc]{Simple Weapon Proficiency} as a
-      bonus feat. If 2 additional evolution points are spent, it gains
+      @UUID[Compendium.pf1.feats.y3GhqdsCdE9IyYQc]{Simple Weapon Proficiency} as
+      a bonus feat. If 2 additional evolution points are spent, it gains
       proficiency with all martial weapons as well.</p>
   subType: classFeat
 type: feat

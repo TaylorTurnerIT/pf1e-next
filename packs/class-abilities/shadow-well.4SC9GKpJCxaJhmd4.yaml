@@ -19,8 +19,8 @@ system:
       also be in darkness or dim light. At 13th level, you can instead switch
       the positions of two willing allies, each of whom must be within 60 feet
       of you. Unless otherwise noted, this travel is identical to
-      @Compendium[pf1.spells.ojwg1ki98tq8xyh9]{Dimension Door}. You may use the
-      ability to switch places once per day at 9th level, plus one additional
-      time per day at 17th level and 20th level.</p>
+      @UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension Door}. You may use
+      the ability to switch places once per day at 9th level, plus one
+      additional time per day at 17th level and 20th level.</p>
   subType: classFeat
 type: feat

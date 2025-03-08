@@ -41,7 +41,7 @@ system:
       touches. A creature struck by the blood is exposed to black adder venom
       and must save against the poison as normal, with a DC equal to the spell’s
       DC.</p><p><em>Toxic blood</em> can be made permanent with a
-      @Compendium[pf1.spells.nsxngq65mbrzgwnm]{permanency} spell cast by a
+      @UUID[Compendium.pf1.spells.nsxngq65mbrzgwnm]{permanency} spell cast by a
       caster of 11th level or higher, at a cost of 7,500 gp.</p>
   descriptors:
     - poison

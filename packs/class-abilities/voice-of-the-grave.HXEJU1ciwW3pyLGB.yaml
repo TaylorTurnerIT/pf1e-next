@@ -27,9 +27,9 @@ system:
       - Oracle
   description:
     value: >-
-      <p>You can @Compendium[pf1.spells.byn5q46du0ck592a]{Speak with Dead}, as
-      per the spell, for a number of rounds per day equal to your oracle level.
-      These rounds do not need to be consecutive.</p>
+      <p>You can @UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak with Dead},
+      as per the spell, for a number of rounds per day equal to your oracle
+      level. These rounds do not need to be consecutive.</p>
 
       <p>At 5th level, and every five levels thereafter, the dead creature you
       question takes a cumulative –2 penalty on its Will save to resist this

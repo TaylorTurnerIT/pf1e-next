@@ -14,7 +14,7 @@ system:
     value: >-
       <p>Opponents that are dealt sneak attack damage by a character with this
       ability are affected by a targeted
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic}, targeting the
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic}, targeting the
       lowest-level spell effect active on the target. The caster level for this
       ability is equal to the rogue's level. A character must have the
       @UUID[Compendium.pf1.class-abilities.Item.XjdctYm8hBkALI2K]{major magic}

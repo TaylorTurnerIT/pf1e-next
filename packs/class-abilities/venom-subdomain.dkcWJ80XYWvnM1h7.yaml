@@ -10,11 +10,16 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd—@Compendium[pf1.spells.6gbb0vdil1e8mhou]{Pernicious Poison}</li>
-      <li>6th—@Compendium[pf1.spells.im8z5kfg8ohowie9]{Cloudkill}</li>
+
+      <li>2nd—@UUID[Compendium.pf1.spells.6gbb0vdil1e8mhou]{Pernicious
+      Poison}</li>
+
+      <li>6th—@UUID[Compendium.pf1.spells.im8z5kfg8ohowie9]{Cloudkill}</li>
+
       </ul>
   subType: classFeat
 type: feat

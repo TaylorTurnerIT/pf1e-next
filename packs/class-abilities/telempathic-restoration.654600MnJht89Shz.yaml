@@ -19,10 +19,10 @@ system:
   description:
     value: >-
       <p>When the psychic casts
-      @Compendium[pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}, she can spend 1
-      point from her phrenic pool to remove the dazed, frightened, panicked,
-      shaken, or stunned condition from one target of the bond. Doing so removes
-      the status from the target of the linked spell, but applies it immediately
-      (with any remaining duration) to the psychic.</p>
+      @UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}, she can
+      spend 1 point from her phrenic pool to remove the dazed, frightened,
+      panicked, shaken, or stunned condition from one target of the bond. Doing
+      so removes the status from the target of the linked spell, but applies it
+      immediately (with any remaining duration) to the psychic.</p>
   subType: classFeat
 type: feat

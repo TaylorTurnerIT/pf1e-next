@@ -41,14 +41,16 @@ system:
       cleric level as the caster level. You can use this ability for a number of
       rounds per day equal to your cleric level. These rounds do not need to be
       consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.jcs7ba5depdyitey]{Comprehend
-      Languages},</li><li>2nd—@Compendium[pf1.spells.xllxylvvqr82o2d5]{Detect
-      Thoughts},</li><li>3rd—@Compendium[pf1.spells.byn5q46du0ck592a]{Speak with
-      Dead},</li><li>4th—@Compendium[pf1.spells.pwueht12qqo0268e]{Divination},</li><li>5th—@Compendium[pf1.spells.jbqo4o2b2tmdz7wv]{True
-      Seeing},</li><li>6th—@Compendium[pf1.spells.x619lrcykmmwts0f]{Find the
-      Path},</li><li>7th—@Compendium[pf1.spells.b5mz8voksps5g4yq]{Legend
-      Lore},</li><li>8th—@Compendium[pf1.spells.gw2sgj93dgarpem8]{Discern
-      Location},</li><li>9th—@Compendium[pf1.spells.vl7yer8k1leyuxld]{Foresight}.</li></ul>
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.jcs7ba5depdyitey]{Comprehend
+      Languages},</li><li>2nd—@UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect
+      Thoughts},</li><li>3rd—@UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak
+      with
+      Dead},</li><li>4th—@UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination},</li><li>5th—@UUID[Compendium.pf1.spells.jbqo4o2b2tmdz7wv]{True
+      Seeing},</li><li>6th—@UUID[Compendium.pf1.spells.x619lrcykmmwts0f]{Find
+      the
+      Path},</li><li>7th—@UUID[Compendium.pf1.spells.b5mz8voksps5g4yq]{Legend
+      Lore},</li><li>8th—@UUID[Compendium.pf1.spells.gw2sgj93dgarpem8]{Discern
+      Location},</li><li>9th—@UUID[Compendium.pf1.spells.vl7yer8k1leyuxld]{Foresight}.</li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.iv3eNHISB84mHLox

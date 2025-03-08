@@ -215,8 +215,8 @@ system:
       ranges and multipliers increased to 16–20/×3. In addition, you take a -5
       penalty on saving throws against spells. This bane is permanent and much
       more tenacious than most curses; it can be removed by only a
-      @Compendium[pf1.spells.suel7sgnztenv551]{Miracle} or
-      @Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} spell, or by the norn
+      @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle} or
+      @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} spell, or by the norn
       herself.</p>
 
       <h2>Nymph</h2>
@@ -298,9 +298,9 @@ system:
       your physical ability scores are reduced as normal for your body's age,
       your mental ability scores do not improve. This bane is permanent; even if
       removed, any aging that occurred while this bane was in effect can be
-      undone by only @Compendium[pf1.spells.igmb8lisqcnsxd2d]{Restoration,
-      Greater}, @Compendium[pf1.spells.suel7sgnztenv551]{Miracle}, or
-      @Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish}.</p>
+      undone by only @UUID[Compendium.pf1.spells.igmb8lisqcnsxd2d]{Restoration,
+      Greater}, @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}, or
+      @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish}.</p>
 
       <h2>Satyr</h2>
 

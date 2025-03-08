@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p>At 7th level, a spiritualist gains the ability to use
-      @Compendium[pf1.spells.y4ztvvswf2uuwuqo]{Calm Spirit} as a spell-like
+      @UUID[Compendium.pf1.spells.y4ztvvswf2uuwuqo]{Calm Spirit} as a spell-like
       ability once per day.</p>
 
       <p>At 11th level and every 4 levels thereafter, the spiritualist can use

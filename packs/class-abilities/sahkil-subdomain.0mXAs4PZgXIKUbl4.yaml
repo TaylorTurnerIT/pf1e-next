@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>2nd— @Compendium[pf1.spells.y71mqkh49c6lfgec]{Haunting Mists}</li>
-      <li>4th—@Compendium[pf1.spells.gi6x0mazwt8y08cx]{They Know}</li>
-      <li>6th— @Compendium[pf1.spells.aq152bwi65cfz8fo]{Phobia}</li>
+
+      <li>2nd— @UUID[Compendium.pf1.spells.y71mqkh49c6lfgec]{Haunting
+      Mists}</li>
+
+      <li>4th—@UUID[Compendium.pf1.spells.gi6x0mazwt8y08cx]{They Know}</li>
+
+      <li>6th— @UUID[Compendium.pf1.spells.aq152bwi65cfz8fo]{Phobia}</li>
+
       </ul>
   subType: classFeat
 type: feat

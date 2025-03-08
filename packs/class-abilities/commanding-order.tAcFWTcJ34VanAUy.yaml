@@ -27,9 +27,9 @@ system:
   description:
     value: >-
       <p>At 8th level, you can use
-      @Compendium[pf1.spells.l1zl69j95ad7l9dn]{Command, Greater}, except it only
-      affects a single target. You can use this ability a number of times per
-      day equal to 3 + your Wisdom bonus.</p>
+      @UUID[Compendium.pf1.spells.l1zl69j95ad7l9dn]{Command, Greater}, except it
+      only affects a single target. You can use this ability a number of times
+      per day equal to 3 + your Wisdom bonus.</p>
   subType: classFeat
   tag: classFeat_commandingOrder
   uses:

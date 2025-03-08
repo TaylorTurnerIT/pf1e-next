@@ -22,13 +22,14 @@ system:
       <p>Once per day as a full-round action, you can summon a spirit rat,
       pigeon, or similar tiny creature to serve as your eyes on, above, and
       beneath the streets—this spirit serves as an
-      @Compendium[pf1.spells.fmuea6pmgrylbux7]{Arcane Eye}.</p>
+      @UUID[Compendium.pf1.spells.fmuea6pmgrylbux7]{Arcane Eye}.</p>
 
       <p>At 10th level, you can summon multiple such spirits; this ability
-      functions as @Compendium[pf1.spells.68quvqg93a3da02z]{Prying Eyes}.</p>
+      functions as @UUID[Compendium.pf1.spells.68quvqg93a3da02z]{Prying
+      Eyes}.</p>
 
       <p>At 15th level, this ability functions as
-      @Compendium[pf1.spells.21ksduh3fm41vmjk]{Prying Eyes, Greater}.</p>
+      @UUID[Compendium.pf1.spells.21ksduh3fm41vmjk]{Prying Eyes, Greater}.</p>
   sources:
     - id: PZO9460
       pages: '20'

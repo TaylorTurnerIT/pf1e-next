@@ -16,8 +16,8 @@ system:
   description:
     value: >-
       <p>At 1st level, a warpriest receives
-      @Compendium[pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus} as a bonus feat (he
-      can choose any weapon, not just his deity’s favored weapon).</p>
+      @UUID[Compendium.pf1.feats.n250dFlbykAIAg5Z]{Weapon Focus} as a bonus feat
+      (he can choose any weapon, not just his deity’s favored weapon).</p>
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z

@@ -26,8 +26,8 @@ system:
   description:
     value: >-
       <p>You are able to sculpt ice and snow into almost any shape. This ability
-      functions like @Compendium[pf1.spells.g1evszmk8wfgnsv5]{Stone Shape}, but
-      targeting only ice and snow, not stone.</p>
+      functions like @UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone Shape},
+      but targeting only ice and snow, not stone.</p>
 
       <p>You can use this ability a number of times per day equal to 3 + your
       Charisma modifier.</p>

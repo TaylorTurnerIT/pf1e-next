@@ -28,8 +28,8 @@ system:
     value: >-
       <p>This hex grants the witch the ability to speak with and understand the
       response of any animal as if using
-      @Compendium[pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals}, though each
-      time she uses the hex, she must decide to communicate with either
+      @UUID[Compendium.pf1.spells.ct9fhh8uawn8e4md]{Speak with Animals}, though
+      each time she uses the hex, she must decide to communicate with either
       amphibians, birds, fish, mammals, or reptiles, and can only speak to and
       understand animals of that type. The witch can make herself understood as
       far as her voice carries. This hex does not predispose any animal so

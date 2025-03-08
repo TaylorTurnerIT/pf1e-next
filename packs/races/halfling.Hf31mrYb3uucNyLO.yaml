@@ -92,8 +92,9 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
       checks.</li></ul><h3>Offensive Racial Trait</h3><ul><li><strong>Weapon
       Familiarity</strong>: Halflings are proficient with
-      @Compendium[pf1.weapons-and-ammo.cJV7OBm9KiF2WWiu]{slings} and treat any
-      weapon with the word "halfling" in its name as a martial weapon.</li></ul>
+      @UUID[Compendium.pf1.weapons-and-ammo.cJV7OBm9KiF2WWiu]{slings} and treat
+      any weapon with the word "halfling" in its name as a martial
+      weapon.</li></ul>
   languages:
     - common
     - halfling

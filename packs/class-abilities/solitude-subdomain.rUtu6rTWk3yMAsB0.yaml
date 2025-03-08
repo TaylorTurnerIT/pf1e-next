@@ -15,13 +15,13 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.ow4t1zox6dtybgji]{Silence}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.ow4t1zox6dtybgji]{Silence}</li>
 
-      <li>4th—@Compendium[pf1.spells.viq93vkjaungdbul]{Detect Scrying}</li>
+      <li>4th—@UUID[Compendium.pf1.spells.viq93vkjaungdbul]{Detect Scrying}</li>
 
-      <li>5th—@Compendium[pf1.spells.82vi1xife3nlu8a0]{Mirage Arcana}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.82vi1xife3nlu8a0]{Mirage Arcana}</li>
 
-      <li>9th—@Compendium[pf1.spells.ngsn9j87t68uhysj]{Create Demiplane,
+      <li>9th—@UUID[Compendium.pf1.spells.ngsn9j87t68uhysj]{Create Demiplane,
       Greater}</li>
 
       </ul>

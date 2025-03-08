@@ -16,30 +16,32 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.wh9zc2reqneafxro]{Acid Arrow}</li>
+      <li>@UUID[Compendium.pf1.spells.wh9zc2reqneafxro]{Acid Arrow}</li>
 
-      <li>@Compendium[pf1.spells.e67esdjp4nojtbr7]{Cure Moderate Wounds}</li>
+      <li>@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]{Cure Moderate
+      Wounds}</li>
 
-      <li>@Compendium[pf1.spells.tsndfcfijmgxs37p]{Darkness}</li>
+      <li>@UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{Darkness}</li>
 
-      <li>@Compendium[pf1.spells.y69de8y5ddrhuue5]{Daze Monster}</li>
+      <li>@UUID[Compendium.pf1.spells.y69de8y5ddrhuue5]{Daze Monster}</li>
 
-      <li>@Compendium[pf1.spells.d8yy4njnr25hacek]{Glide}</li>
+      <li>@UUID[Compendium.pf1.spells.d8yy4njnr25hacek]{Glide}</li>
 
-      <li>@Compendium[pf1.spells.oylikodnyku2zewu]{Invisibility} (self only),
-      </li>
+      <li>@UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility} (self
+      only), </li>
 
-      <li>@Compendium[pf1.spells.fxz69pwpqt9b6uss]{Restoration, Lesser}</li>
+      <li>@UUID[Compendium.pf1.spells.fxz69pwpqt9b6uss]{Restoration,
+      Lesser}</li>
 
-      <li>@Compendium[pf1.spells.plou8h168bfn5hq6]{Levitate}</li>
+      <li>@UUID[Compendium.pf1.spells.plou8h168bfn5hq6]{Levitate}</li>
 
-      <li>@Compendium[pf1.spells.27o3msobhyghmfid]{Minor Image}</li>
+      <li>@UUID[Compendium.pf1.spells.27o3msobhyghmfid]{Minor Image}</li>
 
-      <li>@Compendium[pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}</li>
+      <li>@UUID[Compendium.pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}</li>
 
-      <li>@Compendium[pf1.spells.nokru6mxk9p3r513]{See Invisibility}</li>
+      <li>@UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See Invisibility}</li>
 
-      <li>@Compendium[pf1.spells.3mfmhx8avu7h3iom]{Spider Climb}</li>
+      <li>@UUID[Compendium.pf1.spells.3mfmhx8avu7h3iom]{Spider Climb}</li>
 
       </ul>
 

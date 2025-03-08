@@ -43,8 +43,9 @@ system:
       <li><em>Dazed</em>: The target is dazed for 1 round.</li>
 
       <li><em>Diseased: </em>The target contracts a disease, as if the
-      antipaladin had cast @Compendium[pf1.spells.ppeb97nxg1rmdpme]{Contagion},
-      using his antipaladin level as his caster level.</li>
+      antipaladin had cast
+      @UUID[Compendium.pf1.spells.ppeb97nxg1rmdpme]{Contagion}, using his
+      antipaladin level as his caster level.</li>
 
       <li><em>Staggered:</em> The target is staggered for 1 round per two levels
       of the antipaladin.</li>

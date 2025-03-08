@@ -30,9 +30,9 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, except that it can
-      end more than one spell on a target and it can be used to target multiple
-      creatures.</p>
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, except that
+      it can end more than one spell on a target and it can be used to target
+      multiple creatures.</p>
 
       <p>You choose to use <em>greater dispel magic</em> in one of three ways: a
       targeted dispel, area dispel, or a counterspell: <em>Targeted Dispel</em>:

@@ -82,16 +82,19 @@ system:
       skill checks made to identify the properties of magic
       items.</li></ul><h3>Offensive Racial Traits</h3><ul><li><strong>Weapon
       Familiarity</strong>: Elves are proficient with
-      @Compendium[pf1.weapons-and-ammo.PqJih70EG2A1XNGf]{longbows} (including
-      @Compendium[pf1.weapons-and-ammo.msTiRxZVnecbPCA8]{composite longbows}),
-      @Compendium[pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longswords},
-      @Compendium[pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers}, and
-      @Compendium[pf1.weapons-and-ammo.Ata6ajiY9wuAnBLB]{shortbows} (including
-      @Compendium[pf1.weapons-and-ammo.GGS4thGbUH5eKndT]{composite shortbows}),
-      and treat any weapon with the word "elven" in its name as a martial
-      weapon.</li></ul><h3>Senses Racial Traits</h3><ul><li><strong>Low-Light
-      Vision</strong>: Elves can see twice as far as <em>humans</em> in
-      conditions of dim light.</li></ul>
+      @UUID[Compendium.pf1.weapons-and-ammo.PqJih70EG2A1XNGf]{longbows}
+      (including
+      @UUID[Compendium.pf1.weapons-and-ammo.msTiRxZVnecbPCA8]{composite
+      longbows}),
+      @UUID[Compendium.pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longswords},
+      @UUID[Compendium.pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers}, and
+      @UUID[Compendium.pf1.weapons-and-ammo.Ata6ajiY9wuAnBLB]{shortbows}
+      (including
+      @UUID[Compendium.pf1.weapons-and-ammo.GGS4thGbUH5eKndT]{composite
+      shortbows}), and treat any weapon with the word "elven" in its name as a
+      martial weapon.</li></ul><h3>Senses Racial
+      Traits</h3><ul><li><strong>Low-Light Vision</strong>: Elves can see twice
+      as far as <em>humans</em> in conditions of dim light.</li></ul>
   languages:
     - common
     - elven

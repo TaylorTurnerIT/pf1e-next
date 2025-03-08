@@ -42,9 +42,9 @@ system:
       ability (applied to your choice of Strength, Dexterity, Intelligence, or
       Wisdom), spasms, and useless arm. The deformity is subject to all
       limitations described in the
-      @Compendium[pf1.monster-templates.4pbHKe1aYEcjBEs4]{mutant} template (for
-      example, this spell cannot impose the lame deformity on a creature with a
-      base speed slower than 20 feet).</p>
+      @UUID[Compendium.pf1.monster-templates.4pbHKe1aYEcjBEs4]{mutant} template
+      (for example, this spell cannot impose the lame deformity on a creature
+      with a base speed slower than 20 feet).</p>
   learnedAt:
     class:
       arcanist: 3

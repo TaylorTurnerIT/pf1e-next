@@ -27,10 +27,10 @@ system:
   description:
     value: >-
       <p>At 8th level, once per day you may use either
-      @Compendium[pf1.spells.vl2mznu91c3efcam]{Locate Creature} or
-      @Compendium[pf1.spells.tcnirpnzjdaym1fd]{Locate Object} as a spell-like
-      ability using your current focus as the target. The range of this effect
-      is 1 mile per level.</p>
+      @UUID[Compendium.pf1.spells.vl2mznu91c3efcam]{Locate Creature} or
+      @UUID[Compendium.pf1.spells.tcnirpnzjdaym1fd]{Locate Object} as a
+      spell-like ability using your current focus as the target. The range of
+      this effect is 1 mile per level.</p>
   subType: classFeat
   tag: classFeat_locateFocus
   uses:

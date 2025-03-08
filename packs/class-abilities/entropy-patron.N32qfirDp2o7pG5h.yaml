@@ -12,25 +12,28 @@ system:
     value: >-
       <ul>
 
-      <li>2nd — @Compendium[pf1.spells.ud4xukzhan89qhm4]{Confusion, Lesser}</li>
+      <li>2nd — @UUID[Compendium.pf1.spells.ud4xukzhan89qhm4]{Confusion,
+      Lesser}</li>
 
-      <li>4th — @Compendium[pf1.spells.kvfggbo0tr5gklxu]{Plague Carrier}</li>
+      <li>4th — @UUID[Compendium.pf1.spells.kvfggbo0tr5gklxu]{Plague
+      Carrier}</li>
 
-      <li>6th — @Compendium[pf1.spells.w0nnnapmxd8u3auq]{Babble}</li>
+      <li>6th — @UUID[Compendium.pf1.spells.w0nnnapmxd8u3auq]{Babble}</li>
 
-      <li>8th — @Compendium[pf1.spells.ni93l43asrq29ytd]{Wandering Star
+      <li>8th — @UUID[Compendium.pf1.spells.ni93l43asrq29ytd]{Wandering Star
       Motes}</li>
 
-      <li>10th — @Compendium[pf1.spells.66vvhyiy5q8yzbq2]{Feeblemind}</li>
+      <li>10th — @UUID[Compendium.pf1.spells.66vvhyiy5q8yzbq2]{Feeblemind}</li>
 
-      <li>12th — @Compendium[pf1.spells.niqxt53lhxrjfaty]{Antimagic Field}</li>
+      <li>12th — @UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]{Antimagic
+      Field}</li>
 
-      <li>14th — @Compendium[pf1.spells.s6q72tw2zra9sycu]{Insanity}</li>
+      <li>14th — @UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity}</li>
 
-      <li>16th — @Compendium[pf1.spells.picot3viqlfo8arm]{Symbol of
+      <li>16th — @UUID[Compendium.pf1.spells.picot3viqlfo8arm]{Symbol of
       Insanity}</li>
 
-      <li>18th — @Compendium[pf1.spells.4qriqew7d2ot7wr5]{Interplanetary
+      <li>18th — @UUID[Compendium.pf1.spells.4qriqew7d2ot7wr5]{Interplanetary
       Teleport}</li>
 
       </ul>

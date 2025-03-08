@@ -34,8 +34,8 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.09ug139wqsyr0lu6]{Named Bullet}, except it deals 2
-      extra points of damage per caster level (maximum 40).</p>
+      @UUID[Compendium.pf1.spells.09ug139wqsyr0lu6]{Named Bullet}, except it
+      deals 2 extra points of damage per caster level (maximum 40).</p>
   learnedAt:
     class:
       arcanist: 6

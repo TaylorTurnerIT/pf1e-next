@@ -21,13 +21,13 @@ system:
       fly) and familiar abilities based on the alchemist’s caster level (though
       some familiar abilities may be useless to an alchemist). The tumor acts as
       the alchemist’s familiar whether attached or separated (providing a skill
-      bonus, the @Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, and so
-      on). When attached to the alchemist, the tumor has fast healing 5. An
-      alchemist’s extracts and mutagens are considered spells for the purposes
-      of familiar abilities like share spells and deliver touch spells. If a
-      tumor familiar is lost or dies, it can be replaced 1 week later through a
-      specialized procedure that costs 200 gp per alchemist level. The ritual
-      takes 8 hours to complete.</p>
+      bonus, the @UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat,
+      and so on). When attached to the alchemist, the tumor has fast healing 5.
+      An alchemist’s extracts and mutagens are considered spells for the
+      purposes of familiar abilities like share spells and deliver touch spells.
+      If a tumor familiar is lost or dies, it can be replaced 1 week later
+      through a specialized procedure that costs 200 gp per alchemist level. The
+      ritual takes 8 hours to complete.</p>
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -33,15 +33,15 @@ system:
       future.</p>
 
       <p>At 1st level, this insight acts as an
-      @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury} spell with 80%
+      @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} spell with 80%
       effectiveness.</p>
 
       <p>At 5th level, the insight takes the form of a
-      @Compendium[pf1.spells.pwueht12qqo0268e]{Divination} with 90%
+      @UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination} with 90%
       effectiveness.</p>
 
       <p>At 8th level, the knowledge you gain is equivalent to a
-      @Compendium[pf1.spells.p2kosvizylhy8vfa]{Commune} spell.</p>
+      @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune} spell.</p>
 
       <p>None of these spell effects require material components.</p>
   sources:

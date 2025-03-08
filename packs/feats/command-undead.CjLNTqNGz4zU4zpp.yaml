@@ -21,7 +21,7 @@ system:
         effect:
           - >-
             Command Undead: as if under the effects of
-            @Compendium[pf1.spells.wkp8u7xl1dgpk362]{Control Undead}.
+            @UUID[Compendium.pf1.spells.wkp8u7xl1dgpk362]{Control Undead}.
       save:
         dc: 10 + floor( @classes.cleric.level / 2) + @abilities.cha.mod
         description: Will negates

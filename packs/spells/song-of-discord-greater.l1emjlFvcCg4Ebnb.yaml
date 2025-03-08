@@ -32,11 +32,12 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as @Compendium[pf1.spells.1os71jpk7lrrl47b]{song
-      of discord} except that affected creatures automatically attack the
-      nearest target each round. In addition, all affected creatures gain a +4
-      morale bonus to Strength for the duration of the spell. A creature that
-      succeeds at the Will save reduces the effect’s duration to 1 round.</p>
+      <p>This spell functions as
+      @UUID[Compendium.pf1.spells.1os71jpk7lrrl47b]{song of discord} except that
+      affected creatures automatically attack the nearest target each round. In
+      addition, all affected creatures gain a +4 morale bonus to Strength for
+      the duration of the spell. A creature that succeeds at the Will save
+      reduces the effect’s duration to 1 round.</p>
   descriptors:
     - mindAffecting
     - sonic

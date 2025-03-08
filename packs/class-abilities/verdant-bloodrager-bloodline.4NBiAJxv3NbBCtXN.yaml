@@ -18,17 +18,17 @@ system:
 
       <li>Bolstered Resilience</li>
 
-      <li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
+      <li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
       <li>Raging Vitality</li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 
@@ -36,14 +36,16 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.2nn2tshkn4p7k25l]{Entangle} (7th), </li>
+      <li>@UUID[Compendium.pf1.spells.2nn2tshkn4p7k25l]{Entangle} (7th), </li>
 
-      <li>@Compendium[pf1.spells.lviqtqs3y2ebkinr]{Greensight} (10th), </li>
-
-      <li>@Compendium[pf1.spells.auvsi3fenss2hga9]{Burst of Nettles} (13th),
+      <li>@UUID[Compendium.pf1.spells.lviqtqs3y2ebkinr]{Greensight} (10th),
       </li>
 
-      <li>@Compendium[pf1.spells.wi9uvm8p12qvq616]{Command Plants} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.auvsi3fenss2hga9]{Burst of Nettles}
+      (13th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.wi9uvm8p12qvq616]{Command Plants}
+      (16th)</li>
 
       </ul>
   subType: classFeat

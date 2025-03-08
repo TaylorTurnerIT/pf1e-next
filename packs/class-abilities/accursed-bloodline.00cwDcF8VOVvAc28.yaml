@@ -23,24 +23,28 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of
       Enfeeblement}(3rd)</li>
 
-      <li>@Compendium[pf1.spells.648x72rflah0ggyz]{Touch of Idiocy} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.648x72rflah0ggyz]{Touch of Idiocy}
+      (5th)</li>
 
-      <li>@Compendium[pf1.spells.vlzave855irdc7yu]{Ray of Exhaustion} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.vlzave855irdc7yu]{Ray of Exhaustion}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} (9th)</li>
 
-      <li>@Compendium[pf1.spells.66vvhyiy5q8yzbq2]{Feeblemind} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.66vvhyiy5q8yzbq2]{Feeblemind} (11th)</li>
 
-      <li>@Compendium[pf1.spells.z8xnkfpufuqapseq]{Eyebite} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.z8xnkfpufuqapseq]{Eyebite} (13th)</li>
 
-      <li>@Compendium[pf1.spells.s6q72tw2zra9sycu]{Insanity}(15th)</li>
+      <li>@UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity}(15th)</li>
 
-      <li>@Compendium[pf1.spells.ef75tkrzjuotgra2]{Dimensional Lock} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.ef75tkrzjuotgra2]{Dimensional Lock}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.khfprkujokr9uigq]{Energy Drain} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.khfprkujokr9uigq]{Energy Drain}
+      (19th)</li>
 
       </ul>
 
@@ -48,22 +52,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
+      <li>@UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness}</li>
 
-      <li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
+      <li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li>
 
-      <li>@Compendium[pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
+      <li>@UUID[Compendium.pf1.feats.u7rGDZUL296QIuA0]{Combat Casting}</li>
 
-      <li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
+      <li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li>
 
-      <li>@Compendium[pf1.feats.F9mKy0SmRo4bTdni]{Defensive Combat
+      <li>@UUID[Compendium.pf1.feats.F9mKy0SmRo4bTdni]{Defensive Combat
       Training}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
-      <li>@Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat}</li>
+      <li>@UUID[Compendium.pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat}</li>
 
       </ul>
 

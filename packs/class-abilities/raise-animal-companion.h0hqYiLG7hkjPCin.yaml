@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p>At 10th level, a hunter gains
-      @Compendium[pf1.spells.barb21n7r3wx8cql]{Raise Animal Companion} as a
+      @UUID[Compendium.pf1.spells.barb21n7r3wx8cql]{Raise Animal Companion} as a
       spell-like ability; this is not restricted to raising only her own animal
       companion. Using this spell-like ability gives the hunter a permanent
       negative level. This negative level cannot be overcome in any way

@@ -39,9 +39,10 @@ system:
   description:
     value: >-
       <p>This weapon functions as a
-      @Compendium[pf1.weapons-and-ammo.0MFbQaJ3MUWV2fGM]{Heavy Crank Crossbow},
-      except that its damage, critical, and range values are equivalent to those
-      of a @Compendium[pf1.weapons-and-ammo.RWbjRwSPsuPAUDhw]{Light Crossbow}.
+      @UUID[Compendium.pf1.weapons-and-ammo.0MFbQaJ3MUWV2fGM]{Heavy Crank
+      Crossbow}, except that its damage, critical, and range values are
+      equivalent to those of a
+      @UUID[Compendium.pf1.weapons-and-ammo.RWbjRwSPsuPAUDhw]{Light Crossbow}.
       Its lighter construction means it provides only a +1 bonus on
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4]{Climb}
       checks and grapple combat maneuver checks to pull the target toward

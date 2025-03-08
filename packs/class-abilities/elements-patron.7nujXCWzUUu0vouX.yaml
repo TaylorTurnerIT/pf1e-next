@@ -9,17 +9,32 @@ system:
     classes:
       - Witch
   description:
-    value: |-
+    value: >-
       <ul>
-      <li>2nd — @Compendium[pf1.spells.33pe0bge7b7aq3io]{Shocking Grasp}</li>
-      <li>4th — @Compendium[pf1.spells.lzos34s87qsc620l]{Flaming Sphere}</li>
-      <li>6th — @Compendium[pf1.spells.6oq1wcryviik9ice]{Fireball}</li>
-      <li>8th — @Compendium[pf1.spells.ijui94bv4uzu8awb]{Wall Of Ice}</li>
-      <li>10th — @Compendium[pf1.spells.gmugktarbieojt59]{Flame Strike}</li>
-      <li>12th — @Compendium[pf1.spells.ol05jfb606v0lzj9]{Freezing Sphere}</li>
-      <li>14th — @Compendium[pf1.spells.tpid8izzs2rrfxv3]{Vortex}</li>
-      <li>16th — @Compendium[pf1.spells.9wl8ijy6argdvz5f]{Fire Storm}</li>
-      <li>18th — @Compendium[pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}</li>
+
+      <li>2nd — @UUID[Compendium.pf1.spells.33pe0bge7b7aq3io]{Shocking
+      Grasp}</li>
+
+      <li>4th — @UUID[Compendium.pf1.spells.lzos34s87qsc620l]{Flaming
+      Sphere}</li>
+
+      <li>6th — @UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}</li>
+
+      <li>8th — @UUID[Compendium.pf1.spells.ijui94bv4uzu8awb]{Wall Of Ice}</li>
+
+      <li>10th — @UUID[Compendium.pf1.spells.gmugktarbieojt59]{Flame
+      Strike}</li>
+
+      <li>12th — @UUID[Compendium.pf1.spells.ol05jfb606v0lzj9]{Freezing
+      Sphere}</li>
+
+      <li>14th — @UUID[Compendium.pf1.spells.tpid8izzs2rrfxv3]{Vortex}</li>
+
+      <li>16th — @UUID[Compendium.pf1.spells.9wl8ijy6argdvz5f]{Fire Storm}</li>
+
+      <li>18th — @UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor
+      Swarm}</li>
+
       </ul>
   subType: classFeat
 type: feat

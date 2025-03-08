@@ -27,14 +27,14 @@ system:
   description:
     value: >-
       <p>You can peer through the mists of time to see things as they truly are,
-      as if using the @Compendium[pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}
+      as if using the @UUID[Compendium.pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}
       spell.</p>
 
       <p>At 15th level, this functions like
-      @Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience}.</p>
+      @UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience}.</p>
 
       <p>At 18th level, this functions like
-      @Compendium[pf1.spells.vl7yer8k1leyuxld]{Foresight}.</p>
+      @UUID[Compendium.pf1.spells.vl7yer8k1leyuxld]{Foresight}.</p>
 
       <p>You can use this ability for a number of minutes per day equal to your
       oracle level, but these minutes do not need to be consecutive.</p>

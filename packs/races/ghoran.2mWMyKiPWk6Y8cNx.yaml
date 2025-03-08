@@ -65,10 +65,10 @@ system:
       as class skills.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Natural Magic (Sp)</strong>: Ghorans with a
       <em>Charisma</em> score of 11 or higher gain the following <em>spell-like
-      abilities</em>: 1/day—@Compendium[pf1.spells.kgynwswfuj9oo0es]{detect
-      poison}, @Compendium[pf1.spells.k4whhwm1dsz2upkm]{goodberry} (created
+      abilities</em>: 1/day—@UUID[Compendium.pf1.spells.kgynwswfuj9oo0es]{detect
+      poison}, @UUID[Compendium.pf1.spells.k4whhwm1dsz2upkm]{goodberry} (created
       berries bud from the ghoran's own body), and
-      @Compendium[pf1.spells.xi1uouy7qlpfaqlr]{purify food and drink}. The
+      @UUID[Compendium.pf1.spells.xi1uouy7qlpfaqlr]{purify food and drink}. The
       <em>caster level</em> is equal to the ghoran's level. The DC for these
       spells is equal to 10 + the spell's level + the ghoran's <em>Charisma</em>
       bonus.</li></ul><h3>Weakness Racial Traits</h3><ul><li><strong>Light

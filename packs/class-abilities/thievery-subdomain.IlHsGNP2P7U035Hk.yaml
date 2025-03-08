@@ -13,8 +13,8 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>3rd—@Compendium[pf1.spells.tcnirpnzjdaym1fd]{Locate Object}</li>
-      <li>7th—@Compendium[pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.tcnirpnzjdaym1fd]{Locate Object}</li>
+      <li>7th—@UUID[Compendium.pf1.spells.btccs4sjo2nog1a0]{Ethereal Jaunt}</li>
       </ul>
   subType: classFeat
 type: feat

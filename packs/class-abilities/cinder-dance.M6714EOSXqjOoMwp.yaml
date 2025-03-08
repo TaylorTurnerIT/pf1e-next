@@ -22,11 +22,11 @@ system:
   description:
     value: >-
       <p>Your base speed increases by 10 feet.</p><p>At 5th level, you receive
-      @Compendium[pf1.feats.VMVAqGze4cs3naya]{Nimble Moves} as a bonus
+      @UUID[Compendium.pf1.feats.VMVAqGze4cs3naya]{Nimble Moves} as a bonus
       feat.</p><p>At 10th level, you receive
-      @Compendium[pf1.feats.B6wEQOUMv2ifm2Nj]{Acrobatic Steps} as a bonus feat.
-      You do not need to meet the prerequisites to receive these feats.</p><hr
-      /><p><strong>Oracles only</strong>: Oracles with the
+      @UUID[Compendium.pf1.feats.B6wEQOUMv2ifm2Nj]{Acrobatic Steps} as a bonus
+      feat. You do not need to meet the prerequisites to receive these
+      feats.</p><hr /><p><strong>Oracles only</strong>: Oracles with the
       @UUID[Compendium.pf1.class-abilities.Item.u9KUlA4J4xUm8Wj8]{lame} oracle
       curse cannot select this revelation.</p>
   sources:

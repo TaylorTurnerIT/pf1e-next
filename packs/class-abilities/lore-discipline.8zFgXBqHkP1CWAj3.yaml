@@ -18,26 +18,31 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.jcs7ba5depdyitey]{Comprehend Languages} (1st),
+      <li>@UUID[Compendium.pf1.spells.jcs7ba5depdyitey]{Comprehend Languages}
+      (1st), </li>
+
+      <li>@UUID[Compendium.pf1.spells.pyr472hvqn8c8es2]{Hypercognition} (4th),
       </li>
 
-      <li>@Compendium[pf1.spells.pyr472hvqn8c8es2]{Hypercognition} (4th), </li>
+      <li>@UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} (6th),
+      </li>
 
-      <li>@Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} (6th), </li>
+      <li>@UUID[Compendium.pf1.spells.vrzgrnmiz8kmz6di]{Mind Probe} (8th), </li>
 
-      <li>@Compendium[pf1.spells.vrzgrnmiz8kmz6di]{Mind Probe} (8th), </li>
+      <li>@UUID[Compendium.pf1.spells.nv20ki8uteao1vqv]{Retrocognition} (10th),
+      </li>
 
-      <li>@Compendium[pf1.spells.nv20ki8uteao1vqv]{Retrocognition} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.b5mz8voksps5g4yq]{Legend Lore} (12th),
+      </li>
 
-      <li>@Compendium[pf1.spells.b5mz8voksps5g4yq]{Legend Lore} (12th), </li>
-
-      <li>@Compendium[pf1.spells.ln4jpuurxbrfxw5j]{Arcane Sight, Greater}
+      <li>@UUID[Compendium.pf1.spells.ln4jpuurxbrfxw5j]{Arcane Sight, Greater}
       (14th), </li>
 
-      <li>@Compendium[pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience} (16th),
-      </li>
+      <li>@UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of Prescience}
+      (16th), </li>
 
-      <li>@Compendium[pf1.spells.q8nety5obvbbd5xs]{Divide Mind} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.q8nety5obvbbd5xs]{Divide Mind}
+      (18th).</li>
 
       </ul>
   subType: classFeat

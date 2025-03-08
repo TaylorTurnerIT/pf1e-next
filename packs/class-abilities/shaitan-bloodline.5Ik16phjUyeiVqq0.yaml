@@ -19,24 +19,26 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.xco22162bwgxn7pj]{True Strike} (3rd)</li>
+      <li>@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True Strike} (3rd)</li>
 
-      <li>@Compendium[pf1.spells.ec2zmvdzi4m3puh4]{Glitterdust} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.ec2zmvdzi4m3puh4]{Glitterdust} (5th)</li>
 
-      <li>@Compendium[pf1.spells.zq7xi7l5vgpqu7rt]{Magic Weapon, Greater}
+      <li>@UUID[Compendium.pf1.spells.zq7xi7l5vgpqu7rt]{Magic Weapon, Greater}
       (7th)</li>
 
-      <li>@Compendium[pf1.spells.knyako6zopc1chrv]{Stoneskin} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin} (9th)</li>
 
-      <li>@Compendium[pf1.spells.l83djt5019ujasjh]{Wall Of Stone} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.l83djt5019ujasjh]{Wall Of Stone}
+      (11th)</li>
 
-      <li>@Compendium[pf1.spells.fnxgq54y02f6ri82]{Wall of Iron} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.fnxgq54y02f6ri82]{Wall of Iron}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.q3st18udsalnyz5v]{Plane Shift} (15th)</li>
+      <li>@UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane Shift} (15th)</li>
 
-      <li>@Compendium[pf1.spells.mkrjbrp57yfdqrx0]{Iron Body} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.mkrjbrp57yfdqrx0]{Iron Body} (17th)</li>
 
-      <li>@Compendium[pf1.spells.nnj51dwfkwd15ngj]{Wish} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} (19th)</li>
 
       </ul>
 
@@ -44,22 +46,22 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
+      <li>@UUID[Compendium.pf1.feats.77gXSucrxfrE9yWk]{Empower Spell}</li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
+      <li>@UUID[Compendium.pf1.feats.FUW5mIXHNBBIQ1Sq]{Power Attack}</li>
 
-      <li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      <li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em> [planes])</li>
 
-      <li>@Compendium[pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
+      <li>@UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}</li>
 
       </ul>
 

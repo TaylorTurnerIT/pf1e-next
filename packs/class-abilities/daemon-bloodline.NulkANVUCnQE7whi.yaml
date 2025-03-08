@@ -23,25 +23,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
+      <li>@UUID[Compendium.pf1.spells.mczdgwo3xl8c6e26]{Ray Of Enfeeblement}
       (3rd)</li>
 
-      <li>@Compendium[pf1.spells.648x72rflah0ggyz]{Touch of Idiocy} (5th)</li>
+      <li>@UUID[Compendium.pf1.spells.648x72rflah0ggyz]{Touch of Idiocy}
+      (5th)</li>
 
-      <li>@Compendium[pf1.spells.3efy1ico48ccrzni]{Vampiric Touch} (7th)</li>
+      <li>@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}
+      (7th)</li>
 
-      <li>@Compendium[pf1.spells.ppeb97nxg1rmdpme]{Contagion} (9th)</li>
+      <li>@UUID[Compendium.pf1.spells.ppeb97nxg1rmdpme]{Contagion} (9th)</li>
 
-      <li>@Compendium[pf1.spells.gq7np9mwtfd500zg]{Blight} (11th)</li>
+      <li>@UUID[Compendium.pf1.spells.gq7np9mwtfd500zg]{Blight} (11th)</li>
 
-      <li>@Compendium[pf1.spells.3a162m66toj22fpa]{Circle Of Death} (13th)</li>
+      <li>@UUID[Compendium.pf1.spells.3a162m66toj22fpa]{Circle Of Death}
+      (13th)</li>
 
-      <li>@Compendium[pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion}
+      <li>@UUID[Compendium.pf1.spells.9f3hf9h3j8q8062b]{Waves of Exhaustion}
       (15th)</li>
 
-      <li>@Compendium[pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting} (17th)</li>
+      <li>@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}
+      (17th)</li>
 
-      <li>@Compendium[pf1.spells.dlo03ajt55yofj4q]{Soul Bind} (19th)</li>
+      <li>@UUID[Compendium.pf1.spells.dlo03ajt55yofj4q]{Soul Bind} (19th)</li>
 
       </ul>
 
@@ -49,13 +53,13 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
+      <li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}, </li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}, </li>
 
       <li><em>Fast Healer</em></li>
 
-      <li>@Compendium[pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}, </li>
+      <li>@UUID[Compendium.pf1.feats.fVRnBIHR4Jq6btvm]{Great Fortitude}, </li>
 
       <li><em>Heroic Defiance</em>, </li>
 
@@ -63,7 +67,7 @@ system:
 
       <li><em>Sickening Spell</em></li>
 
-      <li>@Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
+      <li>@UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}</li>
 
       </ul>
 

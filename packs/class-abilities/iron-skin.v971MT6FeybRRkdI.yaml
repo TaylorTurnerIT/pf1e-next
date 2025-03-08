@@ -28,9 +28,9 @@ system:
     value: >-
       <p>Once per day, your skin hardens and takes on the appearance of iron,
       granting you DR 10/adamantine. This functions as
-      @Compendium[pf1.spells.knyako6zopc1chrv]{Stoneskin}, using your oracle
-      level as the caster level. At 15th level, you can use this ability twice
-      per day.</p>
+      @UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}, using your
+      oracle level as the caster level. At 15th level, you can use this ability
+      twice per day.</p>
 
       <p>You must be at least 11th level to select this revelation.</p>
   sources:

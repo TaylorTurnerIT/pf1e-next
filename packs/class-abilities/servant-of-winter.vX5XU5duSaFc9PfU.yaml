@@ -26,13 +26,13 @@ system:
       (Pathfinder RPG Bestiary 2 114) to serve you.</p>
 
       <p>At 7th level, you can summon a Medium ice elemental, as
-      @Compendium[pf1.spells.aqri3zf6mzgd4di6]{Summon Monster IV}.</p>
+      @UUID[Compendium.pf1.spells.aqri3zf6mzgd4di6]{Summon Monster IV}.</p>
 
       <p>At 11th level, you can summon a Huge ice elemental, as
-      @Compendium[pf1.spells.mf6k8tg8xu0wedoz]{Summon Monster VI}.</p>
+      @UUID[Compendium.pf1.spells.mf6k8tg8xu0wedoz]{Summon Monster VI}.</p>
 
       <p>At 15th level, you can summon an elder ice elemental, as
-      @Compendium[pf1.spells.j91n23p4tfjixp3s]{Summon Monster VIII}.</p>
+      @UUID[Compendium.pf1.spells.j91n23p4tfjixp3s]{Summon Monster VIII}.</p>
 
       <p>You can use this ability once per day, plus one additional time per day
       at 15th level.</p>

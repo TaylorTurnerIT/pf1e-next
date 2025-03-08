@@ -18,27 +18,30 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.azyo7xhfwdtjchtm]{Polypurpose Panacea} (1st),
+      <li>@UUID[Compendium.pf1.spells.azyo7xhfwdtjchtm]{Polypurpose Panacea}
+      (1st), </li>
+
+      <li>@UUID[Compendium.pf1.spells.d4mp0m5xfnu9hbhn]{Mad Hallucination}
+      (4th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.zk334ykycwiwb0gn]{Synesthesia} (6th),
       </li>
 
-      <li>@Compendium[pf1.spells.d4mp0m5xfnu9hbhn]{Mad Hallucination} (4th),
+      <li>@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion} (8th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.82vi1xife3nlu8a0]{Mirage Arcana} (10th),
       </li>
 
-      <li>@Compendium[pf1.spells.zk334ykycwiwb0gn]{Synesthesia} (6th), </li>
-
-      <li>@Compendium[pf1.spells.n0bsyxchnigkkuqo]{Confusion} (8th), </li>
-
-      <li>@Compendium[pf1.spells.82vi1xife3nlu8a0]{Mirage Arcana} (10th), </li>
-
-      <li>@Compendium[pf1.spells.2ip53auf03bqxkl1]{Joyful Rapture} (12th), </li>
-
-      <li>@Compendium[pf1.spells.ni0okhagwuk0jbe9]{Waves of Ecstasy} (14th),
+      <li>@UUID[Compendium.pf1.spells.2ip53auf03bqxkl1]{Joyful Rapture} (12th),
       </li>
 
-      <li>@Compendium[pf1.spells.xlzqpkl8fpm3sn4u]{Euphoric Tranquility} (16th),
-      </li>
+      <li>@UUID[Compendium.pf1.spells.ni0okhagwuk0jbe9]{Waves of Ecstasy}
+      (14th), </li>
 
-      <li>@Compendium[pf1.spells.lnahlmp5mih2ongh]{Astral Projection}
+      <li>@UUID[Compendium.pf1.spells.xlzqpkl8fpm3sn4u]{Euphoric Tranquility}
+      (16th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.lnahlmp5mih2ongh]{Astral Projection}
       (18th).</li>
 
       </ul>

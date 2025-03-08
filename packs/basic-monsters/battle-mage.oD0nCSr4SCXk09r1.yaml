@@ -155,15 +155,15 @@ items:
           if he has the required <em>Item Creation Feats</em> and if he meets
           the level prerequisites of the feat. For example, a wizard with a
           bonded dagger must be at least 5th level to add magic abilities to the
-          dagger (see @Compendium[pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic Arms
-          and Armor} feat). If the bonded object is a wand, it loses its wand
-          abilities when its last charge is consumed, but it is not destroyed
-          and it retains all of its bonded object properties and can be used to
-          craft a new wand. The magic properties of a bonded object, including
-          any magic abilities added to the object, only function for the wizard
-          who owns it. If a bonded object’s owner dies, or the item is replaced,
-          the object reverts to being an ordinary masterwork item of the
-          appropriate type.</p>
+          dagger (see @UUID[Compendium.pf1.feats.4hNO4OAWYF5vXphH]{Craft Magic
+          Arms and Armor} feat). If the bonded object is a wand, it loses its
+          wand abilities when its last charge is consumed, but it is not
+          destroyed and it retains all of its bonded object properties and can
+          be used to craft a new wand. The magic properties of a bonded object,
+          including any magic abilities added to the object, only function for
+          the wizard who owns it. If a bonded object’s owner dies, or the item
+          is replaced, the object reverts to being an ordinary masterwork item
+          of the appropriate type.</p>
 
           <p>If a bonded object is damaged, it is restored to full hit points
           the next time the wizard prepares his spells. If the object of an
@@ -208,8 +208,8 @@ items:
           use two spell slots of that level to prepare the spell. For example, a
           wizard with <em>evocation</em> as an opposition school must expend two
           of his available 3rd-level spell slots to prepare a
-          @Compendium[pf1.spells.6oq1wcryviik9ice]{Fireball}. In addition, a
-          specialist takes a –4 penalty on any <em>skill checks</em> made when
+          @UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}. In addition,
+          a specialist takes a –4 penalty on any <em>skill checks</em> made when
           crafting a magic item that has a spell from one of his opposition
           schools as a prerequisite. A <em>universalist</em> wizard can prepare
           spells from any school without restriction.</p>
@@ -247,8 +247,9 @@ items:
       class: wizard
       description:
         value: >-
-          <p>The character gains @Compendium[pf1.feats.tlRu8SYjzA7WCHN7]{Scribe
-          Scroll} as a bonus feat.</p>
+          <p>The character gains
+          @UUID[Compendium.pf1.feats.tlRu8SYjzA7WCHN7]{Scribe Scroll} as a bonus
+          feat.</p>
       links:
         children:
           - uuid: .Item.JIXruf38X7RHwFZN
@@ -477,15 +478,15 @@ items:
           skill checks made to identify the properties of magic
           items.</li></ul><h3>Offensive Racial Traits</h3><ul><li><strong>Weapon
           Familiarity</strong>: Elves are proficient with
-          @Compendium[pf1.weapons-and-ammo.PqJih70EG2A1XNGf]{longbows}
+          @UUID[Compendium.pf1.weapons-and-ammo.PqJih70EG2A1XNGf]{longbows}
           (including
-          @Compendium[pf1.weapons-and-ammo.msTiRxZVnecbPCA8]{composite
+          @UUID[Compendium.pf1.weapons-and-ammo.msTiRxZVnecbPCA8]{composite
           longbows}),
-          @Compendium[pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longswords},
-          @Compendium[pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers}, and
-          @Compendium[pf1.weapons-and-ammo.Ata6ajiY9wuAnBLB]{shortbows}
+          @UUID[Compendium.pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longswords},
+          @UUID[Compendium.pf1.weapons-and-ammo.LA6TC5679iOXDNwq]{rapiers}, and
+          @UUID[Compendium.pf1.weapons-and-ammo.Ata6ajiY9wuAnBLB]{shortbows}
           (including
-          @Compendium[pf1.weapons-and-ammo.GGS4thGbUH5eKndT]{composite
+          @UUID[Compendium.pf1.weapons-and-ammo.GGS4thGbUH5eKndT]{composite
           shortbows}), and treat any weapon with the word "elven" in its name as
           a martial weapon.</li></ul><h3>Senses Racial
           Traits</h3><ul><li><strong>Low-Light Vision</strong>: Elves can see
@@ -546,7 +547,7 @@ items:
         value: >-
           <p><em>Wizards who do not specialize (known as as universalists) have
           the most diversity of all arcane
-          spellcasters.</em></p><p>@Compendium[pf1.class-abilities.n11lJHH3cBKXdRdj]{Hand
+          spellcasters.</em></p><p>@UUID[Compendium.pf1.class-abilities.n11lJHH3cBKXdRdj]{Hand
           of the Apprentice (Su)}: You cause your melee weapon to fly from your
           grasp and strike a foe before instantly returning to you. As a
           standard action, you can make a single attack using a melee weapon at
@@ -556,7 +557,7 @@ items:
           Strength). This ability cannot be used to perform a combat maneuver.
           You can use this ability a number of times per day equal to 3 + your
           Intelligence
-          modifier.</p><p>@Compendium[pf1.class-abilities.L4sgpJ5DxgYddhem]{Metamagic
+          modifier.</p><p>@UUID[Compendium.pf1.class-abilities.L4sgpJ5DxgYddhem]{Metamagic
           Mastery (Su)}: At 8th level, you can apply any one metamagic feat that
           you know to a spell you are about to cast. This does not alter the
           level of the spell or the casting time. You can use this ability once
@@ -848,9 +849,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
             </p>
           </div>
@@ -915,8 +916,8 @@ items:
             <p>
             <strong>Range</strong>&nbsp;130 ft<br />
             <strong>Area</strong>&nbsp;creatures and objects within 10-ft.-radius spread<br />
-            
-            
+
+
             <strong>Duration</strong>&nbsp;<span>1 round/level</span><br />
               <strong>Saving Throw</strong>&nbsp;Will negates (blinding only);
               <strong>Spell Resistance</strong>&nbsp;no
@@ -986,9 +987,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
             </p>
           </div>
@@ -1075,9 +1076,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Touch<br />
-            
+
             <strong>Targets</strong>&nbsp;weapon touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
               <strong>Saving Throw</strong>&nbsp;Will negates (object);
               <strong>Spell Resistance</strong>&nbsp;yes; <strong>Harmless</strong>&nbsp;yes
@@ -1141,9 +1142,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Personal<br />
-            
+
             <strong>Targets</strong>&nbsp;you<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
             </p>
           </div>
@@ -1215,8 +1216,8 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;20 ft<br />
-            
-            
+
+
             <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br />
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
               <strong>Saving Throw</strong>&nbsp;None;
@@ -1290,9 +1291,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Touch<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
               <strong>Saving Throw</strong>&nbsp;Will negates;
               <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
@@ -1391,8 +1392,8 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;30 ft<br />
-            
-            
+
+
             <strong>Effect</strong>&nbsp;one or more rays<br />
             <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
               <strong>Saving Throw</strong>&nbsp;None;
@@ -1461,9 +1462,9 @@ items:
             </p>
             <p>
             <strong>Range</strong>&nbsp;Touch<br />
-            
+
             <strong>Targets</strong>&nbsp;creature touched<br />
-            
+
             <strong>Duration</strong>&nbsp;<span>1 hour/level</span><br />
               <strong>Saving Throw</strong>&nbsp;Will negates;
               <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes

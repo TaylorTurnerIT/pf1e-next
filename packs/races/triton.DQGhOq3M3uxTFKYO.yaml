@@ -46,9 +46,9 @@ system:
       Traits</h3><ul><li><strong>Swim Speed</strong>: Tritons have a swim speed
       of 40 feet.</li></ul><h3>Magical Racial
       Traits</h3><ul><li><strong>Spell-Like Ability</strong>: Tritons can cast
-      @Compendium[pf1.spells.9fdte3s6lnanf9rg]{summon nature's ally II} once per
-      day to <em>summon</em> either a <em>small water elemental</em> or 1d3
-      <em>dolphins</em> only.</li></ul><h3>Movement Racial
+      @UUID[Compendium.pf1.spells.9fdte3s6lnanf9rg]{summon nature's ally II}
+      once per day to <em>summon</em> either a <em>small water elemental</em> or
+      1d3 <em>dolphins</em> only.</li></ul><h3>Movement Racial
       Traits</h3><ul><li><strong>Natural Armor</strong>: Tritons have a +2
       <em>natural armor bonus</em>.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Tritons have

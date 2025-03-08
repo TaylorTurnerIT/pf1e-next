@@ -12,10 +12,10 @@ system:
   description:
     value: >-
       <p>At 8th level, the cavalier’s mount becomes healthier and more robust.
-      It gains @Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness} as a bonus
-      feat (if it already has
-      @Compendium[pf1.feats.8snLqsJN4LLL00Nq]{Toughness}, or takes this as a
-      feat later, the hit points granted by the feat are doubled) and gains a +2
-      bonus on saving throws.</p>
+      It gains @UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness} as a
+      bonus feat (if it already has
+      @UUID[Compendium.pf1.feats.8snLqsJN4LLL00Nq]{Toughness}, or takes this as
+      a feat later, the hit points granted by the feat are doubled) and gains a
+      +2 bonus on saving throws.</p>
   subType: classFeat
 type: feat

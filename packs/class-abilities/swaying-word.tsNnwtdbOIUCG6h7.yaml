@@ -30,7 +30,7 @@ system:
       wisdom that causes a single creature to switch its alliance to you. The
       target must be within line of sight and able to hear you. If he fails his
       Will save, he is affected by
-      @Compendium[pf1.spells.q070n0zoq3zojpas]{Dominate Person}, except the
+      @UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate Person}, except the
       duration is only 1 minute.</p>
   subType: classFeat
   tag: classFeat_swayingWord

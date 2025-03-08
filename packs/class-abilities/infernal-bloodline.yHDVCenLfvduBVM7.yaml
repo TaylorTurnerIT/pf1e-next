@@ -18,25 +18,27 @@ system:
       abilities. While your fate is still your own, you can’t help but wonder if
       your ultimate reward is bound to the Pit.</em></p><p><strong>Class
       Skill:</strong> <em>Diplomacy</em>.</p><p><strong>Bonus
-      Spells:</strong></p><ul><li>@Compendium[pf1.spells.71g6nmvy8qnodwyz]{Protection
+      Spells:</strong></p><ul><li>@UUID[Compendium.pf1.spells.71g6nmvy8qnodwyz]{Protection
       From Good}
-      (3rd)</li><li>@Compendium[pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}
-      (5th)</li><li>@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion}
-      (7th)</li><li>@Compendium[pf1.spells.smbkd2yobhshbpqf]{Charm Monster}
-      (9th)</li><li>@Compendium[pf1.spells.q070n0zoq3zojpas]{Dominate Person}
-      (11th)</li><li>@Compendium[pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
-      (devils and creatures with the fiendish template only)
-      (13th)</li><li>@Compendium[pf1.spells.5cdmojmydhwowzy1]{Teleport, Greater}
-      (15th)</li><li>@Compendium[pf1.spells.ol9newf4vrcx0kpf]{Power Word Stun}
-      (17th)</li><li>@Compendium[pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}
-      (19th)</li></ul><p><strong>Bonus
-      Feats:</strong></p><ul><li>@Compendium[pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li><li>@Compendium[pf1.feats.NFxHebU1XhEs5WJh]{Combat
-      Expertise}</li><li>@Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li><li>@Compendium[pf1.feats.btXWioB3SKJv8YEG]{Extend
-      Spell}</li><li>@Compendium[pf1.feats.711B9WNFgpdDKKf2]{Improved
-      Disarm},</li><li>@Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron
-      Will}</li><li>@Compendium[pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
+      (3rd)</li><li>@UUID[Compendium.pf1.spells.q4ixxjb4v281g2xv]{Scorching Ray}
+      (5th)</li><li>@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion}
+      (7th)</li><li>@UUID[Compendium.pf1.spells.smbkd2yobhshbpqf]{Charm Monster}
+      (9th)</li><li>@UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate
+      Person}
+      (11th)</li><li>@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar
+      Binding} (devils and creatures with the fiendish template only)
+      (13th)</li><li>@UUID[Compendium.pf1.spells.5cdmojmydhwowzy1]{Teleport,
+      Greater}
+      (15th)</li><li>@UUID[Compendium.pf1.spells.ol9newf4vrcx0kpf]{Power Word
+      Stun} (17th)</li><li>@UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor
+      Swarm} (19th)</li></ul><p><strong>Bonus
+      Feats:</strong></p><ul><li>@UUID[Compendium.pf1.feats.pmAO1Sni8xx71pLF]{Blind-Fight}</li><li>@UUID[Compendium.pf1.feats.NFxHebU1XhEs5WJh]{Combat
+      Expertise}</li><li>@UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful}</li><li>@UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend
+      Spell}</li><li>@UUID[Compendium.pf1.feats.711B9WNFgpdDKKf2]{Improved
+      Disarm},</li><li>@UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron
+      Will}</li><li>@UUID[Compendium.pf1.feats.7zJTztNW7hdaqjKc]{Skill Focus}
       (<em>Knowledge</em>
-      [planes])</li><li>@Compendium[pf1.feats.nWFr8SNcjcMqsXSH]{Spell
+      [planes])</li><li>@UUID[Compendium.pf1.feats.nWFr8SNcjcMqsXSH]{Spell
       Penetration}</li></ul><p><strong>Bloodline Arcana:</strong> Whenever you
       cast a spell of the <em>charm</em> subschool, increase the spell’s DC by
       +2.</p><p><strong>Bloodline Powers:</strong> You can draw upon the power

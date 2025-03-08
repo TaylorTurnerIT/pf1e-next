@@ -18,7 +18,7 @@ system:
   description:
     value: >-
       <p>A character who selects this talent gains
-      @Compendium[pf1.feats.2Gd0V8lDe6BkG7nl]{Blinding Critical} as a bonus
+      @UUID[Compendium.pf1.feats.2Gd0V8lDe6BkG7nl]{Blinding Critical} as a bonus
       feat, even if she doesn’t meet the prerequisites. The character must have
       the @UUID[Compendium.pf1.class-abilities.Item.yBOFy9fcg6WOqwAB]{obscuring
       blow} talent and be at least 15th level before choosing this talent.</p>

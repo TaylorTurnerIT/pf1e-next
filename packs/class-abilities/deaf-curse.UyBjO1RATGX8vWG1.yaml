@@ -12,8 +12,8 @@ system:
     value: >-
       <p>You cannot hear and suffer all of the usual penalties for being
       deafened. You cast all of your spells as if they were modified by the
-      @Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell} feat. This does not
-      increase their level or casting time.</p>
+      @UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell} feat. This does
+      not increase their level or casting time.</p>
 
       <p>At 5th level, you receive a +3 competence bonus on Perception checks
       that do not rely upon hearing, and the initiative penalty for being deaf

@@ -25,15 +25,15 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.e185z4g1taqtaq9d]{Compel Hostility}</li>
+      <li>@UUID[Compendium.pf1.spells.e185z4g1taqtaq9d]{Compel Hostility}</li>
 
-      <li>@Compendium[pf1.spells.ud4xukzhan89qhm4]{Confusion, Lesser}</li>
+      <li>@UUID[Compendium.pf1.spells.ud4xukzhan89qhm4]{Confusion, Lesser}</li>
 
-      <li>@Compendium[pf1.spells.3ntxp3zun1j9mf0m]{Hypnotism}</li>
+      <li>@UUID[Compendium.pf1.spells.3ntxp3zun1j9mf0m]{Hypnotism}</li>
 
-      <li>@Compendium[pf1.spells.rvf2gxyy1d4strae]{Mind Thrust I}</li>
+      <li>@UUID[Compendium.pf1.spells.rvf2gxyy1d4strae]{Mind Thrust I}</li>
 
-      <li>@Compendium[pf1.spells.c11olzqztodz5o5x]{Vanish}</li>
+      <li>@UUID[Compendium.pf1.spells.c11olzqztodz5o5x]{Vanish}</li>
 
       </ul>
 

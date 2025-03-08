@@ -29,8 +29,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This functions as per @Compendium[pf1.spells.3cwzop9xd0gl8vnd]{animus
-      mine}, except the triggering creature is
+      <p>This functions as per
+      @UUID[Compendium.pf1.spells.3cwzop9xd0gl8vnd]{animus mine}, except the
+      triggering creature is
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.ZgsBPY0uVCVl6SGh]{stunned}
       for 1d4 rounds instead of
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.TTp8q9Vb2PNAujWu]{staggered}.

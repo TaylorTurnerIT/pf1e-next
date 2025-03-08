@@ -15,12 +15,13 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.mmdypasgl5us00wb]{Forbid Action}</li>
+      <li>1st—@UUID[Compendium.pf1.spells.mmdypasgl5us00wb]{Forbid Action}</li>
 
-      <li>5th—@Compendium[pf1.spells.gn1u9cjc9phsczec]{Forbid Action,
+      <li>5th—@UUID[Compendium.pf1.spells.gn1u9cjc9phsczec]{Forbid Action,
       Greater}</li>
 
-      <li>9th—@Compendium[pf1.spells.fjekm39re35y3kot]{Hold Monster, Mass}</li>
+      <li>9th—@UUID[Compendium.pf1.spells.fjekm39re35y3kot]{Hold Monster,
+      Mass}</li>
 
       </ul>
   subType: classFeat

@@ -11,12 +11,13 @@ system:
   description:
     value: >-
       <p><strong>Associated School:</strong>
-      @Compendium[pf1.class-abilities.3j7RxplJSeXVt0X1]{Abjuration}.</p><p><b>Replacement
+      @UUID[Compendium.pf1.class-abilities.3j7RxplJSeXVt0X1]{Abjuration}.</p><p><b>Replacement
       Powers:</b> This subschool replaces the
-      @Compendium[pf1.class-abilities.EkxAlV7mWUQTMe3q]{energy absorption} power
-      and the @Compendium[pf1.class-abilities.qIFUwyCjea79rUri]{protective ward}
+      @UUID[Compendium.pf1.class-abilities.EkxAlV7mWUQTMe3q]{energy absorption}
+      power and the
+      @UUID[Compendium.pf1.class-abilities.qIFUwyCjea79rUri]{protective ward}
       power of the abjuration
-      school.</p><p>@Compendium[pf1.class-abilities.ZgzF1CxwvRBQX8xN]{Disruption
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.ZgzF1CxwvRBQX8xN]{Disruption
       (Su)}: At 1st level, you gain the ability to disrupt spellcasting with a
       touch. As a melee touch attack, you can place a disruptive field around
       the target. While the field is in place, the target must make a
@@ -26,7 +27,7 @@ system:
       target's spell is wasted. This field lasts for a number of rounds equal to
       1/2 your wizard level (minimum 1). You can use this ability a number of
       times per day equal to 3 + your Intelligence
-      modifier.</p><p>@Compendium[pf1.class-abilities.XuRBVEMC7oaHPR9V]{Counterspell
+      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.XuRBVEMC7oaHPR9V]{Counterspell
       Mastery (Su)}: At 6th level, you gain Improved Counterspell as a bonus
       feat. You may attempt to counterspell an opponent's spell once per day as
       an immediate action (instead of a readied action). You must use a spell at

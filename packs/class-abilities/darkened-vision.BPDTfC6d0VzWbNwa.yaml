@@ -35,7 +35,7 @@ system:
       <p>At 10th level, you can place a shroud of darkness around the eyes of
       one foe within 30 feet. The target must succeed at a Will saving throw or
       be blinded for 1 minute (as
-      @Compendium[pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}).</p>
+      @UUID[Compendium.pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}).</p>
   sources:
     - id: PZO1129
       pages: '65'

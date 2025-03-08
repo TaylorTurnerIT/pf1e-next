@@ -32,13 +32,15 @@ system:
       effects, and they return once a creature leaves the aura or when the aura
       ends, if applicable. These rounds do not need to be
       consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.Item.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@Compendium[pf1.spells.7xdn59ffjaqchhrz]{Remove
-      Paralysis}</li><li>3rd—@Compendium[pf1.spells.o87h8gjxevcbztgd]{Remove
-      Curse}</li><li>4th—@Compendium[pf1.spells.lvzq2mwkqmozolpl]{Freedom of
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.Item.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@UUID[Compendium.pf1.spells.7xdn59ffjaqchhrz]{Remove
+      Paralysis}</li><li>3rd—@UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove
+      Curse}</li><li>4th—@UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom
+      of
       Movement}</li><li>5th—@UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v]{Plane
-      Shift}</li><li>6th—@Compendium[pf1.spells.e5kw4dwf9qwty6tl]{Dispel Magic,
-      Greater}</li><li>7th—@Compendium[pf1.spells.080el1lfozrhf6c2]{Refuge}</li><li>8th—@Compendium[pf1.spells.blvetbc929cfx4m8]{Mind
-      Blank}</li><li>9th—@Compendium[pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
+      Shift}</li><li>6th—@UUID[Compendium.pf1.spells.e5kw4dwf9qwty6tl]{Dispel
+      Magic,
+      Greater}</li><li>7th—@UUID[Compendium.pf1.spells.080el1lfozrhf6c2]{Refuge}</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind
+      Blank}</li><li>9th—@UUID[Compendium.pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
   sources:
     - id: PZO1115
       pages: '91'

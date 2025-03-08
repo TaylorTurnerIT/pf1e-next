@@ -27,8 +27,9 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions like @Compendium[pf1.spells.xcjp1creu2nn3vjj]{life
-      conduit}, except you can transfer 2d6 hit points as a swift action.</p>
+      <p>This spell functions like
+      @UUID[Compendium.pf1.spells.xcjp1creu2nn3vjj]{life conduit}, except you
+      can transfer 2d6 hit points as a swift action.</p>
   learnedAt:
     class:
       summoner: 3

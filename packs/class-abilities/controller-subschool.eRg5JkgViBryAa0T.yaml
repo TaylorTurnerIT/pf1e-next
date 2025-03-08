@@ -14,18 +14,18 @@ system:
       @UUID[Compendium.pf1.class-abilities.DtpcqOC89tTG3QkO]{Enchantment
       School}</p><p><strong>Replacement Powers:</strong> The following school
       powers replace the
-      @Compendium[pf1.class-abilities.wnb7IxOCmhk4SXzR]{enchanting smile} and
-      @Compendium[pf1.class-abilities.75Y2PY8Uha3o0fHE]{aura of despair} powers
-      of the enchantment
-      school.</p><p>@Compendium[pf1.class-abilities.WTa2ReRBiF6meIzM]{Force of
-      Will (Su)}: You can send thoughts and instructions telepathically to any
-      creature within 60 feet that you have charmed or dominated as though you
-      shared a common language. At 11th level, affected creatures can
+      @UUID[Compendium.pf1.class-abilities.wnb7IxOCmhk4SXzR]{enchanting smile}
+      and @UUID[Compendium.pf1.class-abilities.75Y2PY8Uha3o0fHE]{aura of
+      despair} powers of the enchantment
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.WTa2ReRBiF6meIzM]{Force
+      of Will (Su)}: You can send thoughts and instructions telepathically to
+      any creature within 60 feet that you have charmed or dominated as though
+      you shared a common language. At 11th level, affected creatures can
       communicate back to you via the telepathic link as well. At 20th level,
       any creature that succeeds at a saving throw against an enchantment spell
       you have just cast is still affected for 1 round if the spell has a
       duration greater than 1
-      round.</p><p>@Compendium[pf1.class-abilities.aVMtWqERshuxhmr6]{Irresistible
+      round.</p><p>@UUID[Compendium.pf1.class-abilities.aVMtWqERshuxhmr6]{Irresistible
       Demand (Sp)}: At 8th level, you can force others to do your bidding. As a
       standard action, you attempt to dominate a creature as though using the
       dominate monster spell, except that the creature must have a number of Hit

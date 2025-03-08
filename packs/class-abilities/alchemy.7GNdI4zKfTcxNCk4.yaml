@@ -30,7 +30,7 @@ system:
       their own sections below.</p><p>Extracts are the most varied of the three.
       In many ways, they behave like spells in potion form, and as such their
       effects can be dispelled by effects like
-      @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} using the
+      @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic} using the
       alchemist’s level as the caster level. Unlike potions, though, extracts
       can have powerful effects and duplicate spells that a potion normally
       could not.</p><p>An alchemist can create only a certain number of extracts

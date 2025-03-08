@@ -13,10 +13,11 @@ system:
       <p><strong>Associated School:</strong>
       @UUID[Compendium.pf1.class-abilities.Sy1M5VOCitnDDNKw]{Evocation
       School}</p><p><strong>Replacement Powers:</strong> The following school
-      powers replace the @Compendium[pf1.class-abilities.OZ1vgybloYDVfWff]{force
-      missile} and @Compendium[pf1.class-abilities.52vhE9asxPlXIr39]{elemental
-      wall} powers of the evocation
-      school.</p><p>@Compendium[pf1.class-abilities.QqMg8O5rYRKoGtHW]{Versatile
+      powers replace the
+      @UUID[Compendium.pf1.class-abilities.OZ1vgybloYDVfWff]{force missile} and
+      @UUID[Compendium.pf1.class-abilities.52vhE9asxPlXIr39]{elemental wall}
+      powers of the evocation
+      school.</p><p>@UUID[Compendium.pf1.class-abilities.QqMg8O5rYRKoGtHW]{Versatile
       Evocation (Su)}: When you cast an evocation spell that does acid, cold,
       electricity, or fire damage, you may change the damage dealt to one of the
       other four energy types. This changes the descriptor of the spell to match
@@ -26,7 +27,7 @@ system:
       would not create difficult terrain). Such effects are subject to GM
       discretion. You can use this ability a number of times per day equal to 3
       + your Intelligence
-      modifier.</p><p>@Compendium[pf1.class-abilities.Uo6HdLirmPk8haqz]{Elemental
+      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Uo6HdLirmPk8haqz]{Elemental
       Manipulation (Su)}: At 8th level, you can emit a 30-foot aura that
       transforms magical energy. Choose an energy type from acid, cold,
       electricity, and fire, and a second type to transform it into. Any magical

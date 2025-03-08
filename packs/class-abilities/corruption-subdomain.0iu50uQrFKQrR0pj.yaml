@@ -15,9 +15,9 @@ system:
 
       <ul>
 
-      <li>2nd—@Compendium[pf1.spells.zqj5qzyl46af27v0]{Suggestion}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion}</li>
 
-      <li>6th—@Compendium[pf1.spells.p613n5sqbfpq22un]{Bestow Curse,
+      <li>6th—@UUID[Compendium.pf1.spells.p613n5sqbfpq22un]{Bestow Curse,
       Greater}</li>
 
       </ul>

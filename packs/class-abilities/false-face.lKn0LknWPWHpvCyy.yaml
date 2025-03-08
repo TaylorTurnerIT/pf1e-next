@@ -18,8 +18,8 @@ system:
       their flesh to pass unsuspected. A character with this trick gains the <a
       href="https://www.aonprd.com/UMR.aspx?ItemName=Change%20Shape">change
       shape</a> (any Small or Medium humanoid,
-      @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self}) universal monster
-      rule as long as she has at least 1 ki point.</p>
+      @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}) universal
+      monster rule as long as she has at least 1 ki point.</p>
   sources:
     - id: PZO9496
       pages: '6'

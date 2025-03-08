@@ -33,13 +33,13 @@ system:
       1d6 points of piercing damage + 1 point per two cleric levels you possess.
       You can use this ability for a number of rounds per day equal to your
       cleric level. These rounds do not need to be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.2nn2tshkn4p7k25l]{Entangle}</li><li>2nd—@Compendium[pf1.spells.la7kuehewu85ybnt]{Barkskin}</li><li>3rd—@Compendium[pf1.spells.tvhm9lzgnjlcucsn]{Plant
-      Growth}</li><li>4th—@Compendium[pf1.spells.wi9uvm8p12qvq616]{Command
-      Plants}</li><li>5th—@Compendium[pf1.spells.nqfoy30smshc3c6w]{Wall Of
-      Thorns}</li><li>6th—@Compendium[pf1.spells.ipc85wy0f0lmr0l4]{Repel
-      Wood}</li><li>7th—@Compendium[pf1.spells.qt0xmkag6ahtvesm]{Animate
-      Plants}</li><li>8th—@Compendium[pf1.spells.szzwom7utm3sm15z]{Control
-      Plants}</li><li>9th—@Compendium[pf1.spells.bp4s030vn5iwwf58]{Shambler}</li></ul>
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.2nn2tshkn4p7k25l]{Entangle}</li><li>2nd—@UUID[Compendium.pf1.spells.la7kuehewu85ybnt]{Barkskin}</li><li>3rd—@UUID[Compendium.pf1.spells.tvhm9lzgnjlcucsn]{Plant
+      Growth}</li><li>4th—@UUID[Compendium.pf1.spells.wi9uvm8p12qvq616]{Command
+      Plants}</li><li>5th—@UUID[Compendium.pf1.spells.nqfoy30smshc3c6w]{Wall Of
+      Thorns}</li><li>6th—@UUID[Compendium.pf1.spells.ipc85wy0f0lmr0l4]{Repel
+      Wood}</li><li>7th—@UUID[Compendium.pf1.spells.qt0xmkag6ahtvesm]{Animate
+      Plants}</li><li>8th—@UUID[Compendium.pf1.spells.szzwom7utm3sm15z]{Control
+      Plants}</li><li>9th—@UUID[Compendium.pf1.spells.bp4s030vn5iwwf58]{Shambler}</li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.LY6y8GWhXzK8wDDZ

@@ -17,8 +17,8 @@ system:
 
       <p>At 11th level, you can see perfectly in darkness of any kind, even in
       absolute darkness or the
-      @Compendium[pf1.spells.tsndfcfijmgxs37p]{Darkness} created by a
-      @Compendium[pf1.spells.jdsvncnna6oy189a]{Deeper Darkness} spell.</p>
+      @UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{Darkness} created by a
+      @UUID[Compendium.pf1.spells.jdsvncnna6oy189a]{Deeper Darkness} spell.</p>
   subType: classFeat
   tags:
     - Revelation

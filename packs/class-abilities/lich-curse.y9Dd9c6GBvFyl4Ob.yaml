@@ -21,13 +21,13 @@ system:
       creature, but you are close. You take damage from positive energy and heal
       from negative energy as if you were undead.</p>
 
-      <p>At 5th level, add @Compendium[pf1.spells.wkp8u7xl1dgpk362]{Control
+      <p>At 5th level, add @UUID[Compendium.pf1.spells.wkp8u7xl1dgpk362]{Control
       Undead} to your list of 2nd-level oracle spells known.</p>
 
-      <p>At 10th level, add @Compendium[pf1.spells.atml1a51o9w777w7]{Undead
+      <p>At 10th level, add @UUID[Compendium.pf1.spells.atml1a51o9w777w7]{Undead
       Anatomy I} to your list of 3rd-level oracle spells known and
-      @Compendium[pf1.spells.joj6h1croepb9itx]{Undead Anatomy II} to your list
-      of 5th-level oracle spells known.</p>
+      @UUID[Compendium.pf1.spells.joj6h1croepb9itx]{Undead Anatomy II} to your
+      list of 5th-level oracle spells known.</p>
 
       <p>At 15th level, you are immune to death effects.</p>
   subType: classFeat

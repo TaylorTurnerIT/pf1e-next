@@ -14,15 +14,16 @@ system:
       mortals. Her skin seems to glow, and her teeth are a pearly white. When
       she calls upon one of this spirit’s abilities, her eyes and hair shimmer
       in the light.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
-      @Compendium[pf1.spells.aa0w7tk852iqn3ni]{Detect Undead} </li><li>2nd -
-      @Compendium[pf1.spells.fxz69pwpqt9b6uss]{Restoration, Lesser} </li><li>3rd
-      - @Compendium[pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}</li><li>4th
-      - @Compendium[pf1.spells.anya5qwdjhdfyk8u]{Restoration}</li><li>5th -
-      @Compendium[pf1.spells.qiiis9ekgy3syu7j]{Breath Of Life}</li><li>6th -
-      @Compendium[pf1.spells.4re1j2w8wkvsvnsi]{Heal} </li><li>7th -
-      @Compendium[pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater}
-      </li><li>8th - @Compendium[pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass}
-      </li><li>9th - @Compendium[pf1.spells.mxqi375ya2rka7cp]{True
+      @UUID[Compendium.pf1.spells.aa0w7tk852iqn3ni]{Detect Undead} </li><li>2nd
+      - @UUID[Compendium.pf1.spells.fxz69pwpqt9b6uss]{Restoration, Lesser}
+      </li><li>3rd - @UUID[Compendium.pf1.spells.6l904edkt8jv9jor]{Neutralize
+      Poison}</li><li>4th -
+      @UUID[Compendium.pf1.spells.anya5qwdjhdfyk8u]{Restoration}</li><li>5th -
+      @UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]{Breath Of Life}</li><li>6th
+      - @UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]{Heal} </li><li>7th -
+      @UUID[Compendium.pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater}
+      </li><li>8th - @UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass}
+      </li><li>9th - @UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]{True
       Resurrection}</li></ul><p><b>Spirit Animal:</b> The shaman’s spirit animal
       appears to be a beautiful and very healthy version of its species, and
       seems especially vibrant and full of life. Her animal companion gains fast

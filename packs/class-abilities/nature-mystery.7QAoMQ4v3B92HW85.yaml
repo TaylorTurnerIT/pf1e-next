@@ -23,25 +23,29 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.pg7dbmuuaksxhp3v]{Charm Animal} (2nd), </li>
-
-      <li>@Compendium[pf1.spells.la7kuehewu85ybnt]{Barkskin} (4th), </li>
-
-      <li>@Compendium[pf1.spells.rrsefzpm3nhztvld]{Speak with Plants} (6th),
+      <li>@UUID[Compendium.pf1.spells.pg7dbmuuaksxhp3v]{Charm Animal} (2nd),
       </li>
 
-      <li>@Compendium[pf1.spells.0sssdtv0tkbns2r3]{Grove of Respite} (8th),
+      <li>@UUID[Compendium.pf1.spells.la7kuehewu85ybnt]{Barkskin} (4th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.rrsefzpm3nhztvld]{Speak with Plants}
+      (6th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.0sssdtv0tkbns2r3]{Grove of Respite} (8th),
       </li>
 
-      <li>@Compendium[pf1.spells.h9qiwo9kx8d1hqrn]{Awaken} (10th), </li>
+      <li>@UUID[Compendium.pf1.spells.h9qiwo9kx8d1hqrn]{Awaken} (10th), </li>
 
-      <li>@Compendium[pf1.spells.wgm8mm1za909pwch]{Stone Tell} (12th), </li>
+      <li>@UUID[Compendium.pf1.spells.wgm8mm1za909pwch]{Stone Tell} (12th),
+      </li>
 
-      <li>@Compendium[pf1.spells.f828mjoo5afszqnk]{Creeping Doom} (14th), </li>
+      <li>@UUID[Compendium.pf1.spells.f828mjoo5afszqnk]{Creeping Doom} (14th),
+      </li>
 
-      <li>@Compendium[pf1.spells.3ah9mmg0odateh8l]{Animal Shapes} (16th), </li>
+      <li>@UUID[Compendium.pf1.spells.3ah9mmg0odateh8l]{Animal Shapes} (16th),
+      </li>
 
-      <li>@Compendium[pf1.spells.refg1teqkrdtxllg]{World Wave} (18th).</li>
+      <li>@UUID[Compendium.pf1.spells.refg1teqkrdtxllg]{World Wave} (18th).</li>
 
       </ul>
   subType: classFeat

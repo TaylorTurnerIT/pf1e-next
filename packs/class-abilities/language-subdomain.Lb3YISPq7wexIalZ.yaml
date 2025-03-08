@@ -15,14 +15,15 @@ system:
 
       <ul>
 
-      <li>1st—@Compendium[pf1.spells.jcs7ba5depdyitey]{Comprehend
+      <li>1st—@UUID[Compendium.pf1.spells.jcs7ba5depdyitey]{Comprehend
       Languages}</li>
 
-      <li>2nd—@Compendium[pf1.spells.etskn140auk6cjj2]{Share Language}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.etskn140auk6cjj2]{Share Language}</li>
 
-      <li>3rd—@Compendium[pf1.spells.m1rmcpcaixcpz9ib]{Tongues}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues}</li>
 
-      <li>5th—@Compendium[pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}</li>
+      <li>5th—@UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
+      Bond}</li>
 
       </ul>
   subType: classFeat

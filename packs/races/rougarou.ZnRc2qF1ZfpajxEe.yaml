@@ -43,8 +43,9 @@ system:
       vision</em> and the <em>scent</em> special ability.</li></ul><h3>Other
       Racial Traits</h3><ul><li><strong>Change Shape (Su)</strong>: A rougarou
       can change shape once per day into a <em>wolf</em> as a <em>standard
-      action</em>, as @Compendium[pf1.spells.tjdfluulncmqacc3]{beast shape I}. A
-      rougarou can revert to its true form as a <em>swift action</em>.</li></ul>
+      action</em>, as @UUID[Compendium.pf1.spells.tjdfluulncmqacc3]{beast shape
+      I}. A rougarou can revert to its true form as a <em>swift
+      action</em>.</li></ul>
   languages:
     - common
     - Rougarou

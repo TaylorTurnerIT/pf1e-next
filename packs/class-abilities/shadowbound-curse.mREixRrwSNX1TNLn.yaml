@@ -17,12 +17,12 @@ system:
 
       <p>At 5th level, the range of your darkvision increases by 30 feet.</p>
 
-      <p>At 10th level, add @Compendium[pf1.spells.ed7fvzc2p4m6n7a2]{Shadow
+      <p>At 10th level, add @UUID[Compendium.pf1.spells.ed7fvzc2p4m6n7a2]{Shadow
       Conjuration} to your list of 4th-level oracle spells known and
-      @Compendium[pf1.spells.2q48ogrz3840xwi7]{Shadow Evocation} to your list of
-      5th-level oracle spells known.</p>
+      @UUID[Compendium.pf1.spells.2q48ogrz3840xwi7]{Shadow Evocation} to your
+      list of 5th-level oracle spells known.</p>
 
-      <p>At 15th level, add @Compendium[pf1.spells.btoow6tyv39443gh]{Shadow
+      <p>At 15th level, add @UUID[Compendium.pf1.spells.btoow6tyv39443gh]{Shadow
       Walk} to your list of 6th-level oracle spells known.</p>
   subType: classFeat
 type: feat

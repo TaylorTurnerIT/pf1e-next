@@ -11,9 +11,9 @@ system:
   description:
     value: >-
       <p>The gloom creates an area equal to double its splash radius that
-      functions as @Compendium[pf1.spells.wralcmyi4tdcai24]{Black Tentacles}.
-      The effect lasts for a number of rounds equal to half the alchemist’s
-      level.</p>
+      functions as @UUID[Compendium.pf1.spells.wralcmyi4tdcai24]{Black
+      Tentacles}. The effect lasts for a number of rounds equal to half the
+      alchemist’s level.</p>
 
       <p>An alchemist must be at least 8th level before selecting this
       discovery.</p>

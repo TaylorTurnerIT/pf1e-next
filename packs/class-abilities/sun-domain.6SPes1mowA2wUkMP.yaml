@@ -30,13 +30,13 @@ system:
       nimbus. Spells and spell-like abilities with the darkness descriptor are
       automatically dispelled if brought inside this nimbus. These rounds do not
       need to be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@Compendium[pf1.spells.pau0ejk30fs1eebl]{Endure
-      Elements}</li><li>2nd—@Compendium[pf1.spells.3b1x69kfhnsa2d54]{Heat
-      Metal}</li><li>3rd—@Compendium[pf1.spells.dnet1tyxbsnwailm]{Searing
-      Light}</li><li>4th—@Compendium[pf1.spells.nfm6i9z9r3n2fku7]{Fire
-      Shield}</li><li>5th—@Compendium[pf1.spells.gmugktarbieojt59]{Flame
-      Strike}</li><li>6th—@Compendium[pf1.spells.0hknfnoaljc75fj3]{Fire
-      Seeds}</li><li>7th—@Compendium[pf1.spells.vax8ojz8g3oovwzu]{Sunbeam}</li><li>8th—@Compendium[pf1.spells.j2mwv9wfxhqch10g]{Sunburst}</li><li>9th—@Compendium[pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure
+      Elements}</li><li>2nd—@UUID[Compendium.pf1.spells.3b1x69kfhnsa2d54]{Heat
+      Metal}</li><li>3rd—@UUID[Compendium.pf1.spells.dnet1tyxbsnwailm]{Searing
+      Light}</li><li>4th—@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire
+      Shield}</li><li>5th—@UUID[Compendium.pf1.spells.gmugktarbieojt59]{Flame
+      Strike}</li><li>6th—@UUID[Compendium.pf1.spells.0hknfnoaljc75fj3]{Fire
+      Seeds}</li><li>7th—@UUID[Compendium.pf1.spells.vax8ojz8g3oovwzu]{Sunbeam}</li><li>8th—@UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]{Sunburst}</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
       Sphere}</li></ul>
   links:
     supplements:

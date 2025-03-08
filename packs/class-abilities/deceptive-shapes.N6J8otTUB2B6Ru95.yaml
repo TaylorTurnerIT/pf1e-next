@@ -13,8 +13,8 @@ system:
     value: >-
       <p>At 5th level, you learn the hag’s art of concealing your true face to
       get what you want. You can change into any Small or Medium humanoid at
-      will as @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter Self}, though you
-      don’t gain any special abilities or ability score adjustments. You can’t
-      replicate a specific person using this ability.</p>
+      will as @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}, though
+      you don’t gain any special abilities or ability score adjustments. You
+      can’t replicate a specific person using this ability.</p>
   subType: classFeat
 type: feat

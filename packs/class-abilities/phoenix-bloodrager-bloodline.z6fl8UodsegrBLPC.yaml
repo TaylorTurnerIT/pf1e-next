@@ -23,19 +23,19 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
+      <li>@UUID[Compendium.pf1.feats.h9nHYLxXvIXBTmup]{Combat Reflexes}</li>
 
-      <li>@Compendium[pf1.feats.JNlMhMhcDO8wkXiw]{Critical Focus}</li>
+      <li>@UUID[Compendium.pf1.feats.JNlMhMhcDO8wkXiw]{Critical Focus}</li>
 
-      <li>@Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
+      <li>@UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard}</li>
 
-      <li>@Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
+      <li>@UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge}</li>
 
-      <li>@Compendium[pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
+      <li>@UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance}</li>
 
-      <li>@Compendium[pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
+      <li>@UUID[Compendium.pf1.feats.Uuiu3p982omhMEPj]{Improved Initiative}</li>
 
-      <li>@Compendium[pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
+      <li>@UUID[Compendium.pf1.feats.R7L4SlGRlnThqFrP]{Mobility}</li>
 
       </ul>
 
@@ -43,15 +43,16 @@ system:
 
       <ul>
 
-      <li>@Compendium[pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands} (7th), </li>
-
-      <li>@Compendium[pf1.spells.fxz69pwpqt9b6uss]{Restoration, Lesser} (10th),
+      <li>@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands} (7th),
       </li>
 
-      <li>@Compendium[pf1.spells.norn02g8zdsspf2j]{Cure Serious Wounds} (13th),
-      </li>
+      <li>@UUID[Compendium.pf1.spells.fxz69pwpqt9b6uss]{Restoration, Lesser}
+      (10th), </li>
 
-      <li>@Compendium[pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield} (16th)</li>
+      <li>@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]{Cure Serious Wounds}
+      (13th), </li>
+
+      <li>@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire Shield} (16th)</li>
 
       </ul>
   subType: classFeat

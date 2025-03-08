@@ -105,26 +105,27 @@ pages:
         in Acrobatics, you gain a +3 dodge bonus to AC when fighting defensively
         instead of the usual +2, and a +6 dodge bonus to AC when taking the
         total defense action instead of the usual +4.</p><p>If you have the
-        @Compendium[pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a bonus
-        on Acrobatics checks.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
-        @Source[PZO1131;pages=82]<br />With sufficient ranks in Acrobatics, you
-        earn the following.</p><p><strong>5 Ranks:</strong> You can move at
-        normal speed through a threatened square without provoking an attack of
-        opportunity by increasing the DC of the check by 5 (instead of by 10).
-        You aren’t denied your Dexterity bonus when attempting Acrobatics checks
-        with DCs of 20 or lower.</p><p><strong>10 Ranks:</strong> You can
-        attempt an Acrobatics check at a –10 penalty and use the result as your
-        CMD against trip maneuvers. You can also attempt an Acrobatics check at
-        a –10 penalty in place of a Reflex save to avoid falling. You must
-        choose to use this ability before the trip attempt or Reflex save is
-        rolled. With a successful DC 20 Acrobatics check, you treat an
-        unintentional fall as 10 feet shorter plus 10 feet for every 10 by which
-        you exceed the DC, and treat an intentional fall as 10 feet shorter for
-        every 10 by which you exceed the DC.</p><p><strong>15 Ranks:</strong>
-        You do not provoke attacks of opportunity when standing up from
-        prone.</p><p><strong>20 Ranks:</strong> You double the result of any
-        Acrobatics check when jumping and never fall prone at the end of a fall
-        as long as you remain conscious.</p>
+        @UUID[Compendium.pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a
+        bonus on Acrobatics checks.</p><h1>Skill
+        Unlock</h1><p><strong>Source</strong> @Source[PZO1131;pages=82]<br
+        />With sufficient ranks in Acrobatics, you earn the
+        following.</p><p><strong>5 Ranks:</strong> You can move at normal speed
+        through a threatened square without provoking an attack of opportunity
+        by increasing the DC of the check by 5 (instead of by 10). You aren’t
+        denied your Dexterity bonus when attempting Acrobatics checks with DCs
+        of 20 or lower.</p><p><strong>10 Ranks:</strong> You can attempt an
+        Acrobatics check at a –10 penalty and use the result as your CMD against
+        trip maneuvers. You can also attempt an Acrobatics check at a –10
+        penalty in place of a Reflex save to avoid falling. You must choose to
+        use this ability before the trip attempt or Reflex save is rolled. With
+        a successful DC 20 Acrobatics check, you treat an unintentional fall as
+        10 feet shorter plus 10 feet for every 10 by which you exceed the DC,
+        and treat an intentional fall as 10 feet shorter for every 10 by which
+        you exceed the DC.</p><p><strong>15 Ranks:</strong> You do not provoke
+        attacks of opportunity when standing up from prone.</p><p><strong>20
+        Ranks:</strong> You double the result of any Acrobatics check when
+        jumping and never fall prone at the end of a fall as long as you remain
+        conscious.</p>
       format: 1
     title:
       level: 1
@@ -276,8 +277,8 @@ pages:
         again if the first attempt fails.</p><p><strong>Special:</strong> A
         spellcaster with a viper familiar gains a +3 bonus on Bluff
         checks.</p><p>If you have the
-        @Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you get a bonus
-        on Bluff checks (see Feats).</p><h1>Inconspicuous
+        @UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you get a
+        bonus on Bluff checks (see Feats).</p><h1>Inconspicuous
         Action</h1><p><strong>Source</strong> @Source[PZO9469;pages=8]</p><p>You
         can avoid drawing attention to yourself when performing conspicuous
         actions such as picking up an object in a museum where handling the
@@ -410,8 +411,8 @@ pages:
         while climbing, and opponents get no special bonus to their attacks
         against it. It cannot, however, use the run action while
         climbing.</p><p>If you have the
-        @Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a bonus
-        on Climb checks (see Feats).</p><h1>Skill
+        @UUID[Compendium.pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a
+        bonus on Climb checks (see Feats).</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=82]</p><p>With sufficient ranks in Climb, you earn
         the following.</p><p><strong>5 Ranks:</strong> You are no longer denied
@@ -467,7 +468,7 @@ pages:
         Craft check related to woodworking in conjunction with the casting of
         the ironwood spell enables you to make wooden items that have the
         strength of steel.</p><p>When casting the spell
-        @Compendium[pf1.spells.jsvjsax2eabrlx8g]{Minor Creation}, you must
+        @UUID[Compendium.pf1.spells.jsvjsax2eabrlx8g]{Minor Creation}, you must
         succeed on an appropriate Craft check to make a complex item.</p><p>All
         crafts require artisan’s tools to give the best chance of success. If
         improvised tools are used, the check is made with a –2 penalty. On the
@@ -545,8 +546,8 @@ pages:
         alchemist’s lab grants a +2 circumstance bonus on Craft (alchemy) checks
         because you have the perfect tools for the job, but it does not affect
         the cost of any items made using the skill.</p><p>A
-        @Compendium[pf1.races.efwHEwjvL9Z94MJI]{Gnome} receives a +2 bonus on a
-        Craft or Profession skill of her choice.</p><h1>Additional Craft
+        @UUID[Compendium.pf1.races.efwHEwjvL9Z94MJI]{Gnome} receives a +2 bonus
+        on a Craft or Profession skill of her choice.</p><h1>Additional Craft
         DCs</h1><p><strong>Source</strong>
         @Source[PZO1118;pages=101]</p><table><thead><tr><td>Item</td><td>Craft
         Skill</td><td>Craft DC</td></tr></thead><tbody><tr><td>A weapon with the
@@ -620,7 +621,7 @@ pages:
         destroyed ammunition provide suitable material to create one new piece
         of ammunition using the normal crafting
         rules.</p><p><strong>Potions:</strong> If you have the
-        @Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion} feat, you can
+        @UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion} feat, you can
         combine natural catalysts with a potion to salvage it and create a
         different potion of a lower spell level. Salvaging a potion requires raw
         magic item materials (these can be salvaged from existing items, as
@@ -783,8 +784,8 @@ pages:
         additional checks, although other requests might be made. You can retry
         Diplomacy checks made to gather
         information.</p><p><strong>Special:</strong> If you have the
-        @Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive} feat, you gain a
-        bonus on Diplomacy checks (see Feats).</p><h2>Calling for the
+        @UUID[Compendium.pf1.feats.L10V7jTzmMYz62zz]{Persuasive} feat, you gain
+        a bonus on Diplomacy checks (see Feats).</p><h2>Calling for the
         Guards</h2><p><strong>Source</strong>
         @Source[PZO1114;pages=204]</p><p>It’s inevitable—sooner or later, the
         PCs will want to call upon the town guard or cause a situation where
@@ -917,22 +918,22 @@ pages:
         can retry checks made to disable traps if you miss the check by 4 or
         less. You can retry checks made to open
         locks.</p><p><strong>Special:</strong> If you have the
-        @Compendium[pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands} feat, you get a
+        @UUID[Compendium.pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands} feat, you get a
         bonus on Disable Device checks (see Feats).</p><p>A rogue who beats a
         trap’s DC by 10 or more can study the trap, figure out how it works, and
         bypass it without disarming it. A rogue can rig a trap so her allies can
         bypass it as well.</p><p><strong>Restriction:</strong> Characters with
-        the @Compendium[pf1.class-abilities.pEODJDoTk7uhCZY7]{Trapfinding} (like
-        rogues) can disarm magic traps. A magic trap generally has a DC of 25 +
-        the level of the spell used to create it.</p><p>The spells
-        @Compendium[pf1.spells.vi5fko8sb8mxlk0i]{Fire Trap},
-        @Compendium[pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}, symbol, and
-        @Compendium[pf1.spells.if867t28tu6zxaei]{Teleportation Circle} also
-        create traps that a rogue can disarm with a successful Disable Device
-        check. @Compendium[pf1.spells.tog7q2uezhexxp92]{Spike Growth} and
-        @Compendium[pf1.spells.hfyycpn0wdimx1n9]{Spike Stones}, however, create
-        magic hazards against which Disable Device checks do not succeed. See
-        the individual spell descriptions for
+        the @UUID[Compendium.pf1.class-abilities.pEODJDoTk7uhCZY7]{Trapfinding}
+        (like rogues) can disarm magic traps. A magic trap generally has a DC of
+        25 + the level of the spell used to create it.</p><p>The spells
+        @UUID[Compendium.pf1.spells.vi5fko8sb8mxlk0i]{Fire Trap},
+        @UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}, symbol,
+        and @UUID[Compendium.pf1.spells.if867t28tu6zxaei]{Teleportation Circle}
+        also create traps that a rogue can disarm with a successful Disable
+        Device check. @UUID[Compendium.pf1.spells.tog7q2uezhexxp92]{Spike
+        Growth} and @UUID[Compendium.pf1.spells.hfyycpn0wdimx1n9]{Spike Stones},
+        however, create magic hazards against which Disable Device checks do not
+        succeed. See the individual spell descriptions for
         details.</p><h1>Technology</h1><p><strong>Source</strong>
         @Source[PZO9272;pages=5]</p><p>With the Technologist feat, you can use
         Disable Device to arm or disarm high-tech explosives or disable
@@ -1047,22 +1048,23 @@ pages:
         using an average Perception modifier for the
         group.</p><p><strong>Action:</strong> Creating a disguise requires 1d3 ×
         10 minutes of work. Using magic (such as the
-        @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} spell) reduces
-        this action to the time required to cast the spell or trigger the
-        effect.</p><p><strong>Try Again:</strong> Yes. You may try to redo a
+        @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self} spell)
+        reduces this action to the time required to cast the spell or trigger
+        the effect.</p><p><strong>Try Again:</strong> Yes. You may try to redo a
         failed disguise, but once others know that a disguise was attempted,
         they’ll be more suspicious.</p><p><strong>Special:</strong> Magic that
-        alters your form, such as @Compendium[pf1.spells.kouqz0pm1xl8xilm]{Alter
-        Self}, @Compendium[pf1.spells.oj36nfak6jc2s5ky]{Disguise Self},
-        @Compendium[pf1.spells.d40ia71c2eljm91k]{Polymorph}, or
-        @Compendium[pf1.spells.n3lp01euzcdmtbw5]{Shapechange}, grants you a +10
-        bonus on Disguise checks (see the individual spell descriptions).
+        alters your form, such as
+        @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self},
+        @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self},
+        @UUID[Compendium.pf1.spells.d40ia71c2eljm91k]{Polymorph}, or
+        @UUID[Compendium.pf1.spells.n3lp01euzcdmtbw5]{Shapechange}, grants you a
+        +10 bonus on Disguise checks (see the individual spell descriptions).
         Divination magic that allows people to see through illusions (such as
         true seeing) does not penetrate a mundane disguise, but it can negate
         the magical component of a magically enhanced one.</p><p>You must make a
         Disguise check when you cast a simulacrum spell to determine how good
         the likeness is.</p><p>If you have the
-        @Compendium[pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you gain a
+        @UUID[Compendium.pf1.feats.SUACufUXl12sUvnQ]{Deceitful} feat, you gain a
         bonus on Disguise checks (see Feats).</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=83]</p><p>With sufficient ranks in Disguise, you
@@ -1124,8 +1126,8 @@ pages:
         opposed. If the DC to escape from rope or bindings is higher than 20 +
         your Escape Artist skill bonus, you cannot escape from the bonds using
         Escape Artist.</p><p><strong>Special:</strong> If you have the
-        @Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you gain a bonus
-        on Escape Artist checks (see Feats).</p><h1>Skill
+        @UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you gain a
+        bonus on Escape Artist checks (see Feats).</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=94]</p><p>With sufficient ranks in Escape Artist,
         you earn the following.</p><p><strong>5 Ranks:</strong> If you take a
@@ -1233,8 +1235,8 @@ pages:
         means of flight or gliding. Creatures can also take ranks in Fly if they
         possess a reliable means of flying every day (either through a spell or
         other special ability).</p><p>If you have the
-        @Compendium[pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a bonus
-        on Fly checks (see Feats).</p><h1>Skill
+        @UUID[Compendium.pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a
+        bonus on Fly checks (see Feats).</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=84]</p><p>With sufficient ranks in Fly, you earn
         the following.</p><p><strong>5 Ranks:</strong> A successful DC 20 Fly
@@ -1384,8 +1386,8 @@ pages:
         animal companion knows one or more bonus tricks, which don’t count
         against the normal limit on tricks known and don’t require any training
         time or Handle Animal checks to teach.</p><p>If you have the
-        @Compendium[pf1.feats.bqoIfsrF8BF1GC28]{Animal Affinity} feat, you get a
-        bonus on Handle Animal checks (see
+        @UUID[Compendium.pf1.feats.bqoIfsrF8BF1GC28]{Animal Affinity} feat, you
+        get a bonus on Handle Animal checks (see
         Feats).</p><p><strong>Untrained:</strong> If you have no ranks in Handle
         Animal, you can use a Charisma check to handle and push domestic
         animals, but you can’t teach, rear, or train animals. A druid or ranger
@@ -1762,9 +1764,9 @@ pages:
         the spell’s effects. The spell should be one that grants the companion
         an ability it might not normally be intelligent enough to make use of or
         one that it might not even realize it has (such as
-        @Compendium[pf1.spells.e4v1uv8hexeu9sxj]{Air Walk}). The companion is
-        able to recognize when it has been affected by this spell and can take
-        full advantage of the spell’s effects. At the GM’s discretion, a
+        @UUID[Compendium.pf1.spells.e4v1uv8hexeu9sxj]{Air Walk}). The companion
+        is able to recognize when it has been affected by this spell and can
+        take full advantage of the spell’s effects. At the GM’s discretion, a
         companion can also be trained to receive certain nonspell effects, such
         as those granted by an elixir of fire breathing. The companion can be
         taught this trick multiple times; each time it learns this trick, it
@@ -1913,8 +1915,8 @@ pages:
         Caltrops, Spike Growth, or Spike Stones:</strong> A creature wounded by
         stepping on a caltrop moves at half normal speed. A successful Heal
         check removes this movement penalty.</p><p>A creature wounded by a
-        @Compendium[pf1.spells.tog7q2uezhexxp92]{Spike Growth} or
-        @Compendium[pf1.spells.hfyycpn0wdimx1n9]{Spike Stones} spell must
+        @UUID[Compendium.pf1.spells.tog7q2uezhexxp92]{Spike Growth} or
+        @UUID[Compendium.pf1.spells.hfyycpn0wdimx1n9]{Spike Stones} spell must
         succeed on a Reflex save or take injuries that reduce his speed by
         one-third. Another character can remove this penalty by taking 10
         minutes to dress the victim’s injuries and succeeding on a Heal check
@@ -1925,20 +1927,20 @@ pages:
         (if positive) to this amount. A creature can only benefit from its
         deadly wounds being treated within 24 hours of being injured and never
         more than once per day. You must expend two uses from a
-        @Compendium[pf1.items.qlweoovcvtklmsre]{healer's kit} to perform this
-        task. You take a –2 penalty on your Heal skill check for each use from
-        the healer’s kit that you lack.</p><p><strong>Treat Poison:</strong> To
-        treat poison means to tend to a single character who has been poisoned
-        and who is going to take more damage from the poison (or suffer some
-        other effect). Every time the poisoned character makes a saving throw
-        against the poison, you make a Heal check. If your Heal check exceeds
-        the DC of the poison, the character receives a +4 competence bonus on
-        his saving throw against the poison.</p><p><strong>Treat
-        Disease:</strong> To treat a disease means to tend to a single diseased
-        character. Every time the diseased character makes a saving throw
-        against disease effects, you make a Heal check. If your Heal check
-        exceeds the DC of the disease, the character receives a +4 competence
-        bonus on his saving throw against the
+        @UUID[Compendium.pf1.items.qlweoovcvtklmsre]{healer's kit} to perform
+        this task. You take a –2 penalty on your Heal skill check for each use
+        from the healer’s kit that you lack.</p><p><strong>Treat
+        Poison:</strong> To treat poison means to tend to a single character who
+        has been poisoned and who is going to take more damage from the poison
+        (or suffer some other effect). Every time the poisoned character makes a
+        saving throw against the poison, you make a Heal check. If your Heal
+        check exceeds the DC of the poison, the character receives a +4
+        competence bonus on his saving throw against the
+        poison.</p><p><strong>Treat Disease:</strong> To treat a disease means
+        to tend to a single diseased character. Every time the diseased
+        character makes a saving throw against disease effects, you make a Heal
+        check. If your Heal check exceeds the DC of the disease, the character
+        receives a +4 competence bonus on his saving throw against the
         disease.</p><p><strong>Action:</strong> Providing first aid, treating a
         wound, or treating poison is a standard action. Treating a disease or
         tending a creature wounded by a spike growth or spike stones spell takes
@@ -1949,10 +1951,10 @@ pages:
         original check’s failure. You can always retry a check to provide first
         aid, assuming the target of the previous attempt is still
         alive.</p><p><strong>Special:</strong> A character with the
-        @Compendium[pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient} feat gets a
-        bonus on Heal checks (see Feats).</p><p>A
-        @Compendium[pf1.items.qlweoovcvtklmsre]{healer's kit} gives you a +2
-        circumstance bonus on Heal checks.</p><h1>Crafting
+        @UUID[Compendium.pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient} feat gets
+        a bonus on Heal checks (see Feats).</p><p>A
+        @UUID[Compendium.pf1.items.qlweoovcvtklmsre]{healer's kit} gives you a
+        +2 circumstance bonus on Heal checks.</p><h1>Crafting
         Antivenom</h1><p><strong>Source</strong>
         @Source[PZO1140;pages=143]</p><p>While antitoxin, as presented in the
         Pathfinder RPG Core Rulebook, presents a generalized tool for protecting
@@ -2097,10 +2099,10 @@ pages:
         passed.</p><p><strong>Special:</strong> You also gain a +4 bonus on
         Intimidate checks if you are larger than your target and a –4 penalty on
         Intimidate checks if you are smaller than your target.</p><p>If you have
-        the @Compendium[pf1.feats.L10V7jTzmMYz62zz]{Persuasive} feat, you get a
-        bonus on Intimidate checks (see Feats).</p><p>A
-        @Compendium[pf1.races.dCAXgdA6Db1Z3ccz]{Half-Orc} gets a +2 bonus on
-        Intimidate checks.</p><h1>Coercion</h1><p><strong>Source</strong>
+        the @UUID[Compendium.pf1.feats.L10V7jTzmMYz62zz]{Persuasive} feat, you
+        get a bonus on Intimidate checks (see Feats).</p><p>A
+        @UUID[Compendium.pf1.races.dCAXgdA6Db1Z3ccz]{Half-Orc} gets a +2 bonus
+        on Intimidate checks.</p><h1>Coercion</h1><p><strong>Source</strong>
         @Source[PZO9469;pages=8]</p><p>Sometimes you need to cow someone into
         submission for more than just a few hours.</p><p><strong>Check:</strong>
         By spending more time threatening or harassing a target, you can attempt
@@ -2318,21 +2320,21 @@ pages:
         how Spellcraft can be used to identify a spell. The feat or class
         feature must have some observable effect in order for you to attempt the
         Knowledge check. For example, you can’t see the internal determination
-        of @Compendium[pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}, so this ability
-        can’t identify that feat. In general, if a feat or class feature creates
-        a noticeable effect (such as the extra attack from using
-        @Compendium[pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}) or has a variable
+        of @UUID[Compendium.pf1.feats.iAbIGhm7T2OK9Brt]{Iron Will}, so this
+        ability can’t identify that feat. In general, if a feat or class feature
+        creates a noticeable effect (such as the extra attack from using
+        @UUID[Compendium.pf1.feats.Zeq6RWYv5otvg8q7]{Cleave}) or has a variable
         modifier a character must choose to use (such as
-        @Compendium[pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike},
-        @Compendium[pf1.feats.NFxHebU1XhEs5WJh]{Combat Expertise}, or
-        @Compendium[pf1.feats.9mcYid7xJY9NiySx]{Enlarge Spell}), it can be
+        @UUID[Compendium.pf1.feats.QvlxYVVsBDlykPKe]{Arcane Strike},
+        @UUID[Compendium.pf1.feats.NFxHebU1XhEs5WJh]{Combat Expertise}, or
+        @UUID[Compendium.pf1.feats.9mcYid7xJY9NiySx]{Enlarge Spell}), it can be
         identified. If it creates a static bonus (such as
-        @Compendium[pf1.feats.JreaiTHdyWFNj3Tb]{Dodge} or
-        @Compendium[pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}), there’s no
-        telltale sign to give it away.</p><p>The Knowledge skill required to
-        identify a feat or class feature varies depending on the type of feat or
-        class feature to be identified and is outlined in the table below, along
-        with the DCs of such skill
+        @UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge} or
+        @UUID[Compendium.pf1.feats.0bZf3SDkvVOe2ujH]{Lightning Reflexes}),
+        there’s no telltale sign to give it away.</p><p>The Knowledge skill
+        required to identify a feat or class feature varies depending on the
+        type of feat or class feature to be identified and is outlined in the
+        table below, along with the DCs of such skill
         checks.</p><table><thead><tr><td>Task</td><td>Knowledge
         Skill</td><td>DC</td></tr></thead><tbody><tr><td>Identify a class
         feature from a class that grants arcane or psychic
@@ -2484,10 +2486,10 @@ pages:
         of varying legibility and accuracy. At the end of this hour, you attempt
         a Linguistics check to decipher the meanings of these messages. If
         successful, you gain information as though you had used
-        @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury}. If you have 10 or more
-        ranks in Linguistics, you can attempt a higher DC check to instead gain
-        information as though you had used
-        @Compendium[pf1.spells.pwueht12qqo0268e]{Divination}. The chance of
+        @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury}. If you have 10 or
+        more ranks in Linguistics, you can attempt a higher DC check to instead
+        gain information as though you had used
+        @UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination}. The chance of
         successfully producing coherent or meaningful writing from any of these
         effects equals 60% plus 5% for every 1 by which your check result
         exceeds the DC (to a maximum of 90%). You must choose which DC you’ll
@@ -2495,9 +2497,9 @@ pages:
         roll secretly, so that you can’t tell whether the messages are
         accurate.</p><table><thead><tr><td>Writing Results</td><td>Ranks
         Required</td><td>DC</td></tr></thead><tbody><tr><td>As
-        @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury}
+        @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury}
         spell</td><td>1</td><td>20</td></tr><tr><td>As
-        @Compendium[pf1.spells.pwueht12qqo0268e]{Divination}
+        @UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination}
         spell</td><td>10</td><td>30</td></tr></tbody></table><p><strong>Action:</strong>
         Automatic writing takes 1 hour.</p><p><strong>Try Again:</strong> Yes.
         You can attempt to learn more about a subject, but can still attempt
@@ -2544,7 +2546,7 @@ pages:
         check reveals the general meaning of speech, a successful DC 35 check
         reveals 1d4 pieces of specific information, and a successful DC 40 check
         reveals exact meaning.</p><p><strong>15 Ranks:</strong> You can decipher
-        magical writings (as @Compendium[pf1.spells.j0bc0iii8zp1jiwr]{read
+        magical writings (as @UUID[Compendium.pf1.spells.j0bc0iii8zp1jiwr]{read
         magic}) by succeeding at a Linguistics check (DC = 25 + caster level).
         If you identify a written magical trap in this way, you gain a +2
         circumstance bonus on Disable Device checks to disarm
@@ -2623,19 +2625,19 @@ pages:
         Again:</strong> Yes. You can try to sense something you missed the first
         time, so long as the stimulus is still
         present.</p><p><strong>Special:</strong>
-        @Compendium[pf1.races.NgIhxRI0axrf3fcO]{Elves},
-        @Compendium[pf1.races.cCepRrfH5SalFfT4]{half-elves},
-        @Compendium[pf1.races.efwHEwjvL9Z94MJI]{gnomes}, and
-        @Compendium[pf1.races.Hf31mrYb3uucNyLO]{halflings} receive a +2 racial
-        bonus on Perception checks. Creatures with the scent special quality
-        have a +8 bonus on Perception checks made to detect a scent. Creatures
-        with the tremorsense special quality have a +8 bonus on Perception
-        checks against creatures touching the ground and automatically make any
-        such checks within their range. For more on special qualities, see
-        Special Abilities.</p><p>A spellcaster with a hawk or owl familiar gains
-        a +3 bonus on Perception checks. If you have the
-        @Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, you get a bonus
-        on Perception checks (see Feats).</p><h1>Read
+        @UUID[Compendium.pf1.races.NgIhxRI0axrf3fcO]{Elves},
+        @UUID[Compendium.pf1.races.cCepRrfH5SalFfT4]{half-elves},
+        @UUID[Compendium.pf1.races.efwHEwjvL9Z94MJI]{gnomes}, and
+        @UUID[Compendium.pf1.races.Hf31mrYb3uucNyLO]{halflings} receive a +2
+        racial bonus on Perception checks. Creatures with the scent special
+        quality have a +8 bonus on Perception checks made to detect a scent.
+        Creatures with the tremorsense special quality have a +8 bonus on
+        Perception checks against creatures touching the ground and
+        automatically make any such checks within their range. For more on
+        special qualities, see Special Abilities.</p><p>A spellcaster with a
+        hawk or owl familiar gains a +3 bonus on Perception checks. If you have
+        the @UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, you
+        get a bonus on Perception checks (see Feats).</p><h1>Read
         Aura</h1><p><strong>Source</strong>
         @Source[PZO1132;pages=197]</p><p>Your psychic sensitivity allows you to
         read the psychic and magical auras of creatures and
@@ -2774,14 +2776,15 @@ pages:
         gives you a +2 circumstance bonus on all Perform checks that involve its
         use.</p><p><strong>Action:</strong> Varies. Trying to earn money by
         playing in public requires anywhere from an evening’s work to a full
-        day’s performance. The @Compendium[pf1.classes.6GjOjO6r3R06fLwE]{Bard}’s
-        special Perform-based abilities are described in that class’s
+        day’s performance. The
+        @UUID[Compendium.pf1.classes.6GjOjO6r3R06fLwE]{Bard}’s special
+        Perform-based abilities are described in that class’s
         description.</p><p><strong>Try Again:</strong> Yes. Retries are allowed,
         but they don’t negate previous failures, and an audience that has been
         unimpressed in the past is likely to be prejudiced against future
         performances. (Increase the DC by 2 for each previous
         failure.)</p><p><strong>Special:</strong> A
-        @Compendium[pf1.classes.6GjOjO6r3R06fLwE]{Bard} must have ranks in
+        @UUID[Compendium.pf1.classes.6GjOjO6r3R06fLwE]{Bard} must have ranks in
         specific Perform categories to use some of his Bardic Performance
         abilities.</p><h1>Skill Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=85]</p><p>With sufficient ranks in Perform, you
@@ -2851,7 +2854,7 @@ pages:
         retried.</p><p><strong>Untrained:</strong> Untrained laborers and
         assistants (that is, characters without any ranks in Profession) earn an
         average of 1 silver piece per day.</p><p><strong>Special:</strong> A
-        @Compendium[pf1.races.efwHEwjvL9Z94MJI]{Gnome} gets a +2 bonus on a
+        @UUID[Compendium.pf1.races.efwHEwjvL9Z94MJI]{Gnome} gets a +2 bonus on a
         Craft or Profession skill of her
         choice.</p><h1>Herbalism</h1><p><strong>Source</strong>
         @Source[PZO1140;pages=152]</p><p>Herbs and useful plants and fungi
@@ -2992,15 +2995,15 @@ pages:
         free action, or no action at all, as noted
         above.</p><p><strong>Special:</strong> If you are riding bareback, you
         take a –5 penalty on Ride checks.</p><p>If you have the
-        @Compendium[pf1.feats.bqoIfsrF8BF1GC28]{Animal Affinity} feat, you get a
-        bonus on Ride checks.</p><p>If you use a military saddle you get a +2
-        circumstance bonus on Ride checks related to staying in the
+        @UUID[Compendium.pf1.feats.bqoIfsrF8BF1GC28]{Animal Affinity} feat, you
+        get a bonus on Ride checks.</p><p>If you use a military saddle you get a
+        +2 circumstance bonus on Ride checks related to staying in the
         saddle.</p><p>Ride is a prerequisite for
-        @Compendium[pf1.feats.rp9HV7wYcMb333si]{Mounted Archery},
-        @Compendium[pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat},
-        @Compendium[pf1.feats.liPAO5urMI9chctT]{Ride-By Attack},
-        @Compendium[pf1.feats.jKVhOxHu6VmUgFdp]{Spirited Charge}, and
-        @Compendium[pf1.feats.8mS9B8Uc8odklIpl]{Trample}.</p><h1>Skill
+        @UUID[Compendium.pf1.feats.rp9HV7wYcMb333si]{Mounted Archery},
+        @UUID[Compendium.pf1.feats.0spsP9ylE3goD3jc]{Mounted Combat},
+        @UUID[Compendium.pf1.feats.liPAO5urMI9chctT]{Ride-By Attack},
+        @UUID[Compendium.pf1.feats.jKVhOxHu6VmUgFdp]{Spirited Charge}, and
+        @UUID[Compendium.pf1.feats.8mS9B8Uc8odklIpl]{Trample}.</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Ride, you earn
         the following.</p><p><strong>5 Ranks:</strong> Your mount gains a +2
@@ -3049,7 +3052,7 @@ pages:
         trustworthy.</p><p><strong>Sense Enchantment:</strong> You can tell that
         someone’s behavior is being influenced by an enchantment effect even if
         that person isn’t aware of it. The usual DC is 25, but if the target is
-        dominated (see @Compendium[pf1.spells.q070n0zoq3zojpas]{Dominate
+        dominated (see @UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate
         Person}), the DC is only 15 because of the limited range of the target’s
         activities.</p><p><strong>Discern Secret Message:</strong> You may use
         Sense Motive to detect that a hidden message is being transmitted via
@@ -3070,8 +3073,8 @@ pages:
         check made against you.</p><p><strong>Special:</strong> A ranger gains a
         bonus on Sense Motive checks when using this skill against a favored
         enemy.</p><p>If you have the
-        @Compendium[pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, you get a bonus
-        on Sense Motive checks (see
+        @UUID[Compendium.pf1.feats.Q1cY8r0Pvb66pMG0]{Alertness} feat, you get a
+        bonus on Sense Motive checks (see
         Feats).</p><h1>Prognostication</h1><p><strong>Source</strong>
         @Source[PZO1132;pages=196]</p><p>You are skilled in means of folk
         divination. The most common methods are cartomancy (reading cards),
@@ -3097,7 +3100,7 @@ pages:
         alignment</td><td>15 + creature’s HD</td></tr><tr><td>Determine
         class</td><td>20 + creature’s HD</td></tr><tr><td>Determine level or
         HD</td><td>25 + creature’s HD</td></tr><tr><td>Determine fortune as
-        @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury} spell</td><td>25 +
+        @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} spell</td><td>25 +
         creature’s HD</td></tr></tbody></table><p><strong>Action:</strong>
         Reading a creature’s fortune requires 10 minutes of uninterrupted
         contemplation, and the subject creature must be
@@ -3167,27 +3170,27 @@ pages:
         check. The observer’s success doesn’t prevent you from performing the
         action, just from doing it unnoticed.</p><p>You can hide a small object
         (including a light weapon or an easily concealed ranged weapon, such as
-        a @Compendium[pf1.weapons-and-ammo.mCwwHo32SU7kjGyu]{dart},
-        @Compendium[pf1.weapons-and-ammo.cJV7OBm9KiF2WWiu]{sling}, or
-        @Compendium[pf1.weapons-and-ammo.BgTqaNqyS3tnLGAg]{hand crossbow}) on
-        your body. Your Sleight of Hand check is opposed by the
+        a @UUID[Compendium.pf1.weapons-and-ammo.mCwwHo32SU7kjGyu]{dart},
+        @UUID[Compendium.pf1.weapons-and-ammo.cJV7OBm9KiF2WWiu]{sling}, or
+        @UUID[Compendium.pf1.weapons-and-ammo.BgTqaNqyS3tnLGAg]{hand crossbow})
+        on your body. Your Sleight of Hand check is opposed by the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
         check of anyone observing you or of anyone frisking you. In the latter
         case, the searcher gains a +4 bonus on the
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
         check, since it’s generally easier to find such an object than to hide
-        it. A @Compendium[pf1.weapons-and-ammo.fOSuWwRSZLTrROch]{dagger} is
+        it. A @UUID[Compendium.pf1.weapons-and-ammo.fOSuWwRSZLTrROch]{dagger} is
         easier to hide than most light weapons, and grants you a +2 bonus on
         your Sleight of Hand check to conceal it. An extraordinarily small
         object, such as a coin,
-        @Compendium[pf1.weapons-and-ammo.42M7kFLkyccrj1uf]{shuriken}, or ring,
-        grants you a +4 bonus on your Sleight of Hand check to conceal it, and
-        heavy or baggy clothing (such as a cloak) grants you a +2 bonus on the
-        check.</p><p>Drawing a hidden weapon is a standard action and doesn’t
-        provoke an attack of opportunity.</p><p>If you try to take something
-        from a creature, you must make a DC 20 Sleight of Hand check. The
-        opponent makes a Perception check to detect the attempt, opposed by the
-        Sleight of Hand check result you achieved when you tried to grab the
+        @UUID[Compendium.pf1.weapons-and-ammo.42M7kFLkyccrj1uf]{shuriken}, or
+        ring, grants you a +4 bonus on your Sleight of Hand check to conceal it,
+        and heavy or baggy clothing (such as a cloak) grants you a +2 bonus on
+        the check.</p><p>Drawing a hidden weapon is a standard action and
+        doesn’t provoke an attack of opportunity.</p><p>If you try to take
+        something from a creature, you must make a DC 20 Sleight of Hand check.
+        The opponent makes a Perception check to detect the attempt, opposed by
+        the Sleight of Hand check result you achieved when you tried to grab the
         item. An opponent who succeeds on this check notices the attempt,
         regardless of whether you got the item. You cannot use this skill to
         take an object from another creature during combat if the creature is
@@ -3209,7 +3212,7 @@ pages:
         is simply a Dexterity check. Without actual training, you can’t succeed
         on any Sleight of Hand check with a DC higher than 10, except for hiding
         an object on your body.</p><p><strong>Special:</strong> If you have the
-        @Compendium[pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands} feat, you get a
+        @UUID[Compendium.pf1.feats.SMyexRzOm5PfjT5I]{Deft Hands} feat, you get a
         bonus on Sleight of Hand checks (see Feats).</p><h1>Palm
         Weapon</h1><p><strong>Source</strong> @Source[PZO9469;pages=9]</p><p>You
         can draw a light weapon without anyone
@@ -3251,9 +3254,9 @@ pages:
         knowledge and skill of the technical art of casting a spell or crafting
         a magic item comes into question. This skill is also used to identify
         the properties of magic items in your possession through the use of
-        spells such as @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic}
-        and @Compendium[pf1.spells.llxrra87kbofmyhl]{Identify}. The DC of this
-        check varies depending upon the task at
+        spells such as @UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{Detect
+        Magic} and @UUID[Compendium.pf1.spells.llxrra87kbofmyhl]{Identify}. The
+        DC of this check varies depending upon the task at
         hand.</p><p><strong>Action:</strong> Identifying a spell as it is being
         cast requires no action, but you must be able to clearly see the spell
         as it is being cast, and this incurs the same penalties as a Perception
@@ -3269,18 +3272,18 @@ pages:
         spellbook or scroll, you must wait at least 1 week before you can try
         again. If you fail to prepare a spell from a borrowed spellbook, you
         cannot try again until the next day. When using
-        @Compendium[pf1.spells.uqh87jz757r2cb7r]{Detect Magic} or identify to
-        learn the properties of magic items, you can only attempt to ascertain
-        the properties of an individual item once per day. Additional attempts
-        reveal the same results.</p><p><strong>Special:</strong> If you are a
-        specialist wizard, you get a +2 bonus on Spellcraft checks made to
+        @UUID[Compendium.pf1.spells.uqh87jz757r2cb7r]{Detect Magic} or identify
+        to learn the properties of magic items, you can only attempt to
+        ascertain the properties of an individual item once per day. Additional
+        attempts reveal the same results.</p><p><strong>Special:</strong> If you
+        are a specialist wizard, you get a +2 bonus on Spellcraft checks made to
         identify, learn, and prepare spells from your chosen school. Similarly,
         you take a –5 penalty on similar checks made concerning spells from your
         opposition schools.</p><p>An
-        @Compendium[pf1.races.NgIhxRI0axrf3fcO]{Elf} gets a +2 racial bonus on
-        Spellcraft checks to identify the properties of magic items.</p><p>If
-        you have the @Compendium[pf1.feats.CLSsMyNmdcNAOUKC]{Magical Aptitude}
-        feat, you gain a bonus on Spellcraft checks (see
+        @UUID[Compendium.pf1.races.NgIhxRI0axrf3fcO]{Elf} gets a +2 racial bonus
+        on Spellcraft checks to identify the properties of magic items.</p><p>If
+        you have the @UUID[Compendium.pf1.feats.CLSsMyNmdcNAOUKC]{Magical
+        Aptitude} feat, you gain a bonus on Spellcraft checks (see
         Feats).</p><table><thead><tr><td>Task</td><td>Spellcraft
         DC</td></tr></thead><tbody><tr><td>Identify a spell as it is being
         cast</td><td>15 + spell level</td></tr><tr><td>Learn a spell from a
@@ -3304,7 +3307,7 @@ pages:
         ammunition provide suitable material to create one new piece of
         ammunition using the normal crafting
         rules.</p><p><strong>Potions:</strong> If you have the
-        @Compendium[pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion} feat, you can
+        @UUID[Compendium.pf1.feats.nNVFVFRBCT4O2ab9]{Brew Potion} feat, you can
         combine natural catalysts with a potion to salvage it and create a
         different potion of a lower spell level. Salvaging a potion requires raw
         magic item materials (these can be salvaged from existing items, as
@@ -3436,8 +3439,8 @@ pages:
         action.</p><p><strong>Special:</strong> If you are invisible, you gain a
         +40 bonus on Stealth checks if you are immobile, or a +20 bonus on
         Stealth checks if you’re moving.</p><p>If you have the
-        @Compendium[pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you get a bonus
-        on Stealth checks (see Feats).</p><h1>Skill
+        @UUID[Compendium.pf1.feats.f5FPqAYWlKj3zCIY]{Stealthy} feat, you get a
+        bonus on Stealth checks (see Feats).</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=86]</p><p>With sufficient ranks in Stealth, you
         earn the following.</p><p><strong>5 Ranks:</strong> Reduce the Stealth
@@ -3546,14 +3549,14 @@ pages:
         relation to yourself.</p><p>A ranger gains a bonus on Survival checks
         when using this skill to find or follow the tracks of a favored
         enemy.</p><p>If you have the
-        @Compendium[pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient} feat, you get a
-        bonus on Survival checks (see Feats).</p><h1>Building Makeshift Tools
-        and Structures</h1><p><strong>Source</strong>
+        @UUID[Compendium.pf1.feats.8VZQJOyAXbXghxd7]{Self-Sufficient} feat, you
+        get a bonus on Survival checks (see Feats).</p><h1>Building Makeshift
+        Tools and Structures</h1><p><strong>Source</strong>
         @Source[PZO9456;pages=8]</p><p>With a successful DC 15 Survival check
         and 1 hour of work, you can build the following temporary tools and
         structures from natural materials using a
-        @Compendium[pf1.weapons-and-ammo.F9GR4mUpehjkNdMj]{handaxe},
-        @Compendium[pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri}, utility
+        @UUID[Compendium.pf1.weapons-and-ammo.F9GR4mUpehjkNdMj]{handaxe},
+        @UUID[Compendium.pf1.weapons-and-ammo.Uw42p33QKEUhlSMi]{kukri}, utility
         knife, or similar item (including anything that can be used as a shovel,
         if building a snow cave). Without a proper tool, you have to use
         improvised tools (imposing a –2 penalty on the Survival check).
@@ -3576,8 +3579,8 @@ pages:
         temperature in an inhabited snow cave generally remains around 32º F
         regardless of outside temperature. A lit candle further increases the
         temperature by 10º F.</p><p><strong>Torch:</strong> A makeshift
-        @Compendium[pf1.items.snfogneawzopfzzl]{torch} burns for 1d6 × 5 minutes
-        and has the fragile quality if used as an improvised
+        @UUID[Compendium.pf1.items.snfogneawzopfzzl]{torch} burns for 1d6 × 5
+        minutes and has the fragile quality if used as an improvised
         weapon.</p><h1>Dowsing</h1><p><strong>Source</strong>
         @Source[PZO1132;pages=195]</p><p>You channel mysterious forces in the
         nearby environment to locate hidden
@@ -3688,12 +3691,13 @@ pages:
         @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF]{Spellcraft}
         check to repair an object or to craft an improvised tool with foraged
         supplies always fails on a natural 1.</p><p><strong>Weapons:</strong>
-        Functional @Compendium[pf1.weapons-and-ammo.vu3N4zCRDTUJ5FW4]{clubs} and
-        @Compendium[pf1.weapons-and-ammo.6eAg4BT0RM8tfyUN]{quarterstaves} can be
-        foraged with 10 minutes of foraging in any area with trees or wood; in
-        other regions, clubs and quarterstaves require 1d4 hours of searching
-        and function as improvised weapons. At the GM’s discretion, other
-        improvised weapons can be foraged.</p><h1>Harvesting
+        Functional
+        @UUID[Compendium.pf1.weapons-and-ammo.vu3N4zCRDTUJ5FW4]{clubs} and
+        @UUID[Compendium.pf1.weapons-and-ammo.6eAg4BT0RM8tfyUN]{quarterstaves}
+        can be foraged with 10 minutes of foraging in any area with trees or
+        wood; in other regions, clubs and quarterstaves require 1d4 hours of
+        searching and function as improvised weapons. At the GM’s discretion,
+        other improvised weapons can be foraged.</p><h1>Harvesting
         Poison</h1><p><strong>Source</strong>
         @Source[PZO1140;pages=142]</p><p>While some think of poison as an
         assassin’s tool, the herbalists and naturalists of the world know that
@@ -3733,12 +3737,12 @@ pages:
         @Source[PZO1140;pages=142]</p><p>Some hazards, such as poison oak and
         spider vines, feature poisons that can be harvested by those who know
         how to do so. This process requires 1 hour and an
-        @Compendium[pf1.items.vsanawzysjtywomw]{alchemist's lab} or
-        @Compendium[pf1.items.xkunfssqoyoupryi]{alchemy crafting kit}. If the
-        harvester succeeds at a Survival check (DC = 15 + the hazard’s CR), she
-        collects 1 dose of poison. Harvesting poison from a hazard in this way
-        requires getting close enough to it to touch it, which may expose the
-        harvester to the hazard’s effects.</p><h1>Making a
+        @UUID[Compendium.pf1.items.vsanawzysjtywomw]{alchemist's lab} or
+        @UUID[Compendium.pf1.items.xkunfssqoyoupryi]{alchemy crafting kit}. If
+        the harvester succeeds at a Survival check (DC = 15 + the hazard’s CR),
+        she collects 1 dose of poison. Harvesting poison from a hazard in this
+        way requires getting close enough to it to touch it, which may expose
+        the harvester to the hazard’s effects.</p><h1>Making a
         Fire</h1><p><strong>Source</strong> @Source[PZO9456;pages=8]</p><p>It is
         possible to make a fire even without flint and steel or other
         fire-making tools. Finding suitable materials to start a fire requires
@@ -3838,8 +3842,8 @@ pages:
         choose to take 10 on a Swim check, even if distracted or endangered when
         swimming. Such a creature can use the run action while swimming,
         provided that it swims in a straight line.</p><p>If you have the
-        @Compendium[pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a bonus
-        on Swim checks (see Feats).</p><h1>Skill
+        @UUID[Compendium.pf1.feats.rMR6ahXEfYqASE7D]{Athletic} feat, you get a
+        bonus on Swim checks (see Feats).</p><h1>Skill
         Unlock</h1><p><strong>Source</strong>
         @Source[PZO1131;pages=87]</p><p>With sufficient ranks in Swim, you earn
         the following.</p><p><strong>5 Ranks:</strong> You gain a swim speed of
@@ -3908,43 +3912,44 @@ pages:
         Deciphering a written spell requires 1 minute of
         concentration.</p><p><strong>Emulate an Ability Score:</strong> To cast
         a spell from a scroll, you need a high score in the appropriate ability
-        (Intelligence for @Compendium[pf1.classes.0c4lYDywj6bQ0i8r]{wizard}
+        (Intelligence for @UUID[Compendium.pf1.classes.0c4lYDywj6bQ0i8r]{wizard}
         spells, Wisdom for divine spells, or Charisma for
-        @Compendium[pf1.classes.AoWSbnuTSGIxmv61]{sorcerer} or
-        @Compendium[pf1.classes.6GjOjO6r3R06fLwE]{bard} spells). Your effective
-        ability score (appropriate to the class you’re emulating when you try to
-        cast the spell from the scroll) is your Use Magic Device check result
-        minus 15. If you already have a high enough score in the appropriate
-        ability, you don’t need to make this check.</p><p><strong>Emulate an
-        Alignment:</strong> Some magic items have positive or negative effects
-        based on the user’s alignment. Use Magic Device lets you use these items
-        as if you were of an alignment of your choice. You can emulate only one
-        alignment at a time.</p><p><strong>Emulate a Class Feature:</strong>
-        Sometimes you need to use a class feature to activate a magic item. In
-        this case, your effective level in the emulated class equals your Use
-        Magic Device check result minus 20. This skill does not let you actually
-        use the class feature of another class. It just lets you activate items
-        as if you had that class feature. If the class whose feature you are
-        emulating has an alignment requirement, you must meet it, either
-        honestly or by emulating an appropriate alignment with a separate Use
-        Magic Device check (see above).</p><p><strong>Emulate a Race:</strong>
-        Some magic items work only for members of certain races, or work better
-        for members of those races. You can use such an item as if you were a
-        member of a race of your choice. You can emulate only one race at a
-        time.</p><p><strong>Use a Scroll:</strong> Normally, to cast a spell
-        from a scroll, you must have the scroll’s spell on your class spell
-        list. Use Magic Device allows you to use a scroll as if you had a
-        particular spell on your class spell list. The DC is equal to 20 + the
-        caster level of the spell you are trying to cast from the scroll. In
-        addition, casting a spell from a scroll requires a minimum score (10 +
-        spell level) in the appropriate ability. If you don’t have a sufficient
-        score in that ability, you must emulate the ability score with a
-        separate Use Magic Device check.</p><p>This use of the skill also
-        applies to other spell completion magic items.</p><p><strong>Use a Wand,
-        Staff, or Other Spell Trigger Item:</strong> Normally, to use a wand,
-        you must have the wand’s spell on your class spell list. This use of the
-        skill allows you to use a wand as if you had a particular spell on your
-        class spell list. Failing the roll does not expend a
+        @UUID[Compendium.pf1.classes.AoWSbnuTSGIxmv61]{sorcerer} or
+        @UUID[Compendium.pf1.classes.6GjOjO6r3R06fLwE]{bard} spells). Your
+        effective ability score (appropriate to the class you’re emulating when
+        you try to cast the spell from the scroll) is your Use Magic Device
+        check result minus 15. If you already have a high enough score in the
+        appropriate ability, you don’t need to make this
+        check.</p><p><strong>Emulate an Alignment:</strong> Some magic items
+        have positive or negative effects based on the user’s alignment. Use
+        Magic Device lets you use these items as if you were of an alignment of
+        your choice. You can emulate only one alignment at a
+        time.</p><p><strong>Emulate a Class Feature:</strong> Sometimes you need
+        to use a class feature to activate a magic item. In this case, your
+        effective level in the emulated class equals your Use Magic Device check
+        result minus 20. This skill does not let you actually use the class
+        feature of another class. It just lets you activate items as if you had
+        that class feature. If the class whose feature you are emulating has an
+        alignment requirement, you must meet it, either honestly or by emulating
+        an appropriate alignment with a separate Use Magic Device check (see
+        above).</p><p><strong>Emulate a Race:</strong> Some magic items work
+        only for members of certain races, or work better for members of those
+        races. You can use such an item as if you were a member of a race of
+        your choice. You can emulate only one race at a time.</p><p><strong>Use
+        a Scroll:</strong> Normally, to cast a spell from a scroll, you must
+        have the scroll’s spell on your class spell list. Use Magic Device
+        allows you to use a scroll as if you had a particular spell on your
+        class spell list. The DC is equal to 20 + the caster level of the spell
+        you are trying to cast from the scroll. In addition, casting a spell
+        from a scroll requires a minimum score (10 + spell level) in the
+        appropriate ability. If you don’t have a sufficient score in that
+        ability, you must emulate the ability score with a separate Use Magic
+        Device check.</p><p>This use of the skill also applies to other spell
+        completion magic items.</p><p><strong>Use a Wand, Staff, or Other Spell
+        Trigger Item:</strong> Normally, to use a wand, you must have the wand’s
+        spell on your class spell list. This use of the skill allows you to use
+        a wand as if you had a particular spell on your class spell list.
+        Failing the roll does not expend a
         charge.</p><p><strong>Action:</strong> None. The Use Magic Device check
         is made as part of the action (if any) required to activate the magic
         item.</p><p><strong>Try Again:</strong> Yes, but if you ever roll a
@@ -3953,8 +3958,8 @@ pages:
         hours.</p><p><strong>Special:</strong> You cannot take 10 with this
         skill. You can’t aid another on Use Magic Device checks. Only the user
         of the item may attempt such a check.</p><p>If you have the
-        @Compendium[pf1.feats.CLSsMyNmdcNAOUKC]{Magical Aptitude} feat, you gain
-        a bonus on Use Magic Device checks (see Feats).</p><h1>Intentional
+        @UUID[Compendium.pf1.feats.CLSsMyNmdcNAOUKC]{Magical Aptitude} feat, you
+        gain a bonus on Use Magic Device checks (see Feats).</p><h1>Intentional
         Mishap</h1><p><strong>Source</strong> @Source[PZO9469;pages=8]</p><p>You
         can intentionally cause a magic item to produce a
         mishap.</p><p><strong>Check:</strong> You can cause a magic item to have

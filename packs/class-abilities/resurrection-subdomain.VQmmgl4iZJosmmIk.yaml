@@ -10,12 +10,18 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
+    value: >-
       <p><b>Replacement Domain Spells:</b></p>
+
       <ul>
-      <li>5th—@Compendium[pf1.spells.c5anior2ysy6s2xy]{Raise Dead}</li>
-      <li>7th—@Compendium[pf1.spells.thh46ghi51lrl3cl]{Resurrection}</li>
-      <li>9th—@Compendium[pf1.spells.mxqi375ya2rka7cp]{True Resurrection}</li>
+
+      <li>5th—@UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]{Raise Dead}</li>
+
+      <li>7th—@UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{Resurrection}</li>
+
+      <li>9th—@UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]{True
+      Resurrection}</li>
+
       </ul>
   subType: classFeat
 type: feat

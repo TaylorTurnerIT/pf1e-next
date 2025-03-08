@@ -13,9 +13,9 @@ system:
     value: |-
       <p><b>Replacement Domain Spells:</b></p>
       <ul>
-      <li>2nd—@Compendium[pf1.spells.8w67l6dzzsi6oz5f]{Create Pit}</li>
-      <li>3rd—@Compendium[pf1.spells.55yke7az6gco0tyn]{Spiked Pit}</li>
-      <li>6th—@Compendium[pf1.spells.4osvw3l6mq9unkec]{Hungry Pit}</li>
+      <li>2nd—@UUID[Compendium.pf1.spells.8w67l6dzzsi6oz5f]{Create Pit}</li>
+      <li>3rd—@UUID[Compendium.pf1.spells.55yke7az6gco0tyn]{Spiked Pit}</li>
+      <li>6th—@UUID[Compendium.pf1.spells.4osvw3l6mq9unkec]{Hungry Pit}</li>
       </ul>
   subType: classFeat
 type: feat

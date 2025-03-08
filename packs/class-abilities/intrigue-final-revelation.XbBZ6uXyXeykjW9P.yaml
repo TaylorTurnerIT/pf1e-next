@@ -11,10 +11,10 @@ system:
   description:
     value: >-
       <p>Upon reaching 20th level, you become a master of intrigue. You can
-      apply @Compendium[pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell} or
-      @Compendium[pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell} to any spell you cast
-      without increasing the level or casting time. You do not need to possess
-      these feats to use this ability.</p>
+      apply @UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell} or
+      @UUID[Compendium.pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell} to any spell you
+      cast without increasing the level or casting time. You do not need to
+      possess these feats to use this ability.</p>
   sources:
     - id: PZO1134
       pages: '69'

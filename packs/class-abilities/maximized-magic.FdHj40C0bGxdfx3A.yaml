@@ -19,8 +19,8 @@ system:
   description:
     value: >-
       <p>The magus can cast one spell per day as if it were modified by the
-      @Compendium[pf1.feats.J1yi4hFKYdXqZE3h]{Maximize Spell} feat. This does
-      not increase the casting time or the level of the spell.</p>
+      @UUID[Compendium.pf1.feats.J1yi4hFKYdXqZE3h]{Maximize Spell} feat. This
+      does not increase the casting time or the level of the spell.</p>
 
       <p>The magus must be at least 12th level before selecting this magus
       arcana.</p>

@@ -20,9 +20,9 @@ system:
       score, all excess damage remains with the summoner. Effects that cause
       death but don't deal damage are unaffected by this ability. This ability
       does not affect spells such as
-      @Compendium[pf1.spells.t8ei2mrmqg7252vw]{baleful polymorph},
-      @Compendium[pf1.spells.361rc74674l3zt9a]{flesh to stone},
-      @Compendium[pf1.spells.esia6azb5g68tfs7]{imprisonment}, or other spells
-      that don't deal damage.</p>
+      @UUID[Compendium.pf1.spells.t8ei2mrmqg7252vw]{baleful polymorph},
+      @UUID[Compendium.pf1.spells.361rc74674l3zt9a]{flesh to stone},
+      @UUID[Compendium.pf1.spells.esia6azb5g68tfs7]{imprisonment}, or other
+      spells that don't deal damage.</p>
   subType: classFeat
 type: feat

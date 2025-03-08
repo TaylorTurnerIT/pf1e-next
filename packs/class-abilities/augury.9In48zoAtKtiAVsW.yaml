@@ -25,7 +25,7 @@ system:
   description:
     value: >-
       <p>Once per day, you can use
-      @Compendium[pf1.spells.d1wxnax51cecplm4]{Augury} as a spell-like
+      @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} as a spell-like
       ability.</p>
   subType: classFeat
   tag: classFeat_augury

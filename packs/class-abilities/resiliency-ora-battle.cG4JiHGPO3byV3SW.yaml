@@ -14,8 +14,8 @@ system:
       <p>You are not disabled and you do not gain the staggered condition if you
       are reduced to exactly 0 hit points.</p>
 
-      <p>At 7th level, you gain @Compendium[pf1.feats.O0e0UCim27GPKFuW]{Diehard}
-      as a bonus feat.</p>
+      <p>At 7th level, you gain
+      @UUID[Compendium.pf1.feats.O0e0UCim27GPKFuW]{Diehard} as a bonus feat.</p>
 
       <p>At 11th level, you do not lose a hit point when you take a standard
       action while disabled. You do not need to meet the prerequisite to receive

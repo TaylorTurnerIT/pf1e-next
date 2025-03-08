@@ -32,12 +32,12 @@ system:
   description:
     value: >-
       <p>This spell functions like
-      @Compendium[pf1.spells.s0uh1psyg0cfd9e6]{Hostile Juxtaposition}, except
-      you can target one creature for every four caster levels you have or you
-      can target a single creature that is larger than you are. You can switch
-      places with each target only once while the effect lasts. Once you have
-      used it to teleport and switch places with each affected target, the spell
-      is discharged.</p>
+      @UUID[Compendium.pf1.spells.s0uh1psyg0cfd9e6]{Hostile Juxtaposition},
+      except you can target one creature for every four caster levels you have
+      or you can target a single creature that is larger than you are. You can
+      switch places with each target only once while the effect lasts. Once you
+      have used it to teleport and switch places with each affected target, the
+      spell is discharged.</p>
   learnedAt:
     class:
       arcanist: 7
