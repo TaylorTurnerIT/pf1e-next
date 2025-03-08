@@ -47,10 +47,10 @@ export class TextFilter extends baseFilter.BaseFilter {
 
   /** @inheritdoc */
   reset() {
-    this.choices.forEach((choice) => {
+    for (const choice of this.choices) {
       choice.value = null;
       choice.active = false;
-    });
+    }
   }
 
   /** @inheritDoc */

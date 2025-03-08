@@ -23,7 +23,9 @@ export class CreatureSubTypeFilter extends CheckboxFilter {
     // Merge standard config choices with custom choices
     const choices = this.choices;
     const configChoices = this.constructor.getChoicesFromConfig(pf1.config.creatureSubtypes);
-    configChoices.forEach((choice) => choices.set(choice.key, choice));
+    for (const choice of configChoices) {
+      choices.set(choice.key, choice);
+    }
     this.choices = choices;
   }
 }

@@ -17,13 +17,15 @@ export class SpellSubschoolFilter extends CheckboxFilter {
   static type = "spell";
 
   /** @inheritDoc */
-  async prepareChoices() {
-    await super.prepareChoices();
+  prepareChoices() {
+    super.prepareChoices();
     const choices = this.choices;
 
-    // this changes the value (the UI visible choice) to the translation from the config for pre-defined descriptors
+    // Merge standard config choices with custom choices
     const configChoices = this.constructor.getChoicesFromConfig(pf1.config.spellSubschools);
-    configChoices.forEach((choice) => choices.set(choice.key, choice));
+    for (const choice of configChoices) {
+      choices.set(choice.key, choice);
+    }
     this.choices = choices;
   }
 }
@@ -36,13 +38,13 @@ export class SpellDescriptorFilter extends CheckboxFilter {
   /** @inheritDoc */
   async prepareChoices() {
     await super.prepareChoices();
-    const choices = this.choices;
 
-    // this changes the value (the UI visible choice) to the translation from the config for pre-defined descriptors
+    // Merge standard config choices with custom choices
+    const choices = this.choices;
     const configChoices = this.constructor.getChoicesFromConfig(pf1.config.spellDescriptors);
-    configChoices.forEach((choice) => {
+    for (const choice of configChoices) {
       choices.set(choice.key, choice);
-    });
+    }
     this.choices = choices;
   }
 }
@@ -98,9 +100,9 @@ export class SpellLevelFilter extends CheckboxFilter {
   /** @override */
   prepareChoices() {
     const choices = this.constructor.getChoicesFromConfig(pf1.config.spellLevels);
-    choices.forEach((choice) => {
-      choice.key = Number(choice.key);
-    });
+    for (const choice of choices) {
+      choice.key = Number(choice.key); // Convert string to number
+    }
     this.choices = choices;
   }
 
