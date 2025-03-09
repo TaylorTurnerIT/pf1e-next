@@ -2,7 +2,6 @@
   .window-content {
     input[type="checkbox"] {
       // TODO: replace --pf1-v2-checkbox-background with --checkbox-background-color
-
       &::before {
         color: var(--pf1-v2-checkbox-background);
         font-weight: normal;
@@ -59,10 +58,14 @@
       background: var(--pf1-v2-background-input);
       border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-input);
       border-radius: var(--pf1-v2-border-radius);
+
       color: var(--pf1-v2-text);
+      &:placeholder {
+        color: var(--pf1-v2-text-muted);
+      }
       outline: unset;
 
-      &:is(:active, :focus) {
+      &:is(:active, :focus):not(:disabled,:read-only) {
         box-shadow: unset;
         border-color: var(--pf1-v2-border-primary);
         outline: var(--pf1-v2-border-width) solid var(--pf1-v2-border-primary);

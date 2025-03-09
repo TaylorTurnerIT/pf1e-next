@@ -1,32 +1,34 @@
-<form autocomplete="off" data-tooltip-class="pf1">
+<div data-tooltip-class="pf1">
   <header>
-    <nav class="tabs" data-group="sources">
+    <nav class="sheet-tabs tabs" aria-role="{{localize 'SHEETS.FormNavLabel'}}">
       {{#each @root.sources}}
-      <div class="nav-entry source {{#if stub}} stub{{/if}}" data-group="sources" data-tab="source-{{@key}}" data-index="{{@key}}">
-        <span class='name'>
-          {{#if registry}}
-          {{registry.name}}
-          {{else}}
-          {{#if title}}{{title}}{{else}}{{localize "PF1.ContentSource.NewEntry"}}{{/if}}
+      <div class="nav-entry-bar">
+        <a class="nav-entry source draggable {{cssClass}}" data-action="tab" data-group="source" data-tab="source-{{@key}}" data-index="{{@key}}">
+          <label class='name'>
+            {{#if registry}}
+            {{registry.name}}
+            {{else}}
+            {{#if title}}{{title}}{{else}}{{localize "PF1.ContentSource.NewEntry"}}{{/if}}
+            {{/if}}
+          </label>
+          {{#unless stub}}
+          {{#if @root.editable}}
+          <a class="control" data-action="delete" data-index="{{@key}}" data-tooltip="PF1.ContentSource.DelEntry">
+            <i class="fa-solid fa-trash-can fa-fw" inert></i>
+          </a>
           {{/if}}
-        </span>
-        {{#unless stub}}
-        {{#if @root.editable}}
-        <a class="control" data-action="delete" data-index="{{@key}}" data-tooltip="PF1.ContentSource.DelEntry">
-          <i class="fa-solid fa-trash-can" inert></i>
+          {{/unless}}
         </a>
-        {{/if}}
-        {{/unless}}
       </div>
       {{/each}}
-    </nav>
 
-    <a class="control {{#unless canAdd}}disabled{{/unless}}" data-action="add" data-tooltip="PF1.ContentSource.AddEntry"><i class="fa-solid fa-plus" inert></i></a>
+      <a class="control {{#unless canAdd}}disabled{{/unless}}" data-action="add" data-tooltip="PF1.ContentSource.AddEntry"><i class="fa-solid fa-plus fa-fw" inert></i></a>
+    </nav>
   </header>
 
-  <section data-group="sources" class="content">
+  <section data-group="source" class="content">
     {{#each @root.sources}}
-    <div class="tab source" data-tab="source-{{@key}}" data-group="sources">
+    <div class="tab source {{cssClass}}" data-tab="source-{{@key}}" data-group="source">
       <div class="form-group">
         <label>{{localize "PF1.ContentSource.Info.Title"}}</label>
         <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
@@ -57,7 +59,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ContentSource.Info.ID"}}</label>
         <div class="form-fields">
-          <input name="system.sources.{{@key}}.id" type="text" value="{{id}}" placeholder="{{localize "PF1.ContentSource.Info.IDHint"}}" list="{{@root.uuid}}-content-sources">
+          <input name="system.sources.{{@key}}.id" type="text" value="{{id}}" placeholder="{{localize "PF1.ContentSource.Info.IDHint"}}" list="{{@root.uniqueId}}-content-sources">
         </div>
       </div>
       <div class="form-group">
@@ -93,9 +95,9 @@
     {{/each}}
   </section>
 
-  <datalist id="{{@root.uuid}}-content-sources">
+  <datalist id="{{@root.uniqueId}}-content-sources">
     {{#each @root.registry}}
     <option value="{{id}}">{{name}}{{#if abbr}} ({{abbr}}){{/if}}</option>
     {{/each}}
   </datalist>
-</form>
+</div>

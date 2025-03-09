@@ -1,11 +1,20 @@
-.pf1.sheet.content-source-editor {
-  min-width: 320px;
+form.application.pf1-v2.sheet.content-source-editor {
+  min-width: 580px;
+  min-height: 380px;
 
-  form {
+  .window-content {
+    > div {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem; // TODO: Match gap elsewhere
+    }
+
     header {
       display: flex;
       flex-flow: row nowrap;
       gap: 0.3em;
+
+      align-items: center;
 
       nav {
         flex: 1;
@@ -15,40 +24,64 @@
 
         cursor: pointer;
 
+        &.sheet-tabs {
+          border-top: none;
+        }
+
+        > .nav-entry-bar {
+          flex: 1;
+          display: flex;
+          flex-flow: row nowrap;
+        }
+
+        a {
+          padding: 0 0.3rem;
+        }
+
         .nav-entry {
           flex: 1;
           white-space: nowrap;
 
-          padding: 0 0.3em;
-
-          font-size: var(--font-size-16);
+          font-size: var(--font-size-18);
           line-height: 1.5;
 
           border-radius: 0.5em 0.5em 0 0;
 
           &.source {
-            background-color: var(--pf1-bg-dark-0);
+            //background-color: var(--pf1-source-nav-bg);
+            font-family: var(--font-primary);
             text-align: center;
             font-weight: bold;
 
             &.active {
-              background-color: var(--pf1-bg-dark-1);
+              //background-color: var(--pf1-source-nav-active-bg);
             }
           }
+        }
 
-          > a {
-            &.control {
-              flex: 0 fit-content;
-            }
+        .nav-entry-bar:hover {
+          a.nav-entry:not(.active) {
+            background-color: var(--pf1-v2-background-fade-10);
+          }
+        }
+
+        a.control {
+          pointer-events: all;
+          flex: 0 fit-content;
+
+          &:hover {
+            text-shadow: 0 0 10px red;
           }
         }
       }
 
       a.control {
+        flex: 0;
         pointer-events: visible; // Undo Foundry disabling events under nav tabs
 
         &.disabled {
-          pointer-events: none;
+          //pointer-events: none;
+          cursor: initial;
           opacity: 0.6;
         }
 
@@ -68,12 +101,14 @@
     }
 
     :is(input, select) {
-      border: 1px solid var(--pf1-tan);
-      background: rgba(0, 0, 0, 0.05);
-      color: var(--color-text-dark-primary);
+      border: 1px solid var(--pf1-source-border);
 
-      &:read-only {
-        border: 1px solid var(--color-border-light-secondary);
+      &:not(:placeholder) {
+        color: var(--pf1-source-text);
+      }
+
+      &:is(:read-only, :disabled) {
+        border: 1px solid var(--pf1-source-border-inactive);
 
         box-shadow: unset; // Remove Foundry styling
       }
@@ -81,6 +116,11 @@
 
     .abbr {
       flex: 0 3em;
+      min-width: fit-content;
+    }
+
+    .tab {
+      gap: 1px; // Undo standard form's massive gap
     }
   }
 }
@@ -89,5 +129,31 @@
 #tooltip.pf1.source {
   p:last-child {
     margin-bottom: 0;
+  }
+}
+
+form.application.pf1-v2.sheet.content-source-editor {
+  .theme-dark &,
+  &.themed.theme-dark {
+    //--pf1-source-nav-bg: yellow;
+    //--pf1-source-nav-active-bg: orange;
+
+    --pf1-source-text: var(--pf1-v2-text);
+
+    --pf1-source-border: var(--pf1-tan);
+    --pf1-source-border-inactive: var(--color-border-dark-4);
+  }
+}
+
+form.application.pf1-v2.sheet.content-source-editor {
+  .theme-light &,
+  &.themed.theme-light {
+    --pf1-source-nav-bg: var(--pf1-bg-dark-0);
+    --pf1-source-nav-active-bg: var(--pf1-bg-dark-1);
+
+    --pf1-source-text: var(--pf1-v2-text);
+
+    --pf1-source-border: var(--pf1-tan);
+    --pf1-source-border-inactive: var(--color-border-light-secondary);
   }
 }

@@ -1,4 +1,38 @@
-export class ContentSourceEditor extends DocumentSheet {
+import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
+const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+export class ContentSourceEditor extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1-v2", "content-source-editor", "standard-form"],
+    dragDrop: [{ dragSelector: "nav.tabs .source", dropSelector: null }],
+    position: {
+      width: 600,
+      height: "auto",
+    },
+    window: {
+      resizable: true,
+      icon: "fa-solid fa-bookmark",
+    },
+    form: {
+      handler: this._onFormSubmit,
+      submitOnChange: true,
+      submitOnClose: true,
+      closeOnSubmit: false,
+    },
+    sheetConfig: false,
+    actions: {
+      add: this._onAddSource,
+      delete: this._onDeleteSource,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/apps/content-source-editor.hbs",
+      templates: ["systems/pf1/templates/apps/content-source-editor.hbs", "templates/generic/tab-navigation.hbs"],
+    },
+  };
+
   get title() {
     const label = game.i18n.format("PF1.ContentSource.Title", { name: this.document.name });
     const actor = this.document.actor;
@@ -6,39 +40,27 @@ export class ContentSourceEditor extends DocumentSheet {
     return label;
   }
 
-  get template() {
-    return "systems/pf1/templates/apps/content-source-editor.hbs";
+  /** @override */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+
+    // Remove import document button
+    this.window.header.querySelector("[data-action='importDocument']")?.remove();
+
+    return frame;
   }
 
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      tabs: [
-        {
-          contentSelector: "section.content",
-          navSelector: "nav.tabs",
-          group: "sources",
-        },
-      ],
-      dragDrop: [{ dragSelector: "nav.tabs .source", dropSelector: null }],
-      width: 540,
-      height: "auto",
-      resizable: true,
-      submitOnChange: true,
-      submitOnClose: true,
-      closeOnSubmit: false,
-      sheetConfig: false,
-      classes: [...options.classes, "pf1", "content-source-editor"],
-    };
-  }
+  tabGroups = { source: "source-0" };
 
   /**
    * @internal
    * @override
    * @returns {object}
    */
-  getData() {
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    if (partId !== "form") return context;
+
     let canAdd = true;
 
     let sources = this.document.system.sources ?? [];
@@ -47,27 +69,37 @@ export class ContentSourceEditor extends DocumentSheet {
     if (sources.some((src) => Object.keys(src).length === 0)) canAdd = false;
 
     // Shallow clone sources for extra data
-    sources = sources.map((src) => {
+    sources = sources.map((src, i) => {
+      const id = `source-${i}`;
       const registry = pf1.registry.sources.get(src.id);
+      const active = this.tabGroups.source === id;
       return {
         ...src,
         registry,
+        active,
+        cssClass: active ? "active" : "",
       };
     });
 
     // Add default entry for editing when no entries exist
     if (sources.length === 0) {
-      sources.push({ stub: true });
+      sources.push({ stub: true, cssClass: "stub active", active: true });
       canAdd = false;
     }
+    // Force first tab active if none are
+    else if (!sources.some((t) => t.active)) {
+      sources[0].active = true;
+      sources[0].cssClass = "active";
+    }
 
-    return {
-      editable: this.isEditable,
-      sources,
-      registry: pf1.registry.sources,
-      uuid: this.document.uuid,
-      canAdd,
-    };
+    context.editable = this.isEditable;
+    context.sources = sources;
+    context.registry = pf1.registry.sources;
+    context.uuid = this.document.uuid;
+    context.canAdd = canAdd;
+    context.uniqueId = context.uuid.replaceAll(".", "-");
+
+    return context;
   }
 
   _getHeaderButtons() {
@@ -76,53 +108,76 @@ export class ContentSourceEditor extends DocumentSheet {
   }
 
   /**
-   * @internal
    * @param {Event} event
+   * @param {HTMLElement} target
+   * @this {ContentSourceEditor}
    */
-  async _onAction(event) {
-    event.preventDefault();
-
-    const el = event.target;
-
+  static async _onAddSource(event, target) {
+    const el = target;
     if (el.classList.contains("disabled")) return;
 
-    switch (el.dataset.action) {
-      case "add": {
-        this.form.disabled = true;
-        const sources = this.document.system.sources ?? [];
-        await this.document.update({ "system.sources": [...sources, {}] });
-        // Activate the newly created source tab
-        this.activateTab(`source-${sources.length}`);
-        break;
-      }
-      case "delete": {
-        const idx = Number(el.dataset.index);
-        if (Number.isFinite(idx) && idx >= 0) {
-          const src = this.document.system.sources[idx];
-          if (!src) return void this.render();
-          const name =
-            src.title || pf1.registry.sources.get(src.id)?.name || game.i18n.localize("PF1.ContentSource.NewEntry");
+    this.element.disabled = true;
+    const sources = this.document.toObject().system.sources ?? [];
+    await this.document.update({ "system.sources": [...sources, {}] });
+    // Activate the newly created source tab
+    this.activateTab(`source-${sources.length}`);
+  }
 
-          const confirm = await foundry.applications.api.DialogV2.confirm({
-            window: { title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }) },
-            content: game.i18n.format("PF1.ContentSource.DelEntryDesc", { entry: name }),
-            modal: true, // Wait for user confirm
-          });
+  /**
+   * @param {Event} event
+   * @param {HTMLElement} target
+   * @this {ContentSourceEditor}
+   */
+  static async _onDeleteSource(event, target) {
+    const el = target;
+    if (el.classList.contains("disabled")) return;
 
-          if (confirm !== true) return;
+    const idx = Number(el.dataset.index);
+    const src = this.document.system.sources[idx];
+    if (!src) return void this.render(); // Not found; do nothing but refresh the dialog
 
-          this.form.disabled = true;
-          const updated = await this.document.update({
-            "system.sources": this.document.system.sources.filter((_, sidx) => sidx !== idx),
-          });
-          if (!updated) this.render();
-        }
-        break;
-      }
-      default:
-        console.warn("Unrecognized action:", el.dataset.action, el);
-        break;
+    const name =
+      src.title || pf1.registry.sources.get(src.id)?.name || game.i18n.localize("PF1.ContentSource.NewEntry");
+
+    const confirm = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }) },
+      content: game.i18n.format("PF1.ContentSource.DelEntryDesc", { entry: name }),
+      rejectClose: false,
+      modal: true, // Wait for user confirm
+    });
+
+    if (confirm !== true) return;
+
+    // Shift active tab
+    if (`source-${idx}` === this.tabGroups.source) {
+      this.tabGroups.source = `source-${idx - 1}`;
     }
+
+    this.element.disabled = true;
+    await this.document.update({
+      "system.sources": this.document.system.sources.filter((_, sidx) => sidx !== idx),
+    });
+  }
+
+  /**
+   * Copy of ActorSheetV2 to enabled drag & drop
+   *
+   * @override
+   */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    new DragDrop.implementation({
+      dragSelector: ".draggable",
+      permissions: {
+        dragstart: this._canDragStart.bind(this),
+        drop: this._canDragDrop.bind(this),
+      },
+      callbacks: {
+        dragstart: this._onDragStart.bind(this),
+        //dragover: this._onDragOver.bind(this),
+        drop: this._onDrop.bind(this),
+      },
+    }).bind(this.element);
   }
 
   /**
@@ -210,8 +265,14 @@ export class ContentSourceEditor extends DocumentSheet {
 
     // Sort
     if (origin === this.document) {
-      if (!Number.isFinite(dropIndex) || dropIndex < 0) return;
-      if (dropIndex === dropData.index) return;
+      if (!Number.isFinite(dropIndex) || dropIndex < 0) {
+        return void ui.notifications.warn("PF1.Warning.InvalidSort", { localize: true });
+      }
+
+      if (dropIndex === dropData.index) {
+        return void ui.notifications.warn("PF1.Warning.SortIntoItself", { localize: true });
+      }
+
       const sources = this.document.toObject().system.sources ?? [];
       const [moved] = sources.splice(dropData.index, 1);
       sources.splice(dropIndex, 0, moved);
@@ -222,26 +283,19 @@ export class ContentSourceEditor extends DocumentSheet {
       const sources = this.document.toObject().system.sources ?? [];
 
       // Disallow same ID source copy
-      if (src.id && sources.some((osrc) => osrc.id === src.id)) return; // TODO: Add error notification?
+      if (src.id && sources.some((osrc) => osrc.id === src.id)) {
+        ui.notifications.warn("PF1.Warning.SameSourceCopy", { localize: true });
+        return;
+      }
 
       // If dropped in odd location, add as last
-      if (!Number.isFinite(dropIndex)) dropIndex = sources.length;
+      if (!Number.isFinite(dropIndex) || dropIndex < 0 || dropIndex > sources.length) {
+        dropIndex = sources.length;
+      }
+
       sources.splice(dropIndex, 0, src);
       this.document.update({ "system.sources": sources });
     }
-  }
-
-  /**
-   * @internal
-   * @override
-   * @param {JQuery<HTMLElement>} jq
-   */
-  activateListeners(jq) {
-    super.activateListeners(jq);
-
-    this.form
-      .querySelectorAll("header .control")
-      .forEach((el) => el.addEventListener("click", this._onAction.bind(this)));
   }
 
   /**
@@ -252,17 +306,24 @@ export class ContentSourceEditor extends DocumentSheet {
    */
   static open(document) {
     const app =
-      Object.values(ui.windows).find((app) => app instanceof this && app.object === document) ?? new this(document);
-    app.render(true, { focus: true });
+      Object.values(ui.windows).find((app) => app instanceof this && app.object === document) ?? new this({ document });
+    app.render({ force: true, focus: true });
     return app;
   }
 
-  _updateObject(event, updateData) {
-    updateData = foundry.utils.expandObject(updateData);
+  /**
+   * @this {ContentSourceEditor}
+   * @param {Event} event
+   * @param {HTMLElement} form
+   * @param {object} formData
+   * @returns
+   */
+  static _onFormSubmit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
 
-    updateData.system.sources = Object.values(updateData.system.sources);
+    formData.system.sources = Object.values(formData.system.sources);
 
-    const sources = updateData.system.sources;
+    const sources = formData.system.sources;
     for (const source of sources) {
       // Remove empty data
       let empty = true;
@@ -284,8 +345,8 @@ export class ContentSourceEditor extends DocumentSheet {
       if (empty) source.empty = true;
     }
 
-    updateData.system.sources = updateData.system.sources.filter((s) => s.empty !== true);
+    formData.system.sources = formData.system.sources.filter((s) => s.empty !== true);
 
-    return this.document.update(updateData);
+    return this.document.update(formData);
   }
 }
