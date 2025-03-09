@@ -35,8 +35,10 @@ async function runSocketFunction(msg, senderId) {
         if (!sourceActor.testUserPermission(sender, "OWNER")) return;
         const targetActor = await fromUuid(msg.targetActor);
         const itemData = item.toObject();
-        await targetActor.createEmbeddedDocuments("Item", [itemData]);
-        await sourceActor.deleteEmbeddedDocuments("Item", [item.id]);
+        const newItem = await Item.implementation.create(itemData, { parent: targetActor });
+        if (newItem) {
+          await sourceActor.deleteEmbeddedDocuments("Item", [item.id]);
+        }
         break;
       }
       case "refreshActorSheets":

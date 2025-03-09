@@ -3357,9 +3357,7 @@ export class ActorSheetPF extends ActorSheet {
 
     this._prepareDuplicateItem(itemData, { original: item });
 
-    const items = await this.actor.createEmbeddedDocuments("Item", [itemData]);
-    // Open sheet for new item
-    items?.forEach((item) => item.sheet.render(true));
+    await Item.implementation.create(itemData, { parent: this.actor, renderSheet: true });
   }
 
   _quickAction(event) {
@@ -3443,7 +3441,7 @@ export class ActorSheetPF extends ActorSheet {
       if (newName !== newItem.name) newItem.updateSource({ name: newName });
     }
 
-    return this.actor.createEmbeddedDocuments("Item", [newItem.toObject()], { renderSheet: true });
+    return Item.implementation.create(newItem.toObject(), { parent: this.actor, renderSheet: true });
   }
 
   /* -------------------------------------------- */
@@ -3553,9 +3551,9 @@ export class ActorSheetPF extends ActorSheet {
     if (target.isOwner) {
       const itemData = item.toObject();
       delete itemData.system?.links?.children;
-      const docs = await target.createEmbeddedDocuments("Item", [itemData]);
+      const newItem = await Item.implementation.create(itemData, { parent: target });
       // Delete only if item was successfully created
-      if (docs.length > 0) await item.delete();
+      if (newItem) await item.delete();
     } else {
       game.socket.emit("system.pf1", {
         eventType: "giveItem",

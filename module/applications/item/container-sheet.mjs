@@ -407,8 +407,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const item = this.item.items.get(li.dataset.itemId);
 
     if (this.actor) {
-      await this.actor.createEmbeddedDocuments("Item", [item.toObject()]);
-      await this.item.deleteContainerContent(item._id);
+      const newItem = await Item.implementation.create(item.toObject(), { parent: this.actor });
+      if (newItem) {
+        await this.item.deleteContainerContent(item._id);
+      }
     }
   }
 
