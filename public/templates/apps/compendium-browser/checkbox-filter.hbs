@@ -22,10 +22,10 @@
       <input
         type="checkbox"
         name="filter.{{../id}}.choice.{{choice.key}}"
-        id="{{@root.id}}.filter.{{../id}}.choice.{{choice.key}}"
+        id="{{@root.id}}-filter-{{../id}}-choice-{{choice.key}}"
         {{checked choice.active}}
 >
-      <label for="{{@root.id}}.filter.{{../id}}.choice.{{choice.key}}">
+      <label for="{{@root.id}}-filter-{{../id}}-choice-{{choice.key}}">
         {{choice.label}}
       </label>
     </li>
