@@ -1314,7 +1314,7 @@
             },
             "Label": "Aufstiegsgeschwindigkeit",
             "Hint": "Die Rate mit welcher dein Charakter Stufen aufsteigt",
-            "CustomUsage": "Die Formel für benutzerdefinierte Erfahrung ist kumulativ. Das bedeutet zum Beispiel, dass man, um Erfahrung im Stil von PF2 zu imitieren, einfach <code>1000</code> eingeben würde, da jede einzelne Stufe genau 1000 Erfahrung erfordert, während die Einstellung auf <code>@level * 1000</code> bedeuten würde, dass jede einzelne Stufe tausend mehr als die letzte erfordert. Verwende die normalen Wurfdaten des Charakters und fügt <code>@level</code> für die aktuelle Stufe hinzu.",
+            "CustomUsage": "Die Formel für benutzerdefinierte Erfahrung ist kumulativ. Das bedeutet zum Beispiel, dass man, um Erfahrung im Stil von PF2 zu imitieren, einfach <code>1000</code> eingeben würde, da jede einzelne Stufe genau 1000 Erfahrung erfordert, während die Einstellung auf <code>@level * 1000</code> bedeuten würde, dass jede einzelne Stufe tausend mehr als die letzte erfordert. Verwende die normalen Wurfdaten des Charakters und fügt <code>@level</code> für die Stufe die zu erreichen ist hinzu.",
             "CustomPlaceholder": "z.b. '@level * 1000'"
           },
           "Disable": "Erfahrungspunktefortschritt deaktivieren",
@@ -2837,7 +2837,8 @@
         "Self": "Selbst",
         "Public": "Öffentlich",
         "Private": "Privat"
-      }
+      },
+      "FocusReference": "Scrolle zur referenzierten Nachricht"
     },
     "HalfBAB": "1/2 GAB",
     "DefenseDC": "Verteidigung-SG",
@@ -3469,7 +3470,8 @@
     "DefaultRef": "Standard ({value})",
     "UnidentifiedDescription": "Oberflächliche Details",
     "IdentifiedDescription": "Identifizierte Eigenschaften",
-    "WoundThreshold": "Verletzungsstufen"
+    "WoundThreshold": "Verletzungsstufen",
+    "InvalidSpellLevelHint": "Ungültige Zauberstufe<br>Wird nur angezeigt, weil ihr Zauber zugewiesen wurden."
   },
   "TOKEN": {
     "VisionLowLight": "Dämmersicht",
