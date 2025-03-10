@@ -407,23 +407,23 @@
       "NewName": "Nouvel appel de script",
       "Use": {
         "Name": "Utiliser",
-        "Info": "Appelé lorsque l'objet est 'utilisé' (attaquer, boire une potion, etc). Inclut la variable 'attacks' (attaques), un regroupement des jets d'attaque de l'action, le cas échéant."
+        "Info": "Appelé lorsque l'objet est 'utilisé' (attaquer, boire une potion, etc). Inclut la variable tableau <code>attacks</code> (attaques), un regroupement des jets d'attaque de l'action, le cas échéant."
       },
       "Equip": {
         "Name": "Équiper",
-        "Info": "Appelé lorsque l'objet est équipé ou dé-équipé. Inclut la variable 'eqquiped' (équippé), égale soit à 'true' (vrai) soit à 'false' (faux)."
+        "Info": "Appelé lorsque l'objet est équipé ou dé-équipé. Inclut la variable booléenne <code>equipped</code> (équippé)."
       },
       "Toggle": {
         "Name": "Basculer",
-        "Info": "Appelé lorsque l'objet est activé ou désactivé. Inclut la variable 'state' (état), égale soit à 'true' (vrai) soit à 'false' (faux)."
+        "Info": "Appelé lorsque l'objet est activé ou désactivé. Inclut la variable booléenne <code>state</code> (état)."
       },
       "ChangeQuantity": {
         "Name": "Changer la quantité",
-        "Info": "Appelé lorsque la quantité de l'objet est modifiée. Inclut les variables 'quantity.previous' (quantité précédente) et 'quantity new' (nouvelle quantité), qui sont des nombres."
+        "Info": "Appelé lorsque la quantité de l'objet est modifiée. Inclut les variables numériques <code>quantity.previous</code> (quantité précédente) et <code>quantity.new</code> (nouvelle quantité)."
       },
       "ChangeLevel": {
         "Name": "Changer le niveau",
-        "Info": "Appelé lorsque le niveau de l'objet est modifiée. Inclut les variables 'quantity.previous' (quantité précédente) et 'quantity new' (nouvelle quantité), qui sont des nombres."
+        "Info": "Appelé lorsque le niveau de l'objet est modifié. Inclut les variables numériques <code>level.previous</code>' (quantité précédente) et <code>level.new</code> (nouvelle quantité)."
       },
       "Create": "Créer un appel de script intégré",
       "PostUse": {
@@ -715,7 +715,7 @@
     "Modifications": "Modifications",
     "PreparePerDay": "Préparations par jour",
     "CastPerDay": "Sorts par jour",
-    "SkillsPerLevel": "Rangs de compétence/Niv.",
+    "SkillsPerLevel": "Rangs de compétence/Niv",
     "Source": "Source",
     "Unlimited": "Illimité",
     "Requirements": "Conditions",
@@ -787,7 +787,7 @@
     "CarryStrength": "Force au poids transportable",
     "CarryMultiplier": "Multiplicateur au poids transportable",
     "Multiplier": "Multiplicateur",
-    "AbilityMultiplier": "Mutliplicateur de carac.",
+    "AbilityMultiplier": "Multiplicateur de Carac.",
     "CarryLightLoad": "Charge légère",
     "CarryMediumLoad": "Charge intermédiaire",
     "CarryHeavyLoad": "Charge lourde",
@@ -858,7 +858,7 @@
     "AttackDetails": "Détails de l'attaque",
     "AttackType": "Type d’attaque",
     "AttackUsage": "Utilisation",
-    "AttackAction": "Action",
+    "AttackAction": "Action d'Attaque",
     "SingleAttack": "Attaque simple",
     "FullAttack": "Attaque à outrance",
     "Cast": "Incanter",
@@ -1035,7 +1035,7 @@
     },
     "Application": {
       "ChangeTargetSelector": {
-        "Title": "Choisir changer de cible",
+        "Title": "Changer selection de cible",
         "InvalidChoice": "Choix invalide pour cet acteur."
       },
       "ContextNoteTargetSelector": {
@@ -1058,7 +1058,7 @@
         "Reward": "Récompense"
       },
       "EntrySelector": {
-        "Title": "Choisir changer de cible",
+        "Title": "Selection d'Entrée",
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
       },
@@ -1199,7 +1199,7 @@
           "Hint": "Configurer les règles de gain de niveau.",
           "Track": {
             "Hint": "La vitesse à laquelle les personnages gagner des niveaux",
-            "CustomUsage": "La formule de progression personnalisée est cumulative. Par exemple, pour imiter le style d'expérience de PF2, il suffit d'entrer <code>1000</code>, puisque chaque niveau nécessite exactement 1000 points d'expérience. En revanche, en définissant <code>@level * 1000</code>, chaque niveau nécessitera 1000 d'expérience de plus que le précédent. Cette formule se base sur les données du personnage, avec l'ajout de <code>@level</code> pour représenter son niveau actuel.",
+            "CustomUsage": "La formule de progression personnalisée est cumulative. Par exemple, pour imiter le style d'expérience de PF2, il suffit d'entrer <code>1000</code>, puisque chaque niveau nécessite exactement 1000 points d'expérience. En revanche, en définissant <code>@level * 1000</code>, chaque niveau nécessitera 1000 d'expérience de plus que le précédent. Cette formule se base sur les données du personnage, avec l'ajout de <code>@level</code> pour représenter son niveau à atteindre.",
             "Label": "Progression d'Expérience",
             "Options": {
               "Slow": "Lente",
@@ -2818,7 +2818,7 @@
     "Flanking": "Prise en Tenaille",
     "HighGround": "Position Surélevée",
     "Charge": "Charge",
-    "TemplateSizeFormula": "Formule de Taille (m)",
+    "TemplateSizeFormula": "Formule de Taille (ft)",
     "TemplateSizeFormulaHint": "Défini la distance du cône et du rayon, le rayon du cercle, et le côté du rectangle.",
     "InheritAs": "Hérite ({inherited})",
     "Standard": "Standard",
@@ -3218,7 +3218,8 @@
         "Private": "Privée",
         "Self": "Personnelle",
         "Blind": "Cachée"
-      }
+      },
+      "FocusReference": "Naviguer vers le Message Référencé"
     },
     "PACKS": {
       "companion-features": "Aptitudes de compagnon",
@@ -3244,7 +3245,8 @@
       "classes": "Classes"
     },
     "UnidentifiedDescription": "Détails Superficiels",
-    "IdentifiedDescription": "Propriétés identifiées"
+    "IdentifiedDescription": "Propriétés identifiées",
+    "InvalidSpellLevelHint": "Niveau de sort invalide<br>Affichage forcé par les sorts attribués."
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
