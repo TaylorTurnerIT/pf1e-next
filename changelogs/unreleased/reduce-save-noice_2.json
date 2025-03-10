@@ -1,5 +1,0 @@
-{
-  "message": "Harmless toggle in actions is now disabled and forced to false if action has damage.",
-  "type": "Changelog",
-  "issue": ""
-}

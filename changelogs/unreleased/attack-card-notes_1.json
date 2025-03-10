@@ -1,5 +1,0 @@
-{
-  "message": "Attack card notes were not generated and rendered properly, causing some of them to appear as `[object Object]`.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

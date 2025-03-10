@@ -1,5 +1,64 @@
 # Changelog
 
+## 11.3 - 2025-3-10
+
+### Bug Fixes
+
+- CL and DC conditional modifiers did not have any effect. ([4021](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4021))
+- Cancelling action template placement did not work correctly. ([4023](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4023))
+- Applicable Damage Resistances were hidden in the _Apply Damage_ dialog.
+- `@Apply` enricher level value was incorrectly applied to the activated buff when the buff did not previously exist on actor.
+- Attack card notes were not generated and rendered properly, causing some of them to appear as `[object Object]`.
+- Bad damage formulas in conditionals could make actor sheets unopenable.
+- Card styling was incorrect in certain circumstances, such as with whispers.
+- Scroll position was not preserved in _Container_ sheets.
+- Drag & drop support for _Changes_ was missing in _Container_ sheets.
+- Spontaneous spellbooks handled domain spells and slots in manner that did not follow clear logic. Domain spells and slots are now explicitly extra spells known for spontaneous and are tracked properly. ([1432](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1432))
+- Hybrid (e.g. Arcanist) spellbooks did not count normal slots correctly when domain spells were involved.
+- Action summary on item sheets failed to display action description. ([4036](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4036))
+- Item summaries in container sheets failed to display expected description and info.
+- Weapon Group filter in item compendium browser was nonfunctional.
+- Creature Type filter in race compendium browser was nonfunctional.
+- Creature Subtype filter was missing in race compendium browser.
+- Static size toggle on tokens was not respected properly for unlinked actors.
+- Spellbooks with automatic slots disabled displayed strange open slots information.
+- Card targets did not display saves rolled from the target buttons anymore.
+- Wound Thresholds incorrectly reduced caster level below `1`.
+- Item sheet price tooltip could give odd values due to floating point inaccuracy and lack of rounding.
+- Item sheet price tooltip displayed blank for zero cost items.
+- Actions with ammo cost set to zero could not be used without linking ammo or having more than zero of the ammo.
+- Unlimited max charges unintentionally displayed `x/Infinity` as charge value.
+- Item sheet's superficial description when empty is now similar size on Firefox as it is in Chrome.
+- Token and combat tracker resource selection was missing several arbitrary health related choices.
+
+### Changelog
+
+- Added chat message context menu option to scroll to referenced message (e.g. saving throw prompted by a spell would scroll to the spell card). ([4046](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4046))
+- Items added as supplements now more reliably are added at sane position among your items at the end of the list, instead of arbitrarily first, in middle, or any other random position. ([4047](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4047))
+- `@Apply` enricher's level option now accepts formulas. ([4024](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4024))
+- Filling in max charges formula now automatically fills in current charges as max instead of leaving it empty.
+- Text enricher roll data attempts to provide `@cl` and `@sl` for the action as they were when the action was activated for cards.
+- Spells with invalid level are now shown at end of the spell list.
+- Invalid spell levels are now marked with warnings with various interface elements removed for them. This for now also includes prepared casters recording spells of levels they're incapable of casting.
+- Item creation and deletion handling improved in some cases, notably with transfer and duplication.
+- Rolling saves through the large save button on cards now updates the card target rolls the same as the smaller target buttons. ([1607](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/1607))
+- Players rolling saves from cards now update card target roll info if GM is online.
+- Saving Throw Effect in action sheet is now hidden if action has no saving throw.
+- Harmless toggle in actions is now disabled and forced to false if action has damage.
+
+### Compendium
+
+- Renamed _Silverdisk_ to _Destroyed Battery_, gave _Battery_ its own unidentified name, and updated unidentified description of both batteries. ([4037](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4037))
+- _Accurate Stance_, _Guarded Stance_, _Reckless Stance_ and _Strength Stance_ buffs along with _Spatial Tear_ sorcerer ability had invalid change and max charges formulas corrected.
+
+### API
+
+- `ChatMessagePF#actionSource` getter now correctly returns actions.
+- ⚠️ `pf1.utils.chat.targetSavingThrowClick()` parameters changed to accommodate bug fixes.
+- Action card metadata now includes save data as it used to.
+- ⚠️ Action card `.action.dc` is deprecated in favor of the restored `.save.dc`
+- Action chat card attack data now correctly includes ammo usage per attack instead of always claiming it to be `1`.
+
 ## 11.2 - 2025-2-18
 
 ### Bug Fixes

@@ -1,5 +1,0 @@
-{
-  "message": "Actions with ammo cost set to zero could not be used without linking ammo or having more than zero of the ammo.",
-  "type": "Bug Fixes",
-  "issue": ""
-}
