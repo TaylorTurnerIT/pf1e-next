@@ -46,10 +46,11 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   }
 
   static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+    const defaultOptions = super.defaultOptions;
+    return foundry.utils.mergeObject(defaultOptions, {
       width: 800,
       classes: ["pf1", "sheet", "item"],
-      scrollY: [".item-groups-list"],
+      scrollY: [...defaultOptions.scrollY, ".inventory-body"],
       dragDrop: [
         { dragSelector: "li.item[data-item-id]", dropSelector: '.tab[data-tab="contents"]' },
         { dragSelector: "label.denomination" },
