@@ -41,7 +41,7 @@ export class ActionMessageModel extends ItemMessageModel {
       source.action = { id: source.action };
     }
 
-    // PF1 vNEXT
+    // PF1 v11.3
     if (source.action?.dc !== undefined) {
       source.save ??= {};
       source.save.dc ??= source.action?.dc;
@@ -60,8 +60,8 @@ export class ActionMessageModel extends ItemMessageModel {
           foundry.utils.logCompatibilityWarning(
             "ChatMessagePF.system.action.dc is deprecated in favor of ChatMessagePF.system.save.dc",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v11.3",
+              until: "PF1 v12",
             }
           );
 
