@@ -1197,7 +1197,7 @@
               "Medium": "Medio",
               "Custom": "Personalizado"
             },
-            "CustomUsage": "La fórmula de experiencia personalizada es acumulativa. Esto significa que, por ejemplo, para imitar la experiencia al estilo de PF2, simplemente tendrías que introducir <code>1000</code>, ya que cada nivel requiere 1000 de experiencia exactamente, mientras que establecerlo en <code>@nivel * 1000</code> significaría que cada nivel requiere mil más que el anterior. Utiliza los datos de la tirada normal del personaje añadiendo <code>@nivel</code> para el nivel actual.",
+            "CustomUsage": "La fórmula de experiencia personalizada es acumulativa. Esto significa que, por ejemplo, para imitar la experiencia al estilo de PF2, simplemente tendrías que introducir <code>1000</code>, ya que cada nivel requiere 1000 de experiencia exactamente, mientras que establecerlo en <code>@nivel * 1000</code> significaría que cada nivel requiere mil más que el anterior. Utiliza los datos de la tirada normal del personaje añadiendo <code>@nivel</code> para el nivel a alcanzar.",
             "Hint": "La velocidad a la que los personajes suben de nivel",
             "CustomPlaceholder": "ej: '@level * 1000'",
             "Label": "Seguimiento de Experiencia"
@@ -1814,7 +1814,7 @@
       "SellValue": "Valor de venta: {gp} PO, {sp} PP, {cp} PC"
     },
     "SplitValue": "{gp} PO, {sp} PP, {cp} PC",
-    "TotalItemValue": "Valor total de los bjetos: {gp} PO, {sp} PP, {cp} PC",
+    "TotalItemValue": "Valor total de los objetos: {gp} PO, {sp} PP, {cp} PC",
     "WeightReduction": {
       "Label": "Reducción de peso",
       "Percentage": "Porcentaje",
@@ -3454,7 +3454,8 @@
     "ForDuration": "{subject} durante {duration}",
     "WoundThreshold": "Umbral de heridas",
     "UnidentifiedDescription": "Detalles superficiales",
-    "IdentifiedDescription": "Propiedades identificadas"
+    "IdentifiedDescription": "Propiedades identificadas",
+    "InvalidSpellLevelHint": "Nivel de conjuro inválido<br>Sólo se muestra debido a los conjuros que tiene asignados."
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
