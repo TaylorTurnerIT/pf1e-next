@@ -1931,10 +1931,11 @@ export class ItemSheetPF extends ItemSheet {
         }
         break;
       }
+
       case "pf1Change": {
-        this._onChangeDrop(event, dropData);
-        break;
+        return this._onChangeDrop(event, dropData);
       }
+
       case "Item": {
         // Add drop handler to link tabs
         const linksTab = event.target.closest(".tab.links .tab[data-group='links']");

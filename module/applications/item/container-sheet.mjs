@@ -429,7 +429,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
         containerId: this.item.id,
         amount: parseInt(elem.nextElementSibling.textContent || elem.nextElementSibling.value),
       };
-    } else if (elem.classList.contains("item")) {
+    } else if (elem.dataset.itemId) {
       const item = this.item.items.get(elem.dataset.itemId);
       dragData = {
         type: "Item",

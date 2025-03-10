@@ -1,5 +1,5 @@
 {
-  "message": "Add drag and drop to Container Changes",
+  "message": "Drag & drop support for _Changes_ was missing in _Container_ sheets.",
   "type": "Bug Fixes",
   "issue": ""
 }
