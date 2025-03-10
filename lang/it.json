@@ -1955,7 +1955,8 @@
       "blindsense": "Percezione Cieca",
       "blindsight": "Vista Cieca",
       "darkvision": "Scurovisione",
-      "lowlight": "Visione Crepuscolare"
+      "lowlight": "Visione Crepuscolare",
+      "lifesense": "Percepire Vita"
     },
     "BuffTarThrownAttack": "Tiri di Attacco da Lancio",
     "BuffTarSpellEffect": "Effetto Incantesimo",
@@ -3130,7 +3131,8 @@
       "Late": "Finale",
       "Normal": "Normale",
       "Early": "Iniziale"
-    }
+    },
+    "WoundThreshold": "Soglia di Ferimento"
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
