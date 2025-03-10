@@ -307,7 +307,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       }
     }
 
-    const knownTypes = new Set(this.instances.map((i) => [...i.types]).flat());
+    const damageTypes = new Set(this.instances.map((i) => [...i.types]).flat());
 
     // Add in data used by this dialog
     const enrichResistance = (res) => {
@@ -316,8 +316,19 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       res.typeIds = [res.type0?.id, res.type1?.id].filter((t) => t);
       res.enabled = true;
       res.hasGeneric = res.isDR && (res.typeIds.length === 0 || res.typeIds.includes(""));
-      if (!res.custom && knownTypes.size && !res.hasGeneric) {
-        res.enabled = res.typeIds.some((t) => knownTypes.has(t));
+
+      // Set generic resistances to be active by default
+      if (res.hasGeneric) {
+        res.active = true;
+      } else {
+        // Operator: true -> OR; false -> AND
+        if (res.operator) {
+          // OR; if any of the resistance types are in the damage types, the resistance is overcome
+          res.active = !res.typeIds.some((t) => damageTypes.has(t));
+        } else {
+          // AND; if all of the resistance types are in the damage types, the resistance is overcome
+          res.active = !res.typeIds.every((t) => damageTypes.has(t));
+        }
       }
     };
 
