@@ -53,6 +53,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       scrollY: [...defaultOptions.scrollY, ".inventory-body"],
       dragDrop: [
         { dragSelector: "li.item[data-item-id]", dropSelector: '.tab[data-tab="contents"]' },
+        { dragSelector: ".tab.changes li.change" },
         { dragSelector: "label.denomination" },
       ],
     });
@@ -428,7 +429,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
         containerId: this.item.id,
         amount: parseInt(elem.nextElementSibling.textContent || elem.nextElementSibling.value),
       };
-    } else {
+    } else if (elem.classList.contains("item")) {
       const item = this.item.items.get(elem.dataset.itemId);
       dragData = {
         type: "Item",
@@ -436,6 +437,8 @@ export class ItemSheetPF_Container extends ItemSheetPF {
         containerId: this.item.id,
       };
       dragData.itemId = item.id;
+    } else {
+      return super._onDragStart(event);
     }
 
     // Add actor to drag data
@@ -464,6 +467,9 @@ export class ItemSheetPF_Container extends ItemSheetPF {
         return this._onDropItem(event, data);
       case "Currency": {
         return this._onDropCurrency(event, data);
+      }
+      case "pf1Change": {
+        return this._onChangeDrop(event, data);
       }
     }
   }

@@ -1932,56 +1932,7 @@ export class ItemSheetPF extends ItemSheet {
         break;
       }
       case "pf1Change": {
-        let chData;
-
-        /** @type {ItemPF} */
-        let parentItem;
-        // @deprecated
-        if (srcDoc instanceof Item) {
-          foundry.utils.logCompatibilityWarning(
-            "ItemSheetPF drop handler accepting Changes with UUID pointing to the Item is deprecated, please provide UUID to the Change itself",
-            {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            }
-          );
-          chData = dropData.data;
-          parentItem = srcDoc;
-        }
-        // New functionality
-        else {
-          chData = srcDoc.toObject();
-          parentItem = srcDoc.parent;
-        }
-
-        const changeId = chData._id || dropData.changeId;
-
-        this.activateTab("changes", "primary");
-
-        // Sort in same item
-        if (parentItem === item) {
-          const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
-          if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
-
-          // Dropped onto self, ignore.
-          if (changeId === targetChangeId) return void console.debug(`Change [${uuid}] dropped onto itself; ignoring`);
-
-          // Re-arrange
-          /** @type {Array<object>} */
-          const changes = item.toObject().system.changes ?? [];
-          const removed = changes.findSplice((c) => c._id === changeId);
-          if (!removed) return;
-          const idx = changes.findIndex((c) => c._id === targetChangeId);
-          if (idx >= 0) {
-            changes.splice(idx, 0, removed);
-            return item.update({ "system.changes": changes });
-          }
-        }
-        // Duplicate
-        else {
-          delete chData._id;
-          return pf1.components.ItemChange.create([chData], { parent: item });
-        }
+        this._onChangeDrop(event, dropData);
         break;
       }
       case "Item": {
@@ -2040,6 +1991,69 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     await this.item.createItemLink(category, targetItem, extraData);
+  }
+
+  /**
+   * Handle {@link pf1.components.ItemChange} drop events.
+   *
+   * @internal
+   * @param {DragEvent} event - The originating drop event
+   * @param {object} data - The data extracted from the drop event
+   * @returns {Promise<void>}
+   */
+  async _onChangeDrop(event, data) {
+    const item = this.item;
+    const srcDoc = data.uuid ? await fromUuid(data.uuid) : null;
+    let chData;
+
+    /** @type {ItemPF} */
+    let parentItem;
+    // @deprecated
+    if (srcDoc instanceof Item) {
+      foundry.utils.logCompatibilityWarning(
+        "ItemSheetPF drop handler accepting Changes with UUID pointing to the Item is deprecated, please provide UUID to the Change itself",
+        {
+          since: "PF1 v11",
+          until: "PF1 v12",
+        }
+      );
+      chData = data.data;
+      parentItem = srcDoc;
+    }
+    // New functionality
+    else {
+      chData = srcDoc.toObject();
+      parentItem = srcDoc.parent;
+    }
+
+    const changeId = chData._id || data.changeId;
+
+    this.activateTab("changes", "primary");
+
+    // Sort in same item
+    if (parentItem === item) {
+      const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
+      if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
+
+      // Dropped onto self, ignore.
+      if (changeId === targetChangeId) return void console.debug(`Change [${data.uuid}] dropped onto itself; ignoring`);
+
+      // Re-arrange
+      /** @type {Array<object>} */
+      const changes = item.toObject().system.changes ?? [];
+      const removed = changes.findSplice((c) => c._id === changeId);
+      if (!removed) return;
+      const idx = changes.findIndex((c) => c._id === targetChangeId);
+      if (idx >= 0) {
+        changes.splice(idx, 0, removed);
+        return item.update({ "system.changes": changes });
+      }
+    }
+    // Duplicate
+    else {
+      delete chData._id;
+      return pf1.components.ItemChange.create([chData], { parent: item });
+    }
   }
 
   /**
