@@ -54,6 +54,22 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     this.updateTime = new Date();
   }
 
+  get subTarget() {
+    foundry.utils.logCompatibilityWarning("ItemChange#subTarget is deprecated in favor of ItemChange#target", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.target;
+  }
+
+  get modifier() {
+    foundry.utils.logCompatibilityWarning("ItemChange#modifier is deprecated in favor of ItemChange#type", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.type;
+  }
+
   /**
    * Retrieve UUID
    *
