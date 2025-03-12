@@ -1303,6 +1303,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (this.isRanged) contexts.push("rattack");
     else contexts.push("mattack");
 
+    // TODO: Query from item itself
     const isNatural = this.item.subType === "natural";
     if (isNatural) contexts.push("nattack");
 
@@ -1452,21 +1453,23 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     Hooks.call("pf1PreAttackRoll", this, config, rollData, rollOptions, parts, changes);
 
     // Get attack bonus
-    getHighestChanges(
+    const hightest = getHighestChanges(
       changes.filter((c) => {
         c.applyChange(this.actor);
         return c.operator !== "set";
       }),
       { ignoreTarget: true }
-    ).forEach((c) => {
+    );
+
+    for (const c of hightest) {
       let value = c.value;
       // BAB override
       if (actionData.bab && c._id === "_bab") {
         value = RollPF.safeRollSync(c.formula, data).total || 0;
       }
-      if (value == 0) return;
+      if (value == 0) continue;
       parts.push(`${value}[${RollPF.cleanFlavor(c.flavor)}]`);
-    });
+    }
 
     // Convert config to roll part
     if (config.secondaryPenalty != 0) {

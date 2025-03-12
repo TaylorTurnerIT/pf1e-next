@@ -759,23 +759,21 @@ export function getHighestChanges(changes, options = { ignoreTarget: false }) {
     }
   }
 
-  {
-    let mod, h;
-    const filterFunc = (c) => {
-      if (h.highestID === c._id) return true;
-      if (pf1.config.stackingBonusTypes.indexOf(mod) === -1 && h.ids.includes(c._id)) return false;
-      return true;
-    };
+  let type, h;
+  const filterFunc = (c) => {
+    if (h.highestID === c._id) return true;
+    if (pf1.config.stackingBonusTypes.indexOf(type) === -1 && h.ids.includes(c._id)) return false;
+    return true;
+  };
 
-    for (mod of Object.keys(highest)) {
-      if (options.ignoreTarget) {
-        h = highest[mod];
+  for (type of Object.keys(highest)) {
+    if (options.ignoreTarget) {
+      h = highest[type];
+      changes = changes.filter(filterFunc);
+    } else {
+      for (const subTarget of Object.keys(highest[type])) {
+        h = highest[type][subTarget];
         changes = changes.filter(filterFunc);
-      } else {
-        for (const subTarget of Object.keys(highest[mod])) {
-          h = highest[mod][subTarget];
-          changes = changes.filter(filterFunc);
-        }
       }
     }
   }
