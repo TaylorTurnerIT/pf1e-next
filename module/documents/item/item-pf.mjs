@@ -1684,7 +1684,7 @@ export class ItemPF extends ItemBasePF {
       if (Number.isFinite(charges)) {
         const max = this.maxCharges;
         // Finite max charges
-        if (Number.isFinite(max)) {
+        if (Number.isFinite(max) && this.system.uses.per !== "single") {
           props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}`);
         }
         // Infinite max charges
