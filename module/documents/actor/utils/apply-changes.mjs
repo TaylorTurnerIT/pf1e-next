@@ -315,6 +315,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "rattack":
       result.push("system.attributes.attack.ranged");
       break;
+    case "tattack":
+      result.push("system.attributes.attack.thrown");
+      break;
     case "critConfirm":
       result.push("system.attributes.attack.critConfirm");
       break;
