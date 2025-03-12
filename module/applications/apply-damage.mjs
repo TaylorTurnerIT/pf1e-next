@@ -265,6 +265,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         hardness: actor.system.traits.hardness,
         reduction: undefined,
         reductionChoices: 0, // Display choices
+        reductions: { hardness: actor.system.traits.hardness > 0 },
         di: actor.system.traits?.di?.names ?? [],
         dv: actor.system.traits?.dv?.names ?? [],
         selected: true,
@@ -365,6 +366,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     let reductionChoices = 0;
     reductionChoices += target.dr.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
     reductionChoices += target.eres.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
+    // TODO: Handle hardness more like the others
+    if (target.reductions.hardness) reductionChoices += target.hardness || 0;
 
     target.reductionChoices = reductionChoices;
 
