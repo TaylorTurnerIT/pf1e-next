@@ -200,7 +200,7 @@ export class PF1Tour extends Tour {
       this._debug(
         `(${this._preStep.name}) Activating ${this.currentStep.sheetTab.tabName} (${this.currentStep.sheetTab.group}) tab`
       );
-      this.sheetInDisplay?.activateTab(this.currentStep.sheetTab.tabName, this.currentStep.sheetTab.group);
+      this.sheetInDisplay?.activateTab(this.currentStep.sheetTab.tabName, { group: this.currentStep.sheetTab.group });
     }
 
     await super._preStep();

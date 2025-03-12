@@ -4420,6 +4420,8 @@ export class ActorSheetPF extends ActorSheet {
         tabId = "summary";
         break;
       case "spell":
+        // Focus also the subtab
+        this.activateTab(item.system.spellbook || "primary", { group: "spellbooks" });
         tabId = "spellbook";
         break;
       case "buff":
@@ -4440,7 +4442,7 @@ export class ActorSheetPF extends ActorSheet {
         break;
     }
 
-    if (tabId) this.activateTab(tabId, "primary");
+    if (tabId) this.activateTab(tabId, { group: "primary" });
   }
 
   /**

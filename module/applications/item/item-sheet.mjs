@@ -1901,7 +1901,7 @@ export class ItemSheetPF extends ItemSheet {
 
         const actionId = actionData._id || dropData.actionId;
 
-        this.activateTab("details", "primary");
+        this.activateTab("details", { group: "primary" });
 
         // Re-order
         if (parentItem === item) {
@@ -2029,7 +2029,7 @@ export class ItemSheetPF extends ItemSheet {
 
     const changeId = chData._id || data.changeId;
 
-    this.activateTab("changes", "primary");
+    this.activateTab("changes", { group: "primary" });
 
     // Sort in same item
     if (parentItem === item) {
