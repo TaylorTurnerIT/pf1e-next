@@ -3712,6 +3712,8 @@ export class ActorPF extends ActorBasePF {
    * @returns {ParsedResistanceEntry}
    */
   _parseResistanceEntry(entry, resistanceType = "dr") {
+    const dash = "–"; // en dash
+
     const format = (amount, type1, operator = null, type2 = null) => {
       let label = type1;
       if (type2) {
@@ -3755,7 +3757,7 @@ export class ActorPF extends ActorBasePF {
       return {
         type0: { name: type },
         amount,
-        label: format(amount, type || "–"),
+        label: format(amount, type || dash),
         isDR,
         isER,
         custom: true,
@@ -3776,7 +3778,7 @@ export class ActorPF extends ActorBasePF {
         type1: { id: typeId1, name: type1name, data: type1 },
         operator,
         amount,
-        label: format(amount, type0name || "-", operator, type1name),
+        label: format(amount, type0name || dash, operator, type1name),
         isDR,
         isER,
       };
