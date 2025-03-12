@@ -186,6 +186,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       ammo: new fields.SchemaField({
         type: new fields.StringField(), // pf1.config.ammoTypes
         cost: new fields.NumberField({ integer: true, min: 0, initial: 1 }),
+        misfire: new fields.NumberField({ integer: true, min: 0, initial: null, nullable: true }),
       }),
       effect: new fields.StringField(),
       area: new fields.StringField(),
