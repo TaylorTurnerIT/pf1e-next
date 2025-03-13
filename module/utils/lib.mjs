@@ -137,7 +137,7 @@ export class CR {
  *
  * @param {number} value - The value (in feet) to convert.
  * @param {"ft"|"mi"} type - The original type to convert from. Either 'ft' (feet, default) or 'mi' (miles, in which case the result is in km (metric))
- * @returns {Array.<number, string>} An array containing the converted value in index 0 and the new unit key in index 1 (for use in PF1.measureUnits, for example)
+ * @returns {[range:number, unit:string]} An array containing the converted value in index 0 and the new unit key in index 1 (for use in PF1.measureUnits, for example)
  */
 export const convertDistance = (value, type = "ft") => {
   const system = getDistanceSystem();
@@ -154,6 +154,34 @@ export const convertDistance = (value, type = "ft") => {
       return [value, type];
   }
 };
+
+/**
+ * Simplify range value to something more humanly readable but not necessarily precise
+ *
+ * @param {number} range
+ * @param {string} type
+ * @returns {[range:number, unit:string]} - Tuple of new range and unit
+ */
+export function simplifyRange(range, type = "ft") {
+  switch (type) {
+    case "km":
+      if (range < 0.8) return [Math.floor(range * 1_000), "m"];
+      break;
+    case "m":
+      if (range % 1_000 === 0) return [Math.floor(range / 1000), "km"];
+      if (range > 800) return [limitPrecision(range / 1000, 2), "km"];
+      break;
+    case "mi":
+      if (range < 0.3) return [Math.floor(range * 5_280), "ft"];
+      break;
+    case "ft":
+      if (range % 5_280 === 0) return [Math.floor(range / 5_280), "mi"];
+      if (range > 2000) return [limitPrecision(range / 5_280, 2), "mi"];
+      break;
+  }
+
+  return [range, type];
+}
 
 /**
  * Converts what the world is using as a measurement unit to feet.
@@ -626,7 +654,7 @@ export const calculateRangeFormula = (formula, type = "ft", rollData = {}) => {
     case "m":
       return (RollPF.safeRollSync(formula, rollData).total / 1.5) * 5;
     case "km":
-      return ((RollPF.safeRollSync(formula, rollData).total * 1000) / 1.5) * 5;
+      return ((RollPF.safeRollSync(formula, rollData).total * 1_000) / 1.5) * 5;
     default:
       return RollPF.safeRollSync(formula, rollData).total;
   }
@@ -647,7 +675,7 @@ export const calculateRangeFormula = (formula, type = "ft", rollData = {}) => {
  * @param {string} formula - Range formula
  * @param {string} type - Type fed to calculateRangeFormula
  * @param {object} rollData - Roll data fed to calculateRangeFormula
- * @returns {Array.<number, string>} - Range value and unit tuple
+ * @returns {[range:number, unit:string]} - Range value and unit tuple
  */
 export function calculateRange(formula, type = "ft", rollData = {}) {
   const value = calculateRangeFormula(formula, type, rollData);
