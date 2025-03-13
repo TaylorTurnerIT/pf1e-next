@@ -17,7 +17,8 @@
 </div>
 
 {{#if range}}
-  <div class="card-range gm-sensitive" data-range="{{range}}" {{#if rangeFormula}}data-tooltip="{{rangeFormula}}"{{/if}}>
-    {{localize "PF1.Range"}}: {{rangeLabel}}
-  </div>
+<div class="card-range gm-sensitive" data-range="{{range}}"
+  {{#if rangeFormula}}data-tooltip="{{rangeFormula}}"{{/if}}>
+  {{rangeLabel}}
+</div>
 {{/if}}
