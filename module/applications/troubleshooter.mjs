@@ -138,14 +138,10 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
-  /**
-   * Attach event listeners to the rendered application form.
-   *
-   * @param {ApplicationRenderContext} _context      Prepared context data
-   * @param {RenderOptions} _options                 Provided render options
-   * @protected
-   */
-  _onRender(_context, _options) {
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+
     const migrationButtons = this.element.querySelectorAll("button[data-action='migrate']");
 
     // React to external migration to minimal degree

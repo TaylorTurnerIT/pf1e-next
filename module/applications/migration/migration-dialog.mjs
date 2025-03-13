@@ -79,11 +79,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.migrationState;
   }
 
-  /**
-   * @override
-   * @param {object} context
-   * @param {object} options
-   */
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
 

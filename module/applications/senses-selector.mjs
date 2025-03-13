@@ -97,7 +97,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
     }
   }
 
-  _onRender() {
+  /** @override  */
+  _onRender(context, options) {
+    super._onRender(context, options);
+
     // Disable form if not editable
     if (!this.isEditable) {
       for (const el of this.element.querySelectorAll(".window-content :is(input,button)")) {

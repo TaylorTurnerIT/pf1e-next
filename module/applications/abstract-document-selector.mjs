@@ -115,6 +115,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    * @protected
    */
   _onRender(context, options) {
+    super._onRender(context, options);
+
     const searchInput = this.element.querySelector("input[type='search']");
     searchInput.addEventListener("input", this._onSearch.bind(this));
     searchInput.addEventListener("change", this._onSearch.bind(this));

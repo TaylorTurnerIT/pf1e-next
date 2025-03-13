@@ -192,6 +192,8 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @protected
    */
   _onRender(context, options) {
+    super._onRender(context, options);
+
     // Remove href attributes to avoid actual browser page changes
     const links = this.element.querySelectorAll("a[href]");
     for (const l of links) {

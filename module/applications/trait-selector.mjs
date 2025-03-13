@@ -195,6 +195,8 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * @protected
    */
   _onRender(context, options) {
+    super._onRender(context, options);
+
     const html = this.element.querySelector(".window-content");
 
     // Search handling

@@ -45,6 +45,8 @@ export function DragDropApplicationMixin(BaseApplication) {
      * @protected
      */
     _onRender(context, options) {
+      super._onRender(context, options);
+
       this.#dragDrop.forEach((d) => d.bind(this.element));
     }
 

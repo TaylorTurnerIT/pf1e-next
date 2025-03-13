@@ -121,6 +121,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @protected
    */
   _onRender(context, options) {
+    super._onRender(context, options);
+
     // Open help browser
     this.element.querySelector("a.help-browser[data-url]").addEventListener("click", this._openHelpBrowser.bind(this));
   }

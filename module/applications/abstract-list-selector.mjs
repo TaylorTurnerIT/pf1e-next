@@ -62,15 +62,18 @@ export class AbstractListSelector extends DragDropApplicationMixin(
     const el = event.currentTarget;
     if ("link" in event.target.dataset) return;
 
-    // Extract the data you need
     const row = el.closest("[data-index]");
+    const index = row?.dataset?.index;
+    if (index === undefined) return;
+
+    // Extract the data you need
     const dragData = {
       type: this.dragDropType,
-      index: row?.dataset?.index,
+      index: Number(index),
       appId: this.id,
       entry: this.entries[parseInt(row.dataset.index)],
     };
-    if (!row || !dragData.index) return;
+
     row.classList.add("is-dragged");
 
     // Set data transfer
@@ -167,7 +170,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(
   /**
    * @override
    */
-  _onRender() {
+  _onRender(context, options) {
+    super._onRender(context, options);
+
     // Disable form if not editable
     if (!this.isEditable) {
       for (const el of this.element.querySelectorAll(".window-content :is(input,button,select)")) {

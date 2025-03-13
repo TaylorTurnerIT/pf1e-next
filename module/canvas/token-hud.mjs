@@ -38,6 +38,8 @@ export class TokenHUDPF extends TokenHUD {
 
   // V13
   _onRender(context, options) {
+    super._onRender(context, options);
+
     this.addQuickActions(this, this.element);
   }
 

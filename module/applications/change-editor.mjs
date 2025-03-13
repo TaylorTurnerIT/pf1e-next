@@ -294,6 +294,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
    * @protected
    */
   _onRender(context, options) {
+    super._onRender(context, options);
+
     // Modify changes
     this.element
       .querySelector(".target .change-target")

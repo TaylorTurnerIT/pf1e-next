@@ -129,6 +129,8 @@ export class Widget_CategorizedItemPicker extends HandlebarsApplicationMixin(App
    * @protected
    */
   _onRender(context, options) {
+    super._onRender(context, options);
+
     // Click an item
     this.element.querySelectorAll(".item").forEach((el) => el.addEventListener("click", this._onClickItem.bind(this)));
 
