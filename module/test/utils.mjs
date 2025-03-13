@@ -8,7 +8,9 @@
  */
 export const fetchPackEntryData = async (packName, entryName, dataOnly = false) => {
   const pack = game.packs.get(packName);
-  const entryId = pack.index.find((d) => d.name === entryName)?._id;
+  if (!pack) throw new Error(`Could not find compendium "${packName}"`);
+  const entryId = pack.index.getName(entryName)?._id;
   const entry = await pack.getDocument(entryId);
+  if (!entry) throw new Error(`Could not find "${entryName}" document from compendium "${packName}"`);
   return dataOnly ? entry.toObject() : entry;
 };

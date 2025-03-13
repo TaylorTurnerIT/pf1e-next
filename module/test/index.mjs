@@ -19,6 +19,7 @@ import { registerConfigTests } from "./config.test.mjs";
 import { registerCurrencyTests } from "./currency.test.mjs";
 import { registerWoundThresholdsTests } from "./wound-thresholds.test.mjs";
 import { registerMaterialTests } from "./material.test.mjs";
+import { registerSpellSlotTests } from "./spell-slots.test.mjs";
 
 // Registers all `Quench` tests
 Hooks.on("quenchReady", () => {
@@ -35,6 +36,7 @@ Hooks.on("quenchReady", () => {
   registerActorItemRaceTests();
   registerActorItemClassTests();
   registerActorItemAttackTests();
+  registerSpellSlotTests();
   // Actor functionality
   registerActorRestTests();
   registerWoundThresholdsTests();
