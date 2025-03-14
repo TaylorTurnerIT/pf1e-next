@@ -256,14 +256,27 @@ export class AttackDialog extends Application {
         manyshot: "PF1.Manyshot",
       };
 
-      // Correlate manyshot with the first attack, add the others at the end
-      const place = type === "manyshot" ? 1 : this.attacks.length;
+      const types = new Set(Object.keys(translationString));
 
-      this.attacks.splice(
-        place,
-        0,
-        new ActionUseAttack(game.i18n.localize(translationString[type]), "", null, { abstract: true, type })
-      );
+      // Correlate manyshot with the first attack, add place the others after
+      // Final order should always result in manyshot -> rapishot -> haste with this setup
+      let place = 1;
+      switch (type) {
+        case "rapid-shot":
+          types.delete("haste-attack"); // Rapid shot can be in front of haste
+        // eslint-disable-next-line no-fallthrough
+        case "haste-attack":
+          // Push place backwards with haste and rapidshot if other choices are present
+          while (types.has(this.attacks[place].type)) place++;
+          break;
+      }
+
+      const attack = new ActionUseAttack(game.i18n.localize(translationString[type]), "", null, {
+        abstract: true,
+        type,
+      });
+      attack.attackBonusTotal = 0;
+      this.attacks.splice(place, 0, attack);
       this.setAttackAmmo(place, this.action.item.system.ammo?.default);
     } else {
       this.attacks.findSplice((o) => o.type === type);
