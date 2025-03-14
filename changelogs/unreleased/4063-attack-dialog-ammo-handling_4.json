@@ -1,0 +1,5 @@
+{
+  "message": "Attack dialog did not correctly account for non-default ammo cost for ammo availability.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

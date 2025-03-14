@@ -1,0 +1,5 @@
+{
+  "message": "Toggling haste, rapid shot and manyshot in attack dialog multiple times could cause ammo to become unavailable.",
+  "type": "Bug Fixes",
+  "issue": "4063"
+}

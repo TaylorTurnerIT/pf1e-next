@@ -16,6 +16,9 @@ export class AttackDialog extends Application {
     const item = actionUse.item;
     const shared = actionUse.shared;
     this.shared = shared;
+    this.attacks = this.shared.attacks;
+
+    if (item.actor) item.actor.apps[this.appId] = this;
 
     this.useOptions = shared.useOptions ?? {};
 
@@ -128,6 +131,28 @@ export class AttackDialog extends Application {
 
     const rollData = this.rollData;
 
+    // Sync available ammo
+    if (this.action.ammo.type) {
+      const allAmmo = this.actionUse.getAmmo();
+      // Add ammo that did not exist
+      for (const ammo of allAmmo) {
+        ammo.used = 0;
+        this.ammoUsage[ammo.id] ??= ammo;
+      }
+      // Remove now no longer existing ammo
+      const validAmmoChoices = new Set(allAmmo.map((ammo) => ammo.id));
+      for (const ammoId of Object.keys(this.ammoUsage)) {
+        if (validAmmoChoices.has(ammoId)) continue;
+
+        for (let i = 0; i < this.attacks.length; i++) {
+          const atk = this.attacks[i];
+          if (atk.ammo?.id === ammoId) this.setAttackAmmo(i);
+        }
+
+        delete this.ammoUsage[ammoId];
+      }
+    }
+
     const context = {
       data: rollData,
       item,
@@ -155,7 +180,7 @@ export class AttackDialog extends Application {
       attributes: this.attributes,
       conditionals: this.conditionals,
       usesAmmo: !!this.action.ammo.type,
-      ammo: this.actionUse.getAmmo(),
+      ammo: this.ammoUsage,
     };
 
     // Configure held related data
@@ -381,64 +406,73 @@ export class AttackDialog extends Application {
   }
 
   initAttacks() {
-    this.attacks = this.shared.attacks;
-
     for (const atk of this.attacks) {
       atk.attackBonusTotal =
         RollPF.safeRollSync(atk.attackBonus, this.rollData, undefined, undefined, { minimize: true }).total ?? 0;
     }
 
-    // Set ammo usage
+    // Set ammo usage; this resets the attack ammo association
     if (this.action.ammo.type) {
-      const ammoId = this.action.item.system.ammo?.default;
-      if (ammoId != null) {
-        for (let a = 0; a < this.attacks.length; a++) {
-          this.setAttackAmmo(a, ammoId);
-        }
+      const defaultAmmoId = this.action.item.system.ammo?.default;
+      for (let a = 0; a < this.attacks.length; a++) {
+        const ammoId = a.ammo?.id ?? defaultAmmoId;
+        this.setAttackAmmo(a, ammoId);
       }
     }
   }
 
   // Initializes ammo usage, which helps avoid being able to overuse ammo
   initAmmoUsage() {
-    this.ammoUsage = this.actionUse.getAmmo().reduce((cur, o) => {
-      cur[o.id] = {
-        quantity: o.quantity,
-        used: 0,
-      };
+    // Init usage record
+    /** @type {Record<string,AttackAmmoUsage>} */
+    this.ammoUsage = this.actionUse.getAmmo().reduce((cur, ammoData) => {
+      ammoData.used = 0;
+      cur[ammoData.id] = ammoData;
 
       return cur;
     }, {});
+
+    const ammoCost = this.action.ammo.cost ?? 1;
+
+    // Init actual usage
+    for (const atk of this.attacks) {
+      if (atk.ammo) {
+        const ammoUsage = this.ammoUsage[atk.ammo.id];
+        if (ammoUsage.abundant) continue;
+        ammoUsage.used += ammoCost;
+      }
+    }
   }
 
   setAttackAmmo(attackIndex, ammoId = null) {
     if (!this.action.ammo.type) return;
 
-    const atk = this.attacks[attackIndex];
-    const curAmmo = atk.ammo?.id;
-    const ammoItem = this.action.actor?.items.get(ammoId) ?? null;
-    const abundant = ammoItem?.system.abundant ?? false;
-
     // Check if ammo exists
-    if (ammoId && this.ammoUsage[ammoId] == null) ammoId = null;
+    if (!this.ammoUsage[ammoId]) ammoId = null;
 
-    if (!ammoId) {
-      atk.ammo = null;
-      // Remove from ammo usage tracker
-      if (curAmmo != null) {
-        this.ammoUsage[curAmmo].used--;
-      }
-      return;
-    }
+    const ammoCost = this.action.ammo.cost ?? 1;
+
+    const atk = this.attacks[attackIndex];
+
+    const oldAbundant = this.action.actor?.items.get(atk.ammo?.id)?.system.abundant ?? false;
+    const abundant = this.action.actor?.items.get(ammoId)?.system.abundant ?? false;
+
+    // Remove old ammo usage
+    if (!oldAbundant && atk.ammo) this.ammoUsage[atk.ammo.id].used -= ammoCost;
 
     // Don't allow overuse
-    if (!abundant && this.ammoUsage[ammoId].used >= this.ammoUsage[ammoId].quantity) return;
+    if (ammoId && !abundant) {
+      const newUsage = this.ammoUsage[ammoId].used + ammoCost;
+      // TODO: Print warning about not enough ammo
+      if (newUsage > this.ammoUsage[ammoId].quantity) ammoId = null;
+    }
 
-    atk.ammo = this.actionUse.getAmmo().find((o) => o.id === ammoId);
+    /// Set or clear selected ammo
+    atk.ammo = this.actionUse.getAmmo().find((o) => o.id === ammoId) ?? null;
+    if (!atk.ammo) return;
 
     // Add to ammo usage tracker
-    if (curAmmo) this.ammoUsage[curAmmo].used--;
-    this.ammoUsage[ammoId].used++;
+    if (!abundant) this.ammoUsage[ammoId].used += ammoCost;
   }
 
   /**
@@ -457,6 +491,8 @@ export class AttackDialog extends Application {
   }
 
   async close(options = {}) {
+    delete this.item?.actor?.apps[this.appId];
+
     this.resolve(null);
     return super.close(options);
   }
@@ -471,3 +507,15 @@ export class AttackDialog extends Application {
     });
   }
 }
+
+/** @typedef {import("../action-use/action-use.mjs").AttackAmmo} AttackAmmo */
+
+/**
+ * @typedef {object} AttackAmmoUsageData
+ * @property {number} used - How much of this has been used
+ */
+
+// Combine the above, can't have it all in single statement
+/**
+ * @typedef {AttackAmmo & AttackAmmoUsageData} AttackAmmoUsage
+ */

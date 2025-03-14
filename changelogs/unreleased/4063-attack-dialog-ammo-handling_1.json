@@ -1,0 +1,5 @@
+{
+  "message": "Attack Dialog did not correctly track used ammo, causing it to allow selecting ammo even when there wasn't enough of it.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
