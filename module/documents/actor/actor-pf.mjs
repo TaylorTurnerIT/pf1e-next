@@ -2151,8 +2151,11 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<TokenDocumentPF>}  The created TokenDocument instance
    */
   async getTokenDocument(data = {}, options = {}) {
-    if (!this.prototypeToken.flags?.pf1?.staticSize) {
-      const size = Object.values(pf1.config.tokenSizes)[this.getRollData({ refresh: true }).size];
+    const sizeValue = this.system.traits?.size?.value;
+    if (!this.prototypeToken.flags?.pf1?.staticSize && Number.isFinite(sizeValue)) {
+      const maxSizeIndex = Object.values(pf1.config.sizeChart).length - 1;
+      const sizeIndex = Math.clamp(sizeValue, 0, maxSizeIndex);
+      const size = Object.values(pf1.config.tokenSizes)[sizeIndex];
       if (size) {
         foundry.utils.mergeObject(data, {
           width: size.w,
