@@ -14,9 +14,6 @@ system:
         unchained:
           cost: 2
           type: action
-      area: >-
-        all magical effects and magic items within a 40-ft.-radius burst, or one
-        magic item (see text)
       duration:
         units: minute
         value: '@cl'
@@ -26,6 +23,8 @@ system:
       save:
         description: Will negates (object)
         type: will
+      target:
+        value: one magic item (see text)
     - _id: PtWbbWVjeWA5YsEs
       actionType: spellsave
       activation:
@@ -34,8 +33,8 @@ system:
           cost: 2
           type: action
       area: >-
-        all magical effects and magic items within a 40-ft.-radius burst, or one
-        magic item (see text)
+        all magical effects and magic items within a 40-ft.-radius burst (see
+        text)
       duration:
         units: minute
         value: '@cl'

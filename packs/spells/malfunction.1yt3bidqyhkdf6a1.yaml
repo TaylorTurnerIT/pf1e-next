@@ -14,7 +14,6 @@ system:
         unchained:
           cost: 2
           type: action
-      area: one construct
       duration:
         dismiss: true
         units: round
@@ -25,6 +24,8 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      target:
+        value: one construct
   components:
     somatic: true
     verbal: true

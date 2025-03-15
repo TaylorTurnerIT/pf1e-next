@@ -18,6 +18,9 @@ system:
       area: 40-ft. radius emanating from the touched point
       duration:
         units: inst
+      measureTemplate:
+        size: '40'
+        type: circle
       name: Use
       range:
         units: touch

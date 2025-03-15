@@ -17,11 +17,14 @@ system:
       area: 10-ft. cube/level (S)
       damage:
         parts:
-          - formula: min(floor(@cl / 2), 15)d8
+          - formula: (min(floor(@cl / 2), 15))d8
             types:
               - fire
       duration:
         units: inst
+      measureTemplate:
+        size: '10'
+        type: rect
       name: Use
       range:
         units: long

@@ -14,7 +14,6 @@ system:
         unchained:
           cost: 2
           type: action
-      area: creature touched
       duration:
         units: spec
         value: >-
@@ -26,6 +25,8 @@ system:
       save:
         description: Fort negates
         type: fort
+      target:
+        value: creature touched
   components:
     focus: true
     somatic: true

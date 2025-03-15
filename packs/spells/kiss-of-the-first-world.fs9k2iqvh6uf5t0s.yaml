@@ -14,7 +14,6 @@ system:
         unchained:
           cost: 2
           type: action
-      area: living or undead creature touched
       duration:
         units: round
         value: '@cl'
@@ -24,6 +23,8 @@ system:
       save:
         description: Will negates
         type: will
+      target:
+        value: living or undead creature touched
   components:
     material: true
     somatic: true

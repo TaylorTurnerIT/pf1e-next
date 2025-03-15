@@ -15,7 +15,6 @@ system:
         unchained:
           cost: 10
           type: minute
-      area: corporeal undead touched; see text
       duration:
         dismiss: true
         units: spec
@@ -27,6 +26,8 @@ system:
         description: Will negates
         harmless: true
         type: will
+      target:
+        value: corporeal undead touched; see text
   components:
     focus: true
     somatic: true

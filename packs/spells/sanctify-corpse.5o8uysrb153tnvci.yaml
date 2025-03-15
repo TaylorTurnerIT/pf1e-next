@@ -13,13 +13,14 @@ system:
         unchained:
           cost: 2
           type: action
-      area: corpse touched
       duration:
         units: hour
         value: '24'
       name: Use
       range:
         units: touch
+      target:
+        value: corpse touched
   components:
     divineFocus: 1
     material: true
@@ -33,9 +34,9 @@ system:
       creature that creates undead out of its slain foes (such as a shadow,
       vampire, or wraith), that is delayed until the end of this spell. It is
       possible to protect a corpse for an extended time by casting this spell
-      each day.</p><p><i>Sanctify corpse</i> can be made permanent with a
-      <i>permanency</i> spell by a caster of 9th level or higher for the cost of
-      500 gp.</p>
+      each day.</p><p><em>Sanctify corpse</em> can be made permanent with a
+      <em>permanency</em> spell by a caster of 9th level or higher for the cost
+      of 500 gp.</p>
   descriptors:
     - good
   learnedAt:

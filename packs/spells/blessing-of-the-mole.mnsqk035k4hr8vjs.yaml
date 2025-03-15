@@ -13,7 +13,6 @@ system:
         unchained:
           cost: 3
           type: action
-      area: 1 creature/level
       duration:
         units: minute
         value: '@cl'
@@ -22,6 +21,8 @@ system:
         units: close
       save:
         harmless: true
+      target:
+        value: 1 creature/level
   components:
     somatic: true
     verbal: true

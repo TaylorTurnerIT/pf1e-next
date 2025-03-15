@@ -14,7 +14,7 @@ system:
         unchained:
           cost: 2
           type: action
-      area: 5-ft.-radius spread; or one solid object or one crystalline creature
+      area: 5-ft.-radius spread
       duration:
         units: inst
       measureTemplate:
@@ -28,8 +28,6 @@ system:
           Will negates (object); Will negates (object) or Fortitude half; see
           text
         type: fort
-      target:
-        value: 5-ft.-radius spread; or one solid object or one crystalline creature
     - _id: QZ9zgjERJC2IZUNl
       actionType: spellsave
       activation:
@@ -37,10 +35,9 @@ system:
         unchained:
           cost: 2
           type: action
-      area: 5-ft.-radius spread; or one solid object or one crystalline creature
       duration:
         units: inst
-      name: Object / Crystaline Creature
+      name: Object / Crystalline Creature
       range:
         units: close
       save:
@@ -49,7 +46,7 @@ system:
           text
         type: fort
       target:
-        value: 5-ft.-radius spread; or one solid object or one crystalline creature
+        value: one solid object or one crystalline creature
   components:
     divineFocus: 2
     material: true
