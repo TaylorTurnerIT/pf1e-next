@@ -2227,6 +2227,20 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
+   * Area
+   *
+   * @deprecated - Use `action.area` instead.
+   * @type {string}
+   */
+  get spellArea() {
+    foundry.utils.logCompatibilityWarning("ItemAction.spellArea is deprecated in favor of ItemAction.area", {
+      since: "PF1 v10",
+      until: "PF1 v12",
+    });
+    return this.area;
+  }
+
+  /**
    * Effective per-attack ammo cost.
    *
    * @deprecated - Use `action.ammo.cost` instead.
