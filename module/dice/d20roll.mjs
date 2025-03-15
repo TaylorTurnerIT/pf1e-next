@@ -283,7 +283,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isNormal() {
-    return this.d20.formula === this.constructor.standardRoll;
+    return this.d20.expression === this.constructor.standardRoll;
   }
 
   /**
