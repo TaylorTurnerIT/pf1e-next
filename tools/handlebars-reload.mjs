@@ -5,6 +5,8 @@ import { removePrefix } from "./foundry-config.mjs";
 
 import { Watcher } from "./lib.mjs";
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 /** @type {import ("vite").ViteDevServer | undefined} */
 let server;
 /** @type {Watcher} */
@@ -68,15 +70,25 @@ export default function handlebarsReload() {
         const content = await fsp.readFile(file, { encoding: "utf8" });
         logger.info(`Hot-reloading ${file} as ${foundryPath}`);
 
+        // Also copy template to `dist` to persist the change
+        const distFile = path.join(config.build.outDir, filepathUrl);
+
+        for (let retry = 0; ; retry++) {
+          try {
+            await fsp.copyFile(file, distFile);
+            break;
+          } catch (err) {
+            if (err.code !== "EBUSY" || retry >= 3) throw err;
+            logger.info("Storage device busy, writing delayed...");
+            await sleep(200);
+          }
+        }
+        logger.info(`Copied ${file} to ${distFile}`);
+
         // Batch debounce hot reload
         clearTimeout(reloadTimer);
         queue.push({ file: foundryPath, content });
         reloadTimer = setTimeout(hotReload, 100);
-
-        // Also copy template to `dist` to persist the change
-        const distFile = path.join(config.build.outDir, filepathUrl);
-        await fsp.copyFile(file, distFile);
-        logger.info(`Copied ${file} to ${distFile}`);
       };
 
       watcher.on("change", fileHandler);
