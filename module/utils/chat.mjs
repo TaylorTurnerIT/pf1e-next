@@ -129,7 +129,7 @@ export function hideGMSensitiveInfo(cm, html) {
         roll = Roll.fromJSON(unescape(elem.dataset.roll));
       } catch (err) {
         console.error(`Inline roll in chat message ${cm.id} had invalid data`, err);
-        return;
+        continue;
       }
 
       const nroll = Roll.defaultImplementation.safeRollSync(`${roll.total}`);
@@ -150,6 +150,7 @@ export function hideGMSensitiveInfo(cm, html) {
         );
         elem.classList.add("obfuscated");
         elem.classList.remove("has-details");
+        delete elem.dataset.tooltip;
       }
 
       /** @type {HTMLElement[]} */
