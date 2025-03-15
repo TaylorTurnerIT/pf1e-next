@@ -17,7 +17,7 @@ system:
       area: see text
       damage:
         parts:
-          - formula: min(@cl, 15)d6
+          - formula: (min(@cl, 15))d6
             types:
               - bludgeoning
       duration:
@@ -43,7 +43,7 @@ system:
       area: see text
       damage:
         parts:
-          - formula: floor(min(@cl, 15) / 2)d6
+          - formula: (floor(min(@cl, 15) / 2))d6
             types:
               - bludgeoning
       duration:
@@ -69,7 +69,7 @@ system:
       area: see text
       damage:
         parts:
-          - formula: floor(min(@cl, 15) / 3)d6
+          - formula: (floor(min(@cl, 15) / 3))d6
             types:
               - bludgeoning
       duration:
@@ -95,7 +95,7 @@ system:
       area: see text
       damage:
         parts:
-          - formula: floor(min(@cl, 15) / 4)d6
+          - formula: (floor(min(@cl, 15) / 4))d6
             types:
               - bludgeoning
       duration:
@@ -121,7 +121,7 @@ system:
       area: see text
       damage:
         parts:
-          - formula: floor(min(@cl, 15) / 5)d6
+          - formula: (floor(min(@cl, 15) / 5))d6
             types:
               - bludgeoning
       duration:

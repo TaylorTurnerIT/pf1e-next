@@ -21,7 +21,7 @@ system:
       damage:
         nonCritParts:
           - formula: >-
-              (ceil(@class.level / 2) - 1)d6 + (2 * (Ceil(@class.level / 2) -
+              (ceil(@class.level / 2) - 1)d6 + (2 * (ceil(@class.level / 2) -
               1))
             types:
               - fire
