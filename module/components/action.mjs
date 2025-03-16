@@ -2046,6 +2046,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.img) delete data.img;
     if (!data.tag) delete data.tag;
     if (!data.bab) delete data.bab;
+    if (data.enh?.value === null) delete data.enh.value;
+    if (foundry.utils.isEmpty(data.enh)) delete data.enh;
     if (!data.attackName) delete data.attackName;
     if (!data.attackBonus) delete data.attackBonus;
     if (!data.critConfirmBonus) delete data.critConfirmBonus;
@@ -2076,8 +2078,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.target?.value) delete data.target;
     if (!data.uses?.autoDeductChargesCost) delete data.uses?.autoDeductChargesCost;
     if (data.uses?.perAttack === false) delete data.uses.perAttack;
+    if (foundry.utils.isEmpty(data.uses)) delete data.uses;
 
     if (data.ability?.max === null) delete data.ability.max;
+    if (!data.ability?.attack) delete data.ability?.attack;
+    if (!data.ability?.damage) delete data.ability?.damage;
+    if (data.ability?.damageMult === null) delete data.ability?.damageMult;
+
+    if (data.powerAttack?.multiplier === null) delete data.powerAttack?.multiplier;
 
     if (!data.area) delete data.area;
     if (!data.effect) delete data.effect;
@@ -2087,6 +2095,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (data.notes?.footer) {
       if (data.notes.footer.length === 0) delete data.notes.footer;
     }
+    if (foundry.utils.isEmpty(data.notes)) delete data.notes;
 
     if (!data.range?.units) delete data.range;
     else {
@@ -2129,8 +2138,19 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
 
+    if (data.conditionals?.length === 0) delete data.conditionals;
+
     if (data.ammo?.type === "") delete data.ammo.type;
     if (data.ammo?.misfire === null) delete data.ammo.misfire;
+    if (data.ammo?.cost === null || data.ammo?.cost === undefined) delete data.ammo?.cost;
+    if (foundry.utils.isEmpty(data.ammo)) delete data.ammo;
+
+    if (!data.soundEffect) delete data.soundEffect;
+    if (!data.description) delete data.description;
+
+    if (!data.splash) delete data.splash;
+    if (!data.touch) delete data.touch;
+    if (!data.nonlethal) delete data.nonlethal;
   }
 
   /**

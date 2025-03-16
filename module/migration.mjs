@@ -1043,11 +1043,11 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   const itemActionData = alreadyHasActions ? itemData.system.actions : updateData["system.actions"];
   if (itemActionData instanceof Array) {
     const newActionData = itemActionData.map((action) => migrateItemActionData(action, updateData, { itemData, item }));
+
+    const additions = foundry.utils.diffObject(itemActionData, newActionData);
+    const deletions = foundry.utils.diffObject(newActionData, itemActionData);
     // Update only if something changed. Bi-directional testing for detecting deletions.
-    if (
-      !foundry.utils.isEmpty(foundry.utils.diffObject(itemActionData, newActionData)) ||
-      !foundry.utils.isEmpty(foundry.utils.diffObject(newActionData, itemActionData))
-    ) {
+    if (!foundry.utils.isEmpty(additions) || !foundry.utils.isEmpty(deletions)) {
       updateData["system.actions"] = newActionData;
     }
   }
@@ -1151,7 +1151,7 @@ export function migrateItemActionData(actionData, updateData, { itemData, item =
   _migrateActionDuration(actionData, itemData);
   _migrateActionMaterials(actionData, itemData);
 
-  actionData = new pf1.components.ItemAction(actionData).toObject();
+  actionData = new pf1.components.ItemAction(actionData).toObject(true, true);
 
   _migrateActionConditionals(actionData, itemData, { action });
   _migrateActionHarmlessSpell(actionData, itemData);
@@ -2692,7 +2692,7 @@ function _migrateActionDamageType(action, itemData) {
 function _migrateActionConditionals(actionData, itemData, { action } = {}) {
   for (const conditional of actionData.conditionals ?? []) {
     // Create conditional ID
-    if (!conditional._id) conditional._id = foundry.utils.randomID(16);
+    conditional._id ??= foundry.utils.randomID(16);
 
     conditional.modifiers ??= [];
     if (!Array.isArray(conditional.modifiers)) {
@@ -2701,14 +2701,11 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
 
     for (const modifier of conditional.modifiers) {
       // Create modifier ID
-      if (!modifier._id) modifier._id = foundry.utils.randomID(16);
-
-      // Ensure subTarget exists
-      modifier.subTarget ??= "";
+      modifier._id ??= foundry.utils.randomID(16);
 
       let reResult;
       // Convert modifier subtarget
-      if ((reResult = modifier.subTarget.match(/^attack\.([0-9]+)/))) {
+      if ((reResult = modifier.subTarget?.match(/^attack\.([0-9]+)/))) {
         modifier.subTarget = `attack_${reResult[1]}`;
       }
 
@@ -2724,13 +2721,17 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
         if (!modifier.damageType.length) modifier.damageType = modifier.type.split(";");
         modifier.type = "";
       }
+
+      pf1.components.ItemConditionalModifier.pruneData(modifier);
     }
   }
 
   // Filter through the datamodel
-  actionData.conditionals = actionData.conditionals.map((c) =>
-    new pf1.components.ItemConditional(c).toObject(true, true)
-  );
+  if (actionData.conditionals?.length) {
+    actionData.conditionals = actionData.conditionals.map((c) =>
+      new pf1.components.ItemConditional(c).toObject(true, true)
+    );
+  }
 }
 
 function _migrateActorCR(ent, updateData) {
