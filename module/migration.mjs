@@ -833,11 +833,11 @@ export async function migrateActorData(actorData, token, { actor, marker = true 
   _migrateActorSkillRanks(actorData, updateData);
   _migrateActorSkillJournals(actorData, updateData);
   _migrateActorSubskillData(actorData, updateData);
-  _migrateActorUnusedData(actorData, updateData);
   _migrateActorDRandER(actorData, updateData);
   _migrateActorTraits(actorData, updateData);
   _migrateActorProficiencies(actorData, updateData);
   _migrateActorFlags(actorData, updateData);
+  _migrateActorUnusedData(actorData, updateData);
 
   // Migrate Owned Items
   const items = [];
@@ -1346,11 +1346,11 @@ function _migrateActorSpellbookSlots(ent, updateData) {
 
     for (let a = 0; a < 10; a++) {
       const baseKey = `system.attributes.spells.spellbooks.${spellbookSlot}.spells.spell${a}.base`;
-      const maxKey = `system.attributes.spells.spellbooks.${spellbookSlot}.spells.spell${a}.max`;
       const base = foundry.utils.getProperty(ent, baseKey);
-      const max = foundry.utils.getProperty(ent, maxKey);
 
       if (base === undefined) {
+        const maxKey = `system.attributes.spells.spellbooks.${spellbookSlot}.spells.spell${a}.max`;
+        const max = foundry.utils.getProperty(ent, maxKey);
         if (typeof max === "number" && max > 0) {
           updateData[baseKey] = max.toString();
         }
@@ -3477,6 +3477,11 @@ function _migrateActorUnusedData(actor, updateData) {
   // details.level is derived data
   if (actor.system.details?.level !== undefined) {
     updateData["system.details.-=level"] = null;
+  }
+
+  // details.tooltip was for old token tooltip (removed with v11) actor overrides
+  if (actor.system.details?.tooltip) {
+    updateData["system.details.-=tooltip"] = null;
   }
 }
 
