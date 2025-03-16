@@ -1,0 +1,27 @@
+_id: sIogsaNU2T2Qe3l9
+_key: '!items!sIogsaNU2T2Qe3l9'
+_stats:
+  coreVersion: '12.331'
+folder: abSp08elNrsecBYc
+img: icons/magic/perception/silhouette-stealth-shadow.webp
+name: Invisibility
+system:
+  conditions:
+    - invisible
+  description:
+    instructions: >-
+      <p>Set item level to caster level and deactivate on attack / offensive
+      action</p>
+    value: >-
+      <p>Grants invisibility as per
+      @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 3
+  sources:
+    - id: PZO1110
+      pages: '301'
+  subType: spell
+type: buff
