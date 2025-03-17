@@ -2084,7 +2084,7 @@ export class ItemSheetPF extends ItemSheet {
       }
       case "subschool": {
         const school = a.dataset.school;
-        const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.value]);
+        const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
         const choices = subs.reduce((acc, curr) => ({ ...acc, [curr]: pf1.config.spellSubschools[curr] }), {});
         options.choices = choices;
         break;
