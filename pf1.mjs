@@ -827,9 +827,18 @@ Hooks.on("renderSettings", (app, html) => {
   const template = document.createElement("template");
   template.innerHTML = `<section class="flexcol" id="pf1-details">
     <h4 class="divider">${game.i18n.localize("PF1.Title")}</h4>
-    <button type="button" data-action="pf1-changelog">${game.i18n.localize("PF1.Application.Changelog.Title")}</button>
-    <button type="button" data-action="pf1-documentation">${game.i18n.localize("PF1.Help.Label")}</button>
-    <button type="button" data-action="pf1-troubleshooter">${game.i18n.localize("PF1.Troubleshooter.Button")}</button>
+    <button type="button" data-action="pf1-changelog">
+      <i class="fa-solid fa-receipt" inert></i>
+      ${game.i18n.localize("PF1.Application.Changelog.Title")}
+    </button>
+    <button type="button" data-action="pf1-documentation">
+      <i class="fa-solid fa-book" inert></i>
+      ${game.i18n.localize("PF1.Help.Label")}
+    </button>
+    <button type="button" data-action="pf1-troubleshooter">
+      <i class="fa-solid fa-screwdriver-wrench" inert></i>
+      ${game.i18n.localize("PF1.Troubleshooter.Button")}
+    </button>
   </section>`;
 
   Object.assign(app.options.actions, {
@@ -856,9 +865,18 @@ Hooks.on("renderSidebarTab", (app, html) => {
   const template = document.createElement("template");
   template.innerHTML = `<h2>${game.i18n.localize("PF1.Title")}</h2>
   <div id='pf1-details'>
-    <button type="button" data-action="pf1-changelog">${game.i18n.localize("PF1.Application.Changelog.Title")}</button>
-    <button type="button" data-action="pf1-documentation">${game.i18n.localize("PF1.Help.Label")}</button>
-    <button type="button" data-action="pf1-troubleshooter">${game.i18n.localize("PF1.Troubleshooter.Button")}</button>
+    <button type="button" data-action="pf1-changelog">
+      <i class="fa-solid fa-receipt" inert></i>
+      ${game.i18n.localize("PF1.Application.Changelog.Title")}
+    </button>
+    <button type="button" data-action="pf1-documentation">
+      <i class="fa-solid fa-book" inert></i>
+      ${game.i18n.localize("PF1.Help.Label")}
+    </button>
+    <button type="button" data-action="pf1-troubleshooter">
+      <i class="fa-solid fa-screwdriver-wrench" inert></i>
+      ${game.i18n.localize("PF1.Troubleshooter.Button")}
+    </button>
   </div>`;
 
   for (const button of template.content.querySelectorAll("button")) {

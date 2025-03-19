@@ -14,6 +14,7 @@ export class ChangeLogWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     },
     classes: ["pf1-v2", "changelog"],
     window: {
+      icon: "fa-solid fa-receipt",
       minimizable: true,
       resizable: true,
     },

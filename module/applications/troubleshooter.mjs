@@ -7,6 +7,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["pf1-v2", "troubleshooter"],
     window: {
       title: "PF1.Troubleshooter.Title",
+      icon: "fa-solid fa-screwdriver-wrench",
       minimizable: false,
       resizable: false,
     },

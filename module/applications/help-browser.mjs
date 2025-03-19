@@ -9,6 +9,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["pf1-v2", "help-browser"],
     window: {
       title: "PF1.Help.Label",
+      icon: "fa-solid fa-book",
       minimizable: false,
       resizable: true,
     },
