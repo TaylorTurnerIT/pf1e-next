@@ -383,8 +383,6 @@ export class ItemActionSheet extends FormApplication {
   _onDragStart(event) {
     const elem = event.currentTarget;
 
-    console.log(elem);
-
     // Drag conditional
     if (elem.dataset?.conditional) {
       const conditional = this.action.conditionals.get(elem.dataset?.conditional);
