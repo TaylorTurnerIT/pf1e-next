@@ -474,10 +474,6 @@ export class ActionUse {
 
     for (const condId of this.shared.conditionals) {
       const conditional = this.shared.action.conditionals.get(condId);
-      if (!conditional.name) {
-        console.warn("Ignored unnamed conditional", { conditional, actionUse: this });
-        continue;
-      }
 
       const tag = pf1.utils.createTag(conditional.name);
       for (const [modKey, modifier] of conditional.modifiers.entries()) {
@@ -1327,11 +1323,10 @@ export class ActionUse {
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
       properties.push(game.i18n.localize("PF1.ArmorCheckPenalty"));
 
-    // Add conditionals info
-    if (this.shared.conditionals?.length) {
-      this.shared.conditionals.forEach((c) => {
-        properties.push(this.shared.action.conditionals.get(c).name);
-      });
+    // Add conditional names to tags
+    for (const condId of this.shared.conditionals) {
+      const cond = this.shared.action.conditionals.get(condId);
+      properties.push(cond.name || game.i18n.localize("PF1.Undefined"));
     }
 
     // Add Wound Thresholds info

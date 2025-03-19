@@ -1,0 +1,5 @@
+{
+  "message": "Nameless conditionals are no longer ignored by action use, but they are displayed as _Undefined_ in action card tags.",
+  "type": "Changelog",
+  "issue": ""
+}
