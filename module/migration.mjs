@@ -1154,7 +1154,6 @@ export function migrateItemActionData(actionData, updateData, { itemData, item =
   actionData = new pf1.components.ItemAction(actionData).toObject(true, true);
 
   _migrateActionConditionals(actionData, itemData, { action });
-  _migrateActionHarmlessSpell(actionData, itemData);
 
   // Return the migrated update data
   return actionData;
@@ -2430,22 +2429,6 @@ function _migrateActionAmmunitionUsage(action, itemData, updateData) {
 
   // Uses ammo is no longer used
   delete action.usesAmmo;
-}
-
-// Migrate harmless from save descriptor to the harmless toggle.
-// Added with PF1 v10
-function _migrateActionHarmlessSpell(action, itemData) {
-  if (!action.save?.description) return;
-
-  if (/\bharmless\b/.test(action.save.description)) {
-    action.save.description = action.save.description
-      .replace(/\s*\bharmless\b\s*/, "")
-      .replace(/\(,\s*/, "(")
-      .replace(/\s*,\)/, ")")
-      .replace("()", "")
-      .trim();
-    action.save.harmless = true;
-  }
 }
 
 // Action duration
