@@ -269,7 +269,7 @@ system:
       _id: sitIOP5Yl449GrO6
       _stats:
         compendiumSource: Compendium.pf1.items.Item.vqwyugaticvrbzhn
-      img: icons/commodities/flowers/lily-white.webp
+      img: icons/consumables/vegetable/garlic-white.webp
       name: Garlic
       system:
         description:
@@ -285,7 +285,7 @@ system:
         price: 0.1
         sources:
           - id: PZO9410
-        subType: gear
+        subType: food
         weight:
           value: 1
       type: loot

@@ -51,13 +51,13 @@ system:
       name: Mirror, Miniature
       system:
         description:
-          value: <p>A tiny steel mirror.</p>
+          unidentified: <p>A tiny steel mirror.</p>
         equipped: false
         hp:
           base: 10
         sources:
           - id: PZO1110
-        subType: tradeGoods
+        subType: adventuring
         tags:
           - Mundane
           - Grooming
