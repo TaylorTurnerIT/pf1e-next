@@ -41,24 +41,8 @@ system:
         if (!token) return;
         if (action.tag !== "ignite") return;
 
-        const light = token.document.light;
-
-        // Set lamp light as Foundry light configuration
-        const flameAnimation = {
-          type: "flame",
-          speed: 2,
-          intensity: 1,
-        };
-        const lightSource = {
-          bright: 5,
-          dim: 0,
-          color: "#fcba03",
-          alpha: 0.3,
-          angle: 360,
-          animation: {...flameAnimation},
-        };
-
-        token.document.update({light: {...lightSource}});
+        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
+          .then(lm => lm.execute({ token, range: 5 }));
   sources:
     - id: PZO1110
       pages: 158, 160-161

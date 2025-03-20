@@ -1,0 +1,53 @@
+_id: Pa1s9GAbnGhj4z2A
+_key: '!macros!Pa1s9GAbnGhj4z2A'
+_stats:
+  coreVersion: '12.331'
+author: 7g2zIRNTxJZd63Ne
+command: >-
+  /**
+   * Light source 
+   *
+   * Intended for use with the various light sources. Direct use is unsupported.
+   */
+
+  // Get scope data, range as special shorthand for both bright and dim and the
+  rest as regular light data
+
+  const { range=30, ...lightData } = scope;
+
+
+  // 5 ft or 1.5 m depending on config
+
+  const step = game.system.grid.distance;
+
+
+  // Light data
+
+  const light = {
+    bright: Math.floor(range / 10) * step, // Half distance for bright
+    dim: Math.floor(range / 5) * step, // Full distance for dim
+    color: "#fcba03",
+    alpha: 0.3,
+    angle: 360,
+    animation: {
+      type: "flame",
+      speed: 2,
+      intensity: 1,
+    },
+  };
+
+
+  // Merge user overrides to the light data
+
+  foundry.utils.mergeObject(light, lightData);
+
+
+  // Update token light
+
+  token.document.update({ light });
+folder: I3Xz8WUKpr0lUWpF
+img: icons/sundries/lights/lantern-iron-lit-yellow.webp
+name: Enable Lightsource
+scope: global
+sort: 0
+type: script

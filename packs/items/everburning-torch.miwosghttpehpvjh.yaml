@@ -49,24 +49,8 @@ system:
         if (!token) return;
         if (!equipped) return;
 
-        const light = token.document.light;
-
-        // Set lamp light as Foundry light configuration
-        const flameAnimation = {
-          type: "flame",
-          speed: 2,
-          intensity: 1,
-        };
-        const lightSource = {
-          bright: 20,
-          dim: 40,
-          color: "#fcba03",
-          alpha: 0.3,
-          angle: 360,
-          animation: {...flameAnimation},
-        };
-
-        token.document.update({light: {...lightSource}});
+        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
+          .then(lm => lm.execute({ token, range: 40 }));
     - _id: dqXoJ4di6mBdiYw0
       category: equip
       hidden: false
@@ -78,8 +62,8 @@ system:
         if (equipped) return;
 
         // Lights off as it comes from Foundry default
-        const lightOff = new foundry.data.LightData().toObject();
-        token.document.update({light: {...lightOff}});
+        const light = new foundry.data.LightData().toObject();
+        token.document.update({ light });
   sources:
     - id: PZO1110
       pages: 158, 160

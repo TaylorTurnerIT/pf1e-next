@@ -49,24 +49,8 @@ system:
         if (!token) return;
         if (action.tag !== "ignite") return;
 
-        const light = token.document.light;
-
-        // Set lamp light as Foundry light configuration
-        const flameAnimation = {
-          type: "flame",
-          speed: 2,
-          intensity: 1,
-        };
-        const lightSource = {
-          bright: 30,
-          dim: 60,
-          color: "#fcba03",
-          alpha: 0.3,
-          angle: 45,
-          animation: {...flameAnimation},
-        };
-
-        token.document.update({light: {...lightSource}});
+        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
+          .then(lm => lm.execute({ token, range: 60, angle: 45 }));
     - _id: d1YkCXCouuWKDr6Z
       category: use
       hidden: false
@@ -78,8 +62,8 @@ system:
         if (action.tag !== "extinguish") return;
 
         // Lights off as it comes from Foundry default
-        const lightOff = new foundry.data.LightData().toObject();
-        token.document.update({light: {...lightOff}});
+        const light = new foundry.data.LightData().toObject();
+        token.document.update({ light });
   sources:
     - id: PZO9235
       pages: '47'
