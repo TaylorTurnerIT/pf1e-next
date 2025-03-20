@@ -1247,7 +1247,10 @@ export class ActorPF extends ActorBasePF {
     // Spread out spells to books
     for (const spell of allSpells) {
       const bookKey = spell.system.spellbook;
-      if (!bookKeys.has(bookKey)) return console.error("Spell has invalid book", spell);
+      if (!bookKeys.has(bookKey)) {
+        console.error("Spell has invalid book", spell);
+        continue;
+      }
       cache.books[bookKey].addSpell(spell);
     }
 
