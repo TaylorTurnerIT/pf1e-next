@@ -7,7 +7,7 @@ items:
   - _id: NDsOpKu3vouOU59k
     _key: '!actors.items!ULCbksaP9uXP7e5M.NDsOpKu3vouOU59k'
     _stats:
-      compendiumSource: Compendium.pf1.racialhd.Item.g3gX00gTvJU478ju
+      compendiumSource: Compendium.pf1.racial-hd.Item.g3gX00gTvJU478ju
       coreVersion: '12.331'
     img: systems/pf1/icons/skills/green_05.jpg
     name: Vermin
@@ -102,10 +102,10 @@ items:
         - Bite
       description:
         value: >-
-          <p>A primary natural weapon that crushes, tears and tears with teeth
-          and jaws.</p><p>It deals bludgeoning, slashing or piercing damage,
-          whichever is most beneficial one.</p><hr /><p>For general rules on
-          natural attacks, see:
+          <p>A primary natural weapon that crushes, punctures and tears with
+          teeth and jaws.</p><p>It deals bludgeoning, slashing or piercing
+          damage, whichever is most beneficial one.</p><hr /><p>For general
+          rules on natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
       proficient: true
@@ -143,6 +143,8 @@ items:
     name: Low-Light Vision
     system:
       abilityType: ex
+      changeFlags:
+        lowLightVision: true
       description:
         value: >-
           <p>A creature with low-light vision can see twice as far as a human in

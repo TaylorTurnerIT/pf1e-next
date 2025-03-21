@@ -41,6 +41,9 @@ items:
         fort:
           value: high
       skillsPerLevel: 2
+      sources:
+        - id: PZO1110
+          pages: '450'
       subType: npc
       tag: warrior
       weaponProf:
@@ -74,6 +77,8 @@ items:
           type: racial
       creatureSubtypes:
         - orc
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -131,6 +136,8 @@ items:
       sources:
         - id: PZO9280
           pages: '246'
+        - id: PZO1112
+          pages: '222'
       speeds:
         land: 30
       tags:
@@ -177,7 +184,7 @@ items:
       actions:
         - _id: gntaanu0qgah9nhj
           ability:
-            attack: str
+            attack: _default
             critRange: 18
             damage: str
           actionType: mwak
@@ -206,6 +213,7 @@ items:
           back edge unsharpened and either flat or slightly curved. Its weight
           is greater toward the end, making it better for chopping rather than
           stabbing.</p>
+      hands: 2
       hardness: 10
       held: 2h
       hp:
@@ -241,7 +249,7 @@ items:
       actions:
         - _id: dfbbk80dpzhq1zsa
           ability:
-            attack: dex
+            attack: _default
             damage: str
             damageMult: 1
           actionType: twak
@@ -263,7 +271,7 @@ items:
             value: '30'
         - _id: oqVpFgwEIvU3gmBb
           ability:
-            attack: str
+            attack: _default
             damage: str
             damageMult: 1
           actionType: mwak
@@ -334,8 +342,6 @@ items:
         dex: 5
         material:
           base:
-            value: leather
-          normal:
             value: leather
         value: 3
       baseTypes:

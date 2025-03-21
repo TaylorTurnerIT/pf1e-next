@@ -7,7 +7,7 @@ items:
   - _id: wPinYpTszEQlBdwQ
     _key: '!actors.items!qFh0gRGK3cjczkiR.wPinYpTszEQlBdwQ'
     _stats:
-      compendiumSource: Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW
+      compendiumSource: Compendium.pf1.racial-hd.Item.mp1Zmbx0OAzSW4oW
       coreVersion: '12.331'
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
@@ -124,7 +124,7 @@ items:
       actions:
         - _id: b8tvl2f6459mbgeg
           ability:
-            attack: str
+            attack: _default
             critRange: 18
             damage: str
           actionType: mwak
@@ -282,7 +282,7 @@ items:
         dex: 4
         material:
           base:
-            value: leather
+            value: steel
         value: 4
       baseTypes:
         - Chain Shirt
@@ -312,6 +312,12 @@ items:
     name: Darkvision
     system:
       abilityType: ex
+      changes:
+        - _id: X3tGp3Mi
+          formula: '60'
+          operator: set
+          target: sensedv
+          type: racial
       description:
         value: >-
           <p>A creature with darkvision can see in total darkness, usually to a

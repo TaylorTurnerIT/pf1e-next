@@ -19,6 +19,8 @@ items:
           type: untyped
       creatureSubtypes:
         - human
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -280,6 +282,7 @@ items:
           - Hunter
           - Inquisitor
           - Ranger
+          - Shifter
           - Slayer
       class: ranger
       contextNotes:
@@ -296,6 +299,8 @@ items:
           pages: '40'
         - id: PZO1129
           pages: 28, 53
+        - id: PZO1140
+          pages: '27'
       subType: classFeat
     type: feat
   - _id: 8f8nFAmTlHDOQ9fh
@@ -335,6 +340,8 @@ items:
           pages: 50, 64-65
         - id: PZO1129
           pages: '28'
+        - id: PZO1140
+          pages: '27'
       subType: classFeat
     type: feat
   - _id: 4lqUqpQs3hzepv28
@@ -996,7 +1003,7 @@ items:
       actions:
         - _id: of1tefbsu4rw5zgh
           ability:
-            attack: dex
+            attack: _default
             critRange: 19
           actionType: rwak
           activation:
@@ -1034,6 +1041,7 @@ items:
           rolls. You can shoot a heavy crossbow with each hand, but you take a
           penalty on attack rolls as if attacking with two one-handed weapons.
           This penalty is cumulative with the penalty for one-handed firing.</p>
+      hands: 2
       hardness: 5
       hp:
         base: 5
@@ -1042,7 +1050,7 @@ items:
           - uuid: .Item.TqE51y3eOTHy1HGF
       material:
         base:
-          value: steel
+          value: wood
       price: 350
       showInQuickbar: false
       sources:
@@ -1101,7 +1109,7 @@ items:
       actions:
         - _id: gbnzssivbch6qinj
           ability:
-            attack: str
+            attack: _default
             critMult: 3
             damage: str
           actionType: mwak
@@ -1183,15 +1191,14 @@ items:
             units: inst
           extraAttacks:
             type: standard
-          img: icons/skills/melee/shield-block-bash-yellow.webp
-          name: Attack
+          name: Bash
           range:
             units: melee
       armor:
         acp: 1
         material:
           base:
-            value: leather
+            value: wood
         value: 1
       description:
         value: >-
@@ -1208,7 +1215,7 @@ items:
       slot: shield
       sources:
         - id: PZO1110
-          pages: 151, 152
+          pages: 142, 148, 151, 152
       spellFailure: 5
       subType: shield
       weight:

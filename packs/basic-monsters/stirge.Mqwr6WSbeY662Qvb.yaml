@@ -7,7 +7,7 @@ items:
   - _id: OZQZFUH5KJpfRkye
     _key: '!actors.items!Mqwr6WSbeY662Qvb.OZQZFUH5KJpfRkye'
     _stats:
-      compendiumSource: Compendium.pf1.racialhd.Item.AjUleVwKSsSaDI4N
+      compendiumSource: Compendium.pf1.racial-hd.Item.AjUleVwKSsSaDI4N
       coreVersion: '12.331'
     img: systems/pf1/icons/skills/green_13.jpg
     name: Magical Beast
@@ -217,6 +217,12 @@ items:
     name: Scent
     system:
       abilityType: ex
+      changes:
+        - _id: QN6VsFWT
+          formula: '30'
+          operator: set
+          target: sensesc
+          type: racial
       description:
         value: >-
           <p>This special sense allows a creature to detect approaching enemies,

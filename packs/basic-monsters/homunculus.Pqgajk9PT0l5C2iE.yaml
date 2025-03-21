@@ -7,7 +7,7 @@ items:
   - _id: NvOfRROzG8g2GhOj
     _key: '!actors.items!Pqgajk9PT0l5C2iE.NvOfRROzG8g2GhOj'
     _stats:
-      compendiumSource: Compendium.pf1.racialhd.Item.H8FbMUps5Z0gQdvV
+      compendiumSource: Compendium.pf1.racial-hd.Item.H8FbMUps5Z0gQdvV
       coreVersion: '12.331'
     img: systems/pf1/icons/skills/mech_7.jpg
     name: Construct
@@ -15,7 +15,7 @@ items:
       bab: high
       changes:
         - _id: 7bMee6VB
-          formula: (max(0, @size - 3) * 10) + (max(0, @size - 6) * 10)
+          formula: max(0, @size - 2) * 10 + max(0, @size - 6) * 10
           target: mhp
           type: untypedPerm
       description:
@@ -251,10 +251,10 @@ items:
         - Bite
       description:
         value: >-
-          <p>A primary natural weapon that crushes, tears and tears with teeth
-          and jaws.</p><p>It deals bludgeoning, slashing or piercing damage,
-          whichever is most beneficial one.</p><hr /><p>For general rules on
-          natural attacks, see:
+          <p>A primary natural weapon that crushes, punctures and tears with
+          teeth and jaws.</p><p>It deals bludgeoning, slashing or piercing
+          damage, whichever is most beneficial one.</p><hr /><p>For general
+          rules on natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
       held: null
@@ -328,6 +328,12 @@ items:
     name: Darkvision
     system:
       abilityType: ex
+      changes:
+        - _id: X3tGp3Mi
+          formula: '60'
+          operator: set
+          target: sensedv
+          type: racial
       description:
         value: >-
           <p>A creature with darkvision can see in total darkness, usually to a
@@ -354,6 +360,8 @@ items:
     name: Low-Light Vision
     system:
       abilityType: ex
+      changeFlags:
+        lowLightVision: true
       description:
         value: >-
           <p>A creature with low-light vision can see twice as far as a human in

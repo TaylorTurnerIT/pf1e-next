@@ -38,6 +38,8 @@ items:
           text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
       creatureSubtypes:
         - gnome
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -509,7 +511,7 @@ items:
         - id: PZO1123
           pages: '77'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 161
       subType: tool
       weight:
         value: 3
@@ -970,11 +972,11 @@ items:
         - id: PZO9445
           pages: '30'
         - id: PZO1123
-          pages: '107'
+          pages: 106, 107
         - id: PZO9410
           pages: '26'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 160
       subType: misc
       tags:
         - Power Component
@@ -1061,11 +1063,11 @@ items:
         - id: PZO9445
           pages: '31'
         - id: PZO1123
-          pages: '107'
+          pages: 107, 109
         - id: PZO9410
           pages: '27'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 160
       subType: misc
       tags:
         - Power Component
@@ -1086,7 +1088,7 @@ items:
       actions:
         - _id: 3d5k15aepyp5sclw
           ability:
-            attack: str
+            attack: _default
             critRange: 19
             damage: str
           actionType: mwak
@@ -1112,7 +1114,7 @@ items:
             autoDeductChargesCost: '0'
         - _id: BKWFiAgRhYnG51Zr
           ability:
-            attack: dex
+            attack: _default
             damage: str
           actionType: twak
           activation:
@@ -1180,13 +1182,15 @@ items:
       actions:
         - _id: 3qt3osag8ctlzjve
           ability:
-            attack: dex
+            attack: _default
             critRange: 19
           actionType: rwak
           activation:
             type: attack
             unchained:
               type: attack
+          ammo:
+            type: bolt
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
@@ -1216,6 +1220,7 @@ items:
           shoot a light crossbow with each hand, but you take a penalty on
           attack rolls as if attacking with two light weapons. This penalty is
           cumulative with the penalty for one-handed firing.</p>
+      hands: 2
       hardness: 5
       hp:
         base: 5
@@ -1224,7 +1229,7 @@ items:
           - uuid: .Item.uJzs8AYyFGT5jja0
       material:
         base:
-          value: steel
+          value: wood
       price: 35
       showInQuickbar: false
       size: sm
@@ -1327,11 +1332,11 @@ items:
         - id: PZO9445
           pages: '30'
         - id: PZO1123
-          pages: '103'
+          pages: 103, 105
         - id: PZO9410
           pages: '27'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 160
       subType: tool
       tags:
         - Power Component
@@ -1405,6 +1410,8 @@ items:
         - id: PZO1110
           pages: '81'
       subType: classFeat
+      tags:
+        - Wizard School
     type: feat
   - _id: Br13CCr3US2vUB9K
     _key: '!actors.items!AQQnEgudQaoQsLF6.Br13CCr3US2vUB9K'
@@ -1415,13 +1422,6 @@ items:
     name: Enchanting Smile
     system:
       abilityType: su
-      actions:
-        - _id: thtuznznmbk8vzkr
-          activation:
-            type: passive
-            unchained:
-              type: passive
-          name: Use
       associations:
         classes:
           - Wizard
@@ -1481,6 +1481,7 @@ items:
             units: touch
           target:
             value: creature touched
+          touch: true
       associations:
         classes:
           - Wizard
@@ -1521,8 +1522,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 hour/level
+            units: hour
+            value: '@cl'
           name: Use
           range:
             units: close
@@ -1646,6 +1647,9 @@ items:
         value: 1
       school: ill
       showInCombat: true
+      sources:
+        - id: PZO1110
+          pages: '256'
       spellbook: primary
       subschool:
         - pattern
@@ -1668,8 +1672,8 @@ items:
               type: action
           duration:
             dismiss: true
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           measureTemplate:
             size: '10'
             type: rect
@@ -1724,6 +1728,9 @@ items:
         value: 1
       school: con
       showInCombat: true
+      sources:
+        - id: PZO1110
+          pages: '291'
       spellbook: primary
       sr: false
       subschool:
@@ -1747,8 +1754,8 @@ items:
               type: action
           area: one or more living creatures within a 10-ft.-radius burst
           duration:
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           measureTemplate:
             size: '10'
             type: circle
@@ -1799,6 +1806,9 @@ items:
         value: 1
       school: enc
       showInCombat: true
+      sources:
+        - id: PZO1110
+          pages: '344'
       spellbook: primary
       subschool:
         - compulsion
@@ -1888,8 +1898,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 round/level
+            units: round
+            value: '@cl'
           effect: illusory sounds
           name: Use
           range:
@@ -1939,6 +1949,9 @@ items:
         max: 2
         value: 2
       school: ill
+      sources:
+        - id: PZO1110
+          pages: '289'
       spellbook: primary
       sr: false
       subschool:
@@ -1960,6 +1973,7 @@ items:
               cost: 2
               type: action
           duration:
+            concentration: true
             units: spec
             value: concentration
           name: Use
@@ -1996,6 +2010,9 @@ items:
         max: 1
         value: 1
       school: trs
+      sources:
+        - id: PZO1110
+          pages: '306'
       spellbook: primary
       sr: false
     type: spell
@@ -2015,8 +2032,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           name: Use
           range:
             units: personal
@@ -2044,6 +2061,9 @@ items:
         max: 1
         value: 1
       school: div
+      sources:
+        - id: PZO1110
+          pages: '346'
       spellbook: spelllike
       sr: false
     type: spell
@@ -2132,8 +2152,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 round/level
+            units: round
+            value: '@cl'
           effect: illusory sounds
           name: Use
           range:
@@ -2183,6 +2203,9 @@ items:
         max: 1
         value: 1
       school: ill
+      sources:
+        - id: PZO1110
+          pages: '289'
       spellbook: spelllike
       sr: false
       subschool:
@@ -2251,6 +2274,9 @@ items:
         max: 1
         value: 1
       school: uni
+      sources:
+        - id: PZO1110
+          pages: '325'
       spellbook: spelllike
       sr: false
     type: spell

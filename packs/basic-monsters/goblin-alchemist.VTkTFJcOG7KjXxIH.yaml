@@ -35,6 +35,8 @@ items:
           type: racial
       creatureSubtypes:
         - goblinoid
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -213,7 +215,7 @@ items:
       skillsPerLevel: 4
       sources:
         - id: PZO1115
-          pages: '26'
+          pages: 26-32
       tag: alchemist
       wealth: 3d6 * 10
       weaponProf:
@@ -487,8 +489,6 @@ items:
             dc: 10 + floor(@class.level / 2) + @abilities.int.mod
             description: Fortitude negates
             type: fort
-          uses:
-            autoDeductChargesCost: '1'
         - _id: JnknM7auKkzZHGHh
           activation:
             type: hour
@@ -704,7 +704,7 @@ items:
       actions:
         - _id: 3qt3osag8ctlzjve
           ability:
-            attack: dex
+            attack: _default
             critRange: 19
           actionType: rwak
           activation:
@@ -742,6 +742,7 @@ items:
           shoot a light crossbow with each hand, but you take a penalty on
           attack rolls as if attacking with two light weapons. This penalty is
           cumulative with the penalty for one-handed firing.</p>
+      hands: 2
       hardness: 5
       hp:
         base: 5
@@ -750,7 +751,7 @@ items:
           - uuid: .Item.UtbDIEnXCHkZjdYb
       material:
         base:
-          value: steel
+          value: wood
       price: 35
       showInQuickbar: false
       size: sm
@@ -811,7 +812,7 @@ items:
       actions:
         - _id: 3d5k15aepyp5sclw
           ability:
-            attack: str
+            attack: _default
             critRange: 19
             damage: str
           actionType: mwak
@@ -837,7 +838,7 @@ items:
             autoDeductChargesCost: '0'
         - _id: BKWFiAgRhYnG51Zr
           ability:
-            attack: dex
+            attack: _default
             damage: str
           actionType: twak
           activation:
@@ -918,7 +919,7 @@ items:
                   - positive
           duration:
             units: inst
-          name: Use
+          name: Heal Living
           range:
             units: touch
           save:
@@ -926,7 +927,35 @@ items:
             harmless: true
             type: will
           target:
-            value: creature touched
+            value: living creature touched
+          touch: true
+        - _id: itHfD2oUI9RzRn6D
+          ability:
+            attack: str
+          actionType: msak
+          activation:
+            type: standard
+            unchained:
+              cost: 2
+              type: action
+          damage:
+            parts:
+              - formula: 1d8 + min(5, @cl)
+                types:
+                  - positive
+          duration:
+            units: inst
+          img: icons/magic/fire/flame-burning-skeleton-explosion.webp
+          name: Harm Undead
+          range:
+            units: touch
+          save:
+            description: Will half; see text
+            harmless: true
+            type: will
+          target:
+            value: undead creature touched
+          touch: true
       components:
         somatic: true
         verbal: true
@@ -985,8 +1014,8 @@ items:
               type: action
           duration:
             dismiss: true
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           name: Use
           range:
             units: close
@@ -1052,7 +1081,7 @@ items:
       school: trs
       sources:
         - id: PZO1110
-          pages: '277'
+          pages: 277, 278
       spellbook: primary
     type: spell
   - _id: W0CBAITIAw2FX3hO
@@ -1067,8 +1096,6 @@ items:
         dex: 6
         material:
           base:
-            value: leather
-          normal:
             value: leather
         value: 2
       baseTypes:
@@ -1251,11 +1278,11 @@ items:
         - id: PZO9445
           pages: '30'
         - id: PZO1123
-          pages: '107'
+          pages: 106, 107
         - id: PZO9410
           pages: '26'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 160
       subType: misc
       tags:
         - Power Component
@@ -1365,11 +1392,11 @@ items:
         - id: PZO9445
           pages: '30'
         - id: PZO1123
-          pages: '107'
+          pages: 106, 107
         - id: PZO9410
           pages: '26'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 160
       subType: misc
       tags:
         - Power Component
@@ -1432,11 +1459,11 @@ items:
         - id: PZO9445
           pages: '30'
         - id: PZO1123
-          pages: '103'
+          pages: 103, 105
         - id: PZO9410
           pages: '27'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 160
       subType: tool
       tags:
         - Power Component
@@ -1525,8 +1552,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 minute/level
+            units: minute
+            value: '@cl'
           name: Use
           range:
             units: personal
@@ -1578,6 +1605,12 @@ items:
     name: Darkvision
     system:
       abilityType: ex
+      changes:
+        - _id: X3tGp3Mi
+          formula: '60'
+          operator: set
+          target: sensedv
+          type: racial
       description:
         value: >-
           <p>A creature with darkvision can see in total darkness, usually to a

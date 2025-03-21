@@ -27,6 +27,8 @@ items:
           type: untyped
       creatureSubtypes:
         - human
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -119,6 +121,9 @@ items:
         fort:
           value: high
       skillsPerLevel: 2
+      sources:
+        - id: PZO1110
+          pages: '450'
       subType: npc
       tag: warrior
       weaponProf:
@@ -229,7 +234,7 @@ items:
         acp: 1
         material:
           base:
-            value: leather
+            value: steel
         value: 1
       description:
         value: >-
@@ -321,7 +326,7 @@ items:
       actions:
         - _id: 0d81rmzzhwlf6sfo
           ability:
-            attack: str
+            attack: _default
             critRange: 18
             damage: str
           actionType: mwak
@@ -387,7 +392,7 @@ items:
       actions:
         - _id: mwxgnu5mxmfwrb35
           ability:
-            attack: str
+            attack: _default
             damage: str
           actionType: mwak
           activation:
@@ -451,7 +456,7 @@ items:
       actions:
         - _id: sgqhw6omb7o38ryx
           ability:
-            attack: dex
+            attack: _default
             critMult: 3
             damage: str
             damageMult: 1
@@ -461,6 +466,8 @@ items:
             type: attack
             unchained:
               type: attack
+          ammo:
+            type: arrow
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
@@ -498,6 +505,7 @@ items:
           rolls when you use a composite longbow. A composite longbow fires
           arrows.</p><p>For the purposes of Weapon Proficiency and similar
           feats, a composite longbow is treated as if it were a longbow.</p>
+      hands: 2
       hardness: 5
       hp:
         base: 5
@@ -506,7 +514,7 @@ items:
           - uuid: .Item.RB2Fd6DGkB9J4jb1
       material:
         base:
-          value: steel
+          value: wood
       price: 100
       showInQuickbar: false
       sources:

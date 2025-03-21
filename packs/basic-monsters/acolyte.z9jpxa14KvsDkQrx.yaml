@@ -27,6 +27,8 @@ items:
           type: untyped
       creatureSubtypes:
         - human
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -408,12 +410,13 @@ items:
       associations:
         classes:
           - Cleric
+          - Warpriest
       class: cleric
       description:
         value: >-
-          <p>A cleric of a chaotic, evil, good, or lawful deity has a
-          particularly powerful aura corresponding to the deity's alignment (see
-          @UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for
+          <p>A cleric / warpriest of a chaotic, evil, good, or lawful deity has
+          a particularly powerful aura corresponding to the deity's alignment
+          (see @UUID[Compendium.pf1.spells.tr7m97npkbgm4wp7]{Detect Evil} for
           details).</p>
       sources:
         - id: PZO1110
@@ -468,6 +471,7 @@ items:
           - Cleric
           - Druid
           - Hunter
+          - Warpriest
       class: cleric
       description:
         value: >-
@@ -479,7 +483,7 @@ items:
         - id: PZO1110
           pages: 41, 49
         - id: PZO1129
-          pages: '26'
+          pages: 26, 60
       subType: classFeat
     type: feat
   - _id: BOsBPBjjAJ2vcqFM
@@ -547,7 +551,7 @@ items:
       actions:
         - _id: zm0hgspvrs1pzl9h
           ability:
-            attack: str
+            attack: _default
             damage: str
           actionType: mwak
           activation:
@@ -571,7 +575,7 @@ items:
             autoDeductChargesCost: '0'
         - _id: hJ2VecOQMqls0xFH
           ability:
-            attack: dex
+            attack: _default
             damage: str
           actionType: twak
           activation:
@@ -748,9 +752,7 @@ items:
         acp: 2
         material:
           base:
-            value: leather
-          normal:
-            value: leather
+            value: wood
         value: 2
       description:
         value: >-
@@ -785,9 +787,7 @@ items:
         dex: 3
         material:
           base:
-            value: leather
-          normal:
-            value: leather
+            value: steel
         value: 5
       baseTypes:
         - Scale Mail
@@ -837,7 +837,9 @@ items:
       sources:
         - id: PZO1123
           pages: '57'
-      subType: gear
+        - id: PZO1110
+          pages: 158, 161
+      subType: adventuring
       weight:
         value: 1
     type: loot
@@ -847,7 +849,7 @@ items:
       compendiumSource: Compendium.pf1.items.Item.qlweoovcvtklmsre
       coreVersion: '12.331'
     img: icons/containers/chest/chest-simple-box-red.webp
-    name: Kit, Healer's
+    name: Healer's Kit
     system:
       actions:
         - _id: 5NJDROOUPpWlCn1N
@@ -876,7 +878,7 @@ items:
         - id: PZO1123
           pages: '77'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 161
       subType: tool
       uses:
         maxFormula: '10'
@@ -1082,6 +1084,7 @@ items:
           pages: '44'
       subType: classFeat
       tags:
+        - Domain
         - Healing Domain
     type: feat
   - _id: jddeKAyPBGpgPhDl
@@ -1202,6 +1205,7 @@ items:
           - uuid: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
       subType: classFeat
       tags:
+        - Domain
         - Law Domain
     type: feat
   - _id: GB0p6gApW0mu0lfJ
@@ -1263,7 +1267,7 @@ items:
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.wa0zb2pncesmm9lz
       coreVersion: '12.331'
-    img: systems/pf1/icons/misc/magic-swirl.png
+    img: systems/pf1/icons/skills/light_04.jpg
     name: Bless
     system:
       actions:
@@ -1277,8 +1281,8 @@ items:
             The caster and all allies within a 50-ft. burst, centered on the
             caster
           duration:
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           measureTemplate:
             size: '50'
             type: circle
@@ -1398,7 +1402,7 @@ items:
       school: enc
       sources:
         - id: PZO1110
-          pages: '256'
+          pages: 256
       spellbook: primary
       subschool:
         - compulsion
@@ -1426,7 +1430,7 @@ items:
                   - positive
           duration:
             units: inst
-          name: Use
+          name: Heal Living
           range:
             units: touch
           save:
@@ -1434,7 +1438,35 @@ items:
             harmless: true
             type: will
           target:
-            value: creature touched
+            value: living creature touched
+          touch: true
+        - _id: itHfD2oUI9RzRn6D
+          ability:
+            attack: str
+          actionType: msak
+          activation:
+            type: standard
+            unchained:
+              cost: 2
+              type: action
+          damage:
+            parts:
+              - formula: 1d8 + min(5, @cl)
+                types:
+                  - positive
+          duration:
+            units: inst
+          img: icons/magic/fire/flame-burning-skeleton-explosion.webp
+          name: Harm Undead
+          range:
+            units: touch
+          save:
+            description: Will half; see text
+            harmless: true
+            type: will
+          target:
+            value: undead creature touched
+          touch: true
       components:
         somatic: true
         verbal: true

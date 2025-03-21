@@ -35,6 +35,8 @@ items:
           type: racial
       creatureSubtypes:
         - goblinoid
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -130,6 +132,9 @@ items:
         fort:
           value: high
       skillsPerLevel: 2
+      sources:
+        - id: PZO1110
+          pages: '450'
       subType: npc
       tag: warrior
       weaponProf:
@@ -204,11 +209,33 @@ items:
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Light Wooden Shield
     system:
+      actions:
+        - _id: ssnk6JSRh4Vo04Z9
+          ability:
+            attack: str
+            damage: str
+          actionType: mwak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 3, @size)
+                types:
+                  - bludgeoning
+          duration:
+            units: inst
+          extraAttacks:
+            type: standard
+          name: Bash
+          range:
+            units: melee
       armor:
         acp: 1
         material:
           base:
-            value: leather
+            value: wood
         value: 1
       description:
         value: >-
@@ -225,7 +252,7 @@ items:
       slot: shield
       sources:
         - id: PZO1110
-          pages: 151, 152
+          pages: 142, 148, 151, 152
       spellFailure: 5
       subType: shield
       weight:
@@ -242,7 +269,7 @@ items:
       actions:
         - _id: lkzee7hknlqx9chs
           ability:
-            attack: str
+            attack: _default
             critRange: 19
             damage: str
           actionType: mwak
@@ -311,7 +338,7 @@ items:
       actions:
         - _id: v3teurqmkaib0rai
           ability:
-            attack: dex
+            attack: _default
             critMult: 3
           actionType: rwak
           activation:
@@ -348,6 +375,7 @@ items:
           high Strength, you can apply it to damage rolls when you use a
           composite shortbow, but not a regular shortbow. A shortbow fires
           arrows.</p>
+      hands: 2
       hardness: 5
       hp:
         base: 5
@@ -356,7 +384,7 @@ items:
           - uuid: .Item.qkgFSbIdpzUUr0cl
       material:
         base:
-          value: steel
+          value: wood
       price: 30
       showInQuickbar: false
       size: sm
@@ -415,6 +443,12 @@ items:
     name: Darkvision
     system:
       abilityType: ex
+      changes:
+        - _id: X3tGp3Mi
+          formula: '60'
+          operator: set
+          target: sensedv
+          type: racial
       description:
         value: >-
           <p>A creature with darkvision can see in total darkness, usually to a

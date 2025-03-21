@@ -390,7 +390,7 @@ items:
         - id: PZO1123
           pages: '77'
         - id: PZO1110
-          pages: '158'
+          pages: 158, 161
       subType: tool
       weight:
         value: 3
@@ -431,6 +431,8 @@ items:
           text: +[[2]] to overcome Spell Resistance
       creatureSubtypes:
         - elf
+      creatureTypes:
+        - humanoid
       description:
         value: >-
           <h2>Starting
@@ -573,6 +575,8 @@ items:
         - id: PZO1110
           pages: '82'
       subType: classFeat
+      tags:
+        - Wizard School
     type: feat
   - _id: qlaKj2pkgkuJ6ZoM
     _key: '!actors.items!oD0nCSr4SCXk09r1.qlaKj2pkgkuJ6ZoM'
@@ -646,7 +650,7 @@ items:
       actions:
         - _id: 0d81rmzzhwlf6sfo
           ability:
-            attack: str
+            attack: _default
             critRange: 18
             damage: str
           actionType: mwak
@@ -713,7 +717,7 @@ items:
       actions:
         - _id: ttojwk1puhibwtkx
           ability:
-            attack: dex
+            attack: _default
             critMult: 3
             damage: str
             damageMult: 1
@@ -723,6 +727,8 @@ items:
             type: attack
             unchained:
               type: attack
+          ammo:
+            type: arrow
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
@@ -751,6 +757,7 @@ items:
           longbow. You can apply your Strength modifier to damage rolls when you
           use a composite longbow, but not a regular longbow. A longbow fires
           arrows.</p>
+      hands: 2
       hardness: 5
       hp:
         base: 5
@@ -760,7 +767,7 @@ items:
       masterwork: true
       material:
         base:
-          value: steel
+          value: wood
       price: 375
       showInQuickbar: false
       sources:
@@ -1527,9 +1534,9 @@ items:
   - _id: kAc2wpu4zN6EvwPN
     _key: '!actors.items!oD0nCSr4SCXk09r1.kAc2wpu4zN6EvwPN'
     _stats:
-      compendiumSource: Compendium.pf1.commonbuffs.Item.IlO0CNpAIKZtNYu8
+      compendiumSource: Compendium.pf1.buffs.Item.IlO0CNpAIKZtNYu8
       coreVersion: '12.331'
-    img: systems/pf1/icons/spells/protect-sky-1.jpg
+    img: icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp
     name: Mage Armor
     system:
       changes:
@@ -1539,15 +1546,17 @@ items:
           type: base
       description:
         value: >-
-          <p>An invisible but tangible field of force surrounds you, providing a
-          +4 armor bonus to AC.</p>
-
-          <p>Since mage armor is made of force, <em>incorporeal</em> creatures
-          can’t bypass it the way they do normal armor.</p>
+          <p>Grants +4 armor bonus to AC which also apply against incorporeal as
+          per @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh] spell.</p>
       duration:
+        end: turnStart
         units: hour
         value: '@item.level'
       level: 1
+      sources:
+        - id: PZO1110
+          pages: '306'
+      subType: spell
     type: buff
   - _id: kpaIX9K9nFBkz0ab
     _key: '!actors.items!oD0nCSr4SCXk09r1.kpaIX9K9nFBkz0ab'
@@ -1565,8 +1574,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           name: Use
           notes:
             effect:
@@ -1621,6 +1630,9 @@ items:
         value: 1
       school: ill
       showInCombat: true
+      sources:
+        - id: PZO1110
+          pages: '314'
       spellbook: primary
       sr: false
       subschool:
@@ -1644,7 +1656,7 @@ items:
             unchained:
               cost: 2
               type: action
-          attackName: Ray
+          attackName: 'Ray #1'
           damage:
             parts:
               - formula: 4d6
@@ -1771,6 +1783,9 @@ items:
         value: 1
       school: evo
       showInCombat: true
+      sources:
+        - id: PZO1110
+          pages: '309'
       spellbook: primary
     type: spell
   - _id: urVFoxDdeq4w2ZUB
@@ -1789,8 +1804,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 1 min./level
+            units: minute
+            value: '@cl'
           name: Use
           range:
             units: personal
@@ -1866,6 +1881,7 @@ items:
             units: touch
           target:
             value: creature or object touched
+          touch: true
       components:
         somatic: true
         verbal: true
@@ -1894,6 +1910,9 @@ items:
       school: evo
       showInCombat: true
       showInQuickbar: true
+      sources:
+        - id: PZO1110
+          pages: '343'
       spellbook: primary
     type: spell
   - _id: 44Dh2PqfE9g3Mh3J
@@ -1961,6 +1980,9 @@ items:
         max: 1
         value: 1
       school: enc
+      sources:
+        - id: PZO1110
+          pages: '264'
       spellbook: primary
       subschool:
         - compulsion
@@ -1982,6 +2004,7 @@ items:
               type: action
           area: cone-shaped emanation
           duration:
+            concentration: true
             units: spec
             value: concentration, up to 1 min./level
           measureTemplate:
@@ -2029,13 +2052,14 @@ items:
           Aura</th></tr> <tr><td>Faint</td><td>1d6 rounds</td></tr>
           <tr><td>Moderate</td><td>1d6 minutes</td></tr>
           <tr><td>Strong</td><td>1d6x10 minutes</td></tr>
-          <tr><td>Overwhelming</td><td>1d6 days</td></tr></tbody></table><p>
-          Outsiders and elementals are not magical in themselves, but if they
-          are summoned, the conjuration spell registers. Each round, you can
-          turn to detect magic in a new area. The spell can penetrate barriers,
-          but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or
-          3 feet of wood or dirt blocks it.</p><p><i>Detect magic</i> can be
-          made permanent with a <i>permanency</i> spell.</p>
+          <tr><td>Overwhelming</td><td>1d6
+          days</td></tr></tbody></table><p>Outsiders and elementals are not
+          magical in themselves, but if they are summoned, the conjuration spell
+          registers. Each round, you can turn to detect magic in a new area. The
+          spell can penetrate barriers, but 1 foot of stone, 1 inch of common
+          metal, a thin sheet of lead, or 3 feet of wood or dirt blocks
+          it.</p><p><i>Detect magic</i> can be made permanent with a
+          <i>permanency</i> spell.</p>
       learnedAt:
         class:
           adept: 0
@@ -2087,8 +2111,8 @@ items:
               cost: 2
               type: action
           duration:
-            units: spec
-            value: 10 min./level
+            units: minute
+            value: 10 * @cl
           name: Use
           range:
             units: touch

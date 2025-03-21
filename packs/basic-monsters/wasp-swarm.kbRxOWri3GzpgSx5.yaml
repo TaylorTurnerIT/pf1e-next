@@ -7,7 +7,7 @@ items:
   - _id: pSvEXKEqAjadbkA0
     _key: '!actors.items!kbRxOWri3GzpgSx5.pSvEXKEqAjadbkA0'
     _stats:
-      compendiumSource: Compendium.pf1.racialhd.Item.g3gX00gTvJU478ju
+      compendiumSource: Compendium.pf1.racial-hd.Item.g3gX00gTvJU478ju
       coreVersion: '12.331'
     img: systems/pf1/icons/skills/green_05.jpg
     name: Vermin
@@ -244,7 +244,7 @@ items:
               type: nonaction
           name: Use
           save:
-            dc: 10 + floor(@attributes.hd.total /2) + @abilities.con.mod
+            dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
             description: Fortitude negates
             type: fort
       description:
@@ -280,6 +280,12 @@ items:
     name: Darkvision
     system:
       abilityType: ex
+      changes:
+        - _id: X3tGp3Mi
+          formula: '60'
+          operator: set
+          target: sensedv
+          type: racial
       description:
         value: >-
           <p>A creature with darkvision can see in total darkness, usually to a

@@ -7,7 +7,7 @@ items:
   - _id: ZsLzNOdrjEIDVOTK
     _key: '!actors.items!FcnBThxlSwMpdl4H.ZsLzNOdrjEIDVOTK'
     _stats:
-      compendiumSource: Compendium.pf1.racialhd.Item.WJqmmfXscPVpcISH
+      compendiumSource: Compendium.pf1.racial-hd.Item.WJqmmfXscPVpcISH
       coreVersion: '12.331'
     img: systems/pf1/icons/skills/blue_29.jpg
     name: Animal
@@ -176,6 +176,8 @@ items:
     name: Low-Light Vision
     system:
       abilityType: ex
+      changeFlags:
+        lowLightVision: true
       description:
         value: >-
           <p>A creature with low-light vision can see twice as far as a human in
@@ -203,6 +205,12 @@ items:
     name: Scent
     system:
       abilityType: ex
+      changes:
+        - _id: QN6VsFWT
+          formula: '30'
+          operator: set
+          target: sensesc
+          type: racial
       description:
         value: >-
           <p>This special sense allows a creature to detect approaching enemies,
