@@ -426,7 +426,6 @@ export const abilityActivationTypesPlurals_unchained = /** @type {const} */ ({
 export const costlessActivation = /** @type {const} */ (
   new Set([
     "special",
-    "full",
     "free",
     "aoo",
     "attack",
