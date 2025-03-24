@@ -14,6 +14,11 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

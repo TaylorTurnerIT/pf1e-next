@@ -16,9 +16,19 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: (min(@cl, 15))d6
+            types:
+              - fire
+              - Unholy
       duration:
         units: inst
       effect: ray
+      extraAttacks:
+        formula:
+          count: max(1, floor(((@cl + 1) / 4) - 3))
+        type: custom
       name: Use
       range:
         units: close
