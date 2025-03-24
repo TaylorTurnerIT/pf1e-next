@@ -1,0 +1,5 @@
+{
+  "message": "`/d` and `/h` chat command shorthand parsing was overeager, blocking modules providing any other commands starting with the letters.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
