@@ -89,7 +89,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
               since: "PF1 v11",
               until: "PF1 v12",
             });
-            return false;
+            return 0;
           },
           get useWoundsAndVigor() {
             foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
