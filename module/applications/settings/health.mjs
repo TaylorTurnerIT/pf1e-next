@@ -83,7 +83,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
         return this.npc;
       default:
         return {
-          rules: { useWoundThresholds: false, useWoundsAndVigor: false },
+          rules: { useWoundThresholds: 0, useWoundsAndVigor: false },
           get useWoundThresholds() {
             foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
               since: "PF1 v11",
