@@ -1,0 +1,5 @@
+{
+  "message": "Default damage ability choice was not applied correctly to damage.",
+  "type": "Bug Fixes",
+  "issue": "4081"
+}

@@ -1,0 +1,5 @@
+{
+  "message": "Default damage ability score on actions displayed invalid defaults in some cases (e.g. ranged attacks would default to _Dex_).",
+  "type": "Bug Fixes",
+  "issue": "4081"
+}

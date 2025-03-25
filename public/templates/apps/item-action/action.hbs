@@ -124,7 +124,7 @@
   <label>{{localize "PF1.AttackAbility"}}</label>
   <div class="form-fields">
     <select name="ability.attack">
-      {{selectOptions choices.ability selected=data.ability.attack blank=""}}
+      {{selectOptions choices.attackAbility selected=data.ability.attack blank=(localize "PF1.NonApplicable")}}
     </select>
   </div>
 </div>
@@ -190,7 +190,7 @@
   <label>{{localize "PF1.AbilityBonus"}}</label>
   <div class="form-fields">
     <select name="ability.damage">
-      {{selectOptions choices.ability selected=data.ability.damage blank=""}}
+      {{selectOptions choices.damageAbility selected=data.ability.damage blank=(localize "PF1.NonApplicable")}}
     </select>
     <select name="ability.damageMult" data-dtype="Number">
       {{#if canHold}}

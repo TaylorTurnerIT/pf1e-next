@@ -314,6 +314,48 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
+   * Default damage ability
+   *
+   * @internal
+   * @type {string}
+   */
+  get _defaultDamageAbility() {
+    // TODO: Finesse handling
+    switch (this.actionType) {
+      case "heal":
+      case "other":
+      case "rsak":
+      case "msak":
+      case "spellsave":
+      case "save":
+        return null;
+      default:
+        return "str";
+    }
+  }
+
+  /**
+   * Default attack ability
+   *
+   * @internal
+   * @type {string}
+   */
+  get _defaultAttackAbility() {
+    switch (this.actionType) {
+      case "mwak":
+      case "msak":
+      case "mcman":
+        return this.actor?.system.attributes?.attack?.meleeAbility || "str";
+      case "rwak":
+      case "twak":
+      case "rsak":
+      case "rcman":
+        return this.actor?.system.attributes?.attack?.rangedAbility || "dex";
+    }
+    return null;
+  }
+
+  /**
    * Data preparation
    *
    * @internal
@@ -376,22 +418,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
 
+    if (this.ability?.damage === "_default") {
+      this.ability.damage = this._defaultDamageAbility;
+    }
+
     if (this.ability?.attack === "_default") {
-      let defaultAbility;
-      switch (this.actionType) {
-        case "mwak":
-        case "msak":
-        case "mcman":
-          defaultAbility = this.actor?.system.attributes?.attack?.meleeAbility || "str";
-          break;
-        case "rwak":
-        case "twak":
-        case "rsak":
-        case "rcman":
-          defaultAbility = this.actor?.system.attributes?.attack?.rangedAbility || "dex";
-          break;
-      }
-      this.ability.attack = defaultAbility;
+      this.ability.attack = this._defaultAttackAbility;
     }
 
     // Prepare max personal charges

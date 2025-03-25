@@ -241,34 +241,32 @@ export class ItemActionSheet extends FormApplication {
     const keyAbility = this.item?.spellbook?.ability;
     const keyAbilityLabel = pf1.config.abilities[keyAbility];
 
-    let defaultAbility;
-    switch (action.actionType) {
-      case "mwak":
-      case "msak":
-      case "mcman":
-        defaultAbility = actor?.system.attributes?.attack?.meleeAbility || "str";
-        break;
-      case "rwak":
-      case "twak":
-      case "rsak":
-      case "rcman":
-        defaultAbility = actor?.system.attributes?.attack?.rangedAbility || "dex";
-        break;
-    }
+    context.choices.ability = {
+      _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+      ...pf1.config.abilities,
+    };
 
-    const defaultAbilityChoice = game.i18n.format("PF1.DefaultRef", {
-      value: pf1.config.abilities[defaultAbility] || game.i18n.localize("PF1.None"),
-    });
-    context.choices.ability = context.hasKeyAbility
-      ? {
-          _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
-          _default: defaultAbilityChoice,
-          ...pf1.config.abilities,
-        }
-      : {
-          _default: defaultAbilityChoice,
-          ...pf1.config.abilities,
-        };
+    context.choices.attackAbility = {
+      _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+      _default: game.i18n.format("PF1.DefaultRef", {
+        value: pf1.config.abilities[action._defaultAttackAbility] || game.i18n.localize("PF1.None"),
+      }),
+      ...pf1.config.abilities,
+    };
+
+    context.choices.damageAbility = {
+      _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+      _default: game.i18n.format("PF1.DefaultRef", {
+        value: pf1.config.abilities[action._defaultDamageAbility] || game.i18n.localize("PF1.None"),
+      }),
+      ...pf1.config.abilities,
+    };
+
+    if (!context.hasKeyAbility) {
+      delete context.choices.ability._key;
+      delete context.choices.attackAbility._key;
+      delete context.choices.damageAbility._key;
+    }
 
     // Power attack multiplier if inherited
     context.paMultiplier = action.getPowerAttackMult({ rollData: context.rollData });
