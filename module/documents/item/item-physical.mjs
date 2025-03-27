@@ -277,7 +277,7 @@ export class ItemPhysicalPF extends ItemPF {
   prepareDurability() {
     const system = this.system;
 
-    const enh = system.enh || 0;
+    const enh = system.enh || system.armor?.enh || 0;
     const hardness = this._source.system.hardness || 0;
 
     system.hardness = {
@@ -291,8 +291,6 @@ export class ItemPhysicalPF extends ItemPF {
     system.hp.offset ||= 0;
     system.hp.max = this._sizeAdjustedHealth() + pf1.config.itemEnhancementMods.hp * enh;
     system.hp.value = Math.max(0, system.hp.max + system.hp.offset);
-
-    // TODO: Adjust HP based on item size
   }
 
   /**
