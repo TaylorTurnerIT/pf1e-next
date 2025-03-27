@@ -30,4 +30,6 @@ system:
       to your oracle level. Temporary hit points gained this way disappear after
       1 hour.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

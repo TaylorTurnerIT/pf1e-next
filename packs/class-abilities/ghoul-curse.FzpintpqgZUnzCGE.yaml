@@ -28,4 +28,6 @@ system:
       feast double if the flesh you eat comes from a member of your own race
       (this effect applies no more often than once per day).</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

@@ -29,4 +29,6 @@ system:
       your attacks and abilities equal to your Charisma modifier (minimum 1) for
       24 hours.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

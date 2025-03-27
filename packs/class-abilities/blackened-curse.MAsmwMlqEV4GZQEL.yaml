@@ -34,4 +34,6 @@ system:
       @UUID[Compendium.pf1.spells.cm3l4h4mld9j8lar]{Delayed Blast Fireball} to
       your list of spells known.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

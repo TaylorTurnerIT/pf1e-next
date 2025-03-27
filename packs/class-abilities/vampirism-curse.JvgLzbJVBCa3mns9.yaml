@@ -23,4 +23,6 @@ system:
 
       <p>At 15th level, you gain damage reduction 5/magic.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

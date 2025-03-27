@@ -38,4 +38,6 @@ system:
       <p>At 17th level, you become immune to the swarm damage and the
       distraction ability of insect, scorpion, and spider swarms.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

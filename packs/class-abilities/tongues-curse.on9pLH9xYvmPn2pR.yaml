@@ -26,4 +26,6 @@ system:
       <p>At 15th level, you can speak and understand any language, but your
       speech is still restricted during combat.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

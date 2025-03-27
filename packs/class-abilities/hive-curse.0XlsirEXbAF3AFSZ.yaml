@@ -34,4 +34,6 @@ system:
 
       <p>At 15th level, you gain acid resistance 20.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

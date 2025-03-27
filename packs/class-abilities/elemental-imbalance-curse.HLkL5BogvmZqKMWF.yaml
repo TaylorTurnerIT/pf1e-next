@@ -48,4 +48,6 @@ system:
       Stone} (earth), or @UUID[Compendium.pf1.spells.ol05jfb606v0lzj9]{Freezing
       Sphere} (water) to your spells known.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

@@ -31,4 +31,6 @@ system:
 
       <p>At 15th level, you are immune to death effects.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

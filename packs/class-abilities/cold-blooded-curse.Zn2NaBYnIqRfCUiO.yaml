@@ -34,4 +34,6 @@ system:
       move actions only on your turn, and can take only one of these extra move
       actions per turn.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

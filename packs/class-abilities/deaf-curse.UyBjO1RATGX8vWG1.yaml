@@ -24,4 +24,6 @@ system:
 
       <p>At 15th level, you gain tremorsense out to a range of 30 feet.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

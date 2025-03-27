@@ -26,4 +26,6 @@ system:
 
       <p>At 15th level, you are immune to the nauseated condition.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

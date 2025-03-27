@@ -37,4 +37,6 @@ system:
       have this type of damage reduction, it increases in value by 5 (to a
       maximum of DR 15/silver).</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

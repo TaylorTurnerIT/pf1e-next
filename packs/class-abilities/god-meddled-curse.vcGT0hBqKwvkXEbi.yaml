@@ -135,4 +135,6 @@ system:
 
       </table>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

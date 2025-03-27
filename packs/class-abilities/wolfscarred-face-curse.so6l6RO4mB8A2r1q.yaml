@@ -32,4 +32,6 @@ system:
       list of known spells and the damage dealt by your bite attack increases to
       2d6 if you are Medium or 1d8 if you are Small.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

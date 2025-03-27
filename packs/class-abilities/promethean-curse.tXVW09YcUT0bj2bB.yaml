@@ -25,4 +25,6 @@ system:
       instead deals ability damage whenever you successfully save against the
       effect.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

@@ -25,4 +25,6 @@ system:
       <p>At 15th level, add @UUID[Compendium.pf1.spells.btoow6tyv39443gh]{Shadow
       Walk} to your list of 6th-level oracle spells known.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

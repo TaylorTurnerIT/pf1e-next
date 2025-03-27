@@ -35,4 +35,6 @@ system:
       of spells known. A possessed oracle can select this curse in place of the
       haunted curse.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

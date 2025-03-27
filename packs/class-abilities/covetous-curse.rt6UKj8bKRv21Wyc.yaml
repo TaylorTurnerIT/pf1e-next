@@ -45,4 +45,6 @@ system:
       combat maneuvers and to the DC of Sleight of Hand checks to take items
       from you.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

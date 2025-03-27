@@ -30,4 +30,6 @@ system:
 
       <p>At 15th level, your slime coating grants you DR 10/—.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

@@ -32,4 +32,6 @@ system:
       @UUID[Compendium.pf1.spells.3bdfw5f15hwcxlth]{Reverse Gravity} to your
       list of spells known.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

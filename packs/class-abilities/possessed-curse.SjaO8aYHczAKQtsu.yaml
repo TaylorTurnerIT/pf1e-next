@@ -28,4 +28,6 @@ system:
       <p>At 15th level, add @UUID[Compendium.pf1.spells.mdzc265u8qe0p41h]{Object
       Possession, Greater} to your list of 7th-level oracle spells known.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat

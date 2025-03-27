@@ -25,4 +25,6 @@ system:
       <p>At 15th level, you are immune to the effects of disease and
       infestations, but you can still function as a carrier for sickness.</p>
   subType: classFeat
+  tags:
+    - Curse
 type: feat
