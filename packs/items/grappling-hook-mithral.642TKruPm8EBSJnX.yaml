@@ -15,6 +15,7 @@ system:
           type: attack
       name: Throw
       range:
+        maxIncrements: 5
         units: ft
         value: '10'
   description:
