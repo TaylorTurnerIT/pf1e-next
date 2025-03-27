@@ -14,6 +14,7 @@ system:
         unchained:
           cost: 2
           type: action
+      area: 20-ft. radius burst
       damage:
         parts:
           - formula: (@class.level)d6
@@ -21,6 +22,9 @@ system:
               - bludgeoning
       duration:
         units: inst
+      measureTemplate:
+        size: 20 + 5 * max(0, floor((@class.level - 7) / 4))
+        type: circle
       name: Use
       range:
         units: ft
@@ -29,8 +33,6 @@ system:
         dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
         description: Fortidude half and no deafness
         type: fort
-      target:
-        value: 20-ft. radius burst
   associations:
     classes:
       - Oracle
