@@ -292,7 +292,7 @@ export class AttackDialog extends Application {
         // eslint-disable-next-line no-fallthrough
         case "haste-attack":
           // Push place backwards with haste and rapidshot if other choices are present
-          while (types.has(this.attacks[place].type)) place++;
+          while (types.has(this.attacks[place]?.type)) place++;
           break;
       }
 
