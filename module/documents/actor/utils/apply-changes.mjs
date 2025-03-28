@@ -671,7 +671,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
 
   // Call hooks to enable modules to add or adjust the result array
   if (Hooks.events.pf1GetChangeFlat?.length) {
-    Hooks.callAll("pf1GetChangeFlat", result, target, modifierType, value, this);
+    Hooks.callAll("pf1GetChangeFlat", result, target, modifierType, value, actor);
   }
 
   // Return results directly when deprecation is removed
