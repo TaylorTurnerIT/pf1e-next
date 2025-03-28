@@ -218,8 +218,12 @@ export class ItemActionSheet extends FormApplication {
         return obj;
       }, {}) ?? {};
 
-    // Can hold (attacks & weapons only and only if they have attack rolls)
-    context.canHold = action.hasAttack;
+    context.isRanged = action.isRanged;
+    context.isPureRanged = context.isRanged && action.actionType !== "twak";
+
+    // Can hold (attacks & weapons only and only if they have attack rolls that aren't natural attacks or pure ranged attacks)
+    context.canHold = action.hasAttack && context.isNaturalAttack !== true && !context.isPureRanged;
+
     // Inherited held option's name if any
     context.inheritedHeld =
       context.canHold && ["attack", "weapon"].includes(item.type)
@@ -229,10 +233,6 @@ export class ItemActionSheet extends FormApplication {
     // Add alignments
     context.alignmentTypes = this._prepareAlignments(this.action.alignments);
     this.alignments = context.alignmentTypes?.values; // Use a deep clone we've already made to track our progress.
-
-    // Ability damage multiplier from held
-    const held = context.rollData.action.held || context.rollData.item.held || "1h";
-    context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
 
     // Key and Default ability score
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.

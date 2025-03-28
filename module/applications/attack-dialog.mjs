@@ -166,6 +166,7 @@ export class AttackDialog extends Application {
       isNaturalAttack: item.system.subType === "natural",
       isWeaponAttack: item.system.subType === "weapon",
       isRanged: action.isRanged,
+      isThrown: this.action.actionType == "twak",
       isMelee: !action.isRanged,
       isMeleeWeaponAttackAction: action.actionType === "mwak",
       isRangedWeaponAttackAction: action.isRanged && !action.isCombatManeuver,
@@ -183,8 +184,10 @@ export class AttackDialog extends Application {
       ammo: this.ammoUsage,
     };
 
+    context.isPureRanged = context.isRanged && !context.isThrown;
+
     // Configure held related data
-    const canHold = !context.isRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
+    const canHold = !context.isPureRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
 
     // Determine if power attack mode should be displayed
     const canConfigureHeld = context.flags["power-attack"] && canHold;
