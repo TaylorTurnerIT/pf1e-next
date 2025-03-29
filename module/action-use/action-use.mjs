@@ -506,6 +506,7 @@ export class ActionUse {
         switch (modifier.target) {
           case "attack":
           case "effect":
+          case "charges":
           case "misc":
           case "dc":
           case "cl": {
