@@ -67,14 +67,16 @@ export const LLVMixin = (Base) =>
       const result = { dim, bright };
       let multiplier = { dim: 1, bright: 1 };
 
+      // System vision is disabled
       if (!game.settings.get("pf1", "systemVision")) return result;
+      // This light source has LLV handling disabled
+      if (this.document.getFlag("pf1", "disableLowLight")) return result;
 
       /**
        * @param {TokenDocument} token
        * @returns {boolean}
        */
-      const hasSystemVision = (token) =>
-        token.getFlag("pf1", "disableLowLight") !== true && token.getFlag("pf1", "customVisionRules") !== true;
+      const hasSystemVision = (token) => token.getFlag("pf1", "customVisionRules") !== true;
 
       const token = this.object?.document;
       if (token && !hasSystemVision(token)) return result;
