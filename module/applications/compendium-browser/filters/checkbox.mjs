@@ -1,6 +1,16 @@
 import * as baseFilter from "./base.mjs";
 import fuzzysort from "fuzzysort";
 
+/** @typedef {keyof typeof BOOLEAN_OPERATOR} BooleanOperator */
+/**
+ * States for the boolean operator of a filter.
+ */
+export const BOOLEAN_OPERATOR = /** @type {const} */ ({
+  AND: "AND",
+  OR: "OR",
+  NONE: false,
+});
+
 export class CheckboxFilter extends baseFilter.BaseFilter {
   static TEMPLATE = "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs";
 
@@ -29,6 +39,18 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
    * @type {BooleanOperator}
    */
   booleanOperator = BOOLEAN_OPERATOR.NONE;
+
+  /**
+   * Default {@link booleanOperator}
+   *
+   * Must be "AND" or "OR".
+   */
+  static defaultBooleanOperator = BOOLEAN_OPERATOR.AND;
+
+  /**
+   * Is this filter viable for boolean operator?
+   */
+  static booleanOperator = true;
 
   /**
    * A string used to determine which choices are shown.
@@ -104,12 +126,15 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
    */
   prepareBooleanOperator() {
     const entries = this.compendiumBrowser?.entries.contents;
+
     // Find the first entry that has data in the field and use its data
     let fieldData;
     entries.find((entry) => {
       return (fieldData = foundry.utils.getProperty(entry, this.constructor.indexField));
     });
-    if (["Array", "Object"].includes(foundry.utils.getType(fieldData))) this.booleanOperator = BOOLEAN_OPERATOR.AND;
+
+    if (["Array", "Object"].includes(foundry.utils.getType(fieldData)))
+      this.booleanOperator = this.constructor.defaultBooleanOperator;
   }
 
   /** @inheritDoc */
@@ -208,7 +233,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     return {
       ...super.getData(),
       hasControls: this.hasControls,
-      boolean: this.booleanOperator,
+      boolean: this.constructor.booleanOperator ? this.booleanOperator : false,
       hasSearch: this.choices.size > this.constructor.MIN_SEARCH_CHOICES,
       choiceQuery: this._choiceQuery,
     };
@@ -272,13 +297,3 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     else html.querySelector("span.no-choices")?.classList.add("hidden");
   }
 }
-
-/** @typedef {keyof typeof BOOLEAN_OPERATOR} BooleanOperator */
-/**
- * States for the boolean operator of a filter.
- */
-export const BOOLEAN_OPERATOR = /** @type {const} */ ({
-  AND: "AND",
-  OR: "OR",
-  NONE: false,
-});

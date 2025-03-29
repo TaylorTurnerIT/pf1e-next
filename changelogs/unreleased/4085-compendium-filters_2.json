@@ -1,0 +1,5 @@
+{
+  "message": "Compendium browser filters can now define their initial boolean filter state instead of always defaulting to _All_.",
+  "type": "API",
+  "issue": "4085"
+}

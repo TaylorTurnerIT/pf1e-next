@@ -15,6 +15,7 @@ export class SpellSubschoolFilter extends CheckboxFilter {
   static label = "PF1.Subschool";
   static indexField = "system.subschool";
   static type = "spell";
+  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
 
   /** @inheritDoc */
   prepareChoices() {
@@ -53,6 +54,7 @@ export class SpellLearnedByClassFilter extends CheckboxFilter {
   static label = "PF1.Classes";
   static indexField = "system.learnedAt.class";
   static type = "spell";
+  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
 
   /** @inheritDoc */
   async prepareChoices() {
@@ -96,6 +98,9 @@ export class SpellLevelFilter extends CheckboxFilter {
   static indexField = "system.level";
   static type = "spell";
   static autoSort = false; // Cantrip can appear last if true
+
+  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
+  static booleanOperator = false;
 
   /** @override */
   prepareChoices() {
