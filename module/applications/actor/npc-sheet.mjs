@@ -31,10 +31,6 @@ export class ActorSheetPFNPC extends ActorSheetPF {
     return "systems/pf1/templates/actors/npc-sheet.hbs";
   }
 
-  // static get name() {
-  //   return game.i18n.localize("PF1.ActorSheetPFNPC");
-  // }
-
   /* -------------------------------------------- */
 
   /**
