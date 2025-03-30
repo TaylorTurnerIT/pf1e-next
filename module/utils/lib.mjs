@@ -137,7 +137,7 @@ export class CR {
  *
  * @param {number} value - The value (in feet) to convert.
  * @param {"ft"|"mi"} type - The original type to convert from. Either 'ft' (feet, default) or 'mi' (miles, in which case the result is in km (metric))
- * @returns {[range:number, unit:string]} An array containing the converted value in index 0 and the new unit key in index 1 (for use in PF1.measureUnits, for example)
+ * @returns {[range:number, unit:string]} An array containing the converted value in index 0 and the new unit key in index 1 (for use in {@link pf1.config.measureUnits}, for example)
  */
 export const convertDistance = (value, type = "ft") => {
   const system = getDistanceSystem();

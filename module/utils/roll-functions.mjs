@@ -145,7 +145,7 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
  *
  * Return reach information for defined size and stature.
  *
- * @param {string|number} [size="M"] PF1.sizeChart key or offset
+ * @param {string|number} [size="M"] {@link pf1.config.sizeChart} key or offset
  * @param {boolean} [reach=false] Reach weapon
  * @param {"tall"|"long"} [stature="tall"] Character stature
  * @returns {number} -

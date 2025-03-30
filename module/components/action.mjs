@@ -1827,10 +1827,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return entry;
   }
 
-  /* Generates lists of conditional modifier bonus types applicable to a formula.
-   * @param {string} target - The target key as defined in PF1.conditionTargets.
-   * @returns {Object.<string, string>} A list of bonus types.
-   * */
+  /**
+   * Generates lists of conditional modifier bonus types applicable to a formula.
+   *
+   * @param {string} target - The target key as defined in {@link pf1.config.conditionTargets}.
+   * @returns {Record<string, string>} A list of bonus types.
+   */
   getConditionalModifierTypes(target) {
     const result = {};
     if (target === "attack" || target === "damage") {
@@ -1847,10 +1849,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return result;
   }
 
-  /* Generates a list of critical applications for a given formula target.
-   * @param {string} target - The target key as defined in PF1.conditionalTargets.
-   * @returns {Object.<string, string>} A list of critical applications.
-   * */
+  /**
+   * Generates a list of critical applications for a given formula target.
+   *
+   * @param {string} target - The target key as defined in {@link pf1.config.conditionalTargets}.
+   * @returns {Record<string, string>} A list of critical applications.
+   */
   getConditionalCritical(target) {
     let result = {};
     // Attack bonuses can only apply as critical confirm bonus
