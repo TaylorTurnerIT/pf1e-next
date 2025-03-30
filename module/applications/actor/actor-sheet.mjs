@@ -1789,6 +1789,7 @@ export class ActorSheetPF extends ActorSheet {
         break;
       case "item": {
         const [itemId, target] = detail.split(".");
+        /** @type {ItemPF} */
         const item = this.actor.items.get(itemId);
         if (!item) return;
         switch (target) {
@@ -1867,20 +1868,26 @@ export class ActorSheetPF extends ActorSheet {
               });
             }
 
-            const held = rollData.action?.held || rollData.item?.held || "1h";
-
             const ablKey = action.ability?.damage;
             if (ablKey) {
+              const isNatural = action.item.subType === "natural";
               const abl = rollData.abilities?.[ablKey];
-              if (abl) {
-                const max = action.ability?.max ?? Infinity;
-                const mod = Math.min(abl.mod || 0, max);
-                const mult = action.ability?.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
-                dmgSources.push({
-                  value: mod >= 0 ? Math.floor(mod * mult) : mod,
-                  type: pf1.config.abilities[ablKey],
-                });
+
+              const ablMax = action.ability?.max ?? Infinity;
+              const dmgAblBaseMod = Math.min(abl?.mod ?? 0, ablMax);
+              const held = action.held || item?.system.held || "1h";
+              let ablDmgMult =
+                action.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
+              if (isNatural && !(action.naturalAttack?.primary ?? true)) {
+                ablDmgMult = action.naturalAttack?.secondary?.damageMult ?? 0.5;
               }
+
+              const dmgAblMod = dmgAblBaseMod >= 0 ? Math.floor(dmgAblBaseMod * ablDmgMult) : dmgAblBaseMod;
+
+              dmgSources.push({
+                value: dmgAblMod,
+                type: pf1.config.abilities[ablKey],
+              });
             }
 
             sources.push({ sources: dmgSources });
