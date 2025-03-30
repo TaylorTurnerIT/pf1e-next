@@ -7,6 +7,15 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Nuclear resonator
 system:
   actions:
+    - _id: 8VF61jncWh66ylhQ
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Activate / Deactivate
+      uses:
+        autoDeductChargesCost: '0'
     - _id: vnlh89v8086hzpbs
       ability:
         attack: _default
@@ -19,20 +28,50 @@ system:
           type: action
       damage:
         parts:
-          - formula: 5d6
+          - formula: 9d6
             types:
               - sonic
       duration:
         units: inst
       measureTemplate:
         size: '80'
-        type: rect
+        type: ray
       name: Attack
       range:
         maxIncrements: 10
         units: ft
         value: '80'
+      save:
+        dc: '18'
+        description: Fortitude negates
+        type: fort
       touch: true
+    - _id: s0De4xBZ0DQCICjd
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 5d6
+            types:
+              - sonic
+      name: Secondary Damage
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: l0aqe9zYN7xtjnil
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - sonic
+      name: Secondary Damage (Diff. Creature Type)
+      uses:
+        autoDeductChargesCost: '0'
   baseTypes:
     - Nuclear resonator
   description:
