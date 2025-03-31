@@ -518,7 +518,35 @@ export class CompendiumBrowser extends Application {
       this._onCustomSearchFilter(event);
     });
 
+    for (const a of el.querySelectorAll("a[data-action]")) {
+      a.addEventListener("click", this._onAction.bind(this));
+    }
+
     ContextMenu.create(this, html, ".directory-item", this._getEntryContextOptions());
+  }
+
+  /**
+   * @protected
+   * @param {PointerEvent} event
+   */
+  _onAction(event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const elem = event.target;
+    const action = elem.dataset.action;
+
+    switch (action) {
+      case "clear-filter": {
+        const filterId = elem.closest("[data-filter-id]").dataset.filterId;
+        this.filters.get(filterId).reset();
+        //this.expandedFilters.delete(filterId); // Collapsing the category feels weird
+        this.render();
+        break;
+      }
+      default:
+        throw new Error(`Unknown action: ${action}`);
+    }
   }
 
   /**

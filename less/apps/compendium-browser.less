@@ -61,7 +61,18 @@
             margin: 4px 0;
             border: unset;
 
-            &:hover {
+            &:hover:not(:has(a:hover)) {
+              color: var(--color-text-dark-primary);
+              text-shadow: 0 0 10px red;
+              cursor: pointer;
+
+              > a {
+                // Don't highlight the filter
+                text-shadow: none;
+              }
+            }
+
+            > a:hover {
               color: var(--color-text-dark-primary);
               text-shadow: 0 0 10px red;
               cursor: pointer;
