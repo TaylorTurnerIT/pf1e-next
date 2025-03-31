@@ -3,7 +3,7 @@ _key: '!items!laz5zb1cdfb9jzit'
 _stats:
   coreVersion: '12.331'
 folder: Ix6Dc5gXEobiIHKD
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Dream Travel
 system:
   actions:
@@ -72,7 +72,7 @@ system:
       traveling with you experience a mishap during travel; each character takes
       1d10 points of damage and must reroll on the table to see where it ends
       up. For these rerolls, roll 1d20 + 80. Each time "Mishap" comes up, the
-      travelers take more damage and must reroll to see where they end up. 
+      travelers take more damage and must reroll to see where they end up.
       Regardless of the accuracy of your <i>dream travel</i>, you and your
       companions all arrive at the same location (except in the case of a
       mishap). Mindless creatures can't use <i>dream travel</i>, nor can

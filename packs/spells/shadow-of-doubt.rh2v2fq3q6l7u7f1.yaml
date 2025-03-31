@@ -3,7 +3,7 @@ _key: '!items!rh2v2fq3q6l7u7f1'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Shadow of Doubt
 system:
   actions:

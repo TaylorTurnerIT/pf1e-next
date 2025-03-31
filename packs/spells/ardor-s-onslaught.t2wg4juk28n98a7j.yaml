@@ -3,7 +3,7 @@ _key: '!items!t2wg4juk28n98a7j'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Ardor's Onslaught
 system:
   actions:
@@ -37,7 +37,7 @@ system:
       alignment component are harmed by the spell.  The spell deals 1d8 points
       of damage per 2 caster levels (maximum 5d8) to creatures whose alignment
       is neutral with no other alignment components (with the exception of
-      neutral outsiders, who take 1d6 points of damage per caster level, 
+      neutral outsiders, who take 1d6 points of damage per caster level,
       maximum 10d6). Neutral outsiders are also nauseated for 1d6 rounds. A
       creature can attempt a Will save to halve the damage and negate the
       nauseated effect.  The spell deals half damage against creatures that are

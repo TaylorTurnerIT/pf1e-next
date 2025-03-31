@@ -3,7 +3,7 @@ _key: '!items!bik6ck9jnnur82na'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Litany of Thunder
 system:
   actions:
@@ -31,7 +31,7 @@ system:
   description:
     value: >-
       <p>You call down a thunderous boom upon your enemy. The target becomes
-      deafened until the condition is removed, and is confused for 1 round. 
+      deafened until the condition is removed, and is confused for 1 round.
       While subject to this spell, the target cannot be the target of another
       spell that has the word "litany" in the title.</p>
   descriptors:

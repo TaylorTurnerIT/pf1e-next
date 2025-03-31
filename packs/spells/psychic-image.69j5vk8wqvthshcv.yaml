@@ -3,7 +3,7 @@ _key: '!items!69j5vk8wqvthshcv'
 _stats:
   coreVersion: '12.331'
 folder: gb3ao0esijDaJx1q
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Psychic Image
 system:
   actions:
@@ -48,7 +48,7 @@ system:
       while your mind occupies your image. You can't cast non-psychic spells
       through the image, even if you possess them. The <i>psychic image</i> can
       cast only psychic illusion spells on itself. The spells affect other
-      targets normally, despite originating from the <i>psychic image</i>. 
+      targets normally, despite originating from the <i>psychic image</i>.
       Objects are affected by the <i>psychic image</i> as if they had succeeded
       at their Will saves. You need not maintain line of effect to your
       <i>psychic image</i>, but if you cross into another plane even for an

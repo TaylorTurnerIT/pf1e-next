@@ -3,7 +3,7 @@ _key: '!items!i0gfbphx3fulv8ks'
 _stats:
   coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/perception/eye-ringed-green.webp
 name: Skyshroud
 system:
   actions:
@@ -37,7 +37,7 @@ system:
       sky created by this spell counts as the actual sky for purposes of effects
       that require view of the sky, sun, stars, or other features (including for
       spell preparation or  deific obediences). It does not enable spells or
-      effects that draw effects from the sky (such as <i>call</i> lightning). 
+      effects that draw effects from the sky (such as <i>call</i> lightning).
       Light created by this effect functions normally and harms creatures
       vulnerable to bright light or direct sunlight.</p>
   learnedAt:

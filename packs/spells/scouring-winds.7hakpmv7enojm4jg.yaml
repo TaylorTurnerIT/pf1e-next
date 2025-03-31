@@ -3,7 +3,7 @@ _key: '!items!7hakpmv7enojm4jg'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Scouring Winds
 system:
   actions:
@@ -27,7 +27,7 @@ system:
   description:
     value: >-
       <p>This spell brings forth a windstorm of stinging sand that blocks all
-      vision. You can move the storm up to 30 feet each round as a move action. 
+      vision. You can move the storm up to 30 feet each round as a move action.
       Any creature in the area takes 3d6 points of piercing damage each round.
       The area is considered a windstorm (see Table 13-10: Wind Effects, <i>Core
       Rulebook</i> 439).  If a creature with spell resistance successfully

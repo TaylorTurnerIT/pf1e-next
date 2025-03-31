@@ -3,7 +3,7 @@ _key: '!items!ponwppzb2occx5ym'
 _stats:
   coreVersion: '12.331'
 folder: 4NHp2XrrZ02oHYog
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Spellsteal
 system:
   actions:
@@ -44,7 +44,7 @@ system:
       a 2nd-level spell slot (progressing as above). Randomly select one of the
       target's spells known of that spell level; if that spell is on your spell
       list, you can cast it (using your caster level) on your next turn.  You
-      must provide any focus or material components to cast the stolen spell. 
+      must provide any focus or material components to cast the stolen spell.
       If the target has more than one spellcasting class, choose one at random
       to be affected. This spell has no effect on spell-like abilities.  Any
       spell or spell slot lost because of this spell is treated as if the caster

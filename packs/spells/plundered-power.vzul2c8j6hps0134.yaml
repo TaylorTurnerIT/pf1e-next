@@ -3,7 +3,7 @@ _key: '!items!vzul2c8j6hps0134'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Plundered Power
 system:
   actions:
@@ -54,7 +54,7 @@ system:
       costing more than 250 gp.  The save DC, caster level, and other attributes
       of this ability remain the same as when the creature was still alive,
       though the creature who activates the bloodstone can choose the targets,
-      area, or shape of the spell, and make other decisions, such as 
+      area, or shape of the spell, and make other decisions, such as
       controlling the target of <i>dominate person</i>. The bloodstone can take
       any actions necessary to manipulate aspects of the spell, concentrating on
       the spell, redirecting the spell, and so on, up to a full normal round's

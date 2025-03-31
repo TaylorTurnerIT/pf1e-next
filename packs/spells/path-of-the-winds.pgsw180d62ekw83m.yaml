@@ -3,7 +3,7 @@ _key: '!items!pgsw180d62ekw83m'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Path of the Winds
 system:
   actions:

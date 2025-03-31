@@ -3,7 +3,7 @@ _key: '!items!rzjl9l12j9ab4z6g'
 _stats:
   coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/armor-stone-skin.webp
 name: Bestow Grace of the Champion
 system:
   actions:

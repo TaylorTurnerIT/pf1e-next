@@ -3,7 +3,7 @@ _key: '!items!v8jb71nag8rwiwps'
 _stats:
   coreVersion: '12.331'
 folder: gb3ao0esijDaJx1q
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Psychic Asylum
 system:
   actions:
@@ -38,7 +38,7 @@ system:
       heard the material within a time frame of 1 week per level. For example,
       you might wish to reexamine a passage of text from an ancient manuscript
       you rapidly scanned in a library 2 weeks prior. While in the <i>psychic
-      asylum</i>, you can perfectly recall the precise layout of the text 
+      asylum</i>, you can perfectly recall the precise layout of the text
       within the ancient manuscript and read it word for word. Once you emerge
       from the <i>psychic asylum</i>, you can recall the details of what you had
       just studied as clearly as if you had just looked at it, but you no longer

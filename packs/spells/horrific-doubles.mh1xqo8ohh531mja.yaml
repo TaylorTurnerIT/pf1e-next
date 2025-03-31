@@ -3,7 +3,7 @@ _key: '!items!mh1xqo8ohh531mja'
 _stats:
   coreVersion: '12.331'
 folder: gb3ao0esijDaJx1q
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Horrific Doubles
 system:
   actions:
@@ -39,7 +39,7 @@ system:
       the face of a loved one, or some other equally disturbing image, causing
       the attacker to become frightened for 1 round and take 1d3 points of
       Wisdom damage from the traumatic shock. Both additional effects are
-      mind-affecting fear effects, and spell resistance applies against them. 
+      mind-affecting fear effects, and spell resistance applies against them.
       If your campaign uses the sanity system (see page 12), a creature takes
       1d8 points of sanity damage instead of Wisdom damage.</p>
   learnedAt:

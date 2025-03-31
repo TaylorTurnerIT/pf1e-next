@@ -3,7 +3,7 @@ _key: '!items!zonwg3yt8pswj03y'
 _stats:
   coreVersion: '12.331'
 folder: 4NHp2XrrZ02oHYog
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Repel Vermin
 system:
   actions:

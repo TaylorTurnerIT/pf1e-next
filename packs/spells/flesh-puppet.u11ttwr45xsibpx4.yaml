@@ -3,7 +3,7 @@ _key: '!items!u11ttwr45xsibpx4'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Flesh Puppet
 system:
   actions:
@@ -31,7 +31,7 @@ system:
       rises as a zombie (<i>Pathfinder RPG Bestiary</i> 288) that is magically
       tethered to you and obeys your commands. As noted in <i>animate dead</i>,
       you can't control more than 4 HD per caster level worth of undead in
-      total, nor can a single casting create more than 2 HD per caster level. 
+      total, nor can a single casting create more than 2 HD per caster level.
       This spell disguises the zombie's appearance and allows you to control it.
       The zombie's outward appearance, movement, and voice appear the same as if
       it were still alive. The zombie's normal staggered condition doesn't apply

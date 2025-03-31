@@ -3,7 +3,7 @@ _key: '!items!4apaimrxotyifxmz'
 _stats:
   coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/perception/eye-ringed-green.webp
 name: Jungle Mind
 system:
   actions:
@@ -45,7 +45,7 @@ system:
       experiencing using your own Perception skill. If you target another
       creature's animal companion, the spell ends if the animal succeeds at a
       Will save. Using this ability reduces the spell's remaining duration to 1
-      round/level, and the selected animal is treated as the scrying sensor. 
+      round/level, and the selected animal is treated as the scrying sensor.
       Despite the name, <i>jungle mind</i> functions within any terrain.</p>
   learnedAt:
     class:

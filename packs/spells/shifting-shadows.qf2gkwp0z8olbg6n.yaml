@@ -3,7 +3,7 @@ _key: '!items!qf2gkwp0z8olbg6n'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Shifting Shadows
 system:
   actions:
@@ -35,7 +35,7 @@ system:
   description:
     value: >-
       <p>Waves of shifting shadows obscure the appearance of all creatures
-      caught within the emanation, making it harder to tell friends from foes. 
+      caught within the emanation, making it harder to tell friends from foes.
       This spell does not cause affected creatures to risk accidentally
       attacking their allies, but it does require them to concentrate harder to
       keep track of their allies and foes. While this spell is in effect, every

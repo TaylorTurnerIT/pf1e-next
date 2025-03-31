@@ -3,7 +3,7 @@ _key: '!items!68acsi5rli5t9mef'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Unconscious Agenda
 system:
   actions:

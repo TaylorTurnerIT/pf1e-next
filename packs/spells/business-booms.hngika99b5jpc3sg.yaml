@@ -3,7 +3,7 @@ _key: '!items!hngika99b5jpc3sg'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Business Booms
 system:
   actions:
@@ -33,7 +33,7 @@ system:
       with magical decorations and other improvements that make it generally
       more appealing, and it is treated as seeing increased activity for the
       spell's duration. If the spell is cast on a building that you do not
-      promote immediately thereafter, the spell is expended with no effect. 
+      promote immediately thereafter, the spell is expended with no effect.
       After the initial day of downtime spent promoting your building, the spell
       maintains the influx of activity for a number of days equal to half your
       caster level (maximum 5 days). During this time, you needn't spend

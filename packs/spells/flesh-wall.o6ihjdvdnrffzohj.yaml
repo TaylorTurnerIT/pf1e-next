@@ -3,7 +3,7 @@ _key: '!items!o6ihjdvdnrffzohj'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Flesh Wall
 system:
   actions:
@@ -45,7 +45,7 @@ system:
       undead). The zombie reverts back into a normal corpse when the spell's
       effect ends. Each 5-foot square of the wall makes a single slam attack
       against an adjacent enemy on your turn, as a human zombie. The squares of
-      the wall threaten their adjacent squares and can even provide flanking. 
+      the wall threaten their adjacent squares and can even provide flanking.
       Creatures can force their way slowly through the wall by making a Strength
       check as a full-round action. The DC to move through the wall is equal to
       15 + your caster level. A creature that fails the check is trapped in the

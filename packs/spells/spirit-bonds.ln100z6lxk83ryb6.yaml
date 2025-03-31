@@ -3,7 +3,7 @@ _key: '!items!ln100z6lxk83ryb6'
 _stats:
   coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/perception/eye-ringed-green.webp
 name: Spirit Bonds
 system:
   actions:
@@ -36,7 +36,7 @@ system:
       information about auras). In the case of an object, you can also get a
       sense of how damaged it is, similar to reading the health aura of a
       creature, or, in the case of a magic item that must be activated, you can
-      learn when it was last activated (a full-round action in either case). 
+      learn when it was last activated (a full-round action in either case).
       Additionally, at any time during the spell's duration, you can deliver a
       single message to any of the creatures that participated in the spell.
       This message is delivered telepathically regardless of range and can be up

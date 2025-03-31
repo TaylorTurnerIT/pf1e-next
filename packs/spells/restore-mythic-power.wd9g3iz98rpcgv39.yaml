@@ -3,7 +3,7 @@ _key: '!items!wd9g3iz98rpcgv39'
 _stats:
   coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/armor-stone-skin.webp
 name: Restore Mythic Power
 system:
   actions:

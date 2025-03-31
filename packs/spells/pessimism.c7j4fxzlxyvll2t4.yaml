@@ -3,7 +3,7 @@ _key: '!items!c7j4fxzlxyvll2t4'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Pessimism
 system:
   actions:
@@ -37,7 +37,7 @@ system:
       ability checks, skill checks, and weapon damage rolls. Additionally, the
       target can't gain morale bonuses of any kind while the spell remains in
       effect. No amount of achievement counters the spell's effects-the target
-      simply explains away positive events with a self-critical perspective. 
+      simply explains away positive events with a self-critical perspective.
       Certain events can solidify the character's belief that it is doomed.
       Whenever the target rolls a natural 1 on an attack roll or saving throw,
       fails an ability or skill check by more than 5, or takes additional damage

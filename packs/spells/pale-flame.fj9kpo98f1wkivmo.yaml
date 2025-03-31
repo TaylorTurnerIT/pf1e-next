@@ -3,7 +3,7 @@ _key: '!items!fj9kpo98f1wkivmo'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Pale Flame
 system:
   actions:
@@ -28,7 +28,7 @@ system:
     verbal: true
   description:
     value: >-
-      <p>This spell functions as per <i>produce flame</i>, except that the 
+      <p>This spell functions as per <i>produce flame</i>, except that the
       flames never glow brighter than dim light, including any fires started by
       this spell. These flames cast light only half the distance of a torch and
       cannot be seen from more than 100 feet away. The flames deal 2d6 points of

@@ -3,7 +3,7 @@ _key: '!items!zp2xsm4fdwfbw55k'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Tactical Acumen
 system:
   actions:

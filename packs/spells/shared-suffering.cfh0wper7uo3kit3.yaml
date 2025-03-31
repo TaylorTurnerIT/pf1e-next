@@ -3,7 +3,7 @@ _key: '!items!cfh0wper7uo3kit3'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Shared Suffering
 system:
   actions:
@@ -31,7 +31,7 @@ system:
       maximum of 5d6 at 9th level). The target takes an amount of damage equal
       to the damage you took this way, plus an amount equal to your Intelligence
       modifier (if you're a witch or wizard), Wisdom modifier (if you're an
-      inquisitor), or Charisma modifier (if you're an antipaladin or sorcerer). 
+      inquisitor), or Charisma modifier (if you're an antipaladin or sorcerer).
       Damage from this spell cannot be divided by effects such as <i>shield
       other</i> or <i>unwilling</i> shieldAPG; it cuts through such protections
       completely.</p>

@@ -3,7 +3,7 @@ _key: '!items!ipc85wy0f0lmr0l4'
 _stats:
   coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/armor-stone-skin.webp
 name: Repel Wood
 system:
   actions:

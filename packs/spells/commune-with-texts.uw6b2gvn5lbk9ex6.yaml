@@ -3,7 +3,7 @@ _key: '!items!uw6b2gvn5lbk9ex6'
 _stats:
   coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/perception/eye-ringed-green.webp
 name: Commune with Texts
 system:
   actions:
@@ -35,7 +35,7 @@ system:
       the collection's topics as if you were trained in those skills, and you
       know whether the collection contains any information about which you
       failed a Knowledge check in the past 24 hours. The bonus on Knowledge
-      checks granted by the collection of texts (if any) increases by 2. 
+      checks granted by the collection of texts (if any) increases by 2.
       Additionally, you always deplete the maximum number of knowledge points
       from a library whenever you succeed at a Research check (<i>Pathfinder RPG
       Ultimate Intrigue</i> 148) using the target texts while this spell is in

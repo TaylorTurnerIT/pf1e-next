@@ -3,7 +3,7 @@ _key: '!items!w0yeex0ythl4xujw'
 _stats:
   coreVersion: '12.331'
 folder: 4NHp2XrrZ02oHYog
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Planar Aegis
 system:
   actions:
@@ -40,8 +40,8 @@ system:
       chose. In addition, you take only half damage from attacks or effects of
       the associated damage type, and if such an attack or effect allows a
       saving throw for half damage, you take no damage on a successful saving
-      throw.  Essence Trait Damage Type  Air-Dominant Electricity 
-      Earth-Dominant Acid  Fire-Dominant Fire  Positive-Dominant Positive 
+      throw.  Essence Trait Damage Type  Air-Dominant Electricity
+      Earth-Dominant Acid  Fire-Dominant Fire  Positive-Dominant Positive
       Negative-Dominant Negative  Water-Dominant Cold</p>
   learnedAt:
     class:

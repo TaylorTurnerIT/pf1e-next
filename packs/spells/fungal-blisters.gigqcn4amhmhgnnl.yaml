@@ -17,7 +17,7 @@ system:
         units: spec
         value: 1 minute/level or until discharged (see text)
       effect: Creates [[(floor(@cl / 2))d2 + floor(@cl / 2)]]
-      img: systems/pf1/icons/misc/magic-swirl.png
+      img: icons/magic/defensive/armor-stone-skin.webp
       name: Use
       range:
         units: personal

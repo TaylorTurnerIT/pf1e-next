@@ -3,7 +3,7 @@ _key: '!items!p5cqz8mzfy93ztee'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Grim Stalker
 system:
   actions:
@@ -51,7 +51,7 @@ system:
       grim stalker lunges at the creature as an immediate action, affecting it
       as per <i>phantasmal killer</i>.  Each time the grim stalker lunges at the
       affected creature, the spell's haunt-like manifestation occurs during that
-      round. Alternatively, a haunted creature can attempt to force the grim 
+      round. Alternatively, a haunted creature can attempt to force the grim
       stalker to manifest using a simple ritual that requires a successful
       Knowledge (arcana), Knowledge (religion), or Spellcraft check; occult
       reagents costing 450 gp (which are consumed as part of the ritual); and a

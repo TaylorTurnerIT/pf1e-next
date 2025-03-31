@@ -3,7 +3,7 @@ _key: '!items!dymdg2azgrfh7fi3'
 _stats:
   coreVersion: '12.331'
 folder: gb3ao0esijDaJx1q
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Implant False Reading
 system:
   actions:
@@ -39,7 +39,7 @@ system:
       spell. You can detail this information in any way you see fit, either
       making up a previous owner and circumstances involving the object  from
       whole cloth, or attempting to emulate the biographical information and
-      fictional accounts of a specific individual's experience with the object. 
+      fictional accounts of a specific individual's experience with the object.
       During the spell's duration, creatures reading the object through the
       <i>object reading</i> spell or the psychometry occult skill unlock receive
       this false information in place of an item's true history if they fail a

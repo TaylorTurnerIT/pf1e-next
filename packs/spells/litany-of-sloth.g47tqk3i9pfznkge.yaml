@@ -3,7 +3,7 @@ _key: '!items!g47tqk3i9pfznkge'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Litany of Sloth
 system:
   actions:

@@ -3,7 +3,7 @@ _key: '!items!jve8s6ut5yp4hht3'
 _stats:
   coreVersion: '12.331'
 folder: gb3ao0esijDaJx1q
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Open and Shut
 system:
   actions:
@@ -41,7 +41,7 @@ system:
       move action to open or shut the door can attempt a Will save to disbelieve
       the illusion.  Regardless of how you alter the appearance of the door,
       creatures that believe the illusion take a -5 penalty on Perception checks
-      regarding the door itself or creatures on the other side of the door. 
+      regarding the door itself or creatures on the other side of the door.
       This spell affects windows, gates, and similar openings in the same way it
       affects doors.</p>
   learnedAt:

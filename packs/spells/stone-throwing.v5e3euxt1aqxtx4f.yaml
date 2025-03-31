@@ -3,7 +3,7 @@ _key: '!items!v5e3euxt1aqxtx4f'
 _stats:
   coreVersion: '12.331'
 folder: EmIafjKl7hvbinLh
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/defensive/armor-stone-skin.webp
 name: Stone Throwing
 system:
   actions:

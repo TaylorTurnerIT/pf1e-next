@@ -3,7 +3,7 @@ _key: '!items!lqbbvb9w0rby8hse'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Control Summoned Creature
 system:
   actions:

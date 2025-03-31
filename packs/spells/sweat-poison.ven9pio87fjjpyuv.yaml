@@ -3,7 +3,7 @@ _key: '!items!ven9pio87fjjpyuv'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sweat Poison
 system:
   actions:
@@ -35,7 +35,7 @@ system:
       this poison to a weapon as a move action, and each dose you apply reduces
       the remaining duration of this spell by 1 minute. If doing so would reduce
       the remaining duration to 0 minutes or less, the spell ends, and any
-      applied poisons retain their potency only until the end of your turn. 
+      applied poisons retain their potency only until the end of your turn.
       When you apply the poison, you can choose to reduce the spell's remaining
       duration by 2 or more additional minutes (maximum = your caster level) in
       order to enhance that dose of poison. For every 2 minutes of duration

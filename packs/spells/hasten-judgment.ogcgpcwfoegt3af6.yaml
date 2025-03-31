@@ -3,7 +3,7 @@ _key: '!items!ogcgpcwfoegt3af6'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Hasten Judgment
 system:
   actions:
@@ -41,7 +41,7 @@ system:
       <i>Reincarnate</i> and similar effects work normally on a creature killed
       under this spell's effects.  An undead creature affected by this spell
       cannot gain temporary hit points, and any existing channel resistance the
-      undead may have is reduced by half as long as the curse persists. 
+      undead may have is reduced by half as long as the curse persists.
       Creatures whose souls are separate from their bodies (such as liches) or
       are merged with their bodies (such as non-native outsiders) are unaffected
       by <i>hasten judgment</i>.</p>

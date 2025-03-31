@@ -3,7 +3,7 @@ _key: '!items!zfzmj7qvu3ib9nph'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Lost Legacy
 system:
   actions:

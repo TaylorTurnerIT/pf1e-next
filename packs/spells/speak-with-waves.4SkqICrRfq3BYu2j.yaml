@@ -3,7 +3,7 @@ _key: '!items!4SkqICrRfq3BYu2j'
 _stats:
   coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/perception/eye-ringed-green.webp
 name: Speak with Waves
 system:
   actions:

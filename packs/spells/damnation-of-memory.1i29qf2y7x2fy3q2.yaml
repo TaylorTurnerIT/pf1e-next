@@ -3,7 +3,7 @@ _key: '!items!1i29qf2y7x2fy3q2'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Damnation of Memory
 system:
   actions:

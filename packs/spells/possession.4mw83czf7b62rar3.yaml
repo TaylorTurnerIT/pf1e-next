@@ -3,7 +3,7 @@ _key: '!items!4mw83czf7b62rar3'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Possession
 system:
   actions:
@@ -31,7 +31,7 @@ system:
     verbal: true
   description:
     value: >-
-      <p>You attempt to possess a creature by projecting your soul into its 
+      <p>You attempt to possess a creature by projecting your soul into its
       body. The target creature must be within spell range and you must know
       where it is, though you do not need line of sight or line of effect to it.
       When you transfer your soul upon casting, your body appears to be dead.

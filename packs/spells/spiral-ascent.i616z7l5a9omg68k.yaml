@@ -3,7 +3,7 @@ _key: '!items!i616z7l5a9omg68k'
 _stats:
   coreVersion: '12.331'
 folder: Ix6Dc5gXEobiIHKD
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Spiral Ascent
 system:
   actions:
@@ -38,7 +38,7 @@ system:
       doesn't exceed your maximum load.  If you arrive in a place that is
       already occupied by a solid body, you are teleported to a random open
       space on a suitable surface within the range and other limitations of the
-      spell. If no such space is available, the spell simply fails. This spell 
+      spell. If no such space is available, the spell simply fails. This spell
       does not function on a plane lacking gravity. On a plane with subjective
       directional gravity, you can use this spell to teleport in any
       direction.</p>

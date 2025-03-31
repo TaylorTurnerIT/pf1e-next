@@ -3,7 +3,7 @@ _key: '!items!au6p72aztjhtokwr'
 _stats:
   coreVersion: '12.331'
 folder: 9hBqwSiT8GIHl0Ht
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Akashic Form
 system:
   actions:
@@ -46,7 +46,7 @@ system:
       of yourself abide by their normal durations. For example, if you were
       affected by cat's grace when you created the record and you restore your
       body 1 hour later, you won't be under that effect anymore since its
-      duration has already expired. This spell doesn't allow you to avoid dying 
+      duration has already expired. This spell doesn't allow you to avoid dying
       of old age. Casting this spell again replaces any previous version you
       cast; you can't store more than one copy of yourself in the Akashic
       Record.</p>

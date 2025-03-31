@@ -3,7 +3,7 @@ _key: '!items!olcvzo3p2kdmevz6'
 _stats:
   coreVersion: '12.331'
 folder: eZeI98zuA6EzppaG
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/perception/eye-ringed-green.webp
 name: Sand Table
 system:
   actions:
@@ -48,7 +48,7 @@ system:
       water, below a tree line or other source of cover from above, or flying
       above 1,000 feet in the air. Those looking at the table can spot Small and
       larger creatures that are using Stealth to hide, but they take a -10
-      penalty on their Perception checks because of the size of the models. 
+      penalty on their Perception checks because of the size of the models.
       Once the spell has been cast, if anything moves or shakes the surface upon
       which it was placed, the spell ends instantly.</p>
   learnedAt:

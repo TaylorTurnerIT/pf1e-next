@@ -3,7 +3,7 @@ _key: '!items!lus8q7aa6wrunafj'
 _stats:
   coreVersion: '12.331'
 folder: NE0tEwSvcr71GnPC
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/light/beam-rays-blue.webp
 name: Telekinetic Charge
 system:
   actions:

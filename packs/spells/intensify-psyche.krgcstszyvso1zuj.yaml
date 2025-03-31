@@ -3,7 +3,7 @@ _key: '!items!krgcstszyvso1zuj'
 _stats:
   coreVersion: '12.331'
 folder: 5817mpDMdZrVJXp7
-img: systems/pf1/icons/misc/magic-swirl.png
+img: icons/magic/control/control-influence-puppet.webp
 name: Intensify Psyche
 system:
   actions:
