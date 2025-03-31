@@ -3495,6 +3495,7 @@ export const sheetSections = /** @type {const} */ ({
       interface: {
         create: true,
         actions: false,
+        value: true,
         equip: () => !pf1.config.unequippableLoot.includes("tradeGoods"),
       },
       browse: { category: "items", type: "loot", lootType: ["tradeGoods"] },

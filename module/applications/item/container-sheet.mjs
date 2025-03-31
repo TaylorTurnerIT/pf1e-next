@@ -119,6 +119,8 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     context.labels.sellValue = game.i18n.format("PF1.SplitValue", context.sellValue);
     context.labels.currency = game.i18n.format("PF1.SplitValue", context.currency);
 
+    context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
+
     return context;
   }
 
@@ -140,6 +142,72 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     });
   }
 
+  /**
+   * @internal
+   * @param {object} item - Item render data
+   * @param {object} section - Section configuration
+   * @param {object} context - Render context
+   */
+  _prepareItemForSection(item, section, context) {
+    if (section.interface.value) {
+      item.price = {
+        value: item.getValue({ single: true, recursive: false, sellValue: 1 }),
+        stack: item.getValue({ single: false, recursive: true, sellValue: 1 }),
+      };
+    }
+  }
+
+  /**
+   * @protected
+   * @param {pf1.documents.item.ItemPhysicalPF} item - Item document
+   * @param {object} context - Render context
+   * @returns {object} - Item render data
+   */
+  _prepareItem(item, context) {
+    const itemData = item.system;
+    const result = { ...item };
+    result.id = item.id; // Alias
+    result.name = item.name;
+    result.img ||= item.getDefaultArtwork();
+    result.subType = item.subType;
+    result.document = item;
+    result.labels = item.getLabels();
+    result.isCharged = !item.isSingleUse && item.isCharged;
+    result.charges = result.isCharged ? item.charges : Infinity;
+    result.hasAttack = item.hasAttack;
+    result.hasDamage = item.hasDamage;
+    result.hasAction = item.hasAction || item.isCharged;
+    result.showUnidentifiedData = item.showUnidentifiedData;
+
+    result.hasUses = item.system.uses?.max > 0;
+    //i.price = item.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) / 100;
+
+    result.quantity = itemData.quantity || 0;
+    result.isStack = result.quantity > 1;
+    result.destroyed = itemData.hp?.value <= 0;
+    result.isEmpty = result.quantity <= 0;
+    result.isBroken = item.isBroken;
+
+    result.price = null;
+
+    if (!result.isEmpty && result.isCharged) {
+      if (result.charges <= 0) result.isEmpty = true;
+    }
+
+    if (result.isCharged) {
+      result.maxCharges = item.maxCharges;
+      result.noMaxCharges = !Number.isFinite(result.maxCharges);
+    }
+
+    result.disabled = result.isEmpty || result.destroyed || false;
+
+    return result;
+  }
+
+  /**
+   * @protected
+   * @param {object} context - Render context
+   */
   _prepareContents(context) {
     // Categorize items as inventory, spellbook, features, and classes
     const inventory = Object.values(pf1.config.sheetSections.inventory)
@@ -147,57 +215,19 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       .sort((a, b) => a.sort - b.sort);
 
     // The item's items
-    context.items = this.item.items.map((/** @type {pf1.documents.item.ItemPhysicalPF} */ item) => {
-      const itemData = item.system;
-      const i = { ...item };
-      i.id = item.id; // Alias
-      i.name = item.name;
-      i.img ||= item.getDefaultArtwork();
-      i.subType = item.subType;
-      i.document = item;
-      i.labels = item.getLabels();
-      i.isCharged = !item.isSingleUse && item.isCharged;
-      i.charges = i.isCharged ? item.charges : Infinity;
-      i.hasAttack = item.hasAttack;
-      i.hasDamage = item.hasDamage;
-      i.hasAction = item.hasAction || item.isCharged;
-      i.showUnidentifiedData = item.showUnidentifiedData;
-
-      i.hasUses = item.system.uses?.max > 0;
-      //i.price = item.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) / 100;
-
-      i.quantity = itemData.quantity || 0;
-      i.isStack = i.quantity > 1;
-      i.destroyed = itemData.hp?.value <= 0;
-      i.isEmpty = i.quantity <= 0;
-      i.isBroken = item.isBroken;
-
-      i.price = item.getValue({ single: true, recursive: false, sellValue: 1 });
-
-      if (!i.isEmpty && i.isCharged) {
-        if (i.charges <= 0) i.isEmpty = true;
-      }
-
-      if (i.isCharged) {
-        i.maxCharges = item.maxCharges;
-        i.noMaxCharges = !Number.isFinite(i.maxCharges);
-      }
-
-      i.disabled = i.isEmpty || i.destroyed || false;
-
-      return i;
-    }, []);
+    context.items = this.item.items.map((item) => this._prepareItem(item));
 
     context.items.sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     // Organize Inventory
-    for (const i of context.items) {
-      const section = inventory.find((section) => this._applySectionFilter(i, section));
+    for (const itemData of context.items) {
+      const section = inventory.find((section) => this._applySectionFilter(itemData, section));
       if (section) {
+        this._prepareItemForSection(itemData, section);
         section.items ??= [];
-        section.items.push(i);
+        section.items.push(itemData);
       } else {
-        console.warn(`Could not find section for item "${i.name}"`, i);
+        console.warn(`Could not find section for item "${itemData.name}"`, itemData);
       }
     }
 

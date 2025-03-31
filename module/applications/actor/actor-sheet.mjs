@@ -239,6 +239,8 @@ export class ActorSheetPF extends ActorSheet {
     context.labels = this.actor.getLabels();
     context.filters = this._filters;
 
+    context.labels.currency = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
+
     // Generic melee and ranged attack bonuses, only present for sheet.
     {
       const attributes = context.system.attributes,
@@ -549,6 +551,21 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     return result;
+  }
+
+  /**
+   * @protected
+   * @param {object} item - Item render data
+   * @param {object} section - Item section
+   * @param {object} context - Render context
+   */
+  _prepareItemForSection(item, section, context) {
+    if (section.interface.value) {
+      item.price = {
+        value: item.document.getValue({ single: true, recursive: false, sellValue: 1 }),
+        stack: item.document.getValue({ single: false, recursive: true, sellValue: 1 }),
+      };
+    }
   }
 
   /**
@@ -3706,17 +3723,17 @@ export class ActorSheetPF extends ActorSheet {
   /**
    * Organize and classify Owned Items
    *
-   * @param data
-   * @private
+   * @protected
+   * @param {object} context - Render context
    */
-  _prepareItems(data) {
+  _prepareItems(context) {
     // Categorize items as inventory, spellbook, features, and classes
     const inventory = Object.values(pf1.config.sheetSections.inventory)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
 
     // Partition items by category
-    const [items, spells, other] = data.items.reduce(
+    const [items, spells, other] = context.items.reduce(
       (arr, item) => {
         if (item.type === "spell") arr[1].push(item);
         else if (item.isPhysical) arr[0].push(item);
@@ -3730,7 +3747,7 @@ export class ActorSheetPF extends ActorSheet {
     let hasASF = false;
     let hasSpellbooks = false;
     const spellbookSections = {};
-    const spellbooks = data.system.attributes.spells.spellbooks;
+    const spellbooks = context.system.attributes.spells.spellbooks;
     for (const [bookId, spellbook] of Object.entries(spellbooks)) {
       // Required for spellbook selection in settings
       spellbookSections[bookId] = { ...spellbook };
@@ -3739,13 +3756,13 @@ export class ActorSheetPF extends ActorSheet {
       hasSpellbooks = true;
       const book = spellbookSections[bookId];
       const spellbookSpells = spells.filter((obj) => obj.spellbook === bookId);
-      book.sections = this._prepareSpellbook(data, spellbookSpells, bookId);
+      book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
       book.prepared = spellbookSpells.filter(
         (obj) => obj.preparation.mode === "prepared" && obj.preparation.prepared
       ).length;
-      book.rollData = data.rollData.spells[bookId];
+      book.rollData = context.rollData.spells[bookId];
       book.classId = spellbook.class;
-      book.class = data.rollData.classes[spellbook.class];
+      book.class = context.rollData.classes[spellbook.class];
       if (spellbook.arcaneSpellFailure) hasASF = true;
     }
 
@@ -3758,7 +3775,7 @@ export class ActorSheetPF extends ActorSheet {
           return cur + itemASF;
         }, 0);
 
-      data.asf = {
+      context.asf = {
         total: asf,
       };
     }
@@ -3770,7 +3787,7 @@ export class ActorSheetPF extends ActorSheet {
         .map((cls) => [cls.system.tag, cls.name])
         .sort(([_0, a], [_1, b]) => a.localeCompare(b, lang));
       allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie")]);
-      data.classList = Object.fromEntries(allClasses);
+      context.classList = Object.fromEntries(allClasses);
     }
 
     // Implant capacity
@@ -3780,18 +3797,19 @@ export class ActorSheetPF extends ActorSheet {
     if (ct || cybertech.length) {
       const load = cybertech.reduce((total, item) => total + (item.system.implant || 0), 0);
       const abilities = this.actor.system.abilities ?? {};
-      data.implants = {
+      context.implants = {
         load,
         max: Math.min(abilities.int?.total, abilities.con?.total),
       };
     }
 
     // Organize Inventory
-    for (const i of items) {
-      const section = inventory.find((section) => this._applySectionFilter(i, section));
+    for (const item of items) {
+      const section = inventory.find((section) => this._applySectionFilter(item, section));
       if (section) {
+        this._prepareItemForSection(item, section, context);
         section.items ??= [];
-        section.items.push(i);
+        section.items.push(item);
       }
     }
 
@@ -3819,9 +3837,9 @@ export class ActorSheetPF extends ActorSheet {
     if (this.actor.itemTypes.feat.length) {
       const section = featureSections.find((f) => f.path === "features.feat");
       section.issues = {
-        found: data.featCount?.issues > 0,
-        missing: data.featCount?.missing || 0,
-        excess: data.featCount?.excess || 0,
+        found: context.featCount?.issues > 0,
+        missing: context.featCount?.missing || 0,
+        excess: context.featCount?.excess || 0,
         get discrepancy() {
           return Math.abs(this.missing - this.excess);
         },
@@ -3916,13 +3934,13 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     // Assign and return
-    data.inventory = inventory;
-    data.spellbookData = spellbookSections;
-    data.features = featureSections;
-    data.buffs = buffSections;
-    data.attacks = attackSections;
-    data.classes = classSections;
-    data.quickActions = this.actor.getQuickActions();
+    context.inventory = inventory;
+    context.spellbookData = spellbookSections;
+    context.features = featureSections;
+    context.buffs = buffSections;
+    context.attacks = attackSections;
+    context.classes = classSections;
+    context.quickActions = this.actor.getQuickActions();
   }
 
   /**
