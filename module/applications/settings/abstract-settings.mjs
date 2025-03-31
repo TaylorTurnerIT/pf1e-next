@@ -96,8 +96,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
       case "footer":
         {
           context.buttons = [
-            { type: "button", label: "SETTINGS.Reset", icon: "fa-solid fa-sync", action: "resetForm" },
-            { type: "submit", label: "SETTINGS.Save", icon: "fa-solid fa-save" },
+            { type: "button", label: "SETTINGS.Reset", icon: "fa-solid fa-arrows-rotate", action: "resetForm" },
+            { type: "submit", label: "SETTINGS.Save", icon: "fa-solid fa-floppy-disk" },
           ];
         }
         break;

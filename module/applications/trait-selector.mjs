@@ -139,7 +139,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
             {
               type: "submit",
               label: this.document instanceof Actor ? "PF1.UpdateActor" : "PF1.UpdateItem",
-              icon: "far fa-save",
+              icon: "fa-regular fa-floppy-disk",
             },
           ],
         };

@@ -73,7 +73,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     }
 
     // Footer buttons
-    context.buttons = [{ type: "submit", label: "PF1.Save", icon: "fa-solid fa-save" }];
+    context.buttons = [{ type: "submit", label: "PF1.Save", icon: "fa-solid fa-floppy-disk" }];
 
     return context;
   }

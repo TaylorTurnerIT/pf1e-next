@@ -124,7 +124,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
           if (idxA < idxB) return -1;
           return 0;
         }),
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
+      buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
     };
   }
 

@@ -92,7 +92,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return {
       command: this.command || "",
       name: this.name,
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
+      buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
     };
   }
 

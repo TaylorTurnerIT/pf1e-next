@@ -91,7 +91,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
       case "footer": {
         if (!editable) return {};
         return {
-          buttons: [{ type: "submit", label: "PF1.Save", icon: "far fa-save" }],
+          buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
         };
       }
     }

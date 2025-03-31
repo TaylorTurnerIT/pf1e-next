@@ -92,7 +92,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
       limits: limitsArr,
       closest,
       invalidPoints: pointBuy[closest].points !== usedPoints,
-      buttons: [{ type: "submit", label: "PF1.Confirm", icon: "far fa-save" }],
+      buttons: [{ type: "submit", label: "PF1.Confirm", icon: "fa-regular fa-floppy-disk" }],
     };
   }
 
