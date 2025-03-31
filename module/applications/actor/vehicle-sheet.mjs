@@ -59,7 +59,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       config: pf1.config,
       isGM: game.user.isGM,
       labels: {
-        currency: `PF1.Currency.Inline.${this.itemValueDenomination}`,
+        currency: game.i18n.localize(`PF1.Currency.Abbr.${this.itemValueDenomination}`),
       },
       isLootSheet: true, // inventory include unwanted data otherwise,
       fields: this.actor.system.schema.fields,
@@ -437,7 +437,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
   /** @type {CoinType} */
   get itemValueDenomination() {
-    return "gp";
+    return pf1.config.currency.standard;
   }
 
   _updateObject(event, formData) {

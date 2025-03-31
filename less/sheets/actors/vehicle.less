@@ -148,5 +148,16 @@
         --color-control-bg: #d9d8c8;
       }
     }
+
+    .unit {
+      opacity: 0.6;
+
+      &::before {
+        content: "(";
+      }
+      &::after {
+        content: ")";
+      }
+    }
   }
 }
