@@ -151,8 +151,8 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   _prepareItemForSection(item, section, context) {
     if (section.interface.value) {
       item.price = {
-        value: item.getValue({ single: true, recursive: false, sellValue: 1 }),
-        stack: item.getValue({ single: false, recursive: true, sellValue: 1 }),
+        value: item.document.getValue({ single: true, recursive: false, sellValue: 1 }),
+        stack: item.document.getValue({ single: false, recursive: true, sellValue: 1 }),
       };
     }
   }
