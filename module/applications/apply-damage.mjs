@@ -23,7 +23,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   asNonlethal;
   /** @type {number} */
   reduction;
-  /** @type {Collection<object>} */
+  /** @type {Collection<ApplyDamageTarget>} */
   targets;
   /** @type {Array} */
   instances;
@@ -135,6 +135,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         context.hasEnergy = this.hasEnergy;
         context.options = this.damageOptions;
         context.useWoundsAndVigor = this.woundsAndVigor;
+        context.multiTarget = context.targets.size > 1;
         break;
       }
     }
@@ -360,8 +361,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     // Update value
     target.value = Math.floor(this.value * (target.ratio ?? 0));
-    // Reduction input
-    const baseReduction = (target.reduction || 0) + (this.reduction || 0);
     // Reduction choices
     let reductionChoices = 0;
     reductionChoices += target.dr.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
@@ -371,9 +370,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     target.reductionChoices = reductionChoices;
 
+    // Reduction input
+    const reduceAll = this.reduction || 0;
+    const baseReduction = target.reduction || 0;
+
     // Reduce and clamp
-    target.value -= baseReduction + reductionChoices;
+    target.value = target.value - reductionChoices - baseReduction;
     if (target.value < 0) target.value = 0;
+    target.totalValue = target.value - reduceAll;
+    if (target.totalValue < 0) target.totalValue = 0;
   }
 
   /**
@@ -402,23 +407,21 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.element.inert = true;
 
     // Applied value with general damage reduction accounted for
-    let value = Math.max(0, this.value - (this.reduction || 0));
+    let value = Math.max(0, this.value);
     if (this.isHealing) value = -value; // Flip healing
 
     const updated = [];
     try {
       const promises = [];
 
-      let targetCount = 0;
       for (const target of this.targets) {
-        if (target.value == 0) continue;
-        targetCount++;
-        const p = target.actor.applyDamage(value, this._getTargetDamageOptions(target));
+        const applyDamageOpts = this._getTargetDamageOptions(target);
+        const p = target.actor.applyDamage(value, applyDamageOpts);
         updated.push(target.actor);
         promises.push(p);
       }
 
-      await Promise.all(promises);
+      const targetCount = await Promise.all(promises).then((res) => res.filter((r) => !!r).length);
 
       value = Math.abs(value);
       if (this.isHealing)

@@ -46,12 +46,16 @@
 
 
   {{! Reduction for all }}
+  {{#if multiTarget}}
   <div class="form-group">
     <label>{{localize "PF1.Application.Damage.ReduceBy"}}</label>
     <div class="form-fields">
       <input type="number" name="reduction" value="{{reduction}}" min="0" step="1" placeholder="0" autofocus>
     </div>
   </div>
+  {{else}}
+  <input type="hidden" name="reduction" data-dtype="Number" value="0">
+  {{/if}}
 
   {{! Targets }}
   <div class="targets">
@@ -59,7 +63,7 @@
     <div class="target" data-uuid="{{uuid}}">
       <h4 class="target-ident">
         <span class="name">{{name}}</span>
-        <span class="total" data-tooltip="PF1.Total">{{value}}</span>
+        <span class="total" data-tooltip="PF1.Total">{{totalValue}}</span>
       </h4>
 
       <input type="hidden" name="targets.{{targetIdx}}.uuid" value="{{uuid}}">

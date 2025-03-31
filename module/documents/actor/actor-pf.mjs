@@ -3899,11 +3899,14 @@ export class ActorPF extends ActorBasePF {
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get("pf1", "healthConfig");
 
-    if (value == 0) return void console.warn("Attempting to apply 0 damage."); // Early exit
+    if (value == 0) {
+      console.warn("Attempting to apply 0 damage.");
+      return false;
+    }
 
     if (!this.isOwner) {
       ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
-      return;
+      return false;
     }
 
     const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
