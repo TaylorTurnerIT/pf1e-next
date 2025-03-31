@@ -5,20 +5,6 @@
     "KEYBINDINGS": {
       "SkipConfirmPrompt": {
         "Name": "Skip Confirmation Prompt"
-      },
-
-      "HideTokenTooltip": {
-        "Name": "Hide Token Tooltip",
-        "Hint": "Hide token tooltips while this key is held"
-      },
-
-      "HideTokenTooltipGMInfo": {
-        "Name": "Show Token Tooltip as Player"
-      },
-
-      "StickyTokenTooltip": {
-        "Name": "Sticky Token Tooltip",
-        "Hint": "Keep token tooltip open even after hovering out of token."
       }
     },
 
@@ -95,10 +81,7 @@
       "water": "water"
     },
 
-    "OptionalAndVariantRules": "Optional & Variant Rules",
-
     "WoundThreshold": "Wound Threshold",
-    "WoundThresholdOverride": "Wound Threshold override",
 
     "WoundLevel": {
       "healthy": "Healthy Condition",
@@ -106,14 +89,6 @@
       "wounded": "Wounded Condition",
       "critical": "Critical Condition"
     },
-
-    "AccessibilityConfigName": "Accessibility Configuration",
-    "AccessibilityConfigLabel": "Accessibility",
-    "AccessibilityConfigHint": "Change accessibility settings",
-    "AccessibilityFontSize": "Font Size",
-    "AccessibilityFontSizeHint": "Changes font size in certain aspects of the game (such as on attack chat cards)",
-
-    "OnMouse": "On Mouse",
 
     "Sheet": {
       "PC": "Player Character (PC)",
@@ -126,13 +101,6 @@
       "Item": "Generic Item",
       "Container": "Container",
       "TextPage": "Text Page (PF1)"
-    },
-
-    "Disposition": {
-      "None": "None",
-      "Hostile": "Hostile",
-      "Non-Friendly": "Non-Friendly",
-      "All": "All"
     },
 
     "LevelUp": {
@@ -195,9 +163,7 @@
         "NextTier": "Next gained at mythic tier {tier}."
       },
       "Summary": {
-        "Label": "Summary",
-        "AdventureSkills": "Adventure skill ranks",
-        "BackgroundSkills": "Background skill ranks"
+        "Label": "Summary"
       },
       "Chat": {
         "Header": "Level Up Report",
@@ -228,9 +194,7 @@
     "Apply": "Apply",
     "ApplyHalf": "Apply Half",
     "ApplyDamage": "Apply Damage",
-    "ApplyCriticalDamage": "Apply Critical Damage",
     "ApplyHealing": "Apply Healing",
-    "ApplyCriticalHealing": "Apply Critical Healing",
     "ApplyToAll": "Apply to all",
 
     "Roll": "Roll",
@@ -245,7 +209,6 @@
     "AbilityDrain": "Ability Drain",
 
     "ModifierOnly": "Modifier Only",
-    "ModifierOnlyShort": "Mod. only",
     "CheckOnly": "Check Only",
 
     "CreateItem": "Create Item",
@@ -480,9 +443,7 @@
     "Containers": {
       "Contents": {
         "Label": "Contents",
-        "Weight": "Contents Weight",
         "Value": "Contents Value",
-        "SellValue": "Contents Sell Value",
         "Take": "Take from Container"
       },
       "TotalValue": "Total Value: {gp} gp, {sp} sp, {cp} cp",
@@ -763,7 +724,6 @@
       "scent": "Scent"
     },
 
-    "BuffTarAC": "AC",
     "BuffTarACGeneric": "Generic AC",
     "BuffTarACArmor": "Armor AC",
     "BuffTarACShield": "Shield AC",
@@ -928,7 +888,6 @@
     },
 
     "CompendiumBrowser": {
-      "HiddenPack": "Pack hidden in compendium browsers",
       "ShowPack": "Show in compendium browsers",
       "HidePack": "Hide in compendium browsers",
       "ActiveFilters": "Active Filters<br><br>Click to clear",
@@ -1002,7 +961,6 @@
     "Cybertech": {
       "Implantation": "Implantation",
       "Install": "Install DC",
-      "Disabled": "Disabled",
       "Slots": {
         "none": "None",
         "arm": "Arm",
@@ -1192,13 +1150,10 @@
     },
 
     "FavouredClassBonus": {
-      "Label": "Favoured Class Bonus",
       "HP": "Hit Point",
       "Skill": "Skill",
       "Alt": "Alt"
     },
-
-    "Key_Control": "Control",
 
     "Proficiency": {
       "Armor": {
@@ -1242,12 +1197,10 @@
     "Undefined": "Undefined",
 
     "Error": {
-      "GenericPermission": "You are not authorized to perform that action",
       "NoActorPermission": "You are not authorized to control this actor",
       "NoActorPermissionAlt": "You are not authorized to control actor \"{name}\"",
       "NoItemPermission": "You are not authorized to modify this item.",
       "DisallowedActionType": "Actor \"{name}\" is not permitted to perform this kind of action.",
-      "NoFormula": "{name} does not have a formula to roll!",
       "TooManyConditionSources": "Too many condition sources to edit.",
       "NoDefenseCard": "Failed to display defense card. Actor does not support it?",
       "NoSave": "Failed to roll saving throw. Actor does not support it?",
@@ -1258,18 +1211,11 @@
       "NoInitOnDuplicateCombatant": "Could not determine which combatant to roll initiative for.",
       "InvalidContentLinkDrop": "Could not create content link from drop data.",
       "NoGiftTargets": "No valid targets to give something to.",
-      "ItemFormula": "There's a formula error in item \"{item}\" on actor \"{actor}\"",
-      "ActionFormula": "There's a formula error in action \"{action}\" in item \"{item}\" on actor \"{actor}\"",
-      "NoCharges": "There's no charges left in {name}",
       "InsufficientCharges": "There's insufficient charges left in {name}",
       "InsufficientPreparation": "{name} has not been prepared or is not known.",
       "NoQuantity": "You don't have any more of that item",
-      "NoSpellsLeft": "You don't have spells left of that type",
-      "ActorNotFound": "Actor with ID {id} not found",
       "ItemNotFound": "Item with ID {id} not found",
       "CantIdentify": "You are not allowed to identify items",
-      "NoApplicableActorFoundForAction": "No applicable actor found for action '{name}'",
-      "CouldNotFindActorByName": "Could not find actor by name '{name}'",
       "FeatDisabled": "This feat is disabled",
       "CommandParse": "Failed to parse chat command.",
       "NoMacroID": "No macro with id '{id}' was found",
@@ -1282,12 +1228,9 @@
       "DuplicateTag": "Duplicate item identifier \"{tag}\" found in item \"{item}\" on actor \"{actor}\".",
       "NoDiceAllowedInFormula": "No dice rolls are allowed in formula '{formula}' for {context}",
       "NoConditionalTargetOptions": "No conditional target options available.",
-      "InsufficientAmmunition": "You have insufficient ammunition of type {type}",
-      "MissingAmmunition": "Ammunition linked to the attack is missing.",
       "ConditionalRoll": "Rolling conditional formula № {number} of conditional {name} caused an error",
       "NoItemOnActor": "Actor \"{actor}\" has no item \"{item}\"",
       "NoActionInItem": "Item \"{item}\" has no action \"{action}\"",
-      "InvalidUUID": "Invalid UUID \"{uuid}\"",
       "InvalidItemSheetDrop": "Invalid drop type \"{type}\" received.",
       "ImmuneToCondition": "{name} is immune to {condition} condition.",
       "CannotCreateChargeLink": "Could not make {target} inherit Charges from {source}, because {target} is sharing its charges already.",
@@ -1303,8 +1246,6 @@
       "InvalidInput": "Invalid value"
     },
     "NotificationCreatedAttack": "Created attack for {item}",
-
-    "Action_DisplayDefenses": "Display Defenses",
 
     "Info_FirstClass": "Drag and drop from {browser}<br>or click the {create} button above to start from scratch.",
     "Info_FirstClass_Compendium": "Class Compendium",
@@ -1825,7 +1766,6 @@
       "Decks": "Decks",
       "SelectDriver": "Select a Driver",
       "DriverSkill": "Driver Skill",
-      "DriverSkillBonus": "Driver Skill Bonus",
       "Passengers": "Passengers",
       "ACStoppedMotion": "Stopped",
       "CMDStoppedMotion": "CMD (Stopped)",
@@ -1882,15 +1822,6 @@
 
     "Abundant": "Abundant",
     "AbundantDesc": "Never remove this ammunition when used.",
-    "AddClass": "Add Class",
-    "Horizontal": "Horizontal",
-    "Vertical": "Vertical",
-    "HideHeld": "Hide Held items",
-    "HideArmor": "Hide Armor",
-    "HideBuffs": "Hide Buffs",
-    "HideConditions": "Hide Conditions",
-    "HideClothing": "Hide Clothing",
-    "HideName": "Hide Name",
     "Action": "Action",
     "ActionPlural": "Actions",
     "ActionType": "Action Type",
@@ -1898,7 +1829,6 @@
     "Attack": "Attack",
     "AddEffect": "Add Effect",
     "AddConditional": "Add Conditional",
-    "AddChange": "Add Change",
     "AddNote": "Add Note",
     "AddEntry": "Add Entry",
     "Attributes": "Attributes",
@@ -1909,7 +1839,6 @@
     "Buffs": "Buffs",
     "Change": "Change",
     "Changes": "Changes",
-    "ClassAbilities": "Class Abilities",
     "Conditionals": "Conditional Modifiers",
     "ConImm": "Condition Immunities",
     "ConRes": "Condition Resistances",
@@ -1919,7 +1848,6 @@
     "DefenseDC": "Defense DC",
     "Damage": "Damage",
     "DamageCritical": "Critical Damage",
-    "DamageRoll": "Damage Roll",
     "DamImm": "Damage Immunities",
     "DamRed": "Damage Reduction",
     "DamVuln": "Damage Vulnerabilities",
@@ -1935,10 +1863,8 @@
     "DescriptorPlural": "Descriptors",
     "Details": "Details",
     "Edit": "Edit",
-    "Enchantments": "Enchantments",
     "EnRes": "Energy Resistances",
     "Equipped": "Equipped",
-    "NotEquipped": "Not Equipped",
     "Carried": "Carried",
     "Identified": "Identified",
     "Iterative": "Iterative",
@@ -1973,9 +1899,7 @@
     "Inventory": "Inventory",
     "Feature": "Feature",
     "Features": "Features",
-    "FullRoundAttack": "Full-round Attack",
     "Languages": "Languages",
-    "LevelDrain": "Level Drain",
     "NegativeLevels": "Negative Levels",
     "None": "None",
     "Notes": "Notes",
@@ -2070,17 +1994,13 @@
     "ChargePlural": "Charges",
     "ConditionPlural": "Conditions",
     "Add": "Add",
-    "JoinAnd": "and",
-    "JoinOr": "or",
     "ItemName": "Item Name",
     "BuffName": "Buff Name",
-    "SkillName": "Skill Name",
     "AttackName": "Attack Name",
     "CreateAttack": "Create Attack",
     "CreateSpellbook": "Create Spellbook",
     "Active": "Active",
     "SpellBook": "Spellbook",
-    "SpellBookPlural": "Spellbooks",
     "SpellBookPrimary": "Primary",
     "SpellBookSecondary": "Secondary",
     "SpellBookTertiary": "Tertiary",
@@ -2089,12 +2009,8 @@
     "SpellSchool": "Spell School",
     "SpellResistance": "Spell Resistance",
     "SpellResistanceAbbr": "SR",
-    "SpellEffect": "Spell Effect",
-    "SpellEffects": "Spell Effects",
     "Subschool": "Subschool",
-    "SubschoolExample": "e.g. summoning, compulsion",
     "TypePlural": "Types",
-    "SpellTypesExample": "e.g. acid, evil",
     "SpellEffectExample": "e.g. one glob of acid",
     "Area": "Area",
     "Melee": "Melee",
@@ -2112,7 +2028,6 @@
     "NaturalAttackDamage": "Natural Attack Damage",
     "SpellDamage": "Spell Damage",
     "AttackRollPlural": "Attack Rolls",
-    "DamageRollPlural": "Damage Rolls",
     "CriticalHitPlural": "Critical Hits",
     "AbilityScore": "Ability Score",
     "AbilityScoreLinks": "Ability Score Links",
@@ -2161,21 +2076,15 @@
     "Targets": "Targets",
     "Effect": "Effect",
     "Effects": "Effects",
-    "AmountPrepared": "{count} Prepared",
     "Prepared": "Prepared",
     "Unprepared": "Unprepared",
     "InitiallyPrepared": "Initially prepared",
     "ClassPlural": "Classes",
-    "FeatPlural": "Feats",
-    "ClassFeaturePlural": "Class Features",
     "NewClassFeaturePlural": "New Class Features",
-    "TraitPlural": "Traits",
-    "RacialTraitPlural": "Racial Traits",
     "TemplatePlural": "Templates",
     "Temporary": "Temporary",
     "Permanent": "Permanent",
     "Item": "Item",
-    "WeaponSize": "Weapon Size",
     "WeaponProperties": "Weapon Properties",
     "Enhancement": "Enhancement",
     "EnhancementInline": "+{bonus} Enhancement",
@@ -2183,8 +2092,6 @@
     "EnhancementBonusOverride": "Enhancement Bonus Override",
     "AttackAlignment": "Alignment Traits",
     "AttackAlignmentOverride": "Alignment Traits Override",
-    "BaseWeaponDamage": "Base Weapon Damage",
-    "BaseWeaponCritical": "Base Weapon Critical",
     "Preparation": "Preparation",
     "CastsLeft": "Casts Left",
     "Harmless": "Harmless",
@@ -2256,7 +2163,6 @@
     "Requirements": "Requirements",
     "Formula": "Formula",
     "BonusFormula": "Bonus Formula",
-    "FormulaResult": "Formula Result",
     "AttackRollBonus": "Attack Roll Bonus",
     "SecondaryAttackModifier": "Secondary Attack Modifier",
     "Rolls": {
@@ -2291,13 +2197,11 @@
         "Count": "Attack Count Formula"
       }
     },
-    "HPAbility": "Hit Point Ability",
     "Name": "Name",
     "DamageAbility": "Damage Ability",
     "AbilityBonus": "Ability Bonus",
     "MaxAbilityHint": "Maximum ability score modifier allowed. Limit applied before multiplier. Unlimited if undefined.",
     "SecondaryAttackAbilityMultiplier": "Secondary Attack Ability Multiplier",
-    "DamageFormula": "Damage Formula",
     "BaseFormula": "Base Formula",
     "DamageFormulaHint": "e.g. sizeRoll(1, 8, @size)",
     "OnCritBonusFormula": "On-critical Bonus Formula",
@@ -2305,9 +2209,6 @@
     "AddBaseInstance": "Add Base Instance",
     "AddOnCritInstance": "Add On-critical Instance",
     "AddNonMultInstance": "Add Non-multiplying Instance",
-    "BonusDamageFormula": "Bonus Damage Formula",
-    "BonusAttackFormula": "Bonus Attack Formula",
-    "HealingFormula": "Healing Formula",
     "DamageType": "Damage Type",
     "DamageModifiers": "Damage Modifiers",
     "DamageBonus": "Damage Bonus",
@@ -2335,7 +2236,6 @@
     "CarryStrength": "Carry Strength",
     "CarryMultiplier": "Carry Multiplier",
     "Multiplier": "Multiplier",
-    "AbilityMultiplier": "Ability Multiplier",
     "CarryLightLoad": "Light Load",
     "CarryMediumLoad": "Medium Load",
     "CarryHeavyLoad": "Heavy Load",
@@ -2352,8 +2252,6 @@
     "Transferred": "Transferred",
     "BGSkillRanks": "BG Skill Ranks",
     "BGUsed": "BG Used",
-    "AllSkills": "All Skills",
-    "Uses": "Uses",
     "SeeText": "See Text",
     "DC": "DC",
     "DifficultyClass": "Difficulty Class",
@@ -2365,7 +2263,6 @@
     "DCDescriptionExample": "e.g. Reflex half",
     "Success": "Success",
     "Failure": "Failure",
-    "InitiativeBonus": "Initiative Bonus",
     "PowerAttack": "Power Attack",
     "DeadlyAim": "Deadly Aim",
     "Flanking": "Flanking",
@@ -2377,9 +2274,6 @@
     "TouchAttackShort": "Touch",
     "Enabled": "Enabled",
     "Disabled": "Disabled",
-    "Enable": "Enable",
-    "Disable": "Disable",
-    "AttackPenalty": "Attack Penalty",
     "Low": "Low",
     "Medium": "Medium",
     "High": "High",
@@ -2413,7 +2307,6 @@
     "Yes": "Yes",
     "No": "No",
     "Other": "Other",
-    "AutoDeductCharges": "Automatically deduct charges",
     "BaseDCFormula": "Base DC Formula",
     "Lbs": "lbs",
     "Kgs": "kg",
@@ -2425,15 +2318,10 @@
     "Tag": "Tag",
     "Tags": "Tags",
     "Identifier": "Identifier",
-    "Refresh": "Refresh",
     "Reset": "Reset",
-    "AttackDetails": "Attack Details",
     "AttackType": "Attack Type",
-    "AttackUsage": "Attack Usage",
-    "AttackAction": "Attack Action",
     "SingleAttack": "Single Attack",
     "FullAttack": "Full Attack",
-    "Cast": "Cast",
     "Use": "Use",
     "Regeneration": "Regeneration",
     "FastHealing": "Fast Healing",
@@ -2445,7 +2333,6 @@
     "Manyshot": "Manyshot",
     "RapidShot": "Rapid Shot",
     "PointBlankShot": "Point-Blank Shot",
-    "UsesAmmo": "Uses Ammunition",
     "Ammunition": "Ammunition",
     "AmmunitionType": "Ammunition Type",
     "AmmunitionPerAttack": "Ammunition Cost (Per Attack)",
@@ -2481,7 +2368,6 @@
     "SearchFilterPlaceholder": "Search filter…",
     "FilterPrepared": "Filter out unprepared.",
     "FilterEmpty": "Filter out empty sections.",
-    "QuickInfo": "Quick Info",
     "QuickActions": "Quick Actions",
     "ConvertCurrency": "Convert Currency",
     "SoundEffect": "Sound Effect",
@@ -2512,11 +2398,9 @@
     "UseSpellPoints": "Use Spell Points",
     "MaxFormula": "Maximum Formula",
     "SpellPoints": "Spell Points",
-    "SpellPointsCurrent": "Current Spell Points",
     "SpellPointsMax": "Maximum Spell Points",
     "SpellPointsCost": "Spell Point Cost",
     "RestoredOnRest": "Restored on Rest",
-    "CMBAbility": "CMB Ability",
     "Broken": "Broken",
     "AutoBroken": "Automatically broken due to remaining health.",
     "Cursed": "Cursed",
@@ -2526,12 +2410,10 @@
     "Custom": "Custom",
     "RecoverChancePercentage": "Recover Chance %",
     "RecoverAmmunition": "Recover Ammunition",
-    "Recover": "Recover",
     "RecoveredAmmo": "Recovered {count} ammunition",
     "ForceRecover": "Recover (Force)",
     "Default": "Default",
     "DefaultRef": "Default ({value})",
-    "Vision": "Vision",
     "Held": "Held",
     "HeldMult": "Held (×{mult})",
     "BaseTypes": {
@@ -2551,11 +2433,9 @@
     "Encumbrance": "Encumbrance",
     "MediumEncumbrance": "Medium Encumbrance",
     "HeavyEncumbrance": "Heavy Encumbrance",
-    "Raw": "Raw",
     "Normal": "Normal",
     "IdentifyDC": "Identify DC",
     "IdentifyCurseDC": "Identify Curse DC",
-    "IdentifyDCNumber": "Identify DC {dc}",
     "Identify": "Identify",
     "Unidentify": "Unidentify",
     "MagicItems": "Magic Items",
@@ -2577,7 +2457,6 @@
     "ModifierAbbr": "Mod.",
     "Bonus": "Bonus",
     "OpenAssociatedCompendiumEntry": "Open associated compendium entry",
-    "OpenCompendium": "Open Compendium",
     "Tier": "Tier",
     "ReducedMovementSpeed": "Reduced Movement Speed",
     "Settings": "Settings",
@@ -2598,9 +2477,6 @@
     "MaximumRangeIncrements": "Maximum Range Increments",
     "DuplicateInitiative": "Duplicate Initiative",
     "InitiativeOffset": "Initiative Offset",
-    "NotImplemented": "Not Implemented",
-    "StepsRequired": "Steps Required",
-    "RemoveInfo": "Remove Info",
     "CustomRollDesc": "This roll uses a non-default formula",
     "Hidden": "Hidden",
     "Bright": "Bright",
@@ -2608,7 +2484,6 @@
     "PCs": "PCs",
     "NPCs": "NPCs",
     "Options": "Options",
-    "Cancel": "Cancel",
     "Split": "Split",
     "ChooseAnAction": "Choose an action",
     "Select": "Select",
@@ -2620,7 +2495,6 @@
     "Migration": {
       "Start": "Applying PF1 System Migration for version {version}. Please stand by.",
       "InProgress": "PF1 System Migration is in progress. Please wait for it to finish.",
-      "Ongoing": "Migration is ongoing. Please wait until it finishes.",
       "End": "PF1 System Migration to version {version} completed!",
       "Dialog": {
         "Title": "Migration",
@@ -2971,8 +2845,6 @@
     },
 
     "Info": {
-      "AddClassDialog": "You can hold Shift to bypass this dialog.",
-      "AddClassDialog_Desc": "Pressing Normal opens a short wizard, while pressing Raw will add the class without any alterations.",
       "NotFunctioning": "The system (currently) doesn't use this feature"
     },
 
@@ -3008,7 +2880,6 @@
       }
     },
     "Tours": {
-      "RestartTutorialWarning": "Something went wrong during the tutorial. Please restart the tour.",
       "ActorSheet": {
         "Title": "Overview of the Actor Sheet",
         "Description": "A quick glance at what a character sheet looks like in the Pathfinder 1e for Foundry and where's everything.",
@@ -3174,7 +3045,6 @@
       "AsCard": "Generate Chat Card",
       "Direct": "Apply Directly",
       "Subject": "Subject: {name}",
-      "Roll": "Roll",
       "Error": "Error",
       "Condition": {
         "Duration": "Duration: {period} {unit}"
@@ -3209,14 +3079,6 @@
       "DisableLLV": {
         "Label": "Disable LLV",
         "Hint": "Prevent Low-light Vision from affecting this light source's radius."
-      },
-      "DiagonalRule": {
-        "Label": "Diagonal Movement Rule",
-        "Hint": "Configure which diagonal movement rule should be used for games within this system.",
-        "Options": {
-          "Core": "5/10/5",
-          "Simple": "5/5/5"
-        }
       },
       "InitTiebreaker": {
         "Label": "Initiative Tiebreaker",
