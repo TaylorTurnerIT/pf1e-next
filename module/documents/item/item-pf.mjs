@@ -1465,7 +1465,7 @@ export class ItemPF extends ItemBasePF {
 
     // Basic template rendering data
     token ??= actor?.token;
-    const rollData = this.getRollData();
+    const rollData = this.defaultAction?.getRollData() ?? this.getRollData();
     const itemChatData = await this.getChatData({ rollData });
     const identified = Boolean(rollData.item?.identified ?? true);
 
