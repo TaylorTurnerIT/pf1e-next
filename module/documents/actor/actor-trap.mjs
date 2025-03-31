@@ -163,7 +163,7 @@ export class ActorTrapPF extends ActorPF {
       ...options,
       parts: [`(${this.getPerceptionModifier()})[${game.i18n.localize("PF1.SkillPer")}]`],
       rollData,
-      flavor: game.i18n.format("PF1.SkillCheck", { skill: game.i18n.localize("PF1.SkillPer") }),
+      flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per }),
       // chatTemplateData: { properties: props },
       compendium: { entry: pf1.config.skillCompendiumEntries["per"], type: "JournalEntry" },
       subject: { skill: "per" },
