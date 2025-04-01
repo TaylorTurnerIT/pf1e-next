@@ -115,13 +115,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         minUnits: new fields.StringField({ ...blankToNull }),
       }),
       uses: new fields.SchemaField({
-        autoDeductChargesCost: new fields.StringField(),
+        autoDeductChargesCost: new fields.StringField(), // TODO: rename to cost
         perAttack: new fields.BooleanField({ initial: false }),
         self: new fields.SchemaField({
           value: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: 0 }),
           maxFormula: new FormulaField(),
           per: new fields.StringField(),
         }),
+        spellPointCost: new FormulaField(),
       }),
       measureTemplate: new fields.SchemaField({
         type: new fields.StringField(),
@@ -2096,6 +2097,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (data.extraAttacks.manual?.length == 0) delete data.extraAttacks.manual;
     }
     if (!data.uses?.self?.per) delete data.uses?.self;
+    if (data.uses?.spellPointCost === "") delete data.uses?.spellPointCost;
     if (data.save && !data.save.type) {
       // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
       if (!data.save.description) delete data.save.description;
