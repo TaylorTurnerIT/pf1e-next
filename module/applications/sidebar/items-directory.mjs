@@ -1,5 +1,7 @@
-export class ItemDirectoryPF extends ItemDirectory {
+export class ItemDirectoryPF extends CONFIG.ui.items {
   /**
+   * v12 and prior
+   *
    * Enrich default options for detecting identified/unidentified name changes
    *
    * @override
@@ -9,4 +11,9 @@ export class ItemDirectoryPF extends ItemDirectory {
     options.renderUpdateKeys.push("system.unidentified.name", "system.identified");
     return options;
   }
+
+  // v13
+  static DEFAULT_OPTIONS = {
+    renderUpdateKeys: ["system.unidentified.name", "system.identified"],
+  };
 }
