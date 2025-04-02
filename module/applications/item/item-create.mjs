@@ -49,7 +49,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     position: {
       height: "auto",
     },
-    classes: ["pf1-v2", "create-document", "create-item"],
+    classes: ["pf1-v2", "create-document", "create-item", "standard-form"],
   };
 
   static PARTS = {
