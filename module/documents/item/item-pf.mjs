@@ -1679,12 +1679,18 @@ export class ItemPF extends ItemBasePF {
   // eslint-disable-next-line no-unused-vars
   getTypeChatData(data, labels, props, rollData, { actionId = null, chatcard = false } = {}) {
     // Charges as used by most item types, except spells
-    if (this.isCharged) {
+
+    const isSingleUse = this.system.uses.per === "single";
+
+    // No charges for single-use physical items, but quantity instead
+    if (isSingleUse && this.isPhysical) {
+      props.push(`${game.i18n.localize("PF1.Quantity")}: ${this.system.quantity}`);
+    } else if (this.isCharged) {
       const charges = this.charges;
       if (Number.isFinite(charges)) {
         const max = this.maxCharges;
         // Finite max charges
-        if (Number.isFinite(max) && this.system.uses.per !== "single") {
+        if (Number.isFinite(max) && !isSingleUse) {
           props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}`);
         }
         // Infinite max charges
