@@ -153,33 +153,6 @@
       }
     }
 
-    .damage-parts,
-    .attack-parts {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-
-      .damage-part,
-      .attack-part {
-        flex: 0 0 100%;
-        padding: 2px;
-
-        input {
-          flex: 3;
-          margin-right: 3px;
-        }
-
-        input:not(:first-child) {
-          margin-left: 5px;
-        }
-
-        select {
-          margin-left: 5px;
-          flex: 1;
-        }
-      }
-    }
-
     .tab.details {
       .actions {
         .action-controls {
@@ -225,65 +198,6 @@
       }
     }
 
-    .conditionals {
-      .conditional,
-      .conditional-modifier {
-        padding: 1px;
-
-        select {
-          max-width: max-content;
-          min-width: 80px;
-          flex: 1;
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
-        }
-
-        select:not(:first-child) {
-          margin-left: 5px;
-        }
-
-        select:invalid {
-          border: var(--pf1-invalid-input-border);
-          background: url(icons/misc/hazard-sign.svg) no-repeat 80% 50% var(--pf1-bg-dark-0);
-          background-size: contain;
-        }
-
-        input[type="text"] {
-          height: 24px;
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
-        }
-
-        input[type="text"]:invalid {
-          border: var(--pf1-invalid-input-border);
-          background: url(icons/misc/hazard-sign.svg) no-repeat 100% 50% var(--pf1-bg-dark-0);
-          background-size: contain;
-        }
-
-        input[type="text"]:not(:first-child) {
-          margin-left: 5px;
-        }
-
-        input[class*="conditional-name"]:not(:first-child) {
-          margin-left: 0;
-        }
-
-        .conditional-name,
-        .conditional-formula {
-          min-width: 140px;
-        }
-
-        .conditional-damage-type {
-          min-width: 90px;
-          max-width: 200px;
-        }
-
-        .form-group {
-          padding-left: 30px;
-        }
-      }
-    }
-
     .controls {
       a {
         flex: 0;
@@ -302,38 +216,15 @@
       }
     }
 
-    .recharge {
-      span {
-        line-height: 24px;
-        flex: 0 0 80px;
-      }
-
-      label.checkbox {
-        flex: 0 0 80px;
-        text-align: right;
-      }
-    }
-
-    .formula,
-    .text-input {
-      flex: 10 0 80px;
-
-      .result {
-        .small {
-          flex: 0 10 20px;
-        }
-      }
-    }
-
     .weapon-properties label.checkbox {
-      flex: 0 0 98px;
+      flex: 0 98px;
     }
 
     /* ----------------------------------------- */
     /*  Loot Sheet
     /* ----------------------------------------- */
 
-    div[data-tab="description"][data-group="primary"] {
+    div[data-tab="description"] {
       .description-content {
         overflow: hidden;
 
@@ -373,12 +264,8 @@
       }
     }
 
-    footer {
-      flex: 0;
-    }
-
     .tab[data-tab="advanced"] {
-      .tags {
+      .flags {
         .form-group {
           align-items: flex-start;
         }
