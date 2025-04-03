@@ -2118,10 +2118,20 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (data.uses?.perAttack === false) delete data.uses.perAttack;
     if (foundry.utils.isEmpty(data.uses)) delete data.uses;
 
-    if (data.ability?.max === null) delete data.ability.max;
+    if (!data.ability?.damage) {
+      delete data.ability?.damage;
+      delete data.ability?.damageMult;
+      delete data.ability.max;
+    }
+    if (["other", "save", "spellSave", "healing"].includes(data.actionType || "other")) {
+      delete data.ability?.attack;
+      delete data.ability?.critMult;
+      delete data.ability?.critRange;
+    }
     if (!data.ability?.attack) delete data.ability?.attack;
-    if (!data.ability?.damage) delete data.ability?.damage;
     if (data.ability?.damageMult === null) delete data.ability?.damageMult;
+    if (data.ability?.max === null) delete data.ability.max;
+    if (foundry.utils.isEmpty(data.ability)) delete data.ability;
 
     if (data.powerAttack?.multiplier === null) delete data.powerAttack?.multiplier;
 
