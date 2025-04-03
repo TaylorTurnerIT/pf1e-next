@@ -10,7 +10,7 @@ system:
     - _id: ziicko2d09mon115
       ability:
         attack: _default
-        critMult: 0
+        critMult: 1
         critRange: 19
       actionType: rwak
       activation:

@@ -10,7 +10,7 @@ system:
     - _id: ew4lffe60yewawks
       ability:
         attack: _default
-        critMult: 0
+        critMult: 3
         damage: str
       actionType: mwak
       activation:
@@ -27,7 +27,30 @@ system:
         units: inst
       extraAttacks:
         type: standard
-      name: Attack
+      name: Spear Attack
+      range:
+        units: melee
+        value: '0'
+    - _id: JhPEWXpLI8BwSsNP
+      ability:
+        attack: _default
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - bludgeoning
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Mace Attack
       range:
         units: melee
         value: '0'

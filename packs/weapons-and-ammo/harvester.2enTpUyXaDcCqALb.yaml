@@ -11,8 +11,7 @@ system:
       ability:
         attack: _default
         critMult: 4
-        critRange: null
-        damage: str
+        damage: _default
       actionType: mwak
       activation:
         type: attack

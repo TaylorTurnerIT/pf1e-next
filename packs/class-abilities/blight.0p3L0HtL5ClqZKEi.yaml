@@ -9,7 +9,7 @@ system:
   actions:
     - _id: cdh8ngzbslaxzs12
       ability:
-        critMult: 1
+        critRange: null
       actionType: msak
       activation:
         type: standard
