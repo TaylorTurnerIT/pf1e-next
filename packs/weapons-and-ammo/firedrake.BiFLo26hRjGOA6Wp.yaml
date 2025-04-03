@@ -8,9 +8,6 @@ name: Firedrake
 system:
   actions:
     - _id: fvm8jqh37m4asjrn
-      ability:
-        attack: dex
-        critRange: null
       actionType: save
       activation:
         type: attack
@@ -35,9 +32,6 @@ system:
         description: Reflex half
         type: ref
     - _id: b6IvnHeQXBDRIaGI
-      ability:
-        attack: dex
-        critRange: null
       actionType: save
       activation:
         type: attack
@@ -62,9 +56,6 @@ system:
         description: Reflex half
         type: ref
     - _id: ecL0dse7dRGzfvJZ
-      ability:
-        attack: dex
-        critRange: null
       actionType: save
       activation:
         type: attack

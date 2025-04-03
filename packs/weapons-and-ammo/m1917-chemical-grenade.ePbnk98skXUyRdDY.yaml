@@ -8,8 +8,6 @@ name: M1917 Chemical Grenade
 system:
   actions:
     - _id: j9gqvyhy1gcbflyl
-      ability:
-        attack: dex
       actionType: save
       activation:
         type: attack

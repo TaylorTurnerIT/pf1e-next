@@ -7,9 +7,6 @@ name: Sneak Attack (UC)
 system:
   actions:
     - _id: 3121tfns5ck508lz
-      ability:
-        critMult: null
-        critRange: null
       activation:
         type: nonaction
         unchained:

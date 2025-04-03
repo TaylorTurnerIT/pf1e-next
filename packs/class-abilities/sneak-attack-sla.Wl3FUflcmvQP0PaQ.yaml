@@ -7,9 +7,6 @@ name: Sneak Attack (SLA)
 system:
   actions:
     - _id: Rge5ZGwhYBkDtwDR
-      ability:
-        critMult: null
-        critRange: null
       activation:
         type: nonaction
         unchained:

@@ -46,9 +46,6 @@ system:
       splash: true
       touch: true
     - _id: kC73OEt81tnprIix
-      ability:
-        critMult: null
-        critRange: null
       actionType: save
       activation:
         type: nonaction

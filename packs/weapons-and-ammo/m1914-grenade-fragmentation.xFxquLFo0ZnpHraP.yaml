@@ -8,8 +8,6 @@ name: M1914 Grenade (Fragmentation)
 system:
   actions:
     - _id: 4pok671vfi75rydu
-      ability:
-        attack: dex
       actionType: save
       activation:
         type: attack

@@ -19,9 +19,9 @@ system:
         type: attack
         unchained:
           type: attack
-      attackBonus: '(lt(@abilities.str.mod, @action.ability.max) * -2)[Required Strength]'
       ammo:
         type: arrow
+      attackBonus: (lt(@abilities.str.mod, @action.ability.max) * -2)[Required Strength]
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size)

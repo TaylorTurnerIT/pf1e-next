@@ -8,9 +8,6 @@ system:
   abilityType: ex
   actions:
     - _id: baKSL9suyWG3rBVh
-      ability:
-        critMult: null
-        critRange: null
       activation:
         type: nonaction
         unchained:

@@ -8,8 +8,6 @@ name: M1914 Grenade (Concussion)
 system:
   actions:
     - _id: 0djf18dcarlidn53
-      ability:
-        attack: dex
       actionType: save
       activation:
         type: attack

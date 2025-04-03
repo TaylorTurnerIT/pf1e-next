@@ -45,9 +45,6 @@ system:
           per: day
           value: 2
     - _id: FKRWYjc82S45Q5vL
-      ability:
-        critMult: null
-        critRange: null
       activation:
         type: standard
         unchained:
@@ -74,9 +71,6 @@ system:
           per: day
           value: 1
     - _id: 6UHJNOn6hzF4YAAD
-      ability:
-        critMult: null
-        critRange: null
       actionType: save
       activation:
         type: nonaction
@@ -104,9 +98,6 @@ system:
       target:
         value: any creature within 5 feet
     - _id: cjuP3P5R2DFYTGOl
-      ability:
-        critMult: null
-        critRange: null
       actionType: save
       activation:
         type: nonaction
@@ -134,9 +125,6 @@ system:
       target:
         value: any creature within 5 feet
     - _id: XOYiAJRjdS4IiXIi
-      ability:
-        critMult: null
-        critRange: null
       actionType: save
       activation:
         type: nonaction
@@ -164,9 +152,6 @@ system:
       target:
         value: any creature within 5 feet
     - _id: ESplflYY7Sv42Qub
-      ability:
-        critMult: null
-        critRange: null
       actionType: save
       activation:
         type: nonaction

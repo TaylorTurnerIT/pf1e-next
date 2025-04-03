@@ -44,8 +44,6 @@ system:
       touch: true
     - _id: frWLvfjhYnW9VQWv
       ability:
-        critMult: null
-        critRange: null
         damage: int
         damageMult: 1
       actionType: save

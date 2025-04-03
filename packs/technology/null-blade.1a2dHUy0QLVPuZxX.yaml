@@ -69,9 +69,6 @@ system:
         units: melee
         value: '5'
     - _id: 57JxsjbRVHZf3M9D
-      ability:
-        critMult: null
-        critRange: null
       activation:
         type: swift
         unchained:

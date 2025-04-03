@@ -34,7 +34,6 @@ system:
         value: one container
     - _id: s5Y6Anlre1clAQbG
       ability:
-        attack: dex
         damage: con
         damageMult: 0.5
       activation:
@@ -74,7 +73,6 @@ system:
         autoDeductChargesCost: '0'
     - _id: AjNS0fyCyxHsE58F
       ability:
-        attack: dex
         damage: con
         damageMult: 0.5
       activation:

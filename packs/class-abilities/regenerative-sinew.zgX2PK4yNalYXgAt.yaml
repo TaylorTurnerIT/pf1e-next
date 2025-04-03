@@ -8,8 +8,6 @@ system:
   abilityType: su
   actions:
     - _id: dxcgr8nd0zfc2nqv
-      ability:
-        critMult: 1
       activation:
         type: standard
         unchained:
@@ -25,8 +23,6 @@ system:
         value: creature touched
       touch: true
     - _id: FxH3XtLEEc5RNka7
-      ability:
-        critMult: 1
       activation:
         type: standard
         unchained:

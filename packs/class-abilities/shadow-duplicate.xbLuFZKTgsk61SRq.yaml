@@ -8,9 +8,6 @@ system:
   abilityType: sp
   actions:
     - _id: dq9oqddg2ii474v3
-      ability:
-        critMult: null
-        critRange: null
       activation:
         type: immediate
         unchained:

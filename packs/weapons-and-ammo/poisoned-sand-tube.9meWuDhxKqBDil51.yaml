@@ -8,9 +8,6 @@ name: Poisoned Sand Tube
 system:
   actions:
     - _id: xmgzzurict914bso
-      ability:
-        attack: dex
-        critMult: 0
       activation:
         type: standard
         unchained:
@@ -31,9 +28,6 @@ system:
         description: Fortitude negates
         type: fort
     - _id: ipJnX0SfXIGYQOPN
-      ability:
-        attack: dex
-        critMult: 0
       activation:
         type: standard
         unchained:

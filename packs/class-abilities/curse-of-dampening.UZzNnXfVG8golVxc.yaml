@@ -8,8 +8,6 @@ system:
   abilityType: su
   actions:
     - _id: d355oiile3ejywnl
-      ability:
-        attack: dex
       actionType: save
       activation:
         type: standard

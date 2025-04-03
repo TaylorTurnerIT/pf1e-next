@@ -51,8 +51,6 @@ system:
         units: ft
         value: '20'
     - _id: ILgMZCWkp6IRzdpc
-      ability:
-        attack: dex
       activation:
         type: move
         unchained:

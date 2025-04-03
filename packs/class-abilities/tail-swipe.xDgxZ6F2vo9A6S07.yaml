@@ -8,8 +8,6 @@ system:
   abilityType: ex
   actions:
     - _id: 300mgta4hsg34j3t
-      ability:
-        attack: str
       activation:
         type: passive
         unchained:
