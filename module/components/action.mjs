@@ -2130,6 +2130,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       delete data.ability?.critMult;
       delete data.ability?.critRange;
     }
+    if (data.ability?.critMult <= 0) data.ability.critMult = 1;
+    if (data.ability?.critRange <= 0) {
+      delete data.ability?.critMult;
+      data.ability.critRange = null;
+    }
     if (!data.ability?.attack) delete data.ability?.attack;
     if (data.ability?.damageMult === null) delete data.ability?.damageMult;
     if (data.ability?.max === null) delete data.ability.max;
