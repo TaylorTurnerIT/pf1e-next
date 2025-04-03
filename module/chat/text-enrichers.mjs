@@ -195,6 +195,8 @@ export function createElement({ label, icon, click = false, drag = false, handle
 
   setElementOptions(a, options);
 
+  a.dataset.tooltipClass = "pf1";
+
   return a;
 }
 

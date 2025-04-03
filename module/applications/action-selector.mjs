@@ -4,6 +4,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "action-selector"],
     window: {
+      icon: "fa-solid fa-screwdriver-wrench",
       minimizable: false,
       resizable: false,
     },

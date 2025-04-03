@@ -10,6 +10,7 @@ export class ActorSelector extends AbstractDocumentSelector {
     selected: null,
     window: {
       title: "PF1.Application.ActorSelector.Title",
+      icon: "fa-solid fa-people-group",
     },
   };
 

@@ -347,7 +347,7 @@ export class D20RollPF extends RollPF {
     if (hasDC && editDC) title += " (" + game.i18n.format("PF1.DCThreshold", { threshold: options.dc }) + ")";
 
     const dialogData = {
-      window: { title },
+      window: { title, icon: "fa-solid fa-dice-d20" },
       position: { width: 420 },
       classes: ["pf1-v2", "roll-prompt"],
       content: await renderTemplate(template, templateData),

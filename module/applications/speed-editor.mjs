@@ -18,6 +18,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
     },
     classes: ["pf1-v2", "speed-editor", "standard-form"],
     window: {
+      icon: "fa-solid fa-person-walking",
       minimizable: false,
       resizable: false,
     },

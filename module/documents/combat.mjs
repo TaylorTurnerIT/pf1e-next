@@ -193,6 +193,7 @@ export class CombatPF extends Combat {
     // TODO: Use D20RollPF's prompt instead
     return foundry.applications.api.DialogV2.wait({
       window: {
+        icon: "fa-solid fa-dice-d20",
         title:
           (name ? name + " – " : "") + game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative") }),
       },

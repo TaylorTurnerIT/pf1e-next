@@ -7,6 +7,9 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 export class DamageResistanceSelector extends AbstractListSelector {
   static DEFAULT_OPTIONS = {
     classes: ["damage-resistance-selector"],
+    window: {
+      icon: "fa-solid fa-shield-halved",
+    },
   };
 
   static PARTS = {

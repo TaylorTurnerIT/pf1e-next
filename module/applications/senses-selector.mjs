@@ -17,6 +17,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
     },
     classes: ["pf1-v2", "senses-selector", "standard-form"],
     window: {
+      icon: "fa-icon fa-eye",
       minimizable: false,
       resizable: false,
     },
