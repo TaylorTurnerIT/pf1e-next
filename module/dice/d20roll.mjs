@@ -26,6 +26,7 @@ export class D20RollPF extends RollPF {
     this.options = foundry.utils.mergeObject(this.constructor.defaultOptions, options);
 
     // Cleanup redundant options
+    if (!Number.isFinite(this.options.critical)) delete this.options.critical;
     if (this.options.check) delete this.options.check; // Keep only if set to false
     if (!this.options.flavor) delete this.options.flavor;
     if (!Number.isFinite(this.options.staticRoll)) delete this.options.staticRoll;

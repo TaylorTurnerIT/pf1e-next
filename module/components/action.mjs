@@ -154,8 +154,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         damage: new fields.StringField(), // ability key
         max: new fields.NumberField({ integer: true, nullable: true }),
         damageMult: new fields.NumberField({ initial: null }),
-        critRange: new fields.NumberField({ initial: 20, nullable: true }), // null => 0
-        critMult: new fields.NumberField({ initial: 2, nullable: true }), // null => 1
+        critRange: new fields.NumberField({ initial: 20, nullable: true, min: 0, integer: true }), // null => 0
+        critMult: new fields.NumberField({ initial: 2, nullable: true, min: 1, integer: true }), // null => 1
       }),
       save: new fields.SchemaField({
         dc: new FormulaField(),
@@ -279,8 +279,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     if (source.range?.units === "none") delete source.range.units;
 
-    //if (data.ability?.critMult === null) data.ability.critMult = 1;
-    //if (data.ability?.critRange === null) data.ability.critRange = 0;
+    if (source.ability?.critMult <= 0) source.ability.critMult = 1;
+    if (source.ability?.critRange === null) source.ability.critRange = 0;
 
     // Since v9, convert old damage array format of [formula, types] tuple into object
     // DamagePartModel.migrateData can't handle this as DataModel trashes it before it reaches it
@@ -765,9 +765,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Effective critical range when accounting for broken status and action type.
    *
-   * @type {number}
+   * Returns null when crit is not possible.
+   *
+   * @type {number|null}
    */
   get critRange() {
+    if (this.ability?.critRange <= 0) return null;
     if (this.item.isBroken || this.isCombatManeuver) return 20;
     return this.ability?.critRange || 20;
   }
