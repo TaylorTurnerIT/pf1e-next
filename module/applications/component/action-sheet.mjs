@@ -224,11 +224,17 @@ export class ItemActionSheet extends FormApplication {
     // Can hold (attacks & weapons only and only if they have attack rolls that aren't natural attacks or pure ranged attacks)
     context.canHold = action.hasAttack && context.isNaturalAttack !== true && !context.isPureRanged;
 
-    // Inherited held option's name if any
-    context.inheritedHeld =
-      context.canHold && ["attack", "weapon"].includes(item.type)
-        ? pf1.config.weaponHoldTypes[context.item.system.held]
-        : null;
+    if (context.canHold) {
+      // Inherited held option's name if any
+      context.inheritedHeld =
+        context.canHold && ["attack", "weapon"].includes(item.type)
+          ? pf1.config.weaponHoldTypes[context.item.system.held]
+          : null;
+
+      // Ability damage multiplier from held
+      const held = context.action.held || context.inheritedHeld || "1h";
+      context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
+    }
 
     // Add alignments
     context.alignmentTypes = this._prepareAlignments(this.action.alignments);
