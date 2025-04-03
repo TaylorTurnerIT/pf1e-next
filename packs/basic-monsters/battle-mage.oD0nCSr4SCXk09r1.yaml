@@ -1722,7 +1722,6 @@ items:
       actions:
         - _id: 9x7u6zogp4pmao3y
           ability:
-            critMult: null
             critRange: null
           actionType: rsak
           activation:

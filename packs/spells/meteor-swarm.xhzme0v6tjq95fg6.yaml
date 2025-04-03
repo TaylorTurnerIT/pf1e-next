@@ -48,7 +48,6 @@ system:
         autoDeductChargesCost: '0'
     - _id: JgrqZj04oXssbUCY
       ability:
-        critMult: null
         critRange: null
       actionType: spellsave
       activation:

@@ -10,7 +10,7 @@ system:
     - _id: hag0ii35yc9dsb3g
       ability:
         attack: _default
-        critMult: null
+        critMult: 1
       actionType: twak
       activation:
         type: attack

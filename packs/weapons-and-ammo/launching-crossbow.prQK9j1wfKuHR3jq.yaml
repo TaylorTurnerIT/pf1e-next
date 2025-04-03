@@ -10,7 +10,7 @@ system:
     - _id: r2vsq2edqiulo2dm
       ability:
         attack: _default
-        critMult: 0
+        critMult: 1
       actionType: rwak
       activation:
         type: attack

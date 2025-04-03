@@ -10,7 +10,6 @@ system:
     - _id: apr414c66hp6i8i7
       ability:
         attack: _default
-        critMult: null
         critRange: null
       actionType: twak
       activation:

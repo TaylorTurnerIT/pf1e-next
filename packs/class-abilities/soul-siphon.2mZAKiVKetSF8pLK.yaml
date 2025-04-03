@@ -28,7 +28,6 @@ system:
       touch: true
     - _id: 3hyFFmZhFByEad9J
       ability:
-        critMult: null
         critRange: null
       actionType: heal
       activation:

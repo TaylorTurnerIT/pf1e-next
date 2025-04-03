@@ -9,7 +9,6 @@ system:
   actions:
     - _id: sz3v938msvrbaexs
       ability:
-        critMult: null
         critRange: null
       actionType: spellsave
       activation:
@@ -46,7 +45,6 @@ system:
     - _id: iHyUmzP8XzXlU7fo
       ability:
         attack: _key
-        critMult: null
         critRange: null
       actionType: rcman
       activation:

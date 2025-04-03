@@ -46,7 +46,6 @@ system:
         autoDeductChargesCost: '0'
     - _id: 2VnCu7SSsfNmfWon
       ability:
-        critMult: null
         critRange: null
       actionType: mcman
       activation:
