@@ -227,12 +227,20 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     Object.defineProperties(this, {
       hasPhysical: {
-        value: unknownTypes ? true : instances.some((i) => i.standard.some((t) => t.category === "physical")),
+        value: this.isHealing
+          ? false
+          : unknownTypes
+            ? true
+            : instances.some((i) => i.standard.some((t) => t.category === "physical")),
         enumerable: false,
         writable: false,
       },
       hasEnergy: {
-        value: unknownTypes ? true : instances.some((i) => i.standard.some((t) => t.category === "energy")),
+        value: this.isHealing
+          ? false
+          : unknownTypes
+            ? true
+            : instances.some((i) => i.standard.some((t) => t.category === "energy")),
         enumerable: false,
         writable: false,
       },
@@ -256,19 +264,19 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         isToken: !!actor.token,
         ratio: 1,
         dr: this.hasPhysical ? this.getResistances(actor, "dr") : [],
-        get activeDR() {
-          return this.dr.some((r) => r.enabled);
+        get visibleDR() {
+          return this.dr.some((r) => r.visible);
         },
         eres: this.hasEnergy ? this.getResistances(actor, "eres") : [],
-        get activeER() {
-          return this.eres.some((r) => r.enabled);
+        get visibleER() {
+          return this.eres.some((r) => r.visible);
         },
-        hardness: actor.system.traits.hardness,
+        hardness: this.isHealing ? 0 : (actor.system.traits.hardness ?? 0),
         reduction: undefined,
         reductionChoices: 0, // Display choices
-        reductions: { hardness: actor.system.traits.hardness > 0 },
-        di: actor.system.traits?.di?.names ?? [],
-        dv: actor.system.traits?.dv?.names ?? [],
+        reductions: { hardness: this.isHealing ? false : actor.system.traits.hardness > 0 },
+        di: this.isHealing ? [] : (actor.system.traits?.di?.names ?? []),
+        dv: this.isHealing ? [] : (actor.system.traits?.dv?.names ?? []),
         selected: true,
       };
 
@@ -314,9 +322,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Add in data used by this dialog
     const enrichResistance = (res) => {
       res.value = res.amount;
-      res.active = false;
+      res.active = false; // Toggled
       res.typeIds = [res.type0?.id, res.type1?.id].filter((t) => t);
-      res.enabled = true;
+      res.visible = true; // Shown
+      res.enabled = true; // Available for toggling
       res.hasGeneric = res.isDR && (res.typeIds.length === 0 || res.typeIds.includes(""));
 
       // Set generic resistances to be active by default
@@ -332,6 +341,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           res.active = !res.typeIds.every((t) => damageTypes.has(t));
         }
       }
+
+      // TODO: Disable DR/ER that did not match
+      // TODO: Materials
+      //if (!res.active) res.disabled = true;
     };
 
     for (const res of resistances) enrichResistance(res);
@@ -355,8 +368,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       foundry.utils.mergeObject(target, data);
 
-      if (dr) Object.values(dr).forEach((rdata, idx) => foundry.utils.mergeObject(target.dr[idx], rdata));
-      if (eres) Object.values(eres).forEach((rdata, idx) => foundry.utils.mergeObject(target.eres[idx], rdata));
+      if (dr) {
+        for (let i = 0; i < target.dr.length; i++) dr[i] ??= { active: false };
+        Object.values(dr).forEach((rdata, idx) => foundry.utils.mergeObject(target.dr[idx], rdata));
+      }
+
+      if (eres) {
+        for (let i = 0; i < target.eres.length; i++) eres[i] ??= { active: false };
+        Object.values(eres).forEach((rdata, idx) => foundry.utils.mergeObject(target.eres[idx], rdata));
+      }
     }
 
     // Update value

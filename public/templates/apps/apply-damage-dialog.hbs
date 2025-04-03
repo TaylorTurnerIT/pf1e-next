@@ -97,16 +97,16 @@
       <div class="resistances">
         {{! DR, ER, Hardness}}
         {{#if haveDER}}
-          {{#if (and dr.length activeDR @root.hasPhysical)}}
+          {{#if (and dr.length visibleDR @root.hasPhysical)}}
           <div class="reduction-category physical-reduction">
             <h6>{{localize "PF1.DamRed"}}</h6>
             <ul>
             {{#each dr}}
-              {{#if enabled}}
+              {{#if visible}}
               <li class="reduction-choice">
                 <label>
                   <input type="checkbox" name="targets.{{targetIdx}}.dr.{{@index}}.active"
-                    data-types="{{typeIds}}" data-value="{{value}}" data-operator="{{operator}}" {{checked active}}>
+                    data-types="{{typeIds}}" data-value="{{value}}" data-operator="{{operator}}" {{checked active}} {{disabled disabled}}>
                   {{label}}
                 </label>
               </li>
@@ -130,15 +130,15 @@
             </ul>
           </div>
           {{/if}}
-          {{#if (and eres.length activeER @root.hasEnergy)}}
+          {{#if (and eres.length visibleER @root.hasEnergy)}}
           <div class="reduction-category energy-resistance">
             <h6>{{localize "PF1.EnRes"}}</h6>
             <ul>
             {{#each eres}}
-              {{#if enabled}}
+              {{#if visible}}
               <li class="reduction-choice">
                 <label>
-                  <input type="checkbox" name="targets.{{targetIdx}}.eres.{{@index}}.active" {{checked active}}>
+                  <input type="checkbox" name="targets.{{targetIdx}}.eres.{{@index}}.active" {{checked active}} {{disabled disabled}}>
                   {{label}}
                 </label>
               </li>
