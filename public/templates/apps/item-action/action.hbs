@@ -3,7 +3,8 @@
 <div class="form-group stacked">
   {{!-- Nonlethal --}}
   <label class="checkbox">
-    <input type="checkbox" name="nonlethal" {{checked data.nonlethal}}> {{localize "PF1.Nonlethal"}}
+    <input type="checkbox" name="nonlethal" {{checked data.nonlethal}}>
+    {{localize "PF1.Nonlethal"}}
   </label>
 
   {{!-- Primary Attack --}}
@@ -101,22 +102,28 @@
 <div class="form-group">
   <label>{{localize "PF1.CriticalThreatRange"}}</label>
   <div class="form-fields">
-    <input type="text" name="ability.critRange" value="{{data.ability.critRange}}" data-dtype="Number">
+    <input type="number" name="ability.critRange" value="{{data.ability.critRange}}" min="0" step="1" max="20"
+      placeholder="{{localize "PF1.NonApplicable"}}">
+  </div>
+</div>
+
+{{#if action.ability.critRange}}
+<div class="form-group">
+  <label>{{localize "PF1.CriticalMultiplier"}}</label>
+  <div class="form-fields">
+    <input type="number" name="ability.critMult" value="{{data.ability.critMult}}" min="1" step="1"
+      placeholder="{{localize "PF1.NonApplicable"}}" {{disabled (not action.ability.critRange)}}>
   </div>
 </div>
 
 <div class="form-group">
-  <label>{{localize "PF1.CriticalMultiplier"}}</label>
-  <div class="form-fields">
-    <input type="text" name="ability.critMult" value="{{data.ability.critMult}}" data-dtype="Number">
-  </div>
-</div>
-<div class="form-group">
   <label>{{localize "PF1.CriticalConfirmBonus"}}</label>
   <div class="form-fields">
-    <input class="formula" type="text" name="critConfirmBonus" value="{{data.critConfirmBonus}}" placeholder="{{localize "PF1.Formula"}}">
+    <input class="formula" type="text" name="critConfirmBonus" value="{{data.critConfirmBonus}}"
+      placeholder="{{localize "PF1.Formula"}}" {{disabled (not canCrit)}}>
   </div>
 </div>
+{{/if}}
 {{/unless}}
 
 {{!-- Attack Ability --}}
@@ -185,14 +192,14 @@
 {{/if}}
 
 {{!-- Damage Ability --}}
-<h3 class="form-header">{{localize "PF1.Damage"}}</h3>
+<h3 class="form-header">{{#if isHealing}}{{localize "PF1.Healing"}}{{else}}{{localize "PF1.Damage"}}{{/if}}</h3>
 <div class="form-group select">
   <label>{{localize "PF1.AbilityBonus"}}</label>
   <div class="form-fields">
     <select name="ability.damage">
       {{selectOptions choices.damageAbility selected=data.ability.damage blank=(localize "PF1.NonApplicable")}}
     </select>
-    <select name="ability.damageMult" data-dtype="Number">
+    <select name="ability.damageMult" data-dtype="Number" {{disabled (not data.ability.damage)}}>
       {{#if canHold}}
       <option value="">{{localize "PF1.HeldMult" mult=heldAbilityMultiplier}}</option>
       {{/if}}
@@ -200,7 +207,7 @@
     </select>
     <label>{{localize "PF1.MaxShort"}}</label>
     <input type="number" class="max-ability" name="ability.max" value="{{data.ability.max}}"
-      placeholder="∞" data-tooltip="PF1.MaxAbilityHint" step="1">
+      placeholder="∞" data-tooltip="PF1.MaxAbilityHint" step="1" {{disabled (not data.ability.damage)}}>
   </div>
 </div>
 
@@ -306,12 +313,14 @@
   </div>
 </div>
 
+{{#if canCrit}}
 <div class="form-group">
   <label>{{localize "PF1.CriticalMultiplier"}}</label>
   <div class="form-fields">
     <input type="number" name="powerAttack.critMultiplier" value="{{data.powerAttack.critMultiplier}}" min="0" step="1">
   </div>
 </div>
+{{/if}}
 {{/if}}
 {{/unless}}
 

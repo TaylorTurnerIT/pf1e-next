@@ -1,0 +1,5 @@
+{
+  "message": "Several action sheet fields are now hidden or disabled if they're not relevant to the overall configuration, others have their inputs limited to appropriate values.",
+  "type": "Changelog",
+  "issue": ""
+}

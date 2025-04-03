@@ -104,7 +104,7 @@ export class ItemActionSheet extends FormApplication {
     context.isHealing = context.actionType === "heal";
     context.hasDamage = action.hasDamage;
     context.isCombatManeuver = action.isCombatManeuver;
-    context.canCrit = action.hasAttack && action.ability?.critMult > 1;
+    context.canCrit = action.hasAttack && action.ability?.critRange > 0 && action.ability?.critMult > 1;
     // Can have crit and non-crit damage, or simply show them if they've been defined.
     context.hasCritDamage = context.canCrit || action.damage?.critParts?.length > 0;
     context.hasNonCritDamage = context.canCrit || action.damage?.nonCritParts?.length > 0;

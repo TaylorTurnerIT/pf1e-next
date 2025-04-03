@@ -280,7 +280,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (source.range?.units === "none") delete source.range.units;
 
     if (source.ability?.critMult <= 0) source.ability.critMult = 1;
-    if (source.ability?.critRange === null) source.ability.critRange = 0;
 
     // Since v9, convert old damage array format of [formula, types] tuple into object
     // DamagePartModel.migrateData can't handle this as DataModel trashes it before it reaches it
@@ -2162,7 +2161,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     if (data.material) {
-      if (!data.material.normal?.value) delete data.material?.normal;
+      if (!data.material.normal?.value && !data.material.normal?.custom) delete data.material?.normal;
       if (!(data.material.addon?.length > 0)) delete data.material?.addon;
       if (Object.keys(data.material).length == 0) delete data.material;
     }
