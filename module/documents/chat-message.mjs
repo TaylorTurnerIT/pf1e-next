@@ -230,27 +230,67 @@ export class ChatMessagePF extends ChatMessage {
   /**
    * Chat message frame context data.
    *
+   * @bug Happens too late for hooks
    * @override
    * @param {object} context
    *
-   * Synced with Foundry v12.331
+   * Synced with Foundry v12.331 (replaced by {@link renderHTML} override in v13)
    */
-  _renderRollContent(context) {
+  async getHTML(options) {
+    const html = await super.getHTML(options);
     switch (this.type) {
       case "check":
-        context.cssClass += " basic-check pf1";
+        html[0].classList.add("basic-check", "pf1");
         break;
       case "item":
-        context.cssClass += " item-card pf1";
+        html[0].classList.add("item-card", "pf1");
         break;
       case "action":
-        context.cssClass += " action-card pf1";
+        html[0].classList.add("action-card", "pf1");
         break;
       default:
-        if (this.isRoll) context.cssClass += " basic-roll pf1";
+        if (this.isRoll) html[0].classList.add("basic-roll", "pf1");
         break;
     }
-    return super._renderRollContent(context);
+
+    if (Hooks.events.renderChatMessagePF?.length) {
+      Hooks.callAll("renderChatMessagePF", this, html[0]);
+    }
+
+    return html;
+  }
+
+  /**
+   * Render card content
+   *
+   * @bug Happens too late for hooks
+   * @override
+   * @param {object} options - Render options
+   * @returns {HTMLElement}
+   * Synced with v13.339
+   */
+  async renderHTML(options) {
+    const html = await super.renderHTML(options);
+    switch (this.type) {
+      case "check":
+        html.classList.add("basic-check", "pf1");
+        break;
+      case "item":
+        html.classList.add("item-card", "pf1");
+        break;
+      case "action":
+        html.classList.add("action-card", "pf1");
+        break;
+      default:
+        if (this.isRoll) html.classList.add("basic-roll", "pf1");
+        break;
+    }
+
+    if (Hooks.events.renderChatMessagePF?.length) {
+      Hooks.callAll("renderChatMessagePF", this, html);
+    }
+
+    return html;
   }
 
   /**
@@ -312,3 +352,25 @@ export class ChatMessagePF extends ChatMessage {
     refMsg.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [saveId]: check } } });
   }
 }
+
+/**
+ * Hack for {@link ChatMessagePF#renderHTML} and {@link ChatMessage.getHTML} happening too soon or too late for modules getting the render hook.
+ */
+Hooks.on("renderChatMessage", function messageHookPriorityHack(msg, html) {
+  if (html instanceof jQuery) html = html[0]; // v12 compatibility
+
+  switch (this.type) {
+    case "check":
+      html.classList.add("basic-check", "pf1");
+      break;
+    case "item":
+      html.classList.add("item-card", "pf1");
+      break;
+    case "action":
+      html.classList.add("action-card", "pf1");
+      break;
+    default:
+      if (this.isRoll) html.classList.add("basic-roll", "pf1");
+      break;
+  }
+});
