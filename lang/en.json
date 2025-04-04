@@ -2152,7 +2152,7 @@
     "AutoSlotIncompatible": "Requires auto spell slots to be disabled.",
     "HasCantrips": "Has Cantrips/Orisons",
     "NoCastingAbilityLimit": "Ignore Ability Limit",
-    "InvalidSpellLevelHint": "Invalid Spell Level<br>Displayed only because of spells assgined to it.",
+    "InvalidSpellLevelHint": "Invalid Spell Level<br>Displayed only because of spells assigned to it.",
     "Modifications": "Modifications",
     "PreparePerDay": "Prepare Per Day",
     "CastPerDay": "Cast Per Day",
