@@ -16,4 +16,10 @@
       text-align: center;
     }
   }
+
+  form.editable {
+    label:has(input:not(:disabled)) {
+      cursor: pointer;
+    }
+  }
 }

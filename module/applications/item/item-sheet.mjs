@@ -1370,15 +1370,17 @@ export class ItemSheetPF extends ItemSheet {
   /**
    * Activate listeners for interactive item sheet events
    *
-   * @param {JQuery<HTMLElement>} html
+   * @param {JQuery<HTMLElement>} jq
    */
-  activateListeners(html) {
-    super.activateListeners(html);
+  activateListeners(jq) {
+    super.activateListeners(jq);
 
     const hasActor = !!this.actor;
 
+    const html = jq[0];
+
     if (this.item.isPhysical) {
-      html.find(".details-tooltip").each((i, el) => {
+      for (const el of html.querySelectorAll(".details-tooltip")) {
         el.addEventListener(
           "pointermove",
           (ev) => {
@@ -1394,35 +1396,34 @@ export class ItemSheetPF extends ItemSheet {
           { passive: true }
         );
         el.addEventListener("pointerleave", (ev) => game.tooltip.deactivate(), { passive: true });
-      });
+      }
     }
 
     // Action interactions
-    html
-      .find(".actions .item-list .item .item-name")
+    jq.find(".actions .item-list .item .item-name")
       // Edit action
       .on("contextmenu", this._onActionEdit.bind(this))
       // Action summaries
       .on("click", this._onActionSummary.bind(this));
 
     // Action control
-    html.find(".actions .action-controls a").on("click", this._onActionControl.bind(this));
+    jq.find(".actions .action-controls a").on("click", this._onActionControl.bind(this));
 
     // Instructions control
-    html.find(".tab.description .instructions .controls a.html-editor").on("click", this._onOpenTextEditor.bind(this));
+    jq.find(".tab.description .instructions .controls a.html-editor").on("click", this._onOpenTextEditor.bind(this));
 
     // Open help browser
-    html.find("a.help-browser[data-url]").click(this._openHelpBrowser.bind(this));
+    jq.find("a.help-browser[data-url]").click(this._openHelpBrowser.bind(this));
 
     // Open entry/trait editor/viewer
-    html.find(".entry-selector").on("click", this._onEntrySelector.bind(this));
-    html.find(".trait-selector").on("click", this._onTraitSelector.bind(this));
-    html.find(".flag-selector").on("click", this._onFlagSelector.bind(this));
+    jq.find(".entry-selector").on("click", this._onEntrySelector.bind(this));
+    jq.find(".trait-selector").on("click", this._onTraitSelector.bind(this));
+    jq.find(".flag-selector").on("click", this._onFlagSelector.bind(this));
 
     // Content source editor
-    html
-      .find(".content-source .control a.edit")
-      .click(() => pf1.applications.ContentSourceEditor.open(this.item, { editable: this.isEditable }));
+    jq.find(".content-source .control a.edit").click(() =>
+      pf1.applications.ContentSourceEditor.open(this.item, { editable: this.isEditable })
+    );
 
     // Mark proficiency in indeterminate state if not forced but actor has it.
     if (
@@ -1431,7 +1432,7 @@ export class ItemSheetPF extends ItemSheet {
       ["weapon", "equipment", "attack"].includes(this.item.type)
     ) {
       if (this.item.isProficient) {
-        const proficiency = html.find("input[name='system.proficient']")[0];
+        const proficiency = jq.find("input[name='system.proficient']")[0];
         if (proficiency) proficiency.indeterminate = true;
       }
     }
@@ -1439,7 +1440,7 @@ export class ItemSheetPF extends ItemSheet {
     // Mark broken in indeterminate state if it's automatically designated broken but not explicitly
     if (this.item.isPhysical) {
       if (this.item.isBroken && this.item.system.broken !== true) {
-        const broken = html.find("input[name='system.broken']")[0];
+        const broken = jq.find("input[name='system.broken']")[0];
         if (broken) {
           broken.indeterminate = true;
           broken.dataset.tooltip = "PF1.AutoBroken";
@@ -1448,43 +1449,41 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     // Allow editing and viewing visible scripts
-    html.find(".script-calls .item-list .item").contextmenu(this._onScriptCallEdit.bind(this));
-    html.find(".script-calls .item-control").click(this._onScriptCallControl.bind(this));
+    jq.find(".script-calls .item-list .item").contextmenu(this._onScriptCallEdit.bind(this));
+    jq.find(".script-calls .item-control").click(this._onScriptCallControl.bind(this));
 
     // Add warning about formulas
-    html.find("input.formula").each(async (_, el) => this._validateFormula(el));
+    jq.find("input.formula").each(async (_, el) => this._validateFormula(el));
 
     // Linked item clicks
-    html
-      .find(".tab[data-tab='links'] .links-item .item-name .source-item")
-      .on("click", this._openLinkedItem.bind(this));
+    jq.find(".tab[data-tab='links'] .links-item .item-name .source-item").on("click", this._openLinkedItem.bind(this));
 
-    html.find('a[data-action="browse"]').click(this._onOpenCompendiumBrowser.bind(this));
+    jq.find('a[data-action="browse"]').click(this._onOpenCompendiumBrowser.bind(this));
 
     // Modify note changes
-    html.find(".context-note-control").click(this._onNoteControl.bind(this));
-    html.find(".context-note .context-note-target").click(this._onNoteTargetControl.bind(this));
+    jq.find(".context-note-control").click(this._onNoteControl.bind(this));
+    jq.find(".context-note .context-note-target").click(this._onNoteTargetControl.bind(this));
 
     // Create new change
-    html.find(".tab.changes .controls a.add-change").click(this._onCreateChange.bind(this));
+    jq.find(".tab.changes .controls a.add-change").click(this._onCreateChange.bind(this));
 
     // Effect notes and footnotes
-    html.find(".card-notes .controls a").click(this._onCardNoteControl.bind(this));
+    jq.find(".card-notes .controls a").click(this._onCardNoteControl.bind(this));
 
     // Link control
-    html.find(".link-control").click(this._onLinkControl.bind(this));
+    jq.find(".link-control").click(this._onLinkControl.bind(this));
 
     // Everything below here is only needed if the sheet is editable
     if (!this.isEditable) {
-      html.find("span.text-box").addClass("readonly");
+      jq.find("span.text-box").addClass("readonly");
       return;
     }
 
     // Add drop handler to textareas and text inputs
-    html.find("textarea, input[type='text']").on("drop", this._onTextAreaDrop.bind(this));
+    jq.find("textarea, input[type='text']").on("drop", this._onTextAreaDrop.bind(this));
 
     // Changes
-    html[0].querySelectorAll(".tab.changes .changes .change[data-change-id]").forEach((el) => {
+    html.querySelectorAll(".tab.changes .changes .change[data-change-id]").forEach((el) => {
       // Sticky tooltip controls
       el.querySelector(".controls a.menu").addEventListener("pointerenter", this._onOpenChangeMenu.bind(this), {
         passive: true,
@@ -1495,39 +1494,38 @@ export class ItemSheetPF extends ItemSheet {
 
     // Create attack
     if (["weapon"].includes(this.item.type)) {
-      html.find("button[name='create-attack']").click(this._createAttack.bind(this));
+      jq.find("button[name='create-attack']").click(this._createAttack.bind(this));
     }
 
     // Create spellbook
     if (this.item.type === "class") {
-      html.find("button[name='create-spellbook']").click(this._createSpellbook.bind(this));
+      jq.find("button[name='create-spellbook']").click(this._createSpellbook.bind(this));
     }
 
     // Listen to field entries
-    html.find(".item-selector").click(this._onItemSelector.bind(this));
+    jq.find(".item-selector").click(this._onItemSelector.bind(this));
 
     // Click to change text input
-    html.find('*[data-action="input-text"]').click((event) => this._onInputText(event));
+    jq.find('*[data-action="input-text"]').click((event) => this._onInputText(event));
 
     // Select the whole text on click
-    html.find(".select-on-click").click(this._selectOnClick.bind(this));
+    jq.find(".select-on-click").click(this._selectOnClick.bind(this));
 
-    html.find(".speed-editor").click(this._onSpeedEdit.bind(this));
+    jq.find(".speed-editor").click(this._onSpeedEdit.bind(this));
 
     /* -------------------------------------------- */
     /*  Actions
     /* -------------------------------------------- */
 
     // Modify action charges
-    html
-      .find(".action-parts .item-uses span.text-box.value")
+    jq.find(".action-parts .item-uses span.text-box.value")
       .on("wheel", this._setActionUses.bind(this))
       .on("click", (event) => {
         this._onSpanTextInput(event, this._setActionUses.bind(this));
       });
 
     // Open charge source with right click
-    html.find(".item-link[data-item-id]").on("contextmenu", (event) => {
+    jq.find(".item-link[data-item-id]").on("contextmenu", (event) => {
       event.preventDefault();
       const itemId = event.currentTarget.dataset.itemId;
       const item = this.actor.items.get(itemId);
@@ -1538,7 +1536,7 @@ export class ItemSheetPF extends ItemSheet {
     /*  Script Calls
     /* -------------------------------------------- */
 
-    html.find(".script-calls .item-list[data-category]").on("drop", this._onScriptCallDrop.bind(this));
+    jq.find(".script-calls .item-list[data-category]").on("drop", this._onScriptCallDrop.bind(this));
   }
 
   _onSpanTextInput(event, callback = null) {
