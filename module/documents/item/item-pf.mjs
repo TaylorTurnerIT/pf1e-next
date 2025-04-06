@@ -1680,22 +1680,25 @@ export class ItemPF extends ItemBasePF {
   getTypeChatData(data, labels, props, rollData, { actionId = null, chatcard = false } = {}) {
     // Charges as used by most item types, except spells
 
-    const isSingleUse = this.system.uses.per === "single";
+    const usesPer = this.system.uses?.per;
+    if (usesPer) {
+      const isSingleUse = usesPer === "single";
 
-    // No charges for single-use physical items, but quantity instead
-    if (isSingleUse && this.isPhysical) {
-      props.push(`${game.i18n.localize("PF1.Quantity")}: ${this.system.quantity}`);
-    } else if (this.isCharged) {
-      const charges = this.charges;
-      if (Number.isFinite(charges)) {
-        const max = this.maxCharges;
-        // Finite max charges
-        if (Number.isFinite(max) && !isSingleUse) {
-          props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}`);
-        }
-        // Infinite max charges
-        else {
-          props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}`);
+      // No charges for single-use physical items, but quantity instead
+      if (isSingleUse && this.isPhysical) {
+        props.push(`${game.i18n.localize("PF1.Quantity")}: ${this.system.quantity}`);
+      } else if (this.isCharged) {
+        const charges = this.charges;
+        if (Number.isFinite(charges)) {
+          const max = this.maxCharges;
+          // Finite max charges
+          if (Number.isFinite(max) && !isSingleUse) {
+            props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}`);
+          }
+          // Infinite max charges
+          else {
+            props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}`);
+          }
         }
       }
     }
