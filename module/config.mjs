@@ -1489,6 +1489,14 @@ export const measureUnitsShort = /** @type {const} */ ({
   km: "PF1.Distance.kmShort",
 });
 
+/**
+ * Weight units
+ */
+export const weightUnitsShort = {
+  kg: "PF1.Kgs",
+  lbs: "PF1.Lbs",
+};
+
 export const actorStatures = /** @type {const} */ ({
   tall: "PF1.StatureTall",
   long: "PF1.StatureLong",

@@ -78,7 +78,8 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const context = await super.getData();
 
     context.units = {
-      weight: pf1.utils.getWeightSystem() === "metric" ? game.i18n.localize("PF1.Kgs") : game.i18n.localize("PF1.Lbs"),
+      weight:
+        pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
     // Add filters
@@ -94,7 +95,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const usystem = pf1.utils.getWeightSystem();
     context.weight = {
       contents: this.item.system.weight.converted.contents,
-      units: usystem === "metric" ? game.i18n.localize("PF1.Kgs") : game.i18n.localize("PF1.Lbs"),
+      units: usystem === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
     // Get contents value

@@ -413,6 +413,7 @@ Hooks.once("i18nInit", function () {
     "creatureSubtypes",
     "measureUnits",
     "measureUnitsShort",
+    "weightUnitsShort",
     "languages",
     "weaponHoldTypes",
     "auraStrengths",

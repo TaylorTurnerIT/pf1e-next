@@ -1292,7 +1292,8 @@ export class ItemSheetPF extends ItemSheet {
   }
 
   _onHoverWeightTooltip(event, content) {
-    const unit = game.i18n.localize(pf1.utils.getWeightSystem() === "metric" ? "PF1.Kgs" : "PF1.Lbs");
+    const unit =
+      pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
     const value = pf1.utils.limitPrecision(this.item.system.weight.converted.value, 3);
     // TODO: better i18n support
     const mValue = `${value} ${unit}`;

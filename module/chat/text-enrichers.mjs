@@ -1067,8 +1067,8 @@ export const enrichers = [
     if (sourceImperial) kg = pf1.utils.swapWeight(total, "lbs");
     if (sourceMetric) lbs = pf1.utils.swapWeight(total, "kg");
 
-    const kgl = `${pf1.utils.limitPrecision(kg, 3)} ${game.i18n.localize("PF1.Kgs")}`;
-    const lbsl = `${pf1.utils.limitPrecision(lbs, 3)} ${game.i18n.localize("PF1.Lbs")}`;
+    const kgl = `${pf1.utils.limitPrecision(kg, 3)} ${pf1.config.weightUnitsShort.kg}`;
+    const lbsl = `${pf1.utils.limitPrecision(lbs, 3)} ${pf1.config.weightUnitsShort.lbs}`;
 
     const isMetric = pf1.utils.getWeightSystem() == "metric";
 
