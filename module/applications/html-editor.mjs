@@ -1,5 +1,3 @@
-const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
-
 /**
  * HTML Editor
  *
@@ -7,7 +5,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  *
  * @group Applications
  */
-export class HTMLEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
   /** @override */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -38,25 +36,49 @@ export class HTMLEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
   /** @override */
   static PARTS = {
-    form: {
-      template: "systems/pf1/templates/apps/html-editor.hbs",
-    },
+    form: {},
   };
 
-  /** @override */
-  get title() {
-    return this.options.window.title || super.title;
+  async render(options, _options) {
+    const opts = _options ?? options;
+    if (opts?.renderContext === "updateItem") {
+      const instructionUpdate = !!opts?.renderData?.system?.description?.instructions;
+    }
+    return super.render(options, _options);
   }
 
   /** @override */
   _prepareContext() {
     return {
-      uuid: this.document.uuid,
       content: foundry.utils.getProperty(this.document, this.options.path),
       path: this.options.path,
       editable: this.isEditable,
-      field: new foundry.data.fields.HTMLField(),
     };
+  }
+
+  async _renderHTML(context, options) {
+    return {
+      form: new foundry.data.fields.HTMLField().toInput({
+        value: context.content,
+        name: context.path,
+        toggled: false,
+      }),
+    };
+  }
+
+  /**
+   * @override
+   * @param {object} result
+   * @param {HTMLElement} content
+   * @param {object} options
+   */
+  _replaceHTML(result, content, options) {
+    // Re-render only if the edited data was changed
+    if (options.renderContext === "updateItem" && !foundry.utils.hasProperty(options.renderData, this.options.path))
+      return;
+
+    // Replace content
+    content.replaceChildren(result.form);
   }
 
   /** @override */
