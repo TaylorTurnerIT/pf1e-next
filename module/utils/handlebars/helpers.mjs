@@ -117,6 +117,7 @@ export function register() {
   };
 
   for (const [id, fn] of Object.entries(helpers)) {
+    if (id in Handlebars.helpers) console.error(`PF1 | Masking "${id}" HBS helper`);
     Handlebars.registerHelper(id, fn);
   }
 }
