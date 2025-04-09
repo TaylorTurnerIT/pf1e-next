@@ -1159,7 +1159,7 @@ export class ItemSheetPF extends ItemSheet {
       let newValue;
 
       // Relative input
-      if (value.match(/(\+|-)([.\d]+)/)) {
+      if (value.match(/^(\+|-)([.\d]+)/)) {
         const operator = RegExp.$1;
         let value = parseFloat(RegExp.$2);
         if (operator === "-") value = -value;
@@ -1167,7 +1167,7 @@ export class ItemSheetPF extends ItemSheet {
         newValue = current + value;
       }
       // Exact value
-      else if (value.match(/^=?-?\d+(\.\d+)?$/)) {
+      else if (value.match(/^=?-?\d*(\.\d+)?$/)) {
         newValue = parseFloat(value.replace(/^=/, ""));
       }
       // Cleared

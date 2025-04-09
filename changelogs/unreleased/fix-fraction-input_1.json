@@ -1,0 +1,5 @@
+{
+  "message": "Entering item price or other potentially relative input values as fraction without preceding zero would incorrectly reset the value to zero.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
