@@ -5,6 +5,13 @@ import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 import { FlagSelector } from "@app/flag-selector.mjs";
 
+// Calculate decimal places for correct treatment of custom currencies
+const decimalPlaces = (n) => {
+  let d = 0;
+  while ((n /= 10) >= 1) d++;
+  return d;
+};
+
 /**
  * Override and extend the core ItemSheet implementation to handle game system specific item types
  *
@@ -313,6 +320,8 @@ export class ItemSheetPF extends ItemSheet {
         },
       });
 
+      const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
+
       // Add price
       if (context.isGM) {
         context.descriptionAttributes.push(
@@ -322,7 +331,7 @@ export class ItemSheetPF extends ItemSheet {
             name: "system.price",
             label: game.i18n.localize("PF1.Price"),
             value: item.getValue({ sellValue: 1 }),
-            decimals: 2,
+            decimals: priceDecimals,
             tooltip: "price",
             id: "data-price",
             constraints: {
@@ -336,7 +345,7 @@ export class ItemSheetPF extends ItemSheet {
             name: "system.unidentified.price",
             label: game.i18n.localize("PF1.UnidentifiedPriceShort"),
             value: item.getValue({ sellValue: 1, forceUnidentified: true }),
-            decimals: 2,
+            decimals: priceDecimals,
             tooltip: "unidprice",
             id: "data-unidentifiedPrice",
             constraints: {
@@ -353,7 +362,7 @@ export class ItemSheetPF extends ItemSheet {
           fakeName: true,
           label: game.i18n.localize("PF1.Price"),
           value: item.getValue({ sellValue: 1 }),
-          decimals: 2,
+          decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
           constraints: {
@@ -368,7 +377,7 @@ export class ItemSheetPF extends ItemSheet {
           name: "system.price",
           label: game.i18n.localize("PF1.Price"),
           value: item.getValue({ sellValue: 1 }),
-          decimals: 2,
+          decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
           constraints: {
@@ -1218,9 +1227,11 @@ export class ItemSheetPF extends ItemSheet {
         relativeInput(key, { min: 0 });
       }
 
+      const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
+
       // Adjust with quantity
-      relativeInput("price", { min: 0, quantity: true, decimals: 2 });
-      relativeInput("unidentified.price", { min: 0, quantity: true, decimals: 2 });
+      relativeInput("price", { min: 0, quantity: true, decimals: priceDecimals });
+      relativeInput("unidentified.price", { min: 0, quantity: true, decimals: priceDecimals });
 
       // Adjust current and max HP relatively
       relativeInput("hp.value", { min: 0, current: this.item.system.hp?.value });
