@@ -920,9 +920,9 @@ export class ActorSheetPF extends ActorSheet {
       light: system.attributes.encumbrance.levels.light,
       medium: system.attributes.encumbrance.levels.medium,
       heavy: system.attributes.encumbrance.levels.heavy,
-      aboveHead: system.attributes.encumbrance.levels.heavy,
-      offGround: system.attributes.encumbrance.levels.heavy * 2,
-      dragPush: system.attributes.encumbrance.levels.heavy * 5,
+      aboveHead: system.attributes.encumbrance.levels.overhead,
+      offGround: system.attributes.encumbrance.levels.carry,
+      dragPush: system.attributes.encumbrance.levels.drag,
       value: system.attributes.encumbrance.carriedWeight,
       carryLabel,
     };

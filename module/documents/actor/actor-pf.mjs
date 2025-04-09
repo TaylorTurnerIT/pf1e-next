@@ -4451,6 +4451,7 @@ export class ActorPF extends ActorBasePF {
     const carry = this.getCarryCapacity();
     // Set levels
     encumbrance.levels = carry;
+    encumbrance.levels.overhead = carry.heavy;
     encumbrance.levels.carry = carry.heavy * 2;
     encumbrance.levels.drag = carry.heavy * 5;
 
