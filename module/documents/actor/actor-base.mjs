@@ -69,25 +69,31 @@ export class ActorBasePF extends Actor {
    * @type {ItemTypesMap}
    */
   get itemTypes() {
-    if (!this._itemTypes) {
-      this._itemTypes = super.itemTypes;
+    // Return cache
+    if (this._itemTypes) return this._itemTypes;
 
-      // Enrich the arrays with getName() and getId()
-      for (const items of Object.values(this._itemTypes)) {
-        Object.defineProperties(items, {
-          getName: {
-            value: function (name) {
-              return this.find((i) => i.name === name);
-            },
+    // Generate new copy (or fetch Foundry cached copy in v13+)
+    this._itemTypes = super.itemTypes;
+
+    // HACK: Avoids errors in v13 due to Foundry having its own cache
+    if (this._itemTypes.base.getName) return this._itemTypes;
+
+    // Enrich the arrays with getName() and getId()
+    for (const items of Object.values(this._itemTypes)) {
+      Object.defineProperties(items, {
+        getName: {
+          value: function (name) {
+            return this.find((i) => i.name === name);
           },
-          getId: {
-            value: function (identifier) {
-              return this.find((i) => i.system.tag === identifier);
-            },
+        },
+        getId: {
+          value: function (identifier) {
+            return this.find((i) => i.system.tag === identifier);
           },
-        });
-      }
+        },
+      });
     }
+
     return this._itemTypes;
   }
 
