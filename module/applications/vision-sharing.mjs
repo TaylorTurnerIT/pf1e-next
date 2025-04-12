@@ -26,7 +26,7 @@ Hooks.on("getActorContextOptions", addVisionSharingContextMenu); // v13
 export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "vision-sharing"],
+    classes: ["pf1-v2", "vision-sharing", "standard-form"],
     window: {
       minimizable: false,
     },
@@ -59,9 +59,14 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
 
   async _prepareContext() {
     const context = {
-      levels: {
-        false: "PF1.No",
-        true: "PF1.Yes",
+      fields: {
+        default: new foundry.data.fields.StringField({
+          choices: { true: "PF1.Yes", false: "PF1.No" },
+          label: "PF1.Default",
+        }),
+        toggle: new foundry.data.fields.StringField({
+          choices: { true: "PF1.Yes", false: "PF1.No" },
+        }),
       },
       users: game.users.players.reduce((rv, user) => {
         rv[user.id] = {
@@ -75,7 +80,9 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     const config = this.actor.getFlag("pf1", "visionSharing");
     context.default = String(config?.default ?? false);
     if (config?.users) {
-      Object.entries(config.users).forEach(([userId, level]) => (context.users[userId].level = String(level ?? null)));
+      for (const [userId, level] of Object.entries(config.users)) {
+        context.users[userId].level = String(level);
+      }
     }
 
     // Footer buttons
