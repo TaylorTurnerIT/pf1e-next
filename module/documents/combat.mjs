@@ -24,13 +24,19 @@ async function duplicateCombatantInitiativeDialog(combatantId) {
   return combatant.duplicateWithData({ initiative: (combatant.initiative ?? 0) + offset });
 }
 
-Hooks.on("getCombatTrackerEntryContext", function addCombatTrackerContextOptions(html, menuItems) {
-  menuItems.push({
+function addCombatTrackerContextOptions(html, entries) {
+  entries.push({
     name: "PF1.DuplicateInitiative",
     icon: '<i class="fa-solid fa-dice-d20"></i>',
-    callback: ([li]) => duplicateCombatantInitiativeDialog(li.dataset.combatantId),
+    callback: (li) => {
+      if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
+      duplicateCombatantInitiativeDialog(li.dataset.combatantId);
+    },
   });
-});
+}
+
+Hooks.on("getCombatTrackerEntryContext", addCombatTrackerContextOptions); // v12
+Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions); // v13
 
 /**
  * Combat manager extension
