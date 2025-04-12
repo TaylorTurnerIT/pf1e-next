@@ -27,6 +27,8 @@ function compendiumButtonClick(event) {
 Hooks.on("renderCompendiumDirectory", async (app, html) => {
   if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
 
+  if (html.querySelector("section.pf1.action-buttons")) return; // Avoid duplicating the buttons
+
   let element;
   if (game.release.generation >= 13) {
     element = document.createElement("section");
@@ -49,17 +51,19 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
 });
 
 // Add compendium sidebar context options
-Hooks.on("getCompendiumDirectoryEntryContext", (html, entryOptions) => {
+function toggleCompendiumVisibility(html, entries) {
   // Add option to enable & disable pack
-  entryOptions.unshift(
+  entries.unshift(
     {
       name: game.i18n.localize("PF1.CompendiumBrowser.HidePack"),
       icon: '<i class="fa-solid fa-low-vision"></i>',
-      condition: ([li]) => {
+      condition: (li) => {
+        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         return pack.config.pf1?.disabled !== true;
       },
-      callback: ([li]) => {
+      callback: (li) => {
+        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         pack.configure({ pf1: { disabled: true } });
       },
@@ -67,14 +71,19 @@ Hooks.on("getCompendiumDirectoryEntryContext", (html, entryOptions) => {
     {
       name: game.i18n.localize("PF1.CompendiumBrowser.ShowPack"),
       icon: '<i class="fa-solid fa-eye"></i>',
-      condition: ([li]) => {
+      condition: (li) => {
+        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         return pack.config.pf1?.disabled === true;
       },
-      callback: ([li]) => {
+      callback: (li) => {
+        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         pack.configure({ pf1: { disabled: false } });
       },
     }
   );
-});
+}
+
+Hooks.on("getCompendiumDirectoryEntryContext", toggleCompendiumVisibility); // v12
+Hooks.on("getCompendiumContextOptions", toggleCompendiumVisibility); // v13

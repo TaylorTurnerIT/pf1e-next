@@ -1,21 +1,27 @@
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 // Add Vision Sharing sheet to ActorDirectory context options
-Hooks.on("getActorDirectoryEntryContext", function addVisionSharingContextMenu(html, menu) {
-  menu.push({
+function addVisionSharingContextMenu(html, entries) {
+  entries.push({
     name: "PF1.Application.VisionSharing.Label",
     icon: '<i class="fa-solid fa-eye"></i>',
     condition: () => game.user.isGM,
-    callback: ([li]) =>
-      game.actors.get(li.dataset.documentId).visionSharingSheet.render(true, {
+    callback: (li) => {
+      if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
+      const actorId = li.dataset.entryId ?? li.dataset.documentId; // documentId is used by v12 and older
+      game.actors.get(actorId).visionSharingSheet.render(true, {
         position: {
           // Positioning copied from Foundry's ownership dialog
           top: Math.min(li.offsetTop, window.innerHeight - 370),
           left: window.innerWidth - 720,
         },
-      }),
+      });
+    },
   });
-});
+}
+
+Hooks.on("getActorDirectoryEntryContext", addVisionSharingContextMenu); // v12
+Hooks.on("getActorContextOptions", addVisionSharingContextMenu); // v13
 
 export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
