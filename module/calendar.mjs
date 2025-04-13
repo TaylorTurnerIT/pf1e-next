@@ -54,19 +54,39 @@ export function register() {
     }
 
     /**
-     * Sets world time to canonical now in terms of Earth-Golarion time equivalency.
+     * Synchronizes world time with canonical time in terms of Earth-Golarion equivalency.
      *
-     * Hours, minutes and seconds are set to 12, 0, 0 respectively regardless of actual time of day.
+     * Hours, minutes and seconds are preserved from current world time unless explicitly given.
      *
+     * @param {object} [options] - Additional options
+     * @param {number} [options.hour] - Exact hours
+     * @param {number} [options.minute] - Exact minutes
+     * @param {number} [options.second] - Exact seconds
      * @experimental
      * @returns {Promise<*>} - Result from `game.time.set(...)`
      */
-    async setCanonicalNow() {
+    async syncCanonical({ hour, minute, second } = {}) {
+      // Preserve part of old time if undefined
+      const oldtime = game.time.components;
+      hour ??= oldtime.hour;
+      minute ??= oldtime.minute;
+      second ??= oldtime.second;
+
+      // Determine new world time in format Foundry expects
       const d = new Date();
-      const day = d.getDate();
       const year = d.getFullYear();
-      const month = d.getMonth();
-      return this.setEarthTime({ day, year, month, hour: 12, minute: 0, second: 0 });
+      const gregorian = game.time.earthCalendar;
+      const isLeapYear = gregorian.isLeapYear(year);
+      const month = d.getMonth() - 1; // Foundry tracks months with zero-index
+      // Foundry tracks days from start of year, months are untracked in data form
+      let day = d.getDate(); // Day of current month
+      const months = gregorian.months.values;
+      for (let i = 0; i < month; i++) {
+        if (isLeapYear) day += months[i].leapDays ?? months[i].days;
+        else day += months[i].days;
+      }
+
+      return this.setEarthTime({ day, year, hour, minute, second });
     }
   }
 
