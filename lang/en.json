@@ -3074,6 +3074,33 @@
       }
     },
 
+    "Calendar": {
+      "Label": "Golarian Calendar",
+      "Months": {
+        "1": { "Name": "Abadius" },
+        "2": { "Name": "Calistril" },
+        "3": { "Name": "Pharast" },
+        "4": { "Name": "Gozran" },
+        "5": { "Name": "Desnus" },
+        "6": { "Name": "Sarenith" },
+        "7": { "Name": "Erastus" },
+        "8": { "Name": "Arodus" },
+        "9": { "Name": "Rova" },
+        "10": { "Name": "Lamashan" },
+        "11": { "Name": "Neth" },
+        "12": { "Name": "Kuthona" }
+      },
+      "Days": {
+        "1": { "Name": "Moonday" },
+        "2": { "Name": "Toilday" },
+        "3": { "Name": "Wealday" },
+        "4": { "Name": "Oathday" },
+        "5": { "Name": "Fireday" },
+        "6": { "Name": "Starday" },
+        "7": { "Name": "Sunday" }
+      }
+    },
+
     "SETTINGS": {
       "NoManeuvers": "No Maneuvers",
       "DisableLLV": {

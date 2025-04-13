@@ -36,6 +36,7 @@ import * as components from "./module/components/_module.mjs";
 import * as utils from "./module/utils/_module.mjs";
 import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
+import * as calendar from "./module/calendar.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
@@ -333,6 +334,8 @@ Hooks.once("init", function () {
     Hooks.once("babele.ready", preparePacks);
   else Hooks.once("ready", preparePacks);
 
+  calendar.register();
+
   // Call post-init hook
   Hooks.callAll("pf1PostInit");
 });
@@ -548,12 +551,16 @@ Hooks.once("i18nInit", function () {
   for (const registry of Object.values(pf1.registry)) {
     if (registry instanceof pf1.registry.Registry) registry.localize();
   }
+
+  calendar.localize();
 });
 
 /**
  * This function runs after game data has been requested and loaded from the servers, so documents exist
  */
 Hooks.once("setup", () => {
+  calendar.finalize();
+
   Hooks.callAll("pf1PostSetup");
 });
 
