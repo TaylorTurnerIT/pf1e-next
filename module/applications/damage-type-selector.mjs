@@ -75,7 +75,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
-    options.id = `DamageTypeSelector-${options.object.id}-${options.path.replaceAll(".", "_")}`;
+    options.id = `DamageTypeSelector-${options.object.uuid.replaceAll(".", "-")}-${options.path.replaceAll(".", "_")}`;
     return options;
   }
 

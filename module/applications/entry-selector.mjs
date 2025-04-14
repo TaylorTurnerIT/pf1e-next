@@ -49,7 +49,7 @@ export class EntrySelector extends AbstractListSelector {
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
-    options.id = `EntrySelector-${options.name}-${options.document.uuid.replaceAll(".", "-")}`;
+    options.id = `EntrySelector-${options.name.replaceAll(".", "-")}-${options.document.uuid.replaceAll(".", "-")}`;
 
     const isBoolean = options.boolean === true;
     // Increase width for non-boolean selector
