@@ -1154,8 +1154,11 @@ export class ActorSheetPF extends ActorSheet {
               contents.push(game.i18n.format("PF1.StackDetails.Total", { value: weight.total }));
             }
 
+            const template = document.createElement("template");
+            template.innerHTML = contents.join("<br>");
+
             game.tooltip.activate(el0, {
-              text: contents.join("<br>"),
+              content: template.content,
               direction: TooltipManager.TOOLTIP_DIRECTIONS.LEFT,
               cssClass: "pf1",
             });

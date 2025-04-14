@@ -1385,13 +1385,16 @@ export class ItemSheetPF extends ItemSheet {
           "pointermove",
           (ev) => {
             const content = this._onHoverTooltip(ev);
-            if (content) {
-              game.tooltip.activate(el, {
-                text: content,
-                direction: TooltipManager.TOOLTIP_DIRECTIONS.RIGHT,
-                cssClass: "pf1",
-              });
-            }
+            if (!content) return;
+
+            const template = document.createElement("template");
+            template.innerHTML = content;
+
+            game.tooltip.activate(el, {
+              content: template.content,
+              direction: TooltipManager.TOOLTIP_DIRECTIONS.RIGHT,
+              cssClass: "pf1",
+            });
           },
           { passive: true }
         );
