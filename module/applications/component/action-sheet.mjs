@@ -1,11 +1,4 @@
 export class ItemActionSheet extends FormApplication {
-  constructor(...args) {
-    super(...args);
-
-    this.item.apps[this.appId] = this;
-    this.action.apps[this.appId] = this;
-  }
-
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -71,6 +64,17 @@ export class ItemActionSheet extends FormApplication {
    * @internal
    */
   static EDIT_TRACKING = ["description"];
+
+  render(...args) {
+    super.render(...args);
+
+    if (this.appId !== undefined) {
+      this.item.apps[this.appId] = this;
+      this.action.apps[this.appId] = this;
+    }
+
+    return this;
+  }
 
   async getData() {
     const action = this.action;
@@ -742,6 +746,7 @@ export class ItemActionSheet extends FormApplication {
   async close(options = {}) {
     delete this.item.apps[this.appId];
     delete this.action.apps[this.appId];
+
     if (this.action._sheet === this) this.action._sheet = null;
 
     if (options.force && this._state <= Application.RENDER_STATES.NONE) return; // HACK: already closed, would error without
