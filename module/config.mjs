@@ -3694,6 +3694,13 @@ export const sheetSections = /** @type {const} */ ({
   },
 });
 
+/**
+ * Strict feat counting. If disabled, issues will be ignored.
+ *
+ * @experimental
+ */
+export const featCount = true;
+
 // Prepare sheet sections with data available later
 // ... allowing module modification also.
 Hooks.once("setup", () => {

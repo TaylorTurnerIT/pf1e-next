@@ -3844,6 +3844,7 @@ export class ActorSheetPF extends ActorSheet {
         missing: context.featCount?.missing || 0,
         excess: context.featCount?.excess || 0,
         get discrepancy() {
+          if (!pf1.config.featCount) return 0;
           return Math.abs(this.missing - this.excess);
         },
       };
