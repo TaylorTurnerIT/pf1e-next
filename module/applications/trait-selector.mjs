@@ -235,6 +235,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(NoAutocomplet
         if (!keys.has(key)) {
           /** @type {HTMLInputElement} */
           const el = html.querySelector(`input[name="choices.${key}"]`);
+          if (!el) continue; // Probably custom choice
           if (!el.checked) el.indeterminate = true;
         }
       }

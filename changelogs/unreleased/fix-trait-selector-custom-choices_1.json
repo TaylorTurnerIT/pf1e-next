@@ -1,0 +1,5 @@
+{
+  "message": "Actor trait selectors could misbehave with custom choices present in items.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
