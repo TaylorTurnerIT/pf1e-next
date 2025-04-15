@@ -154,6 +154,8 @@ export class ActionUse {
    * @param {object} formData - The attack dialog's form data
    */
   alterRollData(formData = {}) {
+    // TODO: use this.shared.formData instead of the function param
+
     const rollData = this.shared.rollData;
 
     const useOptions = this.shared.useOptions;
@@ -1601,10 +1603,14 @@ export class ActionUse {
     }
 
     // Save form data in case modules want to reference it later
+    // TODO: Remove this bad reference in favor of storing it in shared data
     this.formData = form ?? {};
+    // Add reference to shared data
+    this.shared.formData = this.formData;
 
     // Alter roll data
-    await this.alterRollData(form);
+    // TODO: Remove this unnecessary parameter
+    await this.alterRollData(this.formData);
 
     // Filter out attacks without ammo usage (out of ammo)
     if (shared.action.ammo.type && shared.action.ammo?.cost > 0) {
