@@ -40,14 +40,6 @@ system:
       duration:
         units: inst
       name: Lesser restoration
-      notes:
-        effect:
-          - >-
-            You quell feelings of illness and nausea in the target, giving it a
-            +4 morale bonus on saving throws against disease, nausea, and
-            sickened effects. If the subject is already under the influence of
-            one of these effects when receiving the spell, that effect is
-            suppressed for the duration of the spell.
       range:
         units: touch
       save:
@@ -85,7 +77,7 @@ system:
       Effect</strong></td><td><strong>Secondary
       Effect</strong></td><td><strong>CL</strong></td></tr><tr><td>Brown</td><td>1d8+1
       healing</td><td><em>Remove
-      sickness</em><sup>UM</sup></td><td>1st</td></tr><tr><td>Black</td><td>2d8+3
+      sickness</em></td><td>1st</td></tr><tr><td>Black</td><td>2d8+3
       healing</td><td><em>Lesser restoration</em></td><td>3rd</td></tr>
       <tr><td>White</td><td>3d8+5 healing</td><td><em>Remove
       disease</em></td><td>5th</td></tr><tr><td>Gray</td><td>4d8+7
