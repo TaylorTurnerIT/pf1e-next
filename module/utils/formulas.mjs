@@ -304,7 +304,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
           break;
       }
     } catch (err) {
-      console.error(`Action damage formula parsing error with "${formula}"`, err, action);
+      console.error(`Action damage formula parsing error with "${formula}"`, err, "\n", { action, change });
       parts.push("NaN");
     }
   };
