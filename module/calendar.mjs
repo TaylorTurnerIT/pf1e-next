@@ -77,7 +77,7 @@ export function register() {
       const year = d.getFullYear();
       const gregorian = game.time.earthCalendar;
       const isLeapYear = gregorian.isLeapYear(year);
-      const month = d.getMonth() - 1; // Foundry tracks months with zero-index
+      const month = d.getMonth();
       // Foundry tracks days from start of year, months are untracked in data form
       let day = d.getDate(); // Day of current month
       const months = gregorian.months.values;
