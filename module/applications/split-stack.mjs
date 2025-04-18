@@ -49,6 +49,8 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           action: "split",
           default: true,
           callback: (event, target, html) => {
+            if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
             const splitValue = Math.clamp(html.querySelector("form input.split").valueAsNumber, 1, max);
             if (Number.isNumeric(splitValue)) {
               return [Math.max(1, total - splitValue), splitValue];
@@ -58,6 +60,8 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
         },
       ],
       render: (event, html) => {
+        if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
         html = html.querySelector(".dialog-content");
         const slider = html.querySelector("input.slider");
         const oldStack = html.querySelector("input.left");

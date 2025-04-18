@@ -211,7 +211,11 @@ export class CombatPF extends Combat {
           default: true,
           icon: "fa-solid fa-dice-d20",
           label: game.i18n.localize("PF1.Roll"),
-          callback: (event, button, html) => new FormDataExtended(html.querySelector("form")).object,
+          callback: (event, button, html) => {
+            if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
+            return new FormDataExtended(html.querySelector("form")).object;
+          },
         },
       ],
       close: () => null,

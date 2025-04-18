@@ -98,10 +98,16 @@ export async function getNumber({
         label: "PF1.Application.GetNumber.Confirm",
         action: "confirm",
         default: true,
-        callback: (event, target, html) => html.querySelector("form input[name='number']").valueAsNumber,
+        callback: (event, target, html) => {
+          if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
+          return html.querySelector("form input[name='number']").valueAsNumber;
+        },
       },
     ],
     render: (event, html) => {
+      if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
       // Select contents of the number input
       html.querySelector("form input[name='number']").select();
 

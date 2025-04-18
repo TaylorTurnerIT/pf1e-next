@@ -404,6 +404,8 @@ export class D20RollPF extends RollPF {
    * @returns {D20RollPF} This roll
    */
   _onDialogSubmit(html, staticRoll) {
+    if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
     const form = html.querySelector("form");
     if (!form) return this;
     const formData = this._getFormData(form);

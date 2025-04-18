@@ -721,6 +721,8 @@ export class ItemSpellPF extends ItemPF {
     const [sl, cl] = CONFIG.Item.documentClasses.spell.getMinimumCasterLevelBySpellData(itemData);
 
     const getFormData = (html) => {
+      if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
+
       const formData = foundry.utils.expandObject(new FormDataExtended(html.querySelector("form")).object);
       foundry.utils.mergeObject(itemData, formData);
       // NaN check here to allow SL 0
