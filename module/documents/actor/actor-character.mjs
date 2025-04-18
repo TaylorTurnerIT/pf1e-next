@@ -142,4 +142,63 @@ export class ActorCharacterPF extends BaseCharacterPF {
       actorData.details.xp.pct = ((Math.clamp(curXp, prior, maxExp) - prior) / (maxExp - prior)) * 100;
     }
   }
+
+  /** @inheritDoc */
+  getMovement(type) {
+    // Map certain conditions to movements
+    const typeMap = { prone: "crawl", land: "walk" };
+    type = typeMap[type] ?? type;
+
+    const moveInfo = {
+      ...pf1.config.tokenRuler.movement.default,
+      ...pf1.config.tokenRuler.movement[type],
+    };
+
+    let speed = 0;
+    switch (type) {
+      case "walk":
+        speed = this.system.attributes?.speed?.land?.total ?? 0;
+        break;
+      case "fly":
+        speed = this.system.attributes?.speed?.fly?.total ?? 0;
+        break;
+      case "jump":
+        // Jump speed takes the better of land or fly speed
+        speed = Math.max(
+          this.system.attributes?.speed?.land?.total ?? 0,
+          this.system.attributes?.speed?.fly?.total ?? 0
+        );
+        break;
+      case "burrow":
+        speed = this.system.attributes?.speed?.burrow?.total ?? 0;
+        break;
+      case "swim": {
+        speed = this.system.attributes?.speed?.swim?.total ?? 0;
+        if (speed <= 0) {
+          // Special handling for swimming with skill instead of natural speed
+          const base = this.system.attributes?.speed?.land?.total ?? 30;
+          Object.assign(moveInfo, pf1.config.tokenRuler.movement.swimSkill);
+          speed = Math.floor(base / 5 / 4) * 5;
+        }
+        break;
+      }
+      case "climb": {
+        speed = this.system.attributes?.speed?.climb?.total ?? 0;
+        if (speed <= 0) {
+          // Special handling for climbing with skill instead of natural speed
+          const base = this.system.attributes?.speed?.land?.total ?? 30;
+          Object.assign(moveInfo, pf1.config.tokenRuler.movement.climbSkill);
+          speed = Math.floor(base / 5 / 4) * 5;
+        }
+        break;
+      }
+      case "crawl":
+        speed = 5;
+        break;
+    }
+
+    moveInfo.speed ??= speed;
+
+    return moveInfo;
+  }
 }

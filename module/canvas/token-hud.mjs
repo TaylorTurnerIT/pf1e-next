@@ -112,4 +112,16 @@ export class TokenHUDPF extends TokenHUD {
       }
     }
   }
+
+  /*
+  // TODO: Do actual choice constraints
+  _getMovementActionChoices() {
+    const choices = super._getMovementActionChoices();
+
+    //const token = this.token.document;
+    //const allowed = token.allowedMovement;
+
+    return choices;
+  }
+  */
 }

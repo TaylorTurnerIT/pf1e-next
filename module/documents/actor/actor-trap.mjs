@@ -187,4 +187,10 @@ export class ActorTrapPF extends ActorPF {
   getCR() {
     return this.system.cr?.total ?? 0;
   }
+
+  /** @inheritDoc */
+  // eslint-disable-next-line no-unused-vars
+  getMovement(type) {
+    return { speed: 0, run: false, step: false };
+  }
 }

@@ -229,6 +229,18 @@ export class ActorBasePF extends Actor {
    * @abstract
    */
   expireActiveEffects() {}
+
+  /**
+   * Movement details for current movement
+   *
+   * @abstract
+   * @param {MovementType} type
+   * @returns {MovementInfo|undefined}
+   */
+
+  getMovement(type) {
+    return this.system.getMovement?.(type);
+  }
 }
 
 /**

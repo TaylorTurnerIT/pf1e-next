@@ -243,4 +243,40 @@ export class TokenDocumentPF extends TokenDocument {
     const src = { a: CONFIG.Canvas.detectionModes[a.id], b: CONFIG.Canvas.detectionModes[b.id] };
     return (src.a?.constructor.PRIORITY ?? 0) - (src.b?.constructor.PRIORITY ?? 0);
   }
+
+  /**
+   * Allowed movement modes.
+   *
+   * @todo
+   * - Hook this up in token HUD movement action selection.
+   * @remarks
+   * - Returns null if there's no restrictions (e.g. no actor).
+   *
+   * @experimental
+   * @type {Set<string>|null}
+   */
+  get allowedMovement() {
+    const actor = this.actor;
+    if (!actor) return null;
+
+    const movement = new Set(["walk", "crawl", "swim", "climb"]);
+
+    const isProne = actor.statuses.has("prone");
+
+    // Prone modification to movement
+    if (isProne) {
+      movement.delete("walk");
+      movement.delete("swim");
+      movement.delete("climb");
+    }
+    // Movements available if not prone
+    else {
+      const movementModes = ["fly", "burrow"];
+      for (const movementId of movementModes) {
+        if (actor.system.attributes?.speed?.[movementId]?.total) movement.add(movementId);
+      }
+    }
+
+    return movement;
+  }
 }

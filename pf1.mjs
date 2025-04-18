@@ -38,6 +38,8 @@ import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
 import * as calendar from "./module/calendar.mjs";
 
+import { registerTokenRuler } from "./module/canvas/token-ruler.mjs";
+
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
   actionUse,
@@ -333,6 +335,9 @@ Hooks.once("init", function () {
   if (game.modules.get("babele")?.active && game.settings.get("pf1", "integration").babele)
     Hooks.once("babele.ready", preparePacks);
   else Hooks.once("ready", preparePacks);
+
+  // Register token ruler without breaking v12 support
+  registerTokenRuler();
 
   calendar.register();
 

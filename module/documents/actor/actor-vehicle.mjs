@@ -559,4 +559,16 @@ export class ActorVehiclePF extends ActorPF {
 
     return ChatMessage.implementation.create(chatData);
   }
+
+  /** @inheritDoc */
+  // eslint-disable-next-line no-unused-vars
+  getMovement(type) {
+    // TODO: Adhere to type
+
+    return {
+      speed: this.system.details?.currentSpeed ?? 0,
+      run: false,
+      step: false,
+    };
+  }
 }
