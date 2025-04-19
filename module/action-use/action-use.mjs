@@ -983,6 +983,9 @@ export class ActionUse {
     this.shared.templateData = {
       ...this.shared.templateData,
       name: this.item.name,
+      header: {
+        image: this.action.img || this.item.img,
+      },
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
       rollMode: this.shared.rollMode,
       attacks: this.shared.chatAttacks.map((o) => o.finalize()),
