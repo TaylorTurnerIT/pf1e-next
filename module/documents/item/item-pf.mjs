@@ -2566,8 +2566,10 @@ export class ItemPF extends ItemBasePF {
     for (const c of conditionals) {
       for (const cc of c.modifiers) {
         if (cc.subTarget === "allAttack") {
-          const bonusRoll = new RollPF(cc.formula, rollData);
-          bonusRoll.evaluateSync({ minimize: true });
+          const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
+          if (bonusRoll.err) {
+            console.error("PF1 | Bad Conditional Formula:", cc.formula, "\n", cc, "\n", bonusRoll.err);
+          }
           const isRng = !bonusRoll.isDeterministic;
           if (bonusRoll.total == 0 && !isRng) continue;
           const value = isRng ? bonusRoll.formula : bonusRoll.total;
