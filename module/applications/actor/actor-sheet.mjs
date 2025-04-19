@@ -458,11 +458,13 @@ export class ActorSheetPF extends ActorSheet {
     result.isPhysicalLike = item.isQuasiPhysical ?? false;
     result.isSingleUse = item.isSingleUse;
     result.isCharged = item.isCharged;
-    result.hasResource = result.isCharged && !result.isSingleUse;
-    result.charges = item.charges;
-    result.maxCharges = item.maxCharges;
-    result.noMaxCharges = !Number.isFinite(result.maxCharges);
-    result.hasUses = result.maxCharges > 0;
+    if (result.isCharged) {
+      result.hasResource = result.isCharged && !result.isSingleUse;
+      result.charges = item.charges;
+      result.maxCharges = item.maxCharges;
+      result.noMaxCharges = !Number.isFinite(result.maxCharges);
+      result.hasUses = result.maxCharges > 0;
+    }
 
     const defaultAction = item.defaultAction;
     const rollData = defaultAction?.getRollData() ?? item.getRollData();
