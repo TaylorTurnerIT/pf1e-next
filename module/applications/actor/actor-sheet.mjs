@@ -743,11 +743,10 @@ export class ActorSheetPF extends ActorSheet {
       };
     }
 
-    // Add arbitrary high level for collecting invalid spells
-    const invalidLevel = 99;
-    spellbook[invalidLevel] = {
+    // Add arbitrary level for collecting invalid spells
+    const invalidLevelData = {
       id: `level-invalid`,
-      level: invalidLevel,
+      level: 99,
       label: game.i18n.localize("PF1.Unknown"),
       valid: false,
       items: [],
@@ -756,7 +755,7 @@ export class ActorSheetPF extends ActorSheet {
     // Sort spells into their respective levels
     for (const spell of spells) {
       const lvl = spell.level ?? min;
-      const levelData = spellbook[lvl] ?? spellbook[invalidLevel];
+      const levelData = spellbook[lvl] ?? invalidLevelData;
 
       levelData.items.push(spell);
     }
@@ -764,19 +763,16 @@ export class ActorSheetPF extends ActorSheet {
     // Mark cantrips as invalid if it shouldn't exist
     if (!book.hasCantrips) spellbook[0].valid = false;
 
-    // Delete levels that have nothing
-    for (const levelData of spellbook) {
-      if (!levelData) continue;
+    // Append invalid level if it has anything
+    if (invalidLevelData.items.length) spellbook.push(invalidLevelData);
 
-      if (levelData.items.length > 0) continue;
-
+    // Return only levels with something
+    return spellbook.filter((levelData) => {
+      if (!levelData) return false;
+      if (levelData.items.length > 0) return true;
       const { level } = levelData;
-      if (level > max || level < min) {
-        delete spellbook[level];
-      }
-    }
-
-    return spellbook;
+      return level <= max && level >= min;
+    });
   }
 
   /**
