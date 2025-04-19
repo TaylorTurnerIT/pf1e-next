@@ -1000,6 +1000,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateWeaponCategories(itemData, updateData);
   _migrateArmorCategories(itemData, updateData);
   _migrateArmorMaxDex(itemData, updateData);
+  _migrateArmorACP(itemData, updateData);
   _migrateItemSize(itemData, updateData);
   _migrateItemFeatAbilityTypes(itemData, updateData);
   _migrateClassLevels(itemData, updateData);
@@ -1699,6 +1700,16 @@ function _migrateArmorMaxDex(item, updateData) {
   // Assume corrupt value otherwise
   else {
     updateData["system.armor.-=dex"] = null;
+  }
+}
+
+// Introduced with PF1 v11.4
+function _migrateArmorACP(item, updateData) {
+  const acp = parseInt(item.system.armor?.acp ?? 0);
+
+  // Fix negative ACP
+  if (acp < 0) {
+    updateData["system.armor.acp"] = Math.floor(Math.abs(acp));
   }
 }
 

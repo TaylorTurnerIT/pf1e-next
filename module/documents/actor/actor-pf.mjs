@@ -1679,14 +1679,17 @@ export class ActorPF extends ActorBasePF {
     for (const item of equipment) {
       if (!item.system.equipped) continue;
 
-      const eqType = item.system.subType;
+      let eqType = item.system.subType;
       const isShieldOrArmor = ["armor", "shield"].includes(eqType);
-      let itemACP = Math.abs(item.system.armor.acp);
+      // Cast anything else to armor
+      if (!isShieldOrArmor) eqType = "armor";
+
+      let itemACP = item.system.armor?.acp ?? 0;
+      if (!Number.isFinite(itemACP)) itemACP = 0;
+
       if (item.system.masterwork === true && isShieldOrArmor) itemACP = Math.max(0, itemACP - 1);
 
-      if (isShieldOrArmor) {
-        itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
-      }
+      itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
 
       if (itemACP) {
         if (item.isBroken) {
@@ -1720,57 +1723,57 @@ export class ActorPF extends ActorBasePF {
         }
       }
 
-      if (isShieldOrArmor) {
-        if (itemACP > acp[eqType]) acp[eqType] = itemACP;
+      if (itemACP > acp[eqType]) acp[eqType] = itemACP;
+      try {
         if (!item.getProficiency(false)) attackACPPenalty += itemACP;
+      } catch {
+        /* item does not support proficiency */
       }
 
-      if (item.system.armor.dex !== null && isShieldOrArmor) {
-        const mDex = item.system.armor.dex;
-        if (Number.isInteger(mDex)) {
-          const mod = this.system.attributes?.mDex?.[`${eqType}Bonus`] ?? 0;
-          const itemMDex = mDex + mod;
-          mdex[eqType] = Math.min(itemMDex, mdex[eqType] ?? Number.POSITIVE_INFINITY);
+      const mDex = item.system.armor.dex;
+      if (Number.isFinite(mDex)) {
+        const mod = this.system.attributes?.mDex?.[`${eqType}Bonus`] ?? 0;
+        const itemMDex = mDex + mod;
+        mdex[eqType] = Math.min(itemMDex, mdex[eqType] ?? Number.POSITIVE_INFINITY);
 
-          const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.find(
-            (o) => o.itemId === item.id
-          );
-          if (sInfo) sInfo.value = itemMDex;
-          else {
-            getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push({
-              name: item.name,
-              itemId: item.id,
-              value: itemMDex,
-              ignoreNull: false,
-            });
-          }
+        const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.find(
+          (o) => o.itemId === item.id
+        );
+        if (sInfo) sInfo.value = itemMDex;
+        else {
+          getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push({
+            name: item.name,
+            itemId: item.id,
+            value: itemMDex,
+            ignoreNull: false,
+          });
+        }
 
-          // Add max dex to AC, too.
-          let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(itemMDex);
-          maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
-          for (const p of ["system.attributes.ac.normal.total", "system.attributes.ac.touch.total"]) {
-            // Use special maxDex id to ensure only the worst is shown
-            const sInfoA = getSourceInfo(this.sourceInfo, p).negative.find((o) => o.id === "maxDexEq");
-            if (sInfoA) {
-              if (itemMDex < sInfoA.valueAsNumber) {
-                sInfoA.value = maxDexLabel;
-                sInfoA.valueAsNumber = itemMDex;
-                sInfoA.itemId = item.id;
-                sInfoA.name = item.name;
-              } else if (sInfoA.itemId == item.id) {
-                // Update existing (armor training or the like)
-                sInfoA.value = maxDexLabel;
-                sInfoA.valueAsNumber = itemMDex;
-              }
-            } else {
-              getSourceInfo(this.sourceInfo, p).negative.push({
-                name: item.name,
-                value: maxDexLabel,
-                valueAsNumber: itemMDex,
-                itemId: item.id,
-                id: "maxDexEq",
-              });
+        // Add max dex to AC, too.
+        let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(itemMDex);
+        maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+        for (const p of ["system.attributes.ac.normal.total", "system.attributes.ac.touch.total"]) {
+          // Use special maxDex id to ensure only the worst is shown
+          const sInfoA = getSourceInfo(this.sourceInfo, p).negative.find((o) => o.id === "maxDexEq");
+          if (sInfoA) {
+            if (itemMDex < sInfoA.valueAsNumber) {
+              sInfoA.value = maxDexLabel;
+              sInfoA.valueAsNumber = itemMDex;
+              sInfoA.itemId = item.id;
+              sInfoA.name = item.name;
+            } else if (sInfoA.itemId == item.id) {
+              // Update existing (armor training or the like)
+              sInfoA.value = maxDexLabel;
+              sInfoA.valueAsNumber = itemMDex;
             }
+          } else {
+            getSourceInfo(this.sourceInfo, p).negative.push({
+              name: item.name,
+              value: maxDexLabel,
+              valueAsNumber: itemMDex,
+              itemId: item.id,
+              id: "maxDexEq",
+            });
           }
         }
       }
