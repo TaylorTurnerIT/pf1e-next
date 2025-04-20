@@ -30,3 +30,8 @@ export const messageVisibility = /** @type {const} */ ({
  * Movement speed keys
  */
 export const movementKeys = /** @type {const} */ (["land", "swim", "fly", "climb", "burrow"]);
+
+/**
+ * Step distance in internal units (ft).
+ */
+export const step = 5;

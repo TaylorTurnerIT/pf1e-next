@@ -5,7 +5,7 @@
  * - Refactor after v12 support is removed
  */
 export function registerTokenRuler() {
-  class TokenRulerPF extends foundry.canvas.placeables.tokens.TokenRuler {
+  class TokenRulerPF extends CONFIG.Token.rulerClass {
     //    static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
 
     /** @override */
@@ -42,7 +42,7 @@ export function registerTokenRuler() {
       if (!move) return;
 
       // Adjust speed to be in steps
-      move.speed /= tokenDoc.parent.grid.distance; // this.token.scene.grid.distance breaks for some reason;
+      move.speed /= pf1.const.step;
 
       // TODO: Homebrew for run speed modifier
       //actor.changeFlags.noHeavyEncumbrance
