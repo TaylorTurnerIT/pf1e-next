@@ -5,6 +5,8 @@
  * - Refactor after v12 support is removed
  */
 export function registerTokenRuler() {
+  if (!(game.release.generation >= 13)) return;
+
   class TokenRulerPF extends CONFIG.Token.rulerClass {
     //    static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
 
