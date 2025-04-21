@@ -42,13 +42,16 @@ export class TokenDocumentPF extends TokenDocument {
 
   /**
    * Handle actor size during token creation.
+   *
+   * TODO: This has overlapping functionality with Actor.getTokenDocument() that needs to be unified
    */
   _preCreateSetSize() {
     if (!this.actor) return;
 
     // Apply token size
     if (this.getFlag("pf1", "staticSize")) return;
-    const sizeConf = pf1.config.tokenSizes[this.actor.system.traits?.size];
+    const sizeKey = this.actor.system.traits?.size?.base;
+    const sizeConf = pf1.config.tokenSizes[sizeKey];
     if (!sizeConf) return;
 
     this.updateSource({
