@@ -111,6 +111,8 @@ export function localize() {
   calendar.name = game.i18n.localize(calendar.name);
   calendar.description = game.i18n.localize(calendar.description);
 
+  /*
+  // Core calendar does not actually have the following localized
   for (const month of calendar.months.values) {
     month.name = game.i18n.localize(month.name);
     if (month.abbreviation) month.abbreviation = game.i18n.localize(month.abbreviation);
@@ -119,6 +121,7 @@ export function localize() {
     day.name = game.i18n.localize(day.name);
     if (day.abbreviation) day.abbreviation = game.i18n.localize(day.abbreviation);
   }
+  */
 }
 
 /**
