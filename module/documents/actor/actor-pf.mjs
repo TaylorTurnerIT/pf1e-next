@@ -2430,7 +2430,7 @@ export class ActorPF extends ActorBasePF {
       // Apply race size to actor
       const race = documents.find((d) => d.type === "race");
       if (race?.system.size) {
-        if (this.system.traits.size !== race.system.size) this.update({ "system.traits.size": race.system.size });
+        if (this.system.traits.size?.base !== race.system.size) this.update({ "system.traits.size": race.system.size });
       }
     }
 

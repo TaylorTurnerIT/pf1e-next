@@ -34,7 +34,7 @@ export class ItemRacePF extends ItemPF {
 
       const context = {};
       // Ensure actor size is updated to match the race, but only if it's same as old race
-      const actorSize = actor.system.traits.size;
+      const actorSize = actor.system.traits.size?.base;
       if (actorSize !== this.system.size && oldSize === actorSize) context._pf1SizeChanged = true;
     }
   }
