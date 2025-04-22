@@ -127,8 +127,7 @@ export const LLVMixin = (Base) =>
  */
 export function reinitLightSources() {
   for (const { object } of canvas.effects.lightSources) {
-    if (!(object instanceof AmbientLight || object instanceof Token)) continue;
-    object.initializeLightSource();
+    object.initializeLightSource?.();
   }
 }
 
