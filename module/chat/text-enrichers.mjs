@@ -517,7 +517,7 @@ export function onAction(event, target) {
  * @param {HTMLElement} target - Triggered element
  */
 export async function onHealth(event, target) {
-  const { command, formula, speaker, nonlethal, vars, dual, card } = target.dataset;
+  const { command, formula, speaker, nonlethal, wounds, vars, dual, card } = target.dataset;
 
   const actors = getRelevantActors(target);
 
@@ -525,6 +525,7 @@ export async function onHealth(event, target) {
   const options = {};
   if (nonlethal) options.asNonlethal = true;
   if (affirmative.has(dual)) options.dualHeal = true;
+  if (wounds) options.asWounds = true;
 
   const message = getMessage(target);
   const speakerData = getSpeakerData(target, message);
@@ -988,6 +989,8 @@ export const enrichers = [
 
       if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
       else setIcon(a, "fa-solid fa-heart-crack");
+
+      // TODO: Make wound damage better
 
       return a;
     },
