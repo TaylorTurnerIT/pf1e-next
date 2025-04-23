@@ -166,7 +166,12 @@ export class ActionUse {
     formData["haste-attack"] ??= useOptions.haste;
     formData["manyshot"] ??= useOptions.manyshot;
     formData["rapid-shot"] ??= useOptions.rapidShot;
+    formData["point-blank-shot"] ??= useOptions.pointBlankShot;
     formData["damage-ability-multiplier"] ??= useOptions.abilityMult;
+    formData["flanking"] ??= useOptions.flanking;
+    formData["highGround"] ??= useOptions.highGround;
+    formData["charge"] ??= useOptions.charge;
+
     formData.fullAttack ??= true;
 
     if (formData["d20"]) rollData.d20 = formData["d20"];

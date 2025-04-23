@@ -43,9 +43,13 @@ export class AttackDialog extends Application {
       "primary-attack": useOptions.primaryAttack ?? isPrimaryAttack,
       "cl-check": useOptions.clCheck ?? item?.system.clCheck === true,
       "measure-template": useOptions.measureTemplate ?? true,
-      "haste-attack": useOptions.haste,
-      manyshot: useOptions.manyshot,
-      "rapid-shot": useOptions.rapidShot,
+      "haste-attack": useOptions.haste ?? false,
+      manyshot: useOptions.manyshot ?? false,
+      "rapid-shot": useOptions.rapidShot ?? false,
+      "point-blank-shot": useOptions.pointBlankShot ?? false,
+      flanking: useOptions.flanking ?? false,
+      highGround: useOptions.highGround ?? false,
+      charge: useOptions.charge ?? false,
     };
 
     let damageMult = this.damageMult;
