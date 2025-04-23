@@ -77,7 +77,7 @@ export class TokenPF extends Token {
   /**
    * Override to support vision sharing and setting for minimum needed permission level.
    *
-   * Synced with Foundry v12.331
+   * Synced with Foundry v12.331 & v13.340
    *
    * @override
    * @since PF1 v10
@@ -95,8 +95,8 @@ export class TokenPF extends Token {
     // Otherwise, vision is ignored for GM users
     if (isGM) return false;
 
-    // Vision sharing
-    if (this.actor?.sharesVision) return true;
+    // Vision sharing (explicit boolean test to avoid problems with corrupt sharing data)
+    if (this.actor?.sharesVision === true) return true;
 
     // If a non-GM user controls no other tokens with sight, display sight
     const guarantee = game.settings.get("pf1", "guaranteedVision");

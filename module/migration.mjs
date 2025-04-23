@@ -3165,18 +3165,87 @@ function _migrateActorFlags(actorData, updateData) {
   const flags = actorData.flags?.pf1;
   if (!flags) return;
 
+  const getUniformValue = (v) => {
+    if (v === "true" || v === "yes" || v === true) return true;
+    if (v === "false" || v === "no" || v === false) return false;
+    return null;
+  };
+
   // visionPermission to visionSharing
   if (flags.visionPermission) {
-    updateData["flags.pf1.visionSharing.default"] = flags.visionPermission.default === "yes" ? true : false;
-    const mapping = {
-      yes: true,
-      no: false,
-      default: null,
-    };
+    updateData["flags.pf1.visionSharing.default"] = getUniformValue(flags.visionPermission.default);
     updateData["flags.pf1.visionSharing.users"] = Object.fromEntries(
-      Object.entries(flags.visionPermission?.users ?? {}).map(([uid, data]) => [uid, mapping[data.level] ?? null])
+      Object.entries(flags.visionPermission?.users ?? {}).map(([uid, data]) => [uid, getUniformValue(data.level)])
     );
+
+    // Cleanup pointless users
+    for (const [uid, shared] of Object.entries(updateData["flags.pf1.visionSharing.users"])) {
+      if (shared === null) {
+        delete updateData["flags.pf1.visionSharing.users"][uid];
+      }
+    }
+    if (foundry.utils.isEmpty(updateData["flags.pf1.visionSharing.users"])) {
+      delete updateData["flags.pf1.visionSharing.users"];
+    }
+
+    // Cleanup pointless default
+    if (updateData["flags.pf1.visionSharing.default"] !== true) {
+      delete updateData["flags.pf1.visionSharing.default"];
+    }
+
     updateData["flags.pf1.-=visionPermission"] = null;
+  }
+
+  // Cleanup vision sharing
+  // Added with PF1 vNEXT
+  if (flags.visionSharing) {
+    let noDefault = false,
+      noUsers = false;
+
+    updateData["flags.pf1.visionSharing"] ??= {};
+    updateData["flags.pf1.visionSharing"].users ??= {};
+
+    if (flags.visionSharing.default !== undefined) {
+      const _default = getUniformValue(flags.visionSharing.default);
+      // Remove redundant value
+      if (_default !== true) {
+        updateData["flags.pf1.visionSharing"]["-=default"] = null;
+        noDefault = true;
+      }
+      // Fix value
+      else if (_default !== flags.visionSharing.default) {
+        updateData["flags.pf1.visionSharing"]["default"] = _default;
+      }
+    }
+
+    let users = 0; // Count retained users
+    for (const [uid, _enabled] of Object.entries(flags.visionSharing.users ?? {})) {
+      users++;
+      const enabled = getUniformValue(_enabled);
+      // Remove redundant value
+      if (enabled === null || !game.users.get(uid)) {
+        updateData["flags.pf1.visionSharing"].users[`-=${uid}`] = null;
+        users--;
+      }
+      // Fix value
+      else if (_enabled !== enabled) {
+        updateData["flags.pf1.visionSharing"].users[uid] = enabled;
+      }
+    }
+
+    // Delete users if no user configs remain
+    if (!users) {
+      delete updateData["flags.pf1.visionSharing"]?.users;
+      updateData["flags.pf1.visionSharing"] ??= {};
+      updateData["flags.pf1.visionSharing"]["-=users"] = null;
+      noUsers = true;
+    }
+
+    // Delete flags if nothing is left
+    if (noDefault && noUsers) {
+      delete updateData["flags.pf1.visionSharing"];
+      updateData["flags.pf1.-=visionSharing"] = null;
+    }
   }
 }
 

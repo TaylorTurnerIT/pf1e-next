@@ -131,11 +131,7 @@ export class ActorBasePF extends Actor {
     const visionFlag = this.getFlag("pf1", "visionSharing");
     if (!visionFlag) return false;
 
-    const shared = visionFlag.users[game.user.id] ?? null;
-    if (shared === true) return true;
-    else if (shared === false) return false;
-    // Else handle by default rule
-    return visionFlag.default ?? false;
+    return visionFlag.users?.[game.user.id] ?? visionFlag.default ?? false;
   }
 
   /**
