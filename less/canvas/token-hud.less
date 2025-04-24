@@ -1,6 +1,8 @@
 #hud .actions .control-icon {
   border: 2px solid var(--pf1-quick-action-default-border);
 
+  padding: 0;
+
   &.type-feat {
     border-color: var(--pf1-quick-action-feat-border);
   }
@@ -18,5 +20,9 @@
   }
   &.type-spell {
     border-color: var(--pf1-quick-action-spell-border);
+  }
+
+  > img {
+    filter: none; // Fixes v13 invert(1) filter screwing icons
   }
 }

@@ -5,19 +5,25 @@
 
   charges {
     position: absolute;
-    font-size: var(--font-size-12);
-    bottom: 2px;
-    right: 2px;
-    line-height: 1em;
+    bottom: 0;
+    right: 0;
+
     padding: 2px;
     padding-left: 3px;
-    padding-bottom: 0;
-    background-color: var(--pf1-bg-dark-5);
+    padding-bottom: 1px;
+
     border: 1px solid rgba(255, 255, 255, 0.5);
     border-bottom: unset;
     border-right: unset;
     border-top-left-radius: 5px;
     border-bottom-right-radius: 3px;
+
+    background-color: var(--pf1-bg-dark-5);
+
+    font-size: 0.5rem; // Smallest font-size variable Foundry gives makes this far too large on v13
+    line-height: 1em;
+
+    color: var(--color-light-2); // Fix for v13 text color being black here
   }
 }
 
