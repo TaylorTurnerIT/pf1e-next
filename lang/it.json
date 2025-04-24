@@ -316,7 +316,7 @@
     "ImmuneTo": "Immune a {immunity}",
     "ImmunityPlural": "Immunità",
     "InfoShort": "Info",
-    "Info_FirstClass": "Fai drag & drop dal {html}\noppure clicca il pulsante '+ Crea' presente sopra.",
+    "Info_FirstClass": "Trascina e rilascia da {browser}<br>oppure fai clic sul pulsante {create} qui sopra per iniziare da zero.",
     "Info_FirstClass_Compendium": "Compendio delle Classi",
     "Info_MissingClass": "Il tuo personaggio non ha una classe. Vai nella sezione Classi presente nel Sommario della scheda del personaggio.",
     "InitiallyPrepared": "Preparati inizialmente",
@@ -854,13 +854,16 @@
           "Class": {
             "racial": "Razziale",
             "pc": "PG",
-            "npc": "PNG"
+            "npc": "PNG",
+            "base": "Base"
           },
           "WoundsAndVigor": {
             "PCHint": "Utilizza il set di regole opzionale Ferite e Vigore per i personaggi dei giocatori.",
             "PC": "Ferite e Vigore per i PG",
             "NPC": "Ferite e Vigore per i PNG",
-            "NPCHint": "Utilizza il set di regole opzionale Ferite e Vigore per i personaggi non giocanti."
+            "NPCHint": "Utilizza il set di regole opzionale Ferite e Vigore per i personaggi non giocanti.",
+            "Label": "Ferite e Vigore",
+            "Hint": "Per questo tipo di attore, usa il set di regole opzionale Ferite e Vigore."
           },
           "ContinuityHint": "La salute può essere calcolata in modo discreto o continuo. La salute discreta viene arrotondata a ogni livello, il che significa che le creature riceveranno una quantità stabile di salute per ogni DV. La salute continua viene arrotondata dopo che ogni fonte di DV è stata valutata, il che significa che le creature riceveranno una quantità fluttuante di salute per ogni DV.",
           "Title": "Configurazione Salute",
@@ -889,10 +892,13 @@
             "Normal": "Normale",
             "Gritty": "Cruento",
             "VigorConflict": "Le Soglie di Ferimento non hanno effetto se è abilitata anche la regola opzionale Ferite e Vigore.",
-            "NPCHint": "Utilizzare il set di regole opzionale per le Soglie di Ferimento per i personaggi non giocanti."
+            "NPCHint": "Utilizzare il set di regole opzionale per le Soglie di Ferimento per i personaggi non giocanti.",
+            "Label": "Soglie di Ferimento",
+            "Hint": "Utilizzare il set di regole facoltativo per la soglia di ferimento per questo tipo di attore."
           },
           "RoundingUp": "Per Eccesso",
-          "Compute": "Calcola"
+          "Compute": "Calcola",
+          "AutoConfig": "Configurazione Salute Automatica"
         },
         "Performance": {
           "Title": "Configurazione delle prestazioni",
@@ -1042,6 +1048,15 @@
       "DocumentSelector": {
         "Title": "Selettore Documento",
         "None": "Nessuno"
+      },
+      "Damage": {
+        "Instances": "Istanze",
+        "ReduceBy": "Ridotto da",
+        "ApplyDamage": "Danni applicati a {targets} bersaglio/i.",
+        "ApplyHeal": "Cura applicata a {targets} bersaglio/i.",
+        "DualHeal": "Doppia cura",
+        "DualHealHint": "Cura sia la salute normale che quella non letale.",
+        "AsWounds": "Come Ferite"
       }
     },
     "Bright": "Intensa",
@@ -1338,12 +1353,12 @@
       "ng": "Neutrale Buono",
       "ce": "Caotico Malvagio",
       "l": "Legale",
-      "g": "Buono",
+      "g": "Bene",
       "tn": "Neutrale",
       "cn": "Caotico Neutrale",
       "le": "Legale Malvagio",
       "ne": "Neutrale Malvagio",
-      "e": "Malvagio",
+      "e": "Male",
       "lg": "Legale Buono",
       "ln": "Legale Neutrale"
     },
@@ -1365,7 +1380,7 @@
     "ApplyToAll": "Applica a tutto",
     "TakeX": "Prendi {number}",
     "ModifierOnly": "Solo Modificatore",
-    "DeleteChildLinks": "Anche i seguenti elementi verranno eliminati a causa dei collegamenti figlio",
+    "DeleteChildLinks": "Anche i seguenti elementi verranno eliminati a causa dei collegamenti figlio o altre associazioni",
     "DeleteSkill": "Elimina Abilità",
     "DeleteSkillTitle": "Elimina Abilità: {name}",
     "DeleteSkillConfirmation": "Sei sicuro di voler eliminare questa abilità?",
@@ -1756,7 +1771,8 @@
       "HidePack": "Nascondi nei browser di compendio",
       "ClearFilters": "Cancella Filtri",
       "ReloadPacks": "Ricarica Pacchetti",
-      "HiddenPack": "Pacchetto nascosto nei browser di compendio"
+      "HiddenPack": "Pacchetto nascosto nei browser di compendio",
+      "ActiveFilters": "Filtri Attivi<br><br>Click per cancellare"
     },
     "WeaponProperty": {
       "Thrown": "Da Lancio",
@@ -1834,7 +1850,10 @@
       "NoApplicableActorFoundForAction": "Nessun attore trovato applicabile per l'azione '{name}'",
       "CouldNotFindActorByName": "Impossibile trovare l'attore con il nome '{name}'",
       "FeatDisabled": "Questo talento è disabilitato",
-      "ItemNotFound": "Elemento con ID {id} non trovato"
+      "ItemNotFound": "Elemento con ID {id} non trovato",
+      "NoDefenseCard": "Impossibile visualizzare la scheda di difesa. L'attore non la supporta?",
+      "NoSave": "Tiro salvezza fallito. L'attore non lo supporta?",
+      "UUIDNotFound": "UUID \"{uuid}\" non ha portato a nulla di rilevante."
     },
     "Activation": {
       "standard": {
@@ -1944,7 +1963,8 @@
       "CannotCreateChargeLink": "Impossibile far sì che {target} erediti Cariche da {source}, perché {target} sta già condividendo le sue Cariche.",
       "FormulaMustBeDeterministic": "La formula deve essere deterministica (niente tiri di dado o altri elementi casuali).",
       "NoCombatantFound": "Nessun combattente trovato",
-      "NoActorSelected": "Nessun attore selezionato per l'azione."
+      "NoActorSelected": "Nessun attore selezionato per l'azione.",
+      "NoConditionalTargetOptions": "Nessuna opzione di target condizionale disponibile."
     },
     "Sense": {
       "tremorsense": "Percezione Tellurica",
@@ -2501,14 +2521,85 @@
     "Haunt": {
       "Notice": "Avvistamento",
       "Weakness": "Debolezze",
-      "Destruction": "Distruzione"
+      "Destruction": "Distruzione",
+      "Template": {
+        "belligerent": "Belligerante",
+        "chained": "Incatenata",
+        "elusive": "Elusiva",
+        "itemBound": "Vincolata all'oggetto",
+        "fast": "Rapida",
+        "freeRoaming": "Errante",
+        "increasedArea": "Area aumentata",
+        "latent": "Latente",
+        "persistent": "Persistente",
+        "possessing": "Possidente",
+        "spiteful": "Perfida",
+        "tenacious": "Pertinace",
+        "unyielding": "Incrollabile",
+        "vaporous": "Gassosa",
+        "variant": "Varianti"
+      },
+      "Shape": "Forma"
     },
     "Trap": {
       "Type": "Tipo",
       "EffectsDetails": "Effetti",
       "Trigger": "Attivatore",
       "PerceptionDC": "CD Percezione",
-      "DisableDeviceDC": "CD Disattivare Congegni"
+      "DisableDeviceDC": "CD Disattivare Congegni",
+      "Tooltips": {
+        "Trigger": {
+          "Period": "Periodo Attivazione",
+          "Range": "Portata Attivazione",
+          "Time": "Tempo Attivazione",
+          "Type": "Tipo Attivazione"
+        },
+        "Reset": {
+          "Time": "Tempo Ripristino",
+          "Type": "Tipo Ripristino",
+          "Period": "Periodo Ripristino"
+        },
+        "Bypass": "Tipo Aggiramento",
+        "Technology": "Si tratta di una trappola tecnologica?",
+        "Vision": "Tipo Visione"
+      },
+      "Labels": {
+        "DisableDeviceDC": "CD Disattivare Congegni",
+        "EffectsDetails": "Effetti",
+        "PerceptionDC": "CD Percezione",
+        "Bypass": "Aggiramento",
+        "Technology": "Tecnologia"
+      },
+      "Bypass": {
+        "HiddenLock": "Serratura nascosta",
+        "HiddenSwitch": "Leva nascosta",
+        "Lock": "Serratura"
+      },
+      "Reset": {
+        "Manual": "Manuale",
+        "Repair": "Riparabile",
+        "Automatic": "Automatico"
+      },
+      "Triggers": {
+        "ElectricEyes": "Occhi Elettrici",
+        "Genetic": "Genetica",
+        "Location": "Posizione",
+        "Proximity": "Prossimità",
+        "Sound": "Sonoro",
+        "Spell": "Incantesimo",
+        "Timed": "A Tempo",
+        "Touch": "Contatto",
+        "Visual": "Visivo"
+      },
+      "Types": {
+        "Magic": "Magica",
+        "Mechanical": "Meccanica"
+      },
+      "Vision": {
+        "ArcaneEye": "Occhio Arcano",
+        "Clairvoyance": "Chiaroveggenza",
+        "TrueSeeing": "Visone del Vero"
+      }
     },
     "Vehicles": {
       "Space": {
@@ -2531,7 +2622,18 @@
       "DrivingSpace": "Spazio di Guida",
       "Crew": "Equipaggio",
       "Decks": "Ponti",
-      "DrivingCheck": "Prova di Guida"
+      "DrivingCheck": "Prova di Guida",
+      "SelectDriver": "Seleziona un Guidatore",
+      "MagicallyHardened": "Trattato Magicamente",
+      "Squares": "Quadretti",
+      "Full": "Pieno",
+      "CurrentSpeed": "Velocità Corrente",
+      "DriverSkill": "Abilità Guidatore",
+      "ACStoppedMotion": "Fermo",
+      "CMDStoppedMotion": "DMC (Fermo)",
+      "Cargo": "Carico",
+      "Passengers": "Occupanti",
+      "Metal": "Metallo"
     },
     "NaturalArmor": "Armatura Naturale",
     "Copy": "Copia",
@@ -2718,7 +2820,14 @@
       "CriticalConfirmHint": "Se disabilitato, i tiri di conferma dei critici vengono sostituiti dalla visualizzazione della CD di Difesa, per l'Armatura come regola opzionale della RD.",
       "DragRulerUseElevationName": "Utilizzare l'elevazione per determinare il tipo di movimento",
       "OverlandMetricExact": "Esatto (spagnolo)",
-      "DragRulerRun": "correre"
+      "DragRulerRun": "correre",
+      "HealthDisplay": {
+        "Hint": "Livello minimo di autorizzazione necessario per visualizzare i simboli fluttuanti relativi alla salute (punti ferita, danni alle abilità, livelli negativi, ecc.) sui token.",
+        "Label": "Permesso Salute Fluttuante",
+        "AnyPermission": "Qualsiasi, Trasparenza Piena"
+      },
+      "DualHealDefault": "Doppia Cura per impostazione predefinita",
+      "DualHealDefaultHint": "Cura sia i punti ferita che i danni non letali quando si curano i punti ferita, come da regola per cui la magia e le abilità curano entrambi quando vengono curati i punti ferita normali (e pertanto il riposo non è influenzato)."
     },
     "ChargeCostFormula": "Formula Costo Carica",
     "RechargeFormulaHint": "La ricarica imposta le cariche correnti sul risultato della formula. Per la ricarica relativa, usa il valore della carica corrente <code>@item.uses.value</code> come parte della formula.",
@@ -3085,6 +3194,10 @@
         "Title": "Dividi elemento: {name}",
         "Keep": "Mantieni",
         "Split": "Dividi"
+      },
+      "VehicleSave": {
+        "Message": "Seleziona il tipo di tiro salvezza da effettuare.",
+        "Title": "Seleziona tiro salvezza"
       }
     },
     "EnrichedText": {
@@ -3121,7 +3234,8 @@
         "Private": "Privato",
         "Self": "Se Stesso",
         "Blind": "Cieco"
-      }
+      },
+      "FocusReference": "Scorri fino al messaggio di riferimento"
     },
     "RecoveredAmmo": "Recuperate {count} munizioni",
     "DifficultyClass": "Classe Difficoltà",
@@ -3132,7 +3246,94 @@
       "Normal": "Normale",
       "Early": "Iniziale"
     },
-    "WoundThreshold": "Soglia di Ferimento"
+    "WoundThreshold": "Soglia di Ferimento",
+    "ActiveFeedback": {
+      "Deltas": {
+        "TempVigor": "{value} Vigore Temp.",
+        "Health": "{value} Punti Ferita",
+        "Nonlethal": "{value} Non letale",
+        "TempHP": "{value} PF Temp.",
+        "Wounds": "{value} Ferite",
+        "Vigor": "{value} Vigore",
+        "AbilityDamage": "{value} Danno {ability}",
+        "AbilityDrain": "{value} Risucchio {ability}",
+        "AbilityPenalty": "{value} Penalità {ability}",
+        "NegativeLevel": "{value} Livelli Negativi"
+      }
+    },
+    "InvalidSpellLevelHint": "Livello incantesimo non valido<br>Viene visualizzato solo a causa degli incantesimi ad esso assegnati.",
+    "UnidentifiedDescription": "Dettagli Superficiali",
+    "IdentifiedDescription": "Proprietà identificate",
+    "DefaultRef": "Default ({value})",
+    "RangeFormat": "Prova {type}",
+    "ConcentationDuration": "concentrazione, fino a {duration}",
+    "ForDuration": "{subject} per {duration}",
+    "Driving": "Guida",
+    "Calendar": {
+      "Label": "Calendario Golarion",
+      "Months": {
+        "1": {
+          "Name": "Abadius"
+        },
+        "2": {
+          "Name": "Calistril"
+        },
+        "4": {
+          "Name": "Gozran"
+        },
+        "5": {
+          "Name": "Desnus"
+        },
+        "6": {
+          "Name": "Sarenith"
+        },
+        "7": {
+          "Name": "Erastus"
+        },
+        "8": {
+          "Name": "Arodus"
+        },
+        "9": {
+          "Name": "Rova"
+        },
+        "10": {
+          "Name": "Lamashan"
+        },
+        "11": {
+          "Name": "Neth"
+        },
+        "12": {
+          "Name": "Kuthona"
+        },
+        "3": {
+          "Name": "Pharast"
+        }
+      },
+      "Days": {
+        "1": {
+          "Name": "Lunadì"
+        },
+        "2": {
+          "Name": "Lavordì"
+        },
+        "3": {
+          "Name": "Prosperodì"
+        },
+        "4": {
+          "Name": "Votodì"
+        },
+        "5": {
+          "Name": "Fuocodì"
+        },
+        "7": {
+          "Name": "Soledì"
+        },
+        "6": {
+          "Name": "Astrodì"
+        }
+      }
+    },
+    "Check": "Prova {type}"
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
