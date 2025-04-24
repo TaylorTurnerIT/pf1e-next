@@ -1361,7 +1361,8 @@
       "ShowPack": "Afficher dans le navigateur de compendium",
       "HidePack": "Masquer dans le navigateur de compendium",
       "ReloadPacks": "Recharger les comp.",
-      "ClearFilters": "Effacer les filtres"
+      "ClearFilters": "Effacer les filtres",
+      "ActiveFilters": "Filtres actifs<br><br>Cliquer pour les réinitialiser"
     },
     "BaseSetup": "Configuration de base",
     "UtilityFunctions": "Fonctions utilitaires",
@@ -3246,7 +3247,71 @@
     },
     "UnidentifiedDescription": "Détails Superficiels",
     "IdentifiedDescription": "Propriétés identifiées",
-    "InvalidSpellLevelHint": "Niveau de sort invalide<br>Affichage forcé par les sorts attribués."
+    "InvalidSpellLevelHint": "Niveau de sort invalide<br>Affichage forcé par les sorts attribués.",
+    "Calendar": {
+      "Label": "Calendrier de Golarion",
+      "Months": {
+        "1": {
+          "Name": "Abadius"
+        },
+        "2": {
+          "Name": "Calistril"
+        },
+        "3": {
+          "Name": "Pharast"
+        },
+        "4": {
+          "Name": "Gozran"
+        },
+        "5": {
+          "Name": "Desnus"
+        },
+        "6": {
+          "Name": "Sarénith"
+        },
+        "7": {
+          "Name": "Érastus"
+        },
+        "8": {
+          "Name": "Arodus"
+        },
+        "9": {
+          "Name": "Rova"
+        },
+        "10": {
+          "Name": "Lamashan"
+        },
+        "11": {
+          "Name": "Neth"
+        },
+        "12": {
+          "Name": "Kuthona"
+        }
+      },
+      "Days": {
+        "1": {
+          "Name": "Lunedi"
+        },
+        "2": {
+          "Name": "Marnedi"
+        },
+        "4": {
+          "Name": "Juredi"
+        },
+        "5": {
+          "Name": "Ventdi"
+        },
+        "6": {
+          "Name": "Astredi"
+        },
+        "7": {
+          "Name": "Solardi"
+        },
+        "3": {
+          "Name": "Mercantdi"
+        }
+      }
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
