@@ -10,6 +10,17 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * Change datamodel
  */
 export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
+  /**
+   * Metadata mimicking Foundry documents
+   *
+   * @internal
+   * @readonly
+   */
+  static metadata = Object.freeze({
+    name: "Change",
+    label: "Change", // TODO: i18n
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -78,7 +89,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @type {string}
    */
   get uuid() {
-    return this.parent.uuid + `.Change.${this.id}`;
+    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
   }
 
   /**

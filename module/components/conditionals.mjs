@@ -10,6 +10,17 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * Conditional modifier bundle.
  */
 export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
+  /**
+   * Metadata mimicking Foundry documents
+   *
+   * @internal
+   * @readonly
+   */
+  static metadata = Object.freeze({
+    name: "Conditional",
+    label: "Conditional", // TODO: i18n
+  });
+
   constructor(data, options) {
     if (options instanceof pf1.components.ItemAction) {
       foundry.utils.logCompatibilityWarning(
@@ -33,6 +44,40 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
       default: new fields.BooleanField({ initial: false }),
       modifiers: new fields.ArrayField(new fields.EmbeddedDataField(ItemConditionalModifier)),
     };
+  }
+
+  /**
+   * Retrieve UUID
+   *
+   * Relies on {@link pf1.component.ItemAction.getEmbeddedDocument | ItemAction#getEmbeddedDocument()} to function with fromUuid() and similar functions.
+   *
+   * @type {string}
+   */
+  get uuid() {
+    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
+  }
+
+  /**
+   * For supporting modifiers in fromUuid()
+   *
+   * Synced with Foundry v12.331
+   *
+   * @param {string} embeddedName
+   * @param {string} id
+   * @param {object} options
+   * @returns {pf1.components.ItemConditionalModifier|undefined}
+   */
+  getEmbeddedDocument(embeddedName, id, options = {}) {
+    let result;
+    switch (embeddedName) {
+      case "Modifier": {
+        result = this.modifiers?.get(id);
+      }
+    }
+
+    if (options.strict) throw new Error(`${embeddedName} id [${id}] does not exist in ${this.uuid}`);
+
+    return result;
   }
 
   _configure(options) {
@@ -168,6 +213,17 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
  */
 export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
   /**
+   * Metadata mimicking Foundry documents
+   *
+   * @internal
+   * @readonly
+   */
+  static metadata = Object.freeze({
+    name: "Modifier",
+    label: "Modifier", // TODO: i18n
+  });
+
+  /**
    * @param {object} data
    * @param {object} options
    */
@@ -197,6 +253,17 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
       critical: new fields.StringField({ initial: undefined }), // Does this target normal or critical confirm? or which kind of damage is this in relation to crits?
     };
+  }
+
+  /**
+   * Retrieve UUID
+   *
+   * Relies on {@link pf1.component.ItemConditional.getEmbeddedDocument | ItemConditional#getEmbeddedDocument()} to function with fromUuid() and similar functions.
+   *
+   * @type {string}
+   */
+  get uuid() {
+    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
   }
 
   static migrateData(source) {

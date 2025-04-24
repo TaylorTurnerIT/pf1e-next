@@ -31,6 +31,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @readonly
    */
   static metadata = Object.freeze({
+    name: "Action",
     label: "PF1.Action",
   });
 
@@ -310,7 +311,30 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {string}
    */
   get uuid() {
-    return this.parent.uuid + `.Action.${this.id}`;
+    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
+  }
+
+  /**
+   * For supporting conditionals in fromUuid()
+   *
+   * Synced with Foundry v12.331
+   *
+   * @param {string} embeddedName
+   * @param {string} id
+   * @param {object} options
+   * @returns {pf1.components.ItemConditional|undefined}
+   */
+  getEmbeddedDocument(embeddedName, id, options = {}) {
+    let result;
+    switch (embeddedName) {
+      case pf1.components.ItemConditional.metadata.name: {
+        result = this.conditionals?.get(id);
+      }
+    }
+
+    if (options.strict) throw new Error(`${embeddedName} id [${id}] does not exist in ${this.uuid}`);
+
+    return result;
   }
 
   /**
