@@ -1381,7 +1381,8 @@
       "HidePack": "Verstecke in Kompendium-Browser",
       "HiddenPack": "Paket versteckt in Kompendium-Browser",
       "ClearFilters": "Filter löschen",
-      "ReloadPacks": "Pakete neu laden"
+      "ReloadPacks": "Pakete neu laden",
+      "ActiveFilters": "Aktive Filter<br><br>Klicken zum Entfernen"
     },
     "RechargeFormula": "Aufladungsformel",
     "Troubleshooter": {
@@ -2398,8 +2399,8 @@
         "MaxPortraitSize": "Maximale Portraitgröße",
         "Disable": "Tooltips ausschalten"
       },
-      "CriticalConfirm": "Bestätigungswurf",
-      "CriticalConfirmHint": "Wenn deaktiviert, dann wird der Bestätigungswurf durch das Zeigen des Verteigung-SG ersetzt, um Rüstung als SR als optinale Regel zu nutzen.",
+      "CriticalConfirm": "Kritische Bestätigungswurfe",
+      "CriticalConfirmHint": "Wenn deaktiviert, wird der Bestätigungswurf für kritische Treffer durch die Anzeige des Verteidigung-SG ersetzt, um Rüstung als SR als optionale Regel zu nutzen.",
       "Cybertech": "Kybernetik",
       "CybertechHint": "Aktiviere kybernetische Fertigkeiten, wie zum Beispiel das Anzeigen von Implantatskapazitäten, sogar ohne installierte Kybernetik.",
       "Experience": {
@@ -3471,7 +3472,71 @@
     "UnidentifiedDescription": "Oberflächliche Details",
     "IdentifiedDescription": "Identifizierte Eigenschaften",
     "WoundThreshold": "Verletzungsstufen",
-    "InvalidSpellLevelHint": "Ungültige Zauberstufe<br>Wird nur angezeigt, weil ihr Zauber zugewiesen wurden."
+    "InvalidSpellLevelHint": "Ungültige Zauberstufe<br>Wird nur angezeigt, weil ihr Zauber zugewiesen wurden.",
+    "Calendar": {
+      "Months": {
+        "1": {
+          "Name": "Abadius"
+        },
+        "2": {
+          "Name": "Calistril"
+        },
+        "3": {
+          "Name": "Pharast"
+        },
+        "4": {
+          "Name": "Gozran"
+        },
+        "5": {
+          "Name": "Desnus"
+        },
+        "6": {
+          "Name": "Sarenith"
+        },
+        "8": {
+          "Name": "Arodus"
+        },
+        "9": {
+          "Name": "Rova"
+        },
+        "10": {
+          "Name": "Lamaschan"
+        },
+        "12": {
+          "Name": "Kuthona"
+        },
+        "7": {
+          "Name": "Erastus"
+        },
+        "11": {
+          "Name": "Neth"
+        }
+      },
+      "Days": {
+        "2": {
+          "Name": "Mühtag"
+        },
+        "3": {
+          "Name": "Wohltag"
+        },
+        "4": {
+          "Name": "Schwurtag"
+        },
+        "5": {
+          "Name": "Feuertag"
+        },
+        "6": {
+          "Name": "Sterntag"
+        },
+        "7": {
+          "Name": "Sonntag"
+        },
+        "1": {
+          "Name": "Mondtag"
+        }
+      },
+      "Label": "Golarischer Kalender"
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Dämmersicht",
