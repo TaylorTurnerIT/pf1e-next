@@ -618,7 +618,7 @@
       "Single": "Aura",
       "Plural": "Auras",
       "Strength": {
-        "faint": "Leve",
+        "faint": "Débil",
         "moderate": "Moderada",
         "strong": "Fuerte",
         "overwhelming": "Abrumadora"
@@ -1399,7 +1399,7 @@
     "UsesAmmo": "Usa munución",
     "BaseTypes": {
       "Label": "Tipos de equipamiento base",
-      "Description": "Para habilidades que funcionan en tipos específicos, como Enfoque de arma."
+      "Description": "Para las características que funcionan en un tipo específico, como la Soltura con un arma o la competencia específica con un arma (como la competencia con armas exóticas), o cuando el nombre del artículo se desvía de su base.<p>Por ejemplo, la Espada del destino tiene el tipo base de Daga."
     },
     "WeaponGroups": "Grupos de Armas",
     "SplitItem": "Artículo dividido",
@@ -1450,7 +1450,8 @@
       "HidePack": "Ocultar en navegadores de compendio",
       "ShowPack": "Mostrar en navegadores de compendio",
       "ClearFilters": "Restaurar filtros",
-      "ReloadPacks": "Recargar comp."
+      "ReloadPacks": "Recargar comp.",
+      "ActiveFilters": "Filtros activos<br><br>Click para limpiar"
     },
     "CompendiumBrowserTitle": "Navegadores de Compendio: {type}",
     "FilterBooleanOperatorHint": "Cambie entre requerir que un elemento coincida con todos los filtros o con uno solo.",
@@ -2272,7 +2273,7 @@
       "enc": "Encantamiento",
       "evo": "Evocación",
       "ill": "Ilusión",
-      "nec": "Necromancia",
+      "nec": "Nigromancia",
       "tra": "Transmutación",
       "uni": "Universal"
     },
@@ -2835,7 +2836,8 @@
         "Private": "Privado",
         "Self": "Personal",
         "Blind": "Oculta"
-      }
+      },
+      "FocusReference": "Desplazarse al mensaje referenciado"
     },
     "SETTINGS": {
       "DiagonalRule": {
