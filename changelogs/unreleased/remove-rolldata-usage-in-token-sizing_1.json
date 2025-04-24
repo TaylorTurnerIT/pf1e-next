@@ -1,5 +1,0 @@
-{
-  "message": "`ActorPF#getTokenDocument()` no longer incorrectly queries roll data for data adjustments.",
-  "type": "API",
-  "issue": ""
-}

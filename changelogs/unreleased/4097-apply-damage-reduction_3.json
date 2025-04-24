@@ -1,5 +1,0 @@
-{
-  "message": "`ActorPF#applyDamage()` no longer incorrectly returns `undefined` under certain circumstances.",
-  "type": "API",
-  "issue": ""
-}

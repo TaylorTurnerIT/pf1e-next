@@ -1,5 +1,0 @@
-{
-  "message": "`@Damage` & `@Heal` text enrichers now support Wounds & Vigor fully via `wounds` option.",
-  "type": "Changelog",
-  "issue": ""
-}

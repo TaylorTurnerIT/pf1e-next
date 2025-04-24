@@ -1,5 +1,0 @@
-{
-  "message": "Some compendium browser filters now default to _Any_ instead of _All_ (e.g. spell level & class choice).",
-  "type": "Changelog",
-  "issue": "4085"
-}

@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `ItemAction#critRange` can now return `null` if critical threat range is disabled, instead of incorrectly returning `20`.",
-  "type": "API",
-  "issue": ""
-}

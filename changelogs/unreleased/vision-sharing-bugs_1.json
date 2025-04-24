@@ -1,5 +1,0 @@
-{
-  "message": "Vision Sharing permissions could be recorded and parsed incorrectly, potentially causing tokens to become visible to unintended players.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

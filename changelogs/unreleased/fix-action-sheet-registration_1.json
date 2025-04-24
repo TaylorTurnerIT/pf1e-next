@@ -1,5 +1,0 @@
-{
-  "message": "Action sheet registration for re-rendering was incorrect and could cause them to lose re-rendering ability and to cause minor memory leak.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

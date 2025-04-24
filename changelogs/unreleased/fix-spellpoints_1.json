@@ -1,5 +1,0 @@
-{
-  "message": "Action spell points cost override was not saveable. Migration as such also removed the per-action cost override.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

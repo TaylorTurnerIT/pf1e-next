@@ -1,5 +1,0 @@
-{
-  "message": "Fixed Token creation failing to apply character size correctly in some exotic cases.",
-  "type": "API",
-  "issue": ""
-}

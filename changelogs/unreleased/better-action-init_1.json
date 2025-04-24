@@ -1,5 +1,0 @@
-{
-  "message": "New actions now more reliably default to inheriting ammo cost and ammo type, instead of enforcing no ammo type and cost of `1`.",
-  "type": "Changelog",
-  "issue": ""
-}

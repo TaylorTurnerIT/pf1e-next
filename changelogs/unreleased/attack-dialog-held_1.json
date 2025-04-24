@@ -1,5 +1,0 @@
-{
-  "message": "Attack dialog did not handle ability damage held option correctly, notably failing with thrown weapons and auto-selecting `×.5`.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

@@ -1,5 +1,0 @@
-{
-  "message": "Added `ItemChange#subTarget` and `ItemChange#modifier` as proper deprecation handlers for old data access.",
-  "type": "API",
-  "issue": ""
-}

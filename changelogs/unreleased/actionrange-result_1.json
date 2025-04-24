@@ -1,5 +1,0 @@
-{
-  "message": "Combat tab ranges could display wrong results, for example `1 mile` could appear as `5280 mi`.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

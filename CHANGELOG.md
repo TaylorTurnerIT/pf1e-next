@@ -1,5 +1,109 @@
 # Changelog
 
+## 11.4 - 2025-4-24
+
+### Bug Fixes
+
+- Haste and Rapid Shot were "incorrectly" placed at the end of the attacks instead of after the first. ([4055](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4055))
+- Attack Dialog did not correctly track used ammo, causing it to allow selecting ammo even when there wasn't enough of it.
+- Toggling haste, rapid shot and manyshot in attack dialog multiple times could cause ammo to become unavailable. ([4063](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4063))
+- Attack dialog did not correctly account for abundant ammunition.
+- Attack dialog did not correctly account for non-default ammo cost for ammo availability.
+- Default damage ability choice was not applied correctly to damage. ([4081](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4081))
+- Default damage ability score on actions displayed invalid defaults in some cases (e.g. ranged attacks would default to _Dex_). ([4081](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4081))
+- Apply damage dialog reduce by field for all targets was applied twice. ([4097](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4097))
+- ACP & MaxDex did not have any effect on non-armor/shield items. ([4125](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4125))
+- Action misfire override could not be defined.
+- Combat tab ranges could display wrong results, for example `1 mile` could appear as `5280 mi`.
+- Many die rolls were incorrectly force labeled as "Check" if they had no other label.
+- Attack dialog did not handle ability damage held option correctly, notably failing with thrown weapons and auto-selecting `×.5`.
+- Pure ranged actions (e.g. bow attacks) incorrectly allowed held option for damage ability multiplier.
+- `/d` and `/h` chat command shorthand parsing was overeager, blocking modules providing any other commands starting with the letters.
+- Single use physical items incorrectly displayed remaining quantity as charges.
+- Clearing critical threat range did not disable critical hits.
+- Display card option could display some information (such as DC) incorrectly.
+- Action limited uses failed to display resolved max uses and max formula field lacked a label.
+- Action sheet registration for re-rendering was incorrect and could cause them to lose re-rendering ability and to cause minor memory leak.
+- Apply healing dialog incorrectly displayed and applied DR, ER, and hardness against it.
+- Toggling hardness in apply damage dialog had no effect.
+- Single use items no longer display max charges in action cards or item summaries.
+- _Charge Cost_ conditional modifiers failed to adjust charge cost.
+- Bad conditional formula could make actor sheets inaccessible.
+- Custom currency rates did not allow inputting more than two decimals on item sheet even if the rates demanded higher precision.
+- Drag & drop was no longer functional in various dialogs.
+- Entering item price or other potentially relative input values as fraction without preceding zero would incorrectly reset the value to zero.
+- Armor & Shield hardness and hit points were not automatically adjusted with enhancement bonus.
+- Items with infinite max charges were displayed incorrectly in some circumstances.
+- Chat card reach display had doubled Range label.
+- Script Call visibility toggle was not visible anymore.
+- Secondary natural attacks displayed ability score bonus to damage incorrectly in combat tab tooltip.
+- Spellbook known/available slots were still incorrect in some cases, especially with prepared caster cantrips.
+- Actor preparation could fail if spell had invalid spellbook assigned.
+- Action spell points cost override was not saveable. Migration as such also removed the per-action cost override.
+- Changes targeting thrown attack rolls did nothing.
+- Actor trait selectors could misbehave with custom choices present in items.
+- Full-round action activation can now once again define how many.
+- Migration did not allow save description to mention the effect being harmless.
+- Point buy calculator had some of its text barely readable in light mode.
+- Custom material override could not be set on actions.
+- Attempting to close action summary in item sheet would simply open yet another one.
+- _Disable LLV_ option in light sources had no effect. ([4065](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4065))
+- Basic rolls would remove their numeric results entirely with roll obfuscation enabled.
+- D20 rolls with flavor attached could be incorrectly detected as manipulated rolls.
+- Vision Sharing permissions could be recorded and parsed incorrectly, potentially causing tokens to become visible to unintended players.
+
+### Changelog
+
+- Added basic token ruler implementation. ([3700](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3700))
+- Added Golarian calendar configuration. ([3870](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3870))
+- Added new filter in CompendiumBrowser to search by Source. ([3929](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3929))
+- Attack dialog ammo selection now has more info on currently selected ammo, already used ammo, and abundant ammo is identified.
+- Attack dialog now auto-refreshes when available ammo choices change.
+- Some compendium browser filters now default to _Any_ instead of _All_ (e.g. spell level & class choice). ([4085](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4085))
+- Clicking a filter count in compendium browser now resets that filter. ([4090](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4090))
+- Reduce by field for all targets is now shown only if applying damage to multiple targets.
+- Action card header now uses action image instead of item image. ([4126](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4126))
+- Added simple icons to settings tab buttons and apps for potentially quicker recognition.
+- New actions now more reliably default to inheriting ammo cost and ammo type, instead of enforcing no ammo type and cost of `1`.
+- Apply damage dialog now more clearly distinguishes reduction choices.
+- In-game documentation had outdated ternary examples replaced with new format and the behaviour of logic fuctions better explained.
+- Nameless conditionals are no longer ignored by action use, but they are displayed as _Undefined_ in action card tags.
+- `@Damage` & `@Heal` text enrichers now support Wounds & Vigor fully via `wounds` option.
+- Action unused data cleanup improved.
+- Improved input interactibility feedback, especially with checkboxes.
+- Several action sheet fields are now hidden or disabled if they're not relevant to the overall configuration, others have their inputs limited to appropriate values.
+- Trade goods in inventory tab now display value column once more.
+- Chat message popouts now have titles in cases of item & action cards.
+
+### Compendium
+
+- Added _Curse_ tag to oracle curses. ([4083](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4083))
+- Removed incorrect effect note and source references from nanite hypoguns.
+- Added missing damage to _Phantasmal Killer_ and _Hellfire Ray_ spells. ([4076](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4076), [4073](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4073))
+- Added buff for the _Fly_ spell.
+- Added buffs for _Invisibility_ and _Greater Invisibility_.
+- Added _Quick Stow_ feat from `pf-content` module.
+- _Shifter_'s _Defensive Instinct_ had incorrect formulas for its AC&CMD benefits. ([4062](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4062))
+- Added penalty to _Composite Bows_ when _Strength_ requirement is not met.
+- Invalid formulas in _Burn Corruption_, _Healing_ Hex, _Sunlight Bomb_, _Conjure Deadfall_, and _Pinecone Bomb_ were corrected.
+- Improvements and corrections to _Nuclear Resonator_ tech item. ([4093](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4093))
+- Light source ranges now account for metric system if in use.
+- Replaced default magic swirl icons on all non-universalist spells with ones reflecting their schools. ([4084](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4084))
+- Critical threat information corrected for several items.
+
+### API
+
+- Compendium browser filters can now define their initial boolean filter state instead of always defaulting to _All_. ([4085](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4085))
+- `ActorPF#applyDamage()` no longer incorrectly returns `undefined` under certain circumstances.
+- `pf1.utils.calculateRange()` no longer gives invalid results for certain range units (e.g. mile).
+- Added `ItemChange#subTarget` and `ItemChange#modifier` as proper deprecation handlers for old data access.
+- ⚠️ `ItemAction#critRange` can now return `null` if critical threat range is disabled, instead of incorrectly returning `20`.
+- Overriding carry capacity calculations no longer displays old totals for above head, off ground and drag & push.
+- `pf1GetChangeFlat` hook's actor parameter once again provides the actor.
+- Action use options now include support for _flanking_, _high ground_, _charge_ and _point-blank shot_.
+- `ActorPF#getTokenDocument()` no longer incorrectly queries roll data for data adjustments.
+- Fixed Token creation failing to apply character size correctly in some exotic cases.
+
 ## 11.3 - 2025-3-10
 
 ### Bug Fixes

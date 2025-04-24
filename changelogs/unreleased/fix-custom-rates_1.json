@@ -1,5 +1,0 @@
-{
-  "message": "Custom currency rates did not allow inputting more than two decimals on item sheet even if the rates demanded higher precision.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

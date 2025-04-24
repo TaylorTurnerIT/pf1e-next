@@ -1,5 +1,0 @@
-{
-  "message": "`pf1.utils.calculateRange()` no longer gives invalid results for certain range units (e.g. mile).",
-  "type": "API",
-  "issue": ""
-}

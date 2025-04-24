@@ -1,5 +1,0 @@
-{
-  "message": "Spellbook known/available slots were still incorrect in some cases, especially with prepared caster cantrips.",
-  "type": "Bug Fixes",
-  "issue": ""
-}
