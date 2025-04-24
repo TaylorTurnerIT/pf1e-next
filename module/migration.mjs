@@ -3197,7 +3197,7 @@ function _migrateActorFlags(actorData, updateData) {
   }
 
   // Cleanup vision sharing
-  // Added with PF1 vNEXT
+  // Added with PF1 v11.4
   if (flags.visionSharing) {
     let noDefault = false,
       noUsers = false;

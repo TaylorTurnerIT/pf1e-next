@@ -56,16 +56,16 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
   get subTarget() {
     foundry.utils.logCompatibilityWarning("ItemChange#subTarget is deprecated in favor of ItemChange#target", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11.4",
+      until: "PF1 v12",
     });
     return this.target;
   }
 
   get modifier() {
     foundry.utils.logCompatibilityWarning("ItemChange#modifier is deprecated in favor of ItemChange#type", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v11.4",
+      until: "PF1 v12",
     });
     return this.type;
   }
