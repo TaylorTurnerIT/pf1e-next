@@ -218,6 +218,7 @@ export class CompendiumBrowser extends Application {
     result.__uuid = pack.getUuid(entry._id);
     // Prepare `__name` field for fuzzy search optimisation
     result.__name = fuzzysort.prepare(entry.name.normalize("NFKD"));
+
     return result;
   }
 

@@ -15,6 +15,7 @@ export class SpellBrowser extends CompendiumBrowser {
     spellFilter.SpellLearnedBySubdomainFilter,
     spellFilter.SpellLearnedByBloodlineFilter,
     spellFilter.SpellLevelFilter,
+    commonFilters.SourceFilter,
     commonFilters.TagFilter,
   ];
   /** @override */

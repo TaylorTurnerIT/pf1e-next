@@ -13,6 +13,7 @@ export class ClassBrowser extends CompendiumBrowser {
     classFilters.ClassFortitudeFilter,
     classFilters.ClassReflexFilter,
     classFilters.ClassWillFilter,
+    commonFilters.SourceFilter,
     commonFilters.TagFilter,
   ];
 }

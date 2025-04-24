@@ -18,6 +18,7 @@ export class ItemBrowser extends CompendiumBrowser {
     itemFilters.MiscItemTypeFilter,
     itemFilters.ItemPriceFilter,
     itemFilters.ItemCasterLevelFilter,
+    commonFilters.SourceFilter,
     commonFilters.TagFilter,
   ];
 

@@ -8,6 +8,7 @@ export class RaceBrowser extends CompendiumBrowser {
     commonFilters.PackFilter,
     raceFilters.CreatureTypeFilter,
     raceFilters.CreatureSubTypeFilter,
+    commonFilters.SourceFilter,
     commonFilters.TagFilter,
   ];
 }

@@ -1,0 +1,5 @@
+{
+  "message": "Added new filter in CompendiumBrowser to search by Source.",
+  "type": "Changelog",
+  "issue": "3929"
+}

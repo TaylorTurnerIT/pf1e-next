@@ -5,5 +5,10 @@ import * as buffFilters from "./filters/buff.mjs";
 export class BuffBrowser extends CompendiumBrowser {
   static documentName = "Item";
   static typeName = "PF1.Buffs";
-  static filterClasses = [commonFilters.PackFilter, buffFilters.BuffTypeFilter, commonFilters.TagFilter];
+  static filterClasses = [
+    commonFilters.PackFilter,
+    buffFilters.BuffTypeFilter,
+    commonFilters.SourceFilter,
+    commonFilters.TagFilter,
+  ];
 }

@@ -8,6 +8,7 @@ export class FeatBrowser extends CompendiumBrowser {
     commonFilters.PackFilter,
     featFilter.FeatTypeFilter,
     featFilter.FeatClassFilter,
+    commonFilters.SourceFilter,
     commonFilters.TagFilter,
   ];
 }
