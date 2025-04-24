@@ -2167,7 +2167,7 @@ export class ItemSheetPF extends ItemSheet {
 
     // Toggle summary
     if (li.classList.contains("expanded")) {
-      const summary = li.querySelector(".item-summary");
+      const summary = li.querySelector(".action-summary");
       $(summary).slideUp(200, () => summary.remove());
     } else {
       const templateData = {
