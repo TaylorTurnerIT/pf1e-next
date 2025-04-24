@@ -166,4 +166,16 @@
   .colspan-2 {
     grid-column: span 2;
   }
+
+  &.v13 {
+    button {
+      color: var(--color-text-primary);
+
+      border: 1px solid var(--button-border-color); // Undo .pf1 button styling making this look weird
+
+      &::after {
+        background: unset; // Weirdness in Foundry stylings
+      }
+    }
+  }
 }

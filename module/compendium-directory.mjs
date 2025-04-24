@@ -37,6 +37,7 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
     element = html.querySelector("footer.directory-footer");
   }
   element.classList.add("pf1", "action-buttons");
+  if (game.release.generation >= 13) element.classList.add("v13");
 
   for (const [category, info] of Object.entries(buttons)) {
     const button = document.createElement("button");
