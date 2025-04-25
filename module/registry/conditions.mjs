@@ -78,6 +78,7 @@ export class Condition extends RegistryEntry {
       showInAction: new fields.BooleanField({ required: false, initial: true }),
       showInBuffsTab: new fields.BooleanField({ required: false, initial: true }),
       hud: new fields.EmbeddedDataField(StatusHudModel),
+      statuses: new fields.SetField(new fields.StringField()), // Secondary statuses
     };
   }
 
@@ -267,6 +268,7 @@ export class Conditions extends Registry {
     {
       _id: "disabled",
       aliases: ["disable", "disabling"],
+      statuses: ["staggered"],
       name: "PF1.Condition.disabled",
       texture: "systems/pf1/icons/conditions/disabled.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.dtHHibCiKZzdjyvp",
@@ -547,6 +549,7 @@ export class Conditions extends Registry {
     {
       _id: "paralyzed",
       aliases: ["paralyze", "paralyzing"],
+      statuses: ["helpless"], // Secondary statuses
       name: "PF1.Condition.paralyzed",
       texture: "systems/pf1/icons/conditions/paralyzed.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.24p2Koq4FFCLDKnj",
@@ -571,6 +574,7 @@ export class Conditions extends Registry {
     {
       _id: "petrified",
       aliases: ["petrify", "petrifying"],
+      statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.petrified",
       texture: "systems/pf1/icons/conditions/petrified.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ayGQWwbrhAc99pkH",
@@ -720,6 +724,7 @@ export class Conditions extends Registry {
     {
       _id: "sleep",
       aliases: ["sleeping"],
+      statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.sleep",
       texture: "icons/svg/sleep.svg",
       journal: null,
@@ -817,6 +822,7 @@ export class Conditions extends Registry {
     {
       _id: "unconscious",
       name: "PF1.Condition.unconscious",
+      statuses: ["helpless"], // Secondary statuses
       texture: "systems/pf1/icons/conditions/unconscious.svg",
       journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.kHwbZ38VHCa1wkUF",
       mechanics: {

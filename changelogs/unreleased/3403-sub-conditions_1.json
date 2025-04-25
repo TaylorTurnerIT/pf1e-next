@@ -1,0 +1,5 @@
+{
+  "message": "Added basic support for secondary conditions, e.g. paralyzed and sleep making you helpless.",
+  "type": "Changelog",
+  "issue": "3403"
+}

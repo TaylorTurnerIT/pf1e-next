@@ -3620,8 +3620,8 @@ export class ActorPF extends ActorBasePF {
     const immunities = this.getConditionImmunities();
 
     for (const [conditionId, value] of Object.entries(conditions)) {
-      const currentCondition = pf1.registry.conditions.get(conditionId);
-      if (currentCondition === undefined) {
+      const condition = pf1.registry.conditions.get(conditionId);
+      if (!condition) {
         console.error("Unrecognized condition:", conditionId);
         delete conditions[conditionId];
         continue;
@@ -3646,9 +3646,13 @@ export class ActorPF extends ActorBasePF {
               },
             },
             statuses: [conditionId],
-            name: currentCondition.name,
-            img: currentCondition.texture,
+            name: condition.name,
+            img: condition.texture,
           };
+
+          if (condition.statuses?.size) {
+            aeData.statuses.push(...condition.statuses);
+          }
 
           // Special boolean for easy overlay
           if (value?.overlay) {
