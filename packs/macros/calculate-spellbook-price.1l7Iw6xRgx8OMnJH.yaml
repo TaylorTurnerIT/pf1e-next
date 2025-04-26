@@ -5,7 +5,7 @@ _stats:
 command: >-
   /**
    * Calculate Spellbook Total Value
-   * 
+   *
    * If token is selected, allows pulling spell distribution from one of their spellbooks instead.
    */
 
@@ -156,7 +156,6 @@ command: >-
     content: hbsPartial(templateData),
     render: (event, html) => html.querySelector("form").addEventListener("change", ev => _onChange(ev, html)),
     close: () => null,
-    rejectClose: false,
     buttons: [{
       label: game.i18n.localize("Close"),
       action: "nah",

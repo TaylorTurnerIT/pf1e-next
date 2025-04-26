@@ -791,7 +791,6 @@ export class ItemSpellPF extends ItemPF {
       itemData,
       buttons,
       close: () => null,
-      rejectClose: false,
     });
   }
 

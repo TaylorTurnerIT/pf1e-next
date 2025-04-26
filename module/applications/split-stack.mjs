@@ -105,7 +105,6 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
         });
       },
       close: () => null,
-      rejectClose: false,
     };
 
     return super.wait(foundry.utils.mergeObject(options, dialogOptions));

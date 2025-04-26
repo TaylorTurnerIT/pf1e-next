@@ -221,7 +221,6 @@ export class CombatPF extends Combat {
       close: () => null,
       classes: ["pf1-v2", "roll-prompt", "roll-initiative"],
       subject: { core: "init" },
-      rejectClose: false,
     });
   }
 

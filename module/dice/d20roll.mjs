@@ -371,7 +371,6 @@ export class D20RollPF extends RollPF {
         },
       ],
       close: () => null,
-      rejectClose: false,
       subject: options.subject,
       speaker: options.speaker,
       roll: this,

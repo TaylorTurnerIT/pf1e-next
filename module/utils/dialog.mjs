@@ -117,7 +117,6 @@ export async function getNumber({
       renderCallback?.(event, html);
     },
     close: () => NaN,
-    rejectClose: false,
   };
 
   return foundry.applications.api.DialogV2.wait(foundry.utils.mergeObject(options, dialogOptions));

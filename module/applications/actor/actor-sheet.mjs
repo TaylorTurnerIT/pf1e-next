@@ -3269,7 +3269,6 @@ export class ActorSheetPF extends ActorSheet {
       confirm = await foundry.applications.api.DialogV2.confirm({
         window: { title: game.i18n.format("PF1.DeleteSkillTitle", { name: info.fullName }), icon: "fa-solid fa-trash" },
         content: `<p>${game.i18n.localize("PF1.DeleteSkillConfirmation")}</p>`,
-        rejectClose: false,
         modal: true, // Prevent other interactions until this dialog is resolved,
       });
     }
@@ -3612,7 +3611,6 @@ export class ActorSheetPF extends ActorSheet {
       window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }), icon: "fa-solid fa-trash" },
       classes: ["pf1-v2", "delete-item"],
       content: msg,
-      rejectClose: false,
       modal: true, // Require dialog to be resolved
     });
 

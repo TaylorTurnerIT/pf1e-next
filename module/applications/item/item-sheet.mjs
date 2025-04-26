@@ -2246,7 +2246,6 @@ export class ItemSheetPF extends ItemSheet {
             window: { title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }) },
             classes: ["pf1-v2", "delete-action"],
             content: `<p>${game.i18n.format("PF1.DeleteActionConfirmation", { name: this.item.name })}</p>`,
-            rejectClose: false,
             modal: true, // Require dialog to be resolved
           });
 

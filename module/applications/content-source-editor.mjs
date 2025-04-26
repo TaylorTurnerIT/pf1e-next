@@ -106,7 +106,6 @@ export class ContentSourceEditor extends DocumentSheet {
           const confirm = await foundry.applications.api.DialogV2.confirm({
             window: { title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }) },
             content: game.i18n.format("PF1.ContentSource.DelEntryDesc", { entry: name }),
-            rejectClose: false,
             modal: true, // Wait for user confirm
           });
 
