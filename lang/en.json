@@ -2701,10 +2701,6 @@
               "Label": "Dice So Nice",
               "Info": "Triggers DSN where the system obfuscates roll data and groups rolls by context."
             },
-            "drag-ruler": {
-              "Label": "Drag Ruler",
-              "Info": "Adds speed provider to Drag Ruler."
-            },
             "babele": {
               "Label": "Babele",
               "Info": "Delays pack data preparation so Babele translations are accounted for."
