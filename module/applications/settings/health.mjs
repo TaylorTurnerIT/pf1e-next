@@ -310,9 +310,6 @@ export class HealthConfig extends AbstractSettingsApplication {
       }
     }
 
-    context.settings.pc.label = "PC";
-    context.settings.npc.label = "NPC";
-
     // Prepare tabs
     context.activeTab = this.tabGroups.actor;
     context.tabs = this.tabs?.actor || {};

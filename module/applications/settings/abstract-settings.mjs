@@ -134,7 +134,9 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    */
   _onChangeForm(formConfig, event) {
     const input = event.target.closest("[name]");
+
     this.settings.updateSource({ [input.name]: input.type === "checkbox" ? input.checked : input.value });
+
     this.render({ parts: ["form"] });
   }
 
@@ -149,7 +151,9 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    */
   static async _onFormReset(event) {
     this.settings = new this.options.model();
+
     ui.notifications.info(game.i18n.localize(this.options.phraseKey + ".Reset"));
+
     this.render({ parts: ["form"] });
   }
 
@@ -168,140 +172,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    */
   static async _save(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
+
     await game.settings.set("pf1", this.options.configKey, formData);
-  }
-}
-
-/**
- * A generic application to render a settings modal with a "Player" and a "World" tab.
- *
- * @abstract
- */
-export class AbstractSplitSettingsApplication extends AbstractSettingsApplication {
-  static DEFAULT_OPTIONS = {
-    form: {
-      handler: this._save,
-    },
-    actions: {
-      resetForm: this._onFormReset,
-    },
-  };
-
-  tabGroups = { primary: "player" };
-
-  tabs = {
-    primary: {
-      player: {
-        icon: "fa-solid fa-user",
-        label: "PF1.Application.Settings.Player",
-      },
-      world: {
-        icon: "fa-solid fa-globe",
-        label: "PF1.Application.Settings.World",
-      },
-    },
-  };
-
-  /* -------------------------------------------- */
-
-  /**
-   * @inheritDoc
-   * @internal
-   */
-  _configureRenderOptions(options) {
-    super._configureRenderOptions(options);
-    if (!game.user.isGM) {
-      // If we're not a GM, remove the tabs part
-      options.parts.shift();
-    }
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * @override
-   * @protected
-   * @param {string} partId
-   * @param {ApplicationRenderContext} context
-   */
-  async _preparePartContext(partId, context) {
-    context = await super._preparePartContext(partId, context);
-    if (partId !== "form") return context;
-
-    delete context.settings;
-    delete context.model;
-    delete context.fields;
-
-    Object.assign(context, {
-      player: this.playerSettings,
-      playerModel: this.options.playerModel,
-      playerSchema: this.options.playerModel.defineSchema(),
-      world: this.worldSettings,
-      worldModel: this.options.worldModel,
-      worldSchema: this.options.worldModel.defineSchema(),
-      isGM: game.user.isGM,
-    });
-
-    return context;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * @override
-   * @protected
-   */
-  async _prepareContext(options) {
-    if (!this.settings) {
-      const playerSettings = game.settings.get("pf1", this.options.configKey);
-      this.playerSettings = new this.options.playerModel(playerSettings.toObject());
-      if (game.user.isGM) {
-        const worldSettings = game.settings.get("pf1", this.options.worldConfigKey);
-        this.worldSettings = new this.options.worldModel(worldSettings.toObject());
-      }
-      this.settings = true;
-    }
-
-    return super._prepareContext(options);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * The event handler that is fired when the form is reset to its original values
-   *
-   * @internal
-   * @param {Event} event - The triggering event
-   * @returns {Promise<void>}
-   */
-  async _onFormReset(event) {
-    this.playerSettings = new this.options.playerModel();
-    if (game.user.isGM) {
-      this.worldSettings = new this.options.worldModel();
-    }
-    ui.notifications.info(game.i18n.localize(this.options.phraseKey + ".Reset"));
-    this.render({ parts: ["form"] });
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Update the game settings with the new configuration
-   *
-   * @internal
-   * @this {ActorRestDialog}
-   * @param {SubmitEvent} event                                     The originating form submission event
-   * @param {HTMLFormElement} form                                  The form element that was submitted
-   * @param {FormDataExtended} formData                             Processed data for the submitted form
-   * @param {Partial<ActorRestOptions>} formData.object             The form data in object form
-   * @returns {Promise<void>}
-   */
-  static async _save(event, form, formData) {
-    formData = foundry.utils.expandObject(formData.object);
-
-    await game.settings.set("pf1", this.options.configKey, formData.player);
-    if (game.user.isGM) {
-      await game.settings.set("pf1", this.options.worldConfigKey, formData.world);
-    }
   }
 }
