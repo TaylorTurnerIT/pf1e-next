@@ -71,4 +71,15 @@ export class ActorSelector extends AbstractDocumentSelector {
       },
     ];
   }
+
+  /** @inheritDoc */
+  _resolveResult() {
+    let result = this.selected;
+
+    if (this.selected && this.options.document) {
+      result = this.options.actors.find((i) => i.id === result);
+    }
+
+    this.resolve?.(result || null);
+  }
 }

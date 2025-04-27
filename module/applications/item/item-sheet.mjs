@@ -2584,9 +2584,9 @@ export class ItemSheetPF extends ItemSheet {
     };
 
     const item = await pf1.utils.dialog.getItem(options);
-    if (item === null) return;
+    if (!item) return;
 
-    this.item.update({ [name]: item });
+    this.item.update({ [name]: item.id });
   }
 
   /**

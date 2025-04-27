@@ -4382,11 +4382,8 @@ export class ActorSheetPF extends ActorSheet {
             if (cls) options.selected = cls.id;
           }
 
-          const clsId = await pf1.utils.dialog.getItem(options);
-          if (clsId) {
-            const cls = this.actor.items.get(clsId);
-            itemData.system.class = cls.system.tag;
-          }
+          const cls = await pf1.utils.dialog.getItem(options);
+          if (cls) itemData.system.class = cls.system.tag;
           // TODO: Cancel if dialog was closed or no class was selected?
         }
       }

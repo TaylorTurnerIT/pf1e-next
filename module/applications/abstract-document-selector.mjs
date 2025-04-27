@@ -14,7 +14,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: AbstractDocumentSelector._submit,
+      handler: this._onSubmit,
       submitOnClose: false,
       submitOnChange: true,
       closeOnSubmit: false,
@@ -223,9 +223,27 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    *
    * @private
    */
-  static _submit() {
-    this.resolve?.(this.selected);
+  static _onSubmit() {
+    this._resolveResult();
+
     this.close();
+  }
+
+  /**
+   * Handle promise resolution.
+   *
+   * @abstract
+   * @protected
+   */
+  _resolveResult() {
+    this.resolve?.(this.selected || null);
+  }
+
+  _onClose(options) {
+    super._onClose(options);
+
+    // Ensure promise is resolved.
+    this.resolve?.(null);
   }
 
   /* -------------------------------------------- */

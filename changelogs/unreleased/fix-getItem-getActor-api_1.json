@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.utils.dialog.getItem()` now returns item document as the documentation says instead of the ID.",
+  "type": "API",
+  "issue": ""
+}

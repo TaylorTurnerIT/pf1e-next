@@ -17,4 +17,8 @@ interface ActorSelectorOptions {
    * @defaultValue `CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED`
    */
   ownership: string | number;
+  /**
+   * Retrieve document instead of ID if true.
+   */
+  document: boolean;
 }
