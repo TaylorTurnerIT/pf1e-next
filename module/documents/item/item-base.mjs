@@ -35,11 +35,56 @@ export class ItemBasePF extends Item {
    *
    * Synchronized with Foundry VTT v12.331
    */
-  static async createDialog(data = {}, { parent = null, pack = null, types, ...options } = {}) {
-    // Transform AppV1 position to AppV2
-    const { width, left, top } = options;
-    const position = { width, left, top };
-    return pf1.applications.item.CreateDialog.waitPrompt({ data, parent, pack, types, position, options });
+  static async createDialog(
+    data = {},
+    createOptions = {},
+    { folders, types, template, context, renderOptions, ...dialogOptions } = {}
+  ) {
+    // Copy of Foundry's deprecation code
+    const applicationOptions = {
+      top: "position",
+      left: "position",
+      width: "position",
+      height: "position",
+      scale: "position",
+      zIndex: "position",
+      title: "window",
+      id: "",
+      classes: "",
+      jQuery: "",
+    };
+
+    for (const [k, v] of Object.entries(createOptions)) {
+      if (k in applicationOptions) {
+        if (game.release.generation >= 13) {
+          foundry.utils.logCompatibilityWarning(
+            "The ClientDocument.createDialog signature has changed. " +
+              "It now accepts database operation options in its second parameter, " +
+              "and options for DialogV2.prompt in its third parameter.",
+            { since: 13, until: 15, once: true }
+          );
+        }
+        const dialogOption = applicationOptions[k];
+        if (dialogOption) foundry.utils.setProperty(dialogOptions, `${dialogOption}.${k}`, v);
+        else dialogOptions[k] = v;
+        delete createOptions[k];
+      }
+    }
+
+    // Build new options
+    template ??= "systems/pf1/templates/widgets/item-create.hbs"; // Not actually used yet
+
+    dialogOptions = {
+      data,
+      folders,
+      context, // Not used yet
+      types,
+      template,
+      ...dialogOptions,
+      createOptions,
+    };
+
+    return pf1.applications.item.CreateDialog.waitPrompt(dialogOptions, renderOptions);
   }
 
   /**

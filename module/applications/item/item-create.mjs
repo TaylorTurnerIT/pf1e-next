@@ -6,24 +6,39 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Derivate of Foundry's Item.createDialog() functionality.
  */
 export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @type {object} - Creation data */
+  object;
+
   /**
-   * @param {object} [options.data] - Initial item data
    * @param {object} [options] - Optional configuration
+   * @param {object} [options.creationData] - Initial item data
+   * @param {object} [options.createOptions] - Context data to create
    * @param {Function} [options.resolve] - Resolve callback
-   * @param {*} [options.pack=null] - Pack reference given to Item.create()
-   * @param {*} [options.parent=null] - Parent reference given to Item.create()
    * @param {object} [options.options] - FormApplication options
    * @param {Array<string>} options.types - Array of types to limit the choices to.
    */
-  constructor({ data = {}, resolve, ...options } = {}) {
+  constructor({ creationData = {}, resolve, ...options } = {}) {
+    options.createOptions ??= {};
+
+    const moved = ["pack", "parent"];
+    for (const key of moved) {
+      if (key in options) {
+        foundry.utils.logCompatibilityWarning(
+          "ItemCreateDialog parent and pack are now in options.createOptions instead of options directly.",
+          { since: "PF1 vNEXT", until: "PF1 vNEXT+1", once: true }
+        );
+        options.createOptions[key] = options[key];
+      }
+    }
+
     if (options.types) options.types = new Set(options.types);
 
     super(options);
 
     this.resolve = resolve;
-    this.object = data;
+    this.object = creationData;
 
-    this._updateCreationData(data);
+    this._updateCreationData(creationData);
   }
 
   /** @override */
@@ -38,7 +53,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     const type = formData.type;
     const subType = formData.system?.subType;
 
-    return Item.implementation.defaultName({ type, subType, pack: this.options.pack, parent: this.options.parent });
+    const { parent, pack } = this.options.createOptions;
+
+    return Item.implementation.defaultName({ type, subType, pack, parent });
   }
 
   static DEFAULT_OPTIONS = {
@@ -121,13 +138,16 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   _prepareFormContext(context, options) {
     const lang = game.i18n.lang;
 
+    const { parent, pack } = options.createOptions ?? {};
+
     let collection;
-    if (!this.options.parent) {
-      if (this.options.pack) collection = game.packs.get(this.options.pack);
+    if (!parent) {
+      if (pack) collection = game.packs.get(pack);
       else collection = game.items;
     }
 
     // TODO: Visualize folder tree better
+    // TODO: Respect visibility of folders?
     const folders = Object.fromEntries(
       (collection?._formatFolderSelectOptions() ?? []).map(({ id, name }) => [id, name])
     );
@@ -138,7 +158,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     if (!subtypes && createData.system?.subType !== undefined) delete createData.system.subType;
     if (subtypes) {
       subtypes = Object.fromEntries(
-        Object.entries(subtypes).sort(([key0, label0], [key1, label1]) => label0.localeCompare(label1, lang))
+        Object.entries(subtypes).sort(([_key0, label0], [_key1, label1]) => label0.localeCompare(label1, lang))
       );
 
       if (!subtypes[this.createData.system.subType]) {
@@ -149,7 +169,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     }
 
     const types = Object.fromEntries(
-      Object.entries(CONFIG.Item.typeLabels).sort(([key0, label0], [key1, label1]) =>
+      Object.entries(CONFIG.Item.typeLabels).sort(([_key0, label0], [_key1, label1]) =>
         label0.localeCompare(label1, lang)
       )
     );
@@ -250,15 +270,16 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @param {FormDataExtended} formData
    */
   static async _onSubmit(event, form, formData) {
-    const createData = this._updateCreationData(formData.object);
+    const createData = this._updateCreationData(foundry.utils.expandObject(formData.object));
     createData.name ||= this.getDefaultName(false);
 
-    const options = {};
-    if (this.options.pack) options.pack = this.options.pack;
-    if (this.options.parent) options.parent = this.options.parent;
-    options.renderSheet = true;
+    if (!createData.folder) delete createData.folder;
+    if (!createData.name?.trim()) {
+      const { pack, parent } = this.options.createOptions ?? {};
+      createData.name = this.defaultName({ type: createData.type, parent, pack });
+    }
 
-    const promise = Item.implementation.create(createData, options);
+    const promise = Item.implementation.create(createData, { renderSheet: true, ...this.options.createOptions });
 
     this.resolve?.(promise);
 
@@ -274,14 +295,17 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * Wait for dialog to the resolved.
    *
-   * @param {object} [data] Initial data to pass to the constructor.
+   * @todo
+   * - Refactor this to be normal prompt() override
+   * - Handle template and context parameters as dictated by Foundry API
+   *
    * @param {object} [options] Options to pass to the constructor.
    * @returns {Promise<Item|null>} Created item or null.
    */
   static waitPrompt(options = {}) {
     return new Promise((resolve) => {
       options.resolve = resolve;
-      new this(options).render(true);
+      new this(options).render({ force: true });
     });
   }
 }
