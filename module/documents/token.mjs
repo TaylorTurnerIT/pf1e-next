@@ -173,6 +173,9 @@ export class TokenDocumentPF extends TokenDocument {
     // Basic detection
     const basicMode = { id: _detectMode.BASIC_MODE_ID, enabled: true, range: baseRange };
     this.detectionModes.push(basicMode);
+    // Light perception
+    const lightPerception = { id: "lightPerception", enabled: true, range: null };
+    this.detectionModes.push(lightPerception);
 
     const senses = this.actor?.system?.traits?.senses ?? {};
 
@@ -242,8 +245,15 @@ export class TokenDocumentPF extends TokenDocument {
   }
 
   static _sortDetectionModes(a, b) {
-    if (a.id === DetectionMode.BASIC_MODE_ID) return -1;
-    if (b.id === DetectionMode.BASIC_MODE_ID) return 1;
+    const _detectMode = foundry.canvas?.perception?.DetectionMode ?? DetectionMode; // v12/v13 noise reduction
+
+    // Favor basic sight
+    if (a.id === _detectMode.BASIC_MODE_ID) return -1;
+    if (b.id === _detectMode.BASIC_MODE_ID) return 1;
+
+    // Light perception should be next
+    if (a.id === "lightPerception") return -1;
+    if (b.id === "lightPerception") return 1;
 
     const src = { a: CONFIG.Canvas.detectionModes[a.id], b: CONFIG.Canvas.detectionModes[b.id] };
     return (src.a?.constructor.PRIORITY ?? 0) - (src.b?.constructor.PRIORITY ?? 0);

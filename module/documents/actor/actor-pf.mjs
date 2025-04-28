@@ -2303,6 +2303,7 @@ export class ActorPF extends ActorBasePF {
       refreshVision: true,
     };
 
+    /** @type {TokenDocumentPF[]} */
     let tokens = this.getActiveTokens(false, true).filter((t) => t.sight.enabled);
     const needSelection = game.settings.get("pf1", "lowLightVisionMode");
     if (needSelection) tokens = tokens.filter((t) => t.object?.controlled ?? false);
@@ -2316,6 +2317,9 @@ export class ActorPF extends ActorBasePF {
         token._syncSenses();
       }
       visionUpdate.initializeVision = true;
+
+      // Re-init light sources in case LLV was toggled
+      pf1.canvas.lowLightVision.debouncedLightSourceReInit();
     }
 
     // Ensure LLV functions correctly
