@@ -11,6 +11,7 @@ system:
       - Druid
       - Hunter
       - Oracle
+      - Ranger
       - Shifter
       - Slayer
       - Sorcerer
