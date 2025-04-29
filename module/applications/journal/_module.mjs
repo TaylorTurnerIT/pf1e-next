@@ -1,1 +1,1 @@
-export { JournalTextPageSheetPF1 } from "./journal-text-sheet.mjs";
+export * from "./journal-text-sheet.mjs";

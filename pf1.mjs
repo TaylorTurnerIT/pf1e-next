@@ -246,6 +246,8 @@ Hooks.once("init", function () {
     label: "PF1.Sheet.TextPage",
   });
 
+  applications.journal.registerV13PageSheet();
+
   // Register detection modes
   for (const mode of Object.values(pf1.canvas.detectionModes)) {
     CONFIG.Canvas.detectionModes[mode.ID] = new mode({
