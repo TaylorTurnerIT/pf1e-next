@@ -9,7 +9,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
       handler: this._updateObject,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "damage-type-selector"],
+    classes: ["pf1-v2", "damage-type-selector", "standard-form"],
     window: {
       title: "PF1.DamageType",
       minimizable: true,

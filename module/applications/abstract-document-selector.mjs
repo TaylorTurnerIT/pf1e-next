@@ -19,7 +19,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
       submitOnChange: true,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "document-selector"],
+    classes: ["pf1-v2", "document-selector", "standard-form"],
     window: {
       title: "PF1.Application.DocumentSelector.Title",
       minimizable: false,
