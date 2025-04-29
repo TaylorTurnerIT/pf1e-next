@@ -158,9 +158,13 @@ export class CurrencyTransfer extends FormApplication {
     const data = TextEditor.getDragEventData(event);
     if (data.type !== "Currency") return;
 
-    const destDoc = event.currentTarget.classList.contains("item")
-      ? game.items.get(docDestId)
-      : game.actors.get(docDestId);
+    const elem = event.currentTarget;
+    const tab = elem.closest("[data-tab]").dataset.tab;
+
+    let destDoc;
+    if (tab === "items") destDoc = game.items.get(docDestId);
+    else if (tab === "actors") destDoc = game.actors.get(docDestId);
+    if (!destDoc) throw new Error("Could not find target actor or item!");
 
     const sourceActor = await fromUuid(data.actorUuid || "");
 

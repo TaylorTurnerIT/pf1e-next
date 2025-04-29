@@ -694,7 +694,7 @@ Hooks.on("renderActorDirectory", (app, html) => {
   for (const li of html.querySelectorAll("li.actor")) {
     li.addEventListener(
       "drop",
-      pf1.applications.CurrencyTransfer._directoryDrop.bind(undefined, li.getAttribute("data-document-id"))
+      pf1.applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.documentId || li.dataset.entryId)
     );
   }
 });
@@ -704,7 +704,7 @@ Hooks.on("renderItemDirectory", (app, html) => {
   for (const li of html.querySelectorAll("li.item")) {
     li.addEventListener(
       "drop",
-      applications.CurrencyTransfer._directoryDrop.bind(undefined, li.getAttribute("data-document-id"))
+      applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.documentId || li.dataset.entryId)
     );
   }
 });
