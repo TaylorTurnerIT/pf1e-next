@@ -727,6 +727,11 @@ export class ActorPF extends ActorBasePF {
     rollData ??= this.getRollData({ refresh: true });
     cache ??= this._generateSpellbookCache();
 
+    // Ensure class info is available
+    if (book.class === "_hd") rollData.class = { level: rollData.attributes.hd?.total };
+    else rollData.class = rollData.classes?.[book.class];
+    rollData.cl = book.cl?.total;
+
     /** @type {Spellbook} */
     const bookInfo = cache.books[bookId];
 
@@ -760,12 +765,12 @@ export class ActorPF extends ActorBasePF {
         setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.HitDie"), value);
       }
       // Add class levels
-      else if (book.class && rollData.classes[book.class]) {
-        const value = rollData.classes[book.class].unlevel;
+      else if (book.class && rollData.class) {
+        const value = rollData.class?.unlevel || 0;
         classLevelTotal += value;
         clTotal += value;
 
-        setSourceInfoByName(this.sourceInfo, key, rollData.classes[book.class].name, value, true, "class");
+        setSourceInfoByName(this.sourceInfo, key, this.classes[book.class]?.name, value, true, "class");
       }
 
       // Set auto spell level calculation offset
@@ -1204,13 +1209,9 @@ export class ActorPF extends ActorBasePF {
     const useSpellPoints = book.spellPoints.useSystem === true;
     if (useSpellPoints) {
       const formula = book.spellPoints.maxFormula || "0";
-      rollData.cl = book.cl.total;
       rollData.ablMod = spellSlotAbilityMod;
-      const spellClass = book.class ?? "";
-      rollData.classLevel =
-        spellClass === "_hd"
-          ? (rollData.attributes.hd?.total ?? rollData.details.level.value)
-          : rollData.classes[spellClass]?.level || 0;
+
+      rollData.classLevel = rollData.class?.level; // @deprecated - to be removed after v11
 
       const roll = RollPF.safeRollSync(formula, rollData);
       book.spellPoints.max = roll.total;
@@ -1273,6 +1274,13 @@ export class ActorPF extends ActorBasePF {
     // Set spellbook info
     for (const bookKey of Object.keys(spellbooks)) {
       this._updateSpellBook(bookKey, rollData, cache);
+
+      // Cleanup roll data modifications
+      delete rollData.class;
+      delete rollData.classLevel;
+      delete rollData.cl;
+      delete rollData.sl;
+      delete rollData.ablMod;
     }
   }
 

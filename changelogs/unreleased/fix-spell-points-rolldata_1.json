@@ -1,0 +1,5 @@
+{
+  "message": "Spellbooks did not consistently have `@class.level` available to them in basic config roll data, especially notable with spell points using spellbooks.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
