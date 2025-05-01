@@ -478,7 +478,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
     switch (this.operator) {
       case "add":
-      case "function":
         if (pf1.config.stackingBonusTypes.includes(this.type)) {
           // Always add stacking entries
           const sourceInfoGroup = value >= 0 ? "positive" : "negative";
