@@ -225,6 +225,13 @@ export function getChangeFlat(actor, target, modifierType, value) {
             "system.attributes.cmd.flatFootedTotal"
           );
           break;
+        case undefined:
+          result.push(
+            "system.attributes.ac.flatFooted.total",
+            "system.attributes.cmd.total",
+            "system.attributes.cmd.flatFootedTotal"
+          );
+          break;
         default:
           result.push("system.attributes.ac.flatFooted.total");
           // Other penalties also apply to CMD, but not bonuses
@@ -243,6 +250,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
         case "enh":
           targets.push("system.ac.normal.enh");
           break;
+        case undefined:
+          targets.push("system.ac.normal.base", "system.ac.normal.enh", "system.ac.normal.misc");
+          break;
         default:
           targets.push("system.ac.normal.misc");
           break;
@@ -259,6 +269,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
         case "enh":
           targets.push("system.ac.shield.enh");
           break;
+        case undefined:
+          targets.push("system.ac.shield.base", "system.ac.shield.enh", "system.ac.shield.misc");
+          break;
         default:
           targets.push("system.ac.shield.misc");
           break;
@@ -274,6 +287,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
           break;
         case "enh":
           targets.push("system.ac.natural.enh");
+          break;
+        case undefined:
+          targets.push("system.ac.natural.base", "system.ac.natural.enh", "system.ac.natural.misc");
           break;
         default:
           targets.push("system.ac.natural.misc");

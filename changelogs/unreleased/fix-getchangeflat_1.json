@@ -1,0 +1,5 @@
+{
+  "message": "`getChangeFlat()` no longer fails to return all valid cases if modifier type was undefined.",
+  "type": "API",
+  "issue": ""
+}
