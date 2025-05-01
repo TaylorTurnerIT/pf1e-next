@@ -4,7 +4,9 @@ import * as spellFilter from "./filters/spell.mjs";
 
 export class SpellBrowser extends CompendiumBrowser {
   static typeName = "PF1.Spells";
+
   static types = ["spell"];
+
   static filterClasses = [
     commonFilters.PackFilter,
     spellFilter.SpellSchoolFilter,
@@ -18,6 +20,7 @@ export class SpellBrowser extends CompendiumBrowser {
     commonFilters.SourceFilter,
     commonFilters.TagFilter,
   ];
+
   /** @override */
   static _mapEntry(entry, pack) {
     const result = super._mapEntry(entry, pack);

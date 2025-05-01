@@ -28,16 +28,12 @@ export class SourceFilter extends CheckboxFilter {
   static label = "PF1.Source";
 
   /**
-   * This filter requests `system.source` from the index, but operates on `__source` in the entry data
+   * This filter requests `system.sources` from the index, but operates on `__source` in the entry data
    * to support sources without an `id` (e.g. homebrew sources, or others providing only a title).
    */
   static indexField = "system.sources";
 
-  /**
-   * Change to `BOOLEAN_OPERATOR.AND` to require all sources to match instead of any.
-   *
-   * @type {BOOLEAN_OPERATOR}
-   */
+  /** @override */
   static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
 
   /** @override */
