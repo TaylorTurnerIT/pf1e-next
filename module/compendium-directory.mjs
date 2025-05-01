@@ -86,5 +86,27 @@ function toggleCompendiumVisibility(html, entries) {
   );
 }
 
+/**
+ * @param {CompendiumDirectory} app
+ * @param {HTMLElement} html
+ */
+function displayCompendiumVisibility(app, html) {
+  if (html instanceof jQuery) html = html[0]; // v12/v13 cross-compatibility
+
+  for (const li of html.querySelectorAll("li[data-pack]")) {
+    const pack = game.packs.get(li.dataset.pack);
+    const hidden = pack.config.pf1?.disabled === true;
+    if (!hidden) continue;
+
+    const el = li.querySelector(".status-icons");
+    const hiddenIcon = document.createElement("i");
+    hiddenIcon.classList.add("fa-solid", "fa-filter-circle-xmark");
+    hiddenIcon.dataset.tooltip = "PF1.Hidden"; // TODO: Add better tooltip
+    hiddenIcon.ariaLabel = game.i18n.localize("PF1.Hidden");
+    el.prepend(hiddenIcon);
+  }
+}
+
 Hooks.on("getCompendiumDirectoryEntryContext", toggleCompendiumVisibility); // v12
 Hooks.on("getCompendiumContextOptions", toggleCompendiumVisibility); // v13
+Hooks.on("renderCompendiumDirectory", displayCompendiumVisibility);
