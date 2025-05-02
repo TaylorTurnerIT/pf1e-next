@@ -465,49 +465,50 @@ export function getChangeFlat(actor, target, modifierType, value) {
         "system.abilities.int.checkMod",
         "system.abilities.wis.checkMod",
         "system.abilities.cha.checkMod",
-        ...(system.attributes.init.ability ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability ? ["system.attributes.init.total"] : [])
       );
       break;
     case "strChecks":
       result.push(
         "system.abilities.str.checkMod",
-        ...(system.attributes.init.ability === "str" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "str" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "dexChecks":
       result.push(
         "system.abilities.dex.checkMod",
-        ...(system.attributes.init.ability === "dex" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "dex" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "conChecks":
       result.push(
         "system.abilities.con.checkMod",
-        ...(system.attributes.init.ability === "con" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "con" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "intChecks":
       result.push(
         "system.abilities.int.checkMod",
-        ...(system.attributes.init.ability === "int" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "int" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "wisChecks":
       result.push(
         "system.abilities.wis.checkMod",
-        ...(system.attributes.init.ability === "wis" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "wis" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "chaChecks":
       result.push(
         "system.abilities.cha.checkMod",
-        ...(system.attributes.init.ability === "cha" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "cha" ? ["system.attributes.init.total"] : [])
       );
       break;
     case "allSpeeds":
-      for (const speedKey of Object.keys(system.attributes.speed)) {
+      for (const speedKey of Object.keys(system.attributes?.speed ?? {})) {
         result.push(`system.attributes.speed.${speedKey}.total`);
       }
+      // TODO: Support vehicle speeds somewhere
       break;
     case "landSpeed":
       result.push("system.attributes.speed.land.total");
