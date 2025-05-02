@@ -393,37 +393,35 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       const prior = override[operator][this.type];
 
       switch (operator) {
-        case "add":
-          {
-            let base = foundry.utils.getProperty(actor, t);
+        case "add": {
+          let base = foundry.utils.getProperty(actor, t);
 
-            // Don't change non-existing ability scores
-            if (base == null) {
-              if (t.match(/^system\.abilities/)) continue;
-              base = 0;
-            }
+          // Don't change non-existing ability scores
+          if (base == null) {
+            if (t.startsWith("system.abilities")) continue;
+            base = 0;
+          }
 
-            // Deferred formula
-            if (typeof value === "string") break;
+          // Deferred formula
+          if (typeof value === "string") break;
 
-            if (typeof base === "number") {
-              // Skip positive dodge modifiers if lose dex to AC is in effect
-              if (actor.changeFlags.loseDexToAC && value > 0 && this.type === "dodge" && this.isAC) continue;
+          if (typeof base === "number") {
+            // Skip positive dodge modifiers if lose dex to AC is in effect
+            if (actor.changeFlags.loseDexToAC && value > 0 && this.type === "dodge" && this.isAC) continue;
 
-              if (pf1.config.stackingBonusTypes.includes(this.type)) {
-                // Add stacking bonus
-                foundry.utils.setProperty(actor, t, base + value);
-                override[operator][this.type] = (prior ?? 0) + value;
-              } else {
-                // Use higher value only
-                const diff = !prior ? value : Math.max(0, value - (prior ?? 0));
-                foundry.utils.setProperty(actor, t, base + diff);
-                override[operator][this.type] = Math.max(prior ?? 0, value);
-              }
+            if (pf1.config.stackingBonusTypes.includes(this.type)) {
+              // Add stacking bonus
+              foundry.utils.setProperty(actor, t, base + value);
+              override[operator][this.type] = (prior ?? 0) + value;
+            } else {
+              // Use higher value only
+              const diff = !prior ? value : Math.max(0, value - (prior ?? 0));
+              foundry.utils.setProperty(actor, t, base + diff);
+              override[operator][this.type] = Math.max(prior ?? 0, value);
             }
           }
           break;
-
+        }
         case "set":
           foundry.utils.setProperty(actor, t, value);
           override[operator][this.type] = value;

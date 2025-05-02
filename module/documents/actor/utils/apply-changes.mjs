@@ -628,46 +628,52 @@ export function getChangeFlat(actor, target, modifierType, value) {
       break;
   }
 
-  // Per school DC target
-  const schoolDC = /^dc\.school\.(?<schoolId>\w+)/.exec(target);
-  if (schoolDC) {
-    const schoolId = schoolDC.groups.schoolId;
-    result.push(`system.attributes.spells.school.${schoolId}.dc`);
-  }
+  // Complex targets
+  const [category, ...parts] = target.split(".");
 
-  // Per school CL target
-  const schoolCL = /^cl\.school\.(?<schoolId>\w+)/.exec(target);
-  if (schoolCL) {
-    const schoolId = schoolCL.groups.schoolId;
-    result.push(`system.attributes.spells.school.${schoolId}.cl`);
-  }
-
-  // Per book concentration target
-  const concnMatch = /^concn\.(?<bookId>\w+)/.exec(target);
-  if (concnMatch) {
-    const bookId = concnMatch.groups.bookId;
-    result.push(`system.attributes.spells.spellbooks.${bookId}.concentration.total`);
-  }
-
-  // Per book caster level target
-  const bookCL = /^cl\.book\.(?<bookId>\w+)/.exec(target);
-  if (bookCL) {
-    const bookId = bookCL.groups.bookId;
-    result.push(`system.attributes.spells.spellbooks.${bookId}.cl.bonus`);
-  }
-
-  if (/^skill\./.test(target)) {
-    const parts = target.split(".").slice(1);
-    let sklKey = parts.shift();
-
-    let spread = true;
-    if (sklKey[0] === "~") {
-      spread = false;
-      sklKey = sklKey.slice(1);
+  switch (category) {
+    case "dc":
+      // Per school DC target
+      // Format: dc.school.ID
+      if (parts[0] === "school") {
+        const schoolId = parts[1];
+        if (schoolId) result.push(`system.attributes.spells.school.${schoolId}.dc`);
+      }
+      break;
+    case "cl":
+      // Per school CL target
+      // Format: cl.school.ID
+      if (parts[0] === "school") {
+        const schoolId = parts[1];
+        if (schoolId) result.push(`system.attributes.spells.school.${schoolId}.cl`);
+      }
+      // Per book caster level target
+      // Format: cl.book.ID
+      else if (parts[0] === "book") {
+        const bookId = parts[1];
+        if (bookId) result.push(`system.attributes.spells.spellbooks.${bookId}.cl.bonus`);
+      }
+      break;
+    case "concn": {
+      // Per book concentration target
+      // Format: concn.ID
+      const bookId = parts[0];
+      if (bookId) result.push(`system.attributes.spells.spellbooks.${bookId}.concentration.total`);
+      break;
     }
+    case "skill": {
+      // Format: skill.mainID[.subskillID]
+      let sklKey = parts.shift();
 
-    const skillData = system.skills[sklKey];
-    if (skillData) {
+      let spread = true; // Affects subskills also?
+      if (sklKey[0] === "~") {
+        spread = false;
+        sklKey = sklKey.slice(1); // Remove prefix
+      }
+
+      const skillData = system.skills[sklKey];
+      if (!skillData) break;
+
       const subSklKey = parts.pop();
 
       if (subSklKey) {
@@ -683,6 +689,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
           }
         }
       }
+      break;
     }
   }
 
