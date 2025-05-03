@@ -1,0 +1,5 @@
+{
+  "message": "Attack dialog misidentified natural attacks, causing secondary natural attacks to get incorrect ability score multiplier.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

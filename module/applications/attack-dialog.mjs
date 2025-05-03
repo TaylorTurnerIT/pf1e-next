@@ -89,7 +89,7 @@ export class AttackDialog extends Application {
 
     let damageMult = rollData.action?.ability?.damageMult;
 
-    const isNatural = this.action.subType === "natural";
+    const isNatural = this.item?.subType === "natural";
     if (isNatural) {
       damageMult ??= 1;
       const isPrimaryAttack = this.flags["primary-attack"];
@@ -104,6 +104,16 @@ export class AttackDialog extends Application {
   /** @type {pf1.components.ItemAction} */
   get action() {
     return this.object;
+  }
+
+  /**  @type {ItemPF|undefined} */
+  get item() {
+    return this.action.item;
+  }
+
+  /** @type {ActorPF} */
+  get actor() {
+    return this.item?.actor;
   }
 
   get title() {
