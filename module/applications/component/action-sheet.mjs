@@ -230,13 +230,12 @@ export class ItemActionSheet extends FormApplication {
 
     if (context.canHold) {
       // Inherited held option's name if any
-      context.inheritedHeld =
-        context.canHold && ["attack", "weapon"].includes(item.type)
-          ? pf1.config.weaponHoldTypes[context.item.system.held]
-          : null;
+      context.inheritedHeld = ["attack", "weapon"].includes(item.type)
+        ? pf1.config.weaponHoldTypes[context.item.system.held]
+        : null;
 
       // Ability damage multiplier from held
-      const held = context.action.held || context.inheritedHeld || "1h";
+      const held = context.action.held || context.item.system.held || "1h";
       context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
     }
 
