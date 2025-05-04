@@ -25,7 +25,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
       if (key in options) {
         foundry.utils.logCompatibilityWarning(
           "ItemCreateDialog parent and pack are now in options.createOptions instead of options directly.",
-          { since: "PF1 vNEXT", until: "PF1 vNEXT+1", once: true }
+          { since: "PF1 v11.5", until: "PF1 v12", once: true }
         );
         options.createOptions[key] = options[key];
       }
