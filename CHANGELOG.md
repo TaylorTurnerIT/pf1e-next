@@ -1,5 +1,36 @@
 # Changelog
 
+## 11.5 - 2025-5-4
+
+### Bug Fixes
+
+- Some warning icons were not displayed correctly.
+- Currency transfer via drag&drop to sidebar did not work in Foundry v13.
+- Action sheet displayed inherited hold type damage multiplier wrong, actual damage was unaffected. ([4141](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4141))
+- Attack dialog misidentified natural attacks, causing secondary natural attacks to get incorrect ability score multiplier.
+- Changing senses, such as toggling darkvision, did not immediately update vision in all aspects or could cause unexpected vision state.
+- Toggling or adjusting LLV did not refresh visible lights without re-selecting your token.
+- Spellbooks did not consistently have `@class.level` available to them in basic config roll data, especially notable with spell points using spellbooks.
+- Conditional modifier damage type could not be altered.
+- Disabling an item would prevent access to it from the main actor sheet in Foundry v13.
+
+### Changelog
+
+- Added basic support for secondary conditions, e.g. paralyzed and sleep making you helpless. ([3403](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3403))
+- Packs hidden from compendium browser now show a special icon to indicate this state.
+
+### Compendium
+
+- _Woodland Stride_ was not marked as a _Ranger_ class feature.
+
+### API
+
+- Item create dialog now matchtes Foundry v13 API almost fully.
+- ⚠️ `pf1.utils.dialog.getItem()` now returns item document as the documentation says instead of the ID.
+- `pf1.utils.dialog.getItem()` and `pf1.utils.dialog.getActor()` no longer hang indefinitely if simply closed.
+- `getChangeFlat()` no longer fails to return all valid cases if modifier type was undefined.
+- Conditionals and their Modifiers now have functional UUIDs.
+
 ## 11.4 - 2025-4-24
 
 ### Bug Fixes

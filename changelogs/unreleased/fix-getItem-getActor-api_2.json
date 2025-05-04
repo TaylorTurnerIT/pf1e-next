@@ -1,5 +1,0 @@
-{
-  "message": "`pf1.utils.dialog.getItem()` and `pf1.utils.dialog.getActor()` no longer hang indefinitely if simply closed.",
-  "type": "API",
-  "issue": ""
-}

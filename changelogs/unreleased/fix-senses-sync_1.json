@@ -1,5 +1,0 @@
-{
-  "message": "Changing senses, such as toggling darkvision, did not immediately update vision in all aspects or could cause unexpected vision state.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

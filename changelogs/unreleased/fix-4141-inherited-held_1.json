@@ -1,5 +1,0 @@
-{
-  "message": "Action sheet displayed inherited hold type damage multiplier wrong, actual damage was unaffected.",
-  "type": "Bug Fixes",
-  "issue": "4141"
-}
