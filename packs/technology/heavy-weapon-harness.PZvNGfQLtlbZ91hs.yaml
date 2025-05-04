@@ -7,7 +7,7 @@ img: icons/equipment/chest/breastplate-layered-leather-studded-black.webp
 name: Heavy weapon harness
 system:
   armor:
-    acp: -1
+    acp: 1
     dex: 6
     material:
       base:

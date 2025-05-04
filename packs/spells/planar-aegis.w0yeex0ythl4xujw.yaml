@@ -40,9 +40,9 @@ system:
       chose. In addition, you take only half damage from attacks or effects of
       the associated damage type, and if such an attack or effect allows a
       saving throw for half damage, you take no damage on a successful saving
-      throw.  Essence Trait Damage Type  Air-Dominant Electricity
-      Earth-Dominant Acid  Fire-Dominant Fire  Positive-Dominant Positive
-      Negative-Dominant Negative  Water-Dominant Cold</p>
+      throw.  Essence Trait Damage Type  Air-Dominant Electricity Earth-Dominant
+      Acid  Fire-Dominant Fire  Positive-Dominant Positive Negative-Dominant
+      Negative  Water-Dominant Cold</p>
   learnedAt:
     class:
       arcanist: 5

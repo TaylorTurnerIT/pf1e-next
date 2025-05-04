@@ -39,9 +39,9 @@ system:
       the face of a loved one, or some other equally disturbing image, causing
       the attacker to become frightened for 1 round and take 1d3 points of
       Wisdom damage from the traumatic shock. Both additional effects are
-      mind-affecting fear effects, and spell resistance applies against them.
-      If your campaign uses the sanity system (see page 12), a creature takes
-      1d8 points of sanity damage instead of Wisdom damage.</p>
+      mind-affecting fear effects, and spell resistance applies against them. If
+      your campaign uses the sanity system (see page 12), a creature takes 1d8
+      points of sanity damage instead of Wisdom damage.</p>
   learnedAt:
     class:
       arcanist: 4

@@ -15,7 +15,7 @@ system:
           type: action
       name: Use
   armor:
-    acp: -1
+    acp: 1
     dex: 8
     value: 1
   description:

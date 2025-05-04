@@ -14,7 +14,7 @@ system:
           type: passive
       name: Use
   armor:
-    acp: -4
+    acp: 4
     dex: 3
     value: 4
   description:

@@ -201,7 +201,7 @@ system:
       range:
         units: seeText
   armor:
-    acp: -2
+    acp: 2
     dex: 4
     material:
       base:

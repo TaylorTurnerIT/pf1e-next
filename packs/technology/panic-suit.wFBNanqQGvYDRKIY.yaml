@@ -17,7 +17,7 @@ system:
         value: '1'
       name: Use
   armor:
-    acp: -4
+    acp: 4
     dex: 2
     value: 2
   description:

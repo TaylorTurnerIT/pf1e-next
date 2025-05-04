@@ -41,8 +41,8 @@ system:
       move action to open or shut the door can attempt a Will save to disbelieve
       the illusion.  Regardless of how you alter the appearance of the door,
       creatures that believe the illusion take a -5 penalty on Perception checks
-      regarding the door itself or creatures on the other side of the door.
-      This spell affects windows, gates, and similar openings in the same way it
+      regarding the door itself or creatures on the other side of the door. This
+      spell affects windows, gates, and similar openings in the same way it
       affects doors.</p>
   learnedAt:
     class:

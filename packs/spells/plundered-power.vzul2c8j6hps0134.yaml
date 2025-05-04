@@ -54,16 +54,15 @@ system:
       costing more than 250 gp.  The save DC, caster level, and other attributes
       of this ability remain the same as when the creature was still alive,
       though the creature who activates the bloodstone can choose the targets,
-      area, or shape of the spell, and make other decisions, such as
-      controlling the target of <i>dominate person</i>. The bloodstone can take
-      any actions necessary to manipulate aspects of the spell, concentrating on
-      the spell, redirecting the spell, and so on, up to a full normal round's
-      worth of actions.  If the sacrificed creature doesn't die during the
-      casting of the spell (for instance if it was merely a summoned creature)
-      or is brought back to life before the spell's duration expires, the
-      bloodstone loses its magical power. The fragment of the creature's spirit
-      trapped in the bloodstone does not hinder attempts to restore the creature
-      to life.</p>
+      area, or shape of the spell, and make other decisions, such as controlling
+      the target of <i>dominate person</i>. The bloodstone can take any actions
+      necessary to manipulate aspects of the spell, concentrating on the spell,
+      redirecting the spell, and so on, up to a full normal round's worth of
+      actions.  If the sacrificed creature doesn't die during the casting of the
+      spell (for instance if it was merely a summoned creature) or is brought
+      back to life before the spell's duration expires, the bloodstone loses its
+      magical power. The fragment of the creature's spirit trapped in the
+      bloodstone does not hinder attempts to restore the creature to life.</p>
   descriptors:
     - evil
   learnedAt:

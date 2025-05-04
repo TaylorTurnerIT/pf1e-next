@@ -35,8 +35,8 @@ system:
       this poison to a weapon as a move action, and each dose you apply reduces
       the remaining duration of this spell by 1 minute. If doing so would reduce
       the remaining duration to 0 minutes or less, the spell ends, and any
-      applied poisons retain their potency only until the end of your turn.
-      When you apply the poison, you can choose to reduce the spell's remaining
+      applied poisons retain their potency only until the end of your turn. When
+      you apply the poison, you can choose to reduce the spell's remaining
       duration by 2 or more additional minutes (maximum = your caster level) in
       order to enhance that dose of poison. For every 2 minutes of duration
       expended, the poison's <i>save</i> DC increases by 1, the number of rounds

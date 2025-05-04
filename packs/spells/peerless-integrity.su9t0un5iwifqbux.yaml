@@ -40,11 +40,10 @@ system:
       alignmentUC), instead of their actual alignments. If the caster of such
       divination magic succeeds at a Will save, the caster recognizes whether
       the readings are true or false. Any creature under the effects of this
-      spell gains a +2 circumstance modifier on Bluff and Diplomacy checks.
-      This spell does not affect other types of divination magic (such as
-      <i>detect thoughts</i> or <i>discern</i> lies) and does not protect
-      against spells or effects that cause harm based on targeted creatures'
-      alignments.</p>
+      spell gains a +2 circumstance modifier on Bluff and Diplomacy checks. This
+      spell does not affect other types of divination magic (such as <i>detect
+      thoughts</i> or <i>discern</i> lies) and does not protect against spells
+      or effects that cause harm based on targeted creatures' alignments.</p>
   learnedAt:
     class:
       antipaladin: 2
