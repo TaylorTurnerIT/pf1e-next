@@ -111,6 +111,30 @@ async function initializeStateAndDialog(state, label, dialog = null) {
 }
 
 /**
+ * Conform type update to Foundry requirements.
+ *
+ * v13 requires the new format while v12 has no clue of it.
+ *
+ * @remarks
+ * - Update data MUST be expanded
+ *
+ * @param {object} updateData - Update data
+ * @param {object} original - Original data
+ */
+function conformTypeUpdate(updateData, original) {
+  if (game.release.generation < 13) return;
+  if (!updateData.type) return;
+  if (updateData.type === (original.type || "base")) return;
+
+  updateData["==system"] = foundry.utils.mergeObject(original.system, updateData.system, {
+    performDeletions: true,
+    inplace: false,
+  });
+
+  delete updateData.system;
+}
+
+/**
  * Perform a system migration for the entire World,
  * applying migrations for Actors, Items, Scenes, Tokens and Compendium packs
  *
@@ -926,7 +950,7 @@ async function migrateItemDataActiveEffects(itemData, updateData) {
 
   const updates = [];
   for (const effect of effects) {
-    const updateData = {};
+    let updateData = {};
 
     // Convert method of tracker identification
     if (itemData.type === "buff") {
@@ -955,6 +979,10 @@ async function migrateItemDataActiveEffects(itemData, updateData) {
 
     if (!foundry.utils.isEmpty(updateData)) {
       updateData._id = effect._id;
+
+      updateData = foundry.utils.expandObject(updateData);
+      conformTypeUpdate(updateData, effect);
+
       updates.push(updateData);
     }
   }
@@ -3783,12 +3811,14 @@ export function migrateMessageData(cmData) {
  * @returns {Promise<ChatMessage|object|null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
  */
 export async function migrateMessage(cm, { commit = true, state } = {}) {
-  const updateData = migrateMessageData(cm.toObject());
+  const updateData = foundry.utils.expandObject(migrateMessageData(cm.toObject()));
 
   if (!!updateData.type && updateData.type !== cm.type) {
     if (state) {
       state.typeChanges = true;
     } else console.warn("Document type changed! Refresh required!");
+
+    conformTypeUpdate(updateData, cm.toObject());
   }
 
   if (foundry.utils.isEmpty(updateData)) return null;
