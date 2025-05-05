@@ -1,28 +1,59 @@
-#hud .actions .control-icon {
-  border: 2px solid var(--pf1-quick-action-default-border);
+#token-hud {
+  .actions .control-icon {
+    border: 2px solid var(--pf1-quick-action-default-border);
 
-  padding: 0;
+    padding: 0;
 
-  &.type-feat {
-    border-color: var(--pf1-quick-action-feat-border);
-  }
-  &.type-attack {
-    border-color: var(--pf1-quick-action-attack-border);
-  }
-  &.type-weapon {
-    border-color: var(--pf1-quick-action-weapon-border);
-  }
-  &.type-equipment {
-    border-color: var(--pf1-quick-action-equipment-border);
-  }
-  &.type-consumable {
-    border-color: var(--pf1-quick-action-consumable-border);
-  }
-  &.type-spell {
-    border-color: var(--pf1-quick-action-spell-border);
+    &.type-feat {
+      border-color: var(--pf1-quick-action-feat-border);
+    }
+    &.type-attack {
+      border-color: var(--pf1-quick-action-attack-border);
+    }
+    &.type-weapon {
+      border-color: var(--pf1-quick-action-weapon-border);
+    }
+    &.type-equipment {
+      border-color: var(--pf1-quick-action-equipment-border);
+    }
+    &.type-consumable {
+      border-color: var(--pf1-quick-action-consumable-border);
+    }
+    &.type-spell {
+      border-color: var(--pf1-quick-action-spell-border);
+    }
+
+    > img {
+      filter: none; // Fixes v13 invert(1) filter screwing icons
+    }
   }
 
-  > img {
-    filter: none; // Fixes v13 invert(1) filter screwing icons
+  .status-effects {
+    .effect-control {
+      border-radius: 2px;
+
+      &.auxiliary {
+        outline: 1px var(--pf1-effect-aux-outline) inset;
+        opacity: 0.7; // Increase opacity. Foundry sets this to 0.5 for non-active items
+      }
+      &.active {
+        outline: 2px var(--pf1-effect-primary-outline) inset;
+      }
+    }
+  }
+}
+
+.theme-dark {
+  #token-hud .status-effects {
+    --pf1-effect-primary-outline: gold;
+    --pf1-effect-aux-outline: orangered;
+  }
+}
+
+.theme-light {
+  #token-hud .status-effects {
+    // Foundry uses invert filter here so we need inverse-ish colors here
+    --pf1-effect-primary-outline: #00acd3;
+    --pf1-effect-aux-outline: #00909f;
   }
 }

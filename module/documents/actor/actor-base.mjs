@@ -149,30 +149,51 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Override to support toggling buffs from token HUD
+   * Override to support toggling buffs and operating the system's condition tracks
    *
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
    *
    * @todo Add separate listener for buffs
    * @override
-   * @param {string} statusId - Status effect ID
-   * @param {object} options - Additional options
+   * @param {string} statusId - Status/condition ID
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.active] - Force active state
+   * @param {boolean} [options.overlay=false] - Overlay effect
+   * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
+   * @returns {Promise<ActiveEffect|boolean|undefined>}
    *
-   * Synced with Foundry v12.331
+   * Synced with Foundry v12.331 & v13.342
    */
-  async toggleStatusEffect(statusId, { active, overlay = false } = {}) {
-    // Support toggling buffs via token  HUD
+  async toggleStatusEffect(statusId, { active, overlay = false, interaction } = {}) {
+    // Copy of Foundry identification of static ID
+    const status = CONFIG.statusEffects.find((e) => e.id === statusId);
+    if (status?._id) return super.toggleStatusEffect(statusId, { active, overlay });
+
+    // Support toggling buffs via token HUD
     const [_, buffId] = statusId?.split("buff-") ?? [];
     if (buffId) {
       const buff = this.items.get(buffId);
       if (!buff) throw new Error(`Buff not found to toggle: ${buffId}`);
-      const isActive = buff.isActive;
+      const isActive = buff.activeState;
       const state = active ?? !isActive;
       if (state === isActive) return;
 
       await buff.setActive(state);
-      // Slight deviation from API, we do not return created AE here.
+      // Slight deviation from API, we do not return created AE here (we don't know if one was created or re-used).
       return state;
+    }
+
+    // TODO: Check if this is primary condition, deny modification if not
+
+    // TODO: When disabling, consider if the condition is granted by something else and thus don't touch it here?
+    const condition = pf1.registry.conditions.get(statusId);
+    // TODO: Move condition handling API from ActorPF to ActorBasePF
+    if (condition && this.setCondition) {
+      let aeData = active;
+      const isActive = this.statuses.has(statusId); // Get current state
+      if (overlay && !isActive) aeData = { flags: { core: { overlay: true } } };
+      if (aeData !== undefined) return this.setCondition(statusId, aeData);
+      return this.toggleCondition(statusId);
     }
 
     return super.toggleStatusEffect(statusId, { active, overlay });

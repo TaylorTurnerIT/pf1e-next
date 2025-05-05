@@ -8,6 +8,11 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * @since PF1 v11
  */
 export class TokenHUDPF extends TokenHUD {
+  /**
+   * @override
+   * @returns {Record<string, object>}
+   * Synced with Foundry v13.342
+   */
   _getStatusEffectChoices() {
     const core = super._getStatusEffectChoices(),
       buffs = {};
@@ -24,6 +29,28 @@ export class TokenHUDPF extends TokenHUD {
         isOverlay: false,
         cssClass: buff.isActive ? "active" : "",
       };
+    }
+
+    const statuses = this.actor.statuses;
+    // Collect auxiliary conditions
+    const auxConditions = new Set();
+    for (const statusId of statuses) {
+      const condition = pf1.registry.conditions.get(statusId);
+      for (const auxStatusId of condition.statuses) auxConditions.add(auxStatusId);
+    }
+
+    // Mark auxiliary conditions
+    for (const statusId of statuses) {
+      const effect = core[statusId];
+      if (effect.isActive) continue;
+
+      // Auxiliary condition
+      if (auxConditions.has(statusId)) effect.cssClass += " auxiliary";
+      // Primary condition
+      else {
+        effect.isActive = true;
+        effect.cssClass += " active";
+      }
     }
 
     return { ...core, ...buffs };

@@ -7,4 +7,9 @@ declare module "./actor-base.mjs" {
     speed: number;
     run: boolean;
   }
+
+  interface ActorBasePF {
+    statuses: Set<string>;
+    items: Collection<ItemPF>;
+  }
 }
