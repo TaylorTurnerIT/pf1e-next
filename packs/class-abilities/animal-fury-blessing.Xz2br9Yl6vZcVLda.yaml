@@ -20,7 +20,7 @@ system:
       range:
         units: touch
       target:
-        value: creatuer touched
+        value: creature touched
   associations:
     classes:
       - Warpriest
