@@ -930,7 +930,7 @@ export async function migrateItemActiveEffects(item) {
   const itemData = item.toObject();
 
   const updateData = {};
-  await migrateItemDataActiveEffects(itemData, updateData);
+  await _migrateItemDataActiveEffects(itemData, updateData);
 
   if (updateData.effects?.length) {
     return item.updateEmbeddedDocuments("ActiveEffect", updateData.effects);
@@ -942,10 +942,13 @@ export async function migrateItemActiveEffects(item) {
 /**
  * Migrate active effects in item data
  *
+ * @internal
+ * @remarks
+ *  - Exposed to allow system tests to run on it.
  * @param {object} itemData - Item data
  * @param {object} updateData - Object to hold update data
  */
-async function migrateItemDataActiveEffects(itemData, updateData) {
+export async function _migrateItemDataActiveEffects(itemData, updateData) {
   const { effects = [] } = itemData;
 
   const updates = [];
@@ -1134,7 +1137,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   await migrateContainerItems(itemData.system.items);
 
-  await migrateItemDataActiveEffects(itemData, updateData);
+  await _migrateItemDataActiveEffects(itemData, updateData);
 
   // Record migrated version
   if (marker && !foundry.utils.isEmpty(updateData)) {
@@ -2315,7 +2318,17 @@ function _migrateItemNotes(ent, updateData) {
   }
 }
 
-function _migrateItemActionToActions(itemData, updateData, { actor, item }) {
+/**
+ * @remarks
+ * - Exposed in API solely to provide for system tests.
+ * @internal
+ * @param {object} itemData
+ * @param {object} updateData
+ * @param {object} [options]
+ * @param {ItemPF} [options.item]
+ * @param {ActorPF} [options.actor]
+ */
+export function _migrateItemActionToActions(itemData, updateData, { actor, item } = {}) {
   const hasOldAction =
     !!itemData.system.actionType || !!itemData.system.activation?.type || !!itemData.system.measureTemplate;
 
@@ -2380,8 +2393,8 @@ function _migrateItemActionToActions(itemData, updateData, { actor, item }) {
   }
 
   // Clean out old attack and effect notes
-  updateData["system.attackNotes"] = [];
-  updateData["system.effectNotes"] = [];
+  if (itemData.system.attackNotes !== undefined) updateData["system.-=attackNotes"] = null;
+  if (itemData.system.effectNotes !== undefined) updateData["system.-=effectNotes"] = null;
 
   updateData["system.actions"] = [new pf1.components.ItemAction(actionData).toObject()];
 }
