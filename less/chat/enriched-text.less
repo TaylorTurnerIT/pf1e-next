@@ -3,19 +3,20 @@ a.pf1-link {
   white-space: nowrap;
   word-break: break-all;
 
-  display: inline-block; // Instead of default inline which eats the following space
+  display: inline;
 
   &.content,
   &.button {
     // border would cause overall size increase of the surrounding text block
-    outline: 1px solid var(--color-border-light-tertiary);
+    outline: 1px solid var(--pf1-button-outline);
     border-radius: 5px;
     padding: 0 4px;
-    background: #ddd;
+    background: var(--pf1-button-bg, #ddd);
+    color: var(--pf1-button-text);
   }
 
   &.broken {
-    background: #ecc;
+    background: var(--pf1-button-broken-bg, #ecc);
     outline: unset;
     color: var(--color-level-error);
     cursor: initial;
@@ -36,5 +37,31 @@ a.pf1-info {
 
   > i {
     color: var(--color-text-dark-5);
+  }
+}
+
+.theme-dark {
+  a {
+    &.pf1-link {
+      --pf1-button-bg: #ddd;
+      --pf1-button-broken-bg: #ecc;
+      --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
+      --pf1-button-text: inherit;
+    }
+  }
+}
+
+.theme-light {
+  a {
+    &.pf1-link {
+      --pf1-button-bg: #ddd;
+      --pf1-button-broken-bg: #ecc;
+      --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
+      --pf1-button-text: inherit;
+
+      &:hover {
+        --pf1-button-text: black; // Without this it turns white against white on v13
+      }
+    }
   }
 }
