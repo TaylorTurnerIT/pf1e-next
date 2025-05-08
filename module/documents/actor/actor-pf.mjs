@@ -4352,41 +4352,46 @@ export class ActorPF extends ActorBasePF {
 
         return result;
       }
-      // spell.*
       case "spell": {
         const subId = parts.shift();
-        // spell.concentration.*
-        if (subId === "concentration") {
-          const bookId = parts.shift();
-          for (const noteSource of result) {
-            noteSource.notes = noteSource.notes.filter((n) => n.target === "concentration").map((n) => n.text);
-          }
+        switch (subId) {
+          // spell.concentration.*
+          case "concentration": {
+            const bookId = parts.shift();
+            const targets = ["concentration"];
+            if (bookId) targets.push(`concn.${bookId}`);
 
-          /** @type {string} */
-          const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.concentrationNotes;
-          if (spellbookNotes?.length) {
-            result.push({ notes: formatTextNotes(spellbookNotes), item: null });
-          }
+            for (const noteSource of result) {
+              noteSource.notes = noteSource.notes.filter((n) => targets.includes(n.target)).map((n) => n.text);
+            }
 
-          return result;
+            /** @type {string} */
+            const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.concentrationNotes;
+            if (spellbookNotes?.length) {
+              result.push({ notes: formatTextNotes(spellbookNotes), item: null });
+            }
+
+            return result;
+          }
+          // spell.cl.*
+          case "cl": {
+            const targets = ["cl"];
+            const bookId = parts.pop();
+            if (bookId) targets.push(`cl.book.${bookId}`);
+
+            for (const noteSource of result) {
+              noteSource.notes = noteSource.notes.filter((n) => targets.includes(n.target)).map((n) => n.text);
+            }
+
+            /** @type {string} */
+            const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.clNotes;
+            if (spellbookNotes?.length) {
+              result.push({ notes: formatTextNotes(spellbookNotes), item: null });
+            }
+
+            return result;
+          }
         }
-        // spell.cl.*
-        if (subId == "cl") {
-          const bookId = parts.shift();
-          for (const noteSource of result) {
-            noteSource.notes = noteSource.notes.filter((n) => n.target === "cl").map((n) => n.text);
-          }
-
-          /** @type {string} */
-          const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.clNotes;
-          if (spellbookNotes?.length) {
-            result.push({ notes: formatTextNotes(spellbookNotes), item: null });
-          }
-
-          return result;
-        }
-
-        return [];
       }
     }
 
