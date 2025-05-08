@@ -2213,6 +2213,7 @@ export class ActorSheetPF extends ActorSheet {
               sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
               untyped: true,
             });
+            notes = await getNotes(`spell.cl.${bookId}`);
             break;
           case "concentration": {
             paths.push({
@@ -2223,6 +2224,7 @@ export class ActorSheetPF extends ActorSheet {
               sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`),
               untyped: true,
             });
+            notes = await getNotes(`spell.concentration.${bookId}`);
             break;
           }
           case "range": {
