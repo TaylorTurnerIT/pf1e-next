@@ -41,14 +41,16 @@ See the [Development Environment](#development-environment) section for details 
 
 ### Compendium Changes
 
-The system provides extra tooling to deal with compendiums, including their compilation to and from JSON.
-Source files for all pack entries are stored in `packs`, with each compendium in its own directory.
-When `npm run packs:compile` is run – which happens automatically when invoking `npm run build` – the compendiums are compiled into a `.db` file, which is then stored in `public/packs`.
-From there, the actual build process copies the `.db` files into the `dist` directory.
+The system provides extra tooling to deal with compendiums, including their compilation to and from serialized individual files.
 
-Compendium content can be edited from within Foundry, so that changes are stored in their respective `.db` files.
-To then transfer these changes to the compendium's source files, run `npm run packs:extract`.
-This will extract the contents of `dist/packs/*.db` into their respective directories.
+Source files for all pack entries are stored in `packs`, with each compendium in its own directory.
+When `npm run packs:compile` is run – which happens automatically when invoking `npm run build` – the compendiums are compiled into Foundry appropriate compendium database format, which is then stored in `public/packs`.
+From there, the actual build process copies the compendium into the `dist` directory.
+
+Compendium content can be edited from within Foundry, which is the preferred method so data format is guaranteed to be correct and other secondary effects of data changes take effect.
+
+To transfer compendium changes to the system's source files to be committed, run `npm run packs:extract` when PF1 isn't loaded in Foundry, either full shutdown or you've returned to setup page.
+This will extract the contents of `dist/packs/` into their respective destination directories.
 If Foundry's `Data/systems/pf1` is symlinked to `dist`, you can change content in Foundry, close the server, and then run `npm run packs:extract` to immediately see the changes in the source files.
 
 #### Content Guidelines
