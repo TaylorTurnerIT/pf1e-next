@@ -41,18 +41,48 @@ export class SourceFilter extends CheckboxFilter {
 
   /** @override */
   prepareChoices() {
-    const registrySources = pf1.registry.sources.map((source) => ({ key: source.id, label: source.name }));
+    class SourceEntry {
+      id;
+      get key() {
+        return this.id;
+      }
+
+      label;
+
+      count = 0;
+
+      get hidden() {
+        return this.count === 0;
+      }
+
+      constructor(id, label) {
+        this.id = id;
+        this.label = label;
+      }
+    }
+
+    const registrySources = pf1.registry.sources.map((source) => new SourceEntry(source.id, source.name));
     const collection = new foundry.utils.Collection(registrySources.map((choice) => [choice.key, choice]));
 
+    // Create tag used as alternative to ensure multiple sources having same source don't do duplicates
+    const placeholderId = (s) =>
+      "__unknown_" + pf1.utils.createTag(s, { allowUpperCase: true, allowInitialNumbers: true });
+
     for (const entry of this.compendiumBrowser.entries) {
-      const sources = (entry.__source ?? [])
+      entry.__source ??= entry.system?.sources ?? [];
+      const sources = entry.__source
         .filter((source) => source.id || source.title)
         .map((source) => ({
           ...source,
-          id: source.id ?? foundry.utils.randomID(),
+          id: source.id || placeholderId(source.title),
         }));
+
+      // Add custom entries
       for (const source of sources) {
-        if (!collection.has(source.id)) collection.set(source.id, { key: source.id, label: source.title });
+        const choice = collection.get(source.id);
+        if (!choice) {
+          collection.set(source.id, new SourceEntry(source.id, source.title));
+        } else choice.count += 1;
       }
     }
 
