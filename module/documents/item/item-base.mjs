@@ -75,7 +75,7 @@ export class ItemBasePF extends Item {
     template ??= "systems/pf1/templates/widgets/item-create.hbs"; // Not actually used yet
 
     dialogOptions = {
-      data,
+      creationData: data,
       folders,
       context, // Not used yet
       types,

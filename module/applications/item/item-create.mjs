@@ -20,6 +20,13 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   constructor({ creationData = {}, resolve, ...options } = {}) {
     options.createOptions ??= {};
 
+    // Merge invalid `data` to creationData
+    if (options.data) {
+      console.warn(`data is invalid parameter for ItemCreateDialog`);
+      foundry.utils.mergeObject(creationData, options.data);
+      delete options.data;
+    }
+
     const moved = ["pack", "parent"];
     for (const key of moved) {
       if (key in options) {
@@ -132,13 +139,13 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    *
    * @internal
    * @param {object} context - Context
-   * @param {object} options - Options
+   * @param {object} options - Render options
    * @returns {object} - Same as context param
    */
   _prepareFormContext(context, options) {
     const lang = game.i18n.lang;
 
-    const { parent, pack } = options.createOptions ?? {};
+    const { parent, pack } = this.options.createOptions ?? {};
 
     let collection;
     if (!parent) {
@@ -300,12 +307,13 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * - Handle template and context parameters as dictated by Foundry API
    *
    * @param {object} [options] Options to pass to the constructor.
+   * @param {object} renderOptions - Options to render call
    * @returns {Promise<Item|null>} Created item or null.
    */
-  static waitPrompt(options = {}) {
+  static waitPrompt(options = {}, renderOptions = {}) {
     return new Promise((resolve) => {
       options.resolve = resolve;
-      new this(options).render({ force: true });
+      new this(options).render({ ...renderOptions, force: true });
     });
   }
 }
