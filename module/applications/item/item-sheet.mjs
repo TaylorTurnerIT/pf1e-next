@@ -244,7 +244,8 @@ export class ItemSheetPF extends ItemSheet {
     context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
 
     context.showInCombat = ["weapon", "spell", "equipment", "consumable"].includes(item.type);
-    if (item.type === "feat" && ["feat", "classFeat", "racial"].includes(item.subType)) context.showInCombat = true;
+    if (item.type === "feat" && ["feat", "classFeat", "racial", "misc"].includes(item.subType))
+      context.showInCombat = true;
 
     // Identification information
     context.identify ??= {};

@@ -3379,6 +3379,11 @@ export const sheetSections = /** @type {const} */ ({
       hideEmpty: true,
       sort: 10_700,
     },
+    miscFeat: {
+      label: "PF1.Features", // "PF1.FeaturesSubtypes.Item.feat.misc.Plural", // BUG: Identical label with English to the following
+      hideEmpty: true,
+      sort: 15_000,
+    },
     misc: {
       label: "PF1.Subtypes.Item.attack.misc.Plural",
       filters: [{ type: "attack", subTypes: ["misc"] }],

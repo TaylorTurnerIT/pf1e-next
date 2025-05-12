@@ -3890,6 +3890,8 @@ export class ActorSheetPF extends ActorSheet {
     if (classfeat) classfeat.items = feats.filter((i) => i.subType === "classFeat");
     const racefeat = attackSections.find((c) => c.id === "racial");
     if (racefeat) racefeat.items = feats.filter((i) => i.subType === "racial");
+    const miscfeat = attackSections.find((c) => c.id === "miscFeat");
+    if (miscfeat) miscfeat.items = feats.filter((i) => i.subType === "misc");
     const cequipment = attackSections.find((c) => c.id === "equipment");
     if (cequipment) cequipment.items = items.filter((i) => i.type === "equipment" && i.document.system.showInCombat);
     const cconsumables = attackSections.find((c) => c.id === "consumable");
