@@ -475,16 +475,7 @@ export class ActorPF extends ActorBasePF {
    * Prepare creature type info
    */
   _prepareCreatureType() {
-    const race = this.race;
-    if (race) {
-      const creatureType = race?.system.creatureType || "humanoid";
-      this.system.traits.type = creatureType;
-      // TODO: Move quadruped to traits or system roots
-      this.system.attributes.quadruped ??= race?.system.quadruped ?? false;
-    }
-
     const types = this.system.traits.creatureTypes?.standard;
-    if (!types?.size) return;
 
     // Add some booleans about the types
     this.system.traits.humanoid = types.has("humanoid");
