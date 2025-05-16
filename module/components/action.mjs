@@ -2190,8 +2190,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (!data.extraAttacks.label) delete data.extraAttacks.label;
       if (data.extraAttacks.manual?.length == 0) delete data.extraAttacks.manual;
     }
-    if (!data.uses?.self?.per) delete data.uses?.self;
-    if (data.uses?.spellPointCost === "") delete data.uses?.spellPointCost;
     if (data.save && !data.save.type) {
       // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
       if (!data.save.description) delete data.save.description;
@@ -2208,6 +2206,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (data.duration?.dismiss === false) delete data.duration.dismiss;
     if (data.duration?.concentration === false) delete data.duration.concentration;
     if (!data.target?.value) delete data.target;
+    if (!data.uses?.self?.per) delete data.uses?.self;
+    if (!(data.uses?.spellPointCost?.length > 0)) delete data.uses?.spellPointCost;
     if (!data.uses?.autoDeductChargesCost) delete data.uses?.autoDeductChargesCost;
     if (data.uses?.perAttack === false) delete data.uses.perAttack;
     if (foundry.utils.isEmpty(data.uses)) delete data.uses;
@@ -2232,7 +2232,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (data.ability?.max === null) delete data.ability.max;
     if (foundry.utils.isEmpty(data.ability)) delete data.ability;
 
+    // Delete default power attack values
     if (data.powerAttack?.multiplier === null) delete data.powerAttack?.multiplier;
+    if (data.powerAttack?.damageBonus === 2 || data.powerAttack?.damageBonus === null)
+      delete data.powerAttack?.damageBonus;
+    const canCrit = data.ability?.critRange > 0 && data.ability?.critMult > 1;
+    if (!canCrit || data.powerAttack?.critMultiplier === 1 || data.powerAttack?.critMultiplier === null)
+      delete data.powerAttack?.critMultiplier;
+    if (foundry.utils.isEmpty(data.powerAttack)) delete data.powerAttack;
 
     if (!data.area) delete data.area;
     if (!data.effect) delete data.effect;
