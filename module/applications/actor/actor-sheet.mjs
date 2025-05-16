@@ -556,6 +556,16 @@ export class ActorSheetPF extends ActorSheet {
   }
 
   /**
+   * Prepare item section
+   *
+   * @protected
+   * @param {object} section
+   */
+  _prepareSection(section) {
+    section.items ??= [];
+  }
+
+  /**
    * @protected
    * @param {object} item - Item render data
    * @param {object} section - Item section
@@ -3732,8 +3742,12 @@ export class ActorSheetPF extends ActorSheet {
   _prepareItems(context) {
     // Categorize items as inventory, spellbook, features, and classes
     const inventory = Object.values(pf1.config.sheetSections.inventory)
-      .map((data) => ({ ...data }))
+      .map((data) => foundry.utils.deepClone(data))
       .sort((a, b) => a.sort - b.sort);
+
+    for (const section of inventory) {
+      this._prepareSection(section);
+    }
 
     // Partition items by category
     const [items, spells, other] = context.items.reduce(
