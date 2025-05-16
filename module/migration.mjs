@@ -1099,7 +1099,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
           delete sitem.data;
         }
 
-        const subItem = new Item.implementation(sitem);
+        const subItem = new Item.implementation(sitem, { strict: false });
 
         const itemUpdateData = await migrateItemData(subItem.toObject(), actor, { _depth: _depth + 1 });
         subItem.updateSource(itemUpdateData);
@@ -1119,7 +1119,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     for (const [itemId, itemData] of Object.entries(items)) {
       try {
         // Basic validation
-        const subItem = new Item.implementation(itemData);
+        const subItem = new Item.implementation(itemData, { strict: false });
 
         // Migrate
         const subUpdate = await migrateItemData(subItem.toObject(), actor, { item: subItem, _depth: _depth + 1 });
@@ -1183,7 +1183,7 @@ export function migrateItemActionData(actionData, updateData, { itemData, item =
   _migrateActionDuration(actionData, itemData);
   _migrateActionMaterials(actionData, itemData);
 
-  actionData = new pf1.components.ItemAction(actionData).toObject(true, true);
+  actionData = new pf1.components.ItemAction(actionData, { strict: false }).toObject(true, true);
 
   _migrateActionConditionals(actionData, itemData, { action });
 
@@ -1963,7 +1963,7 @@ function _migrateItemChanges(itemData, updateData) {
       // Value should not exist, yet it was added previously by using derived data for updates.
       delete cd.value;
 
-      newChanges.push(new pf1.components.ItemChange(cd).toObject());
+      newChanges.push(new pf1.components.ItemChange(cd, { strict: false }).toObject());
     }
 
     // Alter the changes list, but only if changes actually occurred. Bidirectional to detect deletions.
@@ -1975,11 +1975,12 @@ function _migrateItemChanges(itemData, updateData) {
     }
   }
 
+  /** @type {object[]} */
   const oldChanges = updateData["system.changes"] ?? itemData.system?.changes ?? [];
   const newChanges = [];
   let updateChanges = false;
   for (const change of oldChanges) {
-    const cd = new pf1.components.ItemChange(foundry.utils.deepClone(change)).toObject(true, true);
+    const cd = new pf1.components.ItemChange(foundry.utils.deepClone(change), { strict: false }).toObject(true, true);
     const diff = foundry.utils.diffObject(change, cd);
     if (!foundry.utils.isEmpty(diff)) {
       updateChanges = true;
@@ -2764,7 +2765,7 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
   // Filter through the datamodel
   if (actionData.conditionals?.length) {
     actionData.conditionals = actionData.conditionals.map((c) =>
-      new pf1.components.ItemConditional(c).toObject(true, true)
+      new pf1.components.ItemConditional(c, { strict: false }).toObject(true, true)
     );
   }
 }

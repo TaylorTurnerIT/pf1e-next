@@ -159,9 +159,9 @@ export class ItemContainerPF extends ItemPhysicalPF {
       try {
         let item = prior?.get(itemId);
         if (item) {
-          item.updateSource(new Item.implementation(itemData).toObject(), { recursive: false });
+          item.updateSource(new Item.implementation(itemData, { strict: false }).toObject(), { recursive: false });
         } else {
-          item = new Item.implementation(itemData, { parent: this.actor });
+          item = new Item.implementation(itemData, { parent: this.actor, strict: false });
           item.parentItem = this;
         }
         item.reset();

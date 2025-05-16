@@ -1027,7 +1027,7 @@ export class ItemPF extends ItemBasePF {
       if (prior && prior.has(c._id)) {
         change = prior.get(c._id);
         change.replaceSource(c);
-      } else change = new pf1.components.ItemChange(c, { parent: this });
+      } else change = new pf1.components.ItemChange(c, { parent: this, strict: false });
       collection.set(c._id || change.data._id, change);
     }
 
@@ -1050,7 +1050,7 @@ export class ItemPF extends ItemBasePF {
         action = prior.get(actionData._id);
         action.replaceSource(actionData);
       } else {
-        action = new pf1.components.ItemAction(actionData, { parent: this });
+        action = new pf1.components.ItemAction(actionData, { parent: this, strict: false });
       }
       collection.set(action.id, action);
     }

@@ -105,6 +105,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * @internal
    */
   _prepareModifiers() {
+    /** @type {Collection<ItemConditionalModifier>} */
     const collection = this._modifiers;
     const prior = new Collection(collection.entries());
     collection.clear(); // TODO: Remove specific entries after the loop instead of full clear here

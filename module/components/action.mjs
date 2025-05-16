@@ -1100,7 +1100,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         conditional = prior.get(condData._id);
         conditional.replaceSource(condData);
       } else {
-        conditional = new pf1.components.ItemConditional(condData, { parent: this });
+        conditional = new pf1.components.ItemConditional(condData, { parent: this, strict: false });
       }
 
       collection.set(conditional.id, conditional);
