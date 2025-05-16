@@ -1,7 +1,7 @@
 _id: X2WLdbFFedaah6VC
 _key: '!items!X2WLdbFFedaah6VC'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 img: systems/pf1/icons/skills/fire_05.jpg
 name: Dragon
 system:
@@ -83,6 +83,10 @@ system:
       </ul>
   hd: 12
   hp: 12
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
   savingThrows:
     fort:
       value: high
