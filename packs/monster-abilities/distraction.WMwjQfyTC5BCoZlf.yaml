@@ -27,6 +27,7 @@ system:
       creature’s HD + creature’s Constitution modifier) negates the
       effect.</p><p><em>Format:</em> distraction (DC
       14)</p><p><em>Location:</em> Special Attacks.</p>
+  showInCombat: true
   sources:
     - id: PZO1112
       pages: '299'

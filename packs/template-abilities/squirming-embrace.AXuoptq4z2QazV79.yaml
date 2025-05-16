@@ -1,0 +1,57 @@
+_id: AXuoptq4z2QazV79
+_key: '!items!AXuoptq4z2QazV79'
+_stats:
+  coreVersion: '12.331'
+folder: wAxBVgnm37a0TwG9
+img: icons/creatures/tentacles/tentacles-octopus-black-pink.webp
+name: Squirming Embrace
+system:
+  abilityType: ex
+  actions:
+    - _id: qTJREbM29XBe4E3x
+      ability:
+        damage: str
+        damageMult: 1.5
+      actionType: save
+      activation:
+        type: swift
+        unchained:
+          type: action
+      damage:
+        parts:
+          - formula: (min(5, ceil(@attributes.hd.total / 5)))d6
+            types:
+              - untyped
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total) + @abilities.con.mod
+        description: Fortitude negates; see text
+        type: fort
+    - _id: ESWDotXmK8PQ571y
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Dismiss
+  description:
+    value: >-
+      <p>If a worm that walks grapples a foe, as a swift action, it can cause a
+      swarm of worms to squirm over the grappled creature. These worms deal
+      automatic swarm damage with no attack roll needed (see the table at
+      @UUID[Compendium.pf1.template-abilities.Item.3gD2efmQPCsQhO0f]). If a
+      creature takes damage from the swarm, it is also subject to the swarm's
+      @UUID[Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf] ability, and
+      must make a Fortitude save or be @Condition[nauseated] for 1 round. The
+      save DC equals 10 + 1/2 the worm that walks's HD + its Con
+      modifier).</p><p>A worm that walks can only have one embraced target at a
+      time, but it does not have to continue grappling in order to maintain the
+      embrace. If the worm that walks moves more than 5 feet from the swarm or
+      dismisses the swarm (a free action), the swarm dies. Any area attack that
+      damages the swarm or any severe or stronger wind effect that affects the
+      swarm's target kills it.</p>
+  showInQuickbar: true
+  sources:
+    - id: PZO1116
+      pages: '287'
+  subType: misc
+type: feat

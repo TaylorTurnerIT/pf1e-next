@@ -5,8 +5,37 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Petitioner
 system:
-  crOffset: '-(@attribute.hd.total - (@attribute.hd.total -1))'
+  acquired: true
+  changes:
+    - _id: qDb6R92x
+      formula: '2'
+      operator: set
+      target: bab
+      type: untyped
+  crOffset: >-
+    ifelse(lt(@details.cr.base, 1), (1 - @details.cr.base), -(@details.cr.base -
+    1))
+  creatureTypes:
+    - outsider
   description:
+    instructions: >-
+      <p>Adjust <strong>CR</strong> to the values on Table 1-1 at
+      @Source[PZO1116;pages=293].</p><p>Change your alignment in the
+      <strong>Summary tab</strong> to that of its home plane.</p><p>Remove
+      <strong>all</strong> the creature <strong>types</strong> and
+      <strong>subtypes</strong>.</p><p>Remove the <strong>unusual
+      senses</strong> from the creature.</p><p>Remove the <strong>racial
+      bonuses</strong> to the <strong>Armor Class</strong>.</p><p>Remove the
+      <strong>racial</strong> and <strong>class-based</strong> <strong>Hit
+      Dice</strong> and set 2d10 as outsider.</p><p>Set good
+      <strong>Fortitude</strong> and <strong>Reflex</strong> saves.</p><p>Remove
+      <strong>all</strong> <strong>Defensive Abilities</strong> and set immunity
+      to <strong>mind-affecting effects</strong>.</p><p>Remove <strong>all
+      Natural Attacks</strong>.</p><p>Remove <strong>all Feats</strong> from the
+      creature.</p><p>Remove <strong>all Skill Ranks</strong> and redistribute
+      them as a 2HD outsider (without the extra 4 class skills).</p><p>Remove
+      <strong>all Special Qualities</strong> from the creature.</p><p>Adjust the
+      <strong>traits</strong> based on the home plane.</p>
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
       No<br><b>Usable with Summons</b> No<p>Petitioners are the souls of mortals
@@ -139,5 +168,12 @@ system:
       posed by these complex lines of script, one of the remade can enter an
       axiomite forge to be transformed into an inevitable. The remade are immune
       to hostile transmutation effects and gain a +2 bonus to Intelligence.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
+  sources:
+    - id: PZO1116
+      pages: 208-209
   subType: template
 type: feat

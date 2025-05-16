@@ -40,6 +40,7 @@ system:
       id="secret-sCgoWOfowByja0kp"><p><strong>Poison Name (Ex)</strong> Sting -
       injury; save Fort DC 22, frequency 1/round for 6 rounds, effect 1d4 Con
       damage, cure 2 consecutive saves</p></section>
+  showInCombat: true
   sources:
     - id: PZO1112
       pages: '302'

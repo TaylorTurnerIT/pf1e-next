@@ -1,0 +1,26 @@
+_id: psj2v8c5MXmTNNEj
+_key: '!items!psj2v8c5MXmTNNEj'
+_stats:
+  coreVersion: '12.331'
+folder: wAxBVgnm37a0TwG9
+img: icons/skills/melee/blood-slash-foam-red.webp
+name: Tenacious
+system:
+  abilityType: ex
+  changes:
+    - _id: lAKdNZUB
+      formula: '4'
+      target: cmd
+      type: untyped
+  contextNotes:
+    - target: cmb
+      text: +[[8]] racial to grapple
+  description:
+    value: >-
+      <p>A worm that walks gains a +8 racial bonus on CMB checks made to grapple
+      and a +4 racial bonus to its CMD.</p>
+  sources:
+    - id: PZO1116
+      pages: '287'
+  subType: misc
+type: feat

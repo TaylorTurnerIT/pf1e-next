@@ -5,8 +5,12 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Resolute
 system:
+  acquired: true
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
+    instructions: >-
+      <p>Set <strong>DR</strong> in the <strong>Attributes tab</strong> as shown
+      by the table.</p>
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
       Yes<br><b>Usable with Summons</b> Yes<p>Creatures with the resolute
@@ -75,5 +79,14 @@ system:
       </tbody>
 
       </table>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.template-abilities.Item.7F8NhzCPExC1bQUF
+  simple: true
+  sources:
+    - id: PZO1116
+      pages: '293'
   subType: template
+  summons: true
 type: feat

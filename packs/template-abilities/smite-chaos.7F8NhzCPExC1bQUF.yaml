@@ -1,0 +1,34 @@
+_id: 7F8NhzCPExC1bQUF
+_key: '!items!7F8NhzCPExC1bQUF'
+_stats:
+  coreVersion: '12.331'
+folder: 5L6VerZMabLg7Evm
+img: icons/magic/fire/dagger-rune-enchant-flame-blue.webp
+name: Smite Chaos
+system:
+  actions:
+    - _id: abh9AqgkST3Owuht
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: seeText
+      name: Use
+      range:
+        units: seeText
+  description:
+    value: >-
+      <p>1/day as a swift action adds Cha bonus to attack rolls and damage bonus
+      equal to HD against chaotic foes; smite persists until target is dead or
+      the resolute creature rests.</p>
+  showInQuickbar: true
+  sources:
+    - id: PZO1116
+      pages: '293'
+  subType: misc
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+type: feat

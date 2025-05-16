@@ -1,0 +1,18 @@
+_id: mbbVZLwIlTfJ5cmR
+_key: '!items!mbbVZLwIlTfJ5cmR'
+_stats:
+  coreVersion: '12.331'
+folder: wAxBVgnm37a0TwG9
+img: icons/magic/life/cross-explosion-burst-green.webp
+name: Fast Healing
+system:
+  description:
+    instructions: >-
+      <p>Change <strong>Fast Healing</strong> in <strong>Attributes
+      tab</strong>.</p>
+    value: <p>A worm that walks gains fast healing equal to its CR.</p>
+  sources:
+    - id: PZO1116
+      pages: '287'
+  subType: misc
+type: feat

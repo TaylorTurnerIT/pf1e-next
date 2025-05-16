@@ -49,6 +49,7 @@ system:
       Reflex DC 20 for half, usable every 1d4 rounds</p><p><em>Location:</em>
       Special Attacks; if the breath does more than just deal damage, it also
       appears under Special Abilities with its own entry.</p>
+  showInCombat: true
   showInQuickbar: true
   sources:
     - id: PZO1112

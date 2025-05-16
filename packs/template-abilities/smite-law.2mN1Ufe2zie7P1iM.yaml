@@ -1,0 +1,34 @@
+_id: 2mN1Ufe2zie7P1iM
+_key: '!items!2mN1Ufe2zie7P1iM'
+_stats:
+  coreVersion: '12.331'
+folder: W2U3qwh1q3YhA0zA
+img: icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp
+name: Smite Law
+system:
+  actions:
+    - _id: fib2ILMcw7xDnWCf
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: seeText
+      name: Use
+      range:
+        units: seeText
+  description:
+    value: >-
+      <p>1/day as a swift action adds Cha bonus to attack rolls and damage bonus
+      equal to HD against lawful foes; smite persists until the target is dead
+      or the entropic creature rests.</p>
+  showInQuickbar: true
+  sources:
+    - id: PZO1116
+      pages: '292'
+  subType: misc
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+type: feat

@@ -1,0 +1,58 @@
+_id: 3gD2efmQPCsQhO0f
+_key: '!items!3gD2efmQPCsQhO0f'
+_stats:
+  coreVersion: '12.331'
+folder: wAxBVgnm37a0TwG9
+img: icons/environment/creatures/insect-worm.webp
+name: Discorporate
+system:
+  abilityType: su
+  actions:
+    - _id: u58oldqZPf66Dtny
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Use
+      target:
+        value: self
+    - _id: EO48mSsqJnaifhJ6
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Reform
+  description:
+    instructions: >-
+      <p>Set <strong>Strength</strong> to <strong>1</strong> when
+      discorporated.</p><p>Change the Swarm Attack damage according to the
+      table.</p>
+    value: >-
+      <p>A worm that walks can collapse into a shapeless swarm of worms as a
+      free action. All held, worn, and carried items fall and its Strength score
+      drops to 1. The worm that walks functions as a true swarm while
+      discorporated, with a reach of 0 feet (its space remains unchanged). While
+      discorporated, the worm that walks loses all of its defensive abilities
+      and gains all of the standard
+      @UUID[Compendium.pf1.monster-abilities.Item.C038e1sCQAzYqC6A]. It loses
+      its slam attacks and all special abilities and special attacks, but can
+      make a @UUID[Compendium.pf1.monster-abilities.Item.qP52Vv8OelEql6Oq] that
+      deals damage equal to its
+      @UUID[Compendium.pf1.monster-abilities.Item.gNHGaLnl0JYXINJR] attack. A
+      worm that walks can reform into its true form (including equipping all
+      gear in reach) as a full-round action as long as it has at least 1 hit
+      point.</p><hr
+      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Engulf
+      Damage</strong></p></td></tr><tr><td><p>1–5</p></td><td><p>1d6 + 1.5 Str
+      bonus</p></td></tr><tr><td><p>6–10</p></td><td><p>2d6 + 1.5 Str
+      bonus</p></td></tr><tr><td><p>11–15</p></td><td><p>3d6 + 1.5 Str
+      bonus</p></td></tr><tr><td><p>16–20</p></td><td><p>4d6 + 1.5 Str
+      bonus</p></td></tr><tr><td><p>21 or more</p></td><td><p>5d6 + 1.5 Str
+      bonus</p></td></tr></tbody></table><p></p>
+  showInQuickbar: true
+  sources:
+    - id: PZO1116
+      pages: '287'
+  subType: misc
+type: feat

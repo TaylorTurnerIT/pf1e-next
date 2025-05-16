@@ -1,0 +1,26 @@
+_id: AC4OJ8KUjWOmR9AB
+_key: '!items!AC4OJ8KUjWOmR9AB'
+_stats:
+  coreVersion: '12.331'
+folder: mna2zIdSPFzuxmmk
+img: icons/magic/death/undead-mammal-fire-breath-pink.webp
+name: Breath Weapon (Ravener)
+system:
+  abilityType: su
+  description:
+    instructions: <p>Change the granted Breath Weapon DC to be Charisma-based.</p>
+    value: >-
+      <p>A ravener keeps the breath weapon of the base creature—the save DC for
+      this breath weapon is now Charisma-based. In addition, a ravener's breath
+      weapon bestows 2 negative levels on all creatures in the area. A
+      successful Reflex save halves the damage and reduces the energy drain to 1
+      negative level. The save DC to remove these negative levels is equal to
+      the ravener's breath weapon DC. The ravener adds 1 hit point to its soul
+      ward ability for each negative level bestowed in this way.</p>
+  links:
+    supplements: []
+  sources:
+    - id: PZO1116
+      pages: '231'
+  subType: misc
+type: feat

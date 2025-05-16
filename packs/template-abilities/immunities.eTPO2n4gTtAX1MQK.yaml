@@ -1,0 +1,18 @@
+_id: eTPO2n4gTtAX1MQK
+_key: '!items!eTPO2n4gTtAX1MQK'
+_stats:
+  coreVersion: '12.331'
+folder: wAxBVgnm37a0TwG9
+img: icons/magic/lightning/barrier-shield-orb-pink.webp
+name: Immunities
+system:
+  description:
+    instructions: <p>Add the immunities in the <strong>Attributes tab</strong>.</p>
+    value: >-
+      <p>Worms that walk are immune to disease, paralysis, poison, and sleep
+      effects.</p>
+  sources:
+    - id: PZO1116
+      pages: '283'
+  subType: misc
+type: feat

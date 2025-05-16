@@ -1,0 +1,21 @@
+_id: ambL7m669puVDCH1
+_key: '!items!ambL7m669puVDCH1'
+_stats:
+  coreVersion: '12.331'
+folder: mna2zIdSPFzuxmmk
+img: icons/creatures/magical/spirit-fear-energy-pink.webp
+name: Cowering Fear
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>Any creature shaken by the ravener's frightful presence is
+      @Condition[cowering] instead of shaken for the first round of the effect,
+      and shaken for the rest of the duration. Any creature that is panicked by
+      its frightful presence is instead @Condition[cowering] for the
+      duration.</p>
+  sources:
+    - id: PZO1116
+      pages: '231'
+  subType: misc
+type: feat

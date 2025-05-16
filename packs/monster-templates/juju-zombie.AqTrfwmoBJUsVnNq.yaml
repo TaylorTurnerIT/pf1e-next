@@ -5,6 +5,7 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Juju Zombie
 system:
+  acquired: true
   changes:
     - _id: 400qukef
       formula: '3'
@@ -22,53 +23,70 @@ system:
       formula: '8'
       target: skill.clm
       type: racial
+    - _id: h6lQ9dtJ
+      formula: '2'
+      target: bonusFeats
+      type: untyped
   crOffset: '1'
+  creatureTypes:
+    - undead
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p><p>Remove in the <strong>Summary tab </strong>the alignment types
+      and subtypes that indicate kind.</p><p>Change all <strong>racial
+      HD</strong> to <strong>D8s</strong>.</p><p>In <strong>Settings
+      tab</strong> change <strong>Ability Score Links</strong> on <strong>Hit
+      Points</strong> to <strong>Charisma</strong>.</p><p>Add
+      <strong>immunities</strong>, <strong>energy resistances</strong> and
+      <strong>damage resistance</strong> in the sheet <strong>Details
+      tab</strong>.</p><p>Change <strong>Fly Maneuverability</strong> to
+      <strong>Clumy</strong> if the creature is winged.</p><p>Add +1 to the
+      <code>@size</code> variable in the <code>sizeRoll</code> formula on the
+      Slam attack.</p><p>Change <strong>Constitution</strong> in the
+      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>A juju zombie is an animated corpse
-      of a creature, created to serve as an undead minion, that retains the
-      skills and abilities it possessed in life.<p>"Juju zombie" is an acquired
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>A juju zombie is an animated corpse of a
+      creature, created to serve as an undead minion, that retains the skills
+      and abilities it possessed in life.</p><p>"Juju zombie" is an acquired
       template that can be added to any living corporeal creature, referred to
-      hereafter as the base creature.<p><b>CR:</b> As base creature +1.</p>
-
-      <p><b>Alignment:</b> Any evil.</p>
-
-      <p><b>Type:</b> The creature’s type changes to undead. It retains any
-      subtype except for alignment subtypes and subtypes that indicate kind.</p>
-
-      <p><b>Armor Class:</b> A juju zombie gains a +3 bonus to its natural armor
-      over the base creature’s natural armor bonus.</p>
-
-      <p><b>Hit Dice:</b> Change all the creature’s racial Hit Dice to d8s. All
-      Hit Dice derived from class levels remain unchanged. As undead, juju
-      zombies use their Charisma modifiers to determine bonus hit points
-      (instead of Constitution).</p>
-
-      <p><b>Defensive Abilities:</b> Juju zombies gain channel resistance +4, DR
-      5/magic and slashing (or DR 10/magic and slashing if it has 11 HD or
-      more), and fire resistance 10. They are immune to cold, electricity, and
-      magic missile.</p>
-
-      <p><b>Speed:</b> A winged juju zombie’s maneuverability drops to clumsy.
-      If the base creature flew magically, its fly speed is unchanged. Retain
-      all other movement types.</p>
-
-      <p><b>Attacks:</b> A juju zombie retains all the natural weapons,
-      manufactured weapon attacks, and weapon proficiencies of the base
-      creature. It also gains a slam attack that deals damage based on the juju
-      zombie’s size, but as if it were one size category larger than its actual
-      size.</p>
-
-      <p><b>Abilities:</b> Increase from the base creature as follows: Str +4,
-      Dex +2. A juju zombie has no Con score; as an undead, it uses its Charisma
-      in place of Constitution when calculating hit points, Fortitude saves, or
-      any special ability that relies on Constitution.</p>
-
-      <p><b>Feats:</b> A juju zombie gains Improved Initiative and Toughness as
-      bonus feats.</p>
-
-      <p><b>Skills:</b> A juju zombie gains a +8 racial bonus on all Climb
-      checks.</p>
+      hereafter as the base creature.</p><p><strong>CR:</strong> As base
+      creature +1.</p><p><strong>Alignment:</strong> Any
+      evil.</p><p><strong>Type:</strong> The creature’s type changes to undead.
+      It retains any subtype except for alignment subtypes and subtypes that
+      indicate kind.</p><p><strong>Armor Class:</strong> A juju zombie gains a
+      +3 bonus to its natural armor over the base creature’s natural armor
+      bonus.</p><p><strong>Hit Dice:</strong> Change all the creature’s racial
+      Hit Dice to d8s. All Hit Dice derived from class levels remain unchanged.
+      As undead, juju zombies use their Charisma modifiers to determine bonus
+      hit points (instead of Constitution).</p><p><strong>Defensive
+      Abilities:</strong> Juju zombies gain channel resistance +4, DR 5/magic
+      and slashing (or DR 10/magic and slashing if it has 11 HD or more), and
+      fire resistance 10. They are immune to cold, electricity, and
+      @UUID[Compendium.pf1.spells.Item.49yc9dpr4kvgki2s].</p><p><strong>Speed:</strong>
+      A winged juju zombie’s maneuverability drops to clumsy. If the base
+      creature flew magically, its fly speed is unchanged. Retain all other
+      movement types.</p><p><strong>Attacks:</strong> A juju zombie retains all
+      the natural weapons, manufactured weapon attacks, and weapon proficiencies
+      of the base creature. It also gains a slam attack that deals damage based
+      on the juju zombie’s size, but as if it were one size category larger than
+      its actual size.</p><p><strong>Abilities:</strong> Increase from the base
+      creature as follows: Str +4, Dex +2. A juju zombie has no Con score; as an
+      undead, it uses its Charisma in place of Constitution when calculating hit
+      points, Fortitude saves, or any special ability that relies on
+      Constitution.</p><p><strong>Feats:</strong> A juju zombie gains Improved
+      Initiative and Toughness as bonus feats.</p><p><strong>Skills:</strong> A
+      juju zombie gains a +8 racial bonus on all Climb checks.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
+      - uuid: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
+      - uuid: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
+      - uuid: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
+  sources:
+    - id: PZO1116
+      pages: '291'
   subType: template
 type: feat

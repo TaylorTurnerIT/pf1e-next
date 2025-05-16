@@ -1,0 +1,49 @@
+_id: UVNAs1atF6WGoy2P
+_key: '!items!UVNAs1atF6WGoy2P'
+_stats:
+  coreVersion: '12.331'
+folder: mna2zIdSPFzuxmmk
+img: icons/magic/death/skull-flames-white-blue.webp
+name: Soul Consumption
+system:
+  abilityType: su
+  actions:
+    - _id: 8aTAmBCPf00YFkaY
+      actionType: save
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@attributes.hd.total) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: dying creature
+  description:
+    value: >-
+      <p>When a living creature within 30 feet of a ravener dies, that
+      creature's soul is torn from its body and pulled into the ravener's maw if
+      the dying creature fails a Will save (DC equals the save DC of the
+      ravener's breath weapon). This adds a number of hit points to the
+      ravener's soul ward equal to the dead creature's Hit Dice. Creatures that
+      have their souls consumed in this way can only be brought back to life
+      through @UUID[Compendium.pf1.spells.Item.suel7sgnztenv551],
+      @UUID[Compendium.pf1.spells.Item.mxqi375ya2rka7cp], or
+      @UUID[Compendium.pf1.spells.Item.nnj51dwfkwd15ngj].</p>
+  showInQuickbar: true
+  sources:
+    - id: PZO1116
+      pages: '231'
+  subType: misc
+type: feat
