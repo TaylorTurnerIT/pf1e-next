@@ -1,5 +1,0 @@
-{
-  "message": "`Actor.toggleStatusEffect()` now respects system conditions and their tracking.",
-  "type": "API",
-  "issue": "4145"
-}

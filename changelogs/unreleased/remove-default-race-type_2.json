@@ -1,5 +1,0 @@
-{
-  "message": "⚠️ `actor.system.traits.type` has been removed as it could no longer hold the information it previously did.",
-  "type": "API",
-  "issue": ""
-}

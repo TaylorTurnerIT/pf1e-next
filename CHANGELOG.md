@@ -1,5 +1,37 @@
 # Changelog
 
+## 11.6 - 2025-5-18
+
+### Bug Fixes
+
+- Token HUD conditions did not display active conditions correctly in all cases. ([4146](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4146))
+- Migration would fail on Foundry v13 when document type change was required. ([4148](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4148))
+- Concentration and caster level displays did not include context notes in their tooltip.
+- Rolling concentration or caster level check did not include all relevant context notes in the chat cards.
+- Data model initialization made less strict, allowing corrupt data to not prevent document preparation or migration.
+- Enricher buttons were styled strangely in some circumstances on Foundry v13.
+- Creating items directly in folders did not pre-populate folder selection correctly.
+- Creating items in compendiums provided items directory folder selection instead of the one in the compendium.
+- Instructions editor used only part of its given space.
+- Loot sheet item value column failed to display actual values.
+
+### Changelog
+
+- Compendium browser source filter now only shows sources that actually have any relevant entries. ([4157](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4157))
+- Misc features now have show in combat tab option. ([4165](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4165))
+- Race items no longer have default placeholder _humanoid_ type if no types are defined.
+
+### Compendium
+
+- Added abilities used by templates in _Bestiary 2_. ([3407](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3407))
+- Added missing Dark- and Low-light vision to _Dragon_ racial HD.
+- Added missing _Close Weapon Mastery_ class feature to _Brawler_.
+
+### API
+
+- `Actor.toggleStatusEffect()` now respects system conditions and their tracking. ([4145](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4145))
+- ⚠️ `actor.system.traits.type` has been removed as it could no longer hold the information it previously did.
+
 ## 11.5 - 2025-5-4
 
 ### Bug Fixes

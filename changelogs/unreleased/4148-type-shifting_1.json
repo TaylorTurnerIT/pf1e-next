@@ -1,5 +1,0 @@
-{
-  "message": "Migration would fail on Foundry v13 when document type change was required.",
-  "type": "Bug Fixes",
-  "issue": "4148"
-}

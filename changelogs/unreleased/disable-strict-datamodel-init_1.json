@@ -1,5 +1,0 @@
-{
-  "message": "Data model initialization made less strict, allowing corrupt data to not prevent document preparation or migration.",
-  "type": "Bug Fixes",
-  "issue": ""
-}
