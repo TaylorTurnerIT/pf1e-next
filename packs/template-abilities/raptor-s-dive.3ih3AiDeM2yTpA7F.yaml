@@ -1,0 +1,18 @@
+_id: 3ih3AiDeM2yTpA7F
+_key: '!items!3ih3AiDeM2yTpA7F'
+_stats:
+  coreVersion: '12.331'
+folder: 2jrz6Ic59qKkIfvo
+img: icons/creatures/birds/raptor-hawk-flying.webp
+name: Raptor's Dive
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A raptor lord deals double damage with any charge that starts 10 or
+      more feet above its target.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

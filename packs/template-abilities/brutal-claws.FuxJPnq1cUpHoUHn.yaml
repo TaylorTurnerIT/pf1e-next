@@ -1,0 +1,28 @@
+_id: FuxJPnq1cUpHoUHn
+_key: '!items!FuxJPnq1cUpHoUHn'
+_stats:
+  coreVersion: '12.331'
+folder: klIf1vrSiomBcwop
+img: icons/creatures/claws/claw-talons-glowing-purple.webp
+name: Brutal Claws
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Change <strong>Critical Threat Range</strong> on <strong>Claw</strong>
+      attack to <strong>19</strong>.</p>
+    value: >-
+      <p>A jiang-shi’s nails are brutally sharp and can extend and retract at
+      will. They threaten a critical hit on a roll of 19–20 and grant the grab
+      ability. A jiang-shi with monk levels gains this enhanced critical threat
+      range and grab ability with its unarmed attacks, and uses its unarmed monk
+      damage or its claw damage, whichever is higher, when making such
+      attacks.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.gliqmaokX6kcR9eU
+  sources:
+    - id: PZO1120
+      pages: '279'
+  subType: misc
+type: feat

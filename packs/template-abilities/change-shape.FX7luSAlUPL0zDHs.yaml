@@ -1,0 +1,36 @@
+_id: FX7luSAlUPL0zDHs
+_key: '!items!FX7luSAlUPL0zDHs'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/control/silhouette-hold-change-green.webp
+name: Change Shape
+system:
+  abilityType: su
+  actions:
+    - _id: j6zerqXtdE6Ii3Yu
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      target:
+        value: self
+  description:
+    value: >-
+      <p>A fey creature can change shape into a single form. Possible forms
+      include a normal specimen of its base creature, a humanoid creature within
+      one size category, or an animal within one size category. In all cases,
+      the fey creature appears as the same individual of its alternate form each
+      time it changes shape. The type of
+      @UUID[Compendium.pf1.spells.Item.d40ia71c2eljm91k] spell used should be
+      chosen as appropriate based on the alternate form, such as alter self for
+      taking humanoid form. This ability can be selected more than once,
+      granting an additional form each time.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

@@ -1,0 +1,32 @@
+_id: P3r81I2PlyyDXkzL
+_key: '!items!P3r81I2PlyyDXkzL'
+_stats:
+  coreVersion: '12.331'
+folder: ks1gs7KC2CO3U9hN
+img: icons/magic/nature/stealth-hide-beast-eyes-green.webp
+name: Freeze
+system:
+  abilityType: ex
+  contextNotes:
+    - target: skill.ste
+      text: Can take 20 to hide in plain sight as this kind of inanimate object.
+  description:
+    value: >-
+      <p>The creature can hold itself so still it appears to be an inanimate
+      object of the appropriate shape (a statue, a patch of fungus, or the
+      like). The creature can take 20 on Stealth checks to hide in plain sight
+      as this kind of inanimate object.</p><p><em>Format</em>:
+      freeze</p><p><em>Location</em>: SQ.</p>
+  sources:
+    - id: PZO1137
+      pages: '293'
+    - id: PZO1116
+      pages: '297'
+    - id: PZO1120
+      pages: '295'
+    - id: PZO1127
+      pages: '294'
+    - id: PZO1133
+      pages: '293'
+  subType: misc
+type: feat

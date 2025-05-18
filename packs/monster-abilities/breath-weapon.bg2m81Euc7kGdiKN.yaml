@@ -66,9 +66,9 @@ system:
       pages: '291'
   subType: misc
   uses:
-    autoDeductChargesCost: '4'
-    maxFormula: '4'
+    autoDeductChargesCost: 1d4 + 1
+    maxFormula: '5'
     per: round
     rechargeFormula: '@item.uses.value + 1'
-    value: 4
+    value: 5
 type: feat

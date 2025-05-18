@@ -1,0 +1,36 @@
+_id: q2bSNNOBakB7P4vC
+_key: '!items!q2bSNNOBakB7P4vC'
+_stats:
+  coreVersion: '12.331'
+folder: cSS1xBWfm5bSmruR
+img: icons/magic/fire/elemental-creature-horse.webp
+name: Phatom Mount
+system:
+  abilityType: su
+  actions:
+    - _id: 5QUwO0aEQF5iVGR6
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+  description:
+    value: >-
+      <p>Once per hour, a graveknight can summon a skeletal horse similar to a
+      @UUID[Compendium.pf1.spells.Item.zpwd0f19q1lm04p3]. This mount is more
+      real than a typical phantom steed, and can carry one additional rider. The
+      mount's powers are based on the graveknight's total Hit Dice rather than
+      caster level. A graveknight's mount looks distinctive and always appears
+      the same each time it is summoned. If the mount is destroyed, it can be
+      summoned again with full hit points 1 hour later.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1120
+      pages: '139'
+  subType: misc
+  uses:
+    maxFormula: '1'
+    per: hour
+    value: 1
+type: feat

@@ -1,0 +1,21 @@
+_id: 5Pg6n2hbi6r3F80Z
+_key: '!items!5Pg6n2hbi6r3F80Z'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/air/air-wave-gust-blue.webp
+name: Evasion
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A fey creature gains evasion, as the rogue ability of the same
+      name.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

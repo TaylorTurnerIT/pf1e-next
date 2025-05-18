@@ -1,0 +1,23 @@
+_id: 7bilKrHuDzEp67rH
+_key: '!items!7bilKrHuDzEp67rH'
+_stats:
+  coreVersion: '12.331'
+folder: x9Mpq4P9qvGVUoMs
+img: icons/environment/wilderness/statue-hound-horned.webp
+name: Freeze
+system:
+  abilityType: ex
+  contextNotes:
+    - target: skill.ste
+      text: Can take 10 to hide in plain sight as a stone statue.
+  description:
+    value: >-
+      <p>A foo creature can hold itself so still it appears to be a statue. A
+      foo creature that uses freeze can take 10 on its Stealth check to hide in
+      plain sight as a stone statue. A foo creature can maintain this position
+      for as long as it wishes.</p>
+  sources:
+    - id: PZO1120
+      pages: '121'
+  subType: misc
+type: feat

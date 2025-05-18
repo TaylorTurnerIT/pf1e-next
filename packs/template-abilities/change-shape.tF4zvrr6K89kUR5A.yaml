@@ -1,0 +1,32 @@
+_id: tF4zvrr6K89kUR5A
+_key: '!items!tF4zvrr6K89kUR5A'
+_stats:
+  coreVersion: '12.331'
+folder: Rjqw17wdGx8mKhUw
+img: icons/magic/nature/wolf-paw-glow-teal-blue.webp
+name: Change Shape
+system:
+  abilityType: su
+  actions:
+    - _id: G7z9qE4WWXbsp53M
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Use
+  description:
+    value: >-
+      <p>An animal lord has two forms—a humanoid and an animal form. When an
+      animal lord in humanoid form uses the base animal’s defensive abilities,
+      movement types, attacks, and other features, the animal lord’s body
+      instantaneously changes as appropriate to allow the use of that ability,
+      growing wings or claws or fangs as necessary. The animal lord can use this
+      ability to take the shape of the base animal (as
+      @UUID[Compendium.pf1.spells.Item.n3lp01euzcdmtbw5]) as a move action.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

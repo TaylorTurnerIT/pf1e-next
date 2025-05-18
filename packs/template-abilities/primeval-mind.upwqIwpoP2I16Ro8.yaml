@@ -1,0 +1,26 @@
+_id: upwqIwpoP2I16Ro8
+_key: '!items!upwqIwpoP2I16Ro8'
+_stats:
+  coreVersion: '12.331'
+folder: zrEcJxVfFDKihEwA
+img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
+name: Primeval Mind
+system:
+  abilityType: ex
+  changes:
+    - _id: eOE0oJoI
+      formula: '2'
+      target: will
+      type: untyped
+  description:
+    instructions: >-
+      <p>Add charm-effects to <strong>immunities</strong> on the
+      <strong>Attributes tab</strong>.</p>
+    value: >-
+      <p>A dinosaur lord is immune to charm effects and gains a +2 bonus on all
+      Will saves.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

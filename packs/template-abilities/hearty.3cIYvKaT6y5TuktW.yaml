@@ -1,0 +1,26 @@
+_id: 3cIYvKaT6y5TuktW
+_key: '!items!3cIYvKaT6y5TuktW'
+_stats:
+  coreVersion: '12.331'
+folder: rvN2IZQ0uHZGdsKv
+img: icons/magic/life/cross-embers-glow-yellow-purple.webp
+name: Hearty
+system:
+  abilityType: ex
+  changes:
+    - _id: dLXxyEMU
+      formula: '2'
+      target: fort
+      type: untyped
+  description:
+    instructions: >-
+      <p>Add <strong>disease</strong> to <strong>immunities</strong> on the
+      <strong>Attributes tab</strong>.</p>
+    value: >-
+      <p>Rat lords are immune to disease and gain a +2 bonus on all Fortitude
+      saves.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

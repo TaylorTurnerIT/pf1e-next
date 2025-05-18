@@ -1,0 +1,18 @@
+_id: nl3W3WJZL8fYa0Mt
+_key: '!items!nl3W3WJZL8fYa0Mt'
+_stats:
+  coreVersion: '12.331'
+folder: 34zVXGaDWxDfiO05
+img: icons/creatures/claws/claw-bear-paw-swipe-brown.webp
+name: Bear Hug
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A bear lord deals +1d6 extra points of damage when it makes a grapple
+      check to damage a creature.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

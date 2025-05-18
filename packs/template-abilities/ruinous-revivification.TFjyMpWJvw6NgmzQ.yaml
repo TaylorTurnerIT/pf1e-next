@@ -1,0 +1,21 @@
+_id: TFjyMpWJvw6NgmzQ
+_key: '!items!TFjyMpWJvw6NgmzQ'
+_stats:
+  coreVersion: '12.331'
+folder: cSS1xBWfm5bSmruR
+img: icons/magic/symbols/elements-air-earth-fire-water.webp
+name: Ruinous Revivification
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>At the time of its creation, the graveknight chooses one of the
+      following energy types: acid, cold, electricity, or fire. This energy type
+      should be relevant to the graveknight's life or death, defaulting to fire
+      if none are especially appropriate. This energy type influences the
+      effects of several of a graveknight's special abilities.</p>
+  sources:
+    - id: PZO1120
+      pages: '139'
+  subType: misc
+type: feat

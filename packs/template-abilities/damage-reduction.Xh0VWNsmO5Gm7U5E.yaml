@@ -1,0 +1,20 @@
+_id: Xh0VWNsmO5Gm7U5E
+_key: '!items!Xh0VWNsmO5Gm7U5E'
+_stats:
+  coreVersion: '12.331'
+folder: x9Mpq4P9qvGVUoMs
+img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
+name: Damage Reduction
+system:
+  abilityType: ex
+  description:
+    instructions: <p>Set <strong>DR</strong> in the <strong>Attributes tab</strong>.</p>
+    value: >-
+      <p>A foo creature gains DR/bludgeoning based on its Hit Dice. A foo
+      creature with up to 10 HD gains DR 5/bludgeoning. A foo creature with 11
+      or more HD gains DR 10/bludgeoning.</p>
+  sources:
+    - id: PZO1120
+      pages: '121'
+  subType: misc
+type: feat

@@ -1,0 +1,23 @@
+_id: TNPqQoQDYilAFIZw
+_key: '!items!TNPqQoQDYilAFIZw'
+_stats:
+  coreVersion: '12.331'
+folder: DkjocMVL0lZV5Afn
+img: icons/magic/defensive/armor-stone-skin.webp
+name: Thick Skin
+system:
+  abilityType: ex
+  changes:
+    - _id: c4qZuurE
+      formula: '2'
+      target: nac
+      type: untyped
+  description:
+    value: >-
+      <p>A crocodile lord’s base natural armor bonus improves by an additional
+      +2 in both of its forms.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

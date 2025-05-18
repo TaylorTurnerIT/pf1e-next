@@ -1,0 +1,32 @@
+_id: k5psPXh04L1bk9iG
+_key: '!items!k5psPXh04L1bk9iG'
+_stats:
+  coreVersion: '12.331'
+folder: sLj1EePocr44Atj5
+img: icons/skills/wounds/blood-cells-disease-green.webp
+name: Disease
+system:
+  abilityType: su
+  actions:
+    - _id: DB1mE59vwJd35MC7
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>Any creature a penanggalen bites is exposed to filth fever—the save DC
+      against this disease is set by the penanggalen, not the disease
+      itself.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1120
+      pages: '217'
+  subType: misc
+type: feat

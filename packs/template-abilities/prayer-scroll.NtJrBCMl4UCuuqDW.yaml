@@ -1,0 +1,37 @@
+_id: NtJrBCMl4UCuuqDW
+_key: '!items!NtJrBCMl4UCuuqDW'
+_stats:
+  coreVersion: '12.331'
+folder: klIf1vrSiomBcwop
+img: icons/sundries/scrolls/scroll-symbol-circle-white.webp
+name: Prayer Scroll
+system:
+  abilityType: su
+  actions:
+    - _id: HOCoor7rWMMtL1u5
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      name: Create replacement
+  description:
+    value: >-
+      <p>The scroll attached to the brow of a jiang-shi grants immunity to any
+      effects generated from spell-completion or spell-trigger magic items, such
+      as scrolls and wands. Such magical effects treat the jiang-shi as if it
+      had unbeatable spell resistance. A jiang-shi‘s prayer scroll can be
+      removed with a successful steal combat maneuver
+      (@Source[PZO1115;pages=332]), which immediately ends the jiang-shi’s
+      immunity to these effects. If a jiang-shi’s prayer scroll is destroyed (a
+      standard action), the vampire also loses its fast healing ability. A
+      jiang-shi may create a replacement prayer scroll by using any strip of
+      parchment and a writing instrument, but doing so requires 10 minutes of
+      uninterrupted work.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1120
+      pages: '278'
+  subType: misc
+type: feat

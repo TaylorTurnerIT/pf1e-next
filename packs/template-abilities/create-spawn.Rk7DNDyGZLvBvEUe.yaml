@@ -1,0 +1,24 @@
+_id: Rk7DNDyGZLvBvEUe
+_key: '!items!Rk7DNDyGZLvBvEUe'
+_stats:
+  coreVersion: '12.331'
+folder: sLj1EePocr44Atj5
+img: icons/magic/death/hand-dirt-undead-zombie.webp
+name: Create Spawn
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>When a penanggalen slays a female humanoid via
+      @UUID[Compendium.pf1.template-abilities.Item.XSiJrGbdLmSS58Rf]{blood
+      drain}, and if that slain humanoid had at least 10 Hit Dice in life, that
+      slain humanoid rises as a manananggal at the next sunset. This manananggal
+      is under the command of the penanggalen who created it, and remains
+      enslaved until that penanggalen’s destruction. A penanggalen may have
+      enslaved spawn totalling no more than twice its own Hit Dice; any spawn it
+      creates that would exceed this limit become free-willed undead.</p>
+  sources:
+    - id: PZO1120
+      pages: '217'
+  subType: misc
+type: feat

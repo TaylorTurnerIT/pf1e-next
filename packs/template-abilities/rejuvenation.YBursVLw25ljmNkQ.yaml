@@ -1,0 +1,32 @@
+_id: YBursVLw25ljmNkQ
+_key: '!items!YBursVLw25ljmNkQ'
+_stats:
+  coreVersion: '12.331'
+folder: cSS1xBWfm5bSmruR
+img: icons/magic/death/undead-skeleton-lich-armor.webp
+name: Rejuvenation
+system:
+  abilityType: su
+  actions:
+    - _id: JftRyiGsW0r5Gt44
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: day
+        value: 1d10
+      name: Use
+  description:
+    value: >-
+      <p>One day after a graveknight is destroyed, its armor begins to rebuild
+      the undead horror's body. This process takes 1d10 days—if the body is
+      destroyed before that time passes, the armor merely starts the process
+      anew. After this time has elapsed, the graveknight wakens fully
+      healed.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1120
+      pages: '138'
+  subType: misc
+type: feat

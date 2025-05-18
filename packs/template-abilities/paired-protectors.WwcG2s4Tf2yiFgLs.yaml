@@ -1,0 +1,40 @@
+_id: WwcG2s4Tf2yiFgLs
+_key: '!items!WwcG2s4Tf2yiFgLs'
+_stats:
+  coreVersion: '12.331'
+folder: x9Mpq4P9qvGVUoMs
+img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
+name: Paired Protectors
+system:
+  abilityType: su
+  actions:
+    - _id: TPOj7wzZUdM1Kd1s
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        size: '60'
+        type: circle
+      name: Use
+    - _id: I7reyd0sO6fc8vJL
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Reactivate
+  description:
+    value: >-
+      <p>When two or more foo creatures are within 30 feet of one another, they
+      both gain the benefit of a
+      @UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo] spell. The caster level
+      of this protection from evil effect is equal to the highest Hit Dice of
+      the affected foo creatures. This effect can be dispelled, but if it is, a
+      foo creature can reactivate it as a swift action.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '121'
+  subType: misc
+type: feat

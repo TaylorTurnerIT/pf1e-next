@@ -5,10 +5,18 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey Creature
 system:
+  acquired: true
   changes:
     - _id: 52jqw8b9
       formula: if(gte(@ac.natural.total, 1), -1)
       target: nac
+      type: untyped
+    - _id: tF0pxzbS
+      formula: >-
+        max(@attributes.speed.fly.base, floor((@attributes.speed.land.base / 5)
+        * 1.5) * 5)
+      operator: set
+      target: flySpeed
       type: untyped
     - _id: 49zh108t
       formula: '4'
@@ -16,6 +24,12 @@ system:
       type: untyped
     - _id: 3ioq7jh6
       formula: '2'
+      target: int
+      type: untyped
+    - _id: NgfbHJLR
+      formula: ifelse(not(@abilities.int.total), 3, @abilities.int.total)
+      operator: set
+      priority: 1
       target: int
       type: untyped
     - _id: wte49dpe
@@ -26,226 +40,107 @@ system:
       formula: '-2'
       target: str
       type: untyped
+  classSkills:
+    acr: true
+    blf: true
+    fly: true
+    ste: true
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[4]] against mind-affecting effects.
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  creatureTypes:
+    - fey
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      non-lawful.</p><p>Set <strong>DR</strong> and <strong>Energy
+      Resistance</strong> in the <strong>Attributes tab</strong>.</p><p>Set
+      <strong>Fly Maneuverability</strong> to <strong>Good</strong> or
+      <strong>Perfect</strong> depending on the base creature's <strong>Fly
+      Maneuverability</strong>.</p><p>Add the extra <strong>Special
+      Abilities</strong> depending on the creature's HD.</p><p>Add
+      <strong>Spell-Like Abilities</strong> depending on the creature's
+      HD.</p><p>Adjust the <strong>Skill Points</strong> to be 6 + Int if the
+      creature has <strong>Racial HD</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Fey creatures resemble the mundane
-      creatures they derive from, but with brighter colors, delicate features,
-      and elegant wings such as those of a pixie or sprite. Despite their
-      fragile-seeming appearance, fey creatures are every bit as hardy as their
-      non-fey relations, though they sacrifice raw might for grace and the
-      ability to fly. They live long lives, barring death by misadventure, and
-      rarely show outward signs of age.<p>Some fey creatures owe their nature to
-      fey ancestors interbreeding with mortal beings, while others are races in
-      their own right. Still others began life as ordinary creatures and were
-      infused with fey essence through the magic of learned spellcasters or the
-      influence of ancient powers of nature. As a rule, fey creatures rarely
-      dwell in civilized lands, both by preference and because the conditions
-      that give rise to the fey rarely occur in urban surroundings. If not
-      already born into realms of primeval wild or areas touched by great fey
-      powers, fey creatures soon seek them out.<p>Though more prone to mischief
-      than mayhem, fey creatures run the gamut from inimical to sprightly in
+      <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
+      Template</strong> No<br /><strong>Usable with Summons</strong>
+      No</p><p>Fey creatures resemble the mundane creatures they derive from,
+      but with brighter colors, delicate features, and elegant wings such as
+      those of a pixie or sprite. Despite their fragile-seeming appearance, fey
+      creatures are every bit as hardy as their non-fey relations, though they
+      sacrifice raw might for grace and the ability to fly. They live long
+      lives, barring death by misadventure, and rarely show outward signs of
+      age.</p><p>Some fey creatures owe their nature to fey ancestors
+      interbreeding with mortal beings, while others are races in their own
+      right. Still others began life as ordinary creatures and were infused with
+      fey essence through the magic of learned spellcasters or the influence of
+      ancient powers of nature. As a rule, fey creatures rarely dwell in
+      civilized lands, both by preference and because the conditions that give
+      rise to the fey rarely occur in urban surroundings. If not already born
+      into realms of primeval wild or areas touched by great fey powers, fey
+      creatures soon seek them out.</p><p>Though more prone to mischief than
+      mayhem, fey creatures run the gamut from inimical to sprightly in
       behavior. Those inclined toward play and jest take a dim view of
       interlopers lacking in good humor. Such foul-tempered intruders risk
       humiliation at best if they insult the fey, and much worse if they raise
       arms against them. More aggressive fey still possess a well-developed
       though sadistic sense of humor. Such wicked fey use their inborn powers to
-      lure outsiders to their doom, rather than into mere inconvenience.<p>Fey
-      creatures generally have cordial relationships with animals, allies of
-      nature such as druids, and other fey. Exceptions exist where rival
-      communities of fey dwell in proximity to one another. In these cases, any
-      fey creatures in the vicinity ally with one side or the other according to
-      their own inclinations, only rarely standing outside such conflicts. Fey
-      creatures derived from horses and the like often serve as mounts, though
-      only to other fey or to allies of nature who acknowledge them as at least
-      near-equals, if not full partners.<p>"Fey Creature" is an inherited or
-      acquired template that can be added to any living, corporeal creature. A
-      fey creature retains the base creature’s statistics and special abilities
-      except as noted here.<p><b>CR:</b> 9 HD or less, as base creature +1; 10
-      HD or more, as base creature +2.</p>
-
-      <p><b>Alignment:</b> Any non-lawful.</p>
-
-      <p><b>Type:</b> The creature’s type changes to fey. Do not recalculate HD,
-      BAB, or saves.</p>
-
-      <p><b>Senses:</b> A fey creature gains low-light vision.</p>
-
-      <p><b>Armor Class:</b> Reduce the creature’s natural armor, if any, by 1
-      (minimum of 0).</p>
-
-      <p><b>Defensive Abilities:</b> A fey creature gains a +4 bonus on saves
-      against mind-affecting effects, resist cold and electricity 10, and DR
-      5/cold iron (if 11 HD or less) or DR 10/cold iron (if 12 HD or more).</p>
-
-      <p><b>Speed:</b> Unless the base creature flies better, the fey creature
-      flies at 1-1/2 times the base creature’s land speed (good
-      maneuverability), rounded down to the nearest multiple of 5 feet. If the
-      creature already has flight with a maneuverability of good, it increases
-      to perfect.</p>
-
-      <p><b>Special Abilities:</b> A fey creature gains one of the following
-      abilities for every 4 HD or fraction thereof.</p>
-
-      <p><em>Camouflage (Ex) </em>A fey creature can use Stealth to hide in any
-      sort of natural terrain, even if the terrain does not grant cover or
-      concealment. It gains a +4 racial bonus on Stealth checks. This bonus does
-      not stack with any racial Stealth bonus possessed by the base
-      creature.</p>
-
-      <p><em>Change Shape (Su) </em>A fey creature can change shape into a
-      single form. Possible forms include a normal specimen of its base
-      creature, a humanoid creature within one size category, or an animal
-      within one size category. In all cases, the fey creature appears as the
-      same individual of its alternate form each time it changes shape. The type
-      of polymorph spell used should be chosen as appropriate based on the
-      alternate form, such as alter self for taking humanoid form. This ability
-      can be selected more than once, granting an additional form each time.</p>
-
-      <p><em>Energy Resistance (Ex) </em>A fey creature gains resistance 10 to
-      one energy type, or increases an existing resistance by 10. Resistance
-      increased beyond 30 becomes immunity instead. This ability can be selected
-      more than once.</p>
-
-      <p><em>Evasion (Ex) </em>A fey creature gains evasion, as the rogue
-      ability of the same name.</p>
-
-      <p><em>Long Step (Su) </em>A fey creature can teleport up to 10 feet per
-      Hit Die as a move action. It may use this ability once every 1d4
-      rounds.</p>
-
-      <p><em>Spell Resistance (Ex) </em>A fey creature gains SR equal to 11 +
-      its CR. This does not stack with any existing SR possessed by the base
-      creature.</p>
-
-      <p><em>Trackless Step (Ex) </em>A fey creature does not leave a trail in
-      natural surroundings and cannot be tracked. It can choose to leave a
-      trail, if it so desires.</p>
-
-      <p><em>Vanish (Su) </em>As a swift action, a fey creature can vanish for 1
-      round as if affected by invisibility. It can use this ability for 1 round
-      per day per Hit Die.</p>
-
-      <p><em>Woodland Stride (Ex) </em>A fey creature can move through any sort
-      of undergrowth (such as natural thorns, briars, overgrown areas, and
-      similar terrain) at its normal speed and without taking damage or
-      suffering any other impairment. Thorns, briars, and overgrown areas that
-      have been magically manipulated to impede motion still affect it.
-      Optionally, this ability may function in a different type of terrain, to
-      allow the fey creature to move through, swamps, rocky areas, ice, and so
-      forth. Whatever the choice, this ability only functions in one type of
-      terrain. This ability can be selected more than once, for a different
-      terrain each time.</p>
-
-      <p><b>Spell-Like Abilities:</b> A fey creature with an Intelligence or
-      Wisdom score of 8 or more has a cumulative number of spell-like abilities
-      depending on its Hit Dice. Unless otherwise noted, an ability is usable
-      once per day. Caster level equals the creature’s HD (or the caster level
-      of the base creature’s spell-like abilities, whichever is higher).</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td>1–2</td>
-
-      <td><em>Dancing lights </em>3/day, <em>faerie fire</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>3–4</td>
-
-      <td><em>Entangle</em>, <em>glitterdust</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>5–6</td>
-
-      <td><em>Deep slumber</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>7–8</td>
-
-      <td><em>Major image</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>9–10</td>
-
-      <td><em>Confusion</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>11–12</td>
-
-      <td><em>Feeblemind</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>13–14</td>
-
-      <td><em>Mislead</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>15–16</td>
-
-      <td><em>Project image</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>17–18</td>
-
-      <td><em>Irresistible dance</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>19–20</td>
-
-      <td><em>Scintillating pattern</em></td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <hr>
-
-      <p><br><b>Abilities:</b> A fey creature gains a +4 bonus to Dexterity and
-      a +2 bonus to Intelligence and Charisma. A fey creature receives a –2
-      penalty to Strength. Fey creatures derived from creatures without an
-      Intelligence score gain an Intelligence of 3.</p>
-
-      <p><b>Skills:</b> A fey creature with racial Hit Dice has skill points per
-      racial Hit Die equal to 6 + its Intelligence modifier. It gains
-      Acrobatics, Bluff, Fly, and Stealth as class skills.</p>
-
-      <p><b>Languages:</b> Fey creatures speak Sylvan as well as any languages
-      spoken by the base creature.</p>
+      lure outsiders to their doom, rather than into mere
+      inconvenience.</p><p>Fey creatures generally have cordial relationships
+      with animals, allies of nature such as druids, and other fey. Exceptions
+      exist where rival communities of fey dwell in proximity to one another. In
+      these cases, any fey creatures in the vicinity ally with one side or the
+      other according to their own inclinations, only rarely standing outside
+      such conflicts. Fey creatures derived from horses and the like often serve
+      as mounts, though only to other fey or to allies of nature who acknowledge
+      them as at least near-equals, if not full partners.</p><p>"Fey Creature"
+      is an inherited or acquired template that can be added to any living,
+      corporeal creature. A fey creature retains the base creature’s statistics
+      and special abilities except as noted here.</p><p><strong>CR:</strong> 9
+      HD or less, as base creature +1; 10 HD or more, as base creature
+      +2.</p><p><strong>Alignment:</strong> Any
+      non-lawful.</p><p><strong>Type:</strong> The creature’s type changes to
+      fey. Do not recalculate HD, BAB, or saves.</p><p><strong>Senses:</strong>
+      A fey creature gains low-light vision.</p><p><strong>Armor Class:</strong>
+      Reduce the creature’s natural armor, if any, by 1 (minimum of
+      0).</p><p><strong>Defensive Abilities:</strong> A fey creature gains a +4
+      bonus on saves against mind-affecting effects, resist cold and electricity
+      10, and DR 5/cold iron (if 11 HD or less) or DR 10/cold iron (if 12 HD or
+      more).</p><p><strong>Speed:</strong> Unless the base creature flies
+      better, the fey creature flies at 1-1/2 times the base creature’s land
+      speed (good maneuverability), rounded down to the nearest multiple of 5
+      feet. If the creature already has flight with a maneuverability of good,
+      it increases to perfect.</p><p><strong>Special Abilities:</strong> A fey
+      creature gains one of the following abilities for every 4 HD or fraction
+      thereof.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.cTwDHFgLZzCfNZBt]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.FX7luSAlUPL0zDHs]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.Y59t64yKUD2y6z3f]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.5Pg6n2hbi6r3F80Z]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.FXVYkFXwY1nBM5a9]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.mVBeF0wnBk6xcORi]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.1bzfZmr8EfJ1iyPg]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.d3XNifdnQXOK3wul]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.hAlJoAofhar5Eps2]</p></li></ul><p><strong>Spell-Like
+      Abilities:</strong> A fey creature with an Intelligence or Wisdom score of
+      8 or more has a cumulative number of spell-like abilities depending on its
+      Hit Dice. Unless otherwise noted, an ability is usable once per day.
+      Caster level equals the creature’s HD (or the caster level of the base
+      creature’s spell-like abilities, whichever is higher).</p><hr
+      /><table><tbody><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]<em>
+      </em>3/day,
+      @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.2nn2tshkn4p7k25l],
+      @UUID[Compendium.pf1.spells.Item.ec2zmvdzi4m3puh4]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.qgmlu83z2l84kjde]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7rx66m98dwo18fy8]</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.66vvhyiy5q8yzbq2]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.446vcsetq4ny904e]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.0w3hvcp3gb2bhtv5]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.oq3mqv5vovjkoa2p]</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.34jyuvdflia4goib]</p></td></tr></tbody></table><hr
+      /><p><br /><strong>Abilities:</strong> A fey creature gains a +4 bonus to
+      Dexterity and a +2 bonus to Intelligence and Charisma. A fey creature
+      receives a –2 penalty to Strength. Fey creatures derived from creatures
+      without an Intelligence score gain an Intelligence of
+      3.</p><p><strong>Skills:</strong> A fey creature with racial Hit Dice has
+      skill points per racial Hit Die equal to 6 + its Intelligence modifier. It
+      gains Acrobatics, Bluff, Fly, and Stealth as class
+      skills.</p><p><strong>Languages:</strong> Fey creatures speak Sylvan as
+      well as any languages spoken by the base creature.</p>
+  inherited: true
+  languages:
+    - sylvan
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
+  sources:
+    - id: PZO1120
+      pages: 116-117
   subType: template
 type: feat

@@ -1,0 +1,39 @@
+_id: XCuxIeOyCiCQAvdR
+_key: '!items!XCuxIeOyCiCQAvdR'
+_stats:
+  coreVersion: '12.331'
+folder: klIf1vrSiomBcwop
+img: icons/magic/death/skeleton-skull-soul-blue.webp
+name: Drain Chi
+system:
+  abilityType: su
+  actions:
+    - _id: aEaCAgGHAJyZ2Ngo
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+      target:
+        value: grappled creature
+  description:
+    value: >-
+      <p>Instead of draining blood, a jiang-shi vampire drains "chi," or life
+      energy, from a victim’s breath. When a jiang-shi makes a successful
+      grapple check (in addition to any other effects caused by a successful
+      check, including additional damage), the jiang-shi can attempt to drain
+      chi by drinking the victim’s breath. The victim can resist this attack by
+      making a successful Fortitude save. On a failed save, the victim gains 1
+      negative level and is @Condition[staggered;duration=1d4].</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '279'
+  subType: misc
+type: feat

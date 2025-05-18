@@ -1,0 +1,23 @@
+_id: mVBeF0wnBk6xcORi
+_key: '!items!mVBeF0wnBk6xcORi'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
+name: Spell Resistance
+system:
+  abilityType: ex
+  changes:
+    - _id: 1ULCDjbF
+      formula: 11 + @details.cr.total
+      target: spellResist
+      type: untyped
+  description:
+    value: >-
+      <p>A fey creature gains SR equal to 11 + its CR. This does not stack with
+      any existing SR possessed by the base creature.</p>
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

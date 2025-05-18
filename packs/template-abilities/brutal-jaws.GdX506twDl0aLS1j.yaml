@@ -1,0 +1,23 @@
+_id: GdX506twDl0aLS1j
+_key: '!items!GdX506twDl0aLS1j'
+_stats:
+  coreVersion: '12.331'
+folder: bfJMnr7oaOfQvabS
+img: icons/creatures/abilities/fang-tooth-blood-red.webp
+name: Brutal Jaws
+system:
+  abilityType: ex
+  actions:
+    - _id: 6mMsiUKW2ytHkq82
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  description:
+    value: <p>A shark lord’s bite attack causes @Condition[bleed] (1d6).</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

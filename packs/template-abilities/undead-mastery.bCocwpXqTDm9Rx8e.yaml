@@ -1,0 +1,46 @@
+_id: bCocwpXqTDm9Rx8e
+_key: '!items!bCocwpXqTDm9Rx8e'
+_stats:
+  coreVersion: '12.331'
+folder: cSS1xBWfm5bSmruR
+img: icons/magic/death/undead-skeleton-fire-green.webp
+name: Undead Mastery
+system:
+  abilityType: su
+  actions:
+    - _id: OU6n4GNGf9a6uwoj
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      measureTemplate:
+        size: '100'
+        type: circle
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: creatures within 50 feet
+  description:
+    value: >-
+      <p>As a standard action, a graveknight can attempt to bend any undead
+      creature within 50 feet to its will. The targeted undead must succeed at a
+      Will save or fall under the graveknight's control. This control is
+      permanent for unintelligent undead; an undead with an Intelligence score
+      is allowed an additional save every day to break free from the
+      graveknight's control. A creature that successfully saves cannot be
+      affected again by the same graveknight's undead mastery for 24
+      hours.</p><p>A graveknight can control 5 Hit Dice of undead creatures for
+      every Hit Die it has. If the graveknight exceeds this number, the excess
+      from earlier uses of the ability becomes uncontrolled, as per
+      @UUID[Compendium.pf1.spells.Item.8uwmrygxgih1fb57].</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '139'
+  subType: misc
+type: feat

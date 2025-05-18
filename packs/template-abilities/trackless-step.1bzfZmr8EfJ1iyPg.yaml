@@ -1,0 +1,18 @@
+_id: 1bzfZmr8EfJ1iyPg
+_key: '!items!1bzfZmr8EfJ1iyPg'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/nature/leaf-armor-scale-worn-green.webp
+name: Trackless Step
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A fey creature does not leave a trail in natural surroundings and
+      cannot be tracked. It can choose to leave a trail, if it so desires.</p>
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

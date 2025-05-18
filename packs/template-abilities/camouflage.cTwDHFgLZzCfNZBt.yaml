@@ -1,0 +1,35 @@
+_id: cTwDHFgLZzCfNZBt
+_key: '!items!cTwDHFgLZzCfNZBt'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/nature/stealth-hide-eyes-pink.webp
+name: Camouflage
+system:
+  abilityType: ex
+  actions:
+    - _id: bImy8kCrBsnX0rfe
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      target:
+        value: self
+  changes:
+    - _id: E7dVab39
+      formula: '4'
+      target: skill.ste
+      type: racial
+  description:
+    value: >-
+      <p>A fey creature can use @Skill[ste;info] to hide in any sort of natural
+      terrain, even if the terrain does not grant cover or concealment. It gains
+      a +4 racial bonus on Stealth checks. This bonus does not stack with any
+      racial Stealth bonus possessed by the base creature.</p>
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

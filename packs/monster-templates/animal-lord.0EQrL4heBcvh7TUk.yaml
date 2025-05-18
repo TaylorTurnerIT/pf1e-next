@@ -35,135 +35,124 @@ system:
       target: cha
       type: untyped
   crOffset: '2'
+  creatureSubtypes:
+    - native
+    - shapechanger
+  creatureTypes:
+    - outsider
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p><p>Add the <strong>Senses</strong> from the base
+      animal.</p><p>Add <strong>DR</strong> 10/silver in the <strong>Attributes
+      tab</strong>.</p><p>Add base animal's <strong>Defensive
+      Abilities</strong>.</p><p>Add base animal's extra <strong>Speed</strong>
+      if any.</p><p>Add the <strong>Special Attacks</strong> granted by the base
+      animal.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>When the gods of nature or powerful
-      spirits desire a champion to defend the animal world, they invest a token
-      of their power in a chosen vessel—be it animal or humanoid. Traditionally,
-      only one animal lord for a specific animal species is active on a world at
-      any one time, although sometimes, when an extant animal lord strays from
-      its charge or otherwise fails, the force that created it might create a
+      <p><strong>Acquired/Inherited Template</strong> Inherited<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>When the gods of nature or powerful spirits
+      desire a champion to defend the animal world, they invest a token of their
+      power in a chosen vessel—be it animal or humanoid. Traditionally, only one
+      animal lord for a specific animal species is active on a world at any one
+      time, although sometimes, when an extant animal lord strays from its
+      charge or otherwise fails, the force that created it might create a
       replacement to send against the fallen animal lord to challenge it in a
       combat to the death, with the victor claiming the right to rule or a
-      chance at redemption.<p>An animal lord does not dwell among humanity—the
-      wild is its domain. How an animal lord interacts with a humanoid society
-      largely depends on how that society treats the animals of that lord’s
-      affinity. Societies that honor and respect those animals, even if they use
-      the animals as a food source, earn the animal lord’s (sometimes grudging)
-      respect, but those who abuse or otherwise harm animals of that lord’s
-      species find a powerful and ardent enemy in the lord.<p>The cat lord above
-      uses a leopard as the base animal—this particular cat lord represents a
-      newly created animal lord. The longer an animal lord exists, the higher
-      its level should be.<p>"Animal Lord" is an inherited template that can be
-      added to any humanoid of 10 Hit Dice or more, referred to hereafter as the
-      base creature. The animal lord also gains the characteristics of one type
-      of animal (of a size no larger than one step larger than the base
-      creature’s size), referred to hereafter as the base animal.<p><b>CR:</b>
-      Same as the base creature or the base animal (whichever is higher) +2.</p>
-
-      <p><br><b>Alignment:</b> Any neutral.</p>
-
-      <p><br><b>Type:</b> The base creature’s type changes to outsider (native,
-      shapechanger). Do not recalculate class Hit Dice, BAB, or saves.</p>
-
-      <p><br><b>Senses:</b> An animal lord gains the senses of both the base
-      creature and the base animal in both of its forms.</p>
-
-      <p><br><b>AC:</b> An animal lord gains the base animal or base creature’s
-      natural armor bonus, whichever is higher, in both of its forms—this bonus
-      is increased by +2 to determine the animal lord’s actual natural armor
-      bonus.</p>
-
-      <p><br><b>Defensive Abilities:</b> An animal lord gains DR 10/silver. It
-      also gains all of the base animal’s defensive abilities in both of its
-      forms.</p>
-
-      <p><br><b>Speed:</b> An animal lord’s base speed is that of its base
-      creature form or its base animal form, whichever is greater. Animal lords
-      whose base animal has a burrow, climb, fly, or swim speed can use that
-      mode of movement even in humanoid form, instantly growing the necessary
-      appendages as necessary.</p>
-
-      <p><br><b>Melee:</b> An animal lord in humanoid form can instantaneously
-      transform parts of its body to make all of the natural attacks possessed
-      by the base animal. An animal lord typically prefers to use its natural
-      attacks in melee combat, but often carries manufactured ranged weapons to
-      diversify its combat options as well.</p>
-
-      <p><br><b>Special Attacks:</b> An animal lord gains all of the special
-      attacks possessed by the base animal and can employ them in both humanoid
-      and animal form. It also gains abilities determined by its species
-      affinity (see below).</p>
-
-      <p><br><b>Ability Scores:</b> Animal lords use the higher ability score
-      between the base creature and the base animal as their base ability
-      scores, then increase all of these ability scores by +4.</p>
-
-      <p><br><b>Skills:</b> An animal lord gains all of the base animal’s racial
-      modifiers to skill checks.</p>
-
-      <p><br><b>Special Qualities:</b> An animal lord gains the following
-      special qualities.</p>
-
-      <p><br><b>Change Shape (Su):</b> An animal lord has two forms—a humanoid
-      and an animal form. When an animal lord in humanoid form uses the base
-      animal’s defensive abilities, movement types, attacks, and other features,
-      the animal lord’s body instantaneously changes as appropriate to allow the
-      use of that ability, growing wings or claws or fangs as necessary. The
-      animal lord can use this ability to take the shape of the base animal (as
-      shapechange) as a move action.</p>
-
-      <p><br><b>Dominion (Su):</b> In both forms, an animal lord is treated as
-      if constantly under the effects of a speak with animals spell, but this
-      only applies to creatures of the animal lord’s species affinity (see
-      below). In addition, an animal lord can cast charm animal on any animal of
-      its affinity as a spell-like ability at will (CL equals the animal lord’s
-      HD).</p>
-
-      <h2>Species Affinity</h2>
-
-      <p>Animal lords can be made from almost any creature of the animal type,
-      but most are grouped into larger categories known as species affinities.
-      The most common animal lord kingdom affinities are detailed below, but
-      many others exist. Animals listed in parenthesis list typical base animals
-      for that lord.<p><b>Bear Lord (Grizzly Bear):</b> Bear lords have broad
-      shoulders, sharp teeth, and thick fingers. Bear lords gain the following
-      additional ability.<br><em>Bear Hug (Ex):</em> A bear lord deals +1d6
-      extra points of damage when it makes a grapple check to damage a
-      creature.<p><b>Canine Lord (Dog, Hyena, Wolf):</b> Canine lords are
-      hirsute, have pronounced canines, and have slightly pointed ears. Canine
-      lords gain the following additional ability.<br><em>Savage (Ex):</em> A
-      canine lord deals +1d6 extra points of damage on its first attack in a
-      round against a prone opponent.<p><b>Cat Lord (Leopard, Lion, Tiger):</b>
-      Cat lords move with a fluid agility, and have slender bodies and catlike
-      eyes. Cat lords gain the following additional ability.<br><em>Leap
-      (Ex):</em> A cat lord adds half its Hit Dice to all Acrobatics checks made
-      to jump, and is always treated as if it had a running start when
-      jumping.<p><b>Crocodile Lord (Crocodile):</b> Crocodile lords have
-      reptilian eyes, sharp teeth, and a scaly ridge along the spine. Crocodile
-      lords gain the following additional ability.<br><em>Thick Skin (Ex):</em>
-      A crocodile lord’s base natural armor bonus improves by an additional +2
-      in both of its forms.<p><b>Dinosaur Lord (Deinonychus, Tyrannosaurus):</b>
-      A dinosaur lord tends to have sharp teeth, scaly skin, and a booming
-      voice. Dinosaur lords gain the following additional
-      ability.<br><em>Primeval Mind (Ex):</em> A dinosaur lord is immune to
-      charm effects and gains a +2 bonus on all Will saves.<p><b>Raptor Lord
-      (Eagle, Falcon):</b> Raptor lords have feathery-looking and brightly
-      colored hair, wide searching eyes, and aquiline noses. Raptor lords gain
-      the following additional ability.<br><em>Raptor’s Dive (Ex):</em> A raptor
-      lord deals double damage with any charge that starts 10 or more feet above
-      its target.<p><b>Rat Lord (Giant Rat):</b> Rat lords have pointed chins
-      and pointed ears, and move with quick, jittery motions. Rat lords gain the
-      following additional ability.<br><em>Hearty (Ex):</em> Rat lords are
-      immune to disease and gain a +2 bonus on all Fortitude saves.<p><b>Shark
-      Lord (Shark):</b> Shark lords have black eyes, pale skin, sharp teeth, and
-      little to no body hair. They gain the following additional
-      ability.<br><em>Brutal Jaws (Ex):</em> A shark lord’s bite attack causes
-      bleed (1d6).<p><b>Serpent Lord (Snake):</b> Serpent lords tend to have
-      unusual skin colors, often with stripes or other patterns), snakelike
-      eyes, and forked tongues. Serpent lords gain the following
-      ability.<br><em>Poison Immunity (Ex):</em> Serpent lords are immune to
-      poison.</p>
+      chance at redemption.</p><p>An animal lord does not dwell among
+      humanity—the wild is its domain. How an animal lord interacts with a
+      humanoid society largely depends on how that society treats the animals of
+      that lord’s affinity. Societies that honor and respect those animals, even
+      if they use the animals as a food source, earn the animal lord’s
+      (sometimes grudging) respect, but those who abuse or otherwise harm
+      animals of that lord’s species find a powerful and ardent enemy in the
+      lord.</p><p>The cat lord above uses a leopard as the base animal—this
+      particular cat lord represents a newly created animal lord. The longer an
+      animal lord exists, the higher its level should be.</p><p>"Animal Lord" is
+      an inherited template that can be added to any humanoid of 10 Hit Dice or
+      more, referred to hereafter as the base creature. The animal lord also
+      gains the characteristics of one type of animal (of a size no larger than
+      one step larger than the base creature’s size), referred to hereafter as
+      the base animal.</p><p><strong>CR:</strong> Same as the base creature or
+      the base animal (whichever is higher)
+      +2.</p><p><strong>Alignment:</strong> Any
+      neutral.</p><p><strong>Type:</strong> The base creature’s type changes to
+      outsider (native, shapechanger). Do not recalculate class Hit Dice, BAB,
+      or saves.</p><p><strong>Senses:</strong> An animal lord gains the senses
+      of both the base creature and the base animal in both of its
+      forms.</p><p><strong>AC:</strong> An animal lord gains the base animal or
+      base creature’s natural armor bonus, whichever is higher, in both of its
+      forms—this bonus is increased by +2 to determine the animal lord’s actual
+      natural armor bonus.</p><p><strong>Defensive Abilities:</strong> An animal
+      lord gains DR 10/silver. It also gains all of the base animal’s defensive
+      abilities in both of its forms.</p><p><strong>Speed:</strong> An animal
+      lord’s base speed is that of its base creature form or its base animal
+      form, whichever is greater. Animal lords whose base animal has a burrow,
+      climb, fly, or swim speed can use that mode of movement even in humanoid
+      form, instantly growing the necessary appendages as
+      necessary.</p><p><strong>Melee:</strong> An animal lord in humanoid form
+      can instantaneously transform parts of its body to make all of the natural
+      attacks possessed by the base animal. An animal lord typically prefers to
+      use its natural attacks in melee combat, but often carries manufactured
+      ranged weapons to diversify its combat options as
+      well.</p><p><strong>Special Attacks:</strong> An animal lord gains all of
+      the special attacks possessed by the base animal and can employ them in
+      both humanoid and animal form. It also gains abilities determined by its
+      species affinity (see below).</p><p><strong>Ability Scores:</strong>
+      Animal lords use the higher ability score between the base creature and
+      the base animal as their base ability scores, then increase all of these
+      ability scores by +4.</p><p><strong>Skills:</strong> An animal lord gains
+      all of the base animal’s racial modifiers to skill
+      checks.</p><p><strong>Special Qualities:</strong> An animal lord gains the
+      following special
+      qualities.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.tF4zvrr6K89kUR5A]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.dQHMSJgnd7riv2JD]</p></li></ul><h2>Species
+      Affinity</h2><p>Animal lords can be made from almost any creature of the
+      animal type, but most are grouped into larger categories known as species
+      affinities. The most common animal lord kingdom affinities are detailed
+      below, but many others exist. Animals listed in parenthesis list typical
+      base animals for that lord.</p><p><strong>Bear Lord (Grizzly
+      Bear):</strong> Bear lords have broad shoulders, sharp teeth, and thick
+      fingers. Bear lords gain the following additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.nl3W3WJZL8fYa0Mt]</p></li></ul><p><strong>Canine
+      Lord (Dog, Hyena, Wolf):</strong> Canine lords are hirsute, have
+      pronounced canines, and have slightly pointed ears. Canine lords gain the
+      following additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.rwQFthvLAAYprW4z]</p></li></ul><p><strong>Cat
+      Lord (Leopard, Lion, Tiger):</strong> Cat lords move with a fluid agility,
+      and have slender bodies and catlike eyes. Cat lords gain the following
+      additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.KOEo37F2obKPDseP]</p></li></ul><p><strong>Crocodile
+      Lord (Crocodile):</strong> Crocodile lords have reptilian eyes, sharp
+      teeth, and a scaly ridge along the spine. Crocodile lords gain the
+      following additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.TNPqQoQDYilAFIZw]</p></li></ul><p><strong>Dinosaur
+      Lord (Deinonychus, Tyrannosaurus):</strong> A dinosaur lord tends to have
+      sharp teeth, scaly skin, and a booming voice. Dinosaur lords gain the
+      following additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.upwqIwpoP2I16Ro8]{Primeval
+      Mind}</p></li></ul><p><strong>Raptor Lord (Eagle, Falcon):</strong> Raptor
+      lords have feathery-looking and brightly colored hair, wide searching
+      eyes, and aquiline noses. Raptor lords gain the following additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.3ih3AiDeM2yTpA7F]</p></li></ul><p><strong>Rat
+      Lord (Giant Rat):</strong> Rat lords have pointed chins and pointed ears,
+      and move with quick, jittery motions. Rat lords gain the following
+      additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.3cIYvKaT6y5TuktW]</p></li></ul><p><strong>Shark
+      Lord (Shark):</strong> Shark lords have black eyes, pale skin, sharp
+      teeth, and little to no body hair. They gain the following additional
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.GdX506twDl0aLS1j]</p></li></ul><p><strong>Serpent
+      Lord (Snake):</strong> Serpent lords tend to have unusual skin colors,
+      often with stripes or other patterns), snakelike eyes, and forked tongues.
+      Serpent lords gain the following
+      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.uh1AGvs2abnp9ANR]</p></li></ul>
+  inherited: true
+  links:
+    supplements:
+      - uuid: Compendium.pf1.template-abilities.Item.tF4zvrr6K89kUR5A
+      - uuid: Compendium.pf1.template-abilities.Item.dQHMSJgnd7riv2JD
+  sources:
+    - id: PZO1120
+      pages: 14-15
   subType: template
 type: feat

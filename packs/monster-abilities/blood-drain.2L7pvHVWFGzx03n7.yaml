@@ -1,0 +1,26 @@
+_id: 2L7pvHVWFGzx03n7
+_key: '!items!2L7pvHVWFGzx03n7'
+_stats:
+  coreVersion: '12.331'
+folder: ks1gs7KC2CO3U9hN
+img: icons/creatures/abilities/fang-tooth-blood-red.webp
+name: Blood Drain
+system:
+  description:
+    value: >-
+      <p>The creature drains blood at the end of its turn if it grapples a foe,
+      dealing Constitution damage.</p><p><em>Format</em>: blood drain ([[/r
+      1d2]] Con)</p><p><em>Location</em>: Special Attacks.</p>
+  sources:
+    - id: PZO1137
+      pages: '291'
+    - id: PZO1116
+      pages: '294'
+    - id: PZO1120
+      pages: '292'
+    - id: PZO1127
+      pages: '290'
+    - id: PZO1133
+      pages: '290'
+  subType: misc
+type: feat

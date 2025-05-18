@@ -1,0 +1,23 @@
+_id: KOEo37F2obKPDseP
+_key: '!items!KOEo37F2obKPDseP'
+_stats:
+  coreVersion: '12.331'
+folder: FTl83fRQBqZFfxT8
+img: icons/creatures/abilities/cougar-pounce-stalk-black.webp
+name: Leap
+system:
+  abilityType: ex
+  contextNotes:
+    - target: skill.acr
+      text: +[[floor(@attributes.hd.total / 2)]] to jump.
+    - target: skill.acr
+      text: Always treated as if had a running start when jumping.
+  description:
+    value: >-
+      <p>A cat lord adds half its Hit Dice to all Acrobatics checks made to
+      jump, and is always treated as if it had a running start when jumping.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

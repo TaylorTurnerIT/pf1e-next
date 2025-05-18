@@ -1,0 +1,36 @@
+_id: FXVYkFXwY1nBM5a9
+_key: '!items!FXVYkFXwY1nBM5a9'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/movement/trail-streak-zigzag-teal.webp
+name: Long Step
+system:
+  abilityType: su
+  actions:
+    - _id: GDj8Kd7Sv4tQd095
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Use
+      range:
+        units: ft
+        value: 10 * @attributes.hd.total
+  description:
+    value: >-
+      <p>A fey creature can teleport up to 10 feet per Hit Die as a move action.
+      It may use this ability once every 1d4 rounds.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+  uses:
+    autoDeductChargesCost: 1d4 + 1
+    maxFormula: '5'
+    per: round
+    rechargeFormula: '@item.uses.value + 1'
+    value: 5
+type: feat

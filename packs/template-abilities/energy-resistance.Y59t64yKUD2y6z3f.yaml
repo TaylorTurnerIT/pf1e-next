@@ -1,0 +1,22 @@
+_id: Y59t64yKUD2y6z3f
+_key: '!items!Y59t64yKUD2y6z3f'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
+name: Energy Resistance
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Set <strong>Energy Resistance</strong> in the <strong>Attributes
+      tab</strong>.</p>
+    value: >-
+      <p>A fey creature gains resistance 10 to one energy type, or increases an
+      existing resistance by 10. Resistance increased beyond 30 becomes immunity
+      instead. This ability can be selected more than once.</p>
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

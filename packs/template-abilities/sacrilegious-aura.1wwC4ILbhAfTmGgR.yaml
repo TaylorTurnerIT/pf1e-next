@@ -1,0 +1,44 @@
+_id: 1wwC4ILbhAfTmGgR
+_key: '!items!1wwC4ILbhAfTmGgR'
+_stats:
+  coreVersion: '12.331'
+folder: cSS1xBWfm5bSmruR
+img: icons/magic/death/skull-flames-white-blue.webp
+name: Sacrilegious Aura
+system:
+  abilityType: su
+  actions:
+    - _id: NQCCIHTG1XXvyoc6
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      area: 30-foot radius emanation
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use
+  description:
+    value: >-
+      <p>A graveknight constantly exudes an aura of intense evil and negative
+      energy in a 30-foot radius. This aura functions as the spell
+      @UUID[Compendium.pf1.spells.Item.ffsr22oaciurke4e] and uses the
+      graveknight's armor as an altar of sorts to double the effects granted.
+      The graveknight constantly gains the benefits of this effect (including
+      the bonus hit points, as this aura is part of the graveknight's creation).
+      In addition, this miasma of fell energies hinders the channeling of
+      positive energy. Any creature that attempts to summon positive energy in
+      this area—such as through a cleric's
+      @UUID[Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9] ability, a
+      paladin's @UUID[Compendium.pf1.class-abilities.Item.WhE4j0Jc82npdMCP], or
+      any spell with the healing subtype—must make a concentration check with a
+      DC equal to 10 + 1/2 the graveknight's Hit Dice + the graveknight's
+      Charisma modifier. If the character fails, the effect is expended but does
+      not function.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '138'
+  subType: misc
+type: feat

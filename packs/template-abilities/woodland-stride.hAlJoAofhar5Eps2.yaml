@@ -1,0 +1,25 @@
+_id: hAlJoAofhar5Eps2
+_key: '!items!hAlJoAofhar5Eps2'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/nature/root-vine-entangle-foot-green.webp
+name: Woodland Stride
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A fey creature can move through any sort of undergrowth (such as
+      natural thorns, briars, overgrown areas, and similar terrain) at its
+      normal speed and without taking damage or suffering any other impairment.
+      Thorns, briars, and overgrown areas that have been magically manipulated
+      to impede motion still affect it. Optionally, this ability may function in
+      a different type of terrain, to allow the fey creature to move through,
+      swamps, rocky areas, ice, and so forth. Whatever the choice, this ability
+      only functions in one type of terrain. This ability can be selected more
+      than once, for a different terrain each time.</p>
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+type: feat

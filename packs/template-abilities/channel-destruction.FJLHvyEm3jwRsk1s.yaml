@@ -1,0 +1,21 @@
+_id: FJLHvyEm3jwRsk1s
+_key: '!items!FJLHvyEm3jwRsk1s'
+_stats:
+  coreVersion: '12.331'
+folder: cSS1xBWfm5bSmruR
+img: icons/weapons/swords/sword-flanged-lightning.webp
+name: Channel Destruction
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>Any weapon a graveknight wields seethes with energy, and deals an
+      additional 1d6 points of damage for every 4 Hit Dice the graveknight has.
+      This additional damage is of the energy type determined by the
+      @UUID[Compendium.pf1.template-abilities.Item.TFjyMpWJvw6NgmzQ] special
+      quality.</p>
+  sources:
+    - id: PZO1120
+      pages: '139'
+  subType: misc
+type: feat

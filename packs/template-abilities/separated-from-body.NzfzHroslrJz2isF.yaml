@@ -1,0 +1,47 @@
+_id: NzfzHroslrJz2isF
+_key: '!items!NzfzHroslrJz2isF'
+_stats:
+  coreVersion: '12.331'
+folder: sLj1EePocr44Atj5
+img: icons/magic/unholy/projectile-helix-blood-red.webp
+name: Separated from body
+system:
+  changes:
+    - _id: FOYafR22
+      formula: '0'
+      operator: set
+      target: landSpeed
+      type: untyped
+    - _id: y3o9JW4v
+      formula: '0'
+      operator: set
+      target: climbSpeed
+      type: untyped
+    - _id: UqPAUxsc
+      formula: '0'
+      operator: set
+      target: swimSpeed
+      type: untyped
+    - _id: jAwxkbVS
+      formula: '0'
+      operator: set
+      target: burrowSpeed
+      type: untyped
+    - _id: QD7WHuMh
+      formula: '60'
+      operator: set
+      target: flySpeed
+      type: untyped
+  description:
+    instructions: >-
+      <p>Change <strong>Fly Maneuverability</strong> to
+      <strong>good</strong>.</p>
+    value: >-
+      <p>When a penanggalen is separated from her body, she has only a fly speed
+      of 60 feet with good maneuverability.</p><p>See
+      @UUID[Compendium.pf1.monster-templates.Item.3N4wtjtVH8MFA5aI].</p>
+  sources:
+    - id: PZO1120
+      pages: '217'
+  subType: misc
+type: buff

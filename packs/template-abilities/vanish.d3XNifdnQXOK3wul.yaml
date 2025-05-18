@@ -1,0 +1,32 @@
+_id: d3XNifdnQXOK3wul
+_key: '!items!d3XNifdnQXOK3wul'
+_stats:
+  coreVersion: '12.331'
+folder: H9kFScKWLIy0UayE
+img: icons/magic/perception/silhouette-stealth-shadow.webp
+name: Vanish
+system:
+  abilityType: su
+  actions:
+    - _id: LyAYOP1Uc44OOryp
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Use
+  description:
+    value: >-
+      <p>As a swift action, a fey creature can vanish for 1 round as if affected
+      by @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]. It can use this
+      ability for 1 round per day per Hit Die.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '117'
+  subType: misc
+  uses:
+    maxFormula: '@attributes.hd.total'
+    per: charges
+    value: 0
+type: feat

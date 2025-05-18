@@ -1,0 +1,18 @@
+_id: rwQFthvLAAYprW4z
+_key: '!items!rwQFthvLAAYprW4z'
+_stats:
+  coreVersion: '12.331'
+folder: B8IVhSvYHjcyc5LJ
+img: icons/creatures/abilities/mouth-teeth-long-red.webp
+name: Savage
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A canine lord deals +1d6 extra points of damage on its first attack in
+      a round against a @Condition[prone;info] opponent.</p>
+  sources:
+    - id: PZO1120
+      pages: '15'
+  subType: misc
+type: feat

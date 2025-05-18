@@ -1,0 +1,33 @@
+_id: YrOCTRVwjxSWVhmr
+_key: '!items!YrOCTRVwjxSWVhmr'
+_stats:
+  coreVersion: '12.331'
+folder: x9Mpq4P9qvGVUoMs
+img: icons/magic/defensive/armor-stone-skin.webp
+name: Stony Defense
+system:
+  abilityType: su
+  actions:
+    - _id: XqaSOS62XZSUpoxy
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Use
+  description:
+    value: >-
+      <p>A number of times per day equal to its Hit Dice, a foo creature can
+      harden its skin to unyielding stone as an immediate action. It gains
+      hardness 8 until the end of its next turn, but its speed is reduced by 10
+      feet for the same duration.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1120
+      pages: '121'
+  subType: misc
+  uses:
+    maxFormula: '@attributes.hd.total'
+    per: day
+    value: 0
+type: feat
