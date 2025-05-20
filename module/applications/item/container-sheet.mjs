@@ -393,7 +393,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       const content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
 
       let div = document.createElement("div");
-      div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
+      div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
       div = div.firstElementChild; // The template has only one root element
 
       if (animation) $(div).hide();
@@ -473,7 +473,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
 
     // Add actor to drag data
-    dragData.actorUuid = this.item.actor?.uuid;
+    dragData.actorUuid = this.actor?.uuid;
 
     // Set data transfer
     event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
@@ -529,7 +529,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     if (droppedItem === this.item || droppedItem === this.item.rootItem)
       throw new Error("Can not place item into itself");
 
-    const sameActor = sourceActor && sourceActor === this.item.actor;
+    const sameActor = sourceActor && sourceActor === this.actor;
 
     const itemData = game.items.fromCompendium(droppedItem, {
       clearFolder: true,
@@ -546,7 +546,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     if (itemData.type === "spell") {
       const resultData = await pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {
         allowSpell: false,
-        actor: this.item.actor,
+        actor: this.actor,
       });
       if (resultData) return this.item.createContainerContent(resultData);
       else return false;
