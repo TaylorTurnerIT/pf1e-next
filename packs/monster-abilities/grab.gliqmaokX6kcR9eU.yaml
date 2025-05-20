@@ -1,7 +1,7 @@
 _id: gliqmaokX6kcR9eU
 _key: '!items!gliqmaokX6kcR9eU'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: ks1gs7KC2CO3U9hN
 img: icons/magic/unholy/strike-hand-glow-pink.webp
 name: Grab
@@ -16,17 +16,42 @@ system:
         type: free
         unchained:
           type: free
+      attackBonus: '4'
+      conditionals:
+        - _id: xpkYOhRPl29UbNEw
+          default: false
+          modifiers:
+            - _id: xh5Rza6h0vlSazk8
+              critical: normal
+              formula: '-20'
+              subTarget: allAttack
+              target: attack
+              type: untyped
+          name: Partial Use
       name: Use
-    - _id: nxsnTdUyZhuI21rp
+    - _id: GV6pMKwFvm2L4ec2
       ability:
         attack: _default
       actionType: mcman
       activation:
-        type: free
+        type: standard
         unchained:
-          type: free
-      attackBonus: '-20[Using part of its body]'
-      name: Partial
+          cost: 2
+          type: action
+      attackBonus: 4[UMR] + 5[Maintain]
+      conditionals:
+        - _id: xpkYOhRPl29UbNEw
+          default: false
+          modifiers:
+            - _id: xh5Rza6h0vlSazk8
+              critical: normal
+              damageType: []
+              formula: '-20'
+              subTarget: allAttack
+              target: attack
+              type: untyped
+          name: Partial Use
+      name: Maintain
   description:
     value: >-
       <p>If the creature hits with the indicated attack, it deals the normal
