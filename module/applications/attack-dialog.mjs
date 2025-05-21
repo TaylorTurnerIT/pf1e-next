@@ -1,4 +1,4 @@
-import { ActionUse, ActionUseAttack } from "../action-use/action-use.mjs";
+import { ActionUseAttack } from "../action-use/action-use.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 export class AttackDialog extends Application {
@@ -203,14 +203,11 @@ export class AttackDialog extends Application {
     // Configure held related data
     const canHold = !context.isPureRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
 
-    // Determine if power attack mode should be displayed
-    const canConfigureHeld = context.flags["power-attack"] && canHold;
-
     const held = this.attributes.held || rollData.action.held || rollData.item.held || "1h";
 
     context.held = {
       inheritable: canHold,
-      configurable: canConfigureHeld,
+      configurable: canHold,
       mult: pf1.config.abilityDamageHeldMultipliers[held] ?? 1,
     };
 
