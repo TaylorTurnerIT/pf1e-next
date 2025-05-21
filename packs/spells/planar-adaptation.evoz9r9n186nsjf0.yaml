@@ -1,7 +1,7 @@
 _id: evoz9r9n186nsjf0
 _key: '!items!evoz9r9n186nsjf0'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Planar Adaptation
@@ -26,12 +26,12 @@ system:
     verbal: true
   description:
     value: >-
-      <p><i>Planar adaptation</i> grants you immunity to the harmful
+      <p><em>Planar adaptation</em> grants you immunity to the harmful
       environmental effects of a particular plane of existence, including such
       hazards as toxicity, extreme temperatures, and lack of air. Additionally,
       you gain energy resistance 20 to a single energy type prevalent on that
-      plane (choose one if more than one type is equally prevalent). <i>Planar
-      adaptation</i> has no when cast upon your native plane.</p>
+      plane (choose one if more than one type is equally prevalent). <em>Planar
+      adaptation</em> has no effect when cast upon your native plane.</p>
   learnedAt:
     class:
       alchemist: 5
