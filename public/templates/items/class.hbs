@@ -270,7 +270,7 @@
 
       {{!-- Favoured Class Bonuses --}}
       {{#each system.fc as |fc id|}}
-      <div class="form-group" data-tooltip="@classes.{{@root.system.tag}}.fc.{{id}}.value : {{fc.value}}">
+      <div class="form-group" data-tooltip="@classes.{{@root.system.tag}}.fc.{{id}} : {{fc.value}}">
         <label>{{fc.label}}</label>
         <input type="number" name="system.fc.{{id}}.value" value="{{fc.value}}" min="0" step="1" placeholder="0">
       </div>
