@@ -132,9 +132,9 @@ To create a development setup:
 
 #### Foundry API
 
-The system's built-in `jsconfig.json` expects you symlink your Foundry app folder to the `foundry` directory in project root folder. The specific folder in question contains contains `client`, `client-esm`, and `common` folders. With the linking done, you should get proper typing information from Foundry itself.
+The system's built-in `jsconfig.json` expects you symlink your Foundry app folder to the `foundry` directory in project root folder. The specific folder in question contains contains `client`, `common` and `public` folders. With the linking done, you should get proper typing information from Foundry itself.
 
-This linking is not required, but does make coding much easier.
+This linking is not required, but does make coding much easier with proper autocomplete and intellisense.
 
 ### Building
 
