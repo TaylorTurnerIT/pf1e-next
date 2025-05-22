@@ -16,12 +16,6 @@
     .primary-body {
       > .tab {
         overflow: hidden auto;
-
-        input[type="text"],
-        select {
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
-        }
       }
     }
 
@@ -35,71 +29,6 @@
       margin: 0;
       padding: 0;
       display: block;
-
-      .change,
-      .context-note {
-        flex: 0 0 100%;
-        padding: 1px;
-        input {
-          flex: 3;
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
-          height: var(--form-field-height);
-        }
-        input[type="text"]:invalid {
-          border: var(--pf1-invalid-input-border);
-          background: var(--icon-warning) no-repeat 95% 50% var(--pf1-bg-dark-0);
-          background-size: contain;
-        }
-        select {
-          background: var(--pf1-bg-dark-0);
-        }
-        select:invalid {
-          border: var(--pf1-invalid-input-border);
-          background: var(--icon-warning) no-repeat 75% 50% var(--pf1-bg-dark-0);
-          background-size: contain;
-        }
-
-        button.edit-change-contents {
-          height: var(--form-field-height);
-          line-height: var(--form-field-height);
-        }
-
-        :is(.change-priority, .change-operator) {
-          flex: 0 0 24px;
-        }
-
-        .change-target,
-        .context-note-target {
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
-          white-space: nowrap;
-          overflow: hidden;
-          height: var(--form-field-height);
-          line-height: var(--form-field-height);
-          border-radius: 4px;
-          text-align: center;
-          cursor: pointer;
-          font-size: var(--font-size-12);
-
-          &:hover {
-            box-shadow: 0 0 8px var(--pf1-red);
-          }
-
-          &.invalid {
-            border: var(--pf1-invalid-input-border);
-            background: var(--icon-warning) no-repeat 95% 50% var(--pf1-bg-dark-0);
-            background-size: contain;
-          }
-        }
-        .conditional-default {
-          flex: 0 0 18px;
-        }
-        .conditional-modifier {
-          display: flex;
-          gap: 2px;
-        }
-      }
     }
 
     .conditionals {
@@ -116,8 +45,6 @@
           max-width: max-content;
           min-width: 80px;
           flex: 1;
-          border: 1px solid var(--pf1-tan);
-          background: var(--pf1-bg-dark-0);
         }
         select:invalid {
           border: var(--pf1-invalid-input-border);
@@ -138,6 +65,7 @@
           max-width: 200px;
         }
         .form-group {
+          // Align with the conditional label
           padding-left: 30px;
         }
       }
