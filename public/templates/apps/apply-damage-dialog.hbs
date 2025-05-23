@@ -1,9 +1,9 @@
 <section>
   {{! Base Damage }}
-  <div class="form-group">
+  <div class="form-group value">
     <label>{{#if isHealing}}{{localize "PF1.Healing"}}{{else}}{{localize "PF1.Damage"}}{{/if}}</label>
     <div class="form-fields">
-      <input type="number" name="value" value="{{value}}" min="0" step="1">
+      <input type="number" name="value" value="{{value}}" disabled>
     </div>
   </div>
 
@@ -13,7 +13,8 @@
     <label>{{localize "PF1.Application.Damage.Instances"}}</label>
     <div class="form-fields">
       {{#each instances}}
-      <span class="instance">
+      <span class="instance" data-index="{{@index}}" data-value="{{value}}"
+        data-types="{{#each types}}{{this}}{{#unless @last}};{{/unless}}{{/each}}">
         <span class="value">{{value}}</span>
         <span class="types">{{label}}</span>
       </span>
@@ -21,6 +22,19 @@
     </div>
   </div>
   {{/if}}
+
+  {{! Bonus }}
+  <div class="form-group bonus">
+    <label>{{localize "PF1.Bonus"}}</label>
+    <div class="form-fields">
+      <input type="number" name="bonus" value="{{bonus}}" step="1" placeholder="0">
+      {{#unless isHealing}}
+      <select name="bonusType">
+        {{selectOptions @root.damageTypes selected=bonusType}}
+      </select>
+      {{/unless}}
+    </div>
+  </div>
 
   {{! Options }}
   <div class="form-group stacked">
@@ -63,7 +77,7 @@
     <div class="target" data-uuid="{{uuid}}">
       <h4 class="target-ident">
         <span class="name">{{name}}</span>
-        <span class="total" data-tooltip="PF1.Total">{{totalValue}}</span>
+        <span class="total" data-tooltip="PF1.Total">{{value}}</span>
       </h4>
 
       <input type="hidden" name="targets.{{targetIdx}}.uuid" value="{{uuid}}">
@@ -89,9 +103,9 @@
 
       <div class="target-reduction">
         <span>{{localize "PF1.Application.Damage.ReduceBy"}}:</span>
-        <input type="number" name="targets.{{targetIdx}}.reduction" placeholder="0" value="{{reduction}}" min="0" step="1">
+        <input type="number" name="targets.{{targetIdx}}.reduction" placeholder="0" value="{{reduction.manual}}" min="0" step="1">
         +
-        <span class='choice-totals'>{{reductionChoices}}</span>
+        <span class='choice-totals'>{{reduction.choices}}</span>
       </div>
 
       <div class="resistances">
@@ -117,14 +131,14 @@
             </ul>
           </div>
           {{/if}}
-          {{#if hardness}}
+          {{#if hardness.available}}
           <div class="reduction-category hardness">
             <h6>{{localize "PF1.Hardness"}}</h6>
             <ul>
               <li class="reduction-choice">
                 <label>
-                  <input type="checkbox" name="targets.{{targetIdx}}.reductions.hardness" {{checked reductions.hardness}}>
-                  {{hardness}}
+                  <input type="checkbox" name="targets.{{targetIdx}}.hardness" {{checked hardness.enabled}}>
+                  {{hardness.value}}
                 </label>
               </li>
             </ul>

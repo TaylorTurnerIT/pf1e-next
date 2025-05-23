@@ -12,7 +12,11 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  */
 export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /** @type {number} */
-  value;
+  value = 0;
+  /** @type {number} */
+  bonus;
+  /** @type {string} */
+  bonusType = "untyped";
   /** @type {boolean} */
   isHealing;
   /** @type {boolean} */
@@ -25,8 +29,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   reduction;
   /** @type {Collection<ApplyDamageTarget>} */
   targets;
-  /** @type {Array} */
+  /** @type {Array<pf1.models.action.DamagePartModel>} */
   instances;
+
+  /** @type {boolean} */
+  isMagic = false;
+
   /** @type {Function} */
   resolve;
 
@@ -78,6 +86,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       },
     });
 
+    this._evaluateAction();
     this._prepareInstances();
     this._prepareTargets();
   }
@@ -126,21 +135,32 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         break;
       }
       case "form": {
-        context.value = this.value;
-        context.isHealing = this.isHealing;
-        context.reduction = this.reduction;
-        context.targets = this.targets;
-        context.instances = this.instances;
-        context.hasPhysical = this.hasPhysical;
-        context.hasEnergy = this.hasEnergy;
-        context.options = this.damageOptions;
-        context.useWoundsAndVigor = this.woundsAndVigor;
-        context.multiTarget = context.targets.size > 1;
+        this._prepareFormContext(context);
         break;
       }
     }
 
     return context;
+  }
+
+  _prepareFormContext(context) {
+    context.value = this.value;
+    context.bonus = this.bonus;
+    context.bonusType = this.bonusType;
+    context.isHealing = this.isHealing;
+    context.reduction = this.reduction;
+    context.targets = this.targets;
+    context.instances = this.instances;
+    context.hasPhysical = this.hasPhysical;
+    context.hasEnergy = this.hasEnergy;
+    context.options = this.damageOptions;
+    context.useWoundsAndVigor = this.woundsAndVigor;
+    context.multiTarget = context.targets.size > 1;
+
+    context.damageTypes = pf1.registry.damageTypes.getLabels();
+    for (const [key, dt] of pf1.registry.damageTypes.entries()) {
+      if (dt.isUtility) delete context.damageTypes[key];
+    }
   }
 
   /**
@@ -156,22 +176,30 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (parts[0] === "targets") {
       const idx = parts[1];
       const data = formData.targets[idx];
-      this._updateTarget(data.uuid, data);
+      this._addTargetData(data.uuid, data);
     }
 
     switch (name) {
       case "value":
         this.value = formData.value;
         break;
+      case "bonus":
+        this.bonus = formData.bonus;
+        break;
+      case "bonusType":
+        this.bonusType = formData.bonusType;
+        break;
       case "reduction":
         this.reduction = formData.reduction;
         break;
     }
 
-    for (const target of this.targets) this._updateTarget(target.uuid);
+    for (const target of this.targets) this._refreshTarget(target.uuid);
 
     // Merge options
     foundry.utils.mergeObject(this.damageOptions, formData.options);
+
+    // TODO: Somehow preserve any module added data
 
     // Re-render if no action was triggered
     if (!event.target.dataset?.action) this.render({ parts: ["form"] });
@@ -215,7 +243,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     });
   }
 
+  _evaluateAction() {
+    const action = this.options.action;
+    if (!action) return;
+
+    this.isMagic = action.enhancementBonus > 0;
+  }
+
   _prepareTargets() {
+    /** @type {Array<pf1.models.action.DamagePartModel>} */
     const instances = this.instances ?? [];
     for (const instance of instances) {
       instance.label = pf1.utils.i18n.join(instance.names, "u", true);
@@ -231,16 +267,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           ? false
           : unknownTypes
             ? true
-            : instances.some((i) => i.standard.some((t) => t.category === "physical")),
+            : instances.some((i) => i.standard.some((t) => t.isPhysical)),
         enumerable: false,
         writable: false,
       },
       hasEnergy: {
-        value: this.isHealing
-          ? false
-          : unknownTypes
-            ? true
-            : instances.some((i) => i.standard.some((t) => t.category === "energy")),
+        value: this.isHealing ? false : unknownTypes ? true : instances.some((i) => i.standard.some((t) => t.isEnergy)),
         enumerable: false,
         writable: false,
       },
@@ -256,6 +288,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const hpconfig = game.settings.get("pf1", "healthConfig");
 
     for (const actor of this.options.targets) {
+      const hasHardness = this.isHealing ? false : actor.system.traits?.hardness > 0;
+
       const target = {
         uuid: actor.uuid,
         actor,
@@ -271,21 +305,26 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         get visibleER() {
           return this.eres.some((r) => r.visible);
         },
-        hardness: this.isHealing ? 0 : (actor.system.traits.hardness ?? 0),
-        reduction: undefined,
-        reductionChoices: 0, // Display choices
-        reductions: { hardness: this.isHealing ? false : actor.system.traits.hardness > 0 },
+        hardness: {
+          enabled: hasHardness,
+          available: hasHardness,
+          value: this.isHealing ? 0 : (actor.system.traits?.hardness ?? 0),
+        },
+        reduction: {
+          total: 0,
+          manual: undefined, // Manually entered
+        },
         di: this.isHealing ? [] : (actor.system.traits?.di?.names ?? []),
         dv: this.isHealing ? [] : (actor.system.traits?.dv?.names ?? []),
         selected: true,
       };
 
       target.haveDIV = target.di.length || target.dv.length;
-      target.haveDER = target.dr.length || target.eres.length || target.hardness;
+      target.haveDER = target.dr.length || target.eres.length || target.hardness.value;
 
       this.targets.set(target.uuid, target);
 
-      this._updateTarget(target.uuid);
+      this._refreshTarget(target.uuid);
 
       const cfg = hpconfig.getActorConfig(actor);
       this.woundsAndVigor ||= cfg.rules.useWoundsAndVigor ?? false;
@@ -318,28 +357,36 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     const damageTypes = new Set(this.instances.map((i) => [...i.types]).flat());
+    if (this.isMagic) damageTypes.add("magic");
 
     // Add in data used by this dialog
     const enrichResistance = (res) => {
       res.value = res.amount;
       res.active = false; // Toggled
-      res.typeIds = [res.type0?.id, res.type1?.id].filter((t) => t);
+      res.types = [res.type0?.id, res.type1?.id].filter((t) => t);
+      res.typeIds = new Set(res.types);
       res.visible = true; // Shown
       res.enabled = true; // Available for toggling
-      res.hasGeneric = res.isDR && (res.typeIds.length === 0 || res.typeIds.includes(""));
+      res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
 
       // Set generic resistances to be active by default
       if (res.hasGeneric) {
         res.active = true;
-      } else {
+      }
+      // DR is exclusive
+      else if (res.isDR) {
         // Operator: true -> OR; false -> AND
         if (res.operator) {
           // OR; if any of the resistance types are in the damage types, the resistance is overcome
-          res.active = !res.typeIds.some((t) => damageTypes.has(t));
+          if (res.isDR) res.active = !res.typeIds.some((t) => damageTypes.has(t));
         } else {
           // AND; if all of the resistance types are in the damage types, the resistance is overcome
           res.active = !res.typeIds.every((t) => damageTypes.has(t));
         }
+      }
+      // ER is inclusive
+      else if (res.isER) {
+        res.active = res.typeIds.some((t) => damageTypes.has(t));
       }
 
       // TODO: Disable DR/ER that did not match
@@ -353,52 +400,215 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
+   * Does the reduction match the damage?
+   *
+   * @param {object} instance - Damage instance
+   * @param {object} reduction - Reduction info
+   * @param {boolean} dr - Is this DR or ER?
+   * @returns {boolean}
+   */
+  _isReducedBy(instance, reduction, dr) {
+    let match = false;
+
+    // Base type mismatch
+    if ((dr && !instance.isPhysical) || (!dr && !instance.isEnergy)) return false;
+
+    // Generic and custom reduction always applies
+    if (reduction.hasGeneric || reduction.custom) return true;
+
+    const types = new Set(instance.typeIds);
+    if (dr && this.isMagic) types.add("magic");
+
+    // Check actual types
+    // OR @deprecated
+    if (reduction.operator) {
+      match = reduction.typeIds.some((t) => types.has(t));
+    }
+    // AND
+    else {
+      // AND; if all of the resistance types are in the damage types, the resistance is overcome
+      match = reduction.typeIds.every((t) => types.has(t));
+    }
+
+    // DR if not matching reduces (declares penetration)
+    // ER if matching reduces (declares negation)
+    return dr ? !match : match;
+  }
+
+  /**
+   * Apply damage reduction
+   *
+   * Alters `instance.total` and `reduction.available` as necessary.
+   *
+   * @param {object} instance - Damage instance
+   * @param {object} reduction - Reduction
+   * @param {boolean} dr - Is this DR or ER?
+   * @returns {number} - How much did this reduce?
+   */
+  _applyReduction(instance, reduction, dr) {
+    if (instance.total <= 0) return 0;
+    if (reduction.available <= 0) return 0;
+
+    // Cache original availability
+    const available = reduction.available;
+
+    // Reduce available reduction
+    reduction.available -= instance.total;
+
+    // If available reduction is not enough to consume all damage, overflow remains as actual damage
+    let overflow = 0;
+    if (reduction.available < 0) {
+      overflow = Math.abs(reduction.available);
+      reduction.available = 0; // Normalize to zero, meaningless detail as this makes no difference
+    }
+    // No else, initial zero is correct if the damage was wholly consumed by reduction
+
+    instance.total = overflow;
+
+    // Return actual reduction
+    return available - reduction.available;
+  }
+
+  /**
+   * Process reductions against available instances.
+   *
+   * @param {object[]} instances
+   * @param {object[]} reductions
+   * @param {boolean} dr - Are these DR or ER?
+   * @returns {number} - Total reduction
+   */
+  _processReductions(instances, reductions, dr) {
+    let total = 0;
+
+    for (const r of reductions) {
+      if (!r.active) continue;
+      if (r.value <= 0) continue;
+      r.available = r.value;
+
+      for (const instance of instances) {
+        if (instance.total <= 0) continue;
+
+        if (!this._isReducedBy(instance, r, dr)) continue;
+
+        total += this._applyReduction(instance, r, dr);
+
+        // Stop loop early if reduction ran out of juice
+        if (r.available <= 0) break;
+      }
+    }
+
+    return total;
+  }
+
+  _addTargetData(targetId, data) {
+    const target = this.targets.get(targetId);
+
+    const { dr, eres, ratio, reduction, hardness } = data;
+
+    foundry.utils.mergeObject(target, { ratio, reduction: { manual: reduction }, hardness: { enabled: hardness } });
+
+    if (dr) {
+      for (let i = 0; i < target.dr.length; i++) dr[i] ??= { active: false };
+      Object.values(dr).forEach((rdata, idx) => foundry.utils.mergeObject(target.dr[idx], rdata));
+    }
+
+    if (eres) {
+      for (let i = 0; i < target.eres.length; i++) eres[i] ??= { active: false };
+      Object.values(eres).forEach((rdata, idx) => foundry.utils.mergeObject(target.eres[idx], rdata));
+    }
+  }
+
+  /**
    * Update target data based on form data and recalculate values.
    *
    * @internal
    * @param {string} targetId
-   * @param {object} [data] - Update data
    */
-  _updateTarget(targetId, data) {
+  _refreshTarget(targetId) {
     const target = this.targets.get(targetId);
-    if (data) {
-      const { dr, eres } = data;
-      delete data.dr;
-      delete data.eres;
-
-      foundry.utils.mergeObject(target, data);
-
-      if (dr) {
-        for (let i = 0; i < target.dr.length; i++) dr[i] ??= { active: false };
-        Object.values(dr).forEach((rdata, idx) => foundry.utils.mergeObject(target.dr[idx], rdata));
-      }
-
-      if (eres) {
-        for (let i = 0; i < target.eres.length; i++) eres[i] ??= { active: false };
-        Object.values(eres).forEach((rdata, idx) => foundry.utils.mergeObject(target.eres[idx], rdata));
-      }
-    }
 
     // Update value
+    // TODO: Account for this.value being altered (shunt to untyped bonus or reduction)
     target.value = Math.floor(this.value * (target.ratio ?? 0));
+    target.instances = pf1.utils.deepClone(this.instances);
+
+    // No instances? Push raw value as generic instance
+    if (target.instances.length == 0) {
+      target.instances.push({
+        value: this.value || 0,
+        types: ["untyped"],
+      });
+    }
+
+    // Add bonus value
+    target.instances.push({
+      value: this.bonus || 0,
+      types: [this.bonusType],
+    });
+
+    // Initialize instances to this actor
+    for (const instance of target.instances) {
+      instance.total = Math.floor(instance.value * (target.ratio ?? 0));
+      instance.typeIds = new Set(instance.types ?? []);
+
+      const types = instance.typeIds.map(
+        (t) => pf1.registry.damageTypes.get(t) || { id: t, isPhysical: false, isEnergy: false }
+      );
+
+      instance.isPhysical = types.some((t) => t.isPhysical);
+      instance.isEnergy = types.some((t) => t.isEnergy);
+      instance.isMixed = instance.isPhysical && instance.isEnergy; // Both
+      instance.isUntyped = !instance.isPhysical && !instance.isEnergy; // Neither
+    }
+
     // Reduction choices
-    let reductionChoices = 0;
-    reductionChoices += target.dr.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
-    reductionChoices += target.eres.filter((r) => r.active).reduce((total, cur) => total + cur.value, 0);
-    // TODO: Handle hardness more like the others
-    if (target.reductions.hardness) reductionChoices += target.hardness || 0;
+    target.reduction.total = 0;
 
-    target.reductionChoices = reductionChoices;
+    // Apply physical reduction
+    const physicalReduction = this._processReductions(target.instances, target.dr, true);
+    target.reduction.total += physicalReduction;
 
-    // Reduction input
-    const reduceAll = this.reduction || 0;
-    const baseReduction = target.reduction || 0;
+    // Apply energy reduction
+    const energyReduction = this._processReductions(target.instances, target.eres, false);
+    target.reduction.total += energyReduction;
 
-    // Reduce and clamp
-    target.value = target.value - reductionChoices - baseReduction;
-    if (target.value < 0) target.value = 0;
-    target.totalValue = target.value - reduceAll;
-    if (target.totalValue < 0) target.totalValue = 0;
+    // Hardness
+    const hardnessValue = target.hardness.enabled ? target.hardness.value || 0 : 0;
+    if (hardnessValue) {
+      const hardness = { available: hardnessValue, total: hardnessValue, reduced: 0 };
+      for (const instance of target.instances) {
+        if (instance.isUntyped) continue;
+        const reduction = this._applyReduction(instance, hardness);
+        hardness.reduced += reduction;
+        if (hardness.available <= 0) break;
+      }
+
+      target.reduction.total += hardness.reduced;
+    }
+
+    // Per-target and general reduction
+    const targetReduction = target.reduction.manual || 0;
+    const generalReduction = this.reduction || 0;
+    if (targetReduction || generalReduction) {
+      const tr = { available: targetReduction, total: targetReduction, reduced: 0 };
+      const gr = { available: generalReduction, total: generalReduction, reduced: 0 };
+
+      for (const instance of target.instances) {
+        if (instance.isUntyped) continue;
+        tr.reduced += this._applyReduction(instance, tr);
+        gr.reduced += this._applyReduction(instance, gr);
+      }
+
+      target.reduction.total += tr.reduced + gr.reduced;
+    }
+
+    // Calculate total remaining health adjust
+    target.value = 0;
+    for (const instance of target.instances) {
+      target.value += instance.total;
+    }
+
+    target.total = target.value;
   }
 
   /**
@@ -437,7 +647,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       for (const target of this.targets) {
         const applyDamageOpts = this._getTargetDamageOptions(target);
         const p = target.actor.applyDamage(value, applyDamageOpts);
-        updated.push(target.actor);
+
+        p.then((r) => (r ? updated.push(target.actor) : null));
+
         promises.push(p);
       }
 
@@ -461,13 +673,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _getTargetDamageOptions(target) {
     const options = pf1.utils.deepClone({
       ...this.damageOptions, // Spread damage options in, allowing modules to extend the options and slip in extra data
-      reduction: (target.reduction || 0) + (this.reduction || 0) + target.reductionChoices,
+      reduction: target.reduction.total || 0,
       ratio: target.ratio ?? 1,
       event: this.options.event,
       message: this.options.message,
       element: this.options.element,
       instances: this.instances,
     });
+
     return options;
   }
 

@@ -3922,7 +3922,7 @@ export class ActorPF extends ActorBasePF {
     const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
       hp = !useWoundsAndVigor ? this.system.attributes.hp : this.system.attributes.vigor;
     // Cancel if no health data is found
-    if (!hp) return false;
+    if (!hp) throw new Error("No health data found!");
 
     const tmp = hp.temp || 0;
 
@@ -4025,9 +4025,13 @@ export class ActorPF extends ActorBasePF {
 
     console.debug("PF1 | Apply Damage |", value, "to", options.targets.length, "target(s)");
 
-    if (options.targets.length === 0) throw new Error("No valid targets");
+    if (options.targets.length === 0) {
+      if (options.interactive) ui.notifications.warn("PF1.Warning.NoActorSelected", { localize: true, console: false });
+      throw new Error("No valid targets");
+    }
 
     if (value == 0 || !Number.isFinite(value)) {
+      // TODO: Display notification if interactive
       console.warn("Attempting to apply 0 damage.");
       return false;
     }

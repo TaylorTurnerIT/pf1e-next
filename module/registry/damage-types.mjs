@@ -36,7 +36,20 @@ export class DamageType extends RegistryEntry {
       ),
     };
   }
+
+  get isEnergy() {
+    return this.category === "energy";
+  }
+
+  get isPhysical() {
+    return this.category === "physical";
+  }
+
+  get isUtility() {
+    return this.category === "misc";
+  }
 }
+
 /**
  * The singleton registry of damage types.
  *

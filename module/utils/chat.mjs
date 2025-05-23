@@ -451,15 +451,21 @@ export async function onButton(cm, event) {
         if (isCritical) addInstances(attack.critDamage);
       }
 
+      const item = cm.itemSource;
+      const action = cm.actionSource;
+
       pf1.documents.actor.ActorPF.applyDamage(value, {
         asNonlethal,
         event,
         element: button,
         message: cm,
+        item,
+        action,
         reference: cm.uuid,
         isCritical,
         critMult: isCritical ? (cm.system.config.critMult ?? 0) : 0,
         instances,
+        interactive: true,
       });
       button.disabled = false;
       break;
