@@ -484,11 +484,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Addon materials
    *
-   * @type {Array<string>}
+   * @type {Set<string>}
    */
   get addonMaterial() {
-    const addons = this.material.addon || this.item.addonMaterial || [];
-    return addons.filter((o) => !!o);
+    return new Set(this.material.addon.size ? this.material.addon : this.item.addonMaterial);
   }
 
   /**
