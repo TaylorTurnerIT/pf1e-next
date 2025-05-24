@@ -3,7 +3,7 @@
   <div class="form-group value">
     <label>{{#if isHealing}}{{localize "PF1.Healing"}}{{else}}{{localize "PF1.Damage"}}{{/if}}</label>
     <div class="form-fields">
-      <input type="number" name="value" value="{{value}}" disabled>
+      <input type="number" name="value" value="{{value}}" readonly>
     </div>
   </div>
 
@@ -19,6 +19,20 @@
         <span class="types">{{label}}</span>
       </span>
       {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{! Tags }}
+  {{#if tags.length}}
+  <div class="form-group tags">
+    <label>{{localize "PF1.Tags"}}</label>
+    <div class="form-fields">
+      <ul class="tag-list">
+      {{#each tags}}
+      <li class="tag" data-flag="{{id}}">{{label}}</li>
+      {{/each}}
+      </ul>
     </div>
   </div>
   {{/if}}
@@ -57,7 +71,6 @@
     </label>
     {{/unless}}
   </div>
-
 
   {{! Reduction for all }}
   {{#if multiTarget}}
@@ -105,7 +118,7 @@
         <span>{{localize "PF1.Application.Damage.ReduceBy"}}:</span>
         <input type="number" name="targets.{{targetIdx}}.reduction" placeholder="0" value="{{reduction.manual}}" min="0" step="1">
         +
-        <span class='choice-totals'>{{reduction.choices}}</span>
+        <span class='choice-totals'>{{reduction.total}}</span>
       </div>
 
       <div class="resistances">
@@ -137,7 +150,7 @@
             <ul>
               <li class="reduction-choice">
                 <label>
-                  <input type="checkbox" name="targets.{{targetIdx}}.hardness" {{checked hardness.enabled}}>
+                  <input type="checkbox" name="targets.{{targetIdx}}.hardness" {{checked hardness.active}} {{disabled hardness.disabled}}>
                   {{hardness.value}}
                 </label>
               </li>
@@ -172,7 +185,12 @@
             <h6>{{localize "PF1.DamImm"}}</h6>
             <ul>
             {{#each di}}
-              <li class="immunity-choice"><a data-type="immunity">{{this}}</a></li>
+              <li class="immunity-choice" data-type="{{id}}">
+                <label>
+                  <input type="checkbox" name="targets.{{targetIdx}}.di.{{@index}}.active" {{checked active}} {{disabled disabled}}>
+                  {{label}}
+                </label>
+              </li>
             {{/each}}
             </ul>
           </div>
@@ -182,7 +200,7 @@
             <h6>{{localize "PF1.DamVuln"}}</h6>
             <ul>
             {{#each dv}}
-              <li class="vulnerability-choice"><a data-type="vulnerability">{{this}}</a></li>
+              <li class="vulnerability-choice"><a data-type="vulnerability" {{#if id}}data-type="{{id}}"{{/if}}>{{label}}</a></li>
             {{/each}}
             </ul>
           </div>

@@ -11,32 +11,128 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Called primarily from {@link ActorPF.applyDamage}
  */
 export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
-  /** @type {number} */
+  /**
+   * Base damage/healing value
+   *
+   * @type {number}
+   */
   value = 0;
-  /** @type {number} */
-  bonus;
-  /** @type {string} */
-  bonusType = "untyped";
-  /** @type {boolean} */
-  isHealing;
-  /** @type {boolean} */
-  asWounds;
-  /** @type {number} */
-  critMult;
-  /** @type {boolean} */
-  asNonlethal;
-  /** @type {number} */
-  reduction;
-  /** @type {Collection<ApplyDamageTarget>} */
-  targets;
-  /** @type {Array<pf1.models.action.DamagePartModel>} */
-  instances;
 
-  /** @type {boolean} */
+  /**
+   * Arbitrary manual bonus
+   *
+   * @type {number}
+   */
+  bonus;
+
+  /**
+   * Type of the custom bonus.
+   *
+   * @type {string}
+   */
+  bonusType = "untyped";
+  /**
+   * Is this healing instead of damage?
+   *
+   * @type {boolean}
+   */
+  isHealing;
+
+  /**
+   * Is this to be applied directly to wounds with Wounds & Vigor optional rule?
+   *
+   * @type {boolean}
+   */
+  asWounds;
+
+  /**
+   * Critical multiplier.
+   *
+   * @type {number}
+   */
+  critMult;
+
+  /**
+   * Nonlethal
+   *
+   * @type {boolean}
+   */
+  asNonlethal;
+
+  /**
+   * General reduction applied to all
+   *
+   * @type {number}
+   */
+  reduction;
+
+  /**
+   * Targets
+   *
+   *  @type {Collection<ApplyDamageTarget>}
+   */
+  targets;
+
+  /**
+   * Damage instances
+   *
+   * @type {Array<pf1.models.action.DamagePartModel>}
+   */
+  instances = [];
+
+  /**
+   * Does the damage have enhancement bonus or otherwise count as magic?
+   *
+   * @type {boolean}
+   */
   isMagic = false;
+
+  /**
+   * Damage materials
+   *
+   * @type {Set<string>}
+   */
+  materials;
+
+  /**
+   * All resistances that exist.
+   *
+   * @type {Set<string>}
+   */
+  resistanceIds = new Set();
+
+  /**
+   * All damage types that exist
+   *
+   * @type {Set<string>}
+   */
+  damageIds = new Set();
 
   /** @type {Function} */
   resolve;
+
+  /**
+   * Does this count as real adamantine?
+   *
+   * @type {boolean}
+   */
+  adamantine = false;
+
+  /**
+   * Allow bonus value
+   *
+   * @experimental
+   */
+  static ALLOW_BONUS = true;
+
+  /**
+   * Adamantine penetration of hardness
+   *
+   * @todo
+   * - Move this datapoint elsewhere
+   * @experimental
+   */
+  static ADAMANTINE_EFFECT = 20;
 
   constructor(options) {
     const isHealing = options.value < 0;
@@ -86,8 +182,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       },
     });
 
-    this._evaluateAction();
     this._prepareInstances();
+    this._evaluateAttack();
     this._prepareTargets();
   }
 
@@ -120,7 +216,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
   };
 
-  _preparePartContext(partId, context, options) {
+  _preparePartContext(partId, context, _options) {
     switch (partId) {
       case "footer": {
         context.buttons = [
@@ -160,6 +256,52 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     context.damageTypes = pf1.registry.damageTypes.getLabels();
     for (const [key, dt] of pf1.registry.damageTypes.entries()) {
       if (dt.isUtility) delete context.damageTypes[key];
+    }
+
+    context.tags = [];
+
+    this._addContextTags(context.tags);
+  }
+
+  /**
+   * @experimental
+   * @param {Array<object>} flags
+   */
+  _addContextTags(flags) {
+    if (this.isHealing) return;
+
+    const ids = new Set();
+
+    // Add magic
+    if (this.isMagic && this.resistanceIds.has("magic")) {
+      const magic = pf1.registry.materials.get("magic");
+      if (magic) flags.push({ id: "magic", label: magic.shortName || magic.name, data: magic });
+      ids.add("magic");
+    }
+
+    // Add materials
+    for (const materialId of this.materials) {
+      if (this.resistanceIds.has(materialId) && !ids.has(materialId)) {
+        ids.add(materialId);
+        const material = pf1.registry.materials.get(materialId);
+
+        if (material) flags.push({ id: materialId, label: material.shortName || material.name, data: material });
+        else {
+          const align = pf1.config.damageResistances[materialId];
+          if (align) flags.push({ id: materialId, label: align });
+        }
+      }
+    }
+
+    // Special case for adamantine
+    const ae = this.constructor.ADAMANTINE_EFFECT || 0;
+    const adamantineId = "adamantine";
+    if (ae > 0 && this.adamantine && !ids.has(adamantineId)) {
+      if (this.targets.some((t) => t.hardness.available)) {
+        ids.add(adamantineId);
+        const material = pf1.registry.materials.get(adamantineId);
+        if (material) flags.push({ id: adamantineId, label: material.shortName || material.name, data: material });
+      }
     }
   }
 
@@ -241,13 +383,90 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       writable: false,
       enumerable: false,
     });
+
+    // Record all known damage type IDs
+    for (const instance of this.instances) {
+      instance.typeIds = new Set(instance.types ?? []);
+      for (const type of instance.typeIds) this.damageIds.add(type);
+    }
   }
 
-  _evaluateAction() {
+  /**
+   * Evaluate attack and attacker info
+   *
+   * Determines attack materials, enhancement bonus, natural attack DR/magic penetration, etc.
+   *
+   * @todo
+   * - Some of this data should be cached in the chat messages and not rely on the action's current state
+   */
+  _evaluateAttack() {
+    /** @type {pf1.components.ItemAction} */
     const action = this.options.action;
     if (!action) return;
 
-    this.isMagic = action.enhancementBonus > 0;
+    /** @type {ActorPF} */
+    const actor = action.actor; // Attacker
+    const item = action.item;
+
+    const enhancement = action.enhancementBonus || 0;
+    const hasEnhancement = enhancement > 0;
+    const isNatural = action.item?.subType === "natural";
+
+    // Attacker having DR/magic with naturals penetrates the same
+    let hasDRMagic = false;
+    if (actor && isNatural) {
+      const resistances = [];
+      const drEntries = actor.system.traits?.dr?.value ?? [];
+      for (const entry of drEntries) resistances.push(actor._parseResistanceEntry(entry, "dr"));
+      hasDRMagic = resistances.some((r) => r.type0?.id === "magic" || r.type1?.id === "magic");
+    }
+
+    // Handle materials
+    const materials = new Set();
+    // Base material
+    const material = pf1.registry.materials.get(action?.normalMaterial);
+    if (material) {
+      materials.add(material.id);
+      if (material.treatedAs) materials.add(material.treatedAs);
+    }
+
+    // Addon materials
+    for (const addon of action.addonMaterial) {
+      materials.add(addon);
+      const am = pf1.registry.materials.get(addon);
+      if (am?.treatedAs) materials.add(am.treatedAs);
+    }
+
+    // Add special marker for adamantine
+    // Enhancement bonus granted adamantine penetration does not give full effects
+    if (materials.has("adamantine")) this.adamantine = true;
+
+    // Material penetrations granted by enhancement bonus
+    if (enhancement > 0) {
+      for (let i = 0; i <= enhancement; i++) {
+        const em = pf1.config.enhancementMaterialPenetration[i] ?? [];
+        for (const materialId of em) materials.add(materialId);
+      }
+    }
+
+    // Alignments
+    if (item) {
+      for (const alignmentId of Object.keys(pf1.config.damageResistances)) {
+        const enabled = action.alignments?.[alignmentId] ?? item.alignments?.[alignmentId] ?? false;
+        if (enabled) materials.add(alignmentId);
+      }
+    }
+
+    // Record it all
+    Object.defineProperties(this, {
+      isMagic: {
+        value: hasEnhancement || (isNatural && hasDRMagic),
+        writable: true,
+      },
+      materials: {
+        value: materials,
+      },
+    });
   }
 
   _prepareTargets() {
@@ -288,7 +507,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const hpconfig = game.settings.get("pf1", "healthConfig");
 
     for (const actor of this.options.targets) {
-      const hasHardness = this.isHealing ? false : actor.system.traits?.hardness > 0;
+      const hardness = actor.system.traits?.hardness || 0;
+      const hasHardness = this.isHealing ? false : hardness > 0;
+      let effectiveHardness = hardness;
+      if (this.adamantine) effectiveHardness -= this.constructor.ADAMANTINE_EFFECT || 0;
 
       const target = {
         uuid: actor.uuid,
@@ -306,16 +528,17 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           return this.eres.some((r) => r.visible);
         },
         hardness: {
-          enabled: hasHardness,
+          active: hasHardness && effectiveHardness > 0,
           available: hasHardness,
-          value: this.isHealing ? 0 : (actor.system.traits?.hardness ?? 0),
+          value: this.isHealing ? 0 : hardness,
+          disabled: this.isHealing ? true : effectiveHardness <= 0,
         },
         reduction: {
           total: 0,
           manual: undefined, // Manually entered
         },
-        di: this.isHealing ? [] : (actor.system.traits?.di?.names ?? []),
-        dv: this.isHealing ? [] : (actor.system.traits?.dv?.names ?? []),
+        di: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.di, true),
+        dv: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.dv, false),
         selected: true,
       };
 
@@ -331,6 +554,22 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
   }
 
+  _getRelevantDamageTypes(trait, enable = false) {
+    const rv = [];
+    if (!trait) return rv;
+
+    for (const typeId of trait.standard) {
+      if (!this.damageIds.has(typeId)) continue; // Skip instances that don't occur
+
+      const type = pf1.registry.damageTypes.get(typeId);
+      rv.push({ label: type?.name || typeId, id: typeId, active: enable, disabled: !enable });
+    }
+
+    for (const custom of trait.custom) rv.push({ label: custom });
+
+    return rv;
+  }
+
   /**
    *
    * @param {ActorPF} actor
@@ -339,7 +578,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   getResistances(actor, resistanceType = "dr") {
     const res = actor.system.traits?.[resistanceType];
-    if (!res) return;
+    if (!res) return [];
 
     const resistances = [];
 
@@ -356,8 +595,16 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       }
     }
 
-    const damageTypes = new Set(this.instances.map((i) => [...i.types]).flat());
-    if (this.isMagic) damageTypes.add("magic");
+    const allDamageTypes = new Set(this.instances.map((i) => [...i.types]).flat());
+
+    // Types common to all instances
+    const commonTypes = new Set();
+    // Is magical attack?
+    if (this.isMagic) commonTypes.add("magic");
+    // Has relevant material?
+    for (const material of this.materials) commonTypes.add(material);
+
+    for (const type of commonTypes) allDamageTypes.add(type);
 
     // Add in data used by this dialog
     const enrichResistance = (res) => {
@@ -366,32 +613,48 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       res.types = [res.type0?.id, res.type1?.id].filter((t) => t);
       res.typeIds = new Set(res.types);
       res.visible = true; // Shown
-      res.enabled = true; // Available for toggling
+      res.enabled = true; // UNUSED; Available for toggling
       res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
+
+      for (const type of res.typeIds) this.resistanceIds.add(type);
 
       // Set generic resistances to be active by default
       if (res.hasGeneric) {
         res.active = true;
       }
+      // Make custom resistance always available but not enabled by default
+      else if (res.custom) {
+        // NOP, don't disable but don't activate either
+      }
       // DR is exclusive
+      // TODO: Make this mess cleaner and more clear in what it does
       else if (res.isDR) {
         // Operator: true -> OR; false -> AND
         if (res.operator) {
           // OR; if any of the resistance types are in the damage types, the resistance is overcome
-          if (res.isDR) res.active = !res.typeIds.some((t) => damageTypes.has(t));
+          res.active = !res.typeIds.some((t) => allDamageTypes.has(t));
+          res.active ||= this.instances.some((i) => !res.typeIds.intersects(i.typeIds.union(commonTypes)));
         } else {
           // AND; if all of the resistance types are in the damage types, the resistance is overcome
-          res.active = !res.typeIds.every((t) => damageTypes.has(t));
+          res.active = !res.typeIds.every((t) => allDamageTypes.has(t));
+          res.active ||= !this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(commonTypes)));
+        }
+
+        // Consider resistances that weren't activated for disabling entirely
+        if (!res.active) {
+          // If all types are listed in general types, disable choice
+          res.disabled = res.typeIds.every((t) => commonTypes.has(t));
+          // Also if the types are present in every instance
+          res.disabled ||= this.instances.every((i) => res.typeIds.intersects(i.typeIds));
         }
       }
       // ER is inclusive
       else if (res.isER) {
-        res.active = res.typeIds.some((t) => damageTypes.has(t));
-      }
+        res.active = res.typeIds.some((t) => allDamageTypes.has(t));
 
-      // TODO: Disable DR/ER that did not match
-      // TODO: Materials
-      //if (!res.active) res.disabled = true;
+        // ER not activated by default is not relevant to display
+        if (!res.active) res.disabled = true;
+      }
     };
 
     for (const res of resistances) enrichResistance(res);
@@ -402,12 +665,13 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Does the reduction match the damage?
    *
+   * @param {ApplyDamageTarget} target - Target
    * @param {object} instance - Damage instance
    * @param {object} reduction - Reduction info
    * @param {boolean} dr - Is this DR or ER?
    * @returns {boolean}
    */
-  _isReducedBy(instance, reduction, dr) {
+  _isReducedBy(target, instance, reduction, dr) {
     let match = false;
 
     // Base type mismatch
@@ -416,8 +680,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Generic and custom reduction always applies
     if (reduction.hasGeneric || reduction.custom) return true;
 
-    const types = new Set(instance.typeIds);
-    if (dr && this.isMagic) types.add("magic");
+    const types = new Set(instance.typeIds); // Copy
+    if (dr) {
+      if (this.isMagic) types.add("magic");
+      for (const materialId of this.materials) types.add(materialId);
+    }
 
     // Check actual types
     // OR @deprecated
@@ -440,12 +707,13 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * Alters `instance.total` and `reduction.available` as necessary.
    *
+   * @param {ApplyDamageTarget} target - Target
    * @param {object} instance - Damage instance
    * @param {object} reduction - Reduction
    * @param {boolean} dr - Is this DR or ER?
    * @returns {number} - How much did this reduce?
    */
-  _applyReduction(instance, reduction, dr) {
+  _applyReduction(target, instance, reduction, dr) {
     if (instance.total <= 0) return 0;
     if (reduction.available <= 0) return 0;
 
@@ -469,15 +737,31 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return available - reduction.available;
   }
 
+  _processImmunities(target) {
+    const immunities = target.di;
+
+    for (const immunity of immunities) {
+      if (!immunity.active) continue;
+      for (const instance of target.instances) {
+        // TODO: Mixed damage
+        instance.immune = instance.typeIds.every((t) => t === immunity.id);
+        if (instance.immune) instance.total = 0;
+      }
+    }
+
+    return 0;
+  }
+
   /**
    * Process reductions against available instances.
    *
+   * @param target
    * @param {object[]} instances
    * @param {object[]} reductions
    * @param {boolean} dr - Are these DR or ER?
    * @returns {number} - Total reduction
    */
-  _processReductions(instances, reductions, dr) {
+  _processReductions(target, instances, reductions, dr) {
     let total = 0;
 
     for (const r of reductions) {
@@ -488,9 +772,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       for (const instance of instances) {
         if (instance.total <= 0) continue;
 
-        if (!this._isReducedBy(instance, r, dr)) continue;
+        if (!this._isReducedBy(target, instance, r, dr)) continue;
 
-        total += this._applyReduction(instance, r, dr);
+        total += this._applyReduction(target, instance, r, dr);
 
         // Stop loop early if reduction ran out of juice
         if (r.available <= 0) break;
@@ -503,9 +787,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _addTargetData(targetId, data) {
     const target = this.targets.get(targetId);
 
-    const { dr, eres, ratio, reduction, hardness } = data;
+    const { dr, eres, ratio, di, reduction, hardness } = data;
 
-    foundry.utils.mergeObject(target, { ratio, reduction: { manual: reduction }, hardness: { enabled: hardness } });
+    foundry.utils.mergeObject(target, { ratio, reduction: { manual: reduction }, hardness: { active: hardness } });
 
     if (dr) {
       for (let i = 0; i < target.dr.length; i++) dr[i] ??= { active: false };
@@ -515,6 +799,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (eres) {
       for (let i = 0; i < target.eres.length; i++) eres[i] ??= { active: false };
       Object.values(eres).forEach((rdata, idx) => foundry.utils.mergeObject(target.eres[idx], rdata));
+    }
+
+    if (di) {
+      for (let i = 0; i < target.di.length; i++) di[i] ??= { active: false };
+      Object.values(di).forEach((rdata, idx) => foundry.utils.mergeObject(target.di[idx], rdata));
     }
   }
 
@@ -549,7 +838,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Initialize instances to this actor
     for (const instance of target.instances) {
       instance.total = Math.floor(instance.value * (target.ratio ?? 0));
-      instance.typeIds = new Set(instance.types ?? []);
+
+      instance.typeIds = new Set(instance.types);
 
       const types = instance.typeIds.map(
         (t) => pf1.registry.damageTypes.get(t) || { id: t, isPhysical: false, isEnergy: false }
@@ -564,21 +854,32 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Reduction choices
     target.reduction.total = 0;
 
+    // Process immunities
+    const immunitized = this._processImmunities(target);
+    target.reduction.total += immunitized;
+
     // Apply physical reduction
-    const physicalReduction = this._processReductions(target.instances, target.dr, true);
+    const physicalReduction = this._processReductions(target, target.instances, target.dr, true);
     target.reduction.total += physicalReduction;
 
     // Apply energy reduction
-    const energyReduction = this._processReductions(target.instances, target.eres, false);
+    const energyReduction = this._processReductions(target, target.instances, target.eres, false);
     target.reduction.total += energyReduction;
 
     // Hardness
-    const hardnessValue = target.hardness.enabled ? target.hardness.value || 0 : 0;
+    const hardnessValue = target.hardness.active ? target.hardness.value || 0 : 0;
     if (hardnessValue) {
       const hardness = { available: hardnessValue, total: hardnessValue, reduced: 0 };
+
+      if (this.adamantine) {
+        const ae = this.constructor.ADAMANTINE_EFFECT || 0;
+        hardness.available -= ae;
+        if (hardness.available < 0) hardness.available = 0;
+      }
+
       for (const instance of target.instances) {
         if (instance.isUntyped) continue;
-        const reduction = this._applyReduction(instance, hardness);
+        const reduction = this._applyReduction(target, instance, hardness);
         hardness.reduced += reduction;
         if (hardness.available <= 0) break;
       }
@@ -595,8 +896,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       for (const instance of target.instances) {
         if (instance.isUntyped) continue;
-        tr.reduced += this._applyReduction(instance, tr);
-        gr.reduced += this._applyReduction(instance, gr);
+        tr.reduced += this._applyReduction(target, instance, tr);
+        gr.reduced += this._applyReduction(target, instance, gr);
       }
 
       target.reduction.total += tr.reduced + gr.reduced;
@@ -670,6 +971,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
   }
 
+  /**
+   * Get per-target options to pass to {@link ActorPF.prototype.applyDamage ActorPF#applyDamage()}
+   *
+   * @param {ApplyDamageTarget} target - Target
+   * @returns {object} - Options
+   */
   _getTargetDamageOptions(target) {
     const options = pf1.utils.deepClone({
       ...this.damageOptions, // Spread damage options in, allowing modules to extend the options and slip in extra data
@@ -685,7 +992,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   *
    * @param {object} options - Options passed to apply damage
    * @param {object} [renderOptions] - Render options passed to the application.
    * @returns {Promise<null|object>} - Null if cancelled, object describing applied settings.

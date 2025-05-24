@@ -28,6 +28,8 @@ form.application.pf1-v2.apply-damage {
       display: flex;
       flex-flow: row nowrap;
 
+      font-family: inherit;
+
       > .name {
         flex: 1;
       }
@@ -42,14 +44,21 @@ form.application.pf1-v2.apply-damage {
       }
     }
 
-    .instances > * {
+    .instances > div {
       display: flex;
       flex-flow: row wrap;
+      gap: 2px;
 
       .instance {
         flex: 1 100%;
 
         padding: 0 0.5rem; // Match padding of surrounding inputs
+      }
+    }
+
+    input {
+      &:read-only {
+        border: unset;
       }
     }
 
@@ -133,7 +142,7 @@ form.application.pf1-v2.apply-damage {
         }
       }
 
-      .reduction-choice {
+      :is(.reduction-choice, .immunity-choice) {
         //outline: 1px solid gray;
 
         &:hover {
@@ -224,6 +233,26 @@ form.application.pf1-v2.apply-damage {
             background-color: var(--pf1-switch-active-hover);
           }
         }
+      }
+    }
+
+    .tag-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      font-size: var(--font-size-13);
+
+      display: flex;
+      flex-flow: row wrap;
+      gap: 2px 3px;
+
+      .tag {
+        background-color: var(--pf1-bg-dark-0);
+        border: 1px dashed var(--pf1-bg-dark-1);
+        border-radius: 3px;
+        padding: 0 0.2rem;
+        margin: 0; // Undo Foundry v12
       }
     }
   }

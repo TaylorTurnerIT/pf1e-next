@@ -1,0 +1,5 @@
+{
+  "message": "Apply damage dialog now disables or hides ER, DR, DI and DV entries that are not relevant.",
+  "type": "Changelog",
+  "issue": ""
+}

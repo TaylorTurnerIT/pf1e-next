@@ -998,6 +998,22 @@ export const itemEnhancementMods = /** @type {const} */ ({
 });
 
 /**
+ * Material equivalency of enhancement bonuses
+ *
+ * @internal
+ * @experimental
+ *
+ * @todo
+ * - Merge this info to material registry?
+ */
+export const enhancementMaterialPenetration = /** @type {const} */ ({
+  1: ["magic"],
+  3: ["coldIron", "alchemicalSilver"],
+  4: ["adamantine"],
+  5: ["evil", "good", "lawful", "chaotic"],
+});
+
+/**
  * Group Resting information
  *
  * Hours declares how many hours total rest are needed with single person watching.
