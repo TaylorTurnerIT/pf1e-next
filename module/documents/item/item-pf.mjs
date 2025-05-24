@@ -1681,7 +1681,7 @@ export class ItemPF extends ItemBasePF {
     // Charges as used by most item types, except spells
 
     const usesPer = this.system.uses?.per;
-    if (usesPer) {
+    if (usesPer && !this.showUnidentifiedData) {
       const isSingleUse = usesPer === "single";
 
       // No charges for single-use physical items, but quantity instead
