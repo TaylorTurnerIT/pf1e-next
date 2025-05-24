@@ -67,7 +67,8 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
       since: "PF1 v11",
       until: "PF1 v12",
     });
-    return new this().toObject();
+
+    return this.schema.getInitialValue();
   }
 
   prepareData() {

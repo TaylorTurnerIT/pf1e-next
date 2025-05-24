@@ -718,7 +718,7 @@ export async function migrateTokenData(tokenData, { token, marker = true }) {
     }
 
     // HACK: Foundry V13 does not allow deleting these to reset them, so we reset them via temporary document
-    const { saturation, brightness, attenuation, contrast } = new TokenDocument().toObject().sight;
+    const { saturation, brightness, attenuation, contrast } = TokenDocument.schema.getInitialValue().sight;
     updateData.sight = { saturation, brightness, attenuation, contrast, range, visionMode };
 
     if (tokenData.detectionModes?.length) updateData["detectionModes"] = [];

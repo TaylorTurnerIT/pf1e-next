@@ -2371,7 +2371,7 @@ export class ItemSheetPF extends ItemSheet {
     // Add new note
     if (a.classList.contains("add-note")) {
       const contextNotes = this.item.toObject().system.contextNotes || [];
-      contextNotes.push(new pf1.components.ContextNote().toObject());
+      contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
       const updateData = { "system.contextNotes": contextNotes };
       return this._updateObject(event, this._getSubmitData(updateData));
     }

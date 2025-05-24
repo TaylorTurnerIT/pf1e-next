@@ -588,8 +588,7 @@ export class ItemSpellPF extends ItemPF {
 
     // Initialize default action
     if (itemData.system.actions.length == 0) itemData.system.actions.push(defaultAction);
-    const defaultAction = itemData.system.actions[0] ?? pf1.components.ItemAction({}, { parent: this }).toObject();
-    defaultAction.range ??= {};
+    const defaultAction = itemData.system.actions[0] ?? pf1.components.ItemAction.schema.getInitialValue();
 
     // Prepare new action copying over with old data if present
 

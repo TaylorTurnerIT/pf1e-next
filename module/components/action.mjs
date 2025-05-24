@@ -2147,7 +2147,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.ability?.damage) {
       delete data.ability?.damage;
       delete data.ability?.damageMult;
-      delete data.ability.max;
+      delete data.ability?.max;
     }
     if (["other", "save", "spellSave", "healing"].includes(data.actionType || "other")) {
       delete data.ability?.attack;
@@ -2196,7 +2196,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     // Diff based cleanup (don't do this for everything, to avoid defaults changing causing problems)
-    const defaults = new this().toObject(true, false);
+    const defaults = this.schema.getInitialValue();
     const diff = foundry.utils.diffObject(defaults, data);
     if (!diff.naturalAttack) delete data.naturalAttack;
     if (!diff.alignments) delete data.alignments;
@@ -2265,7 +2265,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       until: "PF1 v12",
     });
 
-    return new this().toObject(undefined, false);
+    return this.schema.getInitialValue();
   }
 
   /**

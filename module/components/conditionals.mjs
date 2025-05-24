@@ -162,7 +162,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
       until: "PF1 v12",
     });
 
-    return new this().toObject(true, false);
+    return this.schema.getInitialValue();
   }
 
   /** @type {string} */
@@ -317,7 +317,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       }
     );
 
-    return new this().toObject(true, false);
+    return this.schema.getInitialValue();
   }
 
   /** @type {string} */
