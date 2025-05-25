@@ -128,11 +128,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Adamantine penetration of hardness
    *
+   * It however only ignores hardness up to 20, but if it's higher, hardness applies in full.
+   *
    * @todo
    * - Move this datapoint elsewhere
    * @experimental
    */
-  static ADAMANTINE_EFFECT = 20;
+  static ADAMANTINE_THRESHOLD = /** @type {const} */ (20);
+  static ADAMANTINE_ID = /** @type {const} */ ("adamantine");
 
   constructor(options) {
     const isHealing = options.value < 0;
@@ -294,8 +297,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Special case for adamantine
-    const ae = this.constructor.ADAMANTINE_EFFECT || 0;
-    const adamantineId = "adamantine";
+    // Display if attack has adamantine and any of the targets have hardness
+    const ae = this.constructor.ADAMANTINE_THRESHOLD || 0;
+    const adamantineId = this.constructor.ADAMANTINE_ID;
     if (ae > 0 && this.adamantine && !ids.has(adamantineId)) {
       if (this.targets.some((t) => t.hardness.available)) {
         ids.add(adamantineId);
@@ -439,7 +443,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     // Add special marker for adamantine
     // Enhancement bonus granted adamantine penetration does not give full effects
-    if (materials.has("adamantine")) this.adamantine = true;
+    if (materials.has(this.constructor.ADAMANTINE_ID)) this.adamantine = true;
 
     // Material penetrations granted by enhancement bonus
     if (enhancement > 0) {
@@ -509,8 +513,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     for (const actor of this.options.targets) {
       const hardness = actor.system.traits?.hardness || 0;
       const hasHardness = this.isHealing ? false : hardness > 0;
-      let effectiveHardness = hardness;
-      if (this.adamantine) effectiveHardness -= this.constructor.ADAMANTINE_EFFECT || 0;
 
       const target = {
         uuid: actor.uuid,
@@ -528,10 +530,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           return this.eres.some((r) => r.visible);
         },
         hardness: {
-          active: hasHardness && effectiveHardness > 0,
+          active: false,
           available: hasHardness,
-          value: this.isHealing ? 0 : hardness,
-          disabled: this.isHealing ? true : effectiveHardness <= 0,
+          value: hardness,
+          disabled: true,
         },
         reduction: {
           total: 0,
@@ -542,8 +544,20 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         selected: true,
       };
 
+      if (hasHardness) {
+        // Adamantine effect is applied here to see if it's even relevant
+        let effectiveHardness = hardness;
+        if (this._needsHardnessAdjust(target, hardness)) {
+          effectiveHardness = this._applyHardnessAdjust(target, hardness);
+        }
+        target.hardness.active = effectiveHardness > 0;
+        target.hardness.disabled = effectiveHardness <= 0;
+        target.hardness.effective = effectiveHardness;
+        console.log(hardness, effectiveHardness);
+      }
+
       target.haveDIV = target.di.length || target.dv.length;
-      target.haveDER = target.dr.length || target.eres.length || target.hardness.value;
+      target.haveDER = target.dr.length || target.eres.length || target.hardness.effective;
 
       this.targets.set(target.uuid, target);
 
@@ -753,6 +767,35 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
+   * Is hardness needing to be modified by any reason?
+   *
+   * @param {ApplyDamageTarget} target - Target
+   * @param {number} hardness - Hardness value
+   * @returns {boolean}
+   */
+  _needsHardnessAdjust(target, hardness) {
+    if (hardness <= 0) return false;
+    if (!this.adamantine) return false;
+
+    // Adamantine has effect only on hardness of 20 or less
+    return hardness <= (this.constructor.ADAMANTINE_THRESHOLD || 0);
+  }
+
+  /**
+   * Apply hardness modification
+   *
+   * @param {ApplyDamageTarget} target - Target
+   * @param {number} hardness - Hardness
+   * @returns {number} - New hardness
+   */
+  _applyHardnessAdjust(target, hardness) {
+    // Adamantine ignores hardness of 20 or less. It does not flat reduce hardness like you would expect
+    if (hardness <= (this.constructor.ADAMANTINE_THRESHOLD || 0)) return 0;
+
+    return hardness;
+  }
+
+  /**
    * Process reductions against available instances.
    *
    * @param target
@@ -867,20 +910,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     target.reduction.total += energyReduction;
 
     // Hardness
-    const hardnessValue = target.hardness.active ? target.hardness.value || 0 : 0;
-    if (hardnessValue) {
-      const hardness = { available: hardnessValue, total: hardnessValue, reduced: 0 };
-
-      if (this.adamantine) {
-        const ae = this.constructor.ADAMANTINE_EFFECT || 0;
-        hardness.available -= ae;
-        if (hardness.available < 0) hardness.available = 0;
-      }
+    if (target.hardness.active) {
+      const hardness = target.hardness;
+      hardness.available = hardness.total = hardness.effective || 0;
+      hardness.reduced = 0;
 
       for (const instance of target.instances) {
         if (instance.isUntyped) continue;
-        const reduction = this._applyReduction(target, instance, hardness);
-        hardness.reduced += reduction;
+        hardness.reduced += this._applyReduction(target, instance, hardness);
         if (hardness.available <= 0) break;
       }
 
