@@ -616,7 +616,7 @@ export class ActorSheetPF extends ActorSheet {
   }
 
   _prepareTraits(traits) {
-    const damageTypes = pf1.registry.damageTypes.getLabels();
+    const damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
     const map = {
       // "dr": PF1.damageTypes,
       di: damageTypes,
@@ -4109,11 +4109,17 @@ export class ActorSheetPF extends ActorSheet {
     event.preventDefault();
     const a = event.currentTarget;
     const label = a.parentElement.querySelector("label");
+
+    const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+    const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
+
     let choices;
     if (a.dataset.options in pf1.registry) {
       let entries = pf1.registry[a.dataset.options];
       if (a.dataset.resist) entries = entries.filter((e) => e.resist);
-      choices = Object.fromEntries(entries.map((e) => [e.id, e.name]));
+      choices = entries.map((e) => [e.id, e.name]);
+      sortTuple(choices);
+      choices = Object.fromEntries(choices);
     } else {
       choices = pf1.config[a.dataset.options];
     }

@@ -256,7 +256,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     context.useWoundsAndVigor = this.woundsAndVigor;
     context.multiTarget = context.targets.size > 1;
 
-    context.damageTypes = pf1.registry.damageTypes.getLabels();
+    context.damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
     for (const [key, dt] of pf1.registry.damageTypes.entries()) {
       if (dt.isUtility) delete context.damageTypes[key];
     }

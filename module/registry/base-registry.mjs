@@ -163,10 +163,17 @@ export class Registry extends foundry.utils.Collection {
   /**
    * Returns an object of the registry's contents, with the id as key and the name as value.
    *
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.sort] - Sort result
    * @returns {{ [id: string]: string }} The names of each value in the registry, by id
    */
-  getLabels() {
-    return Object.fromEntries(this.map((registryObject) => [registryObject.id, registryObject.name]));
+  getLabels({ sort = true } = {}) {
+    const entries = this.map((registryObject) => [registryObject.id, registryObject.name]);
+    if (sort) {
+      const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+      entries.sort(([_0, a], [_1, b]) => collator.compare(a, b));
+    }
+    return Object.fromEntries(entries);
   }
 }
 

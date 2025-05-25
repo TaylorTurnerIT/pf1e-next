@@ -1,0 +1,5 @@
+{
+  "message": "Some trait selector choices, e.g. conditions in buffs, were not alphasorted.",
+  "type": "Bug Fixes",
+  "issue": "4199"
+}

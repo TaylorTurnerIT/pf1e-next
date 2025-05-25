@@ -445,7 +445,7 @@ Hooks.once("i18nInit", function () {
   const toLocalizeConst = ["messageVisibility"];
 
   // Config (sub-)objects to be sorted
-  const toSort = [
+  const toSort = new Set([
     "bonusTypes",
     "skills",
     "traitTypes",
@@ -458,7 +458,9 @@ Hooks.once("i18nInit", function () {
     "weaponProperties",
     "spellSchools",
     "languages",
-  ];
+  ]);
+
+  const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
 
   /**
    * Helper function to recursively localize object entries
@@ -469,13 +471,13 @@ Hooks.once("i18nInit", function () {
    */
   const doLocalize = (obj, cat) => {
     // Create tuples of (key, localized object/string)
-    const localized = Object.entries(obj).reduce((arr, [key, value]) => {
-      if (typeof value === "string") arr.push([key, game.i18n.localize(value)]);
-      else if (typeof value === "object") arr.push([key, doLocalize(value, `${cat}.${key}`)]);
-      return arr;
-    }, []);
+    const localized = Object.entries(obj).map(([key, value]) => {
+      if (typeof value === "string") return [key, game.i18n.localize(value)];
+      else if (typeof value === "object") return [key, doLocalize(value, `${cat}.${key}`)];
+      return [key, value];
+    });
 
-    if (toSort.includes(cat)) {
+    if (toSort.has(cat)) {
       // Sort simple strings, fall back to sorting by label for objects/categories
       localized.sort(([akey, aval], [bkey, bval]) => {
         // Move misc to bottom of every list
@@ -483,17 +485,14 @@ Hooks.once("i18nInit", function () {
         else if (bkey === "misc") return -1;
 
         // Regular sorting of localized strings
-        const localA = typeof aval === "string" ? aval : aval._label;
-        const localB = typeof bval === "string" ? bval : bval._label;
-        return localA.localeCompare(localB);
+        const labelA = typeof aval === "string" ? aval : aval._label;
+        const labelB = typeof bval === "string" ? bval : bval._label;
+        return collator.compare(labelA, labelB);
       });
     }
 
     // Get the localized and sorted object out of tuple
-    return localized.reduce((obj, [key, value]) => {
-      obj[key] = value;
-      return obj;
-    }, {});
+    return Object.fromEntries(localized);
   };
 
   const doLocalizePaths = (obj, paths = []) => {
