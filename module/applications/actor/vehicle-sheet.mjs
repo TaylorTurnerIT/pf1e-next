@@ -512,4 +512,10 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
     this.actor.rollSavingThrow(saveId, { token: this.token });
   }
+
+  /** @inheritDoc */
+  _focusTabByItem(item) {
+    // Only one tab exists for items
+    this.activateTab("inventory", { group: "primary" });
+  }
 }

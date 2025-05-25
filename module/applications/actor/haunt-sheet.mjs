@@ -229,4 +229,10 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
 
     return super._updateObject(event, formData);
   }
+
+  /** @inheritDoc */
+  _focusTabByItem(item) {
+    // Only one tab exists for items
+    this.activateTab("summary", { group: "primary" });
+  }
 }

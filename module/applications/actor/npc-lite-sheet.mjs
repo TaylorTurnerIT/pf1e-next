@@ -46,4 +46,10 @@ export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
 
     data.attacks = attackSections;
   }
+
+  /** @inheritDoc */
+  _focusTabByItem(item) {
+    // Only one tab exists for items
+    this.activateTab("summary", { group: "primary" });
+  }
 }
