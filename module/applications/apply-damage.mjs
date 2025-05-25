@@ -553,7 +553,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         target.hardness.active = effectiveHardness > 0;
         target.hardness.disabled = effectiveHardness <= 0;
         target.hardness.effective = effectiveHardness;
-        console.log(hardness, effectiveHardness);
       }
 
       target.haveDIV = target.di.length || target.dv.length;
