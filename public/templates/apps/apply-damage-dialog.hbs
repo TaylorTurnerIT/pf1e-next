@@ -44,6 +44,7 @@
       <input type="number" name="bonus" value="{{bonus}}" step="1" placeholder="0">
       {{#unless isHealing}}
       <select name="bonusType">
+        <option value="untyped">{{localize "PF1.ModifierType.untyped"}}</option>
         {{selectOptions @root.damageTypes selected=bonusType}}
       </select>
       {{/unless}}

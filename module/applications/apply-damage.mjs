@@ -333,7 +333,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         this.bonus = formData.bonus;
         break;
       case "bonusType":
-        this.bonusType = formData.bonusType;
+        this.bonusType = formData.bonusType || "untyped";
         break;
       case "reduction":
         this.reduction = formData.reduction;
