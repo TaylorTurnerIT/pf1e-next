@@ -1,7 +1,7 @@
 _id: alQVMlHc89hMxK2M
 _key: '!items!alQVMlHc89hMxK2M'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/shield/heater-steel-segmented-purple.webp
 name: Hard light shield
@@ -18,8 +18,31 @@ system:
       name: Activate / Deactivate
       range:
         units: personal
+    - _id: CjpDHShBUJFbJcFQ
+      ability:
+        attack: str
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Bash
+      range:
+        units: melee
+      uses:
+        autoDeductChargesCost: '0'
   armor:
-    dex: 0
+    acp: null
     value: 2
   description:
     value: >-
