@@ -151,6 +151,7 @@ export class ItemSheetPF extends ItemSheet {
       cssClass: this.isEditable ? "editable" : "locked",
       item,
       document: item, // Reference used by unknown data
+      data: item.toObject().system, // Raw saved system data
       name: item.name,
       system,
       itemType: game.i18n.localize(CONFIG.Item.typeLabels[item.type]),
