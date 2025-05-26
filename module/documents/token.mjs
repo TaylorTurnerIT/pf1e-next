@@ -168,10 +168,12 @@ export class TokenDocumentPF extends TokenDocument {
 
     this.sight.visionMode = "basic";
 
-    const _detectMode = foundry.canvas?.perception?.DetectionMode ?? DetectionMode; // v12/v13 noise reduction
+    // v13 has the static DetectionMode.BASIC_MODE_ID missing
+    // (foundry.canvas?.perception?.DetectionMode ?? DetectionMode).BASIC_MODE_ID;
+    const BASIC_MODE_ID = "basicSight";
 
     // Basic detection
-    const basicMode = { id: _detectMode.BASIC_MODE_ID, enabled: true, range: baseRange };
+    const basicMode = { id: BASIC_MODE_ID, enabled: true, range: baseRange };
     this.detectionModes.push(basicMode);
     // Light perception
     const lightPerception = { id: "lightPerception", enabled: true, range: null };
