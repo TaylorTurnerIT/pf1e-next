@@ -1718,7 +1718,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       let value = c.value;
       // Put in parenthesis if there's a chance it is more complex
       if (/[\s+-?:]/.test(value)) value = `(${value})`;
-      parts[0].extra.push(`${value}[${c.flavor}]`);
+      parts[0].extra.push(`${value}[${pf1.utils.formula.safeFlair(c.flavor)}]`);
     });
 
     // Determine ability score modifier
@@ -2058,7 +2058,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
             const alabel = game.i18n.has(label) ? game.i18n.format(label, { 0: i + 1 }) : label?.replace("{0}", i + 1);
 
             attacks.push({
-              bonus: bonusLabel ? `(${formula})[${bonusLabel}]` : `(${formula})`,
+              bonus: bonusLabel ? `(${formula})[${pf1.utils.formula.safeFlair(bonusLabel)}]` : `(${formula})`,
               formula,
               flavor: bonusLabel,
               // Continue counting if similar to initial attack name

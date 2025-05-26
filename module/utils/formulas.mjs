@@ -12,6 +12,32 @@
 export const unflair = (formula) => formula.replace(/\[[^\]]*]/g, "");
 
 /**
+ * Ensures a flair is safe and does not escape its bounds.
+ *
+ * @see {@link replacements}
+ *
+ * @experimental
+ * @param {string} flair - Original flair text
+ * @returns {string} - Safe flair text
+ */
+export const safeFlair = (flair) => {
+  for (const [orig, repl] of pf1.utils.formula.replacements) {
+    flair = flair.replace(orig, repl);
+  }
+  return flair;
+};
+
+/**
+ * Replacements for {@link safeFlair}
+ *
+ * @experimental
+ */
+export const replacements = /** @type {const} */ ([
+  ["[", "("],
+  ["]", ")"],
+]);
+
+/**
  * Compress basic math and space in produced formula.
  *
  * @param {string} formula - Formula to compress

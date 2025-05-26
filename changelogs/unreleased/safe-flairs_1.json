@@ -1,0 +1,5 @@
+{
+  "message": "Added basic safeguards against unexpected item names causing roll formulas to break.",
+  "type": "Changelog",
+  "issue": ""
+}

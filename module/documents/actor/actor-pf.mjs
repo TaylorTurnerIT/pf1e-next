@@ -2822,10 +2822,11 @@ export class ActorPF extends ActorBasePF {
     for (const c of changes) {
       if (!c.value) continue;
       // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
       if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${c.flavor}]`);
+        parts.push(`(${c.value})[${label}]`);
       } else {
-        parts.push(`${c.value}[${c.flavor}]`);
+        parts.push(`${c.value}[${label}]`);
       }
     }
 
@@ -2983,13 +2984,14 @@ export class ActorPF extends ActorBasePF {
 
     const sources = this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`);
     for (const src of sources.reverse()) {
+      const label = pf1.utils.formula.safeFlair(src.name);
       if (src.id === "woundThreshold") {
         // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
         const wt = spellbook.cl.woundPenalty || 0;
-        if (wt) parts.push(`${wt}[${src.name}]`);
+        if (wt) parts.push(`${wt}[${label}]`);
         continue;
       }
-      parts.push(`${src.value}[${src.name}]`);
+      parts.push(`${src.value}[${label}]`);
     }
 
     // Add contextual caster level string
@@ -3043,7 +3045,7 @@ export class ActorPF extends ActorBasePF {
     // Set up roll parts
     const parts = [];
 
-    const describePart = (value, label) => parts.push(`${value}[${label}]`);
+    const describePart = (value, label) => parts.push(`${value}[${pf1.utils.formula.safeFlair(label)}]`);
     const srcDetails = (s) => s?.reverse().forEach((d) => describePart(d.value, d.name, -10));
     srcDetails(this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`));
 
@@ -3276,7 +3278,7 @@ export class ActorPF extends ActorBasePF {
       }, []);
     }
     for (const c of changeBonus) {
-      parts.push(`${c.value}[${c.source}]`);
+      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.source)}]`);
     }
 
     // Wound Threshold penalty
@@ -3368,10 +3370,11 @@ export class ActorPF extends ActorBasePF {
     for (const c of changes) {
       if (!c.value) continue;
       // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
       if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${c.flavor}]`);
+        parts.push(`(${c.value})[${label}]`);
       } else {
-        parts.push(`${c.value}[${c.flavor}]`);
+        parts.push(`${c.value}[${label}]`);
       }
     }
 

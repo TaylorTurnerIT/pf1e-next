@@ -439,7 +439,8 @@ export class ActorVehiclePF extends ActorPF {
       }, []);
     }
     for (const c of changeBonus) {
-      parts.push(`${c.value}[${c.source}]`);
+      const label = pf1.utils.formula.safeFlair(c.source);
+      parts.push(`${c.value}[${label}]`);
     }
 
     // Roll saving throw

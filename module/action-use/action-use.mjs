@@ -518,7 +518,9 @@ export class ActionUse {
           case "dc":
           case "cl": {
             const hasFlavor = /\[.*\]/.test(modifier.formula);
-            const flavoredFormula = hasFlavor ? modifier.formula : `(${modifier.formula})[${conditional.name}]`;
+            const flavoredFormula = hasFlavor
+              ? modifier.formula
+              : `(${modifier.formula})[${pf1.utils.formula.safeFlair(conditional.name)}]`;
             this.shared.conditionalPartsCommon[partString] = [
               ...(this.shared.conditionalPartsCommon[partString] ?? []),
               flavoredFormula,
