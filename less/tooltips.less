@@ -10,6 +10,8 @@
 
   code {
     padding: unset; // Undo massive padding used by Foundry
+    padding: 0 3px;
+    color: var(--color-light-1, white); // Fix for v13 light theme
   }
 
   // Foundry corrections
@@ -62,7 +64,6 @@
     > hr {
       grid-column: span 4;
       text-align: center;
-      margin: 0;
     }
 
     :is(h3, h4) {
