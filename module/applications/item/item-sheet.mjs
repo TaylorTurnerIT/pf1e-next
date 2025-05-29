@@ -170,6 +170,8 @@ export class ItemSheetPF extends ItemSheet {
       tag: this.item._source.system.tag,
     };
 
+    context.source = context.data; // TODO: Refactor all .data to .source
+
     // Item type identifiers
     const isPhysical = item.isPhysical;
     const isWeapon = item.type === "weapon";
@@ -629,6 +631,7 @@ export class ItemSheetPF extends ItemSheet {
 
       // Prepare materials where they're needed.
       if (["armor", "shield"].includes(item.subType)) {
+        context.isArmorOrShield = true;
         context.materialCategories = this._prepareMaterialsAndAddons(item);
       }
 
@@ -1324,21 +1327,32 @@ export class ItemSheetPF extends ItemSheet {
 
     cp = Math.floor(cp); // getValue() can return decimals
 
-    const c = pf1.utils.currency.split(cp);
-    const inline = [];
-    for (const [key, rawValue] of Object.entries(c)) {
-      if (rawValue > 0) {
-        const value = pf1.utils.limitPrecision(rawValue, 2);
-        inline.push(game.i18n.format(`PF1.Currency.Inline.${key}`, { value }));
+    const valueParts = (cp) => {
+      const c = pf1.utils.currency.split(cp);
+      const inline = [];
+      for (const [key, rawValue] of Object.entries(c)) {
+        if (rawValue > 0) {
+          const value = pf1.utils.limitPrecision(rawValue, 2);
+          inline.push(game.i18n.format(`PF1.Currency.Inline.${key}`, { value }));
+        }
       }
-    }
+      return inline;
+    };
 
+    const inline = valueParts(cp);
     // Add base zero if no value
     if (inline.length == 0) {
       inline.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 }));
     }
 
-    content.push(game.i18n.format("PF1.StackDetails.Base", { value: pf1.utils.i18n.join(inline) }));
+    // Include base price if it differs from per item price
+    const base = (this.item.system.price ?? 0) * (pf1.config.currency.standardRate ?? 1);
+    if (cp !== base) {
+      const inlineBase = valueParts(base);
+      content.push(game.i18n.format("PF1.StackDetails.Base", { value: pf1.utils.i18n.join(inlineBase) }));
+    }
+
+    content.push(game.i18n.format("PF1.StackDetails.PerItem", { value: pf1.utils.i18n.join(inline) }));
   }
 
   /**

@@ -373,6 +373,28 @@ export class ItemPhysicalPF extends ItemPF {
   }
 
   /**
+   * Return cost multiplier affecting this item.
+   *
+   * Such as item size dictating how costly an armor is.
+   *
+   * @returns {number} - Multiplier, 1 for most items regardless of size.
+   */
+  getCostMultiplier() {
+    return 1;
+  }
+
+  _getArmorCostMultiplier() {
+    // Scale weight for weapons, armor and shields
+    const itemSize = this.system.size || "med";
+    const tables = pf1.config.armorCost;
+    const forNonHumanoid = this.system.nonhumanoid === true;
+    const forHumanoid = !forNonHumanoid;
+    const costTable = forHumanoid ? tables.humanoid : tables.nonhumanoid;
+    const mult = costTable[itemSize];
+    return mult ?? 1;
+  }
+
+  /**
    * Returns the displayed value of an item according to multiple options
    *
    * @param {object} [options] - Various optional parameters affecting value calculations
@@ -411,8 +433,10 @@ export class ItemPhysicalPF extends ItemPF {
         value += (this.system.uses?.pricePerUse ?? 0) * charges;
       }
 
-      if (inLowestDenomination) value *= pf1.config.currency.standardRate || 1;
+      // Apply cost multiplier
+      value *= this.getCostMultiplier();
 
+      if (inLowestDenomination) value *= pf1.config.currency.standardRate || 1;
       if (this.isBroken) value *= pf1.config.costMultipliers.broken;
       if (this.system.timeworn) {
         if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;

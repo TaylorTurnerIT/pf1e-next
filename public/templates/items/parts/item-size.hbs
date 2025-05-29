@@ -4,9 +4,16 @@
     <select name="system.size">
       {{selectOptions config.actorSizes selected=system.size}}
     </select>
-    {{#if allowAutoResizing}}
+    {{#if (or allowNonHumanoid @root.source.nonhumanoid)}}
+    <label class="nonhumanoid checkbox">
+      <input type="checkbox" name="system.nonhumanoid" {{checked system.nonhumanoid}}>
+      {{localize "PF1.NonHumanoid"}}
+    </label>
+    {{/if}}
+    {{#if (or allowAutoResizing @root.source.resizing)}}
     <label class="resizing checkbox">
-      <input type="checkbox" name="system.resizing" {{checked system.resizing}}> {{localize "PF1.Resizing"}}
+      <input type="checkbox" name="system.resizing" {{checked system.resizing}}>
+      {{localize "PF1.Resizing"}}
     </label>
     {{/if}}
   </div>

@@ -142,7 +142,7 @@
       {{/if}}
 
       {{!-- Equipment Size --}}
-      {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
+      {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true allowNonHumanoid=@root.isArmorOrShield}}
 
       {{!-- Hands Needed--}}
       {{#if variableHands}}

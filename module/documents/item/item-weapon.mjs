@@ -82,11 +82,27 @@ export class ItemWeaponPF extends ItemPhysicalPF {
    * Not 100% RAW correct as this applies armor table to weapons,
    * but since Paizo did not provide a table for weapons
    * besides stating weapons for small are half weight, we assume they use the same table.
+   * @todo
+   * - Strict rules where we don't infer.
    *
    * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
    */
   getWeightMultiplier() {
     // Use same as armor, even though Paizo has only stats for halving for small and nothing else.
     return this._getArmorWeightMultiplier();
+  }
+
+  /**
+   * @inheritDoc
+   * @remarks
+   * - Same issues as with {@link getWeightMultiplier weight multiplier}.
+   * @todo
+   * - Strict rules where we don't infer.
+   *
+   * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
+   */
+  getCostMultiplier() {
+    // Same deal as with weight, Paizo never gave rules for this
+    return this._getArmorCostMultiplier();
   }
 }
