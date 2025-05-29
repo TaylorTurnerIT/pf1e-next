@@ -1,0 +1,5 @@
+{
+  "message": "`ItemPhysicalPF#getValue()` now returns correct value with customized currency rates with `inLowestDenomination` option enabled.",
+  "type": "API",
+  "issue": "4206"
+}

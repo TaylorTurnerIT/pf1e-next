@@ -411,11 +411,12 @@ export class ItemPhysicalPF extends ItemPF {
         value += (this.system.uses?.pricePerUse ?? 0) * charges;
       }
 
-      if (inLowestDenomination) value *= 100;
-      if (this.isBroken) value *= 0.75; // TODO: Make broken value configurable
+      if (inLowestDenomination) value *= pf1.config.currency.standardRate || 1;
+
+      if (this.isBroken) value *= pf1.config.costMultipliers.broken;
       if (this.system.timeworn) {
-        if (hasFiniteCharges && remainingCharges === 0) value *= 0.01;
-        else value *= 0.5;
+        if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;
+        else value *= pf1.config.costMultipliers.timeworn;
       }
       return value;
     };

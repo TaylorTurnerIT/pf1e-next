@@ -563,6 +563,15 @@ export const armorWeight = /** @type {const} */ ({
   col: 12,
 });
 
+export const costMultipliers = /** @type {const} */ ({
+  /** Broken */
+  broken: 0.75,
+  /** Regular timeworn item */
+  timeworn: 0.5,
+  /** Depleted timeworn item */
+  depleted: 0.01,
+});
+
 /**
  * The possible creature sizes in their one-letter form
  */
