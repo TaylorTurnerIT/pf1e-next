@@ -237,9 +237,13 @@
       opacity: 1;
     }
 
-    &:hover {
+    &:is(:hover, :focus) {
       box-shadow: 0 0 8px red;
-      border-color: black;
+      border-color: var(--color-border-dark-5);
+    }
+
+    &:focus {
+      border-color: var(--color-border-dark-1);
     }
   }
 }

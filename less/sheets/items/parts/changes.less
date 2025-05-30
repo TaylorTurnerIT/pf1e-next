@@ -1,12 +1,10 @@
 .pf1.item.sheet form {
   .tab.changes {
-    :is(.changes-list, .changeflags-list) {
+    :is(.changes-list, .changeflags-list, .contextnotes-list) {
       .item-list-header {
         display: flex;
         flex-flow: row nowrap;
         gap: 1em;
-
-        padding-right: 5px; // Match generic h3 padding-left
 
         h3 {
           border: unset;
@@ -14,8 +12,22 @@
         }
 
         .controls {
-          flex: 0;
+          flex: 0 1.5rem;
         }
+      }
+    }
+
+    .controls {
+      flex: 0 1.5rem;
+      display: flex;
+      flex-flow: row wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .changes-list {
+      .controls {
+        grid-row: span 2;
       }
     }
 
@@ -23,16 +35,16 @@
       > .changes {
         display: flex;
         flex-flow: column nowrap;
-        gap: 0;
+        gap: 2px 0;
       }
 
       .change {
         display: grid;
-        grid-template-columns: min-content 1fr min-content;
+        grid-template-columns: min-content 1fr 1.5rem;
         grid-template-rows: min-content;
 
         gap: 1px 0.3em;
-        padding: 1px 0.3em;
+        padding: 0;
 
         &:nth-child(even) {
           background-color: var(--pf1-bg-dark-0);
@@ -87,13 +99,6 @@
         :is(.target, .type, .priority) {
           white-space: nowrap;
           //display: inline-flex;
-          align-items: center;
-        }
-
-        .controls {
-          grid-row: span 2;
-          display: flex;
-          flex-flow: row wrap;
           align-items: center;
         }
 

@@ -3,4 +3,17 @@
   .disabled {
     pointer-events: inherit; // Foundry kills pointer events
   }
+
+  input {
+    // Remove persistent box shadow
+    // Foundry sets this to: inset 0 0 6px var(--input-background-color);
+    // It looks weird on our sheets
+    --input-box-shadow: none;
+
+    // Transition more than just outline color
+    transition:
+      border-color 0.5s,
+      outline-color 0.5s,
+      box-shadow 0.5s;
+  }
 }
