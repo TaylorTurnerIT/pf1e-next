@@ -2450,6 +2450,7 @@ export const conditionTypes = /** @type {const} */ ({
   bleed: "PF1.Condition.bleed",
   blind: "PF1.Condition.blind",
   confuse: "PF1.Condition.confused",
+  curse: "PF1.Condition.curse",
   daze: "PF1.Condition.dazed",
   dazzle: "PF1.Condition.dazzled",
   deaf: "PF1.Condition.deaf",
