@@ -19,7 +19,9 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       classes: [...options.classes, "trap"],
       width: 600,
       height: 700,
-      tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary" }],
+      tabs: [
+        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
+      ],
       scrollY: [".tab.summary"],
     };
   }

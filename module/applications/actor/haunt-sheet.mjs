@@ -17,7 +17,9 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
       classes: [...options.classes, "haunt"],
       width: 880,
       height: 700,
-      tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary" }],
+      tabs: [
+        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
+      ],
       scrollY: [".tab.summary"],
     };
   }

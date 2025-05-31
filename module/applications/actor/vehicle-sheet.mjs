@@ -17,7 +17,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       classes: [...options.classes, "vehicle"],
       width: 800,
       height: 680,
-      tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary" }],
+      tabs: [
+        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
+      ],
       scrollY: [".tab.summary"],
     };
   }
@@ -515,7 +517,10 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
   /** @inheritDoc */
   _focusTabByItem(item) {
-    // Only one tab exists for items
-    this.activateTab("inventory", { group: "primary" });
+    if (item.isPhysical) {
+      this.activateTab("inventory", { group: "primary" });
+    } else {
+      this.activateTab("summary", { group: "primary" });
+    }
   }
 }
