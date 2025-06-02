@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Halfling Double Sling
   description:
-    value: >-
+    unidentified: >-
       <p>At first glance resembling a baton-like stick with a sling dangling
       from each end, this weapon requires extraordinary skill, or halfling
       acrobatics, to use to full effect. You can use a double sling as a normal

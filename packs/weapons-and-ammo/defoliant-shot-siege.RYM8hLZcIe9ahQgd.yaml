@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Defoliant Shot (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When used as ammunition in a catapult or trebuchet, this ceramic
       canister releases a mist of
       @UUID[Compendium.pf1.items.jrdrvgdrheqbihvz]{Defoliant} on

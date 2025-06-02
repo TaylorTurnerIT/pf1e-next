@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Dwarven Longaxe
   description:
-    value: >-
+    unidentified: >-
       <p>These ornate and heavy blades are mounted atop a long, steel-shod haft
       for greater reach. They are rare among cave-dwelling dwarves but common in
       mountain dwarf clans that commonly feud with giants.</p>

@@ -55,7 +55,7 @@ system:
   baseTypes:
     - Wushu Dart
   description:
-    value: >-
+    unidentified: >-
       <p>This sharpened wooden spike can be used as a punching weapon, but it is
       also perfectly balanced for throwing.</p>
   hardness: 10

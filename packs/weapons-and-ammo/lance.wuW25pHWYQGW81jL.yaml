@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Lance
   description:
-    value: >-
+    unidentified: >-
       <p>A lance deals double damage when used from the back of a charging
       mount. While mounted, you can wield a lance with one hand.</p>
   hands: 2

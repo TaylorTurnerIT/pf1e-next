@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Thistle Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Crafted from the thistles of a poisonous plant, these barbed arrows
       deal damage as a bleed effect for 1d6 rounds after a hit.</p>
   equipped: false

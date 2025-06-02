@@ -60,7 +60,7 @@ system:
   baseTypes:
     - Javelin
   description:
-    value: >-
+    unidentified: >-
       <p>A javelin is a thin throwing spear . Since it is not designed for
       melee, you are treated as nonproficient with it and take a -4 penalty on
       attack rolls if you use a javelin as a melee weapon.</p>

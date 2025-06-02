@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Ranseur
   description:
-    value: >-
+    unidentified: >-
       <p>Similar in appearance to a trident, a ranseur has a single spear at its
       tip, flanked by a pair of short, curving blades.</p>
   hands: 2

@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Dwarven Maulaxe
   description:
-    value: >-
+    unidentified: >-
       <p>This versatile weapon looks like a heavy-headed axe, but a proficient
       wielder can use the blunt back of the head to deal bludgeoning damage.</p>
   hardness: 10

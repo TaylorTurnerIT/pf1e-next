@@ -35,7 +35,7 @@ system:
         value: wood
     value: 1
   description:
-    value: >-
+    unidentified: >-
       <p>A light wooden shield is essentially the same as a light steel shield,
       except it responds differently to some spells and effects (such as rusting
       grasp). A druid can use a light wooden shield, but not a light steel

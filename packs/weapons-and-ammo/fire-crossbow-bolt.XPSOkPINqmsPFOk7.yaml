@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Fire Crossbow Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These carefully crafted wooden bolts have a hollow core filled with
       alchemist's fire. On a successful hit, they deal normal damage plus 1d4
       points of fire damage. Alchemical fire bolts do not cause any splash

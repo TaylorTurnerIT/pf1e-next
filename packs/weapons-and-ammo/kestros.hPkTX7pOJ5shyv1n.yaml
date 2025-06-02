@@ -35,7 +35,7 @@ system:
   baseTypes:
     - Kestros
   description:
-    value: >-
+    unidentified: >-
       <p>The kestros is an oddly shaped Bronze Age sling used for launching
       kestros darts. Your Strength modifier applies on damage rolls when you use
       a kestros, just as it does for thrown weapons. You can fire-but not load-a

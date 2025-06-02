@@ -32,7 +32,7 @@ system:
       target: attack
       type: untyped
   description:
-    value: >-
+    unidentified: >-
       <p>This massive wooden shield is nearly as tall as its user. In most
       situations, it provides the indicated shield bonus to your AC. As a
       standard action, however, you can use a tower shield to grant you total

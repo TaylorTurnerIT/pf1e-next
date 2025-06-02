@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Kukri
   description:
-    value: <p>A kukri is a curved blade, about 1 foot in length.</p>
+    unidentified: <p>A kukri is a curved blade, about 1 foot in length.</p>
   hardness: 10
   hp:
     base: 2

@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Boar Spear
   description:
-    value: >-
+    unidentified: >-
       <p>This spear has a metal crossbar to protect you against onrushing
       attackers. If you ready a boar spear against a charge and your attack
       hits, you gain a +2 shield bonus to your AC against that creature until

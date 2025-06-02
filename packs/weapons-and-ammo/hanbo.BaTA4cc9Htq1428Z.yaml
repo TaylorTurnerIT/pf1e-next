@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Hanbo
   description:
-    value: >-
+    unidentified: >-
       <p>The hanbo is a staff less than a yard long, often carved to look like a
       walking stick.</p>
   hardness: 10

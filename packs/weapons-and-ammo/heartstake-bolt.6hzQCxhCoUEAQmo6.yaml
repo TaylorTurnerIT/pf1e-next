@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrows-broadhead-white.webp
 name: Heartstake Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Specially crafted from solid darkwood, heartstake bolts are
       specifically designed to slay vampires. A heartstake bolt can be fired
       from any crossbow, but it imposes a -2 penalty on the attack roll and

@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Dye Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Category</b> Alchemical Weapons</p>
 
       <h3>Description</h3>

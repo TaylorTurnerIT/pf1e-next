@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Distance Arrow (Iron-tipped)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Used tactically for long-range attacks on troops, these arrows are
       fitted with heavy iron heads. While these heads help them travel great
       distances, they make the arrows less effective at dealing

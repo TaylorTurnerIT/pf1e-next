@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Double Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>This heavy weapon fires a pair of iron-tipped bolts with a single
       squeeze of the trigger. Because of its size and weight, you take a -4
       penalty on your attack roll if you're proficient with it, or -8 if you're

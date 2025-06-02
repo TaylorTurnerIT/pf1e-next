@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Halfling Rope-Shot
   description:
-    value: >-
+    unidentified: >-
       <p>One end of this short rope has a sling bullet wrapped in a monkey's
       fist knot, and the other end is tied in a small loop. You wrap the loop
       around your wrist as a full-round action and swing the weighted end like a

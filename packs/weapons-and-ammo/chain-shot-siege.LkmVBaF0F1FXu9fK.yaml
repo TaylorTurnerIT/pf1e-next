@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/shot-round-blue.webp
 name: Chain Shot (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This siege engine firearm ammunition can be loaded in a cannon or a
       fiend's mouth cannon. It is especially good at tearing through sails and
       dirigibles dealing double its normal damage to those forms of

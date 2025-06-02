@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Two-Bladed Sword
   description:
-    value: >-
+    unidentified: >-
       <p>A two-bladed sword is a double weapon-twin blades extend from either
       side of a central, short haft, allowing the wielder to attack with
       graceful but deadly flourishes.</p>

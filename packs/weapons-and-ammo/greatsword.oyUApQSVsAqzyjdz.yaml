@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Greatsword
   description:
-    value: >-
+    unidentified: >-
       <p>This immense two-handed sword is about 5 feet in length. A greatsword
       may have a dulled lower blade that can be gripped.</p>
   hands: 2

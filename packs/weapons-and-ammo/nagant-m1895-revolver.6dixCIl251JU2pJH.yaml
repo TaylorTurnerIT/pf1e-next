@@ -38,7 +38,7 @@ system:
   baseTypes:
     - Nagant M1895 Revolver
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 1d8 (medium);
       <strong>Critical</strong> x4; <strong>Range</strong> 80 ft.;
       <strong>Type</strong> B and P</p><p><strong>Misfire</strong> 1;

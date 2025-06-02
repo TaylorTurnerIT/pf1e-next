@@ -35,7 +35,7 @@ system:
         value: wood
     value: 2
   description:
-    value: >-
+    unidentified: >-
       <p>A heavy wooden shield is essentially the same as a heavy steel shield,
       except that it responds differently to some spells and effects (such as
       <em>rusting grasp</em>). A druid can use a heavy wooden shield, but not a

@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Flailpole
   description:
-    value: >-
+    unidentified: >-
       <p>This is simply a heavy flail mounted on the end of a long polearm. It
       has the reach and trip weapon qualities.</p>
   hands: 2

@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Scorpion Whip
   description:
-    value: >-
+    unidentified: >-
       <p>This whip has a series of razor-sharp blades and fangs inset along its
       tip. It deals lethal damage, even to creatures with armor bonuses. If you
       are proficient with both the scorpion whip and whip, you can use a

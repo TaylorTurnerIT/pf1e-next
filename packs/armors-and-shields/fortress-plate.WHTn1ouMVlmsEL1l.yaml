@@ -16,7 +16,7 @@ system:
   baseTypes:
     - Fortress Plate
   description:
-    value: >-
+    unidentified: >-
       <p>This dwarf-forged armor features layers of overlapping plates molded to
       deflect projectiles—especially those from firearms. Whenever you are the
       target of a ranged weapon attack that would ignore your armor bonus to AC,

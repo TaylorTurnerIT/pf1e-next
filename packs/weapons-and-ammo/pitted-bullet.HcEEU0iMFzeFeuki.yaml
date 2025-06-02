@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Pitted Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ammunition is pitted with a pattern of small pocks into which
       specially formulated poison compounds can be applied. A poison compound is
       a derivative of a standard toxin that is alchemically reduced to a solid

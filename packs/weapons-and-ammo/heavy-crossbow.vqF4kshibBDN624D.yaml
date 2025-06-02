@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Heavy Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>You draw a heavy crossbow back by turning a small winch. Loading a
       heavy crossbow is a full-round action that provokes attacks of
       opportunity. A heavy crossbow fires crossbow bolts.</p><p>Normally,

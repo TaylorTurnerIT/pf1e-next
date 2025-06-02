@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Boarding Pike
   description:
-    value: >-
+    unidentified: >-
       <p>A boarding pike is an 8-foot-long pole topped with a foot-long tapered
       metal tip. Boarding pikes look much like longspears, but the metal pike is
       designed to flow into the wooden haft, leaving no grooves, collars, or

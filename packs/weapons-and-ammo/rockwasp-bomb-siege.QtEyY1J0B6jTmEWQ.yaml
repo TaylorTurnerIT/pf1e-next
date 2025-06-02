@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/shot-round-brown.webp
 name: Rockwasp Bomb (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Usable in catapults and trebuchets, this ammunition consists of a
       wooden crate packed with wax globes, from which a faint buzzing sound
       emanates.</p><p>Visible as a dark shape at the center of each globe is a

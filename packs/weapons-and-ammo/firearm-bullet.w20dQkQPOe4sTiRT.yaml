@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Firearm Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The ammunition of most one-handed and two-handed firearms, firearm
       bullets typically take the form of small balls of lead or some other
       metal. Thirty bullets weigh half a pound.</p>

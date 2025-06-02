@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/potions/magic-green.jpg
 name: Plague Bundle (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hard, ceramic canister is filled with a noxious mass of diseased
       carrion and offal that can be used as ammunition for a catapult or a
       trebuchet.</p>

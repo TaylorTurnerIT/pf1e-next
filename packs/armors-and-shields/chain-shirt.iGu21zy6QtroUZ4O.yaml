@@ -16,7 +16,7 @@ system:
   baseTypes:
     - Chain Shirt
   description:
-    value: >-
+    unidentified: >-
       <p>Covering the torso, this shirt is made up of thousands of interlocking
       metal rings.</p>
   hardness: 10

@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Dwarven Giant-Sticker
   description:
-    value: >-
+    unidentified: >-
       <p>This heavy bladed spear is specifically designed for use against
       giants, who have long reach and the ability to soak up large amounts of
       damage.</p>

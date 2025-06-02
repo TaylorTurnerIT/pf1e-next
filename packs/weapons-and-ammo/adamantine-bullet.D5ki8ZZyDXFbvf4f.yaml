@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Adamantine Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These expensive bullets are crafted from adamantine. They ignore
       hardness 20 or less when attacking objects.</p>
   equipped: false

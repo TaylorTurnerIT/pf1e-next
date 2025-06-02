@@ -41,7 +41,7 @@ system:
   baseTypes:
     - Warhammer Musket
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 1d6 (small), 1d8 (medium);
       <b>Critical</b> x4; <b>Range</b> 30 ft.; <b>Type</b> B and P</p>
 

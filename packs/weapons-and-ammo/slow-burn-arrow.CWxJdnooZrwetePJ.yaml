@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Slow Burn Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Category</strong> Alchemical
       Weapons</p><h3>Description</h3><p>Behind the head of this arrow is a small
       receptacle of alchemical material that heats up when exposed to air and

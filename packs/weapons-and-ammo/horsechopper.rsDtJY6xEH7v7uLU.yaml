@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Horsechopper
   description:
-    value: >-
+    unidentified: >-
       <p>Crafted by goblins for battling horses, this weapon is essentially a
       long-handled halberd with an enlarged hook on the blade. Most
       horsechoppers are sized for Small creatures.</p>

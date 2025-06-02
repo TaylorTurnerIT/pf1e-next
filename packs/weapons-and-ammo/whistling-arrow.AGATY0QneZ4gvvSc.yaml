@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Whistling Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These arrows come with specially designed grooves and fletching that
       cause them to emit a loud keening sound audible within 500 feet of their
       flight path.</p>

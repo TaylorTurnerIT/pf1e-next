@@ -35,7 +35,7 @@ system:
   baseTypes:
     - Heavy Wrist Launcher
   description:
-    value: >-
+    unidentified: >-
       <p>A larger version of the wrist launcher, this device fires a single
       crossbow bolt instead of a featherweight dart. If you are proficient with
       hand crossbows, you are also proficient with heavy wrist launchers.</p>

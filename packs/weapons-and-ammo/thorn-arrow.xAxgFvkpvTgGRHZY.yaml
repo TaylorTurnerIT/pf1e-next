@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrows-broadhead-white.webp
 name: Thorn Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These small arrows are tipped with a wicked rose thorn and fletched
       with lacquered rose petals.</p>
   equipped: false

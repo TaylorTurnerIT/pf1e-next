@@ -55,7 +55,7 @@ system:
   baseTypes:
     - Shortspear
   description:
-    value: >-
+    unidentified: >-
       <p>A shortspear is about 3 feet in length, making it a suitable thrown
       weapon.</p>
   hardness: 10

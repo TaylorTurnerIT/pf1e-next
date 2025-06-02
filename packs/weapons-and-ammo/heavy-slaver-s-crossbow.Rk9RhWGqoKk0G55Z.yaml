@@ -38,7 +38,7 @@ system:
   baseTypes:
     - Heavy Slaver's Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>This crossbow shoots ammunition called
       @UUID[Compendium.pf1.weapons-and-ammo.Item.9y3Uo776SKY0Gtel]{bolas bolts}
       instead of crossbow bolts. It comes in both light and heavy varieties (but

@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Punching Dagger
   description:
-    value: >-
+    unidentified: >-
       <p>A punching dagger's blade is attached to a horizontal handle that
       projects out from the fist when held.</p>
   hardness: 10

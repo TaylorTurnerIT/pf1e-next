@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Cannon
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 6d6; <b>Critical</b> x4; <b>Range</b>
       100 ft.; <b>Type</b> B and P</p><p><b>Crew</b> 2; <b>Aim</b> 1;
       <b>Load</b> 3; <b>Speed</b> 10 ft.</p><p><b>Category</b> Direct-Fire

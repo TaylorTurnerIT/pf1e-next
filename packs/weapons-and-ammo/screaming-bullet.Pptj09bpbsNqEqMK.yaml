@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Screaming Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ammunition makes a piercing scream when fired. If fired as part of
       an Intimidate check, it imparts a +5 bonus on the check. If used with the
       startling shot deed, the target is flat-footed for an additional

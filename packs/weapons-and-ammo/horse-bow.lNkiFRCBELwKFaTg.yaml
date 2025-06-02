@@ -40,7 +40,7 @@ system:
   baseTypes:
     - Longbow
   description:
-    value: >-
+    unidentified: >-
       <p>The horse bow functions like a composite longbow, but it is designed to
       be used on horseback. A rider using a horse bow can make ranged attacks
       while mounted; furthermore, she does not take a penalty to attack rolls

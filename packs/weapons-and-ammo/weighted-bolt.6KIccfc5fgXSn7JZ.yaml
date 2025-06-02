@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Weighted Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This barbed ballista bolt is equipped with a heavy weight at the end of
       a long chain. The bolt's extra weight makes the bolt harder to fire
       accurately, and imposes a -2 penalty on attack rolls.</p>

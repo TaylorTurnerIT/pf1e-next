@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Acid Crossbow Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These metal bolts have a glass section in the middle, filled with acid.
       On a successful hit, they deal normal damage and 1d4 points of additional
       acid damage. Acid bolts do not cause any splash damage.</p>

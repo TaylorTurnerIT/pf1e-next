@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Halfling Sling Staff
   description:
-    value: >-
+    unidentified: >-
       <p>Made from a specially designed sling attached to a short club, a
       halfling sling staff can be used by a proficient wielder to devastating
       effect. Your Strength modifier applies to damage rolls when you use a

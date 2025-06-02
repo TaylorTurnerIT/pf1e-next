@@ -31,7 +31,7 @@ system:
   baseTypes:
     - Dwarven Chain-Flail
   description:
-    value: >-
+    unidentified: >-
       <p><em>This 10-foot-long chain is weighted at the end by a ball of solid
       iron the size of a large fist.</em></p>
 

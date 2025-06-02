@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Thark Rifle
   description:
-    value: >-
+    unidentified: >-
       <p><b>Source</b> <em>Pathfinder: Worldscape #2 pg.
       27</em></p><h3>Statistics</h3><p><b>Damage</b> 1d8 (small), 1d10 (medium);
       <b>Critical</b> x4; <b>Range</b> 1 mile; <b>Type</b> B and

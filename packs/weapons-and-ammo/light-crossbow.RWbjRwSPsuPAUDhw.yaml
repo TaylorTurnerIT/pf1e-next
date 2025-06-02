@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Light Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>You draw a light crossbow back by pulling a lever. Loading a light
       crossbow is a move action that provokes attacks of opportunity. A light
       crossbow fires crossbow bolts.</p><p>Normally, operating a light crossbow

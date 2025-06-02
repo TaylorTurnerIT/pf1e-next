@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Trip Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Category</strong> Alchemical
       Weapons</p><h3>Description</h3><p>This squat arrow has a large, bulbous
       metal tip that expands and flattens in flight. If you hit a creature with

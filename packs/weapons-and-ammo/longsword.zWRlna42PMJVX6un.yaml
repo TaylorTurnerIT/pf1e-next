@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Longsword
   description:
-    value: <p>This sword is about 3-1/2 feet in length.</p>
+    unidentified: <p>This sword is about 3-1/2 feet in length.</p>
   hardness: 10
   hp:
     base: 5

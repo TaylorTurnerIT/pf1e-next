@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Dwarven Waraxe
   description:
-    value: >-
+    unidentified: >-
       <p>A dwarven waraxe has a large, ornate head mounted on a thick handle,
       making it too large to use in one hand without special training; thus, it
       is an exotic weapon. A Medium character can use a dwarven waraxe

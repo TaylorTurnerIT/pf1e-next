@@ -16,7 +16,7 @@ system:
   baseTypes:
     - Field Plate
   description:
-    value: >-
+    unidentified: >-
       <p>This heavy armor is similar to full plate but lighter in construction,
       sacrificing a bit of protection for greater flexibility and mobility.</p>
   equipmentSubtype: heavyArmor

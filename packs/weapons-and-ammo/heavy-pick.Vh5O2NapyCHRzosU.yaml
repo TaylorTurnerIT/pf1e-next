@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Heavy Pick
   description:
-    value: >-
+    unidentified: >-
       <p>This variant of the light pick has a longer handle and can be used with
       one or two hands. It is a common, inexpensive weapon for mounted soldiers
       since it can be used effectively from horseback.</p>

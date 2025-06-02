@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Shoanti Bolas
   description:
-    value: >-
+    unidentified: >-
       <p>This spiked bolas functions as a standard bolas, but deals lethal
       damage rather than nonlethal damage.</p>
   hardness: 5

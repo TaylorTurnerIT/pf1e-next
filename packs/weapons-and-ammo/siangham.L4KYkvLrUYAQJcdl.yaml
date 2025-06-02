@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Siangham
   description:
-    value: >-
+    unidentified: >-
       <p>This weapon is a handheld shaft fitted with a pointed tip for stabbing
       foes. It resembles a (much sturdier) arrow with a grip designed for melee
       combat.</p>

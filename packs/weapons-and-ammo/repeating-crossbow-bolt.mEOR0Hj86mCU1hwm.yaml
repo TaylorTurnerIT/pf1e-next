@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Repeating Crossbow Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Bolts for a repeating crossbow are designed to fit the bolt case of a
       repeating crossbow. They are slightly more expensive than regular crossbow
       bolts and sold in increments of 5 instead of 10 (to match the capacity of

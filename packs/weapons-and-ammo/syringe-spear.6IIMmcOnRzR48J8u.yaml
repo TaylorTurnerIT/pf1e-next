@@ -57,7 +57,7 @@ system:
   baseTypes:
     - Syringe Spear
   description:
-    value: >-
+    unidentified: >-
       <p>The blade of this weapon, which is also called an injection spear,
       contains a thin tube or bore that connects to a hollow container just
       beneath the crosspiece. A successful hit with the spear injects the liquid

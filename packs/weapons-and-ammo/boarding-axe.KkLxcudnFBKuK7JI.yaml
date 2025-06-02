@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Boarding Axe
   description:
-    value: >-
+    unidentified: >-
       <p>A boarding axe is similar to a handaxe, but features a spike that
       allows the weapon to do either slashing or piercing damage. When in hand,
       a boarding axe grants a +2 circumstance bonus on Climb checks to scale

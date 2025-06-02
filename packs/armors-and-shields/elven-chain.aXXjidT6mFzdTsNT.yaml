@@ -19,7 +19,7 @@ system:
     - Chainmail
   cl: null
   description:
-    value: >-
+    unidentified: >-
       <p>This extremely light
       @UUID[Compendium.pf1.armors-and-shields.Item.unY9jt1B8a5bbnzO]{chainmail}
       is made of very fine mithral links. This armor is treated, in all ways,

@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Pellets (Handful)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A handful of pellets, along with 1 dose of black powder, is commonly
       used as ammunition for one-handed and twohanded firearms with the scatter
       weapon quality, though rocks or other small bits of hard material can be

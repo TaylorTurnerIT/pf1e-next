@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Estoc
   description:
-    value: >-
+    unidentified: >-
       <p>An estoc is a sword about as long as a bastard sword, but designed
       exclusively for thrusting attacks. Its "blade" is a steel spike with a
       triangular, square, or hexagonal crosssection. Like the bastard sword, an

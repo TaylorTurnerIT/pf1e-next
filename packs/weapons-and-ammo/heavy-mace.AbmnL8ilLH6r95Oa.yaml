@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Heavy Mace
   description:
-    value: >-
+    unidentified: >-
       <p>A heavy mace has a larger head and a longer handle than a light
       mace.</p>
   hardness: 10

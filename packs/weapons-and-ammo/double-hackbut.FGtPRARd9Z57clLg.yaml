@@ -50,7 +50,7 @@ system:
   baseTypes:
     - Double Hackbut
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 2d10 (small), 2d12 (medium);
       <b>Critical</b> x4; <b>Range</b> 50 ft.; <b>Type</b> B and P</p>
 

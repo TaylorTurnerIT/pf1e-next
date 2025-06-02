@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-broadhead-green.webp
 name: Smoke Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These sling stones require only a touch attack to succeed. When they
       strike a target, they burst, releasing a cloud of noxious gas that
       requires the creature struck to attempt a DC 13 Fortitude save. If the

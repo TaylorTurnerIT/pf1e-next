@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Maxim M1910 Machine Gun
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 2d8 (medium); <b>Critical</b> x4;
       <b>Range</b> 120 ft.; <b>Type</b> B and P</p>
 

@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Sword Cane
   description:
-    value: >-
+    unidentified: >-
       <p>This slender light blade lies within a wooden container that serves as
       both its scabbard and hiding place. You can draw the blade as a swift
       action (or a free action if you have the Quick Draw feat). An observer

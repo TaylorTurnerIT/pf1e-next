@@ -61,7 +61,7 @@ system:
   baseTypes:
     - Chain-Hammer
   description:
-    value: >-
+    unidentified: >-
       <p>This pair of hammers is linked by a loose chain. While the two hammers
       are balanced to wield in melee together, the chain is long enough that you
       can throw one hammer a short distance and then pull it back; pulling the

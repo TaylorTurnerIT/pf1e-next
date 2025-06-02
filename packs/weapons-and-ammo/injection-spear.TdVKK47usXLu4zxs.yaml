@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Injection Spear
   description:
-    value: >-
+    unidentified: >-
       <p>This exotic two-handed weapon allows the user to inject targets with
       liquid on a hit. The spear's reservoir can hold up to 5 doses of a single
       fluid-a single dose is automatically injected when the spear hits a

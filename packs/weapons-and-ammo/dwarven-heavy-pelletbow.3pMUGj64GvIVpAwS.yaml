@@ -39,7 +39,7 @@ system:
     - Dwarven Heavy Pelletbow
     - Heavy Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>The dwarven pelletbow is a crossbowlike weapon that is loaded with and
       fires sling bullets rather than bolts. A dwarven heavy pelletbow takes the
       same amount of time and effort to load as a light crossbow (normally a

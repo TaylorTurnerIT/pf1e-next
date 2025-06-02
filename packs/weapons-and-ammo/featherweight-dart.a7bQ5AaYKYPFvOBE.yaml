@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Featherweight Dart
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These extremely small and lightweight darts function like blowgun
       darts, except they are used to deliver poisons surreptitiously instead of
       dealing damage. When you hit with a dart, the poison is injected into the

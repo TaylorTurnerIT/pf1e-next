@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Bomb (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A bomb is a metal canister filled with metal balls and black powder
       that can be used as ammunition in catapults and trebuchets or carried by
       two Medium creatures or one Large creature to its destination. A bomb

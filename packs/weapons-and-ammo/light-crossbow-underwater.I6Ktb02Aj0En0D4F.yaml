@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Light Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>An underwater light crossbow functions like its normal counterpart
       above water, and can be used underwater. When fired underwater, the
       crossbow has a range increment of 20 feet. Anyone proficient with a normal

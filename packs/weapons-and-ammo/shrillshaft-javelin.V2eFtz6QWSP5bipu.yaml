@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Shrillshaft Javelin
   description:
-    value: >-
+    unidentified: >-
       <p>This single-use javelin bears a thunderstone in its haft, just behind
       the weapon's head. If you hit with one of these javelins, the target takes
       javelin damage as normal and is the center of the thunderstone's effect.

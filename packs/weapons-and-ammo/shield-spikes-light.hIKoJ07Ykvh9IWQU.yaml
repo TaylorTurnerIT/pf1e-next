@@ -31,7 +31,7 @@ system:
   baseTypes:
     - Shield Spikes (Light)
   description:
-    value: >-
+    unidentified: >-
       <p>These spikes turn a shield into a martial piercing weapon and increase
       the damage dealt by a <em>shield bash</em> as if the shield were designed
       for a creature one size category larger than you. You can’t put spikes on

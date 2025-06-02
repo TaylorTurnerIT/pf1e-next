@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Smoke Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This arrow is actually a specially-shaped smokestick that can be fired
       from a bow.</p><p>It trails smoke as it flies, and creates a 5-foot cube
       of smoke where it strikes. It otherwise functions like a normal arrow in

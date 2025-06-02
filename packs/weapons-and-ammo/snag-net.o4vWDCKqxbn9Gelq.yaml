@@ -47,7 +47,7 @@ system:
   baseTypes:
     - Snag Net
   description:
-    value: >-
+    unidentified: >-
       <p>This short, wide net is covered in barbed loops and slipknots. It works
       like a typical
       @UUID[Compendium.pf1.weapons-and-ammo.Item.6oevs2mE3QqqQEAK]{net}, except

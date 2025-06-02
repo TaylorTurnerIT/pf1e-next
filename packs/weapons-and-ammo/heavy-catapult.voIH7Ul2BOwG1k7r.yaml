@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Heavy Catapult
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 8d6; <b>Critical</b> x2; <b>Range</b>
       300 ft. (100 ft. min.); <b>Type</b> B</p><p><b>Crew</b> 4; <b>Aim</b> 3;
       <b>Load</b> 3; <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire

@@ -87,7 +87,7 @@ system:
   baseTypes:
     - Firewyrm
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Weight</strong>
       -</p><p><strong>Damage</strong> 6d6; <strong>Critical</strong> -;
       <strong>Range</strong> -; <strong>Type</strong>

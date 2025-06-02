@@ -55,7 +55,7 @@ system:
   baseTypes:
     - Trident
   description:
-    value: >-
+    unidentified: >-
       <p>A trident has three metal prongs at end of a 4-foot-long shaft. This
       weapon can be thrown.</p>
   hardness: 10

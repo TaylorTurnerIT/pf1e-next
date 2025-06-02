@@ -35,7 +35,7 @@ system:
   baseTypes:
     - Hotchkiss 6 Pounder
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 8d6 ;
       <strong>Critical</strong> x3; <strong>Range</strong> 300 ft.;
       <strong>Type</strong> B, P, and S</p><p><strong>Misfire</strong> 1;

@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Dwarven Longhammer
   description:
-    value: >-
+    unidentified: >-
       <p>These heavy-headed bludgeons are often carved or cast with monstrous
       faces or drilled with tiny holes to create a menacing whistling as they
       are swung through the air.</p>

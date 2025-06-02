@@ -59,7 +59,7 @@ system:
     - Dueling Dagger
     - Dagger
   description:
-    value: >-
+    unidentified: >-
       <p>This dagger is used in the off hand to block attacks. When you fight
       defensively or use Combat Expertise while wielding a dueling dagger, your
       bonus to AC increases by 1. This benefit applies even if you did not

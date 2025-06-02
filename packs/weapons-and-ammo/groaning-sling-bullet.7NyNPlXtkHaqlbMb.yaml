@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Groaning Sling Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These sling bullets are honeycombed with overlapping perforations that
       cause them to emit an eerie moan audible within 500 feet of their flight
       path.</p>

@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Incendiary Crossbow Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A metal cage behind this arrow's point contains flammable material. You
       take a -1 penalty on attack rolls when firing incendiary arrows. You can
       light up to six incendiary arrows as a full-round action (a standard

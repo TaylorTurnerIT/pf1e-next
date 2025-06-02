@@ -7,7 +7,7 @@ img: icons/weapons/polearms/spear-hooked-spike.webp
 name: Crossbow Bolt, grappling
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small <em>grappling hook</em> is designed to be tied to a
       @UUID[Compendium.pf1.items.Item.tTVn2S29PKvr5S3c]{silk rope} and fired
       from a crossbow. When fired, it has a range increment of 30 feet. An

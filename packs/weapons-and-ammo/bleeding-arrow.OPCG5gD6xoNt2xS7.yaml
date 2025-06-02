@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Bleeding Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Category</strong> Alchemical
       Weapons</p><h3>Description</h3><p>This sharpened hollow tube looks like
       the narrow proboscis of some giant insect, but it actually comes from a

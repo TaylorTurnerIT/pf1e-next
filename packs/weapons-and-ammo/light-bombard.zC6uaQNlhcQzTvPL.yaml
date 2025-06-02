@@ -40,7 +40,7 @@ system:
   baseTypes:
     - Light Bombard
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 5d6;
       <strong>Critical</strong> x4; <strong>Range</strong> 100 ft. (50 ft.
       min.); <strong>Type</strong> B and P</p><p><strong>Crew</strong> 2;

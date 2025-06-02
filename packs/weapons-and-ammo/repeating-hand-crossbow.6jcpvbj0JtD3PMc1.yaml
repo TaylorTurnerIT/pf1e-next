@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Repeating Hand Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>This weapon functions identically to a
       @UUID[Compendium.pf1.weapons-and-ammo.Item.mMFuhvE1DOjWH3Xa]{repeating
       heavy crossbow}, except its damage, critical, and range values are

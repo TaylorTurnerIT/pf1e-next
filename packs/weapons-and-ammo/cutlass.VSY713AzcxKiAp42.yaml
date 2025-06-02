@@ -34,7 +34,7 @@ system:
     - Cutlass
     - Scimitar
   description:
-    value: >-
+    unidentified: >-
       <p>This short, curved sword is favored by seafarers for closequarters
       combat. It is treated as a scimitar for any effects that apply to
       scimitars.</p>

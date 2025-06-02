@@ -7,7 +7,7 @@ img: icons/containers/bags/coinpouch-leather-grey.webp
 name: Air Reservoir
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A spare reservoir of compressed air comes with 6 pieces of ammunition
       to be used with an air repeater.</p>
   equipped: false

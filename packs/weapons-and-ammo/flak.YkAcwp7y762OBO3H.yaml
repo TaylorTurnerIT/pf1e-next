@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/shot-round-lead.webp
 name: Flak
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Flak ammunition is a type of short-fused bomb, specifically designed to
       explode in midair. Flak ammunition is packed with steel balls and black
       powder, and may be fired from a bombard or catapult. When flak explodes,

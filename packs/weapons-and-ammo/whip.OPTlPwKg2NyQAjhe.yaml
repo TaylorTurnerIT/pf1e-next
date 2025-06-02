@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Whip
   description:
-    value: >-
+    unidentified: >-
       <p>A whip deals no damage to any creature with an armor bonus of +1 or
       higher or a natural armor bonus of +3 or higher. The whip is treated as a
       melee weapon with a 15-foot reach, though you don't threaten the area into

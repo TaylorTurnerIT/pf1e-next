@@ -7,7 +7,7 @@ img: icons/tools/fishing/net-gold.webp
 name: Ballista Net
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ballista bolt is specially equipped with a
       @UUID[Compendium.pf1.weapons-and-ammo.Item.6oevs2mE3QqqQEAK]{net} which
       unfurls as the bolt flies toward its target. Unlike a standard ballista

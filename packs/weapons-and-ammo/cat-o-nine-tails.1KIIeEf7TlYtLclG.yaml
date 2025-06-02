@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Cat-o'-Nine-Tails
   description:
-    value: >-
+    unidentified: >-
       <p>This short whip is made of nine knotted thongs about 3 feet in length.
       A cat-o'-nine-tails deals no damage to any creature with an armor bonus of
       +1 or higher or a natural armor bonus of +3 or higher.</p>

@@ -16,7 +16,7 @@ system:
   baseTypes:
     - Studded Leather Armor
   description:
-    value: >-
+    unidentified: >-
       <p>An improved form of leather armor, studded leather armor is covered
       with dozens of metal protuberances. While these rounded studs offer little
       defense individually, in the numbers they are arrayed in upon such armor,

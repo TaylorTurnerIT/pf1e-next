@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Bo Staff
   description:
-    value: >-
+    unidentified: >-
       <p>Similar to a quarterstaff, only more slender and tapered at one end,
       the bo staff is both a defensive device and a weapon.</p>
   hands: 2

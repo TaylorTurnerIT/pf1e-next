@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/shot-round-silver.webp
 name: Softstones Sling Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These tight bundles of elastic fibers deal nonlethal damage when fired
       from a sling.</p>
   equipped: false

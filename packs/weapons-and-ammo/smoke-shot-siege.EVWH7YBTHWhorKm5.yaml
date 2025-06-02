@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Smoke Shot (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hard ceramic sphere contains two alchemical substances separated
       by a thin barrier, much like a smoke pellet in larger form, usable by
       cannons and fiend's mouth cannons.</p><p>When it hits the targeting space,

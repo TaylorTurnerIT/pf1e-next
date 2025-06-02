@@ -7,7 +7,7 @@ img: icons/containers/barrels/barrel-reinforced-cherry-red.webp
 name: Lawrence 1917 Flamethrower Fuel Tank
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This pair of tanks-one filled with oil, and the other a propellant-
       provides enough flammable material to use a flamethrower six times.</p>
   equipped: false

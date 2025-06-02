@@ -28,7 +28,7 @@ system:
   baseTypes:
     - Gas Cylinder
   description:
-    value: >-
+    unidentified: >-
       <p>This large metal canister  releases a cloud of toxic gas. It is usually
       placed on the  ground and triggered so that the wind blows the gas toward 
       enemy positions. Normally, multiple gas cylinders are  placed in line and

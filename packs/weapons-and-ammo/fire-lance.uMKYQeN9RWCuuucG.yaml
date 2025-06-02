@@ -35,7 +35,7 @@ system:
   baseTypes:
     - Fire Lance
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 1d4 (small), 1d6 (medium);
       <b>Critical</b> x4; <b>Range</b> 10 ft.; <b>Type</b> P</p>
 

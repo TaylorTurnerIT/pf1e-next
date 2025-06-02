@@ -27,7 +27,7 @@ system:
   baseTypes:
     - Siege Tower
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> -; <strong>Critical</strong>
       -; <strong>Range</strong> -; <strong>Type</strong>
       -</p><p><strong>Crew</strong> 12; <strong>Aim</strong> 0;

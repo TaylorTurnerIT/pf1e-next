@@ -26,7 +26,7 @@ system:
   baseTypes:
     - Net
   description:
-    value: >-
+    unidentified: >-
       <p>A net is used to entangle enemies. When you throw a net, you make a
       ranged touch attack against your target. A net's maximum range is 10 feet.
       If you hit, the target is entangled. An entangled creature takes a -2

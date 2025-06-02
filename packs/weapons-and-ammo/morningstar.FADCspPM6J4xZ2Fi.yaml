@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Morningstar
   description:
-    value: <p>A morningstar is a spiked metal ball affixed to a handle.</p>
+    unidentified: <p>A morningstar is a spiked metal ball affixed to a handle.</p>
   hardness: 10
   hp:
     base: 5

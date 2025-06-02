@@ -38,7 +38,7 @@ system:
   baseTypes:
     - Sword Cane Pistol
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 1d3 (small), 1d4 (medium);
       <strong>Critical</strong> x3; <strong>Range</strong> 10 ft.;
       <strong>Type</strong> B and P</p><p><strong>Misfire</strong> 1 (5 ft.);

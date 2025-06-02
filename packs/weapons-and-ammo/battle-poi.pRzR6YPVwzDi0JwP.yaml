@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Battle Poi
   description:
-    value: >-
+    unidentified: >-
       <p>This pair of arm-length chains has handles at one end and heavy
       fuel-soaked torch heads at the other. The weight of the poi is
       insufficient to deal physical damage, but the burning fuel deals fire

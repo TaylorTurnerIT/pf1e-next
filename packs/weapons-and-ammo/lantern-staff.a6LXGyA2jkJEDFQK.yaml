@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Lantern Staff
   description:
-    value: >-
+    unidentified: >-
       <p>This long metal staff has reservoirs for lamp oil, and a lantern-like
       structure at its head. The lantern staff is fueled as and provides light
       as a hooded lantern. While lit, attacks with the lantern staff deal 1

@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Rapier
   description:
-    value: >-
+    unidentified: >-
       <p>You can use the Weapon Finesse feat to apply your Dexterity modifier
       instead of your Strength modifier to attack rolls with a rapier sized for
       you, even though it isn't a light weapon. You can't wield a rapier in two

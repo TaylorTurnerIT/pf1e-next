@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Alchemist's Fire (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hard, ceramic canister of alchemist's fire can be used as
       ammunition in catapults and trebuchets.</p><p>When it hits its target
       square, it deals 4d6 points of fire damage to each creature and wooden

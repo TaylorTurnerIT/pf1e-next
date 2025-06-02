@@ -55,7 +55,7 @@ system:
   baseTypes:
     - Light Hammer
   description:
-    value: >-
+    unidentified: >-
       <p>A lighter version of a warhammer, this weapon usually has a sleek metal
       head with one striking surface.</p>
   hardness: 10

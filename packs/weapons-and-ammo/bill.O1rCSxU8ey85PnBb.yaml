@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Bill
   description:
-    value: >-
+    unidentified: >-
       <p>The blade of this polearm is a curved or hooked chopping blade with a
       spiked projection on the back of the blade. The spike is commonly used to
       block and parry. When fighting defensively or with full defense, this

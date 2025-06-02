@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Scimitar
   description:
-    value: >-
+    unidentified: >-
       <p>This curved sword is shorter than a longsword and longer than a
       shortsword. Only the outer edge is sharp, and the back is flat, giving the
       blade a triangular cross-section.</p>

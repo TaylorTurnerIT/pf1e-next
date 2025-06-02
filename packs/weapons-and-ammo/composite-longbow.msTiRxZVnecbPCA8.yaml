@@ -41,7 +41,7 @@ system:
   baseTypes:
     - Longbow
   description:
-    value: >-
+    unidentified: >-
       <p>You need at least two hands to use a bow, regardless of its size. You
       can use a composite longbow while mounted. All composite bows are made
       with a particular strength rating (that is, each requires a minimum

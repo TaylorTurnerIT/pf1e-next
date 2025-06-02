@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Smoke Sling Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Smoke bullets require only a successful touch attack to release the
       smoke. When they strike a target, they burst, releasing a cloud of noxious
       gas that requires the creature struck to attempt a DC 13

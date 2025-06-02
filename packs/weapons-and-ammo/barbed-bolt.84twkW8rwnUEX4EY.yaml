@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Barbed Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The head of a barbed arrow resembles that of a harpoon.</p><p>When a
       barbed arrow is attached to a length of silk rope and fired from a bow,
       the arrow's range increment is reduced to 30 feet, but it gains the

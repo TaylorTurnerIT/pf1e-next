@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/shot-round-blue.webp
 name: Sling Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Sling bullets are shaped metal balls, designed to be used by a sling or
       halfling sling staff. Bullets come in a leather pouch that holds 10
       bullets.</p>

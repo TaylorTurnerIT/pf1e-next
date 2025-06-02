@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/potions/magic-blue.jpg
 name: Liquid Ice (Siege)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hard, ceramic canister filled with alchemical liquid ice can be
       used as ammunition in catapults and trebuchets.</p><p>When it hits its
       target square, it deals 4d6 points of cold damage to each creature within

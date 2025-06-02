@@ -38,7 +38,7 @@ system:
   baseTypes:
     - Fiend's Mouth Cannon
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 8d6;
       <strong>Critical</strong> x4; <strong>Range</strong> 150 ft.;
       <strong>Type</strong> B and P</p><p><strong>Crew</strong> 3;

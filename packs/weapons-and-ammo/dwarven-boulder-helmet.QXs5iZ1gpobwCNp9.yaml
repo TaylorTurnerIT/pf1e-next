@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Dwarven Boulder Helmet
   description:
-    value: >-
+    unidentified: >-
       <p>This heavy, reinforced helmet can be used to make melee attacks. The
       wearer may also use the helmet when attempting bull rush maneuvers,
       granting a +2 circumstance bonus on the check, but after completing the

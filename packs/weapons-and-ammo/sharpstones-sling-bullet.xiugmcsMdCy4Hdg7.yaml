@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/shot-round-silver.webp
 name: Sharpstones Sling Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A thin layer of baked clay covers the spikes and jagged ridges covering
       this specially designed bullet. A proficient user knows how to crack the
       clay (a free action) so that it peels off from either the spikes or ridges

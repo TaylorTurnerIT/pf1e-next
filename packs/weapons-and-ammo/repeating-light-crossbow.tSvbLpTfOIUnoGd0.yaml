@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Repeating Light Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>This weapon functions identically to a repeating heavy crossbow, except
       that its damage, critical, and range values are equivalent to those of a
       light crossbow instead of a heavy crossbow. Its significantly lighter

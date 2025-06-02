@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Mere Club
   description:
-    value: >-
+    unidentified: >-
       <p>A Stone Age weapon traditionally made of carved stone, a mere (MEH-reh)
       is a short, flat-sided, sharp-pointed club.</p>
   hardness: 10

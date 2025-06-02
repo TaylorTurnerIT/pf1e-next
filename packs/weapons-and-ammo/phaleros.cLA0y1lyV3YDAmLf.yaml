@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Phaleros
   description:
-    value: >-
+    unidentified: >-
       <p>A phaleros is a type of metal javelin that stores a splash weapon in a
       small cage between the haft and the spearhead. When a phaleros strikes its
       target, the spearhead compresses toward the haft and breaks the payload,

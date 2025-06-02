@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Gauntlet
   description:
-    value: >-
+    unidentified: >-
       <p>This metal glove lets you deal lethal damage rather than nonlethal
       damage with unarmed strikes. A strike with a gauntlet is otherwise
       considered an unarmed attack. The cost and weight given are for a single

@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Elven Curve Blade
   description:
-    value: >-
+    unidentified: >-
       <p>Essentially a longer version of a scimitar, but with a thinner blade,
       the elven curve blade is exceptionally rare. You receive a +2 circumstance
       bonus to your CMD whenever a foe attempts to sunder your elven curve blade

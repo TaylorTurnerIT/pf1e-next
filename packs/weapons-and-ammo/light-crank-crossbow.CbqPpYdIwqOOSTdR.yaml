@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Light Crank Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>This weapon functions as a
       @UUID[Compendium.pf1.weapons-and-ammo.0MFbQaJ3MUWV2fGM]{Heavy Crank
       Crossbow}, except that its damage, critical, and range values are

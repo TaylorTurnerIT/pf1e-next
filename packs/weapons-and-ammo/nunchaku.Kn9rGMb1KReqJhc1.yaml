@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Nunchaku
   description:
-    value: >-
+    unidentified: >-
       <p>A nunchaku is made up of two wooden or metal bars connected by a short
       length of rope or chain.</p>
   hardness: 10

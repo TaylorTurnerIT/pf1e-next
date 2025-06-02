@@ -15,7 +15,7 @@ system:
   baseTypes:
     - Leather Armor
   description:
-    value: >-
+    unidentified: >-
       <p>Leather armor is made up of multiple overlapping pieces of leather,
       boiled to increase their natural toughness and then deliberately stitched
       together. Although not as sturdy as metal armor, the flexibility it allows

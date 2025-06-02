@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Terbutje
   description:
-    value: >-
+    unidentified: >-
       <p>This is a forged weapon built to look much like a common terbutje. It
       lacks the fragility of its non-metallic counterpart.</p>
   hardness: 10

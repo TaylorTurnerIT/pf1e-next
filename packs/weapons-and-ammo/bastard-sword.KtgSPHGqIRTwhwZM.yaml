@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Bastard Sword
   description:
-    value: >-
+    unidentified: >-
       <p>A bastard sword is about 4 feet in length, making it too large to use
       in one hand without special training; thus, it is an exotic weapon. You
       can use a bastard sword two-handed as a martial weapon.</p>

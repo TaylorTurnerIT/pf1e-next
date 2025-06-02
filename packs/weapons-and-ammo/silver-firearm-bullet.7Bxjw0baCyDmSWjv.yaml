@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bullet.png
 name: Silver Firearm Bullet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ammunition is specifically crafted from silver, and though
       nonmagical, it is particularly detrimental to lycanthropes, automatically
       confirming any critical threats against such creatures. A firearm that is

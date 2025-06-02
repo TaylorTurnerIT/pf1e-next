@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Tangleshot Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Category</strong> Alchemical
       Weapons</p><h3>Description</h3><p>This arrow is tipped with a tiny vial of
       tanglefoot goo. Firing a tangleshot arrow is a ranged touch attack; the

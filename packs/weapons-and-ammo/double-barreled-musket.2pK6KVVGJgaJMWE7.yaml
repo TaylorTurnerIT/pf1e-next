@@ -50,7 +50,7 @@ system:
   baseTypes:
     - Double-Barreled Musket
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 1d10 (small), 1d12 (medium);
       <b>Critical</b> x4; <b>Range</b> 10 ft.; <b>Type</b> B and P</p>
 

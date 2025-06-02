@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Mattock
   description:
-    value: >-
+    unidentified: >-
       <p>A mattock resembles a two-handed pick, but with a chisel-like blade
       instead of a point.</p>
   hands: 2

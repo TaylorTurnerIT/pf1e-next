@@ -39,7 +39,7 @@ system:
   baseTypes:
     - Rocket Springal
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 3d10; <b>Critical</b> x4; <b>Range</b>
       100 ft. (50 ft. min.); <b>Type</b> fire</p><p><b>Crew</b> 3; <b>Aim</b> 2;
       <b>Load</b> 3; <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire

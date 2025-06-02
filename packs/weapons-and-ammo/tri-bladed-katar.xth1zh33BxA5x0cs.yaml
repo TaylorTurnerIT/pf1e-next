@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Punching Dagger
   description:
-    value: >-
+    unidentified: >-
       <p>Where most punching daggers boast a single thick blade, the tri-bladed
       katar features a fan of three splayed razor edges. Any effects that apply
       to a punching dagger also apply to a tri-bladed katar.</p>

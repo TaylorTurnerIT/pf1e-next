@@ -7,7 +7,7 @@ img: icons/tools/laboratory/powder-red.webp
 name: Alchemical Cartridge (Paper, Bullet or Pellet)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>An alchemical cartridge is a prepared bundle of black powder with a
       bullet or pellets, sometimes with more exotic material added, which is
       then wrapped in paper or cloth and sealed with beeswax, lard, or tallow.

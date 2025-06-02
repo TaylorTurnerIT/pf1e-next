@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Pronged Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Rather than narrowing to a single point, a pronged arrow has a wide
       face with two points resembling a crescent or V-shape.</p><p>Originally
       used for hunting game, a pronged arrow deals damage as if one size

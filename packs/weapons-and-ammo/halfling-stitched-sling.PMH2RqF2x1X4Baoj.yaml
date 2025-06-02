@@ -36,7 +36,7 @@ system:
     - Halfling Stitched Sling
     - Light Flail
   description:
-    value: >-
+    unidentified: >-
       <p>Technically not a unique kind of weapon, a stitched sling is a sling,
       staff sling, or double sling whose cup is sewn closed around the
       ammunition, creating a weak sort of light flail. The ammunition sewn into

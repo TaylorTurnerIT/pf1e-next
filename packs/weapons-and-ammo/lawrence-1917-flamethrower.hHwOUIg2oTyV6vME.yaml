@@ -39,7 +39,7 @@ system:
   baseTypes:
     - Lawrence 1917 Flamethrower
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 4d6 (medium); <b>Critical</b> -;
       <b>Range</b> -; <b>Type</b> fire</p>
 

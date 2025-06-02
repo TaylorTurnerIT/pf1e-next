@@ -38,7 +38,7 @@ system:
   baseTypes:
     - Pepperbox Rifle
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 1d8 (small), 1d10 (medium);
       <b>Critical</b> x4; <b>Range</b> 80 ft.; <b>Type</b> B and P</p>
 

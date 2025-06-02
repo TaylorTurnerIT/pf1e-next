@@ -69,7 +69,7 @@ system:
     - Dagger
     - Pistol
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 1d3 (small), 1d4 (medium);
       <b>Critical</b> x3; <b>Range</b> 10 ft.; <b>Type</b> B and P</p>
 

@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Crossbow Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A crossbow bolt used as a melee weapon is treated as a light improvised
       weapon (-4 penalty on attack rolls) and deals damage as a dagger of its
       size (critical multiplier x2). Bolts come in a case or quiver that holds

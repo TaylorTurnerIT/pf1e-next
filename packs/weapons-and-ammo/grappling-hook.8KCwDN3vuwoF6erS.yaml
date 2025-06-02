@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Grappling Hook
   description:
-    value: >-
+    unidentified: >-
       <p>A grappling hook is usually thought of as a climbing instrument, but is
       also used to grapple enemy ships and draw them close before a boarding
       action.</p><p>Grappling hooks bite deeply into the wood of the railing. It

@@ -27,7 +27,7 @@ system:
   baseTypes:
     - Escalade Ladder
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> -; <b>Critical</b> -; <b>Range</b> -;
       <b>Type</b> -</p><p><b>Crew</b> 8; <b>Aim</b> 0; <b>Load</b> 0;
       <b>Speed</b> 0 ft.</p><p><b>Category</b> Close Assault; <b>Proficiency</b>

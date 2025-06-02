@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Boarding Gaff
   description:
-    value: >-
+    unidentified: >-
       <p>A boarding gaff, or gaff hook, is a long pole with a hook for spearing
       fish. Pirates often add extra, heavier hooks to both ends of boarding
       gaffs to assist with boarding actions, giving the weapon its common name.

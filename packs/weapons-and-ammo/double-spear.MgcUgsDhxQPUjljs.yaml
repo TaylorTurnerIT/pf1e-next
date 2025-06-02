@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Double Spear
   description:
-    value: >-
+    unidentified: >-
       <p>This long, heavy spear has a point at each end, allowing it to be used
       as a double weapon.</p>
   hands: 2

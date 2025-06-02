@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Atlatl Dart
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>An atlatl dart is the equivalent of a javelin except it has fletching.
       If thrown without an atlatl, treat it as a javelin.</p>
   equipped: false

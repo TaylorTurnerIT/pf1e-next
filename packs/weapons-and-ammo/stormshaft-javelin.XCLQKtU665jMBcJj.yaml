@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Stormshaft Javelin
   description:
-    value: >-
+    unidentified: >-
       <p>This single-use javelin bears a thunderstone just behind the head. If
       you successfully strike a target with one of these javelins, the creature
       takes damage as normal and is the center of the thunderstone's effect. If

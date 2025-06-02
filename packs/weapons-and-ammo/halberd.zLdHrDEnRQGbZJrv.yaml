@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Halberd
   description:
-    value: >-
+    unidentified: >-
       <p>A halberd is similar to a 5-foot-long spear, but it also has a small,
       axelike head mounted near the tip.</p>
   hands: 2

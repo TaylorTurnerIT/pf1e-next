@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Wooden Stake
   description:
-    value: >-
+    unidentified: >-
       <p>This close combat weapon is just a sharpened piece of wood. Iron spikes
       that are used as weapons deal damage as wooden stakes.</p>
   hardness: 10

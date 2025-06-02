@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Throwing Shield
   description:
-    value: >-
+    unidentified: >-
       <p>This shield is designed for throwing and has specially designed straps
       that allow you to unclasp and throw it as a free action. Tower shields
       cannot be throwing shields. Neither a shield's enhancement bonus to AC nor

@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Heavy Flail
   description:
-    value: >-
+    unidentified: >-
       <p>Similar to a light flail, a heavy flail has a larger metal ball and a
       longer handle.</p>
   hands: 2

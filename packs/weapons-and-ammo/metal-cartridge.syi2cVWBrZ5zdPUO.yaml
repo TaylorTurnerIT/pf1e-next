@@ -7,7 +7,7 @@ img: icons/containers/ammunition/bullets-belt.webp
 name: Metal Cartridge
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These sturdier versions of alchemical cartridges serve as the
       ammunition for advanced firearms. They can hold either bullets or
       pellets.</p>

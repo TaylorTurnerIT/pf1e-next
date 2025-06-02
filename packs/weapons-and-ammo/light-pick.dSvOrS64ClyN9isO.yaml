@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Light Pick
   description:
-    value: >-
+    unidentified: >-
       <p>This weapon, adapted from the pickaxe tool, has a head with a slightly
       curved, armorpiercing spike and a hammerlike counterweight.</p>
   hardness: 10

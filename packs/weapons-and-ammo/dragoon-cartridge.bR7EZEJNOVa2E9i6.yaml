@@ -7,7 +7,7 @@ img: icons/containers/ammunition/bullets-belt.webp
 name: Dragoon Cartridge
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These clips of alchemical cartridges hold three bullets and fit the
       slot of either the dragoon musket or the dragoon pistol. They allow the
       wielder of those firearms to fire up to three shots in quick succession

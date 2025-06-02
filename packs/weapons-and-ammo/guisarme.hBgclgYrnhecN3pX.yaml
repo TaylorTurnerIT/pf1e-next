@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Guisarme
   description:
-    value: >-
+    unidentified: >-
       <p>A guisarme is an 8-foot-long shaft with a blade and a hook mounted at
       the tip.</p>
   hands: 2

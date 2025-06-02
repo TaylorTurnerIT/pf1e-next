@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Battle Axe
   description:
-    value: >-
+    unidentified: >-
       <p>The handle of this axe is long enough that you can wield it one-handed
       or two-handed. The head may have one blade or two, with blade shapes
       ranging from half-moons to squared edges like narrower versions of

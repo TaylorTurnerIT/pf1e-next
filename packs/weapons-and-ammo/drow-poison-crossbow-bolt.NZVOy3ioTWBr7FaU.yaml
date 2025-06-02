@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Drow Poison Crossbow Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These iron bolts have small resin tips that break when the bolts strike
       their targets. Inside is a dose of drow poison.</p><p>Anyone struck by a
       drow poison bolt must make a DC 13 Fortitude save or fall unconscious for

@@ -40,7 +40,7 @@ system:
   baseTypes:
     - Lasso
   description:
-    value: >-
+    unidentified: >-
       <p>This thrown weapon is a length of rope with a simple open knot on one
       end that allows you entangle a foe like you would using a
       @UUID[Compendium.pf1.weapons-and-ammo.6oevs2mE3QqqQEAK]{net}. The DC to

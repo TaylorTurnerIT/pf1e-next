@@ -35,7 +35,7 @@ system:
     - Gladius
     - Shortsword
   description:
-    value: >-
+    unidentified: >-
       <p>The gladius is the favorite sword of gladiators, with a heavier blade
       than the standard shortsword. Feats and abilities that affect shortswords
       apply to the gladius.</p>

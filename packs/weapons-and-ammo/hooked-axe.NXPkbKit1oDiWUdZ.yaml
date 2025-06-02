@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Hooked Axe
   description:
-    value: >-
+    unidentified: >-
       <p>The hooked end of this axe's blade can be used to disarm foes or pull
       them off balance. A hooked axe can be used as a martial weapon (in which
       case it functions like a battleaxe).</p>

@@ -35,7 +35,7 @@ system:
   baseTypes:
     - Brutal Bola
   description:
-    value: >-
+    unidentified: >-
       <p>These bolas function as standard <em>bolas</em>, but they deal lethal
       damage rather than <em>nonlethal damage</em>.</p>
   hardness: 5

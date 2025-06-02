@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Throwing Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Too long to use in a bow, the throwing arrow has no nock at the tail.
       Instead, it has a notch ahead of the fletching where a throwing arrow cord
       can be attached (see above).</p>

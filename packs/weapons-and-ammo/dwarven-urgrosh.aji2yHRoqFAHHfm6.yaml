@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Dwarven Urgrosh
   description:
-    value: >-
+    unidentified: >-
       <p>A dwarven urgrosh is a double weapon- an axe head and a spear point on
       opposite ends of a long haft. The urgrosh's axe head is a slashing weapon
       that deals 1d8 points of damage. Its spear head is a piercing weapon that

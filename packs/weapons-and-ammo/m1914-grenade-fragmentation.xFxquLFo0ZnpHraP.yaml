@@ -37,7 +37,7 @@ system:
   baseTypes:
     - M1914 Grenade (Fragmentation)
   description:
-    value: >-
+    unidentified: >-
       <p>Standard M1914 grenades can be fitted with an optional fragmentation
       sleeve. This sleeve converts the normal concussive blasts into a cloud of
       deadly shrapnel at the expense of a decreased damage radius.</p>

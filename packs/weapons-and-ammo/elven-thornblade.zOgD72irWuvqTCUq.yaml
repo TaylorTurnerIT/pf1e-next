@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Elven Thornblade
   description:
-    value: >-
+    unidentified: >-
       <p>This blade is suited for thrusts and parries, making it especially
       capable of inflicting deep, penetrating wounds. A wielder with Weapon
       Finesse can apply her Dexterity modifier to attack rolls with an elven

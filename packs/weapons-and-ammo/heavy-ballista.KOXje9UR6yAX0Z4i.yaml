@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Heavy Ballista
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 4d8;
       <strong>Critical</strong> 19-20/x2; <strong>Range</strong> 180 ft.;
       <strong>Type</strong> P</p><p><strong>Crew</strong> 3;

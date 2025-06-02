@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Flask Pike
   description:
-    value: >-
+    unidentified: >-
       <p>This pike has a hollow spot near its tip into which a flask can be
       strapped. If the flask is filled with an alchemical splash weapon and you
       hit a creature with the pike, the target is also hit with the splash

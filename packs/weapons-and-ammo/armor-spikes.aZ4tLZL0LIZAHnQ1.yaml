@@ -32,7 +32,7 @@ system:
   baseTypes:
     - Armor Spikes
   description:
-    value: >-
+    unidentified: >-
       <p>You can have spikes added to your <em>armor</em>, which allow you to
       deal extra piercing damage on a successful grapple attack. If you are not
       proficient with martial weapons, you take a –4 penalty on grapple checks

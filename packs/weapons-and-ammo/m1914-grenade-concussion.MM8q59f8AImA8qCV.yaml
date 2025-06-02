@@ -37,7 +37,7 @@ system:
   baseTypes:
     - M1914 Grenade (Concussion)
   description:
-    value: >-
+    unidentified: >-
       <p>This time-delayed concussion grenade is a mainstay of trench warfare.
       The device appears to be little more than a metal cylinder tapering to a
       handle containing a spring-loaded lever. To detonate the device, you

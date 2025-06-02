@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Blowgun
   description:
-    value: >-
+    unidentified: >-
       <p>Blowguns are generally used to deliver debilitating (but rarely fatal)
       poisons from a distance. They are nearly silent when fired. For a list of
       appropriate poisons, see Poisons on page 110.</p>

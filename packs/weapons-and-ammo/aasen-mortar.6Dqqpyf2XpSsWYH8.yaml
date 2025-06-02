@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Aasen Mortar
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><b>Damage</b> 6d6 ; <b>Critical</b> x3; <b>Range</b>
       200 ft. (50 ft. min.); <b>Type</b> B, P, and S</p>
 

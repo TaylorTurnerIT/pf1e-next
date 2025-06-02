@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Bolas Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Bolas bolts are bolas-like projectiles used as ammunition for slaver's
       crossbows. If you hit a target with a bolas bolt fired from a slaver's
       crossbow, attempt a trip combat maneuver against your target (don't add

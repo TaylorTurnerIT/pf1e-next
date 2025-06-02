@@ -33,7 +33,7 @@ system:
   baseTypes:
     - Glaive
   description:
-    value: >-
+    unidentified: >-
       <p>A glaive is composed of a simple blade mounted on the end of a pole
       about 7 feet in length.</p>
   hands: 2

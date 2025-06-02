@@ -7,7 +7,7 @@ img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Flechette Bolt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ballista bolt consists of dozens of small steel darts, called
       flechettes, which break away after the bolt is released. If the bolt
       impacts anything before it reaches a distance of 30 feet, it deals 1d8

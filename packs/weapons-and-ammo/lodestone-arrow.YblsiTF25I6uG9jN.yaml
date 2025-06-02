@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Lodestone Arrow
 system:
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Category</strong> Alchemical
       Weapons</p><h3>Description</h3><p>This heavy iron arrowhead is sealed with
       an alchemical resin. Pulling a small string (a move action) breaks the

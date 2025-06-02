@@ -39,7 +39,7 @@ system:
   baseTypes:
     - Light Trebuchet
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> 4d6;
       <strong>Critical</strong> x2; <strong>Range</strong> 200 ft. (100 ft.
       min.); <strong>Type</strong> B</p><p><strong>Crew</strong> 3;

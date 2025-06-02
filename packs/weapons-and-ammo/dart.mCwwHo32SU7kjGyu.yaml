@@ -34,7 +34,7 @@ system:
   baseTypes:
     - Dart
   description:
-    value: >-
+    unidentified: >-
       <p>This thrown weapon is larger than an arrow and shorter than a javelin,
       with a weighted tip and a shorter range than a javelin. Most darts are
       wooden shafts with a thick metal point.</p>

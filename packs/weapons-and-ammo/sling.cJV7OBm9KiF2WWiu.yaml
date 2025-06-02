@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Sling
   description:
-    value: >-
+    unidentified: >-
       <p>A sling is little more than a leather cup attached to a pair of
       strings. Your Strength modifier applies to damage rolls when you use a
       sling, just as it does for thrown weapons. You can fire, but not load, a

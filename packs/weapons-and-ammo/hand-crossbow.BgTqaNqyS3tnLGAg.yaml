@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Hand Crossbow
   description:
-    value: >-
+    unidentified: >-
       <p>You can draw a hand crossbow back by hand. Loading a hand crossbow is a
       move action that provokes attacks of opportunity. A hand crossbow fires
       standard crossbow bolts, like those used by light and heavy
