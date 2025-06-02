@@ -1,9 +1,9 @@
 _id: a5gcbpwfhu4hh5ic
 _key: '!items!a5gcbpwfhu4hh5ic'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: NE0tEwSvcr71GnPC
-img: icons/magic/light/beam-rays-blue.webp
+img: icons/magic/earth/explosion-lava-stone-yellow.webp
 name: Earthquake
 system:
   actions:

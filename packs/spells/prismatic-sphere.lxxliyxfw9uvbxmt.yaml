@@ -1,9 +1,9 @@
 _id: lxxliyxfw9uvbxmt
 _key: '!items!lxxliyxfw9uvbxmt'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: 4NHp2XrrZ02oHYog
-img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
+img: icons/magic/control/buff-luck-fortune-rainbow.webp
 name: Prismatic Sphere
 system:
   actions:

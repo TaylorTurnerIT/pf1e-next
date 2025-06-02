@@ -1,9 +1,9 @@
 _id: z1j8oc2291czpinh
 _key: '!items!z1j8oc2291czpinh'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: NE0tEwSvcr71GnPC
-img: icons/magic/light/beam-rays-blue.webp
+img: icons/skills/melee/swords-triple-orange.webp
 name: Blade Barrier
 system:
   actions:

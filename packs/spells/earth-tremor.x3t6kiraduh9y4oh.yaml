@@ -1,9 +1,9 @@
 _id: x3t6kiraduh9y4oh
 _key: '!items!x3t6kiraduh9y4oh'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/magic/earth/laval-stone-orange.webp
 name: Earth Tremor
 system:
   actions:

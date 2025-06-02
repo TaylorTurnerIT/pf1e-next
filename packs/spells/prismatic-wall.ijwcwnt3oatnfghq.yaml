@@ -1,9 +1,9 @@
 _id: ijwcwnt3oatnfghq
 _key: '!items!ijwcwnt3oatnfghq'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: 4NHp2XrrZ02oHYog
-img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
+img: icons/magic/control/buff-luck-fortune-rainbow.webp
 name: Prismatic Wall
 system:
   actions:

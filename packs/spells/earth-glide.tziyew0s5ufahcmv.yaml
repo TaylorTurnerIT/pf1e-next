@@ -1,7 +1,7 @@
 _id: tziyew0s5ufahcmv
 _key: '!items!tziyew0s5ufahcmv'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Earth Glide
@@ -37,7 +37,8 @@ system:
       lava. This movement leaves behind no tunnel or hole, nor does it create
       any ripple or other sign of its presence. It requires as much
       concentration as walking, so the subject can attack or cast spells
-      normally, but cannot charge or run. Casting <i>move earth</i> on an area
+      normally, but cannot charge or run. Casting
+      @UUID[Compendium.pf1.spells.Item.ukuyfbufbglbzfco]{move earth} on an area
       containing the target flings the target back 30 feet, stunning it for 1
       round (DC 15 Fortitude negates). This spell does not give the target the
       ability to breathe underground, so when passing through solid material,
