@@ -188,6 +188,10 @@ export const classFractionalBABFormulas = /** @type {const} */ ({
 
 /**
  * The formulae for saving throw progressions by class type
+ *
+ * Due to need to resolve these very early on, only special `@hitDice` and `@level` variables are available for these formulas, and these refer to the class item solely, not total.
+ *
+ * {@link pf1.documents.item.ItemClassPF ItemClassPF} is responsible for calculating these and applying the results.
  */
 export const classSavingThrowFormulas = /** @type {const} */ ({
   base: {
@@ -216,6 +220,11 @@ export const classSavingThrowFormulas = /** @type {const} */ ({
   },
 });
 
+/**
+ * Saving throw formulae used with Fractional Base Bonuses.
+ *
+ * @see {@link classSavingThrowFormulas}
+ */
 export const classFractionalSavingThrowFormulas = /** @type {const} */ ({
   goodSaveBonus: "2",
   base: {
