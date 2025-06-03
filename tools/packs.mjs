@@ -167,57 +167,68 @@ function loadManifest() {
  * @returns {Promise<PackResult[]>} An array of pack results
  */
 async function extractPacks(packNames = [], options = {}) {
-  const packDirs = await fsp.readdir(resolveDist(), { withFileTypes: true });
-  const packs = packNames.length ? packDirs.filter((p) => packNames.includes(p.name)) : packDirs;
+  const packDirs = (await fsp.readdir(resolveDist(), { withFileTypes: true }))
+    // Only include directories
+    .filter((packDir) => packDir.isDirectory());
+
+  // Filter packs if told to do so
+  const packs = [];
+  if (packNames.length) {
+    for (const name of packNames) {
+      const p = packDirs.find((p) => p.name === name);
+      if (p) packs.push(p);
+      else logger.error(`"${name}" does not exist in packs.`);
+    }
+  } else {
+    packs.push(...packDirs);
+  }
 
   const tasks = new Listr(
-    packs
-      .filter((packDir) => packDir.isDirectory())
-      .map((packDir) => {
-        return {
-          task: async (_, task) => {
-            task.title = `Extracting ${packDir.name}`;
-            const packResult = await extractPack(packDir.name, options);
-            const yellowSign = pc.yellow("\u26a0");
-            const redSign = pc.red("\u26a0");
-            const notifications = [];
+    packs.map((packDir) => {
+      return {
+        task: async (_, task) => {
+          task.title = `Extracting ${packDir.name}`;
+          const packResult = await extractPack(packDir.name, options);
+          const yellowSign = pc.yellow("\u26a0");
+          const redSign = pc.red("\u26a0");
+          const notifications = [];
 
-            if (packResult.addedFiles.length) {
-              notifications.push(`${pc.green("\u26a0")} Added ${pc.bold(packResult.addedFiles.length)} files:`);
-              const addedFiles = packResult.addedFiles.map((f) => path.basename(f)).join(", ");
-              notifications.push(`${pc.dim(addedFiles)}`);
-            }
+          if (packResult.addedFiles.length) {
+            notifications.push(`${pc.green("\u26a0")} Added ${pc.bold(packResult.addedFiles.length)} files:`);
+            const addedFiles = packResult.addedFiles.map((f) => path.basename(f)).join(", ");
+            notifications.push(`${pc.dim(addedFiles)}`);
+          }
 
-            if (packResult.removedFiles.length) {
-              if (options.reset) {
-                notifications.push(
-                  `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
-                );
-              } else {
-                notifications.push(
-                  `${yellowSign} Found ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
-                );
-              }
-              const removedFiles = packResult.removedFiles.map((f) => path.basename(f)).join(", ");
-              notifications.push(`${pc.dim(removedFiles)}`);
-            }
-
-            const conflictsNumber = Object.keys(packResult.conflicts).length;
-            if (conflictsNumber) {
-              notifications.push(`${redSign} Found ${pc.bold(conflictsNumber)} ID conflicts:`);
-              for (const [id, files] of Object.entries(packResult.conflicts)) {
-                notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => path.basename(f)).join(", "))}`));
-              }
-            }
-
-            if (notifications.length) {
-              task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join(`\n`)}`;
+          if (packResult.removedFiles.length) {
+            if (options.reset) {
+              notifications.push(
+                `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
+              );
             } else {
-              task.title = `Extracted ${packDir.name}`;
+              notifications.push(
+                `${yellowSign} Found ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
+              );
             }
-          },
-        };
-      }),
+            const removedFiles = packResult.removedFiles.map((f) => path.basename(f)).join(", ");
+            notifications.push(`${pc.dim(removedFiles)}`);
+          }
+
+          const conflictsNumber = Object.keys(packResult.conflicts).length;
+          if (conflictsNumber) {
+            notifications.push(`${redSign} Found ${pc.bold(conflictsNumber)} ID conflicts:`);
+            for (const [id, files] of Object.entries(packResult.conflicts)) {
+              notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => path.basename(f)).join(", "))}`));
+            }
+          }
+
+          if (notifications.length) {
+            task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join(`\n`)}`;
+          } else {
+            task.title = `Extracted ${packDir.name}`;
+          }
+        },
+      };
+    }),
     { concurrent: true }
   );
   return tasks.run();
