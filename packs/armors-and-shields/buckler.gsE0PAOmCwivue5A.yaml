@@ -1,7 +1,7 @@
 _id: gsE0PAOmCwivue5A
 _key: '!items!gsE0PAOmCwivue5A'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/buckler.PNG
 name: Buckler
@@ -12,6 +12,8 @@ system:
       base:
         value: steel
     value: 1
+  baseTypes:
+    - Buckler
   description:
     unidentified: >-
       <p>This small metal shield is worn strapped to your forearm. You can use a
