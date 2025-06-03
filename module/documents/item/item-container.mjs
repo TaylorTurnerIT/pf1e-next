@@ -161,6 +161,12 @@ export class ItemContainerPF extends ItemPhysicalPF {
         if (item) {
           item.updateSource(new Item.implementation(itemData, { strict: false }).toObject(), { recursive: false });
         } else {
+          // Guard against corrupt data
+          itemData.name ||= "INVALID";
+          itemData._id ||= itemId;
+          itemData.type ||= "loot";
+
+          // Create false item
           item = new Item.implementation(itemData, { parent: this.actor, strict: false });
           item.parentItem = this;
         }
