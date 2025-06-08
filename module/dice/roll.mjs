@@ -79,8 +79,9 @@ export class RollPF extends Roll {
       formula: term.expression,
       total: term.total,
       flavor: term.flavor,
-      css: term.flavor ? "" : "placeholder",
     };
+
+    ttdata.css ??= term.flavor ? "" : "placeholder";
 
     return ttdata;
   }
