@@ -1298,7 +1298,8 @@
       "entangled": "Intralciato",
       "exhausted": "Esausto",
       "fatigued": "Affaticato",
-      "fear": "Paura"
+      "fear": "Paura",
+      "curse": "Effetti Maledizione"
     },
     "AbilityPenalty": "Penalità Abilità",
     "ActionTypes": {
@@ -2856,23 +2857,23 @@
           "Title": "Riferimenti dati"
         },
         "OtherCommonButtons": {
-          "Content": "Tieni d'occhio anche i seguenti pulsanti, poiché condividono tutti la stessa funzionalità <em>item</em> (razza, classe, arma, talento, priv. di classe...) in tutta la scheda. Se non sei un GM non potrai vedere queste icone in <strong>questo foglio specifico</strong>.<br /><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Cerca un <em>item</em> nel <code>CompendiumBrowser</code>.</li><li><i class='fas fa-edit'></i> Modifica un <em>item</em>.</li><li><i class='fas fa-trash'></i> Elimina un <em>item</em>.</li><li><i class='fas fa-copy'></i> Clona l'<em>item</em>.</li><li><i class='fas fa-plus'></i> Aggiungi un <em>item</em> da zero.</li></ul>",
+          "Content": "Tieni d'occhio anche i seguenti pulsanti, poiché condividono tutti la stessa funzionalità <em>item</em> (razza, classe, arma, talento, priv. di classe...) in tutta la scheda. Se non sei un GM non potrai vedere queste icone in <strong>questo foglio specifico</strong>.<br><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Cerca un <em>item</em> nel <code>CompendiumBrowser</code>.</li><li><i class='fas fa-edit'></i> Modifica un <em>item</em>.</li><li><i class='fas fa-trash'></i> Elimina un <em>item</em>.</li><li><i class='fas fa-copy'></i> Clona l'<em>item</em>.</li><li><i class='fas fa-plus'></i> Aggiungi un <em>item</em> da zero.</li></ul>",
           "Title": "Altri pulsanti comuni"
         },
         "Classes": {
-          "Content": "Allo stesso modo della Razza puoi cliccare su <i class='fas fa-folder-plus'></i> per aggiungere una classe da <code>CompendiumBrowser</code>, cliccare su <i class='fas fa-edit'></i> per modificare la classe o eliminarla cliccando su <i class='fas fa-trash'></i>.<br /><br />Ogni volta che aggiungi una classe o ne fai salire di livello una esistente, apparirà una finestra di dialogo di Aumento di livello guidata per aiutarti a configurare le modifiche.<br /><br />Inoltre puoi clonare una classe esistente cliccando su <i class='fas fa-copy'></i>.",
+          "Content": "Allo stesso modo della Razza puoi cliccare su <i class='fas fa-folder-plus'></i> per aggiungere una classe da <code>CompendiumBrowser</code>, cliccare su <i class='fas fa-edit'></i> per modificare la classe o eliminarla cliccando su <i class='fas fa-trash'></i>.<br><br>Ogni volta che aggiungi una classe o ne fai salire di livello una esistente, apparirà una finestra di dialogo di Aumento di livello guidata per aiutarti a configurare le modifiche.<br><br>Inoltre puoi clonare una classe esistente cliccando su <i class='fas fa-copy'></i>.",
           "Title": "Classi"
         },
         "SheetTabs": {
-          "Content": "La scheda contiene molte schede diverse che riportano parti diverse dei dati.<br />È possibile considerarle come sezioni diverse della scheda.",
+          "Content": "La scheda contiene molte schede diverse che riportano parti diverse dei dati.<br>È possibile considerarle come sezioni diverse della scheda.",
           "Title": "Schede"
         },
         "Race": {
-          "Content": "Ecco la visualizzazione della razza.<br />Se l'attore non ha ancora una razza, potrai selezionarne una dal <code>CompendiumBrowser</code> cliccando su <i class='fas fa-folder-plus'></i> oppure crearne una personalizzata cliccando su <i class='fas fa-plus'></i>.<br /><br />Inoltre, puoi modificare la razza e aggiungere le parti mancanti, se necessario (ad esempio +2 per l'umano a qualsiasi punteggio di caratteristica) cliccando su <i class='fas fa-edit'></i> oppure eliminarla cliccando su <i class='fas fa-trash'></i>.",
+          "Content": "Ecco la visualizzazione della razza.<br>Se l'attore non ha ancora una razza, potrai selezionarne una dal <code>CompendiumBrowser</code> cliccando su <i class='fas fa-folder-plus'></i> oppure crearne una personalizzata cliccando su <i class='fas fa-plus'></i>.<br><br>Inoltre, puoi modificare la razza e aggiungere le parti mancanti, se necessario (ad esempio +2 per l'umano a qualsiasi punteggio di caratteristica) cliccando su <i class='fas fa-edit'></i> oppure eliminarla cliccando su <i class='fas fa-trash'></i>.",
           "Title": "Razza"
         },
         "HdCrAndExperience": {
-          "Content": "Questo vale solo per <strong>schede PNG</strong>. Per <strong>schede PG</strong>, verrà invece visualizzata una barra dell'esperienza se abilitata (come di default).<br /><br />I dadi vita e l'esperienza che questo PNG fornisce vengono calcolati automaticamente. I dadi vita si basano sulla sezione delle classi, mentre l'esperienza si basa sul GS.<br /><br />Il GM può modificare manualmente il GS.",
+          "Content": "Questo vale solo per <strong>schede PNG</strong>. Per <strong>schede PG</strong>, verrà invece visualizzata una barra dell'esperienza se abilitata (come di default).<br><br>I dadi vita e l'esperienza che questo PNG fornisce vengono calcolati automaticamente. I dadi vita si basano sulla sezione delle classi, mentre l'esperienza si basa sul GS.<br><br>Il GM può modificare manualmente il GS.",
           "Title": "Dadi Vita, GS ed Esperienza"
         },
         "Title": "Panoramica della Scheda del Personaggio",
@@ -2887,11 +2888,11 @@
         },
         "DetailsInSheet": {
           "Title": "Sezione Dettagli",
-          "Content": "La scheda Riepilogo è composta da molte sezioni diverse.<br /><br />In questa parte dovrai indicare dettagli quali <em>Sesso</em>, <em>Età</em>, ecc... nonché la razza.<br />Torneremo su questo argomento più avanti."
+          "Content": "La scheda Riepilogo è composta da molte sezioni diverse.<br><br>In questa parte dovrai indicare dettagli quali <em>Sesso</em>, <em>Età</em>, ecc... nonché la razza.<br />Torneremo su questo argomento più avanti."
         },
         "RestButton": {
           "Title": "Riposo",
-          "Content": "Il pulsante di riposo riempirà automaticamente tutte le cariche per le abilità e gli elementi giornalieri.<br /> Aggiungerà anche i punti ferita recuperati in base alle ore di riposo."
+          "Content": "Il pulsante di riposo riempirà automaticamente tutte le cariche per le abilità e gli elementi giornalieri.<br> Aggiungerà anche i punti ferita recuperati in base alle ore di riposo."
         },
         "HitPointsAndSpeed": {
           "Title": "Punti Ferita e Velocità",
@@ -2903,10 +2904,10 @@
         },
         "AttributesTab": {
           "Title": "Scheda Attributi",
-          "Content": "Ecco una panoramica dei punteggi delle caratteristiche e degli attributi.<br />Chiamiamo attributi l'insieme di Sensi, Dimensioni, Linguaggi, Resistenze, Immunità... Li esamineremo rapidamente."
+          "Content": "Ecco una panoramica dei punteggi delle caratteristiche e degli attributi.<br>Chiamiamo attributi l'insieme di Sensi, Dimensioni, Linguaggi, Resistenze, Immunità... Li esamineremo rapidamente."
         },
         "TraitsSection": {
-          "Content": "Taglia, sensi, resistenze, immunità... tutte le voci qui sono modificabili cliccando su <i class='fas fa-edit'></i>, digitando direttamente l'input o selezionando da un menu a discesa.<br /><br />I sensi funzionano automaticamente con il sistema di illuminazione Foundry, ad eccezione di quelli non supportati e contrassegnati come tali (<code>*</code>).",
+          "Content": "Taglia, sensi, resistenze, immunità... tutte le voci qui sono modificabili cliccando su <i class='fas fa-edit'></i>, digitando direttamente l'input o selezionando da un menu a discesa.<br <br>I sensi funzionano automaticamente con il sistema di illuminazione Foundry, ad eccezione di quelli non supportati e contrassegnati come tali (<code>*</code>).",
           "Title": "Attributi"
         },
         "InventoryTab": {
@@ -2918,7 +2919,7 @@
           "Title": "Impostazioni"
         },
         "CombatTab": {
-          "Content": "Qui troverai tutte le scorciatoie di cui potresti aver bisogno quando affronti un scontro. Come puoi vedere, gli elementi sono raggruppati per tipo.<br /><br />Puoi modificare le voci cliccando su <i class='fas fa-edit'></i>, eliminarle cliccando su <i class='fas fa-trash'></i> o clonarle cliccando su <i class='fas fa-copy'></i>.<br />Inoltre, puoi aggiungere un oggetto da zero cliccando su <code><i class='fas fa-plus'></i>Add</code>.",
+          "Content": "Qui troverai tutte le scorciatoie di cui potresti aver bisogno quando affronti un scontro. Come puoi vedere, gli elementi sono raggruppati per tipo.<br><br>Puoi modificare le voci cliccando su <i class='fas fa-edit'></i>, eliminarle cliccando su <i class='fas fa-trash'></i> o clonarle cliccando su <i class='fas fa-copy'></i>.<br>Inoltre, puoi aggiungere un oggetto da zero cliccando su <code><i class='fas fa-plus'></i>Add</code>.",
           "Title": "Scheda Combattimento"
         },
         "BuffsTab": {
@@ -2943,7 +2944,7 @@
         },
         "AbilityScoresSection": {
           "Title": "Punteggi Caratteristiche",
-          "Content": "Il punteggio di caratteristica <em>Totale</em> è modificabile, così come <em>Danno</em>, <em>Risucchio</em> e <em>Penalità</em>.<br />I <em>modificatori</em>, <em>PCA <small>(Penalità alla Classe Armatura)</small></em> e <em>FIA <small>(Fallimento Incantesimi Arcani)</small></em> vengono calcolati automaticamente."
+          "Content": "Il punteggio di caratteristica <em>Totale</em> è modificabile, così come <em>Danno</em>, <em>Risucchio</em> e <em>Penalità</em>.<br>I <em>modificatori</em>, <em>PCA <small>(Penalità alla Classe Armatura)</small></em> e <em>FIA <small>(Fallimento Incantesimi Arcani)</small></em> vengono calcolati automaticamente."
         },
         "ResistancesAndImmunitiesDialog": {
           "Title": "Finestra Resistenze e Immunità",
@@ -2951,7 +2952,7 @@
         },
         "FilterOptions": {
           "Title": "Filtra Opzioni",
-          "Content": "Nota le opzioni di filtro. Queste opzioni vengono utilizzate per filtrare le voci. E sono disponibili anche in altre schede.<br /><br />Ogni scheda avrà filtri per i propri tipi di elementi specifici."
+          "Content": "Nota le opzioni di filtro. Queste opzioni vengono utilizzate per filtrare le voci. E sono disponibili anche in altre schede.<br><br>Ogni scheda avrà filtri per i propri tipi di elementi specifici."
         },
         "ItemsDetails": {
           "Title": "Dettagli e Opzioni Elementi",
