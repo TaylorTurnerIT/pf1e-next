@@ -802,7 +802,7 @@
         "Experience": {
           "DisableHint": "Disabilita le funzionalità di progressione dei Punti Esperienza, come barre dell'esperienza, rilevamento dell'aumento di livello, soglie PE, ecc.",
           "Track": {
-            "CustomUsage": "La formula dell'esperienza personalizzata è cumulativa. Ciò significa, ad esempio, che per imitare l'esperienza in stile PF2 dovresti semplicemente inserire <code>1000</code>, poiché ogni singolo livello richiede esattamente 1000 punti esperienza, mentre impostandolo su <code>@level * 1000</code> significherebbe che ogni singolo livello richiederebbe mille pe in più rispetto al livello precedente. Utilizza i normali dati di tiro del personaggio con l'aggiunta di <code>@level</code> per il livello corrente.",
+            "CustomUsage": "La formula dell'esperienza personalizzata è cumulativa. Ciò significa, ad esempio, che per imitare l'esperienza in stile PF2 dovresti semplicemente inserire <code>1000</code>, poiché ogni singolo livello richiede esattamente 1000 punti esperienza, mentre impostandolo su <code>@level * 1000</code> significherebbe che ogni singolo livello richiederebbe mille PE in più rispetto al livello precedente. Utilizza i normali dati di tiro del personaggio con l'aggiunta di <code>@level</code> per il livello da ottenere.",
             "Hint": "La velocità con cui i personaggi avanzano di livello",
             "Label": "Progressione Esperienza",
             "Options": {
@@ -869,7 +869,7 @@
           "Title": "Configurazione Salute",
           "Label": "Configura Salute",
           "Hint": "Configura il calcolo della salute per gli attori.",
-          "Reset": "Ripristina la configurazione di Salute ai valori predefiniti.",
+          "Reset": "Ripristina la configurazione di Salute ai valori predefiniti. Salva per confermare.",
           "TabBase": "Base",
           "TabVariant": "Regole Alternative",
           "Rate": "Rateo",
@@ -2844,11 +2844,11 @@
           "Title": "Scheda Talenti e Privilegi di Classe"
         },
         "HighlightStreetMagicianInCompendium": {
-          "Content": "Questo è uno dei PNG più completi del compendio.<br />Ha molte abilità e caratteristiche, oltre ad alcune capacità magiche e alcuni oggetti magici con script.",
+          "Content": "Questo è uno dei PNG più completi del compendio.<br>Ha molte abilità e caratteristiche, oltre ad alcune capacità magiche e alcuni oggetti magici con script.",
           "Title": "Mago di strada"
         },
         "GoToBasicMonsters": {
-          "Content": "Pathfinder 1e include alcuni mostri base pronti all'uso.<br />Ne useremo uno per rivedere la scheda e come è stata configurata.",
+          "Content": "Pathfinder 1e include alcuni mostri base pronti all'uso.<br >Ne useremo uno per rivedere la scheda e come è stata configurata.",
           "Title": "Mostri Base pronti all'uso"
         },
         "TooltipsWithDefinitions": {
@@ -2879,11 +2879,11 @@
         "Description": "Una rapida occhiata a come appare la scheda del personaggio in Pathfinder 1e per Foundry e dove si trova ogni cosa.",
         "HighlightSheet": {
           "Title": "La Scheda",
-          "Content": "Questa è la scheda del PNG.<br />A prima vista sembra complicato, ma lo capirai presto."
+          "Content": "Questa è la scheda del PNG.<br>A prima vista sembra complicata, ma la capirai presto."
         },
         "RollButtons": {
           "Title": "Pulsanti di Tiro",
-          "Content": "Tieni a mente le icone <i class='fas fa-dice-d20'></i> e <i class='fas fa-dice'></i>.<br />Sono sparse ovunque sul foglio e puoi cliccarci sopra per effettuare tiri salvezza, attacchi, visualizzare difese, ecc..."
+          "Content": "Tieni a mente le icone <i class='fas fa-dice-d20'></i> e <i class='fas fa-dice'></i>.<br>Sono sparse ovunque sul foglio e puoi cliccarci sopra per effettuare tiri salvezza, attacchi, visualizzare difese, ecc..."
         },
         "DetailsInSheet": {
           "Title": "Sezione Dettagli",
