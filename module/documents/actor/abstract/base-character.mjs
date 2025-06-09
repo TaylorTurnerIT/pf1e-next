@@ -759,7 +759,7 @@ export class BaseCharacterPF extends ActorPF {
             formula: enhACEffective + brokenAdjust,
             value: enhACEffective + brokenAdjust,
             target: armorTarget,
-            type: "enhancement",
+            type: "enh",
           },
           { parent: item }
         )

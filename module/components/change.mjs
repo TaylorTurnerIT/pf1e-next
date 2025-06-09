@@ -500,8 +500,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
             const existingInfoEntry = sInfo.find((infoEntry) => {
               const hasSameParent = infoEntry.change?.parent === this.parent;
               const isEnh =
-                (infoEntry.change?.type === "base" && this.type === "enhancement") ||
-                (infoEntry.change?.type === "enhancement" && this.type === "base");
+                (infoEntry.change?.type === "base" && this.type === "enh") ||
+                (infoEntry.change?.type === "enh" && this.type === "base");
               const hasSameTarget = infoEntry.change?.target === this.target;
               return hasSameParent && isEnh && hasSameTarget;
             });
