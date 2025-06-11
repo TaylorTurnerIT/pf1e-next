@@ -1,4 +1,14 @@
 /**
+ * PF1 Constant Values
+ *
+ * These are not intended to be modified.
+ *
+ * These are available via `pf1.const`.
+ *
+ * @module
+ */
+
+/**
  * Action type to change context mapping.
  *
  * @see {@link pf1.documents.item.ItemPF.prototype.getContextChanges}
@@ -29,7 +39,7 @@ export const messageVisibility = /** @type {const} */ ({
 /**
  * Movement speed keys
  */
-export const movementKeys = /** @type {const} */ (["land", "swim", "fly", "climb", "burrow"]);
+export const movementKeys = /** @type {const} */ (["land", "fly", "swim", "climb", "burrow"]);
 
 /**
  * Step distance in internal units (ft).

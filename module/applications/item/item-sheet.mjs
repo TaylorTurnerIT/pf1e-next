@@ -852,7 +852,7 @@ export class ItemSheetPF extends ItemSheet {
     if (item.type === "race") {
       // Speeds
       context.speeds = [];
-      for (const key of ["land", "fly", "swim", "climb", "burrow"]) {
+      for (const key of pf1.const.movementKeys) {
         const value = item.system.speeds?.[key] ?? 0;
         if (value == 0) continue;
         let descriptor;
