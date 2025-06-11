@@ -196,10 +196,17 @@
       {{! Spellcasting Configuration }}
       <h3 class="form-header">{{localize "PF1.SpellCasting"}}</h3>
 
+      {{#if @root.embedded}}
+      <p class="info">
+        <i class="fa-solid fa-circle-info" inert></i>
+        {{localize "PF1.SpellCastingEmbeddedClass"}}
+      </p>
+      {{/if}}
+
       <div class="form-group spellcasting-type">
         <label>{{localize "PF1.Type"}}</label>
         <div class="form-fields">
-          <select name="system.casting.type">
+          <select name="system.casting.type" {{disabled @root.embedded}}>
             <option value="">{{localize "PF1.None"}}</option>
             {{selectOptions casting.types selected=system.casting.type}}
           </select>
@@ -210,7 +217,7 @@
       <div class="form-group spellcasting-progression">
         <label>{{localize "PF1.Spellcasting.Progression.Label"}}</label>
         <div class="form-fields">
-          <select name="system.casting.progression">
+          <select name="system.casting.progression" {{disabled @root.embedded}}>
             <option value="">{{localize "PF1.None"}}</option>
             {{selectOptions casting.progression selected=system.casting.progression localize=true}}
           </select>
@@ -220,7 +227,7 @@
       <div class="form-group spellcasting-ability">
         <label>{{localize "PF1.SpellcastingAbility"}}</label>
         <div class="form-fields">
-          <select name="system.casting.ability">
+          <select name="system.casting.ability" {{disabled @root.embedded}}>
             {{selectOptions config.abilities selected=system.casting.ability}}
           </select>
         </div>
@@ -229,7 +236,7 @@
       <div class="form-group spellcasting-spells">
         <label>{{localize "PF1.Spellcasting.Type.Label"}}</label>
         <div class="form-fields">
-          <select name="system.casting.spells">
+          <select name="system.casting.spells" {{disabled @root.embedded}}>
             <option value="">{{localize "PF1.None"}}</option>
             {{selectOptions casting.spells selected=system.casting.spells}}
           </select>
@@ -239,20 +246,20 @@
       <div class="form-group spellcasting-domain">
         <label>{{localize "PF1.DomainSlotValue"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.casting.domain" value="{{system.casting.domain}}" min="0" step="1" placeholder="0">
+          <input type="number" name="system.casting.domain" value="{{system.casting.domain}}" min="0" step="1" placeholder="0" {{disabled @root.embedded}}>
         </div>
       </div>
 
       <div class="form-group spellcasting-offset">
         <label>{{localize "PF1.LevelOffset"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.casting.offset" value="{{system.casting.offset}}" step="1" placeholder="0">
+          <input type="number" name="system.casting.offset" value="{{system.casting.offset}}" step="1" placeholder="0" {{disabled @root.embedded}}>
         </div>
       </div>
 
       <div class="form-group spellcasting-cantrips">
         <label class="checkbox">
-          <input type="checkbox" name="system.casting.cantrips" {{checked system.casting.cantrips}}>
+          <input type="checkbox" name="system.casting.cantrips" {{checked system.casting.cantrips}} {{disabled @root.embedded}}>
           {{localize "PF1.HasCantrips"}}
         </label>
       </div>

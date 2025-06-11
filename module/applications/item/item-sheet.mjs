@@ -149,6 +149,7 @@ export class ItemSheetPF extends ItemSheet {
 
     const context = {
       cssClass: this.isEditable ? "editable" : "locked",
+      actor,
       item,
       document: item, // Reference used by unknown data
       data: item.toObject().system, // Raw saved system data
@@ -158,6 +159,7 @@ export class ItemSheetPF extends ItemSheet {
       rollData,
       config: pf1.config,
       owned: !!actor,
+      embedded: !!actor, // On actor
       owner: item.isOwner,
       editable: this.isEditable,
       isGM: game.user.isGM,

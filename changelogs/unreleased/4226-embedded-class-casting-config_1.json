@@ -1,0 +1,5 @@
+{
+  "message": "Class item sheet now has casting configuration disabled when embedded to avoid miscommunication of it doing anything.",
+  "type": "Changelog",
+  "issue": "4226"
+}

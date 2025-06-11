@@ -2142,6 +2142,7 @@
     "SpellSlotCost": "Spell Slot Cost",
     "CastsPerDayUsedFormula": "Casts Per Day Used Formula",
     "SpellCasting": "Spell Casting",
+    "SpellCastingEmbeddedClass": "Spell casting is configured in the spells tab when class has already been added to a character. This only covers initial setup when the class is added to a character.",
     "SpellcastingClass": "Spellcasting Class",
     "SpellcastingAbility": "Spellcasting Ability",
     "Usage": "Usage",
