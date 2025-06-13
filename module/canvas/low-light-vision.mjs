@@ -126,8 +126,13 @@ export const LLVMixin = (Base) =>
  * ```
  */
 export function reinitLightSources() {
-  for (const { object } of canvas.effects.lightSources) {
-    object.initializeLightSource?.();
+  // On strange occasions looping lightSources directly causes the loop to become infinite
+  // ... if this early array transformation is not done.
+  // For example if token with light source is given greater priority.
+  const lights = [...canvas.effects.lightSources];
+
+  for (const light of lights) {
+    light.object?.initializeLightSource?.();
   }
 }
 
