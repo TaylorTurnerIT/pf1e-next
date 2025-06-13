@@ -1529,7 +1529,7 @@ export class ActionUse {
    * - Does not account for critical feats.
    * - Does not account for size difference between target and attacker.
    *
-   * @param {D20RollPF} attack - Attack roll
+   * @param {pf1.dice.D20RollPF} attack - Attack roll
    * @returns {pf1.dice.RollPF} - Defense DC
    */
   getDefenseDC(attack) {
@@ -1539,7 +1539,7 @@ export class ActionUse {
 
   /**
    * @internal
-   * @param {D20RollPF} attack - Attack roll
+   * @param {pf1.dice.D20RollPF} attack - Attack roll
    * @returns {Array<string>} - DC parts
    */
   _getDefenseDCParts(attack) {

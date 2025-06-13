@@ -891,22 +891,29 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     let result = 10;
 
     // Get conditional save DC bonus
+    /** @type {number} */
     const dcBonus = rollData.dcBonus ?? 0;
 
     if (this.item.type === "spell") {
+      /** @type {object} */
       const spellbook = this.item.spellbook;
       if (spellbook) {
+        /** @type {string} */
         let formula = spellbook.baseDCFormula;
 
+        /** @type {object} - Item action "data" */
         const data = rollData.action;
         if (data.save.dc) formula += ` + ${data.save.dc}`;
 
+        /** @type {number} */
         const dcSchoolBonus = rollData.attributes.spells?.school?.[this.item.system.school]?.dc ?? 0;
+        /** @type {number} */
         const universalDCBonus = rollData.attributes?.spells?.school?.all?.dc ?? 0;
 
         return RollPF.safeRollSync(formula, rollData).total + dcBonus + dcSchoolBonus + universalDCBonus;
       } else {
         // Assume standard base formula for spells with minimum required abilty score
+        /** @type {number} */
         const level = this.item.system.level ?? 1;
         const minAbl = Math.floor(level / 2);
         return 10 + level + minAbl + dcBonus;
@@ -1063,6 +1070,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Determine size bonus
     if (this.hasAttack) {
+      /** @type {number} */
       const size = result.size || 4;
       result.sizeBonus = Object.values(this.isCombatManeuver ? pf1.config.sizeSpecialMods : pf1.config.sizeMods)[size];
     }
@@ -1087,6 +1095,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @internal
    */
   _prepareConditionals() {
+    /** @type {Collection<pf1.components.ItemConditional>} */
     const collection = this._conditionals;
     /** @type {Collection<pf1.components.ItemConditional>} */
     const prior = new Collection(collection.entries());
@@ -1115,6 +1124,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @returns {Promise<Item>} - Updated parent item document.
    */
   async delete() {
+    /** @type {Array<object>} - Array of raw action data */
     const actions = this.item.toObject().system.actions;
     actions.findSplice((a) => a._id == this.id);
 
@@ -1180,8 +1190,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Activation method
     if (this.activation) {
+      /** @type {object} - Activation data */
       const activation = this.activation;
       if (activation) {
+        /** @type {boolean} */
         const isUnchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
         const activationTypes = isUnchainedActionEconomy
           ? pf1.config.abilityActivationTypes_unchained
@@ -1190,6 +1202,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           ? pf1.config.abilityActivationTypesPlurals_unchained
           : pf1.config.abilityActivationTypesPlurals;
 
+        /** @type {string} */
         const activationType = activation.type || "nonaction";
         if (activation.type === "special") {
           labels.activation = activationTypes.special;
@@ -1285,6 +1298,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Difficulty Class
     if (this.hasSave) {
+      /** @type {number} */
       const totalDC = rollData.dc + (rollData.dcBonus ?? 0);
       labels.save = game.i18n.format("PF1.DCThreshold", { threshold: totalDC });
     }
@@ -1293,6 +1307,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (this.hasRange) {
       const rangeUnit = this.range.units;
       const rangeValue = this.range.value;
+      /** @type {string} */
       const rangeLabel = pf1.config.distanceUnits[rangeUnit];
       labels.range = rangeLabel;
       if (rangeUnit === "spec") {
@@ -1407,7 +1422,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       primary = options.primaryAttack;
     }
     const rollData = data ?? this.getRollData();
+    /** @type {object} - Item "data" */
     const itemData = rollData.item;
+    /** @type {object} - Action "data" */
     const actionData = rollData.action;
 
     const config = {};
@@ -1418,6 +1435,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     itemData.proficiencyPenalty = -4;
 
     // Determine ability score modifier
+    /** @type {string} */
     const abl = actionData.ability.attack;
 
     // Define Roll parts
@@ -1426,6 +1444,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Add size bonus
     if (rollData.sizeBonus !== 0) parts.push(`@sizeBonus[${game.i18n.localize("PF1.Size")}]`);
 
+    /** @type {object} - Ability "data" */
     const ability = rollData.abilities?.[abl];
     // Add ability modifier
     if (ability && ability?.mod !== 0) {
@@ -1585,7 +1604,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     primaryAttack = true,
   } = {}) {
     const rollData = data ?? this.getRollData();
+    /** @type {object} - Item "data" */
     const itemData = rollData.item;
+    /** @type {object} - Action "data" */
     const actionData = rollData.action;
 
     if (!this.hasDamage) {
@@ -1599,6 +1620,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (critical) rollData.critMult = actionData.ability.critMult;
     // Determine ability multiplier
     if (rollData.ablMult == null) {
+      /** @type {string} */
       const held = actionData?.held || itemData?.held || "1h";
       rollData.ablMult =
         actionData?.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
@@ -1676,15 +1698,19 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     });
 
     // Determine ability score modifier
+    /** @type {string} */
     const abl = actionData.ability.damage;
+    /** @type {object} - Ability "data" */
     const ability = rollData.abilities?.[abl];
     if (ability) {
       // Determine ability score bonus
+      /** @type {number} */
       const max = actionData.ability?.max ?? Infinity;
       if (ability.mod < 0) rollData.ablDamage = Math.min(max, ability.mod);
       else rollData.ablDamage = Math.floor(Math.min(max, ability.mod) * rollData.ablMult);
 
       // Determine ability score label
+      /** @type {string} */
       const ablLabel = pf1.config.abilities[abl];
 
       // Add ability score
@@ -1766,6 +1792,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         sort: 6_000,
         label: pf1.config.conditionalTargets.effect._label,
         choices: {},
+        /** @type {boolean} */
         get disabled() {
           return foundry.utils.isEmpty(this.choices);
         },
@@ -1775,6 +1802,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         sort: 7_000,
         label: pf1.config.conditionalTargets.misc._label,
         choices: {},
+        /** @type {boolean} */
         get disabled() {
           return foundry.utils.isEmpty(this.choices);
         },
@@ -1821,9 +1849,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     entry.choices ??= {};
 
+    /** @type {string} */
     const targetId = entry.id;
 
     // Add static targets
+    /** @type {object} */
     const subTargets = pf1.config.conditionalTargets[targetId];
     if (subTargets) {
       for (const [key, label] of Object.entries(subTargets)) {
@@ -1921,6 +1951,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
      */
     let unnamedAttack = 0;
     const unnamedAttackNames = new Set();
+    /**
+     * @param {string} name
+     * @param {string} template
+     * @returns {string}
+     */
     const getUniqueName = (name, template) => {
       if (template && template.indexOf("{0}") == -1) template = null;
       let label = name;
@@ -1937,7 +1972,13 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     rollData.attackCount = 0;
 
-    // Replace roll data that won't be available after
+    /**
+     * Replace roll data that won't be available after
+     *
+     * @param {string} formula
+     * @param {object} data
+     * @returns {string}
+     */
     const replaceSpecificRollData = (formula, data) => {
       return formula.replace(/@\w+\b/, (m) => {
         const p = m.slice(1);
@@ -1961,6 +2002,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Extra attacks
     if (full) {
       rollData.fullAttack = 1;
+      /** @type {boolean} */
       const unchainedEconomy = game.settings.get("pf1", "unchainedActionEconomy");
 
       let attackCount = 0;
@@ -1983,10 +2025,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
               formulaicAttack: i + 1, // Add and update attack counter
             };
 
+            /** @type {string} */
             let formula = bonusFormula;
             if (bonusToAll) formula += ` + ${bonusToAll}`;
             formula = replaceSpecificRollData(formula, _rollData);
 
+            /** @type {string} */
             const alabel = game.i18n.has(label) ? game.i18n.format(label, { 0: i + 1 }) : label?.replace("{0}", i + 1);
 
             attacks.push({
@@ -2060,6 +2104,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (bonuses) {
         const sources = this.item.getAttackSources(this.id, { rollData });
         totalBonus = sources.reduce((total, src) => {
+          /** @type {number|string}} */
           let value = src.value;
           if (typeof value === "string") {
             const roll = RollPF.safeRollSync(value, rollData, undefined, undefined, { minimize: true });

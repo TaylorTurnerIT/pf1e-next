@@ -7,10 +7,10 @@ export class ChatAttack {
   /** @type {pf1.actionUse.ActionUse} */
   actionUse;
 
-  /** @type {D20RollPF | null} */
+  /** @type {pf1.dice.D20RollPF | null} */
   attack = null;
   hasRange = false;
-  /** @type {D20RollPF | null} */
+  /** @type {pf1.dice.D20RollPF | null} */
   critConfirm = null;
 
   hasAttack = false;
@@ -22,17 +22,28 @@ export class ChatAttack {
   nonlethal = false;
   critDamage = new AttackDamage();
 
+  /** @type {AmmoUsage|null} */
   ammo = null;
 
   hasCards = false;
   cards = {};
 
+  /** @type {Array<ParsedContextNoteEntry>} */
   effectNotes = [];
   effectNotesHTML = "";
   notesOnly = true;
 
   targets = null;
 
+  /**
+   *
+   * @param {ItemAction} action
+   * @param {object} options
+   * @param {string} options.label
+   * @param {object} options.rollData
+   * @param {Token[]} options.targets
+   * @param {pf1.actionUse.ActionUse} options.actionUse
+   */
   constructor(action, { label = "", rollData = {}, targets = null, actionUse = null } = {}) {
     this.actionUse = actionUse;
     this.rollData = rollData;
@@ -47,6 +58,9 @@ export class ChatAttack {
     return this.action?.actor;
   }
 
+  /**
+   * @param {string} ammoId
+   */
   setAmmo(ammoId) {
     const ammoItem = this.actor.items.get(ammoId);
     if (!ammoItem) {
@@ -54,6 +68,7 @@ export class ChatAttack {
       return;
     }
 
+    /** @type {AmmoUsage} */
     this.ammo = {
       id: ammoId,
       img: ammoItem.img,
@@ -125,7 +140,6 @@ export class ChatAttack {
 
     const extraChanges = [];
 
-    /** @type {D20RollPF} */
     if (critical === true) {
       if (this.action.critConfirmBonus) {
         const critConfirm = this.action.critConfirmBonus;
@@ -257,6 +271,7 @@ export class ChatAttack {
   }
 
   async addEffectNotes({ rollData } = {}) {
+    /** @type {Array<ParsedContextNoteEntry>} */
     this.effectNotes = [];
 
     const item = this.action.item;
@@ -359,3 +374,17 @@ class AttackDamage {
     return Math.floor(this.total / 2);
   }
 }
+
+/**
+ * @typedef {object} AmmoUsage
+ * @property {string} id - Ammo ID
+ * @property {string} img - Item image
+ * @property {string} name - Item name
+ * @property {boolean} misfire - Was this a misfire?
+ */
+
+/**
+ * @typedef {object} ParsedContextNoteEntry
+ * @property {string} text - Enriched note text
+ * @property {string|undefined} source - Source label if any
+ */
