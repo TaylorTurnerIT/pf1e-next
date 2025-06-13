@@ -17,7 +17,9 @@ export class TokenHUDPF extends TokenHUD {
     const core = super._getStatusEffectChoices(),
       buffs = {};
 
-    const items = this.object.actor?.itemTypes.buff ?? [];
+    if (!this.actor) return core;
+
+    const items = this.actor.itemTypes.buff ?? [];
     for (const buff of items) {
       const id = `buff-${buff.id}`;
       buffs[id] = {
@@ -108,7 +110,9 @@ export class TokenHUDPF extends TokenHUD {
     const showReach = game.settings.get("pf1", "performance").reachLimit >= 10;
 
     const token = this.object;
-    const actor = token.actor;
+    /** @type {Actor} */
+    const actor = this.actor;
+    if (!actor) return;
 
     for (const el of html.querySelectorAll(".token-quick-action")) {
       el.addEventListener("click", (event) => {
