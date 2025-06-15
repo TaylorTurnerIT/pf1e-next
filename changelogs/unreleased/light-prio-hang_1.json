@@ -1,5 +1,0 @@
-{
-  "message": "Canvas could become unresponsive under certain circumstances, for example if light's priority was adjusted.",
-  "type": "Bug Fixes",
-  "issue": "4230"
-}

@@ -1,5 +1,0 @@
-{
-  "message": "Apply damage dialog now takes materials and enhancement bonus into account for penetrating resistances, including adamantine's effect on hardness.",
-  "type": "Changelog",
-  "issue": "4192"
-}

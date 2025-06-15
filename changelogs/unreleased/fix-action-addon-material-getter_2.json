@@ -1,5 +1,0 @@
-{
-  "message": "`ItemAction.addonMaterial` now correctly returns item addon material if there's no override.",
-  "type": "API",
-  "issue": ""
-}

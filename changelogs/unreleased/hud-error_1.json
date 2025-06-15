@@ -1,5 +1,0 @@
-{
-  "message": "TokenHUD could error under certain circumstances and cascade into other faults.",
-  "type": "Bug Fixes",
-  "issue": ""
-}

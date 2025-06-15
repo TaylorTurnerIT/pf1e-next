@@ -1,5 +1,53 @@
 # Changelog
 
+## 11.7 - 2025-6-15
+
+### Bug Fixes
+
+- Apply damage dialog pre-selected energy resistances in inverted manner. ([4177](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4177))
+- ER & DR applied to more damage than there was of valid type in apply damage dialog. ([4177](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4177))
+- Item summary could not be opened in container sheets without an owning actor.
+- Items could not be drag & dropped into secondary sheets.
+- Book source tooltip was rendered strangely on Foundry v13.
+- TokenHUD could error under certain circumstances and cascade into other faults.
+- Unidentified items incorrectly disclosed their max and current charges. ([4186](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4186))
+- Unidentified items had excess UI elements visible only relevant to identified items.
+- Worn armor incorrectly had its enhancement bonus in wrong type, causing some hard to spot issues.
+- FCB entries incorrectly claimed the roll data variables ended in `.value` ([4179](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4179))
+- Canvas could become unresponsive under certain circumstances, for example if light's priority was adjusted. ([4230](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4230))
+- Some trait selector choices, e.g. conditions in buffs, were not alphasorted. ([4199](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4199))
+- Added workaround to Foundry v13 issue with vision modes.
+
+### Changelog
+
+- Held option is now available in attack dialog regardless of power attack. ([4178](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4178))
+- Added curse effects to condition immunities. ([4196](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4196))
+- Added bonus damage/healing input field to apply damage dialog.
+- Added basic detection of magic weapons to apply damage dialog to penetrate DR/magic.
+- Containers are now more resistant to their contents becoming corrupt.
+- Apply damage dialog now takes materials and enhancement bonus into account for penetrating resistances, including adamantine's effect on hardness. ([4192](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4192))
+- Apply damage dialog now takes DR/magic into account with natural attacks. ([4191](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4191))
+- Apply damage dialog now displays tags signaling relevant additional details of the attack, such as magic and relevant materials.
+- Apply damage dialog now disables or hides ER, DR, DI and DV entries that are not relevant.
+- Apply damage dialog now accounts for damage immunities (mixed damage is ignored).
+- Improved item and action sheet input value presentation in many cases.
+
+### Compendium
+
+- Removed incorrect max dex value in _hard light shield_. ([4202](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4202))
+- Moved identified description to superficial details for armor and weapons. ([4209](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4209))
+- Updated some icons of common spells like _Blade Barrier_, _Prismatic Pattern_, or _Earthquake_.
+- Added missing base equipment types to buckler-typed shields, needed by proficiency matching and other features.
+- Corrected an invalid supplement link in _Ravener_ template. ([3407](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3407))
+- Added missing +4 Bonus in _Grab_ UMR ability and replaced second action with conditional modifer.
+
+### API
+
+- `ItemPhysicalPF#getValue()` now returns correct value with customized currency rates with `inLowestDenomination` option enabled. ([4206](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4206))
+- Broken, timeworn and depleted timeworn cost multipliers are now configurable in `pf1.config.costMultipliers`.
+- `ItemAction.addonMaterial` now correctly returns item addon material if there's no override.
+- ⚠️ Apply damage dialog partially refactored in breaking manner to account for bugs.
+
 ## 11.6 - 2025-5-18
 
 ### Bug Fixes

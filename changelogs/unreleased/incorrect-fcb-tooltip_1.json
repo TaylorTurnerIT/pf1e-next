@@ -1,5 +1,0 @@
-{
-  "message": "FCB entries incorrectly claimed the roll data variables ended in `.value`",
-  "type": "Bug Fixes",
-  "issue": "4179"
-}
