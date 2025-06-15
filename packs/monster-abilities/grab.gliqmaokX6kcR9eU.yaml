@@ -19,10 +19,8 @@ system:
       attackBonus: '4'
       conditionals:
         - _id: xpkYOhRPl29UbNEw
-          default: false
           modifiers:
             - _id: xh5Rza6h0vlSazk8
-              critical: normal
               formula: '-20'
               subTarget: allAttack
               target: attack
@@ -41,11 +39,8 @@ system:
       attackBonus: 4[UMR] + 5[Maintain]
       conditionals:
         - _id: xpkYOhRPl29UbNEw
-          default: false
           modifiers:
             - _id: xh5Rza6h0vlSazk8
-              critical: normal
-              damageType: []
               formula: '-20'
               subTarget: allAttack
               target: attack

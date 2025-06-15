@@ -12,7 +12,9 @@ system:
       target: nac
       type: untyped
     - _id: 4pmo4e35
-      formula: min(@attributes.speed.land.total, max(10, @attributes.speed.land.base - 10))
+      formula: >-
+        min(@attributes.speed.land.total, max(10, @attributes.speed.land.base -
+        10))
       operator: set
       target: landSpeed
       type: untyped
