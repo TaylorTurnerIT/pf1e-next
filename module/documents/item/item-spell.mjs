@@ -694,6 +694,7 @@ export class ItemSpellPF extends ItemPF {
     convertNotes(itemData.system, ["attackNotes", "effectNotes"]);
 
     // Set description
+    /** @type {ItemSpellPF} */
     const spell = new Item.implementation(origData);
     spell.reset();
     // TODO: Make range and duration appear as inline rolls that scale on item CL?
