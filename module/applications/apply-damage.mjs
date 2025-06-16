@@ -626,7 +626,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       res.types = [res.type0?.id, res.type1?.id].filter((t) => t);
       res.typeIds = new Set(res.types);
       res.visible = true; // Shown
-      res.enabled = true; // UNUSED; Available for toggling
+      //res.enabled = true; // UNUSED; Available for toggling
       res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
 
       for (const type of res.typeIds) this.resistanceIds.add(type);
@@ -753,16 +753,21 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _processImmunities(target) {
     const immunities = target.di;
 
+    let immunized = 0;
+
     for (const immunity of immunities) {
       if (!immunity.active) continue;
       for (const instance of target.instances) {
         // TODO: Mixed damage
         instance.immune = instance.typeIds.every((t) => t === immunity.id);
-        if (instance.immune) instance.total = 0;
+        if (instance.immune) {
+          immunized += instance.total;
+          instance.total = 0;
+        }
       }
     }
 
-    return 0;
+    return immunized;
   }
 
   /**
@@ -897,15 +902,18 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     target.reduction.total = 0;
 
     // Process immunities
-    const immunitized = this._processImmunities(target);
-    target.reduction.total += immunitized;
+    const immunized = this._processImmunities(target);
+    target.reduction.immunized = immunized;
+    target.reduction.total += immunized;
 
     // Apply physical reduction
     const physicalReduction = this._processReductions(target, target.instances, target.dr, true);
+    target.reduction.physical = physicalReduction;
     target.reduction.total += physicalReduction;
 
     // Apply energy reduction
     const energyReduction = this._processReductions(target, target.instances, target.eres, false);
+    target.reduction.energy = energyReduction;
     target.reduction.total += energyReduction;
 
     // Hardness
@@ -920,6 +928,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         if (hardness.available <= 0) break;
       }
 
+      target.reduction.hardness = hardness.reduced;
       target.reduction.total += hardness.reduced;
     }
 
@@ -936,7 +945,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         gr.reduced += this._applyReduction(target, instance, gr);
       }
 
+      target.reduction.general = gr.reduced;
+      target.reduction.individual = tr.reduced;
       target.reduction.total += tr.reduced + gr.reduced;
+    } else {
+      target.reduction.general = 0;
+      target.reduction.individual = 0;
     }
 
     // Calculate total remaining health adjust
@@ -977,12 +991,24 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     let value = Math.max(0, this.value);
     if (this.isHealing) value = -value; // Flip healing
 
+    // Add bonus to value
+    value += this.bonus || 0;
+
     const updated = [];
     try {
       const promises = [];
 
       for (const target of this.targets) {
         const applyDamageOpts = this._getTargetDamageOptions(target);
+        console.debug(
+          "PF1 | Applying",
+          value,
+          "damage with",
+          applyDamageOpts.reduction,
+          "reduction to",
+          target.actor.name,
+          `[${target.actor.uuid}]`
+        );
         const p = target.actor.applyDamage(value, applyDamageOpts);
 
         p.then((r) => (r ? updated.push(target.actor) : null));
