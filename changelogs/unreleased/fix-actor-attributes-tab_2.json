@@ -1,0 +1,5 @@
+{
+  "message": "Custom traits could render poorly on actor attributes tab if they contained certain words.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

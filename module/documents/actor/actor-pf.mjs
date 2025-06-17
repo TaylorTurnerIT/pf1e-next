@@ -3750,6 +3750,8 @@ export class ActorPF extends ActorBasePF {
   /**
    * Helper function for actor energy resistance and damage reduction feedback.
    *
+   * @todo
+   * - Provide more data with the return value
    * @protected
    * @param {"dr"|"eres"} resistanceType Value to check resistances for.
    * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.

@@ -328,8 +328,10 @@ export class ActorSheetPF extends ActorSheet {
     // Update traits
     this._prepareTraits(context.system.traits);
     context.labels.senses = this._prepareSenseLabels();
-    context.dr = this.actor.parseResistances("dr");
-    context.eres = this.actor.parseResistances("eres");
+    context.traits = {
+      dr: this.actor.parseResistances("dr"),
+      eres: this.actor.parseResistances("eres"),
+    };
 
     // Prepare owned items
     this._prepareItems(context);
@@ -635,7 +637,12 @@ export class ActorSheetPF extends ActorSheet {
       const values = trait.total;
 
       trait.selected = values.reduce((obj, t) => {
-        obj[t] = choices[t] || t;
+        obj[t] = {
+          // Label
+          label: choices[t] || t,
+          // Safe ID to use in CSS ID selector
+          cssId: pf1.utils.createTag(t, { allowUpperCase: true, camelCase: true }),
+        };
         return obj;
       }, {});
 
@@ -652,31 +659,49 @@ export class ActorSheetPF extends ActorSheet {
       switch (key) {
         case "ll":
           if (senses[key].enabled) {
-            result[key] = pf1.config.senses[key];
+            result[key] = {
+              label: pf1.config.senses[key],
+              cssId: key,
+            };
           }
           break;
 
         case "si":
         case "sid":
           if (senses[key]) {
-            result[key] = pf1.config.senses[key];
+            result[key] = {
+              label: pf1.config.senses[key],
+              cssId: key,
+            };
           }
           break;
 
         case "custom":
           if (value.length) {
-            value
+            const values = value
               .split(pf1.config.re.traitSeparator)
               .map((c) => c.trim())
-              .filter((c) => c)
-              .forEach((svalue, idx) => (result[`custom${idx + 1}`] = svalue));
+              .filter((c) => c);
+            let idx = 0;
+            for (const value of values) {
+              result[`custom${idx++}`] = {
+                label: value,
+                cssId: pf1.utils.createTag(value, { allowUpperCase: true, camelCase: true }),
+                custom: true,
+                cssClass: "custom",
+              };
+            }
           }
           break;
 
         default:
           if (value.total > 0) {
-            const converted = pf1.utils.convertDistance(value.total);
-            result[key] = `${pf1.config.senses[key]} ${converted[0]} ${converted[1]}`;
+            const [distance, units] = pf1.utils.convertDistance(value.total);
+            const range = game.i18n.format("PF1.RangeFormat", { distance, units: pf1.config.measureUnitsShort[units] });
+            result[key] = {
+              label: `${pf1.config.senses[key]} ${range}`, // TODO: i18n
+              cssId: key,
+            };
           }
           break;
       }
