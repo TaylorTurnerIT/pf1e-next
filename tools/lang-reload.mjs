@@ -1,4 +1,5 @@
 import path from "node:path/posix";
+import { normalizePath } from "vite";
 
 import { buildLanguageFiles, buildLanguageFile } from "./help-lang.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
@@ -56,6 +57,8 @@ export default function langReload() {
       const debouncedRebuild = {};
 
       const fileHandler = async (file) => {
+        file = normalizePath(file);
+
         /** @type {st1ring} */
         let language;
         if (file.endsWith(".md")) {

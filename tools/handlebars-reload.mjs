@@ -1,5 +1,6 @@
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
+import { normalizePath } from "vite";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 import { removePrefix } from "./foundry-config.mjs";
 
@@ -46,10 +47,7 @@ export default function handlebarsReload() {
       watcher = new Watcher("public", /\.hbs$/i, { signal: ac.signal });
 
       // Clean up base dir to determine file placement within Foundry
-      const foundryBaseDir = config.base
-        .split(path.sep)
-        .join(path.posix.sep)
-        .replace(/^\/+|\/+$/g, "");
+      const foundryBaseDir = normalizePath(config.base).replace(/^\/+|\/+$/g, "");
 
       /**
        * Handle an individual file change, triggering a hot reload within Foundry
@@ -70,7 +68,7 @@ export default function handlebarsReload() {
         logger.info(`Hot-reloading ${file} as ${foundryPath}`);
 
         // Also copy template to `dist` to persist the change
-        const distFile = path.join(config.build.outDir, filepathUrl);
+        const distFile = normalizePath(path.join(config.build.outDir, filepathUrl));
 
         for (let retry = 0; ; retry++) {
           try {

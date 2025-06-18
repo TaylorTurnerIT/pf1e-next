@@ -4,6 +4,7 @@
 
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
+import { normalizePath } from "vite";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 import { Watcher } from "./lib.mjs";
 
@@ -40,7 +41,7 @@ export default function syncStaticFiles() {
         const filepathUrl = file.replace(/public\//, "").replace(/^\/+|\/+$/g, "");
 
         // Copy to `dist` to persist the change
-        const distFile = path.join(config.build.outDir, filepathUrl);
+        const distFile = normalizePath(path.join(config.build.outDir, filepathUrl));
         await fsp.copyFile(file, distFile);
         logger.info(`Copied ${file} to ${distFile}`);
       };

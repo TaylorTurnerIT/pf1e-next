@@ -3,6 +3,7 @@ import fs from "node:fs";
 import url from "node:url";
 import path from "node:path/posix";
 import yargs from "yargs";
+import { normalizePath } from "vite";
 
 import { mkdir, readdir, readJSON } from "./lib.mjs";
 
@@ -80,7 +81,7 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
   const fileName = `${language}.json`;
 
   try {
-    const rawJson = await readJSON(path.join(langSource, fileName));
+    const rawJson = await readJSON(normalizePath(path.join(langSource, fileName)));
 
     let helpFiles;
     try {
@@ -89,7 +90,7 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
       files ??= [];
       helpFiles = files
         .filter((f) => f.endsWith(".md")) // Only MD
-        .map((f) => path.join(basePath, f)); // Include base path
+        .map((f) => normalizePath(path.join(basePath, f))); // Include base path
     } catch {
       helpFiles = [];
       //logger.info(`No help files for language "${language}"`);
@@ -122,7 +123,7 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
         });
     }
 
-    const filePath = path.join(langDist, fileName);
+    const filePath = normalizePath(path.join(langDist, fileName));
     logger.info(`Writing ${filePath}`);
     await fsp.writeFile(filePath, JSON.stringify(rawJson, null, 2));
     return { language, content: rawJson };

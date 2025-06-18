@@ -1,4 +1,5 @@
 import path from "node:path/posix";
+import { normalizePath } from "vite";
 
 import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
@@ -69,7 +70,7 @@ const config = defineConfig(({ command, mode }) => {
     },
     plugins: [
       tsconfigPaths({
-        root: path.resolve("."),
+        root: normalizePath(path.resolve(".")),
         projects: ["jsconfig.json"],
       }),
       forceMinifyEsm(),
@@ -77,7 +78,7 @@ const config = defineConfig(({ command, mode }) => {
         sourcemap: true,
         template: "treemap",
       }),
-      copy({ targets: [{ src: COPY_FILES, dest: path.resolve("dist") }], hook: "writeBundle" }),
+      copy({ targets: [{ src: COPY_FILES, dest: normalizePath(path.resolve("dist")) }], hook: "writeBundle" }),
       handlebarsReload(),
       langReload(),
       syncStaticFiles(),
