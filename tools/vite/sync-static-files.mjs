@@ -9,9 +9,34 @@ import { ViteLoggerPF } from "../vite-logger.mjs";
 import { Watcher } from "../lib.mjs";
 
 /** @type {Watcher} */
-let watcher;
+let watcher, logger;
 
 const ac = new AbortController();
+
+function startStaticFileWatcher(config) {
+  watcher = new Watcher("public", /(system|template)\.json$/i, { signal: ac.signal });
+
+  /**
+   * Handle an individual file changes and copy them if changed
+   *
+   * @param {string} file - The file that changed
+   * @returns {Promise<void>}
+   */
+  const fileHandler = async (file) => {
+    if (!file.endsWith("json")) return;
+
+    // Transform OS path into Foundry-suitable path
+    const filepathUrl = file.replace(/public\//, "").replace(/^\/+|\/+$/g, "");
+
+    // Copy to `dist` to persist the change
+    const distFile = normalizePath(path.join(config.build.outDir, filepathUrl));
+    await fsp.copyFile(file, distFile);
+    logger.info(`Copied ${file} to ${distFile}`);
+  };
+
+  watcher.on("change", fileHandler);
+  watcher.watch();
+}
 
 /**
  * A plugin that watches the `publicDir` for changes to system.json and other static files.
@@ -24,34 +49,20 @@ export default function syncStaticFiles() {
     apply: "serve",
 
     configResolved(config) {
-      const logger = new ViteLoggerPF(config.logger);
+      logger = new ViteLoggerPF(config.logger);
 
-      watcher = new Watcher("public", /(system|template)\.json$/i, { signal: ac.signal });
-
-      /**
-       * Handle an individual file changes and copy them if changed
-       *
-       * @param {string} file - The file that changed
-       * @returns {Promise<void>}
-       */
-      const fileHandler = async (file) => {
-        if (!file.endsWith("json")) return;
-
-        // Transform OS path into Foundry-suitable path
-        const filepathUrl = file.replace(/public\//, "").replace(/^\/+|\/+$/g, "");
-
-        // Copy to `dist` to persist the change
-        const distFile = normalizePath(path.join(config.build.outDir, filepathUrl));
-        await fsp.copyFile(file, distFile);
-        logger.info(`Copied ${file} to ${distFile}`);
-      };
-
-      watcher.on("change", fileHandler);
-      watcher.watch();
+      startStaticFileWatcher(config);
     },
 
-    async buildEnd() {
+    closeWatcher() {
       ac.abort();
+      watcher = null;
+    },
+
+    buildEnd() {
+      ac.abort();
+      logger = null;
+      watcher = null;
     },
   };
 }
