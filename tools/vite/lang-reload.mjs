@@ -1,10 +1,10 @@
 import path from "node:path/posix";
 import { normalizePath } from "vite";
 
-import { buildLanguageFiles, buildLanguageFile } from "./help-lang.mjs";
-import { ViteLoggerPF } from "./vite-logger.mjs";
+import { buildLanguageFiles, buildLanguageFile } from "../help-lang.mjs";
+import { ViteLoggerPF } from "../vite-logger.mjs";
 
-import { Watcher, debounce } from "./lib.mjs";
+import { Watcher, debounce } from "../lib.mjs";
 
 /** @type {import ("vite").ViteDevServer} */
 let server;

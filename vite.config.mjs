@@ -7,10 +7,10 @@ import { copy } from "@guanghechen/rollup-plugin-copy";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
-import handlebarsReload from "./tools/handlebars-reload.mjs";
-import langReload from "./tools/lang-reload.mjs";
-import forceMinifyEsm from "./tools/minify.mjs";
-import syncStaticFiles from "./tools/sync-static-files.mjs";
+import handlebarsReload from "./tools/vite/handlebars-reload.mjs";
+import langReload from "./tools/vite/lang-reload.mjs";
+import forceMinifyEsm from "./tools/vite/minify.mjs";
+import syncStaticFiles from "./tools/vite/sync-static-files.mjs";
 
 const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "help"];
 

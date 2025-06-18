@@ -5,8 +5,8 @@
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { normalizePath } from "vite";
-import { ViteLoggerPF } from "./vite-logger.mjs";
-import { Watcher } from "./lib.mjs";
+import { ViteLoggerPF } from "../vite-logger.mjs";
+import { Watcher } from "../lib.mjs";
 
 /** @type {Watcher} */
 let watcher;

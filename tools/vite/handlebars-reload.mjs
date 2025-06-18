@@ -1,10 +1,10 @@
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { normalizePath } from "vite";
-import { ViteLoggerPF } from "./vite-logger.mjs";
-import { removePrefix } from "./foundry-config.mjs";
+import { ViteLoggerPF } from "../vite-logger.mjs";
+import { removePrefix } from "../foundry-config.mjs";
 
-import { Watcher } from "./lib.mjs";
+import { Watcher } from "../lib.mjs";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
