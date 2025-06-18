@@ -34,14 +34,13 @@ export default function handlebarsReload() {
 
   return {
     name: "handlebars-hot-reload",
+    apply: "serve",
+
     configureServer(resolvedServer) {
       server = resolvedServer;
     },
 
     configResolved(config) {
-      // Don't do anything for full builds
-      if (config.command !== "serve") return;
-
       const logger = new ViteLoggerPF(config.logger);
 
       watcher = new Watcher("public", /\.hbs$/i, { signal: ac.signal });

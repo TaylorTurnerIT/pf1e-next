@@ -24,15 +24,14 @@ const ac = new AbortController();
 export default function langReload() {
   return {
     name: "lang-hot-reload",
+    apply: "serve",
+
     configureServer(resolvedServer) {
       server = resolvedServer;
     },
 
     async configResolved(config) {
       logger = new ViteLoggerPF(config.logger);
-
-      // Don't start up watchers if this is not serve mode
-      if (config.command !== "serve") return;
 
       // Set up watcher
       watcherJson = new Watcher("lang", /\.json$/i, { signal: ac.signal });

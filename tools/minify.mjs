@@ -15,6 +15,8 @@ import { minify } from "terser";
 export default function forceMinifyEsm() {
   return {
     name: "forceMinifyEsm",
+    apply: "build",
+
     renderChunk: {
       order: "post",
       async handler(code, chunk, outputOptions) {

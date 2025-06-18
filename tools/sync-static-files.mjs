@@ -20,11 +20,9 @@ const ac = new AbortController();
 export default function syncStaticFiles() {
   return {
     name: "sync-static-files",
+    apply: "serve",
 
     configResolved(config) {
-      // Don't do anything for full builds
-      if (config.command !== "serve") return;
-
       const logger = new ViteLoggerPF(config.logger);
 
       watcher = new Watcher("public", /(system|template)\.json$/i, { signal: ac.signal });
