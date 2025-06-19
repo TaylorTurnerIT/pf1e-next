@@ -2068,6 +2068,8 @@
     "CMDFFAbbr": "FF CMD",
     "CMD": "Combat Maneuver Defense",
     "Untrained": "Untrained",
+    "JoinAnd": "and",
+    "JoinOr": "or",
     "Range": "Range",
     "RangeFormat": "{distance} {units}",
     "MinRange": "Minimum Range",

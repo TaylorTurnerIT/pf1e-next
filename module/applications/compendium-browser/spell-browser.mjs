@@ -25,8 +25,44 @@ export class SpellBrowser extends CompendiumBrowser {
   static _mapEntry(entry, pack) {
     const result = super._mapEntry(entry, pack);
 
-    /** @type {number[]} */
-    const learnedAtLevels = Object.values(entry.system.learnedAt ?? {})
+    // BUG: This works extremely poorly if the compendium content is not translated fully.
+    const and = game.i18n.localize("PF1.JoinAnd");
+    const or = game.i18n.localize("PF1.JoinOr");
+    const seeText = game.i18n.localize("PF1.SeeText").toLocaleLowerCase();
+    const seeTextRe = new RegExp(`\\b${seeText}\\b`, "i");
+
+    const splitExp = new RegExp(`,|\\b${or}\\b|\\b${and}\\b`, "i");
+
+    const prepareTrait = (systemPath, configPath) => {
+      const entries = pf1.config[configPath];
+      const inverted = foundry.utils.invertObject(entries);
+
+      const values = (entry.system[systemPath] ?? [])
+        .flatMap((c) =>
+          c?.split(splitExp).map((type) => {
+            /** @type {string} */
+            const typeString = type.trim();
+            if (seeTextRe.test(typeString)) return seeText?.trim();
+            return typeString?.trim();
+          })
+        )
+        .filter((typeString) => typeString?.length)
+        .map((key) => {
+          if (key in entries) return key;
+          if (key in inverted) return inverted[key];
+          return key;
+        });
+
+      result.system[systemPath] = [...new Set(values)];
+    };
+
+    prepareTrait("descriptors", "spellDescriptors");
+    prepareTrait("subschool", "spellSubschools");
+
+    /** @type {Record<string, Record<string, number>>} */
+    const learnedAtData = entry.system.learnedAt ?? {};
+    const learnedAtLevels = Object.values(learnedAtData)
+
       .map((learnedAtSource) => Object.values(learnedAtSource))
       .flat();
     if (typeof entry.system.level === "number") learnedAtLevels.push(entry.system.level);
