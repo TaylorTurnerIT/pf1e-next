@@ -40,6 +40,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
 
   /**
    * Returns which keys to convert in distance or weight
+   *
+   * @todo Make this a set, senses don't do different types of units
    */
   static get convertKeys() {
     return {
@@ -49,6 +51,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
       bs: "distance",
       sc: "distance",
       tr: "distance",
+      ls: "distance",
     };
   }
 
