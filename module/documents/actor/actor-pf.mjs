@@ -2793,11 +2793,14 @@ export class ActorPF extends ActorBasePF {
     // Add parts
     const parts = [];
 
-    // Base parts
-    // Ability damage and penalty are not part of change system
+    // Ability damage and penalty
+    // HACK: They're not part of the change system properly and are already applied to the ability score,
+    // which causes problems here, so we add them only as notes.
     const details = this.getSourceDetails(`system.abilities.${skl.ability}.mod`);
     for (const { value, name } of details) {
-      parts.push(`${value}[${name}]`);
+      // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
+      //parts.push(`${value}[${name}]`);
+      notes.push({ text: `${value} ${name}` });
     }
 
     // Add Wound Thresholds info

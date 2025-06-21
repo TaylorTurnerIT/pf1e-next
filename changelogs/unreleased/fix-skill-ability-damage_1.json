@@ -1,0 +1,5 @@
+{
+  "message": "Ability damage and penalty were incorrectly applied twice to skill rolls.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
