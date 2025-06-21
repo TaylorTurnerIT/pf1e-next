@@ -432,7 +432,7 @@ export class ItemActionSheet extends FormApplication {
       case "pf1Conditional": {
         const conditional = dropData.data;
         // Check targets and other fields for valid values, reset if necessary
-        for (const modifier of conditional.modifiers) {
+        for (const modifier of conditional.modifiers ?? []) {
           if (!Object.keys(action.getConditionalTargets()).includes(modifier.target)) {
             delete modifier.target;
           }
