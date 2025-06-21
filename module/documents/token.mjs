@@ -176,7 +176,7 @@ export class TokenDocumentPF extends TokenDocument {
     const basicMode = { id: BASIC_MODE_ID, enabled: true, range: baseRange };
     this.detectionModes.push(basicMode);
     // Light perception
-    const lightPerception = { id: "lightPerception", enabled: true, range: null };
+    const lightPerception = { id: "lightPerception", enabled: true, range: Infinity };
     this.detectionModes.push(lightPerception);
 
     const senses = this.actor?.system?.traits?.senses ?? {};

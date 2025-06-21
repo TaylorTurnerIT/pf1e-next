@@ -1,0 +1,5 @@
+{
+  "message": "Toggling darkvision or similar did not take effect immediately without secondary token update (such as move).",
+  "type": "Bug Fixes",
+  "issue": ""
+}

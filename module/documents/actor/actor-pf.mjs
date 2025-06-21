@@ -2314,6 +2314,9 @@ export class ActorPF extends ActorBasePF {
     if (initializeVision) {
       for (const token of tokens) {
         token._syncSenses();
+
+        // The following ensures darkvision and similar change takes effect immediately instead of after token update (e.g. move)
+        token.object.initializeVisionSource();
       }
       visionUpdate.initializeVision = true;
 
