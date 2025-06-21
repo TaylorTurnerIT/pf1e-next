@@ -1,29 +1,19 @@
 export class PF1Tour extends Tour {
   /**
-   * An array of {@link Application}s that are currently open.
+   * {@link Application}s that are currently open.
+   *
    * This needs manual tracking from the classes that inherit from `PF1Tour` and
    * render the applications themselves.
    *
-   * @type {Array<Application>}
+   * @type {Map<Application|ApplicationV2>}
    */
-  apps = [];
+  apps = new Map();
 
   /**
    * @returns {TourStep} The previous step.
    */
   get previousStep() {
     return this.hasPrevious ? this.steps[this.stepIndex - 1] : undefined;
-  }
-
-  /**
-   * Gets the current sheet based on if it's displayed or not.
-   * WARNING: This won't work if the actor sheet is not displayed or there are multiple actor sheets open at once.
-   *
-   * @returns {pf1.applications.actor.ActorSheetPF | undefined} The current actor sheet if found.
-   */
-  get sheetInDisplay() {
-    // We need to Actor ID to find the sheet. The actor ID is in the ID of the sheet element but needs some formatting
-    return Object.values(ui.windows).find((app) => app instanceof ActorSheet);
   }
 
   /**
@@ -70,7 +60,7 @@ export class PF1Tour extends Tour {
     // Set current compendium
     await comp._render(true, { focus: true, ...options });
     // Add CompendiumBrowser to apps
-    this.apps.push(comp);
+    this.apps.set(comp.id, comp);
 
     return comp;
   }
@@ -90,13 +80,15 @@ export class PF1Tour extends Tour {
     /** @type {CompendiumCollection} */
     const comp = game.packs.get(compendium, { strict: true });
 
-    // Open compendium
-    const compApp = comp.apps.find((app) => app instanceof comp.applicationClass);
-    // Render and add to apps
-    await compApp._render(true, { focus: true, ...options });
-    // Add Compendium to apps
-    this.apps.push(compApp);
+    const app = comp.apps.find((app) => app instanceof comp.applicationClass);
 
+    if (game.release.generation >= 13) {
+      await app.render({ ...options, force: true });
+    } else {
+      await app._render(true, { focus: true, ...options });
+    }
+
+    this.apps.set(app.id, app);
     return comp;
   }
 
@@ -110,12 +102,15 @@ export class PF1Tour extends Tour {
    * @returns {Promise<void>}
    */
   async closeCompendium() {
-    const compApps = this.apps.filter(
-      (app) => app instanceof pf1.applications.compendiumBrowser.CompendiumBrowser || app instanceof Compendium
-    );
+    const compApps = this.apps
+      .values()
+      .filter(
+        (app) => app instanceof pf1.applications.compendiumBrowser.CompendiumBrowser || app instanceof Compendium
+      );
 
     for (const app of compApps) {
       this._debug(`Closing \`${app.constructor.name}\` ${app.id}`);
+      this.apps.delete(app.id);
       await app.close();
     }
   }
@@ -128,7 +123,7 @@ export class PF1Tour extends Tour {
    * @param {...any} args Extra arguments to pass to {@link console.info}.
    */
   _log(text, loglevel = "log", ...args) {
-    console[loglevel](`[Tour Step "%s.%s.%s"]: ${text}`, ...[this.namespace, this.id, this.currentStep?.id, ...args]);
+    console[loglevel](`PF1 | Tour | ${this.namespace}.${this.id}.${this.currentStep?.id} |`, text, ...args);
   }
 
   /**
@@ -195,14 +190,25 @@ export class PF1Tour extends Tour {
   }
 
   /** @override */
-  async _preStep() {
-    if (this.currentStep.sheetTab) {
-      this._debug(
-        `(${this._preStep.name}) Activating ${this.currentStep.sheetTab.tabName} (${this.currentStep.sheetTab.group}) tab`
-      );
-      this.sheetInDisplay?.activateTab(this.currentStep.sheetTab.tabName, { group: this.currentStep.sheetTab.group });
-    }
+  exit() {
+    this.closeApps();
+    return super.exit();
+  }
 
-    await super._preStep();
+  /** @override */
+  async complete() {
+    this.closeApps();
+    return super.complete();
+  }
+
+  /**
+   * Close any apps opened by this tour.
+   */
+  closeApps() {
+    const apps = [...this.apps.entries()];
+    for (const [appId, app] of apps) {
+      app.close();
+      this.apps.delete(appId);
+    }
   }
 }
