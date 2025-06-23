@@ -115,6 +115,25 @@ export class TokenDocumentPF extends TokenDocument {
   }
 
   /**
+   * Override to add in HP for vehicles.
+   *
+   * @override
+   */
+  static _getTrackedAttributesFromSchema(schema, path = []) {
+    const attr = super._getTrackedAttributesFromSchema(schema, path);
+
+    if (path[0] === "attributes") {
+      if (path.length === 2 && path[1] === "hp") {
+        // Add derived values
+        attr.value.push(["attributes", "hp", "value"], ["attributes", "hp", "max"]);
+        attr.bar.push(["attributes", "hp"]);
+      }
+    }
+
+    return attr;
+  }
+
+  /**
    * Hijack Token health bar rendering to include temporary and temp-max health in the bar display
    *
    * @override
