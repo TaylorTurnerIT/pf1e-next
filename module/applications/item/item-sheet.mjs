@@ -751,6 +751,7 @@ export class ItemSheetPF extends ItemSheet {
       const trait = foundry.utils.deepClone(system[traitKey]);
       context[traitKey] = trait;
 
+      // TODO: Alphasort
       trait.selected = {};
       for (const id of trait.standard) {
         trait.selected[id] = labels[id] || id;
@@ -848,10 +849,6 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare speeds
     if (item.type === "race") {
-      // Creature types
-      context.raceCreatureTypes = pf1.utils.naturalSort(system.creatureTypes?.names ?? []);
-      context.raceCreatureSubtypes = pf1.utils.naturalSort(system.creatureSubtypes?.names ?? []);
-
       // Speeds
       context.speeds = [];
       for (const key of ["land", "fly", "swim", "climb", "burrow"]) {

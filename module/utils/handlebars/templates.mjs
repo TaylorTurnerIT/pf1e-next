@@ -45,6 +45,7 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/items/parts/item-description.hbs",
   "systems/pf1/templates/items/parts/item-instructions.hbs",
   "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
+  "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
   "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
   "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
   "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
