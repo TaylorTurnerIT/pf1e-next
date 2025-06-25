@@ -1,19 +1,29 @@
 _id: mm6fqxrhis922pix
 _key: '!items!mm6fqxrhis922pix'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: NE0tEwSvcr71GnPC
-img: icons/magic/light/beam-rays-blue.webp
+img: icons/magic/acid/projectile-glowing-bubbles.webp
 name: Trial of Fire and Acid
 system:
   actions:
     - _id: b5mw081lhidjxps6
-      actionType: spellsave
+      ability:
+        attack: _default
+      actionType: msak
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
+          - formula: 1d6
+            types:
+              - fire
       duration:
         units: round
         value: '@cl'
@@ -25,6 +35,25 @@ system:
         type: fort
       target:
         value: creature touched
+      touch: true
+    - _id: KIWOgyzWpdPAuMZx
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
+          - formula: 1d6
+            types:
+              - fire
+      name: Continuous Damage
+      save:
+        description: Fortitude half
+        type: fort
   components:
     somatic: true
     verbal: true

@@ -1,7 +1,7 @@
 _id: sm4amtotmwcrnixf
 _key: '!items!sm4amtotmwcrnixf'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Scourge of the Horsemen
@@ -15,12 +15,20 @@ system:
           cost: 2
           type: action
       area: 30-ft. burst
+      damage:
+        parts:
+          - formula: (min(20, @cl))d6
+            types:
+              - acid
       duration:
         units: inst
       measureTemplate:
         size: '30'
         type: circle
       name: Use
+      notes:
+        effect:
+          - '[[1d4]] negative levels'
       range:
         units: medium
       save:

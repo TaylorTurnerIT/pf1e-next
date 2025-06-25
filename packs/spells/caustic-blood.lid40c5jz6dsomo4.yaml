@@ -1,9 +1,9 @@
 _id: lid40c5jz6dsomo4
 _key: '!items!lid40c5jz6dsomo4'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/magic/acid/dissolve-drip-droplet-smoke.webp
 name: Caustic Blood
 system:
   actions:
@@ -25,6 +25,44 @@ system:
         type: ref
       target:
         value: you
+    - _id: 3b6svYesOVNBkiX7
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (@cl)d6
+            types:
+              - acid
+      duration:
+        units: inst
+      measureTemplate:
+        color: '#3ccc28'
+        size: '10'
+        type: ray
+      name: Damage
+      save:
+        description: Reflex half
+        type: ref
+    - _id: S22iGm8LdCVkw6Vt
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (mins(7, @cl / 2))d6
+            types:
+              - acid
+      duration:
+        units: inst
+      name: Followup Damage
+      save:
+        description: Reflex negates
+        type: ref
   components:
     material: true
     somatic: true

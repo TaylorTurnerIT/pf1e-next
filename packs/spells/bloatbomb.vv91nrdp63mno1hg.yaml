@@ -1,9 +1,9 @@
 _id: vv91nrdp63mno1hg
 _key: '!items!vv91nrdp63mno1hg'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: 9hBqwSiT8GIHl0Ht
-img: icons/magic/death/undead-skeleton-worn-blue.webp
+img: icons/magic/acid/orb-bubble-smoke-drip.webp
 name: Bloatbomb
 system:
   actions:
@@ -25,6 +25,30 @@ system:
         type: ref
       target:
         value: living creature touched
+    - _id: Gfur8i4o0gPFcFdp
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - acid
+      duration:
+        units: minute
+        value: '@cl'
+      measureTemplate:
+        color: '#28cc51'
+        size: '10'
+        type: circle
+      name: Explosion
+      save:
+        description: Reflex halfes
+        type: ref
+      uses:
+        autoDeductChargesCost: '0'
   components:
     somatic: true
     verbal: true

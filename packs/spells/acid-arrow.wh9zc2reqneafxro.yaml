@@ -1,7 +1,7 @@
 _id: wh9zc2reqneafxro
 _key: '!items!wh9zc2reqneafxro'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/acid/projectile-needles-salvo-green.webp
 name: Acid Arrow
@@ -22,16 +22,29 @@ system:
             types:
               - acid
       duration:
-        units: spec
-        value: 1 round + 1 round/3 levels
+        units: round
+        value: 1 + min(6, floor(@cl / 3))
       effect: one arrow of acid
       name: Use
-      notes:
-        effect:
-          - Lasts [[min(6, floor(@cl / 3))]] Rounds
       range:
         units: long
       touch: true
+    - _id: tQNYgyH1Gejkbdi6
+      activation:
+        type: nonaction
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 2d4
+            types:
+              - acid
+      duration:
+        units: inst
+      name: Continuous Damage
+      uses:
+        autoDeductChargesCost: '0'
   components:
     focus: true
     material: true

@@ -1,9 +1,9 @@
 _id: stvj5zjdllpeed22
 _key: '!items!stvj5zjdllpeed22'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: Ix6Dc5gXEobiIHKD
-img: icons/magic/control/silhouette-hold-beam-blue.webp
+img: icons/creatures/slimes/bubbling-purple.webp
 name: Conjure Black Pudding
 system:
   actions:

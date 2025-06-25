@@ -1,7 +1,7 @@
 _id: ky8n4yzn6kc2cume
 _key: '!items!ky8n4yzn6kc2cume'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Acid Fog
@@ -28,6 +28,25 @@ system:
       name: Use
       range:
         units: medium
+    - _id: YpuQZrbI5FsKkuXj
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - acid
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Continious Damage
+      uses:
+        autoDeductChargesCost: '0'
   components:
     material: true
     somatic: true

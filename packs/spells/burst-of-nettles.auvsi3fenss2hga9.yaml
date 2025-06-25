@@ -1,9 +1,9 @@
 _id: auvsi3fenss2hga9
 _key: '!items!auvsi3fenss2hga9'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: Ix6Dc5gXEobiIHKD
-img: icons/magic/control/silhouette-hold-beam-blue.webp
+img: icons/magic/acid/projectile-needles-salvo-green.webp
 name: Burst of Nettles
 system:
   actions:
@@ -15,9 +15,16 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius burst
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - acid
+              - areaOfEffect
       duration:
         units: inst
       measureTemplate:
+        color: '#38da0b'
         size: '10'
         type: circle
       name: Use
@@ -26,6 +33,19 @@ system:
       save:
         description: Reflex half
         type: ref
+    - _id: xhtUzlJiwPqzmgxu
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
+      name: Followup Damage
+      uses:
+        autoDeductChargesCost: '0'
   components:
     somatic: true
     verbal: true

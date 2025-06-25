@@ -1,9 +1,9 @@
 _id: mqrflbi6p6cltdze
 _key: '!items!mqrflbi6p6cltdze'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: Ix6Dc5gXEobiIHKD
-img: icons/magic/control/silhouette-hold-beam-blue.webp
+img: icons/magic/acid/projectile-beams-salvo-green.webp
 name: Caustic Eruption
 system:
   actions:

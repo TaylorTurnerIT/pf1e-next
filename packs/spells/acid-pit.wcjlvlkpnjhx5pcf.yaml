@@ -1,7 +1,7 @@
 _id: wcjlvlkpnjhx5pcf
 _key: '!items!wcjlvlkpnjhx5pcf'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/acid/dissolve-bone-white.webp
 name: Acid Pit
@@ -14,6 +14,11 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: (min(10, floor(@cl / 2)))d6
+            types:
+              - untyped
       duration:
         units: spec
         value: 1 round + 1 round/level
@@ -28,6 +33,25 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
+    - _id: qs9wLFVYKgbsJ7lx
+      activation:
+        type: nonaction
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - acid
+      duration:
+        units: inst
+      name: Continuous Damage
+      save:
+        description: Reflex negates; see text
+        type: ref
+      uses:
+        autoDeductChargesCost: '0'
   components:
     focus: true
     material: true

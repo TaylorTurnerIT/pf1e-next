@@ -1,9 +1,9 @@
 _id: 0mcuy3vl4h0alub4
 _key: '!items!0mcuy3vl4h0alub4'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: 4NHp2XrrZ02oHYog
-img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
+img: icons/magic/defensive/shield-barrier-glowing-triangle-green.webp
 name: Caustic Safeguard
 system:
   actions:
