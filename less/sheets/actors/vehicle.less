@@ -67,7 +67,7 @@
       .driving {
         display: flex;
         flex-flow: row wrap;
-        gap: 1px 3px;
+        gap: 2px 3px;
 
         h3 {
           flex: 1 100%;
@@ -84,7 +84,7 @@
 
       .driver {
         padding-bottom: 2px;
-        gap: 1px 5px;
+        gap: 0.5rem;
       }
 
       .driver-info {
@@ -104,9 +104,6 @@
       }
 
       .driver-skill {
-        padding-left: 5px;
-        padding-right: 5px;
-
         select {
           text-align: center;
         }
@@ -120,6 +117,31 @@
 
         h3 {
           flex: 1 100%;
+        }
+
+        > .info-box {
+          flex: 2;
+
+          &.driving-space {
+            flex: 3;
+          }
+
+          &.decks {
+            flex: 1;
+          }
+        }
+      }
+
+      .driving-info {
+        > .info-box {
+          flex: 2;
+
+          &.propulsion {
+            flex: 4;
+          }
+          &.forward-facing {
+            flex: 3;
+          }
         }
       }
 
