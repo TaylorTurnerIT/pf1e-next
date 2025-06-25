@@ -57,6 +57,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       system: this.actor.system,
       limited: this.document.limited,
       editable: this.isEditable,
+      rollData: this.actor.getRollData(),
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
