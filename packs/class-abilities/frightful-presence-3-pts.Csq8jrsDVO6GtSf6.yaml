@@ -1,11 +1,39 @@
 _id: Csq8jrsDVO6GtSf6
 _key: '!items!Csq8jrsDVO6GtSf6'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Frightful Presence (3 pts)
 system:
   abilityType: ex
+  actions:
+    - _id: baTwlfWkrFNBcfMc
+      actionType: save
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: round
+        value: 3d6
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use
+      notes:
+        effect:
+          - >-
+            No effect on opponents with more HD than the eidolon
+            ([[@attributes.hd.total]])
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: opponents within range
   associations:
     classes:
       - Eidolon
