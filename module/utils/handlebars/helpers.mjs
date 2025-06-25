@@ -50,7 +50,7 @@ export function actionRange(action, rollData) {
 
   [rng, unit] = pf1.utils.simplifyRange(rng, unit);
 
-  return `${rng} ${pf1.config.measureUnitsShort[unit] || unit}`;
+  return game.i18n.format("PF1.RangeFormat", { distance: rng, units: pf1.config.measureUnitsShort[unit] || unit });
 }
 
 /**
