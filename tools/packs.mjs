@@ -188,7 +188,18 @@ async function extractPacks(packNames = [], options = {}) {
       return {
         task: async (_, task) => {
           task.title = `Extracting ${packDir.name}`;
-          const packResult = await extractPack(packDir.name, options);
+
+          let packResult;
+          try {
+            packResult = await extractPack(packDir.name, options);
+          } catch (err) {
+            // Pack is already opened by another process (e.g. Foundry)
+            if (err.code === "LEVEL_ITERATOR_NOT_OPEN") {
+              throw new Error(`Access denied to ${packDir.name}`, { cause: err });
+            }
+            throw err;
+          }
+
           const yellowSign = pc.yellow("\u26a0");
           const redSign = pc.red("\u26a0");
           const notifications = [];
@@ -229,7 +240,9 @@ async function extractPacks(packNames = [], options = {}) {
         },
       };
     }),
-    { concurrent: true }
+    // Exit on error is set to false to avoid number of lines doubling
+    // Collect errors is set to false to save resources on things that aren't handled
+    { concurrent: true, exitOnError: false, collectErrors: false }
   );
   return tasks.run();
 }
