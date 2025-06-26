@@ -1,0 +1,5 @@
+{
+  "message": "Vehicle acceleration and speeds are now constrained to valid values.",
+  "type": "Changelog",
+  "issue": ""
+}

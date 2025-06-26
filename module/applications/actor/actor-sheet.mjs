@@ -2408,10 +2408,12 @@ export class ActorSheetPF extends ActorSheet {
     // Replace span element with an input (text) element
     const newEl = document.createElement("INPUT");
     newEl.type = "text";
-    if (el.dataset?.dtype) {
-      newEl.dataset.dtype = el.dataset.dtype;
-      if (isNumber) newEl.size = 12; // HTML defaults to 20
+    // Copy data props
+    for (const [key, value] of Object.entries(el.dataset)) {
+      newEl.dataset[key] = value;
     }
+
+    if (isNumber) newEl.size = 12; // HTML defaults to 20
 
     const noCap = el.classList.contains("no-value-cap");
     const name = el.getAttribute("name"); // span has no .name attribute even if name="" is used
@@ -2737,7 +2739,7 @@ export class ActorSheetPF extends ActorSheet {
 
     // Adjust value if needed
     const name = el.getAttribute("name"); // .name is not available on non-inputs
-    if (name.match(/^system\.abilities\.([a-zA-Z0-9]+)\.value$/)) {
+    if (name?.match(/^system\.abilities\.([a-zA-Z0-9]+)\.value$/)) {
       if (Number.isNaN(parseInt(value))) value = null;
       else value = parseInt(value);
     }
@@ -2756,14 +2758,22 @@ export class ActorSheetPF extends ActorSheet {
       }
       updateData = { [name]: value };
     }
+    // Values that depend on transformations
+    else if (el.dataset.for) {
+      // TODO: Use el.dataset.type to apply transformations here and check for changed values with those
+      updateData = { [el.dataset.for]: value };
+    }
 
     // Update on lose focus
     if (event.originalEvent instanceof MouseEvent) {
+      // When is this ever used?
       el.addEventListener("pointerleave", async (event) => this._updateObject(event, this._getSubmitData(updateData)), {
         once: true,
       });
     } else {
-      this._updateObject(event, this._getSubmitData(updateData));
+      const rv = await this._updateObject(event, this._getSubmitData(updateData));
+      // No update, restore old element
+      if (!rv && oldEl) el.parentElement.replaceChild(oldEl, el);
     }
   }
 

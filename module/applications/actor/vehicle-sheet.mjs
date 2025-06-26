@@ -66,6 +66,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       },
       isLootSheet: true, // inventory include unwanted data otherwise,
       fields: this.actor.system.schema.fields,
+      settings: {
+        isMetricDistance: pf1.utils.getDistanceSystem() === "metric",
+      },
     };
 
     context.vehicleSizes = Object.fromEntries(
