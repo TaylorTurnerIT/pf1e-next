@@ -4085,7 +4085,12 @@ export class ActorPF extends ActorBasePF {
 
     // Dialog skipped
     if (pf1.skipConfirmPrompt ? options.forceDialog : !options.forceDialog) {
-      const promises = options.targets.map((t) => t.applyDamage(value, options));
+      const promises = options.targets.map((t) => {
+        const tOptions = foundry.utils.deepClone(options);
+        // Copy instances so modifying them doesn't alter instances on other targets
+        tOptions.instances = tOptions.instances?.map((i) => new pf1.models.action.DamagePartModel(i.toObject()));
+        return t.applyDamage(value, tOptions);
+      });
       return Promise.all(promises);
     }
 

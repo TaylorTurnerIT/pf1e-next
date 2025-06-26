@@ -145,12 +145,25 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     super(options);
 
+    this.extraOptions = {
+      action: options.action,
+      attackIndex: options.attackIndex,
+      reference: options.reference,
+      event: options.event,
+      message: options.message,
+      element: options.element,
+      interactive: true,
+      dialog: true,
+    };
+
     this.damageOptions = {
       asNonlethal: options.asNonlethal ?? false,
       asWounds: options.asWounds ?? false,
       critMult: options.critMult ?? 0,
       dualHeal: options.dualHeal ?? game.settings.get("pf1", "dualHeal"),
     };
+
+    // TODO: Preserve arbitrary options
 
     Object.defineProperties(this, {
       resolve: {
@@ -1019,6 +1032,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       const targetCount = await Promise.all(promises).then((res) => res.filter((r) => !!r).length);
 
       value = Math.abs(value);
+
       if (this.isHealing)
         ui.notifications.info(game.i18n.format("PF1.Application.Damage.ApplyHeal", { targets: targetCount }));
       else ui.notifications.info(game.i18n.format("PF1.Application.Damage.ApplyDamage", { targets: targetCount }));
@@ -1040,15 +1054,19 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {object} - Options
    */
   _getTargetDamageOptions(target) {
-    const options = pf1.utils.deepClone({
+    const options = {
       ...this.damageOptions, // Spread damage options in, allowing modules to extend the options and slip in extra data
+      ...this.extraOptions, // Additional options that might otherwise be lost
       reduction: target.reduction.total || 0,
       ratio: target.ratio ?? 1,
-      event: this.options.event,
-      message: this.options.message,
-      element: this.options.element,
-      instances: this.instances,
-    });
+      instances: target.instances.map((i) => {
+        const ins = new pf1.models.action.DamagePartModel(pf1.utils.deepClone(i));
+        for (const k of Object.keys(i)) {
+          ins[k] = i[k];
+        }
+        return ins;
+      }),
+    };
 
     Hooks.callAll("pf1ApplyDamageTargetOptions", this, target, options);
 

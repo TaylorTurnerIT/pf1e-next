@@ -454,19 +454,23 @@ export async function onButton(cm, event) {
       const item = cm.itemSource;
       const action = cm.actionSource;
 
-      pf1.documents.actor.ActorPF.applyDamage(value, {
+      /** @type {ApplyDamageOptions} */
+      const applyDamageOptions = {
         asNonlethal,
         event,
         element: button,
         message: cm,
         item,
         action,
+        attackIndex,
         reference: cm.uuid,
         isCritical,
         critMult: isCritical ? (cm.system.config.critMult ?? 0) : 0,
         instances,
         interactive: true,
-      });
+      };
+
+      pf1.documents.actor.ActorPF.applyDamage(value, applyDamageOptions);
       button.disabled = false;
       break;
     }

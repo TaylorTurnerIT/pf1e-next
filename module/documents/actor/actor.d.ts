@@ -165,89 +165,87 @@ interface ParsedResistanceEntry {
   custom?: boolean;
 }
 
-declare module "./actor-pf.mjs" {
-  interface TargetedApplyDamageOptions {
-    /**
-     * @defaultValue false
-     */
-    forceDialog?: boolean;
-    /**
-     * Value to reduce the damage or healing by after ratio has been applied.
-     */
-    reduction?: number;
-    /**
-     * @deprecated - Use reduction instead.
-     */
-    reductionDefault?: number;
-    /**
-     * @defaultValue false
-     */
-    asNonlethal?: boolean;
-    /**
-     * Targets to apply damage to.
-     *
-     * Has only meaning on the static function.
-     */
-    targets: Array<Token | Actor>;
-    /**
-     * Critical multiplier as needed for Wounds & Vigor variant health rule.
-     *
-     * Set to 0 for non-critical hits.
-     *
-     * @defaultValue 0
-     */
-    critMult?: number;
-    /**
-     * Apply damage to wounds directly instead of vigor, as needed for Wounds & Vigor variant health rule.
-     *
-     * @defaultValue false
-     */
-    asWounds?: boolean;
-    /**
-     * Triggering event, if any.
-     */
-    event?: Event;
-    /**
-     * Chat message reference if any.
-     *
-     * This is to help modules overriding this function, the system does not use it.
-     */
-    element?: Element;
-    /**
-     * Chat message reference if any.
-     *
-     * This is to help modules overriding this function, the system does not use it.
-     */
-    message?: ChatMessage;
-    /**
-     * General reference to what triggered this.
-     *
-     * Value is expected to be an UUID.
-     */
-    reference?: string;
-    /**
-     * Individual instances of damage.
-     *
-     * This is not processed currently by the system, though does affect apply damage dialog presentation.
-     */
-    instances?: Array<DamageInstance>;
-    /**
-     * Is this dual dealing? If enabled, healing affects both normal health and nonlethal as magical healing should.
-     *
-     * @defaultValue false
-     */
-    dualHeal?: boolean;
-  }
+interface TargetedApplyDamageOptions {
+  /**
+   * @defaultValue false
+   */
+  forceDialog?: boolean;
+  /**
+   * Value to reduce the damage or healing by after ratio has been applied.
+   */
+  reduction?: number;
+  /**
+   * @deprecated - Use reduction instead.
+   */
+  reductionDefault?: number;
+  /**
+   * @defaultValue false
+   */
+  asNonlethal?: boolean;
+  /**
+   * Targets to apply damage to.
+   *
+   * Has only meaning on the static function.
+   */
+  targets: Array<Token | Actor>;
+  /**
+   * Critical multiplier as needed for Wounds & Vigor variant health rule.
+   *
+   * Set to 0 for non-critical hits.
+   *
+   * @defaultValue 0
+   */
+  critMult?: number;
+  /**
+   * Apply damage to wounds directly instead of vigor, as needed for Wounds & Vigor variant health rule.
+   *
+   * @defaultValue false
+   */
+  asWounds?: boolean;
+  /**
+   * Triggering event, if any.
+   */
+  event?: Event;
+  /**
+   * Chat message reference if any.
+   *
+   * This is to help modules overriding this function, the system does not use it.
+   */
+  element?: Element;
+  /**
+   * Chat message reference if any.
+   *
+   * This is to help modules overriding this function, the system does not use it.
+   */
+  message?: ChatMessage;
+  /**
+   * General reference to what triggered this.
+   *
+   * Value is expected to be an UUID.
+   */
+  reference?: string;
+  /**
+   * Individual instances of damage.
+   *
+   * This is not processed currently by the system, though does affect apply damage dialog presentation.
+   */
+  instances?: Array<DamageInstance>;
+  /**
+   * Is this dual dealing? If enabled, healing affects both normal health and nonlethal as magical healing should.
+   *
+   * @defaultValue false
+   */
+  dualHeal?: boolean;
+}
 
-  interface ApplyDamageOptions
-    extends Omit<TargetedApplyDamageOptions, "targets", "reduction", "reductionDefault", "forceDialog"> {
-    /**
-     * Ratio
-     *
-     * Multiplier on the healing/damage value.
-     *
-     * @defaultValue 1
-     */
-    ratio?: number;
-  }
+interface ApplyDamageOptions
+  extends Omit<TargetedApplyDamageOptions, "targets", "reduction", "reductionDefault", "forceDialog"> {
+  /**
+   * Ratio
+   *
+   * Multiplier on the healing/damage value.
+   *
+   * @defaultValue 1
+   */
+  ratio?: number;
 }
