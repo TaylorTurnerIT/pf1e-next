@@ -1,9 +1,9 @@
 _id: 5if5rln4qlsccrbn
 _key: '!items!5if5rln4qlsccrbn'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 folder: NE0tEwSvcr71GnPC
-img: icons/magic/light/beam-rays-blue.webp
+img: systems/pf1/icons/skills/ice_15.jpg
 name: Shout, Greater
 system:
   actions:
@@ -31,7 +31,7 @@ system:
         value: '60'
       save:
         description: Fortitude partial or Reflex negates (object); see text
-        type: ref
+        type: fort
     - _id: pUjVh1fUYtjPaZF3
       actionType: spellsave
       activation:
