@@ -3875,9 +3875,11 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Wrapper for the static function, taking this actor as the only target.
+   * Apply damage or healing to actor.
    *
-   * @see {@link ActorPF.applyDamage}
+   * Does not handle ER/DR or anything else special.
+   *
+   * @see {@link ActorPF.applyDamage} - For more general use.
    *
    * @example
    * Cause 10 damage
@@ -3893,19 +3895,30 @@ export class ActorPF extends ActorBasePF {
    * await actor.applyDamage(3, { asWounds: true });
    * ```
    *
+   * @hooks
+   * - `pf1ApplyDamage`
+   *
    * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
    * @param {ApplyDamageOptions} [options] Additional options. This object will be transformed in-place as the damage application is processed.
    * @returns {Promise<Actor|false>} - Updated actor or false.
    */
-  async applyDamage(value, options = {}) {
-    const {
-      asWounds = false,
-      asNonlethal = false,
-      critMult,
-      dualHeal = game.settings.get("pf1", "dualHeal"),
-      reduction = 0,
-      ratio = 1,
-    } = options;
+  async applyDamage(value = 0, options = {}) {
+    options = { ...options, value };
+
+    // Apply defaults
+    options.asWounds ??= false;
+    options.asNonlethal ??= false;
+    options.dualHeal ??= game.settings.get("pf1", "dualHeal");
+    options.reduction ??= 0;
+    options.ratio ??= 1;
+
+    // Call hook
+    Hooks.callAll("pf1ApplyDamage", this, options);
+
+    // Re-establish value in case the hooks modified it
+    value = options.value;
+
+    const { asWounds, asNonlethal, critMult, dualHeal, reduction, ratio } = options;
     const isHealing = value < 0;
 
     // Apply ratio and reduction

@@ -1,0 +1,5 @@
+{
+  "message": "Added `pf1ApplyDamage` and `pf1ApplyDamageTargetOptions` hooks.",
+  "type": "API",
+  "issue": "4250"
+}

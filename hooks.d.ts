@@ -209,6 +209,30 @@ declare global {
         itemUpdates: Record<string, unknown>[]
       ) => void;
 
+      /**
+       * Pre-apply damage
+       *
+       * A hook fired just before apply damage starts processing the provided information.
+       *
+       * @remarks
+       * - The damage value is passed as part of the options (which preferably remains unmodified by handlers)
+       */
+      pf1ApplyDamage: (actor: ActorPF, options: ApplyDamageOptions) => void;
+
+      /**
+       * Per-target options from apply damage dialog to be passed to {@link ActorPF#applyDamage} fucntion.
+       *
+       * Called just before the apply damage dialog passes
+       *
+       * @remarks
+       * - Only actor part of the target object is guaranteed to be there.
+       */
+      pf1ApplyDamageTargetOptions: (
+        app: pf1.applications.ApplyDamage,
+        target: object,
+        options: ApplyDamageOptions
+      ) => void;
+
       // ------------------------- //
       //        Actor Rolls        //
       // ------------------------  //
@@ -749,6 +773,9 @@ export declare const pf1PrepareBaseActorData: Hooks.StaticCallbacks["pf1PrepareB
 export declare const pf1PrepareDerivedActorData: Hooks.StaticCallbacks["pf1PrepareDerivedActorData"];
 export declare const pf1PreActorRest: Hooks.StaticCallbacks["pf1PreActorRest"];
 export declare const pf1ActorRest: Hooks.StaticCallbacks["pf1ActorRest"];
+
+export declare const pf1ApplyDamage: Hooks.StaticCallbacks["pf1ApplyDamage"];
+export declare const pf1ApplyDamageTargetOptions: Hooks.StaticCallbacks["pf1ApplyDamageTargetOptions"];
 
 // Actor Rolls
 export declare const pf1PreActorRollSkill: Hooks.StaticCallbacks["pf1PreActorRollSkill"];
