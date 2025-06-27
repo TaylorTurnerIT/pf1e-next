@@ -30,7 +30,6 @@
     },
     {
       "id": "tooltips-with-definitions",
-      "selector": ".sheet.pf1",
       "title": "PF1.Tours.ActorSheet.TooltipsWithDefinitions.Title",
       "content": "PF1.Tours.ActorSheet.TooltipsWithDefinitions.Content"
     },
@@ -46,7 +45,6 @@
     },
     {
       "id": "other-common-buttons",
-      "selector": ".sheet.pf1",
       "title": "PF1.Tours.ActorSheet.OtherCommonButtons.Title",
       "content": "PF1.Tours.ActorSheet.OtherCommonButtons.Content"
     },
