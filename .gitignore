@@ -28,3 +28,6 @@ foundryconfig.json
 # Potential Foundry symlink and related TS config
 foundry
 tsconfig.json
+
+# Potential other package managers
+bun.lock
