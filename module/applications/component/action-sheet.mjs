@@ -747,7 +747,8 @@ export class ItemActionSheet extends FormApplication {
     delete this.item.apps[this.appId];
     delete this.action.apps[this.appId];
 
-    if (this.action._sheet === this) this.action._sheet = null;
+    // TODO: Add timer to free the sheet from the action?
+    // WeakRef usage already in place in action datamodel may be sufficient
 
     if (options.force && this._state <= Application.RENDER_STATES.NONE) return; // HACK: already closed, would error without
 

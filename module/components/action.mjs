@@ -66,13 +66,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         writable: false,
         enumerable: false,
       },
-      // Sheet cache
-      _sheet: {
-        value: null,
-        writable: true,
-        enumerable: false,
-      },
-      // Conditionals collection cache to avoid conflicts with stored array
+      // using #private for this causes datamodel initialization failures
       _conditionals: {
         value: new Collection(),
         writable: false,
@@ -1099,27 +1093,32 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @internal
    */
   _prepareConditionals() {
-    /** @type {Collection<pf1.components.ItemConditional>} */
-    const collection = this._conditionals;
-    /** @type {Collection<pf1.components.ItemConditional>} */
-    const prior = new Collection(collection.entries());
-    collection.clear(); // TODO: Remove specific entries after the loop instead of full clear here
+    const conditionals = this._conditionals;
 
+    const excess = new Set(conditionals.keys());
     for (const condData of this._source.conditionals) {
       /** @type {pf1.components.ItemConditional} */
-      let conditional;
-      if (prior && prior.has(condData._id)) {
-        conditional = prior.get(condData._id);
+      let conditional = conditionals.get(condData._id);
+      if (conditional) {
         conditional.replaceSource(condData);
       } else {
         conditional = new pf1.components.ItemConditional(condData, { parent: this, strict: false });
+        conditionals.set(conditional.id, conditional);
       }
 
-      collection.set(conditional.id, conditional);
+      excess.delete(conditional.id);
     }
 
+    // Remove no longer valid conditionals
+    for (const id of excess) {
+      conditionals.delete(id);
+    }
+
+    excess.clear();
+
+    // Replace conditionals with collection
     /** @type {Collection<pf1.components.ItemConditional>} */
-    this.conditionals = collection;
+    this.conditionals = conditionals;
   }
 
   /**
@@ -2307,6 +2306,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.nonlethal) delete data.nonlethal;
   }
 
+  /** @type {WeakRef<pf1.applications.component.ItemActionSheet>} */
+  #sheet;
+
   /**
    * Current sheet.
    *
@@ -2316,8 +2318,21 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {pf1.applications.component.ItemActionSheet}
    */
   get sheet() {
-    this._sheet ??= new pf1.applications.component.ItemActionSheet(this);
-    return this._sheet;
+    let sheet = this.#sheet?.deref();
+    if (!sheet) {
+      // Make sure .apps doesn't have lingering old instance to re-use
+      sheet = Object.values(this.apps).find(
+        (app) => app instanceof pf1.applications.component.ItemActionSheet && app.object === this
+      );
+      // Otherwise initialize new sheet
+      sheet ??= new pf1.applications.component.ItemActionSheet(this);
+
+      // Store weak reference so it can be garbage collected if unused
+      this.#sheet = new WeakRef(sheet);
+
+      // TODO: Add a timer to free the sheet from memory after being unused?
+    }
+    return sheet;
   }
 
   /**
