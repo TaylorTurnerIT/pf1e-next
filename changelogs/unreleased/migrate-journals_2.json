@@ -1,0 +1,5 @@
+{
+  "message": "Module migration now does minimal processing to journal compendiums.",
+  "type": "API",
+  "issue": ""
+}

@@ -472,7 +472,11 @@ export async function migrateCompendiums(
     tracker?.startEntry(pack);
 
     try {
-      await migrateCompendium(pack, { unlock, fast, server, noHooks: true, tracker });
+      const done = await migrateCompendium(pack, { unlock, fast, server, noHooks: true, tracker });
+      if (done === false) {
+        tracker?.ignoreEntry(pack);
+        continue;
+      }
     } catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection} | Error\n`, err);
       tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
@@ -581,10 +585,16 @@ export async function migrateCompendium(
     if (!pack) throw new Error(`Compendium "${pack}" not found.`);
   }
 
-  if (pack.locked && !unlock) return;
+  if (pack.locked && !unlock) {
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Locked; Ignoring.`);
+    return false;
+  }
 
   const docType = pack.metadata.type;
-  if (!["Actor", "Item", "Scene", "RollTable", "Macro"].includes(docType)) return;
+  if (!["Actor", "Item", "Scene", "RollTable", "Macro", "JournalEntry"].includes(docType)) {
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Unsupported document type: ${docType}; Ignoring.`);
+    return false;
+  }
 
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "pack", collection: pack });
 
