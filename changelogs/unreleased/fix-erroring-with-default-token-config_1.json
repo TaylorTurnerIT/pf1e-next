@@ -1,0 +1,5 @@
+{
+  "message": "Opening default token config would cause a harmless error on Foundry v12.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

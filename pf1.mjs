@@ -767,6 +767,7 @@ Hooks.on(
     let token = app.document ?? app.object;
     // Prototype token
     if (token instanceof Actor) token = token.prototypeToken;
+    if (!token?.id) return; // Default Token Config
 
     const flags = token.flags?.pf1 ?? {};
 
