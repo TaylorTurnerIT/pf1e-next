@@ -1,7 +1,7 @@
 _id: ic1tUgzcKHMyBiOr
 _key: '!items!ic1tUgzcKHMyBiOr'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 img: icons/weapons/thrown/bomb-detonator.webp
 name: Remote Bomb
 system:
