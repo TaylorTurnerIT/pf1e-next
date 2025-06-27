@@ -1,7 +1,7 @@
 _id: GUN1ISsoORAqxNOM
 _key: '!items!GUN1ISsoORAqxNOM'
 _stats:
-  coreVersion: '12.331'
+  coreVersion: '12.343'
 img: systems/pf1/icons/skills/yellow_40.jpg
 name: Improved Ki Throw
 system:
