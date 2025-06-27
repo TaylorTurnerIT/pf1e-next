@@ -86,13 +86,13 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     switch (target) {
       case "world":
         this.migrating.world = true;
-        await pf1.migrations.migrateWorld({ unlock, fast, dialog: { top } });
+        await pf1.migrations.migrateWorld({ unlock, fast, server: !fast, dialog: { top } });
         this.migrating.world = false;
         break;
 
       case "modules":
         this.migrating.modules = true;
-        await pf1.migrations.migrateModules({ unlock, fast, dialog: { top } });
+        await pf1.migrations.migrateModules({ unlock, fast, server: !fast, dialog: { top } });
         this.migrating.modules = false;
         break;
 

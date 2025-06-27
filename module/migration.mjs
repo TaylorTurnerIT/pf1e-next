@@ -144,9 +144,17 @@ function conformTypeUpdate(updateData, original) {
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog={}] - Progress dialog options. Set to falsy to disable the dialog.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
+ * @param {boolean} [options.server=false] - Perform server-side migration of packs.
  * @returns {Promise<void>} - A Promise which resolves once the migration is completed
  */
-export async function migrateWorld({ unlock = false, fast = true, systemPacks = false, state, dialog = {} } = {}) {
+export async function migrateWorld({
+  unlock = false,
+  fast = true,
+  server = false,
+  systemPacks = false,
+  state,
+  dialog = {},
+} = {}) {
   const isGM = game.user.isGM;
 
   if (systemPacks) {
@@ -221,7 +229,7 @@ export async function migrateWorld({ unlock = false, fast = true, systemPacks = 
       return ["Actor", "Item", "Scene"].includes(p.metadata.type);
     });
 
-    packMigration = migrateCompendiums(packs, { unlock, fast, state, noHooks: true });
+    packMigration = migrateCompendiums(packs, { unlock, fast, server, state, noHooks: true });
   }
 
   // Migrate Unlinked Actors
@@ -422,6 +430,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  * @param {boolean} [options.unlock=false] - If false, locked compendiums are ignored.
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
+ * @param {boolean} [options.server=false] - Perform server-side migration
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog=null] - Display migration dialog. Falsy disables.
  * @returns {Promise<void>} - Promise that resolves once all migrations are complete.
@@ -429,7 +438,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  */
 export async function migrateCompendiums(
   packs = null,
-  { unlock = false, fast = true, state, noHooks = false, dialog = null } = {}
+  { unlock = false, fast = true, state, server = false, noHooks = false, dialog = null } = {}
 ) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "packs", packs: foundry.utils.deepClone(packs) });
 
@@ -455,6 +464,7 @@ export async function migrateCompendiums(
 
   for (const pack of packs) {
     if (!unlock && pack.locked) {
+      console.debug("PF1 | Migration |", pack.name, "| Ignored!");
       tracker?.ignoreEntry(pack);
       continue;
     }
@@ -462,7 +472,7 @@ export async function migrateCompendiums(
     tracker?.startEntry(pack);
 
     try {
-      await migrateCompendium(pack, { unlock, fast, noHooks: true, tracker });
+      await migrateCompendium(pack, { unlock, fast, server, noHooks: true, tracker });
     } catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection} | Error\n`, err);
       tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
@@ -535,12 +545,12 @@ export async function migrateModules({ unlock = true, server = true, fast = true
   state.fast = fast;
 
   state.start();
-  console.debug("PF1 | Migration | Module migration starting...");
+  console.debug("PF1 | Migration | Module pack migration starting...");
 
   const packs = game.packs.filter((p) => p.metadata.packageType === "module");
   await migrateCompendiums(packs, { unlock, fast, server, state, noHooks: true });
 
-  console.debug("PF1 | Migration | Module migration complete!");
+  console.debug("PF1 | Migration | Module pack migration complete!");
   state.finish();
 
   Hooks.callAll("pf1MigrationFinished", { scope: "modules" });
@@ -590,6 +600,8 @@ export async function migrateCompendium(
     await pack.migrate();
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
     ui.notifications.clear(); // Do aggressive clearing
+  } else {
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Skipped server-side migration`);
   }
 
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Fetching ${pack.index.size} document(s)`);

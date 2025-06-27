@@ -1,0 +1,5 @@
+{
+  "message": "Server-side migration is now correctly performed for modules when server option is enabled (default true) with `migrateModules()`",
+  "type": "API",
+  "issue": ""
+}
