@@ -1,0 +1,5 @@
+{
+  "message": "Combat handling could error if combat was created with no combatants.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

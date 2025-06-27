@@ -372,7 +372,7 @@ export class CombatPF extends Combat {
    */
   async _processEndTurn({ turn, round } = {}, context = {}) {
     const previous = this.turns.at(turn);
-    const actor = previous.actor;
+    const actor = previous?.actor;
     if (!actor) return;
 
     const owner = actor.activeOwner;
