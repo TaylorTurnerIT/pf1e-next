@@ -123,6 +123,7 @@ export class ItemActionSheet extends FormApplication {
     if (action.hasRange) {
       context.canInputRange = ["ft", "mi", "spec"].includes(action.range.units);
       context.canInputMinRange = ["ft", "mi", "spec"].includes(action.range.minUnits);
+      context.isRangeFormula = ["ft", "mi"].includes(action.range.units);
     }
 
     context.canInputDuration = !["", "turn", "inst", "perm", "seeText"].includes(action.duration?.units || "");

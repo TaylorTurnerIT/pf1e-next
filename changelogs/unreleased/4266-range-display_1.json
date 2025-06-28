@@ -1,0 +1,5 @@
+{
+  "message": "Special range was incorrectly treated as a formula when it was simply free text.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

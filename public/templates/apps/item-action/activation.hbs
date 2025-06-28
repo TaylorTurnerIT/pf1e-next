@@ -36,7 +36,7 @@
 <div class="form-group input-select">
   <label>{{localize "PF1.Range"}}</label>
   <div class="form-fields">
-    {{#if canInputRange}}<input class="formula" type="text" name="range.value" value="{{action.range.value}}" placeholder="{{#unless isSpell}}{{localize "PF1.Formula"}}{{/unless}}">{{/if}}
+    {{#if canInputRange}}<input class="{{#if isRangeFormula}}formula{{/if}}" type="text" name="range.value" value="{{action.range.value}}" {{#if isRangeFormula}}placeholder="{{localize "PF1.Formula"}}"{{/if}}>{{/if}}
     <select name="range.units">
       {{selectOptions @root.choices.distanceUnits selected=action.range.units blank=(localize "PF1.None")}}
     </select>
