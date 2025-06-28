@@ -168,8 +168,10 @@ export function simplifyRange(range, type = "ft") {
       if (range < 0.8) return [Math.floor(range * 1_000), "m"];
       break;
     case "m":
-      if (range % 1_000 === 0) return [Math.floor(range / 1000), "km"];
-      if (range > 800) return [limitPrecision(range / 1000, 2), "km"];
+      if (range > 0) {
+        if (range % 1_000 === 0) return [Math.floor(range / 1000), "km"];
+        if (range > 800) return [limitPrecision(range / 1000, 2), "km"];
+      }
       break;
     case "mi":
       if (range < 0.3) return [Math.floor(range * 5_280), "ft"];
