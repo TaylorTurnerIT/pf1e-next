@@ -92,7 +92,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * @type {Set<string>}
    */
-  materials;
+  materials = new Set();
 
   /**
    * All resistances that exist.
@@ -377,7 +377,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Merge damage instances of same type.
    */
   _prepareInstances() {
-    const instances = this.options.instances;
+    const instances = this.options.instances ?? [];
+
+    // Add a fake damage instance if no instances are present.
+    // Mostly to make it clear the damage is being treated as untyped.
+    if (instances.length === 0 && this.options.value > 0) {
+      const part = new pf1.models.action.DamagePartModel({ types: ["untyped"] });
+      part.value = this.options.value || 0;
+      instances.push(part);
+    }
 
     for (let i = 1; i < instances.length; i++) {
       const cur = instances[i];
@@ -439,7 +447,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Handle materials
-    const materials = new Set();
+    const materials = this.materials;
     // Base material
     const material = pf1.registry.materials.get(action?.normalMaterial);
     if (material) {
@@ -475,15 +483,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Record it all
-    Object.defineProperties(this, {
-      isMagic: {
-        value: hasEnhancement || (isNatural && hasDRMagic),
-        writable: true,
-      },
-      materials: {
-        value: materials,
-      },
-    });
+    this.isMagic = hasEnhancement || (isNatural && hasDRMagic);
   }
 
   _prepareTargets() {
