@@ -140,7 +140,7 @@ export class CombatPF extends Combat {
 
       // Create base chat card data
       let chatData = {
-        speaker: ChatMessage.implementation.getSpeakerActor({
+        speaker: ChatMessage.implementation.getSpeaker({
           actor: combatant.actor,
           token: combatant.token,
           alias: combatant.name, // Combatant name can differ from token name, so alias is needed here
