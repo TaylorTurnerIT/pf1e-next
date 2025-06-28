@@ -1312,17 +1312,22 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       labels.range = rangeLabel;
       if (rangeUnit === "spec") {
         labels.range = rangeValue || labels.range;
-      } else if (["personal", "touch", "melee", "reach"].includes(rangeUnit)) {
+      } else if (["personal", "touch", "melee", "reach", "unlimited", "seeText"].includes(rangeUnit)) {
         // Display as is
       } else {
         const range = this.getRange({ type: "single", rollData });
-        if (range > 0) {
-          const usystem = pf1.utils.getDistanceSystem();
-          const rangeUnit = usystem === "metric" ? "m" : "ft";
-          const lrange = new Intl.NumberFormat(undefined).format(range);
-          labels.range = `${lrange} ${rangeUnit}`;
+        // Ranges with explicit formulas
+        if (["ft", "mi"].includes(rangeUnit)) {
+          const isMetric = pf1.utils.getDistanceSystem() === "metric";
+          // getRange() gives only feet or meters
+          const [d, u] = pf1.utils.simplifyRange(range, isMetric ? "m" : "ft");
+          labels.range = game.i18n.format("PF1.RangeFormat", {
+            distance: new Intl.NumberFormat(undefined).format(d),
+            units: pf1.config.measureUnitsShort[u],
+          });
         }
-        if (["close", "medium", "long"].includes(rangeUnit)) {
+        // Spell ranges
+        else if (["close", "medium", "long"].includes(rangeUnit)) {
           labels.range += ` (${rangeLabel})`;
         }
       }

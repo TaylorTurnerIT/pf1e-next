@@ -1,0 +1,5 @@
+{
+  "message": "Range display for spells could sometimes display odd results.",
+  "type": "Bug Fixes",
+  "issue": "4266"
+}
