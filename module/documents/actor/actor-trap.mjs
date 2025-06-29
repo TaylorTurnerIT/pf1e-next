@@ -193,4 +193,13 @@ export class ActorTrapPF extends ActorPF {
   getMovement(type) {
     return { speed: 0, run: false, step: false };
   }
+
+  /**
+   * Traps don't heal by resting.
+   *
+   * @override
+   */
+  _restingHeal() {
+    return {};
+  }
 }

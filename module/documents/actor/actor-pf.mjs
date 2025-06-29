@@ -5117,6 +5117,10 @@ export class ActorPF extends ActorBasePF {
   /**
    * Handler for character healing during rest.
    *
+   * @see {@link https://www.aonprd.com/Rules.aspx?ID=170 Core p. 191 - Injury and Death > Healing}
+   * @see {@link https://www.aonprd.com/Skills.aspx?ItemName=Heal Core p. 98 - Heal Skill}
+   * @see {@link https://www.aonprd.com/Rules.aspx?ID=1277 Ultimate Campaign p. 86 - Downtime Activities > Rest}
+   *
    * @protected
    * @param {object} options Resting options.
    * @returns {object} Update data object
@@ -5134,9 +5138,11 @@ export class ActorPF extends ActorBasePF {
     const hd = actorData.attributes.hd.total;
 
     // Base healing
+    // Full night's rest (8 hours)
+    // Time is not actually checked as there are items and abilities that can alter it.
     const heal = {
       hp: hd,
-      abl: 1,
+      abl: 1, // 1 per day
       nonlethal: hours * hd,
       vigor: vigor?.max ?? 0,
       wounds: wounds?.max > 0 ? 1 : 0,
@@ -5146,15 +5152,19 @@ export class ActorPF extends ActorBasePF {
 
     // Full day of resting
     if (hours >= 24) {
-      heal.hp += 1;
-      heal.wounds += Math.floor(hd / 2);
-      heal.abl += 1;
+      heal.hp *= 2; // Doubled
+      heal.wounds = Math.max(1, Math.floor(hd / 2)); // not additive, replaces 1 with half HD. Min 1 despite the rules not saying so, to not have longer resting impede healing.
+      heal.abl = 2; // 2 per day
     }
+    // TODO: Multiple days of resting
+    // How to do partial day plus multiple?
+
     // Long term care
+    // Double healing for everything
     if (longTermCare === true) {
       heal.hp *= 2;
-      heal.abl *= 2;
       heal.wounds *= 2;
+      heal.abl *= 2;
     }
 
     updateData["system.attributes.hp.value"] = Math.min(hp.value + heal.hp, hp.max);
@@ -5183,6 +5193,13 @@ export class ActorPF extends ActorBasePF {
    * ```js
    * await actor.performRest();
    * ```
+   *
+   * @remarks
+   * - Calls {@link _restingHeal}, {@link resetSpellbookUsage} and {@link rechargeItems} to perform actual modifications functions.
+   *
+   * @hooks
+   * - `pf1PreActorRest` - Called just before committing changes.
+   * - `pf1ActorRest` - Called after the changes have been committed.
    *
    * @see {@link hookEvents!pf1PreActorRest pf1PreActorRest hook}
    * @see {@link hookEvents!pf1ActorRest pf1ActorRest hook}

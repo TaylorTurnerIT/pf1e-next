@@ -571,4 +571,13 @@ export class ActorVehiclePF extends ActorPF {
       step: false,
     };
   }
+
+  /**
+   * Vehicles don't heal by resting.
+   *
+   * @override
+   */
+  _restingHeal() {
+    return {};
+  }
 }
