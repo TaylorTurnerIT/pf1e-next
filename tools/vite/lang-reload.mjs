@@ -68,21 +68,26 @@ function startLanguageWatcher() {
  * @returns {import("vite").Plugin}
  */
 export default function langReload() {
+  let viteConfig;
+
   return {
     name: "lang-hot-reload",
-    apply: "serve",
 
     configureServer(resolvedServer) {
       server = resolvedServer;
     },
 
     async configResolved(config) {
+      viteConfig = config;
       logger = new ViteLoggerPF(config.logger);
     },
 
     async buildStart() {
       // Trigger a build of language files when building the system
       await buildLanguageFiles({ logger });
+
+      // Don't start up watchers if this is not serve mode
+      if (viteConfig.command !== "serve") return;
 
       startLanguageWatcher();
     },
