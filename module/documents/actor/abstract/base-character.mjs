@@ -447,6 +447,7 @@ export class BaseCharacterPF extends ActorPF {
         }
       }
 
+      // Add ability modifier
       if (skill.ability) {
         changes.push(
           new pf1.components.ItemChange({
@@ -458,18 +459,19 @@ export class BaseCharacterPF extends ActorPF {
             priority: -10, // Stat buffing items don't work correctly without this
           })
         );
+      }
 
-        if (skill.acp) {
-          changes.push(
-            new pf1.components.ItemChange({
-              formula: "-@attributes.acp.skill",
-              target: `skill.~${target}`,
-              type: "untyped",
-              operator: "add",
-              flavor: game.i18n.localize("PF1.ACPLong"),
-            })
-          );
-        }
+      // Add Armor Check Penalty
+      if (skill.acp) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: "-@attributes.acp.skill",
+            target: `skill.~${target}`,
+            type: "untyped",
+            operator: "add",
+            flavor: game.i18n.localize("PF1.ACPLong"),
+          })
+        );
       }
     };
 
