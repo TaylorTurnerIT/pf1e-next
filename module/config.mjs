@@ -839,6 +839,7 @@ export const traps = /** @type {const} */ ({
     electricEyes: "PF1.Trap.Triggers.ElectricEyes",
     genetic: "PF1.Trap.Triggers.Genetic",
     location: "PF1.Trap.Triggers.Location",
+    manual: "PF1.Trap.Triggers.Manual",
     proximity: "PF1.Trap.Triggers.Proximity",
     sound: "PF1.Trap.Triggers.Sound",
     spell: "PF1.Trap.Triggers.Spell",
