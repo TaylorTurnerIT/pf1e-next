@@ -1,0 +1,5 @@
+{
+  "message": "Unrolled deterministic inline rolls would not resolve correctly if the result was zero (as seen in context notes displayed in tooltips or item sheet descriptions, for example).",
+  "type": "Bug Fixes",
+  "issue": ""
+}

@@ -260,7 +260,7 @@ export function createInlineFormula(match, rollData, _options) {
     const roll = new rollCls(resolvedFormula);
     if (roll.isDeterministic) {
       roll.evaluateSync();
-      pLabel = roll.total;
+      pLabel = `${roll.total}`;
     } else {
       pLabel = pf1.utils.formula.simplify(resolvedFormula);
     }
