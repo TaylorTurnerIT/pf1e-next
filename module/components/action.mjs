@@ -1310,14 +1310,27 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       /** @type {string} */
       const rangeLabel = pf1.config.distanceUnits[rangeUnit];
       labels.range = rangeLabel;
-      if (rangeUnit === "spec") {
-        labels.range = rangeValue || labels.range;
-      } else if (["personal", "touch", "melee", "reach", "unlimited", "seeText"].includes(rangeUnit)) {
-        // Display as is
-      } else {
-        const range = this.getRange({ type: "single", rollData });
-        // Ranges with explicit formulas
-        if (["ft", "mi"].includes(rangeUnit)) {
+      switch (rangeUnit) {
+        case "spec":
+          labels.range = rangeValue || labels.range;
+          break;
+        // Implicit ranges
+        case "personal":
+        case "touch":
+        case "melee":
+        case "reach":
+        case "unlimited":
+        case "seeText":
+          // Display as is
+          break;
+        // Explicit and spell ranges
+        case "ft":
+        case "mi":
+        case "close":
+        case "medium":
+        case "long": {
+          const range = this.getRange({ type: "single", rollData });
+          // Ranges with explicit formulas
           const isMetric = pf1.utils.getDistanceSystem() === "metric";
           // getRange() gives only feet or meters
           const [d, u] = pf1.utils.simplifyRange(range, isMetric ? "m" : "ft");
@@ -1325,10 +1338,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
             distance: new Intl.NumberFormat(undefined).format(d),
             units: pf1.config.measureUnitsShort[u],
           });
-        }
-        // Spell ranges
-        else if (["close", "medium", "long"].includes(rangeUnit)) {
-          labels.range += ` (${rangeLabel})`;
+
+          // Spell ranges also include their label
+          if (["close", "medium", "long"].includes(rangeUnit)) {
+            labels.range += ` (${rangeLabel})`;
+          }
+          break;
         }
       }
 

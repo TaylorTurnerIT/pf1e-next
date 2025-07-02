@@ -46,6 +46,8 @@ export function actionRange(action, rollData) {
   if (!rangeType) return null;
   if (rangeType === "spec") return null; // Special is its own thing
 
+  rollData ??= action.getRollData();
+
   let [rng, unit] = pf1.utils.calculateRange(range, rangeType, rollData);
 
   [rng, unit] = pf1.utils.simplifyRange(rng, unit);
