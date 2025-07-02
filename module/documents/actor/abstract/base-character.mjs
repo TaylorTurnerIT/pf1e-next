@@ -283,6 +283,11 @@ export class BaseCharacterPF extends ActorPF {
         subSkill.mod = 0;
       }
     }
+
+    // Set quadruped state
+    if (this.system.attributes) {
+      this.system.attributes.quadruped ??= this.race?.system.quadruped ?? false;
+    }
   }
 
   /** @inheritDoc  */

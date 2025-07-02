@@ -195,6 +195,7 @@ export class ActorSheetPF extends ActorSheet {
     const rollData = this.actor.getRollData();
     context.rollData = rollData;
     context.system = foundry.utils.deepClone(this.actor.system);
+    context.source = this.actor._source.system;
 
     context.inCharacterGeneration = this.inCharacterGeneration;
 
@@ -974,6 +975,17 @@ export class ActorSheetPF extends ActorSheet {
    */
   activateListeners(html) {
     super.activateListeners(html);
+
+    const system = this.actor.system;
+    const source = this.actor._source.system;
+
+    const dom = html[0];
+    const qdrIn = dom.querySelector(".tab.attributes .quadruped input");
+    if (qdrIn) {
+      const qdr = system.attributes?.quadruped ?? false;
+      const rqdr = this.actor.race?.system.quadruped ?? false;
+      if (qdr !== rqdr && !qdr) qdrIn.indeterminate = true;
+    }
 
     // Activate Item Filters
     const filterLists = html.find(".filter-list");
