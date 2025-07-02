@@ -1,0 +1,5 @@
+{
+  "message": "Added `game.packs.system` as easy way to access system compendiums.",
+  "type": "API",
+  "issue": ""
+}

@@ -516,7 +516,8 @@ export async function migrateSystem({ unlock = true, fast = false, server = true
   state.start();
   console.debug("PF1 | Migration | System migration starting...");
 
-  const packs = game.packs.filter((p) => p.metadata.packageType === "system");
+  /** @type {CompendiumCollection[]} */
+  const packs = [...game.packs.system];
 
   await migrateCompendiums(packs, { unlock, fast, server, state, dialog: false, noHooks: true });
 

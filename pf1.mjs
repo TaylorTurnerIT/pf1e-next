@@ -343,6 +343,14 @@ Hooks.once("init", function () {
 
   calendar.register();
 
+  // Add game.packs.system collection
+  Object.defineProperty(game.packs.constructor.prototype, "system", {
+    get() {
+      const packs = this.filter((pack) => pack.metadata.packageType === "system");
+      return new Collection(packs.map((p) => [p.metadata.name, p]));
+    },
+  });
+
   // Call post-init hook
   Hooks.callAll("pf1PostInit");
 });
