@@ -44,7 +44,7 @@ system:
       operator: set
       target: flySpeed
       type: base
-  crOffset: clamped(ceil(@attributes.hd.total / 5), 1, 3)
+  crOffset: clamp(ceil(@attributes.hd.total / 5), 1, 3)
   creatureSubtypes:
     - native
   creatureTypes:
