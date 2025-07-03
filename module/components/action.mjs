@@ -985,12 +985,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   get allDamageSources() {
     const conds = this.conditionals
       .filter((c) => c.default)
-      .filter((c) => c.modifiers.find((m) => m.target === "damage"));
+      .filter((c) => c.modifiers.some((m) => m.target === "damage"));
     const rollData = this.getRollData();
 
     if (!rollData) return [];
 
-    const mods = Object.keys(pf1.config.bonusTypes);
+    const modTypes = new Set(Object.keys(pf1.config.bonusTypes));
 
     // Turn relevant conditionals into structure accepted by getHighestChanges
     const fakeCondChanges = [];
@@ -1012,13 +1012,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
             err
           );
         }
-        const isModifier = mods.includes(m.type);
+        const isValidModifierType = modTypes.has(m.type);
         fakeCondChanges.push({
           flavor: c.name,
           value: isDeterministic ? roll.total : m.formula,
-          modifier: isModifier ? m.type : "untyped", // Turn unrecognized types to untyped
-          type: isModifier ? undefined : m.type, // Preserve damage type if present
+          modifier: isValidModifierType ? m.type : "untyped", // Turn unrecognized types to untyped
+          type: isValidModifierType ? undefined : m.type, // Preserve damage type if present
           formula: m.formula,
+          // Extra data for use by other parts of the system
+          isConditional: true,
+          damageTypes: m.damageType?.size ? new Set(m.damageType) : null,
+          source: m,
         });
       }
     }

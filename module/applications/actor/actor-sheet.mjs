@@ -1958,11 +1958,21 @@ export class ActorSheetPF extends ActorSheet {
             sources.push({ sources: dmgSources });
 
             sources.push({
-              sources: action.allDamageSources.map((s) => ({
-                name: s.flavor,
-                ...s,
-                type: pf1.config.bonusTypes[s.type] || s.type,
-              })),
+              sources: action.allDamageSources.map((s) => {
+                let type = pf1.config.bonusTypes[s.type] || s.type;
+
+                // Display damage type instead of modifier type for conditional modifiers
+                if (s.isConditional && s.damageTypes?.size) {
+                  type = [...s.damageTypes].map((typeId) => pf1.registry.damageTypes.get(typeId)?.name || typeId);
+                  type = pf1.utils.i18n.join(type);
+                }
+
+                return {
+                  name: s.flavor,
+                  ...s,
+                  type,
+                };
+              }),
             });
 
             /*
