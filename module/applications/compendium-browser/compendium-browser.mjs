@@ -119,6 +119,16 @@ export class CompendiumBrowser extends Application {
     Object.defineProperty(this, "entries", { value: new Collection() });
     this.initialize();
     this._debouncedRender = foundry.utils.debounce(this.render, 300);
+
+    this._boundResetDragHide = this._resetDragHide.bind(this);
+
+    this._startGlobalListenerts();
+  }
+
+  /** @override */
+  async close(...args) {
+    this._stopGlobalListeners();
+    return super.close(...args);
   }
 
   static get defaultOptions() {
@@ -617,6 +627,7 @@ export class CompendiumBrowser extends Application {
   /** @inheritDoc */
   _onDragStart(event) {
     const { uuid } = event.currentTarget.dataset;
+
     event.dataTransfer.setData(
       "text/plain",
       JSON.stringify({
@@ -628,10 +639,35 @@ export class CompendiumBrowser extends Application {
     const html = this.element[0];
     // Without the delay the following blocks the drag start
     setTimeout(() => html.classList.add("active-drag"), 0);
-    document.body.addEventListener("dragend", () => html.classList.remove("active-drag"), {
-      once: true,
-      passive: true,
-    });
+  }
+
+  /**
+   * Add global listeners
+   *
+   * Comprehensive listeners for ensuring the drag end event is caught.
+   *
+   * @internal
+   */
+  _startGlobalListenerts() {
+    document.addEventListener("visibilitychange", this._boundResetDragHide, { passive: true, capture: true });
+    document.body.addEventListener("dragend", this._boundResetDragHide, { passive: true, capture: true });
+    window.addEventListener("pointerup", this._boundResetDragHide, { passive: true, capture: true });
+  }
+
+  /**
+   * Remove global listeners
+   *
+   * @internal
+   */
+  _stopGlobalListeners() {
+    document.removeEventListener("visibilitychange", this._boundResetDragHide);
+    document.body.removeEventListener("dragend", this._boundResetDragHide);
+    window.removeEventListener("pointerup", this._boundResetDragHide);
+  }
+
+  _resetDragHide() {
+    const html = this.element?.[0];
+    html?.classList.remove("active-drag");
   }
 
   /**
