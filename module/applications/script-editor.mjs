@@ -9,7 +9,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       handler: ScriptEditor._updateObject,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "script-editor"],
+    classes: ["pf1-v2", "script-editor", "standard-form"],
     window: {
       minimizable: false,
       resizable: true,
