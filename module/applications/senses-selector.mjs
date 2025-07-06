@@ -58,6 +58,20 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
   /* -------------------------------------------- */
 
   /**
+   * @override
+   * @param {object} options
+   */
+  _canRender(options) {
+    // Prevent render on document update
+    if (options?.renderContext === `update${this.document.documentName}` && options.renderData) {
+      // BUG: Does not detect == or -= syntax
+      if (!foundry.utils.hasProperty(options.renderData, "system.traits.senses")) return false;
+    }
+
+    return super._canRender(options);
+  }
+
+  /**
    * @inheritDoc
    * @protected
    */
