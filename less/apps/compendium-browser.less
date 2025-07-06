@@ -1,4 +1,4 @@
-.application.pf1-v2.compendium-browser {
+form.application.pf1-v2.compendium-browser {
   .window-content > div {
     --transition-delay: 500ms;
 
@@ -51,6 +51,11 @@
         overflow: hidden scroll;
         flex: 1;
 
+        display: flex;
+        flex-flow: column nowrap;
+
+        gap: 8px;
+
         .scrollbar();
 
         margin-bottom: 1rem;
@@ -59,9 +64,7 @@
         > .filter {
           position: relative;
 
-          margin-top: 8px;
-          margin-right: 0.5rem;
-          border: 1px solid var(--color-border-dark-5);
+          border: 1px solid var(--filter-border);
           border-radius: 4px;
           padding: 0 4px 4px 4px;
 
@@ -109,12 +112,13 @@
             .filter-controls {
               justify-content: flex-end;
               margin-bottom: 1em;
+              gap: 0.3rem;
 
               .control {
                 line-height: unset;
                 font-size: var(--font-size-12);
                 min-width: fit-content;
-                max-width: 30%;
+                //max-width: 30%;
               }
 
               button {
@@ -133,9 +137,13 @@
               grid-template-columns: 1fr 1fr;
               margin: 0;
               padding: 0;
+              gap: 0;
               list-style: none;
 
               .filter-choice {
+                display: flex;
+                flex-flow: row nowrap;
+
                 > input[type="checkbox"] {
                   flex: 0;
                 }
@@ -176,12 +184,15 @@
             position: absolute;
             right: 0;
             margin: 0 0.3em;
+
+            text-decoration: none;
           }
         }
       }
 
       > .buttons {
         flex: 0;
+        gap: 0.5rem;
         margin-right: 0.5rem;
       }
     }
@@ -274,7 +285,7 @@
 }
 
 .theme-light {
-  .application.pf1-v2.compendium-browser {
+  form.application.pf1-v2.compendium-browser {
     --pf1-compendium-item-border: #ccc;
     --pf1-compendium-item-hover-bg: var(--pf1-bg-dark-0);
     --pf1-compendium-filter-hover: var(--color-text-dark-primary);
@@ -286,11 +297,13 @@
     h3 {
       color: var(--color-dark-3);
     }
+
+    --filter-border: var(--color-border-dark-5, #555);
   }
 }
 
 .theme-dark {
-  .application.pf1-v2.compendium-browser {
+  form.application.pf1-v2.compendium-browser {
     --pf1-border-groove: 2px groove #555;
     --pf1-compendium-item-border: #333;
     --pf1-compendium-filter-hover: gold;
@@ -304,5 +317,7 @@
     h3 {
       color: var(--pf1-v2-text-link);
     }
+
+    --filter-border: var(--color-border-dark-5, #555);
   }
 }

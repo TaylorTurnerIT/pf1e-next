@@ -126,13 +126,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
 
     this._boundResetDragHide = this._resetDragHide.bind(this);
 
-    this._startGlobalListenerts();
-  }
-
-  /** @override */
-  async close(...args) {
-    this._stopGlobalListeners();
-    return super.close(...args);
+    this.addEventListener("close", () => this._stopGlobalListeners());
   }
 
   static DEFAULT_OPTIONS = {
@@ -518,6 +512,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     }
   }
 
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+
+    this._startGlobalListeners();
+  }
+
   /**
    * @override
    * @param {HTMLElement} html
@@ -525,6 +525,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   _onRender(context, options) {
     super._onRender(context, options);
 
+    /** @type {HTMLElement} */
     const html = this.element.querySelector(".window-content > [data-application-part]");
 
     // If the browser is not set up yet, start the process and render again once it is done
@@ -558,7 +559,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       this._onCustomSearchFilter(event);
     });
 
-    ContextMenu.create(this, html, ".directory-item", this._getEntryContextOptions());
+    // v13 and later following needs to be `new CONFIG.ux.ContextMenu()`; unsupported by v12
+    new ContextMenu(html, ".directory-item", this._getEntryContextOptions(), {
+      jQuery: false, // Defaults to true on v13 still
+      fixed: true,
+    });
   }
 
   /**
@@ -621,9 +626,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         icon: '<i class="fa-solid fa-download"></i>',
         condition: () => getDocumentClass(this.constructor.documentName).canUserCreate(game.user),
         callback: async (li) => {
+          if (li instanceof jQuery) li = li[0];
+
           const collection = game.collections.get(this.constructor.documentName);
-          const uuid = li.data("uuid");
+          const uuid = li.dataset.uuid;
           const entry = this.entries.get(uuid);
+
           return collection.importFromCompendium(game.packs.get(entry.__pack), entry._id, {}, { renderSheet: true });
         },
       },
@@ -631,7 +639,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         name: "PF1.CopyUuidToClipboard",
         icon: '<i class="fa-solid fa-id-badge"></i>',
         callback: (li) => {
-          const uuid = li.data("uuid");
+          if (li instanceof jQuery) li = li[0];
+
+          const uuid = li.dataset.uuid;
           game.clipboard.copyPlainText(uuid);
           const label = game.i18n.localize(getDocumentClass(this.constructor.documentName).metadata.label);
           ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "uuid", id: uuid }));
@@ -657,7 +667,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       })
     );
 
-    const html = this.element[0];
+    const html = this.element;
     // Without the delay the following blocks the drag start
     setTimeout(() => html.classList.add("active-drag"), 0);
   }
@@ -669,7 +679,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
    *
    * @internal
    */
-  _startGlobalListenerts() {
+  _startGlobalListeners() {
     document.addEventListener("visibilitychange", this._boundResetDragHide, { passive: true, capture: true });
     document.body.addEventListener("dragend", this._boundResetDragHide, { passive: true, capture: true });
     window.addEventListener("pointerup", this._boundResetDragHide, { passive: true, capture: true });
@@ -687,8 +697,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   _resetDragHide() {
-    const html = this.element?.[0];
-    html?.classList.remove("active-drag");
+    this.element?.classList.remove("active-drag");
   }
 
   /**
