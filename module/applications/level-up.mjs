@@ -365,6 +365,7 @@ export class LevelUpForm extends FormApplication {
   _prepareHealthData() {
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
+    const actorHpConf = hpConfig.getActorConfig(this.item.actor);
     const clsConf = hpConfig.getClassHD(this.item);
     const { auto, rate } = clsConf;
 
@@ -381,7 +382,7 @@ export class LevelUpForm extends FormApplication {
       const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[hpConfig.rounding];
       const dieHealth = 1 + (this.item.system.hd - 1) * rate;
       // Continuous
-      if (hpConfig.continuous) {
+      if (actorHpConf.continuous) {
         const { new: newHD, old: oldHD } = this.config.level.hd;
         const newHP = newHD + round(newHD * dieHealth);
         const oldHP = oldHD + round(oldHD * dieHealth);

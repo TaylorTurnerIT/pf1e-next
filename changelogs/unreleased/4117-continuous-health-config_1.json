@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Health continuity setting is now separate for PCs and NPCs, with NPCs defeaulting to continuous.",
+  "type": "Changelog",
+  "issue": "4117"
+}

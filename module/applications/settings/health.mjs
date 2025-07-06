@@ -25,6 +25,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
           npc: classType(),
         }),
         rules: variantRules(),
+        continuous: new fields.BooleanField({ initial: false }),
       }),
       npc: new fields.SchemaField({
         classes: new fields.SchemaField({
@@ -33,6 +34,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
           npc: classType(),
         }),
         rules: variantRules(),
+        continuous: new fields.BooleanField({ initial: true }),
       }),
       maximized: new fields.NumberField({ integer: true, min: 0, initial: 1, step: 1 }),
       rounding: new fields.StringField({
@@ -41,7 +43,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
         initial: "up",
         choices: () => this.healthRoundingOptions,
       }),
-      continuous: new fields.BooleanField({ initial: false }),
     };
   }
 
@@ -84,6 +85,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       default:
         return {
           rules: { useWoundThresholds: 0, useWoundsAndVigor: false },
+          continuous: false,
           get useWoundThresholds() {
             foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
               since: "PF1 v11",
@@ -140,6 +142,15 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       source.npc.rules.useWoundThresholds ??= source.variants.npc?.useWoundThresholds;
 
       delete source.variants;
+    }
+
+    if (source.continuous !== undefined) {
+      source.pc ??= {};
+      source.npc ??= {};
+
+      source.pc.continuous ??= source.continuous;
+      source.npc.continuous ??= true;
+      delete source.continuous;
     }
   }
 
@@ -228,6 +239,14 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
         },
       });
     }
+  }
+
+  get continuous() {
+    foundry.utils.logCompatibilityWarning("continuous is now in pc.continuous and npc.continuous", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.pc.continuous;
   }
 }
 

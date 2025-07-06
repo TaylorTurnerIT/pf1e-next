@@ -67,6 +67,20 @@
     </p>
     {{/if}}
   </div>
+
+    <div class="form-group">
+    <label for="{{id}}-health-continuity">
+      {{localize 'PF1.Application.Settings.Health.Continuity'}}
+    </label>
+    <div class="form-fields">
+      <select id="{{id}}-health-continuity" name="{{id}}.continuous" data-dtype="Boolean">
+        {{selectOptions @root.model.healthContinuityOptions selected=settings.continuous localize=true}}
+      </select>
+    </div>
+    <p class="hint">
+      {{localize 'PF1.Application.Settings.Health.ContinuityHint'}}
+    </p>
+  </div>
 </fieldset>
 {{/inline}}
 <section class="form-body scrollable" data-tooltip-class="pf1-v2">
@@ -96,19 +110,5 @@
     {{formGroup fields.maximized value=settings.maximized label="PF1.Application.Settings.Health.MaximizedLimit" localize=true}}
 
     {{formGroup fields.rounding value=settings.rounding label="PF1.Application.Settings.Health.Rounding" hint="PF1.Application.Settings.Health.RoundingHint" localize=true}}
-
-    <div class="form-group">
-      <label for="health-continuity">
-        {{localize 'PF1.Application.Settings.Health.Continuity'}}
-      </label>
-      <div class="form-fields">
-        <select id="health-continuity" name="continuous" data-dtype="Boolean">
-          {{selectOptions model.healthContinuityOptions selected=settings.continuous localize=true}}
-        </select>
-      </div>
-      <p class="hint">
-        {{localize 'PF1.Application.Settings.Health.ContinuityHint'}}
-      </p>
-    </div>
   </fieldset>
 </section>

@@ -983,7 +983,7 @@ export class BaseCharacterPF extends ActorPF {
      * @type {typeof Math.round}
      */
     const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
-    const { continuous } = healthConfig;
+    const { continuous } = actorHealthConfig;
 
     /**
      * @param {number} value - Amount of health to add
