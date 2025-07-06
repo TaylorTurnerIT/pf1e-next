@@ -1,4 +1,3 @@
-import { clearHighlight, showAttackReach } from "./attack-reach.mjs";
 import { getSkipActionPrompt } from "module/documents/settings.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
@@ -138,8 +137,8 @@ export class TokenHUDPF extends TokenHUD {
         const itemId = el.dataset.itemId;
         const item = actor.items.get(itemId);
         const action = item.defaultAction;
-        el.addEventListener("pointerenter", () => showAttackReach(token, action), { passive: true });
-        el.addEventListener("pointerleave", () => clearHighlight(), { passive: true });
+        el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), { passive: true });
+        el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), { passive: true });
       }
     }
   }

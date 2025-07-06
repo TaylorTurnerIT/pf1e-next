@@ -3787,6 +3787,16 @@ export const tokenRuler = /** @type {const} */ ({
   },
 });
 
+/**
+ * Attack Reach handling
+ */
+export const attackReach = /** @type {const} */ ({
+  colors: [
+    { fill: Color.from("#FF0000"), border: Color.from("#FF0000").multiply(0.9) },
+    { fill: Color.from("#FFFF00"), border: Color.from("#FFFF00").multiply(0.9) },
+  ],
+});
+
 // Prepare sheet sections with data available later
 // ... allowing module modification also.
 Hooks.once("setup", () => {

@@ -1,40 +1,48 @@
-// TODO: Make the highlight colors configurable
-const rangeColor = {
-  fill: Color.from("#FF0000"),
-  border: Color.from("#FF0000").multiply(0.9),
-};
-const reachColor = {
-  fill: Color.from("#FFFF00"),
-  border: Color.from("#FFFF00").multiply(0.9),
-};
+/**
+ * Grid highlight manager
+ */
+class HighlightManager {
+  name;
+  origin;
+  borderColor;
+  fillColor;
+  _squares = [];
+  _id = foundry.utils.randomID();
 
-class SquareHighlight {
   constructor(origin, fillColor = 0x00ff00, borderColor = 0x000000, name) {
     this.origin = origin;
     this.borderColor = borderColor;
     this.fillColor = fillColor;
-    this._squares = [];
 
-    this._id = foundry.utils.randomID();
     this.name = name;
+
     this.layer = canvas.interface.grid.addHighlightLayer(this.name);
   }
 
+  /**
+   * @param {number} x
+   * @param {number} y
+   */
   addSquare(x, y) {
     this._squares.push({ x, y });
+  }
+
+  add(point) {
+    this._squares.push(point);
   }
 
   clear() {
     this.layer?.clear();
   }
 
-  render() {
+  async render() {
     const gridSize = canvas.grid.size;
 
     this.clear();
 
     // Highlight squares
     const hlname = this.layer.name;
+    /** @type {GridLayer} */
     const ig = canvas.interface.grid;
     for (const s of this._squares) {
       const x = Math.floor(this.origin.x - s.x) * gridSize;
@@ -45,41 +53,88 @@ class SquareHighlight {
 }
 
 /**
- * Calculates the attack for a token's attack.
+ * Calculates range highlight for an action on a token
  */
-class AttackHighlightBase {
+class RangeHighlight {
+  _id = foundry.utils.randomID();
+  name = `ReachHighlight.${this._id}`;
+  layer = canvas.interface.grid.addHighlightLayer(this.name);
+  /** @type {Token} */
+  token;
+  /** @type {pf1.components.ItemAction} */
+  action;
+  /** @type {object} */
+  _rollData;
+  _range;
+
+  /**
+   * @param {Token} token - The token to calculate the attack reach for
+   * @param {pf1.components.ItemAction} action - The action to calculate the reach for
+   * @param {object} [rollData] - Roll data instance
+   */
+  constructor(token, action) {
+    if (!(token instanceof Token)) throw new Error("token must be instance of Token");
+    if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instance of ItemAction");
+
+    this.token = token;
+    this.action = action;
+  }
+
+  /**
+   * Calculate highlight
+   *
+   * @param {object} [rollData] - Optional roll data override
+   */
+  async calculate(rollData) {
+    this.setup(rollData);
+  }
+
+  /**
+   * Setup highlight base values
+   *
+   * @param {object} [rollData] - Op
+   */
+  setup(rollData) {
+    const action = this.action;
+
+    if (rollData) this._rollData = rollData;
+    else this._rollData ??= this.action.getRollData();
+    rollData = this._rollData;
+
+    // Prepare some common data
+    this._range = {
+      min: pf1.utils.convertDistanceBack(action.getRange({ type: "min", rollData }))[0],
+      normal: pf1.utils.convertDistanceBack(action.getRange({ type: "single", rollData }))[0],
+      units: action.range.units,
+      maxIncrements: action.range.maxIncrements,
+    };
+  }
+
   /** @abstract */
-  clearHighlight() {
+  clear() {
     throw new Error("must be overridden");
   }
+
   /** @abstract */
-  renderHighlight() {
+  async render() {
     throw new Error("must be overridden");
   }
 
   /**
+   * Can this highlight be rendered?
+   *
    * @abstract
    * @returns {boolean}
    */
   get isValid() {
     throw new Error("must be overridden");
   }
-
-  /**
-   * @param {Token} token - The token to calculate the attack reach for
-   * @param {pf1.components.ItemAction} action - The action to calculate the reach for
-   */
-  constructor(token, action) {
-    const attack = action?.item;
-    if (!action || !token || !attack) throw new Error("Invalid arguments.");
-
-    this._id = foundry.utils.randomID();
-    this.name = `AttackHighlight.${this._id}`;
-    this.layer = canvas.interface.grid.addHighlightLayer(this.name);
-  }
 }
 
-class GridlessHighlight extends AttackHighlightBase {
+/**
+ * Highlight handler for gridless
+ */
+class GridlessHighlight extends RangeHighlight {
   /** @type {number[]|undefined} */
   #rangeStops;
 
@@ -91,13 +146,10 @@ class GridlessHighlight extends AttackHighlightBase {
   /** @type {{x: number, y: number} | undefined} */
   #center;
 
-  /**
-   * @param {Token} token - The token to calculate the attack reach for
-   * @param {pf1.components.ItemAction} action - The action to calculate the reach for
-   */
-  constructor(token, action) {
-    super(token, action);
-    const attack = action?.item;
+  async calculate(rollData) {
+    await super.calculate(rollData);
+
+    const token = this.token;
 
     const grid = canvas.grid;
     const gridSize = grid.size;
@@ -108,22 +160,19 @@ class GridlessHighlight extends AttackHighlightBase {
       y: Math.floor(token.y + (th * gridSize) / 2),
     };
 
-    const rollData = action.getRollData();
-
     // Determine whether reach
-    const rangeKey = action.range.units;
+    const rangeKey = this._range.units;
     if (!["melee", "touch", "reach", "ft", "close", "medium"].includes(rangeKey)) return;
-    const isReach = rangeKey === "reach";
 
     // Determine minimum range
-    const minRange = pf1.utils.convertDistanceBack(action.getRange({ type: "min", rollData }))[0];
-    const r = pf1.utils.convertDistanceBack(action.getRange({ type: "single", rollData }))[0];
+    const minRange = this._range.min;
+    const r = this._range.normal;
 
     const rangeMeasurements = [minRange || 0, r];
 
     if (rangeKey === "ft") {
       // Add range increments
-      const rangeIncrements = action.range.maxIncrements;
+      const rangeIncrements = this._range.maxIncrements;
       for (let a = 1; a < rangeIncrements; a++) {
         rangeMeasurements.push((a + 1) * r);
       }
@@ -135,56 +184,63 @@ class GridlessHighlight extends AttackHighlightBase {
     });
   }
 
-  clearHighlight() {
-    if (this.isValid) {
-      const hl = this.layer;
-      if (!hl) return;
-      hl.removeChildren();
-      this.#rangeStops = undefined;
-    }
+  clear() {
+    if (!this.isValid) return;
+
+    const hl = this.layer;
+    if (!hl) return;
+
+    hl.removeChildren();
+    this.#rangeStops = undefined;
   }
 
-  renderHighlight() {
-    if (this.isValid) {
-      const hl = this.layer;
-      if (!hl) return;
-      hl.clear();
+  async render() {
+    if (!this.isValid) return;
 
-      const { x, y } = this.#center;
+    const hl = this.layer;
+    if (!hl) return;
 
-      const circle = new PIXI.Graphics();
+    hl.clear();
 
-      const stops = /** @type {!number[]} */ (this.#rangeStops);
-      for (let i = stops.length - 1; i > 0; i--) {
-        const outer = stops[i];
-        const inner = stops[i - 1];
+    const { x, y } = this.#center;
 
-        const color = [rangeColor, reachColor][(i + 1) % 2];
+    const circle = new PIXI.Graphics();
 
+    const colors = pf1.config.attackReach.colors;
+
+    const stops = /** @type {!number[]} */ (this.#rangeStops);
+    for (let i = stops.length - 1; i > 0; i--) {
+      const outer = stops[i];
+      const inner = stops[i - 1];
+
+      const color = colors[(i + 1) % colors.length];
+
+      circle.beginFill(color.fill, 0.1);
+      circle.drawCircle(x, y, outer);
+
+      // if inner has a defined value and is not 0, then cut a hole for either the next increment or because it's the minimum range
+      if (inner) {
+        circle.beginHole();
         circle.beginFill(color.fill, 0.1);
-        circle.drawCircle(x, y, outer);
-
-        // if inner has a defined value and is not 0, then cut a hole for either the next increment or because it's the minimum range
-        if (inner) {
-          circle.beginHole();
-          circle.beginFill(reachColor.fill, 0.1);
-          circle.drawCircle(x, y, inner);
-          circle.endHole();
-        }
+        circle.drawCircle(x, y, inner);
+        circle.endHole();
       }
-      circle.endFill();
-
-      hl.addChild(circle);
     }
+    circle.endFill();
+
+    hl.addChild(circle);
   }
 }
 
-class SquareGridHighlight extends AttackHighlightBase {
+/**
+ * Highlight handler for square grid
+ */
+class SquareGridHighlight extends RangeHighlight {
   /**
    * @typedef {object} AttackReachHighlight
    * An object containing highlights belonging to a specific attack
-   * @property {SquareHighlight} normal - Highlight for normal range
-   * @property {SquareHighlight[]} extra - Additional highlights
+   * @property {HighlightManager} normal - Highlight for normal range
+   * @property {HighlightManager[]} extra - Additional highlights
    */
 
   /** @type {AttackReachHighlight|undefined} */
@@ -195,12 +251,10 @@ class SquareGridHighlight extends AttackHighlightBase {
     return !!this.#currentHighlight;
   }
 
-  /**
-   * @inheritdoc
-   */
-  constructor(token, action) {
-    super(token, action);
-    const attack = action?.item;
+  async calculate(rollData) {
+    await super.calculate(rollData);
+
+    const token = this.token;
 
     const grid = canvas.grid;
     const gridSize = grid.size;
@@ -211,18 +265,15 @@ class SquareGridHighlight extends AttackHighlightBase {
       y: Math.floor((token.y + th * gridSize - 0.5 * gridSize) / gridSize),
     };
 
-    const rollData = action.getRollData();
-
     // Determine whether reach
-    const rangeKey = action.range.units;
+    const rangeKey = this._range.units;
     if (!["melee", "touch", "reach", "ft", "close", "medium"].includes(rangeKey)) return;
-    const isReach = rangeKey === "reach";
     const isFeet = rangeKey === "ft";
 
     // Determine minimum range
-    const minRange = pf1.utils.convertDistanceBack(action.getRange({ type: "min", rollData }))[0];
+    const minRange = this._range.min;
 
-    const r = pf1.utils.convertDistanceBack(action.getRange({ type: "single", rollData }))[0];
+    const r = this._range.normal;
 
     const squares = {
       normal: [],
@@ -244,7 +295,7 @@ class SquareGridHighlight extends AttackHighlightBase {
           canvas.dimensions.height / canvas.dimensions.distancePixels
         ) + ftDistance
       );
-      const rangeIncrements = action.range.maxIncrements;
+      const rangeIncrements = this._range.maxIncrements;
       for (let a = 1; a < rangeIncrements; a++) {
         if ((a + 1) * ftDistance <= maxSquareRange) {
           squares.extra.push(this.#getReachSquares(token, (a + 1) * r, a * r, { useReachRule }));
@@ -252,8 +303,10 @@ class SquareGridHighlight extends AttackHighlightBase {
       }
     }
 
+    const color = pf1.config.attackReach.colors[0];
+
     const result = {
-      normal: new SquareHighlight(origin, rangeColor.fill, rangeColor.border, this.name + ".base"),
+      normal: new HighlightManager(origin, color.fill, color.border, this.name + ".base"),
       extra: [],
     };
 
@@ -261,18 +314,17 @@ class SquareGridHighlight extends AttackHighlightBase {
       result.normal.addSquare(s[0], s[1]);
     }
 
+    const colors = pf1.config.attackReach.colors;
+
     // Add extra range squares
     for (let a = 0; a < squares.extra.length; a++) {
       const squaresExtra = squares.extra[a];
 
-      const color = {
-        fill: a % 2 === 1 ? rangeColor.fill : reachColor.fill,
-        border: a % 2 === 1 ? rangeColor.border : reachColor.border,
-      };
+      const color = colors[(a + 1) % colors.length];
 
-      const hl = new SquareHighlight(origin, color.fill, color.border, this.name + `.${a}`);
-      for (const s of squaresExtra) {
-        hl.addSquare(s[0], s[1]);
+      const hl = new HighlightManager(origin, color.fill, color.border, this.name + `.${a}`);
+      for (const [x, y] of squaresExtra) {
+        hl.addSquare(x, y);
       }
       result.extra.push(hl);
     }
@@ -396,7 +448,7 @@ class SquareGridHighlight extends AttackHighlightBase {
     return true;
   }
 
-  clearHighlight() {
+  clear() {
     if (this.#currentHighlight) {
       this.#currentHighlight.normal.clear();
       for (const h of this.#currentHighlight.extra) {
@@ -406,17 +458,22 @@ class SquareGridHighlight extends AttackHighlightBase {
     }
   }
 
-  renderHighlight() {
-    if (this.#currentHighlight) {
-      this.#currentHighlight.normal.render();
-      for (const h of this.#currentHighlight.extra) {
-        h.render();
-      }
+  async render() {
+    if (!this.#currentHighlight) return;
+
+    await this.#currentHighlight.normal.render(); // BUG: This takes extremely long time
+
+    for (const h of this.#currentHighlight.extra) {
+      await h.render();
     }
   }
 }
 
-/** @type {AttackHighlightBase|undefined} */
+/**
+ * Current active highlight
+ *
+ * @type {RangeHighlight|undefined}
+ */
 let attackReachHighlight;
 
 /**
@@ -425,29 +482,77 @@ let attackReachHighlight;
  *
  * @param {Token} token - The token to calculate the attack reach for
  * @param {pf1.components.ItemAction} action - The action to calculate the reach for
+ * @throws {Error} - In case the parameters are invalid
  */
-export const showAttackReach = (token, action) => {
+export async function render(token, action) {
+  if (!(token instanceof Token)) throw new Error("token must be an instanceof Token");
+  if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instanceof ItemAction");
+
   // Clear previous highlight
-  clearHighlight();
+  clear();
 
-  const cls = canvas.grid.type === CONST.GRID_TYPES.SQUARE ? SquareGridHighlight : GridlessHighlight;
+  const cls = getHighlightClass(token);
+  /** @type {RangeHighlight} */
+  const highlight = new cls(token, action);
 
-  try {
-    const highlight = new cls(token, action);
+  await highlight.calculate();
 
-    // If a highlight could be created, make it the current highlight and render it
-    if (!highlight.isValid) return;
-    attackReachHighlight = highlight;
-    attackReachHighlight.renderHighlight();
-  } catch {
-    // no action, token, or item to use to render the highlight
-  }
-};
+  // If a highlight could be created, make it the current highlight and render it
+  if (!highlight.isValid) return;
 
-export const clearHighlight = () => {
-  attackReachHighlight?.clearHighlight();
+  attackReachHighlight = highlight;
+
+  await highlight.render();
+}
+
+/**
+ * @deprecated
+ * @param token
+ * @param action
+ */
+export function showAttackReach(token, action) {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.canvas.attackReach.showAttackReach() is deprecated in favor of pf1.canvas.attackReach.render()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+  render(token, action);
+}
+
+/**
+ * Retrieve highlight handler class for given token
+ *
+ * @param {Token} token
+ * @returns {RangeHighlight}
+ */
+export function getHighlightClass(token) {
+  return token.scene.grid.type === CONST.GRID_TYPES.SQUARE ? SquareGridHighlight : GridlessHighlight;
+}
+
+/**
+ * Clear active highlight
+ */
+export function clear() {
+  attackReachHighlight?.clear();
   attackReachHighlight = undefined;
-};
+}
+
+/**
+ * @deprecated
+ */
+export function clearHighlight() {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.canvas.attackReach.clearHighlight() is deprecated in favor of pf1.canvas.attackReach.clear()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+
+  return clear();
+}
 
 /**
  * Returns a token belonging to either an actor's UUID or a token's UUID
@@ -467,20 +572,39 @@ const _getTokenByUuid = async function (uuid) {
  * Add listeners on the {@link ChatLog}'s HTML element, checking for hover events involving
  * chat cards' range element using event delegation.
  *
- * @param {JQuery<HTMLElement>} html - The chat log
+ * @param {HTMLElement} html - The chat log html element
+ */
+export function addMessageListeners(html) {
+  const range = html.querySelector(".card-range");
+  if (!range) return;
+
+  range.addEventListener("pointerenter", _onPointerEnter, { passive: true });
+  range.addEventListener("pointerleave", _onPointerLeave, { passive: true });
+}
+
+/**
+ * @deprecated
+ * @param {*} html
  */
 export function addReachListeners(html) {
-  html.on("pointerenter", ".card-range", _onMouseEnterReach);
-  html.on("pointerleave", ".card-range", _onMouseLeaveReach);
+  foundry.utils.logCompatibilityWarning(
+    "pf1.canvas.attackReach.addReachListeners() is deprecated with no replacement.",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+
+  html.on("pointerenter", ".card-range", _onPointerEnter);
+  html.on("pointerleave", ".card-range", _onPointerLeave);
 }
 
 /**
  * Handle display of reach when a chat card's reach element is hovered
  *
- * @param {JQuery.MouseEnterEvent<HTMLElement>} event - A `mouseEnter` event
+ * @param {PointerEvent} event - A `mouseEnter` event
  */
-const _onMouseEnterReach = (event) => {
-  event.preventDefault();
+const _onPointerEnter = (event) => {
   if (game.settings.get("pf1", "performance").reachLimit < 10) return;
 
   const reachElement = event.currentTarget;
@@ -488,23 +612,21 @@ const _onMouseEnterReach = (event) => {
   const { tokenUuid, actionId, itemId } = card.dataset;
   if (!(itemId && actionId && tokenUuid)) return;
 
-  _getTokenByUuid(tokenUuid).then((token) => {
-    if (!token) return;
+  const token = fromUuidSync(tokenUuid);
+  if (!token) return;
 
-    const item = token.actor.allItems.find((item) => item.id === itemId);
-    const action = item?.actions.get(actionId);
-    if (!action) return;
+  const item = token.actor.allItems.find((item) => item.id === itemId);
+  const action = item?.actions.get(actionId);
+  if (!action) return;
 
-    showAttackReach(token, action);
-  });
+  render(token, action);
 };
 
 /**
- * Handle clearing of reach highlights created by {@link _onMouseEnterReach}
+ * Handle clearing of reach highlights created by {@link _onPointerEnter}
  *
- * @param {JQuery.MouseLeaveEvent} event - A `mouseLeave` event
+ * @param {PointerEvent} event - A `mouseLeave` event
  */
-const _onMouseLeaveReach = (event) => {
-  event.preventDefault();
-  clearHighlight();
+const _onPointerLeave = (event) => {
+  clear();
 };
