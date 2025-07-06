@@ -360,8 +360,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
     const overrides = actor.changeOverrides;
     for (const t of targets) {
-      const override = overrides[t];
       const operator = this.operator;
+      const override = overrides[t]?.[operator];
 
       // HACK: Data prep change application creates overrides; only changes meant for manual comparison lack them,
       // and those do not have to be applied to the actor.
@@ -390,7 +390,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
       if (!t) continue;
 
-      const prior = override[operator][this.type];
+      const prior = override[this.type];
 
       switch (operator) {
         case "add": {
@@ -412,19 +412,19 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
             if (pf1.config.stackingBonusTypes.includes(this.type)) {
               // Add stacking bonus
               foundry.utils.setProperty(actor, t, base + value);
-              override[operator][this.type] = (prior ?? 0) + value;
+              override[this.type] = (prior ?? 0) + value;
             } else {
               // Use higher value only
               const diff = !prior ? value : Math.max(0, value - (prior ?? 0));
               foundry.utils.setProperty(actor, t, base + diff);
-              override[operator][this.type] = Math.max(prior ?? 0, value);
+              override[this.type] = Math.max(prior ?? 0, value);
             }
           }
           break;
         }
         case "set":
           foundry.utils.setProperty(actor, t, value);
-          override[operator][this.type] = value;
+          override[this.type] = value;
           break;
       }
 

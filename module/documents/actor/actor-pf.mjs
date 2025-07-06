@@ -16,6 +16,20 @@ import { Resource } from "./components/resource.mjs";
  */
 export class ActorPF extends ActorBasePF {
   /**
+   * Change flags
+   *
+   * @type {Record<string,boolean>}
+   */
+  changeFlags = {};
+
+  /**
+   * Overrides applied by {@link pf1.components.ItemChange changes}
+   *
+   * @type {Record<keyof typeof pf1.config.buffTargets,Record<"add"|"set",number>>}
+   */
+  changeOverrides = {};
+
+  /**
    * Configure actor before data preparation.
    *
    * @override
@@ -188,6 +202,8 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
+   * Prepare {@link changes} and {@link changeOverrides}
+   *
    * @internal
    */
   _prepareChanges() {
@@ -210,6 +226,34 @@ export class ActorPF extends ActorBasePF {
     }
 
     this.changes = c;
+
+    // Initialize the change overrides structure
+    const bonusTypes = Object.keys(pf1.config.bonusTypes);
+
+    // Create override structure
+    const createOverride = () => {
+      const result = {
+        add: {},
+        set: {},
+      };
+
+      for (const k of bonusTypes) {
+        result.add[k] = null;
+        result.set[k] = null;
+      }
+
+      return result;
+    };
+
+    const allOverrides = {};
+    for (const buffTarget of Object.keys(pf1.config.buffTargets)) {
+      const flats = getChangeFlat(this, buffTarget);
+      for (const f of flats) {
+        allOverrides[f] = createOverride();
+      }
+    }
+
+    this.changeOverrides = allOverrides;
   }
 
   /**

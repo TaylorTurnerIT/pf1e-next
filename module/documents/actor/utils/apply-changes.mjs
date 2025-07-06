@@ -1,17 +1,11 @@
-import { RollPF } from "@dice/roll.mjs";
-
 /**
  * @param {pf1.documents.actor.ActorPF} actor - Actor to apply changes to
  * @param {object} [options] - Additional options
  * @param {boolean} [options.simple] - Process only simple changes
  */
 export const applyChanges = (actor, { simple = false } = {}) => {
-  actor.changeOverrides = {};
   /** @type {ItemChange[]} */
-  const changes = Array.from(actor.changes).filter((change) => {
-    const changeTargetData = pf1.config.buffTargets[change.target];
-    return !!changeTargetData?.simple === simple;
-  });
+  const changes = actor.changes.filter((change) => !!pf1.config.buffTargets[change.target]?.simple === simple);
 
   const { targets, types } = getSortChangePriority(actor);
   const _sortChanges = (a, b) => {
@@ -68,9 +62,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
     if (actor.changeFlags.immuneToMorale && change.type === "morale") continue;
 
     const flats = change.getTargets(actor);
-    for (const f of flats) {
-      actor.changeOverrides[f] ??= createOverride();
-    }
 
     change._safeApplyChange(actor, flats, { applySourceInfo: false });
 
@@ -78,9 +69,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
     for (const cc of continuousChanges) {
       if (cc === change) continue;
       const flats = cc.getTargets(actor);
-      for (const f of flats) {
-        if (!actor.changeOverrides[f]) actor.changeOverrides[f] = createOverride();
-      }
 
       cc._safeApplyChange(actor, flats, { applySourceInfo: false });
     }
@@ -93,25 +81,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
     change.applySourceInfo(actor);
   }
 };
-
-/**
- * Create override structure
- *
- * @returns {object} - Override base structure
- */
-function createOverride() {
-  const result = {
-    add: {},
-    set: {},
-  };
-
-  for (const k of Object.keys(pf1.config.bonusTypes)) {
-    result.add[k] = null;
-    result.set[k] = null;
-  }
-
-  return result;
-}
 
 const getSortChangePriority = (actor) => {
   const skillBasePrio = pf1.config.buffTargets.skills.sort + 100;
