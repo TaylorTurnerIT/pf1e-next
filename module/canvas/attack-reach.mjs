@@ -108,6 +108,9 @@ class RangeHighlight {
       units: action.range.units,
       maxIncrements: action.range.maxIncrements,
     };
+
+    this.useReachRule = game.settings.get("pf1", "alternativeReachCornerRule") !== true;
+    this.userLimit = game.settings.get("pf1", "performance").reachLimit;
   }
 
   /** @abstract */
@@ -280,16 +283,14 @@ class SquareGridHighlight extends RangeHighlight {
       reach: [],
       extra: [],
     };
-    const useReachRule = game.settings.get("pf1", "alternativeReachCornerRule") !== true;
 
-    squares.normal = this.#getReachSquares(token, r, minRange, { useReachRule: isFeet ? true : useReachRule });
+    squares.normal = this.#getReachSquares(token, r, minRange, isFeet ? true : this.useReachRule);
 
     if (isFeet) {
       // Add range increments
       const ftDistance = pf1.utils.convertDistance(r)[0];
-      const userLimit = game.settings.get("pf1", "performance").reachLimit;
       const maxSquareRange = Math.min(
-        userLimit, // arbitrary limit to enhance performance on large canvases
+        this.userLimit, // arbitrary limit to enhance performance on large canvases
         Math.max(
           canvas.dimensions.width / canvas.dimensions.distancePixels,
           canvas.dimensions.height / canvas.dimensions.distancePixels
@@ -298,7 +299,7 @@ class SquareGridHighlight extends RangeHighlight {
       const rangeIncrements = this._range.maxIncrements;
       for (let a = 1; a < rangeIncrements; a++) {
         if ((a + 1) * ftDistance <= maxSquareRange) {
-          squares.extra.push(this.#getReachSquares(token, (a + 1) * r, a * r, { useReachRule }));
+          squares.extra.push(this.#getReachSquares(token, (a + 1) * r, a * r, this.useReachRule));
         }
       }
     }
@@ -337,10 +338,10 @@ class SquareGridHighlight extends RangeHighlight {
    * @param {Token} token
    * @param {number} range
    * @param {number} minRange
-   * @param {object} options
+   * @param {boolean} useReachRule
    * @returns {Array<Array<number,number>>} - Array of x,y coordinate tuples
    */
-  #getReachSquares(token, range, minRange = 0, options) {
+  #getReachSquares(token, range, minRange = 0, useReachRule) {
     const result = [];
     if (canvas.grid.type !== CONST.GRID_TYPES.SQUARE) return result;
 
@@ -352,6 +353,7 @@ class SquareGridHighlight extends RangeHighlight {
     const gridSize = canvas.grid.size;
 
     // Determine token squares
+    // TODO: Skip non-edge squares?
     const tokenSquares = [];
     for (let a = 0; a < Math.floor(token.w / gridSize); a++) {
       for (let b = 0; b < Math.floor(token.h / gridSize); b++) {
@@ -362,48 +364,41 @@ class SquareGridHighlight extends RangeHighlight {
     }
 
     // Determine token-based variables
-    const tokenRect = [
-      Math.floor((token.x + gridSize * 0.5) / gridSize),
-      Math.floor((token.y + gridSize * 0.5) / gridSize),
-      Math.floor(token.w / gridSize),
-      Math.floor(token.h / gridSize),
-    ];
+    const tr0 = Math.floor((token.x + gridSize * 0.5) / gridSize),
+      tr1 = Math.floor((token.y + gridSize * 0.5) / gridSize),
+      tr2 = Math.floor(token.w / gridSize),
+      tr3 = Math.floor(token.h / gridSize);
 
     // Create function to determine closest token square
-    const getClosestTokenSquare = (pos) => {
-      const lowest = { square: null, dist: null };
+    const getClosestTokenSquare = (a, b) => {
+      let nearest = null,
+        closest = Infinity;
+
       for (const s of tokenSquares) {
-        const dist = Math.sqrt((s[0] - pos[0]) ** 2 + (s[1] - pos[1]) ** 2);
-        if (lowest.dist == null || dist < lowest.dist) {
-          lowest.square = s;
-          lowest.dist = dist;
+        const dist = Math.sqrt((s[0] - a) ** 2 + (s[1] - b) ** 2);
+        if (dist < closest) {
+          nearest = s;
+          closest = dist;
         }
       }
 
-      return lowest.square;
+      return nearest;
     };
 
     // Gather potential squares
     const squareRange = Math.round(range / gridDist);
-    const wMax = squareRange * 2 + tokenRect[2];
-    const hMax = squareRange * 2 + tokenRect[3];
-    const tl = [tokenRect[0] - squareRange, tokenRect[1] - squareRange];
-    for (let a = tl[0]; a < tl[0] + wMax; a++) {
-      for (let b = tl[1]; b < tl[1] + hMax; b++) {
-        const closestSquare = getClosestTokenSquare([a, b]);
+    const wMax = squareRange * 2 + tr2;
+    const hMax = squareRange * 2 + tr3;
+    const tl0 = tr0 - squareRange,
+      tl1 = tr1 - squareRange;
 
-        const offset = [a - tokenRect[0], b - tokenRect[1]];
-        if (
-          !(
-            a >= tokenRect[0] &&
-            a < tokenRect[0] + tokenRect[2] &&
-            b >= tokenRect[1] &&
-            b < tokenRect[1] + tokenRect[2] &&
-            minRange != null
-          ) &&
-          this.#shouldAddReachSquare([a, b], closestSquare, range, minRange, options)
-        ) {
-          result.push(offset);
+    for (let a = tl0; a < tl0 + wMax; a++) {
+      for (let b = tl1; b < tl1 + hMax; b++) {
+        if (!(a >= tr0 && a < tr0 + tr2 && b >= tr1 && b < tr1 + tr2 && minRange != null)) {
+          const closestSquare = getClosestTokenSquare(a, b);
+          if (this.#shouldAddReachSquare(a, b, closestSquare, range, minRange, useReachRule)) {
+            result.push([a - tr0, b - tr1]);
+          }
         }
       }
     }
@@ -411,10 +406,10 @@ class SquareGridHighlight extends RangeHighlight {
     return result;
   }
 
-  #shouldAddReachSquare(pos, closestTokenSquare, range, minRange, { useReachRule = false } = {}) {
+  #shouldAddReachSquare(a, b, closestTokenSquare, range, minRange, { useReachRule = false } = {}) {
     const gridSize = canvas.grid.size;
     const p0 = { x: closestTokenSquare[0] * gridSize, y: closestTokenSquare[1] * gridSize };
-    const p1 = { x: pos[0] * gridSize, y: pos[1] * gridSize };
+    const p1 = { x: a * gridSize, y: b * gridSize };
 
     // BUG: This will fail if user is using non 1/2/1 diagonals
     const dist = canvas.grid.measurePath([p0, p1]).distance;
@@ -461,11 +456,15 @@ class SquareGridHighlight extends RangeHighlight {
   async render() {
     if (!this.#currentHighlight) return;
 
-    await this.#currentHighlight.normal.render(); // BUG: This takes extremely long time
+    const ps = [];
+
+    ps.push(this.#currentHighlight.normal.render());
 
     for (const h of this.#currentHighlight.extra) {
-      await h.render();
+      ps.push(h.render());
     }
+
+    return Promise.all(ps);
   }
 }
 
@@ -593,7 +592,7 @@ export function addMessageListeners(html) {
 
 /**
  * @deprecated
- * @param {*} html
+ * @param {JQuery<HTMLElement>} html
  */
 export function addReachListeners(html) {
   foundry.utils.logCompatibilityWarning(
