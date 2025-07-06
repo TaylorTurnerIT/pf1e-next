@@ -103,6 +103,8 @@ export class TokenHUDPF extends TokenHUD {
   /**
    * Add listeners to token HUD quick action element.
    *
+   * @todo
+   * - Convert click listeners to actions
    * @param {DocumentFragment} html - Quick actions element
    */
   addQuickActionListeners(html) {
@@ -137,8 +139,10 @@ export class TokenHUDPF extends TokenHUD {
         const itemId = el.dataset.itemId;
         const item = actor.items.get(itemId);
         const action = item.defaultAction;
-        el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), { passive: true });
-        el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), { passive: true });
+        if (action) {
+          el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), { passive: true });
+          el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), { passive: true });
+        }
       }
     }
   }

@@ -480,12 +480,21 @@ let attackReachHighlight;
  * Calculates and renders the {@link AttackReachHighlight} for a token's attack.
  * If a highlight already exists, it will be removed.
  *
- * @param {Token} token - The token to calculate the attack reach for
+ * @param {Token|TokenDocument} token - The token to calculate the attack reach for
  * @param {pf1.components.ItemAction} action - The action to calculate the reach for
  * @throws {Error} - In case the parameters are invalid
  */
 export async function render(token, action) {
+  if (token instanceof TokenDocument) token = token.object;
   if (!(token instanceof Token)) throw new Error("token must be an instanceof Token");
+
+  // Check scene
+  const tokenDoc = token?.document;
+  if (tokenDoc?.parent !== canvas.scene) {
+    console.debug("PF1 | Reach Highlight | Unassociated scene viewed.");
+    return; // Don't bother with unviewed scene
+  }
+
   if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instanceof ItemAction");
 
   // Clear previous highlight
