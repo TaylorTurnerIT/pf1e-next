@@ -18,9 +18,9 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
       height: 600,
     },
     actions: {
-      forward: HelpBrowserPF._forwardInHistory,
-      back: HelpBrowserPF._backInHistory,
-      home: HelpBrowserPF._home,
+      forward: this._forwardInHistory,
+      back: this._backInHistory,
+      nav: this._onNavigate,
     },
   };
 
@@ -88,12 +88,28 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @protected
    */
   async _prepareContext() {
+    const separator = "/";
+    const url = this.currentUrl;
+    let breadcrumbs = url.split(separator);
+    breadcrumbs = breadcrumbs.map((name, index) => {
+      const path = breadcrumbs.slice(0, index + 1).join(separator);
+
+      return {
+        name,
+        path,
+        active: true,
+      };
+    });
+
+    breadcrumbs.shift(); // Remove root "Help"
+
     return {
       hasHistoryBack: this._backwardHistory.length > 0,
       hasHistoryForward: this._forwardHistory.length > 0,
       // Get markdown string from localization, and parse it
-      pageContent: this.#converter.makeHtml(game.i18n.localize(`PF1.${this.currentUrl}`)),
-      url: this.currentUrl.slugify({ strict: true }),
+      pageContent: this.#converter.makeHtml(game.i18n.localize(`PF1.${url}`)),
+      url: url.slugify({ strict: true }),
+      breadcrumbs,
     };
   }
 
@@ -179,8 +195,17 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
-  static _home() {
-    this.openUrl("Help/Home");
+  /**
+   * On navigation action
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} elem
+   */
+  static _onNavigate(event, elem) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.openUrl(elem.dataset.url);
   }
 
   /* -------------------------------------------- */
@@ -208,11 +233,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
       l.removeAttribute("href");
       // Store target in dataset
       l.dataset.url = href;
-
-      l.addEventListener("click", (event) => {
-        event.preventDefault();
-        this.openUrl(href);
-      });
+      l.dataset.action = "nav";
     }
   }
 

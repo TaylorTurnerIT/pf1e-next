@@ -7,7 +7,9 @@
   }
 
   section.form-body {
-    height: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    overflow: hidden;
   }
 
   a {
@@ -27,33 +29,31 @@
     }
   }
 
-  .top-bar {
+  nav {
+    flex: 0;
+
     padding: 0.5rem 1rem;
     flex: 0 0 43px;
     border-bottom: 1px solid var(--pf1-v2-border-app);
 
-    > * {
-      margin-right: 8px;
-    }
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 0.5rem;
+    align-items: center;
 
-    i {
-      font-size: var(--font-size-24);
-      color: var(--pf1-v2-text-primary);
-    }
+    font-size: var(--font-size-24);
+    color: var(--pf1-v2-text-primary);
 
-    i.gray {
+    .gray {
       color: var(--pf1-v2-text-muted);
     }
   }
 
-  .primary {
-    height: calc(100% - 43px);
-  }
-
   .content {
-    height: 100%;
+    flex: 1;
+
     overflow: auto;
-    padding: 0.5rem 1rem 0;
+    padding: 0.5rem 1rem 1rem 1rem;
 
     * {
       user-select: text;

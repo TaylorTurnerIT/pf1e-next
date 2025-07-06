@@ -1,23 +1,30 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
   <nav class="top-bar">
+    <div class="history">
     {{#if hasHistoryBack}}
-      <a class="history-back" data-action="back" data-tooltip="PF1.Help.GoBack"><i class="fa-solid fa-angle-left" inert></i></a>
+      <a class="history-back" data-action="back" data-tooltip="PF1.Help.GoBack"><i class="fa-solid fa-angle-left fa-fw" inert></i></a>
     {{else}}
-      <i class="fa-solid fa-angle-left gray" inert></i>
+      <i class="fa-solid fa-angle-left fa-fw gray" inert></i>
     {{/if}}
 
-    <a class="history-home" data-action="home" data-tooltip="PF1.Help.GoHome"><i class="fa-solid fa-home" inert></i></a>
+    <a class="history-home" data-action="nav" data-url="Help/Home" data-tooltip="PF1.Help.GoHome"><i class="fa-solid fa-home fa-fw" inert></i></a>
 
     {{#if hasHistoryForward}}
-      <a class="history-forward" data-action="forward" data-tooltip="PF1.Help.GoForward"><i class="fa-solid fa-angle-right" inert></i></a>
+      <a class="history-forward" data-action="forward" data-tooltip="PF1.Help.GoForward"><i class="fa-solid fa-angle-right fa-fw" inert></i></a>
     {{else}}
-      <i class="fa-solid fa-angle-right gray" inert></i>
+      <i class="fa-solid fa-angle-right fa-fw gray" inert></i>
     {{/if}}
+    </div>
+
+    <div class="breadcrumbs">
+      {{#each breadcrumbs}}
+       <a data-action="nav" class="crumb" {{#unless @last}}data-url="{{path}}"{{/unless}} data-index="{{@index}}">{{name}}</a>
+      {{#unless @last}}<span class="separator">/</span>{{/unless}}
+      {{/each}}
+    </div>
   </nav>
 
-  <div class="primary flexrow">
-    <section class="content" data-url="{{url}}">
-      {{{pageContent}}}
-    </section>
-  </div>
+  <section class="content" data-url="{{url}}">
+    {{{pageContent}}}
+  </section>
 </section>
