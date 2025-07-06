@@ -252,7 +252,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    * Render selector and wait for it to resolve.
    *
    * @param {object} options - Options
-   * @returns {Promise<string|null>} - Document ID or null if cancelled.
+   * @returns {Promise<foundry.abstract.Document|null>} - Document ID or null if cancelled.
    */
   static wait(options) {
     return new Promise((resolve) => {

@@ -1,7 +1,19 @@
 export {};
 
 declare module "./dialog.mjs" {
-  interface getItemOptions extends ItemSelectorOptions {
+  interface GetActorOptions extends ActorSelectorOptions {
+    /**
+     * Basic filter for actor type, unused if filterFunc is provided.
+     */
+    type: string;
+
+    /**
+     * Return document. If false, return document ID.
+     */
+    document: boolean;
+  }
+
+  interface GetItemOptions extends ItemSelectorOptions {
     /**
      * Basic filter for item type, unused if filterFunc is provided.
      */

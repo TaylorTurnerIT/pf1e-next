@@ -6,11 +6,12 @@ import { ActorSelector } from "module/applications/actor-selector.mjs";
  *
  * This is simplified interface to {@link pf1.applications.ActorSelector}
  *
- * @param {ActorSelectorOptions} options - Selection options
- * @returns {Promise<string|null>} - Actor ID or null if cancelled.
+ * @param {GetActorOptions} options - Selection options
+ * @returns {Promise<Actor|string|null>} - Actor or null if cancelled.
  */
 export async function getActor(options) {
-  options.document ??= false;
+  options.document ??= true;
+
   return ActorSelector.wait(options);
 }
 
@@ -19,7 +20,7 @@ export async function getActor(options) {
  *
  * This is simplified interface to {@link pf1.applications.ItemSelector}
  *
- * @param {getItemOptions} options - Options
+ * @param {GetItemOptions} options - Options
  * @returns {Promise<Item|string|null>} - Chosen item or null.
  */
 export async function getItem(options = {}) {

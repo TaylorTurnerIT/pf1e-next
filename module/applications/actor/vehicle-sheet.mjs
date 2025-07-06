@@ -361,7 +361,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
     // Hook onto the Driver Select to assign a driver.
     html.querySelector(".select-driver")?.addEventListener("click", async (_ev) => {
-      const targetActorId = await pf1.utils.dialog.getActor({
+      const targetActor = await pf1.utils.dialog.getActor({
         actors: game.actors.filter(
           (a) =>
             ["character", "npc"].includes(a.type) &&
@@ -369,7 +369,6 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         ),
       });
 
-      const targetActor = game.actors.get(targetActorId);
       if (!targetActor) return;
 
       await this.actor.update({ "system.driver.uuid": targetActor.uuid });

@@ -3630,15 +3630,14 @@ export class ActorSheetPF extends ActorSheet {
     );
     if (targets.length === 0) ui.notifications.warn("PF1.Error.NoGiftTargets", { localize: true });
 
-    const targetActorId = await pf1.utils.dialog.getActor({
+    const target = await pf1.utils.dialog.getActor({
       window: {
         title: game.i18n.localize("PF1.GiveItemToActor"),
       },
       actors: targets,
     });
 
-    const target = game.actors.get(targetActorId);
-    if (!target) throw new Error(`Invalid actor ID as gift target: "${targetActorId}"`);
+    if (!target) return; // No actor chosen
 
     if (target.isOwner) {
       const itemData = item.toObject();

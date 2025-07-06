@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.utils.dialog.getActor()` now returns document by default instead of document ID.",
+  "type": "API",
+  "issue": "4135"
+}
