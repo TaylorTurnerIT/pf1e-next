@@ -65,6 +65,18 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     this.updateTime = new Date();
   }
 
+  /**
+   * Either parent name or flavour text.
+   *
+   * @type {string}
+   */
+  get name() {
+    return this.parent ? this.parent.name : this.flavor; // TODO: Favor flavor or display both?
+  }
+
+  /**
+   * @deprecated
+   */
   get subTarget() {
     foundry.utils.logCompatibilityWarning("ItemChange#subTarget is deprecated in favor of ItemChange#target", {
       since: "PF1 v11.4",
@@ -73,6 +85,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     return this.target;
   }
 
+  /**
+   * @deprecated
+   */
   get modifier() {
     foundry.utils.logCompatibilityWarning("ItemChange#modifier is deprecated in favor of ItemChange#type", {
       since: "PF1 v11.4",
@@ -468,7 +483,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     const infoEntry = {
       value,
       operator: this.operator,
-      name: this.parent ? this.parent.name : this.flavor,
+      name: this.name,
       modifier: this.type,
       type: this.parent ? this.parent.type : null,
       change: this,
@@ -561,6 +576,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @returns {Array<string>} - Valid targets for this change on specified actor
    */
   getTargets(actor) {
+    // TODO: Cache the result. It's not going to change
     return getChangeFlat(actor, this.target, this.type, this.value);
   }
 
