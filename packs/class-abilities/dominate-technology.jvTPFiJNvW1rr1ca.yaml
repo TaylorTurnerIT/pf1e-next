@@ -32,7 +32,7 @@ system:
       creator, you take a –5 penalty on your Spellcraft checks while you
       concentrate on this ability.</p>
   subType: classFeat
-  tag: classFeat_dominateTechnology
+  tag: dominateTechnology
   uses:
     maxFormula: '1'
     per: day

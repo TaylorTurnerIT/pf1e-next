@@ -26,7 +26,7 @@ system:
       his slayer level.</p><p>A slayer can use this talent one additional time
       per day for every 5 slayer levels he has.</p>
   subType: classFeat
-  tag: classFeat_experienceAcrossAges
+  tag: experienceAcrossAges
   tags:
     - Slayer Talent
   uses:

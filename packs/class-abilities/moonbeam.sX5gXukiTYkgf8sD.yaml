@@ -43,7 +43,7 @@ system:
       <p>You can use this ability a number of times per day equal to your
       Charisma modifier (minimum 1).</p>
   subType: classFeat
-  tag: classFeat_moonbeam
+  tag: moonbeam
   tags:
     - Revelation
     - Lunar Mystery

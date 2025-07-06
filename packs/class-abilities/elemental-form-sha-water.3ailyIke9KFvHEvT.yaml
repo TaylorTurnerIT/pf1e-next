@@ -33,7 +33,7 @@ system:
 
       <p>The shaman can use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_elementalFormShaWater
+  tag: elementalFormShaWater
   uses:
     maxFormula: '1'
     per: day

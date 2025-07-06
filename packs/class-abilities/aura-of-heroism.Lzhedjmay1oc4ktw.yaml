@@ -33,7 +33,7 @@ system:
 
       <p>This power replaces the Divine Presence power of the Glory Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfHeroism
+  tag: auraOfHeroism
   uses:
     maxFormula: '@class.level'
     per: day

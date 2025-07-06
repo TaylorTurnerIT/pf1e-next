@@ -62,7 +62,7 @@ system:
     - id: PZO1130
       pages: '56'
   subType: classFeat
-  tag: classFeat_erosionTouch
+  tag: erosionTouch
   tags:
     - Revelation
     - Apocalypse Mystery

@@ -34,7 +34,7 @@ system:
       in 1-minute increments. Effects caused by spells whose level is more than
       half the witch’s class level are unaffected.</p>
   subType: classFeat
-  tag: classFeat_auraOfPurity
+  tag: auraOfPurity
   tags:
     - Hex
   uses:

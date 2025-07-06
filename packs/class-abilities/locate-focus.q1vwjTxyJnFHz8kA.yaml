@@ -32,7 +32,7 @@ system:
       spell-like ability using your current focus as the target. The range of
       this effect is 1 mile per level.</p>
   subType: classFeat
-  tag: classFeat_locateFocus
+  tag: locateFocus
   uses:
     maxFormula: '1'
     per: day

@@ -45,7 +45,7 @@ system:
       <p>The shaman can use this ability three times per day, but she must wait
       at least 1d4 rounds between each use.</p>
   subType: classFeat
-  tag: classFeat_frigidBlast
+  tag: frigidBlast
   uses:
     maxFormula: '3'
     per: day

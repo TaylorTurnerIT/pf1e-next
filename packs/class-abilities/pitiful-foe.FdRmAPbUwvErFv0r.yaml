@@ -48,7 +48,7 @@ system:
       <p>You can use this revelation once per day, plus one additional time at
       7th and 15th levels.</p>
   subType: classFeat
-  tag: classFeat_pitifulFoe
+  tag: pitifulFoe
   tags:
     - Revelation
     - Succor Mystery

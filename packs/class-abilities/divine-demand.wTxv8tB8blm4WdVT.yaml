@@ -42,7 +42,7 @@ system:
       <p>This power replaces the Divine Presence power of the Glory Domain or
       the Leadership power of the Nobility Domain.</p>
   subType: classFeat
-  tag: classFeat_divineDemand
+  tag: divineDemand
   uses:
     maxFormula: floor((@class.level - 2) / 4)
     per: day

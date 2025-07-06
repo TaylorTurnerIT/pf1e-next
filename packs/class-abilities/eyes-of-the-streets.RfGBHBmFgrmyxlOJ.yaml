@@ -34,7 +34,7 @@ system:
     - id: PZO9460
       pages: '20'
   subType: classFeat
-  tag: classFeat_eyesOfTheStreets
+  tag: eyesOfTheStreets
   tags:
     - Revelation
     - Streets Mystery

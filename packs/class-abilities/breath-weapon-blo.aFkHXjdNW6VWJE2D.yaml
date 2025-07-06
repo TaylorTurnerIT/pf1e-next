@@ -41,7 +41,7 @@ system:
 
       <p>At 20th level, you can use this ability three times per day.</p>
   subType: classFeat
-  tag: classFeat_breathWeaponBlo
+  tag: breathWeaponBlo
   uses:
     maxFormula: 1 + if(gte(@class.level, 16), 1) + if(gte(@class.level, 20), 1)
     per: day

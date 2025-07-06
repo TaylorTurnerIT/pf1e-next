@@ -33,7 +33,7 @@ system:
       <p>The shaman can use this ability for a number of rounds equal to her
       shaman level, though those rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_sheddingForm
+  tag: sheddingForm
   uses:
     maxFormula: '@class.level'
     per: day

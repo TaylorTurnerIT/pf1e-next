@@ -35,7 +35,7 @@ system:
       this power once per day for a number of rounds equal to your sorcerer
       level.</p>
   subType: classFeat
-  tag: classFeat_rideTheLightning
+  tag: rideTheLightning
   uses:
     maxFormula: '1'
     per: day

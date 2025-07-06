@@ -36,7 +36,7 @@ system:
       <p>The shaman can use this ability a number of times per day equal to her
       shaman level.</p>
   subType: classFeat
-  tag: classFeat_eyesOfBattle
+  tag: eyesOfBattle
   tags:
     - Battle Spirit
   uses:

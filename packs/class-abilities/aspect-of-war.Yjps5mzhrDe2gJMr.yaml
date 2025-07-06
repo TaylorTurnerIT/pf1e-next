@@ -28,7 +28,7 @@ system:
       In addition, the blessings he calls upon don’t count against his daily
       limit during this time. This ability lasts for 1 minute.</p>
   subType: classFeat
-  tag: classFeat_aspectOfWar
+  tag: aspectOfWar
   uses:
     maxFormula: '1'
     per: day

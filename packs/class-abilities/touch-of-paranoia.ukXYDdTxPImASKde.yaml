@@ -40,7 +40,7 @@ system:
 
       <p>This power replaces the Touch of Evil power of the Evil Domain.</p>
   subType: classFeat
-  tag: classFeat_touchOfParanoia
+  tag: touchOfParanoia
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

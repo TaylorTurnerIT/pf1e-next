@@ -48,7 +48,7 @@ system:
     - id: PZO1129
       pages: '49'
   subType: classFeat
-  tag: classFeat_ragingSong
+  tag: ragingSong
   uses:
     maxFormula: 3 + @abilities.cha.mod + (floor(@class.level - 1) * 2)
     per: day

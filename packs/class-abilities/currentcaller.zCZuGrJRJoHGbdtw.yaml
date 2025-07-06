@@ -23,7 +23,7 @@ system:
       speed up to 20 feet in the direction of your choice in your space (moving
       with you) that lasts until the end of your turn.</p>
   subType: classFeat
-  tag: classFeat_currentcaller
+  tag: currentcaller
   uses:
     maxFormula: '3'
     per: day

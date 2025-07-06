@@ -55,7 +55,7 @@ system:
     - id: PZO1129
       pages: '15'
   subType: classFeat
-  tag: classFeat_bloodrage
+  tag: bloodrage
   uses:
     maxFormula: 4 + @abilities.con.mod + ((@class.level - 1) * 2)
     per: day

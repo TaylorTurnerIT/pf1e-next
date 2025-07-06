@@ -34,7 +34,7 @@ system:
       <p>This power replaces the Touch of Chaos power of the Chaos Domain or the
       Touch of Evil power of the Evil Domain.</p>
   subType: classFeat
-  tag: classFeat_furyOfTheAbyss
+  tag: furyOfTheAbyss
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

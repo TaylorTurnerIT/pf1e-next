@@ -46,7 +46,7 @@ system:
     - id: PZO1110
       pages: '47'
   subType: classFeat
-  tag: classFeat_blastRune
+  tag: blastRune
   tags:
     - Domain Power
     - Rune Domain

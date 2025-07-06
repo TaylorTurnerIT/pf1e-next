@@ -42,7 +42,7 @@ system:
       <p>This power replaces the Touch of Chaos power granted by the Chaos
       Domain.</p>
   subType: classFeat
-  tag: classFeat_elysiumsCall
+  tag: elysiumsCall
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

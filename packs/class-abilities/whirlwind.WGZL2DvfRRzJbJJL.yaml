@@ -25,7 +25,7 @@ system:
       <p>At 9th level, you gain the ability to turn into a 10-foot-high
       <em>whirlwind</em> once per day for 1 round per sorcerer level.</p>
   subType: classFeat
-  tag: classFeat_whirlwind
+  tag: whirlwind
   uses:
     maxFormula: '1'
     per: day

@@ -36,7 +36,7 @@ system:
 
       <p>This power replaces the Scythe of Evil power of the Evil Domain.</p>
   subType: classFeat
-  tag: classFeat_whisperingEvil
+  tag: whisperingEvil
   uses:
     maxFormula: '@class.level'
     per: day

@@ -20,13 +20,13 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              + (min(@resources.burn.value, floor(@class.level / 3)) *
               2)[Elemental Overflow]
             types:
               - bludgeoning
@@ -50,13 +50,13 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              + (min(@resources.burn.value, floor(@class.level / 3)) *
               2)[Elemental Overflow]
             types:
               - bludgeoning
@@ -80,13 +80,13 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              + (min(@resources.burn.value, floor(@class.level / 3)) *
               2)[Elemental Overflow]
             types:
               - bludgeoning

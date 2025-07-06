@@ -40,7 +40,7 @@ system:
     - id: PZO1130
       pages: '56'
   subType: classFeat
-  tag: classFeat_passTheTorch
+  tag: passTheTorch
   tags:
     - Revelation
     - Apocalypse Mystery

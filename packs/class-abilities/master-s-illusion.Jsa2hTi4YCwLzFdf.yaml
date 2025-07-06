@@ -41,7 +41,7 @@ system:
     - id: PZO1110
       pages: '48'
   subType: classFeat
-  tag: classFeat_mastersIllusion
+  tag: mastersIllusion
   tags:
     - Domain Power
     - Trickery Domain

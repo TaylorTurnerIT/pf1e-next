@@ -45,7 +45,7 @@ system:
 
       <p>Use your psychic level as your caster level for these effects.</p>
   subType: classFeat
-  tag: classFeat_bodilyPurge
+  tag: bodilyPurge
   uses:
     maxFormula: ceil(@class.level / 2)
     per: day

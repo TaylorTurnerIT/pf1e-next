@@ -351,7 +351,7 @@ items:
         - id: PZO1110
           pages: '40'
       subType: classFeat
-      tag: classFeat_channelEnergy
+      tag: channelEnergy
       uses:
         maxFormula: 3 + @abilities.cha.mod + 2[Extra Channel]
         per: day
@@ -1136,7 +1136,7 @@ items:
         - id: PZO1110
           pages: '44'
       subType: classFeat
-      tag: classFeat_rebukeDeath
+      tag: rebukeDeath
       tags:
         - Domain Power
         - Healing Domain
@@ -1253,7 +1253,7 @@ items:
         - id: PZO1110
           pages: '45'
       subType: classFeat
-      tag: classFeat_touchOfLaw
+      tag: touchOfLaw
       tags:
         - Domain Power
         - Law Domain

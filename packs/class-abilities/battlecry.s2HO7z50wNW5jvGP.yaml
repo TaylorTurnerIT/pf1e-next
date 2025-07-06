@@ -39,7 +39,7 @@ system:
     - id: PZO1115
       pages: '45'
   subType: classFeat
-  tag: classFeat_battlecry
+  tag: battlecry
   tags:
     - Revelation
     - Battle Mystery

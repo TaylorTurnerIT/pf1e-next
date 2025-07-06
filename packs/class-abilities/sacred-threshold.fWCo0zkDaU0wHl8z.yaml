@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Agile Feet power of the Travel Domain.</p>
   subType: classFeat
-  tag: classFeat_sacredThreshold
+  tag: sacredThreshold
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

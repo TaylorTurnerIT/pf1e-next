@@ -36,7 +36,7 @@ system:
       <p>This power replaces the Dancing Weapon power of the Artifice
       Domain.</p>
   subType: classFeat
-  tag: classFeat_animateServant
+  tag: animateServant
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

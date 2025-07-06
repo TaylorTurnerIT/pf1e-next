@@ -27,7 +27,7 @@ system:
       @UUID[Compendium.pf1.spells.0khn0u6nd4fat6wb]{Symbol of Sleep} to all who
       see it. You may use this power once per day.</p>
   subType: classFeat
-  tag: classFeat_eyeOfSomnus
+  tag: eyeOfSomnus
   uses:
     maxFormula: '1'
     per: day

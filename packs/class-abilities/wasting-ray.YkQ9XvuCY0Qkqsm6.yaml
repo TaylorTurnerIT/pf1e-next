@@ -37,7 +37,7 @@ system:
       only apply it once every 24 hours to any given creature. Creatures that do
       not need to eat are immune to this effect.</p>
   subType: classFeat
-  tag: classFeat_wastingRay
+  tag: wastingRay
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

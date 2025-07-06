@@ -33,7 +33,7 @@ system:
       one additional time per day for every four oracle levels you have
       attained.</p>
   subType: classFeat
-  tag: classFeat_naturalDivination
+  tag: naturalDivination
   tags:
     - Revelation
     - Nature Mystery

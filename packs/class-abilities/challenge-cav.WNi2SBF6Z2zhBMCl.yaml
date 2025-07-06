@@ -32,7 +32,7 @@ system:
       additional time per day for every three levels beyond 1st, to a maximum of
       seven times per day at 19th level.</p>
   subType: classFeat
-  tag: classFeat_challengeCav
+  tag: challengeCav
   uses:
     maxFormula: 1 + floor((@class.level - 1) / 3)
     per: day

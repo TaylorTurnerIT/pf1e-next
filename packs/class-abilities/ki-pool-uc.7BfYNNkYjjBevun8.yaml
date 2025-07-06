@@ -47,7 +47,7 @@ system:
     - id: PZO1131
       pages: '15'
   subType: classFeat
-  tag: classFeat_kiPoolUc
+  tag: kiPool
   uses:
     maxFormula: floor(@class.level / 2) + @abilities.wis.mod
     per: day

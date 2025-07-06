@@ -38,7 +38,7 @@ system:
     - id: PZO1136
       pages: '104'
   subType: classFeat
-  tag: classFeat_absenceOfForm
+  tag: absenceOfForm
   tags:
     - Revelation
     - Ascetic Mystery

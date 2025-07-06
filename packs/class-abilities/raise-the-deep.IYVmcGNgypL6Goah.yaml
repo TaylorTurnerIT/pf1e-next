@@ -29,7 +29,7 @@ system:
       disappears. At 20th level, the dimensions of the effect are doubled. You
       may use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_raiseTheDeep
+  tag: raiseTheDeep
   uses:
     maxFormula: '1'
     per: day

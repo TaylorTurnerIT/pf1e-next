@@ -33,7 +33,7 @@ system:
       level equal to the witch’s level.</p><p>This hex can be used once per
       day.</p>
   subType: classFeat
-  tag: classFeat_falseHospitality
+  tag: falseHospitality
   tags:
     - Major Hex
   uses:

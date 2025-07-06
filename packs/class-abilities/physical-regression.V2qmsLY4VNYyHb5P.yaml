@@ -35,7 +35,7 @@ system:
       range is personal and its duration becomes 10 minutes per caster
       level.</p>
   subType: classFeat
-  tag: classFeat_physicalRegression
+  tag: physicalRegression
   uses:
     maxFormula: '1'
     per: day

@@ -32,7 +32,7 @@ system:
       only use it to become an efreeti and its duration is 1 round per level.
       While in this form, you also gain an efreeti’s heat ability.</p>
   subType: classFeat
-  tag: classFeat_efreetiForm
+  tag: efreetiForm
   uses:
     maxFormula: '1'
     per: day

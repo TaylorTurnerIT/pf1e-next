@@ -44,7 +44,7 @@ system:
       <p>At 11th level, any weapon that you wield is treated as a shock
       weapon.</p>
   subType: classFeat
-  tag: classFeat_touchOfElectricity
+  tag: touchOfElectricity
   tags:
     - Revelation
     - Wind Mystery

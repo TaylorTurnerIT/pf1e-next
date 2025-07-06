@@ -29,7 +29,7 @@ system:
     - id: PZO1110
       pages: '73'
   subType: classFeat
-  tag: classFeat_metamagicAdept
+  tag: metamagicAdept
   tags:
     - Bloodline Power
     - Arcane Bloodline

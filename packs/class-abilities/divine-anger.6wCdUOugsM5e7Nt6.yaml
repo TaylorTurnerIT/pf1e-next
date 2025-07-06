@@ -33,7 +33,7 @@ system:
       with these rages. You can rage a number of rounds per day equal to your
       Wisdom bonus, plus 1 round for every inquisitor level above 4th.</p>
   subType: classFeat
-  tag: classFeat_divineAnger
+  tag: divineAnger
   tags:
     - Inquisition
     - Anger Inquisition

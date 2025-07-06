@@ -36,7 +36,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_starChart
+  tag: starChart
   tags:
     - Revelation
     - Heavens Mystery

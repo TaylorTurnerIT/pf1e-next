@@ -21,7 +21,7 @@ system:
       the creature that failed its <em>saving throws</em> is affected. These
       rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_auraOfBanishment
+  tag: auraOfBanishment
   uses:
     maxFormula: '@class.level'
     per: day

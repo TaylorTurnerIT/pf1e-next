@@ -34,7 +34,7 @@ system:
       for a number of rounds per day equal to your wizard level. These rounds do
       not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_foretell
+  tag: foretell
   uses:
     maxFormula: '@abilities.int.mod'
     per: day

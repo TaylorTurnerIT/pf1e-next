@@ -42,7 +42,7 @@ system:
       this ability three times per day. You cannot have more than one ancestor
       <em>simulacrum</em> active at any one time.</p>
   subType: classFeat
-  tag: classFeat_callAncestor
+  tag: callAncestor
   uses:
     maxFormula: 1 + if(gt(@class.level, 16), 1) + if(gte(@class.level, 20), 1)
     per: day

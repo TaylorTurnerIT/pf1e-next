@@ -36,7 +36,7 @@ system:
       <p>You can use this ability three times per day, plus one additional time
       per day at 12th level and at 20th level.</p>
   subType: classFeat
-  tag: classFeat_doorsToEverywhere
+  tag: doorsToEverywhere
   uses:
     maxFormula: 3 + floor((@class.level - 4) / 8)
     per: day

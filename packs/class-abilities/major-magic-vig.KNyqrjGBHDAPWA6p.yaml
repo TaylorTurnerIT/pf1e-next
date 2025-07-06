@@ -27,4 +27,8 @@ system:
   subType: classFeat
   tags:
     - Vigilante Talents
+  uses:
+    maxFormula: floor(@class.level / 4)
+    per: day
+    value: 0
 type: feat

@@ -32,7 +32,7 @@ system:
       inquisitor level (minimum 1). This duration does not need to be
       consecutive, but it must be used in 1 minute increments.</p>
   subType: classFeat
-  tag: classFeat_mantleAgainstChaos
+  tag: mantleAgainstChaos
   uses:
     maxFormula: '@class.level'
     per: day

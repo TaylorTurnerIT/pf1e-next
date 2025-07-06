@@ -35,7 +35,7 @@ system:
       <p>The shaman can use this ability a number of times per day equal to 3 +
       her Charisma bonus.</p>
   subType: classFeat
-  tag: classFeat_ancestorsCouncil
+  tag: ancestorsCouncil
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

@@ -44,7 +44,7 @@ system:
     - id: PZO1110
       pages: '45'
   subType: classFeat
-  tag: classFeat_auraOfMadness
+  tag: auraOfMadness
   tags:
     - Domain Power
     - Madness Domain

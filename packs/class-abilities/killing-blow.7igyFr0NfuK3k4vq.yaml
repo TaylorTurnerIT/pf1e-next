@@ -19,7 +19,7 @@ system:
 
       <p>This power replaces the Death's Embrace power of the Death Domain.</p>
   subType: classFeat
-  tag: classFeat_killingBlow
+  tag: killingBlow
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

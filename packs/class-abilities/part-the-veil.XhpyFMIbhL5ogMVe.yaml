@@ -36,7 +36,7 @@ system:
     - id: PZO1139
       pages: '182'
   subType: classFeat
-  tag: classFeat_partTheVeil
+  tag: partTheVeil
   tags:
     - Domain Power
     - Void Domain

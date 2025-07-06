@@ -50,7 +50,7 @@ system:
       <p>You can use this ability once per day plus one additional time per day
       at 10th level.</p>
   subType: classFeat
-  tag: classFeat_balefire
+  tag: balefire
   tags:
     - Revelation
     - Outer Rifts Mystery

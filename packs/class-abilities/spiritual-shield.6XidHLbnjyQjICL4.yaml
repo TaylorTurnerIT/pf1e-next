@@ -24,7 +24,7 @@ system:
       his Charisma modifier to his AC against that attack. The cavalier must
       decide to use this ability before the attack roll.</p>
   subType: classFeat
-  tag: classFeat_spiritualShield
+  tag: spiritualShield
   uses:
     maxFormula: '1'
     per: day

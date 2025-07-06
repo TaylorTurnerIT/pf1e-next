@@ -27,7 +27,7 @@ system:
       area are exposed to <em>extreme cold</em>. You may use this ability once
       per day.</p>
   subType: classFeat
-  tag: classFeat_blizzard
+  tag: blizzard
   uses:
     maxFormula: '1'
     per: day

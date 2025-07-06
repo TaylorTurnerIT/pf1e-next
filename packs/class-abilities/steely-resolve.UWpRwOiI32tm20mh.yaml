@@ -31,7 +31,7 @@ system:
       effect. Rounds spent delaying the effect do not count toward the effect’s
       duration.</p>
   subType: classFeat
-  tag: classFeat_steelyResolve
+  tag: steelyResolve
   uses:
     maxFormula: '3'
     per: day

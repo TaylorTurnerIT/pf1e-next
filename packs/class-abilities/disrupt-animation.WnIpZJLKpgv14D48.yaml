@@ -38,7 +38,7 @@ system:
       damage. You can use this ability a number of times per day equal to 3 +
       your Wisdom modifier.</p>
   subType: classFeat
-  tag: classFeat_disruptAnimation
+  tag: disruptAnimation
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

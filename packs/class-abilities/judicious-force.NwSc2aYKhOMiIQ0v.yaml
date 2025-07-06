@@ -31,7 +31,7 @@ system:
       may use this ability a number of times per day equal to your Wisdom
       bonus.</p>
   subType: classFeat
-  tag: classFeat_judiciousForce
+  tag: judiciousForce
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

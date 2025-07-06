@@ -35,7 +35,7 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_eyesOfDarkness
+  tag: eyesOfDarkness
   tags:
     - Domain Power
     - Darkness Domain

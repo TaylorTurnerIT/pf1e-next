@@ -53,7 +53,7 @@ system:
     - id: PZO9029
       pages: '29'
   subType: classFeat
-  tag: classFeat_pestilentialBreath
+  tag: pestilentialBreath
   tags:
     - Bloodline Power
     - Pestilence Bloodline

@@ -35,7 +35,7 @@ system:
       components. The target of this effect also receives the benefits of a cure
       serious wounds spell as part of the effects of the atonement.</p>
   subType: classFeat
-  tag: classFeat_secondChance
+  tag: secondChance
   uses:
     maxFormula: '1'
     per: day

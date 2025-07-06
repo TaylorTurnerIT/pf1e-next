@@ -46,7 +46,7 @@ system:
     - id: PZO1110
       pages: '43'
   subType: classFeat
-  tag: classFeat_acidDart
+  tag: acidDart
   tags:
     - Domain Power
     - Earth Domain

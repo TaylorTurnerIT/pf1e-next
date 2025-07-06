@@ -36,7 +36,7 @@ system:
       functions like @UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension
       Door}. At 20th level, you can use this ability twice per day.</p>
   subType: classFeat
-  tag: classFeat_woundWarp
+  tag: woundWarp
   uses:
     maxFormula: '2'
     per: day

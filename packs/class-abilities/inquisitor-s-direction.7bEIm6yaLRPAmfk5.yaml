@@ -34,7 +34,7 @@ system:
       You can use this ability a number of times per day equal to your 3 +
       Wisdom bonus (minimum 1).</p>
   subType: classFeat
-  tag: classFeat_inquisitorsDirection
+  tag: inquisitorsDirection
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

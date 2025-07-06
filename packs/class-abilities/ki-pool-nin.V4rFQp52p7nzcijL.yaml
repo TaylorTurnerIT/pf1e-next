@@ -42,7 +42,7 @@ system:
       ninja can now use ki points from this pool to power the abilities of every
       class she possesses that grants a ki pool.</p>
   subType: classFeat
-  tag: classFeat_kiPoolNin
+  tag: kiPool
   uses:
     maxFormula: floor(@class.level / 2) + @abilities.cha.mod
     per: day

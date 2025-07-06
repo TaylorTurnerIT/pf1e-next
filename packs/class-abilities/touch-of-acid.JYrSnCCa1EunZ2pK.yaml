@@ -44,7 +44,7 @@ system:
       <p>At 11th level, any weapon that you wield deals +1d6 points of acid
       damage, similar to how a flaming weapon operates.</p>
   subType: classFeat
-  tag: classFeat_touchOfAcid
+  tag: touchOfAcid
   tags:
     - Revelation
     - Stone Mystery

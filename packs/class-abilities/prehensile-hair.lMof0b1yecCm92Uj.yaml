@@ -45,7 +45,7 @@ system:
       <p>A typical male witch with this hex can also manipulate his beard,
       moustache, or eyebrows.</p>
   subType: classFeat
-  tag: classFeat_prehensileHair
+  tag: prehensileHair
   tags:
     - Hex
   uses:

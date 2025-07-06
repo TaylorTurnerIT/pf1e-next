@@ -42,7 +42,7 @@ system:
 
       <p>You must be at least 7th level to choose this revelation.</p>
   subType: classFeat
-  tag: classFeat_livingShadow
+  tag: livingShadow
   tags:
     - Revelation
     - Shadow Mystery

@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Good Fortune power of the Luck Domain.</p>
   subType: classFeat
-  tag: classFeat_hazeOfDaydreams
+  tag: hazeOfDaydreams
   uses:
     maxFormula: '@class.level'
     per: day

@@ -25,7 +25,7 @@ system:
       other, as @UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
       Bond}.</p>
   subType: classFeat
-  tag: classFeat_tribalBond
+  tag: tribalBond
   uses:
     maxFormula: '1'
     per: day

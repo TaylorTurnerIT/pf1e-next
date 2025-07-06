@@ -53,7 +53,7 @@ system:
       this ability an additional time per day.</p><p>You must be at least 7th
       level to select this revelation.</p>
   subType: classFeat
-  tag: classFeat_rustingGrasp
+  tag: rustingGrasp
   tags:
     - Revelation
     - Metal Mystery

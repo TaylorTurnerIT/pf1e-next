@@ -50,7 +50,7 @@ system:
       not stack; it uses only the highest number of points granted by its most
       powerful psychic magic evolution.</p>
   subType: classFeat
-  tag: classFeat_superiorPsychicMagicUc4Pts
+  tag: superiorPsychicMagic
   uses:
     maxFormula: '7'
     per: day

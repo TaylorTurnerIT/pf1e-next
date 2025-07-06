@@ -63,7 +63,7 @@ system:
     - id: PZO1129
       pages: '31'
   subType: classFeat
-  tag: classFeat_inspiration
+  tag: inspiration
   uses:
     maxFormula: '@abilities.int.mod + floor(@class.level / 2)'
     per: day

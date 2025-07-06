@@ -35,7 +35,7 @@ system:
 
       <p>This power replaces the Dazing Touch power of the Charm Domain.</p>
   subType: classFeat
-  tag: classFeat_adoration
+  tag: adoration
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

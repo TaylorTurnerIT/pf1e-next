@@ -40,7 +40,7 @@ system:
 
       <p>This power replaces the Nimbus of Light power of the Sun Domain.</p>
   subType: classFeat
-  tag: classFeat_daysResurgence
+  tag: daysResurgence
   uses:
     maxFormula: floor((@class.level - 6) / 2)
     per: day

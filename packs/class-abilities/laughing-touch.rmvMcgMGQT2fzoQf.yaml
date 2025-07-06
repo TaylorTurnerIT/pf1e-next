@@ -37,7 +37,7 @@ system:
     - id: PZO1110
       pages: '76'
   subType: classFeat
-  tag: classFeat_laughingTouch
+  tag: laughingTouch
   tags:
     - Bloodline Power
     - Fey Bloodline

@@ -36,7 +36,7 @@ system:
       <p>This power replaces the Venomous Stare power of the Scalykind
       Domain.</p>
   subType: classFeat
-  tag: classFeat_venomousSaliva
+  tag: venomousSaliva
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -46,7 +46,7 @@ system:
     - id: PZO9483
       pages: '29'
   subType: classFeat
-  tag: classFeat_elementalChanneling
+  tag: elementalChanneling
   tags:
     - Revelation
     - Elemental Mystery

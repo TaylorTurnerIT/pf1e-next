@@ -28,7 +28,7 @@ system:
       @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} as a spell-like
       ability.</p>
   subType: classFeat
-  tag: classFeat_augury
+  tag: augury
   uses:
     maxFormula: '1'
     per: day

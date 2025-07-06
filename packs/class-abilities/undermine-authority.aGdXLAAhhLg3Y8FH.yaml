@@ -32,7 +32,7 @@ system:
       officer or leader, the effect is automatically suppressed for 1
       minute.</p>
   subType: classFeat
-  tag: classFeat_undermineAuthority
+  tag: undermineAuthority
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

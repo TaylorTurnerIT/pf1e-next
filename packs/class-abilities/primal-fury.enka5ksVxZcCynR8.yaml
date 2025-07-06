@@ -37,7 +37,7 @@ system:
       <p>You cannot enter a new primal fury while fatigued or exhausted. If you
       fall unconscious, your primal fury immediately ends.</p>
   subType: classFeat
-  tag: classFeat_primalFury
+  tag: primalFury
   uses:
     maxFormula: '@class.level'
     per: day

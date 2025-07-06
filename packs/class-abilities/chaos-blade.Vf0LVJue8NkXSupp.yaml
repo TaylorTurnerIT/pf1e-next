@@ -46,7 +46,7 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_chaosBlade
+  tag: chaosBlade
   tags:
     - Domain Power
     - Chaos Domain

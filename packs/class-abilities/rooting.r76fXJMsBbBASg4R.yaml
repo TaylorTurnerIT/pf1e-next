@@ -34,7 +34,7 @@ system:
       equal to your sorcerer level. This duration need not be consecutive, but
       it must be used in 1-minute increments.</p>
   subType: classFeat
-  tag: classFeat_rooting
+  tag: rooting
   uses:
     maxFormula: '@class.level'
     per: day

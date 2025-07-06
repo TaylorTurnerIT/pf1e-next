@@ -27,7 +27,7 @@ system:
       you can use this ability five times per day, and the effect is treated as
       <em>flaming burst</em>.</p>
   subType: classFeat
-  tag: classFeat_hellfireStrike
+  tag: hellfireStrike
   uses:
     maxFormula: 3 + if(gte(@class.level, 12), 2)
     per: day

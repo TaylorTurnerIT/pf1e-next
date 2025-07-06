@@ -32,7 +32,7 @@ system:
 
       <p>This power replaces the Cold Resistance power of the Water Domain.</p>
   subType: classFeat
-  tag: classFeat_sift
+  tag: sift
   uses:
     maxFormula: '1'
     per: day

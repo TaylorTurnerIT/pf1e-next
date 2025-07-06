@@ -36,7 +36,7 @@ system:
       1-round increments. While in this form, any creature you move through (as
       the <em>overrun</em> combat maneuver) takes 2d6 points of fire damage.</p>
   subType: classFeat
-  tag: classFeat_solarAscension
+  tag: solarAscension
   uses:
     maxFormula: '@class.level'
     per: day

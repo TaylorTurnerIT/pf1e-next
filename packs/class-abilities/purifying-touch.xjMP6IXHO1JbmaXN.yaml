@@ -35,7 +35,7 @@ system:
       <p>This power replaces the Aura of Protection power of the Protection
       Domain.</p>
   subType: classFeat
-  tag: classFeat_purifyingTouch
+  tag: purifyingTouch
   uses:
     maxFormula: floor((@class.level - 2) / 6)
     per: day

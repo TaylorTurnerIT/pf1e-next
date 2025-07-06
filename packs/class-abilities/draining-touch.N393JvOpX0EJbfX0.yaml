@@ -50,7 +50,7 @@ system:
       <p>You can use this ability a number of times per day equal to your Wisdom
       modifier.</p>
   subType: classFeat
-  tag: classFeat_drainingTouch
+  tag: drainingTouch
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

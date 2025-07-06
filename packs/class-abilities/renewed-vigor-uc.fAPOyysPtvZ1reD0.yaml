@@ -43,7 +43,6 @@ system:
 
       <p>The barbarian must be at least 4th level to select this rage power.</p>
   subType: classFeat
-  tag: classFeat_renewedVigorUc
   tags:
     - Rage Power
   uses:

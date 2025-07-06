@@ -50,7 +50,7 @@ system:
       <p>You can use this ability once per day, plus one additional time per day
       at 11th level and every four levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_thunderburst
+  tag: thunderburst
   tags:
     - Revelation
     - Wind Mystery

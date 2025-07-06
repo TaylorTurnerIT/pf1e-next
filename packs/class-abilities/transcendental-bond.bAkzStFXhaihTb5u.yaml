@@ -37,7 +37,7 @@ system:
       <p>At 10th level, you may use this bond to cast a touch spell on a
       designated ally once per day.</p>
   subType: classFeat
-  tag: classFeat_transcendentalBond
+  tag: transcendentalBond
   tags:
     - Revelation
     - Nature Mystery

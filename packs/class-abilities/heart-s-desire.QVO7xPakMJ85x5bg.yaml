@@ -31,7 +31,7 @@ system:
       ability using your inquisitor level as your caster level, but only to ask
       questions about others’ goals.</p>
   subType: classFeat
-  tag: classFeat_heartsDesire
+  tag: heartsDesire
   uses:
     maxFormula: '1'
     per: day

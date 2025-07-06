@@ -35,7 +35,7 @@ system:
     - id: PZO1110
       pages: '81'
   subType: classFeat
-  tag: classFeat_invisibilityField
+  tag: invisibilityField
   uses:
     maxFormula: '@class.level'
     per: day

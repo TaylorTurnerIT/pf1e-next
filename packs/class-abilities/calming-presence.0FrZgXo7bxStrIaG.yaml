@@ -24,7 +24,7 @@ system:
       spell-like ability a number of times per day equal to your Wisdom
       modifier.</p>
   subType: classFeat
-  tag: classFeat_calmingPresence
+  tag: calmingPresence
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

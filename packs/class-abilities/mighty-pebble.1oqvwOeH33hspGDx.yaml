@@ -48,7 +48,7 @@ system:
       <p>You can use this ability once per day, plus one additional time per day
       at 5th level and every five levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_mightyPebble
+  tag: mightyPebble
   tags:
     - Revelation
     - Stone Mystery

@@ -55,7 +55,7 @@ system:
       minutes per level) and you can still create only one per day (instead of
       an unlimited number) unless you also possess the cognatogen discovery.</p>
   subType: classFeat
-  tag: classFeat_cognatogenPsy
+  tag: cognatogenPsy
   uses:
     maxFormula: '1'
     per: day

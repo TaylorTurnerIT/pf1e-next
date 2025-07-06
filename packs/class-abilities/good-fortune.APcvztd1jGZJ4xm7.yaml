@@ -34,7 +34,7 @@ system:
     - id: PZO1110
       pages: '45'
   subType: classFeat
-  tag: classFeat_goodFortune
+  tag: goodFortune
   tags:
     - Domain Power
     - Luck Domain

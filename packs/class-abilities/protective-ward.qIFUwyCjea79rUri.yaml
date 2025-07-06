@@ -38,7 +38,7 @@ system:
     - id: PZO1110
       pages: '80'
   subType: classFeat
-  tag: classFeat_protectiveWard
+  tag: protectiveWard
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

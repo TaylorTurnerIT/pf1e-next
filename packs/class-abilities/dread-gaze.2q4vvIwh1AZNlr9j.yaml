@@ -32,7 +32,7 @@ system:
       twice per day. At 20th level, you may use this ability three times per
       day.</p>
   subType: classFeat
-  tag: classFeat_dreadGaze
+  tag: dreadGaze
   uses:
     maxFormula: floor((@class.level - 1) / 8)  + floor(@class.level / 20)
     per: day

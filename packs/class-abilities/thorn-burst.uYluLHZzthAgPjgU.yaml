@@ -46,7 +46,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_thornBurst
+  tag: thornBurst
   tags:
     - Revelation
     - Wood Mystery

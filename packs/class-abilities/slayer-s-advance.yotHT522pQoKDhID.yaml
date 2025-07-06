@@ -27,7 +27,7 @@ system:
     - id: PZO1129
       pages: '55'
   subType: classFeat
-  tag: classFeat_slayersAdvance
+  tag: slayersAdvance
   uses:
     maxFormula: 1 + if(gte(@class.level, 17), 1)
     per: day

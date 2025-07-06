@@ -40,7 +40,7 @@ system:
     - id: PZO1134
       pages: '69'
   subType: classFeat
-  tag: classFeat_forgottenPresence
+  tag: forgottenPresence
   tags:
     - Revelation
     - Intrigue Mystery

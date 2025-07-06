@@ -35,7 +35,7 @@ system:
 
       <p>This damage increases to 2d6 at 8th level and to 3d6 at 15th level.</p>
   subType: classFeat
-  tag: classFeat_painfulReminder
+  tag: painfulReminder
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

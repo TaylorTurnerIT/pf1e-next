@@ -38,7 +38,7 @@ system:
       @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune} with no material
       component required.</p>
   subType: classFeat
-  tag: classFeat_automaticWriting
+  tag: automaticWriting
   tags:
     - Revelation
     - Occult Mystery

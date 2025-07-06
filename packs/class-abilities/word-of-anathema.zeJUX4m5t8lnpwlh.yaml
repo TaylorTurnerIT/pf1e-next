@@ -32,7 +32,7 @@ system:
       1 minute, giving the target a –4 penalty on attack rolls, saves, ability
       checks, and skill checks.</p>
   subType: classFeat
-  tag: classFeat_wordOfAnathema
+  tag: wordOfAnathema
   uses:
     maxFormula: '1'
     per: day

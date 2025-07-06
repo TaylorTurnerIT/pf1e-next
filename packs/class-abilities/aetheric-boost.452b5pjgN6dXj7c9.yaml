@@ -20,12 +20,12 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
               floor(@class.level / 3)) * 2)[Elemental Overflow] +
               (ceil(@class.level / 2))[Aether Boost]
       duration:
@@ -54,13 +54,13 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              + (min(@resources.burn.value, floor(@class.level / 3)) *
               2)[Elemental Overflow] + (ceil(@class.level / 2))[Aether Boost]
       duration:
         units: inst
@@ -82,14 +82,14 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2) * 2)d6 +
-              (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
-              2)[Elemental Overflow] + (ceil(@class.level / 2))[Aether Boost]
+              (ceil(@class.level / 2) * 2)d6 + (min(@resources.burn.value,
+              floor(@class.level / 3)) * 2)[Elemental Overflow] +
+              (ceil(@class.level / 2))[Aether Boost]
       duration:
         units: inst
       name: Energy Composite Blast
@@ -116,15 +116,15 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2) * 2)d6 + (ceil(@class.level / 2) *
-              2)[Level Bonus] + (min(@resources.classFeat_burn.value,
-              floor(@class.level / 3)) * 2)[Elemental Overflow] +
-              (ceil(@class.level / 2))[Aether Boost]
+              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.level /
+              3)) * 2)[Elemental Overflow] + (ceil(@class.level / 2))[Aether
+              Boost]
       duration:
         units: inst
       name: Physical Composite Blast

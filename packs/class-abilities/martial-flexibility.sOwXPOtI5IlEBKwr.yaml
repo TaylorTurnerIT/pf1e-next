@@ -47,7 +47,7 @@ system:
       combat feats as a swift action. Each feat selected counts toward her daily
       uses of this ability.</p>
   subType: classFeat
-  tag: classFeat_martialFlexibility
+  tag: martialFlexibility
   uses:
     maxFormula: 3 + floor(@class.level / 2)
     per: day

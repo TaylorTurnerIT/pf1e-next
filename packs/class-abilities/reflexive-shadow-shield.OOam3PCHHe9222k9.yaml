@@ -33,7 +33,7 @@ system:
     - id: PZO9466
       pages: '9'
   subType: classFeat
-  tag: classFeat_reflexiveShadowShield
+  tag: reflexiveShadowShield
   tags:
     - Rogue Talent, Advanced
     - Ninja Trick, Master

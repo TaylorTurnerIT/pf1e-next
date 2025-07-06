@@ -27,7 +27,7 @@ system:
     - id: PZO9460
       pages: '20'
   subType: classFeat
-  tag: classFeat_knifeInTheDark
+  tag: knifeInTheDark
   tags:
     - Revelation
     - Streets Mystery

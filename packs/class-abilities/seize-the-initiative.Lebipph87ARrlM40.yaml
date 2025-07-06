@@ -32,7 +32,7 @@ system:
 
       <p>This power replaces the Battle Rage power of the War Domain.</p>
   subType: classFeat
-  tag: classFeat_seizeTheInitiative
+  tag: seizeTheInitiative
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

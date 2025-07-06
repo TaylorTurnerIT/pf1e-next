@@ -28,7 +28,7 @@ system:
       before making the Bluff check. A character can use this ability one
       additional time per day for every five class levels she possesses.</p>
   subType: classFeat
-  tag: classFeat_honeyedWords
+  tag: honeyedWords
   tags:
     - Rogue Talent
     - Investigator Talent

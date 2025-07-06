@@ -29,7 +29,7 @@ system:
       the eidolon and the summoner must be on the same plane. The summoner can
       end this effect as a free action.</p>
   subType: classFeat
-  tag: classFeat_bondSensesUc
+  tag: bondSenses
   uses:
     maxFormula: '@class.level'
     per: day

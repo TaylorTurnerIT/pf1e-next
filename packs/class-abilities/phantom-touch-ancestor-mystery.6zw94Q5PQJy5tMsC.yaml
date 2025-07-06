@@ -38,7 +38,7 @@ system:
     - id: PZO1117
       pages: '53'
   subType: classFeat
-  tag: classFeat_phantomTouch
+  tag: phantomTouch
   tags:
     - Revelation
     - Ancestor Mystery

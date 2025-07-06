@@ -32,7 +32,7 @@ system:
       making a successful unarmed touch attack against an evil outsider. The DC
       to save against this ability increases by 2.</p>
   subType: classFeat
-  tag: classFeat_dismissiveTouch
+  tag: dismissiveTouch
   uses:
     maxFormula: '1'
     per: day

@@ -31,7 +31,7 @@ system:
     - id: PZO1110
       pages: '81'
   subType: classFeat
-  tag: classFeat_elementalWall
+  tag: elementalWall
   uses:
     maxFormula: '@class.level'
     per: day

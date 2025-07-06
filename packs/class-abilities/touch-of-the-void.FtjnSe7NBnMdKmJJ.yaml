@@ -49,7 +49,7 @@ system:
     - id: PZO1117
       pages: '55'
   subType: classFeat
-  tag: classFeat_touchOfTheVoid
+  tag: touchOfTheVoid
   tags:
     - Revelation
     - Dark Tapestry Mystery

@@ -47,7 +47,7 @@ system:
       appear as a specific type of person or another race (such as a uniformed
       guard or a gnoll) before using this ability.</p>
   subType: classFeat
-  tag: classFeat_faceInTheCrowdWiz
+  tag: faceInTheCrowdWiz
   uses:
     maxFormula: '@class.level'
     per: day

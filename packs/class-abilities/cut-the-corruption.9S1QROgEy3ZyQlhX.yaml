@@ -32,7 +32,7 @@ system:
       additional damage granted by the <em>bane</em> weapon special ability. At
       16th level, the cavalier can use this ability a second time each day.</p>
   subType: classFeat
-  tag: classFeat_cutTheCorruption
+  tag: cutTheCorruption
   uses:
     maxFormula: floor(@class.level / 8)
     per: day

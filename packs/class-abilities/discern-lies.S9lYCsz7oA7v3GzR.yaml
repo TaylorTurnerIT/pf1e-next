@@ -31,7 +31,7 @@ system:
       rounds do not need to be consecutive. Activating this ability is an
       immediate action.</p>
   subType: classFeat
-  tag: classFeat_discernLies
+  tag: discernLies
   uses:
     maxFormula: '@class.level'
     per: day

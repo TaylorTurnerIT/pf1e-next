@@ -49,7 +49,7 @@ system:
     - id: PZO1115
       pages: '97'
   subType: classFeat
-  tag: classFeat_windBlast
+  tag: windBlast
   tags:
     - Domain Power
     - Wind Subdomain

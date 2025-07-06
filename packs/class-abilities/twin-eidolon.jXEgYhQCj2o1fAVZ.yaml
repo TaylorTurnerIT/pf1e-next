@@ -43,7 +43,6 @@ system:
     - id: PZO1115
       pages: '54'
   subType: classFeat
-  tag: classFeat_twinEidolon
   uses:
     maxFormula: '@class.level'
     per: day

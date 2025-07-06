@@ -26,7 +26,7 @@ system:
       this ability once per day, plus one additional time per day at 12th level
       and every four levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_forTheFaith
+  tag: forTheFaith
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

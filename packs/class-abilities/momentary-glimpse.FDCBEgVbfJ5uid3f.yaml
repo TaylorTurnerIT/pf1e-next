@@ -33,7 +33,7 @@ system:
       <p>At 5th level, and every four levels thereafter, you can use this
       ability one additional time per day.</p>
   subType: classFeat
-  tag: classFeat_momentaryGlimpse
+  tag: momentaryGlimpse
   tags:
     - Revelation
     - Time Mystery

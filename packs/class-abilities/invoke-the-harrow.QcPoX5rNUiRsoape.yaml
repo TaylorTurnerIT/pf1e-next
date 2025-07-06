@@ -31,7 +31,7 @@ system:
       per day equal to your <em>sorcerer</em> level; the duration need not be
       continuous, but it must be used in 1-minute increments.</p>
   subType: classFeat
-  tag: classFeat_invokeTheHarrow
+  tag: invokeTheHarrow
   uses:
     maxFormula: '@class.level'
     per: day

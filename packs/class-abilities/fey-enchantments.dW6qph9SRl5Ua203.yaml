@@ -37,7 +37,7 @@ system:
       @UUID[Compendium.pf1.spells.9avh63v2izqxldze]{Terrible Remorse} to the
       list.</p>
   subType: classFeat
-  tag: classFeat_feyEnchantments
+  tag: feyEnchantments
   uses:
     maxFormula: 3 + if(gte(@class.level, 16), 4)
     per: day

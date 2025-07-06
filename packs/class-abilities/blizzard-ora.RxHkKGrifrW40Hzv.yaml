@@ -23,7 +23,7 @@ system:
       concealment. You can use this ability once per day. You must be 11th level
       to select this revelation.</p>
   subType: classFeat
-  tag: classFeat_blizzardOra
+  tag: blizzardOra
   tags:
     - Revelation
     - Waves Mystery

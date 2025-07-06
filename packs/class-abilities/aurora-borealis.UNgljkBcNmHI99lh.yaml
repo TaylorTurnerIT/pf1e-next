@@ -34,7 +34,7 @@ system:
       this ability for a number of rounds per day equal to your sorcerer level.
       These rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_auroraBorealis
+  tag: auroraBorealis
   uses:
     maxFormula: '@class.level'
     per: day

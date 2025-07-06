@@ -33,7 +33,7 @@ system:
 
       <p>This power replaces the Staff of Order power of the Law Domain.</p>
   subType: classFeat
-  tag: classFeat_tyrannicalStrike
+  tag: tyrannicalStrike
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

@@ -33,7 +33,7 @@ system:
       that the spell fizzles is reduced to 15% (1–15 on a d%). At 16th level,
       the chance is reduced to 10% (1–10 on a d%).</p>
   subType: classFeat
-  tag: classFeat_inAccordanceWithProphecy
+  tag: inAccordanceWithProphecy
   uses:
     maxFormula: '@abilities.int.mod'
     per: day

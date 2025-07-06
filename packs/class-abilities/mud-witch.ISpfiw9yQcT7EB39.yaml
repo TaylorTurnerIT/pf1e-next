@@ -45,7 +45,7 @@ system:
 
       <p>The witch must have the swamp hag hex to select this hex.</p>
   subType: classFeat
-  tag: classFeat_mudWitch
+  tag: mudWitch
   tags:
     - Hex
   uses:

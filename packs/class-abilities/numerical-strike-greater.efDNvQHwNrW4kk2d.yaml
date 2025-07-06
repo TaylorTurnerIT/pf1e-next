@@ -31,7 +31,7 @@ system:
     - id: PZO9488
       pages: '17'
   subType: classFeat
-  tag: classFeat_numericalStrikeGreater
+  tag: numericalStrikeGreater
   tags:
     - Investigator Talent
     - Studied Combat/Strike

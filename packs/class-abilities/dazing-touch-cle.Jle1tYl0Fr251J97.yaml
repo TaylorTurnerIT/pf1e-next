@@ -36,7 +36,6 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_dazingTouchCle
   tags:
     - Domain Power
     - Charm Domain

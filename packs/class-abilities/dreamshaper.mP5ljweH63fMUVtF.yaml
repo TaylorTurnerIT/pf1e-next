@@ -32,7 +32,7 @@ system:
       use this ability once per day at 9th level. At 17th level you can use this
       ability twice per day, and at 20th, three times per day.</p>
   subType: classFeat
-  tag: classFeat_dreamshaper
+  tag: dreamshaper
   uses:
     maxFormula: floor((@class.level - 1) / 8)  + floor(@class.level / 20)
     per: day

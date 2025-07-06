@@ -43,7 +43,7 @@ system:
       11th level and 15th level. You must be at least 7th level before selecting
       this revelation.</p>
   subType: classFeat
-  tag: classFeat_curseOfDampening
+  tag: curseOfDampening
   tags:
     - Revelation
     - Succor Mystery

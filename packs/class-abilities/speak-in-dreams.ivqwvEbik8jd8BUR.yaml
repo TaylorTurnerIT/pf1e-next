@@ -26,7 +26,7 @@ system:
       bonus, but can dream-speak to those creatures as often as desired
       throughout that time period.</p>
   subType: classFeat
-  tag: classFeat_speakInDreams
+  tag: speakInDreams
   tags:
     - Major Hex
   uses:

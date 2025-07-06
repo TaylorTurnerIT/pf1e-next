@@ -44,7 +44,7 @@ system:
       <p>At 11th level, any weapon that you wield is treated as a frost
       weapon.</p>
   subType: classFeat
-  tag: classFeat_wintryTouch
+  tag: wintryTouch
   tags:
     - Revelation
     - Waves Mystery

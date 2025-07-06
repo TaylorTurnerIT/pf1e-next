@@ -34,7 +34,7 @@ system:
       the gunslinger's character level to 0 or fewer hit points does not restore
       any grit.</p>
   subType: classFeat
-  tag: classFeat_gritGun
+  tag: grit
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

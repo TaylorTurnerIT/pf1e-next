@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Fire Bolt power of the Fire Domain.</p>
   subType: classFeat
-  tag: classFeat_cloudOfSmoke
+  tag: cloudOfSmoke
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

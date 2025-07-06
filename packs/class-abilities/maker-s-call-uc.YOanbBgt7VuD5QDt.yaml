@@ -31,7 +31,6 @@ system:
     - id: PZO1115
       pages: '54'
   subType: classFeat
-  tag: classFeat_makersCallUc
   uses:
     maxFormula: floor((@class.level - 2) / 4)
     per: day

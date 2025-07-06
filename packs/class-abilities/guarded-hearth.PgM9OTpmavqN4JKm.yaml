@@ -40,7 +40,7 @@ system:
 
       <p>This power replaces the Unity power of the Community Subdomain.</p>
   subType: classFeat
-  tag: classFeat_guardedHearth
+  tag: guardedHearth
   uses:
     maxFormula: '1'
     per: day

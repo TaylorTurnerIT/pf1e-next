@@ -35,7 +35,7 @@ system:
       (DC 10 + 1/2 your <em>sorcerer</em> level + your <em>Cha</em>
       modifier).</p>
   subType: classFeat
-  tag: classFeat_squander
+  tag: squander
   uses:
     maxFormula: '1'
     per: day

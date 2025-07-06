@@ -65,7 +65,7 @@ system:
     - id: PZO1110
       pages: '35'
   subType: classFeat
-  tag: classFeat_bardicPerformance
+  tag: bardicPerformance
   uses:
     maxFormula: 4 + @abilities.cha.mod + ((@class.level * 2) - 2)
     per: day

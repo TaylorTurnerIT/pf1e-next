@@ -36,7 +36,7 @@ system:
 
       <p>This power replaces the Holy Lance power of the Good Domain</p>
   subType: classFeat
-  tag: classFeat_auraOfSanctification
+  tag: auraOfSanctification
   uses:
     maxFormula: '@class.level'
     per: day

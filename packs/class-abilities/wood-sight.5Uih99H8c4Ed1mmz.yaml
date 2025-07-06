@@ -40,7 +40,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_woodSight
+  tag: woodSight
   tags:
     - Revelation
     - Wood Mystery

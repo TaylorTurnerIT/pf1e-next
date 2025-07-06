@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Acid Dart power of the Earth Domain.</p>
   subType: classFeat
-  tag: classFeat_radiatingTouch
+  tag: radiatingTouch
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

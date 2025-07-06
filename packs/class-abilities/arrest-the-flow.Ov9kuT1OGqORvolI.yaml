@@ -34,7 +34,7 @@ system:
       the duration for any other creatures under the effect. At 19th level, you
       can use this ability twice per day.</p>
   subType: classFeat
-  tag: classFeat_arrestTheFlow
+  tag: arrestTheFlow
   uses:
     maxFormula: 1 + if(gte(@class.level, 19), 1)
     per: day

@@ -29,7 +29,7 @@ system:
     - id: PZO1115
       pages: 45, 48
   subType: classFeat
-  tag: classFeat_combatHealer
+  tag: combatHealer
   tags:
     - Revelation
     - Battle Mystery

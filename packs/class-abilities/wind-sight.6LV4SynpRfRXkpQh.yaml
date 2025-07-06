@@ -38,7 +38,7 @@ system:
       <p>You can use this ability a number of rounds per day equal to your
       oracle level, but these rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_windSight
+  tag: windSight
   tags:
     - Revelation
     - Wind Mystery

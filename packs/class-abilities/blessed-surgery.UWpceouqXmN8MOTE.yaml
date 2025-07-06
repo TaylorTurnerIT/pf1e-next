@@ -27,7 +27,7 @@ system:
 
       <p>This power replaces the Rebuke Death power of the Healing Domain.</p>
   subType: classFeat
-  tag: classFeat_blessedSurgery
+  tag: blessedSurgery
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

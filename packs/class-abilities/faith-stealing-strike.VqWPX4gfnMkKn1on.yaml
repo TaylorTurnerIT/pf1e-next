@@ -34,7 +34,7 @@ system:
       expended with no effect. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p>
   subType: classFeat
-  tag: classFeat_faithstealingStrike
+  tag: faithstealingStrike
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -50,7 +50,7 @@ system:
       expended, you return to your normal self without requiring a concentration
       check.</p>
   subType: classFeat
-  tag: classFeat_darkHalf
+  tag: darkHalf
   uses:
     maxFormula: 3 + floor(@class.level / 2) + @abilities.cha.mod
     per: day

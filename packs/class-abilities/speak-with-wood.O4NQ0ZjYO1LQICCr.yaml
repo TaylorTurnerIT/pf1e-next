@@ -38,7 +38,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_speakWithWood
+  tag: speakWithWood
   tags:
     - Revelation
     - Wood Mystery

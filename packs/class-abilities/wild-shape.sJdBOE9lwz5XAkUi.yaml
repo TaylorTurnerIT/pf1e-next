@@ -77,7 +77,7 @@ system:
     - id: PZO1110
       pages: '51'
   subType: classFeat
-  tag: classFeat_wildShape
+  tag: wildShape
   uses:
     maxFormula: min(floor((@class.level - 2) / 2), 8)
     per: day

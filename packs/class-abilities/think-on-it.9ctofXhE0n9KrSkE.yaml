@@ -22,7 +22,7 @@ system:
       Knowledge check. On this attempt, add a +10 competence bonus on the
       check.</p>
   subType: classFeat
-  tag: classFeat_thinkOnIt
+  tag: thinkOnIt
   tags:
     - Revelation
     - Lore Mystery

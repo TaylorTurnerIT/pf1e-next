@@ -44,7 +44,7 @@ system:
       <p>You can use this ability once per day, plus one additional time per day
       at 5th level and every 5 levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_coldAura
+  tag: coldAura
   tags:
     - Revelation
     - Winter Mystery

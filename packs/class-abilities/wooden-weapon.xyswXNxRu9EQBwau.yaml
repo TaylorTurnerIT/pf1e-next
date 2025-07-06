@@ -47,7 +47,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_woodenWeapon
+  tag: woodenWeapon
   tags:
     - Revelation
     - Wood Mystery

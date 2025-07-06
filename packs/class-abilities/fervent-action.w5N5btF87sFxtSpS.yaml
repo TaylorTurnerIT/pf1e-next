@@ -23,7 +23,7 @@ system:
       a prepared inquisitor spell (of a spell level up to one lower than the
       highest level spell you can cast) as per Quickened Spell.</p>
   subType: classFeat
-  tag: classFeat_ferventAction
+  tag: ferventAction
   uses:
     maxFormula: '1'
     per: day

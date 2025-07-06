@@ -39,7 +39,7 @@ system:
     - id: PZO9029
       pages: '29'
   subType: classFeat
-  tag: classFeat_plaguesCaress
+  tag: plaguesCaress
   tags:
     - Bloodline Power
     - Pestilence Bloodline

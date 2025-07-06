@@ -35,7 +35,7 @@ system:
       <p>This power replaces the Destructive Smite power of the Destruction
       Domain.</p>
   subType: classFeat
-  tag: classFeat_painfulSmite
+  tag: painfulSmite
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

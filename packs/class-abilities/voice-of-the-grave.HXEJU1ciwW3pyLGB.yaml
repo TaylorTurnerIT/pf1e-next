@@ -40,7 +40,7 @@ system:
     - id: PZO1115
       pages: '46'
   subType: classFeat
-  tag: classFeat_voiceOfTheGrave
+  tag: voiceOfTheGrave
   tags:
     - Revelation
     - Bones Mystery

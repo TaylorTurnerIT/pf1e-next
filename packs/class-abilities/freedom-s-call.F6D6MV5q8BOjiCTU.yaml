@@ -38,7 +38,7 @@ system:
     - id: PZO1110
       pages: '45'
   subType: classFeat
-  tag: classFeat_freedomsCall
+  tag: freedomsCall
   tags:
     - Domain Power
     - Liberation Domain

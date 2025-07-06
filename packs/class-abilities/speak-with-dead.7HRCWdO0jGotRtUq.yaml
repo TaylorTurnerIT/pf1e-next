@@ -35,7 +35,7 @@ system:
       <p>This power replaces the Ward Against Death power of the Repose
       Domain.</p>
   subType: classFeat
-  tag: classFeat_speakWithDead
+  tag: speakWithDead
   uses:
     maxFormula: '@class.level'
     per: day

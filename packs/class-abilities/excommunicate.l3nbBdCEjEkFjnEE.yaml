@@ -35,7 +35,7 @@ system:
       meant to communicate anything more complex than a simple affirmative or
       negative for 1 day.</p>
   subType: classFeat
-  tag: classFeat_excommunicate
+  tag: excommunicate
   uses:
     maxFormula: '1'
     per: day

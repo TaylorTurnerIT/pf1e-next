@@ -45,7 +45,7 @@ system:
       <p>You can use this ability once per day, plus one additional time per day
       at 11th level.</p>
   subType: classFeat
-  tag: classFeat_eraseFromTime
+  tag: eraseFromTime
   tags:
     - Revelation
     - Time Mystery

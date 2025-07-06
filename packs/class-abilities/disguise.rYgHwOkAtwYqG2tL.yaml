@@ -36,7 +36,7 @@ system:
     - id: PZO1115
       pages: '66'
   subType: classFeat
-  tag: classFeat_disguise
+  tag: disguise
   tags:
     - Hex
   uses:

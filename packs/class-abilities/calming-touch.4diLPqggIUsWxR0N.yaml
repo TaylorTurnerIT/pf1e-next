@@ -45,7 +45,7 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_calmingTouch
+  tag: calmingTouch
   tags:
     - Domain Power
     - Community Domain

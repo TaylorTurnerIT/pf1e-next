@@ -38,7 +38,7 @@ system:
     - id: PZO1110
       pages: '48'
   subType: classFeat
-  tag: classFeat_copycat
+  tag: copycat
   tags:
     - Domain Power
     - Trickery Domain

@@ -38,7 +38,7 @@ system:
     - id: PZO1132
       pages: '124'
   subType: classFeat
-  tag: classFeat_malevolentEctoplasm
+  tag: malevolentEctoplasm
   tags:
     - Bloodline Power
     - Ectoplasm Bloodline

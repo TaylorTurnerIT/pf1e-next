@@ -34,7 +34,7 @@ system:
 
       <p>This power replaces the Icicle power of the Water Domain.</p>
   subType: classFeat
-  tag: classFeat_currentFlow
+  tag: currentFlow
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

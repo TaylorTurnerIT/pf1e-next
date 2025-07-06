@@ -61,7 +61,7 @@ system:
     - id: PZO9470
       pages: '9'
   subType: classFeat
-  tag: classFeat_breathWeaponOra
+  tag: breathWeaponOra
   tags:
     - Revelation
     - Dragon Mystery

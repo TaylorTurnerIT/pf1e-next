@@ -71,7 +71,7 @@ system:
       her Charisma modifier.</p>
   sources: []
   subType: classFeat
-  tag: classFeat_channelSha
+  tag: channelSha
   uses:
     maxFormula: 1 + @abilities.cha.mod
     per: day

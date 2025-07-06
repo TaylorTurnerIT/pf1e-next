@@ -37,7 +37,7 @@ system:
       <p>This power replaces the Hand of the Acolyte power of the Arcane
       Domain.</p>
   subType: classFeat
-  tag: classFeat_arcaneBeacon
+  tag: arcaneBeacon
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

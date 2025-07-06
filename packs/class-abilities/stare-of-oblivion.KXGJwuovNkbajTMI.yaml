@@ -32,7 +32,7 @@ system:
       use this ability once per day at 8th level, and one additional time per
       day for every four levels beyond 8th.</p>
   subType: classFeat
-  tag: classFeat_stareOfOblivion
+  tag: stareOfOblivion
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

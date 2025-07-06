@@ -36,7 +36,7 @@ system:
       <p>At 11th level, you gain two natural weapons at a time. You can use this
       ability a number of times per day equal to 3 + your Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_giftOfClawAndHorn
+  tag: giftOfClawAndHorn
   tags:
     - Revelation
     - Lunar Mystery

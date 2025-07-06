@@ -40,7 +40,7 @@ system:
       arcane school when determining the powers and abilities of her arcane
       school.</p>
   subType: classFeat
-  tag: classFeat_schoolUnderstanding
+  tag: schoolUnderstanding
   tags:
     - Arcanist Exploit
   uses:

@@ -37,7 +37,7 @@ system:
       increases to 1d4 <em>Con</em>. You can use your fangs for a number of
       rounds per day equal to 3 + your <em>Charisma</em> modifier.</p>
   subType: classFeat
-  tag: classFeat_serpentsFang
+  tag: serpentsFang
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

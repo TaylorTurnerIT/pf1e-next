@@ -24,7 +24,7 @@ system:
       twice per day at 8th level, three times per day at 13th level, and four
       times per day at 18th level.</p>
   subType: classFeat
-  tag: classFeat_fascinateSor
+  tag: fascinateSor
   uses:
     maxFormula: 1 + floor((@class.level - 3) / 5)
     per: day

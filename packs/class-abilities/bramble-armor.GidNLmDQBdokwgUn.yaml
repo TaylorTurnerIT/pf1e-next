@@ -56,7 +56,7 @@ system:
     - id: PZO1110
       pages: '46'
   subType: classFeat
-  tag: classFeat_brambleArmor
+  tag: brambleArmor
   tags:
     - Domain Power
     - Plant Domain

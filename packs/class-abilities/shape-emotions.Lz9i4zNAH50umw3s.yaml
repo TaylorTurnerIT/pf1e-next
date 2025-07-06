@@ -34,7 +34,7 @@ system:
       a –2 penalty on saves against mind-affecting spells and effects. These
       rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_shapeEmotions
+  tag: shapeEmotions
   uses:
     maxFormula: '@class.level'
     per: day

@@ -40,7 +40,7 @@ system:
 
       <p>The shaman can use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_guardianOfTheNorth
+  tag: guardianOfTheNorth
   uses:
     maxFormula: '1'
     per: day

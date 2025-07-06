@@ -40,7 +40,7 @@ system:
       <p>At 15th level, the damage from this ability ignores up to 10 points of
       hardness.</p>
   subType: classFeat
-  tag: classFeat_steelbreakerSkin
+  tag: steelbreakerSkin
   tags:
     - Revelation
     - Stone Mystery

@@ -38,7 +38,7 @@ system:
     - id: PZO1115
       pages: '69'
   subType: classFeat
-  tag: classFeat_naturalDisaster
+  tag: naturalDisaster
   tags:
     - Grand Hex
   uses:

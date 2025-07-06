@@ -23,7 +23,7 @@ system:
       result. You can use this ability a number of times per day equal to your
       Wisdom bonus.</p>
   subType: classFeat
-  tag: classFeat_blessedSecrecy
+  tag: blessedSecrecy
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

@@ -33,7 +33,7 @@ system:
 
       <p>This power replaces the Copycat power of the Trickery Domain.</p>
   subType: classFeat
-  tag: classFeat_foolsPrivilege
+  tag: foolsPrivilege
   uses:
     maxFormula: 1 + floor((@class.level - 1) / 4)
     per: day

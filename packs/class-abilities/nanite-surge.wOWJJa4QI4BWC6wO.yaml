@@ -27,7 +27,7 @@ system:
 
       <p>At 9th level, you can use this ability an additional time per day.</p>
   subType: classFeat
-  tag: classFeat_naniteSurge
+  tag: naniteSurge
   uses:
     maxFormula: 1 + if(gte(@class.level, 9), 1)
     per: day

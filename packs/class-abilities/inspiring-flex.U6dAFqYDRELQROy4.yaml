@@ -35,7 +35,7 @@ system:
       this ability for a number of rounds per day equal 1/2 her cavalier level;
       this duration need not be continuous.</p>
   subType: classFeat
-  tag: classFeat_inspiringFlex
+  tag: inspiringFlex
   uses:
     maxFormula: floor(@class.level / 2)
     per: day

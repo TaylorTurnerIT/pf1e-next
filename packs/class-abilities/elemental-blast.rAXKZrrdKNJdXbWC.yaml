@@ -41,7 +41,7 @@ system:
     - id: PZO1110
       pages: '76'
   subType: classFeat
-  tag: classFeat_elementalBlast
+  tag: elementalBlast
   tags:
     - Bloodline Power
     - Elemental Bloodline

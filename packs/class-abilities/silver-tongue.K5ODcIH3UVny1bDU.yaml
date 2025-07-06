@@ -35,7 +35,7 @@ system:
       force you to speak only the truth. You can use this ability a number of
       times per day equal to 3 + your <em>Charisma</em> modifier.</p>
   subType: classFeat
-  tag: classFeat_silverTongue
+  tag: silverTongue
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

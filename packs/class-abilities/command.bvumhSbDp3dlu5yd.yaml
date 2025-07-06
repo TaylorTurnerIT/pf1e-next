@@ -35,7 +35,7 @@ system:
 
       <p>This power replaces the Touch of Law power of the Law Domain.</p>
   subType: classFeat
-  tag: classFeat_command
+  tag: command
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

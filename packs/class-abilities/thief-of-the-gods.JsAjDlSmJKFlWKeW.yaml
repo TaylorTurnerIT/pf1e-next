@@ -32,7 +32,7 @@ system:
       <p>This power replaces the Master's Illusion power of the Trickery
       Domain.</p>
   subType: classFeat
-  tag: classFeat_thiefOfTheGods
+  tag: thiefOfTheGods
   uses:
     maxFormula: floor((@class.level - 6) / 2)
     per: day

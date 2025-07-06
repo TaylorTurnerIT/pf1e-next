@@ -30,7 +30,7 @@ system:
 
       <p>This power replaces the Guarded Mind power of the Void Domain.</p>
   subType: classFeat
-  tag: classFeat_itCameFromBeyond
+  tag: itCameFromBeyond
   uses:
     maxFormula: '1'
     per: day

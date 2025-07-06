@@ -41,7 +41,7 @@ system:
       <p>You can confer the benefits of a teamwork feat you have a number of
       times per day equal to 3 + your Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_teamworkMastery
+  tag: teamworkMastery
   tags:
     - Revelation
     - Succor Mystery

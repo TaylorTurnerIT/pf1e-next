@@ -29,7 +29,7 @@ system:
       vigilante feat, and he must have selected jungle, swamp, or water for that
       talent.</p>
   subType: classFeat
-  tag: classFeat_swampConcoctions
+  tag: swampConcoctions
   uses:
     maxFormula: '2'
     per: day

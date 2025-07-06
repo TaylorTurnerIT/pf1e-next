@@ -37,7 +37,7 @@ system:
     - id: PZO1134
       pages: '69'
   subType: classFeat
-  tag: classFeat_desireSight
+  tag: desireSight
   tags:
     - Revelation
     - Intrigue Mystery

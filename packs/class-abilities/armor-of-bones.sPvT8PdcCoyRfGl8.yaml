@@ -39,7 +39,7 @@ system:
     - id: PZO1115
       pages: '46'
   subType: classFeat
-  tag: classFeat_armorOfBones
+  tag: armorOfBones
   tags:
     - Revelation
     - Bones Mystery

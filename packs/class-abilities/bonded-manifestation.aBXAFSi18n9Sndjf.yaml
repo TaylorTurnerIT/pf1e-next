@@ -42,7 +42,7 @@ system:
       this choice, she gains all of the abilities based on the form she chooses
       and her spiritualist level.</p>
   subType: classFeat
-  tag: classFeat_bondedManifestation
+  tag: bondedManifestation
   uses:
     maxFormula: 3 + @class.level
     per: day

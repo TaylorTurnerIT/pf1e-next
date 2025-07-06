@@ -42,7 +42,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_mantleOfMoonlight
+  tag: mantleOfMoonlight
   tags:
     - Revelation
     - Heavens Mystery

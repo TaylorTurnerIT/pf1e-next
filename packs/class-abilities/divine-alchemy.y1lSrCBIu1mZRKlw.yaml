@@ -36,7 +36,7 @@ system:
       <p>This power replaces the Artificer's Touch power from the Artifice
       Domain or the Hand of the Acolyte power from the Magic Domain.</p>
   subType: classFeat
-  tag: classFeat_divineAlchemy
+  tag: divineAlchemy
   uses:
     maxFormula: 3 + @abilities.wis.cha
     per: day

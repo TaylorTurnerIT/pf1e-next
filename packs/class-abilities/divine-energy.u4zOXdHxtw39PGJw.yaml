@@ -29,7 +29,7 @@ system:
       in your phrenic pool. The maximum number of points you can regain in this
       way per day is equal to your Wisdom modifier.</p>
   subType: classFeat
-  tag: classFeat_divineEnergy
+  tag: divineEnergy
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

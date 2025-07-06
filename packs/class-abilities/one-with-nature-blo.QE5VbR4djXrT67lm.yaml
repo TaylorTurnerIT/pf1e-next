@@ -28,7 +28,7 @@ system:
       transport range. Moving from one tree to another in this manner is a move
       action. You gain these abilities even while not bloodraging.</p>
   subType: classFeat
-  tag: classFeat_oneWithNatureBlo
+  tag: oneWithNatureBlo
   uses:
     maxFormula: '3'
     per: day

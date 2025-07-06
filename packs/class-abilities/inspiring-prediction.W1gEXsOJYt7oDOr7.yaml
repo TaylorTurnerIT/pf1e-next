@@ -31,7 +31,7 @@ system:
       bonus</em> on her next <em>attack roll</em>, saving throw, or skill
       check.</p>
   subType: classFeat
-  tag: classFeat_inspiringPrediction
+  tag: inspiringPrediction
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

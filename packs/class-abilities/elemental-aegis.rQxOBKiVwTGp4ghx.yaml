@@ -43,7 +43,7 @@ system:
     - id: PZO9483
       pages: '28'
   subType: classFeat
-  tag: classFeat_elementalAegis
+  tag: elementalAegis
   tags:
     - Revelation
     - Elemental Mystery

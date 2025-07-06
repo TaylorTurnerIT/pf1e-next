@@ -49,7 +49,7 @@ system:
       can use this ability once per day plus one additional time per day at 10th
       level.</p>
   subType: classFeat
-  tag: classFeat_blisteredCaress
+  tag: blisteredCaress
   tags:
     - Revelation
     - Solar Mystery

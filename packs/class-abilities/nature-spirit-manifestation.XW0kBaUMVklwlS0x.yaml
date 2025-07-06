@@ -31,7 +31,7 @@ system:
       is made, the shaman is cleansed of all poisons or diseases, restored to
       full hit points, and healed of all ability damage.</p>
   subType: classFeat
-  tag: classFeat_natureSpiritManifestation
+  tag: natureSpiritManifestation
   uses:
     maxFormula: '1'
     per: day

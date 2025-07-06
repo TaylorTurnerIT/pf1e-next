@@ -31,7 +31,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_moonlightBridge
+  tag: moonlightBridge
   tags:
     - Revelation
     - Heavens Mystery

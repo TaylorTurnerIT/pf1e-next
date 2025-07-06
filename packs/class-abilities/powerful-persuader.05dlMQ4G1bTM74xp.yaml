@@ -53,7 +53,7 @@ system:
     - id: PZO1115
       pages: '96'
   subType: classFeat
-  tag: classFeat_powerfulPersuader
+  tag: powerfulPersuader
   tags:
     - Domain Power
     - Revolution Subdomain

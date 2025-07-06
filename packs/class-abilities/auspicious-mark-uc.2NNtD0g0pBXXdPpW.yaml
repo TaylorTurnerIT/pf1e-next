@@ -35,7 +35,6 @@ system:
       seeing the result of the d20 roll. This ability can be used only once per
       day.</p>
   subType: classFeat
-  tag: classFeat_auspiciousMarkUc
   tags:
     - Rage Power
   uses:

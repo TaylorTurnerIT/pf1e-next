@@ -36,7 +36,7 @@ system:
       round. The cavalier can use this ability once per day, plus one additional
       time per day at 12th level and every 4 levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_rallyAllies
+  tag: rallyAllies
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

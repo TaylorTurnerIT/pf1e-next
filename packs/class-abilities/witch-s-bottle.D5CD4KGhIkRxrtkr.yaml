@@ -43,7 +43,7 @@ system:
 
       <p>A witch must have the cauldron hex to select this hex.</p>
   subType: classFeat
-  tag: classFeat_witchsBottle
+  tag: witchsBottle
   tags:
     - Hex
   uses:

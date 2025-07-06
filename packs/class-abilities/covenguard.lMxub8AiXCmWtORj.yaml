@@ -24,7 +24,7 @@ system:
       per day as a spell-like ability. You count as a hag for the purposes of
       joining a coven; the coven must contain at least one hag.</p>
   subType: classFeat
-  tag: classFeat_covenguard
+  tag: covenguard
   uses:
     maxFormula: '3'
     per: day

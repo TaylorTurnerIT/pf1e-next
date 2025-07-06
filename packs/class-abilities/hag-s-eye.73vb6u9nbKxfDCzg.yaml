@@ -36,7 +36,7 @@ system:
     - id: PZO1115
       pages: 67-68
   subType: classFeat
-  tag: classFeat_hagsEye
+  tag: hagsEye
   tags:
     - Major Hex
   uses:

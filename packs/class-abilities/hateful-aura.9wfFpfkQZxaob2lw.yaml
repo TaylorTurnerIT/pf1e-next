@@ -38,7 +38,7 @@ system:
       <p>This power replaces the Destructive Aura power of the Destruction
       Domain.</p>
   subType: classFeat
-  tag: classFeat_hatefulAura
+  tag: hatefulAura
   uses:
     maxFormula: '@class.level'
     per: day

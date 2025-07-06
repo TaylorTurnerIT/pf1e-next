@@ -35,7 +35,7 @@ system:
     - id: PZO9039
       pages: '68'
   subType: classFeat
-  tag: classFeat_summonNaturesSpirits
+  tag: summonNaturesSpirits
   tags:
     - Revelation
     - Juju Mystery

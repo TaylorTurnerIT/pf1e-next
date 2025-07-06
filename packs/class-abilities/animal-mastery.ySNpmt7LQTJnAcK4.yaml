@@ -40,7 +40,7 @@ system:
       duration, Hit Dice limit, range, and other conditions listed above
       apply.</p>
   subType: classFeat
-  tag: classFeat_animalMastery
+  tag: animalMastery
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

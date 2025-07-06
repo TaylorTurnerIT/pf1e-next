@@ -41,7 +41,7 @@ system:
       <em>Hit Dice</em> when determining the DC of your <em>paralysis</em> and
       <em>disease</em> special abilities.</p>
   subType: classFeat
-  tag: classFeat_ghoulishClaws
+  tag: ghoulishClaws
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

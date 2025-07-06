@@ -41,7 +41,6 @@ system:
       summoner is merged with it, the summoner is immediately ejected, taking
       4d6 points of damage, and is stunned for 1 round.</p>
   subType: classFeat
-  tag: classFeat_mergeFormsUc
   uses:
     maxFormula: '@class.level'
     per: day

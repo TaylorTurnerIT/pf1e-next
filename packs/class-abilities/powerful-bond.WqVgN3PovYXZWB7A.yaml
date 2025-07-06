@@ -34,7 +34,7 @@ system:
 
       <p>This power replaces the Touch of Good power of the Good Domain.</p>
   subType: classFeat
-  tag: classFeat_powerfulBond
+  tag: powerfulBond
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

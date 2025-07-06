@@ -36,7 +36,7 @@ system:
       other creatures with you in gaseous form, but each passenger costs an
       additional minute per minute of travel.</p>
   subType: classFeat
-  tag: classFeat_gaseousForm
+  tag: gaseousForm
   tags:
     - Revelation
     - Wind Mystery

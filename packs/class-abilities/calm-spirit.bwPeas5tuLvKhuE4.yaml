@@ -34,7 +34,7 @@ system:
       this ability an additional time per day (to a maximum of 4 times per day
       at 19th level).</p>
   subType: classFeat
-  tag: classFeat_calmSpirit
+  tag: calmSpirit
   uses:
     maxFormula: floor((@class.level - 3) / 4)
     per: day

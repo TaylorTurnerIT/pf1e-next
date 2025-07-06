@@ -51,7 +51,7 @@ system:
     - id: PZO1140
       pages: '27'
   subType: classFeat
-  tag: classFeat_wildShapeShi
+  tag: wildShapeShi
   uses:
     maxFormula: '@class.level + @abilities.wis.mod'
     per: day

@@ -44,7 +44,7 @@ system:
     - id: PZO9472
       pages: '24'
   subType: classFeat
-  tag: classFeat_lightningRod
+  tag: lightningRod
   tags:
     - Domain Power
     - Lightning Subdomain

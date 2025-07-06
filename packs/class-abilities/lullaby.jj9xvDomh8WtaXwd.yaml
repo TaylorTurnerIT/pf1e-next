@@ -33,7 +33,7 @@ system:
       <em>concentration</em>. The penalty on saves versus sleep effects
       increases to –4.</p>
   subType: classFeat
-  tag: classFeat_lullaby
+  tag: lullaby
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

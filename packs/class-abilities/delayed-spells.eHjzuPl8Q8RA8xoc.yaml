@@ -28,7 +28,7 @@ system:
       this ability once per day plus an additional time per day for every 4
       inquisitor levels you have beyond 8th.</p>
   subType: classFeat
-  tag: classFeat_delayedSpells
+  tag: delayedSpells
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

@@ -45,7 +45,7 @@ system:
       evil one additional time per day, as indicated on Table: Paladin, to a
       maximum of seven times per day at 19th level.</p>
   subType: classFeat
-  tag: classFeat_smiteEvil
+  tag: smiteEvil
   uses:
     maxFormula: floor((@attributes.hd.total - 1) / 3) + 1
     per: day

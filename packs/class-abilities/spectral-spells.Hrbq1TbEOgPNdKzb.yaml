@@ -27,7 +27,7 @@ system:
     - id: PZO90139
       pages: '66'
   subType: classFeat
-  tag: classFeat_spectralSpells
+  tag: spectralSpells
   tags:
     - Revelation
     - Reaper Mystery

@@ -36,7 +36,7 @@ system:
       You can use this ability even when you are surprised or
       <em>flat-footed</em>.</p>
   subType: classFeat
-  tag: classFeat_itIsMyNature
+  tag: itIsMyNature
   uses:
     maxFormula: '3'
     per: day

@@ -45,7 +45,7 @@ system:
       smite good one additional time per day, as indicated on Table 2–13, to a
       maximum of seven times per day at 19th level.</p>
   subType: classFeat
-  tag: classFeat_smiteGood
+  tag: smiteGood
   uses:
     maxFormula: 1 + floor((@class.level - 1) / 3)
     per: day

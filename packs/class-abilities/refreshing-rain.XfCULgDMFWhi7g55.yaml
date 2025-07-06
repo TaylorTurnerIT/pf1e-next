@@ -35,7 +35,7 @@ system:
 
       <p>This power replaces the Lightning Lord power of the Weather Domain.</p>
   subType: classFeat
-  tag: classFeat_refreshingRain
+  tag: refreshingRain
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

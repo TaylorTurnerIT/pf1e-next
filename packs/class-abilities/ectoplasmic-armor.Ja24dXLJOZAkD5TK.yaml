@@ -37,7 +37,7 @@ system:
       duration does not need to be consecutive, but it must be spent in 1-hour
       increments.</p>
   subType: classFeat
-  tag: classFeat_ectoplasmicArmor
+  tag: ectoplasmicArmor
   tags:
     - Revelation
     - Occult Mystery

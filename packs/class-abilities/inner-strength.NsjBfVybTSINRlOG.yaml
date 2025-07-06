@@ -36,7 +36,7 @@ system:
       from yourself: blinded, confused, dazzled, deafened, frightened,
       nauseated, shaken, sickened, or staggered.</p>
   subType: classFeat
-  tag: classFeat_innerStrength
+  tag: innerStrength
   uses:
     maxFormula: '1'
     per: day

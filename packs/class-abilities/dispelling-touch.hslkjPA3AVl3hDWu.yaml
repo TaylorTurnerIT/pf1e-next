@@ -75,7 +75,7 @@ system:
     - id: PZO1110
       pages: '46'
   subType: classFeat
-  tag: classFeat_dispellingTouch
+  tag: dispellingTouch
   tags:
     - Domain Power
     - Magic Domain

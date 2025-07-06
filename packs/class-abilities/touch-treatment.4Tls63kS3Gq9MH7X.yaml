@@ -51,7 +51,7 @@ system:
       enchantment. This targets only one creature the mesmerist is touching and
       follows all other restrictions of touch treatment.</p>
   subType: classFeat
-  tag: classFeat_touchTreatment
+  tag: touchTreatment
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

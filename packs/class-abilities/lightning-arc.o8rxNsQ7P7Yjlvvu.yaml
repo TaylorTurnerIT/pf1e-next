@@ -46,7 +46,7 @@ system:
     - id: PZO1110
       pages: '41'
   subType: classFeat
-  tag: classFeat_lightningArc
+  tag: lightningArc
   tags:
     - Domain Power
     - Air Domain

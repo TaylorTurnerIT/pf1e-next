@@ -34,7 +34,7 @@ system:
       caster level by 1 or increase the spell’s DC by 1. She can expend no more
       than 1 point from her reservoir on a given spell in this way.</p>
   subType: classFeat
-  tag: classFeat_arcaneReservoir
+  tag: arcaneReservoir
   uses:
     maxFormula: 3 + @class.level
     per: day

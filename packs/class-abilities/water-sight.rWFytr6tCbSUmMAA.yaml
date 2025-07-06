@@ -39,7 +39,7 @@ system:
       <p>You can use the scrying abilities for a number of rounds per day equal
       to your oracle level, but these rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_waterSight
+  tag: waterSight
   tags:
     - Revelation
     - Waves Mystery

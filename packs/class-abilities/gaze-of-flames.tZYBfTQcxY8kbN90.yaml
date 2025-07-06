@@ -38,7 +38,7 @@ system:
     - id: PZO1115
       pages: '47'
   subType: classFeat
-  tag: classFeat_gazeOfFlames
+  tag: gazeOfFlames
   tags:
     - Revelation
     - Flame Mystery

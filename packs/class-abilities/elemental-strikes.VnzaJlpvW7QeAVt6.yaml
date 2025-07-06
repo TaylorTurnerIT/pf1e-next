@@ -30,7 +30,7 @@ system:
       <p>At 20th level, all your melee attacks deal this damage, and this
       ability no longer requires a swift action to activate.</p>
   subType: classFeat
-  tag: classFeat_elementalStrikes
+  tag: elementalStrikes
   uses:
     maxFormula: 3 + if(gte(@class.level, 8), 2)
     per: day

@@ -80,7 +80,7 @@ system:
     - id: PZO1129
       pages: 27-28
   subType: classFeat
-  tag: classFeat_animalFocus
+  tag: animalFocus
   uses:
     maxFormula: '@class.level'
     per: day

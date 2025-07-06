@@ -36,7 +36,7 @@ system:
       <p>She can use this ability a number of rounds per day equal to 3 + her
       Charisma modifier, but these rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_bloodyRoots
+  tag: bloodyRoots
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

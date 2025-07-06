@@ -39,7 +39,7 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_unity
+  tag: unity
   tags:
     - Domain Power
     - Community Domain

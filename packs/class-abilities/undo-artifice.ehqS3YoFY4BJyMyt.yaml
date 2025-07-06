@@ -39,7 +39,7 @@ system:
       <p>You may use undo artifice a number of times per day equal to your
       Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_undoArtifice
+  tag: undoArtifice
   tags:
     - Revelation
     - Nature Mystery

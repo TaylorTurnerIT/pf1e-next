@@ -33,7 +33,7 @@ system:
       class levels she possesses. A rogue must be trained in Acrobatics to
       select this talent.</p>
   subType: classFeat
-  tag: classFeat_acrobaticStunt
+  tag: acrobaticStunt
   tags:
     - Rogue Talent
     - Ninja Trick

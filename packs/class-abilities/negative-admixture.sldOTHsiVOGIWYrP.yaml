@@ -18,20 +18,20 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (floor(@abilities.con.mod / 4))[1/4
-              Constitution] +  (min(@resources.classFeat_burn.value,
-              floor(@class.level / 3)))[Elemental Overflow]
+              Constitution] +  (min(@resources.burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
             types:
               - negative
           - formula: >-
               (ceil(@class.level / 2))d6 + (floor(@abilities.con.mod / 4))[1/4
-              Constitution] +  (min(@resources.classFeat_burn.value,
-              floor(@class.level / 3)))[Elemental Overflow]
+              Constitution] +  (min(@resources.burn.value, floor(@class.level /
+              3)))[Elemental Overflow]
             types:
               - untyped
       duration:

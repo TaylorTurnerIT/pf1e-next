@@ -29,7 +29,7 @@ system:
       You can use this ability a number of times per day equal to your Wisdom
       bonus.</p>
   subType: classFeat
-  tag: classFeat_blessedCorrection
+  tag: blessedCorrection
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

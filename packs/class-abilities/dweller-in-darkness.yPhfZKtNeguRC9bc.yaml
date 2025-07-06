@@ -51,7 +51,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_dwellerInDarkness
+  tag: dwellerInDarkness
   tags:
     - Revelation
     - Heavens Mystery

@@ -67,10 +67,10 @@ system:
 
       </ul>
   subType: classFeat
-  tag: classFeat_utilityShot
+  tag: utilityShot
   tags:
     - Gunslinger Deed
   uses:
-    maxFormula: '@resources.classFeat_gritGun.value'
+    maxFormula: '@resources.grit.value'
     per: charges
 type: feat

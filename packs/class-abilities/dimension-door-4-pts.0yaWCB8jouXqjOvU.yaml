@@ -35,7 +35,7 @@ system:
       <p>The summoner must be at least 13th level before selecting this
       evolution.</p>
   subType: classFeat
-  tag: classFeat_dimensionDoor4Pts
+  tag: dimensionDoor4Pts
   uses:
     maxFormula: '1'
     per: day

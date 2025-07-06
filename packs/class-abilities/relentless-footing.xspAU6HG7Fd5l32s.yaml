@@ -30,7 +30,7 @@ system:
       distance as normal for increased speed. You can use this ability a number
       of times per day equal to 3 + your Wisdom bonus (minimum 1).</p>
   subType: classFeat
-  tag: classFeat_relentlessFooting
+  tag: relentlessFooting
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

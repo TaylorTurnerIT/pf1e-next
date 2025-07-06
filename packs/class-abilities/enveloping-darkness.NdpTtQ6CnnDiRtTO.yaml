@@ -25,7 +25,7 @@ system:
       @UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom of Movement} or a
       similar effect. You may use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_envelopingDarkness
+  tag: envelopingDarkness
   uses:
     maxFormula: '1'
     per: day

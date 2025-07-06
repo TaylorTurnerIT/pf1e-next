@@ -32,7 +32,7 @@ system:
       of rounds equal to your <em>Charisma</em> bonus. You can use this ability
       once per day, plus one time per three levels after 3rd.</p>
   subType: classFeat
-  tag: classFeat_heroicEcho
+  tag: heroicEcho
   uses:
     maxFormula: 1 + (floor((@class.level - 3) / 3))
     per: day

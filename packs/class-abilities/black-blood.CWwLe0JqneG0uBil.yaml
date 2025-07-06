@@ -29,7 +29,7 @@ system:
       weapon special ability for 2 rounds. You can use this ability three times
       per day.</p>
   subType: classFeat
-  tag: classFeat_blackBlood
+  tag: blackBlood
   uses:
     maxFormula: '3'
     per: day

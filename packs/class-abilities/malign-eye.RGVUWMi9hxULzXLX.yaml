@@ -35,7 +35,7 @@ system:
 
       <p>This power replaces the Bit of Luck power of the Luck Domain.</p>
   subType: classFeat
-  tag: classFeat_malignEye
+  tag: malignEye
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -40,7 +40,7 @@ system:
 
       <p>This power replaces the Scythe of Evil power of the Evil Domain.</p>
   subType: classFeat
-  tag: classFeat_sparkMalfeasance
+  tag: sparkMalfeasance
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

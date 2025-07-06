@@ -34,7 +34,7 @@ system:
 
       <p>This bonus increases by 10 at 5th level, and again at 9th level.</p>
   subType: classFeat
-  tag: classFeat_floatingLotus
+  tag: floatingLotus
   tags:
     - Hex
   uses:

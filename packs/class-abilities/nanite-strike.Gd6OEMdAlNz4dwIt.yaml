@@ -42,7 +42,7 @@ system:
       <p>You can use this ability for a number of rounds per day equal to 3 +
       your <em>Charisma</em> modifier; these rounds need not be consecutive.</p>
   subType: classFeat
-  tag: classFeat_naniteStrike
+  tag: naniteStrike
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

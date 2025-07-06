@@ -44,7 +44,7 @@ system:
       <p>At 11th level, any weapon she wields is treated as a shocking
       weapon.</p>
   subType: classFeat
-  tag: classFeat_shockingTouch
+  tag: shockingTouch
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

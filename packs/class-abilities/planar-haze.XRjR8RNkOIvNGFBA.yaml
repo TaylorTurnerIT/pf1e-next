@@ -32,7 +32,7 @@ system:
       <p>You may use this ability one additional time per day at 7th level, and
       one additional time per day at 14th level.</p>
   subType: classFeat
-  tag: classFeat_planarHaze
+  tag: planarHaze
   tags:
     - Revelation
     - Outer Rifts Mystery

@@ -35,7 +35,7 @@ system:
     - id: PZO1110
       pages: '47'
   subType: classFeat
-  tag: classFeat_mightOfTheGods
+  tag: mightOfTheGods
   tags:
     - Domain Power
     - Strength Domain

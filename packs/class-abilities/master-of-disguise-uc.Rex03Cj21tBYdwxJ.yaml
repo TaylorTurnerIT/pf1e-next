@@ -25,7 +25,6 @@ system:
 
       <p>A rogue must have the Quick Disguise talent to select this talent.</p>
   subType: classFeat
-  tag: classFeat_masterOfDisguiseUc
   tags:
     - Rogue Talent, Advanced
   uses:

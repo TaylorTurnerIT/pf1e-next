@@ -41,7 +41,7 @@ system:
     - id: PZO9293
       pages: '26'
   subType: classFeat
-  tag: classFeat_toragsBoon
+  tag: toragsBoon
   tags:
     - Revelation
     - Godclaw Mystery

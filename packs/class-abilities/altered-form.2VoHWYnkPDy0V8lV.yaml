@@ -33,7 +33,7 @@ system:
       longer limited, and you may remain in your chosen form as long as you
       want.</p>
   subType: classFeat
-  tag: classFeat_alteredForm
+  tag: alteredForm
   uses:
     maxFormula: '@class.level'
     per: day

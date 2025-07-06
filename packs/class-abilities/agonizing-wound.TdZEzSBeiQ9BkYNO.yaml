@@ -38,7 +38,7 @@ system:
 
       <p>This is a mind-affecting pain effect.</p>
   subType: classFeat
-  tag: classFeat_agonizingWound
+  tag: agonizingWound
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

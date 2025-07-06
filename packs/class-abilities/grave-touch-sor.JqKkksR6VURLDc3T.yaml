@@ -40,7 +40,7 @@ system:
     - id: PZO1110
       pages: '77'
   subType: classFeat
-  tag: classFeat_graveTouchSor
+  tag: graveTouchSor
   tags:
     - Bloodline Power
     - Undead Bloodline

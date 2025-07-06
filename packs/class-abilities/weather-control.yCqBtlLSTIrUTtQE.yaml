@@ -33,7 +33,7 @@ system:
     - id: PZO1115
       pages: '69'
   subType: classFeat
-  tag: classFeat_weatherControl
+  tag: weatherControl
   tags:
     - Major Hex
   uses:

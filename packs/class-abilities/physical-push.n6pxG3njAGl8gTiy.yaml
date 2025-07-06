@@ -34,7 +34,7 @@ system:
       skill check (if any). If you succeed at the check, you regain 1 point in
       your phrenic pool.</p>
   subType: classFeat
-  tag: classFeat_physicalPush
+  tag: physicalPush
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

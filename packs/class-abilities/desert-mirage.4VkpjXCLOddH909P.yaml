@@ -38,7 +38,7 @@ system:
     - id: PZO9483
       pages: '28'
   subType: classFeat
-  tag: classFeat_desertMirage
+  tag: desertMirage
   tags:
     - Revelation
     - Elemental Mystery

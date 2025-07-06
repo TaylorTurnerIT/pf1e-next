@@ -45,7 +45,7 @@ system:
       She can spend a full hour casting the spell in place of providing the
       usual material components.</p>
   subType: classFeat
-  tag: classFeat_prophecy
+  tag: prophecy
   tags:
     - Major Hex
   uses:

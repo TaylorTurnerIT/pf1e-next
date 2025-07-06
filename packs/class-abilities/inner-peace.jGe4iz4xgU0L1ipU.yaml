@@ -27,7 +27,7 @@ system:
       12th level and every four levels thereafter (to a maximum of four times
       per day at 20th level).</p>
   subType: classFeat
-  tag: classFeat_innerPeace
+  tag: innerPeace
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

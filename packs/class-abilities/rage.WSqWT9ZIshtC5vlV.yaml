@@ -60,7 +60,7 @@ system:
     - id: PZO1110
       pages: '32'
   subType: classFeat
-  tag: classFeat_rage
+  tag: rage
   uses:
     maxFormula: 4 + @abilities.con.mod + (2 * (@class.level - 1))
     per: day

@@ -38,7 +38,7 @@ system:
     - id: PZO1110
       pages: '45'
   subType: classFeat
-  tag: classFeat_loreKeeper
+  tag: loreKeeper
   tags:
     - Domain Power
     - Knowledge Domain

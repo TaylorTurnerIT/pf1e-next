@@ -39,7 +39,7 @@ system:
     - id: PZO9293
       pages: '26'
   subType: classFeat
-  tag: classFeat_iomedaesBoon
+  tag: iomedaesBoon
   tags:
     - Revelation
     - Godclaw Mystery

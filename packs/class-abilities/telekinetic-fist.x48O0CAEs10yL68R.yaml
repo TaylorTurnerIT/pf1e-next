@@ -44,7 +44,7 @@ system:
     - id: PZO1110
       pages: '82'
   subType: classFeat
-  tag: classFeat_telekineticFist
+  tag: telekineticFist
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

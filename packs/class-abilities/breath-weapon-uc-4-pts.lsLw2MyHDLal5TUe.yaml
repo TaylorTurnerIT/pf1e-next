@@ -47,7 +47,7 @@ system:
       spending 1 evolution point per additional use (to a maximum of three total
       uses per day).</p>
   subType: classFeat
-  tag: classFeat_breathWeaponUc4Pts
+  tag: breathWeapon
   uses:
     maxFormula: '1'
     per: day

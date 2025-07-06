@@ -46,7 +46,7 @@ system:
       ability once per day, plus one additional time per day at 5th level and
       every 5 levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_erupt
+  tag: erupt
   tags:
     - Revelation
     - Volcano Mystery

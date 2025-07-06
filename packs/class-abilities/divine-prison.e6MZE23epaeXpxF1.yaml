@@ -31,7 +31,7 @@ system:
       @UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold Monster} (Will
       negates).</p>
   subType: classFeat
-  tag: classFeat_divinePrison
+  tag: divinePrison
   uses:
     maxFormula: '1'
     per: day

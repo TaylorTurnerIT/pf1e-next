@@ -38,7 +38,7 @@ system:
 
       <p>This power replaces the Divine Presence power of the Glory Domain.</p>
   subType: classFeat
-  tag: classFeat_witnessTheLegend
+  tag: witnessTheLegend
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

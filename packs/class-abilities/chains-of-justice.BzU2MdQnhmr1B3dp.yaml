@@ -32,7 +32,7 @@ system:
       either can end the connection by breaking the line of effect or exceeding
       the ability's range. You may dismiss the chains as a standard action.</p>
   subType: classFeat
-  tag: classFeat_chainsOfJustice
+  tag: chainsOfJustice
   uses:
     maxFormula: '1'
     per: day

@@ -26,7 +26,7 @@ system:
       slot consumed. She cannot consume cantrips (0 level spells) in this way.
       Points gained in excess of the reservoir’s maximum are lost.</p>
   subType: classFeat
-  tag: classFeat_consumeSpells
+  tag: consumeSpells
   uses:
     maxFormula: '@abilities.cha.mod'
     per: day

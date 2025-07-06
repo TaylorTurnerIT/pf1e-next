@@ -20,7 +20,7 @@ system:
       Wisdom modifier. The rogue must have a Wisdom score of at least 10 to
       select this talent.</p>
   subType: classFeat
-  tag: classFeat_wildMagic
+  tag: wildMagic
   tags:
     - Ninja Trick
   uses:

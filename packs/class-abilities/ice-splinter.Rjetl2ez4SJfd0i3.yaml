@@ -42,7 +42,7 @@ system:
       to 3 + her Charisma modifier.</p><p>At 11th level, any weapon she wields
       is treated as a <em>frost</em> weapon.</p>
   subType: classFeat
-  tag: classFeat_iceSplinter
+  tag: iceSplinter
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

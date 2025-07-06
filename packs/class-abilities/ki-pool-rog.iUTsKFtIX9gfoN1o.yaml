@@ -27,7 +27,7 @@ system:
       a ki point to gain a +10-foot bonus to movement until the end of her
       turn.</p>
   subType: classFeat
-  tag: classFeat_kiPoolRog
+  tag: kiPool
   tags:
     - Rogue Talent
   uses:

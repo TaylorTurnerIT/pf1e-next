@@ -37,7 +37,7 @@ system:
     - id: PZO1110
       pages: '82'
   subType: classFeat
-  tag: classFeat_changeShape
+  tag: changeShape
   uses:
     maxFormula: '@class.level'
     per: day

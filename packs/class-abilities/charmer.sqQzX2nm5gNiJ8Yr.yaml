@@ -28,7 +28,7 @@ system:
       before making the Diplomacy check. A character can use this ability one
       additional time per day for every 5 class levels she possesses.</p>
   subType: classFeat
-  tag: classFeat_charmer
+  tag: charmer
   tags:
     - Rogue Talent
     - Investigator Talent

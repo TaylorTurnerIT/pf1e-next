@@ -32,7 +32,7 @@ system:
 
       <p>You must be at least 9th level before selecting this revelation.</p>
   subType: classFeat
-  tag: classFeat_triggerPrimalMagicEvent
+  tag: triggerPrimalMagicEvent
   tags:
     - Revelation
     - Spellscar Mystery

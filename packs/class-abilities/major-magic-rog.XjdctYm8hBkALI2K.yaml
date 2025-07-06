@@ -24,7 +24,7 @@ system:
     - id: PZO1110
       pages: '68'
   subType: classFeat
-  tag: classFeat_majorMagicRog
+  tag: majorMagic
   tags:
     - Rogue Talent
     - Ninja Trick

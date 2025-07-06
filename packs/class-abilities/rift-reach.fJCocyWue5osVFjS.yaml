@@ -37,7 +37,7 @@ system:
 
       <p>At 15th level, your range increases to 30 feet.</p>
   subType: classFeat
-  tag: classFeat_riftReach
+  tag: riftReach
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

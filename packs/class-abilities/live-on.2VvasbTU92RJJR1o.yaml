@@ -38,7 +38,7 @@ system:
       this discipline. This stacks with lay on hands abilities gained from other
       sources.</p>
   subType: classFeat
-  tag: classFeat_liveOn
+  tag: liveOn
   uses:
     maxFormula: floor((@class.level - 3) / 2) + @abilities.cha.mod
     per: day

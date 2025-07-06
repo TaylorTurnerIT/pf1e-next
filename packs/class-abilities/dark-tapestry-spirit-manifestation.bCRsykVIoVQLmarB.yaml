@@ -30,7 +30,7 @@ system:
       assumes via this spell-like ability is never something that looks of
       natural origin to the shaman’s home world.</p>
   subType: classFeat
-  tag: classFeat_darkTapestrySpiritManifestation
+  tag: darkTapestrySpiritManifestation
   uses:
     maxFormula: '1'
     per: day

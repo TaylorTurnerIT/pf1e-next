@@ -34,7 +34,7 @@ system:
       learn a different 4th-level spell in place of telepathic bond, losing the
       old spell in exchange for the new one.</p>
   subType: classFeat
-  tag: classFeat_telepathicBond
+  tag: telepathicBond
   uses:
     maxFormula: '1'
     per: day

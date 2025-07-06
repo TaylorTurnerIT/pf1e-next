@@ -33,7 +33,7 @@ system:
       to your inquisitor level. These rounds do not need to be consecutive. The
       effect ends if you stop grappling, pinning, or touching the target.</p>
   subType: classFeat
-  tag: classFeat_graspOfHonesty
+  tag: graspOfHonesty
   uses:
     maxFormula: '@class.level'
     per: day

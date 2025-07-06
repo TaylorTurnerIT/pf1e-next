@@ -37,7 +37,7 @@ system:
       use this ability a number of times per day equal to 3 + your
       <em>Intelligence</em> modifier.</p>
   subType: classFeat
-  tag: classFeat_augment
+  tag: augment
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

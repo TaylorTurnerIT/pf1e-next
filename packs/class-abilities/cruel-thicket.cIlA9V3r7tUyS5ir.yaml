@@ -38,7 +38,7 @@ system:
 
       <p>This power replaces the Wooden Fist power of the Plant Domain.</p>
   subType: classFeat
-  tag: classFeat_cruelThicket
+  tag: cruelThicket
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

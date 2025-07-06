@@ -33,7 +33,7 @@ system:
       <p>This power replaces the Resistant Touch power of the Protection
       Domain.</p>
   subType: classFeat
-  tag: classFeat_deflectionAura
+  tag: deflectionAura
   uses:
     maxFormula: '@class.level'
     per: day

@@ -28,7 +28,7 @@ system:
       <p>This power replaces the Dancing Weapons power of the Artifice
       Domain.</p>
   subType: classFeat
-  tag: classFeat_supernaturalTrap
+  tag: supernaturalTrap
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

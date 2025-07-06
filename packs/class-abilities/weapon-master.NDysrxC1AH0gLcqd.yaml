@@ -35,7 +35,7 @@ system:
     - id: PZO1110
       pages: '48'
   subType: classFeat
-  tag: classFeat_weaponMaster
+  tag: weaponMaster
   tags:
     - Domain Power
     - War Domain

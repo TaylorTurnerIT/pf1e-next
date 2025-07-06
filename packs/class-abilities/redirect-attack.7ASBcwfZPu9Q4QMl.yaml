@@ -26,7 +26,7 @@ system:
       attack that hit the rogue, and the creature that made the attack against
       the rogue must make a new attack roll against the new target.</p>
   subType: classFeat
-  tag: classFeat_redirectAttack
+  tag: redirectAttack
   tags:
     - Rogue Talent, Advanced
     - Ninja Trick, Master

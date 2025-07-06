@@ -32,7 +32,7 @@ system:
     - id: PZO1110
       pages: '81'
   subType: classFeat
-  tag: classFeat_auraOfDespair
+  tag: auraOfDespair
   uses:
     maxFormula: '@class.level'
     per: day

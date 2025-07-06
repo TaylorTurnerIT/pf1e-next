@@ -46,7 +46,7 @@ system:
     - id: PZO1110
       pages: '60'
   subType: classFeat
-  tag: classFeat_quiveringPalm
+  tag: quiveringPalm
   uses:
     maxFormula: '1'
     per: day

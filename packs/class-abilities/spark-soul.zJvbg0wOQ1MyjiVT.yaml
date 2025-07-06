@@ -41,7 +41,7 @@ system:
       <p>The shaman can use this ability three times per day, but she must wait
       1d4 rounds between each use.</p>
   subType: classFeat
-  tag: classFeat_sparkSoul
+  tag: sparkSoul
   uses:
     maxFormula: '3'
     per: day

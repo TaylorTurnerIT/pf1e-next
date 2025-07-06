@@ -36,7 +36,7 @@ system:
       negative number equal to your Constitution score, the magic jar effect
       prematurely ends and you die as normal.</p>
   subType: classFeat
-  tag: classFeat_bodySnatch
+  tag: bodySnatch
   uses:
     maxFormula: '1'
     per: day

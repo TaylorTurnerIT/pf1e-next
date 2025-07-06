@@ -46,7 +46,7 @@ system:
       use this ability twice per day. At 17th level, you can use this ability
       three times per day.</p>
   subType: classFeat
-  tag: classFeat_righteousFury
+  tag: righteousFury
   uses:
     maxFormula: floor((@class.level - 1) / 4) -1
     per: day

@@ -31,7 +31,7 @@ system:
       Projection, Lesser} ability instead functions as
       @UUID[Compendium.pf1.spells.lnahlmp5mih2ongh]{Astral Projection}.</p>
   subType: classFeat
-  tag: classFeat_astralVoyager
+  tag: astralVoyager
   uses:
     maxFormula: '1'
     per: day

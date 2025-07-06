@@ -40,7 +40,7 @@ system:
       Charisma modifier, but no more than once per hour and no more than once
       per creature per day.</p>
   subType: classFeat
-  tag: classFeat_dreamLeech
+  tag: dreamLeech
   uses:
     maxFormula: '@abilities.cha.mod'
     per: day

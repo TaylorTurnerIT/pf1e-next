@@ -35,7 +35,7 @@ system:
     - id: PZO1117
       pages: '54'
   subType: classFeat
-  tag: classFeat_cloakOfDarkness
+  tag: cloakOfDarkness
   tags:
     - Revelation
     - Dark Tapestry Mystery

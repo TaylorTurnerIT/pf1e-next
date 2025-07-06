@@ -50,7 +50,7 @@ system:
       one time. If he uses this ability again, the first use immediately
       ends.</p>
   subType: classFeat
-  tag: classFeat_arcanePool
+  tag: arcanePool
   uses:
     maxFormula: max(1, floor(@class.level / 2)) + @abilities.int.mod
     per: day

@@ -55,7 +55,7 @@ system:
       description, a mesmerist can’t choose a particular trick more than
       once.</p>
   subType: classFeat
-  tag: classFeat_mesmeristTricks
+  tag: mesmeristTricks
   uses:
     maxFormula: max(1, floor(@class.level / 2)) + @abilities.cha.mod
     per: day

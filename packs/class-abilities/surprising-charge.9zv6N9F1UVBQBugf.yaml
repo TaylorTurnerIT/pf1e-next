@@ -32,7 +32,7 @@ system:
     - id: PZO1115
       pages: '45'
   subType: classFeat
-  tag: classFeat_surprisingCharge
+  tag: surprisingCharge
   tags:
     - Revelation
     - Battle Mystery

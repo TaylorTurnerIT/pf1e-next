@@ -40,7 +40,7 @@ system:
     - id: PZO1117
       pages: '53'
   subType: classFeat
-  tag: classFeat_spiritOfTheWarrior
+  tag: spiritOfTheWarrior
   tags:
     - Revelation
     - Ancestor Mystery

@@ -32,7 +32,7 @@ system:
       the target) for 1 round. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p>
   subType: classFeat
-  tag: classFeat_touchOfSilence
+  tag: touchOfSilence
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

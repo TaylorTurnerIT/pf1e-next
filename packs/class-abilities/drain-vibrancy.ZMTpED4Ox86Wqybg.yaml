@@ -41,7 +41,7 @@ system:
       <p>If you’re at least 17th level, a creature that fails its saving throw
       takes 2 temporary negative levels instead.</p>
   subType: classFeat
-  tag: classFeat_drainVibrancy
+  tag: drainVibrancy
   uses:
     maxFormula: '3'
     per: day

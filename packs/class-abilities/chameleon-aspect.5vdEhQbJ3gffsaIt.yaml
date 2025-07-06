@@ -34,7 +34,7 @@ system:
 
       <p>This power replaces the Copycat power of the Trickery Domain.</p>
   subType: classFeat
-  tag: classFeat_chameleonAspect
+  tag: chameleonAspect
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -37,7 +37,7 @@ system:
     - id: PZO1110
       pages: '46'
   subType: classFeat
-  tag: classFeat_inspiringWord
+  tag: inspiringWord
   tags:
     - Domain Power
     - Nobility Domain

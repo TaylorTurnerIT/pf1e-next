@@ -26,7 +26,7 @@ system:
       bonus to AC against you, any critical threats are automatically
       confirmed.</p>
   subType: classFeat
-  tag: classFeat_executionersStrike
+  tag: executionersStrike
   uses:
     maxFormula: '1'
     per: day

@@ -31,7 +31,7 @@ system:
       level, plus one additional time per day for every 4 spiritualist levels
       she possesses beyond 6th.</p>
   subType: classFeat
-  tag: classFeat_phantomRecall
+  tag: phantomRecall
   uses:
     maxFormula: floor((@class.level - 2) / 4)
     per: day

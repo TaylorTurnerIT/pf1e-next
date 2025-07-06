@@ -33,7 +33,7 @@ system:
 
       <p>This power replaces the Weapon Master power of the War Domain.</p>
   subType: classFeat
-  tag: classFeat_woundingBlade
+  tag: woundingBlade
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

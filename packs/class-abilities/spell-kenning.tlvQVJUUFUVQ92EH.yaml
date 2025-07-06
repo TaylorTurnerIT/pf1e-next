@@ -30,7 +30,7 @@ system:
 
       <p>At 17th level, he can use this ability three times per day.</p>
   subType: classFeat
-  tag: classFeat_spellKenning
+  tag: spellKenning
   uses:
     maxFormula: 1 + if(gte(@class.level, 11), 1) + if(gte(@class.level, 17), 1)
     per: day

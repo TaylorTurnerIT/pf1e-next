@@ -28,7 +28,7 @@ system:
       equal to your inquisitor level. These rounds do not need to be
       consecutive.</p>
   subType: classFeat
-  tag: classFeat_auraOfEnlightenment
+  tag: auraOfEnlightenment
   uses:
     maxFormula: '@class.level'
     per: day

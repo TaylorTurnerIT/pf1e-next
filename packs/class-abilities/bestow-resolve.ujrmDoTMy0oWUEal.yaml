@@ -36,7 +36,7 @@ system:
       <p>This power replaces the Might of the Gods power of the Strength
       Domain.</p>
   subType: classFeat
-  tag: classFeat_bestowResolve
+  tag: bestowResolve
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

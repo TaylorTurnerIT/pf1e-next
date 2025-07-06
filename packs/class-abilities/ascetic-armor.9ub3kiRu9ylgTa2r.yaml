@@ -42,7 +42,7 @@ system:
     - id: PZO1136
       pages: '104'
   subType: classFeat
-  tag: classFeat_asceticArmor
+  tag: asceticArmor
   tags:
     - Revelation
     - Ascetic Mystery

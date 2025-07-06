@@ -151,7 +151,7 @@ system:
     - id: PZO1110
       pages: '40'
   subType: classFeat
-  tag: classFeat_channelEnergy
+  tag: channelEnergy
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

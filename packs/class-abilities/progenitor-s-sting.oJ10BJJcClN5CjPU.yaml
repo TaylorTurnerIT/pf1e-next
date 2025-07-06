@@ -45,7 +45,7 @@ system:
       you can magically apply it onto all willing allies’ weapons within 20 feet
       as well. This counts as one use of your <em>bloodline</em> ability.</p>
   subType: classFeat
-  tag: classFeat_progenitorsSting
+  tag: progenitorsSting
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

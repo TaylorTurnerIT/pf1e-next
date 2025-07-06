@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Charming Smile power of the Charm Domain.</p>
   subType: classFeat
-  tag: classFeat_entrancingAura
+  tag: entrancingAura
   uses:
     maxFormula: '@class.level'
     per: day

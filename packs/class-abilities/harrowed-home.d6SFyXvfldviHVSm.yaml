@@ -35,7 +35,7 @@ system:
       @UUID[Compendium.pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
       Mansion}.</p>
   subType: classFeat
-  tag: classFeat_harrowedHome
+  tag: harrowedHome
   uses:
     maxFormula: '1'
     per: day

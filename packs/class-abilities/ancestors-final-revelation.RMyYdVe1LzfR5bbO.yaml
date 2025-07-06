@@ -39,7 +39,7 @@ system:
     - id: PZO1117
       pages: '53'
   subType: classFeat
-  tag: classFeat_ancestorsFinalRevelation
+  tag: ancestorsFinalRevelation
   tags:
     - Revelation
     - Ancestor Mystery

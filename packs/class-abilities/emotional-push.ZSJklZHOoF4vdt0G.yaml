@@ -30,7 +30,7 @@ system:
       you know when one of the uses has been expended. If the ally’s saving
       throw is successful, you regain 1 point in your phrenic pool.</p>
   subType: classFeat
-  tag: classFeat_emotionalPush
+  tag: emotionalPush
   uses:
     maxFormula: 1 + floor(@class.level / 4)
     per: day

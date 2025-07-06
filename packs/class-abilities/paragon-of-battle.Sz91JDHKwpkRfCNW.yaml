@@ -37,7 +37,7 @@ system:
     - id: PZO1129
       pages: '38'
   subType: classFeat
-  tag: classFeat_paragonOfBattle
+  tag: paragonOfBattle
   tags:
     - Battle Spirit
     - True Spirit Ability

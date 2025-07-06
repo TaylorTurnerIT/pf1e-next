@@ -41,7 +41,7 @@ system:
       <em>nauseated</em>, poisoned, or <em>sickened</em>. At 20th level, you can
       use this ability three times per day.</p>
   subType: classFeat
-  tag: classFeat_cleansingFlame
+  tag: cleansingFlame
   uses:
     maxFormula: 2 + if(gte(@class.level, 20), 1)
     per: day

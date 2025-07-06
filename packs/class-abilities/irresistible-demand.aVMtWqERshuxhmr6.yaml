@@ -34,7 +34,7 @@ system:
       concentrate as a <em>standard action</em> to maintain control over a
       dominated creature.</p>
   subType: classFeat
-  tag: classFeat_irresistibleDemand
+  tag: irresistibleDemand
   uses:
     maxFormula: '@class.level'
     per: day

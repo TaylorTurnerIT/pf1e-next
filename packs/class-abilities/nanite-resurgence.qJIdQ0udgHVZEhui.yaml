@@ -39,7 +39,7 @@ system:
       <p>At 20th level, you never die of system shock from using this
       ability.</p>
   subType: classFeat
-  tag: classFeat_naniteResurgence
+  tag: naniteResurgence
   uses:
     maxFormula: 1 + if(gte(@class.level, 17), 1)
     per: day

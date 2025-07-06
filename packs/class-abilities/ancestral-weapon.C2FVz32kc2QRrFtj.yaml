@@ -45,7 +45,7 @@ system:
     - id: PZO1117
       pages: '53'
   subType: classFeat
-  tag: classFeat_ancestralWeapon
+  tag: ancestralWeapon
   tags:
     - Revelation
     - Ancestor Mystery

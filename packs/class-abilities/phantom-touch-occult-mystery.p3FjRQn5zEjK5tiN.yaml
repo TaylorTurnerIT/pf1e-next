@@ -37,7 +37,7 @@ system:
       5th level, the target instead becomes frightened, and at 7th level, the
       target becomes panicked.</p>
   subType: classFeat
-  tag: classFeat_phantomTouch
+  tag: phantomTouch
   tags:
     - Revelation
     - Occult Mystery

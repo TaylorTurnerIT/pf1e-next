@@ -46,7 +46,7 @@ system:
 
       <p>You must be at least 7th level to select this revelation.</p>
   subType: classFeat
-  tag: classFeat_formOfTheBeast
+  tag: formOfTheBeast
   tags:
     - Revelation
     - Lunar Mystery

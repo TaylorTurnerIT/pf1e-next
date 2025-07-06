@@ -71,7 +71,7 @@ system:
     - id: PZO1115
       pages: '48'
   subType: classFeat
-  tag: classFeat_channel
+  tag: channel
   tags:
     - Revelation
     - Life Mystery

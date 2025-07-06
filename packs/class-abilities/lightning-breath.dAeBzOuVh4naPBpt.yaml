@@ -43,7 +43,7 @@ system:
       <p>You can use this ability once per day, plus one additional time per day
       at 5th level and every five levels thereafter.</p>
   subType: classFeat
-  tag: classFeat_lightningBreath
+  tag: lightningBreath
   tags:
     - Revelation
     - Wind Mystery

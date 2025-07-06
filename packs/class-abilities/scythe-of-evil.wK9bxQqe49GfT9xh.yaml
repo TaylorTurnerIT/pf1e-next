@@ -44,7 +44,7 @@ system:
     - id: PZO1110
       pages: '44'
   subType: classFeat
-  tag: classFeat_scytheOfEvil
+  tag: scytheOfEvil
   tags:
     - Domain Power
     - Evil Domain

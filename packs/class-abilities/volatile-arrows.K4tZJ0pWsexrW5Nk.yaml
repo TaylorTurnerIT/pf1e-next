@@ -33,7 +33,7 @@ system:
       his alchemist level for any prerequisites. He can apply these discoveries
       to his bombs as normal.</p>
   subType: classFeat
-  tag: classFeat_volatileArrows
+  tag: volatileArrows
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

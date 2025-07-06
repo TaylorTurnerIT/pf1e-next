@@ -32,7 +32,7 @@ system:
       <p>She can use this ability for a number of rounds per day equal to 3 +
       her Charisma modifier. These rounds need not be consecutive.</p>
   subType: classFeat
-  tag: classFeat_citySpirit
+  tag: citySpirit
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

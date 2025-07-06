@@ -38,7 +38,7 @@ system:
       additional time per day at 5th level and for every 5 levels
       thereafter.</p>
   subType: classFeat
-  tag: classFeat_tactician
+  tag: tactician
   uses:
     maxFormula: 1 + floor(@class.level / 5)
     per: day

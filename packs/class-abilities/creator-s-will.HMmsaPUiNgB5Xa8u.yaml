@@ -28,7 +28,7 @@ system:
       @UUID[Compendium.pf1.spells.b8lt1275mz4ez4d8]{Major Creation}. You can use
       this ability a number of times per day equal to 1/2 your wizard level.</p>
   subType: classFeat
-  tag: classFeat_creatorsWill
+  tag: creatorsWill
   uses:
     maxFormula: floor(@class.level / 2)
     per: day

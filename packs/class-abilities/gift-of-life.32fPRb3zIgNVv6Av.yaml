@@ -40,7 +40,7 @@ system:
       <p>This power replaces the Healer's Blessing power of the Healing
       Domain.</p>
   subType: classFeat
-  tag: classFeat_giftOfLife
+  tag: giftOfLife
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

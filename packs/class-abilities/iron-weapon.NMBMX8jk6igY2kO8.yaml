@@ -43,7 +43,7 @@ system:
       <p>You can use this ability a number of times per day equal to 3 + your
       Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_ironWeapon
+  tag: ironWeapon
   tags:
     - Revelation
     - Metal Mystery

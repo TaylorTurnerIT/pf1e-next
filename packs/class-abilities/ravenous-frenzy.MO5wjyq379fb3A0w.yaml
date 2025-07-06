@@ -32,7 +32,7 @@ system:
       attacks during a full attack while affected by this ability, that creature
       takes 1d4 points of <em>bleed</em> damage.</p>
   subType: classFeat
-  tag: classFeat_ravenousFrenzy
+  tag: ravenousFrenzy
   uses:
     maxFormula: '@class.level'
     per: day

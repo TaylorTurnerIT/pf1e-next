@@ -37,7 +37,7 @@ system:
       worse. He can use this ability up to three times per day, once for each
       type of saving throw.</p>
   subType: classFeat
-  tag: classFeat_dangerWard
+  tag: dangerWard
   uses:
     maxFormula: '3'
     per: day

@@ -22,7 +22,7 @@ system:
       may roll twice and take the more favorable result. You can use this
       ability a number of times per day equal to your Wisdom bonus.</p>
   subType: classFeat
-  tag: classFeat_blessedInfiltration
+  tag: blessedInfiltration
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

@@ -38,7 +38,7 @@ system:
       <p>This power replaces the Inspiring Word power of the Nobility
       Domain.</p>
   subType: classFeat
-  tag: classFeat_nobleVisage
+  tag: nobleVisage
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

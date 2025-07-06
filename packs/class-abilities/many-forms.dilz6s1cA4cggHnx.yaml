@@ -43,7 +43,7 @@ system:
     - id: PZO1117
       pages: '55'
   subType: classFeat
-  tag: classFeat_manyForms
+  tag: manyForms
   tags:
     - Revelation
     - Dark Tapestry Mystery

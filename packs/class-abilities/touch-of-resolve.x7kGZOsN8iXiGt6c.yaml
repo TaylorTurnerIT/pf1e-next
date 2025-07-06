@@ -30,7 +30,7 @@ system:
       on a single creature a number of times per day equal to your 3 + your
       Wisdom bonus.</p>
   subType: classFeat
-  tag: classFeat_touchOfResolve
+  tag: touchOfResolve
   tags:
     - Inquisition
     - Valor Inquisition

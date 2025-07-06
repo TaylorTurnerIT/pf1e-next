@@ -39,7 +39,7 @@ system:
     - id: PZO1130
       pages: '56'
   subType: classFeat
-  tag: classFeat_powerOfTheFallen
+  tag: powerOfTheFallen
   tags:
     - Revelation
     - Apocalypse Mystery

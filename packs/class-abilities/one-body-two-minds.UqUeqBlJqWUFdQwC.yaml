@@ -29,7 +29,7 @@ system:
       higher than the level of the base spell, nor does it increase the level of
       the base spell.</p>
   subType: classFeat
-  tag: classFeat_oneBodyTwoMinds
+  tag: oneBodyTwoMinds
   uses:
     maxFormula: '1'
     per: day

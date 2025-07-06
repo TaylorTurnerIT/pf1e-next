@@ -38,7 +38,7 @@ system:
       time per day for every 4 levels beyond 7th. You must be at least 7th level
       to select this revelation.</p>
   subType: classFeat
-  tag: classFeat_pureWhimsy
+  tag: pureWhimsy
   tags:
     - Revelation
     - Whimsy Mystery

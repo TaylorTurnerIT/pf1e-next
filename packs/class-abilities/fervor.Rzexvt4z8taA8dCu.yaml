@@ -60,7 +60,7 @@ system:
       components and do not provoke attacks of opportunity. The warpriest does
       not need to have a free hand to cast a spell in this way.</p>
   subType: classFeat
-  tag: classFeat_fervor
+  tag: fervor
   uses:
     maxFormula: floor(@class.level / 2) + @abilities.wis.mod
     per: day

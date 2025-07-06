@@ -35,7 +35,7 @@ system:
 
       <p>This power replaces the Sun's Blessing power of the Sun Domain.</p>
   subType: classFeat
-  tag: classFeat_blindingFlash
+  tag: blindingFlash
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

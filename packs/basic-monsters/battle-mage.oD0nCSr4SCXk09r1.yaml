@@ -633,7 +633,7 @@ items:
         - id: PZO1110
           pages: '82'
       subType: classFeat
-      tag: classFeat_handOfTheApprentice
+      tag: handOfTheApprentice
       uses:
         maxFormula: 3 + @abilities.int.mod
         per: day

@@ -57,7 +57,7 @@ system:
     - id: PZO1117
       pages: '55'
   subType: classFeat
-  tag: classFeat_wingsOfDarkness
+  tag: wingsOfDarkness
   tags:
     - Revelation
     - Dark Tapestry Mystery

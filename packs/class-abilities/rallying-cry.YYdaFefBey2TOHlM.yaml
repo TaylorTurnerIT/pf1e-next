@@ -35,7 +35,7 @@ system:
       thereafter, this bonus increases by +1, to a maximum of +5 at 19th
       level.</p>
   subType: classFeat
-  tag: classFeat_rallyingCry
+  tag: rallyingCry
   uses:
     maxFormula: floor((@class.level + 1) / 4)
     per: day

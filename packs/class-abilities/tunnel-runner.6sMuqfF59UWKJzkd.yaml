@@ -39,7 +39,7 @@ system:
 
       <p>This power replaces the Acid Resistance power of the Earth Domain.</p>
   subType: classFeat
-  tag: classFeat_tunnelRunner
+  tag: tunnelRunner
   uses:
     maxFormula: '@class.level'
     per: day

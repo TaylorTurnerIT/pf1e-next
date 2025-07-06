@@ -43,7 +43,7 @@ system:
     - id: PZO9293
       pages: '26'
   subType: classFeat
-  tag: classFeat_ironOrder
+  tag: ironOrder
   tags:
     - Revelation
     - Godclaw Mystery

@@ -32,7 +32,7 @@ system:
     - id: PZO90139
       pages: '66'
   subType: classFeat
-  tag: classFeat_paleHorse
+  tag: paleHorse
   tags:
     - Revelation
     - Reaper Mystery

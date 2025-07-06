@@ -48,7 +48,7 @@ system:
       need not be consecutive, but they must be spent in 1-minute
       increments.</p>
   subType: classFeat
-  tag: classFeat_beastEye
+  tag: beastEye
   tags:
     - Major Hex
   uses:

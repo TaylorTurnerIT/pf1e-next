@@ -45,7 +45,7 @@ system:
     - id: PZO1110
       pages: '44'
   subType: classFeat
-  tag: classFeat_holyLance
+  tag: holyLance
   tags:
     - Domain Power
     - Good Domain

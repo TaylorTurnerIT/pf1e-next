@@ -38,7 +38,7 @@ system:
       <p>This power replaces the Calming Touch power of the Community
       Domain.</p>
   subType: classFeat
-  tag: classFeat_bindingTies
+  tag: bindingTies
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

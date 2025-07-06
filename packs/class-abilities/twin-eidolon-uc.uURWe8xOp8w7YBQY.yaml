@@ -40,7 +40,6 @@ system:
       duration does not need to be consecutive, but it must be spent in 1-minute
       increments. The summoner can end this effect as a free action.</p>
   subType: classFeat
-  tag: classFeat_twinEidolonUc
   uses:
     maxFormula: '@class.level'
     per: day

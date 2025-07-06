@@ -34,7 +34,7 @@ system:
       number of hit points equal to your inquisitor level + your Wisdom
       modifier.</p>
   subType: classFeat
-  tag: classFeat_zealousSurge
+  tag: zealousSurge
   uses:
     maxFormula: '1'
     per: day

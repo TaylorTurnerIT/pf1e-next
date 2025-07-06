@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Chaos Blade power of the Chaos Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfChaos
+  tag: auraOfChaos
   uses:
     maxFormula: '@class.level'
     per: day

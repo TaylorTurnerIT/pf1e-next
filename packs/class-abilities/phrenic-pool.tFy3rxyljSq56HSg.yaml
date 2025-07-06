@@ -30,7 +30,7 @@ system:
 
       <p>Points gained in excess of the pool’s maximum are lost.</p>
   subType: classFeat
-  tag: classFeat_phrenicPool
+  tag: phrenicPool
   uses:
     maxFormula: floor(@class.level / 2) + @abilities.cha.mod
     per: day

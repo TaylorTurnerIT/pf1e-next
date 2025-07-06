@@ -18,7 +18,7 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
               floor(@class.level / 3)) * 2)[Elemental Overflow]
             types:
               - positive
@@ -45,7 +45,7 @@ system:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              + (min(@resources.burn.value, floor(@class.level / 3)) *
               2)[Elemental Overflow]
             types:
               - positive
@@ -71,7 +71,7 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
               floor(@class.level / 3)) * 2)[Elemental Overflow]
             types:
               - positive
@@ -100,7 +100,7 @@ system:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.classFeat_burn.value, floor(@class.level / 3)) *
+              + (min(@resources.burn.value, floor(@class.level / 3)) *
               2)[Elemental Overflow]
             types:
               - positive

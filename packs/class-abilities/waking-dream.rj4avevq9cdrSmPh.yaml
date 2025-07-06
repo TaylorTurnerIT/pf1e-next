@@ -42,7 +42,7 @@ system:
 
       <p>Creatures that don’t dream are immune to this effect.</p>
   subType: classFeat
-  tag: classFeat_wakingDream
+  tag: wakingDream
   uses:
     maxFormula: '@abilities.cha.mod'
     per: day

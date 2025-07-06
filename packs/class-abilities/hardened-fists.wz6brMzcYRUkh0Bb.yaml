@@ -34,7 +34,7 @@ system:
       <em>Charisma</em> modifier. These rounds do not need to be
       consecutive.</p>
   subType: classFeat
-  tag: classFeat_hardenedFists
+  tag: hardenedFists
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

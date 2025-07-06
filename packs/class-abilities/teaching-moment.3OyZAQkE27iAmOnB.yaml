@@ -39,7 +39,7 @@ system:
       <p>This power replaces the Unity power of the Community Domain or the
       Remote Viewing power of the Knowledge Domain.</p>
   subType: classFeat
-  tag: classFeat_teachingMoment
+  tag: teachingMoment
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

@@ -36,7 +36,7 @@ system:
 
       <p>This power replaces the Cold Resistance power of the Water Domain.</p>
   subType: classFeat
-  tag: classFeat_bodyOfIce
+  tag: bodyOfIce
   uses:
     maxFormula: '@class.level'
     per: day

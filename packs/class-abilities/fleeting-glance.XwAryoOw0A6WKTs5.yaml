@@ -33,7 +33,7 @@ system:
     - id: PZO1110
       pages: '76'
   subType: classFeat
-  tag: classFeat_fleetingGlance
+  tag: fleetingGlance
   tags:
     - Bloodline Power
     - Fey Bloodline

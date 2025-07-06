@@ -31,7 +31,7 @@ system:
       the character’s rogue / slayer level + the character’s Intelligence
       modifier.</p>
   subType: classFeat
-  tag: classFeat_knockoutBlow
+  tag: knockoutBlow
   tags:
     - Rogue Talent, Advanced
     - Slayer Talent, Advanced

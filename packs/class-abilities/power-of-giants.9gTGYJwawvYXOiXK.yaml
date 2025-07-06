@@ -35,7 +35,7 @@ system:
       duration does not need to be consecutive, but it must be used in 1 minute
       increments.</p>
   subType: classFeat
-  tag: classFeat_powerTheGiants
+  tag: powerTheGiants
   uses:
     maxFormula: '@attributes.hd.total'
     per: day

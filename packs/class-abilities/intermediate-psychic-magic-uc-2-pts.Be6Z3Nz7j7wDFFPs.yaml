@@ -46,7 +46,7 @@ system:
       each day does not stack—it uses only the highest number of points granted
       by its most powerful psychic magic evolution.</p>
   subType: classFeat
-  tag: classFeat_intermediatePsychicMagicUc2Pts
+  tag: intermediatePsychicMagic
   uses:
     maxFormula: '2'
     per: day

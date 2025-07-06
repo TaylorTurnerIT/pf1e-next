@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Charming Smile power of the Charm Domain.</p>
   subType: classFeat
-  tag: classFeat_anythingToPlease
+  tag: anythingToPlease
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

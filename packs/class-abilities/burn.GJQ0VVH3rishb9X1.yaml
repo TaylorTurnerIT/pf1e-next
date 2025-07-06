@@ -40,7 +40,7 @@ system:
       accepted burn never benefits from abilities that allow her to ignore or
       alter the effects she receives from <em>nonlethal damage</em>.</p>
   subType: classFeat
-  tag: classFeat_burn
+  tag: burn
   uses:
     maxFormula: 3 + @abilities.con.mod
     per: charges

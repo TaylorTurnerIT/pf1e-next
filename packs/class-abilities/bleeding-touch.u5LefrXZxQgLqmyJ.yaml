@@ -43,7 +43,7 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_bleedingTouch
+  tag: bleedingTouch
   tags:
     - Domain Power
     - Death Domain

@@ -25,4 +25,8 @@ system:
   subType: classFeat
   tags:
     - Rage Power
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat

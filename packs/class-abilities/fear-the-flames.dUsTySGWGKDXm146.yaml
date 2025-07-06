@@ -35,7 +35,7 @@ system:
       + your Wisdom modifier. This is a language-dependent, mind-affecting
       effect.</p>
   subType: classFeat
-  tag: classFeat_fearTheFlames
+  tag: fearTheFlames
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

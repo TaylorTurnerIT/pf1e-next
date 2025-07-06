@@ -34,7 +34,7 @@ system:
       use this ability a number of times per day equal to 3 + your
       <em>Intelligence</em> modifier.</p>
   subType: classFeat
-  tag: classFeat_terror
+  tag: terror
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

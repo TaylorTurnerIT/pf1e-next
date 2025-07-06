@@ -26,7 +26,7 @@ system:
       period from this hex is equal to the shaman’s Charisma modifier (minimum 1
       hit point per day).</p>
   subType: classFeat
-  tag: classFeat_naturesGifts
+  tag: naturesGifts
   uses:
     maxFormula: '1'
     per: day

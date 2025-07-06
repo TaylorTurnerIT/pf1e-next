@@ -49,7 +49,7 @@ system:
     - id: PZO1139
       pages: '181'
   subType: classFeat
-  tag: classFeat_venomousStare
+  tag: venomousStare
   tags:
     - Domain Power
     - Scalykind Domain

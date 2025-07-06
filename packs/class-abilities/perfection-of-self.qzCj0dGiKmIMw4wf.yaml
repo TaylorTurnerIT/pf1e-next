@@ -30,7 +30,7 @@ system:
       wizard level (maximum +10) for one round. You may use this ability for a
       number of times per day equal to your wizard level.</p>
   subType: classFeat
-  tag: classFeat_perfectionOfSelf
+  tag: perfectionOfSelf
   uses:
     maxFormula: '@class.level'
     per: day

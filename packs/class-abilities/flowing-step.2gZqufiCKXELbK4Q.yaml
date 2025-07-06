@@ -41,7 +41,7 @@ system:
     - id: PZO9483
       pages: '29'
   subType: classFeat
-  tag: classFeat_flowingStep
+  tag: flowingStep
   tags:
     - Revelation
     - Elemental Mystery

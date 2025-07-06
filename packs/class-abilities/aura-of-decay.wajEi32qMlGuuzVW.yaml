@@ -45,7 +45,7 @@ system:
 
       <p>This power replaces the Bramble Armor power of the Plant Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfDecay
+  tag: auraOfDecay
   uses:
     maxFormula: '@class.level'
     per: day

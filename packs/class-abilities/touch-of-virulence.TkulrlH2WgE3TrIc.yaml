@@ -35,7 +35,7 @@ system:
       <p>This power replaces the Death's Embrace power of the Death Domain or
       the Touch of Evil power of the Evil Domain.</p>
   subType: classFeat
-  tag: classFeat_touchOfVirulence
+  tag: touchOfVirulence
   uses:
     maxFormula: 1 + if(gt(@class.level, 13), 1) + if(gte(@class.level, 20), 1)
     per: day

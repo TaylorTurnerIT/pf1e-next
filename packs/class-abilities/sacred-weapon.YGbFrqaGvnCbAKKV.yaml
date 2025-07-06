@@ -139,7 +139,7 @@ system:
       warpriest uses this ability on a double weapon, the effects apply to only
       one end of the weapon.</p>
   subType: classFeat
-  tag: classFeat_sacredWeapon
+  tag: sacredWeapon
   uses:
     maxFormula: if(gte(@class.level, 4), @class.level)
     per: day

@@ -37,7 +37,7 @@ system:
       <p>This power replaces the Eyes of Darkness power of the Darkness
       Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfForgetfulness
+  tag: auraOfForgetfulness
   uses:
     maxFormula: '@class.level'
     per: day

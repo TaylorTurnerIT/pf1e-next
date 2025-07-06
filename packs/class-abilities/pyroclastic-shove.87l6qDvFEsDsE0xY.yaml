@@ -37,7 +37,7 @@ system:
 
       <p>You must be 7th level to select this revelation.</p>
   subType: classFeat
-  tag: classFeat_pyroclasticShove
+  tag: pyroclasticShove
   tags:
     - Revelation
     - Volcano Mystery

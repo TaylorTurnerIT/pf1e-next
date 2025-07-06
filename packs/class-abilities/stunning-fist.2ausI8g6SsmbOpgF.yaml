@@ -56,7 +56,7 @@ system:
     - id: PZO1131
       pages: '14'
   subType: classFeat
-  tag: classFeat_stunningFist
+  tag: stunningFist
   uses:
     maxFormula: '@class.level + floor((@attributes.hd.total - @class.level ) / 4)'
     per: day

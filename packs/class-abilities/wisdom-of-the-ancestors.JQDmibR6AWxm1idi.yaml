@@ -48,7 +48,7 @@ system:
     - id: PZO1117
       pages: '53'
   subType: classFeat
-  tag: classFeat_wisdomOfTheAncestors
+  tag: wisdomOfTheAncestors
   tags:
     - Revelation
     - Ancestor Mystery

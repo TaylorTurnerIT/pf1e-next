@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Lightning Lord pwoer of the Weather Domain.</p>
   subType: classFeat
-  tag: classFeat_galeAura
+  tag: galeAura
   uses:
     maxFormula: '@class.level'
     per: day

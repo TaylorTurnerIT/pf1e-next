@@ -29,7 +29,7 @@ system:
       with your focus in its possession. This bonus stacks with that gained from
       the track special ability.</p>
   subType: classFeat
-  tag: classFeat_focusedSearch
+  tag: focusedSearch
   uses:
     maxFormula: '1'
     per: day

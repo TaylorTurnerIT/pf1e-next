@@ -43,7 +43,7 @@ system:
     - id: PZO1110
       pages: '46'
   subType: classFeat
-  tag: classFeat_auraOfProtection
+  tag: auraOfProtection
   tags:
     - Domain Power
     - Protection Domain

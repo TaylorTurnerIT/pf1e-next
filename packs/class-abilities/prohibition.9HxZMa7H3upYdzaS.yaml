@@ -46,7 +46,7 @@ system:
       <p>This power replaces the Touch of Law power of the Law Domain or the
       Blast Rune power of the Rune Domain.</p>
   subType: classFeat
-  tag: classFeat_prohibition
+  tag: prohibition
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

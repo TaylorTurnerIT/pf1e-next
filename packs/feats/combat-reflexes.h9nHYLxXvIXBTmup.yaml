@@ -15,7 +15,7 @@ system:
       name: Use
   contextNotes:
     - target: attack
-      text: '[[@resources.feat_combatReflexes.value]] AoO available.'
+      text: '[[@item.uses.value]] AoO available.'
   description:
     instructions: <p>Spend 1 charge after use. Charges tracks total AoOs.</p>
     value: >-
@@ -35,7 +35,7 @@ system:
   sources:
     - id: PZO1110
       pages: 114, 119-120
-  tag: feat_combatReflexes
+  tag: combatReflexes
   tags:
     - Combat
     - Combat Trick

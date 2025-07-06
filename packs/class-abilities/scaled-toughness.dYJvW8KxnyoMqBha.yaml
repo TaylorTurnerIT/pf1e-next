@@ -36,7 +36,7 @@ system:
     - id: PZO9470
       pages: '9'
   subType: classFeat
-  tag: classFeat_scaledToughness
+  tag: scaledToughness
   tags:
     - Revelation
     - Dragon Mystery

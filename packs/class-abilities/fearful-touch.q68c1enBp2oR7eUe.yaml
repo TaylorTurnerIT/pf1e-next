@@ -39,7 +39,7 @@ system:
       <p>This power replaces the Vision of Madness power of the Madness
       Domain.</p>
   subType: classFeat
-  tag: classFeat_fearfulTouch
+  tag: fearfulTouch
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

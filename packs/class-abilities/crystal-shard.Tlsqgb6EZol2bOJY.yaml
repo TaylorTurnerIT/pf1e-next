@@ -33,7 +33,7 @@ system:
       minute. You can use this ability once per day at 9th level, twice per day
       at 17th, and three times per day at 20th.</p>
   subType: classFeat
-  tag: classFeat_crystalShard
+  tag: crystalShard
   uses:
     maxFormula: floor((@class.level - 1) / 8)  + floor(@class.level / 20)
     per: day

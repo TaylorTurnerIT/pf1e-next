@@ -36,7 +36,7 @@ system:
       polymorph effects or innate shapechanging abilities, it is instead
       staggered for 1 round. This is a mind-affecting compulsion effect.</p>
   subType: classFeat
-  tag: classFeat_revealForm
+  tag: revealForm
   uses:
     maxFormula: '1'
     per: day

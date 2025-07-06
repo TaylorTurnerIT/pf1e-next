@@ -36,7 +36,7 @@ system:
       points of cold damage per round and must hold its breath or begin to
       suffocate.</p>
   subType: classFeat
-  tag: classFeat_breachingTheGulf
+  tag: breachingTheGulf
   uses:
     maxFormula: '1'
     per: day

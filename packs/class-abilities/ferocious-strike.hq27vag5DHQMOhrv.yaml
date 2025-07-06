@@ -26,7 +26,7 @@ system:
       <p>This power replaces the Strength Surge power of the Strength
       Domain.</p>
   subType: classFeat
-  tag: classFeat_ferociousStrike
+  tag: ferociousStrike
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

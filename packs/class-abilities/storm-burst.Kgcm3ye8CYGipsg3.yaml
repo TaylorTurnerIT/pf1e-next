@@ -47,7 +47,7 @@ system:
     - id: PZO1110
       pages: '48'
   subType: classFeat
-  tag: classFeat_stormBurst
+  tag: stormBurst
   tags:
     - Domain Power
     - Weather Domain

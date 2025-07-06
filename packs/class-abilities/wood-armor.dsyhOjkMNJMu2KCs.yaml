@@ -41,7 +41,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_woodArmor
+  tag: woodArmor
   tags:
     - Revelation
     - Wood Mystery

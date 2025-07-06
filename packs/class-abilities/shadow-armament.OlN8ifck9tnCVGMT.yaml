@@ -50,7 +50,7 @@ system:
       be used in 1-minute increments. The weapon disappears after 1 round if it
       leaves your grasp.</p>
   subType: classFeat
-  tag: classFeat_shadowArmament
+  tag: shadowArmament
   tags:
     - Revelation
     - Shadow Mystery

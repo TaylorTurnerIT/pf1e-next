@@ -35,7 +35,7 @@ system:
       day for every four levels he possesses above 8th (to a maximum of four
       times per day at 20th level).</p>
   subType: classFeat
-  tag: classFeat_eclipsingBlade
+  tag: eclipsingBlade
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

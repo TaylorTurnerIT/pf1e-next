@@ -27,7 +27,7 @@ system:
       You can use each aspect of this ability a number of times per day equal to
       your Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_mothersEmbrace
+  tag: mothersEmbrace
   uses:
     maxFormula: '@abilities.cha.mod'
     per: day

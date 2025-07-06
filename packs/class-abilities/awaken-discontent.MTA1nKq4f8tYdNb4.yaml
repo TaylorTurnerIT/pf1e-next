@@ -27,7 +27,7 @@ system:
       inquisitor level + your Wisdom modifier. You may use this ability a number
       of times per day equal to your Wisdom modifier.</p>
   subType: classFeat
-  tag: classFeat_awakenDiscontent
+  tag: awakenDiscontent
   uses:
     maxFormula: '@abilities.wis.mod'
     per: day

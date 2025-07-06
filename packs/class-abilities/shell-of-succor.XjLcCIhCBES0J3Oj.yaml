@@ -46,7 +46,7 @@ system:
 
       <p>You must be at least 3rd level before selecting this revelation.</p>
   subType: classFeat
-  tag: classFeat_shellOfSuccor
+  tag: shellOfSuccor
   tags:
     - Revelation
     - Succor Mystery

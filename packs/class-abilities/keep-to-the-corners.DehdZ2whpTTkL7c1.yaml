@@ -28,7 +28,7 @@ system:
     - id: PZO9460
       pages: '20'
   subType: classFeat
-  tag: classFeat_keepToTheCorners
+  tag: keepToTheCorners
   tags:
     - Revelation
     - Streets Mystery

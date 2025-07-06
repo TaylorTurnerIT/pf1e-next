@@ -36,7 +36,7 @@ system:
       <p>This power replaces the Resistant Touch power of the Protection
       Domain.</p>
   subType: classFeat
-  tag: classFeat_taboo
+  tag: taboo
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

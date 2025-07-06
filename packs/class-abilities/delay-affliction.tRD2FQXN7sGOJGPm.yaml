@@ -34,7 +34,7 @@ system:
     - id: PZO1115
       pages: '48'
   subType: classFeat
-  tag: classFeat_delayAffliction
+  tag: delayAffliction
   tags:
     - Revelation
     - Life Mystery

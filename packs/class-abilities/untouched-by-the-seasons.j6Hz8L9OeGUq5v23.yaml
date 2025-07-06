@@ -32,7 +32,7 @@ system:
 
       <p>This power replaces the Storm Burst power of the Weather Domain.</p>
   subType: classFeat
-  tag: classFeat_untouchedByTheSeasons
+  tag: untouchedByTheSeasons
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

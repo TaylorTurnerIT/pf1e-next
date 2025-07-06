@@ -38,7 +38,7 @@ system:
       <p>This power replaces the Dancing Weapon power of the Artifice
       Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfEfficiency
+  tag: auraOfEfficiency
   uses:
     maxFormula: '@class.level'
     per: day

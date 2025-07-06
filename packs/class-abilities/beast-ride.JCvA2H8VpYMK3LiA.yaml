@@ -37,7 +37,7 @@ system:
       animal attack or do anything out of character, the effect immediately ends
       and you return to your own body.</p>
   subType: classFeat
-  tag: classFeat_beastRide
+  tag: beastRide
   uses:
     maxFormula: '1'
     per: day

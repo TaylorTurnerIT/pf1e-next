@@ -36,7 +36,7 @@ system:
       you can convert the positive energy to flame and deal an equivalent amount
       of fire damage instead.</p>
   subType: classFeat
-  tag: classFeat_healingFire
+  tag: healingFire
   uses:
     maxFormula: '2'
     per: day

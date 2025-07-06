@@ -34,7 +34,7 @@ system:
 
       <p>This power replaces the Gentle Rest power of the Repose Domain.</p>
   subType: classFeat
-  tag: classFeat_touchTheSpiritWorld
+  tag: touchTheSpiritWorld
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

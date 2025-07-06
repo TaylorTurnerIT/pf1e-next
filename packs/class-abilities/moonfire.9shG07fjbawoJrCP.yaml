@@ -46,7 +46,7 @@ system:
       <p>This power replaces the Eyes of Darkness power of the Darkness
       Domain.</p>
   subType: classFeat
-  tag: classFeat_moonfire
+  tag: moonfire
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

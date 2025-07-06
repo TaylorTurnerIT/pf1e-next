@@ -37,7 +37,7 @@ system:
 
       <p>This power replaces the Bleeding Touch power of the Death Domain.</p>
   subType: classFeat
-  tag: classFeat_deathsKiss
+  tag: deathsKiss
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

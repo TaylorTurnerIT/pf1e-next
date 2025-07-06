@@ -93,7 +93,7 @@ system:
     - id: PZO1115
       pages: '28'
   subType: classFeat
-  tag: classFeat_bomb
+  tag: bomb
   uses:
     maxFormula: '@class.level + @abilities.int.mod'
     per: day

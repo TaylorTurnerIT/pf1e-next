@@ -31,7 +31,7 @@ system:
       only affects a single target. You can use this ability a number of times
       per day equal to 3 + your Wisdom bonus.</p>
   subType: classFeat
-  tag: classFeat_commandingOrder
+  tag: commandingOrder
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

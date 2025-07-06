@@ -39,7 +39,7 @@ system:
     - id: PZO9466
       pages: '8'
   subType: classFeat
-  tag: classFeat_extinguishingStrike
+  tag: extinguishingStrike
   tags:
     - Rogue Talent
     - Slayer Talent

@@ -26,7 +26,7 @@ system:
       <p>You can use this ability a number times per day equal to your Charisma
       modifier.</p>
   subType: classFeat
-  tag: classFeat_knowledgeOfTheAges
+  tag: knowledgeOfTheAges
   tags:
     - Revelation
     - Time Mystery

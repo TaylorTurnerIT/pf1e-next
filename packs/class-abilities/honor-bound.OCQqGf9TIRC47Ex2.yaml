@@ -38,7 +38,7 @@ system:
 
       <p>This power replaces the Touch of Glory power of the Glory Domain.</p>
   subType: classFeat
-  tag: classFeat_honorBound
+  tag: honorBound
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

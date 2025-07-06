@@ -29,7 +29,7 @@ system:
       can learn a different 1st-level spell in place of detect thoughts, losing
       the old spell in exchange for the new one.</p>
   subType: classFeat
-  tag: classFeat_detectThoughts
+  tag: detectThoughts
   uses:
     maxFormula: '1'
     per: day

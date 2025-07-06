@@ -39,7 +39,7 @@ system:
       <p>You can sungaze for 1 minute per day per oracle level; the duration
       need not be continuous, but it must be used in 1-minute increments.</p>
   subType: classFeat
-  tag: classFeat_sungazer
+  tag: sungazer
   tags:
     - Revelation
     - Solar Mystery

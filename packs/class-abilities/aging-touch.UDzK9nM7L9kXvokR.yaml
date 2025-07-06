@@ -79,7 +79,7 @@ system:
       <p>You can use this ability once per day, plus one additional time per day
       for every five oracle levels you possess.</p>
   subType: classFeat
-  tag: classFeat_agingTouch
+  tag: agingTouch
   tags:
     - Revelation
     - Time Mystery

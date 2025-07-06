@@ -47,7 +47,7 @@ system:
   sources:
     - id: PZO1110
       pages: 114, 120
-  tag: feat_commandUndead
+  tag: commandUndead
   tags:
     - General
   uses:

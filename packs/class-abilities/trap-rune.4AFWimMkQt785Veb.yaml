@@ -35,7 +35,7 @@ system:
       <em>Charisma</em> modifier. Each rune lasts for 24 hours or until
       discharged.</p>
   subType: classFeat
-  tag: classFeat_trapRune
+  tag: trapRune
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

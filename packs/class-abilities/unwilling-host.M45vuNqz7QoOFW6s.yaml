@@ -45,7 +45,7 @@ system:
     - id: PZO9039
       pages: '68'
   subType: classFeat
-  tag: classFeat_unwillingHost
+  tag: unwillingHost
   tags:
     - Revelation
     - Juju Mystery

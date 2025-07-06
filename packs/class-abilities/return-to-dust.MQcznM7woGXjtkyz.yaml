@@ -49,7 +49,7 @@ system:
     - id: PZO90139
       pages: '66'
   subType: classFeat
-  tag: classFeat_returnToDust
+  tag: returnToDust
   tags:
     - Revelation
     - Reaper Mystery

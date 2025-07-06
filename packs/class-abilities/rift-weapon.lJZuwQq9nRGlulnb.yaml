@@ -39,7 +39,7 @@ system:
       <p>You can use this ability an additional time per day for every 5 oracle
       levels you possess.</p>
   subType: classFeat
-  tag: classFeat_riftWeapon
+  tag: riftWeapon
   tags:
     - Revelation
     - Outer Rifts Mystery

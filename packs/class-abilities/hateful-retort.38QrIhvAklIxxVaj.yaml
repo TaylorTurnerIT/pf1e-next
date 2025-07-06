@@ -23,7 +23,7 @@ system:
       you. This melee attack is at your highest attack bonus, even if you've
       already attacked in the round.</p>
   subType: classFeat
-  tag: classFeat_hatefulRetort
+  tag: hatefulRetort
   tags:
     - Inquisition
     - Anger Inquisition

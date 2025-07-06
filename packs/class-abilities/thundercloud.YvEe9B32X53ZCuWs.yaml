@@ -48,7 +48,7 @@ system:
     - id: PZO1115
       pages: '88'
   subType: classFeat
-  tag: classFeat_thundercloud
+  tag: thundercloud
   tags:
     - Domain Power
     - Cloud Subdomain

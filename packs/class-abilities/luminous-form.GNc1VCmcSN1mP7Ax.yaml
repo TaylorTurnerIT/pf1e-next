@@ -45,7 +45,7 @@ system:
       ability to instead simply shed light as a torch, though this still counts
       against the ability’s duration for the day.</p>
   subType: classFeat
-  tag: classFeat_luminousForm
+  tag: luminousForm
   tags:
     - Revelation
     - Solar Mystery

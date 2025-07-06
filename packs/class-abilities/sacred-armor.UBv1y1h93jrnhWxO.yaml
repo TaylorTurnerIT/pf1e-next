@@ -51,7 +51,7 @@ system:
       warpriest uses this ability, he can also use his sacred weapon ability as
       a free action by expending one use of his fervor.</p>
   subType: classFeat
-  tag: classFeat_sacredArmor
+  tag: sacredArmor
   uses:
     maxFormula: '@class.level'
     per: day

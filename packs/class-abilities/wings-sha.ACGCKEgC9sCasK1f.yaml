@@ -50,7 +50,7 @@ system:
     - id: PZO9491
       pages: '8'
   subType: classFeat
-  tag: classFeat_wingsSha
+  tag: wingsSha
   tags:
     - Hex
   uses:

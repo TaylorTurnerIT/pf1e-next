@@ -32,7 +32,7 @@ system:
       <p>Additional implants do not increase the duration or the number of uses
       of this discipline ability.</p>
   subType: classFeat
-  tag: classFeat_attuneImplants
+  tag: attuneImplants
   uses:
     maxFormula: '1'
     per: day

@@ -31,7 +31,7 @@ system:
 
       <p>This pwoer replaces the Agile Feet power of the Travel Domain.</p>
   subType: classFeat
-  tag: classFeat_silvertonguedHaggler
+  tag: silvertonguedHaggler
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

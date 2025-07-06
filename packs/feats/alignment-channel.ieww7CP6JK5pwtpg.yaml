@@ -52,7 +52,7 @@ system:
   sources:
     - id: PZO1110
       pages: 114, 117
-  tag: feat_alignmentChannel
+  tag: alignmentChannel
   tags:
     - Channeling
   uses:

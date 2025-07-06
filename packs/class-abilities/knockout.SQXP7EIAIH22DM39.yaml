@@ -46,7 +46,7 @@ system:
       <p>At 10th level, the brawler may use this ability twice per day; at 16th
       level, she may use it three times per day.</p>
   subType: classFeat
-  tag: classFeat_knockout
+  tag: knockout
   uses:
     maxFormula: 1 + if(gte(@class.level, 10), 1) + if(gte(@class.level, 16), 1)
     per: day

@@ -53,7 +53,7 @@ system:
     - id: PZO9039
       pages: '68'
   subType: classFeat
-  tag: classFeat_pathOfTheSnake
+  tag: pathOfTheSnake
   tags:
     - Revelation
     - Juju Mystery

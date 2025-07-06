@@ -37,7 +37,7 @@ system:
     - id: PZO1129
       pages: '38'
   subType: classFeat
-  tag: classFeat_enemiesBane
+  tag: enemiesBane
   tags:
     - Battle Spirit
     - Greater Spirit Ability

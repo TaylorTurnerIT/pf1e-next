@@ -28,7 +28,7 @@ system:
       creature must yield to the impulse or make a second Will saving throw to
       avoid becoming sickened for 1 minute. This is a mind-affecting effect.</p>
   subType: classFeat
-  tag: classFeat_indulge
+  tag: indulge
   uses:
     maxFormula: '1'
     per: day

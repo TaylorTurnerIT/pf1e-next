@@ -35,7 +35,7 @@ system:
       it apart from a typical specimen, such as strangely colored eyes, limbs
       that bend in unusual ways, or a slimy coating of mucus over the flesh.</p>
   subType: classFeat
-  tag: classFeat_unboundForm
+  tag: unboundForm
   uses:
     maxFormula: '@class.level'
     per: day

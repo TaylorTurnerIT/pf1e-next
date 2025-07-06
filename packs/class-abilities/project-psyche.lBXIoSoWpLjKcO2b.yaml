@@ -35,7 +35,7 @@ system:
 
       <p>You must be at least 11th level to choose this revelation.</p>
   subType: classFeat
-  tag: classFeat_projectPsyche
+  tag: projectPsyche
   tags:
     - Revelation
     - Occult Mystery

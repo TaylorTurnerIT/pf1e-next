@@ -21,7 +21,7 @@ system:
       Reach Spell feat. This doesn’t increase the spell’s casting time or
       level.</p>
   subType: classFeat
-  tag: classFeat_reachMagic
+  tag: reachMagic
   tags:
     - Magus Arcana
   uses:

@@ -28,7 +28,7 @@ system:
       day for every four sorcerer levels you possess beyond 3rd, up to five
       times per day at 20th level.</p>
   subType: classFeat
-  tag: classFeat_mindReader
+  tag: mindReader
   uses:
     maxFormula: floor((@class.level - 3) / 3) + 1
     per: day

@@ -27,7 +27,7 @@ system:
       paralyzed for a number of rounds equal to 1d4 + your inquisitor level
       instead of dying.</p>
   subType: classFeat
-  tag: classFeat_collectorOfSouls
+  tag: collectorOfSouls
   uses:
     maxFormula: '1'
     per: day

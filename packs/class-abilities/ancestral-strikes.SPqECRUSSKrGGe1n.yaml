@@ -34,7 +34,7 @@ system:
       <p>At 20th level, all your melee attacks deal this additional damage, and
       you don’t need to activate this ability.</p>
   subType: classFeat
-  tag: classFeat_ancestralStrikes
+  tag: ancestralStrikes
   uses:
     maxFormula: 3 + if(gte(@class.level, 8), 2)
     per: day

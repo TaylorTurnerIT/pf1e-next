@@ -35,7 +35,7 @@ system:
       of the vigilante’s choice. The benefits last for 1 round per vigilante
       level.</p>
   subType: classFeat
-  tag: classFeat_instantPlan
+  tag: instantPlan
   uses:
     maxFormula: '1'
     per: day

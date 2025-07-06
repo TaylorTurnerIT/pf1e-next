@@ -30,7 +30,7 @@ system:
 
       <p>This power replaces the Staff of Order power of the Law Domain.</p>
   subType: classFeat
-  tag: classFeat_demandSubjugation
+  tag: demandSubjugation
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

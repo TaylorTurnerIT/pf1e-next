@@ -47,7 +47,7 @@ system:
       @UUID[Compendium.pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon I},
       except as above.</p>
   subType: classFeat
-  tag: classFeat_wildMountShape
+  tag: wildMountShape
   uses:
     maxFormula: 1 + floor((@class.level - 6) / 4)
     per: day

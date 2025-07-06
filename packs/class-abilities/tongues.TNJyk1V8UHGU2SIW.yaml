@@ -41,7 +41,7 @@ system:
     - id: PZO1129
       pages: '37'
   subType: classFeat
-  tag: classFeat_tonguesHex
+  tag: tonguesHex
   tags:
     - Hex
   uses:

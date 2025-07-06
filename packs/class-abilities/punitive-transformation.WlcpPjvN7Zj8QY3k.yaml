@@ -36,7 +36,7 @@ system:
 
       <p>You must be at least 7th level before selecting this revelation.</p>
   subType: classFeat
-  tag: classFeat_punitiveTransformation
+  tag: punitiveTransformation
   tags:
     - Revelation
     - Waves Mystery

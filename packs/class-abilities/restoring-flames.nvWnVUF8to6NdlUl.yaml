@@ -28,7 +28,7 @@ system:
       @UUID[Compendium.pf1.spells.igmb8lisqcnsxd2d]{Restoration, Greater} once
       per day as a <em>spell-like ability</em>.</p>
   subType: classFeat
-  tag: classFeat_restoringFlames
+  tag: restoringFlames
   uses:
     maxFormula: '1'
     per: day

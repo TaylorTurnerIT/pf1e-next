@@ -28,7 +28,6 @@ system:
       this ability once per day at 6th level, plus one additional time per day
       for every four levels beyond 6th.</p>
   subType: classFeat
-  tag: classFeat_makersCall
   uses:
     maxFormula: floor((@class.level - 2) / 4)
     per: day

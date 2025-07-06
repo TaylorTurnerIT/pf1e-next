@@ -41,7 +41,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_coatOfManyStars
+  tag: coatOfManyStars
   tags:
     - Revelation
     - Heavens Mystery

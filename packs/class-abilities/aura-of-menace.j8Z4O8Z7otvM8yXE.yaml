@@ -36,7 +36,7 @@ system:
       <p>This power replaces the Holy Lance power of the Good Domain or the
       Staff of Order power of the Law Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfMenace
+  tag: auraOfMenace
   uses:
     maxFormula: '@class.level'
     per: day

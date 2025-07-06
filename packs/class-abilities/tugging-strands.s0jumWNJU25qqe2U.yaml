@@ -32,7 +32,7 @@ system:
 
       <p>This pwoer replaces the Good Fortune power of the Luck Domain.</p>
   subType: classFeat
-  tag: classFeat_tuggingStrands
+  tag: tuggingStrands
   uses:
     maxFormula: floor((@class.level - 2) / 6)
     per: day

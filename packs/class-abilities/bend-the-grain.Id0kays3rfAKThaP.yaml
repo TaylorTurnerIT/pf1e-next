@@ -33,7 +33,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_bendTheGrain
+  tag: bendTheGrain
   tags:
     - Revelation
     - Wood Mystery

@@ -35,7 +35,7 @@ system:
 
       <p>This power replaces the Chaos Blade power of the Chaos Domain.</p>
   subType: classFeat
-  tag: classFeat_auraOfBedlam
+  tag: auraOfBedlam
   uses:
     maxFormula: '@class.level'
     per: day

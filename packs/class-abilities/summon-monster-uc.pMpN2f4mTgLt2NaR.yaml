@@ -45,7 +45,7 @@ system:
       fufill the construction requirements of any magic item he creates, so long
       as he can use this ability to cast the required spell.</p>
   subType: classFeat
-  tag: classFeat_summonMonsterUc
+  tag: summonMonster
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

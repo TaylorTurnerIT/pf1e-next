@@ -38,7 +38,7 @@ system:
 
       <p>This power replaces the Fire Resistance power of the Fire Domain.</p>
   subType: classFeat
-  tag: classFeat_wallOfAshes
+  tag: wallOfAshes
   uses:
     maxFormula: '@class.level'
     per: day

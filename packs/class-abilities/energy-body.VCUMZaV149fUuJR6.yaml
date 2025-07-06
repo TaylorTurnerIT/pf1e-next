@@ -103,7 +103,7 @@ system:
     - id: PZO1115
       pages: '48'
   subType: classFeat
-  tag: classFeat_energyBody
+  tag: energyBody
   tags:
     - Revelation
     - Life Mystery

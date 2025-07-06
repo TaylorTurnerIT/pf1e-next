@@ -27,7 +27,7 @@ system:
       ability once per day at 6th level, plus one additional time per day for
       every 4 levels beyond 6th.</p>
   subType: classFeat
-  tag: classFeat_counterspellMastery
+  tag: counterspellMastery
   uses:
     maxFormula: 1 + (floor((@class.level - 6) / 4))
     per: day

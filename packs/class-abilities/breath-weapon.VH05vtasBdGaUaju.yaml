@@ -55,7 +55,7 @@ system:
     - id: PZO1110
       pages: '75'
   subType: classFeat
-  tag: classFeat_breathWeapon
+  tag: breathWeapon
   tags:
     - Bloodline Power
     - Draconic Bloodline

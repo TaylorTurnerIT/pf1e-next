@@ -38,7 +38,7 @@ system:
       the warpriest can change his former blessings or domains to make them
       conform.</p>
   subType: classFeat
-  tag: classFeat_blessings
+  tag: blessings
   uses:
     maxFormula: 3 + floor(@class.level / 2)
     per: day

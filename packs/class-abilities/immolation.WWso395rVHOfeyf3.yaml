@@ -35,7 +35,7 @@ system:
       adjacent to you while you’re affected by immolation also takes 1d6 points
       of fire damage.</p>
   subType: classFeat
-  tag: classFeat_immolation
+  tag: immolation
   uses:
     maxFormula: '@attributes.hd.total + @abilities.cha.mod'
     per: day

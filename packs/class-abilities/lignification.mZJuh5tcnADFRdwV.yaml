@@ -47,7 +47,7 @@ system:
     - id: PZO1117
       pages: '57'
   subType: classFeat
-  tag: classFeat_lignification
+  tag: lignification
   tags:
     - Revelation
     - Wood Mystery

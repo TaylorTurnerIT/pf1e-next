@@ -35,7 +35,7 @@ system:
       infuse an area with an alignment that matches a component of your own
       alignment.</p>
   subType: classFeat
-  tag: classFeat_planarInfusion
+  tag: planarInfusion
   tags:
     - Revelation
     - Outer Rifts Mystery

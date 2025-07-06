@@ -26,8 +26,8 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
@@ -53,8 +53,8 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: (ceil(@class.level / 2))d6
@@ -86,8 +86,8 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
@@ -116,8 +116,8 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: (ceil(@class.level / 2) * 2)d6

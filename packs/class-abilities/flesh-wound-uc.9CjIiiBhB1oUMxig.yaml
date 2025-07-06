@@ -30,7 +30,6 @@ system:
 
       <p>A barbarian must be at least 10th level to select this rage power.</p>
   subType: classFeat
-  tag: classFeat_fleshWoundUc
   tags:
     - Rage Power
   uses:

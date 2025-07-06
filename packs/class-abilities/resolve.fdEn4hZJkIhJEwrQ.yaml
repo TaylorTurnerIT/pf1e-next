@@ -69,7 +69,7 @@ system:
       standard action. He does fall unconscious if he takes additional damage
       from any source.</p>
   subType: classFeat
-  tag: classFeat_resolve
+  tag: resolve
   uses:
     maxFormula: ceil(@class.level / 2)
     per: day

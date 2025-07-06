@@ -32,7 +32,7 @@ system:
       addition, any critical threats he makes are automatically confirmed. The
       cavalier can use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_momentOfTriumph
+  tag: momentOfTriumph
   uses:
     maxFormula: '1'
     per: day

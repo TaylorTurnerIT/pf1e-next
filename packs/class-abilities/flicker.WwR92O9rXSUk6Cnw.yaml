@@ -32,7 +32,7 @@ system:
       <p>You can use this revelation a number of times per day equal to half
       your oracle level (minimum 1).</p>
   subType: classFeat
-  tag: classFeat_flicker
+  tag: flicker
   tags:
     - Revelation
     - Whimsy Mystery

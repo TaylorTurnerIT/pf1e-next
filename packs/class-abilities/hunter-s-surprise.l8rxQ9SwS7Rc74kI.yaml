@@ -26,7 +26,7 @@ system:
       add her sneak attack damage to all attacks made against her prey, even if
       she is not flanking it or it is not flat-footed.</p>
   subType: classFeat
-  tag: classFeat_huntersSurprise
+  tag: huntersSurprise
   tags:
     - Rogue Talent, Advanced
     - Slayer Talent, Advanced

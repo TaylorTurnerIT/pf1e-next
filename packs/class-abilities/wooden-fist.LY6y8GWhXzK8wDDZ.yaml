@@ -37,7 +37,7 @@ system:
     - id: PZO1110
       pages: '46'
   subType: classFeat
-  tag: classFeat_woodenFist
+  tag: woodenFist
   tags:
     - Domain Power
     - Plant Domain

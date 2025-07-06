@@ -43,7 +43,7 @@ system:
     - id: PZO1110
       pages: 81-82
   subType: classFeat
-  tag: classFeat_graveTouchWiz
+  tag: graveTouchWiz
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

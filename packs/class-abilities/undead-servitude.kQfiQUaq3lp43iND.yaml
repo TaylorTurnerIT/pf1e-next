@@ -46,7 +46,7 @@ system:
     - id: PZO1115
       pages: '46'
   subType: classFeat
-  tag: classFeat_undeadServitude
+  tag: undeadServitude
   tags:
     - Revelation
     - Bones Mystery

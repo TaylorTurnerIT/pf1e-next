@@ -52,7 +52,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_sprayOfShootingStars
+  tag: sprayOfShootingStars
   tags:
     - Revelation
     - Heavens Mystery

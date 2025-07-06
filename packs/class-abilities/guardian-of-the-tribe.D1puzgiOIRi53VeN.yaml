@@ -25,7 +25,7 @@ system:
       condition of all members of her tribal bond ability, as
       @UUID[Compendium.pf1.spells.4ya1fs9tyvsqnwqx]{Status}.</p>
   subType: classFeat
-  tag: classFeat_guardianOfTheTribe
+  tag: guardianOfTheTribe
   uses:
     maxFormula: max(1, @abilities.cha.mod)
     per: day

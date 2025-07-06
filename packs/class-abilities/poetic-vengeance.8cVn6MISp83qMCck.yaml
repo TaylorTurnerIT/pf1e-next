@@ -46,7 +46,7 @@ system:
     - id: PZO1134
       pages: '69'
   subType: classFeat
-  tag: classFeat_poeticVengeance
+  tag: poeticVengeance
   tags:
     - Revelation
     - Intrigue Mystery

@@ -45,7 +45,7 @@ system:
       melee touch attack and doesn’t provoke an <em>attack of opportunity</em>.
       Undead do not receive a <em>saving throw</em> against this damage.</p>
   subType: classFeat
-  tag: classFeat_layOnHands
+  tag: layOnHands
   uses:
     maxFormula: floor(@class.level / 2) + @abilities.cha.mod
     per: day

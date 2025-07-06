@@ -34,7 +34,7 @@ system:
       <p>These minutes do not need to be consecutive, but must be spent in
       1-minute increments.</p>
   subType: classFeat
-  tag: classFeat_mothersEye
+  tag: mothersEye
   tags:
     - Hex
   uses:

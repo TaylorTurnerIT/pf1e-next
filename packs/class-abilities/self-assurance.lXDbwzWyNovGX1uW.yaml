@@ -29,7 +29,7 @@ system:
       <p>You can use this ability a number of times per day equal to your
       Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_selfassurance
+  tag: selfassurance
   uses:
     maxFormula: '@abilities.cha.mod'
     per: day

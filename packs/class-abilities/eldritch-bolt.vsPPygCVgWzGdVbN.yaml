@@ -43,7 +43,7 @@ system:
       <p>You may use this revelation a number of times per day equal to 3 + your
       Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_eldritchBolt
+  tag: eldritchBolt
   tags:
     - Revelation
     - Spellscar Mystery

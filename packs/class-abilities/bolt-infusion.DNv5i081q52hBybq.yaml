@@ -19,12 +19,12 @@ system:
         unchained:
           type: nonaction
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
               floor(@class.level / 3)) * 2)[Elemental Overflow]
             types:
               - electric
@@ -44,12 +44,12 @@ system:
         unchained:
           type: nonaction
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.classFeat_burn.value,
+              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
               floor(@class.level / 3)) * 2)[Elemental Overflow] +
               (ceil(@class.level / 2))[Storm Bonus]
             types:

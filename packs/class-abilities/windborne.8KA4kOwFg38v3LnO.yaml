@@ -32,7 +32,7 @@ system:
       while gaseous increases by +10 feet, to a maximum speed of 60 feet at 19th
       level.</p>
   subType: classFeat
-  tag: classFeat_windborne
+  tag: windborne
   uses:
     maxFormula: '@class.level'
     per: day

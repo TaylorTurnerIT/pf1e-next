@@ -31,7 +31,7 @@ system:
       making an honorable stand ever retreats from battle against his challenged
       foe, he loses the ability to make a challenge for 24 hours.</p>
   subType: classFeat
-  tag: classFeat_honorableStand
+  tag: honorableStand
   uses:
     maxFormula: 1 + if(gte(@class.level, 16), 1)
     per: day

@@ -43,7 +43,7 @@ system:
       hideously mutilated and savaged, making spells like speak with dead
       useless.</p>
   subType: classFeat
-  tag: classFeat_horrificGlimpse
+  tag: horrificGlimpse
   uses:
     maxFormula: '1'
     per: day

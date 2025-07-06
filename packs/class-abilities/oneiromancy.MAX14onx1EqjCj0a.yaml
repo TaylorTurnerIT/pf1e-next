@@ -45,7 +45,7 @@ system:
       Charisma modifier. Creatures that don’t dream are immune to this
       effect.</p>
   subType: classFeat
-  tag: classFeat_oneiromancy
+  tag: oneiromancy
   uses:
     maxFormula: 3 + @abilities.cha.mod
     per: day

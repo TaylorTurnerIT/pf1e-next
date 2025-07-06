@@ -18,22 +18,22 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.classFeat_burn.value, floor(@class.level /
-        3)))[Elemental Overflow]
+        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        Overflow]
       damage:
         parts:
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
-              (min(@resources.classFeat_burn.value, floor(@class.level /
-              3)))[Elemental Overflow]
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+              Overflow]
             types:
               - piercing
           - formula: >-
               (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] + 
-              (min(@resources.classFeat_burn.value, floor(@class.level /
-              3)))[Elemental Overflow]
+              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+              Overflow]
             types:
               - cold
       duration:

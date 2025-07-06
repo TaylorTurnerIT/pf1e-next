@@ -52,7 +52,7 @@ system:
       power he knows, but an implement he didn’t invest any focus in at the
       start of the day grants no resonant power.</p>
   subType: classFeat
-  tag: classFeat_mentalFocus
+  tag: mentalFocus
   uses:
     maxFormula: '@class.level + @abilities.int.mod'
     per: day

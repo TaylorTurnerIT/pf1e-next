@@ -42,7 +42,7 @@ system:
     - id: PZO1115
       pages: '46'
   subType: classFeat
-  tag: classFeat_spiritWalk
+  tag: spiritWalk
   tags:
     - Revelation
     - Bones Mystery

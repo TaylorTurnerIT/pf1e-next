@@ -38,7 +38,7 @@ system:
     - id: PZO1110
       pages: '43'
   subType: classFeat
-  tag: classFeat_destructiveAura
+  tag: destructiveAura
   tags:
     - Domain Power
     - Destruction Domain

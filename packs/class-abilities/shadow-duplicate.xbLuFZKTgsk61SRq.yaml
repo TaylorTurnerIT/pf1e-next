@@ -44,7 +44,7 @@ system:
     - id: PZO9466
       pages: '8'
   subType: classFeat
-  tag: classFeat_shadowDuplicate
+  tag: shadowDuplicate
   tags:
     - Rogue Talent
     - Slayer Talent

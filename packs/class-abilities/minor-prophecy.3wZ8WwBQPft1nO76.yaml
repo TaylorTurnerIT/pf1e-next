@@ -43,7 +43,7 @@ system:
       can spend a full hour casting the spell to negate the need for material
       components, but this reduces the accuracy of the spell by 5%.</p>
   subType: classFeat
-  tag: classFeat_minorProphecy
+  tag: minorProphecy
   tags:
     - Hex
   uses:

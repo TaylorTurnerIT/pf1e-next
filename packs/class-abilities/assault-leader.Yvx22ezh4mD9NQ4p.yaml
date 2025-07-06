@@ -26,7 +26,7 @@ system:
       that her attack missed. That ally can make a single melee attack against
       the opponent as an immediate action.</p>
   subType: classFeat
-  tag: classFeat_assaultLeader
+  tag: assaultLeader
   tags:
     - Rogue Talent
     - Investigator Talent

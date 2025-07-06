@@ -27,7 +27,7 @@ system:
       @UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil}. The rounds do not
       need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_masterOfTheVeil
+  tag: masterOfTheVeil
   uses:
     maxFormula: '@class.level'
     per: day

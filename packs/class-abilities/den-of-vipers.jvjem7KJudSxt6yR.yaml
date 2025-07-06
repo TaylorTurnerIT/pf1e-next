@@ -30,7 +30,7 @@ system:
       than you sharing a space with a <em>swarm</em> is <em>entangled</em>. You
       may use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_denOfVipers
+  tag: denOfVipers
   uses:
     maxFormula: '1'
     per: day

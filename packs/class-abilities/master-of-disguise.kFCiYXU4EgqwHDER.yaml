@@ -23,7 +23,6 @@ system:
       <p>Once per day, a character with this talent gains a +10 bonus on a
       single Disguise check.</p>
   subType: classFeat
-  tag: classFeat_masterOfDisguise
   tags:
     - Rogue Talent, Advanced
     - Slayer Talent, Advanced

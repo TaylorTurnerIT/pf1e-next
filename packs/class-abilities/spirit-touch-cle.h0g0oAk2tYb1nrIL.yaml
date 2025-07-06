@@ -33,7 +33,7 @@ system:
       <p>This power replaces the Death's Embrace power of the Death Domain or
       the Ward Against Death power of the Repose Domain.</p>
   subType: classFeat
-  tag: classFeat_spiritTouch
+  tag: spiritTouch
   uses:
     maxFormula: '@class.level'
     per: day

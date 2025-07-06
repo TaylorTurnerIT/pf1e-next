@@ -25,7 +25,7 @@ system:
       <p>This power replaces the Lore Keeper power of the Knowledge Domain or
       the Copycat power of the Trickery Domain.</p>
   subType: classFeat
-  tag: classFeat_deepCover
+  tag: deepCover
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

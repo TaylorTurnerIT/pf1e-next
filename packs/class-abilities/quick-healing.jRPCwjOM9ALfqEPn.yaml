@@ -25,7 +25,7 @@ system:
       <p>The shaman can use this ability a number of times per day equal to her
       Charisma modifier.</p>
   subType: classFeat
-  tag: classFeat_quickHealing
+  tag: quickHealing
   uses:
     maxFormula: '@abilities.cha.mod'
     per: day

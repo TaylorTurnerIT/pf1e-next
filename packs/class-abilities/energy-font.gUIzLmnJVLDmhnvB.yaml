@@ -41,7 +41,7 @@ system:
       Otherwise, add inflict spells in the same way. These spells count as
       divine, as in the divine surge spirit power.</p>
   subType: classFeat
-  tag: classFeat_energyFont
+  tag: energyFont
   uses:
     maxFormula: 1 + @abilities.cha.mod
     per: day

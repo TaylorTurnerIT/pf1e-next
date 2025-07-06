@@ -64,7 +64,7 @@ system:
     - id: PZO1110
       pages: '42'
   subType: classFeat
-  tag: classFeat_charmingSmile
+  tag: charmingSmile
   tags:
     - Domain Power
     - Charm Domain

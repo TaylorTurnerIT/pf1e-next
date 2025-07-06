@@ -55,7 +55,7 @@ system:
     - id: PZO1129
       pages: '47'
   subType: classFeat
-  tag: classFeat_interstellarVoid
+  tag: interstellarVoid
   tags:
     - Revelation
     - Dark Tapestry Mystery

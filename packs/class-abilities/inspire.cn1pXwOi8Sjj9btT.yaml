@@ -26,7 +26,7 @@ system:
       level, twice per day at 17th level, and three times per day at 19th
       level.</p>
   subType: classFeat
-  tag: classFeat_inspire
+  tag: inspire
   uses:
     maxFormula: 1 + floor((@class.level - 15) / 2)
     per: day

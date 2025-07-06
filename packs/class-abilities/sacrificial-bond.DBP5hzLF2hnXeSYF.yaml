@@ -34,7 +34,7 @@ system:
 
       <p>This power replaces the Leadership power of the Nobility Domain.</p>
   subType: classFeat
-  tag: classFeat_sacrificialBond
+  tag: sacrificialBond
   uses:
     maxFormula: floor((@class.level - 2) / 6)
     per: day

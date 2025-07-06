@@ -35,7 +35,7 @@ system:
     - id: PZO1110
       pages: '41'
   subType: classFeat
-  tag: classFeat_speakWithAnimals
+  tag: speakWithAnimals
   tags:
     - Domain Power
     - Animal Domain

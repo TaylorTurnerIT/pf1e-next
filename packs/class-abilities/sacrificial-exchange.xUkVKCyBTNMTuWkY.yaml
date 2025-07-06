@@ -36,7 +36,7 @@ system:
 
       </ul>
   subType: classFeat
-  tag: classFeat_sacrificialExchange
+  tag: sacrificialExchange
   uses:
     maxFormula: 1 + if(gte(@class.level, 20), 1)
     per: day

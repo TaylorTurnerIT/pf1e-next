@@ -16,7 +16,7 @@ system:
       roll's outcome is determined. The magus must take the second roll, even if
       it is worse. The magus can use this ability once per day.</p>
   subType: classFeat
-  tag: classFeat_concentrate
+  tag: concentrate
   tags:
     - Magus Arcana
   uses:

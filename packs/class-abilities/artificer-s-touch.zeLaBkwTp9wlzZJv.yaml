@@ -74,7 +74,7 @@ system:
     - id: PZO1110
       pages: '41'
   subType: classFeat
-  tag: classFeat_artificersTouch
+  tag: artificersTouch
   tags:
     - Domain Power
     - Artifice Domain

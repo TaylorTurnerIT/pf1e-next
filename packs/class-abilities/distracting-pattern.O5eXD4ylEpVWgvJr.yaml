@@ -32,7 +32,7 @@ system:
       use this ability once per day at 9th level, twice per day at 17th level,
       and three times per day at 20th level.</p>
   subType: classFeat
-  tag: classFeat_distractingPattern
+  tag: distractingPattern
   uses:
     maxFormula: floor((@class.level - 1) / 8)  + floor(@class.level / 20)
     per: day

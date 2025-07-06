@@ -24,7 +24,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 127
-  tag: feat_improvedLightningReflexes
+  tag: improvedLightningReflexes
   tags:
     - General
     - Saving Throw

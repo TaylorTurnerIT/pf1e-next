@@ -47,7 +47,7 @@ system:
       feature. For example, the Extra Lay On Hands feat grants an antipaladin 2
       additional uses of the touch of corruption class feature.</p>
   subType: classFeat
-  tag: classFeat_touchOfCorruption
+  tag: touchOfCorruption
   uses:
     maxFormula: floor(@class.level / 2) + @abilities.cha.mod
     per: day

@@ -26,7 +26,7 @@ system:
       that sin. You can use this ability a number of times per day equal to 3 +
       your Wisdom modifier. This is a mindaffecting effect.</p>
   subType: classFeat
-  tag: classFeat_sinSense
+  tag: sinSense
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

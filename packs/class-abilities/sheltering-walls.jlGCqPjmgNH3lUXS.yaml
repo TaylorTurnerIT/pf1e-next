@@ -38,7 +38,7 @@ system:
       <p>This pwoer replaces the Resistant Touch power of the Protection
       Domain.</p>
   subType: classFeat
-  tag: classFeat_shelteringWalls
+  tag: shelteringWalls
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

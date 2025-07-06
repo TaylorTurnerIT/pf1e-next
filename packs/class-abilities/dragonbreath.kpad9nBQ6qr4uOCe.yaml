@@ -40,7 +40,7 @@ system:
       <p>This power replaces the Serpent Companion power of the Scalykind
       Domain.</p>
   subType: classFeat
-  tag: classFeat_dragonbreath
+  tag: dragonbreath
   uses:
     maxFormula: 2 + if(gte(@class.level, 14), 1)
     per: day

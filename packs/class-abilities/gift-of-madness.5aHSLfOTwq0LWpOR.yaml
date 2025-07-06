@@ -44,7 +44,7 @@ system:
     - id: PZO1117
       pages: '54'
   subType: classFeat
-  tag: classFeat_giftOfMadness
+  tag: giftOfMadness
   tags:
     - Revelation
     - Dark Tapestry Mystery

@@ -25,7 +25,7 @@ system:
       if using @UUID[Compendium.pf1.spells.t44p3oeq43jwcgwg]{Polymorph,
       Greater}, except that you can mimic the form of a specific individual.</p>
   subType: classFeat
-  tag: classFeat_legendaryTrickster
+  tag: legendaryTrickster
   uses:
     maxFormula: '1'
     per: day

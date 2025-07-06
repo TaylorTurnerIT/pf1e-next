@@ -35,7 +35,7 @@ system:
       <p>This power replaces the Chaos Blade power of the Chaos Domain or the
       Scythe of Evil power of the Evil Domain.</p>
   subType: classFeat
-  tag: classFeat_feedOnFear
+  tag: feedOnFear
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

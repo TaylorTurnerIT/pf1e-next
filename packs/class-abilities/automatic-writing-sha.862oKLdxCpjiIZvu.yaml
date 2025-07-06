@@ -36,7 +36,7 @@ system:
     - id: PZO1129
       pages: '43'
   subType: classFeat
-  tag: classFeat_automaticWriting
+  tag: automaticWriting
   tags:
     - Lore Spirit
     - Greater Spirit Ability

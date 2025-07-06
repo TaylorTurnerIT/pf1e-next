@@ -35,7 +35,7 @@ system:
       ability lasts for a number of rounds per day equal to the inquisitor’s
       level. These rounds do not need to be consecutive.</p>
   subType: classFeat
-  tag: classFeat_bane
+  tag: bane
   uses:
     maxFormula: '@class.level'
     per: day

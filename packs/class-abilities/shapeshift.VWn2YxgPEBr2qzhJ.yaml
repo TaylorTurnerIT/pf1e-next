@@ -48,7 +48,7 @@ system:
     - id: PZO1129
       pages: '37'
   subType: classFeat
-  tag: classFeat_shapeshift
+  tag: shapeshift
   tags:
     - Hex
   uses:

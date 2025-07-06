@@ -64,7 +64,7 @@ system:
     - id: PZO1117
       pages: '54'
   subType: classFeat
-  tag: classFeat_brainDrain
+  tag: brainDrain
   tags:
     - Revelation
     - Dark Tapestry Mystery

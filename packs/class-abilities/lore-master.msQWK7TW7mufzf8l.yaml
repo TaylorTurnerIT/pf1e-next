@@ -30,7 +30,7 @@ system:
     - id: PZO1110
       pages: '38'
   subType: classFeat
-  tag: classFeat_loreMaster
+  tag: loreMaster
   uses:
     maxFormula: floor((@class.level + 1) / 6)
     per: day

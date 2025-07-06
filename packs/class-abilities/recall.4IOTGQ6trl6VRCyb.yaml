@@ -33,7 +33,7 @@ system:
 
       <p>This power replaces the Lore Keeper power of the Knowledge Domain.</p>
   subType: classFeat
-  tag: classFeat_recall
+  tag: recall
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

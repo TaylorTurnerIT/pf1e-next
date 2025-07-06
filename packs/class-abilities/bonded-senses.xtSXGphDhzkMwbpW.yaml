@@ -33,7 +33,7 @@ system:
       spiritualist must be on the same plane. The spiritualist can end this
       effect as a free action.</p>
   subType: classFeat
-  tag: classFeat_bondedSenses
+  tag: bondedSenses
   uses:
     maxFormula: '@class.level'
     per: day

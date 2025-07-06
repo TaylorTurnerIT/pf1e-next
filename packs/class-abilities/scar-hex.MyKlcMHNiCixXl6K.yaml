@@ -60,7 +60,7 @@ system:
       she must remove the scar from a current victim in order to mark another.
       Effects that remove curses can remove the scar.</p>
   subType: classFeat
-  tag: classFeat_scarHex
+  tag: scarHex
   tags:
     - Hex
   uses:

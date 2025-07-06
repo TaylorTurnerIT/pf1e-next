@@ -35,7 +35,7 @@ system:
       <p>This power replaces the Scythe of Evil power of the Evil Domain or the
       Staff of Order power of the Law Domain.</p>
   subType: classFeat
-  tag: classFeat_painIsPower
+  tag: painIsPower
   uses:
     maxFormula: floor((@class.level - 4) / 4)
     per: day

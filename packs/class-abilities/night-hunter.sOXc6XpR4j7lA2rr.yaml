@@ -38,7 +38,7 @@ system:
       <p>This power replaces the Touch of Darkness power of the Darkness
       Domain.</p>
   subType: classFeat
-  tag: classFeat_nightHunter
+  tag: nightHunter
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

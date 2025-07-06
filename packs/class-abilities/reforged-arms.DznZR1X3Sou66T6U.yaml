@@ -43,7 +43,7 @@ system:
     - id: PZO9483
       pages: '29'
   subType: classFeat
-  tag: classFeat_reforgedArms
+  tag: reforgedArms
   tags:
     - Revelation
     - Elemental Mystery
