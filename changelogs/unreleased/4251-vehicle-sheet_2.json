@@ -1,5 +1,0 @@
-{
-  "message": "`pf1.utils.simplifyRange()` no longer returns miles for 0 ft.",
-  "type": "API",
-  "issue": ""
-}

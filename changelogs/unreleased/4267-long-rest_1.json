@@ -1,5 +1,0 @@
-{
-  "message": "Full day of rest was giving less hit point healing than it should've (healing was incremented by 1 instead of doubled).",
-  "type": "Bug Fixes",
-  "issue": "4267"
-}

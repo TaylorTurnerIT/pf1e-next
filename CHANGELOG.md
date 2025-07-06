@@ -1,5 +1,66 @@
 # Changelog
 
+## 11.8 - 2025-7-6
+
+### Bug Fixes
+
+- Lifesense was incorrectly edited as feet with metric enabled despite labeling. ([4240](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4240))
+- Vehicle sheet action section was sized oddly.
+- Vehicle sheet displays did not use roll data for anything that needed it. ([4251](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4251))
+- Special range was incorrectly treated as a formula when it was simply free text.
+- Range display for spells could sometimes display odd results. ([4266](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4266))
+- Full day of rest was giving less hit point healing than it should've (healing was incremented by 1 instead of doubled). ([4267](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4267))
+- Full day of rest was giving more wound healing than it should've (healed exactly 1 point more).
+- Traps and vehicles no longer heal as if they were creatures even if they're run through resting functionality.
+- Vehicles were missing hit point resource bar option for tokens. ([4247](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4247))
+- Drag & dropping items from compendium browser in Firefox could cause the app to get stuck in transparent passthrough state.
+- Combat handling could error if combat was created with no combatants.
+- ACP did not apply to skills correctly if no ability score was selected for them.
+- Sense ranges were not properly translated on actor sheet attributes tab.
+- Custom traits could render poorly on actor attributes tab if they contained certain words.
+- Immunities were not correctly applied via apply damage dialog.
+- Bonus damage/healing did not work correctly in apply damage dialog.
+- Hardness was not correctly provided as damage reduction choice in apply damage dialog.
+- Class items, notably racial HD, did not have creature type & subtype selectors.
+- Attempting to open apply damage dialog for plain damage chat cards would always fail.
+- Toggling darkvision or similar did not take effect immediately without secondary token update (such as move).
+- Characters could lose normal sight under obscure circumstances until token was updated (such as moved).
+- Conditional modifiers that do nothing could not be drag & dropped to copy them.
+- Opening default token config would cause a harmless error on Foundry v12.
+- Actor sheet overview tour was nonfunctional on Foundry v13.
+- Combat tab range column displayed at least spell ranges unscaled.
+- Ability damage and penalty were incorrectly applied twice to skill and ability rolls.
+- Unrolled deterministic inline rolls would not resolve correctly if the result was zero (as seen in context notes displayed in tooltips or item sheet descriptions, for example).
+- Quadruped state on actors was not tracked properly.
+- Initiative roll chat cards did not correctly attribute the rolls.
+- Migration did not correctly report skipped compendiums.
+- With metric distances vehicle acceleration and speeds editing garbled the numbers.
+- Hit points label was used in places where it should've said Vigor when the optional rule was enabled.
+
+### Changelog
+
+- Improved vehicle sheet layout by giving certain inputs more space. ([4252](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4252))
+- Added _Manual_ trap trigger type. ([4268](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4268))
+- Creature types and subtypes granted by an item besides race now display it in the sidebar.
+- Server-side migration is now performed when process all option is selected in troubleshooter.
+- Vehicle acceleration and speeds are now constrained to valid values.
+
+### Compendium
+
+- Added medium damage progression to tables of _unarmed strike_ class abilities. ([4159](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4159))
+- Changed saving throw type from Reflex to Fortitude for _Shout_ and _Greater Shout_ spells.
+- Fixed _Frightful Presence_ UMR incorrect DC formula.
+- Added missing save actions to _Eidolon_'s _Frightful Presence_ evolutions.
+- Improved various spells with _Acid_ descriptor.
+
+### API
+
+- Added `pf1ApplyDamage` and `pf1ApplyDamageTargetOptions` hooks. ([4250](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/4250))
+- `pf1.utils.simplifyRange()` no longer returns miles for 0 ft.
+- Server-side migration is now correctly performed for modules when server option is enabled (default true) with `migrateModules()`
+- Module migration now does minimal processing to journal compendiums.
+- Apply damage workflow now preserves all standard options better across the entire process.
+
 ## 11.7 - 2025-6-15
 
 ### Bug Fixes
