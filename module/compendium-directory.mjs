@@ -13,8 +13,10 @@ const buttons = {
  */
 function compendiumButtonClick(event) {
   event.preventDefault();
+
   const type = event.target.dataset.category;
-  pf1.applications.compendiums[type]._render(true, { focus: true });
+
+  pf1.applications.compendiums[type].render({ force: true, focus: true });
 }
 
 /**

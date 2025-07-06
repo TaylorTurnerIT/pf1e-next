@@ -1707,7 +1707,7 @@ export class ItemSheetPF extends ItemSheet {
     const a = event.currentTarget;
     const category = a.dataset.category;
 
-    pf1.applications.compendiums[category].render(true, { focus: true });
+    pf1.applications.compendiums[category].render({ force: true, focus: true });
   }
 
   async _onScriptCallControl(event) {

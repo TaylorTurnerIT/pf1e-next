@@ -2994,7 +2994,7 @@ export class ActorSheetPF extends ActorSheet {
     }
 
     browser._queueFilters(filters);
-    browser._render(true, { focus: true });
+    browser.render({ focus: true, force: true });
   }
 
   /**

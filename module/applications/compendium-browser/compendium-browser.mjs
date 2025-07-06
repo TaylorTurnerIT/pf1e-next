@@ -1,6 +1,8 @@
 import { BaseFilter } from "./filters/base.mjs";
 import fuzzysort from "fuzzysort";
 
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
 /**
  * The basic compendium browser class allowing the browsing of compendiums by utilising their indexes.
  *
@@ -9,7 +11,7 @@ import fuzzysort from "fuzzysort";
  *
  * @abstract
  */
-export class CompendiumBrowser extends Application {
+export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * The document name of entries this browser displays.
    *
@@ -111,12 +113,14 @@ export class CompendiumBrowser extends Application {
 
   constructor(options = {}) {
     super(options);
+
     /**
      * All index entries this compendium browser is aware of.
      *
      * @type {Collection<object>}
      */
     Object.defineProperty(this, "entries", { value: new Collection() });
+
     this.initialize();
     this._debouncedRender = foundry.utils.debounce(this.render, 300);
 
@@ -131,20 +135,33 @@ export class CompendiumBrowser extends Application {
     return super.close(...args);
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
-      classes: ["pf1", "app", "compendium-browser"],
-      id: `pf1-compendium-browser-${this.name}`,
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    classes: ["pf1-v2", "compendium-browser"],
+    id: `pf1-compendium-browser-${this.name}`,
+    position: {
       width: 800,
       height: window.innerHeight - 60,
       top: 30,
       left: 40,
+    },
+    window: {
+      icon: "fa-solid fa-atlas",
       resizable: true,
-      scrollY: [".filter-container"],
-      dragDrop: [{ dragSelector: ".directory-item", dropSelector: null }],
-    });
-  }
+    },
+    actions: {
+      reloadPacks: this._onReloadPacks,
+      resetFilters: this._onClearAllFilters,
+      clearFilter: this._onClearFilter,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
+      scrollable: [".filter-container", ".directory-list"],
+    },
+  };
 
   /**
    * Known browsers.
@@ -431,26 +448,10 @@ export class CompendiumBrowser extends Application {
     return entries;
   }
 
-  /** @inheritdoc */
-  async _render(force, options) {
-    // Identify the focused element
-    const focus = this.element?.[0]?.querySelector(":focus");
-    const selectionStart = focus?.selectionStart;
-
-    // Render the application and restore focus
-    await super._render(force, options);
-    if (focus && focus.name) {
-      const input = this._element[0].querySelector(`[name="${focus.name}"]`);
-      if (input && input.focus instanceof Function) {
-        input.focus();
-        if (selectionStart) input.selectionStart = input.selectionEnd = selectionStart;
-      }
-    }
-  }
-
   /** @inheritDoc */
-  async getData() {
-    const context = await super.getData();
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    if (partId !== "form") return context;
 
     this._activateFilterQueue();
 
@@ -474,17 +475,57 @@ export class CompendiumBrowser extends Application {
       context.loading = true;
       context.loadingInfo = this._loadingInfo;
     }
+
     return context;
   }
 
-  _refocus = true;
-  /** @inheritDoc */
-  activateListeners(html) {
-    super.activateListeners(html);
-    /** @type {HTMLElement} */
-    const el = html[0];
+  /**
+   * @override
+   * @param {string} partId
+   * @param {HTMLElement} newElement
+   * @param {HTMLElement} priorElement
+   * @param {object} state
+   */
+  _preSyncPartState(partId, newElement, priorElement, state) {
+    super._preSyncPartState(partId, newElement, priorElement, state);
 
-    if (this._priorState <= this.constructor.RENDER_STATES.NONE) this._refocus = true;
+    // Store caret position for search input
+    if (state.focus) {
+      const focus = priorElement.querySelector(":focus");
+      if (focus?.tagName === "INPUT" && focus.type === "search") {
+        state.focusRange = [focus.selectionStart, focus.selectionEnd];
+      }
+    }
+  }
+
+  /**
+   * @override
+   * @param {string} partId
+   * @param {HTMLElement} newElement
+   * @param {HTMLElement} priorElement
+   * @param {object} state
+   */
+  _syncPartState(partId, newElement, priorElement, state) {
+    super._syncPartState(partId, newElement, priorElement, state);
+
+    // Restore caret position for search input
+    if (state.focus && state.focusRange?.length == 2) {
+      const newFocus = newElement.querySelector(state.focus);
+      if (newFocus?.tagName === "INPUT" && newFocus.type === "search") {
+        const [start, end] = state.focusRange;
+        newFocus.setSelectionRange(start, end);
+      }
+    }
+  }
+
+  /**
+   * @override
+   * @param {HTMLElement} html
+   */
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    const html = this.element.querySelector(".window-content > [data-application-part]");
 
     // If the browser is not set up yet, start the process and render again once it is done
     if (!this.#setup) {
@@ -493,71 +534,49 @@ export class CompendiumBrowser extends Application {
       return;
     }
 
-    // Fix autofocus (the above re-render breaks it)
-    if (this._refocus) {
-      el.querySelector("[autofocus]")?.focus();
-      this._refocus = false;
-    }
+    this._initDragDrop(html);
 
-    this._initLazyScrolling(el);
+    this._initLazyScrolling(html);
 
     // Activate listeners for filters, allowing them to define their own
-    el.querySelectorAll(".filter-content").forEach((filterContent) => {
+    html.querySelectorAll(".filter-content").forEach((filterContent) => {
       const filter = this.filters.get(filterContent.closest(".filter").dataset.filterId);
       filter.activateListeners(filterContent);
     });
 
-    el.querySelector(".directory-list").addEventListener("click", (event) => {
+    html.querySelector(".directory-list").addEventListener("click", (event) => {
       this._onClickEntry(event);
     });
 
-    el.querySelector("button.reload").addEventListener("click", (event) => {
-      this._onReload(event);
-    });
-
-    el.querySelector("button.clear-filters").addEventListener("click", (event) => {
-      this._onClearFilters(event);
-    });
-
-    el.querySelectorAll(".filter>h3").forEach((header) => {
+    html.querySelectorAll(".filter>h3").forEach((header) => {
       header.addEventListener("click", (event) => {
         this._onFilterHeaderClick(event);
       });
     });
 
-    el.querySelector("input[name=filter]")?.addEventListener("input", (event) => {
+    html.querySelector("input[name=filter]")?.addEventListener("input", (event) => {
       this._onCustomSearchFilter(event);
     });
-
-    for (const a of el.querySelectorAll("a[data-action]")) {
-      a.addEventListener("click", this._onAction.bind(this));
-    }
 
     ContextMenu.create(this, html, ".directory-item", this._getEntryContextOptions());
   }
 
   /**
+   * Clear singular filter
+   *
    * @protected
    * @param {PointerEvent} event
+   * @param {HTMLElement} button
    */
-  _onAction(event) {
-    event.preventDefault();
+  static _onClearFilter(event, button) {
     event.stopPropagation();
 
-    const elem = event.target;
-    const action = elem.dataset.action;
+    const filterId = button.closest("[data-filter-id]").dataset.filterId;
 
-    switch (action) {
-      case "clear-filter": {
-        const filterId = elem.closest("[data-filter-id]").dataset.filterId;
-        this.filters.get(filterId).reset();
-        //this.expandedFilters.delete(filterId); // Collapsing the category feels weird
-        this.render();
-        break;
-      }
-      default:
-        throw new Error(`Unknown action: ${action}`);
-    }
+    this.filters.get(filterId).reset();
+
+    //this.expandedFilters.delete(filterId); // Collapsing the category feels weird
+    this.render();
   }
 
   /**
@@ -568,7 +587,9 @@ export class CompendiumBrowser extends Application {
    */
   _onCustomSearchFilter(event) {
     event.preventDefault();
+
     this._query = event.target.value;
+
     this._debouncedRender();
   }
 
@@ -674,9 +695,10 @@ export class CompendiumBrowser extends Application {
    * Handle a click on the reset filters button, resetting all filters to their default state.
    *
    * @private
+   * @this {CompendiumBrowser}
    * @param {Event} _event - The originating click event
    */
-  _onClearFilters(_event) {
+  static _onClearAllFilters(_event) {
     for (const filter of this.filters) {
       filter.reset();
     }
@@ -690,9 +712,10 @@ export class CompendiumBrowser extends Application {
    * and re-rendering the compendium browser afterwards.
    *
    * @private
+   * @this {CompendiumBrowser}
    * @param {Event} _event - The originating click event
    */
-  async _onReload(_event) {
+  static async _onReloadPacks(_event) {
     this.#setup = false;
     this.initialize();
     this.render();
@@ -705,6 +728,8 @@ export class CompendiumBrowser extends Application {
    * @param {Event} event - The originating click event
    */
   _onFilterHeaderClick(event) {
+    if (event.target.dataset.action) return; // Ignore action buttons
+
     const { filterId } = event.target.closest(".filter").dataset;
     const filterContents = event.target.closest(".filter").querySelector(".filter-content");
     if (this.expandedFilters.has(filterId)) {
@@ -714,6 +739,19 @@ export class CompendiumBrowser extends Application {
       this.expandedFilters.add(filterId);
       filterContents.classList.remove("collapsed");
     }
+  }
+
+  /**
+   * @param {HTMLElement} html
+   */
+  _initDragDrop(html) {
+    this._dragDrop = new DragDrop({
+      dragSelector: ".draggable",
+      dropSelector: null,
+      callbacks: {
+        dragstart: this._onDragStart.bind(this),
+      },
+    }).bind(html);
   }
 
   /**
@@ -737,7 +775,7 @@ export class CompendiumBrowser extends Application {
             } else {
               const newHtml = await this.constructor._renderEntries(newEntries);
               listEnd.insertAdjacentHTML("beforebegin", newHtml);
-              this._dragDrop[0].bind(html);
+              this._dragDrop.bind(html);
             }
           }
         },

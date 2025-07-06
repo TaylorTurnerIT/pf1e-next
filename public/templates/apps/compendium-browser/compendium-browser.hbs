@@ -6,13 +6,13 @@
       <i class="fa-solid fa-search" inert></i>
     </div>
 
-    <div class="filter-container">
+    <div class="filter-container scrollable">
       {{#each filters}}
         <div class="filter" data-filter-id="{{id}}">
           <h3>
             {{label}}
             {{#if active}}
-            <a class="filter-count" data-action="clear-filter" data-tooltip="PF1.CompendiumBrowser.ActiveFilters" data-tooltip-direction="UP"><i class="fa-solid fa-filter" inert></i>×{{activeCount}}</a>
+            <a class="filter-count" data-action="clearFilter" data-tooltip="PF1.CompendiumBrowser.ActiveFilters" data-tooltip-direction="UP"><i class="fa-solid fa-filter" inert></i>×{{activeCount}}</a>
             {{/if}}
           </h3>
           <div class="filter-content flexcol {{collapsed}}">
@@ -23,11 +23,11 @@
     </div>
 
     <div class="buttons flexrow">
-      <button class="reload refresh">
+      <button class="reload refresh" type="button" data-action="reloadPacks">
         <i class="fa-solid fa-rotate" inert></i>
         {{localize "PF1.CompendiumBrowser.ReloadPacks"}}
       </button>
-      <button class="reset clear-filters">
+      <button class="reset clear-filters" type="button" data-action="resetFilters">
         <i class="fa-solid fa-filter-circle-xmark" inert></i>
         {{localize "PF1.CompendiumBrowser.ClearFilters"}}
       </button>
@@ -42,7 +42,7 @@
       <span>{{localize "PF1.FilteredItems" count=filteredItemCount}}</span>
     </div>
     {{/unless}}
-    <ol class="directory-list">
+    <ol class="directory-list scrollable">
       {{#if loading}}
         <li class="compendium-loading flexcol">
           <i class="fa-solid fa-spinner fa-spin" inert></i>

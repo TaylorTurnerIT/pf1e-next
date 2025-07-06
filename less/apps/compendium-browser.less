@@ -1,16 +1,31 @@
-.app.pf1.compendium-browser {
+.application.pf1-v2.compendium-browser {
   .window-content > div {
+    --transition-delay: 500ms;
+
+    flex: 1;
+
     display: flex;
     flex-flow: row nowrap;
 
     max-height: 100%;
+
+    :is(h3, h4) {
+      font-family: var(--font-primary);
+      font-variant: normal;
+      font-weight: normal;
+    }
+    h3 {
+      font-size: var(--font-size-16); // Restore previous font size
+    }
+    h4 {
+      font-size: var(--font-size-13); // Restore previous font size
+    }
 
     .search-form {
       position: relative;
       input {
         position: relative;
         padding-left: 17px;
-        background: rgba(255, 255, 245, 0.8);
       }
       i {
         position: absolute;
@@ -34,9 +49,10 @@
 
       .filter-container {
         overflow: hidden scroll;
+        flex: 1;
+
         .scrollbar();
 
-        max-height: calc(100% - 96px);
         margin-bottom: 1rem;
         justify-content: flex-start;
 
@@ -60,22 +76,24 @@
             text-align: center;
             margin: 4px 0;
             border: unset;
+            cursor: pointer;
 
-            &:hover:not(:has(a:hover)) {
-              color: var(--color-text-dark-primary);
+            > a:hover {
+              color: var(--color-text-primary);
               text-shadow: 0 0 10px red;
               cursor: pointer;
+            }
+          }
+
+          &:hover:not(:has(a:hover)) {
+            h3 {
+              color: var(--pf1-compendium-filter-hover);
+              text-shadow: var(--pf1-compendium-filter-hover-shadow);
 
               > a {
                 // Don't highlight the filter
                 text-shadow: none;
               }
-            }
-
-            > a:hover {
-              color: var(--color-text-dark-primary);
-              text-shadow: 0 0 10px red;
-              cursor: pointer;
             }
           }
 
@@ -100,8 +118,7 @@
               }
 
               button {
-                background: rgba(255, 255, 240, 0.8);
-                border: 1px solid var(--color-border-light-tertiary);
+                height: var(--input-height);
               }
 
               .choice-filter {
@@ -117,6 +134,29 @@
               margin: 0;
               padding: 0;
               list-style: none;
+
+              .filter-choice {
+                > input[type="checkbox"] {
+                  flex: 0;
+                }
+
+                > label {
+                  height: 100%; // Ensure clickable area is maximized
+                  align-content: center; // Fix position for above
+                }
+
+                transition: outline var(--transition-delay);
+                outline-color: transparent;
+
+                &:hover {
+                  background-color: var(--pf1-compendium-filter-hover-bg);
+                }
+
+                &:has(input[type="checkbox"]):hover {
+                  outline: var(--pf1-compendium-filter-hover-outline);
+                  border-radius: 5px;
+                }
+              }
             }
 
             .filter-choice {
@@ -166,12 +206,12 @@
       }
 
       .directory-list {
+        flex: 1;
+
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         grid-auto-rows: max-content;
-        overflow: hidden auto;
         .scrollbar();
-        padding: 0;
 
         .compendium-loading {
           display: flex;
@@ -183,6 +223,7 @@
 
         .directory-bottom {
           visibility: hidden;
+          grid-column: 1 / -1;
         }
 
         .directory-item {
@@ -190,9 +231,12 @@
           align-items: center;
           border-bottom: 1px solid var(--pf1-compendium-item-border);
           border-right: 1px solid var(--pf1-compendium-item-border);
+          background: transparent;
+
+          transition: background var(--transition-delay);
 
           &:hover {
-            background-color: var(--pf1-bg-dark-0);
+            background-color: var(--pf1-compendium-item-hover-bg);
             .entry-name {
               text-shadow: 0 0 8px var(--color-shadow-primary);
             }
@@ -214,7 +258,6 @@
 
           .entry-source {
             font-size: var(--font-size-11);
-            color: rgba(0, 0, 0, 0.5);
             flex: 1 0 0;
             margin-left: 4px;
           }
@@ -227,5 +270,39 @@
   &.active-drag {
     opacity: 0.3;
     pointer-events: none;
+  }
+}
+
+.theme-light {
+  .application.pf1-v2.compendium-browser {
+    --pf1-compendium-item-border: #ccc;
+    --pf1-compendium-item-hover-bg: var(--pf1-bg-dark-0);
+    --pf1-compendium-filter-hover: var(--color-text-dark-primary);
+    --pf1-compendium-filter-hover-shadow: 0 0 10px red;
+
+    --pf1-compendium-filter-hover-bg: var(--pf1-bg-dark-0);
+    --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
+
+    h3 {
+      color: var(--color-dark-3);
+    }
+  }
+}
+
+.theme-dark {
+  .application.pf1-v2.compendium-browser {
+    --pf1-border-groove: 2px groove #555;
+    --pf1-compendium-item-border: #333;
+    --pf1-compendium-filter-hover: gold;
+    --pf1-compendium-filter-hover-shadow: 0 0 10px yellow;
+
+    --pf1-compendium-item-hover-bg: rgba(255, 160, 0, 0.2);
+
+    --pf1-compendium-filter-hover-bg: rgba(155, 110, 0, 0.2);
+    --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
+
+    h3 {
+      color: var(--pf1-v2-text-link);
+    }
   }
 }

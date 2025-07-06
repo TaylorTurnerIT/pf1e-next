@@ -58,7 +58,7 @@ export class PF1Tour extends Tour {
       throw new Error(`Compendium "${compendium}" not found`);
     }
     // Set current compendium
-    await comp._render(true, { focus: true, ...options });
+    await comp.render({ force: true, focus: true, ...options });
     // Add CompendiumBrowser to apps
     this.apps.set(comp.id, comp);
 
