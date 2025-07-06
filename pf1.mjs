@@ -139,6 +139,8 @@ Hooks.once("init", function () {
     implant: documents.item.ItemImplantPF,
   };
 
+  CONFIG.Item.dataModels.class = models.item.ClassModel;
+
   // Active Effects
   CONFIG.ActiveEffect.documentClass = documents.ActiveEffectPF;
   CONFIG.ActiveEffect.legacyTransferral = false; // TODO: Remove once legacy transferral is no longer default.

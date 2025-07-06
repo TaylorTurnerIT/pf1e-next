@@ -928,9 +928,7 @@ export class ItemPF extends ItemBasePF {
 
     for (const [key, labels] of Object.entries(map)) {
       if (!this.system[key]) continue;
-      if (!Array.isArray(this.system[key])) {
-        continue; // Preparation has already run, avoid double transform
-      }
+      if (this.system[key]?.base) continue; // Preparation has already run, avoid double transform
 
       const trait = {
         base: this.system[key],
@@ -952,7 +950,9 @@ export class ItemPF extends ItemBasePF {
           return this.standard;
         },
       });
-      if (Array.isArray(trait.base)) {
+
+      // Array is used by raw data, Set by datamodel
+      if (Array.isArray(trait.base) || trait.base instanceof Set) {
         for (const c of trait.base) {
           if (labels[c]) trait.standard.add(c);
           else trait.custom.add(c);
@@ -1022,13 +1022,26 @@ export class ItemPF extends ItemBasePF {
     const prior = this.changes;
     const collection = new Collection();
     for (const c of this.system.changes ?? []) {
+      // Is already instanced (pre-initialized by item datamodel)
+      const isInitialized = c instanceof foundry.abstract.DataModel;
+
       /** @type {pf1.components.ItemChange} */
       let change;
-      if (prior && prior.has(c._id)) {
+      if (prior?.has(c._id)) {
         change = prior.get(c._id);
-        change.replaceSource(c);
-      } else change = new pf1.components.ItemChange(c, { parent: this, strict: false });
-      collection.set(c._id || change.data._id, change);
+        if (isInitialized) {
+          change.replaceSource(c._source);
+        } else {
+          change.replaceSource(c);
+        }
+      } else {
+        if (isInitialized) {
+          change = c;
+        } else {
+          change = new pf1.components.ItemChange(c, { parent: this, strict: false });
+        }
+      }
+      collection.set(c._id || change.id, change);
     }
 
     this.changes = collection;

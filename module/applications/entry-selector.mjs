@@ -29,9 +29,8 @@ export class EntrySelector extends AbstractListSelector {
     this.isFlag = this.options.flag === true;
     this.isBoolean = this.options.boolean === true;
     this.isFlat = this.options.flat === true;
-    const data = foundry.utils.deepClone(
-      foundry.utils.getProperty(this.document, this.attribute) ?? (this.isFlag ? {} : [])
-    );
+
+    const data = foundry.utils.getProperty(this.document.toObject(), this.attribute) ?? (this.isFlag ? {} : []);
 
     this.originalEntries = data;
     this.entries = this.isFlag ? (this.isBoolean ? Object.keys(data).map((d) => [d]) : Object.entries(data)) : data;

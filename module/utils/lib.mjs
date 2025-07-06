@@ -1124,8 +1124,11 @@ function _deepClone(original, strict = false, source = false, _depth = 0) {
   // Simple types (null, undefined, number, string, bigint, function,...)
   if (typeof original !== "object" || original === null) return original;
 
-  // Does not clone injected extra data
+  // Array
+  // Does not clone injected extra data (e.g. array.foo = 5)
   if (Array.isArray(original)) return original.map((value) => _deepClone(value, strict, source, _depth));
+  // Set
+  if (original instanceof Set) return original.map((v) => _deepClone(v, strict, source, _depth));
 
   // Dates
   if (original instanceof Date) return new Date(original);

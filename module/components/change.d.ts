@@ -11,5 +11,6 @@ declare module "./change.mjs" {
     value?: number;
     flavor?: string;
     continuous?: boolean;
+    parent?: ItemPF | ActorPF;
   }
 }

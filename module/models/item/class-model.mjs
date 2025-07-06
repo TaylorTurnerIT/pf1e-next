@@ -1,0 +1,230 @@
+import { CompactingMixin } from "../mixins/compacting-mixin.mjs";
+
+import { ItemChange } from "@component/change.mjs";
+import { ItemScriptCall } from "@component/script-call.mjs";
+import { ContextNote } from "@component/context-note.mjs";
+
+import { LinkModel } from "@models/components/link-model.mjs";
+
+import { IDField } from "@models/fields/id-field.mjs";
+import { FormulaField } from "@models/fields/formula-field.mjs";
+
+import { RollPF } from "../../dice/roll.mjs";
+
+export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  static defineSchema() {
+    const fields = foundry.data.fields;
+
+    return {
+      // Common
+      tag: new fields.StringField({ required: false, nullable: false }),
+      subType: new fields.StringField({ initial: "base" }),
+      description: new fields.SchemaField({
+        value: new fields.HTMLField(),
+      }),
+      tags: new fields.SetField(new fields.StringField()),
+      // Class specific
+      level: new fields.NumberField({ integer: true, min: 0, initial: 1 }),
+      hd: new fields.NumberField({ integer: true, min: 0, initial: 8 }), // HD size
+      customHD: new FormulaField(), // Custom HD quantity
+      hp: new fields.NumberField({ integer: true, min: 0, initial: 0 }), // Total hit points, unneeded with auto hit points
+      bab: new fields.StringField({ initial: "low" }),
+      babFormula: new FormulaField(),
+      skillsPerLevel: new fields.NumberField({ integer: true, initial: 0, min: 0 }),
+      savingThrows: new fields.SchemaField({
+        // TODO: Support additional homebrew saving throws?
+        fort: new fields.SchemaField({
+          value: new fields.StringField({ initial: "low" }), // Choice
+          custom: new FormulaField(), // Custom formula
+        }),
+        ref: new fields.SchemaField({
+          value: new fields.StringField({ initial: "low" }),
+          custom: new FormulaField(),
+        }),
+        will: new fields.SchemaField({
+          value: new fields.StringField({ initial: "low" }),
+          custom: new FormulaField(),
+        }),
+      }),
+      fc: new fields.SchemaField({
+        alt: new fields.SchemaField({
+          value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+          notes: new fields.StringField(),
+        }),
+        hp: new fields.SchemaField({
+          value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+        }),
+        skill: new fields.SchemaField({
+          value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+        }),
+      }),
+      wealth: new FormulaField(), // Starting wealth
+      alignment: new fields.StringField(), // Alignment restrictions
+      // Common bits to most items
+      classSkills: new fields.ObjectField(), // TODO: Need better class skill field
+      // Proficiencies
+      languages: new fields.SetField(new fields.StringField({ blank: false })),
+      weaponProf: new fields.SetField(new fields.StringField({ blank: false })),
+      armorProf: new fields.SetField(new fields.StringField({ blank: false })),
+      creatureTypes: new fields.SetField(new fields.StringField()),
+      creatureSubtypes: new fields.SetField(new fields.StringField()),
+      // Casting
+      casting: new fields.SchemaField({
+        type: new fields.StringField(),
+        progression: new fields.StringField(),
+        ability: new fields.StringField(),
+        spells: new fields.StringField(), // Kind
+        domain: new fields.NumberField({ min: 0, integer: true, initial: null }),
+        offset: new fields.NumberField({ integer: true, initial: null }),
+        cantrips: new fields.BooleanField({ initial: true }),
+      }),
+      // Changes
+      changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange)),
+      //changeFlags: new fields.SetField(new fields.StringField()),
+      changeFlags: new fields.ObjectField(),
+      // Advanced data
+      scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall)),
+      contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote)),
+      flags: new fields.SchemaField({
+        boolean: new fields.ObjectField(), // TODO: Make this a SetField
+        dictionary: new fields.ObjectField(), // TODO: Make this a TOF
+      }),
+      links: new fields.SchemaField({
+        children: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
+        classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
+        supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
+      }),
+    };
+  }
+
+  static migrateData(source) {
+    if (source.level < 0) source.level = 0;
+  }
+
+  /** @inheritDoc */
+  static pruneData(data) {
+    if (!data) return;
+
+    if (!(data.babFormula?.length > 0)) delete data.babFormula;
+    if (data.bab !== "custom") delete data.babFormula;
+    if (!(data.customHD?.length > 0)) delete data.customHD;
+
+    // FCB
+    if (data.fc) {
+      if (!data.fc.hp?.value) delete data.fc.hp?.value;
+      if (foundry.utils.isEmpty(data.fc.hp)) delete data.fc.hp;
+
+      if (!data.fc.skill?.value) delete data.fc.skill?.value;
+      if (foundry.utils.isEmpty(data.fc.skill)) delete data.fc.skill;
+
+      if (!data.fc.alt?.value) delete data.fc.alt?.value;
+      if (!data.fc.alt?.notes) delete data.fc.alt?.notes;
+      if (foundry.utils.isEmpty(data.fc.alt)) delete data.fc.alt;
+
+      if (foundry.utils.isEmpty(data.fc)) delete data.fc;
+    }
+
+    if (data.savingThrows) {
+      if (data.savingThrows.fort?.value !== "custom") delete data.savingThrows.fort?.custom;
+      if (data.savingThrows.ref?.value !== "custom") delete data.savingThrows.ref?.custom;
+      if (data.savingThrows.will?.value !== "custom") delete data.savingThrows.will?.custom;
+    }
+
+    // Casting
+    if (data.casting) {
+      if (!data.casting?.type) delete data.casting;
+    }
+
+    // Wealth & Alignment
+    if (!data.wealth) delete data.wealth;
+    if (!data.alignment) delete data.alignment;
+
+    // Class associations
+    if (data.links) {
+      if (foundry.utils.isEmpty(data.links.classAssociations)) delete data.links.classAssociations;
+    }
+
+    pf1.models.utils.pruneData(data);
+  }
+
+  /** @override */
+  prepareBaseData() {
+    // Soft fill default casting details when missing
+    if (this.casting.type) {
+      this.casting.progression ??= "high";
+      this.casting.ability ??= "int";
+      this.casting.spells ??= "arcane";
+      this.casting.domain ??= 1;
+      this.casting.cantrips ??= true;
+    }
+
+    // Set hitDice and mythicTier
+    const isMythic = this.subType === "mythic";
+    if (isMythic) {
+      this.mythicTier = this.level;
+      this.hitDice = 0;
+    } else {
+      this.mythicTier = 0;
+      if (this.customHD?.length > 0) {
+        const rollData = { item: { level: this.level }, level: this.level };
+        this.hitDice = RollPF.safeRollSync(this.customHD, rollData).total;
+      } else {
+        this.hitDice = this.level;
+      }
+    }
+
+    const useFractional = game.settings.get("pf1", "useFractionalBaseBonuses");
+
+    // Prepare base save
+    const saveFormulas = useFractional
+      ? pf1.config.classFractionalSavingThrowFormulas
+      : pf1.config.classSavingThrowFormulas;
+
+    for (const save of Object.keys(pf1.config.savingThrows)) {
+      const classType = this.subType || "base";
+      let formula;
+      const saveData = this.savingThrows[save];
+      const saveType = saveData.value;
+      if (saveType === "custom") {
+        formula = saveData.custom || "0";
+      } else {
+        formula = saveFormulas[classType][saveType];
+      }
+      if (formula == null) formula = "0";
+      const total = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
+      saveData.base = total;
+      if (useFractional) saveData.good = saveFormulas[classType].goodSave === true && saveType === "high";
+    }
+
+    // Prepare BAB
+    const babFormulas = useFractional ? pf1.config.classFractionalBABFormulas : pf1.config.classBABFormulas;
+
+    let formula;
+    if (this.bab === "custom") {
+      formula = this.babFormula || "0";
+    } else {
+      formula = babFormulas[this.bab] || "0";
+    }
+    this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
+  }
+
+  getLabels(labels, { rollData, isolated } = {}) {
+    labels.subType = pf1.config.classTypes[this.subType];
+
+    labels.bab = pf1.config.classBAB[this.bab];
+    labels.saves = {
+      fort: pf1.config.classSavingThrows[this.savingThrows.fort.value],
+      ref: pf1.config.classSavingThrows[this.savingThrows.ref.value],
+      will: pf1.config.classSavingThrows[this.savingThrows.will.value],
+    };
+
+    if (this.subType !== "mythic") labels.hitDie = game.i18n.format("PF1.DieSize", { size: this.hd });
+
+    labels.hasFCB = this.fc.hp > 0 || this.fc.skill > 0 || this.fc.alt > 0;
+
+    // Remove labels that are meaningless for classes
+    delete labels.activation;
+
+    return labels;
+  }
+}

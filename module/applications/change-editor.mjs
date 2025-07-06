@@ -363,16 +363,15 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
     );
 
     if (old) {
-      old.render(true);
-      old.bringToFront();
+      old.render({ focus: true, force: true });
       return old;
     }
 
     return new Promise((resolve) => {
-      options.document = options.change.parent;
+      options.document ??= options.change.document;
       const app = new this(options);
       app.resolve = resolve;
-      app.render(true);
+      app.render({ focus: true, force: true });
     });
   }
 

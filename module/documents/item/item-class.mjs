@@ -139,70 +139,8 @@ export class ItemClassPF extends ItemPF {
   /**
    * @override
    */
-  prepareBaseData() {
-    super.prepareBaseData();
-    const itemData = this.system;
-    // Reset cached HD/MT
-    // Can't prepare here as the actor uses this info before item preparation is done.
-    itemData.hitDice = undefined;
-    itemData.mythicTier = undefined;
-
-    // Soft fill default casting details when missing
-    if (itemData.casting?.type) {
-      itemData.casting.progression ??= "high";
-      itemData.casting.ability ??= "int";
-      itemData.casting.spells ??= "arcane";
-      itemData.casting.domainSlots ??= 1;
-      itemData.casting.cantrips ??= true;
-    }
-  }
-
-  /**
-   * @override
-   */
   prepareDerivedData() {
     super.prepareDerivedData();
-
-    const itemData = this.system;
-
-    const useFractional = game.settings.get("pf1", "useFractionalBaseBonuses");
-
-    // Prepare class base save
-    {
-      const saveFormulas = useFractional
-        ? pf1.config.classFractionalSavingThrowFormulas
-        : pf1.config.classSavingThrowFormulas;
-
-      for (const save of Object.keys(pf1.config.savingThrows)) {
-        const classType = itemData.subType || "base";
-        let formula;
-        const saveData = itemData.savingThrows[save];
-        const saveType = saveData.value;
-        if (saveType === "custom") {
-          formula = saveData.custom || "0";
-        } else {
-          formula = saveFormulas[classType][saveType];
-        }
-        if (formula == null) formula = "0";
-        const total = RollPF.safeRollSync(formula, { level: itemData.level, hitDice: this.hitDice }).total;
-        saveData.base = total;
-        if (useFractional) saveData.good = saveFormulas[classType].goodSave === true && saveType === "high";
-      }
-    }
-
-    // Prepare BAB
-    {
-      const babFormulas = useFractional ? pf1.config.classFractionalBABFormulas : pf1.config.classBABFormulas;
-
-      const babType = itemData.bab;
-      let formula;
-      if (babType === "custom") {
-        formula = itemData.babFormula || "0";
-      } else {
-        formula = babFormulas[babType] || "0";
-      }
-      itemData.babBase = RollPF.safeRollSync(formula, { level: itemData.level, hitDice: this.hitDice }).total;
-    }
 
     // Feed info back to actor
     // Unlinked actors sometimes call item prep when actor isn't prepped and they're lacking .system
@@ -265,19 +203,7 @@ export class ItemClassPF extends ItemPF {
    * @type {number}
    */
   get hitDice() {
-    const itemData = this.system;
-    if (itemData.hitDice === undefined) {
-      if (itemData.subType === "mythic") {
-        itemData.hitDice = 0;
-      } else if (itemData.customHD?.length > 0) {
-        const rollData = { item: { level: this.system.level } };
-        itemData.hitDice = RollPF.safeRollSync(itemData.customHD, rollData).total;
-      } else {
-        itemData.hitDice = itemData.level;
-      }
-    }
-
-    return itemData.hitDice;
+    return this.system.hitDice ?? 0;
   }
 
   /**
@@ -286,8 +212,7 @@ export class ItemClassPF extends ItemPF {
    * @type {number}
    */
   get mythicTier() {
-    this.system.mythicTier ??= this.subType === "mythic" ? this.system.level : 0;
-    return this.system.mythicTier;
+    return this.system.mythicTier ?? 0;
   }
 
   /**
@@ -302,24 +227,6 @@ export class ItemClassPF extends ItemPF {
   getLabels({ rollData, isolated } = {}) {
     const labels = super.getLabels({ rollData, isolated });
 
-    const itemData = this.system;
-    labels.subType = pf1.config.classTypes[itemData.subType];
-
-    labels.bab = pf1.config.classBAB[itemData.bab];
-    labels.saves = {
-      fort: pf1.config.classSavingThrows[itemData.savingThrows?.fort?.value],
-      ref: pf1.config.classSavingThrows[itemData.savingThrows?.ref?.value],
-      will: pf1.config.classSavingThrows[itemData.savingThrows?.will?.value],
-    };
-
-    labels.hitDie = itemData.hd;
-    if (itemData.subType !== "mythic") labels.hitDie = game.i18n.format("PF1.DieSize", { size: itemData.hd });
-
-    labels.hasFCB = itemData.fc?.hp > 0 || itemData.fc?.skill > 0 || itemData.fc?.alt > 0;
-
-    // Remove labels that are meaningless for classes
-    delete labels.activation;
-
-    return labels;
+    return this.system.getLabels(labels, { rollData, isolated });
   }
 }

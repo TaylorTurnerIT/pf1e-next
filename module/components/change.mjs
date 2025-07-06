@@ -71,7 +71,18 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @type {string}
    */
   get name() {
-    return this.parent ? this.parent.name : this.flavor; // TODO: Favor flavor or display both?
+    return this.parent?.name || this.flavor; // TODO: Favor flavor or display both?
+  }
+
+  /**
+   * Parent document
+   *
+   * @type {Actor|Item|undefined}
+   */
+  get document() {
+    const parent = this.parent;
+    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
+    return parent;
   }
 
   /**
@@ -104,7 +115,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @type {string}
    */
   get uuid() {
-    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
+    return this.document?.uuid + `.${this.constructor.metadata.name}.${this.id}`;
   }
 
   /**
@@ -127,7 +138,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @internal
    */
   prepareData() {
-    this.flavor ||= this.parent?.name.replace(/\[|\]/g, "") || this.type;
+    this.flavor ||= this.document?.name.replace(/\[|\]/g, "") || this.type;
   }
 
   /**
@@ -173,7 +184,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   }
 
   async delete() {
-    const item = this.parent;
+    const item = this.document;
     if (!item) throw new Error("Can not delete Change not in an item");
     const changes = item.toObject().system.changes ?? [];
     const changeId = this.id;
@@ -306,7 +317,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     // Prevent ID alterations
     if (data._id) delete data._id;
 
-    const changes = this.parent.toObject().system.changes ?? [];
+    const changes = this.document.toObject().system.changes ?? [];
 
     const idx = changes.findIndex((change) => change._id === this.id);
     if (idx >= 0) {
@@ -317,9 +328,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       if (foundry.utils.isEmpty(updated)) return null;
 
       changes[idx] = tc.toObject();
-      return this.parent.update({ "system.changes": changes }, context);
+      return this.document.update({ "system.changes": changes }, context);
     } else {
-      throw new Error(`Change #${this.id} not found on parent ${this.parent.uuid}`);
+      throw new Error(`Change #${this.id} not found on parent ${this.document.uuid}`);
     }
   }
 
@@ -337,14 +348,15 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     try {
       this.applyChange(actor, targets, { applySourceInfo });
     } catch (error) {
-      if (this.parent?.isOwner || actor.isOwner) {
-        const msgSourceReference = this.parent
-          ? `from ${this.parent.name} [${this.parent.uuid}] to ${actor.name}`
+      const parent = this.document;
+      if (parent?.isOwner || actor.isOwner) {
+        const msgSourceReference = parent
+          ? `from ${parent.name} [${parent.uuid}] to ${actor.name}`
           : `to ${actor.name} [${actor.uuid}]]`;
         const errorMessage = `Failed to apply ItemChange ${this.id} ${msgSourceReference}`;
         const errorData = {
           change: this,
-          parent: this.parent,
+          parent: parent,
           actor,
           targets,
         };
@@ -371,7 +383,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     // Prepare change targets
     targets ??= this.getTargets(actor);
 
-    rollData ??= this.parent ? this.parent.getRollData({ refresh: true }) : actor.getRollData({ refresh: true });
+    const parent = this.document;
+    rollData ??= parent ? parent.getRollData({ refresh: true }) : actor.getRollData({ refresh: true });
 
     const overrides = actor.changeOverrides;
     for (const t of targets) {
@@ -395,7 +408,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
             this.formula,
             rollData,
             { formula: this.formula, target: t, change: this, rollData },
-            { suppressError: this.parent && !this.parent.isOwner },
+            { suppressError: parent && !parent.isOwner },
             { maximize: true }
           ).total;
         }
@@ -479,13 +492,15 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     const sourceInfoTargets = this.getSourceInfoTargets(actor);
     const value = this.value;
 
+    const parent = this.document;
+
     // This Change's info entry data
     const infoEntry = {
       value,
       operator: this.operator,
       name: this.name,
       modifier: this.type,
-      type: this.parent ? this.parent.type : null,
+      type: parent?.type || null,
       change: this,
     };
 
@@ -511,7 +526,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
             // Check if there already is an info entry with which this Change should be combined
             // This is the case for `enhancement` and `base` entries otherwise sharing parent and target
             const existingInfoEntry = sInfo.find((infoEntry) => {
-              const hasSameParent = infoEntry.change?.parent === this.parent;
+              const hasSameParent = infoEntry.change?.document === parent;
               const isEnh =
                 (infoEntry.change?.type === "base" && this.type === "enh") ||
                 (infoEntry.change?.type === "enh" && this.type === "base");

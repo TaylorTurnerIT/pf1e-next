@@ -751,7 +751,8 @@ export class ItemSheetPF extends ItemSheet {
     for (const [traitKey, labels] of Object.entries(traitsMap)) {
       if (!system[traitKey]) continue;
 
-      const trait = foundry.utils.deepClone(system[traitKey]);
+      const trait = pf1.utils.deepClone(system[traitKey]);
+
       context[traitKey] = trait;
 
       // TODO: Alphasort

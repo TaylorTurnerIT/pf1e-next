@@ -902,40 +902,6 @@
         "held": "1h"
       }
     },
-    "class": {
-      "templates": [
-        "description",
-        "changes",
-        "contextNotes",
-        "links",
-        "tagged",
-        "proficiencies",
-        "flags",
-        "scriptCalls"
-      ],
-      "subType": "base",
-      "level": 1,
-      "hd": 8,
-      "hp": 8,
-      "bab": "low",
-      "skillsPerLevel": 0,
-      "savingThrows": {
-        "fort": { "value": "low" },
-        "ref": { "value": "low" },
-        "will": { "value": "low" }
-      },
-      "fc": {
-        "hp": { "value": 0 },
-        "skill": { "value": 0 },
-        "alt": { "value": 0, "notes": "" }
-      },
-      "wealth": "",
-      "alignment": "",
-      "classSkills": {},
-      "links": {
-        "classAssociations": []
-      }
-    },
     "buff": {
       "templates": [
         "description",

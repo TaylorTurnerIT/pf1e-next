@@ -98,8 +98,9 @@ export class ActorPF extends ActorBasePF {
    * @returns {string} - Label for source
    */
   static _getSourceLabel(src) {
-    /** @type {ItemPF} */
-    const item = src.change?.parent;
+    /** @type {Item|foundry.abstract.TypeDataModel} */
+    const item = src.change?.document;
+
     if (item) {
       const subtype = item.subType;
       let typeLabel;
@@ -417,6 +418,7 @@ export class ActorPF extends ActorBasePF {
     };
 
     // Reset class info
+    /** @type {Record<string, ClassInfo>} */
     this.classes = {};
 
     //  Init resources structure
