@@ -1,0 +1,5 @@
+{
+  "message": "D20 checks (skills, saves, etc.) no longer store card rendering redundantly, making the chat log much more lightweight.",
+  "type": "Changelog",
+  "issue": ""
+}

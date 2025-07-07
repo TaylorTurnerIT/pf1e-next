@@ -450,17 +450,20 @@ export class D20RollPF extends RollPF {
   async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
     if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
 
+    const d20 = this.d20.total,
+      bonus = this.bonus;
+
     const templateData = {
-      onDemand: true,
+      //onDemand: true,
       isPrivate,
-      formula: isPrivate ? "???" : this._formula,
+      formula: isPrivate ? "???" : this.formula,
       flavor: isPrivate ? null : (flavor ?? this.options.flavor),
       user: game.user.id,
       details: isPrivate ? "" : await this.getTooltip(),
-      total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2), // Total result
       roll: this,
-      d20: this.d20.total, // Natural d20 roll
-      bonus: this.bonus, // Total bonus to the roll
+      d20, // Natural d20 roll
+      total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2), // Total result
+      bonus, // Total bonus to the roll
       precision: Math.floor((this.total - Math.floor(this.total)) * 100), // Extra precision
       isCrit: this.isCrit,
       isMisfire: this.isMisfire,
@@ -484,6 +487,7 @@ export class D20RollPF extends RollPF {
         else if (this.isAbnormal) return "PF1.CustomRollDesc";
         else return "";
       },
+      journal: this.options.journal, // TODO: If Foundry ever gives access to message itself, use the journal in that instead
     };
 
     return renderTemplate(template, templateData);
@@ -500,45 +504,6 @@ export class D20RollPF extends RollPF {
   async toMessage(messageData = {}, options = {}) {
     if (!this._evaluated) await this.evaluate();
 
-    const chatTemplate = options.chatTemplate || this.constructor.CHAT_TEMPLATE;
-    const chatTemplateData = foundry.utils.mergeObject(
-      {
-        formula: this.formula,
-        details: await this.getTooltip(),
-        roll: this,
-        d20: this.d20.total, // Natural d20 roll
-        total: pf1.utils.limitPrecision(this.total, 2), // Total result
-        bonus: this.bonus, // Total bonus to the roll
-        precision: Math.floor((this.total - Math.floor(this.total)) * 100), // Extra precision
-        isCrit: this.isCrit,
-        isMisfire: this.isMisfire,
-        isNat20: this.isNat20,
-        isNat1: this.isNat1,
-        dc: this.dc,
-        hasDC: Number.isFinite(this.dc),
-        isSuccess: this.isSuccess,
-        isFailure: this.isFailure,
-        natural: this.natural,
-        options: this.options,
-        isStatic: this.isStatic,
-        isNormal: this.isNormal,
-        isNonRoll: this.isNonRoll,
-        get isAbnormal() {
-          if (this.isNonRoll) return false; // Technically abnormal but not override
-          return this.isStatic || !this.isNormal;
-        },
-        get abnormalTooltip() {
-          if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.d20 });
-          else if (this.isAbnormal) return "PF1.CustomRollDesc";
-          else return "";
-        },
-        flavor: this.options.flavor,
-        compendiumEntry: options.compendium?.entry,
-        compendiumEntryType: options.compendium?.type,
-      },
-      options.chatTemplateData || {}
-    );
-
     const rollMode = options.rollMode || this.options.rollMode || game.settings.get("core", "rollMode");
 
     messageData = foundry.utils.mergeObject(
@@ -546,18 +511,22 @@ export class D20RollPF extends RollPF {
         type: "check",
         style: CONST.CHAT_MESSAGE_STYLES.OTHER,
         sound: options.noSound ? undefined : CONFIG.sounds.dice,
-        content: await renderTemplate(chatTemplate, chatTemplateData),
         system: {
           dc: this.dc,
           reference: options.reference,
+          subject: options.subject,
+          journal: options.compendium?.entry, // Unused due to Foundry limitations
         },
       },
       messageData
     );
-    messageData.rolls = [this]; // merge/expandObject would otherwise destroy the `Roll` instance
 
-    messageData.system ??= {};
-    if (options.subject) messageData.system.subject = options.subject;
+    // Record compendium entry in roll so roll render has access to it
+    // Can be simplified if core implements https://github.com/foundryvtt/foundryvtt/issues/12569
+    if (options.compendium?.entry) this.options.journal ??= options.compendium?.entry;
+
+    // merge/expandObject would otherwise destroy the `Roll` instance
+    messageData.rolls = [this];
 
     // Add combat reference if such exists
     const actor = ChatMessage.getSpeakerActor(messageData.speaker);
@@ -570,6 +539,7 @@ export class D20RollPF extends RollPF {
     messageData = message.toObject();
 
     if (options.create ?? true) {
+      // TODO: Once v12 support is removed, experiment if this doubled rollmode is still necessary
       return ChatMessage.implementation.create(messageData, { rollMode });
     } else {
       return messageData;

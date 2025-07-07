@@ -10,6 +10,7 @@ export class CheckMessageModel extends BaseMessageModel {
     return {
       ...super.defineSchema(),
       dc: new fields.NumberField({ initial: undefined, nullable: false, integer: true }),
+      journal: new fields.DocumentUUIDField({ initial: undefined }),
     };
   }
 
@@ -17,5 +18,6 @@ export class CheckMessageModel extends BaseMessageModel {
     super.pruneData(data);
 
     if (typeof data.dc !== "number") delete data.dc;
+    if (!data.journal) delete data.journal;
   }
 }
