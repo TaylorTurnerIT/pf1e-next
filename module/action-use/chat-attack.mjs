@@ -187,6 +187,7 @@ export class ChatAttack {
         bonus,
         extraParts,
         extraChanges,
+        shared: this.actionUse.shared,
       });
 
       if (critical === true) this.critConfirm = roll;
@@ -232,6 +233,7 @@ export class ChatAttack {
           extraParts,
           critical,
           conditionalParts,
+          shared: this.actionUse.shared,
         }))
       );
     }

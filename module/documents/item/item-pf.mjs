@@ -2502,9 +2502,9 @@ export class ItemPF extends ItemBasePF {
     if (!actorData) return sources;
     rollData ??= action.getRollData();
 
-    const describePart = (value, name, modifier, sort = 0) => {
+    const describePart = (value, name, modifier, sort = 0, id) => {
       if (value == 0) return;
-      sources.push({ value, name, modifier, sort });
+      sources.push({ value, name, modifier, sort, id });
     };
 
     const isManeuver = action.isCombatManeuver;
@@ -2545,9 +2545,9 @@ export class ItemPF extends ItemBasePF {
     const virtualEnh = action.enhancementBonus ?? (itemData.masterwork ? 1 : 0);
     if (!effectiveChanges.find((i) => i.type === "enh" && i.value > virtualEnh)) {
       if (Number.isFinite(action.enhancementBonus) && action.enhancementBonus !== 0) {
-        describePart(action.enhancementBonus, game.i18n.localize("PF1.EnhancementBonus"), "enh", -300);
+        describePart(action.enhancementBonus, game.i18n.localize("PF1.EnhancementBonus"), "enh", -300, "enhancement");
       } else if (itemData.masterwork) {
-        describePart(1, game.i18n.localize("PF1.Masterwork"), "enh", -300);
+        describePart(1, game.i18n.localize("PF1.Masterwork"), "enh", -300, "masterwork");
       }
     }
 
@@ -2637,59 +2637,3 @@ export class ItemPF extends ItemBasePF {
     return this.parentItem?.rootItem ?? this;
   }
 }
-
-/**
- * @typedef {object} ChatData
- * Data required to render an item's summary or chat card, including descriptions and properties/tags/labels
- * @property {string} description - The item's enriched description as appropriate for the current user
- * @property {string} identifiedDescription - The item's full enriched description when identified
- * @property {string} unidentifiedDescription - The item's enriched description when unidentified
- * @property {string} [actionDescription] - The enriched description of a specific action
- * @property {string[]} properties - Additional properties/labels for the item and the action
- */
-
-/**
- * @typedef {object} SharedActionData
- * A common data object used to store and share data between stages of an action's usage.
- * @property {Event | null} event - The event that triggered the action. Defaults to `null`.
- * @property {object} rollData - The singular rollData object used for all rolls in the action
- * @property {boolean} skipDialog - Whether the user-facing dialog should get skipped. Defaults to `false`.
- * @property {boolean} chatMessage - Whether a chat message should be created at the end of the action's usage. Defaults to `true`.
- * @property {ChatMessage} message - Chat message once it is created.
- * @property {string} dice - The base dice used for the action's attack rolls. Defaults to return value of `pf1.dice.D20RollPF.standardRoll`.
- * @property {boolean} fullAttack - Whether the action is a full attack. Defaults to `true`.
- * @property {string[]} attackBonus - Bonus values to be added to the attack roll formula
- * @property {string[]} damageBonus - Bonus values to be added to the damage roll formula
- * @property {ActionUseAttack[]} attacks - Array of attacks
- * @property {pf1.actionUse.ChatAttack[]} chatAttacks - Array of chat attacks for this action's use
- * @property {string} rollMode - The roll mode to be used for the creation of the chat message. Defaults to the `core.rollMode` setting.
- * @property {boolean} useMeasureTemplate - Whether to use a measure template
- * @property {object[] | null} conditionals - Conditionals
- * @property {object} conditionalPartsCommon - Common conditionals
- * @property {boolean} casterLevelCheck - Will caster level check be needed?
- * @property {boolean} concentrationCheck - Will concentration check be needed?
- * @property {object} scriptData - Return data from script calls
- * @property {ItemAction} action - The {@link ItemAction} this use is based on
- * @property {ItemPF} item - The {@link ItemPF} this use is based on
- * @property {object} chatData - Data to be passed to {@link ChatMessage.create}, excluding `content` rendered using {@link templateData} and {@link template}.
- * @property {string} [chatTemplate] - The template to be used for the creation of the chat message.
- * @property {MeasuredTemplateDocument} template - Template document.
- * @property {object} templateData - Data used to render the chat card, passed to {@link foundry.utils.renderTemplate}.
- * @property {Token[]} targets - Targeted tokens
- */
-
-/**
- * Additional options for (action) use.
- *
- * @typedef {object} UseOptions
- * @property {boolean} [primaryAttack] - Set primary attack state
- * @property {boolean} [clCheck] - Set caster level check state
- * @property {boolean} [measureTemplate] - Set measure template state
- * @property {boolean} [powerAttack] - Set power attack state
- * @property {"normal"|"2h"|"twohanded"|"oh"|"offhand"} [held] - Set held option (for power attack mode).
- * @property {number} [abilityMult] - Ability score damage multiplier
- * @property {string} [ammo] - Ammo item ID to use.
- * @property {boolean} [haste] - Enable Haste
- * @property {boolean} [manyshot] - Enable Manyshot
- * @property {boolean} [rapidShot] - Enable Rapid Shot
- */

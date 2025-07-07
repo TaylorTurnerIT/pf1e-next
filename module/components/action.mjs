@@ -1031,6 +1031,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         value: enh,
         type: "enh",
         formula: enh.toString(),
+        id: "enhancement",
       });
     }
 
@@ -1487,20 +1488,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           target: "attack",
           type: "enh",
           value: 1,
-          flavor: game.i18n.localize("PF1.EnhancementBonus"),
+          flavor: game.i18n.localize("PF1.Masterwork"),
         })
       );
     }
 
+    /** @type {SharedActionData} */
+    const shared = options.shared ?? {};
+
     // Add enhancement bonus to changes
-    if (this.enhancementBonus) {
+    const enh = shared.overrides?.enhancement ?? shared.config?.enhancement ?? this.enhancementBonus;
+    if (enh > 0) {
       changes.push(
         new pf1.components.ItemChange({
-          formula: this.enhancementBonus.toString(),
+          formula: `${enh}`,
           operator: "add",
           target: "attack",
           type: "enh",
-          value: this.enhancementBonus,
+          value: enh,
           flavor: game.i18n.localize("PF1.EnhancementBonus"),
         })
       );
@@ -1625,6 +1630,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     extraParts = [],
     conditionalParts = {},
     primaryAttack = true,
+    ...options
   } = {}) {
     const rollData = data ?? this.getRollData();
     /** @type {object} - Item "data" */
@@ -1682,15 +1688,19 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       // Gather changes
       changes = this.damageSources;
 
+      /** @type {SharedActionData} */
+      const shared = options.shared ?? {};
+
       // Add enhancement bonus to changes
-      if (this.enhancementBonus) {
+      const enh = shared.overrides?.enhancement ?? shared.config?.enhancement ?? this.enhancementBonus;
+      if (enh > 0) {
         changes.push(
           new pf1.components.ItemChange({
-            formula: this.enhancementBonus.toString(),
+            formula: `${enh}`,
             operator: "add",
             target: "damage",
             type: "enh",
-            value: this.enhancementBonus,
+            value: enh,
             flavor: game.i18n.localize("PF1.EnhancementBonus"),
           })
         );
@@ -1884,20 +1894,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
 
-    // Add subtargets depending on attacks
-    if (["attack", "damage"].includes(targetId)) {
-      // Add specific attacks
-      if (this.hasAttack) {
-        entry.choices["attack_0"] = `${game.i18n.localize("PF1.Attack")} 1`;
+    switch (targetId) {
+      // Add subtargets depending on attacks
+      case "attack":
+      case "damage": {
+        // Add specific attacks
+        if (this.hasAttack) {
+          entry.choices["attack_0"] = `${game.i18n.localize("PF1.Attack")} 1`;
 
-        const exAtk = this.extraAttacks;
-        if (exAtk?.manual?.length) {
-          exAtk.manual.forEach((part, index) => {
-            entry.choices[`attack_${index + 1}`] = part.name;
-          });
+          const exAtk = this.extraAttacks;
+          if (exAtk?.manual?.length) {
+            exAtk.manual.forEach((part, index) => {
+              entry.choices[`attack_${index + 1}`] = part.name;
+            });
+          }
+        } else {
+          delete entry.choices["rapidShotDamage"];
         }
-      } else {
-        delete entry.choices["rapidShotDamage"];
+        break;
       }
     }
 

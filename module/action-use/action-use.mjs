@@ -1,12 +1,6 @@
 import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
-// Documentation/type imports
-/** @typedef {import("@item/item-pf.mjs").SharedActionData} SharedActionData */
-/** @typedef {pf1.documents.item.ItemPF} ItemPF */
-/** @typedef {pf1.documents.actor.ActorPF} ActorPF */
-/** @typedef {pf1.components.ItemAction} ItemAction */
-
 /**
  * Error states for when an item does not meet the requirements for an attack.
  *
@@ -29,6 +23,7 @@ export class ActionUse {
    *
    * @type {ActorPF}
    */
+
   actor;
   /**
    * The actor this action use is based on.
@@ -43,12 +38,14 @@ export class ActionUse {
    * @type {ItemPF}
    */
   item;
+
   /**
    * The action this action use is based on.
    *
    * @type {ItemAction}
    */
   action;
+
   /**
    * The shared data object holding all relevant data for this action use.
    *
@@ -57,9 +54,9 @@ export class ActionUse {
   shared;
 
   /**
-   * @param {Partial<SharedActionData>} [shared={}] - The shared context for this action use
+   * @param {Partial<SharedActionData>} shared - The shared context for this action use
    */
-  constructor(shared = {}) {
+  constructor(shared) {
     Object.defineProperties(this, {
       shared: { value: shared },
       item: { value: shared.item },
@@ -68,11 +65,43 @@ export class ActionUse {
       token: { value: shared.token },
     });
 
-    // Init some shared data
-    this.shared.templateData = {
-      action: this.shared.action,
-      item: this.shared.item,
+    this._initialize();
+  }
+
+  /**
+   * Initial setup
+   *
+   * @internal
+   */
+  _initialize() {
+    // Baseline
+    const config = {
+      enhancement: this.action.enhancementBonus,
     };
+
+    // Overrides
+    const opts = this.shared.useOptions;
+    const overrides = {
+      enhancement: opts.enhancement,
+    };
+
+    Object.defineProperties(this.shared, {
+      config: {
+        value: Object.freeze(config),
+        enumerable: true,
+      },
+      overrides: {
+        value: overrides,
+        enumerable: true,
+      },
+      templateData: {
+        value: {
+          action: this.shared.action,
+          item: this.shared.item,
+        },
+        enumerable: true,
+      },
+    });
   }
 
   /**
@@ -987,16 +1016,16 @@ export class ActionUse {
     const rollData = this.shared.rollData;
 
     // Create chat template data
-    this.shared.templateData = {
-      ...this.shared.templateData,
+    foundry.utils.mergeObject(this.shared.templateData, {
       name: this.item.name,
       header: {
         image: this.action.img || this.item.img,
       },
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
       rollMode: this.shared.rollMode,
-      attacks: this.shared.chatAttacks.map((o) => o.finalize()),
-    };
+    });
+
+    this.shared.templateData.attacks = this.shared.chatAttacks.map((o) => o.finalize());
 
     const actor = this.item.actor,
       token = this.token ?? actor?.token;
@@ -1089,8 +1118,7 @@ export class ActionUse {
     // Parse template data
     const identified = Boolean(this.shared.rollData.item?.identified ?? true);
     const name = identified ? `${this.item.name} (${this.shared.action.name})` : this.item.getName(true);
-    this.shared.templateData = {
-      ...this.shared.templateData,
+    Object.assign(this.shared.templateData, {
       tokenUuid: token?.uuid,
       actionId: this.shared.action?.id,
       extraText,
@@ -1116,7 +1144,7 @@ export class ActionUse {
           save: pf1.config.savingThrows[this.shared.save],
         }),
       },
-    };
+    });
 
     // Add range info
     {
