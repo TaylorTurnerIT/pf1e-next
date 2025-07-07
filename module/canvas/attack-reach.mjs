@@ -591,23 +591,6 @@ export function addMessageListeners(html) {
 }
 
 /**
- * @deprecated
- * @param {JQuery<HTMLElement>} html
- */
-export function addReachListeners(html) {
-  foundry.utils.logCompatibilityWarning(
-    "pf1.canvas.attackReach.addReachListeners() is deprecated with no replacement.",
-    {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    }
-  );
-
-  html.on("pointerenter", ".card-range", _onPointerEnter);
-  html.on("pointerleave", ".card-range", _onPointerLeave);
-}
-
-/**
  * Handle display of reach when a chat card's reach element is hovered
  *
  * @param {PointerEvent} event - A `mouseEnter` event

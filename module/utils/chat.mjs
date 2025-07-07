@@ -380,6 +380,8 @@ export function addListeners(cm, html) {
   for (const elem of html.querySelectorAll("button[data-action], a[data-action]")) {
     elem.addEventListener("click", (event) => pf1.utils.chat.onButton(cm, event));
   }
+
+  pf1.canvas.attackReach.addMessageListeners(html);
 }
 
 /**

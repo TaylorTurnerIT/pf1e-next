@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.canvas.attackReach.addReachListeners()` has been removed with no deprecation.",
+  "type": "API",
+  "issue": ""
+}

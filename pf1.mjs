@@ -695,8 +695,8 @@ Hooks.on(
   }
 );
 
+// TODO: Swap to renderChatMessageHTML after v12 support is dropped
 Hooks.on("renderChatMessage", (cm, [html]) => pf1.utils.chat.addListeners(cm, html));
-Hooks.on("renderChatMessage", (_, html) => _canvas.attackReach.addReachListeners(html));
 
 Hooks.on("renderActorDirectory", (app, html) => {
   if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
