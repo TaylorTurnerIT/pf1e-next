@@ -552,6 +552,7 @@ export class ItemPhysicalPF extends ItemPF {
     return this.name;
   }
 
+  /** @inheritDoc */
   get showUnidentifiedData() {
     return !game.user.isGM && this.system.identified === false;
   }

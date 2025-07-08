@@ -128,6 +128,7 @@ export class ActorBasePF extends Actor {
    * @type {boolean}
    */
   get sharesVision() {
+    /** @type {{default: boolean, users: Record<string,boolean>}} */
     const visionFlag = this.getFlag("pf1", "visionSharing");
     if (!visionFlag) return false;
 
@@ -206,6 +207,7 @@ export class ActorBasePF extends Actor {
    * @returns {Set<string>} - Set of immunity IDs.
    */
   getConditionImmunities() {
+    /** @type {string[]} */
     const ci = this.system.traits?.ci?.total ?? [];
     const list = new Set([...ci]);
 
@@ -244,6 +246,7 @@ export class ActorBasePF extends Actor {
 
   /**
    * @abstract
+   * @returns {void}
    */
   expireActiveEffects() {}
 

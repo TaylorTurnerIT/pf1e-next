@@ -66,11 +66,19 @@ async function getImageData() {
 }
 
 /**
+ * @typedef {object} BaseImageFile
+ * @property {string} jsonPath - Language file i18n key path
+ * @property {string} jsonValue - Actual file path.
+ * @property {string} fileName - Image base file name
+ */
+
+/**
  * Merges additional files (e.g. help browser files) into language .json files
  *
  * @param {string} language - The language whose file is to be built
- * @param {Record<"info" | "warn" | "error", (any) => void>} [logger=console] - A logger to use, defaults to `console`
- * @param {{jsonPath: string, jsonValue: string, fileName: string }[]} [baseImageFiles] - A list of image files from the English documentation
+ * @param {object} [options]
+ * @param {Record<"info" | "warn" | "error", (any) => void>} [options.logger=console] - A logger to use, defaults to `console`
+ * @param {Array<BaseImageFile>} [options.baseImageFiles] - A list of image files from the English documentation
  * @returns {Promise<{language: string, content: Translation} | LanguageFileError>} - An array of objects containing their language and their file's content
  */
 export async function buildLanguageFile(language, { logger = console, baseImageFiles } = {}) {
@@ -81,6 +89,7 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
   const fileName = `${language}.json`;
 
   try {
+    /** @type {object} */
     const rawJson = await readJSON(normalizePath(path.join(langSource, fileName)));
 
     let helpFiles;

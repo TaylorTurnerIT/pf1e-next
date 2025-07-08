@@ -24,6 +24,13 @@ const manifest = JSON.parse(await fs.readFile("public/system.json"));
 const lang = JSON.parse(await fs.readFile("lang/en.json"));
 const i18nKeys = new Set(Object.keys(flattenObject(lang)));
 
+/**
+ * Scan a folder for files matching a glob pattern.
+ *
+ * @param {string} pattern - Glob pattern to match files
+ * @param {string} folder - Folder to scan
+ * @yields {string} - File paths matching the pattern
+ */
 async function* scan(pattern, folder = ".") {
   const glob = new Glob(pattern);
 
@@ -32,6 +39,12 @@ async function* scan(pattern, folder = ".") {
   }
 }
 
+/**
+ * Determine presence of i18n keys in a file.
+ *
+ * @param {string} file - Path to a file to inspect
+ * @returns {Set<string>|false} - Set of i18n keys found in the file or false if none found
+ */
 async function inspectFile(file) {
   const data = await fs.readFile(file, { encoding: "utf-8" });
 

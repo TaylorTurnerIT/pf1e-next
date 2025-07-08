@@ -11,6 +11,7 @@
     "@foundryvtt/foundryvtt-cli": "^1.0.3",
     "@guanghechen/rollup-plugin-copy": "^6.0.2",
     "@league-of-foundry-developers/foundry-vtt-types": "^9.280.1",
+    "@types/bun": "^1.2.17",
     "@types/js-yaml": "^4.0.9",
     "@types/showdown": "^2.0.6",
     "@types/yargs": "^17.0.33",

@@ -22,6 +22,9 @@ function startLanguageWatcher() {
   watcherJson = new Watcher("lang", /\.json$/i, { signal: ac.signal });
   watcherMD = new Watcher("help", /\.md$/i, { signal: ac.signal });
 
+  /**
+   * @param {string} language - Language ID
+   */
   const rebuildLanguage = async (language) => {
     const reloadedLanguage = await buildLanguageFile(language, { logger });
 
@@ -38,12 +41,13 @@ function startLanguageWatcher() {
   };
 
   // Debounce each language separately
+  /** @type {Record<string,(string) => void>} */
   const debouncedRebuild = {};
 
   const fileHandler = async (file) => {
     file = normalizePath(file);
 
-    /** @type {st1ring} */
+    /** @type {string} */
     let language;
     if (file.endsWith(".md")) {
       language = file.split(path.posix.sep)[1];
