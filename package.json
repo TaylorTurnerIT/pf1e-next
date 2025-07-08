@@ -64,7 +64,7 @@
     "format": "prettier --write --cache .",
     "format:check": "prettier --cache --check .",
     "link": "node ./tools/link.mjs",
-    "docs": "typedoc --plugin typedoc-plugin-missing-exports",
+    "docs": "typedoc",
     "patch": "node ./tools/release.mjs patch",
     "minor": "node ./tools/release.mjs minor",
     "major": "node ./tools/release.mjs major",
