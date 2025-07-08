@@ -6,6 +6,7 @@ form.application.pf1-v2.compendium-browser {
 
     display: flex;
     flex-flow: row nowrap;
+    gap: 0.5rem;
 
     max-height: 100%;
 
@@ -35,8 +36,7 @@ form.application.pf1-v2.compendium-browser {
 
     aside.sidebar {
       flex: 0 0 300px;
-      height: 100%;
-      padding: 0.7rem;
+
       border-right: var(--pf1-border-groove);
       font-size: var(--font-size-12);
 
@@ -203,6 +203,7 @@ form.application.pf1-v2.compendium-browser {
       // Fix for v13
       justify-content: flex-start;
       align-items: normal;
+      gap: 0.3rem;
 
       .top {
         flex: 0;
@@ -274,6 +275,15 @@ form.application.pf1-v2.compendium-browser {
           }
         }
       }
+    }
+
+    .scrollable {
+      --scroll-margin: 0; // Undo general Foundry styling
+    }
+
+    ol {
+      margin: 0; // Undo general system styling
+      padding: 0; // Undo general Foundry styling
     }
   }
 
