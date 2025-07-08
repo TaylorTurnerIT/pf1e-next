@@ -1,0 +1,53 @@
+{{#*inline "material"}}
+<div class="form-group material">
+  <label>{{localize label}}</label>
+  <div class="form-fields">
+    {{#if custom}}
+      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}">
+    {{else}}
+      <select name="{{value_ref}}">
+        {{selectOptions choices selected=value blank=(localize "PF1.None")}}
+      </select>
+    {{/if}}
+    <label class="checkbox">
+      <input type="checkbox" class="custom" name="{{custom_ref}}" {{checked custom}}>
+      {{localize "PF1.Custom"}}
+    </label>
+  </div>
+</div>
+{{/inline}}
+
+{{#*inline "addons"}}
+<div class="form-group stacked addons">
+  <h4 class="form-header">
+    {{#if label}}
+      {{localize label}}
+    {{else}}
+      {{localize "PF1.Materials.Addon"}}
+    {{/if}}
+  </h4>
+  <div class="form-group stacked material-addons">
+    {{#each choices.addons}}
+    <label class="checkbox">
+      <input type="checkbox" class="addon" value="{{key}}" name="{{../reference}}.{{key}}" {{checked (lookup @root.materialAddons key)}}>
+      {{name}}
+    </label>
+    {{/each}}
+  </div>
+</div>
+{{/inline}}
+
+<section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
+  {{!-- Base Material --}}
+  {{#if hasBase}}
+    {{> "material" label="PF1.Materials.Base" value_ref=materials.basic.normal.ref value=materials.basic.normal.value custom_ref=materials.basic.custom.ref custom=materials.basic.custom.value choices=choices.basics}}
+  {{/if}}
+  
+  {{!-- Chosen Material --}}
+  {{> "material" label="PF1.Materials.Normal" value_ref=materials.normal.normal.ref value=materials.normal.normal.value custom_ref=materials.normal.custom.ref custom=materials.normal.custom.value custom=normalCustom choices=choices.materials}}
+
+  {{!-- Material Addon --}}
+  {{#if choices.addons.length}}
+    {{> "addons" label="PF1.Materials.Addon" reference=materials.addons.ref}}
+  {{/if}}
+</section>

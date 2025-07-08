@@ -1,16 +1,34 @@
-<div class="form-group">
-  <label>{{localize label}}</label>
-  <div class="form-fields">
-    {{#if custom}}
-      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}">
-    {{else}}
-      <select name="{{value_ref}}">
-        {{selectOptions choices selected=value blank=(localize "PF1.None")}}
-      </select>
+<div class="form-group materials">
+  <label>{{localize "PF1.Materials.Label"}}</label>
+  <ul class="traits-list tag-list">
+    {{#if hasBase}}
+      {{!-- Base Material --}}
+      {{#if material.base.value.length}}
+        <li class="tag" data-tooltip="PF1.Materials.Base">
+          {{#if material.base.custom}}
+            {{material.base.value}}
+          {{else}}
+            {{localize (concat "PF1.Materials.Types." material.base.value)}}
+          {{/if}}
+        </li>
+      {{/if}}
     {{/if}}
-    <label class="checkbox">
-      <input type="checkbox" name="{{custom_ref}}" {{checked custom}}>
-      {{localize "PF1.Custom"}}
-    </label>
-  </div>
+
+    {{!-- Normal Material --}}
+    {{#if material.normal.value.length}}
+      <li class="tag" data-tooltip="{{#unless isAction}}PF1.Materials.Normal{{else}}PF1.Materials.NormalOverride{{/unless}}">
+        {{#if material.normal.custom}}
+          {{material.normal.value}}
+        {{else}}
+          {{localize (concat "PF1.Materials.Types." material.normal.value)}}
+        {{/if}}
+      </li>
+    {{/if}}
+
+    {{!-- Material Addon --}}
+    {{#each material.addon as |addon|}}
+      <li class="tag" data-tooltip="{{#unless isAction}}PF1.Materials.Addon{{else}}PF1.Materials.AddonOverride{{/unless}}">{{localize (concat "PF1.Materials.Types." addon)}}</li>
+    {{/each}}
+  </ul>
+  <a class="material-selector" data-for="{{reference}}" data-tooltip="PF1.Application.MaterialSelector.Label"><i class="fa-solid fa-edit" inert></i></a>
 </div>

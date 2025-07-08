@@ -93,70 +93,87 @@ export class Material extends RegistryEntry {
   /**
    * Check if a given material is okay to be added to our materials list
    *
-   * @param {ItemPF} item - Whether we're checking weapons or equipment
-   * @returns {boolean} - Whether the material is allowed for the given item
+   * @param {ItemPF|ItemAction} source - Whether we're checking weapons, equipment, or actions
+   * @param {string} altBaseMaterial - An alternative base material to check against
+   * @param {string} altNormalMaterial - An alternative normal material to check against
+   * @returns {boolean} - Whether the material is allowed for the given item or action
    */
-  isAllowed(item) {
+  isAllowed(source, altBaseMaterial = null, altNormalMaterial = null) {
     // Let's end this early if we can never be allowed
     if (this.basic) return false;
+    const isAction = source instanceof pf1.components.ItemAction;
+    const item = isAction ? source.item : source;
     const type = item.type,
       subtype = item.system.subType,
       baseMaterial = item.baseMaterial;
     let result = false;
 
-    if (this.baseMaterial.length && baseMaterial && !this.baseMaterial.includes(baseMaterial)) {
+    if (this.baseMaterial.length && altBaseMaterial && !this.baseMaterial.includes(altBaseMaterial)) {
+      return result;
+    } else if (
+      this.baseMaterial.length &&
+      !altBaseMaterial &&
+      baseMaterial &&
+      !this.baseMaterial.includes(baseMaterial)
+    ) {
       return result;
     }
 
-    // Check whether the material is allowed for the given item
-    switch (type) {
-      case "spell": {
-        result = true;
-        break;
-      }
-      case "weapon":
-      case "attack": {
-        const weaponCategory = type === "weapon" ? item.system.weaponSubtype : item.system.weapon?.type || "all";
+    // If source is an action, check that first
+    if (isAction) {
+      result =
+        this.allowed.lightBlade || this.allowed.oneHandBlade || this.allowed.twoHandBlade || this.allowed.rangedWeapon;
+    } else {
+      // Check whether the material is allowed for the given item
+      switch (type) {
+        case "spell": {
+          result = true;
+          break;
+        }
+        case "weapon":
+        case "attack": {
+          const weaponCategory = type === "weapon" ? item.system.weaponSubtype : item.system.weapon?.type || "all";
 
-        switch (weaponCategory) {
-          case "light":
-            result = this.allowed.lightBlade;
-            break;
-          case "1h":
-            result = this.allowed.oneHandBlade;
-            break;
-          case "2h":
-            result = this.allowed.twoHandBlade;
-            break;
-          case "ranged":
-            result = this.allowed.rangedWeapon;
-            break;
-          case "all": // We're prepping an Attack and don't care (don't have the info anyways)
-            result =
-              this.allowed.lightBlade ||
-              this.allowed.oneHandBlade ||
-              this.allowed.twoHandBlade ||
-              this.allowed.rangedWeapon; // Essentially, filter out any that are armor-only.
-            break;
-          default:
-            // Shouldn't find this
-            return false;
+          switch (weaponCategory) {
+            case "light":
+              result = this.allowed.lightBlade;
+              break;
+            case "1h":
+              result = this.allowed.oneHandBlade;
+              break;
+            case "2h":
+              result = this.allowed.twoHandBlade;
+              break;
+            case "ranged":
+              result = this.allowed.rangedWeapon;
+              break;
+            case "all": // We're prepping an Attack and don't care (don't have the info anyways)
+              result =
+                this.allowed.lightBlade ||
+                this.allowed.oneHandBlade ||
+                this.allowed.twoHandBlade ||
+                this.allowed.rangedWeapon; // Essentially, filter out any that are armor-only.
+              break;
+            default:
+              // Shouldn't find this
+              return false;
+          }
+          break;
         }
-        break;
-      }
-      case "equipment": {
-        if (subtype === "shield" && item.system.equipmentSubtype === "other") {
-          result = this.allowed.buckler;
-        } else {
-          result = this.allowed[item.system.equipmentSubtype];
+        case "equipment": {
+          if (subtype === "shield" && item.system.equipmentSubtype === "other") {
+            result = this.allowed.buckler;
+          } else {
+            result = this.allowed[item.system.equipmentSubtype];
+          }
+          break;
         }
-        break;
       }
     }
 
     if (result && this.addon) {
       // If we're an addon, we need to check if the addon is valid for the item
-      return this.isValidAddon(item) ?? false;
+      return this.isValidAddon(altNormalMaterial ?? source.normalMaterial) ?? false;
     }
     return result; // Finally made it through the gauntlet!
   }
@@ -164,13 +181,12 @@ export class Material extends RegistryEntry {
   /**
    * Check if a given addon material is valid for the chosen material
    *
-   * @param {ItemPF|Material|string} material - Item, material, or material ID for which to test if this addon is valid.
+   * @param {Material|string} material - Material or material ID for which to test if this addon is valid.
    * @returns {boolean|null} - Null if the provided parameter is invalid, boolean otherwise.
    */
   isValidAddon(material) {
     // Convert item and material IDs to actual material
-    if (material instanceof Item) material = pf1.registry.materials.get(material.normalMaterial);
-    else if (typeof material === "string") material = pf1.registry.materials.get(material);
+    if (typeof material === "string") material = pf1.registry.materials.get(material);
 
     if (!(material instanceof Material)) {
       if (this.intrinsic) return true;
@@ -488,6 +504,7 @@ export class Materials extends Registry {
         lightBlade: false,
         oneHandBlade: false,
         twoHandBlade: false,
+        rangedWeapon: false,
         buckler: false,
         towerShield: false,
       },

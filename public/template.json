@@ -900,6 +900,19 @@
       "hasAttack": {
         "proficient": false,
         "held": "1h"
+      },
+      "materials": {
+        "material": {
+          "base": {
+            "value": "",
+            "custom": false
+          },
+          "normal": {
+            "value": "",
+            "custom": false
+          },
+          "addon": []
+        }
       }
     },
     "buff": {
@@ -1043,7 +1056,7 @@
       "abundant": false
     },
     "spell": {
-      "templates": ["description", "action", "links", "flags", "scriptCalls"],
+      "templates": ["description", "action", "links", "flags", "scriptCalls", "materials"],
       "learnedAt": {
         "class": {},
         "domain": {},
@@ -1101,24 +1114,14 @@
         "scriptCalls",
         "enhancable",
         "hasAttack",
-        "ammo"
+        "ammo",
+        "materials"
       ],
       "subType": "simple",
       "weaponSubtype": "light",
       "hands": 1,
       "baseTypes": [],
       "weaponGroups": [],
-      "material": {
-        "base": {
-          "value": "",
-          "custom": false
-        },
-        "normal": {
-          "value": "",
-          "custom": false
-        },
-        "addon": []
-      },
       "properties": {},
       "showInQuickbar": true
     },
@@ -1133,7 +1136,8 @@
         "scriptCalls",
         "enhancable",
         "hasAttack",
-        "ammo"
+        "ammo",
+        "materials"
       ],
       "subType": "",
       "baseTypes": [],

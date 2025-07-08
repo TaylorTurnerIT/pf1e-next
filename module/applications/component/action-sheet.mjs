@@ -214,15 +214,6 @@ export class ItemActionSheet extends FormApplication {
       }
     }
 
-    // Add materials and addons
-    context.materialCategories = this._prepareMaterialsAndAddons();
-
-    context.materialAddons =
-      this.action.addonMaterial.reduce((obj, v) => {
-        obj[v] = true;
-        return obj;
-      }, {}) ?? {};
-
     context.isRanged = action.isRanged;
     context.isPureRanged = context.isRanged && action.actionType !== "twak";
 
@@ -295,30 +286,6 @@ export class ItemActionSheet extends FormApplication {
     return context;
   }
 
-  _prepareMaterialsAndAddons() {
-    const materialList = {};
-    const addonList = [];
-    pf1.utils.naturalSort([...pf1.registry.materials], "name").forEach((material) => {
-      if (
-        material.allowed.lightBlade ||
-        material.allowed.oneHandBlade ||
-        material.allowed.twoHandBlade ||
-        material.allowed.rangedWeapon
-      ) {
-        if (!material.addon && !material.basic) {
-          materialList[material.id] = material.name;
-        } else if (material.addon && material.isValidAddon(this.action.normalMaterial)) {
-          addonList.push({ key: material.id, name: material.name });
-        }
-      }
-    });
-
-    return {
-      materials: materialList,
-      addons: addonList,
-    };
-  }
-
   _prepareAlignments(alignments = {}) {
     const alignmentChoices = {};
 
@@ -386,6 +353,30 @@ export class ItemActionSheet extends FormApplication {
         item.indeterminate = true;
       }
     });
+
+    // Handle Material Selector
+    html.find(".material-selector").on("click", this._onMaterialSelector.bind(this));
+  }
+
+  _onMaterialSelector(event) {
+    event.preventDefault();
+
+    const a = event.currentTarget;
+    const material = this.action.toObject().material;
+    const options = {
+      name: a.dataset.for,
+      normalMaterial: material?.normal,
+      addonMaterials: new Set(material?.addon || []),
+      document: this.action,
+    };
+
+    let app = Object.values(this.item.apps).find(
+      (o) => o instanceof pf1.applications.MaterialSelector && o.name === options.name && o.document === this.action
+    );
+
+    app ??= new pf1.applications.MaterialSelector(options);
+
+    app.render({ force: true, focus: true });
   }
 
   _onDragStart(event) {

@@ -50,7 +50,6 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
   "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
   "systems/pf1/templates/items/parts/item-links.hbs",
-  "systems/pf1/templates/items/parts/item-materials-addon.hbs",
   "systems/pf1/templates/items/parts/item-materials.hbs",
   "systems/pf1/templates/items/parts/item-name.hbs",
   "systems/pf1/templates/items/parts/item-notes.hbs",

@@ -328,14 +328,11 @@
 {{! Materials & Other Damage Modifiers }}
 <h3 class="form-header">{{localize "PF1.DamageModifiers"}}</h3>
 
-{{!-- Chosen Material --}}
-{{> "systems/pf1/templates/items/parts/item-materials.hbs" label="PF1.Materials.NormalOverride" value_ref="material.normal.value" value=data.material.normal.value custom_ref="material.normal.custom" custom=data.material.normal.custom choices=materialCategories.materials}}
-
-{{!-- Material Addon --}}
-{{> "systems/pf1/templates/items/parts/item-materials-addon.hbs" reference="material.addon" label="PF1.Materials.AddonOverride"}}
+{{!-- Material Info and Selector --}}
+{{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="material" material=data.material hasBase=false}}
 
 {{!-- Alignment Types --}}
-{{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="alignments" value=data.alignments label="PF1.AttackAlignmentOverride" isAction=true}}
+{{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="alignments" value=data.alignments isAction=true}}
 {{/if}}
 
 {{!-- Saving Throw --}}

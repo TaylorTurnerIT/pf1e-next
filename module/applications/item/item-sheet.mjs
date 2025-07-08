@@ -543,8 +543,6 @@ export class ItemSheetPF extends ItemSheet {
 
     // Prepare attack-specific stuff
     if (isAttack) {
-      context.materialCategories = this._prepareMaterialsAndAddons(item);
-
       context.alignmentTypes = this._prepareAlignments(system.alignments);
     }
 
@@ -601,8 +599,6 @@ export class ItemSheetPF extends ItemSheet {
     }
 
     if (isWeapon) {
-      context.materialCategories = this._prepareMaterialsAndAddons(item);
-
       context.alignmentTypes = this._prepareAlignments(system.alignments);
     }
 
@@ -628,12 +624,7 @@ export class ItemSheetPF extends ItemSheet {
       context.hasMultipleSlots = item.hasSlots;
 
       context.hasSubCategory = ["armor", "shield"].includes(subType);
-
-      // Prepare materials where they're needed.
-      if (["armor", "shield"].includes(item.subType)) {
-        context.isArmorOrShield = true;
-        context.materialCategories = this._prepareMaterialsAndAddons(item);
-      }
+      context.isArmorOrShield = ["armor", "shield"].includes(item.subType);
 
       // Can be held in different ways
       context.variableHands = ["wondrous", "other"].includes(item.subType);
@@ -693,9 +684,6 @@ export class ItemSheetPF extends ItemSheet {
           c.divineFocus = false;
         }
       }
-
-      // Material for spells to emulate
-      context.materialCategories = this._prepareMaterialsAndAddons(item);
 
       context.alignmentTypes = this._prepareAlignments(system.alignments);
     }
@@ -967,34 +955,6 @@ export class ItemSheetPF extends ItemSheet {
         datestamp: Date.parse(source.date || registry.date),
       };
     });
-  }
-
-  _prepareMaterialsAndAddons(item) {
-    const materialList = {};
-    const addonList = [];
-    const basicList = {};
-
-    for (const material of pf1.utils.naturalSort([...pf1.registry.materials], "name")) {
-      if (material.basic) {
-        // Filter basic materials
-        basicList[material.id] = material.name;
-      } else {
-        const isAllowed = material.isAllowed(item);
-        if (!isAllowed) continue;
-
-        if (!material.addon) {
-          materialList[material.id] = material.name;
-        } else {
-          addonList.push({ key: material.id, name: material.name });
-        }
-      }
-    }
-
-    return {
-      materials: materialList,
-      addons: addonList,
-      basics: basicList,
-    };
   }
 
   _prepareAlignments(alignments) {
@@ -1533,6 +1493,9 @@ export class ItemSheetPF extends ItemSheet {
       jq.find("button[name='create-spellbook']").click(this._createSpellbook.bind(this));
     }
 
+    // Open the Material Editor
+    jq.find(".material-selector")?.on("click", this._onMaterialSelector.bind(this));
+
     // Listen to field entries
     jq.find(".item-selector").click(this._onItemSelector.bind(this));
 
@@ -1568,6 +1531,32 @@ export class ItemSheetPF extends ItemSheet {
     /* -------------------------------------------- */
 
     jq.find(".script-calls .item-list[data-category]").on("drop", this._onScriptCallDrop.bind(this));
+  }
+
+  _onMaterialSelector(event) {
+    event.preventDefault();
+
+    const a = event.currentTarget;
+    const options = {
+      name: a.dataset.for,
+      document: this.item,
+    };
+
+    //const isEquipment = this.item.type === "equipment";
+    const itemData = this.item.toObject();
+    const material = foundry.utils.getProperty(itemData, options.name);
+    //const material = isEquipment ? itemData.armor?.material : itemData.material;
+    options.baseMaterial = material?.base;
+    options.normalMaterial = material?.normal;
+    options.addonMaterials = new Set(material?.addon);
+
+    let app = Object.values(this.item.apps).find(
+      (o) => o instanceof pf1.applications.MaterialSelector && o.name === options.name && o.document === this.item
+    );
+
+    app ??= new pf1.applications.MaterialSelector(options);
+
+    app.render({ force: true, focus: true });
   }
 
   _onSpanTextInput(event, callback = null) {

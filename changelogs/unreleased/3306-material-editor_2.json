@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `Material.isValidAddon()` no longer accepts an `Item` document to be passed in. Instead, it takes a `Material` or a material ID only.",
+  "type": "API",
+  "issue": "3306"
+}

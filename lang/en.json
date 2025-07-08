@@ -2835,6 +2835,11 @@
         "UnownedActors": "Other",
         "NoUnownedActors": "You do not have permission to see any actors.",
         "MinimumPermissionLevel": "Minimum required permission level is Limited."
+      },
+      "MaterialSelector": {
+        "Label": "Material Selector",
+        "Title": "Materials: {item}",
+        "TitleOverride": "Material Overrides: {item} ({action})"
       }
     },
 

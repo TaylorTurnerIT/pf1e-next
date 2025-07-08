@@ -217,6 +217,12 @@
           <input type="checkbox" name="system.nonlethal" {{checked system.nonlethal}}> {{localize "PF1.Nonlethal"}}
         </label>
       </div>
+      
+      {{!-- Equipment Materials --}}
+      {{#if (or (eq item.subType "armor") (eq item.subType "shield"))}}
+        {{!-- Material Info and Selector --}}
+        {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.armor.material" material=system.armor.material hasBase=true}}
+      {{/if}}
 
       <h3 class="form-header">{{localize "PF1.Misc"}}</h3>
 
@@ -227,18 +233,6 @@
       </div>
 
       {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
-
-      {{!-- Equipment Materials --}}
-      {{#if (or (eq item.subType "armor") (eq item.subType "shield"))}}
-        <h3 class="form-header">{{localize "PF1.Materials.Label"}}</h3>
-        {{!-- Base Material --}}
-        {{> "systems/pf1/templates/items/parts/item-materials.hbs" label="PF1.Materials.Base" value_ref="system.armor.material.base.value" value=system.armor.material.base.value custom_ref="system.armor.material.base.custom" custom=system.armor.material.base.custom choices=materialCategories.basics}}
-
-        {{!-- Chosen Material --}}
-        {{> "systems/pf1/templates/items/parts/item-materials.hbs" label="PF1.Materials.Normal" value_ref="system.armor.material.normal.value" value=system.armor.material.normal.value custom_ref="system.armor.material.normal.custom" custom=system.armor.material.normal.custom choices=materialCategories.materials}}
-
-        {{> "systems/pf1/templates/items/parts/item-materials-addon.hbs" reference="system.armor.material.addon"}}
-      {{/if}}
 
       {{!-- Proficiencies --}}
       {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}

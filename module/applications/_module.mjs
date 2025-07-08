@@ -45,6 +45,8 @@ export { HTMLEditor } from "./html-editor.mjs";
 
 export { ApplyDamage } from "./apply-damage.mjs";
 
+export { MaterialSelector } from "./material-selector.mjs";
+
 /**
  * {@link CompendiumBrowser}s for the various compendiums.
  *
