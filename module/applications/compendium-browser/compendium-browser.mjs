@@ -232,6 +232,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     result.system = foundry.utils.mergeObject(game.model[this.documentName][entry.type], result.system, {
       inplace: false,
     });
+
+    // Apply datamodel if it exists to get default values when missing
+    const modelCls = CONFIG[this.documentName].dataModels[entry.type];
+    if (modelCls) result.system = new modelCls(foundry.utils.deepClone(result.system));
+
     // Add `pack` related fields to allow filtering by pack and label display
     result.__pack = pack.collection;
     result.__packLabel = pack.metadata.label;
