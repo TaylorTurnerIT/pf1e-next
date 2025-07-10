@@ -168,6 +168,22 @@ Hooks.once("init", function () {
   CONFIG.Dice.rolls.push(dice.D20RollPF);
   CONFIG.Dice.rolls.push(dice.DamageRoll);
 
+  /**
+   * Add custom resolver for Take X
+   * Requires upstream features to function right:
+   * - https://github.com/foundryvtt/foundryvtt/issues/13174
+   * - https://github.com/foundryvtt/foundryvtt/issues/13175
+   * - https://github.com/foundryvtt/foundryvtt/issues/13176
+   * - https://github.com/foundryvtt/foundryvtt/issues/13177
+   */
+  /*
+  CONFIG.Dice.fulfillment.methods.takeX = {
+    icon: '<i class="fa-solid fa-dice-d20"></i>',
+    interactive: false,
+    handler: (term) => result, // Requires access to the entire roll [core#13176]
+  };
+  */
+
   // Replace core terms to provide custom functionality
   CONFIG.Dice.termTypes.FunctionTerm = pf1.dice.terms.FunctionTermPF;
   CONFIG.Dice.termTypes.StringTerm = pf1.dice.terms.StringTermPF;

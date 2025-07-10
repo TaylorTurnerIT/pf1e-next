@@ -53,6 +53,15 @@ export class ChatAttack {
     this.targets = targets;
   }
 
+  /**
+   * Relevant method from `CONFIG.Dice.fulfillment.methods`
+   *
+   * @type {object|undefined}
+   */
+  get rollMethod() {
+    return CONFIG.Dice.fulfillment.methods[this.attack.d20?.method];
+  }
+
   /** @type {Actor} */
   get actor() {
     return this.action?.actor;

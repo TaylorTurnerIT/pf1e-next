@@ -78,7 +78,8 @@ export class D20RollPF extends RollPF {
         active: true,
       },
     ];
-    die.method = "manual"; // Spoof resolver for consistency
+
+    die.method = "takeX"; // add custom resolver, takeX doesn't exist for now
     die.evaluated = true;
 
     // Record spoofed term
@@ -266,7 +267,11 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isStatic() {
-    return Number.isFinite(this.options.staticRoll) || this.d20.method === "manual";
+    return this.d20.method === "takeX" || Number.isFinite(this.options.staticRoll);
+  }
+
+  get isManual() {
+    return this.d20.method === "manual";
   }
 
   /**
@@ -276,6 +281,11 @@ export class D20RollPF extends RollPF {
    */
   get isNonRoll() {
     return this.d20.constructor.name !== "Die" && this.options.check === false;
+  }
+
+  get isAbnormal() {
+    if (this.isNonRoll) return false; // Technically abnormal but not override
+    return this.isStatic || !this.isNormal;
   }
 
   /**
@@ -476,12 +486,11 @@ export class D20RollPF extends RollPF {
       natural: this.natural,
       options: this.options,
       isStatic: this.isStatic,
+      isManual: this.isManual,
+      method: CONFIG.Dice.fulfillment.methods[this.d20.method],
       isNormal: this.isNormal,
       isNonRoll: this.isNonRoll,
-      get isAbnormal() {
-        if (this.isNonRoll) return false; // Technically abnormal but not override
-        return this.isStatic || !this.isNormal;
-      },
+      isAbnormal: this.isAbnormal,
       get abnormalTooltip() {
         if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.d20 });
         else if (this.isAbnormal) return "PF1.CustomRollDesc";

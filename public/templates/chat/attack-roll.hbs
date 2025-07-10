@@ -50,16 +50,22 @@
         <tr>
           <th class="attack-flavor" {{#if atk.hasCritConfirm}}colspan="4"{{else}}colspan="2"{{/if}}>
             {{atk.attack.flavor}}
-            {{#if atk.rollData.d20}}
-            <i class="fa-solid fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
-            {{else if atk.attack.isStatic}}
-            {{#with atk.method}}
-              {{#if icon}}
-              <span class="part-method" data-tooltip="{{label}}" aria-label="{{localize label}}">
-                {{{icon}}}
-              </span>
-              {{/if}}
-            {{/with}}
+
+            {{#if atk.attack.isStatic}}
+              {{! Take X }}
+              <i class="fa-solid fa-dice-d20" data-tooltip="{{localize "PF1.TakeX" number=atk.attack.natural}}" aria-label="{{localize "PF1.TakeX" number=atk.natural}}"></i>
+            {{else if atk.attack.isAbnormal}}
+              {{! Something Weird }}
+              <i class="fa-solid fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
+            {{else}}
+              {{! Other Resolvers }}
+              {{#with atk.rollMethod}}
+                {{#if (and icon interactive)}}
+                <span class="method" data-tooltip="{{label}}" aria-label="{{localize label}}">
+                  {{{icon}}}
+                </span>
+                {{/if}}
+              {{/with}}
             {{/if}}
           </th>
         </tr>

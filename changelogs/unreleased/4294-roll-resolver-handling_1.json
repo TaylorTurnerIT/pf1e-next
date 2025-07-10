@@ -1,0 +1,5 @@
+{
+  "message": "Manual roll resolver no longer marks rolls as Take X. It is instead separately identified.",
+  "type": "Bug Fixes",
+  "issue": "4294"
+}
