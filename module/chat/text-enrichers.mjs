@@ -982,10 +982,19 @@ export const enrichers = [
       a.dataset.command = command.toLowerCase();
       a.dataset.formula = formula;
 
+      if (a.dataset.nonlethal) {
+        // Nonlethal damage does not work against wound points directly
+        delete a.dataset.wounds;
+      }
+
       a.append(
         game.i18n.format(`PF1.EnrichedText.Health.${command}`, {
           value: label || formula,
-          NL: a.dataset.nonlethal ? game.i18n.localize("PF1.EnrichedText.Health.NL") : "",
+          mod: a.dataset.nonlethal
+            ? game.i18n.localize("PF1.EnrichedText.Health.NL")
+            : a.dataset.wounds
+              ? game.i18n.localize("PF1.EnrichedText.Health.Wounds")
+              : "",
         })
       );
 
@@ -993,8 +1002,6 @@ export const enrichers = [
 
       if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
       else setIcon(a, "fa-solid fa-heart-crack");
-
-      // TODO: Make wound damage better
 
       return a;
     },

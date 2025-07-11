@@ -142,7 +142,7 @@ The key is damage formula instead.
 #### Special Options
 
 - `nonlethal` - Adds nonlethal damage.
-- `wounds` - Causes damage to wounds. Without this damage is applied to vigor.
+- `wounds` - Causes damage to wounds. Without this damage is applied to vigor. Does not work with `nonlethal`.
 - `card` - Generates a card for use instead of applying directly. No targeting is required.
 
 ### `@Draw`
@@ -178,7 +178,7 @@ The key is heal formula instead.
 
 - `nonlethal` - Heals nonlethal damage.
 - `dual` - Heals both normal health and nonlethal.
-- `wounds` - Heal wounds. Without this heals vigor.
+- `wounds` - Heal wounds. Without this heals vigor. Does not work with `nonlethal`.
 - `card` - Generates a card for use instead of applying directly. No targeting is required.
 
 ### `@Save`
