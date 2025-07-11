@@ -119,6 +119,9 @@ export class ChatAttack {
     rollData.ablMult = rollData.action.ability.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
   }
 
+  /**
+   * Convert effect notes array into enriched HTML
+   */
   async setEffectNotesHTML() {
     if (this.effectNotes.length === 0) {
       this.effectNotesHTML = "";
@@ -320,8 +323,6 @@ export class ChatAttack {
       }
       this.effectNotes.push({ text: label });
     }
-
-    await this.setEffectNotesHTML();
   }
 
   _createInlineRoll(roll, d20 = false, critical = false) {

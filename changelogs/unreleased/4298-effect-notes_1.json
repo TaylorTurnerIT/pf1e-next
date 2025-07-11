@@ -1,0 +1,5 @@
+{
+  "message": "Effect note enriching delayed until chat message creation, allowing action use hooks to be used to add more of them.",
+  "type": "API",
+  "issue": "4298"
+}

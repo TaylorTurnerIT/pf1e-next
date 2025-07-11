@@ -871,12 +871,26 @@ export class ActionUse {
 
   /**
    * Add effect notes for each individual attack.
+   *
+   * @returns {Promise<void>}
    */
   async addEffectNotes() {
     const promises = this.shared.chatAttacks
       .filter((attack) => attack.type !== "manyshot")
       .map((attack) => attack.addEffectNotes({ rollData: this.shared.rollData }));
-    await Promise.all(promises);
+
+    return Promise.all(promises);
+  }
+
+  /**
+   * Enrich effect notes.
+   *
+   * @returns {Promise<void>}
+   */
+  async enrichEffectNotes() {
+    const promises = this.shared.chatAttacks.map((attack) => attack.setEffectNotesHTML());
+
+    return Promise.all(promises);
   }
 
   /**
@@ -1046,6 +1060,9 @@ export class ActionUse {
     // Get extra text
     const properties = [];
     const extraText = await this.enrichNotes(this.shared.templateData.footnotes, "PF1.Footnotes", "footnotes");
+
+    // Enrich effect notes
+    await this.enrichEffectNotes();
 
     const itemChatData = await this.item.getChatData({
       actionId: this.shared.action.id,
