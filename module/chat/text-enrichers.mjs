@@ -531,36 +531,40 @@ export async function onHealth(event, target) {
   const speakerData = getSpeakerData(target, message);
 
   const targetRollData = vars === "target";
-  let rollData = targetRollData ? null : getRollData(message);
+  const rollData = getRollData(message);
 
   const isHeal = command === "heal";
 
   // Generate card
-  if (card && actors.size == 0) {
-    // TODO: Make card flavor better
-    pf1.chat.command(command, formula, undefined, { rollData, speaker: speakerData });
+  if (card) {
+    // For speaker
+    if (actors.size == 0) {
+      // TODO: Make card flavor better
+      pf1.chat.command(command, formula, undefined, {
+        rollData,
+        speaker: speakerData,
+      });
+      return;
+    }
+    // For selected actors
+    else {
+      for (const actor of actors) {
+        // Roll card
+        const tname = actor.token?.name ?? actor.name;
+        pf1.chat.command(command, formula, game.i18n.format("PF1.EnrichedText.Subject", { name: tname }), {
+          rollData: targetRollData ? actor.getRollData() : rollData,
+          speaker: speakerData,
+        });
+      }
+    }
     return;
   }
 
   // Apply directly
-  for (const actor of actors) {
-    if (targetRollData) rollData = actor.getRollData();
-    // Roll card
-    if (card) {
-      const tname = actor.token?.name ?? actor.name;
-      pf1.chat.command(command, formula, game.i18n.format("PF1.EnrichedText.Subject", { name: tname }), {
-        rollData,
-        speaker: speakerData,
-      });
-    }
-    // Apply directly
-    else {
-      const roll = await RollPF.safeRoll(formula, rollData);
-      let value = roll.total;
-      if (isHeal) value = -value;
-      actor.applyDamage(value, { ...options, event, element: target });
-    }
-  }
+  const roll = await RollPF.safeRoll(formula, rollData);
+  let value = roll.total;
+  if (isHeal) value = -value;
+  pf1.documents.actor.ActorPF.applyDamage(value, { ...options, event, element: target });
 }
 
 /**
