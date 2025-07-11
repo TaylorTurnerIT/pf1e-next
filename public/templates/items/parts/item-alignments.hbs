@@ -8,7 +8,7 @@
     {{#with alignmentTypes}}
       {{#each choices as |label choice|}}
       <label class="checkbox"
-        {{#if @root.isAction}}
+        {{#if ../../isAction}}
         data-tooltip=
           {{#if (ne (lookup ../values choice) null)}}
             "PF1.DamageAlignment.Override"
@@ -16,8 +16,8 @@
             "PF1.DamageAlignment.Inherit"
           {{/if}}
         {{/if}}>
-        <input type="checkbox" class="alignmentCheckbox{{#if @root.isAction}} actionCheckbox{{/if}}"
-          data-type="{{choice}}" name="{{@root.reference}}.{{choice}}" {{checked (eq (lookup ../values choice) true)}}>
+        <input type="checkbox" class="alignmentCheckbox{{#if ../../isAction}} actionCheckbox{{/if}}"
+          data-type="{{choice}}" name="{{../../reference}}.{{choice}}" {{checked (eq (lookup ../values choice) true)}}>
         {{label}}
       </label>
       {{/each}}
