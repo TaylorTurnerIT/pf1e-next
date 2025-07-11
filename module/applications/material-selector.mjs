@@ -1,6 +1,6 @@
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
-const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * A specialized form used to select material types.
@@ -12,7 +12,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @property {string} sourceInfo - The source information for the material selector.
  * @property {boolean} hasBase - Whether the material selector has a base material.
  */
-export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
+export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -129,6 +129,15 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /* -------------------------------------------- */
 
   /**
+   * The Document instance associated with the application
+   *
+   * @type {ClientDocument}
+   */
+  get document() {
+    return this.options.document;
+  }
+
+  /**
    * Return the target attribute
    *
    * @type {string}
@@ -181,14 +190,17 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return info;
   }
 
-  get isEditable() {
-    // Technically wrong, but should be fine.
-    return true;
+  /** @inheritDoc */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    this.document.apps[this.id] = this;
   }
 
-  get isVisible() {
-    // Technically wrong, but should be fine.
-    return true;
+  /* -------------------------------------------- */
+
+  /** @override */
+  _onClose(_options) {
+    delete this.document.apps[this.id];
   }
 
   /* -------------------------------------------- */
