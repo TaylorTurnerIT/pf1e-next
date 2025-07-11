@@ -47,6 +47,15 @@
     </ul>
     {{/if}}
 
+    {{#if labels.properties.length}}
+    <ul class="property-list weapon-groups">
+      <h5>{{localize "PF1.Properties"}}</h5>
+        {{#each labels.properties}}
+        <li class="property">{{this}}</li>
+        {{/each}}
+    </ul>
+    {{/if}}
+
     {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
   </section>
 
@@ -145,16 +154,25 @@
           <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
         </label>
 
-        {{#if @root.showIdentifiedData}}
         <label class="checkbox artifact">
           <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
         </label>
-        {{/if}}
         {{/unless}}
       </div>
       
       {{!-- Material Info and Selector --}}
       {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+
+      {{!-- Weapon Properties --}}
+      <h3 class="form-header">{{localize "PF1.WeaponProperties"}}</h3>
+      <div class="form-group stacked weapon-properties">
+        {{#each config.weaponProperties as |name prop|}}
+        <label class="checkbox">
+          <input type="checkbox" name="system.properties.{{ prop }}" {{checked (lookup @root.system.properties prop)}}>
+          {{ name }}
+        </label>
+        {{/each}}
+      </div>
 
       {{!-- Alignment Types --}}
       {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}

@@ -1,0 +1,5 @@
+{
+  "message": "Attacks can now have weapon properties, such as blocking, monk, etc.",
+  "type": "Changelog",
+  "issue": "1873"
+}

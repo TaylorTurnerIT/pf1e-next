@@ -157,6 +157,12 @@ export class ItemAttackPF extends ItemPF {
       const cat = pf1.config.weaponTypes[wcat];
       labels.weapon.category = cat?._label;
       labels.weapon.type = cat?.[wtype];
+
+      labels.properties = [
+        ...Object.entries(this.system.properties ?? {})
+          .filter(([_, enabled]) => enabled)
+          .map(([id]) => pf1.config.weaponProperties[id] || id),
+      ];
     }
 
     return labels;
