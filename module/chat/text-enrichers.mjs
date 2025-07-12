@@ -544,7 +544,6 @@ export async function onHealth(event, target) {
         rollData,
         speaker: speakerData,
       });
-      return;
     }
     // For selected actors
     else {
@@ -975,7 +974,7 @@ export const enrichers = [
   // @Heal & @Damage
   new PF1TextEnricher(
     "health",
-    /@(?<command>Heal|Damage)\[(?<formula>.*?)(?:;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
+    /@(?<command>Heal|Damage)\[(?<formula>(?:[^[\]]|\[[^[\]]*])*?)(?:;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, _options) => {
       const { command, formula, label, options } = match.groups;
       const a = createElement({ click: true, handler: "health", options });
