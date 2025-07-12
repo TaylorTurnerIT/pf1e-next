@@ -173,17 +173,16 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
   _onChangeForm(formConfig, event) {
     event.preventDefault();
 
+    /** @type {HTMLInputElement} */
     const el = event.target;
 
-    if (el.matches("input[type=checkbox]")) {
-      const actorID = el.dataset.id;
-      const actor = this._actors.find((o) => o.id === actorID);
-      if (!actor) return;
-      actor.selected = el.checked;
+    if (el.type === "checkbox") {
+      const actor = this._actors.find(({ id }) => id === el.dataset.id);
+      if (actor) actor.selected = el.checked;
     }
 
-    if (el.matches("input[name=bonusXP]")) {
-      this._bonusXP = parseInt(el.value);
+    if (el.name === "bonusXP") {
+      this._bonusXP = el.valueAsNumber;
       if (isNaN(this._bonusXP)) this._bonusXP = 0;
     }
 
