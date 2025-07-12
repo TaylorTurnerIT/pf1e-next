@@ -133,10 +133,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    * @returns {void}
    */
   _onChangeForm(formConfig, event) {
-    const input = event.target.closest("[name]");
-
-    this.settings.updateSource({ [input.name]: input.type === "checkbox" ? input.checked : input.value });
-
+    const { name, type, checked, value } = event.target;
+    this.settings.updateSource({ [name]: type === "checkbox" ? checked : value });
     this.render({ parts: ["form"] });
   }
 
