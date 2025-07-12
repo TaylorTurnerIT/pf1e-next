@@ -434,11 +434,15 @@
       "ftShort": "ft",
       "mi": "Miles",
       "miShort": "mi",
+      "in": "Inches",
+      "inShort": "in",
 
       "m": "Meters",
       "mShort": "m",
       "km": "Kilometers",
-      "kmShort": "km"
+      "kmShort": "km",
+      "cm": "Centimeters",
+      "cmShort": "cm"
     },
 
     "Containers": {

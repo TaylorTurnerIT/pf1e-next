@@ -248,7 +248,7 @@ Informational distance conversion and display.
 
 Format: `@Distance[value;options]`
 
-Value parameter can either be a formula, or a number with `ft` or `m` unit.
+Value parameter can either be a formula, or a number with `ft`, `m`, `mi`, `km`, `in` or `cm` unit.
 
 Default unit is imperial feet unless otherwise specified.
 
@@ -259,6 +259,7 @@ Examples outputs are with imperial unit system enabled.
 | Input                     | Explanation                                                                  | Output        |
 | :------------------------ | :--------------------------------------------------------------------------- | :------------ |
 | `@Distance[100]`          | Convert and display 100 feet.                                                | `100 ft`      |
+| `@Distance[1.6 km]        | Convert and display 1.6 kilometers to miles.                                 | `1 mi`        |
 | `@Distance[9 * 4;metric]` | Convert and display result of 9×4, treating the math result to be in meters. | `120 ft`      |
 | `@Distance[30 ft;dual]`   | Convert and display 30 feet in both imperial and metric.                     | `30 ft (9 m)` |
 

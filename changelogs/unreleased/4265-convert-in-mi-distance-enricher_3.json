@@ -1,0 +1,5 @@
+{
+  "message": "`pf1.utils.convertDistance()` and `pf1.utils.convertDistanceBack` now support inches and centimeters",
+  "type": "API",
+  "issue": ""
+}

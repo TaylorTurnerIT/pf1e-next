@@ -1101,43 +1101,49 @@ export const enrichers = [
     const { formula, options } = match.groups;
 
     const a = createElement({ options });
-
     const isDual = !!a.dataset.dual;
 
-    const re = /^(?<value>.+?)\s*(?<unit>ft|m)?$/.exec(formula);
-    const { value, unit } = re?.groups ?? {};
-    if (unit === "m") {
-      a.dataset.metric = "true";
-      delete a.dataset.imperial;
-    } else if (unit === "ft") {
-      a.dataset.imperial = "true";
-      delete a.dataset.metric;
+    let { value, unit } = /^(?<value>\d+(?:\.\d+)?)\s*(?<unit>ft|in|mi|[mck]?m)?$/.exec(formula).groups;
+    value = Number(value);
+
+    switch (unit) {
+      case "mm":
+      case "cm":
+      case "m":
+      case "km":
+        a.dataset.metric = "true";
+        delete a.dataset.imperial;
+        break;
+
+      case "in":
+      case "ft":
+      case "mi":
+        a.dataset.imperial = "true";
+        delete a.dataset.metric;
+        break;
     }
 
     const sourceMetric = !!a.dataset.metric;
-    const sourceImperial = !sourceMetric;
 
-    const total = RollPF.safeRollSync(value || "0", rollData).total;
-    let ft = total,
-      m = total;
+    const total = RollPF.safeRollSync(String(value) || "0", rollData).total;
+    let imperial = total;
+    let metric = total;
+    let imperialUnit = unit;
+    let metricUnit = unit;
 
-    if (sourceImperial) m = pf1.utils.swapDistance(total, "ft");
-    if (sourceMetric) ft = pf1.utils.swapDistance(total, "m");
+    if (sourceMetric) {
+      [imperial, imperialUnit] = pf1.utils.swapDistance(total, unit);
+    } else {
+      [metric, metricUnit] = pf1.utils.swapDistance(total, unit);
+    }
 
-    const ml = `${pf1.utils.limitPrecision(m, 3)} ${pf1.config.measureUnitsShort.m}`;
-    const ftl = `${pf1.utils.limitPrecision(ft, 3)} ${pf1.config.measureUnitsShort.ft}`;
+    const metricLabel = `${pf1.utils.limitPrecision(metric, 3)} ${pf1.config.measureUnitsShort[metricUnit]}`;
+    const imperialLabel = `${pf1.utils.limitPrecision(imperial, 3)} ${pf1.config.measureUnitsShort[imperialUnit]}`;
 
-    const isMetric = pf1.utils.getDistanceSystem() == "metric";
+    const isMetric = pf1.utils.getDistanceSystem() === "metric";
 
-    let label;
-    if (isDual) {
-      if (isMetric) label = `${ml} (${ftl})`;
-      else label = `${ftl} (${ml})`;
-    } else if (isMetric) label = ml;
-    else label = ftl;
-
-    a.textContent = label;
-
+    a.textContent =
+      (isMetric ? metricLabel : imperialLabel) + (isDual ? ` (${isMetric ? imperialLabel : metricLabel})` : "");
     a.dataset.tooltip = formula;
 
     return a;

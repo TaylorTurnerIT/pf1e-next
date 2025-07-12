@@ -1,0 +1,5 @@
+{
+  "message": "`pf1.utils.swapDistance()` now supports miles, inches, kilometers and centimeters.",
+  "type": "API",
+  "issue": "4265"
+}

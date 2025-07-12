@@ -1,0 +1,5 @@
+{
+  "message": "Distance enricher now supports miles, inches, kilometers and centimeters",
+  "type": "Changelog",
+  "issue": "4265"
+}

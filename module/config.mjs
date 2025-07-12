@@ -1515,6 +1515,8 @@ export const measureUnits = /** @type {const} */ ({
   mi: "PF1.Distance.mi",
   m: "PF1.Distance.m",
   km: "PF1.Distance.km",
+  in: "PF1.Distance.in",
+  cm: "PF1.Distance.cm",
 });
 
 export const measureUnitsShort = /** @type {const} */ ({
@@ -1522,6 +1524,8 @@ export const measureUnitsShort = /** @type {const} */ ({
   mi: "PF1.Distance.miShort",
   m: "PF1.Distance.mShort",
   km: "PF1.Distance.kmShort",
+  in: "PF1.Distance.inShort",
+  cm: "PF1.Distance.cmShort",
 });
 
 /**

@@ -136,21 +136,20 @@ export class CR {
  * ```
  *
  * @param {number} value - The value (in feet) to convert.
- * @param {"ft"|"mi"} type - The original type to convert from. Either 'ft' (feet, default) or 'mi' (miles, in which case the result is in km (metric))
+ * @param {"ft"|"mi"|"in"} type - The original type to convert from. Either 'ft' (feet, default),
+ *                                'mi' (miles, in which case the result is in km (metric)),
+ *                                or 'in' (inches, in which case the result is in cm (metric))
  * @returns {[range:number, unit:string]} An array containing the converted value in index 0 and the new unit key in index 1 (for use in {@link pf1.config.measureUnits}, for example)
  */
 export const convertDistance = (value, type = "ft") => {
   const system = getDistanceSystem();
+
+  if (!["ft", "mi", "in"].includes(type)) type = "ft";
   switch (system) {
     case "metric":
-      switch (type) {
-        case "mi":
-          return [Math.round(value * 1.6 * 100) / 100, "km"];
-        default:
-          return [Math.round((value / 5) * 1.5 * 100) / 100, "m"];
-      }
+      return pf1.utils.swapDistance(value, type);
+
     default:
-      if (!["ft", "mi"].includes(type)) type = "ft";
       return [value, type];
   }
 };
@@ -193,18 +192,24 @@ export function simplifyRange(range, type = "ft") {
  * Converts what the world is using as a measurement unit to feet.
  *
  * @param {number} value - The value (in the world's measurement unit) to convert back.
- * @param {string} type - The target type to convert back to. Either 'ft' (feet, default) or 'mi' (miles, in which case the expected given value should be in km (metric))
- * @returns {number} The resulting value.
+ * @param {"ft"|"mi"|"in"} type - The target type to convert back to. Either 'ft' (feet, default),
+ *                                'mi' (miles, in which case the expected given value should be in km (metric)),
+ *                                or 'in' (inches, in which case the expected given value should be in cm (metric))
+ * @returns {[range:number, unit:"ft"|"m"|"mi"|"in"|"cm"|"km"]} The resulting value and unit
  */
 export const convertDistanceBack = (value, type = "ft") => {
   const system = getDistanceSystem();
   switch (system) {
     case "metric":
       switch (type) {
+        case "in":
+          return pf1.utils.swapDistance(value, "cm");
+
         case "mi":
-          return [Math.round((value / 1.6) * 100) / 100, "mi"];
+          return pf1.utils.swapDistance(value, "km");
+
         default:
-          return [Math.round(((value * 5) / 1.5) * 100) / 100, "ft"];
+          return pf1.utils.swapDistance(value, "ft");
       }
     default:
       return [value, type];
@@ -212,25 +217,41 @@ export const convertDistanceBack = (value, type = "ft") => {
 };
 
 /**
- * Convert feet or meters distance to the opposite regardless of what configuration is used.
+ * Convert miles, feet and inches to metric units and kilometers, meters and centimeters to imperial units
+ * as appropriate.
  *
  * @example
  * ```js
- * pf1.utils.swapDistance(30, "ft"); // => 9
- * pf1.utils.swapDistance(9, "m"); // => 30
+ * pf1.utils.swapDistance(30, "ft"); // => [9, "m"]
+ * pf1.utils.swapDistance(9, "m"); // => [30, "ft"]
+ * pf1.utils.swapDistance(1, "in"); // => [2.5, "cm"]
  * ```
- * @param {number} value - Feet or meters
- * @param {"ft"|"m"} type - Type the value is in
+ * @param {number} value - A numeric value representing the length of the distance
+ * @param {"ft"|"m"|"mi"|"in"|"cm"|"km"} type - The distance unit
  * @throws {Error} - On invalid parameters.
- * @returns {number} - Feet or meters, opposite of what set type was
+ * @returns {[range:number, unit:"ft"|"m"|"mi"|"in"|"cm"|"km"]} - The resulting value and unit
  */
 export function swapDistance(value, type) {
   if (!Number.isFinite(value)) throw new Error("value parameter must be a number");
   switch (type) {
     case "ft":
-      return Math.round(((value * 100) / 5) * 1.5) / 100; // to meters
+      return [Math.round(((value * 100) / 5) * 1.5) / 100, "m"]; // to meters
+
     case "m":
-      return Math.round(((value * 100) / 1.5) * 5) / 100; // to feet
+      return [Math.round(((value * 100) / 1.5) * 5) / 100, "ft"]; // to feet
+
+    case "mi":
+      return [Math.round(value * 100 * 1.6) / 100, "km"]; // To km
+
+    case "km":
+      return [Math.round((value * 100) / 1.6) / 100, "mi"]; // To mi
+
+    case "in":
+      return [Math.round(value * 100 * 2.54) / 100, "cm"]; // To cm
+
+    case "cm":
+      return [Math.round((value * 100) / 2.54) / 100, "in"]; // To in
+
     default:
       throw new Error("type parameter must be defined");
   }
