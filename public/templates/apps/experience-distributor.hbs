@@ -4,7 +4,7 @@
     <h3>{{localize "PF1.PCs"}}</h3>
     <div class="actor-selector character-selector">
       {{#each actors.characters}}
-        <label class="actor {{#if selected}}selected{{/if}}" data-id="{{id}}">
+        <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
           <span class="name">{{actor.name}}</span>
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
@@ -16,7 +16,7 @@
     <h3>{{localize "PF1.NPCs"}}</h3>
     <div class="actor-selector npc-selector">
       {{#each actors.npcs}}
-        <label class="actor {{#if selected}}selected{{/if}}" data-id="{{id}}">
+        <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
           <span class="name">{{actor.name}}</span>
           <span class="xp">{{localize "PF1.XPValue" value=xpLabel}}</span>

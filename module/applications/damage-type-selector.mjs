@@ -18,9 +18,6 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
     position: {
       width: 720,
     },
-    actions: {
-      toggleDamageType: this._toggleDamageType,
-    },
     sheetConfig: false,
   };
 
@@ -133,43 +130,31 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
   /**
    * Update internal data snapshot on form change
    *
-   * @param formConfig
-   * @param event
+   * @param {ApplicationFormConfiguration} formConfig - The configuration of the form being changed
+   * @param {Event} event - The triggering event
    * @override
    * @protected
    * @this {DamageTypeSelector}
-   * @returns {Promise<void>}
    */
   async _onChangeForm(formConfig, event) {
     event.preventDefault();
+
+    /** @type {HTMLInputElement} */
     const elem = event.target;
+    const { value, name } = elem;
 
-    // Only handle custom types here
-    if (elem.name !== "custom") return;
-
-    const types = elem.value
-      .split(";")
-      .map((t) => t.trim())
-      .filter((t) => !!t);
-
-    this.customTypes = new Set(types);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * @internal
-   * @param {Event} event
-   */
-  static _toggleDamageType(event) {
-    event.preventDefault();
-    const a = event.target.closest("[data-action]");
-    const dt = a.dataset.id;
-
-    if (this.types.has(dt)) this.types.delete(dt);
-    else this.types.add(dt);
-
-    this.render();
+    if (name === "custom") {
+      // Custom types
+      const types = value
+        .split(";")
+        .map((t) => t.trim())
+        .filter((t) => !!t);
+      this.customTypes = new Set(types);
+    } else {
+      // Predefined types
+      if (this.types.has(value)) this.types.delete(value);
+      else this.types.add(value);
+    }
   }
 
   /* -------------------------------------------- */

@@ -1,6 +1,6 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
   {{#*inline "documentEntry"}}
-    <li class="document-item {{#if (eq @root.selected id)}}selected{{/if}} {{#if isDisabled}}disabled{{/if}}">
+    <li class="document-item {{#if isDisabled}}disabled{{/if}}">
       <label>
         <input type="radio" name="selected" value="{{id}}"
           {{checked (eq @root.selected id)}}

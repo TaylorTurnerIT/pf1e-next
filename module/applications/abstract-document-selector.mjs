@@ -16,7 +16,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     form: {
       handler: this._onSubmit,
       submitOnClose: false,
-      submitOnChange: true,
+      submitOnChange: false,
       closeOnSubmit: false,
     },
     classes: ["pf1-v2", "document-selector", "standard-form"],
@@ -49,7 +49,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     },
   };
 
-  constructor(options) {
+  constructor({ selected, ...options }) {
     if (options?.title) {
       foundry.utils.logCompatibilityWarning("AbstractDocumentSelector options title property is deprecated", {
         since: "PF1 v11",
@@ -61,7 +61,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     }
 
     super(options);
-    this.selected = this.options.selected || "";
+    this.selected = selected || "";
   }
 
   /* -------------------------------------------- */
@@ -122,25 +122,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     searchInput.addEventListener("change", this._onSearch.bind(this));
     searchInput.addEventListener("compositionstart", this._onSearchComposition.bind(this));
     searchInput.addEventListener("compositionend", this._onSearchComposition.bind(this));
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * The event handler for changes to form input elements
-   *
-   * @internal
-   * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
-   * @param {Event} event                               The triggering event
-   * @returns {void}
-   */
-  _onChangeForm(formConfig, event) {
-    const target = event.target;
-    if (target.matches("input[type='radio']")) {
-      this.element.querySelector("li.selected")?.classList.remove("selected");
-      this.selected = target.value;
-      target.closest("li").classList.add("selected");
-    }
   }
 
   /* -------------------------------------------- */
@@ -221,11 +202,15 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
   /**
    * Submit the form selection and resolve the stored promise, if provided
    *
+   * @this {ChangeEditor}
+   * @param {SubmitEvent} _event                   The originating form submission event
+   * @param {HTMLFormElement} _form                The form element that was submitted
+   * @param {FormDataExtended} formData           Processed data for the submitted form
    * @private
    */
-  static _onSubmit() {
+  static _onSubmit(_event, _form, { object: formData }) {
+    this.selected = formData.selected;
     this._resolveResult();
-
     this.close();
   }
 

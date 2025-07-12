@@ -1,15 +1,15 @@
 {{#*inline "damagetype"}}
-  <div class="damage-type{{#if enabled}} toggled{{/if}}" data-action="toggleDamageType" data-id="{{id}}">
+  <label class="damage-type" data-id="{{id}}">
     {{!-- Icon --}}
     {{#if icon}}
       <i class="{{icon}} icon-pf" style="color: {{color}}"></i>
     {{else}}
-      <img class="icon" src="{{img}}">
+      <img class="icon" src="{{img}}" alt="{{name}}">
     {{/if}}
     {{!-- Name --}}
     <span class="name">{{name}}</span>
-    <input type="checkbox" {{checked enabled}}>
-  </div>
+    <input type="checkbox" name="damage-{{id}}" {{checked enabled}} value="{{id}}">
+  </label>
 {{/inline}}
 
 <section class="form-body" data-tooltip-class="pf1-v2">
