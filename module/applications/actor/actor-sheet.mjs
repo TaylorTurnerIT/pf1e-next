@@ -4607,10 +4607,12 @@ export class ActorSheetPF extends ActorSheet {
 
   calculateTotalItemValue({ inLowestDenomination = false, recursive = false } = {}) {
     const items = this.actor.items.filter((item) => item.isPhysical && item.system.price != null);
+
     const total = items.reduce((cur, i) => {
       return cur + i.getValue({ recursive, sellValue: 1, inLowestDenomination: true });
     }, 0);
-    return inLowestDenomination ? total : total / 100;
+
+    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 
   calculateSellItemValue({ inLowestDenomination = false, recursive = false } = {}) {
@@ -4621,7 +4623,8 @@ export class ActorSheetPF extends ActorSheet {
     const total = items.reduce((cur, i) => {
       return cur + i.getValue({ recursive, sellValue: sellMultiplier, inLowestDenomination: true });
     }, 0);
-    return inLowestDenomination ? total : total / 100;
+
+    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 
   /**

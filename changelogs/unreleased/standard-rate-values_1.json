@@ -1,0 +1,5 @@
+{
+  "message": "Actor sheet total item value, sell item value, and total currency did not correctly respect currency customization.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

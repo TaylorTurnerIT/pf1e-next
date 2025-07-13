@@ -381,7 +381,7 @@ export class ActorVehiclePF extends ActorPF {
    */
   getTotalCurrency({ inLowestDenomination = true } = {}) {
     const total = this.getCurrency("currency", { inLowestDenomination: true });
-    return inLowestDenomination ? total : total / 100;
+    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 
   /**

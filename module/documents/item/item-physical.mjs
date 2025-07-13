@@ -436,7 +436,7 @@ export class ItemPhysicalPF extends ItemPF {
       // Apply cost multiplier
       value *= this.getCostMultiplier();
 
-      if (inLowestDenomination) value *= pf1.config.currency.standardRate || 1;
+      if (inLowestDenomination) value *= pf1.config.currency.standardRate;
       if (this.isBroken) value *= pf1.config.costMultipliers.broken;
       if (this.system.timeworn) {
         if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;
