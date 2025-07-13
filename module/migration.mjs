@@ -3141,6 +3141,23 @@ function _migrateActorDRandER(ent, updateData) {
       value: [],
       custom: oldDR,
     };
+  } else if (typeof oldDR?.custom === "string") {
+    updateData["system.traits.dr.custom"] = oldDR.custom
+      .split(pf1.config.re.traitSeparator)
+      .map((entry) => {
+        if (entry.length === 0) return; // Skip empty names
+
+        const re = /(?<value>\d+)/.exec(entry);
+        const amount = parseInt(re?.groups.value || "0");
+        const type = entry.replace(/\d+\s*\/?/, "").trim();
+
+        return {
+          types: [type],
+          amount,
+          operator: true,
+        };
+      })
+      .filter((e) => !!e);
   }
 
   if (typeof oldER === "string") {
@@ -3148,6 +3165,23 @@ function _migrateActorDRandER(ent, updateData) {
       value: [],
       custom: oldER,
     };
+  } else if (typeof oldER?.custom === "string") {
+    updateData["system.traits.eres.custom"] = oldER.custom
+      .split(pf1.config.re.traitSeparator)
+      .map((entry) => {
+        if (entry.length === 0) return; // Skip empty names
+
+        const re = /(?<value>\d+)/.exec(entry);
+        const amount = parseInt(re?.groups.value || "0");
+        const type = entry.replace(/\d+\s*\/?/, "").trim();
+
+        return {
+          types: [type],
+          amount,
+          operator: true,
+        };
+      })
+      .filter((e) => !!e);
   }
 }
 

@@ -68,7 +68,7 @@
       <li class="tag tag-id-{{@key}}">{{this}}</li>
     {{/each}}
     </ul>
-    <a class="resistance-selector" data-for="system.traits.eres" data-options="eres" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Resisted"}}" data-dtypes="Number;String;Boolean;String"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="resistance-selector" data-for="system.traits.eres" data-options="eres" data-fields="DamageAmount;Resisted;CombinationType;Resisted" data-dtypes="Number;String;Boolean;String"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 
   <div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
@@ -78,7 +78,7 @@
         <li class="tag tag-id-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
-    <a class="resistance-selector" data-for="system.traits.dr" data-options="dr" data-fields="{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}};{{localize "PF1.Application.DamageResistanceSelector.Bypassed"}};{{localize "PF1.Application.DamageResistanceSelector.CombinationType"}};{{localize "PF1.Application.DamageResistanceSelector.Bypassed"}}" data-dtypes="Number;String;Boolean;String"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="resistance-selector" data-for="system.traits.dr" data-options="dr" data-fields="DamageAmount;Bypassed;CombinationType;Bypassed" data-dtypes="Number;String;Boolean;String"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 
   <div class="form-group damage-immunity {{system.traits.di.cssClass}}" data-tooltip-extended="damageImmunity">

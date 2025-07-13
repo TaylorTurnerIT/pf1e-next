@@ -330,8 +330,8 @@ export class ActorSheetPF extends ActorSheet {
     this._prepareTraits(context.system.traits);
     context.labels.senses = this._prepareSenseLabels();
     context.traits = {
-      dr: this.actor.parseResistances("dr"),
-      eres: this.actor.parseResistances("eres"),
+      dr: pf1.utils.internal.parseResistances(this.actor.system.traits?.dr, "dr"),
+      eres: pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres"),
     };
 
     // Prepare owned items
@@ -1809,12 +1809,14 @@ export class ActorSheetPF extends ActorSheet {
         break;
       case "energyResistance":
         paths.push({ path: "@traits.eres.total", empty: true });
+        sources.push({ sources: actor.getSourceDetails("system.traits.eres"), left: true, untyped: true });
         break;
       case "hardness":
         paths.push({ path: "@traits.hardness", empty: true });
         break;
       case "damageReduction":
         paths.push({ path: "@traits.dr.total", empty: true });
+        sources.push({ sources: actor.getSourceDetails("system.traits.dr"), left: true, untyped: true });
         break;
       case "damageImmunity":
         paths.push({ path: "@traits.di.total", empty: true });

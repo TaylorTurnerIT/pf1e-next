@@ -30,7 +30,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     this.isDR = options.isDR === true;
 
     /** Working copy of our trait's data */
-    const resistances = foundry.utils.deepClone(foundry.utils.getProperty(this.document, this.attribute) ?? {});
+    const resistances = foundry.utils.getProperty(this.document.toObject(), this.attribute) ?? {};
 
     /**
      * Custom user input for damage sources
@@ -38,7 +38,9 @@ export class DamageResistanceSelector extends AbstractListSelector {
      * @property
      * @type {string}
      */
-    this.custom = resistances.custom;
+    this.custom = resistances.custom
+      .map((e) => pf1.utils.internal.parseResistanceEntry(e, this.attribute.split(".").pop()).label)
+      .join(";");
 
     /**
      * Original copy of the trait's entries
@@ -144,6 +146,19 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
 
     return rv;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Get the list of fields
+   *
+   * @type {string[]}
+   */
+  get fields() {
+    return this.options.fields
+      .split(";")
+      .map((f) => game.i18n.localize(`PF1.Application.DamageResistanceSelector.${f}`));
   }
 
   /* -------------------------------------------- */
@@ -296,7 +311,14 @@ export class DamageResistanceSelector extends AbstractListSelector {
       value.operator = String(value.operator).toLowerCase() === "true";
       return value;
     });
-    updateData[this.attribute + ".custom"] = this.custom;
+    updateData[this.attribute + ".custom"] = this.custom.split(pf1.config.re.traitSeparator).map((e) => {
+      const entry = pf1.utils.internal.parseResistanceEntry(e, this.attribute.split(".").pop());
+      return {
+        amount: entry.amount,
+        operator: entry.operator ?? true,
+        types: [entry.type0.name],
+      };
+    });
 
     return updateData;
   }

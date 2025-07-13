@@ -706,11 +706,11 @@
           "hardness": 0,
           "dr": {
             "value": [],
-            "custom": ""
+            "custom": []
           },
           "eres": {
             "value": [],
-            "custom": ""
+            "custom": []
           },
           "cres": "",
           "regen": "",
@@ -913,6 +913,16 @@
           },
           "addon": []
         }
+      },
+      "resistances": {
+        "dr": {
+          "value": [],
+          "custom": []
+        },
+        "eres": {
+          "value": [],
+          "custom": []
+        }
       }
     },
     "buff": {
@@ -925,7 +935,8 @@
         "links",
         "tagged",
         "flags",
-        "scriptCalls"
+        "scriptCalls",
+        "resistances"
       ],
       "subType": "temp",
       "active": false,
@@ -974,7 +985,8 @@
         "scriptCalls",
         "enhancable",
         "hasAttack",
-        "ammo"
+        "ammo",
+        "resistances"
       ],
       "subType": "armor",
       "slot": "slotless",
@@ -1015,7 +1027,8 @@
         "tagged",
         "proficiencies",
         "flags",
-        "scriptCalls"
+        "scriptCalls",
+        "resistances"
       ],
       "subType": "feat",
       "traitType": "",
@@ -1150,7 +1163,16 @@
       "showInQuickbar": true
     },
     "race": {
-      "templates": ["description", "changes", "contextNotes", "links", "proficiencies", "flags", "scriptCalls"],
+      "templates": [
+        "description",
+        "changes",
+        "contextNotes",
+        "links",
+        "proficiencies",
+        "flags",
+        "scriptCalls",
+        "resistances"
+      ],
       "size": "med",
       "speeds": {
         "land": null,

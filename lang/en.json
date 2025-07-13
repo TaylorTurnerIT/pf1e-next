@@ -1860,6 +1860,7 @@
     "DamImm": "Damage Immunities",
     "DamRed": "Damage Reduction",
     "DamVuln": "Damage Vulnerabilities",
+    "GrantedProtectionsWeaknesses": "Granted Protections and Weaknesses",
     "Drain": "Drain",
     "Penalty": "Penalty",
     "Defense": "Defense",

@@ -21,6 +21,7 @@ export { Widget_CategorizedItemPicker } from "./categorized-item-picker.mjs";
 export { ChangeLogWindow } from "./change-log.mjs";
 export { CurrencyTransfer } from "./currency-transfer.mjs";
 export { DamageTypeSelector } from "./damage-type-selector.mjs";
+export { DamageResistanceSelector } from "./damage-resistance-selector.mjs";
 export { EntrySelector } from "./entry-selector.mjs";
 export { ItemSelector } from "./item-selector.mjs";
 export { HelpBrowserPF } from "./help-browser.mjs";

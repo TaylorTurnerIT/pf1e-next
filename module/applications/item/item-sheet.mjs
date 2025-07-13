@@ -868,6 +868,9 @@ export class ItemSheetPF extends ItemSheet {
       this._prepareContentSource(context);
     }
 
+    context.dr = pf1.utils.internal.parseResistances(this.item.system.dr, "dr");
+    context.eres = pf1.utils.internal.parseResistances(this.item.system.eres, "eres");
+
     // Trailing async awaits to ensure they're all awaited in one go instead of sequentially
 
     // Add descriptions
@@ -1410,6 +1413,9 @@ export class ItemSheetPF extends ItemSheet {
     jq.find(".entry-selector").on("click", this._onEntrySelector.bind(this));
     jq.find(".trait-selector").on("click", this._onTraitSelector.bind(this));
     jq.find(".flag-selector").on("click", this._onFlagSelector.bind(this));
+
+    // Resistance Selector
+    jq.find(".resistance-selector").click(this._onResistanceSelector.bind(this));
 
     // Content source editor
     jq.find(".content-source .control a.edit").click(() =>
@@ -2114,6 +2120,37 @@ export class ItemSheetPF extends ItemSheet {
       ...options,
       document: this.item,
     }).render(true);
+  }
+
+  /**
+   * Handle spawning the ActorResistanceSelector application which allows a number entry of multiple trait options
+   *
+   * @param {Event} event   The click event which originated the selection
+   * @private
+   */
+  _onResistanceSelector(event) {
+    event.preventDefault();
+    const a = event.currentTarget;
+
+    const options = {
+      name: a.dataset.for,
+      title: a.innerText,
+      fields: a.dataset.fields,
+      dtypes: "Number;String;Boolean;String",
+      width: a.dataset.options === "dr" ? 575 : 450,
+      isDR: a.dataset.options === "dr",
+    };
+
+    const app = Object.values(this.item.apps).find(
+      (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name
+    );
+
+    if (app) {
+      app.render(true);
+      app.bringToFront();
+    } else {
+      new pf1.applications.DamageResistanceSelector({ document: this.item, ...options }).render(true);
+    }
   }
 
   /**

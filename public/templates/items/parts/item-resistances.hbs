@@ -1,0 +1,25 @@
+<h3 class="form-header">{{localize "PF1.GrantedProtectionsWeaknesses"}}</h3>
+
+<div class="form-group energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
+  <label>{{localize "PF1.EnRes"}}</label>
+  <div class="form-fields">
+    <ul class="traits-list tag-list">
+    {{#each eres}}
+      <li class="tag energy-resistance-{{@key}}">{{this}}</li>
+    {{/each}}
+    </ul>
+    <a class="resistance-selector" data-for="system.eres" data-options="eres" data-fields="DamageAmount;Resisted;CombinationType;Resisted"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </div>
+</div>
+
+<div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
+  <label>{{localize "PF1.DamRed"}}</label>
+  <div class="form-fields">
+    <ul class="traits-list tag-list">
+      {{#each dr}}
+        <li class="tag damage-resistance-{{@key}}">{{this}}</li>
+      {{/each}}
+    </ul>
+    <a class="resistance-selector" data-for="system.dr" data-options="dr" data-fields="DamageAmount;Bypassed;CombinationType;Bypassed"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </div>
+</div>

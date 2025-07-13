@@ -518,6 +518,16 @@ export class ActorPF extends ActorBasePF {
   _finalizeTraits() {}
 
   /**
+   * Finalize preparing protections and weaknesses.
+   *
+   * Called in prepareDerivedData()
+   *
+   * @protected
+   * @abstract
+   */
+  _finalizeProtectionsAndWeaknesses() {}
+
+  /**
    * Prepare creature type info
    */
   _prepareCreatureType() {
@@ -1370,6 +1380,7 @@ export class ActorPF extends ActorBasePF {
 
     this.system.traits ??= {};
     this._finalizeTraits();
+    this._finalizeProtectionsAndWeaknesses();
 
     // Add incorporeal status if they have incorporeal creature type
     if (this.system.traits?.creatureSubtypes?.standard?.has("incorporeal")) {
@@ -3496,10 +3507,14 @@ export class ActorPF extends ActorBasePF {
     // Add misc data
 
     // Damage Reduction
-    const drNotes = Object.values(this.parseResistances("dr")).map((text) => ({ text }));
+    const drNotes = Object.values(pf1.utils.internal.parseResistances(this.system.traits?.dr, "dr")).map((text) => ({
+      text,
+    }));
 
     // Energy Resistance
-    const erNotes = Object.values(this.parseResistances("eres")).map((text) => ({ text }));
+    const erNotes = Object.values(pf1.utils.internal.parseResistances(this.system.traits?.eres, "eres")).map(
+      (text) => ({ text })
+    );
 
     // Damage Immunity
     // BUG: All incorrectly clumped with ER
@@ -3807,120 +3822,22 @@ export class ActorPF extends ActorBasePF {
   /**
    * Helper function for actor energy resistance and damage reduction feedback.
    *
-   * @todo
-   * - Provide more data with the return value
-   * @protected
+   * @deprecated Use {@link pf1.utils.internal.parseResistances} instead.
    * @param {"dr"|"eres"} resistanceType Value to check resistances for.
    * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
    */
   parseResistances(resistanceType) {
+    foundry.utils.logCompatibilityWarning(
+      "ActorPF#parseResistances() is deprecated in favor of pf1.utils.internal.parseResistances()",
+      {
+        since: "PF1 v12",
+        until: "PF1 vNEXT",
+      }
+    );
+
     /** @type {{custom:string, value: {amount:number,operator:string,types:string[]}[]}} */
     const res = this.system.traits?.[resistanceType];
-    if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
-
-    const result = {};
-    if (Array.isArray(res.value)) {
-      res.value.forEach((entry, counter) => {
-        const res = this._parseResistanceEntry(entry, resistanceType);
-        result[`${counter + 1}`] = res.label;
-      });
-    }
-
-    if (typeof res.custom === "string") {
-      res.custom.split(pf1.config.re.traitSeparator).forEach((entry, counter) => {
-        entry = entry?.trim();
-        if (!entry?.length) return;
-        const res = this._parseResistanceEntry(entry, resistanceType);
-        result[`custom${counter + 1}`] = res.label;
-      });
-    }
-
-    return result;
-  }
-
-  /**
-   * Parse resistance entry
-   *
-   * Primarily called from {@link parseResistances}
-   *
-   * @internal
-   * @experimental
-   * @param {object|string} entry
-   * @param {"dr"|"er"} [resistanceType]
-   * @returns {ParsedResistanceEntry}
-   */
-  _parseResistanceEntry(entry, resistanceType = "dr") {
-    const dash = "–"; // en dash
-
-    const format = (amount, type1, operator = null, type2 = null) => {
-      let label = type1;
-      if (type2) {
-        switch (operator) {
-          case false: {
-            // Combine with AND
-            label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedAnd", {
-              type1,
-              type2,
-            });
-            break;
-          }
-          default:
-          case true: {
-            // Combine with OR
-            label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedOr", {
-              type1,
-              type2,
-            });
-            break;
-          }
-        }
-      }
-
-      return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;
-    };
-
-    const getType = (typeId) =>
-      pf1.registry.damageTypes.get(typeId) ??
-      pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId };
-
-    const isDR = resistanceType == "dr";
-    const isER = !isDR;
-
-    // Parse custom entry
-    if (typeof entry === "string") {
-      const re = /(?<value>\d+)/.exec(entry);
-      const amount = parseInt(re?.groups.value || "0");
-      const type = entry.replace(/\d+\s*\/?/, "").trim();
-
-      return {
-        type0: { name: type },
-        amount,
-        label: format(amount, type || dash),
-        isDR,
-        isER,
-        custom: true,
-      };
-    }
-    // Parse normal entry
-    else {
-      const { amount, operator } = entry;
-      const [typeId0, typeId1] = entry.types;
-
-      const type0 = getType(typeId0);
-      const type0name = type0?.shortName || type0?.name;
-      const type1 = getType(typeId1);
-      const type1name = type1?.shortName || type1?.name;
-
-      return {
-        type0: { id: typeId0, name: type0name, data: type0 },
-        type1: { id: typeId1, name: type1name, data: type1 },
-        operator,
-        amount,
-        label: format(amount, type0name || dash, operator, type1name),
-        isDR,
-        isER,
-      };
-    }
+    return pf1.utils.internal.parseResistances(res, resistanceType);
   }
 
   /**

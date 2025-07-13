@@ -399,3 +399,119 @@ export function getTemplateTypes() {
     );
   else return CONFIG.MeasuredTemplate.types;
 }
+
+/**
+ * Helper function for actor and item energy resistance and damage reduction feedback.
+ *
+ * @todo
+ * - Provide more data with the return value
+ * @protected
+ * @param {{custom:string, value: {amount:number,operator:string,types:string[]}[]}} res - Resistance or reduction data from actor or item
+ * @param {"dr"|"eres"} resistanceType Value to check resistances for.
+ * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
+ */
+export function parseResistances(res, resistanceType) {
+  if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
+
+  const result = {};
+  if (Array.isArray(res.value)) {
+    res.value.forEach((entry, counter) => {
+      const res = parseResistanceEntry(entry, resistanceType);
+      result[`${counter + 1}`] = res.label;
+    });
+  }
+
+  if (Array.isArray(res.custom)) {
+    res.custom.forEach((entry, counter) => {
+      const res = parseResistanceEntry(entry, resistanceType);
+      result[`custom${counter + 1}`] = res.label;
+    });
+  }
+
+  return result;
+}
+
+/**
+ * Parse resistance entry
+ *
+ * Primarily called from {@link parseResistances}
+ *
+ * @internal
+ * @experimental
+ * @param {object|string} entry         - Resistance entry to parse. Can be a string or an object.
+ * @param {"dr"|"er"} [resistanceType]  - Type of resistance to parse. Either "dr" for damage reduction or "er" for energy resistance. Defaults to "dr".
+ * @returns {ParsedResistanceEntry}     - Parsed resistance entry.
+ */
+export function parseResistanceEntry(entry, resistanceType = "dr") {
+  const dash = "–"; // en dash
+
+  const format = (amount, type1, operator = null, type2 = null) => {
+    let label = type1;
+    if (type2) {
+      switch (operator) {
+        case false: {
+          // Combine with AND
+          label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedAnd", {
+            type1,
+            type2,
+          });
+          break;
+        }
+        default:
+        case true: {
+          // Combine with OR
+          label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedOr", {
+            type1,
+            type2,
+          });
+          break;
+        }
+      }
+    }
+
+    return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;
+  };
+
+  const getType = (typeId) =>
+    pf1.registry.damageTypes.get(typeId) ??
+    pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId };
+
+  const isDR = resistanceType == "dr";
+  const isER = !isDR;
+
+  // Parse custom entry
+  if (typeof entry === "string") {
+    const re = /(?<value>\d+)/.exec(entry);
+    const amount = parseInt(re?.groups.value || "0");
+    const type = entry.replace(/\d+\s*\/?/, "").trim();
+
+    return {
+      type0: { name: type },
+      amount,
+      label: format(amount, type || dash),
+      isDR,
+      isER,
+      custom: true,
+    };
+  }
+  // Parse normal entry
+  else {
+    const { amount, operator } = entry;
+    const [typeId0, typeId1] = entry.types;
+
+    const type0 = getType(typeId0);
+    const type0name = type0?.shortName || type0?.name;
+    const type1 = getType(typeId1);
+    const type1name = type1?.shortName || type1?.name;
+
+    return {
+      type0: { id: typeId0, name: type0name, data: type0 },
+      type1: { id: typeId1, name: type1name, data: type1 },
+      operator,
+      amount,
+      label: format(amount, type0name || typeId0 || dash, operator, type1name),
+      isDR,
+      isER,
+    };
+  }
+}

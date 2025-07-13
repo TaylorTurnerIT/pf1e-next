@@ -442,7 +442,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (actor && isNatural) {
       const resistances = [];
       const drEntries = actor.system.traits?.dr?.value ?? [];
-      for (const entry of drEntries) resistances.push(actor._parseResistanceEntry(entry, "dr"));
+      for (const entry of drEntries) resistances.push(pf1.utils.internal.parseResistanceEntry(entry, "dr"));
       hasDRMagic = resistances.some((r) => r.type0?.id === "magic" || r.type1?.id === "magic");
     }
 
@@ -600,7 +600,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * @param {ActorPF} actor
    * @param {"dr"|"eres"} resistanceType
-   * @returns {object[]} - Array of results from {@link ActorPF._parseResistance()}
+   * @returns {object[]} - Array of results from {@link pf1.utils.internal.parseResistanceEntry()}
    */
   getResistances(actor, resistanceType = "dr") {
     const res = actor.system.traits?.[resistanceType];
@@ -608,15 +608,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const resistances = [];
 
-    if (res.custom) {
-      for (const entry of res.custom.split(pf1.config.re.traitSeparator)) {
-        const re = actor._parseResistanceEntry(entry, resistanceType);
+    if (res.custom?.length) {
+      for (const entry of res.custom) {
+        const re = pf1.utils.internal.parseResistanceEntry(entry, resistanceType);
         resistances.push(re);
       }
     }
     if (res.value?.length) {
       for (const entry of res.value) {
-        const re = actor._parseResistanceEntry(entry, resistanceType);
+        const re = pf1.utils.internal.parseResistanceEntry(entry, resistanceType);
         resistances.push(re);
       }
     }
