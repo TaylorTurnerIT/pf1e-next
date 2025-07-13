@@ -1454,9 +1454,9 @@ export class ActorSheetPF extends ActorSheet {
 
         // Add base speed
         const speed = system.attributes.speed[mode];
-        const [tD] = pf1.utils.convertDistance(speed.total);
-        const [tB] = pf1.utils.convertDistance(speed.base);
-        const [tR] = pf1.utils.convertDistance(speed.unhindered);
+        const [tD] = pf1.utils.convertDistance(speed.total || 0);
+        const [tB] = pf1.utils.convertDistance(speed.base || 0);
+        const [tR] = pf1.utils.convertDistance(speed.unhindered || 0);
 
         const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;

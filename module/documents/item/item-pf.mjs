@@ -1659,9 +1659,10 @@ export class ItemPF extends ItemBasePF {
     if (!this.showUnidentifiedData) {
       if (labels.activation) props.push(labels.activation);
       // Range
-      if (actionData.range != null) {
+      if (action.hasRange && !["spec", "seeText", "unlimited", "personal"].includes(actionData.range?.units)) {
         const range = action.getRange({ type: "max", rollData }),
           units = actionData.range.units === "mi" ? "mi" : "ft";
+
         const distanceValues = pf1.utils.convertDistance(range, units);
         // TODO: Display range increment and max range instead of just the latter when max increment is higher than 1
         const rangeLabel =

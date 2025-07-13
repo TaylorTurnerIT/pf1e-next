@@ -847,9 +847,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {boolean}
    */
   get hasRange() {
-    const units = this.range?.units;
-    if (!units) return false;
-    return !!units;
+    return !!this.range?.units;
   }
 
   /* -------------------------------------------- */
