@@ -181,7 +181,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     result.showUnidentifiedData = item.showUnidentifiedData;
 
     result.hasUses = item.system.uses?.max > 0;
-    //i.price = item.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) / 100;
 
     result.quantity = itemData.quantity || 0;
     result.isStack = result.quantity > 1;
