@@ -142,6 +142,8 @@ export class CR {
  * @returns {[range:number, unit:string]} An array containing the converted value in index 0 and the new unit key in index 1 (for use in {@link pf1.config.measureUnits}, for example)
  */
 export const convertDistance = (value, type = "ft") => {
+  value ??= 0; // Error tolerance for null/undefined
+
   const system = getDistanceSystem();
 
   if (!["ft", "mi", "in"].includes(type)) type = "ft";
