@@ -1780,7 +1780,7 @@ export class ActorSheetPF extends ActorSheet {
           const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
           paths.push({
             path: `@traits.senses.${i}.total`,
-            value: pf1.utils.convertDistance(system.traits.senses[i]?.total)[0],
+            value: pf1.utils.convertDistance(system.traits.senses[i]?.total || 0)[0],
             unit: isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
             signed: false,
           });
