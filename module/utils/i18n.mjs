@@ -11,7 +11,9 @@ export function join(strings, type = "u", short = true) {
     c: "conjunction",
     d: "disjunction",
     u: "unit",
-  }[type[0]];
+    a: "conjunction", // human-readable and
+    o: "disjunction", // human-readable or
+  }[type[0].toLowerCase()];
 
   return new Intl.ListFormat(game.i18n.lang, { style: short ? "short" : "long", type }).format(strings);
 }

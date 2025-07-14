@@ -2672,9 +2672,7 @@
         "Resisted": "Against",
         "CombinationType": "Operator",
         "CombinationOr": "or",
-        "CombinationAnd": "and",
-        "CombinationFormattedOr": "{type1} or {type2}",
-        "CombinationFormattedAnd": "{type1} and {type2}"
+        "CombinationAnd": "and"
       },
       "ChangeEditor": {
         "Label": "Change Editor",
@@ -2701,9 +2699,6 @@
         "AsType": "As"
       },
       "Settings": {
-        "Player": "Player",
-        "World": "World",
-
         "Integration": {
           "Title": "Module Integration",
           "Label": "Configure Integration",
@@ -3211,12 +3206,6 @@
         "ClearTargetsHint": "Whether to untarget everything after an attack roll."
       },
 
-      "DragRulerWalk": "walk",
-      "DragRulerDash": "dash",
-      "DragRulerRun": "run",
-      "DragRulerUseElevationName": "Use elevation to determine movement type",
-      "DragRulerUseElevationHint": "Use a token's elevation to determine whether it is flying or burrowing",
-
       "Units": {
         "System": "System of units",
         "SystemHint": "System of units to be used in the world",
@@ -3276,8 +3265,7 @@
       "npc": "Nonplayer Character (NPC)",
       "haunt": "Haunt",
       "trap": "Trap",
-      "vehicle": "Vehicle",
-      "basic": "Basic (for modules)"
+      "vehicle": "Vehicle"
     },
     "Item": {
       "weapon": "Weapon",

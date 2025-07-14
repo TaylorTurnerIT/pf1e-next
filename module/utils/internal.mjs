@@ -451,19 +451,13 @@ export function parseResistanceEntry(entry, resistanceType = "dr") {
       switch (operator) {
         case false: {
           // Combine with AND
-          label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedAnd", {
-            type1,
-            type2,
-          });
+          label = pf1.utils.i18n.join([type1, type2], "u", false);
           break;
         }
         default:
         case true: {
           // Combine with OR
-          label = game.i18n.format("PF1.Application.DamageResistanceSelector.CombinationFormattedOr", {
-            type1,
-            type2,
-          });
+          label = pf1.utils.i18n.join([type1, type2], "d", false);
           break;
         }
       }
