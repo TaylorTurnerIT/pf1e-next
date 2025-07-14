@@ -2018,6 +2018,7 @@ export class ActorPF extends ActorBasePF {
             name: label.replace(/[[\]]/g, ""),
             value: srcValue,
             modifier: src.modifier || null,
+            target: src.target,
             source: src,
           };
           if (src.id) info.id = src.id;
@@ -2032,11 +2033,24 @@ export class ActorPF extends ActorBasePF {
     const stacking = new Set(pf1.config.stackingBonusTypes);
     for (const [type, entries] of Object.entries(typeBonuses)) {
       if (stacking.has(type)) continue;
+
       entries.sort((a, b) => b.value - a.value);
+
+      // Build separate lists per target
+      // Solves issue of armor disabling shield entries
+      const targets = {};
       for (const entry of entries) {
-        entry.disabled = entry.value >= 0 || typeof entry.value !== "number";
+        const t = entry.target || "_untargeted";
+        targets[t] ??= [];
+        targets[t].push(entry);
       }
-      entries[0].disabled = false;
+
+      for (const targetedEntries of Object.values(targets)) {
+        for (const entry of targetedEntries) {
+          entry.disabled = entry.value >= 0 || typeof entry.value !== "number";
+        }
+        targetedEntries[0].disabled = false;
+      }
     }
 
     return sources;

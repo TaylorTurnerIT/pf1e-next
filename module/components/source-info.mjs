@@ -33,6 +33,12 @@ export class SourceInfo {
     return this.#name || this.#change?.name;
   }
 
+  set name(v) {
+    // Only done by sources that disable earlier source
+    // TODO: Generate new source and disable the old instead
+    this.#name = v;
+  }
+
   get operator() {
     return this.#change?.operator || "add";
   }
