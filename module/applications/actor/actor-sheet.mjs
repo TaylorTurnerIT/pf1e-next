@@ -1776,7 +1776,7 @@ export class ActorSheetPF extends ActorSheet {
         sources.push({ sources: actor.getSourceDetails("system.traits.reach.total.melee") });
         break;
       case "senses":
-        for (const i of ["dv", "ts", "ls", "bse", "bs", "sc", "tr"]) {
+        for (const i of pf1.const.rangedSenses) {
           const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
           paths.push({
             path: `@traits.senses.${i}.total`,

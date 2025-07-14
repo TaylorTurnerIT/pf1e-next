@@ -45,3 +45,8 @@ export const movementKeys = /** @type {const} */ (["land", "fly", "swim", "climb
  * Step distance in internal units (ft).
  */
 export const step = 5;
+
+/**
+ * Keys for senses that have distance limitations.
+ */
+export const rangedSenses = new Set(["dv", "ts", "ls", "bse", "bs", "sc", "tr"]);
