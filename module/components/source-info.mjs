@@ -1,0 +1,68 @@
+/**
+ * Source Info
+ *
+ * Temporary structure to help refactor the related handling.
+ *
+ * @see https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2784
+ *
+ * @internal
+ */
+export class SourceInfo {
+  value;
+  #name;
+  #change;
+  #modifier;
+  #positive;
+  #id;
+
+  constructor(value, change, options) {
+    if (typeof value !== "number") {
+      options = value;
+      value = options.value;
+    }
+
+    this.#name = options?.name;
+    this.#change = change;
+    this.#positive = options?.positive ?? (typeof value === "number" ? value >= 0 : true);
+    this.#id = options?.id;
+
+    Object.defineProperty(this, "value", { value });
+  }
+
+  get name() {
+    return this.#name || this.#change?.name;
+  }
+
+  get operator() {
+    return this.#change?.operator || "add";
+  }
+
+  get type() {
+    // This shouldn't be needed by anything
+    return this.#change?.parent?.type;
+  }
+
+  get modifier() {
+    return this.#modifier ?? this.#change?.type;
+  }
+
+  get target() {
+    return this.#change?.target;
+  }
+
+  clone(value) {
+    return new this.constructor(value ?? this.value, this.#change, { name: this.#name });
+  }
+
+  get positive() {
+    return this.#positive;
+  }
+
+  get negative() {
+    return !this.#positive;
+  }
+
+  get id() {
+    return this.#id;
+  }
+}

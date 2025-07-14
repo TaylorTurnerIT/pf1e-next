@@ -495,14 +495,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     const parent = this.document;
 
     // This Change's info entry data
-    const infoEntry = {
-      value,
-      operator: this.operator,
-      name: this.name,
-      modifier: this.type,
-      type: parent?.type || null,
-      change: this,
-    };
+    const infoEntry = new pf1.components.SourceInfo(value, this);
 
     switch (this.operator) {
       case "add":
@@ -553,7 +546,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
                 // If the merged entry is the best, replace the existing entry with it
                 sInfo.findSplice(
                   (entry) => entry === existingInfoEntry,
-                  hasHighestValue ? { ...infoEntry, value: sumValue } : undefined
+                  hasHighestValue ? infoEntry.clone(sumValue) : undefined
                 );
               }
             }
@@ -561,8 +554,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
             // Determine whether there is an entry with a higher value; remove entries with lower values
             if (this.type) {
               for (const oldEntry of sInfo) {
-                if (!oldEntry.type) continue;
-                const isSameType = oldEntry.change?.type === oldEntry.type;
+                if (!oldEntry.change?.type) continue;
+                const isSameType = oldEntry.change?.type === this.type;
                 if (!isSameType) continue;
                 if (oldEntry.value < sumValue) {
                   sInfo.splice(sInfo.indexOf(oldEntry), 1);
@@ -572,13 +565,13 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
               }
             }
 
-            if (doAdd) sInfo.push({ ...infoEntry });
+            if (doAdd) sInfo.push(infoEntry.clone());
           }
         }
         break;
       case "set": {
         for (const si of sourceInfoTargets) {
-          getSourceInfo(actor.sourceInfo, si).positive.push({ ...infoEntry });
+          getSourceInfo(actor.sourceInfo, si).positive.push(infoEntry.clone());
         }
         break;
       }

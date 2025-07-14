@@ -475,10 +475,12 @@ export class ActorPF extends ActorBasePF {
           // HACK: Depends on earlier out of order preparation
           const bab = cls.system.babBase;
           if (bab !== 0) {
-            getSourceInfo(this.sourceInfo, k).positive.push({
-              name: cls.name,
-              value: pf1.utils.fractionalToString(bab),
-            });
+            getSourceInfo(this.sourceInfo, k).positive.push(
+              new pf1.components.SourceInfo({
+                name: cls.name,
+                value: pf1.utils.fractionalToString(bab),
+              })
+            );
           }
           return cur + bab;
         }, 0)
@@ -594,16 +596,20 @@ export class ActorPF extends ActorBasePF {
     reach.total = { ...reach.base };
 
     // Add base natural values to the change sources
-    getSourceInfo(this.sourceInfo, "system.traits.reach.total.melee").positive.push({
-      name: game.i18n.localize("PF1.BuffTarReach"),
-      modifier: "base",
-      value: reach.base.melee,
-    });
-    getSourceInfo(this.sourceInfo, "system.traits.reach.total.reach").positive.push({
-      name: game.i18n.localize("PF1.BuffTarReach"),
-      modifier: "base",
-      value: reach.base.reach,
-    });
+    getSourceInfo(this.sourceInfo, "system.traits.reach.total.melee").positive.push(
+      new pf1.components.SourceInfo({
+        name: game.i18n.localize("PF1.BuffTarReach"),
+        modifier: "base",
+        value: reach.base.melee,
+      })
+    );
+    getSourceInfo(this.sourceInfo, "system.traits.reach.total.reach").positive.push(
+      new pf1.components.SourceInfo({
+        name: game.i18n.localize("PF1.BuffTarReach"),
+        modifier: "base",
+        value: reach.base.reach,
+      })
+    );
   }
 
   /**
@@ -1584,17 +1590,21 @@ export class ActorPF extends ActorBasePF {
       };
       for (const [k, v] of Object.entries(ac)) {
         attributes.ac[k].total += v;
-        getSourceInfo(this.sourceInfo, `system.attributes.ac.${k}.total`).positive.push({
-          value: v,
-          name: pf1.config.abilities[acAblKey[k]],
-        });
+        getSourceInfo(this.sourceInfo, `system.attributes.ac.${k}.total`).positive.push(
+          new pf1.components.SourceInfo({
+            value: v,
+            name: pf1.config.abilities[acAblKey[k]],
+          })
+        );
       }
       for (const [k, v] of Object.entries(cmd)) {
         attributes.cmd[k] += v;
-        getSourceInfo(this.sourceInfo, `system.attributes.cmd.${k}`).positive.push({
-          value: v,
-          name: pf1.config.abilities[cmdDexAbl],
-        });
+        getSourceInfo(this.sourceInfo, `system.attributes.cmd.${k}`).positive.push(
+          new pf1.components.SourceInfo({
+            value: v,
+            name: pf1.config.abilities[cmdDexAbl],
+          })
+        );
       }
     }
 
@@ -1643,7 +1653,9 @@ export class ActorPF extends ActorBasePF {
 
         if (reducedSpeed && speedValue > 0) {
           this.system.attributes.speed[speedKey].total = this.constructor.getReducedMovementSpeed(speedValue);
-          getSourceInfo(this.sourceInfo, `system.attributes.speed.${speedKey}.total`).negative.push(sInfo);
+          getSourceInfo(this.sourceInfo, `system.attributes.speed.${speedKey}.total`).negative.push(
+            new pf1.components.SourceInfo(sInfo)
+          );
         }
       }
     }
@@ -1665,28 +1677,39 @@ export class ActorPF extends ActorBasePF {
     }
     const encLabel = game.i18n.localize("PF1.Encumbrance");
     if (encACPPenalty !== null) {
-      getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push({
-        name: encLabel,
-        value: encACPPenalty,
-      });
+      getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push(
+        new pf1.components.SourceInfo({
+          name: encLabel,
+          value: encACPPenalty,
+          negative: true,
+        })
+      );
     }
     if (encMaxDex !== null) {
-      getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push({
-        name: encLabel,
-        value: encMaxDex,
-      });
+      getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push(
+        new pf1.components.SourceInfo({
+          name: encLabel,
+          value: encMaxDex,
+          negative: true,
+        })
+      );
       let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
       maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
-      getSourceInfo(this.sourceInfo, "system.attributes.ac.normal.total").negative.push({
+
+      const nsInfoAC = new pf1.components.SourceInfo({
         name: encLabel,
         value: maxDexLabel,
-        valueAsNumber: encMaxDex,
+        negative: true,
       });
-      getSourceInfo(this.sourceInfo, "system.attributes.ac.touch.total").negative.push({
+      nsInfoAC.valueAsNumber = encMaxDex;
+      getSourceInfo(this.sourceInfo, "system.attributes.ac.normal.total").negative.push(nsInfoAC);
+      const nsInfoTAC = new pf1.components.SourceInfo({
         name: encLabel,
         value: maxDexLabel,
-        valueAsNumber: encMaxDex,
+        negative: true,
       });
+      nsInfoTAC.valueAsNumber = encMaxDex;
+      getSourceInfo(this.sourceInfo, "system.attributes.ac.touch.total").negative.push(nsInfoTAC);
     }
 
     // Enable senses based on flags
@@ -1757,11 +1780,13 @@ export class ActorPF extends ActorBasePF {
           );
           if (bsInfo) bsInfo.value = itemACP;
           else {
-            getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push({
+            const nsInfo = new pf1.components.SourceInfo({
               name: `${item.name} (${game.i18n.localize("PF1.Broken")})`,
-              itemId: item.id,
               value: itemACP,
+              negative: true,
             });
+            nsInfo.itemId = item.id;
+            getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push(nsInfo);
           }
         }
 
@@ -1771,11 +1796,13 @@ export class ActorPF extends ActorBasePF {
 
         if (sInfo) sInfo.value = itemACP;
         else {
-          getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push({
+          const nsInfo = new pf1.components.SourceInfo({
             name: item.name,
-            itemId: item.id,
             value: itemACP,
+            negative: true,
           });
+          nsInfo.itemId = item.id;
+          getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push(nsInfo);
         }
       }
 
@@ -1797,12 +1824,14 @@ export class ActorPF extends ActorBasePF {
         );
         if (sInfo) sInfo.value = itemMDex;
         else {
-          getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push({
+          const nsInfo = new pf1.components.SourceInfo({
             name: item.name,
-            itemId: item.id,
             value: itemMDex,
-            ignoreNull: false,
+            negative: true,
           });
+          nsInfo.ignoreNull = false;
+          nsInfo.itemId = item.id;
+          getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push(nsInfo);
         }
 
         // Add max dex to AC, too.
@@ -1823,13 +1852,15 @@ export class ActorPF extends ActorBasePF {
               sInfoA.valueAsNumber = itemMDex;
             }
           } else {
-            getSourceInfo(this.sourceInfo, p).negative.push({
+            const nsInfo = new pf1.components.SourceInfo({
               name: item.name,
               value: maxDexLabel,
-              valueAsNumber: itemMDex,
-              itemId: item.id,
               id: "maxDexEq",
+              negative: true,
             });
+            nsInfo.valueAsNumber = itemMDex;
+            nsInfo.itemId = item.id;
+            getSourceInfo(this.sourceInfo, p).negative.push(nsInfo);
           }
         }
       }
@@ -1844,12 +1875,15 @@ export class ActorPF extends ActorBasePF {
         (o) => o.brokenId === brokenId
       );
       if (sInfo) sInfo.value = value;
-      else
-        getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.push({
+      else {
+        const nsInfo = new pf1.components.SourceInfo({
           name: `${broken[eqType].item.name} (${game.i18n.localize("PF1.Broken")})`,
-          brokenId,
           value,
+          negative: true,
         });
+        nsInfo.brokenId = brokenId; // Add special data
+        getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.push(nsInfo);
+      }
     }
 
     // Return result
@@ -1954,13 +1988,13 @@ export class ActorPF extends ActorBasePF {
 
     for (const grp of sourceGroups) {
       for (const src of grp) {
-        src.operator ||= "add";
         let srcValue =
           src.value != null
             ? src.value
             : RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
                 suppressError: !this.isOwner,
               }).total;
+
         if (src.operator === "set") {
           let displayValue = srcValue;
           if (src.change?.isDistance) displayValue = pf1.utils.convertDistance(displayValue)[0];
@@ -1973,9 +2007,19 @@ export class ActorPF extends ActorBasePF {
           if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.operator === "add" && src.change?.isAC)
             continue;
 
+          // Join array values
+          if (Array.isArray(srcValue)) {
+            srcValue = pf1.utils.i18n.join(srcValue, "u");
+          }
+
           // TODO: Separate source name from item type label
           const label = this.constructor._getSourceLabel(src);
-          const info = { name: label.replace(/[[\]]/g, ""), value: srcValue, modifier: src.modifier || null };
+          const info = {
+            name: label.replace(/[[\]]/g, ""),
+            value: srcValue,
+            modifier: src.modifier || null,
+            source: src,
+          };
           if (src.id) info.id = src.id;
           typeBonuses[src.modifier || "untyped"] ??= [];
           typeBonuses[src.modifier || "untyped"].push(info);

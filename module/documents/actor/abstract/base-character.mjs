@@ -1275,32 +1275,29 @@ export class BaseCharacterPF extends ActorPF {
         let sInfo = getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.find(
           (o) => o.name === item.name
         );
-        const hasInfo = !!sInfo;
-        if (!sInfo) sInfo = { name: item.name, value: [] };
-        else if (typeof sInfo.value === "string") sInfo.value = sInfo.value.split(", "); // BUG: this is not i18n friendly
+        const hadInfo = !!sInfo;
+        sInfo ??= new pf1.components.SourceInfo({ name: item.name, value: [] });
 
         // Regular proficiencies
         for (const traitId of itemTrait.standard) {
           // Add localized source info if item's info does not have this proficiency already
           const label = labels[traitId];
-          if (!sInfo.value.includes(label)) sInfo.value.push(label);
+          sInfo.value.push(label);
           // Add raw proficiency key
           trait.standard.add(traitId);
         }
 
         // Add readable custom profs to sources and overall collection
         for (const name of itemTrait.custom) {
-          if (!sInfo.value.includes(name)) sInfo.value.push(name);
+          sInfo.value.push(name);
           trait.custom.add(name);
         }
 
-        if (sInfo.value.length > 0) {
-          // Dedupe if adding to existing sourceInfo
-          if (hasInfo) sInfo.value = [...new Set(sInfo.value)];
-          // Transform arrays into presentable strings
-          sInfo.value = pf1.utils.i18n.join(sInfo.value);
+        if (sInfo.value.length) {
+          // Dedupe values
+          sInfo.value = [...new Set(sInfo.value)];
           // If sourceInfo was not a reference to existing info, push it now
-          if (!hasInfo) getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.push(sInfo);
+          if (!hadInfo) getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.push(sInfo);
         }
       }
     }
@@ -1415,7 +1412,7 @@ export class BaseCharacterPF extends ActorPF {
           (o) => o.name === item.name
         );
         const hasInfo = !!sInfo;
-        if (!sInfo) sInfo = { name: item.name, value: [] };
+        if (!sInfo) sInfo = new pf1.components.SourceInfo({ name: item.name, value: [] });
         else if (typeof sInfo.value === "string") sInfo.value = sInfo.value.split(", "); // BUG: this is not i18n friendly
 
         // Now we need to process entry in the itemTrait objec to see if it's different from

@@ -29,28 +29,28 @@ export class ActorVehiclePF extends ActorPF {
       value.base = 10;
       this.system.attributes.ac[key].total = value.bonus + value.base + sizeMod;
       getSourceInfo(this.sourceInfo, `system.attributes.ac.${key}.total`).positive.push(
-        {
+        new pf1.components.SourceInfo({
           name: game.i18n.localize("PF1.Size"),
           value: sizeMod,
           modifier: "size",
-        },
-        {
+        }),
+        new pf1.components.SourceInfo({
           name: game.i18n.localize("PF1.Modifications"),
           value: value.bonus,
-        }
+        })
       );
 
       if (key === "stopped") {
         this.system.attributes.ac[key].total -= 7;
         getSourceInfo(this.sourceInfo, "system.attributes.ac.stopped.total").positive.push(
-          {
+          new pf1.components.SourceInfo({
             name: game.i18n.localize("PF1.AbilityDex"),
             value: -5,
-          },
-          {
+          }),
+          new pf1.components.SourceInfo({
             name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion"),
             value: -2,
-          }
+          })
         );
       }
     }
@@ -58,33 +58,37 @@ export class ActorVehiclePF extends ActorPF {
     // Handle CMD
     this.system.attributes.cmd = { base: 10 };
     this.system.attributes.cmd.total = this.system.attributes.cmd.base + sizeModSpecial;
-    getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").positive.push({
-      name: game.i18n.localize("PF1.Size"),
-      value: sizeModSpecial,
-      modifier: "size",
-    });
-    this.system.attributes.cmd.stoppedTotal = this.system.attributes.cmd.total - 7;
-    getSourceInfo(this.sourceInfo, "system.attributes.cmd.stoppedTotal").positive.push(
-      {
+    getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").positive.push(
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.Size"),
         value: sizeModSpecial,
         modifier: "size",
-      },
-      {
+      })
+    );
+    this.system.attributes.cmd.stoppedTotal = this.system.attributes.cmd.total - 7;
+    getSourceInfo(this.sourceInfo, "system.attributes.cmd.stoppedTotal").positive.push(
+      new pf1.components.SourceInfo({
+        name: game.i18n.localize("PF1.Size"),
+        value: sizeModSpecial,
+        modifier: "size",
+      }),
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.AbilityDex"),
         value: -5,
-      },
-      {
+      }),
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion"),
         value: -2,
-      }
+      })
     );
 
     this.system.attributes.savingThrows.save.total = this.system.attributes.savingThrows.save.base;
-    getSourceInfo(this.sourceInfo, `system.attributes.savingThrows.save.total`).positive.push({
-      name: game.i18n.localize("PF1.Base"),
-      value: this.system.attributes.savingThrows.save.base,
-    });
+    getSourceInfo(this.sourceInfo, `system.attributes.savingThrows.save.total`).positive.push(
+      new pf1.components.SourceInfo({
+        name: game.i18n.localize("PF1.Base"),
+        value: this.system.attributes.savingThrows.save.base,
+      })
+    );
 
     // Handle hardness
     this.system.attributes.hardness.base = pf1.config.vehicleMaterials[this.system.material.base]?.hardness ?? 0;
@@ -92,20 +96,22 @@ export class ActorVehiclePF extends ActorPF {
       (this.system.attributes.hardness.base + this.system.attributes.hardness.bonus) *
       (this.system.material.magicallyHardened ? 2 : 1);
     getSourceInfo(this.sourceInfo, "system.attributes.hardness.total").positive.push(
-      {
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.Materials.Normal"),
         value: this.system.attributes.hardness.base,
-      },
-      {
+      }),
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.Modifications"),
         value: this.system.attributes.hardness.bonus,
-      }
+      })
     );
     if (this.system.material.magicallyHardened) {
-      getSourceInfo(this.sourceInfo, "system.attributes.hardness.total").positive.push({
-        name: game.i18n.localize("PF1.Vehicles.MagicallyHardened"),
-        value: "x2",
-      });
+      getSourceInfo(this.sourceInfo, "system.attributes.hardness.total").positive.push(
+        new pf1.components.SourceInfo({
+          name: game.i18n.localize("PF1.Vehicles.MagicallyHardened"),
+          value: "x2",
+        })
+      );
     }
 
     // Handle HP
@@ -114,21 +120,24 @@ export class ActorVehiclePF extends ActorPF {
     this.system.attributes.hp.max =
       (this.system.attributes.hp.base + this.system.attributes.hp.bonus) *
       (this.system.material.magicallyHardened ? 2 : 1);
+
     getSourceInfo(this.sourceInfo, "system.attributes.hp.max").positive.push(
-      {
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.Materials.Normal"),
         value: this.system.attributes.hp.base,
-      },
-      {
+      }),
+      new pf1.components.SourceInfo({
         name: game.i18n.localize("PF1.Modifications"),
         value: this.system.attributes.hp.bonus,
-      }
+      })
     );
     if (this.system.squares > 0 && this.system.material.magicallyHardened) {
-      getSourceInfo(this.sourceInfo, "system.attributes.hp.max").positive.push({
-        name: game.i18n.localize("PF1.Vehicles.MagicallyHardened"),
-        value: "x2",
-      });
+      getSourceInfo(this.sourceInfo, "system.attributes.hp.max").positive.push(
+        new pf1.components.SourceInfo({
+          name: game.i18n.localize("PF1.Vehicles.MagicallyHardened"),
+          value: "x2",
+        })
+      );
     }
 
     // Everything below this is needed for getRollData and ActorPF, but useless for the actor

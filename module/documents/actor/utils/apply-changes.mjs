@@ -39,17 +39,23 @@ export const applyChanges = (actor, { simple = false } = {}) => {
       if (k !== "loseDexToAC") continue;
 
       for (const k2 of ["normal", "touch"]) {
-        getSourceInfo(actor.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push({
+        getSourceInfo(actor.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push(
+          new pf1.components.SourceInfo({
+            value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
+            name: i.name,
+            type: i.type,
+            negative: true,
+          })
+        );
+      }
+      getSourceInfo(actor.sourceInfo, "system.attributes.cmd.total").negative.push(
+        new pf1.components.SourceInfo({
           value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
           name: i.name,
           type: i.type,
-        });
-      }
-      getSourceInfo(actor.sourceInfo, "system.attributes.cmd.total").negative.push({
-        value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
-        name: i.name,
-        type: i.type,
-      });
+          negative: true,
+        })
+      );
     }
   }
   if (!simple) actor.refreshDerivedData();
@@ -712,12 +718,7 @@ export function setSourceInfoByName(obj, key, name, value, positive = true, id) 
   const data = sourceInfo.find((o) => o.name === name);
   if (data) data.value = value;
   else {
-    const srcInfo = {
-      name,
-      value,
-    };
-    if (id) srcInfo.id = id;
-    sourceInfo.push(srcInfo);
+    sourceInfo.push(new pf1.components.SourceInfo({ name, value, id }));
   }
 }
 
