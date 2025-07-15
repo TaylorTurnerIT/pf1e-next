@@ -1,27 +1,43 @@
-<ul class="ability-scores">
-  {{#each abilityScore.upgrades}}
-  <li class="ability-score{{#if isEnhanced}} enhanced{{/if}}" data-key="{{key}}">
-    <label class="name">{{label}}</label>
-    {{#if isValid}}
-    <span class="value{{#if (gt added 0)}} changed{{/if}}" data-tooltip="{{localize "PF1.Base"}}: {{value}}">{{total}}</span>
-    {{else}}
-    <span class="value disabled">—</span>
-    {{/if}}
-    <div class="controls {{#if isNull}}disabled{{/if}}">
-      <a class="operator {{#if isAvailable}}enabled{{else}}disabled{{/if}}" data-operator="add"><i class="fa-solid fa-plus fa-fw" inert></i></a>
-      <a class="operator {{#if isModified}}enabled{{else}}disabled{{/if}}" data-operator="subtract"><i class="fa-solid fa-minus fa-fw" inert></i></a>
-    </div>
-  </li>
-  {{/each}}
-</ul>
+<section class="segment ability-score">
+  <h2>{{localize "PF1.LevelUp.AbilityScore.Label"}}</h2>
 
-<footer>
-  <span class="points-left">
-    {{localize "PF1.LevelUp.AbilityScore.PointsLeft" value=abilityScore.available}}
-    {{#if (eq abilityScore.available 0)}}
-    <span class="ready"><i class="fa-solid fa-check fa-fw" inert></i></span>
+  {{#if abilityScore.new}}
+    <ul class="ability-scores">
+      {{#each abilityScore.upgrades}}
+      <li class="ability-score{{#if isEnhanced}} enhanced{{/if}}" data-key="{{key}}">
+        <label class="name">{{label}}</label>
+        {{#if isValid}}
+        <span class="value{{#if (gt added 0)}} changed{{/if}}" data-tooltip="{{localize "PF1.Base"}}: {{value}}">{{total}}</span>
+        {{else}}
+        <span class="value inactive null">—</span>
+        {{/if}}
+        <div class="controls {{#if isNull}}inactive disabled{{/if}}">
+          <a class="operator {{#if isAvailable}}active{{else}}inactive{{/if}}" data-operator="add" data-key="{{key}}" data-action="adjustAbility"><i class="fa-solid fa-plus fa-fw" inert></i></a>
+          <a class="operator {{#if isModified}}active{{else}}inactive{{/if}}" data-operator="subtract" data-key="{{key}}" data-action="adjustAbility"><i class="fa-solid fa-minus fa-fw" inert></i></a>
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+
+    <hr>
+
+    <footer>
+      <span class="points-left {{#if (eq abilityScore.available 0)}}ready{{else if (lt abilityScore.available 0)}}invalid{{else}}unused{{/if}}">
+        {{localize "PF1.LevelUp.AbilityScore.PointsLeft" value=abilityScore.available}}
+        {{#if (eq abilityScore.available 0)}}
+        <i class="ready fa-solid fa-check fa-fw" inert></i>
+        {{else if (lt abilityScore.available 0)}}
+        <i class="invalid fa-solid fa-ban fa-fw" inert></i>
+        {{else}}
+        <i class="unused fa-solid fa-hourglass-half fa-fw" inert></i>
+        {{/if}}
+      </span>
+    </footer>
+  {{else if abilityScore.next}}
+    {{#if isMythic}}
+      <p class="info">{{localize "PF1.LevelUp.AbilityScore.NextTier" tier=abilityScore.next}}</p>
     {{else}}
-    <span class="unused"><i class="fa-solid fa-hourglass-half fa-fw" inert></i></i></span>
+      <p class="info">{{localize "PF1.LevelUp.AbilityScore.NextLevel" level=abilityScore.next}}</p>
     {{/if}}
-  </span>
-</footer>
+  {{/if}}
+</section>

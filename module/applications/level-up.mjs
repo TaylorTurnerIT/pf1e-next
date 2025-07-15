@@ -1,12 +1,53 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
 /**
- * Level-up and class addition handler.
+ * Level-up and class addition wizard.
  */
-export class LevelUpForm extends FormApplication {
+export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
+  /** @type {Promise<Item|null>} */
+  #promise;
+
+  /**
+   * Promise for when the wizard finishes.
+   *
+   * Resolves either into the added or updated class item, or null if cancelled.
+   *
+   * @type {Promise<Item|null>}
+   */
+  get promise() {
+    return this.#promise;
+  }
+
+  /** @type {Function} */
+  #resolve;
+
   /**
    * @internal
    * @type {ActorPF}
    */
-  actor;
+  #actor;
+  get actor() {
+    return this.#actor;
+  }
+
+  /***
+   * @internal
+   * @type {pf1.documents.item.ItemClassPF}
+   */
+  #item;
+
+  /**
+   * @type {pf1.documents.item.ItemClassPF}
+   */
+  get item() {
+    return this.#item;
+  }
+
+  set item(cls) {
+    if (!(cls instanceof pf1.documents.item.ItemClassPF)) throw new Error("Can not level-up non-class items.");
+    this.#item = cls;
+    this.levelUp.isMythic = cls.subType === "mythic";
+  }
 
   /**
    * Relevant token if any.
@@ -14,7 +55,7 @@ export class LevelUpForm extends FormApplication {
    * @internal
    * @type {TokenDocument}
    */
-  token;
+  #token;
 
   /**
    * Temporary clone of the actor for seeing the results of various modifications with.
@@ -22,16 +63,16 @@ export class LevelUpForm extends FormApplication {
    * @internal
    * @type {ActorPF}
    */
-  simulacra;
+  _simulacra;
 
   /**
    * Temporary clone of the class to simulate changes.
    *
    * @type {pf1.documents.item.ItemClassPF}
    */
-  mold;
+  _mold;
 
-  config = {
+  levelUp = {
     health: { manual: null, type: null, value: 0 },
     fcb: { choice: "none", unavailable: false, available: true },
     visibility: null,
@@ -59,31 +100,30 @@ export class LevelUpForm extends FormApplication {
     },
   };
 
-  useBackgroundSkills = game.settings.get("pf1", "allowBackgroundSkills");
+  #useBackgroundSkills = game.settings.get("pf1", "allowBackgroundSkills");
 
   /**
    * @internal
-   * @param {Actor} actor
-   * @param {Item} item
    * @param {object} options
+   * @param {Actor} options.actor
+   * @param {Token} options.token
+   * @param {Item} options.item
    */
-  constructor(actor, item = null, options = {}) {
-    super(item, options);
+  constructor(options) {
+    super(options);
 
-    if (item?.type !== "class") throw new Error("Can not level-up non-class items.");
+    const { actor, item, token } = options;
 
-    this.actor = actor ?? item?.actor ?? options.actor;
+    this.#actor = actor ?? item?.actor;
+    this.item = item;
 
-    if (!this.actor) throw new Error("LevelUpForm needs an actor");
+    if (!(this.actor instanceof Actor)) throw new Error("LevelUpForm needs an actor");
+    if (!["character", "npc"].includes(this.actor.type))
+      throw new Error(`LevelUpForm only supports character and npc actors, received "${this.actor.type}"`);
 
-    this.token = this.actor?.token ?? options.token;
+    this.#token = token ?? this.actor?.token;
 
-    delete this.options.actor;
-    delete this.options.token;
-
-    this.config.isMythic = item.subType === "mythic";
-
-    this.config.level = {
+    this.levelUp.level = {
       old: item.system.level,
       new: item.system.level + 1,
       levelUp: item.system.level > 0,
@@ -93,8 +133,8 @@ export class LevelUpForm extends FormApplication {
       },
     };
 
-    const config = this.config;
-    this.config.abilityScore.upgrades = Object.fromEntries(
+    const config = this.levelUp;
+    this.levelUp.abilityScore.upgrades = Object.fromEntries(
       Object.entries(pf1.config.abilities).map(([key, label]) => [
         key,
         {
@@ -123,41 +163,86 @@ export class LevelUpForm extends FormApplication {
     );
 
     // By default hide NPCs for GMs
-    if (!this.actor.hasPlayerOwner) this.config.visibility = CONST.DICE_ROLL_MODES.PRIVATE;
+    if (!this.actor.hasPlayerOwner) {
+      this.levelUp.visibility = CONST.DICE_ROLL_MODES.PRIVATE;
+    }
 
     this._initData();
     this._initChoices();
+
+    const { promise, resolve } = Promise.withResolvers();
+
+    this.#promise = promise;
+    this.#resolve = resolve;
   }
 
-  /**
-   * @type {pf1.documents.item.ItemClassPF}
-   */
-  get item() {
-    return this.object;
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    // Ensure promise is resolved
+    this.#resolve(null);
   }
 
-  set item(cls) {
-    this.object = cls;
-  }
-
-  get id() {
-    const parent = this.actor.uuid.replaceAll(".", "-");
-    const tag = this.item.system.tag || pf1.utils.createTag(this.item.name);
-    return `level-up-${parent}-class-${tag}`;
-  }
-
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["pf1", "level-up"],
-      template: "systems/pf1/templates/apps/level-up.hbs",
-      scrollY: ["section"],
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "level-up-{id}",
+    classes: ["pf1-v2", "level-up"],
+    position: {
       width: 820,
       height: "auto",
+    },
+    window: {
+      icon: "fa-solid fa-arrow-up-right-dots",
+      resizable: true,
+    },
+    form: {
+      handler: this._onFormUpdate,
       submitOnChange: true,
       submitOnClose: false,
       closeOnSubmit: false,
-      resizable: true,
-    });
+    },
+    actions: {
+      adjustAbility: this._onClickAbilityScoreOperator,
+      openSheet: this._openItemSheet,
+      commit: this._onCommit,
+      skip: this._onSkip,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      root: true,
+      template: "systems/pf1/templates/apps/level-up.hbs",
+    },
+    summary: {
+      template: "systems/pf1/templates/apps/level-up/summary.hbs",
+    },
+    health: {
+      template: "systems/pf1/templates/apps/level-up/health.hbs",
+    },
+    fcb: {
+      template: "systems/pf1/templates/apps/level-up/fcb.hbs",
+    },
+    abilities: {
+      template: "systems/pf1/templates/apps/level-up/ability-score.hbs",
+    },
+    footer: {
+      template: "systems/pf1/templates/apps/level-up/footer.hbs",
+    },
+  };
+
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    let { actor, item } = options;
+    actor ??= item.actor;
+
+    const parent = actor.uuid.replaceAll(".", "-");
+    const tag = item.system.tag || pf1.utils.createTag(item.name);
+    options.uniqueId = `${parent}-class-${tag}`;
+
+    return options;
   }
 
   get title() {
@@ -181,11 +266,13 @@ export class LevelUpForm extends FormApplication {
    * @param {TokenDocument} [options.token] - Associated token
    * @returns {Promise<Item|null|undefined>} - Updated class item if updated or null if process was cancelled. Undefined if this re-opened existing dialog.
    */
-  static async increaseLevel(actor, item, { token } = {}) {
-    const app = Object.values(actor.apps).find((o) => o instanceof LevelUpForm && o._element && o.item === item);
+  static async increaseLevel(actor, item, { token, ...options } = {}) {
+    let app = foundry.applications.instances.values().find((o) => o instanceof LevelUpForm && o.item === item);
+    app ??= new this({ actor, item, token, ...options });
 
-    if (app) app.render(true, { focus: true });
-    else return new Promise((resolve) => new this(actor, item, { token, resolve }).render(true, { focus: true }));
+    app.render({ force: true, focus: true });
+
+    return app.promise;
   }
 
   /**
@@ -195,7 +282,7 @@ export class LevelUpForm extends FormApplication {
    * @param {TokenDocument} [options.token] - Associated token
    * @returns {Promise<Item | null>}
    */
-  static async addClassWizard(actor, itemData, { token } = {}) {
+  static async addClass(actor, itemData, { token } = {}) {
     // Add class item
     const item = new Item.implementation(itemData, { parent: actor });
     // Alter initial data
@@ -203,106 +290,184 @@ export class LevelUpForm extends FormApplication {
     item.reset();
 
     // Add level up form for new class
-    return new Promise((resolve) => new this(actor, item, { token, resolve }).render(true, { focus: true }));
+    const app = new this({ actor, item, token });
+    app.render({ force: true, focus: true });
+    return app.promise;
+  }
+
+  static addClassWizard(...options) {
+    foundry.utils.logCompatibilityWarning(
+      "LevelUpForm.addClassWizard() is deprecated in favor of LevelUpForm.addClass()",
+      {
+        since: "PF1 v11",
+        until: "PF1 v12",
+      }
+    );
+    return this.addClass(...options);
   }
 
   _prepareAssociations() {
-    if (this.config.associations) return;
+    if (this.levelUp.associations) return;
 
-    const newLevel = this.config.level.new;
+    const newLevel = this.levelUp.level.new;
 
     const assocs =
       this.item.system.links?.classAssociations
         ?.filter((a) => a.level === newLevel)
         ?.map((a) => ({ ...fromUuidSync(a.uuid || ""), uuid: a.uuid })) ?? [];
 
-    this.config.associations = assocs;
+    this.levelUp.associations = assocs;
   }
 
-  async getData() {
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
-    const hpOptions = hpConfig.getClassHD(this.item);
-
+  /** @override */
+  async _prepareContext(options) {
     const itemData = this.item.toObject();
 
-    const fcb = this.config.fcb;
-    fcb.hp = itemData.system.fc?.hp?.value || 0;
-    fcb.skill = itemData.system.fc?.skill?.value || 0;
-    fcb.alt = itemData.system.fc?.alt?.value || 0;
-
-    const result = {
-      ...this.config,
+    const context = {
+      ...this.levelUp,
       item: itemData,
       document: this.item,
       actor: this.actor,
       config: pf1.config,
-      labels: {
-        fcb: {
-          skill: "PF1.LevelUp.FC.Skill.Label",
-          hp: "PF1.LevelUp.FC.HP.Label",
-          none: "PF1.LevelUp.FC.None.Label",
-          alt: "PF1.LevelUp.FC.Alt.Label",
-        },
-      },
-      fcb,
-      abilityScore: this.config.abilityScore,
+      labels: {},
       icons: this.constructor.ICONS,
-      visibilityOptions: pf1.const.messageVisibility,
-      useBackgroundSkills: this.useBackgroundSkills,
+      ready: this.isReady,
     };
 
-    // Disallow self roll for non-GMs.
-    if (!game.user.isGM) delete result.visibilityOptions.selfroll;
+    return context;
+  }
 
-    result.health.rate = Math.round(hpOptions.rate * 100);
-
-    const hd = this.config.level.hd.total;
-    const tier = this.config.level.tier.total;
-
-    result.abilityScore.new = 0;
-    if (this.config.isMythic) {
-      result.abilityScore.new = pf1.config.tierAbilityScores[tier] ?? 0;
-    } else {
-      result.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
+  _preparePartContext(partId, context, options) {
+    switch (partId) {
+      case "footer":
+        context.visibilityOptions = { ...pf1.const.messageVisibility };
+        // Disallow self roll for non-GMs.
+        if (!game.user.isGM) delete context.visibilityOptions.selfroll;
+        break;
+      case "summary":
+        context.useBackgroundSkills = this.#useBackgroundSkills;
+        context.skills.delta.ranks = context.skills.delta.adv;
+        break;
+      case "abilities": {
+        return this._prepareAbilityScorePart(context);
+      }
+      case "fcb": {
+        return this._prepareFCBPart(context);
+      }
     }
 
-    result.health.value = result.health.delta;
-    switch (result.health.type) {
+    return context;
+  }
+
+  _prepareAbilityScorePart(context) {
+    context.abilityScore = this.levelUp.abilityScore;
+
+    // Next ability score
+    context.abilityScore.next = this._getNextAbilityScoreLandmark();
+
+    return context;
+  }
+
+  _prepareFCBPart(context) {
+    const fcb = this.levelUp.fcb;
+    fcb.hp = context.item.system.fc?.hp?.value || 0;
+    fcb.skill = context.item.system.fc?.skill?.value || 0;
+    fcb.alt = context.item.system.fc?.alt?.value || 0;
+
+    context.labels.fcb = {
+      skill: "PF1.LevelUp.FC.Skill.Label",
+      hp: "PF1.LevelUp.FC.HP.Label",
+      none: "PF1.LevelUp.FC.None.Label",
+      alt: "PF1.LevelUp.FC.Alt.Label",
+    };
+
+    return context;
+  }
+
+  _prepareHealthPart(context) {
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpOptions = hpConfig.getClassHD(this.item);
+
+    context.health.rate = Math.round(hpOptions.rate * 100);
+
+    context.health.value = context.health.delta;
+    switch (context.health.type) {
       case "manual":
-        result.health.value += result.health.raw;
+        context.health.value += context.health.raw;
         break;
       case "auto":
-        result.health.value = result.health.raw;
+        context.health.value = context.health.raw;
         break;
       case "roll":
-        result.health.value = result.health.raw;
+        context.health.value = context.health.raw;
         break;
     }
 
-    result.skills.delta.ranks = result.skills.delta.adv;
-
     // Apply FCB
-    result.health.bonus = 0;
-    switch (result.fcb.choice) {
+    context.health.bonus = 0;
+    switch (context.fcb.choice) {
       case "hp":
-        result.health.value += 1;
-        result.health.bonus += 1;
+        context.health.value += 1;
+        context.health.bonus += 1;
         break;
       case "skill":
-        result.skills.delta.ranks += 1;
+        context.skills.delta.ranks += 1;
         break;
     }
 
     // Apply abl mod
     //result.health.value += result.health.ability.mod;
 
-    // Next ability score
-    result.abilityScore.next = this._getNextAbilityScoreLandmark();
+    return context;
+  }
 
-    result.ready = this.isReady();
+  /** @override */
+  _onChangeForm(config, event) {
+    super._onChangeForm(config, event);
 
-    return result;
+    // Refresh parts
+    const parts = ["summary"]; // Always include summary
+
+    // Refresh also part that was edited
+    const partId = event.target.closest("[data-application-part]")?.dataset.applicationPart;
+    if (partId) parts.push(partId);
+
+    this.render({ parts });
+  }
+
+  /**
+   * Sync visible data to internal handling.
+   *
+   * @param {Event} event
+   * @param {HTMLFormElement} form
+   * @param {FormDataExtended} formData
+   */
+  static async _onFormUpdate(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
+
+    const mhp = this.levelUp.health.manual;
+
+    foundry.utils.mergeObject(this.levelUp, formData);
+
+    if (mhp !== this.levelUp.health.manual) {
+      this._prepareHealthData();
+      // Assume adjusting manual health means user wants to use it
+      this.levelUp.health.type = "manual";
+    }
+  }
+
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+
+    return options;
+  }
+
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    // Update state of commit button here instead of re-rendering the footer
+    this.element.querySelector(".window-content footer button[data-action='commit']").disabled = !context.ready;
   }
 
   /**
@@ -310,9 +475,9 @@ export class LevelUpForm extends FormApplication {
    *
    * @returns {boolean}
    */
-  isReady() {
-    if (!this.config.health.type) return false;
-    return this.config.abilityScore.available == 0;
+  get isReady() {
+    if (!this.levelUp.health.type) return false;
+    return this.levelUp.abilityScore.available == 0;
   }
 
   /**
@@ -323,10 +488,10 @@ export class LevelUpForm extends FormApplication {
    */
   _getNextAbilityScoreLandmark() {
     // Progression table
-    const table = this.config.isMythic ? pf1.config.tierAbilityScores : pf1.config.levelAbilityScores;
+    const table = this.levelUp.isMythic ? pf1.config.tierAbilityScores : pf1.config.levelAbilityScores;
 
     // HD or tier
-    const hdt = this.config.isMythic ? this.config.level.tier.total : this.config.level.hd.total;
+    const hdt = this.levelUp.isMythic ? this.levelUp.level.tier.total : this.levelUp.level.hd.total;
 
     const current = table[hdt] ?? 0;
     if (current > 0) return null;
@@ -346,9 +511,9 @@ export class LevelUpForm extends FormApplication {
    * @returns {string}
    */
   _getDefaultHealthOption() {
-    if (this.item.subType === "mythic") return "static";
-    if (this.config.health.auto) return "auto";
-    if (this.config.health.maximized) return "max";
+    if (this.levelUp.isMythic) return "static";
+    if (this.levelUp.health.auto) return "auto";
+    if (this.levelUp.health.maximized) return "max";
     return "roll";
   }
 
@@ -369,12 +534,12 @@ export class LevelUpForm extends FormApplication {
     const clsConf = hpConfig.getClassHD(this.item);
     const { auto, rate } = clsConf;
 
-    this.config.health.auto = auto;
-    this.config.health.manual ??= this._getDefaultHitPoints();
-    this.config.health.hitDie = this.item.system.hd || 8;
+    this.levelUp.health.auto = auto;
+    this.levelUp.health.manual ??= this._getDefaultHitPoints();
+    this.levelUp.health.hitDie = this.item.system.hd || 8;
 
     let delta = 0;
-    if (this.config.isMythic) {
+    if (this.levelUp.isMythic) {
       delta = this.item.system.hd;
     }
     // Calculate auto health
@@ -383,7 +548,7 @@ export class LevelUpForm extends FormApplication {
       const dieHealth = 1 + (this.item.system.hd - 1) * rate;
       // Continuous
       if (actorHpConf.continuous) {
-        const { new: newHD, old: oldHD } = this.config.level.hd;
+        const { new: newHD, old: oldHD } = this.levelUp.level.hd;
         const newHP = newHD + round(newHD * dieHealth);
         const oldHP = oldHD + round(oldHD * dieHealth);
         delta = newHP - oldHP;
@@ -395,27 +560,27 @@ export class LevelUpForm extends FormApplication {
     }
     // Manual health
     else {
-      delta += this.config.health.manual;
+      delta += this.levelUp.health.manual;
     }
 
-    this.config.health.delta = delta;
+    this.levelUp.health.delta = delta;
 
     // Con mod
-    const hpAbl = this.simulacra.system.attributes?.hpAbility;
-    const hpMod = this.simulacra.system.abilities[hpAbl]?.mod ?? 0;
-    this.config.health.ability = { key: hpAbl, mod: hpMod };
+    const hpAbl = this._simulacra.system.attributes?.hpAbility;
+    const hpMod = this._simulacra.system.abilities[hpAbl]?.mod ?? 0;
+    this.levelUp.health.ability = { key: hpAbl, mod: hpMod };
   }
 
   _initData() {
     this._prepareAssociations();
 
-    const cfg = this.config;
+    const cfg = this.levelUp;
 
     cfg.fcb.available = this.isFavouredClass();
     cfg.fcb.unavailable = !cfg.fcb.available;
 
     // Create temporary actor to get correct values for the new level
-    if (!this.simulacra) {
+    if (!this._simulacra) {
       const actorData = this.actor.toObject();
       const id = this.item.id ?? "MOLD000000000000";
       // New items don't yet exist on actor, so we add simulation of one to the simulacra
@@ -424,8 +589,8 @@ export class LevelUpForm extends FormApplication {
         itemData._id = id;
         actorData.items.push(itemData);
       }
-      this.simulacra = new Actor.implementation(actorData);
-      this.mold = this.simulacra.items.get(id);
+      this._simulacra = new Actor.implementation(actorData);
+      this._mold = this._simulacra.items.get(id);
     }
 
     // Determine differences between current and new level
@@ -446,12 +611,12 @@ export class LevelUpForm extends FormApplication {
     // Saves
     const oldSaves = this.actor.system.attributes?.savingThrows;
     if (oldSaves) {
-      const newSaves = this.simulacra.system.attributes?.savingThrows;
+      const newSaves = this._simulacra.system.attributes?.savingThrows;
       cfg.level.fort = newSaves.fort.total - oldSaves.fort.total;
       cfg.level.ref = newSaves.ref.total - oldSaves.ref.total;
       cfg.level.will = newSaves.will.total - oldSaves.will.total;
     }
-    cfg.level.bab = this.simulacra.system.attributes?.bab?.total - this.actor.system.attributes?.bab?.total;
+    cfg.level.bab = this._simulacra.system.attributes?.bab?.total - this.actor.system.attributes?.bab?.total;
 
     cfg.health.raw = newLevel.hp - this.oldLevel.hp;
 
@@ -467,11 +632,20 @@ export class LevelUpForm extends FormApplication {
     cfg.level.skills = cfg.skills.delta.adv + cfg.skills.delta.bg;
 
     this._prepareHealthData();
+
+    // Prepare ability scores
+    if (this.levelUp.isMythic) {
+      const tier = this.levelUp.level.tier.total;
+      this.levelUp.abilityScore.new = pf1.config.tierAbilityScores[tier] ?? 0;
+    } else {
+      const hd = this.levelUp.level.hd.total;
+      this.levelUp.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
+    }
   }
 
   getLevelData(level) {
-    const tempActor = this.simulacra;
-    const cls = this.mold;
+    const tempActor = this._simulacra;
+    const cls = this._mold;
     cls.updateSource({ "system.level": level });
     tempActor.reset();
 
@@ -496,7 +670,7 @@ export class LevelUpForm extends FormApplication {
         if (perLevel > 0) advSkillRanks += Math.max(1, perLevel + intMod) * hd;
 
         // Background skills
-        if (this.useBackgroundSkills && pf1.config.backgroundSkillClasses.includes(cls.subType)) {
+        if (this.#useBackgroundSkills && pf1.config.backgroundSkillClasses.includes(cls.subType)) {
           const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
           if (bgranks > 0) bgSkillRanks += bgranks;
         }
@@ -536,59 +710,32 @@ export class LevelUpForm extends FormApplication {
     return pf1.config.favoredClassTypes.includes(this.item.subType);
   }
 
-  async _updateObject(event, formData) {
-    const mhp = this.config.health.manual;
-
-    foundry.utils.mergeObject(this.config, foundry.utils.expandObject(formData));
-
-    if (mhp !== this.config.health.manual) {
-      this._prepareHealthData();
-      // Assume adjusting manual health means user wants to use it
-      this.config.health.type = "manual";
-    }
-
-    return this.render();
-  }
-
   /**
-   * @override
-   * @param {JQuery<HTMLElement>} html
+   * @protected
+   * @param {PointerEvent} event
+   * @param {HTMLElement} button
    */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.find(".ability-scores .ability-score .operator").on("click", this._onClickAbilityScoreOperator.bind(this));
-
-    // Allow opening class association items for inspection
-    html.find(".item-list .item").on("click", this._openItemSheet.bind(this));
-
-    // Save button
-    html.find('button[data-action="commit"]').on("click", this._onCommit.bind(this));
-
-    // Manual/raw button
-    html.find('button[data-action="skip"]').on("click", this._onSkip.bind(this));
-  }
-
-  async _openItemSheet(event) {
-    const el = event.currentTarget;
-    const uuid = el.dataset.itemUuid;
+  static async _openItemSheet(event, button) {
+    const uuid = button.dataset.itemUuid;
     const item = await fromUuid(uuid);
+
     item.sheet.render(true, { focus: true });
   }
 
-  _onClickAbilityScoreOperator(event) {
-    event.preventDefault();
-
-    const a = event.currentTarget;
-    const operator = a.dataset.operator;
-    const ablKey = a.closest(".ability-score").dataset.key;
+  /**
+   * @this {LevelUpForm}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} button
+   */
+  static _onClickAbilityScoreOperator(event, button) {
+    const { operator, key: ablKey } = button.dataset;
 
     // Determine how to adjust ability score
     const add = this._adjustAbilityScore(ablKey, operator);
     // Determine by how much
     const value = this._adjustAbilityScoreValue(ablKey, add);
 
-    const abls = this.config.abilityScore;
+    const abls = this.levelUp.abilityScore;
     const upgrades = abls.upgrades[ablKey];
 
     const cost = this._adjustAbilityScoreCost(ablKey, value);
@@ -597,13 +744,13 @@ export class LevelUpForm extends FormApplication {
     upgrades.added += cost;
     abls.used += cost;
 
-    this.simulacra.updateSource({ system: { abilities: { [ablKey]: { value: upgrades.value } } } });
+    this._simulacra.updateSource({ system: { abilities: { [ablKey]: { value: upgrades.value } } } });
 
     // Cross-pollinate new data
-    foundry.utils.mergeObject(upgrades, this.simulacra.system.abilities[ablKey]);
+    foundry.utils.mergeObject(upgrades, this._simulacra.system.abilities[ablKey]);
     this._initData();
 
-    this.render();
+    this.render({ parts: ["abilities"] });
   }
 
   /**
@@ -635,7 +782,7 @@ export class LevelUpForm extends FormApplication {
    * @returns {number}
    */
   _adjustAbilityScoreValue(key, value) {
-    return value * (this.config.isMythic ? pf1.config.tierAbilityScoreMult : pf1.config.levelAbilityScoreMult);
+    return value * (this.levelUp.isMythic ? pf1.config.tierAbilityScoreMult : pf1.config.levelAbilityScoreMult);
   }
 
   /**
@@ -657,7 +804,7 @@ export class LevelUpForm extends FormApplication {
   }
 
   _initFCBChoices() {
-    if (!this.config.fcb.available) return;
+    if (!this.levelUp.fcb.available) return;
 
     // Pre-select highest FCB
     const { hp, skill, alt } = this.item.system.fc;
@@ -668,13 +815,13 @@ export class LevelUpForm extends FormApplication {
     ].sort((a, b) => b.value - a.value);
 
     const highest = fcb[0];
-    if (highest.value > 0) this.config.fcb.choice = highest.id;
+    if (highest.value > 0) this.levelUp.fcb.choice = highest.id;
   }
 
   _initHPChoices() {
-    this.config.health.type = this._getDefaultHealthOption();
+    this.levelUp.health.type = this._getDefaultHealthOption();
 
-    if (this.config.isMythic) return;
+    if (this.levelUp.isMythic) return;
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
@@ -688,13 +835,13 @@ export class LevelUpForm extends FormApplication {
         return maximized + cls.hitDice;
       }, 0);
 
-      const maxLeft = hpConfig.maximized - maximized;
-      this.config.health.maximized = Math.max(0, maxLeft);
+      const maxLeft = maxHDlimit - maximized;
+      this.levelUp.health.maximized = Math.max(0, maxLeft);
 
       // Maximize auto health, too.
       if (maxLeft > 0) {
-        this.config.health.delta = this.config.health.hitDie;
-        this.config.health.type = "max";
+        this.levelUp.health.delta = this.levelUp.health.hitDie;
+        this.levelUp.health.type = "max";
       }
     }
   }
@@ -704,7 +851,6 @@ export class LevelUpForm extends FormApplication {
    * @override
    */
   async close(options) {
-    this.resolve?.(null);
     return super.close(options);
   }
 
@@ -753,9 +899,9 @@ export class LevelUpForm extends FormApplication {
     switch (type) {
       case "auto":
       case "max":
-        return this._spoofHealthRoll(roll, this.config.health.delta);
+        return this._spoofHealthRoll(roll, this.levelUp.health.delta);
       case "manual":
-        return this._spoofHealthRoll(roll, this.config.health.manual);
+        return this._spoofHealthRoll(roll, this.levelUp.health.manual);
       default:
         return roll;
     }
@@ -767,21 +913,21 @@ export class LevelUpForm extends FormApplication {
    * @internal
    * @param {Event} event
    */
-  async _onCommit(event) {
+  static async _onCommit(event) {
     this._disableSheet();
 
-    const cfg = this.config;
+    const cfg = this.levelUp;
     const itemData = this.item.toObject().system;
     const updateData = {};
 
     const newLevel = itemData.level + 1;
     const cardData = {
-      isMythic: this.config.isMythic,
+      isMythic: this.levelUp.isMythic,
       level: {
         previous: itemData.level,
         new: newLevel,
       },
-      newFeatures: this.config.associations,
+      newFeatures: this.levelUp.associations,
       hp: {},
     };
 
@@ -827,9 +973,16 @@ export class LevelUpForm extends FormApplication {
       if (ablUpdate.update) itemUpdates.push(ablUpdate.itemData);
       else newItems.push(ablUpdate.itemData);
 
-      cardData.ability = Object.entries(this.config.abilityScore.upgrades).reduce((rv, [key, { added }]) => {
+      const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
+
+      cardData.ability = Object.entries(this.levelUp.abilityScore.upgrades).reduce((rv, [key, { added }]) => {
         if (added == 0) return rv;
-        rv[key] = added;
+        rv[key] = {
+          value: added,
+          get formatted() {
+            return formatter(this.value);
+          },
+        };
         return rv;
       }, {});
     }
@@ -873,52 +1026,52 @@ export class LevelUpForm extends FormApplication {
     await this.createChatMessage(cardData);
 
     // Resolve promise and close interface
-    this.resolve?.(cls);
+    this.#resolve(cls);
     this.close();
   }
 
-  async _onSkip(event) {
+  static async _onSkip(event) {
     event.preventDefault();
 
     this._disableSheet();
 
-    const updateData = { system: { level: this.config.level.new } };
+    const updateData = { system: { level: this.levelUp.level.new } };
 
     let cls = this.item;
 
     // Old class
     if (cls.id && cls.actor === this.actor) {
       await cls.update(updateData);
+
+      // Open class sheet for manual adjustment
+      cls.sheet.render(true, { focus: true });
     }
     // New class item
     else {
       cls.updateSource(updateData);
-      cls = await Item.implementation.create(cls.toObject(), { parent: this.actor });
+      cls = await Item.implementation.create(cls.toObject(), { parent: this.actor, renderSheet: true });
     }
 
-    // Open class sheet for manual adjustment
-    cls.sheet.render(true, { focus: true });
-
-    this.resolve?.(null);
+    this.#resolve(null);
     this.close();
   }
 
   // Disable all buttons and inputs and set progress indicator
   _disableSheet() {
-    const html = this.element[0];
-    const form = html.querySelector("form");
-    form.style.cursor = "progress";
-    form.querySelectorAll("button,input,select").forEach((button) => {
+    const form = this.element.querySelector(".window-content");
+    form.classList.add("saving");
+
+    for (const button of form.querySelectorAll("button,input,select,a")) {
       button.disabled = true;
-      button.style.cursor = "progress";
-    });
+      button.inert = true;
+    }
   }
 
   _updateAbilityScore() {
     // No ability score upgrades this level
-    if (!this.config.abilityScore.upgrades) return;
+    if (!this.levelUp.abilityScore.upgrades) return;
 
-    const choices = Object.entries(this.config.abilityScore.upgrades).reduce((rv, [key, { added }]) => {
+    const choices = Object.entries(this.levelUp.abilityScore.upgrades).reduce((rv, [key, { added }]) => {
       if (added == 0) return rv;
       rv[key] = added;
       return rv;
@@ -1002,14 +1155,14 @@ export class LevelUpForm extends FormApplication {
     const messageData = {
       content: await renderTemplate("systems/pf1/templates/chat/level-up.hbs", templateData),
       style: CONST.CHAT_MESSAGE_STYLES.OOC,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.token }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.#token }),
       rolls,
       system: {
         subject: { class: "levelUp" },
       },
     };
 
-    let rollMode = this.config.visibility || game.settings.get("core", "rollMode");
+    let rollMode = this.levelUp.visibility || game.settings.get("core", "rollMode");
     // Prevent self message from non-GMs.
     if (!game.user.isGM && rollMode === CONST.DICE_ROLL_MODES.SELF) rollMode = CONST.DICE_ROLL_MODES.PRIVATE;
 

@@ -46,7 +46,7 @@
     <h2>{{localize "PF1.LevelUp.Chat.AbilityScore.Header"}}</h2>
 
     {{#each ability}}
-      <span>{{localize "PF1.LevelUp.Chat.AbilityScore.Gain" abl=(lookup @root.config.abilities @key) value=this}}</span>
+      <span>{{localize "PF1.LevelUp.Chat.AbilityScore.Gain" abl=(lookup @root.config.abilities @key) value=formatted}}</span>
     {{/each}}
   </div>
   {{/if}}

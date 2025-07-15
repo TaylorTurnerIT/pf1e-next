@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `LevelUpForm.addClassWizard()` deprecated in favor of `LevelUpForm.addClass()`",
+  "type": "API",
+  "issue": ""
+}

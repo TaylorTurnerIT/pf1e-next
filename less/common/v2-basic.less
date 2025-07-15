@@ -129,7 +129,7 @@
         }
       }
 
-      :is(th,td) {
+      :is(th, td) {
         padding: 0.25rem 0.5rem;
       }
 
@@ -142,7 +142,12 @@
 
     hr {
       height: var(--pf1-v2-border-width-wide);
-      background: var(--pf1-v2-border-muted);
+
+      // Fix Foundry's <hr> in light theme
+      .theme-light & {
+        background: rosybrown;
+        background: linear-gradient(90deg, transparent 0%, rgb(122, 100, 75) 50%, transparent 100%);
+      }
     }
   }
 

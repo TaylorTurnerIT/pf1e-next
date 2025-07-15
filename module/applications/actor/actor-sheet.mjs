@@ -4,7 +4,6 @@ import { ActorRestDialog } from "./actor-rest.mjs";
 import { PointBuyCalculator } from "@app/point-buy-calculator.mjs";
 import { Widget_ItemPicker } from "@app/item-picker.mjs";
 import { getSkipActionPrompt } from "@documents/settings.mjs";
-import { LevelUpForm } from "@app/level-up.mjs";
 import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
@@ -3090,7 +3089,7 @@ export class ActorSheetPF extends ActorSheet {
     const itemId = event.currentTarget.closest(".item").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    return LevelUpForm.increaseLevel(this.actor, item, { token: this.token });
+    return pf1.applications.LevelUpForm.increaseLevel(this.actor, item, { token: this.token });
   }
 
   /* -------------------------------------------- */
@@ -4547,7 +4546,9 @@ export class ActorSheetPF extends ActorSheet {
           // Set new class to be always level 1
           newItem.updateSource({ system: { level: 1 } });
 
-          const cls = await LevelUpForm.addClassWizard(this.actor, newItem.toObject(), { token: this.token });
+          const cls = await pf1.applications.LevelUpForm.addClass(this.actor, newItem.toObject(), {
+            token: this.token,
+          });
           if (cls && itemDatas.length === 1) this._focusTabByItem(cls);
           continue;
         }

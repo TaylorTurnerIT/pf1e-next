@@ -2,11 +2,13 @@
 /* Level Up Dialog
 /* ----------------------------------------- */
 
-.app.pf1.level-up {
+form.application.pf1-v2.level-up {
   min-width: 820px;
   min-height: 440px;
 
-  form {
+  .window-content {
+    padding: 0.5rem; // Reduce Foundry padding
+
     display: grid;
     grid-template-columns: 16em 2fr;
     grid-template-rows: min-content 1fr min-content;
@@ -16,30 +18,6 @@
       "footer footer";
     gap: 3px;
     overflow: hidden;
-
-    > nav {
-      gap: 1px;
-      grid-area: nav;
-
-      > .item {
-        flex: 1;
-
-        font-family: "Modesto Condensed Bold", "Signika", "Palatino Linotype", serif;
-        font-variant: small-caps;
-        font-size: var(--font-size-24);
-
-        justify-content: center;
-        text-align: center;
-
-        padding: 0 3px;
-        background: rgba(155, 155, 155, 0.3);
-        border-radius: 0.5em 0.5em 0 0;
-
-        &.active {
-          background-color: rgba(155, 155, 155, 0.5);
-        }
-      }
-    }
 
     > footer {
       grid-area: footer;
@@ -52,16 +30,16 @@
       flex-flow: column nowrap;
       gap: 0.3em;
 
-      h3 {
-        margin: 0 0 3px;
-      }
-
-      .disabled {
+      .inactive {
         opacity: 0.6;
       }
 
       .value {
-        color: darkgreen;
+        color: var(--value-text);
+      }
+
+      h3 {
+        margin: 0 0 3px;
       }
 
       h4 {
@@ -76,7 +54,14 @@
       margin: 0 0 3px;
       padding: 0 0.2em;
 
-      background-color: var(--pf1-bg-dark-1);
+      background-color: var(--header-background);
+    }
+
+    h3 {
+      font-family: inherit;
+      font-size: var(--font-size-16);
+      font-variant: normal;
+      margin: 0 0 3px;
     }
 
     ul.choices {
@@ -99,8 +84,11 @@
           display: none;
         }
 
-        border: 1px solid transparent;
         border-radius: 0.3em;
+
+        .form-group {
+          margin: 0;
+        }
 
         &.choice {
           > label {
@@ -128,8 +116,8 @@
           }
 
           &:hover {
-            border: 1px solid gray;
-            background: rgba(155, 155, 155, 0.1);
+            border-color: var(--selected-hover-border);
+            background: var(--selected-hover-background);
           }
         }
 
@@ -141,17 +129,23 @@
           .value {
             position: absolute;
             right: 0;
-            color: green;
+            color: var(--value-text);
           }
         }
 
         &:has(input:checked) {
-          background: rgba(155, 155, 155, 0.2);
-          border: 1px dashed var(--color-border-light-tertiary);
+          background: var(--selected-background);
+
+          border-style: dashed;
+          border-color: var(--selected-border);
 
           h3::after {
             content: " ✔";
-            color: green;
+            color: var(--value-text);
+            line-height: inherit;
+            height: unset;
+            margin: 0;
+            padding: 0;
           }
         }
 
@@ -176,12 +170,20 @@
         flex-flow: row nowrap;
         gap: 3px;
 
+        align-items: center;
+
+        margin: 0; // Undo Foundry styling
+
         cursor: pointer;
 
         > img {
           flex: 0 24px;
           width: 24px;
           height: 24px;
+        }
+
+        > .item-name {
+          font-size: var(--font-size-12);
         }
       }
     }
@@ -193,16 +195,11 @@
       overflow: hidden auto;
       .scrollbar();
 
-      h2,
-      h3 {
-        flex: 1 100%;
-      }
-
       .summary label {
         font-weight: bold;
       }
 
-      .segment {
+      section {
         &.ability-score {
           ul {
             list-style: none;
@@ -234,8 +231,8 @@
 
                 font-weight: bold;
 
-                &.disabled {
-                  color: var(--pf1-beige);
+                &.inactive {
+                  color: var(--disabled-text);
                 }
               }
 
@@ -252,7 +249,8 @@
                 .operator {
                   flex: 0;
 
-                  &.disabled {
+                  &.inactive {
+                    color: var(--disabled-text);
                     pointer-events: none;
                   }
                 }
@@ -260,16 +258,19 @@
 
               &.enhanced {
                 span {
-                  color: steelblue;
+                  color: var(--enhanced-text);
                 }
               }
             }
           }
 
+          hr {
+            margin: 2px;
+          }
+
           footer {
             display: flex;
             flex-direction: column;
-            border-top: 1px solid var(--pf1-crimson);
             align-items: center;
 
             .points-left {
@@ -277,7 +278,7 @@
               line-height: 1.5;
 
               > .ready {
-                color: green;
+                color: var(--value-text);
               }
             }
           }
@@ -304,7 +305,7 @@
 
       border-top: var(--pf1-border-groove);
 
-      &.buttons {
+      &.level-up-footer {
         > .padding {
           flex: 1;
         }
@@ -318,7 +319,7 @@
         }
 
         > select {
-          flex: 0;
+          flex: 0 8em;
         }
 
         > select,
@@ -328,5 +329,48 @@
         }
       }
     }
+
+    &.saving {
+      cursor: progress;
+
+      > * {
+        pointer-events: none;
+      }
+    }
+  }
+
+  .theme-light & {
+    --selected-border: #7a7971;
+    --selected-hover-border: gray;
+    --selected-background: rgba(155, 155, 155, 0.2);
+    --selected-hover-background: rgba(155, 155, 155, 0.1);
+
+    --value-text: darkgreen;
+    --enhanced-text: steelblue;
+
+    --disabled-text: var(--pf1-beige);
+
+    --header-background: var(--pf1-bg-dark-1);
+
+    --footer-border: crimson;
+
+    hr {
+      // Fix Foundry's <hr> in light theme
+      //background-image: linear-gradient(90deg, transparent 0%, rgb(231, 209, 177) 50%, transparent 100%);
+    }
+  }
+
+  .theme-dark & {
+    --selected-border: rosybrown;
+    --selected-hover-border: sandybrown;
+    --selected-background: rgba(55, 55, 55, 0.2);
+    --selected-hover-background: rgba(155, 155, 155, 0.1);
+
+    --value-text: palegreen;
+    --enhanced-text: steelblue;
+
+    --disabled-text: var(--pf1-beige);
+
+    --header-background: hsl(337, 100%, 9%);
   }
 }

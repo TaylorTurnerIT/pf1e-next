@@ -1,0 +1,17 @@
+<footer class="level-up-footer">
+  <button type="button" data-action="skip" data-tooltip="PF1.LevelUp.SkipHint">
+    <i class="fa-solid fa-pen" inert></i>
+    {{localize "PF1.Manual"}}
+  </button>
+
+  <div class="padding"> </div>
+
+  <select name="visibility">
+    {{selectOptions visibilityOptions selected=visibility localize=true blank="PF1.Default"}}
+  </select>
+
+  <button type="submit" {{#unless ready}}disabled{{/unless}} data-action="commit">
+    <i class="fa-solid fa-floppy-disk" inert></i>
+    {{localize "PF1.Finish"}}
+  </button>
+</footer>

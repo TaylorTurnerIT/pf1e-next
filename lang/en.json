@@ -179,7 +179,7 @@
         },
         "AbilityScore": {
           "Header": "Ability Score Increase",
-          "Gain": "{abl}: +{value}"
+          "Gain": "{abl}: {value}"
         },
         "Extra": {
           "Header": "Extra",
