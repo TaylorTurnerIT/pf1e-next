@@ -471,14 +471,26 @@ export async function openJournal(uuid, options = {}) {
   const journal = await fromUuid(uuid);
 
   if (journal instanceof JournalEntryPage) {
-    journal.parent.sheet.render(true, {
-      pageId: journal.id,
-      editable: false,
-      collapsed: true,
-      width: 600,
-      height: 700,
-      ...options,
-    });
+    journal.parent.sheet.render(
+      true,
+      foundry.utils.mergeObject(
+        {
+          pageId: journal.id,
+          editable: false,
+          // @deprecated: v12 and prior
+          collapsed: true,
+          width: 600,
+          height: 700,
+          // v13
+          expanded: false,
+          position: {
+            width: 600,
+            height: 700,
+          },
+        },
+        options
+      )
+    );
   } else {
     journal.sheet.render(true, { editable: false, ...options });
   }
