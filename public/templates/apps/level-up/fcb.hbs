@@ -53,6 +53,8 @@
         <p class="notes">
           {{item.system.fc.alt.notes}}
         </p>
+        {{else}}
+        <input type="text" class="notes" name="fcb.notes" value="{{fcb.notes}}" placeholder="{{localize "PF1.Notes"}}">
         {{/if}}
       </label>
     </li>

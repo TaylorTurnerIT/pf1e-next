@@ -383,6 +383,16 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     // Refresh parts
     const parts = [];
 
+    // Assume adjusting certain bits means they're chosen, too
+    switch (event.target.name) {
+      case "health.manual":
+        this.levelUp.health.type = "manual";
+        break;
+      case "fcb.notes":
+        this.levelUp.fcb.choice = "alt";
+        break;
+    }
+
     // Refresh also part that was edited
     const partId = event.target.closest("[data-application-part]")?.dataset.applicationPart;
     if (partId) {
@@ -472,8 +482,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
     if (mhp !== this.levelUp.health.manual) {
       this._prepareHealthData();
-      // Assume adjusting manual health means user wants to use it
-      this.levelUp.health.type = "manual";
     }
   }
 
@@ -985,6 +993,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
       const fcKey = { hp: "HP", skill: "Skill", alt: "Alt" }[key];
       cardData.fc = { type: key, label: `PF1.FavouredClassBonus.${fcKey}` };
+    }
+
+    if (cfg.fcb.choice === "alt" && cfg.fcb.notes?.length && !itemData.fc?.alt?.notes) {
+      foundry.utils.setProperty(updateData, `fc.alt.notes`, cfg.fcb.notes);
     }
 
     // Gather information
