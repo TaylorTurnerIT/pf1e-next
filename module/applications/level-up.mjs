@@ -346,24 +346,16 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
         break;
       case "summary":
         context.useBackgroundSkills = this.#useBackgroundSkills;
-        context.skills.delta.ranks = context.skills.delta.adv;
         break;
-      case "abilities": {
-        return this._prepareAbilityScorePart(context);
-      }
+      case "abilities":
+        context.abilityScore = this.levelUp.abilityScore;
+        // Next ability score
+        context.abilityScore.next = this._getNextAbilityScoreLandmark();
+        break;
       case "fcb": {
         return this._prepareFCBPart(context);
       }
     }
-
-    return context;
-  }
-
-  _prepareAbilityScorePart(context) {
-    context.abilityScore = this.levelUp.abilityScore;
-
-    // Next ability score
-    context.abilityScore.next = this._getNextAbilityScoreLandmark();
 
     return context;
   }
@@ -384,56 +376,84 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     return context;
   }
 
-  _prepareHealthPart(context) {
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
-    const hpOptions = hpConfig.getClassHD(this.item);
-
-    context.health.rate = Math.round(hpOptions.rate * 100);
-
-    context.health.value = context.health.delta;
-    switch (context.health.type) {
-      case "manual":
-        context.health.value += context.health.raw;
-        break;
-      case "auto":
-        context.health.value = context.health.raw;
-        break;
-      case "roll":
-        context.health.value = context.health.raw;
-        break;
-    }
-
-    // Apply FCB
-    context.health.bonus = 0;
-    switch (context.fcb.choice) {
-      case "hp":
-        context.health.value += 1;
-        context.health.bonus += 1;
-        break;
-      case "skill":
-        context.skills.delta.ranks += 1;
-        break;
-    }
-
-    // Apply abl mod
-    //result.health.value += result.health.ability.mod;
-
-    return context;
-  }
-
   /** @override */
   _onChangeForm(config, event) {
     super._onChangeForm(config, event);
 
     // Refresh parts
-    const parts = ["summary"]; // Always include summary
+    const parts = [];
 
     // Refresh also part that was edited
     const partId = event.target.closest("[data-application-part]")?.dataset.applicationPart;
-    if (partId) parts.push(partId);
+    if (partId) {
+      parts.push(partId);
+      this._adjustPartConfig(partId);
+    }
 
     this.render({ parts });
+  }
+
+  /**
+   * Perform modifications for specific part
+   *
+   * @param {string} partId
+   */
+  _adjustPartConfig(partId) {
+    switch (partId) {
+      case "health":
+        this._adjustHealthConfig();
+        break;
+      case "fcb":
+        // FCB affects multiple parts
+        this._adjustHealthConfig();
+        this._adjustSkillConfig();
+        break;
+    }
+  }
+
+  _adjustHealthConfig() {
+    const config = this.levelUp;
+    const health = config.health;
+
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const hpOptions = hpConfig.getClassHD(this.item);
+
+    health.rate = Math.round(hpOptions.rate * 100);
+
+    health.value = health.delta;
+    switch (health.type) {
+      case "manual":
+        health.value += health.raw;
+        break;
+      case "auto":
+        health.value = health.raw;
+        break;
+      case "roll":
+        health.value = health.raw;
+        break;
+    }
+
+    // Apply FCB
+    health.bonus = 0;
+    if (config.fcb.choice === "hp") {
+      health.value += 1;
+      health.bonus += 1;
+    }
+
+    // Apply abl mod
+    //result.health.value += result.health.ability.mod;
+  }
+
+  _adjustSkillConfig() {
+    const config = this.levelUp;
+    const skills = config.skills;
+
+    skills.delta.ranks = skills.delta.adv;
+    // Apply FCB
+    if (config.fcb.choice === "skill") {
+      skills.delta.ranks += 1;
+    }
   }
 
   /**
@@ -459,6 +479,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
+
+    // Always re-render summary
+    if (options.parts) options.parts.push("summary");
 
     return options;
   }
@@ -641,6 +664,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
       const hd = this.levelUp.level.hd.total;
       this.levelUp.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
     }
+
+    this._adjustHealthConfig();
+    this._adjustSkillConfig();
   }
 
   getLevelData(level) {

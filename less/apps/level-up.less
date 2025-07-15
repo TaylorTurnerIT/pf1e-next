@@ -97,8 +97,18 @@ form.application.pf1-v2.level-up {
             height: 100%;
           }
           .form-group {
+            display: flex;
+            flex-flow: row nowrap;
+            align-items: center;
+
             label {
               pointer-events: none;
+              flex: 1;
+            }
+
+            input {
+              flex: 2;
+              --input-height: 1.5rem;
             }
           }
 
