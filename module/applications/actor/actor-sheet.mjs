@@ -1487,13 +1487,64 @@ export class ActorSheetPF extends ActorSheet {
           // lite sheet forced value
           paths.push({ path: `@attributes.ac.${detail}.value`, value: ac.value });
         }
+        if (detail === "normal") {
+          paths.push(
+            { path: "@ac.normal.total", value: lazy.rollData.ac?.normal?.total },
+            { path: "@ac.shield.total", value: lazy.rollData.ac?.shield?.total },
+            { path: "@ac.natural.total", value: lazy.rollData.ac?.natural?.total }
+          );
+        }
         paths.push(
           { path: "@armor.type", value: lazy.rollData.armor?.type },
           { path: "@shield.type", value: lazy.rollData.shield?.type }
         );
+
+        const common = [],
+          armor = [],
+          shield = [],
+          natural = [];
+
+        const allSources = actor.getSourceDetails(`system.attributes.ac.${detail}.total`);
+        allSources.sort((a, b) => a.disabled - b.disabled); // Move disabled to the end
+
+        for (const src of allSources) {
+          switch (src.target) {
+            case "aac":
+              armor.push(src);
+              break;
+            case "sac":
+              shield.push(src);
+              break;
+            case "nac":
+              natural.push(src);
+              break;
+            default:
+              common.push(src);
+          }
+        }
+
         sources.push({
-          sources: actor.getSourceDetails(`system.attributes.ac.${detail}.total`),
+          sources: common,
         });
+
+        if (armor.length) {
+          sources.push({
+            label: game.i18n.localize("PF1.AC.Armor.Short"),
+            sources: armor,
+          });
+        }
+        if (shield.length) {
+          sources.push({
+            label: game.i18n.localize("PF1.AC.Shield.Short"),
+            sources: shield,
+          });
+        }
+        if (natural.length) {
+          sources.push({
+            label: game.i18n.localize("PF1.AC.Natural.Short"),
+            sources: natural,
+          });
+        }
 
         notes = await getNotes("ac");
         break;

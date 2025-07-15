@@ -1843,6 +1843,17 @@
     "Attributes": "Attributes",
     "ArmorClass": "Armor Class",
     "NaturalArmor": "Natural Armor",
+    "AC": {
+      "Armor": {
+        "Short": "Armor"
+      },
+      "Shield": {
+        "Short": "Shield"
+      },
+      "Natural": {
+        "Short": "Natural"
+      }
+    },
     "Attacks": "Attacks",
     "Biography": "Biography",
     "Buffs": "Buffs",
