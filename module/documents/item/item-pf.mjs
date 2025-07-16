@@ -1658,8 +1658,9 @@ export class ItemPF extends ItemBasePF {
 
     if (!this.showUnidentifiedData) {
       if (labels.activation) props.push(labels.activation);
+
       // Range
-      if (action.hasRange && !["spec", "seeText", "unlimited", "personal"].includes(actionData.range?.units)) {
+      if (action?.hasRange && !["spec", "seeText", "unlimited", "personal"].includes(actionData.range?.units)) {
         const range = action.getRange({ type: "max", rollData }),
           units = actionData.range.units === "mi" ? "mi" : "ft";
 
@@ -1678,7 +1679,7 @@ export class ItemPF extends ItemBasePF {
       }
 
       // Duration
-      if (actionData.duration != null) {
+      if (actionData?.duration) {
         let duration;
         if (actionData.duration.units === "spec") {
           duration = actionData.duration.value;
