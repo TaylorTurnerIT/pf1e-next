@@ -1,0 +1,5 @@
+{
+  "message": "`pf1.utils.swapDistance()` now has third parameter for doing exact conversions instead of rounded, default disabled.",
+  "type": "API",
+  "issue": ""
+}

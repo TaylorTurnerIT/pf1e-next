@@ -1,0 +1,5 @@
+{
+  "message": "Added `pf1.utils.getBaseDistance()` for converting units other than feet and meters into those base units.",
+  "type": "API",
+  "issue": ""
+}

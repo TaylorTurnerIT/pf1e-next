@@ -226,7 +226,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     // Convert distances back to backend imperial format
     const value = formData.system.details.area?.size;
     if (Number.isFinite(value)) {
-      formData.system.details.area.size = pf1.utils.convertDistanceBack(value)[0];
+      formData.system.details.area.size = pf1.utils.getStandardDistance(value)[0];
     }
 
     return super._updateObject(event, formData);

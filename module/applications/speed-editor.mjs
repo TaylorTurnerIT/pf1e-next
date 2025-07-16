@@ -108,7 +108,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docum
     // Convert data back
     for (const [key, value] of Object.entries(formData)) {
       if (Number.isNumeric(value)) {
-        formData[key] = pf1.utils.convertDistanceBack(value)[0];
+        formData[key] = pf1.utils.getStandardDistance(value)[0];
       }
     }
 

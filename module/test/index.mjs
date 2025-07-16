@@ -21,6 +21,7 @@ import { registerWoundThresholdsTests } from "./wound-thresholds.test.mjs";
 import { registerMaterialTests } from "./material.test.mjs";
 import { registerSpellSlotTests } from "./spell-slots.test.mjs";
 import { registerMigrationTests } from "./migration.test.mjs";
+import { registerUnitConversionTests } from "./unit-conversions.test.mjs";
 
 // Registers all `Quench` tests
 Hooks.on("quenchReady", () => {
@@ -49,4 +50,5 @@ Hooks.on("quenchReady", () => {
   // Misc
   registerCurrencyTests();
   registerMigrationTests();
+  registerUnitConversionTests();
 });

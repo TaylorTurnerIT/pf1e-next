@@ -50,3 +50,31 @@ export const step = 5;
  * Keys for senses that have distance limitations.
  */
 export const rangedSenses = new Set(["dv", "ts", "ls", "bse", "bs", "sc", "tr"]);
+
+export const distanceConversions = {
+  exact: {
+    in: {
+      cm: 2.54,
+    },
+    ft: {
+      cm: 30.48,
+      m: 0.3048,
+    },
+    mi: {
+      km: (5_280 * 0.3048) / 1_000,
+    },
+  },
+  rounded: {
+    ft: {
+      cm: 30,
+      inch: 12,
+      m: 0.3,
+    },
+    in: {
+      cm: 2.5,
+    },
+    mi: {
+      km: 1.5,
+    },
+  },
+};

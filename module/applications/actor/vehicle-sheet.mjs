@@ -453,7 +453,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     for (const key of convertibleKeys) {
       const value = formData.system.details[key];
       if (Number.isFinite(value)) {
-        formData.system.details[key] = pf1.utils.convertDistanceBack(value)[0];
+        formData.system.details[key] = pf1.utils.getStandardDistance(value)[0];
       }
     }
 

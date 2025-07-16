@@ -187,12 +187,12 @@ export const registerActorItemAttackTests = () => {
 
         it("should have max range of 10 ft", function () {
           const maxRange = items.wGuisarme.defaultAction.maxRange;
-          expect(pf1.utils.convertDistanceBack(maxRange)[0]).to.equal(10);
+          expect(pf1.utils.getStandardDistance(maxRange)[0]).to.equal(10);
         });
 
         it("should have min range of 5 ft", function () {
           const minRange = items.wGuisarme.defaultAction.minRange;
-          expect(pf1.utils.convertDistanceBack(minRange)[0]).to.equal(5);
+          expect(pf1.utils.getStandardDistance(minRange)[0]).to.equal(5);
         });
       });
 

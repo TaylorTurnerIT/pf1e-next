@@ -170,7 +170,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(NoAutocomplete(Do
     Object.entries(this.constructor.convertKeys).forEach(([key, type]) => {
       const value = senses[key];
       if (value.value > 0 && type === "distance") {
-        senses[key].value = pf1.utils.convertDistanceBack(value.value)[0];
+        senses[key].value = pf1.utils.getStandardDistance(value.value)[0];
       }
     });
 

@@ -145,15 +145,22 @@ export const convertDistance = (value, type = "ft") => {
   value ??= 0; // Error tolerance for null/undefined
 
   const system = getDistanceSystem();
+  const isMetric = system === "metric";
 
-  if (!["ft", "mi", "in"].includes(type)) type = "ft";
-  switch (system) {
-    case "metric":
-      return pf1.utils.swapDistance(value, type);
-
-    default:
-      return [value, type];
+  switch (type) {
+    case "in":
+    case "ft":
+    case "mi":
+      if (isMetric) return pf1.utils.swapDistance(value, type);
+      break;
+    case "cm":
+    case "m":
+    case "km":
+      if (!isMetric) return pf1.utils.swapDistance(value, type);
+      break;
   }
+
+  return [value, type];
 };
 
 /**
@@ -193,30 +200,55 @@ export function simplifyRange(range, type = "ft") {
 /**
  * Converts what the world is using as a measurement unit to feet.
  *
+ * @deprecated
  * @param {number} value - The value (in the world's measurement unit) to convert back.
  * @param {"ft"|"mi"|"in"} type - The target type to convert back to. Either 'ft' (feet, default),
  *                                'mi' (miles, in which case the expected given value should be in km (metric)),
  *                                or 'in' (inches, in which case the expected given value should be in cm (metric))
- * @returns {[range:number, unit:"ft"|"m"|"mi"|"in"|"cm"|"km"]} The resulting value and unit
+ * @returns {[range:number, unit:"ft"|"mi"|"in"]} The resulting value and unit
  */
 export const convertDistanceBack = (value, type = "ft") => {
-  const system = getDistanceSystem();
-  switch (system) {
-    case "metric":
-      switch (type) {
-        case "in":
-          return pf1.utils.swapDistance(value, "cm");
+  foundry.utils.logCompatibilityWarning(
+    "pf1.utils.convertDistanceBack() is deprecated in favor of pf1.utils.getStandardDistance()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
 
-        case "mi":
-          return pf1.utils.swapDistance(value, "km");
-
-        default:
-          return pf1.utils.swapDistance(value, "ft");
-      }
-    default:
-      return [value, type];
+  // Mimic old behaviour
+  const system = pf1.utils.getDistanceSystem();
+  if (system == "metric") {
+    const inType = type === "mi" ? "km" : "ft";
+    return pf1.utils.getStandardDistance(value || 0, inType);
+  } else {
+    return [value, type];
   }
 };
+
+/**
+ * Get given distance in standard (imperial) units.
+ *
+ * @param {number} value - Distance
+ * @param {string} type - Input format. Defaults to currently active base unit (ft for imperial, m for metric).
+ * @returns {[range:number, unit:"ft"|"mi"|"in"]} The resulting value and unit
+ */
+export function getStandardDistance(value, type) {
+  value ??= 0;
+
+  const system = getDistanceSystem();
+  type ||= system === "metric" ? "m" : "ft";
+
+  switch (type) {
+    case "km":
+    case "cm":
+    case "m":
+      return pf1.utils.swapDistance(value, type);
+  }
+
+  // No conversion otherwise
+  return [value, type];
+}
 
 /**
  * Convert miles, feet and inches to metric units and kilometers, meters and centimeters to imperial units
@@ -230,33 +262,57 @@ export const convertDistanceBack = (value, type = "ft") => {
  * ```
  * @param {number} value - A numeric value representing the length of the distance
  * @param {"ft"|"m"|"mi"|"in"|"cm"|"km"} type - The distance unit
+ * @param {boolean} exact - If true, conversions are by tactical map logic (5ft = 1.5m). If false, exact conversions are used.
  * @throws {Error} - On invalid parameters.
  * @returns {[range:number, unit:"ft"|"m"|"mi"|"in"|"cm"|"km"]} - The resulting value and unit
  */
-export function swapDistance(value, type) {
+export function swapDistance(value, type, exact = false) {
   if (!Number.isFinite(value)) throw new Error("value parameter must be a number");
+
+  let conversions = pf1.const.distanceConversions;
+  conversions = exact ? conversions.exact : conversions.rounded;
+
   switch (type) {
     case "ft":
-      return [Math.round(((value * 100) / 5) * 1.5) / 100, "m"]; // to meters
-
+      return [Math.round(value * 100 * conversions.ft.m) / 100, "m"]; // to meters
     case "m":
-      return [Math.round(((value * 100) / 1.5) * 5) / 100, "ft"]; // to feet
-
+      return [Math.round((value * 100) / conversions.ft.m) / 100, "ft"]; // to feet
     case "mi":
-      return [Math.round(value * 100 * 1.6) / 100, "km"]; // To km
-
+      return [Math.round(value * 100 * conversions.mi.km) / 100, "km"]; // To km
     case "km":
-      return [Math.round((value * 100) / 1.6) / 100, "mi"]; // To mi
-
+      return [Math.round((value * 100) / conversions.mi.km) / 100, "mi"]; // To mi
     case "in":
-      return [Math.round(value * 100 * 2.54) / 100, "cm"]; // To cm
-
+      return [Math.round(value * 100 * conversions.in.cm) / 100, "cm"]; // To cm
     case "cm":
-      return [Math.round((value * 100) / 2.54) / 100, "in"]; // To in
-
+      return [Math.round((value * 100) / conversions.in.cm) / 100, "in"]; // To in
     default:
       throw new Error("type parameter must be defined");
   }
+}
+
+/**
+ * Get distance in base unit, converting all other units to them as appropriate.
+ *
+ * @param {number} value
+ * @param {string} type
+ * @returns {number} - Feet or meters
+ */
+export function getBaseDistance(value, type) {
+  switch (type) {
+    case "in":
+      return value / 12;
+    case "m":
+    case "ft":
+      // No conversion
+      break;
+    case "mi":
+      return value * 5_280;
+    case "cm":
+      return value / 100;
+    case "km":
+      return value * 1_000;
+  }
+  return value;
 }
 
 /**

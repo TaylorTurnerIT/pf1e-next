@@ -103,8 +103,8 @@ class RangeHighlight {
 
     // Prepare some common data
     this._range = {
-      min: pf1.utils.convertDistanceBack(action.getRange({ type: "min", rollData }))[0],
-      normal: pf1.utils.convertDistanceBack(action.getRange({ type: "single", rollData }))[0],
+      min: pf1.utils.getStandardDistance(action.getRange({ type: "min", rollData }))[0],
+      normal: pf1.utils.getStandardDistance(action.getRange({ type: "single", rollData }))[0],
       units: action.range.units,
       maxIncrements: action.range.maxIncrements,
     };
@@ -495,6 +495,8 @@ export async function render(token, action) {
   }
 
   if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instanceof ItemAction");
+
+  if (!action.hasRange) return;
 
   // Clear previous highlight
   clear();

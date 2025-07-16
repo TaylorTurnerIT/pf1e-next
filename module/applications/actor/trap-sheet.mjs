@@ -263,7 +263,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     if (formData.system.trigger.value && ["proximity", "visual"].includes(this.actor.system.trigger.type)) {
       const value = formData.system.trigger.value;
       if (Number.isFinite(value)) {
-        formData.system.trigger.value = pf1.utils.convertDistanceBack(value)[0];
+        formData.system.trigger.value = pf1.utils.getStandardDistance(value)[0];
       }
     }
 
