@@ -175,9 +175,19 @@ function parseDuration(duration) {
  * @param {string} config.handler - {@link PF1TextEnricher} ID
  * @param {Record<string,string>} [config.options] - Additional options set as dataset elements.
  * @param {boolean} [config.broken=false] - Is this broken?
+ * @param {Record<string,string>} [config.aliases] - Aliases for options
  * @returns {HTMLElement} - The element.
  */
-export function createElement({ label, icon, click = false, drag = false, handler, options, broken = false } = {}) {
+export function createElement({
+  label,
+  icon,
+  click = false,
+  drag = false,
+  handler,
+  options,
+  broken = false,
+  aliases,
+} = {}) {
   const a = document.createElement("a");
   if (click || drag) a.classList.add("pf1-link");
   else a.classList.add("pf1-info");
@@ -193,7 +203,7 @@ export function createElement({ label, icon, click = false, drag = false, handle
 
   if (broken) a.classList.add("broken");
 
-  setElementOptions(a, options);
+  setElementOptions(a, options, aliases);
 
   a.dataset.tooltipClass = "pf1";
 
@@ -329,12 +339,14 @@ export function generateTooltip(el, allowed = {}) {
  *
  * @internal
  * @param {Element} el Target element
+ * @param {Record<string,string>} aliases
  * @param {string} options Options string
  */
-export function setElementOptions(el, options) {
+export function setElementOptions(el, options, aliases) {
   if (!options) return;
   for (const option of options.split(";")) {
-    const [key, value] = option.split("=", 2);
+    let [key, value] = option.split("=", 2);
+    if (key in aliases) key = aliases[key];
     if (el.dataset[key]) el.dataset[key] += ";" + value;
     else el.dataset[key] = value ?? true;
   }
@@ -1100,12 +1112,19 @@ export const enrichers = [
   new PF1TextEnricher("distance", /@Distance\[(?<formula>.+?)(?:;(?<options>.*?))?\]/g, (match, rollData) => {
     const { formula, options } = match.groups;
 
-    const a = createElement({ options });
+    const aliases = {
+      m: "metric",
+      i: "imperial",
+      s: "sci",
+    };
+
+    const a = createElement({ options, aliases });
     const isDual = !!a.dataset.dual;
 
     // Non-formula value and units
     let { value, unit } = /^(?<value>\d+(?:\.\d+)?)\s*(?<unit>ft|in|mi|[kc]?m)?$/.exec(formula)?.groups ?? {};
     const isFormula = value !== formula && !unit;
+    const hadUnit = !!unit;
 
     switch (unit) {
       case "cm":
@@ -1115,7 +1134,6 @@ export const enrichers = [
         unit ||= "m";
         delete a.dataset.imperial;
         break;
-
       case "in":
       case "ft":
       case "mi":
@@ -1127,6 +1145,8 @@ export const enrichers = [
 
     const sourceMetric = !!a.dataset.metric;
     unit ||= sourceMetric ? "m" : "ft";
+
+    const exact = !!a.dataset.sci;
 
     let total;
     if (isFormula) {
@@ -1141,9 +1161,9 @@ export const enrichers = [
     let metricUnit = unit;
 
     if (sourceMetric) {
-      [imperial, imperialUnit] = pf1.utils.swapDistance(total, unit);
+      [imperial, imperialUnit] = pf1.utils.swapDistance(total, unit, exact);
     } else {
-      [metric, metricUnit] = pf1.utils.swapDistance(total, unit);
+      [metric, metricUnit] = pf1.utils.swapDistance(total, unit, exact);
     }
 
     const metricLabel = `${pf1.utils.limitPrecision(metric, 3)} ${pf1.config.measureUnitsShort[metricUnit]}`;
@@ -1155,6 +1175,7 @@ export const enrichers = [
       (isMetric ? metricLabel : imperialLabel) + (isDual ? ` (${isMetric ? imperialLabel : metricLabel})` : "");
     a.dataset.tooltip = formula;
 
+    if (!hadUnit) a.dataset.tooltip += " " + unit;
     return a;
   }),
   // @Condition
@@ -1180,12 +1201,14 @@ export const enrichers = [
 
       const broken = !cond;
 
-      const a = createElement({ click: true, handler: "condition", options, broken });
+      const aliases = {
+        disable: "remove",
+      };
+
+      const a = createElement({ click: true, handler: "condition", options, broken, aliases });
       if (!cond) a.classList.add("broken");
 
       a.dataset.condition = cond?.id || condition;
-
-      if (a.dataset.disable) a.dataset.remove = true;
 
       if (a.dataset.info) {
         setIcon(a, "fa-solid fa-book");

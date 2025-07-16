@@ -256,20 +256,26 @@ Default unit is imperial feet unless otherwise specified.
 
 Examples outputs are with imperial unit system enabled.
 
-| Input                     | Explanation                                                                  | Output        |
-| :------------------------ | :--------------------------------------------------------------------------- | :------------ |
-| `@Distance[100]`          | Convert and display 100 feet.                                                | `100 ft`      |
-| `@Distance[1.6 km]        | Convert and display 1.6 kilometers to miles.                                 | `1 mi`        |
-| `@Distance[9 * 4;metric]` | Convert and display result of 9×4, treating the math result to be in meters. | `120 ft`      |
-| `@Distance[30 ft;dual]`   | Convert and display 30 feet in both imperial and metric.                     | `30 ft (9 m)` |
+| Input                       | Explanation                                                                  | Output           |
+| :-------------------------- | :--------------------------------------------------------------------------- | :--------------- |
+| `@Distance[100]`            | Convert and display 100 feet.                                                | `100 ft`         |
+| `@Distance[1.6 km]`         | Convert and display 1.6 kilometers to miles.                                 | `1 mi`           |
+| `@Distance[9 * 4;metric]`   | Convert and display result of 9×4, treating the math result to be in meters. | `120 ft`         |
+| `@Distance[30 ft;dual]`     | Convert and display 30 feet in both imperial and metric.                     | `30 ft (9 m)`    |
+| `@Distance[30 ft;dual;sci]` | Convert with exact values instead of PF1's rounded values.                   | `30 ft (9.14 m)` |
+| `@Distance[9m;s]`           | Same as above.                                                               | `29.53 ft`       |
 
 #### Special Options
 
-| Options    | Description                                  |
-| :--------- | :------------------------------------------- |
-| `dual`     | Displays both imperial and metric distances. |
-| `metric`   | Treats provided distance as meters.          |
-| `imperial` | Treats provided distance as feet.            |
+| Options    | Description                                                                                                 |
+| :--------- | :---------------------------------------------------------------------------------------------------------- |
+| `dual`     | Displays both imperial and metric distances.                                                                |
+| `metric`   | Treats provided distance as meters.                                                                         |
+| `imperial` | Treats provided distance as feet.                                                                           |
+| `sci`      | Treat distances as real "scientific" distances (1.5m = 4.92 ft) instead of PF1's rounded ones (1.5m = 5ft). |
+| `m`        | Alias for `metric`                                                                                          |
+| `i`        | Alias for `imperial`                                                                                        |
+| `s`        | Alias for `sci`                                                                                             |
 
 ### `@Source`
 

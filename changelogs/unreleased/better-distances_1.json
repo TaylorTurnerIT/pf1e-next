@@ -1,0 +1,5 @@
+{
+  "message": "`@Distance` text enricher now supports `sci` option to convert distances according to actual scientific values instead of Pathfinder's rounded ones.",
+  "type": "Changelog",
+  "issue": ""
+}
