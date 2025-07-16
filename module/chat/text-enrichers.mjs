@@ -1103,15 +1103,15 @@ export const enrichers = [
     const a = createElement({ options });
     const isDual = !!a.dataset.dual;
 
-    let { value, unit } = /^(?<value>\d+(?:\.\d+)?)\s*(?<unit>ft|in|mi|[mck]?m)?$/.exec(formula).groups;
-    value = Number(value);
+    // Non-formula value and units
+    let { value, unit } = /^(?<value>\d+(?:\.\d+)?)\s*(?<unit>ft|in|mi|[kc]?m)?$/.exec(formula)?.groups ?? {};
 
     switch (unit) {
-      case "mm":
       case "cm":
       case "m":
       case "km":
         a.dataset.metric = "true";
+        unit ||= "m";
         delete a.dataset.imperial;
         break;
 
@@ -1119,13 +1119,23 @@ export const enrichers = [
       case "ft":
       case "mi":
         a.dataset.imperial = "true";
+        unit ||= "ft";
         delete a.dataset.metric;
         break;
     }
 
     const sourceMetric = !!a.dataset.metric;
+    unit ||= sourceMetric ? "m" : "ft";
 
-    const total = RollPF.safeRollSync(String(value) || "0", rollData).total;
+    const isFormula = value !== formula;
+
+    let total;
+    if (isFormula) {
+      total = RollPF.safeRollSync(formula || "0", rollData).total;
+    } else {
+      total = Number(value);
+    }
+
     let imperial = total;
     let metric = total;
     let imperialUnit = unit;
