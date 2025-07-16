@@ -204,6 +204,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         good: new fields.BooleanField({ nullable: true, initial: null }),
         evil: new fields.BooleanField({ nullable: true, initial: null }),
       }),
+      flags: new fields.ObjectField(),
     };
   }
 
@@ -2316,6 +2317,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!data.splash) delete data.splash;
     if (!data.touch) delete data.touch;
     if (!data.nonlethal) delete data.nonlethal;
+
+    if (foundry.utils.isEmpty(data.flags)) delete data.flags;
   }
 
   /** @type {WeakRef<pf1.applications.component.ItemActionSheet>} */

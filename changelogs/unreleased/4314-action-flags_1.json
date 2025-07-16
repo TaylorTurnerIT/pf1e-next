@@ -1,0 +1,5 @@
+{
+  "message": "Action data models now allow arbitrary data to be stored in `flags` similar to core documents.",
+  "type": "API",
+  "issue": "4314"
+}
