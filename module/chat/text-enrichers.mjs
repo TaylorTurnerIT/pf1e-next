@@ -1105,6 +1105,7 @@ export const enrichers = [
 
     // Non-formula value and units
     let { value, unit } = /^(?<value>\d+(?:\.\d+)?)\s*(?<unit>ft|in|mi|[kc]?m)?$/.exec(formula)?.groups ?? {};
+    const isFormula = value !== formula && !unit;
 
     switch (unit) {
       case "cm":
@@ -1126,8 +1127,6 @@ export const enrichers = [
 
     const sourceMetric = !!a.dataset.metric;
     unit ||= sourceMetric ? "m" : "ft";
-
-    const isFormula = value !== formula;
 
     let total;
     if (isFormula) {
