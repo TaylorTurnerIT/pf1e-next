@@ -342,7 +342,7 @@ export function generateTooltip(el, allowed = {}) {
  * @param {Record<string,string>} aliases
  * @param {string} options Options string
  */
-export function setElementOptions(el, options, aliases) {
+export function setElementOptions(el, options, aliases = {}) {
   if (!options) return;
   for (const option of options.split(";")) {
     let [key, value] = option.split("=", 2);
