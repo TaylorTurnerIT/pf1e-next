@@ -439,6 +439,15 @@ export class D20RollPF extends RollPF {
       this.options.rollMode = formData.rollMode;
     }
 
+    try {
+      if (formData.dc?.length) {
+        formData.dc = Roll.safeEval(formData.dc);
+      }
+    } catch (error) {
+      ui.notifications.warn("PF1.Warning.InvalidInput", { localize: true, console: false });
+      console.error("Invalid DC formula:", formData.dc, "\n", error);
+    }
+
     if (Number.isFinite(formData.dc)) this.options.dc = formData.dc;
 
     this._formula = this.constructor.getFormula(this.terms);
