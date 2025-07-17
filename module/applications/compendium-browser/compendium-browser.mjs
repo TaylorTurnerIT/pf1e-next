@@ -132,7 +132,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "compendium-browser"],
-    id: `pf1-compendium-browser-${this.name}`,
+    id: "pf1-compendium-browser-{id}",
     position: {
       width: 800,
       height: window.innerHeight - 60,
@@ -149,6 +149,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       clearFilter: this._onClearFilter,
     },
   };
+
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    options.uniqueId = this.constructor.name;
+
+    return options;
+  }
 
   static PARTS = {
     form: {
