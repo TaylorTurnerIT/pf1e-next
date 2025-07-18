@@ -575,7 +575,22 @@ export async function onHealth(event, target) {
   const roll = await RollPF.safeRoll(formula, rollData);
   let value = roll.total;
   if (isHeal) value = -value;
-  pf1.documents.actor.ActorPF.applyDamage(value, { ...options, event, element: target });
+
+  const damageTypes = Array.from(pf1.registry.damageTypes.keys()).filter((dt) => target.dataset[dt] === "true");
+  if (!damageTypes.length) damageTypes.push("untyped");
+
+  const damagePart = new pf1.models.action.DamagePartModel({
+    formula,
+    types: damageTypes,
+  });
+  damagePart.value = Math.abs(value);
+
+  await pf1.documents.actor.ActorPF.applyDamage(value, {
+    ...options,
+    event,
+    element: target,
+    instances: [damagePart],
+  });
 }
 
 /**
@@ -993,6 +1008,30 @@ export const enrichers = [
       a.dataset.command = command.toLowerCase();
       a.dataset.formula = formula;
 
+      if (a.dataset.types) {
+        pf1.registry.damageTypes.keys().forEach((dt) => {
+          if (dt === "nonlethal") return; // Preserve nonlethal option
+          delete a.dataset[dt];
+        });
+
+        a.dataset.types.split(",").forEach((type) => {
+          type = type.trim().toLowerCase();
+
+          const [dt] = pf1.registry.damageTypes.entries().find(([key, dt]) => {
+            if (key === type) return true; // Key match
+
+            const name = dt.name.toLowerCase();
+            if (name === type) return true; // Name match
+            if (key.startsWith(type)) return true; // Partial key match
+            if (name.startsWith(type)) return true; // Partial name match
+          });
+
+          if (dt) a.dataset[dt] = "true";
+        });
+
+        delete a.dataset.types;
+      }
+
       if (a.dataset.nonlethal) {
         // Nonlethal damage does not work against wound points directly
         delete a.dataset.wounds;
@@ -1011,7 +1050,16 @@ export const enrichers = [
 
       generateTooltip(a, { card: true });
 
-      if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
+      const card = a.dataset.card === "true";
+
+      const damageTypes = Array.from(pf1.registry.damageTypes.keys()).filter((dt) => a.dataset[dt] === "true");
+
+      if (!card && damageTypes.length) {
+        // TODO: Currently doesn't support damage types on card generators
+        damageTypes.forEach((damageType) => {
+          setIcon(a, pf1.registry.damageTypes.get(damageType).icon);
+        });
+      } else if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
       else setIcon(a, "fa-solid fa-heart-crack");
 
       return a;

@@ -133,17 +133,24 @@ The key is damage formula instead.
 
 #### Examples
 
-| Input                  | Explanation                                    |
-| :--------------------- | :--------------------------------------------- |
-| `@Damage[2d4]`         | Rolls 2d4 and damages the actors by that much. |
-| `@Damage[6;nonlethal]` | Causes 6 nonlethal damage.                     |
-| `@Damage[1d6;wounds]`  | Causes 2d4 wounds.                             |
+| Input                            | Explanation                                           |
+| :------------------------------- | :---------------------------------------------------- |
+| `@Damage[2d4]`                   | Rolls 2d4 and damages the actors by that much.        |
+| `@Damage[6;nonlethal]`           | Causes 6 nonlethal damage.                            |
+| `@Damage[1d6;wounds]`            | Causes 2d4 wounds.                                    |
+| `@Damage[1d6;fire]`              | Causes 1d6 fire damage.                               |
+| `@Damage[1d8;slashing;piercing]` | Causes 1d8 slashing and piercing damage.              |
+| `@Damage[1d8;types=s,p,b]`       | Causes 1d8 slashing, piercing and bludgeoning damage. |
 
 #### Special Options
 
 - `nonlethal` - Adds nonlethal damage.
 - `wounds` - Causes damage to wounds. Without this damage is applied to vigor. Does not work with `nonlethal`.
 - `card` - Generates a card for use instead of applying directly. No targeting is required.
+- `types=type,list` - Causes damage to be of specified type(s). Supports partial matching based on translated name
+  as well as keys (e.g. `s` for `Slashing`). If applied, individual damage type declarations are ignored.
+- `fire`, `cold`, `electric`, `acid`, `sonic`, `force`, `slashing`, `piercing`, `bludgeoning`, `negative`, `positive`
+  and `precision` - Causes damage to be of specified type(s). Does not work with `card`.
 
 ### `@Draw`
 
@@ -180,6 +187,9 @@ The key is heal formula instead.
 - `dual` - Heals both normal health and nonlethal.
 - `wounds` - Heal wounds. Without this heals vigor. Does not work with `nonlethal`.
 - `card` - Generates a card for use instead of applying directly. No targeting is required.
+- `types=type,list` - Causes healing to be of specified type(s). Supports partial matching based on translated name
+  as well as keys (e.g. `pos` for `Positive`). If applied, individual healing type declarations are ignored.
+- `negative`, `positive` - Causes healing to be of specified type(s). Does not work with `card`.
 
 ### `@Save`
 

@@ -1,0 +1,5 @@
+{
+  "message": "Damage enricher now supports specifying damage type(s)",
+  "type": "Changelog",
+  "issue": "4301"
+}
