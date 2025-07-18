@@ -67,6 +67,9 @@ class RangeHighlight {
   _rollData;
   _range;
 
+  /** @type {foundry.grid.BaseGrid} */
+  grid;
+
   /**
    * @param {Token} token - The token to calculate the attack reach for
    * @param {pf1.components.ItemAction} action - The action to calculate the reach for
@@ -78,6 +81,19 @@ class RangeHighlight {
 
     this.token = token;
     this.action = action;
+
+    this.grid = canvas.grid;
+  }
+
+  dispose() {
+    this.clear();
+
+    this.layer = null;
+    this.token = null;
+    this.action = null;
+    this._range = null;
+    this._rollData = null;
+    this.grid = null;
   }
 
   /**
@@ -146,15 +162,22 @@ class GridlessHighlight extends RangeHighlight {
     return (this.#rangeStops?.length ?? 0) >= 2;
   }
 
-  /** @type {{x: number, y: number} | undefined} */
+  /** @type {Point | undefined} */
   #center;
+
+  dispose() {
+    super.dispose();
+
+    this.#rangeStops = null;
+    this.#center = null;
+  }
 
   async calculate(rollData) {
     await super.calculate(rollData);
 
     const token = this.token;
 
-    const grid = canvas.grid;
+    const grid = this.grid;
     const gridSize = grid.size;
     const tw = token.document.width;
     const th = token.document.height;
@@ -239,6 +262,25 @@ class GridlessHighlight extends RangeHighlight {
  * Highlight handler for square grid
  */
 class SquareGridHighlight extends RangeHighlight {
+  /** @type {foundry.grid.SquareGrid} */
+  gridAlt;
+
+  constructor(...opts) {
+    super(...opts);
+
+    this.gridAlt = new foundry.grid.SquareGrid({
+      size: this.grid.size,
+      distance: this.grid.distance,
+      diagonals: CONST.GRID_DIAGONALS.EQUIDISTANT,
+    });
+  }
+
+  dispose() {
+    super.dispose();
+
+    this.gridAlt = null;
+  }
+
   /**
    * @typedef {object} AttackReachHighlight
    * An object containing highlights belonging to a specific attack
@@ -259,7 +301,7 @@ class SquareGridHighlight extends RangeHighlight {
 
     const token = this.token;
 
-    const grid = canvas.grid;
+    const grid = this.grid;
     const gridSize = grid.size;
     const tw = token.document.width;
     const th = token.document.height;
@@ -338,19 +380,20 @@ class SquareGridHighlight extends RangeHighlight {
    * @param {Token} token
    * @param {number} range
    * @param {number} minRange
-   * @param {boolean} useReachRule
+   * @param {boolean} useReachRule - Use normal 10 ft reach rule for corners
    * @returns {Array<Array<number,number>>} - Array of x,y coordinate tuples
    */
   #getReachSquares(token, range, minRange = 0, useReachRule) {
     const result = [];
-    if (canvas.grid.type !== CONST.GRID_TYPES.SQUARE) return result;
+    const grid = this.grid;
+    if (grid.type !== CONST.GRID_TYPES.SQUARE) return result;
 
     range = pf1.utils.convertDistance(range)[0];
     if (typeof minRange === "number") minRange = pf1.utils.convertDistance(minRange)[0];
 
     // Initialize variables
-    const gridDist = canvas.scene.grid.distance;
-    const gridSize = canvas.grid.size;
+    const gridDist = grid.distance;
+    const gridSize = grid.size;
 
     // Determine token squares
     // TODO: Skip non-edge squares?
@@ -406,7 +449,23 @@ class SquareGridHighlight extends RangeHighlight {
     return result;
   }
 
-  #shouldAddReachSquare(a, b, closestTokenSquare, range, minRange, useReachRule = false) {
+  // Values for special 10 ft reach corner rule
+  #reachRule = {
+    min: pf1.utils.convertDistance(10)[0],
+    max: pf1.utils.convertDistance(15)[0],
+  };
+
+  /**
+   *
+   * @param {number} a
+   * @param {number} b
+   * @param {Point} closestTokenSquare
+   * @param {number} range
+   * @param {number} minRange
+   * @param {boolean} [useReachRule]
+   * @returns {boolean}
+   */
+  #shouldAddReachSquare(a, b, closestTokenSquare, range, minRange = 0, useReachRule = false) {
     const gridSize = canvas.grid.size;
     const p0 = { x: closestTokenSquare[0] * gridSize, y: closestTokenSquare[1] * gridSize };
     const p1 = { x: a * gridSize, y: b * gridSize };
@@ -414,30 +473,24 @@ class SquareGridHighlight extends RangeHighlight {
     // BUG: This will fail if user is using non 1/2/1 diagonals
     const dist = canvas.grid.measurePath([p0, p1]).distance;
 
-    // TODO: https://github.com/foundryvtt/foundryvtt/issues/11428
-    const dist2 = useReachRule
-      ? new foundry.grid.SquareGrid({
-          size: canvas.grid.size,
-          distance: canvas.grid.distance,
-          diagonals: CONST.GRID_DIAGONALS.EQUIDISTANT,
-        }).measurePath([p0, p1]).distance
-      : null;
-
-    const reachRuleRange = pf1.utils.convertDistance(10)[0];
     if (dist > range) {
       // Special rule for 10-ft. reach
-      if (!(useReachRule && range === reachRuleRange)) {
+      if (!(useReachRule && range === this.#reachRule.min)) {
         return false;
       }
     }
 
-    if (minRange != null && dist <= minRange) {
-      return false;
-    }
+    if (dist <= minRange) return false;
 
     // Special rule for minimum ranges >= 10-ft.
-    if (useReachRule && minRange >= reachRuleRange && dist2 <= reachRuleRange) {
-      return false;
+    if (useReachRule && minRange >= this.#reachRule.min && dist <= this.#reachRule.max) {
+      // TODO: https://github.com/foundryvtt/foundryvtt/issues/11428
+      // It seems this always returns false (correctly?)
+      // Consider removing the distance calculation and returning false without it.
+      const dist2 = this.gridAlt.measurePath([p0, p1]).distance;
+      if (dist2 <= this.#reachRule.min) {
+        return false;
+      }
     }
 
     return true;
@@ -545,7 +598,7 @@ export function getHighlightClass(token) {
  * Clear active highlight
  */
 export function clear() {
-  attackReachHighlight?.clear();
+  attackReachHighlight?.dispose();
   attackReachHighlight = undefined;
 }
 
