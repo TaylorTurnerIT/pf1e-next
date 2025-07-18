@@ -73,8 +73,16 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   _mold;
 
   levelUp = {
-    health: { manual: null, type: null, value: 0 },
-    fcb: { choice: "none", unavailable: false, available: true },
+    health: {
+      manual: null,
+      type: null,
+      value: 0,
+    },
+    fcb: {
+      choice: "none",
+      unavailable: false,
+      available: true,
+    },
     visibility: null,
     feats: 0,
     abilityScore: {
@@ -123,6 +131,17 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
     this.#token = token ?? this.actor?.token;
 
+    this.#setup();
+
+    const { promise, resolve } = Promise.withResolvers();
+
+    this.#promise = promise;
+    this.#resolve = resolve;
+  }
+
+  #setup() {
+    const item = this.item;
+
     this.levelUp.level = {
       old: item.system.level,
       new: item.system.level + 1,
@@ -167,13 +186,98 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
       this.levelUp.visibility = CONST.DICE_ROLL_MODES.PRIVATE;
     }
 
-    this._initData();
-    this._initChoices();
+    this._initSimulacra();
+    this._prepareAssociations();
 
-    const { promise, resolve } = Promise.withResolvers();
+    this._initHealth();
 
-    this.#promise = promise;
-    this.#resolve = resolve;
+    this._initChoices(); // Health choices depend on health init
+
+    this._initValues();
+  }
+
+  /**
+   * Create temporary clone actor to get correct values for the new level
+   */
+  _initSimulacra() {
+    const actorData = this.actor.toObject();
+    const id = this.item.id ?? "MOLD000000000000";
+    // New items don't yet exist on actor, so we add simulation of one to the simulacra
+    if (!this.item.id) {
+      const itemData = this.item.toObject();
+      itemData._id = id;
+      actorData.items.push(itemData);
+    }
+    this._simulacra = new Actor.implementation(actorData);
+    this._mold = this._simulacra.items.get(id);
+  }
+
+  /**
+   * Initialize values
+   *
+   * Calculates many effects of the different levels.
+   * - Skills
+   * - Ability score effects
+   * - HD changes
+   * etc.
+   */
+  _initValues() {
+    const cfg = this.levelUp;
+
+    // Determine differences between current and new level
+    this.oldLevel ??= this.getLevelData(cfg.level.old);
+
+    const newLevel = this.getLevelData(cfg.level.new);
+    this.newLevel = newLevel;
+    cfg.level.hd = {
+      new: newLevel.hd,
+      old: this.oldLevel.hd,
+      total: newLevel.totalHD,
+    };
+    cfg.level.tier = {
+      new: newLevel.mythicTier,
+      old: this.oldLevel.mythicTier,
+      total: newLevel.totalMythicTier,
+    };
+
+    // New feat count
+    cfg.level.feats = newLevel.feats - this.oldLevel.feats;
+
+    // Saves
+    const oldSaves = this.actor.system.attributes?.savingThrows;
+    if (oldSaves) {
+      const newSaves = this._simulacra.system.attributes?.savingThrows;
+      cfg.level.fort = newSaves.fort.total - oldSaves.fort.total;
+      cfg.level.ref = newSaves.ref.total - oldSaves.ref.total;
+      cfg.level.will = newSaves.will.total - oldSaves.will.total;
+    }
+    cfg.level.bab = this._simulacra.system.attributes?.bab?.total - this.actor.system.attributes?.bab?.total;
+
+    cfg.health.raw = newLevel.hp - this.oldLevel.hp;
+
+    // Prepare new skill ranks
+    cfg.skills = {
+      new: newLevel.skills,
+      old: this.oldLevel.skills,
+    };
+
+    cfg.skills.delta = {
+      adv: cfg.skills.new.value - cfg.skills.old.value,
+      bg: cfg.skills.new.bg - cfg.skills.old.bg,
+    };
+    cfg.level.skills = cfg.skills.delta.adv + cfg.skills.delta.bg;
+
+    // Prepare ability score upgrades
+    if (this.levelUp.isMythic) {
+      const tier = this.levelUp.level.tier.total;
+      this.levelUp.abilityScore.new = pf1.config.tierAbilityScores[tier] ?? 0;
+    } else {
+      const hd = this.levelUp.level.hd.total;
+      this.levelUp.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
+    }
+
+    this._adjustHealthConfig();
+    this._adjustSkillConfig();
   }
 
   /** @override */
@@ -306,9 +410,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.addClass(...options);
   }
 
+  /**
+   * Class association additions for the new level
+   */
   _prepareAssociations() {
-    if (this.levelUp.associations) return;
-
     const newLevel = this.levelUp.level.new;
 
     const assocs =
@@ -558,7 +663,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     return Math.ceil(1 + (this.item.system.hd - 1) / 2);
   }
 
-  _prepareHealthData() {
+  _initHealth() {
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
     const actorHpConf = hpConfig.getActorConfig(this.item.actor);
@@ -598,83 +703,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Con mod
     const hpAbl = this._simulacra.system.attributes?.hpAbility;
-    const hpMod = this._simulacra.system.abilities[hpAbl]?.mod ?? 0;
-    this.levelUp.health.ability = { key: hpAbl, mod: hpMod };
-  }
-
-  _initData() {
-    this._prepareAssociations();
-
-    const cfg = this.levelUp;
-
-    cfg.fcb.available = this.isFavouredClass();
-    cfg.fcb.unavailable = !cfg.fcb.available;
-
-    // Create temporary actor to get correct values for the new level
-    if (!this._simulacra) {
-      const actorData = this.actor.toObject();
-      const id = this.item.id ?? "MOLD000000000000";
-      // New items don't yet exist on actor, so we add simulation of one to the simulacra
-      if (!this.item.id) {
-        const itemData = this.item.toObject();
-        itemData._id = id;
-        actorData.items.push(itemData);
-      }
-      this._simulacra = new Actor.implementation(actorData);
-      this._mold = this._simulacra.items.get(id);
-    }
-
-    // Determine differences between current and new level
-    this.oldLevel ??= this.getLevelData(cfg.level.old);
-    const newLevel = this.getLevelData(cfg.level.new);
-    this.newLevel = newLevel;
-    cfg.level.hd = {
-      new: newLevel.hd,
-      old: this.oldLevel.hd,
-      total: newLevel.totalHD,
+    this.levelUp.health.ability = {
+      key: hpAbl,
+      mod: this._simulacra.system.abilities[hpAbl]?.mod ?? 0,
     };
-    cfg.level.tier = {
-      new: newLevel.mythicTier,
-      old: this.oldLevel.mythicTier,
-      total: newLevel.totalMythicTier,
-    };
-    cfg.level.feats = newLevel.feats - this.oldLevel.feats;
-    // Saves
-    const oldSaves = this.actor.system.attributes?.savingThrows;
-    if (oldSaves) {
-      const newSaves = this._simulacra.system.attributes?.savingThrows;
-      cfg.level.fort = newSaves.fort.total - oldSaves.fort.total;
-      cfg.level.ref = newSaves.ref.total - oldSaves.ref.total;
-      cfg.level.will = newSaves.will.total - oldSaves.will.total;
-    }
-    cfg.level.bab = this._simulacra.system.attributes?.bab?.total - this.actor.system.attributes?.bab?.total;
-
-    cfg.health.raw = newLevel.hp - this.oldLevel.hp;
-
-    cfg.skills = {
-      new: newLevel.skills,
-      old: this.oldLevel.skills,
-    };
-
-    cfg.skills.delta = {
-      adv: cfg.skills.new.value - cfg.skills.old.value,
-      bg: cfg.skills.new.bg - cfg.skills.old.bg,
-    };
-    cfg.level.skills = cfg.skills.delta.adv + cfg.skills.delta.bg;
-
-    this._prepareHealthData();
-
-    // Prepare ability scores
-    if (this.levelUp.isMythic) {
-      const tier = this.levelUp.level.tier.total;
-      this.levelUp.abilityScore.new = pf1.config.tierAbilityScores[tier] ?? 0;
-    } else {
-      const hd = this.levelUp.level.hd.total;
-      this.levelUp.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
-    }
-
-    this._adjustHealthConfig();
-    this._adjustSkillConfig();
   }
 
   getLevelData(level) {
@@ -782,7 +814,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Cross-pollinate new data
     foundry.utils.mergeObject(upgrades, this._simulacra.system.abilities[ablKey]);
-    this._initData();
+
+    this._initValues(); // Re-initialize values in case the ability scores alter things
 
     this.render({ parts: ["abilities"] });
   }
@@ -838,7 +871,12 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   _initFCBChoices() {
-    if (!this.levelUp.fcb.available) return;
+    const cfg = this.levelUp;
+
+    cfg.fcb.available = this.isFavouredClass();
+    cfg.fcb.unavailable = !cfg.fcb.available;
+
+    if (!cfg.fcb.available) return;
 
     // Pre-select highest FCB
     const { hp, skill, alt } = this.item.system.fc;
