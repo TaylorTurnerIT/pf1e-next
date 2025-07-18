@@ -1,0 +1,5 @@
+{
+  "message": "Range highlight no longer highlights squares outside the playable area.",
+  "type": "Changelog",
+  "issue": "4283"
+}

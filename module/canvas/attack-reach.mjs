@@ -9,6 +9,10 @@ class HighlightManager {
   _squares = [];
   _id = foundry.utils.randomID();
 
+  /** @type {GridLayer} */
+  grid;
+  gridSize;
+
   constructor(origin, fillColor = 0x00ff00, borderColor = 0x000000, name) {
     this.origin = origin;
     this.borderColor = borderColor;
@@ -16,7 +20,11 @@ class HighlightManager {
 
     this.name = name;
 
-    this.layer = canvas.interface.grid.addHighlightLayer(this.name);
+    /** @type {GridLayer} */
+    this.grid = canvas.interface.grid;
+    this.layer = this.grid.addHighlightLayer(this.name);
+
+    this.gridSize = canvas.grid.size;
   }
 
   /**
@@ -36,17 +44,20 @@ class HighlightManager {
   }
 
   async render() {
-    const gridSize = canvas.grid.size;
-
     this.clear();
+
+    const gridSize = this.gridSize;
 
     // Highlight squares
     const hlname = this.layer.name;
-    /** @type {GridLayer} */
-    const ig = canvas.interface.grid;
+    const ig = this.grid;
     for (const s of this._squares) {
       const x = Math.floor(this.origin.x - s.x) * gridSize;
       const y = Math.floor(this.origin.y - s.y) * gridSize;
+
+      // Ignore points outside playable area
+      if (!canvas.dimensions.sceneRect.contains(x, y)) continue;
+
       ig.highlightPosition(hlname, { x, y, border: this.borderColor, color: this.fillColor });
     }
   }
@@ -268,6 +279,7 @@ class SquareGridHighlight extends RangeHighlight {
   constructor(...opts) {
     super(...opts);
 
+    // TODO: https://github.com/foundryvtt/foundryvtt/issues/11428
     this.gridAlt = new foundry.grid.SquareGrid({
       size: this.grid.size,
       distance: this.grid.distance,
@@ -398,8 +410,13 @@ class SquareGridHighlight extends RangeHighlight {
     // Determine token squares
     // TODO: Skip non-edge squares?
     const tokenSquares = [];
-    for (let a = 0; a < Math.floor(token.w / gridSize); a++) {
-      for (let b = 0; b < Math.floor(token.h / gridSize); b++) {
+    const width = Math.floor(token.w / gridSize),
+      height = Math.floor(token.h / gridSize);
+    for (let a = 0; a < width; a++) {
+      for (let b = 0; b < height; b++) {
+        // Skip middle squares for large tokens
+        if (a != 0 && a != width - 1 && b != 0 && b != height - 1) continue;
+        // Add cell centers
         const x = Math.floor((token.x + gridSize * 0.5) / gridSize + a);
         const y = Math.floor((token.y + gridSize * 0.5) / gridSize + b);
         tokenSquares.push([x, y]);
@@ -409,8 +426,8 @@ class SquareGridHighlight extends RangeHighlight {
     // Determine token-based variables
     const tr0 = Math.floor((token.x + gridSize * 0.5) / gridSize),
       tr1 = Math.floor((token.y + gridSize * 0.5) / gridSize),
-      tr2 = Math.floor(token.w / gridSize),
-      tr3 = Math.floor(token.h / gridSize);
+      tr2 = width,
+      tr3 = height;
 
     // Create function to determine closest token square
     const getClosestTokenSquare = (a, b) => {
@@ -439,6 +456,7 @@ class SquareGridHighlight extends RangeHighlight {
       for (let b = tl1; b < tl1 + hMax; b++) {
         if (!(a >= tr0 && a < tr0 + tr2 && b >= tr1 && b < tr1 + tr2 && minRange != null)) {
           const closestSquare = getClosestTokenSquare(a, b);
+
           if (this.#shouldAddReachSquare(a, b, closestSquare, range, minRange, useReachRule)) {
             result.push([a - tr0, b - tr1]);
           }
@@ -449,20 +467,17 @@ class SquareGridHighlight extends RangeHighlight {
     return result;
   }
 
-  // Values for special 10 ft reach corner rule
-  #reachRule = {
-    min: pf1.utils.convertDistance(10)[0],
-    max: pf1.utils.convertDistance(15)[0],
-  };
+  // Distance where special 10 ft reach corner rule happens
+  #reachRule = pf1.utils.convertDistance(10)[0];
 
   /**
    *
    * @param {number} a
    * @param {number} b
    * @param {Point} closestTokenSquare
-   * @param {number} range
-   * @param {number} minRange
-   * @param {boolean} [useReachRule]
+   * @param {number} range - Range to test
+   * @param {number} minRange - Minimum range
+   * @param {boolean} useReachRule - Use 10 ft reach corner rule
    * @returns {boolean}
    */
   #shouldAddReachSquare(a, b, closestTokenSquare, range, minRange = 0, useReachRule = false) {
@@ -470,30 +485,16 @@ class SquareGridHighlight extends RangeHighlight {
     const p0 = { x: closestTokenSquare[0] * gridSize, y: closestTokenSquare[1] * gridSize };
     const p1 = { x: a * gridSize, y: b * gridSize };
 
+    // Special rule for 10-ft. reach
+    let dist;
+    if (useReachRule && range === this.#reachRule) {
+      dist = this.gridAlt.measurePath([p0, p1]).distance;
+    } else {
+      dist = this.grid.measurePath([p0, p1]).distance;
+    }
+
     // BUG: This will fail if user is using non 1/2/1 diagonals
-    const dist = canvas.grid.measurePath([p0, p1]).distance;
-
-    if (dist > range) {
-      // Special rule for 10-ft. reach
-      if (!(useReachRule && range === this.#reachRule.min)) {
-        return false;
-      }
-    }
-
-    if (dist <= minRange) return false;
-
-    // Special rule for minimum ranges >= 10-ft.
-    if (useReachRule && minRange >= this.#reachRule.min && dist <= this.#reachRule.max) {
-      // TODO: https://github.com/foundryvtt/foundryvtt/issues/11428
-      // It seems this always returns false (correctly?)
-      // Consider removing the distance calculation and returning false without it.
-      const dist2 = this.gridAlt.measurePath([p0, p1]).distance;
-      if (dist2 <= this.#reachRule.min) {
-        return false;
-      }
-    }
-
-    return true;
+    return dist <= range && dist > minRange;
   }
 
   clear() {
