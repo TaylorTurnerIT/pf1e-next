@@ -406,7 +406,7 @@ class SquareGridHighlight extends RangeHighlight {
     return result;
   }
 
-  #shouldAddReachSquare(a, b, closestTokenSquare, range, minRange, { useReachRule = false } = {}) {
+  #shouldAddReachSquare(a, b, closestTokenSquare, range, minRange, useReachRule = false) {
     const gridSize = canvas.grid.size;
     const p0 = { x: closestTokenSquare[0] * gridSize, y: closestTokenSquare[1] * gridSize };
     const p1 = { x: a * gridSize, y: b * gridSize };
