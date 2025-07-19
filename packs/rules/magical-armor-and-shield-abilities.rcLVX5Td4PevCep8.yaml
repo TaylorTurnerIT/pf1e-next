@@ -4042,12 +4042,12 @@ pages:
   - _id: mGMs4tGLsDVrVtXD
     _key: '!journal.pages!rcLVX5Td4PevCep8.mGMs4tGLsDVrVtXD'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
     name: Weeping
-    sort: 16000000
+    sort: 13400000
     text:
       content: >-
         <p><strong>Source</strong><em> Agents of Evil pg. 26</em><br

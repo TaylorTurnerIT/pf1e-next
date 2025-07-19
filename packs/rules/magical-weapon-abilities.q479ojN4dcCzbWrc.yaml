@@ -2546,12 +2546,12 @@ pages:
   - _id: 92O28LXrM0PUWjxb
     _key: '!journal.pages!q479ojN4dcCzbWrc.92O28LXrM0PUWjxb'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
     name: Keen
-    sort: 15400000
+    sort: 3750000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 144</em>, <em>PRPG
@@ -2699,12 +2699,12 @@ pages:
   - _id: Gd71HyBWP5enY3Vb
     _key: '!journal.pages!q479ojN4dcCzbWrc.Gd71HyBWP5enY3Vb'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
     name: Leveraging
-    sort: 15600000
+    sort: 4050000
     text:
       content: >-
         <p><strong>Source</strong><em> Weapon Master's Handbook pg. 30</em><br
@@ -2953,12 +2953,12 @@ pages:
   - _id: neT1ZHKxVbGU5Us2
     _key: '!journal.pages!q479ojN4dcCzbWrc.neT1ZHKxVbGU5Us2'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
     name: Mimetic
-    sort: 16000000
+    sort: 4450000
     text:
       content: >-
         <p><strong>Source</strong><em> Ultimate Equipment pg. 145</em><br
@@ -3777,12 +3777,12 @@ pages:
   - _id: 4TYJkKa4eoJ4x8UR
     _key: '!journal.pages!q479ojN4dcCzbWrc.4TYJkKa4eoJ4x8UR'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     flags:
       core:
         sheetClass: pf1.JournalTextPageSheetPF1
     name: Sapping
-    sort: 17600000
+    sort: 5450000
     text:
       content: >-
         <p><strong>Source</strong><em> Dirty Tactics Toolbox pg. 24</em><br
