@@ -1,15 +1,63 @@
 <section class="form-content" data-tooltip-class="pf1-v2">
-  <header>
-    <input name="name" type="text" value="{{name}}" placeholder="{{localize "PF1.Name"}}" data-tooltip="Name">
-  </header>
+  <div class="flexrow name-container">
+    <div class="name">
+      <label for="script-{{id}}-name">
+        {{localize "PF1.Name"}}
+      </label>
+      <input name="name" type="text" value="{{scriptCall.name}}" id="script-{{id}}-name"
+             placeholder="{{localize "PF1.Name"}}" data-tooltip="Name">
+    </div>
+    {{#if isGM}}
+      <div class="hidden-toggle">
+        <input id="script-{{id}}-hidden" value="1" name="hidden" type="checkbox" {{checked scriptCall.hidden}}>
+        <label for="script-{{id}}-hidden">
+          {{localize "PF1.Hidden"}}
+        </label>
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="flexcol category-priority">
+    <div class="flexrow">
+      <div class="category-container">
+        <label for="script-{{id}}-category">
+          {{localize "PF1.ScriptCalls.Category"}}
+        </label>
+
+        <select name="category" id="script-{{id}}-category" class="category">
+          {{#each categories as |category|}}
+            <option value="{{category.id}}"
+                    {{#if (eq category.id ../selectedCategory.id)}}selected{{/if}}>{{category.name}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="priority-container">
+        <label for="script-{{id}}-priority">
+          {{localize "PF1.Priority"}}
+        </label>
+        <input name="priority" type="number" value="{{scriptCall.priority}}" id="script-{{id}}-priority"
+               data-tooltip="PF1.Priority" class="priority">
+      </div>
+    </div>
+
+    <p class="hint">
+      <i class="fa fa-regular fa-info-circle"></i>
+      <span class="hint-text">
+        {{{localize selectedCategory.info}}}
+      </span>
+    </p>
+  </div>
 
   <div class="command">
-    <label>
-      {{localize "PF1.Command"}}
-      <a class="help-browser" data-url="Help/Items/Script-Calls">
+    <div class="command-label">
+      <label for="script-{{id}}-command">
+        {{localize "PF1.Command"}}
+      </label>
+      <a class="help-browser" data-action="helpBrowser" data-url="Help/Items/Script-Calls">
         <i class="fa-regular fa-question-circle fa-fw" inert></i>
       </a>
-    </label>
-    <textarea name="command" spellcheck="false">{{command}}</textarea>
+    </div>
+    <textarea id="script-{{id}}-command" name="command" spellcheck="false">{{scriptCall.value}}</textarea>
   </div>
 </section>

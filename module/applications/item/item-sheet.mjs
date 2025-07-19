@@ -1074,10 +1074,13 @@ export class ItemSheetPF extends ItemSheet {
 
     // Create categories, and assign items to them
     for (const { id, name, info } of categories) {
+      const items = scriptCalls.filter((sc) => sc.category === id && !sc.hide);
+      if (!items.length) continue; // Hide empty categories
+
       context.scriptCalls[id] = {
         name,
         tooltip: info,
-        items: scriptCalls.filter((sc) => sc.category === id && !sc.hide),
+        items: items.sort((a, b) => b.priority - a.priority),
         dataset: {
           category: id,
         },
@@ -1445,10 +1448,6 @@ export class ItemSheetPF extends ItemSheet {
       }
     }
 
-    // Allow editing and viewing visible scripts
-    jq.find(".script-calls .item-list .item").contextmenu(this._onScriptCallEdit.bind(this));
-    jq.find(".script-calls .item-control").click(this._onScriptCallControl.bind(this));
-
     // Add warning about formulas
     jq.find("input.formula").each(async (_, el) => this._validateFormula(el));
 
@@ -1469,6 +1468,13 @@ export class ItemSheetPF extends ItemSheet {
 
     // Link control
     jq.find(".link-control").click(this._onLinkControl.bind(this));
+
+    /* -------------------------------------------- */
+    /*  Script Calls
+    /* -------------------------------------------- */
+
+    jq.find(".script-calls .item-list .item").on("contextmenu", this._onScriptCallEdit.bind(this));
+    jq.find(".script-calls .item-control").on("click", this._onScriptCallControl.bind(this));
 
     // Everything below here is only needed if the sheet is editable
     if (!this.isEditable) {
@@ -1536,6 +1542,7 @@ export class ItemSheetPF extends ItemSheet {
     /*  Script Calls
     /* -------------------------------------------- */
 
+    html.querySelector(".script-calls .item-create").addEventListener("click", this._onScriptCallCreate.bind(this));
     jq.find(".script-calls .item-list[data-category]").on("drop", this._onScriptCallDrop.bind(this));
   }
 
@@ -1722,24 +1729,22 @@ export class ItemSheetPF extends ItemSheet {
     pf1.applications.compendiums[category].render({ force: true, focus: true });
   }
 
+  async _onScriptCallCreate(event) {
+    const category = pf1.registry.scriptCalls.contents.find((category) => category.itemTypes.includes(this.item.type));
+    await this._onSubmit(event, { preventRender: true });
+    const newScripts = await pf1.components.ItemScriptCall.create([{ category: category.id, type: "script" }], {
+      parent: this.item,
+    });
+    newScripts?.forEach((script) => script.edit());
+  }
+
   async _onScriptCallControl(event) {
     event.preventDefault();
     const a = event.currentTarget;
     const script = this.item.scriptCalls ? this.item.scriptCalls.get(a.closest(".item")?.dataset.itemId) : null;
-    const group = a.closest(".item-list");
-    const category = group.dataset.category;
 
-    // Create item
-    if (a.classList.contains("item-create")) {
-      await this._onSubmit(event, { preventRender: true });
-      const newScripts = await pf1.components.ItemScriptCall.create([{ category, type: "script" }], {
-        parent: this.item,
-      });
-      newScripts?.forEach((script) => script.edit());
-      return;
-    }
     // Delete item
-    else if (script && a.classList.contains("item-delete")) {
+    if (script && a.classList.contains("item-delete")) {
       const list = (this.item.system.scriptCalls || []).filter((o) => o._id !== script.id);
       const updateData = { "system.scriptCalls": list };
       return this._updateObject(event, this._getSubmitData(updateData));
@@ -1989,6 +1994,48 @@ export class ItemSheetPF extends ItemSheet {
         }
         break;
       }
+
+      case "Macro": {
+        if (!uuid) return;
+        const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.includes(this.item.type));
+        if (categories.length === 0) {
+          ui.notifications.warn(game.i18n.format("PF1.Warning.InvalidItemSheetDrop", { type }));
+          return;
+        }
+
+        const { category, priority } = await foundry.applications.api.DialogV2.wait({
+          window: { title: game.i18n.format("PF1.ScriptCalls.SelectCategory") },
+          classes: ["pf1-v2", "script-category-select", "standard-form"],
+          content: await renderTemplate("systems/pf1/templates/apps/script-category-select.hbs", {
+            id: "add-macro-" + this.id,
+            categories,
+          }),
+          buttons: [
+            {
+              label: "PF1.Confirm",
+              callback: (event, button, dialog) => {
+                return new FormDataExtended(button.form).object;
+              },
+            },
+          ],
+          modal: true,
+        });
+        await pf1.components.ItemScriptCall.create(
+          [
+            {
+              type: "macro",
+              value: uuid,
+              priority,
+            },
+          ],
+          {
+            parent: this.item,
+          }
+        );
+        this.activateTab("advanced", "primary");
+        break;
+      }
+
       default:
         ui.notifications.warn(game.i18n.format("PF1.Warning.InvalidItemSheetDrop", { type }));
         break;

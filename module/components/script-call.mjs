@@ -37,6 +37,7 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
       value: new fields.StringField({ required: true, nullable: false, blank: true }),
       category: new fields.StringField({ required: false }),
       hidden: new fields.BooleanField({ initial: false, required: false }),
+      priority: new fields.NumberField({ initial: 0, required: true, integer: true }),
     };
   }
 
@@ -159,17 +160,18 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     // For regular script calls
     else {
       const scriptEditor = new pf1.applications.ScriptEditor({
-        command: this.value,
-        name: this.name,
-        parent: this.parent,
-        script: this.id,
-        scriptCall: true,
+        scriptCall: this,
       });
       scriptEditor.render(true);
 
       const result = await scriptEditor.awaitResult();
       if (result) {
-        return this.update({ value: result.command, name: result.name });
+        return this.update({
+          value: result.command,
+          name: result.name,
+          category: result.category,
+          priority: result.priority,
+        });
       }
     }
   }

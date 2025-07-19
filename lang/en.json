@@ -1792,6 +1792,8 @@
       "Name": "Script Calls",
       "NewName": "New Script Call",
       "Create": "Create embedded script call",
+      "Category": "Category",
+      "SelectCategory": "Select Category",
 
       "Use": {
         "Name": "Use",

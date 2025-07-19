@@ -1149,7 +1149,9 @@ export class ItemPF extends ItemBasePF {
    */
   async executeScriptCalls(category, extraParams = {}, shared = {}) {
     /** @type {pf1.components.ItemScriptCall[]} */
-    const scripts = this.scriptCalls?.filter((o) => o.category === category) ?? [];
+    const scripts = (this.scriptCalls?.filter((o) => o.category === category) ?? []).sort(
+      (a, b) => b.priority - a.priority
+    );
 
     shared.category = category;
 

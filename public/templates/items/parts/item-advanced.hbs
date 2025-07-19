@@ -56,8 +56,14 @@
     {{#if scriptCalls}}
     <div class="script-calls">
         <h3 class="form-header">
+          <span class="script-calls-header"
             <a class="help-browser" data-url="Help/Items/Script-Calls"><i class="fa-solid fa-info-circle" inert></i></a>
             {{localize "PF1.ScriptCalls.Name"}}
+          </span>
+
+          <a class="action item-create" data-tooltip="PF1.ScriptCalls.Create">
+            <i class="fa-solid fa-plus" inert></i>
+          </a>
         </h3>
 
         {{#each scriptCalls}}
@@ -70,6 +76,10 @@
                     <h3>{{name}}</h3>
                 </div>
 
+                <div class="item-detail item-priority">
+                  <i class="fa-solid fa-sort-numeric-down-alt" data-tooltip="PF1.Priority"></i>
+                </div>
+
                 {{#if @root.isGM}}
                 <div class="item-detail item-hidden">
                     <i class="fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>
@@ -77,11 +87,6 @@
                 {{/if}}
 
                 <div class="item-controls">
-                  {{#if @root.owner}}
-                  <a class="item-control item-create" data-tooltip="PF1.ScriptCalls.Create">
-                      <i class="fa-solid fa-plus" inert></i>
-                  </a>
-                  {{/if}}
                 </div>
             </li>
 
@@ -91,6 +96,10 @@
                     <div class="item-name">
                         <div class="item-image no-hover" style='background-image: url("{{img}}")'></div>
                         <h4>{{name}}</h4>
+                    </div>
+
+                    <div class="item-detail item-priority">
+                      {{priority}}
                     </div>
 
                     {{#if @root.isGM}}

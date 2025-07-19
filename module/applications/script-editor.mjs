@@ -6,8 +6,11 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: ScriptEditor._updateObject,
+      handler: this._updateObject,
       closeOnSubmit: true,
+    },
+    actions: {
+      helpBrowser: this._openHelpBrowser,
     },
     classes: ["pf1-v2", "script-editor", "standard-form"],
     window: {
@@ -30,14 +33,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     },
   };
 
-  constructor(options = {}) {
+  constructor({ scriptCall, ...options }) {
     super(options);
 
-    this.command = options.command || "";
-    this.name = options.name || null;
-
-    this.parent = options.parent;
-    this.script = options.script;
+    this.scriptCall = scriptCall;
 
     this._promises = {
       submit: [],
@@ -47,39 +46,136 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * Get the window title
-   *
-   * @returns {string}
+   * @returns {ItemPF} - The item the scriptCall belongs to
+   */
+  get parent() {
+    return this.scriptCall.parent;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @returns {ScriptCallCategory[]} - A list of valid categories for this script
+   */
+  get validCategories() {
+    return pf1.registry.scriptCalls.filter((cat) => cat.itemTypes.includes(this.parent.type));
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @returns {ScriptCallCategory} - The category of this script
+   */
+  get category() {
+    return this.validCategories.find((o) => o.id === this.scriptCall.category);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @inheritDoc
    */
   get title() {
-    return this.name
+    return this.scriptCall.name
       ? this.parent
-        ? `${this.parent.name}: ${this.name}`
-        : this.name
+        ? `${this.parent.name}: ${this.scriptCall.name}`
+        : this.scriptCall.name
       : (this.parent?.name ?? game.i18n.localize("PF1.Unknown"));
   }
 
   /* -------------------------------------------- */
 
   /**
-   *
-   * @returns {string}
+   * @inheritDoc
    */
   get id() {
-    return `script-call-${this.parent.uuid.replaceAll(".", "-")}-id-${this.script}`;
+    return `script-call-${this.parent.uuid.replaceAll(".", "-")}-id-${this.scriptCall.id}`;
   }
 
   /* -------------------------------------------- */
 
   /**
+   * Is this script editable by the current User?
+   * This is governed by the editPermission threshold configured for the class.
    *
-   * @returns {boolean}
+   * @type {boolean} - Whether this script is editable or not
    */
   get isEditable() {
-    const item = this.parent;
-    let editable = this.options.editable && item.isOwner;
-    if (item.pack && game.packs.get(item.pack)?.locked) editable = false;
+    let editable = this.parent.isOwner;
+    if (this.parent.pack) {
+      const pack = game.packs.get(this.parent.pack);
+      if (pack.locked) editable = false;
+    }
     return editable;
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (!this.isEditable) this._toggleDisabled(true);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Disable or reenable all form fields in this application.
+   *
+   * @param {boolean} disabled Should the fields be disabled?
+   * @protected
+   */
+  _toggleDisabled(disabled) {
+    const form = this.form;
+    if (!this.form) return;
+    const framed = this.options.window.frame;
+    for (const element of form.elements) {
+      if (!framed || element.closest(".window-content")) element.disabled = disabled;
+    }
+    const contentEl = framed ? form.querySelector(".window-content") : form;
+    for (const input of contentEl.querySelectorAll("input[type=image]")) {
+      input.disabled = disabled; // By specification, these are not included in a HTMLFormControlsCollection
+    }
+    for (const img of contentEl.querySelectorAll("img[data-edit]")) {
+      img.classList.toggle("disabled", disabled);
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Update the object with the new change data from the form.
+   *
+   * @this {ScriptEditor}
+   * @param {SubmitEvent} event                   The originating form submission event
+   * @param {HTMLFormElement} form                The form element that was submitted
+   * @param {FormDataExtended} formData           Processed data for the submitted form
+   * @private
+   */
+  static _updateObject(event, form, formData) {
+    formData = formData.object;
+
+    this.scriptCall.value = formData["command"];
+    this.scriptCall.name = formData["name"] || null;
+    this.scriptCall.priority = formData["priority"] || 0;
+
+    // If element doesn't exist in template, this is a public script anyway, so default to false
+    this.scriptCall.hidden = formData["hidden"] || false;
+
+    const category = formData["category"];
+    if (this.validCategories.some((cat) => cat.id === category)) {
+      this.scriptCall.category = category;
+    } else this.scriptCall.category = this.validCategories[0].id;
+
+    const result = {
+      command: this.scriptCall.value,
+      name: this.scriptCall.name,
+      category: this.scriptCall.category,
+      priority: this.scriptCall.priority,
+      hidden: this.scriptCall.hidden,
+    };
+
+    this.resolvePromises("submit", result);
   }
 
   /* -------------------------------------------- */
@@ -90,9 +186,20 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   async _prepareContext() {
     return {
-      command: this.command || "",
-      name: this.name,
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
+      id: this.id,
+      isGM: game.user.isGM,
+      editable: this.isEditable,
+      scriptCall: this.scriptCall,
+      selectedCategory: this.category,
+      categories: this.validCategories,
+      buttons: [
+        {
+          category: "submit",
+          label: "PF1.Save",
+          icon: "fa-regular fa-floppy-disk",
+          disabled: !this.isEditable,
+        },
+      ],
     };
   }
 
@@ -114,17 +221,22 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * Attach event listeners to the rendered application form.
+   * The event handler for changes to form input elements
    *
-   * @param {ApplicationRenderContext} context      Prepared context data
-   * @param {RenderOptions} options                 Provided render options
-   * @protected
+   * @internal
+   * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
+   * @param {Event} event                               The triggering event
+   * @returns {void}
    */
-  _onRender(context, options) {
-    super._onRender(context, options);
+  _onChangeForm(formConfig, event) {
+    /** @type {HTMLElement} */
+    const target = event.target;
 
-    // Open help browser
-    this.element.querySelector("a.help-browser[data-url]").addEventListener("click", this._openHelpBrowser.bind(this));
+    if (target.matches('select[name="category"]')) {
+      const { value } = target;
+      const category = this.validCategories.find((o) => o.id === value);
+      this.element.querySelector(".hint > .hint-text").innerHTML = game.i18n.localize(category.info);
+    }
   }
 
   /* -------------------------------------------- */
@@ -132,51 +244,26 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Open the help browser to the specified URL.
    *
-   * @param {Event} event
+   * @param {Event} event - The triggering event
    * @private
    */
-  _openHelpBrowser(event) {
+  static _openHelpBrowser(event) {
     event.preventDefault();
-    const a = event.currentTarget;
+    /** @type {HTMLElement} */
+    const a = event.target;
     pf1.applications.helpBrowser.openUrl(a.dataset.url);
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Update the object with the new change data from the form.
+   * Resolve all promises of the given category with the given result.
    *
-   * @this {ScriptEditor}
-   * @param {SubmitEvent} event                   The originating form submission event
-   * @param {HTMLFormElement} form                The form element that was submitted
-   * @param {FormDataExtended} formData           Processed data for the submitted form
-   * @returns {Promise<void>}
-   * @private
-   */
-  static _updateObject(event, form, formData) {
-    formData = formData.object;
-
-    this.command = formData["command"];
-    this.name = formData["name"] || null;
-
-    const result = {
-      command: this.command,
-      name: this.name,
-    };
-
-    this.resolvePromises("submit", result);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Resolve all promises of the given type with the given result.
-   *
-   * @param type
+   * @param category
    * @param result
    */
-  resolvePromises(type, result) {
-    for (const p of this._promises[type]) {
+  resolvePromises(category, result) {
+    for (const p of this._promises[category]) {
       if (!p.resolved) {
         p.callback(result);
         p.resolved = true;

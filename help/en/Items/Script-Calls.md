@@ -4,7 +4,7 @@ Most items have certain categories of script calls, which are a combination of m
 
 ## Using Macros as Script Calls
 
-In order to use Macros as Script Calls, simply drag a macro over from somewhere to the category of Script Calls you wish to run them on.
+In order to use Macros as Script Calls, simply drag a macro over from somewhere onto the advanced tab and select the category you wish to run them on.
 
 ## Variables
 

@@ -1,10 +1,35 @@
-.pf1-v2.application.script-editor {
+.pf1-v2.application:is(.script-editor, .script-category-select) {
   .form-content {
     height: 100%;
     display: flex;
     flex-direction: column;
-    padding-bottom: 1rem;
     gap: 1rem;
+
+    .flexrow {
+      gap: 1rem;
+    }
+
+    .name-container {
+      align-items: flex-end;
+
+      .name {
+        flex: 1;
+      }
+
+      .hidden-toggle {
+        display: flex;
+        align-items: center;
+        flex: 0;
+
+        label {
+          padding-left: 0.25rem;
+        }
+      }
+    }
+
+    .category-priority {
+      gap: 0.25rem;
+    }
 
     .command {
       flex: 1;
@@ -14,6 +39,7 @@
 
       textarea {
         flex: 1;
+        resize: none;
       }
     }
   }
