@@ -781,84 +781,78 @@ Hooks.once("ready", () => {
   });
 });
 
-// Render TokenConfig
-Hooks.on(
-  "renderTokenConfig",
-  /**
-   * @param {TokenConfig} app - Config application
-   * @param {JQuery<HTMLElement>} html - HTML element
-   */
-  async (app, html) => {
-    // Add vision inputs
-    let token = app.document ?? app.object;
-    // Prototype token
-    if (token instanceof Actor) token = token.prototypeToken;
-    if (!token?.id) return; // Default Token Config
+/**
+ * @param {TokenConfig} app - Config application
+ * @param {HTMLElement} html - HTML element
+ */
+async function addTokenConfigSettings(app, html) {
+  if (!app.actor) return; // Default Token Config
 
-    const flags = token.flags?.pf1 ?? {};
+  if (html instanceof jQuery) html = html[0];
 
-    // Add static size checkbox
-    const sizingTemplateData = { flags, appId: app.id };
-    const sizeContent = await renderTemplate(
-      "systems/pf1/templates/foundry/token/token-sizing.hbs",
-      sizingTemplateData
-    );
+  const token = app.token;
 
-    const systemVision = game.settings.get("pf1", "systemVision");
+  const flags = token.flags?.pf1 ?? {};
 
-    /** @type {HTMLElement} */
-    html = html instanceof jQuery ? html[0] : html;
+  // Add static size checkbox
+  const sizingTemplateData = { flags, appId: app.id };
+  const sizeContent = await renderTemplate("systems/pf1/templates/foundry/token/token-sizing.hbs", sizingTemplateData);
 
-    html
-      .querySelector('.tab[data-tab="appearance"] input[name="width"]')
-      .closest(".form-group")
-      .insertAdjacentHTML("afterEnd", sizeContent);
+  const systemVision = game.settings.get("pf1", "systemVision");
 
-    const visionTab = html.querySelector(`.tab[data-tab="vision"]`);
+  html
+    .querySelector('.tab[data-tab="appearance"] input[name="width"]')
+    .closest(".form-group")
+    .insertAdjacentHTML("afterEnd", sizeContent);
 
-    // Disable vision elements if custom vision is disabled
-    const enableCustomVision = flags.customVisionRules === true || !systemVision;
+  const visionTab = html.querySelector(`.tab[data-tab="vision"]`);
 
-    const toggleCustomVision = (enabled) => {
-      // Disable vision mode selection
-      visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
+  // Disable vision elements if custom vision is disabled
+  const enableCustomVision = flags.customVisionRules === true || !systemVision;
 
-      // Disable detection mode tab
-      let dmTab;
-      if (game.release.generation >= 13)
-        dmTab = visionTab.querySelector(".detection-mode").parentElement; // V12 and prior
-      else dmTab = visionTab.querySelector(".tab[data-tab='detection']");
+  const toggleCustomVision = (enabled) => {
+    // Disable vision mode selection
+    visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
 
-      for (const el of dmTab.querySelectorAll("input,select")) {
-        if (el.name === "flags.pf1.customVisionRules") continue;
-        el.disabled = !enabled;
-      }
+    // Disable detection mode tab
+    let dmTab;
+    if (game.release.generation >= 13)
+      dmTab = visionTab.querySelector(".detection-mode").parentElement; // V12 and prior
+    else dmTab = visionTab.querySelector(".tab[data-tab='detection']");
 
-      // Disable detection mode tab buttons via CSS
-      // TODO: Apply inert property instead
-      dmTab.classList.toggle("disabled", !enabled);
-    };
+    for (const el of dmTab.querySelectorAll("input,select")) {
+      if (el.name === "flags.pf1.customVisionRules") continue;
+      el.disabled = !enabled;
+    }
 
-    if (!enableCustomVision) toggleCustomVision(enableCustomVision);
+    // Disable detection mode tab buttons via CSS
+    // TODO: Apply inert property instead
+    dmTab.classList.toggle("disabled", !enabled);
+  };
 
-    const visionContent = await renderTemplate("systems/pf1/templates/foundry/token/custom-vision.hbs", {
-      enabled: enableCustomVision || !systemVision,
-      noSystemVision: !systemVision,
-      appId: app.id,
-    });
+  if (!enableCustomVision) toggleCustomVision(enableCustomVision);
 
-    visionTab.insertAdjacentHTML("beforeEnd", visionContent);
+  const visionContent = await renderTemplate("systems/pf1/templates/foundry/token/custom-vision.hbs", {
+    enabled: enableCustomVision || !systemVision,
+    noSystemVision: !systemVision,
+    appId: app.id,
+  });
 
-    // Add listener for custom vision rules checkbox
-    // Soft toggle to work nicer with Foundry's preview behaviour
-    visionTab.querySelector(`input[name="flags.pf1.customVisionRules"]`).addEventListener("change", async (event) => {
-      toggleCustomVision(event.target.checked);
-    });
+  visionTab.insertAdjacentHTML("beforeEnd", visionContent);
 
-    // Resize windows
-    app.setPosition();
-  }
-);
+  // Add listener for custom vision rules checkbox
+  // Soft toggle to work nicer with Foundry's preview behaviour
+  visionTab.querySelector(`input[name="flags.pf1.customVisionRules"]`).addEventListener("change", async (event) => {
+    toggleCustomVision(event.target.checked);
+  });
+
+  // Resize windows
+  app.setPosition();
+}
+
+// Token config settings
+Hooks.on("renderTokenConfig", addTokenConfigSettings);
+Hooks.on("renderPrototypeTokenConfig", addTokenConfigSettings);
 
 // V13
 Hooks.on("renderSettings", (app, html) => {
