@@ -462,7 +462,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
 
     this._activateFilterQueue();
 
-    context.id = this.options.id;
+    context.id = this.id;
+
     context.query = this._query ?? "";
     context.filters = this.filters
       .filter((filter) => filter.hasChoices())
