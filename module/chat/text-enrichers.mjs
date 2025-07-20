@@ -1338,7 +1338,9 @@ export const enrichers = [
     const { ident, options } = match.groups;
 
     let source = pf1.registry.sources.get(ident);
-    if (!source) source = pf1.registry.sources.find((s) => s.abbr.toLowerCase() === ident.toLowerCase());
+    source ??= pf1.registry.sources.find((s) => s.abbr?.toLowerCase() === ident.toLowerCase());
+
+    if (!source) return false;
 
     const a = createElement({ handler: "source", options, broken: !source });
 
@@ -1352,8 +1354,6 @@ export const enrichers = [
       if (source.date) tips.push(game.i18n.localize("PF1.ContentSource.Info.Release") + ": " + source.date);
       if (source.publisher) tips.push(game.i18n.localize("PF1.ContentSource.Info.Publisher") + ": " + source.publisher);
       a.dataset.tooltip = tips.join("<br>");
-    } else {
-      a.replaceChildren(ident);
     }
 
     setIcon(a, "fa-solid fa-bookmark");

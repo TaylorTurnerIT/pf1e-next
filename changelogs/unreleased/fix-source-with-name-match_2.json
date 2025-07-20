@@ -1,0 +1,5 @@
+{
+  "message": "`@Source` text enricher did not correctly fail when given invalid source.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

@@ -1,0 +1,5 @@
+{
+  "message": "`@Source` text enricher did not work correctly when given book abbreviation instead of ID.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
