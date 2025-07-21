@@ -94,6 +94,7 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
         classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
         supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
       }),
+      sources: new fields.ArrayField(new fields.ObjectField()), // new fields.EmbeddedDataField(SourceModel)),
     };
   }
 
