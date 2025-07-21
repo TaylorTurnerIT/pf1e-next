@@ -917,22 +917,19 @@ export class ItemSheetPF extends ItemSheet {
 
   _prepareContentSource(context) {
     const sources = this._getContentSources();
-    if (sources.length == 0) return;
+    if (!sources?.length) return;
 
     const main = this._selectContentSource(sources);
 
     context.bookSources = {
       all: sources,
       main,
+      extras: sources.length > 1 ? sources.filter((s) => s !== main) : null,
     };
-
-    if (sources.length > 1) {
-      context.bookSources.extras = sources.filter((s) => s !== main);
-    }
   }
 
   _selectContentSource(sources) {
-    if (sources?.length === 0) return null;
+    if (!sources?.length) return null;
 
     sources.sort((a, b) => b.datestamp - a.datestamp);
 
@@ -940,24 +937,9 @@ export class ItemSheetPF extends ItemSheet {
   }
 
   _getContentSources() {
+    /** @type {pf1.models.components.SourceModel[]} */
     const sources = this.item.system.sources ?? [];
-
-    return sources.map((source) => {
-      const registry = pf1.registry.sources.get(source?.id) ?? {};
-      const { publisher, date, abbr, name, edition } = registry;
-
-      return {
-        publisher,
-        date,
-        abbr,
-        name,
-        edition,
-        ...source,
-        title: source.title || registry.name,
-        registry,
-        datestamp: Date.parse(source.date || registry.date),
-      };
-    });
+    return sources.map((source) => source.getFullInfo());
   }
 
   _prepareAlignments(alignments) {

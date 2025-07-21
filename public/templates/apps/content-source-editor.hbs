@@ -34,13 +34,13 @@
         <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
           <input name="system.sources.{{@key}}.title" type="text"
             {{#if registry}}
-            value="{{registry.name}}" readonly
+            value="{{registry.name}}" disabled
             {{else}}
             value="{{title}}" placeholder="{{localize "PF1.ContentSource.Info.TitleHint"}}"
             {{/if}}
             >
           {{#if registry.abbr}}
-            <input class="abbr" type="text" value="{{registry.abbr}}" size="3" readonly>
+            <input class="abbr" type="text" value="{{registry.abbr}}" size="3" disabled>
           {{/if}}
         </div>
       </div>
@@ -73,7 +73,7 @@
         <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
           <input type="text" placeholder="{{localize "PF1.ContentSource.DateFormat"}}"
             {{#if registry.date}}
-            value="{{registry.date}}" readonly
+            value="{{registry.date}}" disabled
             {{else}}
             name="system.sources.{{@key}}.date" value="{{date}}"
             {{/if}}>
@@ -84,7 +84,7 @@
         <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
           <input name="system.sources.{{@key}}.publisher" type="text"
             {{#if registry}}
-            value="{{registry.publisher}}" readonly
+            value="{{registry.publisher}}" disabled
             {{else}}
             value="{{publisher}}" placeholder="{{localize "PF1.ContentSource.Info.PublisherHint"}}"
             {{/if}}

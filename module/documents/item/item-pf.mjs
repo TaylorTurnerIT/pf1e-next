@@ -891,6 +891,15 @@ export class ItemPF extends ItemBasePF {
 
     if (this.inContainer) this.adjustContained();
 
+    if (this.system.sources?.length) {
+      // Initialize sources for items that aren't datamodels yet
+      const model = pf1.models.components.SourceModel;
+      this.system.sources = this.system.sources.map((src) => {
+        if (src instanceof model) return src;
+        return new model(src);
+      });
+    }
+
     if (this.system.contextNotes?.length) {
       this.system.contextNotes = this.system.contextNotes.map(
         (cn) => new pf1.components.ContextNote(cn, { parent: this })

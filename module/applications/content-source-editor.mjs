@@ -323,29 +323,19 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(NoAutocomple
 
     formData.system.sources = Object.values(formData.system.sources);
 
-    const sources = formData.system.sources;
-    for (const source of sources) {
-      // Remove empty data
-      let empty = true;
-      for (const [key, value] of Object.entries(source)) {
-        if (value === null || value === "") {
-          delete source[key];
-        } else empty = false;
-      }
-
-      const registry = pf1.registry.sources.get(source.id);
-
-      // Empty data that is auto-filled from registry
-      if (registry) {
-        delete source.title;
-        delete source.publisher;
-      }
-
-      // Mark as empty for followup removal
-      if (empty) source.empty = true;
-    }
-
-    formData.system.sources = formData.system.sources.filter((s) => s.empty !== true);
+    formData.system.sources = formData.system.sources
+      .map((src) => {
+        const m = new pf1.models.components.SourceModel(src);
+        const r = m.getRegistry();
+        if (r) {
+          m.updateSource({
+            "-=title": null,
+            "-=publisher": null,
+          });
+        }
+        return m.toObject(true, true);
+      })
+      .filter((src) => !foundry.utils.isEmpty(src));
 
     return this.document.update(formData);
   }

@@ -5,6 +5,7 @@ import { ItemScriptCall } from "@component/script-call.mjs";
 import { ContextNote } from "@component/context-note.mjs";
 
 import { LinkModel } from "@models/components/link-model.mjs";
+import { SourceModel } from "../components/source-model.mjs";
 
 import { IDField } from "@models/fields/id-field.mjs";
 import { FormulaField } from "@models/fields/formula-field.mjs";
@@ -94,12 +95,28 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
         classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
         supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
       }),
-      sources: new fields.ArrayField(new fields.ObjectField()), // new fields.EmbeddedDataField(SourceModel)),
+      sources: new fields.ArrayField(new fields.EmbeddedDataField(SourceModel)),
     };
   }
 
   static migrateData(source) {
     if (source.level < 0) source.level = 0;
+  }
+
+  /**
+   * @override
+   * @param {object} changed
+   * @param {object} context
+   * @param {User} user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+
+    if (changed.sources?.length) {
+      changed.sources = changed.sources
+        .map((src) => pf1.models.components.SourceModel(src).toObject(true, true))
+        .filter((src) => !foundry.utils.isEmpty(src));
+    }
   }
 
   /** @inheritDoc */
@@ -143,6 +160,12 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
     // Class associations
     if (data.links) {
       if (foundry.utils.isEmpty(data.links.classAssociations)) delete data.links.classAssociations;
+    }
+
+    if (data.sources?.length) {
+      for (const src of data.sources) {
+        pf1.models.components.SourceModel.pruneData(src);
+      }
     }
 
     pf1.models.utils.pruneData(data);
