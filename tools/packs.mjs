@@ -119,7 +119,7 @@ if (process.argv[1] === __filename) {
       handler: async (argv) => {
         if (argv.filter) argv.keepDeleted = true;
         // Init filters
-        argv.filter = argv.filter.map((f) => {
+        argv.filter = argv.filter?.map((f) => {
           if (f.startsWith("/")) {
             const end = f.lastIndexOf("/");
             const opts = f.slice(end + 1);
@@ -128,7 +128,7 @@ if (process.argv[1] === __filename) {
             return f;
           }
         });
-        if (argv.filter.length) logger.info("Content filters: " + argv.filter.join(", "));
+        if (argv.filter?.length) logger.info("Content filters: " + argv.filter.join(", "));
 
         await extractPacks(argv.packs, { reset: !argv.keepDeleted, filters: argv.filter });
       },
@@ -239,7 +239,7 @@ async function extractPacks(packNames = [], options = {}) {
             notifications.push(`${pc.dim(addedFiles)}`);
           }
 
-          if (packResult.removedFiles.length && options.filters.length === 0) {
+          if (packResult.removedFiles.length && !options.filters?.length) {
             if (options.reset) {
               notifications.push(
                 `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
@@ -325,7 +325,7 @@ async function extractPack(packName, options = {}) {
   // Init filters
   await fvtt.extractPack(distPath, sourcePath, {
     transformEntry: (entry) => {
-      if (options.filters.length) {
+      if (options.filters?.length) {
         const isMatch = options.filters.some((f) => {
           if (f instanceof RegExp) return f.test(entry.name);
           else return entry.name.includes(f);
