@@ -1,0 +1,400 @@
+_id: 2Owc2EPYCdet4iOv
+_key: '!tables!2Owc2EPYCdet4iOv'
+_stats:
+  coreVersion: '12.343'
+description: >-
+  <p><strong>Source</strong>: @Source[PZO9280;pages=193]</p><p>Subtable used by
+  the @UUID[Compendium.pf1.roll-tables.RollTable.lqzmLsAwXh7k2iPt]{Core
+  Incarnations (ISR)} roll table.</p>
+displayRoll: true
+folder: lpuUPoMDi287hucH
+formula: 1d100
+img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
+name: Other Incarnations (ISR)
+replacement: true
+results:
+  - _id: NhUbhEOa4fY6FC6z
+    _key: '!tables.results!2Owc2EPYCdet4iOv.NhUbhEOa4fY6FC6z'
+    documentCollection: pf1.races
+    documentId: FHY3oIk5zSOFncJH
+    img: systems/pf1/icons/races/aasimar.png
+    range:
+      - 1
+      - 5
+    text: Aasimar
+    type: pack
+    weight: 1
+  - _id: 2FR0UzsgwHrO6tE5
+    _key: '!tables.results!2Owc2EPYCdet4iOv.2FR0UzsgwHrO6tE5'
+    documentCollection: pf1.races
+    documentId: E6bHjOMkRatMQwbR
+    img: icons/equipment/neck/necklace-shells-blue.webp
+    range:
+      - 6
+      - 7
+    text: Aquatic Elf
+    type: pack
+    weight: 1
+  - _id: YH4q2ENzcBkTPatG
+    _key: '!tables.results!2Owc2EPYCdet4iOv.YH4q2ENzcBkTPatG'
+    documentCollection: pf1.races
+    documentId: VE4d35yiptv2eyxm
+    img: systems/pf1/icons/races/catfolk.png
+    range:
+      - 8
+      - 9
+    text: Catfolk
+    type: pack
+    weight: 1
+  - _id: 0qoI9LRUpi2w0Pqm
+    _key: '!tables.results!2Owc2EPYCdet4iOv.0qoI9LRUpi2w0Pqm'
+    documentCollection: pf1.races
+    documentId: 9FBT6uqlRgaw9gug
+    img: systems/pf1/icons/races/changeling.png
+    range:
+      - 10
+      - 11
+    text: Changeling
+    type: pack
+    weight: 1
+  - _id: nsmJc2qFD6VwCn5R
+    _key: '!tables.results!2Owc2EPYCdet4iOv.nsmJc2qFD6VwCn5R'
+    documentCollection: pf1.races
+    documentId: puKk997wHX3kIRkR
+    img: icons/magic/death/mouth-bite-fangs-vampire.webp
+    range:
+      - 12
+      - 13
+    text: Dhampir
+    type: pack
+    weight: 1
+  - _id: eUG2EqUcWWU9Gmth
+    _key: '!tables.results!2Owc2EPYCdet4iOv.eUG2EqUcWWU9Gmth'
+    documentCollection: pf1.races
+    documentId: yLaDS5HGbwtgpkbP
+    img: icons/magic/control/mouth-smile-deception-purple.webp
+    range:
+      - 14
+      - 14
+    text: Drow
+    type: pack
+    weight: 1
+  - _id: yLXgfOzM5XSBlIPP
+    _key: '!tables.results!2Owc2EPYCdet4iOv.yLXgfOzM5XSBlIPP'
+    documentCollection: pf1.races
+    documentId: eV9USBGHA1rYd5P7
+    img: icons/commodities/treasure/statue-bust-stone-grey.webp
+    range:
+      - 15
+      - 16
+    text: Duergar
+    type: pack
+    weight: 1
+  - _id: TAJtYMNxTqo0FuHD
+    _key: '!tables.results!2Owc2EPYCdet4iOv.TAJtYMNxTqo0FuHD'
+    documentCollection: pf1.races
+    documentId: 6BKIB9hjKwSJorAZ
+    img: icons/creatures/eyes/humanoid-single-yellow.webp
+    range:
+      - 17
+      - 18
+    text: Fetchling
+    type: pack
+    weight: 1
+  - _id: aoMGIhFIpeAC6aKJ
+    _key: '!tables.results!2Owc2EPYCdet4iOv.aoMGIhFIpeAC6aKJ'
+    documentCollection: pf1.races
+    documentId: 2mWMyKiPWk6Y8cNx
+    img: icons/equipment/head/mask-wooden-feathered-blue.webp
+    range:
+      - 19
+      - 20
+    text: Ghoran
+    type: pack
+    weight: 1
+  - _id: uozTWDgyNagCoNPy
+    _key: '!tables.results!2Owc2EPYCdet4iOv.uozTWDgyNagCoNPy'
+    documentCollection: pf1.races
+    documentId: Gy4jOckBEwMjByga
+    img: icons/creatures/eyes/human-single-blue.webp
+    range:
+      - 21
+      - 22
+    text: Gillman
+    type: pack
+    weight: 1
+  - _id: H2eH4mAAqZYLMb1R
+    _key: '!tables.results!2Owc2EPYCdet4iOv.H2eH4mAAqZYLMb1R'
+    documentCollection: pf1.races
+    documentId: bOv30pyHB1gFbSTj
+    img: systems/pf1/icons/races/goblin.png
+    range:
+      - 23
+      - 27
+    text: Goblin
+    type: pack
+    weight: 1
+  - _id: edhVXHLVXJWXIEEg
+    _key: '!tables.results!2Owc2EPYCdet4iOv.edhVXHLVXJWXIEEg'
+    documentCollection: pf1.races
+    documentId: MSLlV9YnompTd6xp
+    img: icons/commodities/biological/foot-amphibian-green.webp
+    range:
+      - 28
+      - 29
+    text: Grippli
+    type: pack
+    weight: 1
+  - _id: sPd6Qoi9AXJWLh2T
+    _key: '!tables.results!2Owc2EPYCdet4iOv.sPd6Qoi9AXJWLh2T'
+    documentCollection: pf1.races
+    documentId: 19JcztRuEWbrOqQW
+    img: systems/pf1/icons/races/hobgoblin.png
+    range:
+      - 30
+      - 33
+    text: Hobgoblin
+    type: pack
+    weight: 1
+  - _id: Mm8C8lPsI88WMH1r
+    _key: '!tables.results!2Owc2EPYCdet4iOv.Mm8C8lPsI88WMH1r'
+    documentCollection: pf1.races
+    documentId: TPHe88Yhy4SsDpKo
+    img: systems/pf1/icons/races/ifrit.png
+    range:
+      - 34
+      - 37
+    text: Ifrit
+    type: pack
+    weight: 1
+  - _id: yNEF6ekiuADsDg6x
+    _key: '!tables.results!2Owc2EPYCdet4iOv.yNEF6ekiuADsDg6x'
+    documentCollection: pf1.races
+    documentId: GAoJIy6ycj3OovQT
+    img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
+    range:
+      - 38
+      - 39
+    text: Kitsune
+    type: pack
+    weight: 1
+  - _id: zOZTvkPGzM1ZoMdy
+    _key: '!tables.results!2Owc2EPYCdet4iOv.zOZTvkPGzM1ZoMdy'
+    documentCollection: pf1.races
+    documentId: LMNzbqGSRAFQFE2Y
+    img: icons/creatures/abilities/dragon-breath-purple.webp
+    range:
+      - 40
+      - 44
+    text: Kobold
+    type: pack
+    weight: 1
+  - _id: bkquPXYXv813scLc
+    _key: '!tables.results!2Owc2EPYCdet4iOv.bkquPXYXv813scLc'
+    documentCollection: pf1.races
+    documentId: 3lV30qfiQaWKB0sp
+    img: icons/skills/trades/music-singing-voice-blue.webp
+    range:
+      - 45
+      - 46
+    text: Merfolk
+    type: pack
+    weight: 1
+  - _id: Vli09KvctDEBGShs
+    _key: '!tables.results!2Owc2EPYCdet4iOv.Vli09KvctDEBGShs'
+    documentCollection: pf1.races
+    documentId: ZVzH0qb1Tqety6fU
+    img: icons/creatures/reptiles/serpent-horned-green.webp
+    range:
+      - 47
+      - 48
+    text: Nagaji
+    type: pack
+    weight: 1
+  - _id: oyVujIrlq6WcItzk
+    _key: '!tables.results!2Owc2EPYCdet4iOv.oyVujIrlq6WcItzk'
+    documentCollection: pf1.races
+    documentId: JOuAdPAOTat7d5v6
+    img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
+    range:
+      - 49
+      - 53
+    text: Orc
+    type: pack
+    weight: 1
+  - _id: EL73E5gkonQf5wjf
+    _key: '!tables.results!2Owc2EPYCdet4iOv.EL73E5gkonQf5wjf'
+    documentCollection: pf1.races
+    documentId: 4qEXPDlfIj1cIvCe
+    img: systems/pf1/icons/races/oread.png
+    range:
+      - 54
+      - 57
+    text: Oread
+    type: pack
+    weight: 1
+  - _id: ASOid4Lsbe8HMKH4
+    _key: '!tables.results!2Owc2EPYCdet4iOv.ASOid4Lsbe8HMKH4'
+    documentCollection: pf1.races
+    documentId: rAKaCt6BW3rVv2kN
+    img: systems/pf1/icons/races/ratfolk.png
+    range:
+      - 58
+      - 59
+    text: Ratfolk
+    type: pack
+    weight: 1
+  - _id: KUDtZBFpMBTwEj8A
+    _key: '!tables.results!2Owc2EPYCdet4iOv.KUDtZBFpMBTwEj8A'
+    documentCollection: pf1.races
+    documentId: aQ8RQYKVd2hqI4jh
+    img: icons/creatures/eyes/humanoid-single-blind.webp
+    range:
+      - 60
+      - 67
+    text: Samsaran
+    type: pack
+    weight: 1
+  - _id: sNGTuGFwrYtBbYdI
+    _key: '!tables.results!2Owc2EPYCdet4iOv.sNGTuGFwrYtBbYdI'
+    documentCollection: pf1.races
+    documentId: apWl6JIJ8U8p0azq
+    img: systems/pf1/icons/skills/blue_35.jpg
+    range:
+      - 68
+      - 69
+    text: Skinwalker
+    type: pack
+    weight: 1
+  - _id: RNDCnqLEvfLsDz1I
+    _key: '!tables.results!2Owc2EPYCdet4iOv.RNDCnqLEvfLsDz1I'
+    documentCollection: pf1.races
+    documentId: MF8vCjLIGTmJl3Mo
+    img: systems/pf1/icons/races/creature-types/outsider.png
+    range:
+      - 70
+      - 71
+    text: Strix
+    type: pack
+    weight: 1
+  - _id: 5I5GGyRKlpTCahDe
+    _key: '!tables.results!2Owc2EPYCdet4iOv.5I5GGyRKlpTCahDe'
+    documentCollection: pf1.races
+    documentId: Gtz5E4r6tg6spifD
+    img: systems/pf1/icons/races/creature-types/elemental.png
+    range:
+      - 72
+      - 74
+    text: Suli
+    type: pack
+    weight: 1
+  - _id: zV3rdlvY3rBHziQh
+    _key: '!tables.results!2Owc2EPYCdet4iOv.zV3rdlvY3rBHziQh'
+    documentCollection: pf1.races
+    documentId: fX9F2amW2BcYoHwb
+    img: icons/magic/defensive/illusion-evasion-echo-purple.webp
+    range:
+      - 75
+      - 75
+    text: Svirfneblin
+    type: pack
+    weight: 1
+  - _id: kg9Km6PcOazcGuNN
+    _key: '!tables.results!2Owc2EPYCdet4iOv.kg9Km6PcOazcGuNN'
+    documentCollection: pf1.races
+    documentId: pbX1xj9Z0ZhUfKvZ
+    img: systems/pf1/icons/races/sylph.png
+    range:
+      - 76
+      - 79
+    text: Sylph
+    type: pack
+    weight: 1
+  - _id: orgeCeBES2nGQVqT
+    _key: '!tables.results!2Owc2EPYCdet4iOv.orgeCeBES2nGQVqT'
+    documentCollection: pf1.races
+    documentId: yAS41rHv0WzDmuRm
+    img: systems/pf1/icons/races/tengu.png
+    range:
+      - 80
+      - 82
+    text: Tengu
+    type: pack
+    weight: 1
+  - _id: EEdXag9CLT0LuLFX
+    _key: '!tables.results!2Owc2EPYCdet4iOv.EEdXag9CLT0LuLFX'
+    documentCollection: pf1.races
+    documentId: nVjKDLZSRONzYm8f
+    img: systems/pf1/icons/races/tiefling.png
+    range:
+      - 83
+      - 87
+    text: Tiefling
+    type: pack
+    weight: 1
+  - _id: l2adCOEW4m0omVqV
+    _key: '!tables.results!2Owc2EPYCdet4iOv.l2adCOEW4m0omVqV'
+    documentCollection: pf1.races
+    documentId: iqJvhd7NbmybUl0y
+    img: icons/creatures/eyes/humanoid-single-blue.webp
+    range:
+      - 88
+      - 91
+    text: Undine
+    type: pack
+    weight: 1
+  - _id: 6AxkdbtvH10D4Zeb
+    _key: '!tables.results!2Owc2EPYCdet4iOv.6AxkdbtvH10D4Zeb'
+    documentCollection: pf1.races
+    documentId: VkQBqlEG8GPmNnzI
+    img: systems/pf1/icons/races/vanara.png
+    range:
+      - 92
+      - 93
+    text: Vanara
+    type: pack
+    weight: 1
+  - _id: uo6mePDcpUYv3V8V
+    _key: '!tables.results!2Owc2EPYCdet4iOv.uo6mePDcpUYv3V8V'
+    documentCollection: pf1.races
+    documentId: Yder5QR51sDl5X0n
+    img: icons/magic/death/skull-poison-green.webp
+    range:
+      - 94
+      - 95
+    text: Vishkanya
+    type: pack
+    weight: 1
+  - _id: 588LIQn5s3bz32uT
+    _key: '!tables.results!2Owc2EPYCdet4iOv.588LIQn5s3bz32uT'
+    documentCollection: pf1.races
+    documentId: Vaf5bV3wpk24pVt2
+    img: icons/creatures/magical/spirit-poison-smoke-green.webp
+    range:
+      - 96
+      - 97
+    text: Wayang
+    type: pack
+    weight: 1
+  - _id: 6uhhW9CSUo4izdmK
+    _key: '!tables.results!2Owc2EPYCdet4iOv.6uhhW9CSUo4izdmK'
+    documentCollection: pf1.races
+    documentId: 4i8qiF2QnGnPOyKC
+    img: systems/pf1/icons/races/creature-types/dragon.png
+    range:
+      - 98
+      - 99
+    text: Wyvaran
+    type: pack
+    weight: 1
+  - _id: VrS6aLTb7EUUFxeV
+    _key: '!tables.results!2Owc2EPYCdet4iOv.VrS6aLTb7EUUFxeV'
+    documentCollection: pf1.races
+    img: icons/svg/d20-black.svg
+    range:
+      - 100
+      - 100
+    text: GM’s choice
+    type: text
+    weight: 1
+sort: 200000

@@ -6,9 +6,10 @@ description: >-
   <p>As per the @UUID[Compendium.pf1.spells.Item.3w1ozzzf8hk0gdzm]{reincarnate}
   spell.</p>
 displayRoll: true
+folder: B4jO5VL2XIfir6Io
 formula: 1d100
 img: icons/magic/nature/leaf-juggle-humanoid-green.webp
-name: Reincarnation
+name: Reincarnation (CRB)
 replacement: true
 results:
   - _id: UEvoLBz9gxib3GQD
@@ -22,111 +23,135 @@ results:
     weight: 1
   - _id: I2nfbgjHKYFFiDDg
     _key: '!tables.results!R58RSCpPHbpmtQhU.I2nfbgjHKYFFiDDg'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: nEltI9y37rKJTeWo
+    img: systems/pf1/icons/races/dwarf.png
     range:
       - 2
       - 13
     text: Dwarf
-    type: text
+    type: pack
     weight: 1
   - _id: vwnUE0AhVLDvizah
     _key: '!tables.results!R58RSCpPHbpmtQhU.vwnUE0AhVLDvizah'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: NgIhxRI0axrf3fcO
+    img: systems/pf1/icons/races/elf.png
     range:
       - 14
       - 25
     text: Elf
-    type: text
+    type: pack
     weight: 1
   - _id: oEqL1iGgAoXxuRQg
     _key: '!tables.results!R58RSCpPHbpmtQhU.oEqL1iGgAoXxuRQg'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: ITHs6VCRdSQUsoen
+    img: systems/pf1/icons/races/gnoll.png
     range:
       - 26
       - 26
     text: Gnoll
-    type: text
+    type: pack
     weight: 1
   - _id: NksS9k7ywYtlzMTU
     _key: '!tables.results!R58RSCpPHbpmtQhU.NksS9k7ywYtlzMTU'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: efwHEwjvL9Z94MJI
+    img: systems/pf1/icons/races/gnome.png
     range:
       - 27
       - 38
     text: Gnome
-    type: text
+    type: pack
     weight: 1
   - _id: 1AXZghQFoaeK64EG
     _key: '!tables.results!R58RSCpPHbpmtQhU.1AXZghQFoaeK64EG'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: bOv30pyHB1gFbSTj
+    img: systems/pf1/icons/races/goblin.png
     range:
       - 39
       - 42
     text: Goblin
-    type: text
+    type: pack
     weight: 1
   - _id: dvucUBfNfWeotzsm
     _key: '!tables.results!R58RSCpPHbpmtQhU.dvucUBfNfWeotzsm'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: cCepRrfH5SalFfT4
+    img: systems/pf1/icons/races/half-elf.png
     range:
       - 43
       - 52
-    text: Half-elf
-    type: text
+    text: Half-Elf
+    type: pack
     weight: 1
   - _id: nE1cpWtiYY4fuzN5
     _key: '!tables.results!R58RSCpPHbpmtQhU.nE1cpWtiYY4fuzN5'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: dCAXgdA6Db1Z3ccz
+    img: systems/pf1/icons/races/half-orc.png
     range:
       - 53
       - 62
-    text: Half-orc
-    type: text
+    text: Half-Orc
+    type: pack
     weight: 1
   - _id: rhL25JZNYBs5V6cA
     _key: '!tables.results!R58RSCpPHbpmtQhU.rhL25JZNYBs5V6cA'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: Hf31mrYb3uucNyLO
+    img: systems/pf1/icons/races/halfling.png
     range:
       - 63
       - 74
     text: Halfling
-    type: text
+    type: pack
     weight: 1
   - _id: S89LgRIxwDlTPuNT
     _key: '!tables.results!R58RSCpPHbpmtQhU.S89LgRIxwDlTPuNT'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: e6IaBxKgMxy1yKlr
+    img: systems/pf1/icons/races/human.jpg
     range:
       - 75
       - 89
     text: Human
-    type: text
+    type: pack
     weight: 1
   - _id: t3TadBWvUTFv5ROH
     _key: '!tables.results!R58RSCpPHbpmtQhU.t3TadBWvUTFv5ROH'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: LMNzbqGSRAFQFE2Y
+    img: icons/creatures/abilities/dragon-breath-purple.webp
     range:
       - 90
       - 93
     text: Kobold
-    type: text
+    type: pack
     weight: 1
   - _id: 0IhpvBL5r0z6B6Xz
     _key: '!tables.results!R58RSCpPHbpmtQhU.0IhpvBL5r0z6B6Xz'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: LU6Rgor1wTS5cCRN
+    img: icons/creatures/eyes/lizard-single-slit-green.webp
     range:
       - 94
       - 94
     text: Lizardfolk
-    type: text
+    type: pack
     weight: 1
   - _id: 7AHoO2xsqLoP7Spw
     _key: '!tables.results!R58RSCpPHbpmtQhU.7AHoO2xsqLoP7Spw'
-    img: icons/svg/d20-black.svg
+    documentCollection: pf1.races
+    documentId: JOuAdPAOTat7d5v6
+    img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
     range:
       - 95
       - 98
     text: Orc
-    type: text
+    type: pack
     weight: 1
   - _id: u9tIPtIMJ9WsTnyS
     _key: '!tables.results!R58RSCpPHbpmtQhU.u9tIPtIMJ9WsTnyS'
@@ -146,4 +171,4 @@ results:
     text: Other (GM's choice)
     type: text
     weight: 1
-sort: 100001
+sort: 100000

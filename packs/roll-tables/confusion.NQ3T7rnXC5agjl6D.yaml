@@ -36,8 +36,8 @@ results:
       - 51
       - 75
     text: >-
-      Deal 1d8 points of damage + Str modifier ([[/d
-      1d8+@abilities.str.mod[Str]]]{1d8+Str}) to self with item in hand
+      Deal 1d8 points of damage + Str modifier (@Damage[1d8+@abilities.str.mod]{1d8+Str})
+      to self with item in hand
     type: text
     weight: 25
   - _id: KFY6SoTppVxraL34
