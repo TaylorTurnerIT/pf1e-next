@@ -1,0 +1,5 @@
+{
+  "message": "`@Draw`, `@Browse`, and `@Apply` text enricher no longer resolves if given invalid references.",
+  "type": "Changelog",
+  "issue": ""
+}

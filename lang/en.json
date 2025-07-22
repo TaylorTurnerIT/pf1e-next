@@ -3082,8 +3082,7 @@
         "NoActors": "No valid actors found."
       },
       "Health": {
-        "Heal": "Heal {value} {mod}",
-        "Damage": "Damage {value} {mod}",
+        "Format": "{value} {mod}",
         "NL": "NL",
         "Wounds": "(Wounds)"
       }

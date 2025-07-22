@@ -178,16 +178,7 @@ function parseDuration(duration) {
  * @param {Record<string,string>} [config.aliases] - Aliases for options
  * @returns {HTMLElement} - The element.
  */
-export function createElement({
-  label,
-  icon,
-  click = false,
-  drag = false,
-  handler,
-  options,
-  broken = false,
-  aliases,
-} = {}) {
+export function createElement({ icon, click = false, drag = false, handler, options, broken = false, aliases } = {}) {
   const a = document.createElement("a");
   if (click || drag) a.classList.add("pf1-link");
   else a.classList.add("pf1-info");
@@ -198,7 +189,6 @@ export function createElement({
   }
   if (icon) setIcon(a, icon);
 
-  if (label) a.append(label, ": ");
   if (handler) a.dataset.handler = handler;
 
   if (broken) a.classList.add("broken");
@@ -310,18 +300,23 @@ export function getRelevantActors(button, required = true) {
  * Add tooltip to enriched element.
  *
  * @param {Element} el Target element
- * @param {object} allowed -
+ * @param {object} options -
+ * @param {object} options.prefix
  */
-export function generateTooltip(el, allowed = {}) {
+export function generateTooltip(el, { prefix, ...allowed } = {}) {
   const { roll, formula, bonus, speaker, name, level, as, card, dc } = el.dataset;
 
   const tooltip = [];
+  if (prefix) tooltip.push(prefix);
+
   if (name) tooltip.push(name);
   if (roll) {
     if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll") + `: ${roll}`);
     else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
   } else if (formula) {
-    tooltip.push(formula);
+    const fel = document.createElement("code");
+    fel.innerText = formula;
+    tooltip.push(fel.outerHTML);
   }
   if (level) tooltip.push(game.i18n.localize("PF1.Level") + `: ${level}`);
   if (bonus) tooltip.push(game.i18n.localize("PF1.Bonus") + `: ${bonus}`);
@@ -810,20 +805,22 @@ export const enrichers = [
 
       const item = fromUuidSync(ident) ?? fromUuidSync(await findItem(ident, { type: "buff" }));
 
-      if (!item) console.warn("PF1 | @Apply | Could not find item", ident);
+      if (!item) {
+        console.warn("PF1 | @Apply | Could not find item", ident);
+        return false;
+      }
 
       const broken = !item;
 
-      const a = createElement({ label, click: true, handler: "apply", options, broken });
+      const a = createElement({ click: true, handler: "apply", options, broken });
+      if (label) a.append(label);
 
       if (item) {
         a.dataset.name = `${game.i18n.localize("DOCUMENT.Item")}: ${item.name}`;
         a.dataset.uuid = item.uuid;
-        a.append(item.name);
+        if (!label) a.append(item.name);
 
         generateTooltip(a);
-      } else {
-        a.replaceChildren(ident);
       }
 
       setIcon(a, "fa-solid fa-angles-right");
@@ -842,13 +839,14 @@ export const enrichers = [
       const { ident, options, label } = match.groups;
       if (!ident) throw new Error("No target");
 
-      const a = createElement({ label, click: true, handler: "toggle", options });
+      const a = createElement({ click: true, handler: "toggle", options });
 
       a.dataset.name = ident.trim();
 
       generateTooltip(a);
 
       a.append(label || ident);
+
       if (a.dataset.enable) setIcon(a, "fa-solid fa-toggle-on");
       else if (a.dataset.disable) setIcon(a, "fa-solid fa-toggle-off");
       else setIcon(a, "fa-solid fa-shuffle");
@@ -865,8 +863,7 @@ export const enrichers = [
     /@Save\[(?<save>\w+)(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, { rollData } = {}) => {
       const { save, options, label } = match.groups;
-      const a = createElement({ label, click: true, handler: "save", options });
-      const name = pf1.config.savingThrows[save];
+      const a = createElement({ click: true, handler: "save", options });
 
       let dc = a.dataset.dc;
       // DC is not simple value
@@ -878,12 +875,21 @@ export const enrichers = [
         a.dataset.dc = dc;
       }
 
-      const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
-      a.append(title);
+      // TODO: Support formula for DC?
+
+      const name = pf1.config.savingThrows[save];
+
+      if (label) {
+        a.append(label);
+      } else {
+        const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+        a.append(title);
+      }
+
       a.dataset.type = save;
       if (dc?.length) a.dataset.sensitiveLabel = name;
 
-      generateTooltip(a);
+      generateTooltip(a, { prefix: game.i18n.format("PF1.SavingThrowRoll", { save: name }) });
       setIcon(a, "fa-solid fa-shield-halved");
 
       return a;
@@ -898,12 +904,15 @@ export const enrichers = [
     /@Ability\[(?<ability>\w+)(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, _options) => {
       const { ability, label, options } = match.groups;
-      const a = createElement({ label, click: true, handler: "ability", options });
-      const title = pf1.config.abilities[ability] ?? ability;
-      a.dataset.ability = ability;
-      a.append(title);
+      const title = pf1.config.abilities[ability];
+      if (!title) return false;
 
-      generateTooltip(a);
+      const a = createElement({ click: true, handler: "ability", options, tooltip: title });
+      a.dataset.ability = ability;
+
+      a.append(label || title);
+
+      generateTooltip(a, { prefix: title });
       setIcon(a, "fa-solid fa-brain");
 
       return a;
@@ -918,7 +927,7 @@ export const enrichers = [
     /@Skill\[(?<skill>\w+)(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, { rollData }) => {
       const { skill, label, options } = match.groups;
-      const a = createElement({ label, click: true, handler: "skill", options });
+      const a = createElement({ click: true, handler: "skill", options });
       const name = pf1.config.skills[skill] ?? skill;
       a.dataset.skill = skill;
 
@@ -939,11 +948,15 @@ export const enrichers = [
         dc = roll.total;
         a.dataset.dc = dc;
       }
-      const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
-      a.append(title);
+      if (label) {
+        a.append(label);
+      } else {
+        const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+        a.append(title);
+      }
       if (dc?.length) a.dataset.sensitiveLabel = name;
 
-      generateTooltip(a);
+      generateTooltip(a, { prefix: name });
 
       return a;
     },
@@ -958,13 +971,16 @@ export const enrichers = [
 
     (match, _options) => {
       const { item, action, label, options } = match.groups;
-      const a = createElement({ label, click: true, handler: "use", options });
-      a.append(item?.trim());
+      const a = createElement({ click: true, handler: "use", options });
+
+      if (label) a.append(label);
+      else a.append(item?.trim());
+
       a.dataset.item = item?.trim();
       if (action) {
         const displayAction = action.replace(/^(id|tag):\s*/, "")?.trim();
         // TODO: pretty print action name if speaker option is enabled
-        a.append(` (${displayAction})`);
+        if (!label) a.append(` (${displayAction})`);
         a.dataset.action = action?.trim();
       }
 
@@ -983,9 +999,11 @@ export const enrichers = [
     /@Action\[(?<action>.*?)(?:;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, _options) => {
       const { action, label, options } = match.groups;
-      const a = createElement({ label, click: true, handler: "action", options });
+      const a = createElement({ click: true, handler: "action", options });
       // TODO: Pretty print the action name, especially if speaker option is enabled
-      a.append(action);
+      if (label) a.append(label);
+      else a.append(action);
+
       a.dataset.speaker = true;
       a.dataset.action = action?.trim();
 
@@ -1038,7 +1056,7 @@ export const enrichers = [
       }
 
       a.append(
-        game.i18n.format(`PF1.EnrichedText.Health.${command}`, {
+        game.i18n.format(`PF1.EnrichedText.Health.Format`, {
           value: label || formula,
           mod: a.dataset.nonlethal
             ? game.i18n.localize("PF1.EnrichedText.Health.NL")
@@ -1048,7 +1066,7 @@ export const enrichers = [
         })
       );
 
-      generateTooltip(a, { card: true });
+      generateTooltip(a, { card: true, prefix: game.i18n.localize(command === "Heal" ? "PF1.Healing" : "PF1.Damage") });
 
       const card = a.dataset.card === "true";
 
@@ -1078,32 +1096,19 @@ export const enrichers = [
 
       a.dataset.category = category;
 
-      let mainlabel;
       const browser = pf1.applications.compendiumBrowser.CompendiumBrowser.BROWSERS[category];
-      if (!browser) {
-        setIcon(a, "fa-solid fa-link-slash");
-        a.classList.add("invalid");
-        mainlabel = category;
-      } else {
-        setIcon(a, "fa-solid fa-book");
-        mainlabel = game.i18n.localize(browser.typeName);
-      }
+      if (!browser) return false;
 
-      mainlabel = game.i18n.format("PF1.EnrichedText.Browse", { value: mainlabel });
+      setIcon(a, "fa-solid fa-book");
+
+      const typeLabel = game.i18n.localize(browser.typeName);
+      const title = game.i18n.format("PF1.EnrichedText.Browse", { value: typeLabel });
 
       if (label) a.append(label);
-      else a.append(mainlabel);
+      else a.append(title);
 
-      generateTooltip(a);
-
-      if (label) a.dataset.tooltip = mainlabel;
-      if (!browser) {
-        if (label) a.dataset.tooltip += "<br>";
-        a.dataset.tooltip +=
-          game.i18n.localize("PF1.EnrichedText.Error") +
-          ": " +
-          game.i18n.localize("PF1.EnrichedText.Errors.NoCategory");
-      }
+      const prefix = label ? title : null;
+      generateTooltip(a, { prefix });
 
       return a;
     },
@@ -1308,7 +1313,10 @@ export const enrichers = [
 
       const table = fromUuidSync(ident) || game.tables.getName(ident);
 
-      if (!table) console.warn("PF1 | @Draw | Could not find roll table", ident);
+      if (!table) {
+        console.warn("PF1 | @Draw | Could not find roll table:", ident);
+        return false;
+      }
 
       const broken = !table;
 
@@ -1321,8 +1329,6 @@ export const enrichers = [
         a.append(label || table.name);
 
         generateTooltip(a);
-      } else {
-        a.replaceChildren(ident);
       }
 
       setIcon(a, "fa-solid fa-th-list");
