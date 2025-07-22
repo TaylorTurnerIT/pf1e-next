@@ -16,14 +16,21 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
   static defineSchema() {
     const fields = foundry.data.fields;
 
+    const optionalString = () => ({ required: false, nullable: false });
+    const optionalSchema = () => ({ required: false, initial: () => ({}) });
+    const optionalArray = () => ({ required: false, initial: () => [] });
+
     return {
       // Common
-      tag: new fields.StringField({ required: false, nullable: false }),
+      tag: new fields.StringField(optionalString()),
       subType: new fields.StringField({ initial: "base" }),
-      description: new fields.SchemaField({
-        value: new fields.HTMLField(),
-      }),
-      tags: new fields.SetField(new fields.StringField()),
+      description: new fields.SchemaField(
+        {
+          value: new fields.HTMLField(),
+        },
+        optionalSchema()
+      ),
+      tags: new fields.SetField(new fields.StringField({ blank: false }), optionalArray()),
       // Class specific
       level: new fields.NumberField({ integer: true, min: 0, initial: 1 }),
       hd: new fields.NumberField({ integer: true, min: 0, initial: 8 }), // HD size
@@ -32,70 +39,103 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       bab: new fields.StringField({ initial: "low" }),
       babFormula: new FormulaField(),
       skillsPerLevel: new fields.NumberField({ integer: true, initial: 0, min: 0 }),
-      savingThrows: new fields.SchemaField({
-        // TODO: Support additional homebrew saving throws?
-        fort: new fields.SchemaField({
-          value: new fields.StringField({ initial: "low" }), // Choice
-          custom: new FormulaField(), // Custom formula
-        }),
-        ref: new fields.SchemaField({
-          value: new fields.StringField({ initial: "low" }),
-          custom: new FormulaField(),
-        }),
-        will: new fields.SchemaField({
-          value: new fields.StringField({ initial: "low" }),
-          custom: new FormulaField(),
-        }),
-      }),
-      fc: new fields.SchemaField({
-        alt: new fields.SchemaField({
-          value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
-          notes: new fields.StringField(),
-        }),
-        hp: new fields.SchemaField({
-          value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
-        }),
-        skill: new fields.SchemaField({
-          value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
-        }),
-      }),
+      savingThrows: new fields.SchemaField(
+        {
+          // TODO: Support additional homebrew saving throws?
+          fort: new fields.SchemaField(
+            {
+              value: new fields.StringField({ initial: "low" }), // Choice
+              custom: new FormulaField(), // Custom formula
+            },
+            optionalSchema()
+          ),
+          ref: new fields.SchemaField(
+            {
+              value: new fields.StringField({ initial: "low" }),
+              custom: new FormulaField(),
+            },
+            optionalSchema()
+          ),
+          will: new fields.SchemaField(
+            {
+              value: new fields.StringField({ initial: "low" }),
+              custom: new FormulaField(),
+            },
+            optionalSchema
+          ),
+        },
+        optionalSchema()
+      ),
+      fc: new fields.SchemaField(
+        {
+          alt: new fields.SchemaField(
+            {
+              value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+              notes: new fields.StringField(),
+            },
+            optionalSchema()
+          ),
+          hp: new fields.SchemaField(
+            {
+              value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+            },
+            optionalSchema()
+          ),
+          skill: new fields.SchemaField(
+            {
+              value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+            },
+            optionalSchema()
+          ),
+        },
+        optionalSchema()
+      ),
       wealth: new FormulaField(), // Starting wealth
       alignment: new fields.StringField(), // Alignment restrictions
       // Common bits to most items
       classSkills: new fields.ObjectField(), // TODO: Need better class skill field
       // Proficiencies
-      languages: new fields.SetField(new fields.StringField({ blank: false })),
-      weaponProf: new fields.SetField(new fields.StringField({ blank: false })),
-      armorProf: new fields.SetField(new fields.StringField({ blank: false })),
-      creatureTypes: new fields.SetField(new fields.StringField()),
-      creatureSubtypes: new fields.SetField(new fields.StringField()),
+      languages: new fields.SetField(new fields.StringField({ blank: false }), optionalArray()),
+      weaponProf: new fields.SetField(new fields.StringField({ blank: false }), optionalArray()),
+      armorProf: new fields.SetField(new fields.StringField({ blank: false }), optionalArray()),
+      creatureTypes: new fields.SetField(new fields.StringField(), optionalArray()),
+      creatureSubtypes: new fields.SetField(new fields.StringField(), optionalArray()),
       // Casting
-      casting: new fields.SchemaField({
-        type: new fields.StringField(),
-        progression: new fields.StringField(),
-        ability: new fields.StringField(),
-        spells: new fields.StringField(), // Kind
-        domain: new fields.NumberField({ min: 0, integer: true, initial: null }),
-        offset: new fields.NumberField({ integer: true, initial: null }),
-        cantrips: new fields.BooleanField({ initial: true }),
-      }),
+      casting: new fields.SchemaField(
+        {
+          type: new fields.StringField(optionalString()),
+          progression: new fields.StringField(optionalString()),
+          ability: new fields.StringField(optionalString()),
+          spells: new fields.StringField(optionalString()), // Kind
+          domain: new fields.NumberField({ required: false, min: 0, integer: true, initial: null }),
+          offset: new fields.NumberField({ required: false, integer: true, initial: null }),
+          cantrips: new fields.BooleanField({ required: false, initial: true }),
+        },
+        optionalSchema()
+      ),
       // Changes
-      changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange)),
-      //changeFlags: new fields.SetField(new fields.StringField()),
+      changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange), optionalArray()),
+      //changeFlags: new fields.SetField(new fields.StringField(), optionalArray()),
       changeFlags: new fields.ObjectField(),
       // Advanced data
-      scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall)),
-      contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote)),
-      flags: new fields.SchemaField({
-        boolean: new fields.ObjectField(), // TODO: Make this a SetField
-        dictionary: new fields.ObjectField(), // TODO: Make this a TOF
-      }),
-      links: new fields.SchemaField({
-        children: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
-        classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
-        supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel)),
-      }),
-      sources: new fields.ArrayField(new fields.EmbeddedDataField(SourceModel)),
+      scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall), optionalArray()),
+      contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote), optionalArray()),
+      flags: new fields.SchemaField(
+        {
+          boolean: new fields.ObjectField(), // TODO: Make this a SetField
+          dictionary: new fields.ObjectField(), // TODO: Make this a TOF
+        },
+        optionalSchema()
+      ),
+      links: new fields.SchemaField(
+        {
+          children: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), optionalArray()),
+          classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), optionalArray()),
+          supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), optionalArray()),
+        },
+        optionalSchema()
+      ),
+      sources: new fields.ArrayField(new fields.EmbeddedDataField(SourceModel), optionalArray()),
     };
   }
 
