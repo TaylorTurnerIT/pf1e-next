@@ -1,0 +1,5 @@
+{
+  "message": "Actor selector now displays player owned actors and those in viewed scene separately.",
+  "type": "Changelog",
+  "issue": "3107, 3108"
+}

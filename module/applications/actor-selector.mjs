@@ -38,36 +38,58 @@ export class ActorSelector extends AbstractDocumentSelector {
 
     actorList.sort((a, b) => a.name.localeCompare(b.name));
 
+    const inSceneIds = game.scenes.viewed?.tokens.map((t) => t.actor?.id).filter((id) => !!id) ?? [];
+
     actorList = actorList.map((actor) => {
+      const owners = game.users.players.filter((user) =>
+        actor.testUserPermission(user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)
+      );
+
       return {
         id: actor.id,
         name: actor.name,
         img: actor.img,
-        isOwner: actor.isOwner,
+        isOwner: !game.user.isGM && actor.isOwner,
+        inScene: inSceneIds.includes(actor.id),
+        owners,
         extras: [
           {
             label: "PF1.Application.ActorSelector.Owner",
-            value: [...game.users]
-              .filter((user) => actor.testUserPermission(user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER))
-              .map((user) =>
+            value: pf1.utils.i18n.join(
+              owners.map((user) =>
                 user.id === game.user.id ? game.i18n.localize("PF1.Application.ActorSelector.You") : user.name
               )
-              .join(", "),
+            ),
           },
         ],
       };
     });
 
+    let owned, players;
+    [actorList, owned] = actorList.partition((actor) => !!actor.isOwner);
+    [actorList, players] = actorList.partition((actor) => !!actor.owners.length);
+    const [unowned, inScene] = actorList.partition((actor) => !!actor.inScene);
+
     return [
       {
         id: "owned",
         label: "PF1.Application.ActorSelector.OwnedActors",
-        documents: actorList.filter((actor) => actor.isOwner),
+        documents: owned,
+      },
+      {
+        id: "players",
+        label: "PF1.Application.ActorSelector.PlayerActors",
+        documents: players,
+      },
+      {
+        id: "inScene",
+        label: "PF1.Application.ActorSelector.InSceneActors",
+        documents: inScene,
       },
       {
         id: "unowned",
         label: "PF1.Application.ActorSelector.UnownedActors",
-        documents: actorList.filter((actor) => !actor.isOwner),
+        documents: unowned,
       },
     ];
   }

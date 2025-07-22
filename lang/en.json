@@ -2845,6 +2845,8 @@
         "You": "You",
         "Owner": "Owner",
         "OwnedActors": "Owned",
+        "PlayerActors": "Player Characters",
+        "InSceneActors": "In Scene",
         "UnownedActors": "Other",
         "NoUnownedActors": "You do not have permission to see any actors.",
         "MinimumPermissionLevel": "Minimum required permission level is Limited."
