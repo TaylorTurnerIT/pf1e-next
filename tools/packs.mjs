@@ -96,23 +96,51 @@ const resolveDist = (...file) => path.join(PACK_DIST, ...file);
 // Only handle commands if this script was executed directly
 if (process.argv[1] === __filename) {
   yargs(process.argv.slice(2))
-    .demandCommand(1, 1)
+    .demandCommand(1, 1, "You must specify a valid command")
+    .strict()
     .command({
       command: "extract [packs...]",
-      describe: `Extract packs from cache to source`,
+      describe: `Extract Foundry database contents into source yaml files.`,
+      builder: (yargs) =>
+        yargs
+          // Limit extraction to certain packs
+          .positional("packs", {
+            describe: "Limit extraction to the defined packs",
+            type: "string",
+          })
+          // Option to overwrite the default `reset` option
+          .option("keepDeleted", {
+            alias: "k",
+            type: "boolean",
+            description: "Keep entries on disk that were deleted from the database.",
+          })
+          // Filter extracted entries
+          .option("filter", { alias: "f", description: "Glob filter", array: true }),
       handler: async (argv) => {
-        await extractPacks(argv.packs, { reset: !argv.keepDeleted });
+        if (argv.filter) argv.keepDeleted = true;
+        // Init filters
+        argv.filter = argv.filter.map((f) => {
+          if (f.startsWith("/")) {
+            const end = f.lastIndexOf("/");
+            const opts = f.slice(end + 1);
+            return new RegExp(f.slice(1, end), opts || undefined);
+          } else {
+            return f;
+          }
+        });
+        if (argv.filter.length) logger.info("Content filters: " + argv.filter.join(", "));
+
+        await extractPacks(argv.packs, { reset: !argv.keepDeleted, filters: argv.filter });
       },
     })
-    // Option to overwrite the default `reset` option
-    .option("keepDeleted", { alias: "k", type: "boolean" })
     .command({
       command: "compile",
-      describe: `Compile yaml files from source into dbs in cache`,
+      describe: `Compile yaml files from source into Foundry database.`,
       handler: async () => {
         await compileAllPacks();
       },
     })
+    .help()
     .parse();
 }
 
@@ -164,6 +192,7 @@ function loadManifest() {
  * @param {string[]} packNames - The names of the packs to extract
  * @param {object} [options={}] - Additional options to augment the behavior.
  * @param {boolean} [options.reset] - Whether to remove files not present in the db
+ * @param {string[]} [options.filters] - Filters for what files to extract
  * @returns {Promise<PackResult[]>} An array of pack results
  */
 async function extractPacks(packNames = [], options = {}) {
@@ -210,7 +239,7 @@ async function extractPacks(packNames = [], options = {}) {
             notifications.push(`${pc.dim(addedFiles)}`);
           }
 
-          if (packResult.removedFiles.length) {
+          if (packResult.removedFiles.length && options.filters.length === 0) {
             if (options.reset) {
               notifications.push(
                 `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
@@ -293,8 +322,18 @@ async function extractPack(packName, options = {}) {
   });
   if (!packData) logger.warn(`No data found for package ${packName} within the system manifest.`);
 
+  // Init filters
   await fvtt.extractPack(distPath, sourcePath, {
-    transformEntry: (entry) => sanitizePackEntry(entry, packData?.type),
+    transformEntry: (entry) => {
+      if (options.filters.length) {
+        const isMatch = options.filters.some((f) => {
+          if (f instanceof RegExp) return f.test(entry.name);
+          else return entry.name.includes(f);
+        });
+        if (!isMatch) return false;
+      }
+      return sanitizePackEntry(entry, packData?.type);
+    },
     transformName: (entry) => {
       const filename = `${utils.sluggify(entry.name)}.${entry._id}.yaml`;
 
