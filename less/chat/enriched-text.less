@@ -1,12 +1,14 @@
 // Enriched link
-a.pf1-link {
+a.pf1-enriched {
   white-space: nowrap;
   word-break: break-all;
 
-  display: inline;
+  user-select: none;
 
-  &.content,
-  &.button {
+  display: inline-block; // using inline causes the buttons to extend to the following white space
+
+  &.pf1-enriched-content,
+  &.pf1-enriched-button {
     // border would cause overall size increase of the surrounding text block
     outline: 1px solid var(--pf1-button-outline);
     border-radius: 5px;
@@ -21,27 +23,25 @@ a.pf1-link {
     color: var(--color-level-error);
     cursor: initial;
   }
-}
 
-// Enriched data
-a.pf1-info {
-  white-space: nowrap;
-  word-break: break-all;
+  // Enriched data
+  &.pf1-info {
+    white-space: nowrap;
+    word-break: break-all;
 
-  background-color: var(--pf1-bg-dark-0);
-  padding: 0 3px;
-  border-radius: 0.5em;
-  //outline: 1px solid var(--color-border-light-tertiary);
+    background-color: var(--pf1-bg-dark-0);
+    padding: 0 3px;
+    border-radius: 0.5em;
+    //outline: 1px solid var(--color-border-light-tertiary);
 
-  cursor: initial;
+    cursor: initial;
 
-  > i {
-    color: var(--color-text-dark-5);
+    > i {
+      color: var(--color-text-dark-5);
+    }
   }
-}
 
-.theme-dark {
-  a {
+  .theme-dark & {
     &.pf1-link {
       --pf1-button-bg: #ddd;
       --pf1-button-broken-bg: #ecc;
@@ -49,10 +49,8 @@ a.pf1-info {
       --pf1-button-text: inherit;
     }
   }
-}
 
-.theme-light {
-  a {
+  .theme-light & {
     &.pf1-link {
       --pf1-button-bg: #ddd;
       --pf1-button-broken-bg: #ecc;

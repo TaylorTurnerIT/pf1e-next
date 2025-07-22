@@ -182,11 +182,12 @@ function parseDuration(duration) {
  */
 export function createElement({ icon, click = false, drag = false, handler, options, broken = false, aliases } = {}) {
   const a = document.createElement("a");
+  a.classList.add("pf1-enriched");
   if (click || drag) a.classList.add("pf1-link");
   else a.classList.add("pf1-info");
-  if (click) a.classList.add("button");
+  if (click) a.classList.add("pf1-enriched-button");
   if (drag) {
-    a.classList.add("content");
+    a.classList.add("pf1-enriched-content");
     a.draggable = true;
   }
   if (icon) setIcon(a, icon);
@@ -1428,6 +1429,6 @@ Hooks.once("ready", () => {
   // Mimic Foundry listener handling for simplicity
   // TODO: Use plain DOM instead
   const body = $("body");
-  body.on("click", "a.pf1-link.button", (event) => onEnrichedInteraction(event, true));
+  body.on("click", "a.pf1-enriched-button", (event) => onEnrichedInteraction(event, true));
   //body.on("drag", "a.pf1-link.content", (event) => onEnrichedInteraction(event, false));
 });
