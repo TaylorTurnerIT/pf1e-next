@@ -158,11 +158,27 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
       isSet: change.operator === "set",
       isValid: !!target,
       isCustom: ["skill", "cl", "sl", "concn"].includes(change.target?.split(".")?.[0]),
-      isValidType: !!pf1.config.bonusTypes[change.type],
       isValidOp: ["add", "set"].includes(change.operator),
       isSimple: change.isSimple,
       isDeferred: change.isDeferred,
       label: target?.label || change.target,
+
+      // Type info
+      isValidType: !!pf1.config.bonusTypes[change.type],
+      hasType: !target.untyped,
+      types: Object.fromEntries(
+        Object.entries(pf1.config.bonusTypes).map(([bt, v]) => {
+          return [
+            bt,
+            {
+              label: v,
+              disabled: target.types?.include?.length
+                ? !target.types.include.includes(bt)
+                : target.types?.exclude?.includes(bt),
+            },
+          ];
+        })
+      ),
     };
   }
 
@@ -197,9 +213,29 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
       { window: { title: "PF1.Application.ChangeTargetSelector.Title" }, classes: ["change-target-selector"] },
       categories,
       (key) => {
-        if (key) {
-          this.change.update({ target: key });
+        if (!key) return;
+
+        /** @type {BuffTargetItem} */
+        const target = pf1.utils.internal.getBuffTargets("buffs", {
+          actor: this.actor,
+          item: this.item,
+        })[key];
+        if (!target) return;
+
+        let type = this.change.type;
+
+        if (
+          target.untyped ||
+          target.types?.exclude?.includes(type) ||
+          (target.types?.include?.length && !target.types.include.includes(type))
+        ) {
+          type = "untyped";
         }
+
+        this.change.update({
+          target: key,
+          type,
+        });
       },
       { category, item: this.change?.target }
     );

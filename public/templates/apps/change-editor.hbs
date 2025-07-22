@@ -73,8 +73,8 @@
   <div class="form-group type">
     <label for="change-type-{{change.id}}">{{localize "PF1.Type"}}</label>
     <div class="form-fields">
-      <select id="change-type-{{change.id}}" class="change-type" name="change.type">
-        {{selectOptions @root.config.bonusTypes selected=change.type}}
+      <select id="change-type-{{change.id}}" class="change-type" name="change.type" {{disabled (not hasType)}}>
+        {{selectOptions @root.types selected=change.type}}
       </select>
     </div>
   </div>
