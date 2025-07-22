@@ -8,8 +8,8 @@ name: Blast Barrier
 system:
   actions:
     - _id: 058sib0jo7n60nzi
-      actionType: spellsave
       activation:
+        cost: null
         type: standard
         unchained:
           cost: 2
@@ -20,16 +20,38 @@ system:
         value: concentration, up to 1 round/2 levels
       effect: 1-ft.-thick wall up to 10 ft. high by 20 ft. wide
       name: Use
-      notes:
-        effect:
-          - >-
-            [[/d 2d6[slashing] + (min(floor(@cl / 3),6))d6[sonic] #Explosion
-            Damage]]
       range:
         units: close
       save:
         description: Reflex half (see below)
+    - _id: YYhdZhvUaDNj67lp
+      actionType: spellsave
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      area: adjacent
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - slashing
+          - formula: (min(floor(@cl / 3),6))d6
+            types:
+              - sonic
+      duration:
+        units: inst
+      name: Explosion
+      range:
+        units: ft
+        value: '5'
+      save:
+        description: Reflex half (see below)
         type: ref
+      uses:
+        autoDeductChargesCost: '0'
   components:
     material: true
     somatic: true
