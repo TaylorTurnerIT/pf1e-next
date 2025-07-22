@@ -63,7 +63,9 @@ export async function findItem(name, { type } = {}) {
  * @param {ChatMessagePF} message
  * @returns {object} - Roll data
  */
-function getRollData(message) {
+function getSpeakerRollData(message) {
+  if (!message) return null;
+
   // Get action, item, or actor
   let srcDoc = message.actionSource ?? message.itemSource;
   srcDoc ??= message.speaker ? ChatMessage.getSpeakerActor(message.speaker) : null;
@@ -243,8 +245,20 @@ function getMessage(target) {
  * @returns {Actor|undefined}
  */
 function getSheetActor(target) {
-  const appId = target.closest(".app[data-appid]")?.dataset.appid;
-  return ui.windows[appId]?.actor;
+  return getSheet(target)?.actor;
+}
+
+/**
+ * @param {HTMLElement} target
+ * @returns {foundry.applications.api.ApplicationV2|Application}
+ */
+function getSheet(target) {
+  const el = target.closest(".app[data-appid],.application");
+  let app;
+
+  if (el.id) app = foundry.applications.instances.get(el.id);
+  else if (el.dataset.appId) app = ui.windows[el.dataset.appId];
+  return app;
 }
 
 /**
@@ -526,7 +540,7 @@ export function onAction(event, target) {
 export async function onHealth(event, target) {
   const { command, formula, speaker, nonlethal, wounds, vars, dual, card } = target.dataset;
 
-  const actors = getRelevantActors(target);
+  const actors = getRelevantActors(target, false);
 
   // Add additional options
   const options = {};
@@ -535,10 +549,12 @@ export async function onHealth(event, target) {
   if (wounds) options.asWounds = true;
 
   const message = getMessage(target);
-  const speakerData = getSpeakerData(target, message);
+  const speakerData = message ? getSpeakerData(target, message) : undefined;
 
   const targetRollData = vars === "target";
-  const rollData = getRollData(message);
+  let rollData;
+  if (message) rollData = getSpeakerRollData(message);
+  else rollData = getSheet(target)?.document?.getRollData() ?? {};
 
   const isHeal = command === "heal";
 
@@ -650,7 +666,7 @@ export async function onCondition(event, target) {
   let rollData;
 
   if (seconds && !Number.isFinite(seconds) && !targetRollData) {
-    rollData = getRollData(getMessage(target));
+    rollData = getSpeakerRollData(getMessage(target));
     seconds = (await RollPF.safeRoll(seconds, rollData)).total * CONFIG.time.roundTime;
   }
 
@@ -711,7 +727,7 @@ export async function onApply(event, target) {
   let roll;
   const targetRollData = vars === "target";
   const message = getMessage(target);
-  let rollData = targetRollData ? null : getRollData(message);
+  let rollData = targetRollData ? null : getSpeakerRollData(message);
   if (!targetRollData && level?.length) {
     roll = await RollPF.safeRoll(level, rollData);
     itemData.system.level = roll.total;
@@ -755,7 +771,7 @@ export async function onToggle(event, target) {
 
   const targetRollData = vars === "target";
   const message = getMessage(target);
-  let rollData = targetRollData ? null : getRollData(message);
+  let rollData = targetRollData ? null : getSpeakerRollData(message);
 
   for (const actor of actors) {
     //
