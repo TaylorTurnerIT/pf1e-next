@@ -190,6 +190,7 @@ The key is heal formula instead.
 - `types=type,list` - Causes healing to be of specified type(s). Supports partial matching based on translated name
   as well as keys (e.g. `pos` for `Positive`). If applied, individual healing type declarations are ignored.
 - `negative`, `positive` - Causes healing to be of specified type(s). Does not work with `card`.
+- `nl` - Alias for `nonlethal`
 
 ### `@Save`
 

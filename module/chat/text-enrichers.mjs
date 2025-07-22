@@ -1022,7 +1022,12 @@ export const enrichers = [
     /@(?<command>Heal|Damage)\[(?<formula>(?:[^[\]]|\[[^[\]]*])*?)(?:;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, _options) => {
       const { command, formula, label, options } = match.groups;
-      const a = createElement({ click: true, handler: "health", options });
+
+      const aliases = {
+        nl: "nonlethal",
+      };
+
+      const a = createElement({ click: true, handler: "health", options, aliases });
       a.dataset.command = command.toLowerCase();
       a.dataset.formula = formula;
 
@@ -1055,16 +1060,19 @@ export const enrichers = [
         delete a.dataset.wounds;
       }
 
-      a.append(
-        game.i18n.format(`PF1.EnrichedText.Health.Format`, {
-          value: label || formula,
-          mod: a.dataset.nonlethal
-            ? game.i18n.localize("PF1.EnrichedText.Health.NL")
-            : a.dataset.wounds
-              ? game.i18n.localize("PF1.EnrichedText.Health.Wounds")
-              : "",
-        })
-      );
+      if (label) a.append(label);
+      else {
+        a.append(
+          game.i18n.format(`PF1.EnrichedText.Health.Format`, {
+            value: formula,
+            mod: a.dataset.nonlethal
+              ? game.i18n.localize("PF1.EnrichedText.Health.NL")
+              : a.dataset.wounds
+                ? game.i18n.localize("PF1.EnrichedText.Health.Wounds")
+                : "",
+          })
+        );
+      }
 
       generateTooltip(a, { card: true, prefix: game.i18n.localize(command === "Heal" ? "PF1.Healing" : "PF1.Damage") });
 
