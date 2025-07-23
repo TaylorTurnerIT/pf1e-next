@@ -725,9 +725,9 @@ pages:
   - _id: VbagnIPQS523dwxa
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.VbagnIPQS523dwxa'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     name: Prone
-    sort: 2800000
+    sort: 2950000
     text:
       content: >-
         <p>The character is lying on the ground. A prone attacker has a –4

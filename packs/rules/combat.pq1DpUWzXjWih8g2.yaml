@@ -613,9 +613,9 @@ pages:
     _key: '!journal.pages!pq1DpUWzXjWih8g2.sp985mmKiuzI4Dgl'
     _stats:
       compendiumSource: JournalEntry.dpCty9Tgg3nnaKLp.JournalEntryPage.sp985mmKiuzI4Dgl
-      coreVersion: '12.331'
+      coreVersion: '12.343'
     name: Unchained Revised Action Economy
-    sort: 100000
+    sort: 200000
     text:
       content: >-
         <p>Full online rules:
@@ -1220,4 +1220,417 @@ pages:
       level: 1
       show: false
     type: text
-sort: 400000
+  - _id: Ti01iL9d1DXnWSt0
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.Ti01iL9d1DXnWSt0'
+    _stats:
+      coreVersion: '12.343'
+    name: Combat Maneuvers
+    sort: 300000
+    text:
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: 92oFHAyXxVZgb4V1
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.92oFHAyXxVZgb4V1'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.92oFHAyXxVZgb4V1
+      coreVersion: '12.343'
+    name: Bull Rush
+    sort: 400000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[CRB;pages=199]</p><p>You can make a
+        bull rush as a standard action or as part of a charge, in place of the
+        melee attack. You can only bull rush an opponent who is no more than one
+        size category larger than you. A bull rush attempts to push an opponent
+        straight back without doing any harm. If you do not have the
+        @UUID[Compendium.pf1.feats.Item.dn2KgHFQRbuoNRx0]{Improved Bull Rush}
+        feat, or a similar ability, initiating a bull rush provokes an attack of
+        opportunity from the target of your maneuver.</p><p>If your attack is
+        successful, your target is pushed back 5 feet. For every 5 by which your
+        attack exceeds your opponent’s CMD you can push the target back an
+        additional 5 feet. You can move with the target if you wish but you must
+        have the available movement to do so. If your attack fails, your
+        movement ends in front of the target.</p><p>An enemy being moved by a
+        bull rush does not provoke an attack of opportunity because of the
+        movement unless you possess the Greater Bull Rush feat. You cannot bull
+        rush a creature into a square that is occupied by a solid object or
+        obstacle. If there is another creature in the way of your bull rush, you
+        must immediately make a combat maneuver check to bull rush that
+        creature. You take a –4 penalty on this check for each creature being
+        pushed beyond the first. If you are successful, you can continue to push
+        the creatures a distance equal to the lesser result. For example, if a
+        fighter bull rushes a goblin for a total of 15 feet, but there is
+        another goblin 5 feet behind the first, he must make another combat
+        maneuver check against the second goblin after having pushed the first 5
+        feet. If his check reveals that he can push the second goblin a total of
+        20 feet, he can continue to push both goblins another 10 feet (since the
+        first goblin will have moved a total of 15 feet).</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 0W3VutMpsWFhIUfU
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.0W3VutMpsWFhIUfU'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.0W3VutMpsWFhIUfU
+      coreVersion: '12.343'
+    name: Disarm
+    sort: 500000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[CRB;pages=199]</p><p>You can attempt
+        to disarm your opponent in place of a melee attack. If you do not have
+        the @UUID[Compendium.pf1.feats.Item.711B9WNFgpdDKKf2]{Improved Disarm}
+        feat, or a similar ability, attempting to disarm a foe provokes an
+        attack of opportunity from the target of your maneuver. Attempting to
+        disarm a foe while unarmed imposes a –4 penalty on the attack.</p><p>If
+        your attack is successful, your target drops one item it is carrying of
+        your choice (even if the item is wielded with two hands). If your attack
+        exceeds the CMD of the target by 10 or more, the target drops the items
+        it is carrying in both hands (maximum two items if the target has more
+        than two hands). If your attack fails by 10 or more, you drop the weapon
+        that you were using to attempt the disarm. If you successfully disarm
+        your opponent without using a weapon, you may automatically pick up the
+        item dropped.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 2lTrVmkxWufZ2E2m
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.2lTrVmkxWufZ2E2m'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.2lTrVmkxWufZ2E2m
+      coreVersion: '12.343'
+    name: Dirty Trick
+    sort: 700000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[PZO1115;pages=321]</p><p>You can
+        attempt to hinder a foe in melee as a standard action. This maneuver
+        covers any sort of situational attack that imposes a penalty on a foe
+        for a short period of time. Examples include kicking sand into an
+        opponent’s face to
+        @UUID[Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.A9KUpd2bsdZZsQqj]{blind}
+        him for 1 round, pulling down an enemy’s pants to halve his speed, or
+        hitting a foe in a sensitive spot to make him
+        @UUID[Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.7LwCMwrX3tchvrjW]{sickened}
+        for a round. The GM is the arbiter of what can be accomplished with this
+        maneuver, but it cannot be used to impose a permanent penalty, and the
+        results can be undone if the target spends a move action. If you do not
+        have the @UUID[Compendium.pf1.feats.Item.LUOETW7Fm0oPKKWj]{Improved
+        Dirty Trick} feat or a similar ability, attempting a dirty trick
+        provokes an attack of opportunity from the target of your
+        maneuver.</p><p>If your attack is successful, the target takes a
+        penalty. The penalty is limited to one of the following conditions:
+        blinded, dazzled, deafened, entangled, shaken, or sickened. This
+        condition lasts for 1 round. For every 5 by which your attack exceeds
+        your opponent’s CMD, the penalty lasts 1 additional round. This penalty
+        can usually be removed if the target spends a move action. If you
+        possess the @UUID[Compendium.pf1.feats.Item.mY29nl8eCF5GjchB]{Greater
+        Dirty Trick} feat, the penalty lasts for 1d4 rounds, plus 1 round for
+        every 5 by which your attack exceeds your opponent’s CMD. In addition,
+        removing the condition requires the target to spend a standard
+        action.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: IcIMO9K23ZLw8YZJ
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.IcIMO9K23ZLw8YZJ'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.IcIMO9K23ZLw8YZJ
+      coreVersion: '12.343'
+    name: Drag
+    sort: 750000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[PZO1115;pages=321]</p><p>You can
+        attempt to drag a foe as a standard action. You can only drag an
+        opponent who is no more than one size category larger than you. The aim
+        of this maneuver is to drag a foe in a straight line behind you without
+        doing any harm. If you do not have the
+        @UUID[Compendium.pf1.feats.Item.e1zIVW9AcrmRrYvx]{Improved Drag} feat or
+        a similar ability, initiating a drag provokes an attack of opportunity
+        from the target of your maneuver.</p><p>If your attack is successful,
+        both you and your target are moved 5 feet back, with your opponent
+        occupying your original space and you in the space behind that in a
+        straight line. For every 5 by which your attack exceeds your opponent’s
+        CMD, you can drag the target back an additional 5 feet. You must be able
+        to move with the target to perform this maneuver. If you do not have
+        enough movement, the drag goes to the maximum amount of movement
+        available to you and ends.</p><p>An enemy being moved by a drag does not
+        provoke an attack of opportunity because of the movement unless you
+        possess the Greater Drag feat. You cannot move a creature into a square
+        that is occupied by a solid object or obstacle. If there is another
+        creature in the way of your movement, the drag ends adjacent to that
+        creature.</p><p><strong>Stability</strong>: Some characters or types of
+        creatures prove particularly sure-footed, making them more difficult to
+        overthrow and move around the battlefield. Any racial ability that
+        grants a bonus to CMD versus bull rush attempts grants the same bonus
+        against drag combat maneuvers.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: I1StB58fdh0CLJPa
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.I1StB58fdh0CLJPa'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.I1StB58fdh0CLJPa
+      coreVersion: '12.343'
+    name: Grapple
+    sort: 800000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[CRB;pages=199]</p><p>As a standard
+        action, you can attempt to grapple a foe, hindering his combat options.
+        If you do not have
+        @UUID[Compendium.pf1.feats.Item.ZmQkRk93nbHxsQSt]{Improved Grapple},
+        grab, or a similar ability, attempting to grapple a foe provokes an
+        attack of opportunity from the target of your maneuver. Humanoid
+        creatures without two free hands attempting to grapple a foe take a –4
+        penalty on the combat maneuver roll. If successful, both you and the
+        target gain the
+        @UUID[Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.i4gHNAVajJWs4cFI]{grappled}
+        condition (see the Appendices). If you successfully grapple a creature
+        that is not adjacent to you, move that creature to an adjacent open
+        space (if no space is available, your grapple fails). Although both
+        creatures have the grappled condition, you can, as the creature that
+        initiated the grapple, release the grapple as a free action, removing
+        the condition from both you and the target. If you do not release the
+        grapple, you must continue to make a check each round, as a standard
+        action, to maintain the hold. If your target does not break the grapple,
+        you get a +5 circumstance bonus on grapple checks made against the same
+        target in subsequent rounds. Once you are grappling an opponent, a
+        successful check allows you to continue grappling the foe, and also
+        allows you to perform one of the following actions (as part of the
+        standard action spent to maintain the
+        grapple).</p><p><strong>Move</strong>: You can move both yourself and
+        your target up to half your speed. At the end of your movement, you can
+        place your target in any square adjacent to you. If you attempt to place
+        your foe in a hazardous location, such as in a wall of fire or over a
+        pit, the target receives a free attempt to break your grapple with a +4
+        bonus.</p><p><strong>Damage</strong>: You can inflict damage to your
+        target equal to your unarmed strike, a natural attack, or an attack made
+        with armor spikes or a light or one-handed weapon. This damage can be
+        either lethal or nonlethal.</p><p><strong>Pin</strong>: You can give
+        your opponent the pinned condition (see Appendix 2). Despite pinning
+        your opponent, you still only have the grappled condition, but you lose
+        your Dexterity bonus to AC.</p><p><strong>Tie Up</strong>: If you have
+        your target pinned, otherwise restrained, or unconscious, you can use
+        rope to tie him up. This works like a pin effect, but the DC to escape
+        the bonds is equal to 20 + your Combat Maneuver Bonus (instead of your
+        CMD). The ropes do not need to make a check every round to maintain the
+        pin. If you are grappling the target, you can attempt to tie him up in
+        ropes, but doing so requires a combat maneuver check at a –10 penalty.
+        If the DC to escape from these bindings is higher than 20 + the target’s
+        CMB, the target cannot escape from the bonds, even with a natural 20 on
+        the check.</p><p><strong>If You Are Grappled</strong>: If you are
+        grappled, you can attempt to break the grapple as a standard action by
+        making a combat maneuver check (DC equal to your opponent’s CMD; this
+        does not provoke an attack of opportunity) or Escape Artist check (with
+        a DC equal to your opponent’s CMD). If you succeed, you break the
+        grapple and can act normally. Alternatively, if you succeed, you can
+        become the grappler, grappling the other creature (meaning that the
+        other creature cannot freely release the grapple without making a combat
+        maneuver check, while you can). Instead of attempting to break or
+        reverse the grapple, you can take any action that doesn’t require two
+        hands to perform, such as cast a spell or make an attack or full attack
+        with a light or one-handed weapon against any creature within your
+        reach, including the creature that is grappling you. See the grappled
+        condition for additional details. If you are pinned, your actions are
+        very limited. See the pinned condition in Appendix 2 for additional
+        details.</p><p><strong>Multiple Creatures</strong>: Multiple creatures
+        can attempt to grapple one target. The creature that first initiates the
+        grapple is the only one that makes a check, with a +2 bonus for each
+        creature that assists in the grapple (using the Aid Another action).
+        Multiple creatures can also assist another creature in breaking free
+        from a grapple, with each creature that assists (using the Aid Another
+        action) granting a +2 bonus on the grappled creature’s combat maneuver
+        check.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: x34laIDhRwY7DhI8
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.x34laIDhRwY7DhI8'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.x34laIDhRwY7DhI8
+      coreVersion: '12.343'
+    name: Overrun
+    sort: 900000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[CRB;pages=201]</p><p>As a standard
+        action, taken during your move or as part of a charge, you can attempt
+        to overrun your target, moving through its square. You can only overrun
+        an opponent who is no more than one size category larger than you. If
+        you do not have the
+        @UUID[Compendium.pf1.feats.Item.go4xOiSUP8R1QJ5N]{Improved Overrun}
+        feat, or a similar ability, initiating an overrun provokes an attack of
+        opportunity from the target of your maneuver. If your overrun attempt
+        fails, you stop in the space directly in front of the opponent, or the
+        nearest open space in front of the creature if there are other creatures
+        occupying that space.</p><p>When you attempt to overrun a target, it can
+        choose to avoid you, allowing you to pass through its square without
+        requiring an attack. If your target does not avoid you, make a combat
+        maneuver check as normal. If your maneuver is successful, you move
+        through the target’s space. If your attack exceeds your opponent’s CMD
+        by 5 or more, you move through the target’s space and the target is
+        knocked
+        @UUID[Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.VbagnIPQS523dwxa]{prone}.
+        If the target has more than two legs, add +2 to the DC of the combat
+        maneuver attack roll for each additional leg it has.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: aFq4Ad49H61pGk74
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.aFq4Ad49H61pGk74'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.aFq4Ad49H61pGk74
+      coreVersion: '12.343'
+    name: Reposition
+    sort: 1000000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[PZO1115;pages=322]</p><p>You can
+        attempt to reposition a foe to a different location as a standard
+        action. You can only reposition an opponent that is no more than one
+        size category larger than you. A reposition attempts to force a foe to
+        move to a different position in relation to your location without doing
+        any harm. If you do not have the
+        @UUID[Compendium.pf1.feats.Item.CYHloH6aEnfgdxAV]{Improved Reposition}
+        feat or a similar ability, attempting to reposition a foe provokes an
+        attack of opportunity from the target of your maneuver. You cannot use
+        this maneuver to move a foe into a space that is intrinsically
+        dangerous, such as a pit or
+        @UUID[Compendium.pf1.spells.Item.92hth51cs9oi0nfe]{wall of
+        fire}.</p><p>If your attack is successful, you may move your target 5
+        feet to a new location. For every 5 by which your attack exceeds your
+        opponent’s CMD, you can move the target an additional 5 feet. The target
+        must remain within your reach at all times during this movement, except
+        for the final 5 feet of movement, which can be to a space adjacent to
+        your reach.</p><p>An enemy being moved by a reposition does not provoke
+        an attack of opportunity because of the movement unless you possess the
+        @UUID[Compendium.pf1.feats.Item.HbfpROYGuhT2OLIQ]{Greater Reposition}
+        feat. You cannot move a creature into a square that is occupied by a
+        solid object or obstacle.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: DsQz3kgcZeHojuhL
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.DsQz3kgcZeHojuhL'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.DsQz3kgcZeHojuhL
+      coreVersion: '12.343'
+    name: Steal
+    sort: 1100000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[PZO1115;pages=322]</p><p>You can
+        attempt to take an item from a foe as a standard action. This maneuver
+        can be used in melee to take any item that is neither held nor hidden in
+        a bag or pack. You must have at least one hand free (holding nothing) to
+        attempt this maneuver. You must select the item to be taken before the
+        check is made. Items that are simply tucked into a belt or loosely
+        attached (such as brooches or necklaces) are the easiest to take. Items
+        fastened to a foe (such as cloaks, sheathed weapons, or pouches) are
+        more difficult to take, and give the opponent a +5 bonus (or greater) to
+        his CMD. Items that are closely worn (such as armor, backpacks, boots,
+        clothing, or rings) cannot be taken with this maneuver. Items held in
+        the hands (such as wielded weapons or wands) also cannot be taken with
+        the steal maneuver—you must use the disarm combat maneuver instead. The
+        GM is the final arbiter of what items can be taken. If you do not have
+        the @UUID[Compendium.pf1.feats.Item.Kbuy0bkPlOYz5yaO]{Improved Steal}
+        feat or a similar ability, attempting to steal an object provokes an
+        attack of opportunity from the target of your maneuver.</p><p>Although
+        this maneuver can only be performed if the target is within your reach,
+        you can use a whip to steal an object from a target within range with a
+        –4 penalty on the attack roll.</p><p>If your attack is successful, you
+        may take one item from your opponent. You must be able to reach the item
+        to be taken (subject to GM discretion). Your enemy is immediately aware
+        of this theft unless you possess the
+        @UUID[Compendium.pf1.feats.Item.XxZgIRc2UMLXHtZh]{Greater Steal}
+        feat.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: 6sDyt3zmanEvuyCf
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.6sDyt3zmanEvuyCf'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.6sDyt3zmanEvuyCf
+      coreVersion: '12.343'
+    name: Sunder
+    sort: 1200000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[CRB;pages=201]</p><p>You can attempt
+        to sunder an item held or worn by your opponent as part of an attack
+        action in place of a melee attack. If you do not have the
+        @UUID[Compendium.pf1.feats.Item.lpXdFoT6OqS5vi2X]{Improved Sunder} feat,
+        or a similar ability, attempting to sunder an item provokes an attack of
+        opportunity from the target of your maneuver.</p><p>If your attack is
+        successful, you deal damage to the item normally. Damage that exceeds
+        the object’s Hardness is subtracted from its hit points. If an object
+        has equal to or less than half its total hit points remaining, it gains
+        the
+        @UUID[Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.4SQa4AxDiAmOAtCn]{broken}
+        condition. If the damage you deal would reduce the object to less than 0
+        hit points, you can choose to destroy it. If you do not choose to
+        destroy it, the object is left with only 1 hit point and the broken
+        condition.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+  - _id: p5NNzUAbHlLmZs2G
+    _key: '!journal.pages!pq1DpUWzXjWih8g2.p5NNzUAbHlLmZs2G'
+    _stats:
+      compendiumSource: >-
+        Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.p5NNzUAbHlLmZs2G
+      coreVersion: '12.343'
+    name: Trip
+    sort: 1300000
+    text:
+      content: >-
+        <p><strong>Source</strong> @Source[CRB;pages=201]</p><p>You can attempt
+        to trip your opponent in place of a melee attack. You can only trip an
+        opponent who is no more than one size category larger than you. If you
+        do not have the
+        @UUID[Compendium.pf1.feats.Item.gTrGPxzN054GfpkM]{Improved Trip} feat,
+        or a similar ability, initiating a trip provokes an attack of
+        opportunity from the target of your maneuver.</p><p>If your attack
+        exceeds the target’s CMD, the target is knocked prone. If your attack
+        fails by 10 or more, you are knocked prone instead. If the target has
+        more than two legs, add +2 to the DC of the combat maneuver attack roll
+        for each additional leg it has. Some creatures—such as oozes, creatures
+        without legs, and flying creatures—cannot be tripped.</p>
+      format: 1
+    title:
+      level: 2
+      show: true
+    type: text
+sort: 225000
