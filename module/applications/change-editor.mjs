@@ -165,16 +165,18 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
 
       // Type info
       isValidType: !!pf1.config.bonusTypes[change.type],
-      hasType: !target.untyped,
+      hasType: !target?.untyped,
       types: Object.fromEntries(
         Object.entries(pf1.config.bonusTypes).map(([bt, v]) => {
           return [
             bt,
             {
               label: v,
-              disabled: target.types?.include?.length
-                ? !target.types.include.includes(bt)
-                : target.types?.exclude?.includes(bt),
+              disabled:
+                target &&
+                (target.types?.include?.length
+                  ? !target.types.include.includes(bt)
+                  : target.types?.exclude?.includes(bt)),
             },
           ];
         })
