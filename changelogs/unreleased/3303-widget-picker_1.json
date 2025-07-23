@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.applications.Widget_CategorizedItemPicker` has been removed and replaced with `pf1.applications.CategorizedItemPicker`",
+  "type": "API",
+  "issue": "3303"
+}

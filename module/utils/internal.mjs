@@ -170,14 +170,14 @@ export function getBuffTargets(type, { actor, item } = {}) {
  * @property {string} label - The category's label.
  */
 /**
- * Assembles an array of buff targets and their categories, ready to be inserted into a Widget_CategorizedItemPicker.
+ * Assembles an array of buff targets and their categories, ready to be inserted into {@link pf1.applications.CategorizedItemPicker}.
  *
  * @internal
  * @param {"buffs"|"contextNotes"} type - Type of targets to retrieve
  * @param {object} context - Additional context
  * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
  * @param {Item} [context.item] - Item on which this change is on.
- * @returns {Widget_CategorizedItemPicker~Category[]}
+ * @returns {CategorizedItemCategory[]}
  */
 export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
   const buffTargets = getBuffTargets(type, { actor, item });

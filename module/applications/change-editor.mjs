@@ -1,5 +1,4 @@
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
-import { Widget_CategorizedItemPicker } from "./categorized-item-picker.mjs";
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -190,7 +189,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
    * @internal
    * @param {Event} event
    */
-  _onChangeTargetControl(event) {
+  async _onChangeTargetControl(event) {
     event.preventDefault();
 
     if (!this.isEditable) return;
@@ -211,37 +210,37 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
     const category = pf1.config.buffTargets[part1]?.category ?? part1;
 
     // Show widget
-    const w = new Widget_CategorizedItemPicker(
-      { window: { title: "PF1.Application.ChangeTargetSelector.Title" }, classes: ["change-target-selector"] },
+    const result = await pf1.applications.CategorizedItemPicker.wait({
+      window: { title: "PF1.Application.ChangeTargetSelector.Title" },
+      classes: ["change-target-selector"],
       categories,
-      (key) => {
-        if (!key) return;
+      selected: { category, item: this.change?.target },
+    });
 
-        /** @type {BuffTargetItem} */
-        const target = pf1.utils.internal.getBuffTargets("buffs", {
-          actor: this.actor,
-          item: this.item,
-        })[key];
-        if (!target) return;
+    if (!result) return;
 
-        let type = this.change.type;
+    /** @type {BuffTargetItem} */
+    const target = pf1.utils.internal.getBuffTargets("buffs", {
+      actor: this.actor,
+      item: this.item,
+    })[result];
 
-        if (
-          target.untyped ||
-          target.types?.exclude?.includes(type) ||
-          (target.types?.include?.length && !target.types.include.includes(type))
-        ) {
-          type = "untyped";
-        }
+    if (!target) return;
 
-        this.change.update({
-          target: key,
-          type,
-        });
-      },
-      { category, item: this.change?.target }
-    );
-    w.render(true);
+    let type = this.change.type;
+
+    if (
+      target.untyped ||
+      target.types?.exclude?.includes(type) ||
+      (target.types?.include?.length && !target.types.include.includes(type))
+    ) {
+      type = "untyped";
+    }
+
+    this.change.update({
+      target: result,
+      type,
+    });
   }
 
   /* -------------------------------------------- */

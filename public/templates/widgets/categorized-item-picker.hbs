@@ -15,7 +15,7 @@
       <div class="tab {{#if active}}active{{/if}}" data-group="primary" data-tab="{{key}}">
         {{#each items}}
           <div class="item {{#if active}}pre-selected{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-category="{{category}}"
-               data-value="{{key}}"
+            data-action="item" data-value="{{key}}"
                {{#unless validity.valid}}data-tooltip="PF1.Application.ChangeTargetSelector.InvalidChoice"{{/unless}}>
             {{label}}
             {{#unless validity.valid}}<i class="warning fa-solid fa-triangle-exclamation"></i>{{/unless}}

@@ -1,6 +1,5 @@
 import { ActorTraitSelector } from "@app/trait-selector.mjs";
 import { SpeedEditor } from "@app/speed-editor.mjs";
-import { Widget_CategorizedItemPicker } from "@app/categorized-item-picker.mjs";
 import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 import { FlagSelector } from "@app/flag-selector.mjs";
@@ -2468,9 +2467,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
   }
 
-  _onNoteTargetControl(event) {
+  async _onNoteTargetControl(event) {
     event.preventDefault();
     const a = event.currentTarget;
+
+    if (!this.isEditable) return;
 
     // Prepare categories and changes to display
     const li = a.closest(".context-note");
@@ -2493,19 +2494,17 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const category = pf1.config.contextNoteTargets[part1]?.category ?? part1;
 
     // Show widget
-    const w = new Widget_CategorizedItemPicker(
-      { window: { title: "PF1.Application.ContextNoteTargetSelector.Title" } },
+    const result = await pf1.applications.CategorizedItemPicker.wait({
+      window: { title: "PF1.Application.ContextNoteTargetSelector.Title" },
       categories,
-      (key) => {
-        if (key) {
-          const updateData = {};
-          updateData[`system.contextNotes.${noteIndex}.target`] = key;
-          this.item.update(updateData);
-        }
-      },
-      { category, item: note?.target }
-    );
-    w.render(true);
+      selected: { category, item: note?.target },
+    });
+
+    if (!result) return;
+
+    const updateData = {};
+    updateData[`system.contextNotes.${noteIndex}.target`] = result;
+    this.item.update(updateData);
   }
 
   async _onLinkControl(event) {
