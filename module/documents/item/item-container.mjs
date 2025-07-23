@@ -13,10 +13,16 @@ export class ItemContainerPF extends ItemPhysicalPF {
     hasActions: false,
   });
 
-  _initialize() {
-    this.items = new Collection();
+  _configure(options) {
+    super._configure(options);
 
-    super._initialize();
+    Object.defineProperties(this, {
+      items: {
+        value: new Collection(),
+        writable: false,
+        enumerable: false,
+      },
+    });
   }
 
   /**
@@ -106,7 +112,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
             item._onUpdate(itemData, context, userId);
           }
         } catch (err) {
-          console.error(err, { parent: this, item });
+          console.error(err, { parent: this, itemId, item });
         }
 
         // TODO: createDocument, deleteDocument, updateDocument hooks
@@ -152,12 +158,14 @@ export class ItemContainerPF extends ItemPhysicalPF {
    * @private
    */
   _prepareInventory() {
-    const prior = this.items;
-    const collection = new Collection();
-    this.system.items ??= {}; // Shim for items that haven't had template.json applied to them
-    for (const [itemId, itemData] of Object.entries(this.system.items)) {
+    const items = this.items;
+
+    const excess = new Set(items.keys());
+
+    for (const [itemId, itemData] of Object.entries(this._source.system.items ?? {})) {
       try {
-        let item = prior?.get(itemId);
+        let item = items.get(itemId);
+
         if (item) {
           item.updateSource(new Item.implementation(itemData, { strict: false }).toObject(), { recursive: false });
         } else {
@@ -169,17 +177,18 @@ export class ItemContainerPF extends ItemPhysicalPF {
           // Create false item
           item = new Item.implementation(itemData, { parent: this.actor, strict: false });
           item.parentItem = this;
+          items.set(itemId, item);
         }
-        item.reset();
-        collection.set(itemId, item);
+        excess.delete(itemId);
       } catch (err) {
         console.error("Error preparing contained item:", { id: itemId, data: itemData }, this);
         throw err;
       }
     }
 
-    /** @type {Collection<ItemPF>} */
-    this.items = collection;
+    // Remove no longer valid items
+    for (const id of excess) items.delete(id);
+    excess.clear();
   }
 
   /** @inheritDoc */
