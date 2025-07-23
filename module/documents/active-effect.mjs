@@ -66,7 +66,7 @@ export class ActiveEffectPF extends ActiveEffect {
   }
 
   /**
-   * Temporary solution until Foundry v12 to deal with problems of isTemporary.
+   * Temporary solution until Foundry supports better solution to controlling visibility than isTemporary.
    *
    * @internal
    * @returns {boolean} - Has duration

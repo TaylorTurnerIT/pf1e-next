@@ -117,8 +117,8 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     const pTemplates = values.reduce((arr, t) => {
       arr.push(
         context.config.hauntTemplates[t]
-          ? TextEditor.enrichHTML(`@UUID[${context.config.hauntTemplates[t].uuid}]`)
-          : TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
+          ? CONFIG.ux.TextEditor.enrichHTML(`@UUID[${context.config.hauntTemplates[t].uuid}]`)
+          : CONFIG.ux.TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
       );
       return arr;
     }, []);

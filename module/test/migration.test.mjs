@@ -90,18 +90,11 @@ export function registerMigrationTests() {
             expect(effectUpdate.type).equals("buff");
           });
 
-          if (game.release.generation >= 13) {
-            it("v13 compatible system update", function () {
-              expect(effectUpdate.system).is.undefined;
-              expect(effectUpdate["==system"], "includes system data").is.not.undefined;
-              expect(effectUpdate["==system"].level, "preserves system data").equals(5); // Entire system data is preserved
-            });
-          } else {
-            it("v12 compatible system update", function () {
-              expect(effectUpdate.system, "no pointless system update").is.undefined;
-              expect(effectUpdate["==system"], "no == syntax").is.undefined;
-            });
-          }
+          it("v13 compatible system update", function () {
+            expect(effectUpdate.system).is.undefined;
+            expect(effectUpdate["==system"], "includes system data").is.not.undefined;
+            expect(effectUpdate["==system"].level, "preserves system data").equals(5); // Entire system data is preserved
+          });
         });
 
         describe("Action chat message", function () {
@@ -131,19 +124,11 @@ export function registerMigrationTests() {
             expect(updateData.type).equals("action");
           });
 
-          if (game.release.generation >= 13) {
-            it("v13 compatible system update", function () {
-              expect(updateData.system).is.undefined;
-              expect(updateData["==system"]).is.not.undefined;
-              expect(updateData["==system"].config?.dodo).equals("doot"); // Entire system data is preserved
-            });
-          } else {
-            it("v12 compatible system update", function () {
-              expect(updateData.system).is.not.undefined;
-              expect(updateData["==system"], "no == syntax").is.undefined;
-              expect(updateData.system.config?.dodo, "did not include all data").is.undefined;
-            });
-          }
+          it("v13 compatible system update", function () {
+            expect(updateData.system).is.undefined;
+            expect(updateData["==system"]).is.not.undefined;
+            expect(updateData["==system"].config?.dodo).equals("doot"); // Entire system data is preserved
+          });
         });
       });
     },

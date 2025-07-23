@@ -3,7 +3,7 @@
  *
  * Replacement for `CONFIG.Canvas.detectionModes.seeInvisibility`
  */
-export class DetectionModeInvisibilityPF extends DetectionModeInvisibility {
+export class DetectionModeInvisibilityPF extends foundry.canvas.perception.DetectionModeInvisibility {
   static ID = "seeInvisibility";
   static LABEL = "PF1.Sense.seeInvis";
   static PRIORITY = 100000;
@@ -39,10 +39,10 @@ export class DetectionModeInvisibilityPF extends DetectionModeInvisibility {
  *
  * Registered at `CONFIG.Canvas.detectionModes.blindSense`
  */
-export class DetectionModeBlindSensePF extends DetectionMode {
+export class DetectionModeBlindSensePF extends foundry.canvas.perception.DetectionMode {
   static ID = "blindSense";
   static LABEL = "PF1.Sense.blindsense";
-  static DETECTION_TYPE = DetectionMode.DETECTION_TYPES.OTHER;
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
   static PRIORITY = 200100;
 
   constructor(data = {}, ...args) {
@@ -52,7 +52,7 @@ export class DetectionModeBlindSensePF extends DetectionMode {
 
   /** @override */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= OutlineOverlayFilter.create({
+    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0, 0.33, 0.6, 1],
       knockout: false,
       wave: this.ID === "blindSense",
@@ -73,12 +73,12 @@ export class DetectionModeBlindSensePF extends DetectionMode {
 export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
   static ID = "blindSight";
   static LABEL = "PF1.Sense.blindsight";
-  static DETECTION_TYPE = DetectionMode.DETECTION_TYPES.OTHER;
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
   static PRIORITY = 200000;
 
   /** @override */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= OutlineOverlayFilter.create({
+    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0, 0.33, 0.6, 1],
       knockout: false,
       wave: false,
@@ -91,15 +91,15 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
  *
  * Registered at `CONFIG.Canvas.detectionModes.lifesense`
  */
-export class DetectionModeLifesensePF extends DetectionMode {
+export class DetectionModeLifesensePF extends foundry.canvas.perception.DetectionMode {
   static ID = "lifesense";
   static LABEL = "PF1.Sense.lifesense";
-  static DETECTION_TYPE = DetectionMode.DETECTION_TYPES.OTHER;
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
   static PRIORITY = 200200;
 
   /** @override */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= OutlineOverlayFilter.create({
+    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [1, 0.1, 0.2, 1],
       knockout: false,
       wave: this.ID === "lifesense",
@@ -128,10 +128,10 @@ export class DetectionModeLifesensePF extends DetectionMode {
  *
  * Replacement for `CONFIG.Canvas.detectionModes.feelTremor`
  */
-export class DetectionModeTremorPF extends DetectionModeTremor {
+export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionModeTremor {
   static ID = "feelTremor";
   static LABEL = "PF1.Sense.tremorsense";
-  static DETECTION_TYPE = DetectionMode.DETECTION_TYPES.MOVE;
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.MOVE;
   static PRIORITY = 201000;
 
   constructor(data = {}, ...args) {

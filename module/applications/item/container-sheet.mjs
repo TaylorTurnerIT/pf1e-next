@@ -389,7 +389,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       else $(summary).slideUp(200, () => summary.remove());
     } else {
       const templateData = await item.getChatData({ chatcard: false, rollData });
-      const content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
+      const content = await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        templateData
+      );
 
       let div = document.createElement("div");
       div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
@@ -482,7 +485,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     event.stopPropagation();
 
     // Try to extract the data
-    const data = TextEditor.getDragEventData(event);
+    const data = CONFIG.ux.TextEditor.getDragEventData(event);
 
     const item = this.item;
 

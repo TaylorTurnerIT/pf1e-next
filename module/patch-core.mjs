@@ -1,7 +1,8 @@
 // Document link attribute stuffing
 {
-  const origFunc = TextEditor._createContentLink;
-  TextEditor._createContentLink = async function (match, { relativeTo } = {}) {
+  // TODO: Extend CONFIG.ux.TextEditor instead
+  const origFunc = CONFIG.ux.TextEditor._createContentLink;
+  CONFIG.ux.TextEditor._createContentLink = async function (match, { relativeTo } = {}) {
     const name = match[4];
     const a = await origFunc.call(this, match, { relativeTo });
     if (name?.indexOf("::") > -1) {
@@ -54,8 +55,14 @@
  * @see https://github.com/foundryvtt/foundryvtt/issues/8953
  */
 {
-  const original_handleShareImage = ImagePopout._handleShareImage;
-  ImagePopout._handleShareImage = async function ({ image, title, caption, uuid, showTitle } = {}) {
+  const original_handleShareImage = foundry.applications.apps.ImagePopout._handleShareImage;
+  foundry.applications.apps.ImagePopout._handleShareImage = async function ({
+    image,
+    title,
+    caption,
+    uuid,
+    showTitle,
+  } = {}) {
     const doc = await fromUuid(uuid);
     if (doc instanceof Item) {
       title = doc.name;
@@ -72,7 +79,7 @@
  * Still needed with v12.331
  */
 {
-  KeyboardManager.prototype._onFocusIn = function (event) {
+  foundry.helpers.interaction.KeyboardManager.prototype._onFocusIn = function (event) {
     const formElements = [HTMLInputElement, HTMLSelectElement, HTMLTextAreaElement, HTMLOptionElement];
 
     if (event.target.isContentEditable || formElements.some((cls) => event.target instanceof cls)) {
@@ -80,7 +87,7 @@
     }
   };
 
-  Object.defineProperty(KeyboardManager.prototype, "hasFocus", {
+  Object.defineProperty(foundry.helpers.interaction.KeyboardManager.prototype, "hasFocus", {
     get() {
       // Pulled from https://www.w3schools.com/html/html_form_elements.asp
       const formElements = ["input", "select", "textarea", "option", "[contenteditable]"];

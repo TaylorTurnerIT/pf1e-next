@@ -155,7 +155,7 @@ export class CurrencyTransfer extends FormApplication {
     event.preventDefault();
 
     // try to extract the data
-    const data = TextEditor.getDragEventData(event);
+    const data = CONFIG.ux.TextEditor.getDragEventData(event);
     if (data.type !== "Currency") return;
 
     const elem = event.currentTarget;

@@ -130,7 +130,7 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
   }
 
   if (index === -1) {
-    ui.notifications.warn(game.i18n.format("PF1.Warning.NoSizeDie", { fallback: currentDie, formula }));
+    ui.notifications.warn("PF1.Warning.NoSizeDie", { format: { fallback: currentDie, formula } });
   }
 
   const [number, faces] = formula.split("d").map((n) => parseInt(n));

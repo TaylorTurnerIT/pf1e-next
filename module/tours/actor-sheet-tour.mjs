@@ -39,8 +39,7 @@ export class PF1ActorSheetTour extends PF1Tour {
 
   /** @override */
   async start() {
-    ui.sidebar.activateTab("compendium"); // Deprecated in v13
-    //ui.sidebar.changeTab("compendium"); // New method, doesn't work in v12
+    ui.sidebar.changeTab("compendium");
 
     await super.start();
   }

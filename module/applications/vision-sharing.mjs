@@ -7,8 +7,7 @@ function addVisionSharingContextMenu(html, entries) {
     icon: '<i class="fa-solid fa-eye"></i>',
     condition: () => game.user.isGM,
     callback: (li) => {
-      if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
-      const actorId = li.dataset.entryId ?? li.dataset.documentId; // documentId is used by v12 and older
+      const actorId = li.dataset.entryId;
       game.actors.get(actorId).visionSharingSheet.render(true, {
         position: {
           // Positioning copied from Foundry's ownership dialog
@@ -20,8 +19,7 @@ function addVisionSharingContextMenu(html, entries) {
   });
 }
 
-Hooks.on("getActorDirectoryEntryContext", addVisionSharingContextMenu); // v12
-Hooks.on("getActorContextOptions", addVisionSharingContextMenu); // v13
+Hooks.on("getActorContextOptions", addVisionSharingContextMenu);
 
 export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {

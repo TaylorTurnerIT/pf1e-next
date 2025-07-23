@@ -14,7 +14,9 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * Extend the basic ActorSheet class to do all the PF things!
  * This sheet is an Abstract layer which is not used.
  */
-export class ActorSheetPF extends ActorSheet {
+export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
+  static _warnedAppV1 = true; // TODO: We know
+
   /**
    * Track the set of item filters which are applied
    *
@@ -3134,7 +3136,10 @@ export class ActorSheetPF extends ActorSheet {
       const chatData = await item.getChatData({ chatcard: false, rollData });
       const templateData = chatData;
 
-      const content = await renderTemplate("systems/pf1/templates/actors/parts/actor-item-summary.hbs", templateData);
+      const content = await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        templateData
+      );
       let div = document.createElement("div");
       div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
       div = div.firstElementChild; // The template has only one root element
@@ -3657,7 +3662,10 @@ export class ActorSheetPF extends ActorSheet {
       })),
     };
 
-    const msg = await renderTemplate("systems/pf1/templates/internal/delete-item.hbs", templateData);
+    const msg = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/internal/delete-item.hbs",
+      templateData
+    );
 
     const confirm = await foundry.applications.api.DialogV2.confirm({
       window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }), icon: "fa-solid fa-trash" },

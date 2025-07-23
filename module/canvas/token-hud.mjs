@@ -6,7 +6,7 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  *
  * @since PF1 v11
  */
-export class TokenHUDPF extends TokenHUD {
+export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
   /**
    * @override
    * @returns {Record<string, object>}
@@ -22,7 +22,6 @@ export class TokenHUDPF extends TokenHUD {
     for (const buff of items) {
       const id = `buff-${buff.id}`;
       buffs[id] = {
-        _id: id, // to match v12
         id,
         title: buff.name,
         src: buff.img,
@@ -57,14 +56,6 @@ export class TokenHUDPF extends TokenHUD {
     return { ...core, ...buffs };
   }
 
-  // V12 and prior
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    this.addQuickActions(this, html[0]);
-  }
-
-  // V13
   _onRender(context, options) {
     super._onRender(context, options);
 

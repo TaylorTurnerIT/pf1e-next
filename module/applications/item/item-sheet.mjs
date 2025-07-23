@@ -17,7 +17,9 @@ const decimalPlaces = (n) => {
  *
  * @type {ItemSheet}
  */
-export class ItemSheetPF extends ItemSheet {
+export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
+  static _warnedAppV1 = true; // TODO: We know
+
   constructor(...args) {
     super(...args);
 
@@ -895,7 +897,9 @@ export class ItemSheetPF extends ItemSheet {
     const unidentDesc = system.description?.unidentified;
     const pUnidentDesc = unidentDesc ? pf1.utils.enrichHTMLUnrolled(unidentDesc, enrichOptions) : Promise.resolve();
     pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html || noDesc));
-    const pTopDesc = topDescription ? TextEditor.enrichHTML(topDescription, enrichOptions) : Promise.resolve();
+    const pTopDesc = topDescription
+      ? CONFIG.ux.TextEditor.enrichHTML(topDescription, enrichOptions)
+      : Promise.resolve();
     pTopDesc.then((html) => (context.topDescription = html));
     const instrDesc = system.description?.instructions;
     const pInstrDesc = instrDesc ? pf1.utils.enrichHTMLUnrolled(instrDesc, enrichOptions) : Promise.resolve();
@@ -1758,7 +1762,7 @@ export class ItemSheetPF extends ItemSheet {
    * @param {DragEvent} event
    */
   async _onTextAreaDrop(event) {
-    const eventData = TextEditor.getDragEventData(event.originalEvent);
+    const eventData = CONFIG.ux.TextEditor.getDragEventData(event.originalEvent);
     if (!eventData) return;
 
     const elem = event.currentTarget;
@@ -1767,7 +1771,7 @@ export class ItemSheetPF extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    const link = await TextEditor.getContentLink(eventData, { relativeTo: this.actor });
+    const link = await CONFIG.ux.TextEditor.getContentLink(eventData, { relativeTo: this.actor });
     if (!link) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
 
     // Insert link
@@ -1780,7 +1784,7 @@ export class ItemSheetPF extends ItemSheet {
   async _onScriptCallDrop(event) {
     event.preventDefault();
 
-    const eventData = TextEditor.getDragEventData(event.originalEvent);
+    const eventData = CONFIG.ux.TextEditor.getDragEventData(event.originalEvent);
     if (!eventData) return;
 
     const { uuid, type } = eventData;
@@ -1877,7 +1881,7 @@ export class ItemSheetPF extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    const dropData = TextEditor.getDragEventData(event);
+    const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
     const { type, uuid } = dropData;
     if (!type) return; // Weird drop, just bail out on it
 
@@ -1981,22 +1985,25 @@ export class ItemSheetPF extends ItemSheet {
         if (!uuid) return;
         const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.includes(this.item.type));
         if (categories.length === 0) {
-          ui.notifications.warn(game.i18n.format("PF1.Warning.InvalidItemSheetDrop", { type }));
+          ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type } });
           return;
         }
 
         const { category, priority } = await foundry.applications.api.DialogV2.wait({
           window: { title: game.i18n.format("PF1.ScriptCalls.SelectCategory") },
           classes: ["pf1-v2", "script-category-select", "standard-form"],
-          content: await renderTemplate("systems/pf1/templates/apps/script-category-select.hbs", {
-            id: "add-macro-" + this.id,
-            categories,
-          }),
+          content: await foundry.applications.handlebars.renderTemplate(
+            "systems/pf1/templates/apps/script-category-select.hbs",
+            {
+              id: "add-macro-" + this.id,
+              categories,
+            }
+          ),
           buttons: [
             {
               label: "PF1.Confirm",
               callback: (event, button, dialog) => {
-                return new FormDataExtended(button.form).object;
+                return new foundry.applications.ux.FormDataExtended(button.form).object;
               },
             },
           ],
@@ -2019,7 +2026,7 @@ export class ItemSheetPF extends ItemSheet {
       }
 
       default:
-        ui.notifications.warn(game.i18n.format("PF1.Warning.InvalidItemSheetDrop", { type }));
+        ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type } });
         break;
     }
   }
@@ -2246,7 +2253,10 @@ export class ItemSheetPF extends ItemSheet {
         description: actionDescription,
         properties,
       };
-      let content = await renderTemplate("systems/pf1/templates/items/parts/item-action-summary.hbs", templateData);
+      let content = await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        templateData
+      );
       content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
 
       const div = $(content);
@@ -2373,7 +2383,10 @@ export class ItemSheetPF extends ItemSheet {
     if (!changeId) return;
 
     const content = document.createElement("div");
-    content.innerHTML = await renderTemplate("systems/pf1/templates/items/parts/item-change-tooltip.hbs", { changeId });
+    content.innerHTML = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
+      { changeId }
+    );
 
     content.querySelector(".duplicate").addEventListener("click", (ev) => this._onDuplicateChange(ev, el));
     content.querySelector(".delete").addEventListener("click", (ev) => this._onDeleteChange(ev, el));
@@ -2579,7 +2592,7 @@ export class ItemSheetPF extends ItemSheet {
     await item.createItemLink("children", newAttack);
 
     // Notify user
-    ui.notifications.info(game.i18n.format("PF1.NotificationCreatedAttack", { item: item.name }));
+    ui.notifications.info("PF1.NotificationCreatedAttack", { format: { item: item.name } });
   }
 
   async _createSpellbook(event) {

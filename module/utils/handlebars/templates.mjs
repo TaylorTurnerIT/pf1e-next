@@ -126,7 +126,7 @@ const templatePaths = /** @type {const} */ ([
  * @private
  * @returns {Promise<void>} - A Promise resolving once the templates are loaded.
  */
-export const preload = async () => void loadTemplates(templatePaths);
+export const preload = async () => void foundry.applications.handlebars.loadTemplates(templatePaths);
 
 /**
  * Synchronously render a cached Handlebars template using provided data.

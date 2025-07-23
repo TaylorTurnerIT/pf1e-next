@@ -328,7 +328,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {Event} event
    */
   _onChangeForm(options, event) {
-    const formData = foundry.utils.expandObject(new FormDataExtended(this.element).object);
+    const formData = foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(this.element).object);
 
     const name = event.target.name;
     const parts = name.split(".");
@@ -1034,8 +1034,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       value = Math.abs(value);
 
       if (this.isHealing)
-        ui.notifications.info(game.i18n.format("PF1.Application.Damage.ApplyHeal", { targets: targetCount }));
-      else ui.notifications.info(game.i18n.format("PF1.Application.Damage.ApplyDamage", { targets: targetCount }));
+        ui.notifications.info("PF1.Application.Damage.ApplyHeal", { format: { targets: targetCount } });
+      else ui.notifications.info("PF1.Application.Damage.ApplyDamage", { format: { targets: targetCount } });
     } catch (err) {
       ui.notifications.error(err.message, { console: false });
       throw err;

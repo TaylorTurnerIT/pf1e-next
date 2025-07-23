@@ -21,7 +21,7 @@ const withinRect = (point, rect) => {
  *
  * Replacement for `CONFIG.Canvas.layers.templates.layerClass`
  */
-export class TemplateLayerPF extends TemplateLayer {
+export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
   /**
    * Override to provide snapped drag for cone template direction.
    *
@@ -44,7 +44,7 @@ export class TemplateLayerPF extends TemplateLayer {
 
     // Compute the ray
     const { origin, destination, preview } = interaction;
-    const ray = new Ray(origin, destination);
+    const ray = new foundry.canvas.geometry.Ray(origin, destination);
     let distance;
 
     // Grid type
@@ -70,7 +70,7 @@ export class TemplateLayerPF extends TemplateLayer {
   }
 }
 
-export class MeasuredTemplatePF extends MeasuredTemplate {
+export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTemplate {
   /**
    * Calculates a set of x & y coordinates that the template actually should have based on type and origin
    *
@@ -257,7 +257,9 @@ export class MeasuredTemplatePF extends MeasuredTemplate {
     const maxDistance = Math.max(this.height, this.width) + gridSizePx + 1;
     // Get tokens within max potential distance from the template
     const relevantTokens = new Set(
-      canvas.tokens.placeables.filter((t) => new Ray(t.center, tCenter).distance - t.sizeErrorMargin <= maxDistance)
+      canvas.tokens.placeables.filter(
+        (t) => new foundry.canvas.geometry.Ray(t.center, tCenter).distance - t.sizeErrorMargin <= maxDistance
+      )
     );
 
     const results = new Set();
@@ -265,7 +267,7 @@ export class MeasuredTemplatePF extends MeasuredTemplate {
     const isLargeToken = (t) => t.document.width > 1 || t.document.height > 1;
 
     const withinCircle = (target) => {
-      const ray = new Ray(tCenter, target);
+      const ray = new foundry.canvas.geometry.Ray(tCenter, target);
       // Calculate ray length in relation to circle radius
       const raySceneLength = (ray.distance / gridSizePx) * gridSizeUnits;
       // Include this token if its center is within template radius
@@ -273,7 +275,7 @@ export class MeasuredTemplatePF extends MeasuredTemplate {
     };
 
     const withinCone = (target, minAngle, maxAngle) => {
-      const ray = new Ray(tCenter, target);
+      const ray = new foundry.canvas.geometry.Ray(tCenter, target);
       const rayAngle = Math.normalizeDegrees(Math.toDegrees(ray.angle));
       const rayWithinAngle = withinAngle(minAngle, maxAngle, rayAngle);
       // Calculate ray length in relation to circle radius

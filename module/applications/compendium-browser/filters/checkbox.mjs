@@ -274,7 +274,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
   _onCustomSearchFilter(event, html) {
     if (event) {
       event.preventDefault();
-      this._choiceQuery = SearchFilter.cleanQuery(event.target.value);
+      this._choiceQuery = foundry.applications.ux.SearchFilter.cleanQuery(event.target.value);
     }
 
     const matchingChoices = fuzzysort

@@ -115,7 +115,10 @@ export class RollPF extends Roll {
       return cur;
     }, []);
 
-    return renderTemplate("systems/pf1/templates/dice/tooltip.hbs", { parts, numericParts });
+    return foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dice/tooltip.hbs", {
+      parts,
+      numericParts,
+    });
   }
 
   /**
@@ -138,6 +141,6 @@ export class RollPF extends Roll {
       hasDetails: isPrivate ? false : true,
     };
 
-    return renderTemplate(template, templateData);
+    return foundry.applications.handlebars.renderTemplate(template, templateData);
   }
 }

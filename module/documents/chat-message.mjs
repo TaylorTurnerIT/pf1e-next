@@ -267,39 +267,6 @@ export class ChatMessagePF extends ChatMessage {
   }
 
   /**
-   * Chat message frame context data.
-   *
-   * @bug Happens too late for hooks
-   * @override
-   * @param {object} context
-   *
-   * Synced with Foundry v12.331 (replaced by {@link renderHTML} override in v13)
-   */
-  async getHTML(options) {
-    const html = await super.getHTML(options);
-    switch (this.type) {
-      case "check":
-        html[0].classList.add("basic-check", "pf1");
-        break;
-      case "item":
-        html[0].classList.add("item-card", "pf1");
-        break;
-      case "action":
-        html[0].classList.add("action-card", "pf1");
-        break;
-      default:
-        if (this.isRoll) html[0].classList.add("basic-roll", "pf1");
-        break;
-    }
-
-    if (Hooks.events.renderChatMessagePF?.length) {
-      Hooks.callAll("renderChatMessagePF", this, html[0]);
-    }
-
-    return html;
-  }
-
-  /**
    * Render card content
    *
    * @bug Happens too late for hooks
@@ -395,9 +362,7 @@ export class ChatMessagePF extends ChatMessage {
 /**
  * Hack for {@link ChatMessagePF#renderHTML} and {@link ChatMessage.getHTML} happening too soon or too late for modules getting the render hook.
  */
-Hooks.on("renderChatMessage", function messageHookPriorityHack(msg, html) {
-  if (html instanceof jQuery) html = html[0]; // v12 compatibility
-
+Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
   switch (this.type) {
     case "check":
       html.classList.add("basic-check", "pf1");

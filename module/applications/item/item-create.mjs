@@ -55,7 +55,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
   getDefaultName(form = true) {
     const formData =
-      form && this.form ? foundry.utils.expandObject(new FormDataExtended(this.form).object) : this.createData;
+      form && this.form
+        ? foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(this.form).object)
+        : this.createData;
 
     const type = formData.type;
     const subType = formData.system?.subType;
@@ -238,7 +240,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @param {Event} event
    */
   _onChangeForm(formConfig, event) {
-    this._updateCreationData(new FormDataExtended(event.currentTarget).object);
+    this._updateCreationData(new foundry.applications.ux.FormDataExtended(event.currentTarget).object);
 
     super._onChangeForm(formConfig, event);
 

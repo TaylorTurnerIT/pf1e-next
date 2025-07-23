@@ -28,7 +28,7 @@ export function DragDropApplicationMixin(BaseApplication) {
           dragover: this._onDragOver.bind(this),
           drop: this._onDrop.bind(this),
         };
-        return new DragDrop(d);
+        return new foundry.applications.ux.DragDrop.implementation(d);
       });
     }
 

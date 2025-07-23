@@ -29,13 +29,11 @@ function addCombatTrackerContextOptions(html, entries) {
     name: "PF1.DuplicateInitiative",
     icon: '<i class="fa-solid fa-dice-d20"></i>',
     callback: (li) => {
-      if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
       duplicateCombatantInitiativeDialog(li.dataset.combatantId);
     },
   });
 }
 
-Hooks.on("getCombatTrackerEntryContext", addCombatTrackerContextOptions); // v12
 Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions); // v13
 
 /**
@@ -204,18 +202,14 @@ export class CombatPF extends Combat {
           (name ? name + " – " : "") + game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative") }),
       },
       position: { width: 420 },
-      content: await renderTemplate(template, dialogData),
+      content: await foundry.applications.handlebars.renderTemplate(template, dialogData),
       buttons: [
         {
           action: "roll",
           default: true,
           icon: "fa-solid fa-dice-d20",
           label: game.i18n.localize("PF1.Roll"),
-          callback: (event, button, html) => {
-            if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
-            return new FormDataExtended(html.querySelector("form")).object;
-          },
+          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object,
         },
       ],
       close: () => null,

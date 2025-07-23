@@ -426,7 +426,7 @@ export const measureDistance = (
   );
 
   // TODO: Optionally adjust start and end point to closest grid
-  ray ??= new Ray(p0, p1);
+  ray ??= new foundry.canvas.geometry.Ray(p0, p1);
   const gs = canvas.dimensions.size,
     nx = Math.ceil(Math.abs(ray.dx / gs)),
     ny = Math.ceil(Math.abs(ray.dy / gs));
@@ -533,11 +533,6 @@ export async function openJournal(uuid, options = {}) {
         {
           pageId: journal.id,
           editable: false,
-          // @deprecated: v12 and prior
-          collapsed: true,
-          width: 600,
-          height: 700,
-          // v13
           expanded: false,
           position: {
             width: 600,
@@ -686,7 +681,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
  *
  * Exists because core devs refused to have it in Foundry itself: https://github.com/foundryvtt/foundryvtt/issues/10557
  *
- * {@inheritDoc TextEditor.enrichHTML}
+ * {@inheritDoc CONFIG.ux.TextEditor.enrichHTML}
  *
  * @experimental - This may be removed without warning.
  * @param {string} content HTML content in string format to be enriched.
@@ -696,13 +691,13 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
  * @param {boolean} [options.rolls=false] Roll inline rolls. If false, the roll formula is shown instead as if /r had been used.
  * @param {boolean} [options.documents] Parse content links
  * @returns {string} - Enriched HTML string
- * Synchronized with Foundry VTT v12.331 & v13.339
+ * Synchronized with Foundry VTT v13.339
  */
 export async function enrichHTMLUnrolled(
   content,
   { secrets, documents, links, embeds, rolls = false, rollData, relativeTo } = {}
 ) {
-  let pcontent = await TextEditor.enrichHTML(content, {
+  let pcontent = await CONFIG.ux.TextEditor.enrichHTML(content, {
     secrets,
     documents,
     links,
@@ -929,8 +924,8 @@ export async function renderApplications({ systemOnly = false, force } = {}) {
 export function refreshSheets({ reset = true, actor = true, item = true, action = true } = {}) {
   Object.values(ui.windows).forEach((app) => {
     if (
-      (actor && app instanceof ActorSheet) ||
-      (item && app instanceof ItemSheet) ||
+      (actor && app instanceof foundry.appv1.sheets.ActorSheet) ||
+      (item && app instanceof foundry.appv1.sheets.ItemSheet) ||
       (action && app instanceof pf1.applications.component.ItemActionSheet)
     ) {
       if (reset && app.object instanceof Document) app.object.reset();

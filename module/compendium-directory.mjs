@@ -22,24 +22,16 @@ function compendiumButtonClick(event) {
 /**
  * Render compendium browser buttons.
  *
- * @param {CompendiumDirectory} app
- * @param {HTMLElement|JQuery} html
+ * @param {foundry.applications.sidebar.tabs.CompendiumDirectory} app
+ * @param {HTMLElement} html
  * @param {object} options
  */
 Hooks.on("renderCompendiumDirectory", async (app, html) => {
-  if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
-
   if (html.querySelector("section.pf1.action-buttons")) return; // Avoid duplicating the buttons
 
-  let element;
-  if (game.release.generation >= 13) {
-    element = document.createElement("section");
-    html.append(element);
-  } else {
-    element = html.querySelector("footer.directory-footer");
-  }
+  const element = document.createElement("section");
   element.classList.add("pf1", "action-buttons");
-  if (game.release.generation >= 13) element.classList.add("v13");
+  html.append(element);
 
   for (const [category, info] of Object.entries(buttons)) {
     const button = document.createElement("button");
@@ -61,12 +53,10 @@ function toggleCompendiumVisibility(html, entries) {
       name: game.i18n.localize("PF1.CompendiumBrowser.HidePack"),
       icon: '<i class="fa-solid fa-low-vision"></i>',
       condition: (li) => {
-        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         return pack.config.pf1?.disabled !== true;
       },
       callback: (li) => {
-        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         pack.configure({ pf1: { disabled: true } });
       },
@@ -75,12 +65,10 @@ function toggleCompendiumVisibility(html, entries) {
       name: game.i18n.localize("PF1.CompendiumBrowser.ShowPack"),
       icon: '<i class="fa-solid fa-eye"></i>',
       condition: (li) => {
-        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         return pack.config.pf1?.disabled === true;
       },
       callback: (li) => {
-        if (li instanceof jQuery) li = li[0]; // v12/v13 cross-compatibility
         const pack = game.packs.get(li.dataset.pack);
         pack.configure({ pf1: { disabled: false } });
       },
@@ -89,12 +77,10 @@ function toggleCompendiumVisibility(html, entries) {
 }
 
 /**
- * @param {CompendiumDirectory} app
+ * @param {foundry.applications.sidebar.tabs.CompendiumDirectory} app
  * @param {HTMLElement} html
  */
 function displayCompendiumVisibility(app, html) {
-  if (html instanceof jQuery) html = html[0]; // v12/v13 cross-compatibility
-
   for (const li of html.querySelectorAll("li[data-pack]")) {
     const pack = game.packs.get(li.dataset.pack);
     const hidden = pack.config.pf1?.disabled === true;
@@ -109,6 +95,5 @@ function displayCompendiumVisibility(app, html) {
   }
 }
 
-Hooks.on("getCompendiumDirectoryEntryContext", toggleCompendiumVisibility); // v12
-Hooks.on("getCompendiumContextOptions", toggleCompendiumVisibility); // v13
+Hooks.on("getCompendiumContextOptions", toggleCompendiumVisibility);
 Hooks.on("renderCompendiumDirectory", displayCompendiumVisibility);

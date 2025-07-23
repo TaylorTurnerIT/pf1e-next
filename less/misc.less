@@ -150,7 +150,6 @@
   grid-template-columns: 1fr 1fr;
   grid-template-rows: min-content;
   gap: 3px;
-  padding: 0.5rem; // For v10 to have comparable styling to v11
 
   button {
     // Override Foundry's style
@@ -167,15 +166,14 @@
     grid-column: span 2;
   }
 
-  &.v13 {
-    button {
-      color: var(--color-text-primary);
+  // Fix styling on Foundry v13
+  button {
+    color: var(--color-text-primary);
 
-      border: 1px solid var(--button-border-color); // Undo .pf1 button styling making this look weird
+    border: 1px solid var(--button-border-color); // Undo .pf1 button styling making this look weird
 
-      &::after {
-        background: unset; // Weirdness in Foundry stylings
-      }
+    &::after {
+      background: unset; // Weirdness in Foundry stylings
     }
   }
 }

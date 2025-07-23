@@ -117,7 +117,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(
    * @protected
    */
   async _onDrop(event) {
-    const dragEventData = TextEditor.getDragEventData(event);
+    const dragEventData = CONFIG.ux.TextEditor.getDragEventData(event);
     const moveToBeforeId = event.target.closest("[data-index]").dataset.index;
 
     this.clearDragHighlights();

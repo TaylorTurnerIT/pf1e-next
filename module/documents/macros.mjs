@@ -70,7 +70,7 @@ export const createActionMacro = async (uuid, slot, _slot) => {
     action = fromUuidSync(uuid);
   }
 
-  if (!action) return void ui.notifications.error(game.i18n.format("PF1.Error.UUIDNotFound", { uuid }));
+  if (!action) return void ui.notifications.error("PF1.Error.UUIDNotFound", { format: { uuid } });
 
   /** @type {ItemPF} */
   const item = action.parent;

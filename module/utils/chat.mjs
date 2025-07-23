@@ -1,17 +1,25 @@
 /**
  * @param {ChatMessage} cm - Chat message instance
- * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {HTMLElement} html - HTML element
  */
-export function hideRollInfo(cm, jq) {
+export function hideRollInfo(cm, html) {
   const whisper = cm.whisper || [];
   const isBlind = whisper.length && cm.blind;
   const isVisible = whisper.length ? whisper.includes(game.user.id) || (cm.isAuthor && !isBlind) : true;
-  if (!isVisible) {
-    jq.find(".dice-formula").text("???");
-    jq.find(".dice-total").text("?");
-    jq.find(".dice").text("");
-    jq.find(".success").removeClass("success");
-    jq.find(".failure").removeClass("failure");
+  if (isVisible) return;
+
+  for (const el of html.querySelectorAll(".dice-formula")) {
+    el.textContent = "???";
+  }
+  for (const el of html.querySelectorAll(".dice-total")) {
+    el.textContent = "?";
+  }
+  for (const el of html.querySelectorAll(".dice")) {
+    el.textContent = "";
+  }
+  for (const el of html.querySelectorAll(".success,.failure")) {
+    el.classList.remove("success");
+    el.classList.remove("failure");
   }
 }
 
@@ -35,7 +43,10 @@ export function hideRollInfo(cm, jq) {
  */
 function getIdentifiedBlock(info) {
   const hasUniqueActionName = info.action?.name && info.item.name !== info.action?.name;
-  return renderTemplate("systems/pf1/templates/chat/parts/gm-description.hbs", { ...info, hasUniqueActionName });
+  return foundry.applications.handlebars.renderTemplate("systems/pf1/templates/chat/parts/gm-description.hbs", {
+    ...info,
+    hasUniqueActionName,
+  });
 }
 
 export async function addExtraGMInfo(cm, html) {
@@ -76,7 +87,7 @@ export function hideGMSensitiveInfo(cm, html) {
     let obj = fromUuidSync(uuid);
     // If token or token document, get actor for testing user permissions
     // TODO: This should no longer be necessary with Foundry v11, unlinked actors give actor directly.
-    if (obj instanceof Token || obj instanceof TokenDocument) obj = obj.actor;
+    if (obj instanceof foundry.canvas.placeables.Token || obj instanceof TokenDocument) obj = obj.actor;
 
     //  Show element again, since we have permission
     if (obj?.testUserPermission && obj.testUserPermission(game.user, "OBSERVER")) {
@@ -164,39 +175,41 @@ export function hideGMSensitiveInfo(cm, html) {
 
 /**
  * @param {ChatMessage} cm - Chat message instance
- * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {HTMLElement} html - JQuery instance
  */
-export function alterAmmoRecovery(cm, jq) {
+export function alterAmmoRecovery(cm, html) {
   const recoveryData = cm.getFlag("pf1", "ammoRecovery");
   if (!recoveryData) return;
 
-  jq.find(".chat-attack .ammo[data-ammo-id]").each((a, el) => {
-    const attackIndex = el.closest(".chat-attack").dataset.index;
-    const ammoId = el.dataset.ammoId;
-    const data = recoveryData[attackIndex]?.[ammoId];
-    if (!data) return;
-    const { recovered } = data;
-    $(el)
-      .find(".inline-action")
-      .each((i, ia) => {
-        // TODO: Disable button & track proper quantities
-        // TODO: Mark partial recovery
-        if (recovered === undefined) return;
-        else if (recovered > 0) ia.classList.add("recovered");
-        else ia.classList.add("recovery-failed");
-      });
-  });
+  for (const atkEl of html.querySelectorAll(".chat-attack")) {
+    const attackIndex = atkEl.dataset.index;
+    const atkData = recoveryData[attackIndex];
+    if (!atkData) continue;
+
+    for (const ammoEl of html.querySelectorAll(".chat-attack .ammo[data-ammo-id]")) {
+      const ammoId = ammoEl.dataset.ammoId;
+      const ammoData = atkData[ammoId];
+      if (!ammoData) continue;
+      const { recovered } = atkData;
+      if (recovered === undefined) continue;
+      // TODO: Disable button & track proper quantities
+      // TODO: Mark partial recovery
+
+      for (const actEl of ammoEl.querySelectorAll(".inline-action")) {
+        if (recovered > 0) actEl.classList.add("recovered");
+        else actEl.classList.add("recovery-failed");
+      }
+    }
+  }
 }
 
 /**
  * @param {ChatMessage} cm - Chat message instance
- * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {HTMLElement} html - HTML element
  */
-export function alterTargetDefense(cm, jq) {
+export function alterTargetDefense(cm, html) {
   const defenseData = cm.getFlag("pf1", "targetDefense");
   if (!defenseData) return;
-
-  const html = jq[0];
 
   for (const targetEl of html.querySelectorAll(".attack-targets .target[data-uuid]")) {
     const uuid = targetEl.dataset.uuid;
@@ -276,10 +289,10 @@ export function panToToken(token, duration = 250) {
 
 /**
  * @param {ChatMessage} cm - Chat message instance
- * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {HTMLElement} html - HTML element
  */
-export function addTargetCallbacks(cm, jq) {
-  const targetElems = jq[0].querySelectorAll(".attack-targets .target[data-uuid]");
+export function addTargetCallbacks(cm, html) {
+  const targetElems = html.querySelectorAll(".attack-targets .target[data-uuid]");
 
   const _mouseEnterCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverIn(event, { hoverOutOthers: false });
 
@@ -323,7 +336,7 @@ export function addTargetCallbacks(cm, jq) {
 
       const t = fromUuidSync(uuid);
       if (!t?.actor) return;
-      pf1.utils.chat.targetACClick(cm, jq, t.actor, event);
+      pf1.utils.chat.targetACClick(cm, html, t.actor, event);
     });
 
     elem.find(".saving-throws .click").on("click", (event) => {
@@ -331,18 +344,18 @@ export function addTargetCallbacks(cm, jq) {
 
       const t = fromUuidSync(uuid);
       if (!t?.actor) return;
-      pf1.utils.chat.targetSavingThrowClick(cm, jq, t, t.actor, event);
+      pf1.utils.chat.targetSavingThrowClick(cm, html, t, t.actor, event);
     });
   }
 }
 
 /**
  * @param {ChatMessage}  cm - Chat message instance
- * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {HTMLElement} html - HTML element
  * @param {Actor} actor - Actor instance
  * @param {Event} _event - Triggering event
  */
-export async function targetACClick(cm, jq, actor, _event) {
+export async function targetACClick(cm, html, actor, _event) {
   try {
     await actor.displayDefenseCard({ rollMode: "selfroll" });
   } catch (err) {
@@ -353,12 +366,12 @@ export async function targetACClick(cm, jq, actor, _event) {
 
 /**
  * @param {ChatMessage}  cm - Chat message instance
- * @param {JQuery<HTMLElement>} jq - JQuery instance
+ * @param {HTMLElement} html - JQuery instance
  * @param {Token} token - Target token
  * @param {Actor} actor - Actor instance
  * @param {Event} event - Triggering event
  */
-export async function targetSavingThrowClick(cm, jq, token, actor, event) {
+export async function targetSavingThrowClick(cm, html, token, actor, event) {
   const elem = event.currentTarget;
   const save = elem.dataset.save || elem.dataset.savingThrow;
   const dc = cm.system.save?.dc;
@@ -489,7 +502,7 @@ export async function onButton(cm, event) {
       // Find ammo item
       const ammoId = button.dataset.ammoId || button.closest(".ammo")?.dataset.ammoId;
       const ammoItem = item.actor.items.get(ammoId);
-      if (!ammoItem) return void ui.notifications.error(game.i18n.format("PF1.Error.ItemNotFound", { id: ammoId }));
+      if (!ammoItem) return void ui.notifications.error("PF1.Error.ItemNotFound", { format: { id: ammoId } });
       if (ammoItem.getFlag("pf1", "abundant")) return; // Abundant is unrecoverable
 
       const ammoQuantity = button.dataset.ammoQuantity || button.closest(".ammo")?.dataset.ammoQuantity || 1;
@@ -527,7 +540,7 @@ export async function onButton(cm, event) {
 
       await Promise.all(promises);
 
-      ui.notifications.info(game.i18n.format("PF1.RecoveredAmmo", { count: recovered }));
+      ui.notifications.info("PF1.RecoveredAmmo", { format: { count: recovered } });
 
       return true;
     }

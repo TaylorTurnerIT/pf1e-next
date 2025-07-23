@@ -1229,7 +1229,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     const rolls = cardData.hp?.roll ? [cardData.hp.roll] : [];
 
     const messageData = {
-      content: await renderTemplate("systems/pf1/templates/chat/level-up.hbs", templateData),
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/chat/level-up.hbs",
+        templateData
+      ),
       style: CONST.CHAT_MESSAGE_STYLES.OOC,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.#token }),
       rolls,

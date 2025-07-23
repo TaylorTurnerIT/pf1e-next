@@ -142,7 +142,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
    */
   async _onDrop(event) {
     event.preventDefault();
-    const data = TextEditor.getDragEventData(event);
+    const data = CONFIG.ux.TextEditor.getDragEventData(event);
 
     if (data.type !== "Actor") return;
 
@@ -257,7 +257,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
 
     await Actor.implementation.updateDocuments(updates);
 
-    ui.notifications.info(game.i18n.format("PF1.Application.XPDistributor.Result", { xp: value }), { console: false });
+    ui.notifications.success("PF1.Application.XPDistributor.Result", { format: { xp: value }, console: false });
   }
 
   /* -------------------------------------------- */

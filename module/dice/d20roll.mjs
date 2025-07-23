@@ -360,24 +360,24 @@ export class D20RollPF extends RollPF {
       window: { title, icon: "fa-solid fa-dice-d20" },
       position: { width: 420 },
       classes: ["pf1-v2", "roll-prompt"],
-      content: await renderTemplate(template, templateData),
+      content: await foundry.applications.handlebars.renderTemplate(template, templateData),
       buttons: [
         {
           action: "normal",
           default: true,
           icon: "fa-solid fa-dice-d20",
           label: game.i18n.localize("PF1.Normal"),
-          callback: (event, button, html) => this._onDialogSubmit(html, null),
+          callback: (event, button, app) => this._onDialogSubmit(app, button, null),
         },
         {
           action: "take10",
           label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TEN }),
-          callback: (event, button, html) => this._onDialogSubmit(html, this.constructor.STATIC_ROLL.TEN),
+          callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TEN),
         },
         {
           action: "take20",
           label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TWENTY }),
-          callback: (event, button, html) => this._onDialogSubmit(html, this.constructor.STATIC_ROLL.TWENTY),
+          callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TWENTY),
         },
       ],
       close: () => null,
@@ -401,22 +401,22 @@ export class D20RollPF extends RollPF {
    * @returns {object} - Expanded form data
    */
   _getFormData(html) {
-    return foundry.utils.expandObject(new FormDataExtended(html).object);
+    return foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(html).object);
   }
 
   /**
    * A callback applying the user's input from the dialog to the roll and its options.
    *
    * @protected
-   * @param {HTMLElement} html - The dialog's submitted HTML
+   * @param {HTMLElement} button - Button
+   * @param {foundry.applications.api.DialogV2} app
    * @param {number | null} [staticRoll] - A static roll result to use instead of rolling the dice
    * @returns {D20RollPF} This roll
    */
-  _onDialogSubmit(html, staticRoll) {
-    if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
-    const form = html.querySelector("form");
+  _onDialogSubmit(app, button, staticRoll) {
+    const form = button?.form;
     if (!form) return this;
+
     const formData = this._getFormData(form);
 
     if (formData.bonus) this.options.bonus = formData.bonus;
@@ -508,7 +508,7 @@ export class D20RollPF extends RollPF {
       journal: this.options.journal, // TODO: If Foundry ever gives access to message itself, use the journal in that instead
     };
 
-    return renderTemplate(template, templateData);
+    return foundry.applications.handlebars.renderTemplate(template, templateData);
   }
 
   /**

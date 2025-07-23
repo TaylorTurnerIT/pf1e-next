@@ -153,7 +153,7 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     // For Macros
     if (this.type === "macro") {
       const macro = await fromUuid(this.value);
-      if (!macro) return void ui.notifications.error(game.i18n.format("PF1.Error.NoMacroID", { id: this.value }));
+      if (!macro) return void ui.notifications.error("PF1.Error.NoMacroID", { format: { id: this.value } });
 
       macro.sheet.render(true, { focus: true, editable });
     }

@@ -264,7 +264,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
    * @returns {Promise<string>} The rendered HTML
    */
   static async _renderEntries(entries) {
-    return renderTemplate(this.ENTRY_TEMPLATE, { entries });
+    return foundry.applications.handlebars.renderTemplate(this.ENTRY_TEMPLATE, { entries });
   }
 
   /** @inheritDoc */
@@ -573,8 +573,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       this._onCustomSearchFilter(event);
     });
 
-    // v13 and later following needs to be `new CONFIG.ux.ContextMenu()`; unsupported by v12
-    new ContextMenu(html, ".directory-item", this._getEntryContextOptions(), {
+    new CONFIG.ux.ContextMenu(html, ".directory-item", this._getEntryContextOptions(), {
       jQuery: false, // Defaults to true on v13 still
       fixed: true,
     });
@@ -658,7 +657,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
           const uuid = li.dataset.uuid;
           game.clipboard.copyPlainText(uuid);
           const label = game.i18n.localize(getDocumentClass(this.constructor.documentName).metadata.label);
-          ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "uuid", id: uuid }));
+          ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type: "uuid", id: uuid } });
         },
       },
     ];
@@ -768,7 +767,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
    * @param {HTMLElement} html
    */
   _initDragDrop(html) {
-    this._dragDrop = new DragDrop({
+    this._dragDrop = new foundry.applications.ux.DragDrop.implementation({
       dragSelector: ".draggable",
       dropSelector: null,
       callbacks: {

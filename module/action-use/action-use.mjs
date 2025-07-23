@@ -109,18 +109,18 @@ export class ActionUse {
    */
   checkRequirements() {
     if (this.action.isCombatManeuver && this.actor.system.config?.noManeuvers) {
-      ui.notifications.warn(game.i18n.format("PF1.Error.DisallowedActionType", { name: actor.name }));
+      ui.notifications.warn("PF1.Error.DisallowedActionType", { format: { name: actor.name } });
       return ERR_REQUIREMENT.DISALLOWED_ACTION_TYPE;
     }
 
     const actor = this.item.actor;
     if (actor && !actor.isOwner) {
-      ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: actor.name }));
+      ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
       return ERR_REQUIREMENT.NO_ACTOR_PERM;
     }
 
     if (this.item.type === "feat" && this.item.system.disabled) {
-      ui.notifications.warn(game.i18n.localize("PF1.Error.FeatDisabled"));
+      ui.notifications.warn("PF1.Error.FeatDisabled", { localize: true });
       return ERR_REQUIREMENT.DISABLED;
     }
 
@@ -130,17 +130,15 @@ export class ActionUse {
     if (this.item.isPhysical) {
       const itemQuantity = this.item.system.quantity || 0;
       if (itemQuantity <= 0) {
-        ui.notifications.warn(game.i18n.localize("PF1.Error.NoQuantity"));
+        ui.notifications.warn("PF1.Error.NoQuantity", { localize: true });
         return ERR_REQUIREMENT.INSUFFICIENT_QUANTITY;
       }
     }
 
     if (this.action.isSelfCharged && this.action.uses.self?.value < 1) {
-      ui.notifications.warn(
-        game.i18n.format("PF1.Error.InsufficientCharges", {
-          name: `${this.item.name}: ${this.action.name}`,
-        })
-      );
+      ui.notifications.warn("PF1.Error.InsufficientCharges", {
+        format: { name: `${this.item.name}: ${this.action.name}` },
+      });
       return ERR_REQUIREMENT.INSUFFICIENT_CHARGES;
     }
 
@@ -625,9 +623,9 @@ export class ActionUse {
       if (cost > uses) {
         // Only spells have variable max uses
         if (isSpell && this.item.maxCharges <= 0) {
-          ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientPreparation", { name: this.item.name }));
+          ui.notifications.warn("PF1.Error.InsufficientPreparation", { format: { name: this.item.name } });
         } else {
-          ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientCharges", { name: this.item.name }));
+          ui.notifications.warn("PF1.Error.InsufficientCharges", { format: { name: this.item.name } });
         }
         return ERR_REQUIREMENT.INSUFFICIENT_CHARGES;
       }
@@ -1242,18 +1240,21 @@ export class ActionUse {
   async enrichNotes(notes, title, css) {
     if (notes.length === 0) return;
 
-    const content = await renderTemplate("systems/pf1/templates/chat/parts/item-notes.hbs", {
-      notes,
-      css,
-      header: game.i18n.localize(title),
-    });
+    const content = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/chat/parts/item-notes.hbs",
+      {
+        notes,
+        css,
+        header: game.i18n.localize(title),
+      }
+    );
 
     const enrichOptions = {
       rollData: this.shared.rollData,
       relativeTo: this.actor,
     };
 
-    return TextEditor.enrichHTML(content, enrichOptions);
+    return CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
   }
 
   /**
@@ -1533,16 +1534,19 @@ export class ActionUse {
       relativeTo: this.actor,
     };
 
-    const content = await renderTemplate(this.shared.chatTemplate, this.shared.templateData);
-    this.shared.chatData.content = await TextEditor.enrichHTML(content, enrichOptions);
+    const content = await foundry.applications.handlebars.renderTemplate(
+      this.shared.chatTemplate,
+      this.shared.templateData
+    );
+    this.shared.chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // TODO: Enrich only on render
     const metadata = this.shared.chatData.system;
     if (metadata.item?.description) {
-      metadata.item.description = await TextEditor.enrichHTML(metadata.item.description, enrichOptions);
+      metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
     }
     if (metadata.action?.description) {
-      metadata.action.description = await TextEditor.enrichHTML(metadata.action.description, enrichOptions);
+      metadata.action.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.action.description, enrichOptions);
     }
 
     // Apply roll mode

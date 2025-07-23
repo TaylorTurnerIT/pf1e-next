@@ -235,11 +235,11 @@ export const sortArrayByName = (inputArr) => {
 };
 
 /**
- * Variant of TextEditor._createInlineRoll for creating unrolled inline rolls.
+ * Variant of CONFIG.ux.TextEditor._createInlineRoll for creating unrolled inline rolls.
  *
  * Synchronized with Foundry VTT v12.331
  *
- * {@inheritDoc TextEditor._createInlineRoll}
+ * {@inheritDoc CONFIG.ux.TextEditor._createInlineRoll}
  *
  * @internal
  * @experimental
@@ -250,7 +250,7 @@ export const sortArrayByName = (inputArr) => {
 export function createInlineFormula(match, rollData, _options) {
   let [command, formula, closing, label] = match.slice(1, 5);
 
-  if (command) return TextEditor._createInlineRoll(match, rollData);
+  if (command) return CONFIG.ux.TextEditor._createInlineRoll(match, rollData);
 
   // Handle the possibility of the roll formula ending with a closing bracket
   if (closing.length === 3) formula += "]";

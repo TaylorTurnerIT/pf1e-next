@@ -497,7 +497,7 @@ export class AttackDialog extends Application {
   resolveAttack(event, fullAttack = true) {
     event.preventDefault();
 
-    const form = new FormDataExtended(this.element.find("form")[0]).object;
+    const form = new foundry.applications.ux.FormDataExtended(this.element.find("form")[0]).object;
     form.fullAttack = fullAttack;
 
     this.resolve(form);

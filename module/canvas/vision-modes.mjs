@@ -6,10 +6,10 @@
  * @remarks
  * Compared to example implementation, this does not turn dim light into bright.
  *
- * @type {VisionMode}
+ * @type {foundry.canvas.perception.VisionMode}
  */
 export const darkvision = (() => {
   const data = CONFIG.Canvas.visionModes.darkvision.toObject();
-  delete data.lighting.levels[VisionMode.LIGHTING_LEVELS.DIM];
-  return new VisionMode(data);
+  delete data.lighting.levels[foundry.canvas.perception.VisionMode.LIGHTING_LEVELS.DIM];
+  return new foundry.canvas.perception.VisionMode(data);
 })();

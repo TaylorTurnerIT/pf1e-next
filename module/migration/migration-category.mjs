@@ -151,7 +151,7 @@ export class MigrationCategory {
 
     if (current instanceof ChatMessage) return `${current.timestamp} [${current.id}]`;
     if (current instanceof foundry.abstract.Document) return current.name;
-    if (current instanceof CompendiumCollection) {
+    if (current instanceof foundry.documents.collections.CompendiumCollection) {
       if (game.i18n.has(current.metadata.label)) return game.i18n.localize(current.metadata.label);
       return current.metadata.label;
     }

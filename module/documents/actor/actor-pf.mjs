@@ -2882,7 +2882,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollSkill(skillId, options = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
     const skillIdParts = skillId.split(".");
@@ -2995,7 +2995,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollBAB(options = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
     const token = options.token ?? this.token;
@@ -3034,7 +3034,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollAttack({ maneuver = false, ranged = false, ability = null, ...options } = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
     if (maneuver && this.system.config?.noManeuvers) throw new Error("Manuevers are disabled for this actor.");
@@ -3362,7 +3362,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollSavingThrow(savingThrowId, options = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
     // Add contextual notes
@@ -3449,7 +3449,7 @@ export class ActorPF extends ActorBasePF {
    */
   async rollAbilityTest(abilityId, options = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
     // Add contextual notes
@@ -3540,7 +3540,7 @@ export class ActorPF extends ActorBasePF {
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
     const rollData = this.getRollData();
 
@@ -3652,7 +3652,10 @@ export class ActorPF extends ActorBasePF {
     rollMode ||= game.settings.get("core", "rollMode");
 
     const chatData = {
-      content: await renderTemplate("systems/pf1/templates/chat/defenses.hbs", templateData),
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/chat/defenses.hbs",
+        templateData
+      ),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       rollMode,
       system: {
@@ -3962,7 +3965,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     if (!this.isOwner) {
-      ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
       return false;
     }
 
@@ -5263,7 +5266,7 @@ export class ActorPF extends ActorBasePF {
 
     if (verbose) {
       const message = restoreDailyUses ? "PF1.FullRestMessage" : "PF1.RestMessage";
-      ui.notifications.info(game.i18n.format(message, { name: this.token?.name ?? this.name, hours }));
+      ui.notifications.info(message, { format: { name: this.token?.name ?? this.name, hours } });
     }
 
     return { options, updateData, itemUpdates };

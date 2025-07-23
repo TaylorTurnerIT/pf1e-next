@@ -87,7 +87,10 @@ export async function getNumber({
   dialog: dialogOptions = {},
 } = {}) {
   const templateData = { value: initial, min, max, step, placeholder, label, hint };
-  const content = await renderTemplate("systems/pf1/templates/apps/get-number.hbs", templateData);
+  const content = await foundry.applications.handlebars.renderTemplate(
+    "systems/pf1/templates/apps/get-number.hbs",
+    templateData
+  );
 
   const options = {
     window: { title: title || game.i18n.localize("PF1.Application.GetNumber.Title") },
@@ -102,20 +105,15 @@ export async function getNumber({
         label: "PF1.Application.GetNumber.Confirm",
         action: "confirm",
         default: true,
-        callback: (event, target, html) => {
-          if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
-          return html.querySelector("form input[name='number']").valueAsNumber;
-        },
+        callback: (event, button) => button.form.querySelector("input[name='number']").valueAsNumber,
       },
     ],
-    render: (event, html) => {
-      if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
+    render: (event, app) => {
       // Select contents of the number input
-      html.querySelector("form input[name='number']").select();
+      // BUG: Does autofocus not work?
+      app.element.querySelector("form input[name='number']").select();
 
-      renderCallback?.(event, html);
+      renderCallback?.(event, app);
     },
     close: () => NaN,
   };

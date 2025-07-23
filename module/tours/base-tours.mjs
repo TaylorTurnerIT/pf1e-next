@@ -1,4 +1,4 @@
-export class PF1Tour extends Tour {
+export class PF1Tour extends foundry.nue.Tour {
   /**
    * {@link Application}s that are currently open.
    *

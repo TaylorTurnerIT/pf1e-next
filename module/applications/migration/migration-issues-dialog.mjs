@@ -1,3 +1,5 @@
+/* global Dialog */
+// TODO: Convert to DialogV2
 export class MigrationIssuesDialog extends Dialog {
   /**
    * Present simple dialog with issues within a migration category.
@@ -12,7 +14,10 @@ export class MigrationIssuesDialog extends Dialog {
 
     return this.prompt({
       title: game.i18n.localize("PF1.Migration.Dialog.Issues") + " – " + category.label,
-      content: await renderTemplate("systems/pf1/templates/apps/migration-issues.hbs", templateData),
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/apps/migration-issues.hbs",
+        templateData
+      ),
       rejectClose: false,
       options: {
         classes: [...Dialog.defaultOptions.classes, "pf1", "migration-issues"],
@@ -36,7 +41,7 @@ export class MigrationIssuesDialog extends Dialog {
       const { id, uuid } = el.dataset;
       game.clipboard.copyPlainText(uuid || id);
       const type = uuid ? "UUID" : "ID";
-      ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label: "", type, id: uuid || id }));
+      ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label: "", type, id: uuid || id } });
     });
   }
 }

@@ -1517,7 +1517,7 @@ export class ItemPF extends ItemBasePF {
   async displayCard(altChatData = {}, { token } = {}) {
     const actor = this.actor;
     if (actor && !actor.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: actor.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
     }
 
     // Basic template rendering data
@@ -1560,7 +1560,10 @@ export class ItemPF extends ItemBasePF {
       system.item.name = this._source.name;
       // TODO: Remove storage of description?
       // It should not be relevant after the item is deleted and the description can be fetched from the item.
-      system.item.description = await TextEditor.enrichHTML(itemChatData.identifiedDescription, enrichOptions);
+      system.item.description = await CONFIG.ux.TextEditor.enrichHTML(
+        itemChatData.identifiedDescription,
+        enrichOptions
+      );
     }
 
     if (itemChatData.properties) {
@@ -1608,8 +1611,8 @@ export class ItemPF extends ItemBasePF {
     if (Hooks.call("pf1DisplayCard", this, { template, templateData, chatData }) === false) return;
 
     // Create the chat message
-    const content = await renderTemplate(template, templateData);
-    chatData.content = await TextEditor.enrichHTML(content, enrichOptions);
+    const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
+    chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // Apply roll mode
     chatData.rollMode ??= game.settings.get("core", "rollMode");
@@ -1870,7 +1873,7 @@ export class ItemPF extends ItemBasePF {
           if (this.isSingleUse) {
             return void ui.notifications.warn(game.i18n.localize("PF1.Error.NoQuantity"));
           }
-          return void ui.notifications.warn(game.i18n.format("PF1.Error.InsufficientCharges", { name: this.name }));
+          return void ui.notifications.warn("PF1.Error.InsufficientCharges", { format: { name: this.name } });
         }
 
         await this.addCharges(-chargeCost);
@@ -2745,10 +2748,13 @@ export class ItemPF extends ItemBasePF {
   /**
    * Copy from {@link foundry.documents.JournalEntryPage#_embedTextPage}
    *
+   * @param config
+   * @param options
    * @see {@link foundry.documents.JournalEntryPage#_embedTextPage}
    */
   async _embedDescription(config, options = {}) {
     options = { ...options, relativeTo: this };
+
     const {
       secrets = options.secrets ?? this.isOwner,
       documents = options.documents,
@@ -2756,11 +2762,13 @@ export class ItemPF extends ItemBasePF {
       rolls = options.rolls,
       embeds = options.embeds,
     } = config;
+
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
-    const content = await this.getDescription({ header: false, identified: !this.showUnidentifiedData });
     const template = document.createElement("template");
-    template.innerHTML = await TextEditor.enrichHTML(content, options);
+    const content = await this.getDescription({ header: false, identified: !this.showUnidentifiedData });
+    template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
+
     return template.content;
   }
 }

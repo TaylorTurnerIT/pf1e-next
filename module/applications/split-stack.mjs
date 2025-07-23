@@ -32,7 +32,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
     initial = Math.clamp(initial || 0, 1, total);
     const max = total - 1;
 
-    const content = await renderTemplate("systems/pf1/templates/apps/split-stack.hbs", {
+    const content = await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/apps/split-stack.hbs", {
       initial,
       keep: total - initial,
       max,
@@ -48,10 +48,8 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           label: game.i18n.localize("PF1.Split"),
           action: "split",
           default: true,
-          callback: (event, target, html) => {
-            if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
-            const splitValue = Math.clamp(html.querySelector("form input.split").valueAsNumber, 1, max);
+          callback: (event, target) => {
+            const splitValue = Math.clamp(target.form.querySelector("input.split").valueAsNumber, 1, max);
             if (Number.isNumeric(splitValue)) {
               return [Math.max(1, total - splitValue), splitValue];
             }
@@ -59,10 +57,8 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           },
         },
       ],
-      render: (event, html) => {
-        if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
-        html = html.querySelector(".dialog-content");
+      render: (event, app) => {
+        const html = app.element.querySelector(".dialog-content");
         const slider = html.querySelector("input.slider");
         const oldStack = html.querySelector("input.left");
         const newStack = html.querySelector("input.split");

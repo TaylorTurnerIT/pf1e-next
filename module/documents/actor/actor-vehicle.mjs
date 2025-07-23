@@ -417,7 +417,7 @@ export class ActorVehiclePF extends ActorPF {
    */
   async rollSavingThrow(savingThrowId, options = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
     // Add contextual notes
@@ -497,7 +497,7 @@ export class ActorVehiclePF extends ActorPF {
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
     if (!this.isOwner) {
-      return void ui.notifications.warn(game.i18n.format("PF1.Error.NoActorPermissionAlt", { name: this.name }));
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
     const rollData = this.getRollData();
 
@@ -551,7 +551,10 @@ export class ActorVehiclePF extends ActorPF {
     rollMode ||= game.settings.get("core", "rollMode");
 
     const chatData = {
-      content: await renderTemplate("systems/pf1/templates/chat/defenses-vehicle.hbs", templateData),
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/chat/defenses-vehicle.hbs",
+        templateData
+      ),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
       rollMode,
       system: {

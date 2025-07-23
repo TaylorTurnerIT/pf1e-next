@@ -1,9 +1,90 @@
 /**
+ * Golarian Calendar
+ */
+export class GolarianCalendarData extends foundry.data.CalendarData {
+  /**
+   * Earth year offset
+   */
+  static YEAR_OFFSET = 2700;
+
+  /**
+   * Set world time based on Earth time
+   *
+   * @example
+   * Set current date
+   * ```js
+   * const d = new Date();
+   * const day = d.getDate();
+   * const year = d.getFullYear();
+   * const month = d.getMonth();
+   * game.time.calendar.set({ day, year, month, hour:12, minute:0, second:0 });
+   * ```
+   *
+   * @experimental
+   * @param {object} components - Components as accepted by `game.time.set()`
+   * @returns {Promise<*>} - Result from `game.time.set(...)`
+   */
+  async setEarthTime(components = {}) {
+    if ("year" in components) components.year += this.constructor.YEAR_OFFSET;
+    return game.time.set(components);
+  }
+
+  /**
+   * Synchronizes world time with canonical time in terms of Earth-Golarion equivalency.
+   *
+   * Hours, minutes and seconds are preserved from current world time unless explicitly given.
+   *
+   * @param {object} [options] - Additional options
+   * @param {number} [options.hour] - Exact hours
+   * @param {number} [options.minute] - Exact minutes
+   * @param {number} [options.second] - Exact seconds
+   * @experimental
+   * @returns {Promise<*>} - Result from `game.time.set(...)`
+   */
+  async setCanonical({ hour, minute, second } = {}) {
+    // Preserve part of old time if undefined
+    const oldtime = game.time.components;
+    hour ??= oldtime.hour;
+    minute ??= oldtime.minute;
+    second ??= oldtime.second;
+
+    // Determine new world time in format Foundry expects
+    const d = new Date();
+    const year = d.getFullYear();
+    const gregorian = game.time.earthCalendar;
+    const isLeapYear = gregorian.isLeapYear(year);
+    const month = d.getMonth();
+    // Foundry tracks days from start of year, months are untracked in data form
+    let day = d.getDate(); // Day of current month
+    const months = gregorian.months.values;
+    for (let i = 0; i < month; i++) {
+      if (isLeapYear) day += months[i].leapDays ?? months[i].days;
+      else day += months[i].days;
+    }
+
+    return this.setEarthTime({ day, year, hour, minute, second });
+  }
+
+  /**
+   * @param options
+   * @deprecated
+   */
+  async syncCanonical(options) {
+    foundry.utils.logCompatibilityWarning(
+      "GolarianCalendarData#syncCanonical() is deprecated in favor of setCanonical()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.setCanonical(options);
+  }
+}
+
+/**
  * `init` hook handler.
  */
 export function register() {
-  if (game.release.generation < 13) return;
-
   // Golarian calendar is largely identical to Gregorian calendar
   // Source: https://paizo.com/community/blog/v5748dyo5la5m?Time-on-GolarionDays-of-the-Week
   const gregorian = CONFIG.time.earthCalendarConfig;
@@ -23,72 +104,6 @@ export function register() {
     name: `PF1.Calendar.Months.${month.ordinal}.Name`,
     abbreviation: undefined, // `PF1.Calendar.Months.${i}.Abbr`, // No official abbreviations
   }));
-
-  // Defined inline to support v12
-  class GolarianCalendarData extends foundry.data.CalendarData {
-    /**
-     * Earth year offset
-     */
-    static YEAR_OFFSET = 2700;
-
-    /**
-     * Set world time based on Earth time
-     *
-     * @example
-     * Set current date
-     * ```js
-     * const d = new Date();
-     * const day = d.getDate();
-     * const year = d.getFullYear();
-     * const month = d.getMonth();
-     * game.time.calendar.set({ day, year, month, hour:12, minute:0, second:0 });
-     * ```
-     *
-     * @experimental
-     * @param {object} components - Components as accepted by `game.time.set()`
-     * @returns {Promise<*>} - Result from `game.time.set(...)`
-     */
-    async setEarthTime(components = {}) {
-      if ("year" in components) components.year += this.constructor.YEAR_OFFSET;
-      return game.time.set(components);
-    }
-
-    /**
-     * Synchronizes world time with canonical time in terms of Earth-Golarion equivalency.
-     *
-     * Hours, minutes and seconds are preserved from current world time unless explicitly given.
-     *
-     * @param {object} [options] - Additional options
-     * @param {number} [options.hour] - Exact hours
-     * @param {number} [options.minute] - Exact minutes
-     * @param {number} [options.second] - Exact seconds
-     * @experimental
-     * @returns {Promise<*>} - Result from `game.time.set(...)`
-     */
-    async syncCanonical({ hour, minute, second } = {}) {
-      // Preserve part of old time if undefined
-      const oldtime = game.time.components;
-      hour ??= oldtime.hour;
-      minute ??= oldtime.minute;
-      second ??= oldtime.second;
-
-      // Determine new world time in format Foundry expects
-      const d = new Date();
-      const year = d.getFullYear();
-      const gregorian = game.time.earthCalendar;
-      const isLeapYear = gregorian.isLeapYear(year);
-      const month = d.getMonth();
-      // Foundry tracks days from start of year, months are untracked in data form
-      let day = d.getDate(); // Day of current month
-      const months = gregorian.months.values;
-      for (let i = 0; i < month; i++) {
-        if (isLeapYear) day += months[i].leapDays ?? months[i].days;
-        else day += months[i].days;
-      }
-
-      return this.setEarthTime({ day, year, hour, minute, second });
-    }
-  }
 
   CONFIG.time.golarianCalendarConfig = calendar;
   CONFIG.time.golarianCalendarClass = GolarianCalendarData;

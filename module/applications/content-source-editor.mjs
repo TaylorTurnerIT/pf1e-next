@@ -166,7 +166,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(NoAutocomple
    */
   async _onRender(context, options) {
     await super._onRender(context, options);
-    new DragDrop.implementation({
+    new foundry.applications.ux.DragDrop.implementation({
       dragSelector: ".draggable",
       permissions: {
         dragstart: this._canDragStart.bind(this),
@@ -234,7 +234,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(NoAutocomple
    * @param {DragEvent} event
    */
   async _onDrop(event) {
-    const dropData = TextEditor.getDragEventData(event);
+    const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
 
     switch (dropData.type) {
       case "pf1ContentSourceEntry":

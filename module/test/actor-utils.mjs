@@ -74,7 +74,7 @@ export const unitTest_renderActorSheet = (shared, context, options = { altName: 
     });
 
     it("sheet should be an ActorSheet", function () {
-      expect(sheet instanceof ActorSheet).to.be.true;
+      expect(sheet instanceof foundry.appv1.sheets.ActorSheet).to.be.true;
     });
 
     it("sheet should render", async function () {

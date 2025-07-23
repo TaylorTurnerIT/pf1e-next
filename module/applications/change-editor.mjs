@@ -369,7 +369,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
     const type = event.button === 2 ? "id" : "uuid";
     const label = game.i18n.localize("PF1.Change");
     game.clipboard.copyPlainText(id);
-    ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type, id }));
+    ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }
 
   /* -------------------------------------------- */

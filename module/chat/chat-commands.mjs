@@ -27,20 +27,23 @@ export async function command(command, message, comment, options) {
         const roll = await new Roll(message, rollData).evaluate();
 
         const isHealing = /^H/i.test(command);
-        const content = await renderTemplate("systems/pf1/templates/chat/simple-damage.hbs", {
-          actor,
-          token,
-          isHealing,
-          css: isHealing ? "heal" : "damage",
-          value: {
-            total: roll.total * (isHealing ? -1 : 1),
-            half: Math.floor(roll.total / 2) * (isHealing ? -1 : 1),
-          },
-          roll,
-          total: roll.total,
-          details: await roll.getTooltip(),
-          hasDetails: roll.terms.length > 1 || !roll.isDeterministic,
-        });
+        const content = await foundry.applications.handlebars.renderTemplate(
+          "systems/pf1/templates/chat/simple-damage.hbs",
+          {
+            actor,
+            token,
+            isHealing,
+            css: isHealing ? "heal" : "damage",
+            value: {
+              total: roll.total * (isHealing ? -1 : 1),
+              half: Math.floor(roll.total / 2) * (isHealing ? -1 : 1),
+            },
+            roll,
+            total: roll.total,
+            details: await roll.getTooltip(),
+            hasDetails: roll.terms.length > 1 || !roll.isDeterministic,
+          }
+        );
 
         const chatOptions = {
           // TODO: Apply custom message type

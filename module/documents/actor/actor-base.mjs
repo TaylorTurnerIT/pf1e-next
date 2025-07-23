@@ -136,7 +136,7 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Temporary solution until Foundry v12 where visibility of AE no longer controls if it's temporary.
+   * Temporary solution until Foundry disconnects visibility of AE controlling if it's temporary.
    *
    * @internal
    * @returns {ActiveEffectPF[]}
@@ -163,7 +163,7 @@ export class ActorBasePF extends Actor {
    * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
    * @returns {Promise<ActiveEffect|boolean|undefined>}
    *
-   * Synced with Foundry v12.331 & v13.342
+   * Synced with Foundry v13.342
    */
   async toggleStatusEffect(statusId, { active, overlay = false, interaction } = {}) {
     // Copy of Foundry identification of static ID

@@ -38,8 +38,6 @@ import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
 import * as calendar from "./module/calendar.mjs";
 
-import { registerTokenRuler } from "./module/canvas/token-ruler.mjs";
-
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
   actionUse,
@@ -209,8 +207,10 @@ Hooks.once("init", function () {
   // Register helpers
   utils.handlebars.helpers.register();
 
+  const { Items, Actors } = foundry.documents.collections;
+
   // Register sheet application classes
-  Actors.unregisterSheet("core", ActorSheet);
+  Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
   Actors.registerSheet("pf1", applications.actor.ActorSheetPFCharacter, {
     label: "PF1.Sheet.PC",
     types: ["character"],
@@ -246,7 +246,8 @@ Hooks.once("init", function () {
     types: ["vehicle"],
     makeDefault: true,
   });
-  Items.unregisterSheet("core", ItemSheet);
+
+  Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
   Items.registerSheet("pf1", applications.item.ItemSheetPF, {
     label: "PF1.Sheet.Item",
     types: ["class", "feat", "spell", "consumable", "equipment", "loot", "weapon", "buff", "attack", "race", "implant"],
@@ -258,20 +259,23 @@ Hooks.once("init", function () {
     makeDefault: true,
   });
 
-  DocumentSheetConfig.registerSheet(JournalEntryPage, "pf1", applications.journal.JournalTextPageSheetPF1, {
-    types: ["text"],
-    makeDefault: false,
-    label: "PF1.Sheet.TextPage",
-  });
-
-  applications.journal.registerV13PageSheet();
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(
+    JournalEntryPage,
+    "pf1",
+    applications.journal.JournalTextPageSheetPF1,
+    {
+      types: ["text"],
+      makeDefault: false,
+      label: "PF1.Sheet.TextPage",
+    }
+  );
 
   // Register detection modes
   for (const mode of Object.values(pf1.canvas.detectionModes)) {
     CONFIG.Canvas.detectionModes[mode.ID] = new mode({
       id: mode.ID,
       label: mode.LABEL,
-      type: mode.DETECTION_TYPE ?? DetectionMode.DETECTION_TYPES.SIGHT,
+      type: mode.DETECTION_TYPE ?? foundry.canvas.perception.DetectionMode.DETECTION_TYPES.SIGHT,
     });
   }
 
@@ -356,8 +360,14 @@ Hooks.once("init", function () {
     Hooks.once("babele.ready", preparePacks);
   else Hooks.once("ready", preparePacks);
 
-  // Register token ruler without breaking v12 support
-  registerTokenRuler();
+  // Register token ruler
+  CONFIG.Token.rulerClass = pf1.canvas.TokenRulerPF;
+
+  // Movement action details
+  // Foundry defaults climb, crawl and jump to use double movement
+  CONFIG.Token.movement.actions.climb.getCostFunction = () => (cost) => cost;
+  CONFIG.Token.movement.actions.crawl.getCostFunction = () => (cost) => cost;
+  CONFIG.Token.movement.actions.jump.getCostFunction = () => (cost) => cost;
 
   calendar.register();
 
@@ -666,17 +676,15 @@ Hooks.once("ready", async function () {
 /* -------------------------------------------- */
 
 Hooks.on(
-  "renderChatMessage",
+  "renderChatMessageHTML",
   /**
    * @param {ChatMessage} cm - Chat message instance
-   * @param {JQuery<HTMLElement>} jq - JQuery instance
+   * @param {HTMLElement} html - HTML element
    * @param {object} options - Render options
    */
-  (cm, jq, options) => {
-    const html = jq[0];
-
+  (cm, html, options) => {
     // Hide roll info
-    chatUtils.hideRollInfo(cm, jq, options);
+    chatUtils.hideRollInfo(cm, html, options);
 
     // Hide GM sensitive info
     chatUtils.hideGMSensitiveInfo(cm, html, options);
@@ -691,10 +699,10 @@ Hooks.on(
     if (!game.user.isGM) chatUtils.hideInvisibleTargets(cm, html);
 
     // Create target callbacks
-    chatUtils.addTargetCallbacks(cm, jq);
+    chatUtils.addTargetCallbacks(cm, html);
 
     // Alter target defense options
-    chatUtils.alterTargetDefense(cm, jq);
+    chatUtils.alterTargetDefense(cm, html);
 
     // Optionally collapse the content
     if (game.settings.get("pf1", "autoCollapseItemCards")) {
@@ -707,30 +715,21 @@ Hooks.on(
     }
 
     // Alter ammo recovery options
-    chatUtils.alterAmmoRecovery(cm, jq);
+    chatUtils.alterAmmoRecovery(cm, html);
   }
 );
 
-// TODO: Swap to renderChatMessageHTML after v12 support is dropped
-Hooks.on("renderChatMessage", (cm, [html]) => pf1.utils.chat.addListeners(cm, html));
+Hooks.on("renderChatMessageHTML", (cm, html) => pf1.utils.chat.addListeners(cm, html));
 
 Hooks.on("renderActorDirectory", (app, html) => {
-  if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
   for (const li of html.querySelectorAll("li.actor")) {
-    li.addEventListener(
-      "drop",
-      pf1.applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.documentId || li.dataset.entryId)
-    );
+    li.addEventListener("drop", pf1.applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.entryId));
   }
 });
 
 Hooks.on("renderItemDirectory", (app, html) => {
-  if (html instanceof jQuery) html = html[0]; // v12/v13 cross compatibility
   for (const li of html.querySelectorAll("li.item")) {
-    li.addEventListener(
-      "drop",
-      applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.documentId || li.dataset.entryId)
-    );
+    li.addEventListener("drop", applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.entryId));
   }
 });
 
@@ -796,7 +795,10 @@ async function addTokenConfigSettings(app, html) {
 
   // Add static size checkbox
   const sizingTemplateData = { flags, appId: app.id };
-  const sizeContent = await renderTemplate("systems/pf1/templates/foundry/token/token-sizing.hbs", sizingTemplateData);
+  const sizeContent = await foundry.applications.handlebars.renderTemplate(
+    "systems/pf1/templates/foundry/token/token-sizing.hbs",
+    sizingTemplateData
+  );
 
   const systemVision = game.settings.get("pf1", "systemVision");
 
@@ -815,10 +817,7 @@ async function addTokenConfigSettings(app, html) {
     visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
 
     // Disable detection mode tab
-    let dmTab;
-    if (game.release.generation >= 13)
-      dmTab = visionTab.querySelector(".detection-mode").parentElement; // V12 and prior
-    else dmTab = visionTab.querySelector(".tab[data-tab='detection']");
+    const dmTab = visionTab.querySelector(".detection-mode").parentElement;
 
     for (const el of dmTab.querySelectorAll("input,select")) {
       if (el.name === "flags.pf1.customVisionRules") continue;
@@ -832,11 +831,14 @@ async function addTokenConfigSettings(app, html) {
 
   if (!enableCustomVision) toggleCustomVision(enableCustomVision);
 
-  const visionContent = await renderTemplate("systems/pf1/templates/foundry/token/custom-vision.hbs", {
-    enabled: enableCustomVision || !systemVision,
-    noSystemVision: !systemVision,
-    appId: app.id,
-  });
+  const visionContent = await foundry.applications.handlebars.renderTemplate(
+    "systems/pf1/templates/foundry/token/custom-vision.hbs",
+    {
+      enabled: enableCustomVision || !systemVision,
+      noSystemVision: !systemVision,
+      appId: app.id,
+    }
+  );
 
   visionTab.insertAdjacentHTML("beforeEnd", visionContent);
 
@@ -854,7 +856,6 @@ async function addTokenConfigSettings(app, html) {
 Hooks.on("renderTokenConfig", addTokenConfigSettings);
 Hooks.on("renderPrototypeTokenConfig", addTokenConfigSettings);
 
-// V13
 Hooks.on("renderSettings", (app, html) => {
   if (!(game.release.generation >= 13)) return;
   if (!(app instanceof CONFIG.ui.settings)) return;
@@ -888,58 +889,6 @@ Hooks.on("renderSettings", (app, html) => {
   });
 
   const details = html.querySelector("section.info");
-  details.after(template.content);
-});
-
-// Render Sidebar (V12 and prior)
-Hooks.on("renderSidebarTab", (app, html) => {
-  if (!(app instanceof Settings)) return;
-
-  const details = document.getElementById("game-details");
-
-  const template = document.createElement("template");
-  template.innerHTML = `<h2>${game.i18n.localize("PF1.Title")}</h2>
-  <div id='pf1-details'>
-    <button type="button" data-action="pf1-changelog">
-      <i class="fa-solid fa-receipt" inert></i>
-      ${game.i18n.localize("PF1.Application.Changelog.Title")}
-    </button>
-    <button type="button" data-action="pf1-documentation">
-      <i class="fa-solid fa-book" inert></i>
-      ${game.i18n.localize("PF1.Help.Label")}
-    </button>
-    <button type="button" data-action="pf1-troubleshooter">
-      <i class="fa-solid fa-screwdriver-wrench" inert></i>
-      ${game.i18n.localize("PF1.Troubleshooter.Button")}
-    </button>
-  </div>`;
-
-  for (const button of template.content.querySelectorAll("button")) {
-    switch (button.dataset.action) {
-      case "pf1-changelog":
-        button.addEventListener("click", (ev) => {
-          ev.preventDefault();
-          const chlog =
-            Object.values(ui.windows).find((app) => app instanceof applications.ChangeLogWindow) ??
-            new applications.ChangeLogWindow();
-          chlog.render(true, { focus: true });
-        });
-        break;
-      case "pf1-documentation":
-        button.addEventListener("click", (ev) => {
-          ev.preventDefault();
-          pf1.applications.helpBrowser.openUrl("Help/Home");
-        });
-        break;
-      case "pf1-troubleshooter":
-        button.addEventListener("click", (ev) => {
-          ev.preventDefault();
-          pf1.applications.Troubleshooter.open();
-        });
-        break;
-    }
-  }
-
   details.after(template.content);
 });
 

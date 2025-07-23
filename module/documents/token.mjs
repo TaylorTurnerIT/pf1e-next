@@ -187,9 +187,8 @@ export class TokenDocumentPF extends TokenDocument {
 
     this.sight.visionMode = "basic";
 
-    // v13 has the static DetectionMode.BASIC_MODE_ID missing
-    // (foundry.canvas?.perception?.DetectionMode ?? DetectionMode).BASIC_MODE_ID;
-    const BASIC_MODE_ID = "basicSight";
+    const _detectionMode = foundry.canvas.perception.DetectionMode;
+    const BASIC_MODE_ID = _detectionMode.BASIC_MODE_ID;
 
     // Basic detection
     const basicMode = { id: BASIC_MODE_ID, enabled: true, range: baseRange };
@@ -266,7 +265,7 @@ export class TokenDocumentPF extends TokenDocument {
   }
 
   static _sortDetectionModes(a, b) {
-    const _detectMode = foundry.canvas?.perception?.DetectionMode ?? DetectionMode; // v12/v13 noise reduction
+    const _detectMode = foundry.canvas.perception.DetectionMode;
 
     // Favor basic sight
     if (a.id === _detectMode.BASIC_MODE_ID) return -1;

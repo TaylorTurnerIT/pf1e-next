@@ -720,17 +720,14 @@ export class ItemSpellPF extends ItemPF {
   static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", actor = undefined } = {}) {
     const [sl, cl] = CONFIG.Item.documentClasses.spell.getMinimumCasterLevelBySpellData(itemData);
 
-    const getFormData = (html) => {
-      if (html instanceof foundry.applications.api.DialogV2) html = html.element; // v12 & v13 cross-compatibility
-
-      const formData = foundry.utils.expandObject(new FormDataExtended(html.querySelector("form")).object);
+    const createConsumable = (event, button, type) => {
+      const formData = foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(button.form).object);
       foundry.utils.mergeObject(itemData, formData);
       // NaN check here to allow SL 0
       if (Number.isNaN(itemData.sl)) itemData.sl = 1;
-      return itemData;
-    };
 
-    const createConsumable = (data, type) => this.toConsumable(data, type, { spellType: data.spellType });
+      return this.toConsumable(itemData, type, { spellType: formData.spellType });
+    };
 
     const buttons = [
       {
@@ -738,19 +735,19 @@ export class ItemSpellPF extends ItemPF {
         label: game.i18n.localize("PF1.CreateItemPotion"),
         action: "potion",
         default: true,
-        callback: (event, target, html) => createConsumable(getFormData(html), "potion"),
+        callback: (event, button) => createConsumable(event, button, "potion"),
       },
       {
         icon: "fa-solid fa-scroll",
         label: game.i18n.localize("PF1.CreateItemScroll"),
         action: "scroll",
-        callback: (event, target, html) => createConsumable(getFormData(html), "scroll"),
+        callback: (event, button) => createConsumable(event, button, "scroll"),
       },
       {
         icon: "fa-solid fa-magic",
         label: game.i18n.localize("PF1.CreateItemWand"),
         action: "wand",
-        callback: (event, target, html) => createConsumable(getFormData(html), "wand"),
+        callback: (event, button) => createConsumable(event, button, "wand"),
       },
     ];
 
@@ -772,22 +769,25 @@ export class ItemSpellPF extends ItemPF {
         height: "auto",
       },
       classes: ["pf1-v2", "create-consumable"],
-      content: await renderTemplate("systems/pf1/templates/internal/create-consumable.hbs", {
-        name: itemData.name,
-        sl,
-        cl,
-        isGM: game.user.isGM,
-        spellType,
-        fields: {
-          sl: new fields.NumberField({ min: 0, integer: true }),
-          cl: new fields.NumberField({ min: 1, integer: true }),
-          spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
-          identified: new fields.BooleanField({ initial: actor?.type === "character" }),
-          unidentifiedName: new fields.StringField(),
-        },
-        // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
-        isNPC: actor?.type === "npc",
-      }),
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/internal/create-consumable.hbs",
+        {
+          name: itemData.name,
+          sl,
+          cl,
+          isGM: game.user.isGM,
+          spellType,
+          fields: {
+            sl: new fields.NumberField({ min: 0, integer: true }),
+            cl: new fields.NumberField({ min: 1, integer: true }),
+            spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
+            identified: new fields.BooleanField({ initial: actor?.type === "character" }),
+            unidentifiedName: new fields.StringField(),
+          },
+          // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
+          isNPC: actor?.type === "npc",
+        }
+      ),
       itemData,
       buttons,
       close: () => null,

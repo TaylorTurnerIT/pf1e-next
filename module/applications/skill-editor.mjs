@@ -136,7 +136,7 @@ export class SkillEditor extends DocumentSheet {
       const skillsData = this.isSubSkill ? this.actor.system.skills[skillId].subSkills : this.actor.system.skills;
       if (tag in skillsData) {
         const msgOpts = { tag: this.isSubSkill ? `${this.skillId}.${tag}` : tag };
-        return void ui.notifications.error(game.i18n.format("PF1.Error.SkillTagAlreadyExists", msgOpts));
+        return void ui.notifications.error("PF1.Error.SkillTagAlreadyExists", { format: msgOpts });
       }
     }
 
@@ -175,7 +175,7 @@ export class SkillEditor extends DocumentSheet {
 
   async _onDrop(event) {
     // Retrieve the dropped Journal Entry Page
-    const data = TextEditor.getDragEventData(event);
+    const data = CONFIG.ux.TextEditor.getDragEventData(event);
     if (data.type !== "JournalEntryPage" && data.type !== "JournalEntry") return;
     const document = await CONFIG[data.type].documentClass.implementation.fromDropData(data);
     if (!document) return;

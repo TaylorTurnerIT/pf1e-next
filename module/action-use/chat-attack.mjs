@@ -128,18 +128,21 @@ export class ChatAttack {
       return;
     }
 
-    const content = await renderTemplate("systems/pf1/templates/chat/parts/item-notes.hbs", {
-      notes: this.effectNotes,
-      css: "effect-notes",
-      header: game.i18n.localize("PF1.EffectNotes"),
-    });
+    const content = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/chat/parts/item-notes.hbs",
+      {
+        notes: this.effectNotes,
+        css: "effect-notes",
+        header: game.i18n.localize("PF1.EffectNotes"),
+      }
+    );
 
     const enrichOptions = {
       rollData: this.rollData,
       relativeTo: this.action.actor,
     };
 
-    this.effectNotesHTML = await TextEditor.enrichHTML(content, enrichOptions);
+    this.effectNotesHTML = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
   }
 
   async addAttack({ noAttack = false, bonus = null, extraParts = [], critical = false, conditionalParts = {} } = {}) {

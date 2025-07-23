@@ -113,8 +113,6 @@ async function initializeStateAndDialog(state, label, dialog = null) {
 /**
  * Conform type update to Foundry requirements.
  *
- * v13 requires the new format while v12 has no clue of it.
- *
  * @remarks
  * - Update data MUST be expanded
  *
@@ -122,7 +120,6 @@ async function initializeStateAndDialog(state, label, dialog = null) {
  * @param {object} original - Original data
  */
 function conformTypeUpdate(updateData, original) {
-  if (game.release.generation < 13) return;
   if (!updateData.type) return;
   if (updateData.type === (original.type || "base")) return;
 
@@ -185,8 +182,11 @@ export async function migrateWorld({
 
   state.start();
 
-  const startMessage = game.i18n.format("PF1.Migration.Start", { version: game.system.version });
-  const smsgId = ui.notifications.info(startMessage, { permanent: true, console: false });
+  const smsgId = ui.notifications.info("PF1.Migration.Start", {
+    format: { version: game.system.version },
+    permanent: true,
+    console: false,
+  });
   console.log("PF1 | Migration | Starting...");
 
   if (isGM) {
@@ -242,8 +242,7 @@ export async function migrateWorld({
   // Remove start message
   ui.notifications.remove(smsgId);
 
-  // Remove migration notification
-  ui.notifications.info(game.i18n.format("PF1.Migration.End", { version: game.system.version }), { console: false });
+  ui.notifications.success("PF1.Migration.End", { format: { version: game.system.version }, console: false });
   console.log("PF1 | Migration | Completed!");
 
   if (isGM) {

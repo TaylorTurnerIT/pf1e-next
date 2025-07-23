@@ -49,7 +49,7 @@ export function saveEditState(sheet, options = {}) {
   }
   // Save <prose-mirror> state, for whenever it works correctly
   /*
-  const formData = new FormDataExtended(sheet.form).object;
+  const formData = new foundry.applications.ux.FormDataExtended(sheet.form).object;
   for (const path of paths) {
     if (isUpdate && foundry.utils.hasProperty(options.renderData, path)) continue;
     const text = formData[path];

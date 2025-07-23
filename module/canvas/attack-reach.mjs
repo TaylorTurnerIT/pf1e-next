@@ -87,7 +87,7 @@ class RangeHighlight {
    * @param {object} [rollData] - Roll data instance
    */
   constructor(token, action) {
-    if (!(token instanceof Token)) throw new Error("token must be instance of Token");
+    if (!(token instanceof foundry.canvas.placeables.Token)) throw new Error("token must be instance of Token");
     if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instance of ItemAction");
 
     this.token = token;
@@ -539,7 +539,7 @@ let attackReachHighlight;
  */
 export async function render(token, action) {
   if (token instanceof TokenDocument) token = token.object;
-  if (!(token instanceof Token)) throw new Error("token must be an instanceof Token");
+  if (!(token instanceof foundry.canvas.placeables.Token)) throw new Error("token must be an instanceof Token");
 
   // Check scene
   const tokenDoc = token?.document;

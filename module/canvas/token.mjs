@@ -1,4 +1,4 @@
-export class TokenPF extends Token {
+export class TokenPF extends foundry.canvas.placeables.Token {
   get actorVision() {
     const ll = this.actor.system.traits?.senses?.ll ?? {};
     return {
@@ -35,7 +35,7 @@ export class TokenPF extends Token {
   /**
    * Override to support vision sharing and setting for minimum needed permission level.
    *
-   * Synced with Foundry v12.331 & v13.340
+   * Synced with Foundry v13.340
    *
    * @override
    * @since PF1 v10

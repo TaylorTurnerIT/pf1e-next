@@ -1,4 +1,6 @@
 export class ItemActionSheet extends FormApplication {
+  static _warnedAppV1 = true; // TODO: We know
+
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -415,7 +417,7 @@ export class ItemActionSheet extends FormApplication {
     event.preventDefault();
     event.stopPropagation();
 
-    const dropData = TextEditor.getDragEventData(event);
+    const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
     const { type } = dropData;
 
     const action = this.action;
@@ -622,7 +624,7 @@ export class ItemActionSheet extends FormApplication {
   _onEditImage(event) {
     const attr = event.currentTarget.dataset.edit;
     const current = foundry.utils.getProperty(this.action, attr);
-    const fp = new FilePicker({
+    const fp = new foundry.applications.apps.FilePicker.implementation({
       type: "image",
       current,
       callback: (path) => this.action.update({ img: path }),
@@ -635,11 +637,11 @@ export class ItemActionSheet extends FormApplication {
   async _onTextAreaDrop(event) {
     event.preventDefault();
 
-    const eventData = TextEditor.getDragEventData(event.originalEvent);
+    const eventData = CONFIG.ux.TextEditor.getDragEventData(event.originalEvent);
     if (!eventData) return;
 
     const elem = event.currentTarget;
-    const link = await TextEditor.getContentLink(eventData, { relativeTo: this.actor });
+    const link = await CONFIG.ux.TextEditor.getContentLink(eventData, { relativeTo: this.actor });
 
     // Insert link
     if (link) {
@@ -773,7 +775,7 @@ export class ItemActionSheet extends FormApplication {
     idLink.addEventListener("contextmenu", (event) => {
       event.preventDefault();
       game.clipboard.copyPlainText(this.object.id);
-      ui.notifications.info(game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "id", id: this.object.id }));
+      ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type: "id", id: this.object.id } });
     });
     title.append(idLink);
   }

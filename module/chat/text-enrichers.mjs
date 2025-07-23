@@ -623,7 +623,7 @@ export function onBrowse(event, target) {
   if (filters.tags?.length) browser._queueFilters(filters);
 
   if (browser) browser.render({ force: true, focus: true });
-  else ui.notifications.error(game.i18n.format("PF1.EnrichedText.Errors.BrowserNotFound", { category }));
+  else ui.notifications.error("PF1.EnrichedText.Errors.BrowserNotFound", { format: { category } });
 }
 
 /**
