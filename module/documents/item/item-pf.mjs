@@ -2682,4 +2682,85 @@ export class ItemPF extends ItemBasePF {
   get rootItem() {
     return this.parentItem?.rootItem ?? this;
   }
+
+  /** @inheritDoc */
+  async _buildEmbedHTML(config, options = {}) {
+    const embed = await super._buildEmbedHTML(config, options);
+    if (!embed) {
+      return this._embedDescription(config, options);
+    }
+    return embed;
+  }
+
+  /** @inheritDoc */
+  async _createFigureEmbed(content, config, options) {
+    const { cite, captionPosition, label } = config;
+
+    // Parse it to book-like representation
+    // For that the @Embed enricher needs to meet the requirements `cite=false` and `captionPosition=start`
+    if (captionPosition !== "start" || cite === false) {
+      return super._createFigureEmbed(content, config, options);
+    }
+
+    // Use explicit label or item name with ability type if it has one
+    const displayName =
+      label ??
+      (!this.system.abilityType
+        ? this.getName()
+        : `${this.getName()} (${pf1.config.abilityTypes[this.system.abilityType]?.short})`);
+
+    // Include content link to match `@Embed` behavior
+    /**
+     * @type {HTMLLinkElement}
+     */
+    const enrichedHeader = this.toAnchor({ name: displayName });
+
+    /** @type {HTMLElement | undefined} */
+    const firstElement = content.firstElementChild;
+
+    if (firstElement instanceof HTMLParagraphElement) {
+      // If the first child is a paragraph, we need to insert the header at start of it (so we don't break it)
+      firstElement.prepend(enrichedHeader, ":");
+    } else if (!firstElement) {
+      // Abnormal content likely due to manual update, validity not important
+      if (!content.textContent) {
+        content.append(enrichedHeader);
+      } else {
+        content.prepend(enrichedHeader, ": ");
+      }
+    } else {
+      // For any other HTML tag case we just create a paragraph and insert the header
+      const paragraph = document.createElement("p");
+      paragraph.append(enrichedHeader, ": ");
+      content.prepend(paragraph);
+    }
+
+    // See Document#_createFigureEmbed
+    const figure = document.createElement("figure");
+    if (content instanceof HTMLCollection) figure.append(...content);
+    else figure.append(content);
+    return figure;
+  }
+
+  /**
+   * Copy from {@link foundry.documents.JournalEntryPage#_embedTextPage}
+   *
+   * @see {@link foundry.documents.JournalEntryPage#_embedTextPage}
+   */
+  async _embedDescription(config, options = {}) {
+    options = { ...options, relativeTo: this };
+    const {
+      secrets = options.secrets ?? this.isOwner,
+      documents = options.documents,
+      links = options.links,
+      rolls = options.rolls,
+      embeds = options.embeds,
+    } = config;
+    foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
+
+    const content = await this.getDescription({ header: false, identified: !this.showUnidentifiedData });
+    const template = document.createElement("template");
+    template.innerHTML = await TextEditor.enrichHTML(content, options);
+    return template.content;
+  }
 }
