@@ -1,0 +1,14 @@
+<section class="form-body scrollable" data-tooltip-class="pf1-v2">
+  <p>
+    {{ localize "PF1.Application.Settings.Sources.ToggleHint" }}
+  </p>
+  <div class="form-group controls">
+    <input type="search" name="search" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}">
+    <button type="button" data-action="toggleAll">
+      <i class="{{#if allChecked}}fa-regular{{else}}fa-solid{{/if}} fa-square-check" inert></i>
+      {{localize "PF1.Application.Settings.Sources.ToggleAll"}}
+    </button>
+  </div>
+
+  {{formGroup fields.sources value=settings.sources options=options type="checkboxes" classes="stacked sources-list"}}
+</section>

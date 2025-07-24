@@ -324,6 +324,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       featType: "FeatTypeFilter",
       lootType: "MiscItemTypeFilter",
       equipmentType: "EquipmentTypeFilter",
+      sources: "SourceFilter",
       tags: "TagFilter",
     };
 
@@ -355,6 +356,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
    * @experimental
    */
   _queueFilters(filters) {
+    // We add the missing filters to the queue
+    filters = {
+      sources: Array.from(game.settings.get("pf1", "sources")?.sources ?? []),
+      ...filters,
+    };
+
     this.#filterQueue = filters;
   }
 

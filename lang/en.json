@@ -2811,6 +2811,14 @@
           "DisableHint": "Disables experience tracking features from the system, such as experience bars, level up detection, XP thresholds, etc.",
           "Distributor": "Open XP Distributor",
           "DistributorHint": "Opens the XP distributor on combat end unless Shift is held when the combat's deletion is confirmed"
+        },
+        "Sources": {
+          "Title": "Sources Configuration",
+          "Button": "Configure Sources",
+          "Hint": "Configure default source filtering for the compendium browser.",
+          "Reset": "Save changes to confirm reset.",
+          "ToggleAll": "Toggle All",
+          "ToggleHint": "With no default filters, all sources are permitted by default."
         }
       },
       "GetNumber": {

@@ -42,13 +42,16 @@ export class SourceFilter extends CheckboxFilter {
   /** @override */
   prepareChoices() {
     class SourceEntry {
+      /** @type {string} */
       id;
       get key() {
         return this.id;
       }
 
+      /** @type {string} */
       label;
 
+      /** @type {number} */
       count = 0;
 
       get hidden() {
@@ -61,6 +64,7 @@ export class SourceFilter extends CheckboxFilter {
       }
     }
 
+    /** @type {SourceEntry[]} */
     const registrySources = pf1.registry.sources.map((source) => new SourceEntry(source.id, source.name));
     const collection = new foundry.utils.Collection(registrySources.map((choice) => [choice.key, choice]));
 

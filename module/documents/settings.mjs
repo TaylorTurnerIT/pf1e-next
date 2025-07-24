@@ -7,6 +7,8 @@ import {
   IntegrationConfigModel,
   PerformanceConfig,
   PerformanceConfigModel,
+  SourcesConfig,
+  SourcesConfigModel,
 } from "@app/settings/_module.mjs";
 
 /**
@@ -117,6 +119,24 @@ export function registerSystemSettings() {
     restricted: false,
     icon: "fa-solid fa-gauge",
     type: PerformanceConfig,
+  });
+
+  // Default source filters
+  game.settings.register("pf1", "sources", {
+    scope: "world",
+    default: new SourcesConfigModel(),
+    type: SourcesConfigModel,
+    config: false,
+    requiresReload: false,
+  });
+
+  game.settings.registerMenu("pf1", "sources", {
+    name: "PF1.Application.Settings.Sources.Title",
+    label: "PF1.Application.Settings.Sources.Button",
+    hint: "PF1.Application.Settings.Sources.Hint",
+    restricted: true,
+    icon: "fa-solid fa-filter",
+    type: SourcesConfig,
   });
 
   // MEASURING
