@@ -306,6 +306,7 @@
     "Condition": {
       "bleed": "Bleed",
       "blind": "Blind",
+      "burning": "Burning",
       "confused": "Confused",
       "cowering": "Cowering",
       "curse": "Curse Effects",

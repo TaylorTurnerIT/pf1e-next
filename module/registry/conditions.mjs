@@ -170,6 +170,15 @@ export class Conditions extends Registry {
       },
     },
     {
+      _id: "burning",
+      aliases: ["burn", "burned"],
+      name: "PF1.Condition.burning",
+      texture: "systems/pf1/icons/conditions/burning.svg",
+      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
+      showInAction: false,
+      showInDefense: false,
+    },
+    {
       _id: "confused",
       aliases: ["confuse", "confusing"],
       name: "PF1.Condition.confused",
