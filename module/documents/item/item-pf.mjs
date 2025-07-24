@@ -2723,7 +2723,7 @@ export class ItemPF extends ItemBasePF {
 
     if (firstElement instanceof HTMLParagraphElement) {
       // If the first child is a paragraph, we need to insert the header at start of it (so we don't break it)
-      firstElement.prepend(enrichedHeader, ":");
+      firstElement.prepend(enrichedHeader, ": ");
     } else if (!firstElement) {
       // Abnormal content likely due to manual update, validity not important
       if (!content.textContent) {
