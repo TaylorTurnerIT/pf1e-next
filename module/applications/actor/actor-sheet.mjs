@@ -1858,6 +1858,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         break;
       case "conditionImmunity":
         paths.push({ path: "@traits.ci.total", empty: true });
+        sources.push({ sources: actor.getSourceDetails("system.traits.ci"), left: true, untyped: true });
         break;
       case "energyResistance":
         paths.push({ path: "@traits.eres.total", empty: true });
@@ -1872,9 +1873,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         break;
       case "damageImmunity":
         paths.push({ path: "@traits.di.total", empty: true });
+        sources.push({ sources: actor.getSourceDetails("system.traits.di"), left: true, untyped: true });
         break;
       case "damageVulnerability":
         paths.push({ path: "@traits.dv.total", empty: true });
+        sources.push({ sources: actor.getSourceDetails("system.traits.dv"), left: true, untyped: true });
         break;
       case "proficiency":
         switch (detail) {

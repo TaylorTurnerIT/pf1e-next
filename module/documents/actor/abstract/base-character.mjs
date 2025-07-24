@@ -1244,7 +1244,11 @@ export class BaseCharacterPF extends ActorPF {
   _finalizeTraits() {
     const traits = this.system.traits;
 
+    const damageTypes = pf1.registry.damageTypes.getLabels();
     const traitsMap = {
+      di: damageTypes,
+      dv: damageTypes,
+      ci: pf1.config.conditionTypes,
       armorProf: pf1.config.armorProficiencies,
       weaponProf: pf1.config.weaponProficiencies,
       languages: pf1.config.languages,

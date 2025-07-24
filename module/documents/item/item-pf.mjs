@@ -925,7 +925,11 @@ export class ItemPF extends ItemBasePF {
    * @internal
    */
   _prepareTraits() {
+    const damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
     const map = {
+      di: damageTypes,
+      dv: damageTypes,
+      ci: pf1.config.conditionTypes,
       descriptors: pf1.config.spellDescriptors,
       weaponGroups: pf1.config.weaponGroups,
       subschool: pf1.config.spellSubschools,

@@ -729,7 +729,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Prepare {value: [], custom: []} objects
+    const damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
     const traitsMap = {
+      di: damageTypes,
+      dv: damageTypes,
+      ci: pf1.config.conditionTypes,
       armorProf: pf1.config.armorProficiencies,
       descriptors: pf1.config.spellDescriptors,
       languages: pf1.config.languages,
@@ -2133,22 +2137,26 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       name: a.dataset.for,
       title: game.i18n.localize(a.dataset.title),
       subject: a.dataset.options,
-      choices: pf1.config[a.dataset.options],
       hasCustom: a.dataset.hasCustom !== "false",
     };
 
-    switch (a.dataset.options) {
-      case "conditions": {
-        options.choices = pf1.registry.conditions.getLabels();
-        break;
-      }
-      case "subschool": {
-        const school = a.dataset.school;
-        const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
-        const choices = subs.reduce((acc, curr) => ({ ...acc, [curr]: pf1.config.spellSubschools[curr] }), {});
-        options.choices = choices;
-        break;
-      }
+    const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+    const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
+
+    let choices;
+    if (a.dataset.options in pf1.registry) {
+      let entries = pf1.registry[a.dataset.options];
+      if (a.dataset.resist) entries = entries.filter((e) => e.resist);
+      choices = entries.map((e) => [e.id, e.name]);
+      sortTuple(choices);
+      options.choices = Object.fromEntries(choices);
+    } else if (a.dataset.options in pf1.config) {
+      options.choices = pf1.config[a.dataset.options];
+    } else if (a.dataset.options === "subschool") {
+      const school = a.dataset.school;
+      const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
+      const choices = subs.reduce((acc, curr) => ({ ...acc, [curr]: pf1.config.spellSubschools[curr] }), {});
+      options.choices = choices;
     }
 
     new ActorTraitSelector({
