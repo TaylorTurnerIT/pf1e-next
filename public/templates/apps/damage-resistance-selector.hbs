@@ -5,8 +5,8 @@
       {{#if @root.editable}}
       <th class="drag-control"></th>
       {{/if}}
-      {{#each fields as |value|}}
-        <th>{{value}}</th>
+      {{#each fields}}
+        <th>{{this}}</th>
       {{/each}}
       {{#if @root.editable}}
       <th class="entry-control"></th>
@@ -14,34 +14,34 @@
     </tr>
     </thead>
     <tbody>
-    {{#each entries as |entry index|}}
-      <tr class="resistance" data-drop="true" data-index="{{index}}">
+    {{#each entries}}
+      <tr class="resistance" data-drop="true" data-index="{{@index}}">
         {{#if @root.editable}}
         <td class="drag-control" data-drag="true">
           <i class="fa-solid fa-bars" inert></i>
         </td>
         {{/if}}
         <td>
-          <input type="number" class="textarea" data-index="amount" value={{entry.amount}}
+          <input type="number" class="textarea" data-index="amount" value={{amount}}
             data-dtype={{@root.dtypes.[0]}} name="{{index}}-amount">
         </td>
         <td>
           <select data-index="types0" data-dtype={{@root.dtypes.[1]}} name="{{index}}-types0">
             {{#if @root.isDR}}
-              {{selectOptions @root.damages localize=true selected=entry.types.[0] blank="PF1.None"}}
+              {{selectOptions @root.damages localize=true selected=types.[0] blank="PF1.None"}}
             {{else}}
-              {{selectOptions @root.damages localize=true selected=entry.types.[0]}}
+              {{selectOptions @root.damages localize=true selected=types.[0]}}
             {{/if}}
           </select>
         </td>
         <td>
           <select data-index="operator" data-dtype={{@root.dtypes.[2]}} name="{{index}}-comboChoice">
-            {{selectOptions @root.operators localize=true selected=entry.operator}}
+            {{selectOptions @root.operators localize=true selected=operator}}
           </select>
         </td>
         <td>
           <select data-index="types1" data-dtype={{@root.dtypes.[3]}} name="{{index}}-types1">
-            {{selectOptions @root.damages localize=true selected=entry.types.[1] blank="PF1.None"}}
+            {{selectOptions @root.damages localize=true selected=types.[1] blank="PF1.None"}}
           </select>
         </td>
         {{#if @root.editable}}

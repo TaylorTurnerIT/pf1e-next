@@ -159,17 +159,17 @@
         </label>
         {{/unless}}
       </div>
-      
+
       {{!-- Material Info and Selector --}}
       {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
 
       {{!-- Weapon Properties --}}
       <h3 class="form-header">{{localize "PF1.WeaponProperties"}}</h3>
       <div class="form-group stacked weapon-properties">
-        {{#each config.weaponProperties as |name prop|}}
+        {{#each config.weaponProperties}}
         <label class="checkbox">
-          <input type="checkbox" name="system.properties.{{ prop }}" {{checked (lookup @root.system.properties prop)}}>
-          {{ name }}
+          <input type="checkbox" name="system.properties.{{@key}}" {{checked (lookup @root.system.properties @key)}}>
+          {{this}}
         </label>
         {{/each}}
       </div>

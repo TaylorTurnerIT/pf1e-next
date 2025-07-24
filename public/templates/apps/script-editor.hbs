@@ -25,9 +25,9 @@
         </label>
 
         <select name="category" id="script-{{id}}-category" class="category">
-          {{#each categories as |category|}}
-            <option value="{{category.id}}"
-                    {{#if (eq category.id ../selectedCategory.id)}}selected{{/if}}>{{category.name}}</option>
+          {{#each categories}}
+            <option value="{{id}}"
+              {{#if (eq id ../selectedCategory.id)}}selected{{/if}}>{{category.name}}</option>
           {{/each}}
         </select>
       </div>

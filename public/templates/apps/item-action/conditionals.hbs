@@ -14,7 +14,7 @@
 
     {{! Modifiers }}
     <ol class="conditionals form-group">
-      {{#each modifiers as |mod modKey|}}
+      {{#each modifiers}}
       <li class="conditional-modifier flexrow" data-conditional="{{../_id}}" data-modifier="{{_id}}">
         <input class="conditional-formula formula" type="text" name="conditionals.{{@../key}}.modifiers.{{@key}}.formula" value="{{formula}}"
         placeholder="{{localize "PF1.Formula"}}" required>

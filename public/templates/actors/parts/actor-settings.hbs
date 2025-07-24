@@ -6,10 +6,10 @@
     <h3>{{localize "PF1.SpellbookUsage"}}</h3>
 
     <div class="flexrow">
-      {{#each spellbookData as |spellbook a|}}
+      {{#each spellbookData}}
       <label class="checkbox">
-        <input type="checkbox" {{checked spellbook.inUse}} name="system.attributes.spells.spellbooks.{{a}}.inUse">
-        {{spellbook.label}}
+        <input type="checkbox" {{checked inUse}} name="system.attributes.spells.spellbooks.{{@key}}.inUse">
+        {{label}}
       </label>
       {{/each}}
     </div>

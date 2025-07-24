@@ -94,30 +94,30 @@
         <span class="total" data-tooltip="PF1.Total">{{value}}</span>
       </h4>
 
-      <input type="hidden" name="targets.{{targetIdx}}.uuid" value="{{uuid}}">
+      <input type="hidden" name="targets.{{@key}}.uuid" value="{{uuid}}">
 
       <div class="switch ratio">
         <label class="switch-option">
-          <input type="radio" name="targets.{{targetIdx}}.ratio" value="1.5" data-dtype="Number" {{checked (eq ratio 1.5)}}>
+          <input type="radio" name="targets.{{@key}}.ratio" value="1.5" data-dtype="Number" {{checked (eq ratio 1.5)}}>
           <span class="value">×1.5</span>
         </label>
         <label class="switch-option">
-          <input type="radio" name="targets.{{targetIdx}}.ratio" value="1" data-dtype="Number" {{checked (eq ratio 1)}}>
+          <input type="radio" name="targets.{{@key}}.ratio" value="1" data-dtype="Number" {{checked (eq ratio 1)}}>
           <span class="value">×1.0</span>
         </label>
         <label class="switch-option">
-          <input type="radio" name="targets.{{targetIdx}}.ratio" value="0.5" data-dtype="Number" {{checked (eq ratio 0.5)}}>
+          <input type="radio" name="targets.{{@key}}.ratio" value="0.5" data-dtype="Number" {{checked (eq ratio 0.5)}}>
           <span class="value">×0.5</span>
         </label>
         <label class="switch-option">
-          <input type="radio" name="targets.{{targetIdx}}.ratio" value="" data-dtype="Number" {{checked (eq ratio null)}}>
+          <input type="radio" name="targets.{{@key}}.ratio" value="" data-dtype="Number" {{checked (eq ratio null)}}>
           <span>{{localize "PF1.None"}}</span>
         </label>
       </div>
 
       <div class="target-reduction">
         <span>{{localize "PF1.Application.Damage.ReduceBy"}}:</span>
-        <input type="number" name="targets.{{targetIdx}}.reduction" placeholder="0" value="{{reduction.manual}}" min="0" step="1">
+        <input type="number" name="targets.{{@key}}.reduction" placeholder="0" value="{{reduction.manual}}" min="0" step="1">
         +
         <span class='choice-totals'>{{reduction.total}}</span>
       </div>

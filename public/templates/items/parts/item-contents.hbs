@@ -1,15 +1,15 @@
 <section class="inventory-body">
   <ol class="item-groups-list">
-  {{#each sections as |section sid|}}
+  {{#each sections}}
     <ol class="item-list">
       <li class="item-list-header flexrow">
         <div class="item-name">
-          <h3>{{section.label}}</h3>
+          <h3>{{label}}</h3>
         </div>
 
-        {{#if section.interface.actions}}<div class="item-detail item-actions"><i class="icon-pf icon-gears" data-tooltip="PF1.ActionPlural"></i></div>{{/if}}
+        {{#if interface.actions}}<div class="item-detail item-actions"><i class="icon-pf icon-gears" data-tooltip="PF1.ActionPlural"></i></div>{{/if}}
 
-        {{#if section.interface.value}}
+        {{#if interface.value}}
         <div class="item-detail item-value"><i class="icon-pf icon-coins" data-tooltip="PF1.Value"></i></div>
         {{/if}}
         <div class="item-detail item-weight"><i class="icon-pf icon-weight" src="systems/pf1/icons/actions/weight.svg" data-tooltip="PF1.ItemWeight"></i></div>
@@ -20,7 +20,7 @@
 
         {{#if @root.owner}}
         <div class="item-controls">
-          {{#if section.interface.create}}
+          {{#if interface.create}}
           <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}">
             <i class="fa-solid fa-plus" inert></i>
           </a>
@@ -30,7 +30,7 @@
         {{/if}}
       </li>
 
-      {{#each section.items}}
+      {{#each items}}
       <li class="item flexrow{{#if disabled}} disabled{{/if}}{{#if isEmpty}} empty{{/if}}{{#if destroyed}} destroyed{{else if isBroken}} broken{{/if}}" data-item-id="{{id}}">
         <div class="item-name">
           <div class="item-image rollable" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
@@ -38,7 +38,7 @@
           <h4>{{name}}</h4>
         </div>
 
-        {{#if section.interface.actions}}
+        {{#if ../interface.actions}}
         <div class="item-detail item-actions">
           <div class="item-action">
             {{#unless showUnidentifiedData}}
@@ -52,14 +52,14 @@
         </div>
         {{/if}}
 
-        {{#if section.interface.value}}
+        {{#if ../interface.value}}
         <div class="item-detail item-value">
           <span>{{localize @root.labels.itemValue value=price.stack}}</span>
         </div>
         {{/if}}
 
         <div class="item-detail item-weight">
-          <span{{#if (eq item.document.system.weight.total 0)}} class="null"{{/if}}>{{numberFormatAlt system.weight.converted.total decimals=2}} {{@root.units.weight}}</span>
+          <span{{#if (eq document.system.weight.total 0)}} class="null"{{/if}}>{{numberFormatAlt system.weight.converted.total decimals=2}} {{@root.units.weight}}</span>
         </div>
 
         {{#if @root.isGM}}

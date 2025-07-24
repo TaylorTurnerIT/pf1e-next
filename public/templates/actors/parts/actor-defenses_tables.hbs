@@ -3,10 +3,10 @@
   <div class="ac-cmd">
     {{! AC, TAC and FFAC }}
     <div class="info-box-joined ac-tac-ffac">
-    {{#each system.attributes.ac as |ac id|}}
-      <div class="info-box ac-{{id}}" data-tooltip-extended="ac.{{id}}">
-        <h5>{{ac.label}}</h5>
-        <span class="value">{{ac.total}}</span>
+    {{#each system.attributes.ac}}
+      <div class="info-box ac-{{@key}}" data-tooltip-extended="ac.{{@key}}">
+        <h5>{{label}}</h5>
+        <span class="value">{{total}}</span>
       </div>
     {{/each}}
     </div>
@@ -42,10 +42,10 @@
   <div class="saves-sr">
     {{! Saves }}
     <div class="info-box-joined saves">
-      {{#each system.attributes.savingThrows as |savingThrow id|}}
-      <div class="info-box saving-throw {{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
+      {{#each system.attributes.savingThrows}}
+      <div class="info-box saving-throw {{id}}" data-savingthrow="{{@key}}" data-tooltip-extended="save.{{@key}}">
         <h5><a class="rollable">{{label}}</a></h5>
-        <span class="value">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
+        <span class="value">{{numberFormat total decimals=0 sign=true}}</span>
       </div>
       {{/each}}
     </div>

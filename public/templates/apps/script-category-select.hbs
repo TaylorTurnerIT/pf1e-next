@@ -6,8 +6,8 @@
       </label>
 
       <select class="category" name="category" id="script-{{id}}-category">
-        {{#each categories as |category|}}
-          <option value="{{category.id}}">{{category.name}}</option>
+        {{#each categories}}
+          <option value="{{id}}">{{name}}</option>
         {{/each}}
       </select>
     </div>

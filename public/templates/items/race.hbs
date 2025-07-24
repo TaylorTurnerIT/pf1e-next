@@ -49,8 +49,8 @@
     {{#if system.languages.base.length}}
     <ul class="property-list languages">
       <h5>{{localize "PF1.Languages"}}</h5>
-      {{#each languages.selected as |v k|}}
-        <li class="property language {{k}}">{{v}}</li>
+      {{#each languages.selected}}
+        <li class="property language language-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
     {{/if}}

@@ -99,9 +99,21 @@ export class EntrySelector extends AbstractListSelector {
 
     if (partId === "form") {
       rv ??= {};
-      const entries = this.entries.map((entry) =>
-        this.isFlat ? [entry, this.dtypes[entry]] : entry.map((o2, a) => [o2, this.dtypes[a]])
-      );
+
+      const makeEntry = (value, type) => {
+        return {
+          value,
+          dtype: type,
+          input: type === "Number" ? "number" : "text",
+        };
+      };
+
+      let entries;
+      if (this.isFlat) {
+        entries = this.entries.map((entry) => makeEntry(entry, this.dtypes[entry]));
+      } else {
+        entries = this.entries.map((entry) => entry.map((o2, a) => makeEntry(o2, this.dtypes[a])));
+      }
 
       rv.entries = entries;
       rv.isFlat = this.isFlat;

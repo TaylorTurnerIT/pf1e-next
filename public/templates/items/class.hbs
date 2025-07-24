@@ -180,15 +180,15 @@
       <h3 class="form-header">{{localize "PF1.SavingThrowPlural"}}</h3>
 
       {{!-- Saving Throws --}}
-      {{#each system.savingThrows as |savingThrow id|}}
-      <div class="form-group"  data-tooltip="@classes.{{@root.system.tag}}.savingThrows.{{id}} : {{numberFormatAlt savingThrow.base fraction=true}}">
-        <label>{{savingThrow.label}}</label>
-        <select name="system.savingThrows.{{id}}.value">
-          {{selectOptions @root.config.classSavingThrows selected=savingThrow.value blank=(localize "PF1.None")}}
+      {{#each system.savingThrows}}
+      <div class="form-group"  data-tooltip="@classes.{{@root.system.tag}}.savingThrows.{{@key}} : {{numberFormatAlt base fraction=true}}">
+        <label>{{label}}</label>
+        <select name="system.savingThrows.{{@key}}.value">
+          {{selectOptions @root.config.classSavingThrows selected=value blank=(localize "PF1.None")}}
         </select>
-        {{#if (eq savingThrow.value "custom")}}
+        {{#if (eq value "custom")}}
         <label>{{localize "PF1.Formula"}}</label>
-        <input name="system.savingThrows.{{id}}.custom" class="formula" type="text" value="{{savingThrow.custom}}" placeholder="0">
+        <input name="system.savingThrows.{{@key}}.custom" class="formula" type="text" value="{{custom}}" placeholder="0">
         {{/if}}
       </div>
       {{/each}}
@@ -278,10 +278,10 @@
       <h3 class="form-header">{{localize "PF1.FavouredClass.Bonuses.Label"}}</h3>
 
       {{!-- Favoured Class Bonuses --}}
-      {{#each system.fc as |fc id|}}
-      <div class="form-group" data-tooltip="@classes.{{@root.system.tag}}.fc.{{id}} : {{fc.value}}">
-        <label>{{fc.label}}</label>
-        <input type="number" name="system.fc.{{id}}.value" value="{{fc.value}}" min="0" step="1" placeholder="0">
+      {{#each system.fc}}
+      <div class="form-group" data-tooltip="@classes.{{@root.system.tag}}.fc.{{@key}} : {{value}}">
+        <label>{{label}}</label>
+        <input type="number" name="system.fc.{{@key}}.value" value="{{value}}" min="0" step="1" placeholder="0">
       </div>
       {{/each}}
       <div class="form-group">

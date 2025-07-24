@@ -12,13 +12,13 @@
   </div>
 
   <ol class="item-list">
-    {{#each config.changeFlags as |label key|}}
-      {{#if (lookup ../system.changeFlags key)}}
-        <li class="item change-flag flexrow">
-          <div class="item-name flag-name flexrow {{key}}">
-            <h4>{{label}}</h4>
-          </div>
-        </li>
+    {{#each config.changeFlags}}
+      {{#if (lookup ../system.changeFlags @key)}}
+      <li class="item change-flag flexrow">
+        <div class="item-name flag-name flexrow change-flag-{{@key}}">
+          <h4>{{this}}</h4>
+        </div>
+      </li>
       {{/if}}
     {{/each}}
   </ol>
@@ -137,10 +137,10 @@
   </li>
 
   <ol class="item-list context-notes">
-    {{#each contextNotes as |note a|}}
-    <li class="item context-note flexrow" data-note="{{a}}">
+    {{#each contextNotes}}
+    <li class="item context-note flexrow" data-note="{{@key}}">
       <div class="item-name flexrow">
-        <textarea class="context-note-text context-text" name="system.contextNotes.{{a}}.text" placeholder="{{localize "PF1.Notes"}}">{{{text}}}</textarea>
+        <textarea class="context-note-text context-text" name="system.contextNotes.{{@key}}.text" placeholder="{{localize "PF1.Notes"}}">{{{text}}}</textarea>
       </div>
 
       <div class="item-target flexrow">

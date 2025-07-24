@@ -47,7 +47,7 @@
     </div>
   </div>
 
-  <div class="hide spellbook-info_{{bookId}} {{#if (lookup hiddenElems (concat "spellbook-info_" bookId))}}hidden{{/if}}">
+  <div class="hide spellbook-info_{{bookId}} {{#if (lookup @root.hiddenElems (concat "spellbook-info_" bookId))}}hidden{{/if}}">
     <div class="spellbook-info">
     <h3>{{localize "PF1.Concentration"}}</h3>
     <h3>{{localize "PF1.CasterLevel"}}</h3>
@@ -324,12 +324,12 @@
 {{/if}}
 
 <ol class="item-groups-list book-{{bookId}}-body">
-  {{#each spellbook.sections as |section sid|}}
-  {{#unless section._hidden}}
-  <ol class="item-list{{#unless valid}} invalid{{/unless}}" data-list="spell-{{../bookId}}-{{section.level}}" data-type="spell" data-level="{{section.level}}" data-preparation-unused="{{section.preparation.unused}}" {{#if ../spellbook.spontaneous}}data-known-unused="{{section.known.unused}}"{{/if}}>
-    <li class="flexrow item-list-header spellbook-header {{#if section.lowAbilityScore}}insufficient-ability-score{{/if}}" data-level="{{section.level}}">
+  {{#each spellbook.sections}}
+  {{#unless _hidden}}
+  <ol class="item-list{{#unless valid}} invalid{{/unless}}" data-list="spell-{{../bookId}}-{{level}}" data-type="spell" data-level="{{level}}" data-preparation-unused="{{preparation.unused}}" {{#if ../spellbook.spontaneous}}data-known-unused="{{known.unused}}"{{/if}}>
+    <li class="flexrow item-list-header spellbook-header {{#if lowAbilityScore}}insufficient-ability-score{{/if}}" data-level="{{level}}">
       <div class="item-name">
-        <h3>{{section.label}}</h3>
+        <h3>{{label}}</h3>
         {{#unless valid}}
         <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1.InvalidSpellLevelHint"></i>
         {{/unless}}
@@ -339,26 +339,26 @@
       <div class="item-detail spell-uses">
         {{#if (not valid)}}
         <!-- Invalid -->
-        {{else if section.usesSlots}}
-        {{#unless (and (eq section.level 0) ../spellbook.autoSpellLevelCalculation)}}
+        {{else if usesSlots}}
+        {{#unless (and (eq level 0) ../spellbook.autoSpellLevelCalculation)}}
         <div class="spell-slots{{#if ../spellbook.spontaneous}} spontaneous{{/if}}"
           data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.LeftToPrepare{{else}}PF1.CastsLeft{{/unless}}">
-          <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.attributes.spells.spellbooks.{{../bookId}}.spells.spell{{section.level}}.value"{{/if}}>
-            {{section.uses}}
+          <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.attributes.spells.spellbooks.{{../bookId}}.spells.spell{{level}}.value"{{/if}}>
+            {{uses}}
           </span>
         </div>
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip="PF1.SpellsTotalEachDay">
-          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.attributes.spells.spellbooks.{{../bookId}}.spells.spell{{section.level}}.base">{{section.slots.max}}</span>
+          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.attributes.spells.spellbooks.{{../bookId}}.spells.spell{{level}}.base">{{slots.max}}</span>
           {{#if (gt preparation.domain 0)}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
           {{/if}}
         </div>
         {{else}}
-        <span class="spell-slots">{{section.uses}}</span>
+        <span class="spell-slots">{{uses}}</span>
         <span class="sep"> / </span>
-        <span class="spell-max">{{section.slots}}</span>
+        <span class="spell-max">{{slots}}</span>
         {{/if}}
       </div>
       {{/unless}}
@@ -374,43 +374,43 @@
       <div class="item-controls">
         {{#if valid}}
         {{#if interface.create}}
-        <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}" data-level="{{section.level}}" data-book="{{../bookId}}">
+        <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}" data-level="{{level}}" data-book="{{../bookId}}">
           <i class="fa-solid fa-plus" inert></i>
         </a>
         {{/if}}
-        <a data-action="browse" data-source="spells.spell" data-level="{{section.level}}" data-tooltip="PF1.BrowseSpells"><i class="fa-solid fa-folder-plus" inert></i></a>
+        <a data-action="browse" data-source="spells.spell" data-level="{{level}}" data-tooltip="PF1.BrowseSpells"><i class="fa-solid fa-folder-plus" inert></i></a>
         {{/if}}
       </div>
     </li>
 
-    {{#each section.items as |item i|}}
-    <li class="item flexrow{{#unless valid}} invalid{{/unless}} {{#if item.document.canUse}}prepared{{else}}unprepared{{/if}}{{#if item.domain}} domain{{/if}}" data-item-id="{{item.id}}">
+    {{#each items}}
+    <li class="item flexrow{{#unless valid}} invalid{{/unless}} {{#if document.canUse}}prepared{{else}}unprepared{{/if}}{{#if domain}} domain{{/if}}" data-item-id="{{id}}">
       <div class="item-name rollable">
-        <div class="item-image" style='background-image: url("{{item.img}}")' data-tooltip="PF1.DisplayInChat"></div>
-        <h4>{{item.name}}</h4>
+        <div class="item-image" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+        <h4>{{name}}</h4>
       </div>
 
       <div class="item-detail spell-uses flexrow">
-        {{#if section.valid}}
-        {{#unless item.atWill}}
+        {{#if ../valid}}
+        {{#unless atWill}}
         {{!-- Domain Marker --}}
         <div class="domain-slots">
-          {{#if item.domain}}
+          {{#if domain}}
           <i class="fa-solid fa-hand-sparkles spell-icon domain" data-tooltip="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
           {{/if}}
         </div>
 
         {{#unless ../../spellbook.spontaneous}}
         <div data-tooltip="PF1.Prepared">
-          <span class="text-box" data-type="amount" data-dtype="Number">{{item.preparation.value}}</span>
+          <span class="text-box" data-type="amount" data-dtype="Number">{{preparation.value}}</span>
         </div>
         <span class="sep"> / </span>
         <div data-tooltip="PF1.InitiallyPrepared">
-          <span class="text-box" data-type="max" data-dtype="Number">{{item.preparation.max}}</span>
+          <span class="text-box" data-type="max" data-dtype="Number">{{preparation.max}}</span>
         </div>
         {{else}}
-        <a class="item-control item-toggle-prepared {{#if item.preparation.value}}enabled{{/if}}" data-name="preparation.value"
-          data-tooltip="{{#if item.preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
+        <a class="item-control item-toggle-prepared {{#if preparation.value}}enabled{{/if}}" data-name="preparation.value"
+          data-tooltip="{{#if preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
           <i class="fa-solid fa-cog spell-icon prepared" inert></i>
         </a>
         {{/unless}}
@@ -421,7 +421,7 @@
       </div>
 
       <div class="item-detail item-actions">
-        {{#if section.valid}}
+        {{#if ../valid}}
         <div class="item-action">
           <a class="item-control item-action action roll"
             data-tooltip="{{localize "PF1.UseSpell"}}
@@ -434,11 +434,11 @@
       </div>
 
       <div class="item-detail spell-activation"><span>{{labels.activation}}</span></div>
-      <div class="item-detail spell-components" data-tooltip-extended="spell.{{item.id}}.material">
+      <div class="item-detail spell-components" data-tooltip-extended="spell.{{id}}.material">
         <span>{{labels.components}}</span>
       </div>
 
-      <div class="item-detail spell-school tooltip" data-tooltip-extended="spell.{{item.id}}.school">
+      <div class="item-detail spell-school tooltip" data-tooltip-extended="spell.{{id}}.school">
         <span>{{labels.school}}</span>
       </div>
 

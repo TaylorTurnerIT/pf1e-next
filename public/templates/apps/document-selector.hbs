@@ -36,15 +36,15 @@
       </div>
     {{/if}}
 
-    {{#each sections as |section|}}
+    {{#each sections}}
       <div class="documents-section">
         {{#if @root.showSectionHeaders}}
-          <h3 class="documents-section-label">{{localize section.label}}</h3>
+          <h3 class="documents-section-label">{{localize label}}</h3>
         {{/if}}
 
         <ul class="document-sections-list">
-          {{#each section.documents as |document|}}
-            {{> documentEntry document=document}}
+          {{#each documents}}
+            {{> documentEntry}}
           {{/each}}
         </ul>
       </div>

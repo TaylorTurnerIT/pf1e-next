@@ -207,15 +207,15 @@
       <div class="combat-attacks">
         <section class="attacks-body">
           <ol class="item-groups-list">
-          {{#each attacks as |section sid|}}
-          {{#unless section._hidden}}
+          {{#each attacks}}
+          {{#unless _hidden}}
             <ol class="item-list" data-list="{{id}}" data-type="{{create.type}}" data-subtype="{{create.system.subType}}">
               <li class="item-list-header flexrow attacks-{{id}}">
                 <div class="item-name">
-                  <h3>{{section.label}}</h3>
+                  <h3>{{label}}</h3>
                 </div>
 
-                {{#if section.showTypes}}<div class="item-detail item-type"><i class="icon-pf icon-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
+                {{#if showTypes}}<div class="item-detail item-type"><i class="icon-pf icon-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
 
                 <div class="item-detail item-attacks">
                   <label>{{localize "PF1.Attacks"}}</label>
@@ -244,40 +244,40 @@
                 {{/if}}
               </li>
 
-              {{#each section.items as |item iid|}}
-              <li class="item flexrow{{#if isBroken}} broken{{/if}}" data-item-id="{{item.id}}">
+              {{#each items}}
+              <li class="item flexrow{{#if isBroken}} broken{{/if}}" data-item-id="{{id}}">
                 <div class="item-name rollable">
-                  <div class="item-image" style='background-image: url("{{item.img}}")' data-tooltip="PF1.DisplayInChat"></div>
-                  <h4>{{item.name~}}</h4>
+                  <div class="item-image" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+                  <h4>{{name}}</h4>
                 </div>
 
-                {{#if section.showTypes}}
+                {{#if ../showTypes}}
                 <div class="item-detail item-type">
-                  <span>{{lookup @root.config.attackTypes item.subType}}</span>
+                  <span>{{lookup @root.config.attackTypes subType}}</span>
                 </div>
                 {{/if}}
 
-                <div class="item-detail item-attacks" data-tooltip-extended="item.{{item.id}}.attacks">
-                  {{#if item.hasAttack}}
+                <div class="item-detail item-attacks" data-tooltip-extended="item.{{id}}.attacks">
+                  {{#if hasAttack}}
                   <label>{{attackSummary}}</label>
                   {{/if}}
                 </div>
 
-                <div class="item-detail item-damage tooltip" data-tooltip-extended="item.{{item.id}}.damage">
-                  {{#if item.hasDamage}}
-                    <label class="resolved-formula">{{actionDamage item.document.defaultAction}}</label>
+                <div class="item-detail item-damage tooltip" data-tooltip-extended="item.{{id}}.damage">
+                  {{#if hasDamage}}
+                    <label class="resolved-formula">{{actionDamage document.defaultAction}}</label>
                   {{/if}}
                 </div>
 
-                <div class="item-detail item-range" data-tooltip-extended="item.{{item.id}}.range">
-                  {{#if item.hasRange}}
-                  <label>{{actionRange item.document.defaultAction null}}</label>
+                <div class="item-detail item-range" data-tooltip-extended="item.{{id}}.range">
+                  {{#if hasRange}}
+                  <label>{{actionRange document.defaultAction null}}</label>
                   {{/if}}
                 </div>
 
                 <div class="item-detail item-actions">
                   <div class="item-action">
-                    {{#if item.hasAction}}
+                    {{#if hasAction}}
                     <a class="item-control item-action action roll" data-tooltip="PF1.PerformAttack">
                       <i class="fa-solid fa-dice-d20" inert></i>
                     </a>
@@ -285,15 +285,15 @@
                   </div>
                 </div>
 
-                <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{item.id}}.resources">
-                  {{#if item.isCharged}}
-                  <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{item.charges}}</span>
-                  {{#unless item.noMaxCharges}}
+                <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
+                  {{#if isCharged}}
+                  <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{charges}}</span>
+                  {{#unless noMaxCharges}}
                   <span class="sep"> / </span>
-                  <span class="max">{{item.maxCharges}}</span>
+                  <span class="max">{{maxCharges}}</span>
                   {{/unless}}
-                  {{else if item.usesAmmo}}
-                  <span class="ammo-remaining">{{item.ammoRemaining}}</span>
+                  {{else if usesAmmo}}
+                  <span class="ammo-remaining">{{ammoRemaining}}</span>
                   {{/if}}
                 </div>
 

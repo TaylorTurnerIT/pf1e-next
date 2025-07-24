@@ -2,31 +2,31 @@
 
 <section class="feats-body">
   <ol class="item-groups-list">
-  {{#each sections as |section sid|}}
-  {{#unless section._hidden}}
+  {{#each sections}}
+  {{#unless _hidden}}
     <ol class="item-list sub-scroll scroll-feats feats-{{id}}" data-list="{{id}}" data-type="{{create.type}}" data-subtype="{{create.system.subType}}">
       <li class="item-list-header flexrow">
         <div class="item-name">
-          <h3>{{section.label}}</h3>
+          <h3>{{label}}</h3>
         </div>
 
-        {{#if section.interface.types}}
+        {{#if interface.types}}
         <div class="item-detail item-type"><i class="icon-pf icon-magic-palm" data-tooltip="PF1.Type"></i></div>
         {{/if}}
 
-        {{#if section.interface.actions}}
+        {{#if interface.actions}}
         <div class="item-detail item-actions"><i class="icon-pf icon-gears" data-tooltip="PF1.ActionPlural"></i></div>
         <div class="item-detail item-uses"><i class="icon-pf icon-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
         <div class="item-detail item-usage"><i class="icon-pf icon-hand" data-tooltip="PF1.Usage"></i></div>
         {{/if}}
 
-        {{#if section.interface.level}}
+        {{#if interface.level}}
         <div class="item-detail item-feat-level"><i class="icon-pf icon-upgrade" data-tooltip="PF1.Level"></i></div>
         {{/if}}
 
         {{#if @root.owner}}
         <div class="item-controls">
-          {{#if section.interface.create}}
+          {{#if interface.create}}
           <a class="item-control item-create" data-tooltip="PF1.CreateItem" data-create="{{path}}">
             <i class="fa-solid fa-plus" inert></i>
           </a>
@@ -36,24 +36,24 @@
         {{/if}}
       </li>
 
-      {{#each section.items as |item iid|}}
-      <li class="item flexrow{{#unless isCharged}} uncharged{{/unless}}{{#if item.disabled}} disabled{{/if}}" data-item-id="{{item.id}}" data-ability-type="{{abilityType}}">
+      {{#each items}}
+      <li class="item flexrow{{#unless isCharged}} uncharged{{/unless}}{{#if disabled}} disabled{{/if}}" data-item-id="{{id}}" data-ability-type="{{abilityType}}">
         <div class="item-name rollable">
-          <div class="item-image" style='background-image: url("{{item.img}}")' data-tooltip="PF1.DisplayInChat"></div>
-          <h4>{{item.name}}</h4>
+          <div class="item-image" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+          <h4>{{name}}</h4>
         </div>
 
-        {{#if section.interface.types}}
+        {{#if ../interface.types}}
         <div class="item-detail item-type">
-          <span>{{item.typelabel}}</span>
+          <span>{{typelabel}}</span>
         </div>
         {{/if}}
 
-        {{#if section.interface.actions}}
+        {{#if ../interface.actions}}
         <div class="item-detail item-actions">
           <div class="item-action">
-            {{#unless item.disabled}}
-            {{#if item.hasAction}}
+            {{#unless disabled}}
+            {{#if hasAction}}
             <a class="item-control item-action action roll" data-tooltip="PF1.UseFeat">
               <i class="fa-solid fa-dice-d20" inert></i>
             </a>
@@ -62,18 +62,18 @@
           </div>
         </div>
 
-        <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{item.id}}.resources">
-          {{#if item.isCharged}}
-          <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{item.uses.value}}</span>
-            {{#unless item.noMaxCharges}}
+        <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
+          {{#if isCharged}}
+          <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{uses.value}}</span>
+            {{#unless noMaxCharges}}
             <span class="sep"> / </span>
-            <span class="max">{{item.uses.max}}</span>
+            <span class="max">{{uses.max}}</span>
             {{/unless}}
           {{/if}}
         </div>
         <div class="item-detail item-usage">
-          {{#if item.labels.activation}}
-          <span>{{item.labels.activation}}</span>
+          {{#if labels.activation}}
+          <span>{{labels.activation}}</span>
           {{/if}}
         </div>
         {{/if}}

@@ -147,12 +147,12 @@
 
         {{!-- Saving Throws --}}
         <div class="info-box-joined saves">
-          {{#each system.attributes.savingThrows as |savingThrow id|}}
-          <div class="info-box saving-throw rollable" data-savingthrow="{{id}}">
-            <h5><a class="rollable">{{savingThrow.label}}</a></h5>
+          {{#each system.attributes.savingThrows}}
+          <div class="info-box saving-throw rollable" data-savingthrow="{{@key}}">
+            <h5><a class="rollable">{{label}}</a></h5>
             <div class="value">
-              <span class="text-box direct savingthrow-{{id}}-input" name="system.attributes.savingThrows.{{id}}.base">
-                {{savingThrow.total}}
+              <span class="text-box direct savingthrow-{{@key}}-input" name="system.attributes.savingThrows.{{@key}}.base">
+                {{total}}
               </span>
             </div>
           </div>
@@ -209,15 +209,15 @@
       {{!-- Actions --}}
       <div class="combat-attacks">
         <section class="attacks-body">
-          {{#each attacks as |section sid|}}
+          {{#each attacks}}
           <ol class="item-groups-list sub-scroll scroll-attacks" data-list="{{id}}"  data-type="{{create.type}}" data-subtype="{{create.system.subType}}">
             <ol class="item-list">
               <li class="item-list-header flexrow">
                 <div class="item-name">
-                  <h3>{{section.label}}</h3>
+                  <h3>{{label}}</h3>
                 </div>
 
-                {{#if section.showTypes}}<div class="item-detail item-type"><i class="icon-pf icon-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
+                {{#if showTypes}}<div class="item-detail item-type"><i class="icon-pf icon-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
 
                 <div class="item-detail item-actions"><i class="icon-pf icon-gears" data-tooltip="PF1.ActionPlural"></i></div>
 
@@ -234,24 +234,22 @@
                 {{/if}}
               </li>
 
-              {{#each section.items as |item iid|}}
-              <li class="item flexrow" data-item-id="{{item.id}}">
+              {{#each items}}
+              <li class="item flexrow" data-item-id="{{id}}">
                 <div class="item-name rollable">
-                  <div class="item-image" style='background-image: url("{{item.img}}")' data-tooltip="PF1.DisplayInChat"></div>
-                  <h4>
-                    {{item.name~}}
-                  </h4>
+                  <div class="item-image" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+                  <h4>{{name}}</h4>
                 </div>
 
-                {{#if section.showTypes}}
+                {{#if showTypes}}
                 <div class="item-detail item-type">
-                  <span>{{lookup @root.config.attackTypes item.subType}}</span>
+                  <span>{{lookup @root.config.attackTypes subType}}</span>
                 </div>
                 {{/if}}
 
                 <div class="item-detail item-actions">
                   <div class="item-action">
-                    {{#if item.hasAction}}
+                    {{#if hasAction}}
                     <a class="item-control item-action action roll" data-tooltip="PF1.PerformAttack">
                       <i class="fa-solid fa-dice-d20" inert></i>
                     </a>
@@ -259,12 +257,12 @@
                   </div>
                 </div>
 
-                <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{item.id}}.resources">
-                  {{#if item.isCharged}}
-                  <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{item.uses.value}}</span>
-                  {{#unless item.noMaxCharges}}
+                <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
+                  {{#if isCharged}}
+                  <span class="text-box value allow-relative" data-wheel-step="1" data-dtype="Number">{{uses.value}}</span>
+                  {{#unless noMaxCharges}}
                   <span class="sep"> / </span>
-                  <span class="max">{{item.uses.max}}</span>
+                  <span class="max">{{uses.max}}</span>
                   {{/unless}}
                   {{/if}}
                 </div>

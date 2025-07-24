@@ -4,8 +4,8 @@
   <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label>
   <div class="form-fields">
     <ul class="traits-list tag-list">
-      {{#each weaponProf.selected as |v k|}}
-        <li class="tag {{k}}">{{v}}</li>
+      {{#each weaponProf.selected}}
+        <li class="tag weapon-proficiency-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
     <a class="trait-selector" data-title="PF1.Proficiency.Weapon.LabelPlural" data-options="weaponProficiencies" data-for="system.weaponProf"><i class="fa-solid fa-edit" inert></i></a>
@@ -16,8 +16,8 @@
   <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label>
   <div class="form-fields">
     <ul class="traits-list tag-list">
-      {{#each armorProf.selected as |v k|}}
-        <li class="tag {{k}}">{{v}}</li>
+      {{#each armorProf.selected}}
+        <li class="tag armor-proficiency-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
     <a class="trait-selector" data-title="PF1.Proficiency.Armor.LabelPlural" data-options="armorProficiencies" data-for="system.armorProf"><i class="fa-solid fa-edit" inert></i></a>
@@ -28,8 +28,8 @@
   <label>{{localize "PF1.Languages"}}</label>
   <div class="form-fields">
     <ul class="traits-list tag-list">
-      {{#each languages.selected as |v k|}}
-        <li class="tag {{k}}">{{v}}</li>
+      {{#each languages.selected}}
+        <li class="tag language-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
     <a class="trait-selector" data-title="PF1.Languages" data-options="languages" data-for="system.languages"><i class="fa-solid fa-edit" inert></i></a>

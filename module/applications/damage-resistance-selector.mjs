@@ -213,7 +213,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @param event
    * @override
    * @protected
-   * @this {EntrySelector}
+   * @this {DamageResistanceSelector}
    * @returns {Promise<void>}
    */
   async _onChangeForm(formConfig, event) {

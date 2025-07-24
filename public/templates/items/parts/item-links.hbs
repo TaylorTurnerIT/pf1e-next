@@ -1,30 +1,30 @@
 <nav class="sheet-navigation tabs" data-group="links" data-tabs-type="list">
-  {{#each links.list as |link|}}
-  <a class="item" data-tab="{{link.id}}" data-group="links">{{link.label}}</a>
+  {{#each links.list}}
+  <a class="item" data-tab="{{id}}" data-group="links">{{label}}</a>
   {{/each}}
 </nav>
 
 <section class="links-body">
 
-  {{#each links.list as |link|}}
+  {{#each links.list}}
   {{!-- Children Tab --}}
-  <div class="tab" data-group="links" data-tab="{{link.id}}">
+  <div class="tab" data-group="links" data-tab="{{id}}">
     {{!-- Info --}}
     <div class="help-text">
-      <i class="help-icon fa-solid fa-info-circle"></i> {{link.help}}
+      <i class="help-icon fa-solid fa-info-circle"></i> {{help}}
     </div>
 
     <table class="item-links">
       <tr>
         <th>{{localize "PF1.Item"}}</th>
 
-        {{#each link.fields}}
+        {{#each fields}}
         <th class="extra-field">{{label}}</th>
         {{/each}}
 
         <th class="controls"></th>
       </tr>
-      {{#each link.items}}
+      {{#each items}}
       <tr class="links-item{{#if broken}} broken-link{{/if}}" data-uuid="{{uuid}}" data-index="{{@index}}">
         {{!-- Link name and image --}}
         <td class="item-name">
@@ -40,9 +40,9 @@
           {{/if}}
         </td>
 
-        {{#each link.fields}}
+        {{#each ../fields}}
         <td class="extra-field">
-          <input type="text" data-dtype="{{type}}" value="{{lookup .. @key}}" name="system.links.{{link.id}}.{{../index}}.{{@key}}">
+          <input type="text" data-dtype="{{type}}" value="{{lookup .. @key}}" name="system.links.{{../id}}.{{../index}}.{{@key}}">
         </td>
         {{/each}}
 

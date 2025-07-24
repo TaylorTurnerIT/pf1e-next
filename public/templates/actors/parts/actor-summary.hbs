@@ -298,25 +298,25 @@
         </li>
 
         {{#if items.length}}
-        {{#each items as |item iid|}}
-        <li class="item flexrow {{#unless isCharged}}uncharged{{/unless}}" data-item-id="{{item.id}}">
+        {{#each items}}
+        <li class="item flexrow {{#unless isCharged}}uncharged{{/unless}}" data-item-id="{{id}}">
           <div class="item-name rollable">
-            <div class="item-image" style='background-image: url("{{item.img}}")' data-tooltip="PF1.DisplayInChat"></div>
-            <h4>{{item.name}}</h4>
+            <div class="item-image" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+            <h4>{{name}}</h4>
           </div>
 
           {{#if ../interface.types}}
-          <div class="item-detail item-subtype">{{item.typeLabel}}</div>
+          <div class="item-detail item-subtype">{{typeLabel}}</div>
           {{/if}}
 
           <div class="item-detail item-feat-level tooltip"
-            data-tooltip-extended="item.{{item.id}}.level">
-            <span>{{item.level}}</span>
+            data-tooltip-extended="item.{{id}}.level">
+            <span>{{level}}</span>
           </div>
 
           <div class="item-detail item-button">
-            {{#if (or @root.levelUp item.xpUnbound)}}
-            <button type="button" class="level-up" data-item-id="{{item.id}}">{{localize "PF1.LevelUp.Action"}}</button>
+            {{#if (or @root.levelUp xpUnbound)}}
+            <button type="button" class="level-up" data-item-id="{{id}}">{{localize "PF1.LevelUp.Action"}}</button>
             {{/if}}
           </div>
 

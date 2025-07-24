@@ -1,9 +1,9 @@
 <section class="form-body" data-tooltip-class="pf1-v2">
   <ol class="ability-list">
-    {{#each abilities as |abl|}}
-      <li class="ability flexrow" data-ability="{{abl.key}}">
+    {{#each abilities}}
+      <li class="ability flexrow" data-ability="{{key}}">
       <span class="name">
-        {{abl.name}}
+        {{name}}
       </span>
 
         {{!-- Subtract --}}
@@ -15,7 +15,7 @@
 
         {{!-- Current Value --}}
         <span class="value">
-          {{abl.value}}
+          {{value}}
         </span>
 
         {{!-- Add --}}

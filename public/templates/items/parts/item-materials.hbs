@@ -26,8 +26,10 @@
     {{/if}}
 
     {{!-- Material Addon --}}
-    {{#each material.addon as |addon|}}
-      <li class="tag" data-tooltip="{{#unless isAction}}PF1.Materials.Addon{{else}}PF1.Materials.AddonOverride{{/unless}}">{{localize (concat "PF1.Materials.Types." addon)}}</li>
+    {{#each material.addon}}
+      <li class="tag" data-tooltip="{{#unless isAction}}PF1.Materials.Addon{{else}}PF1.Materials.AddonOverride{{/unless}}">
+        {{localize (concat "PF1.Materials.Types." this)}}
+      </li>
     {{/each}}
   </ul>
   <a class="material-selector" data-for="{{reference}}" data-tooltip="PF1.Application.MaterialSelector.Label"><i class="fa-solid fa-edit" inert></i></a>

@@ -13,10 +13,8 @@
 <section class="spellbooks-body">
   {{#each spellbookData}}
     {{#if inUse}}
-    <div class="tab spellbook-group flexcol" data-group="spellbooks" data-tab="{{@key}}">
-    {{~> "systems/pf1/templates/actors/parts/actor-spellbook.hbs" spellbook=this bookId=@key
-      data=../data filters=../filters.spellbook isCharacter=@root.isCharacter
-      spellFailure=../spellFailure hiddenElems=../hiddenElems}}
+    <div class="tab spellbook-group flexcol" data-group="spellbooks" data-tab="{{@key}}" data-book-id="{{@key}}">
+    {{~> "systems/pf1/templates/actors/parts/actor-spellbook.hbs" spellbook=this bookId=@key}}
     </div>
     {{/if}}
   {{/each}}

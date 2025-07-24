@@ -6,19 +6,19 @@
   {{/if}}
   <div class="form-group stacked material-alignments">
     {{#with alignmentTypes}}
-      {{#each choices as |label choice|}}
+      {{#each choices}}
       <label class="checkbox"
         {{#if ../../isAction}}
         data-tooltip=
-          {{#if (ne (lookup ../values choice) null)}}
+          {{#if (ne (lookup ../values @key) null)}}
             "PF1.DamageAlignment.Override"
           {{else}}
             "PF1.DamageAlignment.Inherit"
           {{/if}}
         {{/if}}>
         <input type="checkbox" class="alignmentCheckbox{{#if ../../isAction}} actionCheckbox{{/if}}"
-          data-type="{{choice}}" name="{{../../reference}}.{{choice}}" {{checked (eq (lookup ../values choice) true)}}>
-        {{label}}
+          data-type="{{@key}}" name="{{../../reference}}.{{@key}}" {{checked (eq (lookup ../values @key) true)}}>
+        {{this}}
       </label>
       {{/each}}
     {{/with}}
