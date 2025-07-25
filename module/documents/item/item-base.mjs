@@ -334,7 +334,7 @@ export class ItemBasePF extends Item {
   }
 
   /**
-   * Collect Data on supplements
+   * Collect information on supplemental items and create them
    *
    * @internal
    * @param {Array<Item>} items - Array of items to draw supplemental data from
@@ -351,7 +351,7 @@ export class ItemBasePF extends Item {
       // Log slow fetches occasionally
       const t1 = performance.now();
       if (t1 - t0 >= 2_000) {
-        console.debug("Fetching", supplements.length, "supplements for", item.name);
+        console.debug("PF1 | Fetching", supplements.length, "supplements for", item.name);
         t0 = t1;
       }
 
@@ -363,7 +363,7 @@ export class ItemBasePF extends Item {
         const extraItem = await fromUuid(uuid);
         if (!extraItem) {
           // TODO: Display notification instead when this is from UI interaction.
-          console.warn("Supplement", uuid, "not found for", item.name, item);
+          console.warn("PF1 | Supplement", uuid, "not found for", item.name, item);
           continue;
         }
 
@@ -427,7 +427,7 @@ export class ItemBasePF extends Item {
       // Create item
       createData.push(itemData);
 
-      // Add non-physical multiple times if so listed requested
+      // Add non-physical items multiple times if so listed & requested
       // TODO: Somehow ensure this is intentional and not due to finding same item from multiple items
       if (!item.isPhysical && count > 1) {
         for (let i = 1; i < count; i++) {
