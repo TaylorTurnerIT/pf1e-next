@@ -196,6 +196,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         value: false,
         writable: true,
       },
+      conditionalImmunities: {
+        value: new Set(pf1.registry.damageTypes.filter((i) => !i.isModifier).map((i) => i.id)),
+        writable: false,
+      },
+      fullImmunities: {
+        value: new Set(pf1.registry.damageTypes.filter((i) => i.isModifier).map((i) => i.id)),
+        writable: false,
+      },
     });
 
     this._prepareInstances();
@@ -764,19 +772,20 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   _processImmunities(target) {
-    const immunities = target.di;
+    const targetImmunities = target.di.filter((i) => i.active).map((i) => i.id);
+    const fullTargetImmunities = new Set(targetImmunities.filter((i) => this.fullImmunities.has(i)));
+    const conditionalTargetImmunities = new Set(targetImmunities.filter((i) => this.conditionalImmunities.has(i)));
 
     let immunized = 0;
 
-    for (const immunity of immunities) {
-      if (!immunity.active) continue;
-      for (const instance of target.instances) {
-        // TODO: Mixed damage
-        instance.immune = instance.typeIds.every((t) => t === immunity.id);
-        if (instance.immune) {
-          immunized += instance.total;
-          instance.total = 0;
-        }
+    for (const instance of target.instances) {
+      instance.immune =
+        instance.typeIds.some((t) => fullTargetImmunities.has(t)) ||
+        instance.typeIds.every((t) => conditionalTargetImmunities.has(t));
+
+      if (instance.immune) {
+        immunized += instance.total;
+        instance.total = 0;
       }
     }
 

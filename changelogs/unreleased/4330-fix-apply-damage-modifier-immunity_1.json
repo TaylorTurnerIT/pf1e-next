@@ -1,0 +1,5 @@
+{
+  "message": "Immunity to precision, AoE and nonlethal damage were incorrectly bypassed by other damage types in apply damage dialog.",
+  "type": "Bug Fixes",
+  "issue": "4330"
+}
