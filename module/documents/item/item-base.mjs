@@ -426,6 +426,14 @@ export class ItemBasePF extends Item {
 
       // Create item
       createData.push(itemData);
+
+      // Add non-physical multiple times if so listed requested
+      // TODO: Somehow ensure this is intentional and not due to finding same item from multiple items
+      if (!item.isPhysical && count > 1) {
+        for (let i = 1; i < count; i++) {
+          createData.push(itemData);
+        }
+      }
     }
 
     // Create supplements
