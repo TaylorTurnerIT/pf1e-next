@@ -2873,6 +2873,10 @@
         "Keep": "Keep",
         "Split": "Split"
       },
+      "DuplicateLink": {
+        "Title": "Duplicate Link",
+        "Confirm": "Are you sure you want to include a duplicate link?"
+      },
       "VehicleSave": {
         "Title": "Select save type",
         "Message": "Select the type of save to make."

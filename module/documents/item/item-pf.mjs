@@ -2089,9 +2089,10 @@ export class ItemPF extends ItemBasePF {
    * @internal
    * @param {string} type - The type of link.
    * @param {Item} item - The target item to link to.
+   * @param {object} [options] - Additional options
    * @returns {Promise<boolean>} Whether a link to the item is possible here.
    */
-  async _canCreateItemLink(type, item) {
+  async _canCreateItemLink(type, item, options = {}) {
     if (!(item instanceof Item)) throw new Error("Item must be instance of Item document");
 
     if (!["charges", "children", "supplements", "classAssociations"].includes(type))
@@ -2114,9 +2115,38 @@ export class ItemPF extends ItemBasePF {
     for (const link of links) {
       // Use slow matching method to ensure old style links aren't ignored
       const ti = await fromUuid(link.uuid, { relative: this.actor });
+
       if (ti === item) {
-        ui.notifications.warn("PF1.Warning.NoMultiLink", { localize: true });
-        return false;
+        if (type === "supplements" && options.interactive) {
+          const templateData = {
+            entries: [
+              {
+                name: ti.name,
+                uuid: ti.uuid,
+                type: game.i18n.localize(CONFIG.Item.typeLabels[ti.type]),
+              },
+            ],
+            header: game.i18n.localize("PF1.Dialog.DuplicateLink.Confirm"),
+          };
+
+          const msg = await foundry.applications.handlebars.renderTemplate(
+            "systems/pf1/templates/internal/consequence-list.hbs",
+            templateData
+          );
+
+          const keep = await foundry.applications.api.DialogV2.confirm({
+            window: { title: "PF1.Dialog.DuplicateLink.Title", icon: "fa-solid fa-clone" },
+            classes: ["pf1-v2", "duplicate-link"],
+            content: msg,
+            modal: true,
+          });
+
+          if (!keep) return false;
+          break;
+        } else {
+          ui.notifications.warn("PF1.Warning.NoMultiLink", { localize: true });
+          return false;
+        }
       }
     }
 
@@ -2219,10 +2249,11 @@ export class ItemPF extends ItemBasePF {
    * @param {"children"|"charges"|"supplement"|"classAssociations"} type - The type of link.
    * @param {Item} item - The target item to link into this.
    * @param {object} [extraData] - Additional data to store int he link
+   * @param {object} [options] - Additional options
    * @returns {Promise<boolean>} - Whether a link was created.
    */
-  async createItemLink(type, item, extraData) {
-    if (!(await this._canCreateItemLink(type, item))) {
+  async createItemLink(type, item, extraData, options = {}) {
+    if (!(await this._canCreateItemLink(type, item, options))) {
       console.warn(`Can not create "${type}" link for ${item.name} [${item.uuid}] in ${this.name}`);
       return false;
     }

@@ -2055,7 +2055,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
     }
 
-    await this.item.createItemLink(category, targetItem, extraData);
+    await this.item.createItemLink(category, targetItem, extraData, { interactive: true });
   }
 
   /**
@@ -2596,7 +2596,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     await item.update({ "system.showInQuickbar": false });
 
     // Create link
-    await item.createItemLink("children", newAttack);
+    await item.createItemLink("children", newAttack, undefined, { interactive: true });
 
     // Notify user
     ui.notifications.info("PF1.NotificationCreatedAttack", { format: { item: item.name } });

@@ -1,0 +1,17 @@
+<p>{{{header}}}</p>
+
+{{#if entries.length}}
+{{#if notice}}
+<p>{{{notice}}}</p>
+{{/if}}
+<ul>
+  {{#each entries}}
+  <li class='entry'>
+    <span class="name">{{name}}</span>
+    {{#if type}}
+    <span class="type">({{type}})</span>
+    {{/if}}
+  </li>
+  {{/each}}
+</ul>
+{{/if}}

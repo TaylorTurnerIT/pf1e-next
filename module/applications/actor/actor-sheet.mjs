@@ -3658,15 +3658,17 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     linked.delete(item); // Don't notify about self
 
     const templateData = {
-      linked: [...linked].map((i) => ({
+      entries: [...linked].map((i) => ({
         name: i.name,
         uuid: i.uuid,
         type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
       })),
+      header: game.i18n.localize("PF1.DeleteItemConfirmation"),
+      notice: game.i18n.localize("PF1.DeleteChildLinks"),
     };
 
     const msg = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/internal/delete-item.hbs",
+      "systems/pf1/templates/internal/consequence-list.hbs",
       templateData
     );
 
