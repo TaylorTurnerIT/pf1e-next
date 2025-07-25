@@ -247,7 +247,8 @@ export class ActorPF extends ActorBasePF {
     };
 
     const allOverrides = {};
-    for (const buffTarget of Object.keys(pf1.config.buffTargets)) {
+    const validTargets = pf1.utils.internal.getBuffTargets("buffs", { actor: this });
+    for (const buffTarget of Object.keys(validTargets)) {
       const flats = getChangeFlat(this, buffTarget);
       for (const f of flats) {
         allOverrides[f] = createOverride();
