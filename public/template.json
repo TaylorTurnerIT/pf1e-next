@@ -1050,8 +1050,7 @@
       "links": {
         "charges": []
       },
-      "disabled": false,
-      "classSkills": {}
+      "disabled": false
     },
     "loot": {
       "templates": [
