@@ -905,6 +905,8 @@ export class ItemPF extends ItemBasePF {
         (cn) => new pf1.components.ContextNote(cn, { parent: this })
       );
     }
+
+    this.system.classSkills = new Set(this.system.classSkills);
   }
 
   /**

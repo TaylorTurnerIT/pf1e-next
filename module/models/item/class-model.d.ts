@@ -42,7 +42,7 @@ declare module "./class-model.mjs" {
     };
     wealth: string;
     alignment: string;
-    classSkills: {};
+    classSkills: Set<string>;
     languages: Set<string>;
     weaponProf: Set<string>;
     armorProf: Set<string>;

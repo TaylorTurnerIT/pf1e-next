@@ -626,8 +626,9 @@ export class ActorPF extends ActorBasePF {
     const skillSet = new Set();
     const csSources = this.items.filter((item) => ["class", "race", "feat"].includes(item.type));
     for (const csItem of csSources) {
-      for (const [classSkillName, isClassSkill] of Object.entries(csItem.system.classSkills || {})) {
-        if (isClassSkill === true) skillSet.add(classSkillName);
+      if (!csItem.system.classSkills?.size) continue;
+      for (const cs of csItem.system.classSkills) {
+        skillSet.add(cs);
       }
     }
     if (skillSet.size == 0) return;

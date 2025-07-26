@@ -526,20 +526,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Add skill list to items that support them
-    // TODO: Make this ask the item itself if they have class skills
-    if (system.classSkills || ["class", "feat", "race"].includes(item.type)) {
-      const classSkills = system.classSkills ?? {};
-      // Get all skills
-      const skills = foundry.utils.mergeObject(pf1.config.skills, actorData?.skills ?? {}, { inplace: false });
-      // Build skill context
-      context.skills = Object.entries(skills)
-        .map(([skillId, skilldata]) => ({
-          ...skilldata,
-          key: skillId,
-          name: pf1.config.skills[skillId] || skilldata.name,
-          isCS: classSkills[skillId] === true,
-        }))
-        .sort((a, b) => a.name.localeCompare(b.name));
+    if (system.classSkills) {
+      context.classSkills = Array.from(system.classSkills)
+        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s] || s)
+        .sort((a, b) => a.localeCompare(b));
     }
 
     // Prepare attack-specific stuff
@@ -2157,6 +2147,16 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
       const choices = subs.reduce((acc, curr) => ({ ...acc, [curr]: pf1.config.spellSubschools[curr] }), {});
       options.choices = choices;
+    } else if (a.dataset.options === "classSkills") {
+      if (this.item.actor) {
+        options.choices = Object.fromEntries(
+          this.item.actor.allSkills
+            .map((skill) => [skill, this.item.actor.getSkillInfo(skill).name])
+            .sort(([_0, a], [_1, b]) => collator.compare(a, b))
+        );
+      } else {
+        options.choices = pf1.config.skills;
+      }
     }
 
     new ActorTraitSelector({

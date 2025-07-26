@@ -1091,6 +1091,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemDurability(itemData, updateData);
   _migrateItemHeld(itemData, updateData);
   _migrateItemUnusedData(itemData, updateData);
+  _migrateItemClassSkills(itemData, updateData);
 
   // Migrate action data
   const alreadyHasActions = itemData.system.actions instanceof Array && itemData.system.actions.length > 0;
@@ -3581,6 +3582,27 @@ function _migrateItemUnusedData(item, updateData) {
     // Move it anyway just in case, if missing
     if (!item.system.ammo?.type && item.system.ammoType) {
       updateData["system.ammo.type"] = item.system.ammoType;
+    }
+  }
+}
+
+/**
+ * Migrate item class skills from object map to trait selector array.
+ *
+ * @param {object} itemData - Item data
+ * @param {object} updateData - Update data
+ * @since PF1 vNEXT
+ */
+function _migrateItemClassSkills(itemData, updateData) {
+  if (typeof itemData.system.classSkills === "object" && !Array.isArray(itemData.system.classSkills)) {
+    const newSkills = Object.entries(itemData.system.classSkills)
+      .filter(([_, v]) => v)
+      .map(([k]) => k);
+
+    if (newSkills.length) {
+      updateData["system.classSkills"] = newSkills;
+    } else {
+      updateData["system.-=classSkills"] = null;
     }
   }
 }

@@ -1,14 +1,13 @@
 <h3 class="form-header">{{localize "PF1.ClassSkills"}}</h3>
 
-<div class="class-skills">
-  <ol class="skill-list">
-  {{#each skills}}
-    <li class="skill{{#if custom}} custom{{/if}}" data-skill="{{key}}">
-      <label class="checkbox skill-cs">
-        <input type="checkbox" name="system.classSkills.{{key}}" {{checked isCS}}> {{name}}
-        {{#if custom}}<i class="fa-solid fa-user-pen fa-fw" data-tooltip="PF1.CustomSkill"></i>{{/if}}
-      </label>
-    </li>
+<div class="form-group class-skill" data-tooltip-extended="classSkill">
+  <label>{{localize "PF1.ClassSkills"}}</label>
+  <ul class="traits-list tag-list">
+  {{#each classSkills}}
+    <li class="tag class-skill-{{@key}}">{{this}}</li>
   {{/each}}
-  </ol>
+  </ul>
+  <a class="trait-selector" data-title="PF1.ClassSkills" data-has-custom="false" data-for="system.classSkills" data-options="classSkills">
+    <i class="fa-solid fa-edit fa-fw" inert></i>
+  </a>
 </div>

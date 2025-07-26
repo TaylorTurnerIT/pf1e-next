@@ -94,7 +94,7 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       wealth: new FormulaField(), // Starting wealth
       alignment: new fields.StringField(), // Alignment restrictions
       // Common bits to most items
-      classSkills: new fields.ObjectField(), // TODO: Need better class skill field
+      classSkills: new fields.SetField(new fields.StringField({ blank: false })),
       // Proficiencies
       languages: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
       weaponProf: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
@@ -142,6 +142,12 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
 
   static migrateData(source) {
     if (source.level < 0) source.level = 0;
+
+    if (typeof source.classSkills === "object" && !Array.isArray(source.classSkills)) {
+      source.classSkills = Object.entries(source.classSkills)
+        .filter(([_, v]) => v)
+        .map(([k]) => k);
+    }
   }
 
   /**

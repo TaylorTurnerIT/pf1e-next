@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Class skill data structure has been changed from a boolean map to a key array",
+  "type": "API",
+  "issue": ""
+}
