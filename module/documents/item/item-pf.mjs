@@ -1345,18 +1345,20 @@ export class ItemPF extends ItemBasePF {
     }
 
     // Handle Size Change
-    // TODO: Move this to actor to handle it only once
-    const activeChanged = this._activeStateChange(changed);
-    const adjustsSize = this.adjustsSize;
-    if (
-      // Item contains a size change and active state was toggled
-      (activeChanged !== undefined && adjustsSize) ||
-      // Item contains a new or updated size change
-      this.constructor._hasSizeUpdate(changed) ||
-      // Item contained a size change that was removed
-      (context.adjustedSize && !adjustsSize)
-    ) {
-      this.actor?._updateTokenSize();
+    if (this.actor) {
+      // TODO: Move this to actor to handle it only once
+      const activeChanged = this._activeStateChange(changed);
+      const adjustsSize = this.adjustsSize;
+      if (
+        // Item contains a size change and active state was toggled
+        (activeChanged !== undefined && adjustsSize) ||
+        // Item contains a new or updated size change
+        this.constructor._hasSizeUpdate(changed) ||
+        // Item contained a size change that was removed
+        (context.adjustedSize && !adjustsSize)
+      ) {
+        this.actor._updateTokenSize();
+      }
     }
 
     if (this._memoryVariables) this._onMemorizedUpdate(changed, context);
@@ -1392,17 +1394,19 @@ export class ItemPF extends ItemBasePF {
       }
     }
 
-    if (
-      // Item contains a vision change and active state was toggled
-      (changed?.system?.active !== undefined && this.adjustsVision) ||
-      // Item contains a new or updated vision change
-      this.constructor._hasVisionUpdate(changed) ||
-      // Item contained a vision change that was removed
-      (context.adjustedVision && !this.adjustsVision)
-    ) {
-      const initializeVision = true;
-      const refreshLighting = this.system.changeFlags.lowLightVision || false;
-      this.actor.updateVision(initializeVision, refreshLighting);
+    if (this.actor) {
+      if (
+        // Item contains a vision change and active state was toggled
+        (changed?.system?.active !== undefined && this.adjustsVision) ||
+        // Item contains a new or updated vision change
+        this.constructor._hasVisionUpdate(changed) ||
+        // Item contained a vision change that was removed
+        (context.adjustedVision && !this.adjustsVision)
+      ) {
+        const initializeVision = true;
+        const refreshLighting = this.system.changeFlags.lowLightVision || false;
+        this.actor.updateVision(initializeVision, refreshLighting);
+      }
     }
 
     // Forget memory variables
