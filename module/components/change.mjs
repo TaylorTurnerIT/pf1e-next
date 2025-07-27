@@ -34,14 +34,23 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       operator: new fields.StringField({ blank: false, initial: "add", choices: ["add", "set"] }),
       target: new fields.StringField({ blank: true, required: false }),
       type: new fields.StringField({ blank: false, required: false, initial: "untyped" }),
-      priority: new fields.NumberField({ initial: 0, required: false }),
-      value: new fields.NumberField({ initial: 0, required: false }),
+      priority: new fields.NumberField({ required: false }),
+      value: new fields.NumberField({ required: false }),
       flavor: new fields.StringField({ blank: true, initial: undefined, required: false }),
       continuous: new fields.BooleanField({ initial: undefined, required: false }),
     };
   }
 
   static migrateData(source) {
+    if (Array.isArray(source)) {
+      source = {
+        formula: source[0],
+        // source[1] is obsolete
+        target: source[2],
+        type: source[3],
+      };
+    }
+
     // Update terminology
     if (source.subTarget) {
       source.target = source.subTarget;
@@ -51,11 +60,28 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       source.type = source.modifier;
       delete source.modifier;
     }
+
     // Script operator is no longer supported
     // And migrate legacy operators
     if (source.operator === "script") source.operator = "add";
     else if (source.operator === "+") source.operator = "add";
     else if (source.operator === "=") source.operator = "set";
+
+    // Replace targets with .subSkills. for ones without
+    // @since PF1 v10
+    if (source.target?.includes(".subSkills.")) {
+      source.target = source.target.replace(".subSkills.", ".");
+    }
+
+    // Remove use of penalty bonus type
+    // @since PF1 v10
+    if (source.type === "penalty") {
+      // Convert the special ability score case to specific target
+      if (["str", "dex", "con", "int", "wis", "cha"].includes(source.target)) {
+        source.target = `${source.target}Pen`;
+      }
+      source.type = "untyped";
+    }
 
     return super.migrateData(source);
   }
@@ -138,6 +164,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @internal
    */
   prepareData() {
+    this.value ??= 0;
+    this.priority ??= 0;
     this.flavor ||= this.document?.name.replace(/\[|\]/g, "") || this.type;
   }
 
@@ -589,13 +617,16 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   }
 
   static pruneData(data) {
-    // Null priority is pointless
+    // Null/zero priority is pointless
     if (data.priority === null) delete data.priority;
+    if (data.priority === 0) delete data.priority;
 
     // Clear undefined values
     for (const [key, value] of Object.entries(data)) {
       if (value === undefined) delete data[key];
     }
+
+    delete data.value;
   }
 
   toObject(source, prune) {

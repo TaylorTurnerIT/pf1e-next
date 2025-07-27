@@ -18,55 +18,45 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
 
     const optional = { required: false };
     const optionalString = { ...optional, nullable: false };
-    const optionalSchema = { ...optional, initial: () => ({}) };
-    const optionalArray = { ...optional, initial: () => [] };
+    const optionalObject = { ...optional };
+    const optionalArray = { ...optional };
+
+    const nonEmpty = { nullable: false, blank: false };
 
     return {
       // Common
       tag: new fields.StringField({ ...optionalString }),
-      subType: new fields.StringField({ initial: "base" }),
+      subType: new fields.StringField({ ...nonEmpty, initial: "base" }),
       description: new fields.SchemaField(
         {
-          value: new fields.HTMLField(),
+          value: new fields.HTMLField({ ...optionalString }),
         },
-        { ...optionalSchema }
+        { ...optionalObject }
       ),
       tags: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
       // Class specific
       level: new fields.NumberField({ integer: true, min: 0, initial: 1, nullable: false }),
       hd: new fields.NumberField({ integer: true, min: 0, initial: 8, nullable: false }), // HD size
       customHD: new FormulaField(), // Custom HD quantity
-      hp: new fields.NumberField({ integer: true, min: 0, initial: 0, nullable: false }), // Total hit points, unneeded with auto hit points
+      hp: new fields.NumberField({ integer: true, min: 0, required: false, nullable: false }), // Total hit points, unneeded with auto hit points
       bab: new fields.StringField({ initial: "low" }),
       babFormula: new FormulaField(),
       skillsPerLevel: new fields.NumberField({ integer: true, initial: 0, min: 0, nullable: false }),
-      savingThrows: new fields.SchemaField(
-        {
-          // TODO: Support additional homebrew saving throws?
-          fort: new fields.SchemaField(
-            {
-              value: new fields.StringField({ initial: "low" }), // Choice
-              custom: new FormulaField(), // Custom formula
-            },
-            { ...optionalSchema }
-          ),
-          ref: new fields.SchemaField(
-            {
-              value: new fields.StringField({ initial: "low" }),
-              custom: new FormulaField(),
-            },
-            { ...optionalSchema }
-          ),
-          will: new fields.SchemaField(
-            {
-              value: new fields.StringField({ initial: "low" }),
-              custom: new FormulaField(),
-            },
-            optionalSchema
-          ),
-        },
-        { ...optionalSchema }
-      ),
+      savingThrows: new fields.SchemaField({
+        // TODO: Support additional homebrew saving throws?
+        fort: new fields.SchemaField({
+          value: new fields.StringField({ initial: "low" }), // Choice
+          custom: new FormulaField(), // Custom formula
+        }),
+        ref: new fields.SchemaField({
+          value: new fields.StringField({ initial: "low" }),
+          custom: new FormulaField(),
+        }),
+        will: new fields.SchemaField({
+          value: new fields.StringField({ initial: "low" }),
+          custom: new FormulaField(),
+        }),
+      }),
       fc: new fields.SchemaField(
         {
           alt: new fields.SchemaField(
@@ -74,27 +64,27 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
               value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
               notes: new fields.StringField(),
             },
-            { ...optionalSchema }
+            { ...optionalObject }
           ),
           hp: new fields.SchemaField(
             {
               value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
             },
-            { ...optionalSchema }
+            { ...optionalObject }
           ),
           skill: new fields.SchemaField(
             {
               value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
             },
-            { ...optionalSchema }
+            { ...optionalObject }
           ),
         },
-        { ...optionalSchema }
+        { ...optionalObject }
       ),
       wealth: new FormulaField(), // Starting wealth
       alignment: new fields.StringField(), // Alignment restrictions
       // Common bits to most items
-      classSkills: new fields.SetField(new fields.StringField({ blank: false })),
+      classSkills: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
       // Proficiencies
       languages: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
       weaponProf: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
@@ -108,25 +98,25 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
           progression: new fields.StringField({ ...optionalString }),
           ability: new fields.StringField({ ...optionalString }),
           spells: new fields.StringField({ ...optionalString }), // Kind
-          domain: new fields.NumberField({ required: false, min: 0, integer: true, initial: null }),
-          offset: new fields.NumberField({ required: false, integer: true, initial: null }),
+          domain: new fields.NumberField({ required: false, min: 0, integer: true }),
+          offset: new fields.NumberField({ required: false, integer: true }),
           cantrips: new fields.BooleanField({ required: false, initial: true }),
         },
-        { ...optionalSchema }
+        { ...optionalObject }
       ),
       // Changes
       changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange), { ...optionalArray }),
       //changeFlags: new fields.SetField(new fields.StringField(), {...optionalArray}),
-      changeFlags: new fields.ObjectField(),
+      changeFlags: new fields.TypedObjectField(new fields.BooleanField(), { ...optionalObject }),
       // Advanced data
       scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall), { ...optionalArray }),
       contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote), { ...optionalArray }),
       flags: new fields.SchemaField(
         {
-          boolean: new fields.ObjectField(), // TODO: Make this a SetField
-          dictionary: new fields.ObjectField(), // TODO: Make this a TOF
+          boolean: new fields.ObjectField({ ...optionalObject }), // TODO: Make this a SetField
+          dictionary: new fields.ObjectField({ ...optionalObject }), // TODO: Make this a TOF
         },
-        { ...optionalSchema }
+        { ...optionalObject }
       ),
       links: new fields.SchemaField(
         {
@@ -134,19 +124,38 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
           classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), { ...optionalArray }),
           supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), { ...optionalArray }),
         },
-        { ...optionalSchema }
+        { ...optionalObject }
       ),
       sources: new fields.ArrayField(new fields.EmbeddedDataField(SourceModel), { ...optionalArray }),
     };
   }
 
   static migrateData(source) {
+    if (!source) return;
+
+    // Apply common migrations
+    pf1.models.utils.migrate(source);
+
     if (source.level < 0) source.level = 0;
 
-    if (typeof source.classSkills === "object" && !Array.isArray(source.classSkills)) {
-      source.classSkills = Object.entries(source.classSkills)
-        .filter(([_, v]) => v)
-        .map(([k]) => k);
+    // @since Aug 2022 (0.81.3)
+    if (typeof source.bab === "number") {
+      source.bab = "low";
+    }
+
+    // @since Aug 2022 (0.81.3)
+    if (source.savingThrows) {
+      for (const key of ["fort", "ref", "will"]) {
+        const save = source.savingThrows[key];
+        if (typeof save?.value === "number") {
+          save.value = "low";
+        }
+      }
+    }
+
+    // @since PF1 v10
+    if (source.casting?.domainSlots !== undefined) {
+      source.casting.domain ??= source.casting.domainSlots;
     }
   }
 
@@ -198,6 +207,10 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
     // Casting
     if (data.casting) {
       if (!data.casting?.type) delete data.casting;
+      if (data.casting.domain === null) delete data.casting.domain;
+      if (data.casting.offset === null) delete data.casting.offset;
+
+      if (foundry.utils.isEmpty(data.casting)) delete data.casting;
     }
 
     // Wealth & Alignment
@@ -215,11 +228,38 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       }
     }
 
-    pf1.models.utils.pruneData(data);
+    if (!(data.hp > 0)) delete data.hp;
+
+    pf1.models.utils.prune(data);
   }
 
   /** @override */
   prepareBaseData() {
+    // Initialize values if missing. Done here instead of the datamodel to avoid unnecessary storage of the initial value.
+    this.description ??= {};
+    this.fc ??= {};
+    this.fc.alt ??= {};
+    this.fc.skill ??= {};
+    this.fc.hp ??= {};
+    this.casting ??= {};
+    this.flags ??= {};
+    this.links ??= {};
+    this.links.classAssociations ??= [];
+    this.links.children ??= [];
+    this.links.supplements ??= [];
+    this.classSkills ??= new Set();
+
+    this.tags ??= [];
+    this.sources ??= [];
+    this.contextNotes ??= [];
+    this.scriptCalls ??= [];
+    this.changes ??= [];
+    this.languages ??= [];
+    this.weaponProf ??= [];
+    this.armorProf ??= [];
+    this.creatureTypes ??= [];
+    this.creatureSubtypes ??= [];
+
     // Soft fill default casting details when missing
     if (this.casting.type) {
       this.casting.progression ??= "high";

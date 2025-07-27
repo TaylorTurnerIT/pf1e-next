@@ -11,6 +11,27 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
     };
   }
 
+  static migrateData(source) {
+    if (!source) return;
+
+    // @since Jan 2023
+    if (source.dataType === "world") {
+      // Reconstruct world item UUID
+      source.uuid = source.id.replace(/^world\./, "Item.");
+    } else if (source.dataType === "compendium") {
+      // Reconstruct compendium UUID
+      source.uuid = `Compendium.${source.id}`;
+    }
+    // Assume relative link to item
+    if (source.id) {
+      source.uuid ||= `.Item.${source.id}`;
+    }
+
+    // Moved content
+    const moved = pf1.migrations.moved[source.uuid];
+    if (moved) source.uuid = moved;
+  }
+
   /** @inheritDoc */
   static pruneData(data) {
     if (!data.name) delete data.name;

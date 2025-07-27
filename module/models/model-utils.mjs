@@ -3,20 +3,26 @@
  *
  * @param {object} data
  */
-export function pruneData(data) {
+export function prune(data) {
   if (!data) return;
 
   // Identifier
   if (!data.tag) delete data.tag;
   // Tags
-  if (foundry.utils.isEmpty(data.tags)) delete data.tags;
+  if (!data.tags?.length) delete data.tags;
 
   // Changes
-  if (foundry.utils.isEmpty(data.changes)) delete data.changes;
+  if (!data.changes?.length) delete data.changes;
+  else data.changes.forEach((ch) => pf1.components.ItemChange.pruneData(ch));
   // Context notes
-  if (foundry.utils.isEmpty(data.contextNotes)) delete data.contextNotes;
+  if (!data.contextNotes?.length) delete data.contextNotes;
+  //else data.contextNotes.forEach((cn) => pf1.components.ContextNote.pruneData(cn));
   // Script calls
-  if (foundry.utils.isEmpty(data.scriptCalls)) delete data.scriptCalls;
+  if (!data.scriptCalls?.length) delete data.scriptCalls;
+  else data.scriptCalls.forEach((sc) => pf1.components.ItemScriptCall.pruneData(sc));
+  // Sources
+  if (!data.sources?.length) delete data.sources;
+  else data.sources.forEach((s) => pf1.models.components.SourceModel.pruneData(s));
 
   // Change flags
   if (data.changeFlags) {
@@ -28,13 +34,13 @@ export function pruneData(data) {
   }
 
   // Armor proficiency
-  if (foundry.utils.isEmpty(data.armorProf)) delete data.armorProf;
+  if (!data.armorProf?.length) delete data.armorProf;
   // Weapon proficiency
-  if (foundry.utils.isEmpty(data.weaponProf)) delete data.weaponProf;
+  if (!data.weaponProf?.length) delete data.weaponProf;
   // Languages
-  if (foundry.utils.isEmpty(data.languages)) delete data.languages;
+  if (!data.languages?.length) delete data.languages;
   // Class skills
-  if (foundry.utils.isEmpty(data.classSkills)) delete data.classSkills;
+  if (!data.classSkills?.length) delete data.classSkills;
 
   // Dictionary & boolean flags
   if (data.flags) {
@@ -46,6 +52,7 @@ export function pruneData(data) {
   // Child links
   if (data.links) {
     for (const links of Object.values(data.links)) {
+      if (!links?.length) continue;
       for (const link of links) {
         pf1.models.components.LinkModel.pruneData(link);
       }
@@ -56,6 +63,80 @@ export function pruneData(data) {
     if (foundry.utils.isEmpty(data.links)) delete data.links;
   }
 
+  if (!data.creatureTypes?.length) delete data.creatureTypes;
+  if (!data.creatureSubtypes?.length) delete data.creatureSubtypes;
+  if (!data.classSkills?.length) delete data.classSkills;
+
   // Links
   if (foundry.utils.isEmpty(data.links)) delete data.links;
+}
+
+/**
+ * Apply common migrations to source data.
+ *
+ * @param {object} source
+ */
+export function migrate(source) {
+  if (!source) return;
+
+  // Context notes
+  // @since ???
+  if (source.contextNotes && !Array.isArray(source.contextNotes) && typeof source.contextNotes === "object") {
+    source.contextNotes = Object.values(source.contextNotes);
+  }
+
+  // Flags
+  // @since ???
+  if (source.flags) {
+    const bFlags = source.flags.boolean;
+    if (Array.isArray(bFlags)) {
+      source.flags.boolean = bFlags.reduce((flags, flag) => {
+        flags[flag] = true;
+        return flags;
+      }, {});
+    }
+
+    // Convert tuple into record
+    const dFlags = source.flags.dictionary;
+    if (Array.isArray(dFlags)) {
+      source.flags.dictionary = dFlags.reduce((flags, [key, value]) => {
+        flags[key] = value;
+        return flags;
+      }, {});
+    }
+  }
+
+  // @since PF1 v9
+  // Flatten tuple tags
+  if (source.tags?.length) {
+    if (typeof source.tags[0] !== "string") {
+      source.tags = source.tags.flat();
+    }
+  }
+
+  // @since PF1 v11
+  // Uniform traits
+  const traitKeys = ["armorProf", "languages", "weaponProf", "creatureTypes", "creatureSubtypes"];
+  for (const key of traitKeys) {
+    const trait = source[key];
+    if (!trait) continue;
+    const update = pf1.migrations._migrateAnyTrait(trait);
+    if (update) source[key] = update;
+  }
+
+  // @since ??
+  // Dwarf-like encumbrance to distinct no medium/heavy encumbrance
+  if (source.changeFlags) {
+    if (source.changeFlags.noEncumbrance) {
+      source.changeFlags.noMediumEncumbrance ??= true;
+      source.changeFlags.noHeavyEncumbrance ??= true;
+    }
+  }
+
+  // @since PF1 vNEXT
+  if (typeof source.classSkills === "object" && !Array.isArray(source.classSkills)) {
+    source.classSkills = Object.entries(source.classSkills)
+      .filter(([_, v]) => v)
+      .map(([k]) => k);
+  }
 }

@@ -354,7 +354,7 @@ export async function migrateItems({ fast = true, state, dialog = null, noHooks 
     tracker.startEntry(item);
 
     try {
-      const updateData = await migrateItemData(item.toObject());
+      const updateData = await migrateItemData(item.toObject(), null, { item });
       if (!foundry.utils.isEmpty(updateData)) {
         console.log(`PF1 | Migration | Item: ${item.name} | Applying updates`);
         await item.update(updateData, contextMarker());
@@ -430,6 +430,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {boolean} [options.server=false] - Perform server-side migration
+ * @param options.prune
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog=null] - Display migration dialog. Falsy disables.
  * @returns {Promise<void>} - Promise that resolves once all migrations are complete.
@@ -437,7 +438,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  */
 export async function migrateCompendiums(
   packs = null,
-  { unlock = false, fast = true, state, server = false, noHooks = false, dialog = null } = {}
+  { unlock = false, fast = true, state, server = false, prune = false, noHooks = false, dialog = null } = {}
 ) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "packs", packs: foundry.utils.deepClone(packs) });
 
@@ -471,7 +472,7 @@ export async function migrateCompendiums(
     tracker?.startEntry(pack);
 
     try {
-      const done = await migrateCompendium(pack, { unlock, fast, server, noHooks: true, tracker });
+      const done = await migrateCompendium(pack, { unlock, fast, server, prune, noHooks: true, tracker });
       if (done === false) {
         tracker?.ignoreEntry(pack);
         continue;
@@ -501,11 +502,19 @@ export async function migrateCompendiums(
  * @param {boolean} [options.unlock] - Unlock compendiums
  * @param {boolean} [options.fast=false] - Skip unmigrated documents.
  * @param {boolean} [options.server] - Call server-side migration on data. Developers only.
+ * @param options.prune
  * @param {MigrationState} [options.state] - Internal only. State tracker.
  * @param {object} [options.dialog={}] - Migration dialog options. Falsy disables the dialog.
  * @returns {Promise<void>}
  */
-export async function migrateSystem({ unlock = true, fast = false, server = true, state, dialog = {} } = {}) {
+export async function migrateSystem({
+  unlock = true,
+  fast = false,
+  server = true,
+  prune = true,
+  state,
+  dialog = {},
+} = {}) {
   Hooks.callAll("pf1MigrationStarted", { scope: "system" });
 
   state = await initializeStateAndDialog(state, "PF1.Migration.Category.System", dialog);
@@ -518,7 +527,7 @@ export async function migrateSystem({ unlock = true, fast = false, server = true
   /** @type {CompendiumCollection[]} */
   const packs = [...game.packs.system];
 
-  await migrateCompendiums(packs, { unlock, fast, server, state, dialog: false, noHooks: true });
+  await migrateCompendiums(packs, { unlock, fast, server, prune, state, dialog: false, noHooks: true });
 
   console.debug("PF1 | Migration | System migration complete!");
   state.finish();
@@ -573,12 +582,13 @@ export async function migrateModules({ unlock = true, server = true, fast = true
  * @param {MigrationCategory} [options.tracker] - Internal only. Tracker instance.
  * @param {boolean} [options.marker=true] - Add migration marker to migrated documents.
  * @param {boolean} [options.server=false] - Call server-side migration. Developers only.
+ * @param options.prune
  * @returns {Promise<void>} - Promise that resolves once migration is complete.
  * @throws {Error} - If defined pack is not found.
  */
 export async function migrateCompendium(
   pack,
-  { unlock = false, fast = true, server = false, marker = true, noHooks = false, tracker } = {}
+  { unlock = false, fast = true, server = false, prune = false, marker = true, noHooks = false, tracker } = {}
 ) {
   if (typeof pack === "string") {
     pack = game.packs.get(pack);
@@ -646,10 +656,10 @@ export async function migrateCompendium(
       let updateData;
       switch (docType) {
         case "Item":
-          updateData = await migrateItemData(document.toObject(), undefined, { item: document });
+          updateData = await migrateItemData(document.toObject(), undefined, { item: document, prune });
           break;
         case "Actor":
-          updateData = await migrateActorData(document.toObject(), undefined, { actor: document });
+          updateData = await migrateActorData(document.toObject(), undefined, { actor: document, prune });
           break;
         case "Scene": {
           await migrateScene(document);
@@ -840,14 +850,69 @@ export async function migrateActiveEffectsToItems(actor) {
  * @param {object} [options] - Additional options
  * @param {Actor} [options.actor] - Associated actor document
  * @param {boolean} [options.marker=true] - Add migration marker
+ * @param options.prune
  * @returns {object} - The updateData to apply
  */
-export async function migrateActorData(actorData, token, { actor, marker = true } = {}) {
-  // Ignore module introduced types
-  if (actorData.type.indexOf(".") !== -1) return {};
+export async function migrateActorData(actorData, token, { actor, prune = false, marker = true } = {}) {
+  // Ignore module types
+  if (!game.system.documentTypes.Actor[actorData.type]) return {};
 
   const updateData = {};
 
+  // Handle datamodels
+  const model = CONFIG.Actor.dataModels[actorData.type];
+  const isModel = !!model;
+  if (isModel) {
+    if (!prune) return {};
+
+    if (actor) updateData["==system"] = actor.toObject().system;
+    else updateData["==system"] = new model(actorData.system).toObject();
+    model.pruneData(updateData["==system"]);
+    return updateData;
+  }
+
+  // Skip actor types with data models
+  if (!CONFIG.Item.dataModels[actorData.type]) {
+    migrateActorSystemData(actorData, updateData, token, actor);
+  }
+
+  // Migrate Owned Items
+  const items = [];
+  for (const item of actorData.items ?? []) {
+    // Migrate the Owned Item
+    const itemData = item instanceof Item ? item.toObject() : item;
+    const itemDoc = actor?.items.get(itemData._id);
+    try {
+      const itemUpdate = await migrateItemData(itemData, actor, { item: itemDoc, prune });
+
+      // Update the Owned Item
+      if (!foundry.utils.isEmpty(itemUpdate)) {
+        itemUpdate._id = itemData._id;
+        items.push(foundry.utils.expandObject(itemUpdate));
+      }
+    } catch (err) {
+      console.error(
+        `Error migrating Item "${item.name}" [${itemDoc?.uuid ?? itemData._id}] on actor "${actorData.name}" [${
+          actor?.uuid ?? actorData._id
+        }]`
+      );
+      throw new Error(`Item "${item.name}" [${itemData._id}] failed migration: ${err.message}`, { cause: err });
+    }
+  }
+  if (items.length > 0) updateData.items = items;
+
+  // Active Effects
+  await _migrateActorActiveEffects(actorData, updateData, actor);
+
+  // Record migrated version
+  if (marker && !foundry.utils.isEmpty(updateData)) {
+    updateData["flags.pf1.migration"] = game.system.version;
+  }
+
+  return foundry.utils.expandObject(updateData);
+}
+
+function migrateActorSystemData(actorData, updateData, token, actor) {
   _migrateActorEncumbrance(actorData, updateData);
   _migrateActorNoteArrays(actorData, updateData);
   _migrateActorSpeed(actorData, updateData);
@@ -884,41 +949,6 @@ export async function migrateActorData(actorData, token, { actor, marker = true 
   _migrateActorProficiencies(actorData, updateData);
   _migrateActorFlags(actorData, updateData);
   _migrateActorUnusedData(actorData, updateData);
-
-  // Migrate Owned Items
-  const items = [];
-  for (const item of actorData.items ?? []) {
-    // Migrate the Owned Item
-    const itemData = item instanceof Item ? item.toObject() : item;
-    const itemDoc = actor?.items.get(itemData._id);
-    try {
-      const itemUpdate = await migrateItemData(itemData, actor, { item: itemDoc });
-
-      // Update the Owned Item
-      if (!foundry.utils.isEmpty(itemUpdate)) {
-        itemUpdate._id = itemData._id;
-        items.push(foundry.utils.expandObject(itemUpdate));
-      }
-    } catch (err) {
-      console.error(
-        `Error migrating Item "${item.name}" [${itemDoc?.uuid ?? itemData._id}] on actor "${actorData.name}" [${
-          actor?.uuid ?? actorData._id
-        }]`
-      );
-      throw new Error(`Item "${item.name}" [${itemData._id}] failed migration: ${err.message}`, { cause: err });
-    }
-  }
-  if (items.length > 0) updateData.items = items;
-
-  // Active Effects
-  await _migrateActorActiveEffects(actorData, updateData, actor);
-
-  // Record migrated version
-  if (marker && !foundry.utils.isEmpty(updateData)) {
-    updateData["flags.pf1.migration"] = game.system.version;
-  }
-
-  return foundry.utils.expandObject(updateData);
 }
 
 /* -------------------------------------------- */
@@ -1026,29 +1056,38 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
  * @param {number} [options._depth=0] - Internal only. Recursion depth tracking.
  * @param {Item} [options.item] - Item document
  * @param {boolean} [options.marker=true] - Add migration marker
+ * @param options.prune
  * @returns {object} - The updateData to apply
  */
-export async function migrateItemData(itemData, actor = null, { item, _depth = 0, marker = true } = {}) {
+export async function migrateItemData(itemData, actor = null, { item, _depth = 0, prune = false, marker = true } = {}) {
+  // Ignore module types
+  if (!game.system.documentTypes.Item[itemData.type]) return {};
+
   const updateData = {};
+
+  // Handle datamodels
+  const model = CONFIG.Item.dataModels[itemData.type];
+  const isModel = !!model;
+  if (isModel) {
+    if (!prune) return {};
+    if (item) updateData["==system"] = item.toObject().system;
+    else updateData["==system"] = new model(itemData.system).toObject();
+    model.pruneData(updateData["==system"]);
+    return updateData;
+  }
 
   // Migrate data to system
   if (itemData.system == null && itemData.data != null) {
     itemData = foundry.utils.deepClone(itemData);
-    itemData.system = itemData.data;
+    itemData.system = foundry.utils.mergeObject(itemData.system, itemData.data, { inplace: false });
     delete itemData.data;
   }
-
-  // Ignore module introduced types
-  if (!Object.keys(game.system.documentTypes.Item).includes(itemData.type)) return {};
 
   _migrateItemFlags(itemData, updateData);
   _migrateItemArrayTypes(itemData, updateData);
   _migrateFlagsArrayToObject(itemData, updateData);
   _migrateWeaponImprovised(itemData, updateData);
   _migrateItemSpellDescription(itemData, updateData);
-  _migrateClassDynamics(itemData, updateData);
-  _migrateClassType(itemData, updateData);
-  _migrateClassCasting(itemData, updateData);
   _migrateSpellDivineFocus(itemData, updateData);
   _migrateWeaponCategories(itemData, updateData);
   _migrateArmorCategories(itemData, updateData);
@@ -1084,7 +1123,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateSpellDescriptors(itemData, updateData);
   _migrateItemTraits(itemData, updateData);
   _migrateRaceItemCreatureType(itemData, updateData);
-  _migrateItemChangeFlags(itemData, updateData);
   _migrateItemMaterials(itemData, updateData);
   _migrateSpellSubschool(itemData, updateData);
   _migrateItemDefaultAmmo(itemData, updateData);
@@ -1623,44 +1661,6 @@ function _migrateSpellDivineFocus(item, updateData) {
   if (typeof df === "boolean") updateData["system.components.divineFocus"] = Number(df);
 }
 
-function _migrateClassDynamics(ent, updateData) {
-  if (ent.type !== "class") return;
-
-  const bab = ent.system.bab;
-  if (typeof bab === "number") updateData["system.bab"] = "low";
-
-  const stKeys = ["system.savingThrows.fort.value", "system.savingThrows.ref.value", "system.savingThrows.will.value"];
-  for (const key of stKeys) {
-    const value = foundry.utils.getProperty(ent, key);
-    if (typeof value === "number") updateData[key] = "low";
-  }
-}
-
-function _migrateClassType(ent, updateData) {
-  if (ent.type !== "class") return;
-
-  if (ent.system.classType !== undefined && ent.system.subType === undefined) {
-    updateData["system.subType"] = "base";
-  }
-}
-
-// Added with PF1 v10
-function _migrateClassCasting(itemData, updateData) {
-  const casting = itemData.system?.casting;
-  if (!casting) return;
-
-  if (!casting.type) {
-    updateData["system.-=casting"] = null;
-    return;
-  }
-
-  // domainSlots -> domain
-  if (casting.domainSlots !== undefined) {
-    updateData["system.casting.domain"] = casting.domain ?? casting.domainSlots ?? 1;
-    updateData["system.casting.-=domainSlots"] = null;
-  }
-}
-
 function _migrateWeaponCategories(ent, updateData) {
   if (ent.type !== "weapon") return;
 
@@ -1969,66 +1969,20 @@ function _migrateCR(ent, updateData) {
 function _migrateItemChanges(itemData, updateData) {
   // Migrate changes
   const changes = itemData.system.changes;
-  if (Array.isArray(changes)) {
-    const newChanges = [];
-    for (const c of changes) {
-      let cd;
-      if (Array.isArray(c)) {
-        cd = {
-          formula: c[0],
-          target: c[1],
-          subTarget: c[2],
-          type: c[3],
-        };
-      } else {
-        cd = foundry.utils.deepClone(c); // Avoid mutating source data so diff works properly
-      }
-      // Value should not exist, yet it was added previously by using derived data for updates.
-      delete cd.value;
+  if (!changes?.length) return;
 
-      newChanges.push(new pf1.components.ItemChange(cd, { strict: false }).toObject());
-    }
+  let updated = false;
 
-    // Alter the changes list, but only if changes actually occurred. Bidirectional to detect deletions.
-    if (
-      !foundry.utils.isEmpty(foundry.utils.diffObject(changes, newChanges)) ||
-      !foundry.utils.isEmpty(foundry.utils.diffObject(newChanges, changes))
-    ) {
-      updateData["system.changes"] = newChanges;
-    }
-  }
-
-  /** @type {object[]} */
-  const oldChanges = updateData["system.changes"] ?? itemData.system?.changes ?? [];
   const newChanges = [];
-  let updateChanges = false;
-  for (const change of oldChanges) {
-    const cd = new pf1.components.ItemChange(foundry.utils.deepClone(change), { strict: false }).toObject(true, true);
-    const diff = foundry.utils.diffObject(change, cd);
-    if (!foundry.utils.isEmpty(diff)) {
-      updateChanges = true;
-    }
-
-    // Replace targets with .subSkills. for ones without
-    // @since PF1 v10
-    if (/\.subSkills\./.test(cd.target)) {
-      cd.target = cd.target.replace(".subSkills.", ".");
-      updateChanges = true;
-    }
-    // Remove use of penalty bonus type
-    // @since PF1 v10
-    if (cd.type === "penalty") {
-      // Convert the special ability score case to specific target
-      if (["str", "dex", "con", "int", "wis", "cha"].includes(cd.target)) {
-        cd.target = `${cd.target}Pen`;
-      }
-      // Convert all to untyped changes
-      cd.type = "untyped";
-      updateChanges = true;
-    }
-    newChanges.push(cd);
+  for (const c of changes) {
+    const cd = foundry.utils.deepClone(c); // Avoid mutating source data so diff works properly
+    const nc = pf1.components.ItemChange.migrateData(cd);
+    updated ||= Array.isArray(c) || !foundry.utils.isEmpty(c, cd);
+    newChanges.push(nc);
   }
-  if (updateChanges) {
+
+  // Alter the changes list, but only if changes actually occurred
+  if (updated) {
     updateData["system.changes"] = newChanges;
   }
 }
@@ -3189,7 +3143,7 @@ function _migrateActorDRandER(ent, updateData) {
  * @param trait
  * @since PF1 v11
  */
-function _migrateAnyTrait(trait) {
+export function _migrateAnyTrait(trait) {
   if (!trait) return null; // Missing
   if (Array.isArray(trait)) return null; // Already in final format
 
@@ -3221,7 +3175,6 @@ function _migrateActorTraits(actor, updateData) {
   for (const key of keys) {
     const trait = actor.system.traits?.[key];
     if (!trait) continue; // Missing
-    if (Array.isArray(trait)) continue; // Already in final format
 
     const selections = _migrateAnyTrait(trait);
     if (selections) updateData[`system.traits.${key}`] = selections;
@@ -3248,7 +3201,6 @@ function _migrateItemTraits(itemData, updateData) {
   for (const key of keys) {
     const trait = itemData.system?.[key];
     if (!trait) continue; // Missing
-    if (Array.isArray(trait)) continue; // Already in final format
 
     const selections = _migrateAnyTrait(trait);
     if (selections) updateData[`system.${key}`] = selections;
@@ -3594,16 +3546,17 @@ function _migrateItemUnusedData(item, updateData) {
  * @since PF1 vNEXT
  */
 function _migrateItemClassSkills(itemData, updateData) {
-  if (typeof itemData.system.classSkills === "object" && !Array.isArray(itemData.system.classSkills)) {
-    const newSkills = Object.entries(itemData.system.classSkills)
-      .filter(([_, v]) => v)
-      .map(([k]) => k);
+  if (!itemData.system.classSkills) return;
+  if (Array.isArray(itemData.system.classSkills)) return;
 
-    if (newSkills.length) {
-      updateData["system.classSkills"] = newSkills;
-    } else {
-      updateData["system.-=classSkills"] = null;
-    }
+  const newSkills = Object.entries(itemData.system.classSkills)
+    .filter(([_, v]) => v)
+    .map(([k]) => k);
+
+  if (newSkills.length) {
+    updateData["system.classSkills"] = newSkills;
+  } else {
+    updateData["system.-=classSkills"] = null;
   }
 }
 
