@@ -58,6 +58,7 @@ export function setProperty(object, path, value) {
  * @returns {boolean} Whether the object has a property at the given path
  */
 export function hasProperty(object, path) {
+  if (path === undefined) throw new Error("'path' must be defined");
   if (typeof object !== "object") return false;
   const parts = path.split(".");
   const last = parts.pop();
@@ -78,6 +79,31 @@ export function getProperty(object, path) {
   const last = parts.pop();
   const parent = parts.reduce((o, p) => o[p] || (o[p] = {}), object);
   return parent[last];
+}
+
+/**
+ * Delete property at the declared path.
+ *
+ * @param {object} obj - Object
+ * @param {string|string[]} path - Path or path parts.
+ * @param {boolean} recursive - If true, parent objects are also deleted if they no longer hold anything
+ */
+export function unsetProperty(obj, path, recursive = true) {
+  if (!Array.isArray(path)) path = path.split(".");
+
+  const key = path.shift();
+
+  // Nested
+  if (path.length) {
+    unsetProperty(obj[key], path, recursive);
+    if (recursive && isEmpty(obj[key])) {
+      delete obj[key];
+    }
+  }
+  // Delete child directly
+  else {
+    delete obj[key];
+  }
 }
 
 /**

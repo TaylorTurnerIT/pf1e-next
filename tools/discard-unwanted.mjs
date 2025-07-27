@@ -1,0 +1,217 @@
+/**
+ * Discard YAML files with only core version changes.
+ *
+ * Notes:
+ * - Does not handle errors caused by simultaneous git alterations (git lock blocking)
+ *
+ * Transparency: This was written with AI help.
+ */
+
+import { simpleGit } from "simple-git";
+import fs from "fs/promises";
+import yaml from "js-yaml";
+import { Listr } from "listr2";
+
+import * as utils from "./utils.mjs";
+
+// Data paths to delete from diff to determine if anything changed
+const UNWANTED_CHANGES = ["_stats.coreVersion"];
+
+// Maximum number of files to discard at the same time
+// May suffer from per OS or other limitations?
+// 50 worked fine in testing discarding 10k files. But it probably didn't do anything past 20
+const MAX_DISCARD = 50;
+
+// How many parallel reads to have
+// Benefits decrease with larger numbers. Most noticeable speed increase is at 2-4.
+// Past 8 benefits diminish to nothing and slows down discards to no longer keep up with reads.
+// This likely is dependant on hardware characteristics.
+const CONCURRENCY = 8;
+
+const pct = (n) => `${Math.floor(n * 100)}%`;
+
+const git = simpleGit();
+
+const status = await git.status();
+const staged = status.modified.filter((file) => file.endsWith(".yaml"));
+
+/**
+ * Overcomplicated buffer
+ *
+ * Ensures blocking operations don't block each other.
+ *
+ * Originally intended to also separate the read step,
+ * but since processing was instantaneous compared to reading (couldn't read ahead effectively),
+ * part of the functionality in this is wasted.
+ */
+class Buffer {
+  /**
+   * Cached entries ready to be retrieved.
+   */
+  #cache = [];
+  /**
+   * Pull requests waiting.
+   */
+  #pullQueue = [];
+  /**
+   * Push requests waiting.
+   */
+  #pushQueue = [];
+  /**
+   * Cache limit
+   */
+  #limit;
+
+  /**
+   * @param {number} limit - Cache limit
+   */
+  constructor(limit = 3) {
+    this.#limit = limit;
+  }
+
+  get size() {
+    return this.#cache.length;
+  }
+
+  /**
+   * Add entry to buffer. Blocks if buffer is full.
+   *
+   * @param {object} data
+   */
+  async push(data) {
+    if (this.#cache.length >= this.#limit) {
+      const p = Promise.withResolvers();
+      this.#pushQueue.push(p);
+      await p.promise;
+    }
+
+    this.#cache.push(data);
+
+    // Wake up a waiter
+    this.#pullQueue.shift()?.();
+  }
+
+  /**
+   * Get item from cache.
+   *
+   * @param {number} count - Number of items to get
+   * @returns {object[]} - File
+   */
+  async pull(count = 1) {
+    if (this.#cache.length === 0) {
+      const { promise, resolve } = Promise.withResolvers();
+      this.#pullQueue.push(resolve);
+      await promise;
+    }
+
+    // Wake up a push
+    this.#pushQueue.shift()?.resolve();
+
+    return this.#cache.splice(0, count);
+  }
+}
+
+/**
+ * Read a file and cache it
+ *
+ * @param {string} path - File path
+ * @returns {boolean} - True if the file is to be discarded, false otherwise
+ */
+async function readFile(path) {
+  // Read file
+  const head = await git.show([`HEAD:${path}`]);
+  const oldYaml = yaml.load(head);
+  const newYaml = yaml.load(await fs.readFile(path, "utf8"));
+
+  // Actual processing
+  if (newYaml._stats?.coreVersion === undefined) return false;
+
+  const diff = utils.diffObject(oldYaml, newYaml);
+
+  let canDiscard = false;
+  for (const unwanted of UNWANTED_CHANGES) {
+    if (utils.hasProperty(diff, unwanted)) {
+      canDiscard = true;
+      utils.unsetProperty(diff, unwanted);
+    }
+  }
+
+  if (!canDiscard) return false;
+
+  delete diff._stats?.coreVersion;
+  if (utils.isEmpty(diff._stats)) delete diff._stats;
+
+  if (utils.isEmpty(diff)) {
+    discardTotal++;
+    discardBuffer.push(path);
+    return true;
+  }
+  return false;
+}
+
+const discardBuffer = new Buffer(Infinity);
+
+const total = staged.length;
+let discarded = 0,
+  discardTotal = 0,
+  processed = 0;
+
+new Listr(
+  [
+    // Read & process files
+    {
+      task: async (context, task) => {
+        const concurrent = new Map(); // Ugly but it works
+
+        for (const path of staged) {
+          const current = ++processed;
+          // Wait for previous processing to finish
+          if (concurrent.size >= CONCURRENCY) {
+            await Promise.any([...concurrent.values()]);
+          }
+
+          // BUG: due to parallel reading, this info can jitter
+          task.title = `Checking file ${current} of ${total} (${pct(processed / total)}): ${path}`;
+          const p = readFile(path);
+
+          //
+          concurrent.set(path, p);
+          p.then(() => concurrent.delete(path));
+          p.catch((err) => (task.output = `❌ Error: ${err.message}`));
+        }
+
+        //Ensure everything finishes
+        await Promise.all([...concurrent.values()]);
+        discardBuffer.push(null); // Signal end of data
+
+        task.title = `Checked ${processed} file(s)`;
+      },
+    },
+    // Discard files
+    {
+      task: async (context, task) => {
+        task.title = `Discarding files...`;
+        while (true) {
+          const paths = await discardBuffer.pull(MAX_DISCARD);
+          if (!paths.length) break; // Should not be possible
+
+          const discards = paths.filter((p) => !!p);
+          if (discards.length) {
+            await git.raw(["restore", ...discards]);
+          }
+
+          discarded += discards.length;
+          task.title = `Discarded ${discarded} of ${discardTotal} (${pct(discarded / discardTotal)})`;
+
+          if (!paths.at(-1)) break; // So stupid
+        }
+
+        task.title = `Discarded ${discarded} file(s)`;
+      },
+    },
+  ],
+  {
+    concurrent: true,
+    registerSignalListeners: true, // React to Ctrl-C
+  }
+).run();
