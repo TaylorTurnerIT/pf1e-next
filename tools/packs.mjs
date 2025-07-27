@@ -93,6 +93,21 @@ const resolveCache = (...file) => path.join(PACK_CACHE, ...file);
  */
 const resolveDist = (...file) => path.join(PACK_DIST, ...file);
 
+const createFilter = (f) => {
+  if (f.startsWith("/")) {
+    const end = f.lastIndexOf("/");
+    const opts = f.slice(end + 1);
+    return new RegExp(f.slice(1, end), opts || undefined);
+  } else {
+    return f;
+  }
+};
+
+const testFilter = (f, value) => {
+  if (f instanceof RegExp) return f.test(value);
+  else return value.includes(f);
+};
+
 // Only handle commands if this script was executed directly
 if (process.argv[1] === __filename) {
   yargs(process.argv.slice(2))
@@ -114,23 +129,19 @@ if (process.argv[1] === __filename) {
             type: "boolean",
             description: "Keep entries on disk that were deleted from the database.",
           })
+          // Require certain change to be present for extraction
+          .option("require", { alias: "r", description: "Require certain change to be present.", array: true })
           // Filter extracted entries
           .option("filter", { alias: "f", description: "Glob filter", array: true }),
       handler: async (argv) => {
-        if (argv.filter) argv.keepDeleted = true;
+        if (argv.filter || argv.require) argv.keepDeleted = true;
         // Init filters
-        argv.filter = argv.filter?.map((f) => {
-          if (f.startsWith("/")) {
-            const end = f.lastIndexOf("/");
-            const opts = f.slice(end + 1);
-            return new RegExp(f.slice(1, end), opts || undefined);
-          } else {
-            return f;
-          }
-        });
+        argv.filter = argv.filter?.map(createFilter);
         if (argv.filter?.length) logger.info("Content filters: " + argv.filter.join(", "));
+        argv.require = argv.require?.map(createFilter);
+        if (argv.require?.length) logger.info("Required content: " + argv.require.join(", "));
 
-        await extractPacks(argv.packs, { reset: !argv.keepDeleted, filters: argv.filter });
+        await extractPacks(argv.packs, { reset: !argv.keepDeleted, filters: argv.filter, required: argv.require });
       },
     })
     .command({
@@ -239,7 +250,7 @@ async function extractPacks(packNames = [], options = {}) {
             notifications.push(`${pc.dim(addedFiles)}`);
           }
 
-          if (packResult.removedFiles.length && !options.filters?.length) {
+          if (packResult.removedFiles.length && !options.filters?.length && !options.required?.length) {
             if (options.reset) {
               notifications.push(
                 `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
@@ -326,10 +337,12 @@ async function extractPack(packName, options = {}) {
   await fvtt.extractPack(distPath, sourcePath, {
     transformEntry: (entry) => {
       if (options.filters?.length) {
-        const isMatch = options.filters.some((f) => {
-          if (f instanceof RegExp) return f.test(entry.name);
-          else return entry.name.includes(f);
-        });
+        const isMatch = options.filters.some((f) => testFilter(f, entry.name));
+        if (!isMatch) return false;
+      }
+      if (options.required?.length) {
+        const paths = Object.keys(utils.flattenObject(entry));
+        const isMatch = paths.some((path) => options.required.some((f) => testFilter(f, path)));
         if (!isMatch) return false;
       }
       return sanitizePackEntry(entry, packData?.type);
