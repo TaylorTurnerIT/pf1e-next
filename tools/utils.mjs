@@ -109,7 +109,7 @@ export function isDefined(value) {
 /**
  * Generate an object containing all properties in `other` that differ from those in `original`.
  * If a property is an object, the function will recurse into that object.
- * If a property is an array, the function will consider empty arrays to be equal; otherwise, it will consider arrays to be different.
+ * If a property is an array, the function will consider empty arrays to be equal, arrays with partially unequal contents are considered wholly unequal; otherwise, it will consider arrays to be the same.
  * If a property is a primitive, the function will compare the values directly.
  *
  * @param {object} original - The original object to compare against
@@ -136,8 +136,19 @@ export function diffObject(original, other) {
     if (Array.isArray(original) && Array.isArray(other)) {
       // If both arrays are empty, return false
       if (original.length === 0 && other.length === 0) return [false, null];
-      // Otherwise, compare the arrays directly
-      return [original !== other, other];
+      // If they are of different length, return false
+      if (original.length !== other.length) return [true, other];
+
+      // Check individual entries
+      for (let i = 0; i < original.length; i++) {
+        const o0 = original[i],
+          o1 = other[i];
+        const [isDifferent, difference] = _diff(o0, o1);
+        if (isDifferent) return [true, other];
+      }
+
+      // Otherwise they should be identical
+      return [false, null];
     }
 
     // If both objects are empty, return false
