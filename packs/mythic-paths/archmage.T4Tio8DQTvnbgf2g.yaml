@@ -1,10 +1,11 @@
 _id: T4Tio8DQTvnbgf2g
 _key: '!items!T4Tio8DQTvnbgf2g'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/beam-magenta-3.jpg
 name: Archmage
 system:
+  bab: low
   description:
     value: >-
       <p>For most practitioners of the arcane arts, learning magic requires a
@@ -88,7 +89,15 @@ system:
       round when your spell resistance protects you from a spell cast by an
       enemy mythic creature, you regain one use of mythic power.</p>
   hd: 3
-  hp: 0
+  level: 1
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 0
   sources:
     - id: PZO1126
       pages: '14'

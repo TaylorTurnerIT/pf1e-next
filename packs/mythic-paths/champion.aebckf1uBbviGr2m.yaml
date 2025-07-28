@@ -1,10 +1,11 @@
 _id: aebckf1uBbviGr2m
 _key: '!items!aebckf1uBbviGr2m'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/yellow_37.jpg
 name: Champion
 system:
+  bab: low
   description:
     value: >-
       <p>The champion is the pinnacle of skill at arms and armor. No ordinary
@@ -70,7 +71,15 @@ system:
       round when you roll a natural 20 on an attack roll, you regain one use of
       mythic power.</p>
   hd: 5
-  hp: 0
+  level: 1
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 0
   sources:
     - id: PZO1126
       pages: '20'

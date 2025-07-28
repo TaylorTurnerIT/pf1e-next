@@ -1,10 +1,11 @@
 _id: u7edWPktC4cruJQQ
 _key: '!items!u7edWPktC4cruJQQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Hierophant
 system:
+  bab: low
   description:
     value: >-
       <p>Those who draw upon a god's power find themselves becoming closer to
@@ -80,7 +81,15 @@ system:
       you take more than 20 points of damage (after damage reduction is
       applied), you regain one use of mythic power.</p>
   hd: 4
-  hp: 0
+  level: 1
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 0
   sources:
     - id: PZO1126
       pages: '32'

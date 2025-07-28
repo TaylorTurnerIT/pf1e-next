@@ -1,10 +1,11 @@
 _id: SWVn9ZJRuO6cj1p4
 _key: '!items!SWVn9ZJRuO6cj1p4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Marshal
 system:
+  bab: low
   description:
     value: >-
       <p>Some are destined not only to achieve personal greatness, but also to
@@ -70,7 +71,15 @@ system:
       round, when you or an ally within 30 feet scores a critical hit against a
       mythic creature, you regain one use of mythic power.</p>
   hd: 4
-  hp: 0
+  level: 1
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 0
   sources:
     - id: PZO1126
       pages: '38'
