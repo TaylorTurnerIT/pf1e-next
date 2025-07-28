@@ -1,7 +1,7 @@
 _id: eecEg8w7FECEclV5
 _key: '!items!eecEg8w7FECEclV5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/sensor-brown.webp
 name: Powered Armor
@@ -265,10 +265,10 @@ system:
     base: 300
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.iy10UP3d0lEgwy2i
-      - uuid: Compendium.pf1.commonbuffs.Item.eKiKTrSBNLubVI6g
-      - uuid: Compendium.pf1.commonbuffs.Item.EDreDkg4ESQIwmEd
-      - uuid: Compendium.pf1.commonbuffs.Item.WRwcMIspQq9acUQW
+      - uuid: Compendium.pf1.buffs.Item.iy10UP3d0lEgwy2i
+      - uuid: Compendium.pf1.buffs.Item.eKiKTrSBNLubVI6g
+      - uuid: Compendium.pf1.buffs.Item.EDreDkg4ESQIwmEd
+      - uuid: Compendium.pf1.buffs.Item.WRwcMIspQq9acUQW
   slot: armor
   sources:
     - id: PZO9272

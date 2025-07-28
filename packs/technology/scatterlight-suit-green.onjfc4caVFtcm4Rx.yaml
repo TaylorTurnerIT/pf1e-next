@@ -1,7 +1,7 @@
 _id: onjfc4caVFtcm4Rx
 _key: '!items!onjfc4caVFtcm4Rx'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-blue-gold.webp
 name: Scatterlight suit (green)
@@ -45,7 +45,7 @@ system:
     base: 10
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.pDKUOiA1UuKAoAX5
+      - uuid: Compendium.pf1.buffs.Item.pDKUOiA1UuKAoAX5
   price: 1000
   slot: armor
   sources:

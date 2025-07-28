@@ -1,7 +1,7 @@
 _id: nK3XfCurRf9nRZiD
 _key: '!items!nK3XfCurRf9nRZiD'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: InUvu8pSIVYU8kHo
 img: icons/equipment/feet/boots-armored-studded-steel.webp
 name: Magboots
@@ -35,7 +35,7 @@ system:
     base: 10
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.eKiKTrSBNLubVI6g
+      - uuid: Compendium.pf1.buffs.Item.eKiKTrSBNLubVI6g
   price: 5000
   slot: feet
   sources:

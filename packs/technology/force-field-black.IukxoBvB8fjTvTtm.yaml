@@ -1,7 +1,7 @@
 _id: IukxoBvB8fjTvTtm
 _key: '!items!IukxoBvB8fjTvTtm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: InUvu8pSIVYU8kHo
 img: icons/magic/water/barrier-ice-shield.webp
 name: Force field (black)
@@ -66,7 +66,7 @@ system:
     base: 10
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.EDreDkg4ESQIwmEd
+      - uuid: Compendium.pf1.buffs.Item.EDreDkg4ESQIwmEd
   price: 20000
   slot: wrists
   sources:

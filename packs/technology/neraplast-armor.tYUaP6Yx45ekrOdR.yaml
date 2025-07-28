@@ -1,7 +1,7 @@
 _id: tYUaP6Yx45ekrOdR
 _key: '!items!tYUaP6Yx45ekrOdR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-sculpted-green.webp
 name: Neraplast armor
@@ -41,7 +41,7 @@ system:
     base: 10
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.AclErIDcanB7Kd8D
+      - uuid: Compendium.pf1.buffs.Item.AclErIDcanB7Kd8D
   price: 1200
   slot: armor
   sources:

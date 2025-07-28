@@ -1,7 +1,7 @@
 _id: alQVMlHc89hMxK2M
 _key: '!items!alQVMlHc89hMxK2M'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/shield/heater-steel-segmented-purple.webp
 name: Hard light shield
@@ -71,7 +71,7 @@ system:
     base: 10
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.0AfEoAsDnhvMUW2D
+      - uuid: Compendium.pf1.buffs.Item.0AfEoAsDnhvMUW2D
   price: 6400
   slot: wrists
   sources:
