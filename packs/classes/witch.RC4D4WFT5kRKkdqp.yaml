@@ -1,10 +1,11 @@
 _id: RC4D4WFT5kRKkdqp
 _key: '!items!RC4D4WFT5kRKkdqp'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/affliction_21.jpg
 name: Witch
 system:
+  bab: low
   casting:
     ability: int
     cantrips: true
@@ -13,19 +14,19 @@ system:
     spells: arcane
     type: prepared
   classSkills:
-    art: true
-    crf: true
-    fly: true
-    hea: true
-    int: true
-    kar: true
-    khi: true
-    kna: true
-    kpl: true
-    lor: true
-    pro: true
-    spl: true
-    umd: true
+    - art
+    - crf
+    - fly
+    - hea
+    - int
+    - kar
+    - khi
+    - kna
+    - kpl
+    - lor
+    - pro
+    - spl
+    - umd
   description:
     value: >-
       <p>Some gain power through study, some through devotion, others through
@@ -49,6 +50,7 @@ system:
       (Wis), Spellcraft (Int), and Use Magic Device (Cha).</p>
   hd: 6
   hp: 6
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -66,12 +68,17 @@ system:
       - level: 18
         uuid: Compendium.pf1.class-abilities.Item.IMhG1JjaWP6p9ORe
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1115
       pages: 65-71
+  subType: base
   tag: witch
   wealth: 3d6 * 10
   weaponProf:

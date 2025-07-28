@@ -1,7 +1,7 @@
 _id: 5S0u8yFcP861wgd1
 _key: '!items!5S0u8yFcP861wgd1'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/red_09.jpg
 name: Oracle
 system:
@@ -18,17 +18,17 @@ system:
     spells: divine
     type: spontaneous
   classSkills:
-    art: true
-    crf: true
-    dip: true
-    hea: true
-    khi: true
-    kpl: true
-    kre: true
-    lor: true
-    pro: true
-    sen: true
-    spl: true
+    - art
+    - crf
+    - dip
+    - hea
+    - khi
+    - kpl
+    - kre
+    - lor
+    - pro
+    - sen
+    - spl
   description:
     value: >-
       <p>Although the gods work through many agents, perhaps none is more
@@ -50,6 +50,8 @@ system:
       (planes) (Int), Knowledge (religion) (Int), Profession (Wis), Sense Motive
       (Wis), and Spellcraft (Int). In addition, oracles receive additional class
       skills depending upon their oracle mystery.</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -67,12 +69,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.8vF0UoXribL1DOG2
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1115
       pages: 42-54
+  subType: base
   tag: oracle
   wealth: 3d6 * 10
   weaponProf:

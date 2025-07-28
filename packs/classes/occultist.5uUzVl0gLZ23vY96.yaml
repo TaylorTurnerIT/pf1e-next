@@ -1,7 +1,7 @@
 _id: 5uUzVl0gLZ23vY96
 _key: '!items!5uUzVl0gLZ23vY96'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Occultist
 system:
@@ -18,26 +18,26 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    apr: true
-    art: true
-    crf: true
-    dev: true
-    dip: true
-    dis: true
-    fly: true
-    kar: true
-    ken: true
-    khi: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    pro: true
-    sen: true
-    slt: true
-    spl: true
-    umd: true
+    - apr
+    - art
+    - crf
+    - dev
+    - dip
+    - dis
+    - fly
+    - kar
+    - ken
+    - khi
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - pro
+    - sen
+    - slt
+    - spl
+    - umd
   description:
     value: >-
       <p>The occultist focuses on the world around him, grounded in the powers
@@ -61,6 +61,8 @@ system:
       (planes) (Int), Knowledge (religion) (Int), Linguistics (Int), Perception
       (Wis), Profession (Wis), Sense Motive (Wis), <em>Sleight of Hand</em>
       (Dex), Spellcraft (Int) ,and <em>Use Magic Device</em> (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -96,12 +98,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1132
       pages: 46-59
+  subType: base
   tag: occultist
   wealth: 4d6 * 10
   weaponProf:

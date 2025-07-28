@@ -1,7 +1,7 @@
 _id: 5tsZI6zk29yX1ckA
 _key: '!items!5tsZI6zk29yX1ckA'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Rogue (Unchained)
 system:
@@ -9,29 +9,29 @@ system:
     - lgt
   bab: med
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dev: true
-    dip: true
-    dis: true
-    esc: true
-    int: true
-    kdu: true
-    klo: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    slt: true
-    ste: true
-    swm: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dev
+    - dip
+    - dis
+    - esc
+    - int
+    - kdu
+    - klo
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - slt
+    - ste
+    - swm
+    - umd
   description:
     value: >-
       <p>Thief, sneak, charmer, diplomat—all of these and more describe the
@@ -68,6 +68,8 @@ system:
       <em>Sleight of Hand</em> (<em>Dex</em>), <em>Stealth</em> (<em>Dex</em>),
       <em>Swim</em> (<em>Str</em>), and <em>Use Magic Device</em>
       (<em>Cha</em>).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -95,12 +97,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.9l1EOZ2l3wLudvJN
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 8
   sources:
     - id: PZO1131
       pages: 20-24
+  subType: base
   tag: rogueUnchained
   wealth: 4d6 * 10
   weaponProf:

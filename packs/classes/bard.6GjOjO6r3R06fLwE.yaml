@@ -1,7 +1,7 @@
 _id: 6GjOjO6r3R06fLwE
 _key: '!items!6GjOjO6r3R06fLwE'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Bard
 system:
@@ -17,36 +17,36 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    dis: true
-    esc: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    slt: true
-    spl: true
-    ste: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dip
+    - dis
+    - esc
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - slt
+    - spl
+    - ste
+    - umd
   description:
     value: >-
       <p>Untold wonders and secrets exist for those skillful enough to discover
@@ -71,6 +71,8 @@ system:
       Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform (Cha),
       Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft
       (Int), Stealth (Dex), and Use Magic Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -118,6 +120,8 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.RSoy0ll1sNno6mJD
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:
@@ -126,6 +130,7 @@ system:
   sources:
     - id: PZO1110
       pages: 34-38
+  subType: base
   tag: bard
   wealth: 3d6 * 10
   weaponProf:

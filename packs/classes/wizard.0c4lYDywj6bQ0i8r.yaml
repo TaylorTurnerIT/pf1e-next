@@ -1,10 +1,11 @@
 _id: 0c4lYDywj6bQ0i8r
 _key: '!items!0c4lYDywj6bQ0i8r'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/beam-magenta-3.jpg
 name: Wizard
 system:
+  bab: low
   casting:
     ability: int
     cantrips: true
@@ -13,24 +14,24 @@ system:
     spells: arcane
     type: prepared
   classSkills:
-    apr: true
-    art: true
-    crf: true
-    fly: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    pro: true
-    spl: true
+    - apr
+    - art
+    - crf
+    - fly
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - pro
+    - spl
   description:
     value: >-
       <p>Beyond the veil of the mundane hide the secrets of absolute power. The
@@ -54,6 +55,7 @@ system:
       Profession (Wis), and Spellcraft (Int).</p>
   hd: 6
   hp: 6
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -70,14 +72,18 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ
       - level: 5
         uuid: Compendium.pf1.class-abilities.Item.2h3lI574tmVjOalQ
-    supplements: []
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1110
       pages: 77-83
+  subType: base
   tag: wizard
   wealth: 2d6 * 10
   weaponProf:

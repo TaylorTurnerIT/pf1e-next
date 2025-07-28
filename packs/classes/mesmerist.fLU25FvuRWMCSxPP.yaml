@@ -1,7 +1,7 @@
 _id: fLU25FvuRWMCSxPP
 _key: '!items!fLU25FvuRWMCSxPP'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_15.jpg
 name: Mesmerist
 system:
@@ -16,30 +16,30 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    apr: true
-    art: true
-    blf: true
-    crf: true
-    dip: true
-    dis: true
-    esc: true
-    int: true
-    kar: true
-    kdu: true
-    khi: true
-    klo: true
-    kno: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    slt: true
-    spl: true
-    ste: true
-    umd: true
+    - apr
+    - art
+    - blf
+    - crf
+    - dip
+    - dis
+    - esc
+    - int
+    - kar
+    - kdu
+    - khi
+    - klo
+    - kno
+    - kre
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - slt
+    - spl
+    - ste
+    - umd
   description:
     value: >-
       <p>Experts at charm and deceit, mesmerists compel others to heed their
@@ -66,6 +66,8 @@ system:
       Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis),
       Sleight of Hand (Dex), Spellcraft (Int), Stealth (Dex) ,and <em>Use Magic
       Device</em> (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -97,6 +99,8 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.BeXGJBlieLrwpJps
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:
@@ -105,6 +109,7 @@ system:
   sources:
     - id: PZO1132
       pages: 38-45
+  subType: base
   tag: mesmerist
   wealth: 3d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: DGDOm05afSJj454X
 _key: '!items!DGDOm05afSJj454X'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Ninja
 system:
@@ -9,29 +9,29 @@ system:
     - lgt
   bab: med
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dev: true
-    dip: true
-    dis: true
-    esc: true
-    int: true
-    klo: true
-    kno: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    slt: true
-    ste: true
-    swm: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dev
+    - dip
+    - dis
+    - esc
+    - int
+    - klo
+    - kno
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - slt
+    - ste
+    - swm
+    - umd
   description:
     value: >-
       <p>When the wealthy and the powerful need an enemy eliminated quietly and
@@ -55,6 +55,8 @@ system:
       (Int),<em> Linguistics</em> (Int), Perception (Wis),<em> Perform</em>
       (Cha), Profession (Wis), <em>Sense Motive</em> (Wis), Sleight of Hand
       (Dex), Stealth (Dex), Swim (Str), and <em>Use Magic Device</em> (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -78,12 +80,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.Q6nL5pL41d7LzJWr
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 8
   sources:
     - id: PZO1118
       pages: 13-17
+  subType: base
   tag: ninja
   wealth: 4d6 * 10
   weaponProf:

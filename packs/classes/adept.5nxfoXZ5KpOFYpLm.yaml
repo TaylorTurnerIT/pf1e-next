@@ -1,10 +1,11 @@
 _id: 5nxfoXZ5KpOFYpLm
 _key: '!items!5nxfoXZ5KpOFYpLm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/book-blue.jpg
 name: Adept
 system:
+  bab: low
   casting:
     ability: wis
     cantrips: true
@@ -12,24 +13,24 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    art: true
-    crf: true
-    han: true
-    hea: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lor: true
-    pro: true
-    spl: true
-    sur: true
+    - art
+    - crf
+    - han
+    - hea
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lor
+    - pro
+    - spl
+    - sur
   description:
     value: >-
       <h2>Class Skills</h2><p>The adept’s class skills (and the key ability for
@@ -38,7 +39,12 @@ system:
       and Survival (Wis).</p>
   hd: 6
   hp: 6
+  level: 1
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2

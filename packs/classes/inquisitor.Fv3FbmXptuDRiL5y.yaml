@@ -1,7 +1,7 @@
 _id: Fv3FbmXptuDRiL5y
 _key: '!items!Fv3FbmXptuDRiL5y'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/book-red.jpg
 name: Inquisitor
 system:
@@ -18,28 +18,28 @@ system:
     spells: divine
     type: spontaneous
   classSkills:
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    dis: true
-    hea: true
-    int: true
-    kar: true
-    kdu: true
-    kna: true
-    kpl: true
-    kre: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    sen: true
-    spl: true
-    ste: true
-    sur: true
-    swm: true
+    - art
+    - blf
+    - clm
+    - crf
+    - dip
+    - dis
+    - hea
+    - int
+    - kar
+    - kdu
+    - kna
+    - kpl
+    - kre
+    - lor
+    - per
+    - pro
+    - rid
+    - sen
+    - spl
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>Grim and determined, the inquisitor roots out enemies of the faith,
@@ -61,6 +61,8 @@ system:
       (planes) (Int), Knowledge (religion) (Int), Perception (Wis), Profession
       (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Stealth (Dex),
       Survival (Wis), and Swim (Str).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -108,12 +110,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 6
   sources:
     - id: PZO1115
       pages: 38-42
+  subType: base
   tag: inquisitor
   wealth: 4d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: cOY76lMUkupH534m
 _key: '!items!cOY76lMUkupH534m'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/weapon_39.jpg
 name: Slayer
 system:
@@ -11,25 +11,25 @@ system:
     - shl
   bab: high
   classSkills:
-    acr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dis: true
-    hea: true
-    int: true
-    kdu: true
-    kge: true
-    klo: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    sen: true
-    ste: true
-    sur: true
-    swm: true
+    - acr
+    - art
+    - blf
+    - clm
+    - crf
+    - dis
+    - hea
+    - int
+    - kdu
+    - kge
+    - klo
+    - lor
+    - per
+    - pro
+    - rid
+    - sen
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>Skilled at tracking down targets, slayers are consummate hunters,
@@ -49,6 +49,7 @@ system:
       Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -78,10 +79,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 6
   sources:
     - id: PZO1129
       pages: 53-55
+  subType: base
   tag: slayer
   wealth: 5d6 * 10
   weaponProf:

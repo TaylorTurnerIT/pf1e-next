@@ -1,7 +1,7 @@
 _id: Yf5Wv9X09SUHYCqM
 _key: '!items!Yf5Wv9X09SUHYCqM'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vigilante
 system:
@@ -11,32 +11,32 @@ system:
     - shl
   bab: med
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dev: true
-    dip: true
-    dis: true
-    esc: true
-    int: true
-    kdu: true
-    ken: true
-    klo: true
-    kno: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    rid: true
-    sen: true
-    slt: true
-    ste: true
-    sur: true
-    swm: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dev
+    - dip
+    - dis
+    - esc
+    - int
+    - kdu
+    - ken
+    - klo
+    - kno
+    - lor
+    - per
+    - prf
+    - pro
+    - rid
+    - sen
+    - slt
+    - ste
+    - sur
+    - swm
+    - umd
   description:
     value: >-
       <p>Being a renowned hero can be dangerous to your health and prosperity.
@@ -90,6 +90,8 @@ system:
       Profession (Wis), Ride (Dex), Sense Motive (Wis), <em>Sleight of Hand</em>
       (Dex), Stealth (Dex), Survival (Wis), Swim (Str), and Use Magic Device
       (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -113,11 +115,14 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.xrruZUG1zqIHe35h
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:
       value: high
   skillsPerLevel: 6
+  subType: base
   tag: vigilante
   wealth: 5d6 * 10
   weaponProf:

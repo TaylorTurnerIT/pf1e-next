@@ -1,7 +1,7 @@
 _id: H0iUHrBW5tqrL9Zu
 _key: '!items!H0iUHrBW5tqrL9Zu'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/hammer.jpg
 name: Expert
 system:
@@ -9,12 +9,18 @@ system:
     - lgt
   bab: med
   classSkills:
-    lor: true
+    - lor
   description:
     value: >-
       <h2>Class Skills</h2><p>The expert can choose any 10 skills to be class
       skills.</p>
+  hd: 8
+  level: 1
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 6

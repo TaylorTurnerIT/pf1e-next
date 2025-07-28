@@ -1,10 +1,11 @@
 _id: 0ahLHNR2864mih3n
 _key: '!items!0ahLHNR2864mih3n'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/beast_04.jpg
 name: Psychic
 system:
+  bab: low
   casting:
     ability: int
     cantrips: true
@@ -13,28 +14,28 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    art: true
-    blf: true
-    crf: true
-    dip: true
-    fly: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    pro: true
-    sen: true
-    spl: true
+    - art
+    - blf
+    - crf
+    - dip
+    - fly
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - pro
+    - sen
+    - spl
   description:
     value: >-
       <p>Within the mind of any sentient being lies power to rival that of the
@@ -53,6 +54,7 @@ system:
       (Wis), Sense Motive (Wis), and Spellcraft (Int).</p>
   hd: 6
   hp: 6
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -78,12 +80,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.64m65Z8ayGAHNDLT
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1132
       pages: 60-71
+  subType: base
   tag: psychic
   wealth: 2d6 * 10
   weaponProf:

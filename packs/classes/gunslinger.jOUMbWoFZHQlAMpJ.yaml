@@ -1,7 +1,7 @@
 _id: jOUMbWoFZHQlAMpJ
 _key: '!items!jOUMbWoFZHQlAMpJ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/weapon_36.jpg
 name: Gunslinger
 system:
@@ -9,23 +9,23 @@ system:
     - lgt
   bab: high
   classSkills:
-    acr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    han: true
-    hea: true
-    int: true
-    ken: true
-    klo: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    slt: true
-    sur: true
-    swm: true
+    - acr
+    - art
+    - blf
+    - clm
+    - crf
+    - han
+    - hea
+    - int
+    - ken
+    - klo
+    - lor
+    - per
+    - pro
+    - rid
+    - slt
+    - sur
+    - swm
   description:
     value: >-
       <p>For a renegade few, battle sounds different than it does for the
@@ -51,6 +51,7 @@ system:
       (Dex), Sleight of Hand (Dex), Survival (Wis), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -108,10 +109,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1118
       pages: 9-12
+  subType: base
   tag: gunslinger
   wealth: 5d6 * 10
   weaponProf:

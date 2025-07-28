@@ -1,7 +1,7 @@
 _id: iYAQs7zjFbgcmect
 _key: '!items!iYAQs7zjFbgcmect'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/shadow_17.jpg
 name: Spiritualist
 system:
@@ -16,28 +16,28 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    art: true
-    blf: true
-    crf: true
-    fly: true
-    hea: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    pro: true
-    sen: true
-    spl: true
-    umd: true
+    - art
+    - blf
+    - crf
+    - fly
+    - hea
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - pro
+    - sen
+    - spl
+    - umd
   description:
     value: >-
       <p>Becoming a spiritualist is not a calling—it’s a phenomenon.</p><p>When
@@ -57,6 +57,8 @@ system:
       are Bluff (Cha), Craft (Int), Fly (Dex), Heal (Wis), Intimidate (Cha),
       Knowledge (all) (Int), Linguistics (Int), Profession (Wis), Sense Motive
       (Wis), Spellcraft (Int), and Use Magic Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -104,12 +106,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1132
       pages: 72-83
+  subType: base
   tag: spiritualist
   wealth: 2d6 * 10
   weaponProf:

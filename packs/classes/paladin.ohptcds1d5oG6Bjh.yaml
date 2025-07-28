@@ -1,7 +1,7 @@
 _id: ohptcds1d5oG6Bjh
 _key: '!items!ohptcds1d5oG6Bjh'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/protect-royal-3.jpg
 name: Paladin
 system:
@@ -21,18 +21,18 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    art: true
-    crf: true
-    dip: true
-    han: true
-    hea: true
-    kno: true
-    kre: true
-    lor: true
-    pro: true
-    rid: true
-    sen: true
-    spl: true
+    - art
+    - crf
+    - dip
+    - han
+    - hea
+    - kno
+    - kre
+    - lor
+    - pro
+    - rid
+    - sen
+    - spl
   description:
     value: >-
       <p>Through a select, worthy few shines the power of the divine. Called
@@ -57,6 +57,7 @@ system:
       (Dex), Sense Motive (Wis), and Spellcraft (Int).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -94,12 +95,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1110
       pages: 60-64
+  subType: base
   tag: paladin
   wealth: 5d6 * 10
   weaponProf:

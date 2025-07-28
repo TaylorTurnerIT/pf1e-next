@@ -1,29 +1,29 @@
 _id: W8dxwZ1CZiwLKsqr
 _key: '!items!W8dxwZ1CZiwLKsqr'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/equipment/gloves.jpg
 name: Monk
 system:
   alignment: Any lawful.
   bab: med
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    esc: true
-    int: true
-    khi: true
-    kre: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    rid: true
-    sen: true
-    ste: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - esc
+    - int
+    - khi
+    - kre
+    - lor
+    - per
+    - prf
+    - pro
+    - rid
+    - sen
+    - ste
+    - swm
   description:
     value: >-
       <p>For the truly exemplary, martial skill transcends the battlefield—it is
@@ -44,6 +44,8 @@ system:
       (Cha), Knowledge (history) (Int), Knowledge (religion) (Int), Perception
       (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis),
       Stealth (Dex), and Swim (Str).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -103,6 +105,7 @@ system:
   sources:
     - id: PZO1110
       pages: 56-60
+  subType: base
   tag: monk
   wealth: 1d6 * 10
   weaponProf:

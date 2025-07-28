@@ -1,7 +1,7 @@
 _id: j9B52zPw8AwNqYsk
 _key: '!items!j9B52zPw8AwNqYsk'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/chalice-gems.jpg
 name: Aristocrat
 system:
@@ -13,33 +13,33 @@ system:
     - twr
   bab: med
   classSkills:
-    apr: true
-    art: true
-    blf: true
-    crf: true
-    dip: true
-    dis: true
-    han: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    rid: true
-    sen: true
-    sur: true
-    swm: true
+    - apr
+    - art
+    - blf
+    - crf
+    - dip
+    - dis
+    - han
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - rid
+    - sen
+    - sur
+    - swm
   description:
     value: >-
       <h2>Class Skills</h2><p>The aristocrat’s class skills (and the key ability
@@ -48,7 +48,13 @@ system:
       (all skills taken individually) (Int), Linguistics (Int), Perception
       (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis),
       Swim (Str), and Survival (Wis).</p>
+  hd: 8
+  level: 1
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4

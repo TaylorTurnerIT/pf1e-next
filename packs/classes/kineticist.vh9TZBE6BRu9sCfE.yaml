@@ -1,7 +1,7 @@
 _id: vh9TZBE6BRu9sCfE
 _key: '!items!vh9TZBE6BRu9sCfE'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_28.jpg
 name: Kineticist
 system:
@@ -9,16 +9,16 @@ system:
     - lgt
   bab: med
   classSkills:
-    acr: true
-    art: true
-    crf: true
-    hea: true
-    int: true
-    lor: true
-    per: true
-    pro: true
-    ste: true
-    umd: true
+    - acr
+    - art
+    - crf
+    - hea
+    - int
+    - lor
+    - per
+    - pro
+    - ste
+    - umd
   description:
     value: >-
       <p>Kineticists are living channels for elemental matter and energy,
@@ -37,6 +37,8 @@ system:
       class skills are Acrobatics (Dex), Craft (Int), Heal (Wis), Intimidate
       (Cha), Perception (Wis), Profession (Wis), Stealth (Dex), and Use Magic
       Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -78,10 +80,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1132
       pages: 10-29
+  subType: base
   tag: kineticist
   wealth: 1d6 * 10
   weaponProf:

@@ -1,10 +1,11 @@
 _id: AoWSbnuTSGIxmv61
 _key: '!items!AoWSbnuTSGIxmv61'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Sorcerer
 system:
+  bab: low
   casting:
     ability: cha
     cantrips: true
@@ -13,17 +14,17 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    apr: true
-    art: true
-    blf: true
-    crf: true
-    fly: true
-    int: true
-    kar: true
-    lor: true
-    pro: true
-    spl: true
-    umd: true
+    - apr
+    - art
+    - blf
+    - crf
+    - fly
+    - int
+    - kar
+    - lor
+    - pro
+    - spl
+    - umd
   description:
     value: >-
       <p>Scions of innately magical bloodlines, the chosen of deities, the spawn
@@ -52,6 +53,7 @@ system:
       Spellcraft (Int), and Use Magic Device (Cha).</p>
   hd: 6
   hp: 6
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -69,12 +71,17 @@ system:
       - level: 7
         uuid: Compendium.pf1.class-abilities.Item.W1KWAZxUNxfCv8rG
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1110
       pages: 70-77
+  subType: base
   tag: sorcerer
   wealth: 2d6 * 10
   weaponProf:

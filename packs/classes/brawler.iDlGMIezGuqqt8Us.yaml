@@ -1,7 +1,7 @@
 _id: iDlGMIezGuqqt8Us
 _key: '!items!iDlGMIezGuqqt8Us'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blood_11.jpg
 name: Brawler
 system:
@@ -10,21 +10,21 @@ system:
     - shl
   bab: high
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    esc: true
-    han: true
-    int: true
-    kdu: true
-    klo: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    sen: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - esc
+    - han
+    - int
+    - kdu
+    - klo
+    - lor
+    - per
+    - pro
+    - rid
+    - sen
+    - swm
   description:
     value: >-
       <p>Deadly even with nothing in her hands, a brawler eschews using the
@@ -42,6 +42,7 @@ system:
       Sense Motive (Wis), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -75,10 +76,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1129
       pages: 23-25
+  subType: base
   tag: brawler
   wealth: 3d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: Q3rbWILULpQfpjjZ
 _key: '!items!Q3rbWILULpQfpjjZ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/equipment/head/hat-tricorn-brown.webp
 name: Swashbuckler
 system:
@@ -10,24 +10,24 @@ system:
     - Buckler
   bab: high
   classSkills:
-    acr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    esc: true
-    int: true
-    klo: true
-    kno: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    rid: true
-    sen: true
-    slt: true
-    swm: true
+    - acr
+    - art
+    - blf
+    - clm
+    - crf
+    - dip
+    - esc
+    - int
+    - klo
+    - kno
+    - lor
+    - per
+    - prf
+    - pro
+    - rid
+    - sen
+    - slt
+    - swm
   description:
     value: >-
       <p>Whereas many warriors brave battle encased in suits of armor and
@@ -55,6 +55,7 @@ system:
       Motive (Wis), <em>Sleight of Hand</em> (Dex), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -112,12 +113,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.B3dtGKuSpRGfU96T
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1129
       pages: 56-59
+  subType: base
   tag: swashbuckler
   wealth: 5d6 * 10
   weaponProf:

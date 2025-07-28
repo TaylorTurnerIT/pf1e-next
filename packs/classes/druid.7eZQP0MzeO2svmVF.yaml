@@ -1,7 +1,7 @@
 _id: 7eZQP0MzeO2svmVF
 _key: '!items!7eZQP0MzeO2svmVF'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/leaf-jade-3.jpg
 name: Druid
 system:
@@ -20,21 +20,21 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    art: true
-    clm: true
-    crf: true
-    fly: true
-    han: true
-    hea: true
-    kge: true
-    kna: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    spl: true
-    sur: true
-    swm: true
+    - art
+    - clm
+    - crf
+    - fly
+    - han
+    - hea
+    - kge
+    - kna
+    - lor
+    - per
+    - pro
+    - rid
+    - spl
+    - sur
+    - swm
   description:
     value: >-
       <p>Within the purity of the elements and the order of the wilds lingers a
@@ -60,6 +60,8 @@ system:
       Animal</em> (Cha), Heal (Wis), Knowledge (geography) (Int), Knowledge
       (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft
       (Int), Survival (Wis), and Swim (Str).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -95,12 +97,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1110
       pages: 48-54
+  subType: base
   tag: druid
   wealth: 2d6 * 10
   weaponProf:

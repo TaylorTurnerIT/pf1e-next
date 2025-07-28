@@ -1,7 +1,7 @@
 _id: jMi3GBtvdG0WhH8L
 _key: '!items!jMi3GBtvdG0WhH8L'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/green_13.jpg
 name: Shaman
 system:
@@ -17,20 +17,20 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    art: true
-    crf: true
-    dip: true
-    fly: true
-    han: true
-    hea: true
-    kna: true
-    kpl: true
-    kre: true
-    lor: true
-    pro: true
-    rid: true
-    spl: true
-    sur: true
+    - art
+    - crf
+    - dip
+    - fly
+    - han
+    - hea
+    - kna
+    - kpl
+    - kre
+    - lor
+    - pro
+    - rid
+    - spl
+    - sur
   description:
     value: >-
       <p>While some heroes speak to gods or consort with otherworldly muses,
@@ -49,6 +49,8 @@ system:
       Heal (Wis), Knowledge (nature) (Int), Knowledge (planes) (Int), Knowledge
       (religion) (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), and
       Survival (Wis).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -78,12 +80,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.Z2sZPjplxeUu0KNh
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1129
       pages: 35-48
+  subType: base
   tag: shaman
   wealth: 3d6 * 10
   weaponProf:

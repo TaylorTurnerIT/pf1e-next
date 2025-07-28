@@ -1,7 +1,7 @@
 _id: KgxFsHNv0g1GbvmS
 _key: '!items!KgxFsHNv0g1GbvmS'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/yellow_21.jpg
 name: Warpriest
 system:
@@ -19,22 +19,22 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    art: true
-    clm: true
-    crf: true
-    dip: true
-    han: true
-    hea: true
-    int: true
-    ken: true
-    kre: true
-    lor: true
-    pro: true
-    rid: true
-    sen: true
-    spl: true
-    sur: true
-    swm: true
+    - art
+    - clm
+    - crf
+    - dip
+    - han
+    - hea
+    - int
+    - ken
+    - kre
+    - lor
+    - pro
+    - rid
+    - sen
+    - spl
+    - sur
+    - swm
   description:
     value: >-
       <p>Capable of calling upon the power of the gods in the form of blessings
@@ -57,6 +57,8 @@ system:
       Knowledge (engineering) (Int), Knowledge (religion) (Int), Profession
       (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Survival (Wis),
       and Swim (Str).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -88,12 +90,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1129
       pages: 60-68
+  subType: base
   tag: warpriest
   wealth: 5d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: JcaqlAawhf14q1lq
 _key: '!items!JcaqlAawhf14q1lq'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/potions/grand-yellow.jpg
 name: Alchemist
 system:
@@ -16,21 +16,21 @@ system:
     spells: alchemy
     type: prepared
   classSkills:
-    apr: true
-    art: true
-    crf: true
-    dev: true
-    fly: true
-    hea: true
-    kar: true
-    kna: true
-    lor: true
-    per: true
-    pro: true
-    slt: true
-    spl: true
-    sur: true
-    umd: true
+    - apr
+    - art
+    - crf
+    - dev
+    - fly
+    - hea
+    - kar
+    - kna
+    - lor
+    - per
+    - pro
+    - slt
+    - spl
+    - sur
+    - umd
   description:
     value: >-
       <p>Whether secreted away in a smoky basement laboratory or gleefully
@@ -57,6 +57,8 @@ system:
       (Int), Knowledge (nature) (Int), Perception (Wis), Profession (Wis),
       Sleight of Hand (Dex), Spellcraft (Int), Survival (Wis), Use Magic Device
       (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -87,16 +89,18 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.G7xqb0Ka8Bm9XAZz
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.1s0MIxdtmMD2403h
-    supplements: []
   savingThrows:
     fort:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1115
       pages: 26-32
+  subType: base
   tag: alchemist
   wealth: 3d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: uynVENa0deVdmf53
 _key: '!items!uynVENa0deVdmf53'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/shadow_03.jpg
 name: Antipaladin
 system:
@@ -21,19 +21,19 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    art: true
-    blf: true
-    crf: true
-    dis: true
-    han: true
-    int: true
-    kre: true
-    lor: true
-    pro: true
-    rid: true
-    sen: true
-    spl: true
-    ste: true
+    - art
+    - blf
+    - crf
+    - dis
+    - han
+    - int
+    - kre
+    - lor
+    - pro
+    - rid
+    - sen
+    - spl
+    - ste
   description:
     value: >-
       <p>Although it is a rare occurrence, paladins do sometimes stray from the
@@ -62,6 +62,7 @@ system:
       Stealth (Dex).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -99,12 +100,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1115
       pages: 118-123
+  subType: base
   tag: antipaladin
   wealth: 5d6 * 10
   weaponProf:

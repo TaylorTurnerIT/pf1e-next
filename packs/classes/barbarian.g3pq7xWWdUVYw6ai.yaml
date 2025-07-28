@@ -1,7 +1,7 @@
 _id: g3pq7xWWdUVYw6ai
 _key: '!items!g3pq7xWWdUVYw6ai'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/greataxe.png
 name: Barbarian
 system:
@@ -12,18 +12,18 @@ system:
     - shl
   bab: high
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    han: true
-    int: true
-    kna: true
-    lor: true
-    per: true
-    rid: true
-    sur: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - han
+    - int
+    - kna
+    - lor
+    - per
+    - rid
+    - sur
+    - swm
   description:
     value: >-
       <p>For some, there is only rage. In the ways of their people, in the fury
@@ -53,6 +53,7 @@ system:
       (<em>Str</em>).</p>
   hd: 12
   hp: 12
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -80,10 +81,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1110
       pages: 31-34
+  subType: base
   tag: barbarian
   wealth: 3d6 * 10
   weaponProf:

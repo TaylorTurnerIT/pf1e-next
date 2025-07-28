@@ -1,7 +1,7 @@
 _id: 5iDrtRQMuIhLymUA
 _key: '!items!5iDrtRQMuIhLymUA'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Summoner (Unchained)
 system:
@@ -16,26 +16,26 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    art: true
-    crf: true
-    fly: true
-    han: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    pro: true
-    rid: true
-    spl: true
-    umd: true
+    - art
+    - crf
+    - fly
+    - han
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - pro
+    - rid
+    - spl
+    - umd
   description:
     value: >-
       <p>There are those who take a different path when pursuing the arcane
@@ -57,6 +57,8 @@ system:
       class skills are Craft (Int), Fly (Dex), Handle Animal (Cha), Knowledge
       (all) (Int), Linguistics (Int), Profession (Wis), Ride (Dex), Spellcraft
       (Int), and Use Magic Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -92,12 +94,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.uURWe8xOp8w7YBQY
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1131
       pages: 25-39
+  subType: base
   tag: summonerUnchained
   wealth: 2d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: W3EjUgYLJ1D9qDKw
 _key: '!items!W3EjUgYLJ1D9qDKw'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/greataxe.png
 name: Barbarian (Unchained)
 system:
@@ -12,18 +12,18 @@ system:
     - shl
   bab: high
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    han: true
-    int: true
-    kna: true
-    lor: true
-    per: true
-    rid: true
-    sur: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - han
+    - int
+    - kna
+    - lor
+    - per
+    - rid
+    - sur
+    - swm
   description:
     value: >-
       <p>For some heroes, the rage that lives within them can’t be contained.
@@ -47,6 +47,7 @@ system:
       and Swim (Str).</p>
   hd: 12
   hp: 12
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -74,10 +75,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1131
       pages: 8-13
+  subType: base
   tag: barbarianUnchained
   wealth: 3d6 * 10
   weaponProf:

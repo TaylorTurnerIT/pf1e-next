@@ -1,7 +1,7 @@
 _id: yM8xfml1Xrccfwux
 _key: '!items!yM8xfml1Xrccfwux'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/katana.png
 name: Samurai
 system:
@@ -12,18 +12,18 @@ system:
     - shl
   bab: high
   classSkills:
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    han: true
-    int: true
-    lor: true
-    pro: true
-    rid: true
-    sen: true
-    swm: true
+    - art
+    - blf
+    - clm
+    - crf
+    - dip
+    - han
+    - int
+    - lor
+    - pro
+    - rid
+    - sen
+    - swm
   description:
     value: >-
       <p>Few warriors are more dedicated to honor and the code of the warrior
@@ -48,6 +48,7 @@ system:
       and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -81,10 +82,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1118
       pages: 18-22
+  subType: base
   tag: samurai
   wealth: 5d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: u1ed3H9xtYQXTP5v
 _key: '!items!u1ed3H9xtYQXTP5v'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/horseshoe.jpg
 name: Cavalier
 system:
@@ -12,18 +12,18 @@ system:
     - shl
   bab: high
   classSkills:
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    han: true
-    int: true
-    lor: true
-    pro: true
-    rid: true
-    sen: true
-    swm: true
+    - art
+    - blf
+    - clm
+    - crf
+    - dip
+    - han
+    - int
+    - lor
+    - pro
+    - rid
+    - sen
+    - swm
   description:
     value: >-
       <p>While many warriors strive to perfect their art, spending all of their
@@ -45,6 +45,7 @@ system:
       Motive (Wis), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -78,10 +79,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1115
       pages: 32-37
+  subType: base
   tag: cavalier
   wealth: 5d6 * 10
   weaponProf:

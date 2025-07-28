@@ -1,7 +1,7 @@
 _id: Immo2BuSe5WGdRW9
 _key: '!items!Immo2BuSe5WGdRW9'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Hunter
 system:
@@ -19,23 +19,23 @@ system:
     spells: divine
     type: spontaneous
   classSkills:
-    art: true
-    clm: true
-    crf: true
-    han: true
-    hea: true
-    int: true
-    kdu: true
-    kge: true
-    kna: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    spl: true
-    ste: true
-    sur: true
-    swm: true
+    - art
+    - clm
+    - crf
+    - han
+    - hea
+    - int
+    - kdu
+    - kge
+    - kna
+    - lor
+    - per
+    - pro
+    - rid
+    - spl
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>Hunters are warriors of the wilds that have forged close bonds with
@@ -53,6 +53,8 @@ system:
       (Cha), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int),
       Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex),
       Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -102,10 +104,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 6
   sources:
     - id: PZO1129
       pages: 26-29
+  subType: base
   tag: hunter
   wealth: 4d6 * 10
   weaponProf:

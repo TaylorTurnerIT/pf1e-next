@@ -1,29 +1,29 @@
 _id: 5mQIOIw4hDhlREPo
 _key: '!items!5mQIOIw4hDhlREPo'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/equipment/gloves.jpg
 name: Monk (Unchained)
 system:
   alignment: Any lawful
   bab: high
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    esc: true
-    int: true
-    khi: true
-    kre: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    rid: true
-    sen: true
-    ste: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - esc
+    - int
+    - khi
+    - kre
+    - lor
+    - per
+    - prf
+    - pro
+    - rid
+    - sen
+    - ste
+    - swm
   description:
     value: >-
       <p>Physical and mental perfection — that is the life goal of every monk.
@@ -49,6 +49,7 @@ system:
       (Dex), Sense Motive (Wis), Stealth (Dex), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -90,10 +91,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1131
       pages: 14-19
+  subType: base
   tag: monkUnchained
   wealth: 1d6 * 10
   weaponProf:

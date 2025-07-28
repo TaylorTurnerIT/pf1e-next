@@ -1,7 +1,7 @@
 _id: 24b0LaabeAlUx5gN
 _key: '!items!24b0LaabeAlUx5gN'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Rogue
 system:
@@ -9,29 +9,29 @@ system:
     - lgt
   bab: med
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dev: true
-    dip: true
-    dis: true
-    esc: true
-    int: true
-    kdu: true
-    klo: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    slt: true
-    ste: true
-    swm: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dev
+    - dip
+    - dis
+    - esc
+    - int
+    - kdu
+    - klo
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - slt
+    - ste
+    - swm
+    - umd
   description:
     value: >-
       <p>Life is an endless adventure for those who live by their wits. Ever
@@ -66,6 +66,8 @@ system:
       <em>Sense Motive</em> (<em>Wis</em>), <em>Sleight of Hand</em>
       (<em>Dex</em>), <em>Stealth</em> (<em>Dex</em>), <em>Swim</em>
       (<em>Str</em>), and <em>Use Magic Device</em> (<em>Cha</em>).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -87,12 +89,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.KmVwFz2ajNtvgvbp
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 8
   sources:
     - id: PZO1110
       pages: 67-70
+  subType: base
   tag: rogue
   wealth: 4d6 * 10
   weaponProf:

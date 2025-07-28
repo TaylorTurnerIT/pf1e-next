@@ -1,7 +1,7 @@
 _id: xtRbNEKYYq4cRiwI
 _key: '!items!xtRbNEKYYq4cRiwI'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_37.jpg
 name: Medium
 system:
@@ -17,24 +17,24 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    art: true
-    blf: true
-    crf: true
-    dip: true
-    fly: true
-    hea: true
-    int: true
-    kar: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    spl: true
-    umd: true
+    - art
+    - blf
+    - crf
+    - dip
+    - fly
+    - hea
+    - int
+    - kar
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - spl
+    - umd
   description:
     value: >-
       <p>Mediums channel spirits into themselves, using their own bodies as
@@ -48,6 +48,8 @@ system:
       (Int), Knowledge (religion) (Int), Linguistics (Int), Perception (Wis),
       Perform (Cha), Profession (Wis), Sense Motive (Wis), Spellcraft (Int), and
       <em>Use Magic Device</em> (Wis).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -85,12 +87,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.d6zcYlRQmpj9D5oy
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1132
       pages: 30-38
+  subType: base
   tag: medium
   wealth: 4d6 * 10
   weaponProf:

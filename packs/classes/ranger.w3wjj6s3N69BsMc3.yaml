@@ -5,7 +5,6 @@ _stats:
 img: systems/pf1/icons/items/weapons/longbow.PNG
 name: Ranger
 system:
-  alignment: ''
   armorProf:
     - lgt
     - med
@@ -20,44 +19,23 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    acr: false
-    apr: false
-    art: true
-    blf: false
-    clm: true
-    crf: true
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: true
-    hea: true
-    int: true
-    kar: false
-    kdu: true
-    ken: false
-    kge: true
-    khi: false
-    klo: false
-    kna: true
-    kno: false
-    kpl: false
-    kre: false
-    lin: false
-    lor: true
-    per: true
-    prf: false
-    pro: true
-    rid: true
-    sen: false
-    slt: false
-    spl: true
-    ste: true
-    sur: true
-    swm: true
-    umd: false
-  customHD: ''
+    - art
+    - clm
+    - crf
+    - han
+    - hea
+    - int
+    - kdu
+    - kge
+    - kna
+    - lor
+    - per
+    - pro
+    - rid
+    - spl
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>For those who relish the thrill of the hunt, there are only predators
@@ -78,16 +56,9 @@ system:
       Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge
       (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft
       (Int), Stealth (Dex), Survival (Wis), and Swim (Str).</p>
-  fc:
-    alt:
-      notes: ''
-      value: null
-    hp:
-      value: null
-    skill:
-      value: null
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -129,10 +100,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 6
   sources:
     - id: PZO1110
       pages: 64-67
+  subType: base
   tag: ranger
   wealth: 5d6 * 10
   weaponProf:

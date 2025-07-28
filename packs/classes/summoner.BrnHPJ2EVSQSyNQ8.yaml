@@ -1,7 +1,7 @@
 _id: BrnHPJ2EVSQSyNQ8
 _key: '!items!BrnHPJ2EVSQSyNQ8'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Summoner
 system:
@@ -16,26 +16,26 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    art: true
-    crf: true
-    fly: true
-    han: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    pro: true
-    rid: true
-    spl: true
-    umd: true
+    - art
+    - crf
+    - fly
+    - han
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - pro
+    - rid
+    - spl
+    - umd
   description:
     value: >-
       <p>While many who dabble in the arcane become adept at beckoning monsters
@@ -55,6 +55,8 @@ system:
       (Int), Fly (Dex), Handle Animal (Cha), Knowledge (all) (Int), Linguistics
       (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), and Use Magic
       Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -90,12 +92,17 @@ system:
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.jXEgYhQCj2o1fAVZ
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1115
       pages: 54-64
+  subType: base
   tag: summoner
   wealth: 2d6 * 10
   weaponProf:

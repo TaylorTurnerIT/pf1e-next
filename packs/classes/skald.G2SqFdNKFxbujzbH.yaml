@@ -1,7 +1,7 @@
 _id: G2SqFdNKFxbujzbH
 _key: '!items!G2SqFdNKFxbujzbH'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/drum.jpg
 name: Skald
 system:
@@ -18,36 +18,36 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    esc: true
-    han: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    rid: true
-    sen: true
-    spl: true
-    swm: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dip
+    - esc
+    - han
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - rid
+    - sen
+    - spl
+    - swm
+    - umd
   description:
     value: >-
       <p>Skalds are poets, historians, and keepers of lore who use their gifts
@@ -68,6 +68,8 @@ system:
       (oratory, percussion, sing, string, wind) (Cha), Profession (Wis), Ride
       (Dex), Sense Motive (Wis), Spellcraft (Int), Swim (Str), and Use Magic
       Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -113,12 +115,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4
   sources:
     - id: PZO1129
       pages: 49-52
+  subType: base
   tag: skald
   wealth: 3d6 * 10
   weaponProf:

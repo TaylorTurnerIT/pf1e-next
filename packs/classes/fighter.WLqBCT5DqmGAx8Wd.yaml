@@ -1,7 +1,7 @@
 _id: WLqBCT5DqmGAx8Wd
 _key: '!items!WLqBCT5DqmGAx8Wd'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/yellow_37.jpg
 name: Fighter
 system:
@@ -13,18 +13,18 @@ system:
     - twr
   bab: high
   classSkills:
-    art: true
-    clm: true
-    crf: true
-    han: true
-    int: true
-    kdu: true
-    ken: true
-    lor: true
-    pro: true
-    rid: true
-    sur: true
-    swm: true
+    - art
+    - clm
+    - crf
+    - han
+    - int
+    - kdu
+    - ken
+    - lor
+    - pro
+    - rid
+    - sur
+    - swm
   description:
     value: >-
       <p><strong>Role</strong>: Fighters excel at combat—defeating their
@@ -37,6 +37,7 @@ system:
       Ride (Dex), Survival (Wis), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -54,10 +55,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 2
   sources:
     - id: PZO1110
       pages: 55-56
+  subType: base
   tag: fighter
   wealth: 5d6 * 10
   weaponProf:

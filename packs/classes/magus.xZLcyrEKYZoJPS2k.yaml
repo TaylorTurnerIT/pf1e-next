@@ -1,7 +1,7 @@
 _id: xZLcyrEKYZoJPS2k
 _key: '!items!xZLcyrEKYZoJPS2k'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/enchant-magenta-3.jpg
 name: Magus
 system:
@@ -16,20 +16,20 @@ system:
     spells: arcane
     type: prepared
   classSkills:
-    art: true
-    clm: true
-    crf: true
-    fly: true
-    int: true
-    kar: true
-    kdu: true
-    kpl: true
-    lor: true
-    pro: true
-    rid: true
-    spl: true
-    swm: true
-    umd: true
+    - art
+    - clm
+    - crf
+    - fly
+    - int
+    - kar
+    - kdu
+    - kpl
+    - lor
+    - pro
+    - rid
+    - spl
+    - swm
+    - umd
   description:
     value: >-
       <p>There are those who spend their lives poring over ancient tomes and
@@ -53,6 +53,8 @@ system:
       (dungeoneering) (Int), Knowledge (planes) (Int), Profession (Wis), Ride
       (Dex), Spellcraft (Int), Swim (Str), and <em>Use Magic Device</em>
       (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -93,16 +95,18 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.i64BU7HTfaRJEYFj
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.XAMIufM24q2qAB7o
-    supplements: []
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1117
       pages: 9-13
+  subType: base
   tag: magus
   wealth: 4d6 * 10
   weaponProf:

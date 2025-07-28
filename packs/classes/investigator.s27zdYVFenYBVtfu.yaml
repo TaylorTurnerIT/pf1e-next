@@ -1,7 +1,7 @@
 _id: s27zdYVFenYBVtfu
 _key: '!items!s27zdYVFenYBVtfu'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/pipe.jpg
 name: Investigator
 system:
@@ -16,38 +16,38 @@ system:
     spells: alchemy
     type: prepared
   classSkills:
-    acr: true
-    apr: true
-    art: true
-    blf: true
-    clm: true
-    crf: true
-    dev: true
-    dip: true
-    dis: true
-    esc: true
-    hea: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    per: true
-    prf: true
-    pro: true
-    sen: true
-    slt: true
-    spl: true
-    ste: true
-    umd: true
+    - acr
+    - apr
+    - art
+    - blf
+    - clm
+    - crf
+    - dev
+    - dip
+    - dis
+    - esc
+    - hea
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - per
+    - prf
+    - pro
+    - sen
+    - slt
+    - spl
+    - ste
+    - umd
   description:
     value: >-
       <p>Whether on the trail of a fugitive, a long-lost treasure trove, or a
@@ -73,6 +73,8 @@ system:
       Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis),
       Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth
       (Dex), and Use Magic Device (Cha).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -101,8 +103,9 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.tflIOhX6ukxtwXLx
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.H2Iac6ELVKBU6Ayu
-    supplements: []
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:
@@ -111,6 +114,7 @@ system:
   sources:
     - id: PZO1129
       pages: 30-34
+  subType: base
   tag: investigator
   wealth: 3d6 * 10
   weaponProf:

@@ -1,7 +1,7 @@
 _id: 16mfrGi2UHTsME4W
 _key: '!items!16mfrGi2UHTsME4W'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_34.jpg
 name: Shifter
 system:
@@ -13,20 +13,20 @@ system:
     - No Metal Armor
   bab: high
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    fly: true
-    han: true
-    kna: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    ste: true
-    sur: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - fly
+    - han
+    - kna
+    - lor
+    - per
+    - pro
+    - rid
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>Whether riding on the wind as a falcon or hiding in some fetid bog
@@ -70,6 +70,7 @@ system:
       (Dex), Stealth (Dex), Survival (Wis), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -107,10 +108,13 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1140
       pages: 26-31
+  subType: base
   tag: shifter
   wealth: 3d6 * 10
   weaponProf:

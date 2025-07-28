@@ -1,7 +1,7 @@
 _id: E27lMw9YNOAjS009
 _key: '!items!E27lMw9YNOAjS009'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/red_12.jpg
 name: Bloodrager
 system:
@@ -18,19 +18,19 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    acr: true
-    art: true
-    clm: true
-    crf: true
-    han: true
-    int: true
-    kar: true
-    lor: true
-    per: true
-    rid: true
-    spl: true
-    sur: true
-    swm: true
+    - acr
+    - art
+    - clm
+    - crf
+    - han
+    - int
+    - kar
+    - lor
+    - per
+    - rid
+    - spl
+    - sur
+    - swm
   description:
     value: >-
       <p>While many ferocious combatants can tap into a deep reservoir of buried
@@ -53,6 +53,7 @@ system:
       Survival (Wis), and Swim (Str).</p>
   hd: 10
   hp: 10
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -92,10 +93,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 4
   sources:
     - id: PZO1129
       pages: 15-22
+  subType: base
   tag: bloodrager
   wealth: 3d6 * 10
   weaponProf:

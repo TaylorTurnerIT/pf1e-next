@@ -1,20 +1,21 @@
 _id: jKH9m5QF1jCnU3s0
 _key: '!items!jKH9m5QF1jCnU3s0'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/ladle.jpg
 name: Commoner
 system:
+  bab: low
   classSkills:
-    art: true
-    clm: true
-    crf: true
-    han: true
-    lor: true
-    per: true
-    pro: true
-    rid: true
-    swm: true
+    - art
+    - clm
+    - crf
+    - han
+    - lor
+    - per
+    - pro
+    - rid
+    - swm
   description:
     value: >-
       <h2>Class Skills</h2><p>The commoner’s class skills (and the key ability
@@ -22,6 +23,14 @@ system:
       (Cha), Perception (Wis), Profession (Wis), Ride (Dex), and Swim (Str).</p>
   hd: 6
   hp: 6
+  level: 1
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 2
   sources:
     - id: PZO1110

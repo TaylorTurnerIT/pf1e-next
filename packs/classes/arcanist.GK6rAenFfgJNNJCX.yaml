@@ -1,10 +1,11 @@
 _id: GK6rAenFfgJNNJCX
 _key: '!items!GK6rAenFfgJNNJCX'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Arcanist
 system:
+  bab: low
   casting:
     ability: int
     cantrips: true
@@ -13,25 +14,25 @@ system:
     spells: arcane
     type: hybrid
   classSkills:
-    apr: true
-    art: true
-    crf: true
-    fly: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    pro: true
-    spl: true
-    umd: true
+    - apr
+    - art
+    - crf
+    - fly
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - pro
+    - spl
+    - umd
   description:
     value: >-
       <p>Some spellcasters seek the secrets of magic, pursuing the power to make
@@ -53,6 +54,7 @@ system:
       (Int), and Use Magic Device (Cha).</p>
   hd: 6
   hp: 6
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -71,14 +73,18 @@ system:
         uuid: Compendium.pf1.class-abilities.Item.US5ZPnvMTejXFcBZ
       - level: 20
         uuid: Compendium.pf1.class-abilities.Item.KUwXUOcHG054iBHQ
-    supplements: []
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1129
       pages: 8-14
+  subType: base
   tag: arcanist
   wealth: 2d6 * 10
   weaponProf:

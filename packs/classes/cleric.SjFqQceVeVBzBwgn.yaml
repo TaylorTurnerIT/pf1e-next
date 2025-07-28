@@ -1,7 +1,7 @@
 _id: SjFqQceVeVBzBwgn
 _key: '!items!SjFqQceVeVBzBwgn'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Cleric
 system:
@@ -18,19 +18,19 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    apr: true
-    dip: true
-    hea: true
-    kar: true
-    khi: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    lor: true
-    pro: true
-    sen: true
-    spl: true
+    - apr
+    - dip
+    - hea
+    - kar
+    - khi
+    - kno
+    - kpl
+    - kre
+    - lin
+    - lor
+    - pro
+    - sen
+    - spl
   description:
     value: >-
       <p>In faith and the miracles of the divine, many find a greater purpose.
@@ -64,6 +64,8 @@ system:
       (arcana) (Int), Knowledge (history) (Int), Knowledge (nobility) (Int),
       Knowledge (planes) (Int), Knowledge (religion) (Int), Linguistics (Int),
       Profession (Wis), Sense Motive (Wis), and Spellcraft (Int).</p>
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -85,12 +87,15 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 2
   sources:
     - id: PZO1110
       pages: 38-48
+  subType: base
   tag: cleric
   wealth: 4d6 * 10
   weaponProf:
