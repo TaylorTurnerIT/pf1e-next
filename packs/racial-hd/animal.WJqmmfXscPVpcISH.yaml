@@ -1,18 +1,18 @@
 _id: WJqmmfXscPVpcISH
 _key: '!items!WJqmmfXscPVpcISH'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Animal
 system:
   bab: med
   classSkills:
-    acr: true
-    clm: true
-    fly: true
-    per: true
-    ste: true
-    swm: true
+    - acr
+    - clm
+    - fly
+    - per
+    - ste
+    - swm
   description:
     value: >-
       <p>An animal is a living, nonhuman creature, usually a vertebrate with no
@@ -67,6 +67,8 @@ system:
       <li>Animals breathe, eat, and sleep.</li>
 
       </ul>
+  hd: 8
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
@@ -75,6 +77,8 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 2
   subType: racial
   tag: animal

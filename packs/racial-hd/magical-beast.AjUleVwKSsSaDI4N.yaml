@@ -1,18 +1,18 @@
 _id: AjUleVwKSsSaDI4N
 _key: '!items!AjUleVwKSsSaDI4N'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/green_13.jpg
 name: Magical Beast
 system:
   bab: high
   classSkills:
-    acr: true
-    clm: true
-    fly: true
-    per: true
-    ste: true
-    swm: true
+    - acr
+    - clm
+    - fly
+    - per
+    - ste
+    - swm
   description:
     value: >-
       <p>Magical beasts are similar to animals but can have
@@ -60,6 +60,7 @@ system:
       </ul>
   hd: 10
   hp: 10
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
@@ -69,6 +70,8 @@ system:
       value: high
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 2
   subType: racial
   tag: magicalBeast

@@ -1,7 +1,7 @@
 _id: H8FbMUps5Z0gQdvV
 _key: '!items!H8FbMUps5Z0gQdvV'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/mech_7.jpg
 name: Construct
 system:
@@ -9,6 +9,7 @@ system:
   changes:
     - _id: bo1uudua
       formula: max(0, @size - 2) * 10 + max(0, @size - 6) * 10
+      operator: add
       target: mhp
       type: untypedPerm
   description:
@@ -176,11 +177,19 @@ system:
       </table>
   hd: 10
   hp: 10
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
       - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
       - uuid: Compendium.pf1.monster-abilities.Item.tM956KLS078oZF72
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 2
   subType: racial
   tag: construct

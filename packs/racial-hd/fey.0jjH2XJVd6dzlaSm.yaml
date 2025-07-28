@@ -1,29 +1,30 @@
 _id: 0jjH2XJVd6dzlaSm
 _key: '!items!0jjH2XJVd6dzlaSm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/green_10.jpg
 name: Fey
 system:
+  bab: low
   classSkills:
-    acr: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    dis: true
-    esc: true
-    fly: true
-    kge: true
-    klo: true
-    kna: true
-    per: true
-    prf: true
-    sen: true
-    slt: true
-    ste: true
-    swm: true
-    umd: true
+    - acr
+    - blf
+    - clm
+    - crf
+    - dip
+    - dis
+    - esc
+    - fly
+    - kge
+    - klo
+    - kna
+    - per
+    - prf
+    - sen
+    - slt
+    - ste
+    - swm
+    - umd
   description:
     value: >-
       <p>A fey is a creature with supernatural abilities and connections to
@@ -74,10 +75,13 @@ system:
       </ul>
   hd: 6
   hp: 6
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:

@@ -1,21 +1,21 @@
 _id: 6Uh8PAjR3BE7dult
 _key: '!items!6Uh8PAjR3BE7dult'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_32.jpg
 name: Monstrous Humanoid
 system:
   bab: high
   classSkills:
-    clm: true
-    crf: true
-    fly: true
-    int: true
-    per: true
-    rid: true
-    ste: true
-    sur: true
-    swm: true
+    - clm
+    - crf
+    - fly
+    - int
+    - per
+    - rid
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>Monstrous humanoids are similar to humanoids, but with monstrous or
@@ -64,10 +64,13 @@ system:
       </ul>
   hd: 10
   hp: 10
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:

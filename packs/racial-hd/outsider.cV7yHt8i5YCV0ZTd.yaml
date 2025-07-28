@@ -1,18 +1,18 @@
 _id: cV7yHt8i5YCV0ZTd
 _key: '!items!cV7yHt8i5YCV0ZTd'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/yellow_40.jpg
 name: Outsider
 system:
   bab: high
   classSkills:
-    blf: true
-    crf: true
-    kpl: true
-    per: true
-    sen: true
-    ste: true
+    - blf
+    - crf
+    - kpl
+    - per
+    - sen
+    - ste
   description:
     value: >-
       <p>An outsider is at least partially composed of the essence (but not
@@ -73,10 +73,13 @@ system:
       </ul>
   hd: 10
   hp: 10
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
     will:

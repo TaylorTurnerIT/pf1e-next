@@ -1,22 +1,22 @@
 _id: WiROthmRgcwDncDM
 _key: '!items!WiROthmRgcwDncDM'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/yellow_25.jpg
 name: Aberration
 system:
   bab: med
   classSkills:
-    acr: true
-    clm: true
-    esc: true
-    fly: true
-    int: true
-    per: true
-    spl: true
-    ste: true
-    sur: true
-    swm: true
+    - acr
+    - clm
+    - esc
+    - fly
+    - int
+    - per
+    - spl
+    - ste
+    - sur
+    - swm
   description:
     value: >-
       <p>An aberration has a bizarre anatomy, strange abilities, an alien
@@ -65,10 +65,16 @@ system:
       <li>Aberrations breathe, eat, and sleep.</li>
 
       </ul>
+  hd: 8
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4

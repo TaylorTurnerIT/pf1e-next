@@ -1,7 +1,7 @@
 _id: D1vugd9jeyAQrLVX
 _key: '!items!D1vugd9jeyAQrLVX'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/green_30.jpg
 name: Ooze
 system:
@@ -62,10 +62,19 @@ system:
       <li>Oozes eat and breathe, but do not sleep.</li>
 
       </ul>
+  hd: 8
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.qn38rtalurmHx9qq
       - uuid: Compendium.pf1.monster-abilities.Item.aEP8PdxGohVVBkei
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 2
   subType: racial
   tag: ooze

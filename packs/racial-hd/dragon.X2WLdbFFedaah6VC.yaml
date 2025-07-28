@@ -1,38 +1,38 @@
 _id: X2WLdbFFedaah6VC
 _key: '!items!X2WLdbFFedaah6VC'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/fire_05.jpg
 name: Dragon
 system:
   bab: high
   classSkills:
-    apr: true
-    blf: true
-    clm: true
-    crf: true
-    dip: true
-    fly: true
-    hea: true
-    int: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
-    per: true
-    sen: true
-    spl: true
-    ste: true
-    sur: true
-    swm: true
-    umd: true
+    - apr
+    - blf
+    - clm
+    - crf
+    - dip
+    - fly
+    - hea
+    - int
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
+    - per
+    - sen
+    - spl
+    - ste
+    - sur
+    - swm
+    - umd
   description:
     value: >-
       <p>A dragon is a reptile-like creature, usually winged, with magical or
@@ -83,6 +83,7 @@ system:
       </ul>
   hd: 12
   hp: 12
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

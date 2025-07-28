@@ -1,22 +1,22 @@
 _id: mp1Zmbx0OAzSW4oW
 _key: '!items!mp1Zmbx0OAzSW4oW'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/affliction_07.jpg
 name: Undead
 system:
   bab: med
   classSkills:
-    clm: true
-    dis: true
-    fly: true
-    int: true
-    kar: true
-    kre: true
-    per: true
-    sen: true
-    spl: true
-    ste: true
+    - clm
+    - dis
+    - fly
+    - int
+    - kar
+    - kre
+    - per
+    - sen
+    - spl
+    - ste
   description:
     value: >-
       <p>Undead are once-living creatures animated by spiritual or supernatural
@@ -96,11 +96,17 @@ system:
       <li>Undead do not breathe, eat, or sleep.</li>
 
       </ul>
+  hd: 8
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
       - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
   savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
     will:
       value: high
   skillsPerLevel: 4

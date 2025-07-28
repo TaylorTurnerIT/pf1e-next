@@ -1,14 +1,14 @@
 _id: AbOSfjvKMqpNihdM
 _key: '!items!AbOSfjvKMqpNihdM'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/nature_06.jpg
 name: Plant
 system:
   bab: med
   classSkills:
-    per: true
-    ste: true
+    - per
+    - ste
   description:
     value: >-
       <p>This type comprises vegetable creatures. Note that regular plants, such
@@ -58,6 +58,8 @@ system:
       <li>Plants breathe and eat, but do not sleep.</li>
 
       </ul>
+  hd: 8
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.ra81MI6i0wltb32x
@@ -65,6 +67,10 @@ system:
   savingThrows:
     fort:
       value: high
+    ref:
+      value: low
+    will:
+      value: low
   skillsPerLevel: 2
   subType: racial
   tag: plant

@@ -1,19 +1,19 @@
 _id: S38eYYsK7pRhPbwg
 _key: '!items!S38eYYsK7pRhPbwg'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_35.jpg
 name: Humanoid
 system:
   bab: med
   classSkills:
-    clm: true
-    crf: true
-    han: true
-    hea: true
-    pro: true
-    rid: true
-    sur: true
+    - clm
+    - crf
+    - han
+    - hea
+    - pro
+    - rid
+    - sur
   description:
     value: >-
       <p>A humanoid usually has two arms, two legs, and one head, or a
@@ -73,9 +73,15 @@ system:
       <li>Humanoids breathe, eat, and sleep.</li>
 
       </ul>
+  hd: 8
+  level: 1
   savingThrows:
+    fort:
+      value: low
     ref:
       value: high
+    will:
+      value: low
   skillsPerLevel: 2
   subType: racial
   tag: humanoid
