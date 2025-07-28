@@ -1,13 +1,13 @@
 _id: NSqfXaj4MevUR2uJ
 _key: '!journal!NSqfXaj4MevUR2uJ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Conditions
 pages:
   - _id: L6DTocj1PbOtuspU
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.L6DTocj1PbOtuspU'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Bleed
     sort: 100000
     text:
@@ -33,7 +33,7 @@ pages:
   - _id: A9KUpd2bsdZZsQqj
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.A9KUpd2bsdZZsQqj'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Blinded
     sort: 200000
     text:
@@ -59,7 +59,7 @@ pages:
   - _id: 4SQa4AxDiAmOAtCn
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.4SQa4AxDiAmOAtCn'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Broken
     sort: 300000
     text:
@@ -111,7 +111,7 @@ pages:
   - _id: J2yma0xciBKRUh9t
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.J2yma0xciBKRUh9t'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Confused
     sort: 400000
     text:
@@ -148,7 +148,7 @@ pages:
   - _id: eNW5geiJqrnAjjNu
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.eNW5geiJqrnAjjNu'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Cowering
     sort: 500000
     text:
@@ -164,7 +164,7 @@ pages:
   - _id: 2A6Gk60pLDKR2zT0
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.2A6Gk60pLDKR2zT0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Dazed
     sort: 600000
     text:
@@ -180,7 +180,7 @@ pages:
   - _id: xHUnCadQ2qYsfvV0
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.xHUnCadQ2qYsfvV0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Dazzled
     sort: 700000
     text:
@@ -198,7 +198,7 @@ pages:
   - _id: YvycF7bsU1hPm4pX
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.YvycF7bsU1hPm4pX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Dead
     sort: 800000
     text:
@@ -222,7 +222,7 @@ pages:
   - _id: 3uIamlB0L1UZUwoF
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.3uIamlB0L1UZUwoF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Deafened
     sort: 900000
     text:
@@ -244,7 +244,7 @@ pages:
   - _id: dtHHibCiKZzdjyvp
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.dtHHibCiKZzdjyvp'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Disabled
     sort: 1000000
     text:
@@ -282,7 +282,7 @@ pages:
   - _id: zG6xEGMIerpbnND0
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.zG6xEGMIerpbnND0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Dying
     sort: 1100000
     text:
@@ -312,7 +312,7 @@ pages:
   - _id: onMPh2re6fIeNgNr
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.onMPh2re6fIeNgNr'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Energy Drained
     sort: 1200000
     text:
@@ -369,7 +369,7 @@ pages:
   - _id: oxmugd8SoxVjvRRl
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.oxmugd8SoxVjvRRl'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Entangled
     sort: 1300000
     text:
@@ -390,7 +390,7 @@ pages:
   - _id: ITxxh53qgl74wWcE
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.ITxxh53qgl74wWcE'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Exhausted
     sort: 1400000
     text:
@@ -409,7 +409,7 @@ pages:
   - _id: Hy0MHwpRRr5QxVj5
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.Hy0MHwpRRr5QxVj5'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fascinated
     sort: 1500000
     text:
@@ -433,7 +433,7 @@ pages:
   - _id: AVaxTNildXRzYnQm
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.AVaxTNildXRzYnQm'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fatigued
     sort: 1600000
     text:
@@ -453,7 +453,7 @@ pages:
   - _id: eSvkrrl3US7RJTai
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.eSvkrrl3US7RJTai'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Flat-Footed
     sort: 1700000
     text:
@@ -477,7 +477,7 @@ pages:
   - _id: uqpJ7ZMnWF5qjOTl
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.uqpJ7ZMnWF5qjOTl'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Frightened
     sort: 1800000
     text:
@@ -499,7 +499,7 @@ pages:
   - _id: i4gHNAVajJWs4cFI
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.i4gHNAVajJWs4cFI'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Grappled
     sort: 1900000
     text:
@@ -536,7 +536,7 @@ pages:
   - _id: 6dtCytJsNkO8Hwq4
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.6dtCytJsNkO8Hwq4'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Helpless
     sort: 2000000
     text:
@@ -570,7 +570,7 @@ pages:
   - _id: acqGBiMxTbXZ47zU
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.acqGBiMxTbXZ47zU'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Incorporeal
     sort: 2100000
     text:
@@ -591,7 +591,7 @@ pages:
   - _id: Wr2ZWUZcyVWQ4GtX
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.Wr2ZWUZcyVWQ4GtX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Invisible
     sort: 2200000
     text:
@@ -608,7 +608,7 @@ pages:
   - _id: ySiyyK1BMAyKPY4I
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.ySiyyK1BMAyKPY4I'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Nauseated
     sort: 2300000
     text:
@@ -625,7 +625,7 @@ pages:
   - _id: nGTsTfpWcJTTU3rk
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.nGTsTfpWcJTTU3rk'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Panicked
     sort: 2400000
     text:
@@ -650,7 +650,7 @@ pages:
   - _id: 24p2Koq4FFCLDKnj
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.24p2Koq4FFCLDKnj'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Paralyzed
     sort: 2500000
     text:
@@ -673,7 +673,7 @@ pages:
   - _id: ayGQWwbrhAc99pkH
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.ayGQWwbrhAc99pkH'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Petrified
     sort: 2600000
     text:
@@ -693,7 +693,7 @@ pages:
   - _id: poCq8gXdDi5leaMT
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.poCq8gXdDi5leaMT'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Pinned
     sort: 2700000
     text:
@@ -725,7 +725,7 @@ pages:
   - _id: VbagnIPQS523dwxa
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.VbagnIPQS523dwxa'
     _stats:
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Prone
     sort: 2950000
     text:
@@ -744,7 +744,7 @@ pages:
   - _id: XxLUswkCuXnXmA5T
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.XxLUswkCuXnXmA5T'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Shaken
     sort: 2900000
     text:
@@ -763,7 +763,7 @@ pages:
   - _id: 7LwCMwrX3tchvrjW
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.7LwCMwrX3tchvrjW'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Sickened
     sort: 3000000
     text:
@@ -778,7 +778,7 @@ pages:
   - _id: 1VCVI7QZrrLobxsX
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.1VCVI7QZrrLobxsX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Sinking
     sort: 3100000
     text:
@@ -804,7 +804,7 @@ pages:
   - _id: krgVb43Vd62dqpYr
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.krgVb43Vd62dqpYr'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Stable
     sort: 3300000
     text:
@@ -838,7 +838,7 @@ pages:
   - _id: TTp8q9Vb2PNAujWu
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.TTp8q9Vb2PNAujWu'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Staggered
     sort: 3400000
     text:
@@ -857,7 +857,7 @@ pages:
   - _id: ZgsBPY0uVCVl6SGh
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.ZgsBPY0uVCVl6SGh'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Stunned
     sort: 3500000
     text:
@@ -874,7 +874,7 @@ pages:
   - _id: kHwbZ38VHCa1wkUF
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.kHwbZ38VHCa1wkUF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Unconscious
     sort: 3600000
     text:
@@ -892,7 +892,7 @@ pages:
   - _id: jzeZ0Uf31CAMZra9
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.jzeZ0Uf31CAMZra9'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Squeezing
     sort: 3200000
     text:
@@ -920,7 +920,7 @@ pages:
   - _id: z8Dd3sCQEXas82Vz
     _key: '!journal.pages!NSqfXaj4MevUR2uJ.z8Dd3sCQEXas82Vz'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Burning
     sort: 350000
     text:

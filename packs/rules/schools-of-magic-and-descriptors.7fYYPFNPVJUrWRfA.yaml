@@ -1,13 +1,13 @@
 _id: 7fYYPFNPVJUrWRfA
 _key: '!journal!7fYYPFNPVJUrWRfA'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Schools of Magic and Descriptors
 pages:
   - _id: JJkYYcnyKbmNIrrO
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.JJkYYcnyKbmNIrrO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Abjuration
     sort: 100000
     text:
@@ -31,7 +31,7 @@ pages:
   - _id: 8doqy0wUOpWXlXVq
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.8doqy0wUOpWXlXVq'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Conjuration
     sort: 200000
     text:
@@ -89,7 +89,7 @@ pages:
   - _id: nEmQBCf2hoztaP7R
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.nEmQBCf2hoztaP7R'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Divination
     sort: 300000
     text:
@@ -120,7 +120,7 @@ pages:
   - _id: w0pgoCUgrIfXNfRo
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.w0pgoCUgrIfXNfRo'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Enchantment
     sort: 400000
     text:
@@ -143,7 +143,7 @@ pages:
   - _id: QfiMOKtMPORWer6c
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.QfiMOKtMPORWer6c'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Evocation
     sort: 500000
     text:
@@ -161,7 +161,7 @@ pages:
   - _id: hF0yM0ZyJAApxrcX
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.hF0yM0ZyJAApxrcX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Illusion
     sort: 600000
     text:
@@ -219,7 +219,7 @@ pages:
   - _id: oh6BYHvlggvyl2HB
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.oh6BYHvlggvyl2HB'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Necromancy
     sort: 700000
     text:
@@ -270,7 +270,7 @@ pages:
   - _id: 4NbQvoXWWaWiNbvd
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.4NbQvoXWWaWiNbvd'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Transmutation
     sort: 800000
     text:
@@ -348,7 +348,7 @@ pages:
   - _id: ahBEpooINXOmwsKj
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.ahBEpooINXOmwsKj'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Universal
     sort: 900000
     text:
@@ -365,7 +365,7 @@ pages:
   - _id: RsSCqQ71COqwpfNO
     _key: '!journal.pages!7fYYPFNPVJUrWRfA.RsSCqQ71COqwpfNO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Descriptors
     sort: 1000000
     text:

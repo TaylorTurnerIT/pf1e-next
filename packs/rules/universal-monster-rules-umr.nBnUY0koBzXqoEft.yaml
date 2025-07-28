@@ -1,13 +1,13 @@
 _id: nBnUY0koBzXqoEft
 _key: '!journal!nBnUY0koBzXqoEft'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Universal Monster Rules (UMR)
 pages:
   - _id: 8zivKFrhTVkbtjm3
     _key: '!journal.pages!nBnUY0koBzXqoEft.8zivKFrhTVkbtjm3'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Natural Attacks
     sort: 6000000
     text:
@@ -70,7 +70,7 @@ pages:
   - _id: h1gqvYDCkf55qdvb
     _key: '!journal.pages!nBnUY0koBzXqoEft.h1gqvYDCkf55qdvb'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Incorporeal (Ex)
     sort: 4900000
     text:
@@ -128,7 +128,7 @@ pages:
   - _id: vqYFgzcecFf5UliQ
     _key: '!journal.pages!nBnUY0koBzXqoEft.vqYFgzcecFf5UliQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Greensight (Su)
     sort: 4300000
     text:
@@ -149,7 +149,7 @@ pages:
   - _id: 8QmI6rtxS2vcdd3M
     _key: '!journal.pages!nBnUY0koBzXqoEft.8QmI6rtxS2vcdd3M'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Trample (Ex)
     sort: 9700000
     text:
@@ -182,7 +182,7 @@ pages:
   - _id: 2ds2JxE2v9kqY9KE
     _key: '!journal.pages!nBnUY0koBzXqoEft.2ds2JxE2v9kqY9KE'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Grab (Ex)
     sort: 4200000
     text:
@@ -217,7 +217,7 @@ pages:
   - _id: Pr44psRo81OQ9Okv
     _key: '!journal.pages!nBnUY0koBzXqoEft.Pr44psRo81OQ9Okv'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Ability Damage and Drain (Ex or Su)
     sort: -200000
     text:
@@ -238,7 +238,7 @@ pages:
   - _id: NALMbKYry2cFuIbg
     _key: '!journal.pages!nBnUY0koBzXqoEft.NALMbKYry2cFuIbg'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: All-Around Vision (Ex)
     sort: -150000
     text:
@@ -258,7 +258,7 @@ pages:
   - _id: qN3hqRdWO41k6Biq
     _key: '!journal.pages!nBnUY0koBzXqoEft.qN3hqRdWO41k6Biq'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Amorphous (Ex)
     sort: 300000
     text:
@@ -277,7 +277,7 @@ pages:
   - _id: AU2RLZrro4oSA4zH
     _key: '!journal.pages!nBnUY0koBzXqoEft.AU2RLZrro4oSA4zH'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Amphibious (Ex)
     sort: 400000
     text:
@@ -296,7 +296,7 @@ pages:
   - _id: ZMwUHhfBYQjlL54t
     _key: '!journal.pages!nBnUY0koBzXqoEft.ZMwUHhfBYQjlL54t'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Archdevil Traits (Ex, Sp, or Su)
     sort: 500000
     text:
@@ -345,7 +345,7 @@ pages:
   - _id: ypml7rVXdN2a5pUN
     _key: '!journal.pages!nBnUY0koBzXqoEft.ypml7rVXdN2a5pUN'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Attach (Ex)
     sort: 600000
     text:
@@ -366,7 +366,7 @@ pages:
   - _id: Itfdk4VyVRTOhLQi
     _key: '!journal.pages!nBnUY0koBzXqoEft.Itfdk4VyVRTOhLQi'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Bleed (Ex)
     sort: 700000
     text:
@@ -390,7 +390,7 @@ pages:
   - _id: 929F8nQhKQ6M9qmh
     _key: '!journal.pages!nBnUY0koBzXqoEft.929F8nQhKQ6M9qmh'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Blindsense (Ex)
     sort: 800000
     text:
@@ -417,7 +417,7 @@ pages:
   - _id: 4mGIaGSW8QUGqgUr
     _key: '!journal.pages!nBnUY0koBzXqoEft.4mGIaGSW8QUGqgUr'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Blindsight (Ex)
     sort: 900000
     text:
@@ -448,7 +448,7 @@ pages:
   - _id: K2d6bVCFeQBO7Y0k
     _key: '!journal.pages!nBnUY0koBzXqoEft.K2d6bVCFeQBO7Y0k'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Blood Drain (Ex)
     sort: 1000000
     text:
@@ -467,7 +467,7 @@ pages:
   - _id: g6z9tA3P3SwdMKx9
     _key: '!journal.pages!nBnUY0koBzXqoEft.g6z9tA3P3SwdMKx9'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Blood Rage (Ex)
     sort: 1100000
     text:
@@ -488,7 +488,7 @@ pages:
   - _id: 6TB4wdKvvGN3ufyR
     _key: '!journal.pages!nBnUY0koBzXqoEft.6TB4wdKvvGN3ufyR'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Breath Weapon (Su)
     sort: 1200000
     text:
@@ -517,7 +517,7 @@ pages:
   - _id: phRZNgpVcjf4CieZ
     _key: '!journal.pages!nBnUY0koBzXqoEft.phRZNgpVcjf4CieZ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Burn (Ex)
     sort: 1300000
     text:
@@ -545,7 +545,7 @@ pages:
   - _id: j7akA26nZJJvQI0U
     _key: '!journal.pages!nBnUY0koBzXqoEft.j7akA26nZJJvQI0U'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Capsize (Ex)
     sort: 1400000
     text:
@@ -569,7 +569,7 @@ pages:
   - _id: tc6dC5nOa7bfph1i
     _key: '!journal.pages!nBnUY0koBzXqoEft.tc6dC5nOa7bfph1i'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Change Shape (Su)
     sort: 1500000
     text:
@@ -599,7 +599,7 @@ pages:
   - _id: blXWFwTouYcDND46
     _key: '!journal.pages!nBnUY0koBzXqoEft.blXWFwTouYcDND46'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Channel Resistance (Ex)
     sort: 1600000
     text:
@@ -622,7 +622,7 @@ pages:
   - _id: utmmIpI7m2SVdG9B
     _key: '!journal.pages!nBnUY0koBzXqoEft.utmmIpI7m2SVdG9B'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Compression (Ex)
     sort: 1700000
     text:
@@ -642,7 +642,7 @@ pages:
   - _id: m2Zwh4RFRqJwkyEN
     _key: '!journal.pages!nBnUY0koBzXqoEft.m2Zwh4RFRqJwkyEN'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Constrict (Ex)
     sort: 1800000
     text:
@@ -665,7 +665,7 @@ pages:
   - _id: jhxYgCR3awYg7Iug
     _key: '!journal.pages!nBnUY0koBzXqoEft.jhxYgCR3awYg7Iug'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Construct Traits (Ex)
     sort: 1900000
     text:
@@ -690,7 +690,7 @@ pages:
   - _id: KsHyZKDFcyumYddv
     _key: '!journal.pages!nBnUY0koBzXqoEft.KsHyZKDFcyumYddv'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Curse (Su)
     sort: 2000000
     text:
@@ -715,7 +715,7 @@ pages:
   - _id: DcYcwr4jIzpuEoeQ
     _key: '!journal.pages!nBnUY0koBzXqoEft.DcYcwr4jIzpuEoeQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Curse of Lycanthropy (Su)
     sort: 2100000
     text:
@@ -735,7 +735,7 @@ pages:
   - _id: 1nr8YMQH5CfjYYpl
     _key: '!journal.pages!nBnUY0koBzXqoEft.1nr8YMQH5CfjYYpl'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Damage Reduction (Ex or Su)
     sort: 2200000
     text:
@@ -789,7 +789,7 @@ pages:
   - _id: sDWmlbpTOL26k2FF
     _key: '!journal.pages!nBnUY0koBzXqoEft.sDWmlbpTOL26k2FF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Darkvision (Ex or Su)
     sort: 2100000
     text:
@@ -809,7 +809,7 @@ pages:
   - _id: ZrE33JrJ2Fs96Z4Z
     _key: '!journal.pages!nBnUY0koBzXqoEft.ZrE33JrJ2Fs96Z4Z'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Demon Lord Traits (Ex, Sp, or Su)
     sort: 2300000
     text:
@@ -861,7 +861,7 @@ pages:
   - _id: UjTLyqupZsPfVcQA
     _key: '!journal.pages!nBnUY0koBzXqoEft.UjTLyqupZsPfVcQA'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Disease (Ex or Su)
     sort: 2400000
     text:
@@ -888,7 +888,7 @@ pages:
   - _id: qjl1QeXN0i3foOME
     _key: '!journal.pages!nBnUY0koBzXqoEft.qjl1QeXN0i3foOME'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Distraction (Ex)
     sort: 2500000
     text:
@@ -910,7 +910,7 @@ pages:
   - _id: vIsAP4XOsJWYHjc1
     _key: '!journal.pages!nBnUY0koBzXqoEft.vIsAP4XOsJWYHjc1'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Earth Glide (Ex)
     sort: 2600000
     text:
@@ -934,7 +934,7 @@ pages:
   - _id: LR9AROuPmJsikCbL
     _key: '!journal.pages!nBnUY0koBzXqoEft.LR9AROuPmJsikCbL'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Emotion Aura (Su)
     sort: 2700000
     text:
@@ -961,7 +961,7 @@ pages:
   - _id: NBn7upPpRUJTqlhF
     _key: '!journal.pages!nBnUY0koBzXqoEft.NBn7upPpRUJTqlhF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Empyreal Lord Traits (Ex, Sp, or Su)
     sort: 2800000
     text:
@@ -1009,7 +1009,7 @@ pages:
   - _id: K6ukSEtqWoVKyH0G
     _key: '!journal.pages!nBnUY0koBzXqoEft.K6ukSEtqWoVKyH0G'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Energy Drain (Su)
     sort: 2900000
     text:
@@ -1043,7 +1043,7 @@ pages:
   - _id: ZxDFTorGt4S7ciBK
     _key: '!journal.pages!nBnUY0koBzXqoEft.ZxDFTorGt4S7ciBK'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Engulf (Ex)
     sort: 3000000
     text:
@@ -1072,7 +1072,7 @@ pages:
   - _id: tdakP5s7wbzlA1aR
     _key: '!journal.pages!nBnUY0koBzXqoEft.tdakP5s7wbzlA1aR'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Entrap (Ex or Su)
     sort: 3100000
     text:
@@ -1104,7 +1104,7 @@ pages:
   - _id: JAVVRJiTvKAEZZxS
     _key: '!journal.pages!nBnUY0koBzXqoEft.JAVVRJiTvKAEZZxS'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fast Healing (Ex)
     sort: 3200000
     text:
@@ -1130,7 +1130,7 @@ pages:
   - _id: ynHW7OFPcLJmpspf
     _key: '!journal.pages!nBnUY0koBzXqoEft.ynHW7OFPcLJmpspf'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fast Swallow (Ex)
     sort: 3300000
     text:
@@ -1149,7 +1149,7 @@ pages:
   - _id: Hjv4dfUuG3lkRxIg
     _key: '!journal.pages!nBnUY0koBzXqoEft.Hjv4dfUuG3lkRxIg'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fear (Su or Sp)
     sort: 3400000
     text:
@@ -1177,7 +1177,7 @@ pages:
   - _id: KwvuS4OvaaoaZ0zV
     _key: '!journal.pages!nBnUY0koBzXqoEft.KwvuS4OvaaoaZ0zV'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Ferocity (Ex)
     sort: 3500000
     text:
@@ -1199,7 +1199,7 @@ pages:
   - _id: QjwX81zs5rgXJSdS
     _key: '!journal.pages!nBnUY0koBzXqoEft.QjwX81zs5rgXJSdS'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Flight (Ex or Su)
     sort: 3600000
     text:
@@ -1220,7 +1220,7 @@ pages:
   - _id: XPWarbGY50acCtP9
     _key: '!journal.pages!nBnUY0koBzXqoEft.XPWarbGY50acCtP9'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Formian Traits (Ex or Su)
     sort: 3700000
     text:
@@ -1248,7 +1248,7 @@ pages:
   - _id: 2nIGET94nruijvUD
     _key: '!journal.pages!nBnUY0koBzXqoEft.2nIGET94nruijvUD'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fortification (Ex)
     sort: 3800000
     text:
@@ -1267,7 +1267,7 @@ pages:
   - _id: flElARk5IcS7wjur
     _key: '!journal.pages!nBnUY0koBzXqoEft.flElARk5IcS7wjur'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Freeze (Ex)
     sort: 3900000
     text:
@@ -1288,7 +1288,7 @@ pages:
   - _id: MGY31RUZyrfOUYti
     _key: '!journal.pages!nBnUY0koBzXqoEft.MGY31RUZyrfOUYti'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Frightful Presence (Ex)
     sort: 4000000
     text:
@@ -1319,7 +1319,7 @@ pages:
   - _id: nyJKwqgakwmCowJO
     _key: '!journal.pages!nBnUY0koBzXqoEft.nyJKwqgakwmCowJO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Gaze (Su)
     sort: 4100000
     text:
@@ -1371,7 +1371,7 @@ pages:
   - _id: dAF50CYcx3UPkkV7
     _key: '!journal.pages!nBnUY0koBzXqoEft.dAF50CYcx3UPkkV7'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Hardness (Ex)
     sort: 4400000
     text:
@@ -1392,7 +1392,7 @@ pages:
   - _id: 6dBDZErHC2m0iHhT
     _key: '!journal.pages!nBnUY0koBzXqoEft.6dBDZErHC2m0iHhT'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Heat (Ex)
     sort: 4500000
     text:
@@ -1411,7 +1411,7 @@ pages:
   - _id: R5lnIxnWPFomr2Dr
     _key: '!journal.pages!nBnUY0koBzXqoEft.R5lnIxnWPFomr2Dr'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Hold Breath (Ex)
     sort: 4600000
     text:
@@ -1430,7 +1430,7 @@ pages:
   - _id: 7Trk5VVdf8jW9IWD
     _key: '!journal.pages!nBnUY0koBzXqoEft.7Trk5VVdf8jW9IWD'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Horseman Traits (Ex, Sp, or Su)
     sort: 4700000
     text:
@@ -1482,7 +1482,7 @@ pages:
   - _id: l78UCAwDkAUFKFjq
     _key: '!journal.pages!nBnUY0koBzXqoEft.l78UCAwDkAUFKFjq'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Immunity (Ex or Su)
     sort: 4800000
     text:
@@ -1505,7 +1505,7 @@ pages:
   - _id: z9ILM9hChcWyUFjO
     _key: '!journal.pages!nBnUY0koBzXqoEft.z9ILM9hChcWyUFjO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Jet (Ex)
     sort: 5000000
     text:
@@ -1524,7 +1524,7 @@ pages:
   - _id: mF8dsNBeaLOnBAlk
     _key: '!journal.pages!nBnUY0koBzXqoEft.mF8dsNBeaLOnBAlk'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Keen Scent (Ex)
     sort: 5100000
     text:
@@ -1544,7 +1544,7 @@ pages:
   - _id: iwwQjlyb0MJhe8Ag
     _key: '!journal.pages!nBnUY0koBzXqoEft.iwwQjlyb0MJhe8Ag'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Lifesense (Su)
     sort: 5200000
     text:
@@ -1563,7 +1563,7 @@ pages:
   - _id: PeZABsEot29qo9hF
     _key: '!journal.pages!nBnUY0koBzXqoEft.PeZABsEot29qo9hF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Light Blindness (Ex)
     sort: 5300000
     text:
@@ -1584,7 +1584,7 @@ pages:
   - _id: i8NZcpCluY1Tw8c1
     _key: '!journal.pages!nBnUY0koBzXqoEft.i8NZcpCluY1Tw8c1'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Light Sensitivity (Ex)
     sort: 5400000
     text:
@@ -1604,7 +1604,7 @@ pages:
   - _id: eWdvczAirjXgwetV
     _key: '!journal.pages!nBnUY0koBzXqoEft.eWdvczAirjXgwetV'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Low-Light Vision (Ex)
     sort: 5500000
     text:
@@ -1624,7 +1624,7 @@ pages:
   - _id: YK0pNSj4mYjWEoRY
     _key: '!journal.pages!nBnUY0koBzXqoEft.YK0pNSj4mYjWEoRY'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Lycanthropic Empathy (Ex)
     sort: 5600000
     text:
@@ -1645,7 +1645,7 @@ pages:
   - _id: B9kRB3L0FMHVuC7s
     _key: '!journal.pages!nBnUY0koBzXqoEft.B9kRB3L0FMHVuC7s'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Mental Static Aura (Su)
     sort: 5700000
     text:
@@ -1671,7 +1671,7 @@ pages:
   - _id: hfmgUSO6Ych5727R
     _key: '!journal.pages!nBnUY0koBzXqoEft.hfmgUSO6Ych5727R'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Mistsight (Ex)
     sort: 5800000
     text:
@@ -1691,7 +1691,7 @@ pages:
   - _id: iiEAIbcZVDd50Ve3
     _key: '!journal.pages!nBnUY0koBzXqoEft.iiEAIbcZVDd50Ve3'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Multiweapon Mastery (Ex)
     sort: 5900000
     text:
@@ -1709,7 +1709,7 @@ pages:
   - _id: MG018Wh41xEm52uH
     _key: '!journal.pages!nBnUY0koBzXqoEft.MG018Wh41xEm52uH'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Natural Invisibility (Ex or Su)
     sort: 6100000
     text:
@@ -1728,7 +1728,7 @@ pages:
   - _id: U2rtMvgV5qX3xtae
     _key: '!journal.pages!nBnUY0koBzXqoEft.U2rtMvgV5qX3xtae'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Negative Energy Affinity (Ex)
     sort: 6200000
     text:
@@ -1748,7 +1748,7 @@ pages:
   - _id: HEZZpJObEN0sKa2V
     _key: '!journal.pages!nBnUY0koBzXqoEft.HEZZpJObEN0sKa2V'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: No Breath (Ex)
     sort: 6300000
     text:
@@ -1768,7 +1768,7 @@ pages:
   - _id: 9TnlgfJbqoMFeGme
     _key: '!journal.pages!nBnUY0koBzXqoEft.9TnlgfJbqoMFeGme'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Ooze Traits (Ex)
     sort: 6400000
     text:
@@ -1787,7 +1787,7 @@ pages:
   - _id: dJRiHsNzhjUAgBkg
     _key: '!journal.pages!nBnUY0koBzXqoEft.dJRiHsNzhjUAgBkg'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Paralysis (Ex or Su)
     sort: 6500000
     text:
@@ -1816,7 +1816,7 @@ pages:
   - _id: ZQvBHUBuhkhm6INs
     _key: '!journal.pages!nBnUY0koBzXqoEft.ZQvBHUBuhkhm6INs'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Plant Traits (Ex)
     sort: 6600000
     text:
@@ -1836,7 +1836,7 @@ pages:
   - _id: aGxBJ8jkShAZ0X6F
     _key: '!journal.pages!nBnUY0koBzXqoEft.aGxBJ8jkShAZ0X6F'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Poison (Ex or Su)
     sort: 6700000
     text:
@@ -1863,7 +1863,7 @@ pages:
   - _id: ettgMW1t1PEKxFbn
     _key: '!journal.pages!nBnUY0koBzXqoEft.ettgMW1t1PEKxFbn'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Pounce (Ex)
     sort: 6800000
     text:
@@ -1883,7 +1883,7 @@ pages:
   - _id: SDkn06kBWPtkf9VK
     _key: '!journal.pages!nBnUY0koBzXqoEft.SDkn06kBWPtkf9VK'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Powerful Charge (Ex)
     sort: 6900000
     text:
@@ -1905,7 +1905,7 @@ pages:
   - _id: zA5EjByDZLODsXcM
     _key: '!journal.pages!nBnUY0koBzXqoEft.zA5EjByDZLODsXcM'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Psychic Magic (Sp)
     sort: 7000000
     text:
@@ -1943,7 +1943,7 @@ pages:
   - _id: 1YHcKJ846iSMdtUJ
     _key: '!journal.pages!nBnUY0koBzXqoEft.1YHcKJ846iSMdtUJ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Psychic Resilience (Ex)
     sort: 7100000
     text:
@@ -1962,7 +1962,7 @@ pages:
   - _id: zuyKejm6PKsMv7bO
     _key: '!journal.pages!nBnUY0koBzXqoEft.zuyKejm6PKsMv7bO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Psychopomp Usher Traits
     sort: 7200000
     text:
@@ -2016,7 +2016,7 @@ pages:
   - _id: IDO5IGAIsCdzKgcA
     _key: '!journal.pages!nBnUY0koBzXqoEft.IDO5IGAIsCdzKgcA'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Pull (Ex)
     sort: 7300000
     text:
@@ -2043,7 +2043,7 @@ pages:
   - _id: DzdDTR85y4iaS0ev
     _key: '!journal.pages!nBnUY0koBzXqoEft.DzdDTR85y4iaS0ev'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Push (Ex)
     sort: 7400000
     text:
@@ -2070,7 +2070,7 @@ pages:
   - _id: 0UgnufpQQen47c0b
     _key: '!journal.pages!nBnUY0koBzXqoEft.0UgnufpQQen47c0b'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Qlippoth Lord Traits (Ex, Sp, or Su)
     sort: 7500000
     text:
@@ -2113,7 +2113,7 @@ pages:
   - _id: AX0DQrHff43JdVmq
     _key: '!journal.pages!nBnUY0koBzXqoEft.AX0DQrHff43JdVmq'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Rake (Ex)
     sort: 7600000
     text:
@@ -2138,7 +2138,7 @@ pages:
   - _id: WQs0ExrCA40YMDpe
     _key: '!journal.pages!nBnUY0koBzXqoEft.WQs0ExrCA40YMDpe'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Regeneration (Ex)
     sort: 7700000
     text:
@@ -2173,7 +2173,7 @@ pages:
   - _id: 75Unxhlh2DWIM6al
     _key: '!journal.pages!nBnUY0koBzXqoEft.75Unxhlh2DWIM6al'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Rend (Ex)
     sort: 7800000
     text:
@@ -2199,7 +2199,7 @@ pages:
   - _id: vkehETsLCIbXP44l
     _key: '!journal.pages!nBnUY0koBzXqoEft.vkehETsLCIbXP44l'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Resistance (Ex)
     sort: 7900000
     text:
@@ -2220,7 +2220,7 @@ pages:
   - _id: WLhG9WBYZ5xCwg7b
     _key: '!journal.pages!nBnUY0koBzXqoEft.WLhG9WBYZ5xCwg7b'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Rock Catching (Ex)
     sort: 8000000
     text:
@@ -2245,7 +2245,7 @@ pages:
   - _id: Qcz6y2c5FaEmVmga
     _key: '!journal.pages!nBnUY0koBzXqoEft.Qcz6y2c5FaEmVmga'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Rock Throwing (Ex)
     sort: 8100000
     text:
@@ -2271,7 +2271,7 @@ pages:
   - _id: iLYUFCXOGUkGn6Qf
     _key: '!journal.pages!nBnUY0koBzXqoEft.iLYUFCXOGUkGn6Qf'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Scent (Ex)
     sort: 8200000
     text:
@@ -2309,7 +2309,7 @@ pages:
   - _id: EEOJd2mNNNwdxFyz
     _key: '!journal.pages!nBnUY0koBzXqoEft.EEOJd2mNNNwdxFyz'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: See in Darkness (Su)
     sort: 8300000
     text:
@@ -2328,7 +2328,7 @@ pages:
   - _id: z1d4FsgZL5Zv360p
     _key: '!journal.pages!nBnUY0koBzXqoEft.z1d4FsgZL5Zv360p'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Smother (Ex)
     sort: 8400000
     text:
@@ -2359,7 +2359,7 @@ pages:
   - _id: ln5jpxAP7BKGvyFp
     _key: '!journal.pages!nBnUY0koBzXqoEft.ln5jpxAP7BKGvyFp'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Sound Mimicry (Ex)
     sort: 8500000
     text:
@@ -2387,7 +2387,7 @@ pages:
   - _id: T31LQUFVCQkxdPeB
     _key: '!journal.pages!nBnUY0koBzXqoEft.T31LQUFVCQkxdPeB'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Spell Resistance (Ex)
     sort: 8600000
     text:
@@ -2411,7 +2411,7 @@ pages:
   - _id: ZylDQqTHtchYPNR1
     _key: '!journal.pages!nBnUY0koBzXqoEft.ZylDQqTHtchYPNR1'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Spell-Like Abilities (Sp)
     sort: 8700000
     text:
@@ -2458,7 +2458,7 @@ pages:
   - _id: xA1QDjhvMBilqQOL
     _key: '!journal.pages!nBnUY0koBzXqoEft.xA1QDjhvMBilqQOL'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Spells
     sort: 8800000
     text:
@@ -2486,7 +2486,7 @@ pages:
   - _id: HBZnLB7rZItcxA4L
     _key: '!journal.pages!nBnUY0koBzXqoEft.HBZnLB7rZItcxA4L'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Split (Ex)
     sort: 8900000
     text:
@@ -2507,7 +2507,7 @@ pages:
   - _id: ZahT7w13Jl92bwla
     _key: '!journal.pages!nBnUY0koBzXqoEft.ZahT7w13Jl92bwla'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Stench (Ex)
     sort: 9000000
     text:
@@ -2537,7 +2537,7 @@ pages:
   - _id: ipxGPPtfhOaayJ88
     _key: '!journal.pages!nBnUY0koBzXqoEft.ipxGPPtfhOaayJ88'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Strangle (Ex)
     sort: 9100000
     text:
@@ -2555,7 +2555,7 @@ pages:
   - _id: 48SkriSZr3xchmy7
     _key: '!journal.pages!nBnUY0koBzXqoEft.48SkriSZr3xchmy7'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Summon (Sp)
     sort: 9200000
     text:
@@ -2585,7 +2585,7 @@ pages:
   - _id: k7Cq5UJo2IkdftDg
     _key: '!journal.pages!nBnUY0koBzXqoEft.k7Cq5UJo2IkdftDg'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Sunlight Powerlessness (Ex)
     sort: 9300000
     text:
@@ -2604,7 +2604,7 @@ pages:
   - _id: odSHSAxPRjCbEDhi
     _key: '!journal.pages!nBnUY0koBzXqoEft.odSHSAxPRjCbEDhi'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Swallow Whole (Ex)
     sort: 9400000
     text:
@@ -2641,7 +2641,7 @@ pages:
   - _id: bO4APoUwEYCF8hPm
     _key: '!journal.pages!nBnUY0koBzXqoEft.bO4APoUwEYCF8hPm'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Telepathy (Su)
     sort: 9500000
     text:
@@ -2666,7 +2666,7 @@ pages:
   - _id: MxsE9WYmCcgu89ix
     _key: '!journal.pages!nBnUY0koBzXqoEft.MxsE9WYmCcgu89ix'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Thoughtsense (Su)
     sort: 9600000
     text:
@@ -2688,7 +2688,7 @@ pages:
   - _id: E0Z6N3aVK3Y0uEwP
     _key: '!journal.pages!nBnUY0koBzXqoEft.E0Z6N3aVK3Y0uEwP'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Tremorsense (Ex)
     sort: 9800000
     text:
@@ -2711,7 +2711,7 @@ pages:
   - _id: Nn36ezrxY0JnCikc
     _key: '!journal.pages!nBnUY0koBzXqoEft.Nn36ezrxY0JnCikc'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Trip (Ex)
     sort: 9900000
     text:
@@ -2732,7 +2732,7 @@ pages:
   - _id: hFUb1IZ2wu8rHDuQ
     _key: '!journal.pages!nBnUY0koBzXqoEft.hFUb1IZ2wu8rHDuQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Undead Traits (Ex)
     sort: 10000000
     text:
@@ -2758,7 +2758,7 @@ pages:
   - _id: UcvXmRKdbh9Wfj6Q
     _key: '!journal.pages!nBnUY0koBzXqoEft.UcvXmRKdbh9Wfj6Q'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Undersized Weapons (Ex)
     sort: 10100000
     text:
@@ -2777,7 +2777,7 @@ pages:
   - _id: P42hmOdeLhfQPESX
     _key: '!journal.pages!nBnUY0koBzXqoEft.P42hmOdeLhfQPESX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Unnatural Aura (Su)
     sort: 10200000
     text:
@@ -2796,7 +2796,7 @@ pages:
   - _id: 9wbgiCBBRuQ5bxRe
     _key: '!journal.pages!nBnUY0koBzXqoEft.9wbgiCBBRuQ5bxRe'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Vulnerabilities (Ex or Su)
     sort: 10300000
     text:
@@ -2821,7 +2821,7 @@ pages:
   - _id: 5WL8jeBXC8OnBODG
     _key: '!journal.pages!nBnUY0koBzXqoEft.5WL8jeBXC8OnBODG'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Water Breathing (Ex)
     sort: 10400000
     text:
@@ -2839,7 +2839,7 @@ pages:
   - _id: ShtqniI6CsmEPvQ0
     _key: '!journal.pages!nBnUY0koBzXqoEft.ShtqniI6CsmEPvQ0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Water Dependency (Ex)
     sort: 10500000
     text:
@@ -2858,7 +2858,7 @@ pages:
   - _id: 2Kbqm6ljyMU4n9um
     _key: '!journal.pages!nBnUY0koBzXqoEft.2Kbqm6ljyMU4n9um'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Web (Ex)
     sort: 10600000
     text:
@@ -2897,7 +2897,7 @@ pages:
   - _id: z63R9cRoP1lDPQYV
     _key: '!journal.pages!nBnUY0koBzXqoEft.z63R9cRoP1lDPQYV'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Whirlwind (Su)
     sort: 10700000
     text:

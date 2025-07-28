@@ -1,13 +1,13 @@
 _id: x175kVqUfLGPt8tC
 _key: '!journal!x175kVqUfLGPt8tC'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Skills
 pages:
   - _id: gGfJO90ZuRT4sZ9X
     _key: '!journal.pages!x175kVqUfLGPt8tC.gGfJO90ZuRT4sZ9X'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Acrobatics
     sort: 100000
     text:
@@ -134,7 +134,7 @@ pages:
   - _id: QGxoGsSIAOoe5dTW
     _key: '!journal.pages!x175kVqUfLGPt8tC.QGxoGsSIAOoe5dTW'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Appraise
     sort: 200000
     text:
@@ -226,7 +226,7 @@ pages:
   - _id: kRK5XwVBvcMi35w2
     _key: '!journal.pages!x175kVqUfLGPt8tC.kRK5XwVBvcMi35w2'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Bluff
     sort: 300000
     text:
@@ -320,7 +320,7 @@ pages:
   - _id: ZAwjVOTwsBpZRgw4
     _key: '!journal.pages!x175kVqUfLGPt8tC.ZAwjVOTwsBpZRgw4'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Climb
     sort: 400000
     text:
@@ -433,7 +433,7 @@ pages:
   - _id: 3E8pxbjI8MD3JbfQ
     _key: '!journal.pages!x175kVqUfLGPt8tC.3E8pxbjI8MD3JbfQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Craft
     sort: 500000
     text:
@@ -712,7 +712,7 @@ pages:
   - _id: uB9Fy36RUjibxqvt
     _key: '!journal.pages!x175kVqUfLGPt8tC.uB9Fy36RUjibxqvt'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Diplomacy
     sort: 600000
     text:
@@ -876,7 +876,7 @@ pages:
   - _id: cSdUATLHBFfw3v4s
     _key: '!journal.pages!x175kVqUfLGPt8tC.cSdUATLHBFfw3v4s'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Disable Device
     sort: 700000
     text:
@@ -993,7 +993,7 @@ pages:
   - _id: xg25z3GIpS590NDW
     _key: '!journal.pages!x175kVqUfLGPt8tC.xg25z3GIpS590NDW'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Disguise
     sort: 800000
     text:
@@ -1086,7 +1086,7 @@ pages:
   - _id: DTNlXXg77s3178WJ
     _key: '!journal.pages!x175kVqUfLGPt8tC.DTNlXXg77s3178WJ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Escape Artist
     sort: 900000
     text:
@@ -1159,7 +1159,7 @@ pages:
   - _id: iH69GIwm8BjecrPN
     _key: '!journal.pages!x175kVqUfLGPt8tC.iH69GIwm8BjecrPN'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fly
     sort: 1000000
     text:
@@ -1260,7 +1260,7 @@ pages:
   - _id: IrVgSeMcAM8rAh2B
     _key: '!journal.pages!x175kVqUfLGPt8tC.IrVgSeMcAM8rAh2B'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Handle Animal
     sort: 1100000
     text:
@@ -1879,7 +1879,7 @@ pages:
   - _id: nHbYSOoe1SzqEO9w
     _key: '!journal.pages!x175kVqUfLGPt8tC.nHbYSOoe1SzqEO9w'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Heal
     sort: 1200000
     text:
@@ -2065,7 +2065,7 @@ pages:
   - _id: KNn8uxHu23phKC0y
     _key: '!journal.pages!x175kVqUfLGPt8tC.KNn8uxHu23phKC0y'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Intimidate
     sort: 1250000
     text:
@@ -2160,7 +2160,7 @@ pages:
   - _id: BWeqgXSZvUQl68vt
     _key: '!journal.pages!x175kVqUfLGPt8tC.BWeqgXSZvUQl68vt'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Knowledge
     sort: 1300000
     text:
@@ -2400,7 +2400,7 @@ pages:
   - _id: SqLm3Deag2FpP8ty
     _key: '!journal.pages!x175kVqUfLGPt8tC.SqLm3Deag2FpP8ty'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Linguistics
     sort: 1500000
     text:
@@ -2561,7 +2561,7 @@ pages:
   - _id: 2h6hz5AkTDxKPFxr
     _key: '!journal.pages!x175kVqUfLGPt8tC.2h6hz5AkTDxKPFxr'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Perception
     sort: 1600000
     text:
@@ -2731,7 +2731,7 @@ pages:
   - _id: emzBKDFNkNnC7N8u
     _key: '!journal.pages!x175kVqUfLGPt8tC.emzBKDFNkNnC7N8u'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Perform
     sort: 1700000
     text:
@@ -2820,7 +2820,7 @@ pages:
   - _id: 224EaK0K72NhCeRi
     _key: '!journal.pages!x175kVqUfLGPt8tC.224EaK0K72NhCeRi'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Profession
     sort: 1800000
     text:
@@ -2927,7 +2927,7 @@ pages:
   - _id: xQbTtefpEfEaOYo7
     _key: '!journal.pages!x175kVqUfLGPt8tC.xQbTtefpEfEaOYo7'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Ride
     sort: 1900000
     text:
@@ -3029,7 +3029,7 @@ pages:
   - _id: ka0VQGItdrWw3paO
     _key: '!journal.pages!x175kVqUfLGPt8tC.ka0VQGItdrWw3paO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Sense Motive
     sort: 2000000
     text:
@@ -3152,7 +3152,7 @@ pages:
   - _id: joza8kAIiImrPft7
     _key: '!journal.pages!x175kVqUfLGPt8tC.joza8kAIiImrPft7'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Sleight of Hand
     sort: 2100000
     text:
@@ -3242,7 +3242,7 @@ pages:
   - _id: VRD7jxiIAxKPt6EF
     _key: '!journal.pages!x175kVqUfLGPt8tC.VRD7jxiIAxKPt6EF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Spellcraft
     sort: 2200000
     text:
@@ -3392,7 +3392,7 @@ pages:
   - _id: wRWHk7tCUHR99PzD
     _key: '!journal.pages!x175kVqUfLGPt8tC.wRWHk7tCUHR99PzD'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Stealth
     sort: 2300000
     text:
@@ -3461,7 +3461,7 @@ pages:
   - _id: pLdYavy4nssLEoGV
     _key: '!journal.pages!x175kVqUfLGPt8tC.pLdYavy4nssLEoGV'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Survival
     sort: 2400000
     text:
@@ -3801,7 +3801,7 @@ pages:
   - _id: xhmDhOXuBbfVcD0Q
     _key: '!journal.pages!x175kVqUfLGPt8tC.xhmDhOXuBbfVcD0Q'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Swim
     sort: 2500000
     text:
@@ -3864,7 +3864,7 @@ pages:
   - _id: A8j7nF6qHwuGEC2E
     _key: '!journal.pages!x175kVqUfLGPt8tC.A8j7nF6qHwuGEC2E'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Use Magic Device
     sort: 2600000
     text:
@@ -3996,7 +3996,7 @@ pages:
   - _id: vH2PLto0QPzkG4io
     _key: '!journal.pages!x175kVqUfLGPt8tC.vH2PLto0QPzkG4io'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Artistry
     sort: 250000
     text:
@@ -4109,7 +4109,7 @@ pages:
   - _id: rExcBHs5GTiWLlo8
     _key: '!journal.pages!x175kVqUfLGPt8tC.rExcBHs5GTiWLlo8'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Lore
     sort: 1550000
     text:

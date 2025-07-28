@@ -1,13 +1,13 @@
 _id: rZv6gghP92T1cEDy
 _key: '!journal!rZv6gghP92T1cEDy'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Technology
 pages:
   - _id: mTkj156p3HIRVBEd
     _key: '!journal.pages!rZv6gghP92T1cEDy.mTkj156p3HIRVBEd'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Technological Hazards
     sort: 100000
     text:
@@ -141,7 +141,7 @@ pages:
   - _id: 605z6x691P00ERMn
     _key: '!journal.pages!rZv6gghP92T1cEDy.605z6x691P00ERMn'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Technological Equipment
     sort: 400000
     text:
@@ -339,7 +339,7 @@ pages:
   - _id: rBQLN2IKx8quRrOw
     _key: '!journal.pages!rZv6gghP92T1cEDy.rBQLN2IKx8quRrOw'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Artificial Intelligences
     sort: 500000
     text:

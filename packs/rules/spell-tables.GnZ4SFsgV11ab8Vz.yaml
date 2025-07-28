@@ -1,13 +1,13 @@
 _id: GnZ4SFsgV11ab8Vz
 _key: '!journal!GnZ4SFsgV11ab8Vz'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Spell Tables
 pages:
   - _id: BfKeMBHQruwqyUXX
     _key: '!journal.pages!GnZ4SFsgV11ab8Vz.BfKeMBHQruwqyUXX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Ability Modifiers and Bonus Spells
     sort: 200000
     text:
@@ -40,7 +40,7 @@ pages:
   - _id: 8HNFlPoMR5NxGMzD
     _key: '!journal.pages!GnZ4SFsgV11ab8Vz.8HNFlPoMR5NxGMzD'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Class Features & Progression
     sort: 300000
     text:

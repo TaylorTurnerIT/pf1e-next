@@ -1,13 +1,13 @@
 _id: LLIvEvZp2mWlJi72
 _key: '!journal!LLIvEvZp2mWlJi72'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Haunts
 pages:
   - _id: oYXZvJqBQgvIdKUO
     _key: '!journal.pages!LLIvEvZp2mWlJi72.oYXZvJqBQgvIdKUO'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Haunts
     sort: 100000
     text:
@@ -36,7 +36,7 @@ pages:
   - _id: WHKY9yvkhGta3TOZ
     _key: '!journal.pages!LLIvEvZp2mWlJi72.WHKY9yvkhGta3TOZ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Haunt Rules
     sort: 200000
     text:
@@ -100,7 +100,7 @@ pages:
   - _id: Wf2ais9rkJieufdu
     _key: '!journal.pages!LLIvEvZp2mWlJi72.Wf2ais9rkJieufdu'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Haunt Statistics
     sort: 300000
     text:
@@ -149,7 +149,7 @@ pages:
   - _id: rrA11eyrC0HPrgwr
     _key: '!journal.pages!LLIvEvZp2mWlJi72.rrA11eyrC0HPrgwr'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Creating a Haunt
     sort: 400000
     text:
@@ -178,7 +178,7 @@ pages:
   - _id: wFG8C4cGgb0WYwIh
     _key: '!journal.pages!LLIvEvZp2mWlJi72.wFG8C4cGgb0WYwIh'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: CR Modifiers for Haunts
     sort: 500000
     text:
@@ -236,7 +236,7 @@ pages:
   - _id: ViD7x7D2AEIUp2dQ
     _key: '!journal.pages!LLIvEvZp2mWlJi72.ViD7x7D2AEIUp2dQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Beligerent
     sort: 700000
     text:
@@ -249,7 +249,7 @@ pages:
   - _id: GgK76mqrJm8iPitI
     _key: '!journal.pages!LLIvEvZp2mWlJi72.GgK76mqrJm8iPitI'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Item-Bound
     sort: 800000
     text:
@@ -280,7 +280,7 @@ pages:
   - _id: xRk4w3d0k9a3XfoR
     _key: '!journal.pages!LLIvEvZp2mWlJi72.xRk4w3d0k9a3XfoR'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Chained
     sort: 900000
     text:
@@ -307,7 +307,7 @@ pages:
   - _id: FeZDtjPSyxxqtvSP
     _key: '!journal.pages!LLIvEvZp2mWlJi72.FeZDtjPSyxxqtvSP'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Elusive
     sort: 1000000
     text:
@@ -327,7 +327,7 @@ pages:
   - _id: gOUBR4eNOqKZrQbe
     _key: '!journal.pages!LLIvEvZp2mWlJi72.gOUBR4eNOqKZrQbe'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Fast
     sort: 1100000
     text:
@@ -342,7 +342,7 @@ pages:
   - _id: 70TeCwEEWNTqet9j
     _key: '!journal.pages!LLIvEvZp2mWlJi72.70TeCwEEWNTqet9j'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Free-roaming
     sort: 1200000
     text:
@@ -357,7 +357,7 @@ pages:
   - _id: 7bujYFyTIngbWcC7
     _key: '!journal.pages!LLIvEvZp2mWlJi72.7bujYFyTIngbWcC7'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Increased Area
     sort: 1300000
     text:
@@ -372,7 +372,7 @@ pages:
   - _id: LBvgVviZKigP49TT
     _key: '!journal.pages!LLIvEvZp2mWlJi72.LBvgVviZKigP49TT'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Latent
     sort: 1400000
     text:
@@ -395,7 +395,7 @@ pages:
   - _id: UJplPnsAXORwc0wG
     _key: '!journal.pages!LLIvEvZp2mWlJi72.UJplPnsAXORwc0wG'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Persistent
     sort: 1500000
     text:
@@ -413,7 +413,7 @@ pages:
   - _id: POoYy22lWnkNtlrG
     _key: '!journal.pages!LLIvEvZp2mWlJi72.POoYy22lWnkNtlrG'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Possessing
     sort: 1600000
     text:
@@ -442,7 +442,7 @@ pages:
   - _id: bt61t3hOagcnoXzF
     _key: '!journal.pages!LLIvEvZp2mWlJi72.bt61t3hOagcnoXzF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Spiteful
     sort: 1700000
     text:
@@ -455,7 +455,7 @@ pages:
   - _id: NQsW2HGccyOeVFt0
     _key: '!journal.pages!LLIvEvZp2mWlJi72.NQsW2HGccyOeVFt0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Tenacious
     sort: 1800000
     text:
@@ -472,7 +472,7 @@ pages:
   - _id: F9mLugVUBaIUtU0g
     _key: '!journal.pages!LLIvEvZp2mWlJi72.F9mLugVUBaIUtU0g'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Unyielding
     sort: 1900000
     text:
@@ -489,7 +489,7 @@ pages:
   - _id: eEur8JYjiDBCcpv6
     _key: '!journal.pages!LLIvEvZp2mWlJi72.eEur8JYjiDBCcpv6'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Vaporous
     sort: 2000000
     text:
@@ -504,7 +504,7 @@ pages:
   - _id: wo4WlQIj0hd4zYgn
     _key: '!journal.pages!LLIvEvZp2mWlJi72.wo4WlQIj0hd4zYgn'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     name: Variant
     sort: 2100000
     text:

@@ -1,13 +1,13 @@
 _id: pq1DpUWzXjWih8g2
 _key: '!journal!pq1DpUWzXjWih8g2'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 name: Combat
 pages:
   - _id: BCVeQKP4LwBz6rCq
     _key: '!journal.pages!pq1DpUWzXjWih8g2.BCVeQKP4LwBz6rCq'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       core:
         sheetClass: core.JournalTextTinyMCESheet
@@ -613,7 +613,7 @@ pages:
     _key: '!journal.pages!pq1DpUWzXjWih8g2.sp985mmKiuzI4Dgl'
     _stats:
       compendiumSource: JournalEntry.dpCty9Tgg3nnaKLp.JournalEntryPage.sp985mmKiuzI4Dgl
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Unchained Revised Action Economy
     sort: 200000
     text:
@@ -1223,7 +1223,7 @@ pages:
   - _id: Ti01iL9d1DXnWSt0
     _key: '!journal.pages!pq1DpUWzXjWih8g2.Ti01iL9d1DXnWSt0'
     _stats:
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Combat Maneuvers
     sort: 300000
     text:
@@ -1237,7 +1237,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.92oFHAyXxVZgb4V1
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Bull Rush
     sort: 400000
     text:
@@ -1279,7 +1279,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.0W3VutMpsWFhIUfU
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Disarm
     sort: 500000
     text:
@@ -1308,7 +1308,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.2lTrVmkxWufZ2E2m
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Dirty Trick
     sort: 700000
     text:
@@ -1349,7 +1349,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.IcIMO9K23ZLw8YZJ
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Drag
     sort: 750000
     text:
@@ -1388,7 +1388,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.I1StB58fdh0CLJPa
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Grapple
     sort: 800000
     text:
@@ -1469,7 +1469,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.x34laIDhRwY7DhI8
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Overrun
     sort: 900000
     text:
@@ -1504,7 +1504,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.aFq4Ad49H61pGk74
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Reposition
     sort: 1000000
     text:
@@ -1541,7 +1541,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.DsQz3kgcZeHojuhL
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Steal
     sort: 1100000
     text:
@@ -1581,7 +1581,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.6sDyt3zmanEvuyCf
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Sunder
     sort: 1200000
     text:
@@ -1611,7 +1611,7 @@ pages:
     _stats:
       compendiumSource: >-
         Compendium.pf1.rules.JournalEntry.q9i8emDftntYMerm.JournalEntryPage.p5NNzUAbHlLmZs2G
-      coreVersion: '12.343'
+      coreVersion: '13.346'
     name: Trip
     sort: 1300000
     text:
