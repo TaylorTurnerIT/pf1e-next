@@ -1,0 +1,44 @@
+_id: QWeiwOLntur04Bbu
+_key: '!items!QWeiwOLntur04Bbu'
+_stats:
+  coreVersion: '13.346'
+folder: 4zU5VnT67SugB1Ne
+img: icons/magic/unholy/energy-smoke-pink.webp
+name: Planar Thinning
+system:
+  abilityType: su
+  actions:
+    - _id: dmQT9IzVPc0KGnod
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        concentration: true
+        units: spec
+        value: instantaneous or concentration (up to 1 round/level); see text
+      effect: see text
+      name: Use
+      range:
+        units: medium
+  description:
+    value: >-
+      <p>Once per day as a full-round action, a shadow lord can thin the
+      barriers between the Material Plane and Shadow Plane, making it
+      considerably easier for creatures to cross between the two. This functions
+      like the planar travel aspect of the
+      @UUID[Compendium.pf1.spells.Item.ursm11405zobemi3] spell (caster level
+      equal to the shadow lord's Hit Dice). This planar thinning is immediately
+      dispelled if in an area of normal or bright light.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '239'
+  subType: misc
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+type: feat

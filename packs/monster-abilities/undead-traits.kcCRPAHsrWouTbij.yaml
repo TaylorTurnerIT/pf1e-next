@@ -1,12 +1,21 @@
 _id: kcCRPAHsrWouTbij
 _key: '!items!kcCRPAHsrWouTbij'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.345'
 folder: 9o23fjNC6Rsfvgm6
 img: icons/magic/death/hand-undead-skeleton-fire-green.webp
 name: Undead Traits
 system:
   abilityType: ex
+  ci:
+    - deathEffects
+    - disease
+    - energyDrain
+    - mindAffecting
+    - paralyze
+    - poison
+    - sleep
+    - stun
   description:
     instructions: <p>Add the immunities in the <strong>Attributes tab</strong>.</p>
     value: >-
@@ -19,6 +28,8 @@ system:
       and Constitution), as well as to fatigue and exhaustion effects. Undead
       are not at risk of death from massive damage.</p><p><em>Format:</em>
       undead traits</p><p><em>Location:</em> Immune.</p>
+  di:
+    - nonlethal
   sources:
     - id: PZO1112
       pages: '305'

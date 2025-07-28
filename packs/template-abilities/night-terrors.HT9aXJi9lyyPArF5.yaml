@@ -1,0 +1,29 @@
+_id: HT9aXJi9lyyPArF5
+_key: '!items!HT9aXJi9lyyPArF5'
+_stats:
+  coreVersion: '13.346'
+folder: HECQuivlpxANEZ8b
+img: icons/creatures/unholy/demons-horned-glowing-pink.webp
+name: Night Terrors
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>Once a nightmare creature enters a target's mind with its
+      @UUID[Compendium.pf1.spells.Item.ifcnx1yyw6e7ousm] or
+      @UUID[Compendium.pf1.spells.Item.siv3ub7hbmcklf8c] spell-like ability, it
+      can attempt to control the target's dream. If the target fails a Will
+      saving throw, it remains asleep and trapped in the dream world with the
+      nightmare creature. Thereafter, the nightmare creature controls all
+      aspects of the dream. Each hour that passes, the target can attempt
+      another saving throw to try to awaken (it automatically awakens after 8
+      hours or if the nightmare creature releases it). The target takes [[/r
+      1d4]] points of Charisma damage each hour it is trapped in the dream; if
+      it takes any Charisma damage, it is fatigued and unable to regain arcane
+      spells for the next 24 hours. The target dies if this Charisma damage
+      equals or exceeds its actual Charisma score.</p>
+  sources:
+    - id: PZO1127
+      pages: '205'
+  subType: misc
+type: feat

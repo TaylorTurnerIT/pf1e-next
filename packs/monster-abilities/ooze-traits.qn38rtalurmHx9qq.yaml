@@ -1,12 +1,19 @@
 _id: qn38rtalurmHx9qq
 _key: '!items!qn38rtalurmHx9qq'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.345'
 folder: 9o23fjNC6Rsfvgm6
 img: icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp
 name: Ooze Traits
 system:
   abilityType: ex
+  ci:
+    - mindAffecting
+    - paralyze
+    - poison
+    - polymorph
+    - sleep
+    - stun
   description:
     value: >-
       <p>Oozes are immune to critical hits, flanking, precision damage,
@@ -14,6 +21,8 @@ system:
       phantasms), paralysis, poison, polymorph, sleep, stun, and visual
       effects.</p><p><em>Format</em>: ooze traits</p><p><em>Location</em>:
       Immune.</p>
+  di:
+    - precision
   sources:
     - id: PZO1133
       pages: '296'

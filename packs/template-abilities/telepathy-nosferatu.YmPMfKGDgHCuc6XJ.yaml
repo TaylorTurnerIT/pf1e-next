@@ -1,0 +1,20 @@
+_id: YmPMfKGDgHCuc6XJ
+_key: '!items!YmPMfKGDgHCuc6XJ'
+_stats:
+  coreVersion: '13.346'
+folder: NBG2JKaaRWBz3GxR
+img: icons/magic/perception/eye-ringed-green.webp
+name: Telepathy (Nosferatu)
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>A nosferatu can communicate telepathically with any creature within 60
+      feet that speaks the same language it does. In addition, a nosferatu can
+      use this ability to communicate with any animal, magical beast, or
+      vermin.</p>
+  sources:
+    - id: PZO1127
+      pages: '269'
+  subType: misc
+type: feat

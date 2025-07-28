@@ -1,11 +1,16 @@
 _id: m1YCxlSsoQZM75C6
 _key: '!items!m1YCxlSsoQZM75C6'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Zombie Lord
 system:
+  acquired: true
   changes:
+    - _id: O10bPuDI
+      formula: lookup(@size - 2, 0, 1, 2, 3, 4, 7, 11)
+      target: nac
+      type: untyped
     - _id: 6avhhqzy
       formula: '2'
       target: str
@@ -14,57 +19,83 @@ system:
       formula: '2'
       target: dex
       type: untyped
+    - _id: 9QEflQd0
+      formula: (4 + @abilities.int.mod) * @attributes.hd.total
+      target: bonusSkillRanks
+      type: untyped
   crOffset: '1'
+  creatureTypes:
+    - undead
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p><p>Change all <strong>racial HD</strong> to
+      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
+      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
+      <strong>Charisma</strong>.</p><p>Change the <strong>Saving Throws</strong>
+      in the <strong>Details tab</strong> in the <strong>Racial HD</strong> or
+      <strong>gained one</strong> to <strong>Fortitude poor</strong>,
+      <strong>Reflex poor</strong> and <strong>Will good</strong>.</p><p>Change
+      given <strong>Slam</strong> attack damage to be <strong>one size category
+      larger</strong>.</p><p>Change the <strong>BAB</strong> in the
+      <strong>Details tab</strong> in the <strong>Racial HD</strong> or
+      <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Change
+      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
+      set it to <strong>-</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Zombie lords are the fleshy
-      counterparts of skeletal champions—intelligent, cunning, and envious of
-      creatures whose bodies aren’t rotting away. Despite their decaying flesh,
-      they are not slow like common zombies, and can easily pursue fleeing prey.
-      Zombie lords are more powerful than common zombies and retain their class
-      levels.<p>"Zombie lord" is an acquired template that can be added to any
-      corporeal creature (other than undead) that has a minimum Intelligence of
-      3. This corporeal creature is referred to hereafter as the base
-      creature.<p><b>CR:</b> A zombie lord’s CR is 1 higher than that of a
-      normal zombie with the same Hit Dice, plus the normal CR increase for
-      class levels (if any).</p>
-
-      <p><b>Type:</b> The creature’s type becomes undead. It keeps subtypes
-      except for alignment subtypes and subtypes that indicate kind.</p>
-
-      <p><b>Alignment:</b> Any evil.</p>
-
-      <p><b>Armor Class:</b> Natural armor as per zombie (Pathfinder RPG
-      Bestiary 288).</p>
-
-      <p><b>Hit Dice:</b> Change all of the creature’s racial Hit Dice to d8s,
-      then add 2 racial Hit Dice to this total (creatures without racial HD gain
-      2 undead HD). Hit Dice from class levels are unchanged.</p>
-
-      <p><b>Saving Throws:</b> Base save bonuses for racial Hit Dice are Fort
-      +1/3 HD, Ref +1/3 HD, and Will +1/2 HD + 2.</p>
-
-      <p><b>Defensive Abilities:</b> A zombie lord gains DR 5/slashing and
-      channel resistance +4, in addition to undead traits.</p>
-
-      <p><b>Speed:</b> As zombie (Bestiary 288).</p>
-
-      <p><b>Attacks:</b> As zombie (Bestiary 289).</p>
-
-      <p><b>Abilities:</b> Str +2, Dex +2. As an undead, it has no Constitution
-      score.</p>
-
-      <p><b>BAB:</b> A zombie lord’s BAB for its racial HD is equal to 3/4 its
-      HD.</p>
-
-      <p><b>Skills:</b> A zombie lord gains skill ranks per racial Hit Die equal
-      to 4 + its Int modifier (class skills as the undead type). Skills gained
-      from class levels remain unchanged.</p>
-
-      <p><b>Feats:</b> A zombie lord gains Toughness as a bonus feat.</p>
-
-      <p><b>Special Qualities:</b> Unlike a common zombie, a zombie lord does
-      not gain the staggered special quality.</p>
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>Zombie lords are the fleshy counterparts of
+      skeletal champions—intelligent, cunning, and envious of creatures whose
+      bodies aren't rotting away. Despite their decaying flesh, they are not
+      slow like common zombies, and can easily pursue fleeing prey. Zombie lords
+      are more powerful than common zombies and retain their class
+      levels.</p><p>"Zombie lord" is an acquired template that can be added to
+      any corporeal creature (other than undead) that has a minimum Intelligence
+      of 3. This corporeal creature is referred to hereafter as the base
+      creature.</p><p><strong>CR</strong>: A zombie lord's CR is 1 higher than
+      that of a normal zombie with the same Hit Dice, plus the normal CR
+      increase for class levels (if any).</p><p><strong>Type</strong>: The
+      creature's type becomes undead. It keeps subtypes except for alignment
+      subtypes and subtypes that indicate
+      kind.</p><p><strong>Alignment</strong>: Any evil.</p><p><strong>Armor
+      Class</strong>: Natural armor as per
+      @UUID[Compendium.pf1.monster-templates.Item.nLoeB640GSsAUWYm].</p><p><strong>Hit
+      Dice</strong>: Change all of the creature's racial Hit Dice to d8s, then
+      add 2 racial Hit Dice to this total (creatures without racial HD gain 2
+      undead HD). Hit Dice from class levels are unchanged.</p><p><strong>Saving
+      Throws</strong>: Base save bonuses for racial Hit Dice are Fort +1/3 HD,
+      Ref +1/3 HD, and Will +1/2 HD + 2.</p><p><strong>Defensive
+      Abilities</strong>: A zombie lord gains DR 5/slashing and channel
+      resistance +4, in addition to undead traits.</p><p><strong>Speed</strong>:
+      As
+      @UUID[Compendium.pf1.monster-templates.Item.nLoeB640GSsAUWYm].</p><p><strong>Attacks</strong>:
+      As
+      @UUID[Compendium.pf1.monster-templates.Item.nLoeB640GSsAUWYm].</p><p><strong>Abilities</strong>:
+      Str +2, Dex +2. As an undead, it has no Constitution
+      score.</p><p><strong>BAB</strong>: A zombie lord's BAB for its racial HD
+      is equal to 3/4 its HD.</p><p><strong>Skills</strong>: A zombie lord gains
+      skill ranks per racial Hit Die equal to 4 + its Int modifier (class skills
+      as the undead type). Skills gained from class levels remain
+      unchanged.</p><p><strong>Feats</strong>: A zombie lord gains Toughness as
+      a bonus feat.</p><p><strong>Special Qualities</strong>: Unlike a common
+      @UUID[Compendium.pf1.monster-templates.Item.nLoeB640GSsAUWYm], a zombie
+      lord does not gain the
+      @UUID[Compendium.pf1.template-abilities.Item.Ld4w9QurQancak8a] special
+      quality.</p>
+  dr:
+    value:
+      - amount: 5
+        operator: true
+        types:
+          - slashing
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
+      - uuid: Compendium.pf1.monster-abilities.Item.1e5wGWxYWt0maxmB
+      - uuid: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
+  sources:
+    - id: PZO1127
+      pages: '286'
   subType: template
 type: feat

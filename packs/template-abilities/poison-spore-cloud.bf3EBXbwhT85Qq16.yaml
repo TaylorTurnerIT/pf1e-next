@@ -1,0 +1,54 @@
+_id: bf3EBXbwhT85Qq16
+_key: '!items!bf3EBXbwhT85Qq16'
+_stats:
+  coreVersion: '13.345'
+folder: 40kHt30oMgKQGdSH
+img: icons/magic/unholy/orb-colllecting-energy-green.webp
+name: Poison Spore Cloud
+system:
+  abilityType: ex
+  actions:
+    - _id: IccoxWBoVhv3RY2F
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      area: 15-foot-radius spread
+      duration:
+        units: round
+        value: '10'
+      measureTemplate:
+        size: '15'
+        type: circle
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>Once per day, a fungal creature can release a choking cloud of spores
+      in a 15-foot-radius spread that lingers in the air for 10 rounds. This
+      cloud functions as an inhaled poison. Any breathing creature in the cloud
+      must succeed at a Fortitude save or inhale the spores. A creature that
+      remains in the area of the spore cloud must continue to attempt Fortitude
+      saves against its effects. Multiple spore clouds from multiple fungal
+      creatures require multiple saves from any creature in an area where the
+      clouds overlap.</p><section id="secret-LwIAguNvhmRf6Ckt"
+      class="secret"><p><em>Fungal Spores</em>: Poison— inhaled; <em>save</em>
+      Fort DC 10 + 1/2 the fungal creature’s racial Hit Dice + the fungal
+      creature's Con modifier; <em>frequency</em> 1/round for 6 rounds;
+      <em>effect</em> [[/r 1d2]] Con damage and @Condition[fatigued;info] for 1
+      minute; <em>cure</em> 2 saves.</p></section>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '117'
+  subType: misc
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+type: feat

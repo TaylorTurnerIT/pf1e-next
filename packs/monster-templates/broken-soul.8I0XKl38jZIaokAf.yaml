@@ -1,119 +1,164 @@
 _id: 8I0XKl38jZIaokAf
 _key: '!items!8I0XKl38jZIaokAf'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.345'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Broken Soul
 system:
+  acquired: true
   changes:
     - _id: q8bn0ygq
       formula: '4'
       target: nac
       type: untyped
     - _id: 2kaiarg0
-      formula: '10'
-      target: allSpeeds
+      formula: '-(10 - max(0, 5 - (@attributes.speed.land.base - 10)))'
+      target: landSpeed
+      type: untyped
+    - _id: NxfKKaVw
+      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
+      target: climbSpeed
+      type: untyped
+    - _id: oSy2K1rM
+      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
+      target: swimSpeed
+      type: untyped
+    - _id: tdcOKk65
+      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
+      target: burrowSpeed
+      type: untyped
+    - _id: dzAB6L1E
+      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
+      target: flySpeed
       type: untyped
     - _id: ui8flvyg
       formula: '6'
       target: con
       type: untyped
     - _id: hphbkfe8
-      formula: '-2'
+      formula: ifelse(lte(@abilities.wis.total - 2, 0), -1, -2)
       target: wis
+      type: untyped
+    - _id: cnpI9myt
+      formula: '4'
+      target: bonusFeats
       type: untyped
     - _id: 4okbaqwb
       formula: '8'
       target: skill.int
-      type: untyped
+      type: racial
+    - _id: 91nxkpUa
+      formula: '-10'
+      target: concentration
+      type: racial
   crOffset: '2'
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to chaotic
+      evil.</p><p>Select one <strong>Ability Score</strong> and add +2 in the
+      <strong>Changes</strong> <strong>tab</strong>.</p><p>Select one
+      <strong>Ability Score</strong> and add -6 in the <strong>Changes
+      tab</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>A broken soul is torment and pain
-      made manifest. Tortured to the extremes of both physical and mental
-      endurance, and then taken beyond those barriers, a broken soul gains
-      extraordinary reserves of fortitude and resilience as well as the ability
-      to inflict a measure of its own terrible suffering on others.<p>Each
-      broken soul has a unique appearance, the torture it has endured plainly
-      visible on its body. Its skin is a mass of scar tissue, marred with
-      bruises that do not fade and scored with countless scars. In some cases, a
-      broken soul’s flesh has been flayed away, revealing the musculature and
-      bone underneath. Weeping sores and open cuts cover a broken soul’s body,
-      wounds that never fully heal. Its limbs are often twisted, the result of
-      broken bones that were never set properly, and it might be missing
-      fingers, toes, ears, or other appendages. A broken soul’s existence is one
-      of unending suffering, and the constant pain often drives the creature
-      irrevocably mad. In their insanity, these unfortunates hate all other
-      creatures and seek to inflict their wounds and their agony on all they
-      encounter.<p>The creation of a broken soul can happen in a number of ways.
-      Some broken souls arise spontaneously, the result of horrific treatment at
-      the hands of cruel abusers. With no way to escape their torment, these
-      creatures embrace the pain and anguish and transcend them, making them a
-      part of their very being. In so doing, they become something both more and
-      less than they were. Other broken souls are purposefully created out of
-      helpless prisoners by sadistic torturers through a harrowing gauntlet of
-      mental and physical torments. By breaking a creature’s mind and body,
-      these torturers hope to create guardians or servants whose loyalty is
-      ensured by the constant pain they must endure. Even more harrowing, some
-      broken souls take it upon themselves to create more of their kind,
-      fashioning gruesome works of living, mutilated art in an effort to share
-      their suffering. These "artists" often turn on their own torturers first,
-      perfecting their skills on those who created them before turning their
-      attention to any other unfortunate creatures they can find.<p>"Broken
-      soul" is an acquired template that can be added to any living creature
-      with an Intelligence score of 3 or higher (referred to hereafter as the
-      base creature). A broken soul uses all the base creature’s statistics and
-      special abilities except as noted here.<p><b>CR:</b> Same as the base
-      creature +2.</p>
-
-      <p><br><b>Alignment:</b> Usually chaotic evil.</p>
-
-      <p><br><b>Armor Class:</b> A mass of scar tissue covers every inch of the
-      broken soul’s body, increasing the base creature’s natural armor bonus by
-      +4.<p><b>Defensive Abilities:</b> Inured to pain and abuse, a broken soul
-      gains damage reduction 5/— and acid, cold, electricity, fire, and sonic
-      resistance 5.</p>
-
-      <p><br><b>Speed:</b> Because a broken soul is in constant agony, reduce
-      each of its speeds by 10 feet (minimum speed of 5 feet).</p>
-
-      <p><br><b>Special Attacks:</b> A broken soul gains the following special
-      attacks. Save DCs are equal to 10 + 1/2 the broken soul’s Hit Dice + the
-      broken soul’s Charisma modifier unless otherwise noted.</p>
-
-      <p><br><em>Agonized Wail (Su):</em> As a standard action, a broken soul
-      can emit an agonized wail that inspires terror in those who hear it. All
-      creatures within 120 feet must succeed at a Will save or become shaken for
-      as long as they remain within 120 feet of the broken soul. A successful
-      save renders a creature immune to that broken soul’s agonized wail for 24
-      hours. This is a sonic mind-affecting fear effect.</p>
-
-      <p><br><em>Baleful Gaze (Su):</em> Any creature within 60 feet of a broken
-      soul must succeed at a Fortitude save or take 1d4 points of Strength,
-      Constitution, and Charisma drain. Whatever the result of the saving throw,
-      the creature cannot be affected by the same broken soul’s baleful gaze
-      again for 1 minute.</p>
-
-      <p><br><em>Torturous Touch (Su):</em> A broken soul can make a touch
-      attack to cause hideous, painful wounds to rip open in the target’s body.
-      This touch deals 2d6 points of slashing damage and 1d6 points of Dexterity
-      damage, and causes the touched creature to fall prone in a fit of
-      convulsions and be dazed for 1d4 rounds. A successful Fortitude save
-      negates the Dexterity damage and the convulsive fit.</p>
-
-      <p><br><b>Abilities:</b> Con +6, Wis –2 (minimum 1). In addition, a broken
-      soul gains a +2 bonus to one ability score of its choice and a –6 penalty
-      to another ability score of its choice (minimum 1), which can apply to the
-      ability scores modified by this template.</p>
-
-      <p><br><b>Feats:</b> A broken soul gains Diehard, Endurance, Great
-      Fortitude, and Toughness as bonus feats.</p>
-
-      <p><br><b>Skills:</b> A broken soul gains a +8 racial bonus on Intimidate
-      checks, but takes a –10 racial penalty on Concentration checks because of
-      its constant pain.</p>
-
-      <p><br><b>Organization:</b> Solitary.</p>
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>A broken soul is torment and pain made manifest.
+      Tortured to the extremes of both physical and mental endurance, and then
+      taken beyond those barriers, a broken soul gains extraordinary reserves of
+      fortitude and resilience as well as the ability to inflict a measure of
+      its own terrible suffering on others.</p><p>Each broken soul has a unique
+      appearance, the torture it has endured plainly visible on its body. Its
+      skin is a mass of scar tissue, marred with bruises that do not fade and
+      scored with countless scars. In some cases, a broken soul’s flesh has been
+      flayed away, revealing the musculature and bone underneath. Weeping sores
+      and open cuts cover a broken soul’s body, wounds that never fully heal.
+      Its limbs are often twisted, the result of broken bones that were never
+      set properly, and it might be missing fingers, toes, ears, or other
+      appendages. A broken soul’s existence is one of unending suffering, and
+      the constant pain often drives the creature irrevocably mad. In their
+      insanity, these unfortunates hate all other creatures and seek to inflict
+      their wounds and their agony on all they encounter.</p><p>The creation of
+      a broken soul can happen in a number of ways. Some broken souls arise
+      spontaneously, the result of horrific treatment at the hands of cruel
+      abusers. With no way to escape their torment, these creatures embrace the
+      pain and anguish and transcend them, making them a part of their very
+      being. In so doing, they become something both more and less than they
+      were. Other broken souls are purposefully created out of helpless
+      prisoners by sadistic torturers through a harrowing gauntlet of mental and
+      physical torments. By breaking a creature’s mind and body, these torturers
+      hope to create guardians or servants whose loyalty is ensured by the
+      constant pain they must endure. Even more harrowing, some broken souls
+      take it upon themselves to create more of their kind, fashioning gruesome
+      works of living, mutilated art in an effort to share their suffering.
+      These "artists" often turn on their own torturers first, perfecting their
+      skills on those who created them before turning their attention to any
+      other unfortunate creatures they can find.</p><p>"Broken soul" is an
+      acquired template that can be added to any living creature with an
+      Intelligence score of 3 or higher (referred to hereafter as the base
+      creature). A broken soul uses all the base creature’s statistics and
+      special abilities except as noted here.</p><p><strong>CR:</strong> Same as
+      the base creature +2.</p><p><strong>Alignment:</strong> Usually chaotic
+      evil.</p><p><strong>Armor Class:</strong> A mass of scar tissue covers
+      every inch of the broken soul’s body, increasing the base creature’s
+      natural armor bonus by +4.</p><p><strong>Defensive Abilities:</strong>
+      Inured to pain and abuse, a broken soul gains damage reduction 5/— and
+      acid, cold, electricity, fire, and sonic resistance
+      5.</p><p><strong>Speed:</strong> Because a broken soul is in constant
+      agony, reduce each of its speeds by 10 feet (minimum speed of 5
+      feet).</p><p><strong>Special Attacks:</strong> A broken soul gains the
+      following special attacks. Save DCs are equal to 10 + 1/2 the broken
+      soul’s Hit Dice + the broken soul’s Charisma modifier unless otherwise
+      noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.VsssQaINzYsRKjxk
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ljdRSNZRFdr25jDd
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.fwdVN17CK9Ok3vAL
+      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Con +6,
+      Wis –2 (minimum 1). In addition, a broken soul gains a +2 bonus to one
+      ability score of its choice and a –6 penalty to another ability score of
+      its choice (minimum 1), which can apply to the ability scores modified by
+      this template.</p><p><strong>Feats:</strong> A broken soul gains Diehard,
+      Endurance, Great Fortitude, and Toughness as bonus
+      feats.</p><p><strong>Skills:</strong> A broken soul gains a +8 racial
+      bonus on Intimidate checks, but takes a –10 racial penalty on
+      Concentration checks because of its constant
+      pain.</p><p><strong>Organization:</strong> Solitary.</p>
+  dr:
+    value:
+      - amount: 5
+        operator: true
+        types: []
+  eres:
+    value:
+      - amount: 5
+        operator: true
+        types:
+          - acid
+      - amount: 5
+        operator: true
+        types:
+          - cold
+      - amount: 5
+        operator: true
+        types:
+          - electric
+      - amount: 5
+        operator: true
+        types:
+          - fire
+      - amount: 5
+        operator: true
+        types:
+          - sonic
+  links:
+    supplements:
+      - uuid: Compendium.pf1.template-abilities.Item.VsssQaINzYsRKjxk
+      - uuid: Compendium.pf1.template-abilities.Item.ljdRSNZRFdr25jDd
+      - uuid: Compendium.pf1.template-abilities.Item.fwdVN17CK9Ok3vAL
+      - uuid: Compendium.pf1.feats.Item.O0e0UCim27GPKFuW
+      - uuid: Compendium.pf1.feats.Item.ehqx8txNRGMaNOPt
+      - uuid: Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm
+      - uuid: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
+  sources:
+    - id: PZO1127
+      pages: 24-25
   subType: template
 type: feat

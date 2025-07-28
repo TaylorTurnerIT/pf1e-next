@@ -1,0 +1,55 @@
+_id: mAGorlufp4G4ElbH
+_key: '!items!mAGorlufp4G4ElbH'
+_stats:
+  coreVersion: '13.346'
+img: systems/pf1/icons/skills/violet_07.jpg
+name: Shadow
+system:
+  crOffset: '1'
+  creatureSubtypes:
+    - augmented
+  creatureTypes:
+    - outsider
+  description:
+    instructions: >-
+      <p>Add <strong>energy resistances</strong> and <strong>damage
+      resistance</strong> in the <strong>Details tab</strong> as needed.</p>
+    value: >-
+      <p><strong>Acquired/Inherited Template</strong> Inherited<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> Yes</p><p>"Shadow creature" is an inherited template that
+      can be added to any living creature, referred to hereafter as the base
+      creature. A shadow creature retains all the base creature's statistics and
+      abilities except as noted here.</p><p><strong>Challenge Rating</strong>:
+      Same as the base creature +1.</p><p><strong>Alignment</strong>: Any
+      (usually nongood).</p><p><strong>Type</strong>: The base creature's type
+      changes to outsider, and it gains the augmented subtype. Do not
+      recalculate BAB, saves, or skill ranks.</p><p><strong>Senses</strong>: As
+      the base creature plus darkvision 60 feet and low-light
+      vision.</p><p><strong>Defensive Abilities</strong>: A shadow creature
+      gains DR and resistance to cold and electricity based on its Hit Dice, as
+      noted on the following table.</p><hr
+      /><table><thead><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>Resist Cold and
+      Electricity</strong></p></td><td><p><strong>DR</strong></p></td></tr></thead><tbody><tr><td><p>1–4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5–10</p></td><td><p>10</p></td><td><p>5/magic</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/magic</p></td></tr></tbody></table><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.5h5eg7TxHk9QqZrR
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.RJiH37Y3Ckb2O9yx
+      captionPosition=start]</p></li></ul>
+  eres:
+    value:
+      - amount: 5
+        operator: false
+        types:
+          - cold
+          - electric
+  inherited: true
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
+      - uuid: Compendium.pf1.template-abilities.Item.5h5eg7TxHk9QqZrR
+      - uuid: Compendium.pf1.template-abilities.Item.RJiH37Y3Ckb2O9yx
+  sources:
+    - id: PZO1127
+      pages: '238'
+  subType: template
+type: feat

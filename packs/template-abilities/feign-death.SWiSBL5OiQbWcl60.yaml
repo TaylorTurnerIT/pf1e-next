@@ -1,0 +1,42 @@
+_id: SWiSBL5OiQbWcl60
+_key: '!items!SWiSBL5OiQbWcl60'
+_stats:
+  coreVersion: '13.346'
+folder: HECQuivlpxANEZ8b
+img: icons/commodities/treasure/mask-bone-white.webp
+name: Feign Death
+system:
+  abilityType: ex
+  actions:
+    - _id: IxPyWk7Mt1c4hGoe
+      actionType: save
+      activation:
+        cost: null
+        type: swift
+        unchained:
+          type: action
+      name: Use
+      range:
+        units: personal
+      save:
+        dc: >-
+          10 + floor(@attributes.hd.total / 2) + max(@abilities.cha.mod,
+          @abilities.int.mod)
+        description: Will disbelief
+        type: will
+  description:
+    value: >-
+      <p>Whenever a nightmare creature is @Condition[unconscious;info], it
+      appears @Condition[dead;info]. A conscious nightmare creature can also
+      make itself appear dead as an immediate action. Any creature that
+      physically interacts with a nightmare creature feigning death must succeed
+      at a @Skill[hea] check or Will saving throw (DC 10 + 1/2 the nightmare
+      creature's Hit Dice + the nightmare creature's Intelligence or Charisma
+      modifier, whichever is higher) to recognize it is actually alive.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '204'
+  subType: misc
+type: feat

@@ -1,0 +1,26 @@
+_id: bArhYgudJyN9HB0S
+_key: '!items!bArhYgudJyN9HB0S'
+_stats:
+  coreVersion: '13.345'
+folder: 40kHt30oMgKQGdSH
+img: icons/magic/nature/leaf-armor-scale-green.webp
+name: Rejuvenation (Fungal Creature)
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A fungal creature gains all the sustenance it requires from contact
+      with moist natural earth, but it must rejuvenate itself as often and for
+      as long as humans need sleep. As long as it is in contact with moist
+      natural earth, a resting fungal creature regains hit points as though it
+      were undergoing complete bed rest and long term care (4 hit points per Hit
+      Die for each day of rest). The fungal creature can engage in light
+      activity during rejuvenation, but any strenuous activity (like fighting,
+      running, or casting a spell) prevents it from regaining hit points for
+      that day. Complete bed rest doesn’t increase the amount of healing a
+      fungal creature gains from rejuvenation.</p>
+  sources:
+    - id: PZO1127
+      pages: '117'
+  subType: misc
+type: feat

@@ -1,0 +1,18 @@
+_id: aSFG2qpQsyjVG1T8
+_key: '!items!aSFG2qpQsyjVG1T8'
+_stats:
+  coreVersion: '13.345'
+folder: ag6XQ8ddx6JWYBRR
+img: icons/magic/life/cross-area-circle-green-white.webp
+name: Ability Healing
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A divine guardian heals 1 point of ability damage per round in each
+      damaged ability score.</p>
+  sources:
+    - id: PZO1127
+      pages: '61'
+  subType: misc
+type: feat

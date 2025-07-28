@@ -1,0 +1,24 @@
+_id: cM2KKcMpvyJxK49U
+_key: '!items!cM2KKcMpvyJxK49U'
+_stats:
+  coreVersion: '13.346'
+folder: HECQuivlpxANEZ8b
+img: icons/magic/perception/eye-slit-red-orange.webp
+name: Illusion Resistance
+system:
+  abilityType: ex
+  contextNotes:
+    - target: allSavingThrows
+      text: Automatically disbelieves illusions.
+    - target: allSavingThrows
+      text: +[[4]] to resist illusion effects.
+  description:
+    value: >-
+      <p>A nightmare creature automatically disbelieves illusions (no saving
+      throw required) and has a +4 bonus on saving throws to resist illusion
+      effects.</p>
+  sources:
+    - id: PZO1127
+      pages: '204'
+  subType: misc
+type: feat

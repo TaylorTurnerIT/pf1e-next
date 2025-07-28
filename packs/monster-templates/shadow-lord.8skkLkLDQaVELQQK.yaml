@@ -1,0 +1,99 @@
+_id: 8skkLkLDQaVELQQK
+_key: '!items!8skkLkLDQaVELQQK'
+_stats:
+  coreVersion: '13.346'
+img: systems/pf1/icons/skills/violet_07.jpg
+name: Shadow Lord
+system:
+  acquired: true
+  changes:
+    - _id: TRkigjLk
+      formula: '4'
+      target: dex
+      type: untyped
+    - _id: kvRtvHEW
+      formula: '4'
+      target: cha
+      type: untyped
+    - _id: bvKDkQK2
+      formula: '8'
+      target: skill.ste
+      type: racial
+  crOffset: '2'
+  description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p>
+    value: >-
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>"Shadow lord" is an acquired template that can
+      be added to any shadow creature with 5 or more Hit Dice (referred to
+      hereafter as the base creature). Most shadow lords were originally
+      humanoids. A shadow lord retains all the base creature's statistics and
+      abilities (including those granted by the shadow creature template) except
+      as noted here.</p><p><strong>Challenge Rating</strong>: Same as the base
+      creature +2.</p><p><strong>Alignment</strong>: Any
+      evil.</p><p><strong>Senses</strong>: A shadow lord gains the see in
+      darkness ability.</p><p><strong>Armor Class</strong>: Same as the base
+      creature (see also the incorporeal step ability).</p><p><strong>Defensive
+      Abilities</strong>: A shadow lord gains the following defensive
+      abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.N6phN54CSyfxWDGE
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.So7ITiyAEuINBETo
+      captionPosition=start]</p></li></ul><p><strong>Attacks</strong>: A shadow
+      lord gains a melee touch attack that deals 1d6 points of damage (Fortitude
+      negates). The save DC is equal to 10 + 1/2 the shadow lord's Hit Dice +
+      the shadow lord's Charisma modifier. On a critical hit, the shadow lord's
+      touch attack also deals 1 point of Constitution damage (also negated by
+      the saving throw).</p><p><strong>Special Attacks</strong>: A shadow lord
+      gains the following special attacks. Their saving throw DCs for these
+      attacks are equal to 10 + 1/2 the shadow lord's Hit Dice + the shadow
+      lord's Charisma modifier, unless otherwise
+      noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.izOLrpaR7daioVgm
+      captionPosition=start]</p></li></ul><p><strong>Spell-Like
+      Abilities</strong>: A shadow lord gains the following spell-like
+      abilities, with a caster level equal to its Hit Dice: at
+      will—@UUID[Compendium.pf1.spells.Item.c3iz720zjv922b6j];
+      3/day—@UUID[Compendium.pf1.spells.Item.ed7fvzc2p4m6n7a2],
+      @UUID[Compendium.pf1.spells.Item.cmwcavfyc1vbehy8]; 1/day—
+      @UUID[Compendium.pf1.spells.Item.44nj6jzo81o9mng9] (if the shadow lord has
+      11 or more Hit Dice),
+      @UUID[Compendium.pf1.spells.Item.btoow6tyv39443gh].</p><p>A creature
+      created with @UUID[Compendium.pf1.spells.Item.ed7fvzc2p4m6n7a2] or
+      @UUID[Compendium.pf1.spells.Item.44nj6jzo81o9mng9] that would normally
+      have a @UUID[Compendium.pf1.monster-templates.Item.8kHcvgFNoGObDhQ8] or
+      @UUID[Compendium.pf1.monster-templates.Item.kDaBd3zlTauG2f9n] template
+      (such as a bear) instead gains the
+      @UUID[Compendium.pf1.monster-templates.Item.mAGorlufp4G4ElbH]{shadow
+      creature} template.</p><p><strong>Special Qualities</strong>: A shadow
+      lord gains the following special
+      quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.QWeiwOLntur04Bbu
+      captionPosition=start]</p></li></ul><p><strong>Ability Scores</strong>:
+      Dex +4, Cha +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8
+      racial bonus on all Stealth checks.</p>
+  dr:
+    value:
+      - amount: 10
+        operator: true
+        types:
+          - magic
+  eres:
+    value:
+      - amount: 15
+        operator: false
+        types:
+          - cold
+          - electric
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.wm6jxi6goMNElEg3
+      - uuid: Compendium.pf1.template-abilities.Item.N6phN54CSyfxWDGE
+      - uuid: Compendium.pf1.template-abilities.Item.So7ITiyAEuINBETo
+      - uuid: Compendium.pf1.template-abilities.Item.4mfjKnaMwa6HItJn
+      - uuid: Compendium.pf1.template-abilities.Item.izOLrpaR7daioVgm
+      - uuid: Compendium.pf1.template-abilities.Item.QWeiwOLntur04Bbu
+  sources:
+    - id: PZO1127
+      pages: 238-239
+  subType: template
+type: feat

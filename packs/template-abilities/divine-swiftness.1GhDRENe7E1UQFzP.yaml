@@ -1,0 +1,35 @@
+_id: 1GhDRENe7E1UQFzP
+_key: '!items!1GhDRENe7E1UQFzP'
+_stats:
+  coreVersion: '13.345'
+folder: ag6XQ8ddx6JWYBRR
+img: icons/skills/movement/feet-winged-boots-glowing-yellow.webp
+name: Divine Swiftness
+system:
+  abilityType: ex
+  changes:
+    - _id: x0wXMmps
+      formula: '4'
+      target: init
+      type: untyped
+    - _id: btQNe9Ig
+      formula: '@attributes.speed.land.base'
+      target: landSpeed
+      type: untyped
+  description:
+    instructions: >-
+      <p>Change <strong>Fly Maneuverability</strong> to
+      <strong>Perfect</strong>.</p><p>Add additional <strong>speed</strong>
+      according to the subtype if any.</p>
+    value: >-
+      <p>A divine guardian is gifted with incredible speed, granting it a +4
+      bonus on initiative rolls. In addition, each of the base creature’s speeds
+      is doubled. If the base creature has a fly speed, the divine guardian’s
+      maneuverability becomes perfect if it was not already. If the divine
+      guardian acquires the air, earth, or water subtype, it gains a fly,
+      burrow, or swim speed equal to its highest speed.</p>
+  sources:
+    - id: PZO1127
+      pages: '61'
+  subType: misc
+type: feat

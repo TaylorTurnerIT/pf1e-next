@@ -1,0 +1,86 @@
+_id: 9iBtBhHF1wCuRuVK
+_key: '!items!9iBtBhHF1wCuRuVK'
+_stats:
+  coreVersion: '13.346'
+folder: NBG2JKaaRWBz3GxR
+img: icons/magic/control/debuff-energy-snare-blue.webp
+name: Telekinesis (Nosferatu)
+system:
+  abilityType: su
+  actions:
+    - _id: H9rUMXjifeVwLdgM
+      actionType: spellsave
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        concentration: true
+        units: round
+        value: '12'
+      name: Sustained Force
+      range:
+        units: long
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: >-
+          an object weighing no more than 25 pounds per caster level (maximum
+          375 pounds)
+    - _id: jDtPoln7GOGw8FBM
+      ability:
+        attack: cha
+      actionType: rcman
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      bab: '12'
+      duration:
+        concentration: true
+        units: round
+        value: '12'
+      name: Combat Maneuver
+      range:
+        units: long
+    - _id: wUKK2Vpld2bwYJW3
+      actionType: rsak
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: all targets within 10 feet of each other
+      duration:
+        units: inst
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: Violet Thrust
+      range:
+        units: long
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: one object or creature per caster level (maximum 15)
+  description:
+    value: >-
+      <p>As a standard action, a nosferatu can use
+      @UUID[Compendium.pf1.spells.Item.3lfx1ccxo2hdqrf3] (caster level
+      12th).</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '269'
+  subType: misc
+type: feat

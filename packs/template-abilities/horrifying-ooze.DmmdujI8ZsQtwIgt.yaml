@@ -1,0 +1,34 @@
+_id: DmmdujI8ZsQtwIgt
+_key: '!items!DmmdujI8ZsQtwIgt'
+_stats:
+  coreVersion: '13.345'
+folder: rRaWQQlkbKe9h6rQ
+img: icons/creatures/slimes/slime-giant-face-eyes.webp
+name: Horrifying Ooze
+system:
+  abilityType: su
+  actions:
+    - _id: OQyDmHjW7Ou1plnz
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+  description:
+    value: >-
+      <p>Any creature struck by an ectoplasmic creature’s slam attack must
+      succeed at a Will save (DC = 10 + 1/2 the ectoplasmic creature’s Hit Dice
+      + the ectoplasmic creature’s Charisma modifier) or be
+      @Condition[shaken;duration=1d4].</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '83'
+  subType: misc
+type: feat

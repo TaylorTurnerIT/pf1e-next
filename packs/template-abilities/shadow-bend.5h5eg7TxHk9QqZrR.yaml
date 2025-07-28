@@ -1,0 +1,46 @@
+_id: 5h5eg7TxHk9QqZrR
+_key: '!items!5h5eg7TxHk9QqZrR'
+_stats:
+  coreVersion: '13.346'
+folder: SC6sm1yAll2s2T3W
+img: icons/magic/control/fear-fright-shadow-monster-purple.webp
+name: Shadow Bend
+system:
+  abilityType: su
+  actions:
+    - _id: 7ekj6K2kKYLIGczm
+      activation:
+        cost: null
+        type: free
+        unchained:
+          cost: null
+          type: free
+      duration:
+        units: inst
+      name: Suspend
+      range:
+        units: personal
+    - _id: peV2RasiN5uhV9eC
+      activation:
+        cost: null
+        type: free
+        unchained:
+          cost: null
+          type: free
+      duration:
+        units: inst
+      name: Resume
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>In any illumination other than bright light, a shadow creature blends
+      into the shadows, giving it concealment (20% miss chance). A shadow
+      creature can suspend or resume this ability as a free action.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '238'
+  subType: misc
+type: feat

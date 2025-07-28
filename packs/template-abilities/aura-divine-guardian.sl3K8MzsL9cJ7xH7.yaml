@@ -1,0 +1,19 @@
+_id: sl3K8MzsL9cJ7xH7
+_key: '!items!sl3K8MzsL9cJ7xH7'
+_stats:
+  coreVersion: '13.345'
+folder: ag6XQ8ddx6JWYBRR
+img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
+name: Aura (Divine Guardian)
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A divine guardian with the chaotic, evil, good, or lawful subtypes has
+      an aura as if it were an aligned outsider of equivalent Hit Dice (see the
+      @UUID[Compendium.pf1.spells.Item.tr7m97npkbgm4wp7] spell for details).</p>
+  sources:
+    - id: PZO1127
+      pages: '61'
+  subType: misc
+type: feat

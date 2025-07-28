@@ -1,0 +1,47 @@
+_id: fwdVN17CK9Ok3vAL
+_key: '!items!fwdVN17CK9Ok3vAL'
+_stats:
+  coreVersion: '13.345'
+folder: PNE9FW8b0pdgF5DJ
+img: icons/skills/wounds/injury-hand-blood-red.webp
+name: Torturous Touch
+system:
+  abilityType: su
+  actions:
+    - _id: VIuIa78fQYnxI9nQ
+      actionType: mwak
+      activation:
+        cost: null
+        type: attack
+        unchained:
+          cost: null
+          type: attack
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - slashing
+      duration:
+        units: round
+        value: 1d4
+      name: Use
+      range:
+        units: touch
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+      touch: true
+  description:
+    value: >-
+      <p>A broken soul can make a touch attack to cause hideous, painful wounds
+      to rip open in the target's body. This touch deals 2d6 points of slashing
+      damage and [[/r 1d6]] points of Dexterity damage, and causes the touched
+      creature to fall @Condition[prone]{prone} in a fit of convulsions and be
+      @Condition[dazed]{dazed} for [[/r 1d4]] rounds. A successful Fortitude
+      save negates the Dexterity damage and the convulsive fit.</p>
+  sources:
+    - id: PZO1127
+      pages: '25'
+  subType: misc
+type: feat

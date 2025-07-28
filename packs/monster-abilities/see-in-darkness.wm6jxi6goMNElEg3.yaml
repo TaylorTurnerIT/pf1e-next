@@ -1,0 +1,30 @@
+_id: wm6jxi6goMNElEg3
+_key: '!items!wm6jxi6goMNElEg3'
+_stats:
+  coreVersion: '12.343'
+folder: ks1gs7KC2CO3U9hN
+img: systems/pf1/icons/skills/shadow_12.jpg
+name: See in Darkness
+system:
+  abilityType: su
+  changeFlags:
+    seeInDarkness: true
+  description:
+    value: >-
+      <p>The creature can see perfectly in darkness of any kind, including that
+      created by
+      @UUID[Compendium.pf1.spells.Item.jdsvncnna6oy189a].</p><p><em>Format</em>:
+      see in darkness</p><p><em>Location</em>: Senses.</p>
+  sources:
+    - id: PZO1137
+      pages: '298'
+    - id: PZO1116
+      pages: '301'
+    - id: PZO1120
+      pages: '299'
+    - id: PZO1127
+      pages: '299'
+    - id: PZO1133
+      pages: '299'
+  subType: misc
+type: feat

@@ -1,0 +1,67 @@
+_id: 4mfjKnaMwa6HItJn
+_key: '!items!4mfjKnaMwa6HItJn'
+_stats:
+  coreVersion: '13.346'
+folder: 4zU5VnT67SugB1Ne
+img: icons/magic/death/hand-withered-gray.webp
+name: Touch Attack (Shadow Lord)
+system:
+  actions:
+    - _id: 37t7AtrsxJOZ8i63
+      actionType: save
+      activation:
+        cost: null
+        type: attack
+        unchained:
+          cost: null
+          type: attack
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Attack
+      range:
+        units: touch
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>A shadow lord gains a melee touch attack that deals 1d6 points of
+      damage (Fortitude negates). The save DC is equal to 10 + 1/2 the shadow
+      lord's Hit Dice + the shadow lord's Charisma modifier. On a critical hit,
+      the shadow lord's touch attack also deals 1 point of Constitution damage
+      (also negated by the saving throw).</p>
+  held: null
+  properties:
+    ato: false
+    blc: false
+    brc: false
+    dbl: false
+    dea: false
+    dis: false
+    dst: false
+    fin: false
+    frg: false
+    grp: false
+    imp: false
+    mnk: false
+    nnl: false
+    prf: false
+    rch: false
+    sct: false
+    slf: false
+    sma: false
+    snd: false
+    spc: false
+    thr: false
+    trp: false
+  sources:
+    - id: PZO1127
+      pages: '239'
+  subType: natural
+type: attack

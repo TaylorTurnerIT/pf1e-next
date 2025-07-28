@@ -1,0 +1,39 @@
+_id: gLyruUZty3GZ96SM
+_key: '!items!gLyruUZty3GZ96SM'
+_stats:
+  coreVersion: '13.346'
+folder: NBG2JKaaRWBz3GxR
+img: icons/creatures/mammals/bats-movement-flying-purple.webp
+name: Swarm Form
+system:
+  abilityType: su
+  actions:
+    - _id: mz1L829IooVhYouC
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>As a standard action, a nosferatu can change into a bat swarm,
+      centipede swarm, rat swarm, or spider swarm. The nosferatu gains the
+      natural weapons and extraordinary special attacks of the swarm it has
+      transformed into. The swarm has the same number of hit points as the
+      nosferatu. While in swarm form, a nosferatu can't use its claw attacks or
+      any of its special attacks. It retains the defensive abilities,
+      weaknesses, and special qualities it gains from being a nosferatu, counts
+      as an undead creature, and can use any of the swarm's abilities and
+      defenses. It can remain in swarm form until it assumes another form or
+      until the next sunrise.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '269'
+  subType: misc
+type: feat

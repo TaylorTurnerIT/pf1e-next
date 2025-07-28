@@ -1,0 +1,41 @@
+_id: ljdRSNZRFdr25jDd
+_key: '!items!ljdRSNZRFdr25jDd'
+_stats:
+  coreVersion: '13.345'
+folder: PNE9FW8b0pdgF5DJ
+img: icons/magic/death/skull-flames-white-blue.webp
+name: Baleful Gaze
+system:
+  abilityType: su
+  actions:
+    - _id: RHYMukLqicTc0Ugd
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      measureTemplate:
+        size: '60'
+        type: circle
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+      target:
+        value: creatures within 60 feet
+  description:
+    value: >-
+      <p>Any creature within 60 feet of a broken soul must succeed at a
+      Fortitude save or take [[/r 1d4]] points of Strength, Constitution, and
+      Charisma drain. Whatever the result of the saving throw, the creature
+      cannot be affected by the same broken soul's baleful gaze again for 1
+      minute.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1127
+      pages: '25'
+  subType: misc
+type: feat

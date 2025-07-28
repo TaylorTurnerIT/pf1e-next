@@ -1,0 +1,39 @@
+_id: VsssQaINzYsRKjxk
+_key: '!items!VsssQaINzYsRKjxk'
+_stats:
+  coreVersion: '13.345'
+folder: PNE9FW8b0pdgF5DJ
+img: icons/magic/death/projectile-skull-fire-green.webp
+name: Agonized Wail
+system:
+  abilityType: su
+  actions:
+    - _id: LtwAxVReAptmuv9m
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: all creatures within 120 feet
+  description:
+    value: >-
+      <p>As a standard action, a broken soul can emit an agonized wail that
+      inspires terror in those who hear it. All creatures within 120 feet must
+      succeed at a Will save or become @Condition[shaken]{shaken} for as long as
+      they remain within 120 feet of the broken soul. A successful save renders
+      a creature immune to that broken soul's agonized wail for 24 hours. This
+      is a sonic mind-affecting fear effect.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1127
+      pages: '25'
+  subType: misc
+type: feat

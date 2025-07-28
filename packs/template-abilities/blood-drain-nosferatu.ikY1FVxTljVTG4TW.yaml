@@ -1,0 +1,40 @@
+_id: ikY1FVxTljVTG4TW
+_key: '!items!ikY1FVxTljVTG4TW'
+_stats:
+  coreVersion: '13.346'
+folder: NBG2JKaaRWBz3GxR
+img: icons/skills/wounds/blood-cells-vessel-red-orange.webp
+name: Blood Drain (Nosferatu)
+system:
+  abilityType: ex
+  actions:
+    - _id: xLsGaaZVgU83q8Wf
+      activation:
+        cost: null
+        type: attack
+        unchained:
+          cost: null
+          type: attack
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: melee
+  description:
+    value: >-
+      <p>A nosferatu can suck blood from a @Condition[helpless;info], willing,
+      or @Condition[grappled;info] living victim with its fangs by making a
+      successful
+      @UUID[Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.I1StB58fdh0CLJPa]
+      check. If it pins the foe, it drains blood, draining [[/r 1d4]] points of
+      Constitution and Wisdom each round the pin is maintained. On each round it
+      drains blood, the nosferatu gains 5 temporary hit points that last for 1
+      hour (up to a maximum number of temporary hit points equal to its full
+      normal hit points).</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '269'
+  subType: misc
+type: feat

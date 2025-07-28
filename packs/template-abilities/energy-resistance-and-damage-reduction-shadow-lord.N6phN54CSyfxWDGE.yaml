@@ -1,0 +1,23 @@
+_id: N6phN54CSyfxWDGE
+_key: '!items!N6phN54CSyfxWDGE'
+_stats:
+  coreVersion: '13.346'
+folder: 4zU5VnT67SugB1Ne
+img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
+name: Energy Resistance and Damage Reduction (Shadow Lord)
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>A shadow lord gains damage reduction and resistance to cold and
+      electricity based on its Hit Dice, as noted on the table below. This
+      replaces the energy resistance and damage reduction granted by the
+      @UUID[Compendium.pf1.monster-templates.Item.mAGorlufp4G4ElbH]{shadow
+      creature} template.</p><table><thead><tr><td><p>Hit
+      Dice</p></td><td><p>Resist Cold and
+      Electricity</p></td><td><p>DR</p></td></tr></thead><tbody><tr><td><p>5-10</p></td><td><p>15</p></td><td><p>10/magic</p></td></tr><tr><td><p>11-15</p></td><td><p>20</p></td><td><p>15/magic</p></td></tr><tr><td><p>16+</p></td><td><p>30</p></td><td><p>20/magic</p></td></tr></tbody></table>
+  sources:
+    - id: PZO1127
+      pages: '239'
+  subType: misc
+type: feat

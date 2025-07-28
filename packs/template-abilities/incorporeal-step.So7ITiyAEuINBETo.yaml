@@ -1,0 +1,19 @@
+_id: So7ITiyAEuINBETo
+_key: '!items!So7ITiyAEuINBETo'
+_stats:
+  coreVersion: '13.346'
+folder: 4zU5VnT67SugB1Ne
+img: icons/magic/death/undead-ghosts-trio-blue.webp
+name: Incorporeal Step
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>When a shadow lord moves, it gains the incorporeal subtype and quality,
+      including a deflection bonus to AC equal to its Charisma bonus. It loses
+      the incorporeal subtype and special ability when it stops moving.</p>
+  sources:
+    - id: PZO1127
+      pages: '239'
+  subType: misc
+type: feat

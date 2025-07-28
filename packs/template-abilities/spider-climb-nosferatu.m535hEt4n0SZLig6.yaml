@@ -1,0 +1,23 @@
+_id: m535hEt4n0SZLig6
+_key: '!items!m535hEt4n0SZLig6'
+_stats:
+  coreVersion: '13.346'
+folder: NBG2JKaaRWBz3GxR
+img: icons/creatures/invertebrates/spider-pink-purple.webp
+name: Spider Climb (Nosferatu)
+system:
+  abilityType: ex
+  changes:
+    - _id: 9ScRmCGw
+      formula: '20'
+      target: climbSpeed
+      type: untyped
+  description:
+    value: >-
+      <p>A nosferatu can climb sheer surfaces as though under the effects of a
+      @UUID[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom] spell.</p>
+  sources:
+    - id: PZO1127
+      pages: '269'
+  subType: misc
+type: feat

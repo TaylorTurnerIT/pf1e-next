@@ -1,0 +1,18 @@
+_id: ACL0mkNk1NsiIYah
+_key: '!items!ACL0mkNk1NsiIYah'
+_stats:
+  coreVersion: '13.345'
+folder: 40kHt30oMgKQGdSH
+img: icons/magic/nature/plant-sprout-snow-green.webp
+name: Fungal Metabolism
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>Fungal creatures breathe, but they do not eat or sleep in the typical
+      manner.</p>
+  sources:
+    - id: PZO1127
+      pages: '117'
+  subType: misc
+type: feat

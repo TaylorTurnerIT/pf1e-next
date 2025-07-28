@@ -1,0 +1,40 @@
+_id: CEsXikv4dxo03vFK
+_key: '!items!CEsXikv4dxo03vFK'
+_stats:
+  coreVersion: '13.345'
+folder: AqDGrWAB24MOn4xp
+img: icons/skills/movement/feet-winged-boots-brown.webp
+name: Burst of Vengeance
+system:
+  abilityType: su
+  actions:
+    - _id: lgSphdBHCWJHmNg3
+      activation:
+        cost: null
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: round
+        value: '1'
+      name: Use
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>Despite its slow, lumbering nature, a mummified creature is capable of
+      lurching forward to attack with a short but surprising explosion of speed.
+      Twice per day as a swift action, a mummified creature may act as if
+      affected by a @UUID[Compendium.pf1.spells.Item.s9amdo5398alb5p0] spell for
+      1 round.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '197'
+  subType: misc
+  uses:
+    maxFormula: '2'
+    per: day
+    value: 2
+type: feat

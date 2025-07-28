@@ -1,12 +1,23 @@
 _id: tM956KLS078oZF72
 _key: '!items!tM956KLS078oZF72'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.345'
 folder: 9o23fjNC6Rsfvgm6
 img: systems/pf1/icons/races/android.png
 name: Construct Traits
 system:
   abilityType: ex
+  ci:
+    - deathEffects
+    - disease
+    - energyDrain
+    - exhausted
+    - fatigue
+    - mindAffecting
+    - paralyze
+    - poison
+    - sleep
+    - stun
   description:
     value: >-
       <p>Constructs are immune to death effects, disease, mind-affecting effects
@@ -17,6 +28,8 @@ system:
       exhaustion, fatigue, or nonlethal damage. Constructs are not at risk of
       death from taking massive damage.</p><p><em>Format:</em> construct
       traits</p><p><em>Location:</em> Immune.</p>
+  di:
+    - nonlethal
   sources:
     - id: PZO1112
       pages: '299'

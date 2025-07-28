@@ -1,0 +1,44 @@
+_id: A1z1J1gYafgERGIp
+_key: '!items!A1z1J1gYafgERGIp'
+_stats:
+  coreVersion: '13.346'
+folder: NBG2JKaaRWBz3GxR
+img: icons/magic/control/energy-stream-link-large-teal.webp
+name: Dominate (Nosferatu)
+system:
+  abilityType: su
+  actions:
+    - _id: 2p3bSkx8fiZXbs1U
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+  description:
+    value: >-
+      <p>A nosferatu can crush a humanoid opponent's will as a standard action.
+      Anyone the nosferatu targets must succeed at a Will save or fall instantly
+      under the nosferatu's influence, as though by a
+      @UUID[Compendium.pf1.spells.Item.q070n0zoq3zojpas] spell (caster level
+      12th). This ability has a range of 30 feet. At the GM's discretion, some
+      nosferatu (such as a very old one or with an unusually strong bloodline)
+      might be able to affect different creature types with this power.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '269'
+  subType: misc
+type: feat

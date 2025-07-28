@@ -1,0 +1,48 @@
+_id: izOLrpaR7daioVgm
+_key: '!items!izOLrpaR7daioVgm'
+_stats:
+  coreVersion: '13.346'
+folder: 4zU5VnT67SugB1Ne
+img: icons/magic/unholy/beams-impact-pink.webp
+name: Cloying Gloom Blast
+system:
+  abilityType: su
+  actions:
+    - _id: gdEiZ7XjWsMoY2Uv
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@attributes.hd.total'
+      measureTemplate:
+        size: '30'
+        type: cone
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>Three times per day, the shadow lord can unleash a 30-foot cone of
+      cloying gloom. On a failed Fortitude saving throw, creatures in the cone
+      are affected by a @UUID[Compendium.pf1.spells.Item.jcr72piqo6g549e1] spell
+      (caster level equal to the shadow lord's Hit Dice) and are
+      @Condition[blinded]{blinded} for the duration of the
+      @UUID[Compendium.pf1.spells.Item.jcr72piqo6g549e1] effect.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1127
+      pages: '239'
+  subType: misc
+  uses:
+    maxFormula: '3'
+    per: day
+    value: 3
+type: feat

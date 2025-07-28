@@ -1,7 +1,7 @@
 _id: XSiJrGbdLmSS58Rf
 _key: '!items!XSiJrGbdLmSS58Rf'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: sLj1EePocr44Atj5
 img: icons/skills/wounds/blood-spurt-spray-red.webp
 name: Blood Drain (Penanggalen)
@@ -9,7 +9,7 @@ system:
   abilityType: su
   description:
     value: >-
-      <p>A penanggalen’s blood drain special attack causes [[/r 1d4]]
+      <p>A penanggalen's blood drain special attack causes [[/r 1d4]]
       Constitution damage.</p>
   sources:
     - id: PZO1120

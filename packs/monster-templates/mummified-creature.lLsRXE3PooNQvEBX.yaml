@@ -1,14 +1,35 @@
 _id: lLsRXE3PooNQvEBX
 _key: '!items!lLsRXE3PooNQvEBX'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.345'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Creature
 system:
+  acquired: true
   changes:
     - _id: 3y04cfnb
       formula: '4'
       target: nac
+      type: untyped
+    - _id: b6tqna3F
+      formula: '-(10 - max(0, 5 - (@attributes.speed.land.base - 10)))'
+      target: landSpeed
+      type: untyped
+    - _id: QGPGQLEh
+      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
+      target: climbSpeed
+      type: untyped
+    - _id: Our3VK1J
+      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
+      target: swimSpeed
+      type: untyped
+    - _id: lq0BkSrA
+      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
+      target: burrowSpeed
+      type: untyped
+    - _id: Irr2lXfz
+      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
+      target: flySpeed
       type: untyped
     - _id: us2vzwj3
       formula: '4'
@@ -18,23 +39,47 @@ system:
       formula: '-2'
       target: int
       type: untyped
+    - _id: F7NMXwin
+      formula: '2'
+      target: bonusFeats
+      type: untyped
     - _id: 7et4dqnx
       formula: '4'
       target: skill.ste
       type: racial
   crOffset: '1'
+  creatureSubtypes:
+    - augmented
+  creatureTypes:
+    - undead
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p><p>Change all <strong>racial HD</strong> to
+      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
+      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
+      <strong>Charisma</strong>.</p><p>Determine randomly the creature
+      <strong>Weakness</strong> and add it in the <strong>Changes
+      tab</strong>.</p><p>If the base creature was fly speed, change <strong>Fly
+      Maneuverability</strong> to <strong>Clumsy</strong>.</p><p>Change the
+      given <strong>Slam attack</strong> to deal damage as <strong>one size
+      category larger</strong>.</p><p>Change <strong>Constitution</strong> in
+      the <strong>Attributes tab</strong> and set it to
+      <strong>-</strong>.</p><p>Edit <strong>Bonus feat</strong> on
+      <strong>Changes tab</strong> to grant an extra Improved Natural Attack
+      feat for each extra natural attack.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Many ancient cultures mummify their
-      dead, preserving the bodies of the deceased through lengthy and complex
-      funerary and embalming processes. While the vast majority of these corpses
-      are mummified simply to preserve the bodies in the tombs where they are
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>Many ancient cultures mummify their dead,
+      preserving the bodies of the deceased through lengthy and complex funerary
+      and embalming processes. While the vast majority of these corpses are
+      mummified simply to preserve the bodies in the tombs where they are
       interred, some are mummified with the help of magic to live on after death
       as mummified creatures. A mummified creature appears much as other mummies
       do—a dusty corpse, desiccated and withered, swathed in a funeral shroud of
       linen wrappings adorned with hieroglyphs—but a spark of malign
-      intelligence gleams in its unliving eyes.<p>Mummified creatures differ
+      intelligence gleams in its unliving eyes.</p><p>Mummified creatures differ
       from the standard mummy presented in the Pathfinder RPG Bestiary with
       regard to how and why they are created. Most standard mummies are created
       as simple tomb guardians; they gain abilities such as an aura of despair
@@ -48,151 +93,95 @@ system:
       nonetheless capable of surprising bursts of speed and ferocity. Because of
       its creation process, however, a mummified creature is susceptible to
       energy damage, though determining an individual mummified creature’s
-      vulnerability is not always easy.<p>Many mummified creatures are created
-      to guard the tombs of important figures, but some powerful beings—rulers,
-      high priests, mighty wizards, or even wealthy aristocrats—arrange to be
-      transformed into mummified creatures upon their deaths. Unwilling to give
-      up their lives and knowledge to the whims of fate, these people bind their
-      souls to the dried husks of their dead bodies, trading oblivion for
-      endless centuries of unlife. The truly wealthy sometimes arrange for their
-      most favored spouses, concubines, servants, or guards to be mummified with
-      them, enabling them to hold court in dusty tombs in an undead mockery of
-      their old lives centuries after they perished.<p>To create a mummified
-      creature, a corpse must be prepared through embalming, with its internal
-      organs replaced with dried herbs and flowers and its dead skin preserved
-      through the application of sacred oils. Unlike with standard mummies, a
-      mummified creature’s brain is not removed from its skull after death.
-      Injected with strange chemicals and tattooed with mystical hieroglyphs, a
-      mummified creature’s brain retains the base creature’s mind and abilities,
-      though the process does result in the loss of some mental faculties. Once
-      this process is complete, the body is wrapped in special purified linens
-      marked with hieroglyphs that grant the mummified creature its new
-      abilities (as well as its weakness). Finally, the creator must cast a
-      create greater undead spell to give the mummified creature its
-      unlife.<p>"Mummified creature" is an acquired template that can be added
-      to any living corporeal creature (hereafter referred to as the base
-      creature). A mummified creature uses all of the base creature’s statistics
-      except as noted here.<p><b>CR:</b> Same as the base creature +1.</p>
-
-      <p><b>Alignment:</b> Any evil.</p>
-
-      <p><b>Type:</b> The creature’s type changes to undead (augmented). It
-      retains any other subtypes as well, except for alignment subtypes and
-      subtypes that indicate kind. Do not recalculate class HD, BAB, saves, or
-      skill points.</p>
-
-      <p><b>Senses:</b> A mummified creature gains darkvision 60 feet.</p>
-
-      <p><b>Aura:</b> A mummified creature gains a frightful presence aura with
-      a range of 30 feet and a duration of 1d6 rounds.</p>
-
-      <p><b>Armor Class:</b> Natural armor improves by +4.</p>
-
-      <p><b>Hit Dice:</b> Change all racial Hit Dice to d8s. Class Hit Dice are
-      unaffected. As an undead, a mummified creature uses its Charisma modifier
-      to determine bonus hit points (instead of Constitution).</p>
-
-      <p><b>Defensive Abilities:</b> A mummified creature gains DR 5/— and the
-      defensive abilities granted by the undead type.</p>
-
-      <p><b>Weaknesses:</b> The mummification process leaves a mummified
-      creature vulnerable to a single energy type. Choose or determine randomly
-      from the following list.</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>d10</b></td>
-
-      <td><b>Energy</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1</td>
-
-      <td>Electricity</td>
-
-      </tr>
-
-      <tr>
-
-      <td>2–3</td>
-
-      <td>Acid</td>
-
-      </tr>
-
-      <tr>
-
-      <td>4–7</td>
-
-      <td>Fire</td>
-
-      </tr>
-
-      <tr>
-
-      <td>8–9</td>
-
-      <td>Cold</td>
-
-      </tr>
-
-      <tr>
-
-      <td>10</td>
-
-      <td>Sonic</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <hr>
-
-      <p><br>As a fail-safe in case of rebellion, a mummified creature is subtly
-      marked during the ritual process with a hieroglyph someplace inconspicuous
-      on its body or wrappings that identifies the particular energy type to
-      which it is vulnerable. A successful DC 20 Perception check is needed to
-      find the mark, but a successful DC 25 Linguistics check is still required
-      to decipher the hieroglyph’s meaning.</p>
-
-      <p><b>Speed:</b> Decrease all speeds by 10 feet (to a minimum of 5 feet).
-      If the base creature has a flight speed, its maneuverability changes to
-      clumsy.</p>
-
-      <p><b>Attacks:</b> The mummification process hardens the mummified
-      creature’s bones to a stone-like density, granting the mummified creature
-      a powerful slam attack if the base creature has no other natural attacks.
-      This slam attack deals damage based on the mummified creature’s size
-      (Bestiary 302), treating the creature as if it were one size category
-      larger.</p>
-
-      <p><b>Special Attacks:</b> A mummified creature gains the following
-      special attacks.<p><em>Burst of Vengeance (Su): </em>Despite its slow,
-      lumbering nature, a mummified creature is capable of lurching forward to
-      attack with a short but surprising explosion of speed. Twice per day as a
-      swift action, a mummified creature may act as if affected by a haste spell
-      for 1 round.<p><em>Dust Stroke (Su): </em>A creature killed by a mummified
-      creature’s natural attack or slam attack is disintegrated into a cloud of
-      dust and ash, completely destroying the victim’s body (as
-      disintegrate).<p><b>Abilities:</b> Str +4, Int –2 (minimum 1). As an
-      undead creature, a mummified creature has no Constitution score.</p>
-
-      <p><b>Feats:</b> A mummified creature gains Toughness as a bonus feat, and
-      Improved Natural Attack as a bonus feat for each of the base creature’s
-      natural attacks.</p>
-
-      <p><b>Skills:</b> A mummified creature gains a +4 racial bonus on Stealth
-      checks.</p>
+      vulnerability is not always easy.</p><p>Many mummified creatures are
+      created to guard the tombs of important figures, but some powerful
+      beings—rulers, high priests, mighty wizards, or even wealthy
+      aristocrats—arrange to be transformed into mummified creatures upon their
+      deaths. Unwilling to give up their lives and knowledge to the whims of
+      fate, these people bind their souls to the dried husks of their dead
+      bodies, trading oblivion for endless centuries of unlife. The truly
+      wealthy sometimes arrange for their most favored spouses, concubines,
+      servants, or guards to be mummified with them, enabling them to hold court
+      in dusty tombs in an undead mockery of their old lives centuries after
+      they perished.</p><p>To create a mummified creature, a corpse must be
+      prepared through embalming, with its internal organs replaced with dried
+      herbs and flowers and its dead skin preserved through the application of
+      sacred oils. Unlike with standard mummies, a mummified creature’s brain is
+      not removed from its skull after death. Injected with strange chemicals
+      and tattooed with mystical hieroglyphs, a mummified creature’s brain
+      retains the base creature’s mind and abilities, though the process does
+      result in the loss of some mental faculties. Once this process is
+      complete, the body is wrapped in special purified linens marked with
+      hieroglyphs that grant the mummified creature its new abilities (as well
+      as its weakness). Finally, the creator must cast a create greater undead
+      spell to give the mummified creature its unlife.</p><p>"Mummified
+      creature" is an acquired template that can be added to any living
+      corporeal creature (hereafter referred to as the base creature). A
+      mummified creature uses all of the base creature’s statistics except as
+      noted here.</p><p><strong>CR:</strong> Same as the base creature
+      +1.</p><p><strong>Alignment:</strong> Any
+      evil.</p><p><strong>Type:</strong> The creature’s type changes to undead
+      (augmented). It retains any other subtypes as well, except for alignment
+      subtypes and subtypes that indicate kind. Do not recalculate class HD,
+      BAB, saves, or skill points.</p><p><strong>Senses:</strong> A mummified
+      creature gains darkvision 60 feet.</p><p><strong>Aura:</strong> A
+      mummified creature gains a frightful presence aura with a range of 30 feet
+      and a duration of 1d6 rounds.</p><p><strong>Armor Class:</strong> Natural
+      armor improves by +4.</p><p><strong>Hit Dice:</strong> Change all racial
+      Hit Dice to d8s. Class Hit Dice are unaffected. As an undead, a mummified
+      creature uses its Charisma modifier to determine bonus hit points (instead
+      of Constitution).</p><p><strong>Defensive Abilities:</strong> A mummified
+      creature gains DR 5/— and the defensive abilities granted by the undead
+      type.</p><p><strong>Weaknesses:</strong> The mummification process leaves
+      a mummified creature vulnerable to a single energy type. Choose or
+      determine randomly from the following list.</p><hr
+      /><table><tbody><tr><td><p><strong>[[/r
+      d10]]</strong></p></td><td><p><strong>Energy</strong></p></td></tr><tr><td><p>1</p></td><td><p>Electricity</p></td></tr><tr><td><p>2–3</p></td><td><p>Acid</p></td></tr><tr><td><p>4–7</p></td><td><p>Fire</p></td></tr><tr><td><p>8–9</p></td><td><p>Cold</p></td></tr><tr><td><p>10</p></td><td><p>Sonic</p></td></tr></tbody></table><hr
+      /><p><br />As a fail-safe in case of rebellion, a mummified creature is
+      subtly marked during the ritual process with a hieroglyph someplace
+      inconspicuous on its body or wrappings that identifies the particular
+      energy type to which it is vulnerable. A successful @Skill[per;dc=20]
+      check is needed to find the mark, but a successful @Skill[lin;dc=25] check
+      is still required to decipher the hieroglyph’s
+      meaning.</p><p><strong>Speed:</strong> Decrease all speeds by 10 feet (to
+      a minimum of 5 feet). If the base creature has a flight speed, its
+      maneuverability changes to clumsy.</p><p><strong>Attacks:</strong> The
+      mummification process hardens the mummified creature’s bones to a
+      stone-like density, granting the mummified creature a powerful slam attack
+      if the base creature has no other natural attacks. This slam attack deals
+      damage based on the mummified creature’s size (Bestiary 302), treating the
+      creature as if it were one size category larger.</p><p><strong>Special
+      Attacks:</strong> A mummified creature gains the following special
+      attacks.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.CEsXikv4dxo03vFK
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ZnmqBjh69PUHd8Uf
+      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Str +4,
+      Int –2 (minimum 1). As an undead creature, a mummified creature has no
+      Constitution score.</p><p><strong>Feats:</strong> A mummified creature
+      gains Toughness as a bonus feat, and Improved Natural Attack as a bonus
+      feat for each of the base creature’s natural
+      attacks.</p><p><strong>Skills:</strong> A mummified creature gains a +4
+      racial bonus on Stealth checks.</p>
+  dr:
+    custom:
+      - amount: 0
+        operator: true
+        types:
+          - ''
+    value:
+      - amount: 5
+        operator: true
+        types: []
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.tbYOVRDBl2uywz2o
+      - uuid: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
+      - uuid: Compendium.pf1.template-abilities.Item.CEsXikv4dxo03vFK
+      - uuid: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
+      - uuid: Compendium.pf1.feats.Item.8viuSwNbDvZZaiak
+  sources:
+    - id: PZO1127
+      pages: '197'
   subType: template
 type: feat

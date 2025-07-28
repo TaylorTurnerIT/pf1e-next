@@ -1,0 +1,36 @@
+_id: N4KxLX1cqoQvSflU
+_key: '!items!N4KxLX1cqoQvSflU'
+_stats:
+  coreVersion: '13.345'
+folder: 40kHt30oMgKQGdSH
+img: icons/magic/nature/plant-undersea-seaweed-glow-green.webp
+name: Create Spawn
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>A creature killed by Constitution damage from a fungal creature's
+      poison spore cloud transforms into a fungal spawn over a period of 24
+      hours. A @UUID[Compendium.pf1.spells.Item.tvhm9lzgnjlcucsn] spell halves
+      the transformation time, and a
+      @UUID[Compendium.pf1.spells.Item.pasrd8rsy38vmaw6] spell doubles it. A
+      @UUID[Compendium.pf1.spells.Item.gq7np9mwtfd500zg] spell destroys the
+      fungal spores and prevents the corpse’s transformation, but spells that
+      remove disease are ineffective against the growing spores. Once a creature
+      fully transforms into a fungal spawn, the corpse from which it grew is
+      destroyed.</p><p>A fungal spawn gains the
+      @UUID[Compendium.pf1.monster-templates.Item.JwUAifKIprk1G8mO] template,
+      but it loses all class levels and memories of the base creature from which
+      it was spawned. If the base creature has 1 or fewer racial Hit Dice and
+      normally has class levels, use a 1st-level
+      @UUID[Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB] version of it as the
+      base creature. The fungal spawn awakens as a free-willed being that knows
+      all it needs to know (including language) in order to use its abilities
+      and survive. Although it bears no allegiance to the fungal creature that
+      created it, the new fungal creature immediately recognizes other fungal
+      creatures as its own kind.</p>
+  sources:
+    - id: PZO1127
+      pages: '117'
+  subType: misc
+type: feat

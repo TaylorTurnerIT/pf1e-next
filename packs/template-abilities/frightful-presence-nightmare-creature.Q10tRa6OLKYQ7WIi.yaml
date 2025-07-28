@@ -1,0 +1,24 @@
+_id: Q10tRa6OLKYQ7WIi
+_key: '!items!Q10tRa6OLKYQ7WIi'
+_stats:
+  coreVersion: '13.346'
+folder: HECQuivlpxANEZ8b
+img: icons/magic/death/skull-energy-light-purple.webp
+name: Frightful Presence (Nightmare Creature)
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>This ability activates when the nightmare creature charges, attacks
+      during a surprise round, or succeeds at a @Skill[int;dc=15] or
+      @Skill[prf;info] check. Its
+      @UUID[Compendium.pf1.monster-abilities.Item.tbYOVRDBl2uywz2o] has a range
+      of 30 feet.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.tbYOVRDBl2uywz2o
+  sources:
+    - id: PZO1127
+      pages: '205'
+  subType: misc
+type: feat

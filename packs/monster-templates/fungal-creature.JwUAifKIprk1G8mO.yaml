@@ -1,0 +1,152 @@
+_id: JwUAifKIprk1G8mO
+_key: '!items!JwUAifKIprk1G8mO'
+_stats:
+  coreVersion: '13.345'
+img: systems/pf1/icons/skills/violet_07.jpg
+name: Fungal Creature
+system:
+  changes:
+    - _id: 0Ic0k8zz
+      formula: '2'
+      target: nac
+      type: untyped
+    - _id: RVEiehnm
+      formula: >-
+        if(@attributes.speed.land.total, max(5, @attributes.speed.land.total -
+        10))
+      operator: set
+      target: landSpeed
+      type: untyped
+    - _id: iDoTjTn9
+      formula: >-
+        if(@attributes.speed.climb.total, max(5, @attributes.speed.climb.total -
+        10))
+      operator: set
+      target: climbSpeed
+      type: untyped
+    - _id: 5Zd13PoE
+      formula: >-
+        if(@attributes.speed.swim.total, max(5, @attributes.speed.swim.total -
+        10))
+      operator: set
+      target: swimSpeed
+      type: untyped
+    - _id: PlUfpKQR
+      formula: >-
+        if(@attributes.speed.burrow.total, max(5, @attributes.speed.burrow.total
+        - 10))
+      operator: set
+      target: burrowSpeed
+      type: untyped
+    - _id: haUr2t7v
+      formula: >-
+        if(@attributes.speed.fly.total, max(5, @attributes.speed.fly.total -
+        10))
+      operator: set
+      target: flySpeed
+      type: untyped
+    - _id: T46knx8l
+      formula: '4'
+      target: str
+      type: untyped
+    - _id: 28z2Zxbd
+      formula: max(1, @abilities.dex.total - 2)
+      operator: set
+      target: dex
+      type: untyped
+    - _id: RhpIq4PO
+      formula: '4'
+      target: con
+      type: untyped
+  ci:
+    - disease
+  crOffset: '1'
+  creatureSubtypes:
+    - augmented
+  creatureTypes:
+    - plant
+  description:
+    instructions: >-
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>If
+      the creature has no other <strong>Natural Attack</strong> add a
+      <strong>Slam</strong> attack.</p><p>Add <strong>immunities</strong> in the
+      sheet <strong>Details tab</strong>.</p>
+    value: >-
+      <p><strong>Acquired/Inherited Template</strong>
+      Inherited</p><p><strong>Simple Template</strong> No</p><p><strong>Usable
+      with Summons</strong> No</p><p>A fungal creature is an animate plant with
+      the appearance of a living creature. It grows from spores implanted in the
+      dead body of a host creature, and takes on the host creature’s basic form
+      and many of that creature’s abilities. It retains none of the memories of
+      the creature it grew from, yet it instinctively knows how to use the
+      abilities it inherited from its host. How exactly this is possible is a
+      question that continues to befuddle scholars. The leading theory is that
+      the spores’ precise modeling of their host succeeds in capturing some of
+      the creature’s physiology—essentially copying its mind—but that for some
+      reason the departure of the creature’s spirit or soul upon death prevents
+      the spores from copying the memories as well.</p><p>Fungal creatures are
+      often content to sit in quiet contemplation, absorbing the nutrients they
+      require from the life-giving earth. But when faced with living creatures,
+      the overwhelming biological need to reproduce takes over, and the fungal
+      creatures try to seed their spores into new hosts to spawn the next
+      generation of fungal creatures.</p><p>Fungal creatures have the general
+      appearance of the base creatures from which they spawned, but their skin
+      is pale fungus rather than flesh and blood. Mushroom caps and shelf fungi
+      sprout from a fungal creature’s body, along with fungal gills to deliver
+      the fungal creature’s spores. As with many types of fungi, a fungal
+      creature’s flesh is poisonous, and any creature that ingests any part of a
+      fungal creature’s body risks infection by its spores (as described in the
+      create spawn ability and fungal spores poison on the facing
+      page).</p><p>The fungal nymph presented here is built using the nymph from
+      the Pathfinder RPG Bestiary. See page 217 of the Bestiary for rules on
+      this creature’s blinding beauty, inspiration, spells, stunning glance,
+      unearthly grace, and wild empathy abilities.</p><p>“Fungal creature” is an
+      inherited template that can be added to any corporeal, living creature
+      susceptible to Constitution damage (referred to hereafter as the base
+      creature). A fungal creature uses all the base creature’s statistics and
+      special abilities except as noted here.</p><p><strong>CR</strong>: Same as
+      the base creature +1.</p><p><strong>Type</strong>: The creature’s type
+      changes to plant (augmented). Do not recalculate base class Hit Dice, BAB,
+      saves, or skill points.</p><p><strong>Senses</strong>: A fungal creature
+      gains darkvision 60 feet.</p><p><strong>Armor Class</strong>: The fungal
+      growths that appear on a fungal creature’s body increase the base
+      creature’s natural armor bonus by 2.</p><p><strong>Hit Dice</strong>:
+      Change all racial Hit Dice to d8s. Class Hit Dice are
+      unaffected.</p><p><strong>Defensive Abilities</strong>: A fungal creature
+      gains immunity to disease in addition to all of the standard plant
+      traits.</p><p><strong>Speed</strong>: Each of a fungal creature’s speeds
+      decreases by 10 feet from those of the base creature (minimum 5
+      feet).</p><p><strong>Attacks</strong>: A fungal creature retains all the
+      natural weapons, manufactured weapon attacks, and weapon proficiencies of
+      the base creature. If the base creature has no other natural attacks, the
+      fungal creature gains a slam attack that deals damage based on the fungal
+      creature’s size.</p><p><strong>Special Attacks</strong>: A fungal creature
+      gains the
+      following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.N4KxLX1cqoQvSflU
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.bf3EBXbwhT85Qq16
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Qro9B56QDRTww4or
+      captionPosition=start]</p></li></ul><p><strong>Special Qualities</strong>:
+      A fungal creature gains the
+      following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ACL0mkNk1NsiIYah
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.bArhYgudJyN9HB0S
+      captionPosition=start]</p></li></ul><p><strong>Abilities</strong>: Str +4,
+      Dex –2 (minimum 1), Con +4.</p><p><strong>Languages</strong>: If a fungal
+      creature is able to speak, it gains the ability to speak Sylvan in
+      addition to any other languages the base creature knows.</p>
+  inherited: true
+  languages:
+    - sylvan
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.ra81MI6i0wltb32x
+      - uuid: Compendium.pf1.template-abilities.Item.N4KxLX1cqoQvSflU
+      - uuid: Compendium.pf1.template-abilities.Item.bf3EBXbwhT85Qq16
+      - uuid: Compendium.pf1.template-abilities.Item.Qro9B56QDRTww4or
+      - uuid: Compendium.pf1.template-abilities.Item.ACL0mkNk1NsiIYah
+      - uuid: Compendium.pf1.template-abilities.Item.bArhYgudJyN9HB0S
+  sources:
+    - id: PZO1127
+      pages: 116-117
+  subType: template
+type: feat
