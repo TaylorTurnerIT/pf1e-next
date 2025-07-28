@@ -8,8 +8,19 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class AbstractDocumentSelector extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * The currently selected document ID
+   *
+   * @type {string}
    */
-  selected;
+  #selected;
+  get selected() {
+    return this.#selected;
+  }
+
+  /** @type {Map<string, foundry.abstract.Document>} */
+  #map;
+
+  #promise;
+  #resolve;
 
   static DEFAULT_OPTIONS = {
     tag: "form",
@@ -29,13 +40,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
       width: 350,
     },
     sheetConfig: false,
-    search: {
-      delay: 250,
-      value: "",
-      event: null,
-      compositioning: false,
-      effectiveSearch: "",
-    },
     empty: "",
   };
 
@@ -49,6 +53,13 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     },
   };
 
+  /** @type {foundry.applications.ux.SearchFilter} */
+  #searchFilter = new foundry.applications.ux.SearchFilter({
+    callback: this.#onSearchFilter.bind(this),
+    contentSelector: ".document-section-wrapper",
+    inputSelector: ".document-list-search input[type='search']",
+  });
+
   constructor({ selected, ...options }) {
     if (options?.title) {
       foundry.utils.logCompatibilityWarning("AbstractDocumentSelector options title property is deprecated", {
@@ -61,7 +72,20 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
     }
 
     super(options);
-    this.selected = selected || "";
+
+    const { resolve, promise } = Promise.withResolvers();
+    this.#promise = promise;
+    this.#resolve = resolve;
+    this.#selected = selected || "";
+  }
+
+  get promise() {
+    return this.#promise;
+  }
+
+  /** @type {foundry.abstract.Document[]} */
+  get documents() {
+    return this.options.documents ?? [];
   }
 
   /* -------------------------------------------- */
@@ -71,6 +95,13 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    * @internal
    */
   async _prepareContext() {
+    if (!this.#map) {
+      this.#map = new Map();
+      for (const doc of this.documents) {
+        this.#map.set(doc.id, doc);
+      }
+    }
+
     const sections = await this._getSections();
 
     for (let i = 0; i < sections.length; i++) {
@@ -83,14 +114,14 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
       }
 
       if (!this.options.empty) {
-        this.selected ||= section.documents[0]?.id;
+        this.#selected ||= section.documents[0]?.id;
       }
     }
 
     return {
       document: this.document,
-      selected: this.selected,
-      searchTerm: this.options.search.value,
+      selected: this.#selected,
+      searchTerm: this.#searchFilter.value,
       showSectionHeaders: sections.length > 1,
       sections,
       empty: {
@@ -117,71 +148,33 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
   _onRender(context, options) {
     super._onRender(context, options);
 
-    const searchInput = this.element.querySelector("input[type='search']");
-    searchInput.addEventListener("input", this._onSearch.bind(this));
-    searchInput.addEventListener("change", this._onSearch.bind(this));
-    searchInput.addEventListener("compositionstart", this._onSearchComposition.bind(this));
-    searchInput.addEventListener("compositionend", this._onSearchComposition.bind(this));
+    this.#searchFilter.bind(this.element);
   }
 
   /* -------------------------------------------- */
 
-  /**
-   * Handle the beginning of a search composition event
-   *
-   * @param event
-   * @private
-   */
-  _onSearchComposition(event) {
-    this.options.search.compositioning = event.type === "compositionstart";
-  }
+  #onSearchFilter(event, query, rgx, content) {
+    const empty = !query?.length;
 
-  /* -------------------------------------------- */
+    for (const section of content.querySelectorAll(":scope > .documents-section")) {
+      const list = section.querySelector(":scope > .document-list");
 
-  /**
-   * Handle search input events
-   *
-   * @param event
-   * @private
-   */
-  _onSearch(event) {
-    event.preventDefault();
-    event.stopPropagation();
+      let hasVisible = false; // Has visible content, can't handle on CSS side
+      for (const el of list.querySelectorAll(".document")) {
+        if (empty) {
+          el.hidden = false;
+        } else {
+          const doc = this.#map.get(el.dataset.documentId);
+          if (!doc) continue;
 
-    // Accept input only while not compositioning
+          el.hidden = !rgx.test(doc.name);
+        }
+        hasVisible ||= !el.hidden;
+      }
 
-    const searchTerm = event.target.value;
-    const changed = this.options.search.value !== searchTerm;
-
-    if (this.options.search.compositioning || changed) clearTimeout(this.options.search.event); // reset
-    if (this.options.search.compositioning) return;
-
-    //if (unchanged) return; // nothing changed
-    this.options.search.value = searchTerm;
-
-    if (event.type === "input") {
-      // Delay search
-      if (changed)
-        this.options.search.event = setTimeout(() => this._searchFilterCommit(event), this.options.search.delay);
-    } else {
-      this._searchFilterCommit(event);
+      if (empty) section.hidden = false;
+      if (!hasVisible) section.hidden = true;
     }
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Kick off search
-   *
-   * @private
-   */
-  _searchFilterCommit() {
-    const searchTerm = this.options.search.value.toLowerCase();
-
-    // Skip if the search term is the same as the last one
-    if (this.options.search.effectiveSearch === searchTerm) return;
-    this.options.search.effectiveSearch = searchTerm;
-    this.render(true);
   }
 
   /* -------------------------------------------- */
@@ -209,26 +202,25 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    * @private
    */
   static _onSubmit(_event, _form, { object: formData }) {
-    this.selected = formData.selected;
-    this._resolveResult();
-    this.close();
-  }
+    this.#selected = formData.selected;
 
-  /**
-   * Handle promise resolution.
-   *
-   * @abstract
-   * @protected
-   */
-  _resolveResult() {
-    this.resolve?.(this.selected || null);
+    // Resolve promise
+    let result = this.selected || "";
+
+    if (result && this.options.document) {
+      result = this.#map.get(result) || false;
+    }
+
+    this.#resolve(result);
+
+    this.close();
   }
 
   _onClose(options) {
     super._onClose(options);
 
     // Ensure promise is resolved.
-    this.resolve?.(null);
+    this.#resolve(null);
   }
 
   /* -------------------------------------------- */
@@ -237,14 +229,12 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(Applica
    * Render selector and wait for it to resolve.
    *
    * @param {object} options - Options
-   * @returns {Promise<foundry.abstract.Document|null>} - Document ID or null if cancelled.
+   * @returns {Promise<foundry.abstract.Document|string|null|false>} - Document or string for selected item, null if cancelled, or false or empty string if none were selected.
    */
   static wait(options) {
-    return new Promise((resolve) => {
-      const app = new this(options);
-      app.resolve = resolve;
-      app.render({ force: true });
-    });
+    const app = new this(options);
+    app.render({ force: true });
+    return app.promise;
   }
 }
 

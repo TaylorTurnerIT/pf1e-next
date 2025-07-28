@@ -2,6 +2,8 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
 
 /**
  * A specialized form application for selecting an Item from a list of available choices
+ *
+ * Used for example with ammo selector.
  */
 export class ItemSelector extends AbstractDocumentSelector {
   static DEFAULT_OPTIONS = {
@@ -23,16 +25,17 @@ export class ItemSelector extends AbstractDocumentSelector {
     return options;
   }
 
+  /** @type {Item[]} */
+  get documents() {
+    return this.options.items;
+  }
+
   /* -------------------------------------------- */
 
   async _getSections() {
     let itemList = this.options.filterFunc
       ? this.options.items.filter(this.options.filterFunc)
       : [...this.options.items];
-
-    if (this.options.search.value) {
-      itemList = itemList.filter((item) => item.name.toLowerCase().includes(this.options.search.value.toLowerCase()));
-    }
 
     itemList.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -58,16 +61,5 @@ export class ItemSelector extends AbstractDocumentSelector {
         documents: itemList,
       },
     ];
-  }
-
-  /** @inheritDoc */
-  _resolveResult() {
-    let result = this.selected;
-
-    if (this.selected && this.options.document) {
-      result = this.options.items.find((i) => i.id === result);
-    }
-
-    this.resolve?.(result || null);
   }
 }

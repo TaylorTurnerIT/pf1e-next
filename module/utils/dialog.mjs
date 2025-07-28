@@ -21,7 +21,7 @@ export async function getActor(options) {
  * This is simplified interface to {@link pf1.applications.ItemSelector}
  *
  * @param {GetItemOptions} options - Options
- * @returns {Promise<Item|string|null>} - Chosen item or null.
+ * @returns {Promise<Item|string|null|false>} - Chosen item, null if cancelled, or false if none option was used.
  */
 export async function getItem(options = {}) {
   options.document ??= true;

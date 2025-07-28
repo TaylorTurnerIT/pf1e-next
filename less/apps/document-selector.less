@@ -15,11 +15,13 @@
       overflow: auto;
       list-style: none;
 
-      .documents-section-label {
-        margin: 1rem 0 0.5rem;
+      .documents-section {
+        > h3 {
+          margin: 1rem 0 0.5rem;
+        }
       }
 
-      .document-sections-list {
+      .document-list {
         list-style: none;
         padding: unset;
         display: flex;
@@ -27,7 +29,7 @@
         margin: unset;
         gap: 0.25rem;
 
-        .document-item {
+        .document {
           padding: 0.5rem;
           margin: unset;
           border: var(--pf1-v2-border-width) solid transparent;

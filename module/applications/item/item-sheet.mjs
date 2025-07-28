@@ -2675,9 +2675,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     };
 
     const item = await pf1.utils.dialog.getItem(options);
-    if (!item) return;
+    if (item === null) return;
 
-    this.item.update({ [name]: item.id });
+    this.item.update({ [name]: item?.id ?? null });
   }
 
   /**

@@ -1,0 +1,5 @@
+{
+  "message": "Default ammo selection did not react to None being chosen.",
+  "type": "Bug Fixes",
+  "issue": "4341"
+}
