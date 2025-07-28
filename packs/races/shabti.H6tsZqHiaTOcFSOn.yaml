@@ -1,7 +1,7 @@
 _id: H6tsZqHiaTOcFSOn
 _key: '!items!H6tsZqHiaTOcFSOn'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/light_07.jpg
 name: Shabti
@@ -16,16 +16,16 @@ system:
       target: cha
       type: racial
   classSkills:
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
   creatureSubtypes:
     - native
   creatureTypes:

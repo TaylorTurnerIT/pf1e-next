@@ -1,7 +1,7 @@
 _id: 4i8qiF2QnGnPOyKC
 _key: '!items!4i8qiF2QnGnPOyKC'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/creature-types/dragon.png
 name: Wyvaran
@@ -20,7 +20,7 @@ system:
       target: wis
       type: racial
   classSkills:
-    fly: true
+    - fly
   creatureTypes:
     - dragon
   description:

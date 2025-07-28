@@ -1,7 +1,7 @@
 _id: Gy4jOckBEwMjByga
 _key: '!items!Gy4jOckBEwMjByga'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/human-single-blue.webp
 name: Gillman
@@ -20,7 +20,7 @@ system:
       target: wis
       type: racial
   classSkills:
-    swm: true
+    - swm
   contextNotes:
     - target: allSavingThrows
       text: |-

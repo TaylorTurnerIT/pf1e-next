@@ -1,7 +1,7 @@
 _id: Lt4ZP5GCinGvTfnF
 _key: '!items!Lt4ZP5GCinGvTfnF'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/ice_14.jpg
 name: Grindylow
@@ -32,7 +32,7 @@ system:
       target: skill.ste
       type: racial
   classSkills:
-    swm: true
+    - swm
   creatureSubtypes:
     - aquatic
   creatureTypes:

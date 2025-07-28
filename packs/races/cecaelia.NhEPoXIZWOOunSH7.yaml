@@ -1,7 +1,7 @@
 _id: NhEPoXIZWOOunSH7
 _key: '!items!NhEPoXIZWOOunSH7'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/biological/tentacle-purple-white.webp
 name: Cecaelia
@@ -24,7 +24,7 @@ system:
       target: nac
       type: base
   classSkills:
-    swm: true
+    - swm
   creatureSubtypes:
     - aquatic
   creatureTypes:

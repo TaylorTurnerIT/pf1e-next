@@ -1,7 +1,7 @@
 _id: 2mWMyKiPWk6Y8cNx
 _key: '!items!2mWMyKiPWk6Y8cNx'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: icons/equipment/head/mask-wooden-feathered-blue.webp
 name: Ghoran
@@ -28,16 +28,16 @@ system:
       target: skill.esc
       type: untyped
   classSkills:
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
   creatureTypes:
     - plant
   description:

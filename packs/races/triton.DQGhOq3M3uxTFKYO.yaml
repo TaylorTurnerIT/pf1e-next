@@ -1,7 +1,7 @@
 _id: DQGhOq3M3uxTFKYO
 _key: '!items!DQGhOq3M3uxTFKYO'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/items/weapons/trident.PNG
 name: Triton
@@ -24,7 +24,7 @@ system:
       target: nac
       type: base
   classSkills:
-    swm: true
+    - swm
   creatureSubtypes:
     - water
   creatureTypes:

@@ -1,7 +1,7 @@
 _id: TpfcHDjKatQL3XBl
 _key: '!items!TpfcHDjKatQL3XBl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/undine.png
 name: Naiad
@@ -28,7 +28,7 @@ system:
       target: skill.kna
       type: racial
   classSkills:
-    swm: true
+    - swm
   creatureSubtypes:
     - water
   creatureTypes:

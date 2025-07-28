@@ -1,7 +1,7 @@
 _id: VYbsatEW3DFCLWtD
 _key: '!items!VYbsatEW3DFCLWtD'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/orc.png
 name: Kasatha
@@ -20,8 +20,8 @@ system:
       target: ac
       type: dodge
   classSkills:
-    per: true
-    ste: true
+    - per
+    - ste
   creatureSubtypes:
     - kasatha
   creatureTypes:

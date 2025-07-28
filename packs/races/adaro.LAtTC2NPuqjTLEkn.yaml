@@ -1,7 +1,7 @@
 _id: LAtTC2NPuqjTLEkn
 _key: '!items!LAtTC2NPuqjTLEkn'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/creature-types/abberation.png
 name: Adaro
@@ -28,7 +28,7 @@ system:
       target: nac
       type: base
   classSkills:
-    swm: true
+    - swm
   creatureSubtypes:
     - aquatic
   creatureTypes:
