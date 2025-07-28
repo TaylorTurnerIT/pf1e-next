@@ -554,6 +554,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
           sanitizePackEntry(page, "JournalEntryPage", { childDocument: true, parent: entry });
         }
       }
+      if (!entry.categories?.length) delete entry.categories;
       break;
     }
     case "JournalEntryPage": {
@@ -562,6 +563,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (entry.src === null) delete entry.src;
       if (!entry.text?.markdown) delete entry.text?.markdown;
       if (!entry.text?.content) delete entry.text?.content;
+      if (!entry.category) delete entry.category;
 
       delete entry.video; // System doesn't include video
       break;
