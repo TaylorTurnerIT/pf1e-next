@@ -1,7 +1,7 @@
 _id: lqzmLsAwXh7k2iPt
 _key: '!tables!lqzmLsAwXh7k2iPt'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: >-
   <p><b>Source</b>: @Source[PZO9280;pages=193]</p><p>Optional table for
   @UUID[Compendium.pf1.spells.Item.3w1ozzzf8hk0gdzm]{reincarnate} spell without
@@ -15,100 +15,118 @@ replacement: true
 results:
   - _id: rVuAa7sM290G4Sh2
     _key: '!tables.results!lqzmLsAwXh7k2iPt.rVuAa7sM290G4Sh2'
-    documentCollection: pf1.races
-    documentId: nEltI9y37rKJTeWo
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.nEltI9y37rKJTeWo
     img: systems/pf1/icons/races/dwarf.png
+    name: Dwarf
     range:
       - 1
       - 12
-    text: Dwarf
-    type: pack
+    type: document
     weight: 1
   - _id: jWMc9xsZ9tHCE9D0
     _key: '!tables.results!lqzmLsAwXh7k2iPt.jWMc9xsZ9tHCE9D0'
-    documentCollection: pf1.races
-    documentId: NgIhxRI0axrf3fcO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
     img: systems/pf1/icons/races/elf.png
+    name: Elf
     range:
       - 13
       - 24
-    text: Elf
-    type: pack
+    type: document
     weight: 1
   - _id: MxBfJDjUPX7aOkaI
     _key: '!tables.results!lqzmLsAwXh7k2iPt.MxBfJDjUPX7aOkaI'
-    documentCollection: pf1.races
-    documentId: efwHEwjvL9Z94MJI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
     img: systems/pf1/icons/races/gnome.png
+    name: Gnome
     range:
       - 25
       - 36
-    text: Gnome
-    type: pack
+    type: document
     weight: 1
   - _id: CCip0tYwHA6RMcrY
     _key: '!tables.results!lqzmLsAwXh7k2iPt.CCip0tYwHA6RMcrY'
-    documentCollection: pf1.races
-    documentId: cCepRrfH5SalFfT4
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.cCepRrfH5SalFfT4
     img: systems/pf1/icons/races/half-elf.png
+    name: Half-Elf
     range:
       - 37
       - 48
-    text: Half-Elf
-    type: pack
+    type: document
     weight: 1
   - _id: lTnqt7x1SXeXHTc9
     _key: '!tables.results!lqzmLsAwXh7k2iPt.lTnqt7x1SXeXHTc9'
-    documentCollection: pf1.races
-    documentId: dCAXgdA6Db1Z3ccz
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.dCAXgdA6Db1Z3ccz
     img: systems/pf1/icons/races/half-orc.png
+    name: Half-Orc
     range:
       - 49
       - 60
-    text: Half-Orc
-    type: pack
+    type: document
     weight: 1
   - _id: RH5qqVReUNGMHazs
     _key: '!tables.results!lqzmLsAwXh7k2iPt.RH5qqVReUNGMHazs'
-    documentCollection: pf1.races
-    documentId: Hf31mrYb3uucNyLO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.Hf31mrYb3uucNyLO
     img: systems/pf1/icons/races/halfling.png
+    name: Halfling
     range:
       - 61
       - 72
-    text: Halfling
-    type: pack
+    type: document
     weight: 1
   - _id: pIS0hhpfbkZ5xzO8
     _key: '!tables.results!lqzmLsAwXh7k2iPt.pIS0hhpfbkZ5xzO8'
-    documentCollection: pf1.races
-    documentId: e6IaBxKgMxy1yKlr
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
     img: systems/pf1/icons/races/human.jpg
+    name: Human
     range:
       - 73
       - 89
-    text: Human
-    type: pack
+    type: document
     weight: 1
   - _id: TybNftxZ1ORIorBO
     _key: '!tables.results!lqzmLsAwXh7k2iPt.TybNftxZ1ORIorBO'
-    documentCollection: pf1.roll-tables
-    documentId: 2Owc2EPYCdet4iOv
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.roll-tables.RollTable.2Owc2EPYCdet4iOv
     img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
+    name: Other Incarnations (ISR)
     range:
       - 90
       - 99
-    text: Other Incarnations (ISR)
-    type: pack
+    type: document
     weight: 1
   - _id: Tlxc0w2SwSIEbwdS
     _key: '!tables.results!lqzmLsAwXh7k2iPt.Tlxc0w2SwSIEbwdS'
-    documentCollection: RollTable
+    _stats:
+      coreVersion: '13.346'
+    description: GM’s choice
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 100
       - 100
-    text: GM’s choice
     type: text
     weight: 1
 sort: 0

@@ -1,7 +1,7 @@
 _id: sjDiypG4nEZ5fM1H
 _key: '!tables!sjDiypG4nEZ5fM1H'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: >-
   <p><strong>Source</strong>: GameMastery Guide pg. 250</p><p>When a creature
   goes insane, roll on the following table to determine what form of insanity
@@ -14,56 +14,74 @@ replacement: true
 results:
   - _id: HNK4ydpLtuNeZsSq
     _key: '!tables.results!sjDiypG4nEZ5fM1H.HNK4ydpLtuNeZsSq'
+    _stats:
+      coreVersion: '13.346'
+    description: Amnesia
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 11
-    text: Amnesia
     type: text
     weight: 11
   - _id: md07wyIwOj72a3MW
     _key: '!tables.results!sjDiypG4nEZ5fM1H.md07wyIwOj72a3MW'
+    _stats:
+      coreVersion: '13.346'
+    description: Mania/Phobia
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 48
-    text: Mania/Phobia
     type: text
     weight: 37
   - _id: YZuddhbWxQRDAZuP
     _key: '!tables.results!sjDiypG4nEZ5fM1H.YZuddhbWxQRDAZuP'
+    _stats:
+      coreVersion: '13.346'
+    description: Multiple Personality Disorder
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 49
       - 68
-    text: Multiple Personality Disorder
     type: text
     weight: 20
   - _id: ej1UAKWHwjrzT3o8
     _key: '!tables.results!sjDiypG4nEZ5fM1H.ej1UAKWHwjrzT3o8'
+    _stats:
+      coreVersion: '13.346'
+    description: Paranoia
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 78
-    text: Paranoia
     type: text
     weight: 10
   - _id: nRQSvthbLsA0EiKF
     _key: '!tables.results!sjDiypG4nEZ5fM1H.nRQSvthbLsA0EiKF'
+    _stats:
+      coreVersion: '13.346'
+    description: Psychosis
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 84
-    text: Psychosis
     type: text
     weight: 6
   - _id: 8nvSuQdsh7DeHDkq
     _key: '!tables.results!sjDiypG4nEZ5fM1H.8nvSuQdsh7DeHDkq'
+    _stats:
+      coreVersion: '13.346'
+    description: Schizophrenia
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 100
-    text: Schizophrenia
     type: text
     weight: 16
 sort: 0

@@ -1,7 +1,7 @@
 _id: 2Owc2EPYCdet4iOv
 _key: '!tables!2Owc2EPYCdet4iOv'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: >-
   <p><strong>Source</strong>: @Source[PZO9280;pages=193]</p><p>Subtable used by
   the @UUID[Compendium.pf1.roll-tables.RollTable.lqzmLsAwXh7k2iPt]{Core
@@ -15,386 +15,456 @@ replacement: true
 results:
   - _id: NhUbhEOa4fY6FC6z
     _key: '!tables.results!2Owc2EPYCdet4iOv.NhUbhEOa4fY6FC6z'
-    documentCollection: pf1.races
-    documentId: FHY3oIk5zSOFncJH
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.FHY3oIk5zSOFncJH
     img: systems/pf1/icons/races/aasimar.png
+    name: Aasimar
     range:
       - 1
       - 5
-    text: Aasimar
-    type: pack
+    type: document
     weight: 1
   - _id: 2FR0UzsgwHrO6tE5
     _key: '!tables.results!2Owc2EPYCdet4iOv.2FR0UzsgwHrO6tE5'
-    documentCollection: pf1.races
-    documentId: E6bHjOMkRatMQwbR
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.E6bHjOMkRatMQwbR
     img: icons/equipment/neck/necklace-shells-blue.webp
+    name: Aquatic Elf
     range:
       - 6
       - 7
-    text: Aquatic Elf
-    type: pack
+    type: document
     weight: 1
   - _id: YH4q2ENzcBkTPatG
     _key: '!tables.results!2Owc2EPYCdet4iOv.YH4q2ENzcBkTPatG'
-    documentCollection: pf1.races
-    documentId: VE4d35yiptv2eyxm
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.VE4d35yiptv2eyxm
     img: systems/pf1/icons/races/catfolk.png
+    name: Catfolk
     range:
       - 8
       - 9
-    text: Catfolk
-    type: pack
+    type: document
     weight: 1
   - _id: 0qoI9LRUpi2w0Pqm
     _key: '!tables.results!2Owc2EPYCdet4iOv.0qoI9LRUpi2w0Pqm'
-    documentCollection: pf1.races
-    documentId: 9FBT6uqlRgaw9gug
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.9FBT6uqlRgaw9gug
     img: systems/pf1/icons/races/changeling.png
+    name: Changeling
     range:
       - 10
       - 11
-    text: Changeling
-    type: pack
+    type: document
     weight: 1
   - _id: nsmJc2qFD6VwCn5R
     _key: '!tables.results!2Owc2EPYCdet4iOv.nsmJc2qFD6VwCn5R'
-    documentCollection: pf1.races
-    documentId: puKk997wHX3kIRkR
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.puKk997wHX3kIRkR
     img: icons/magic/death/mouth-bite-fangs-vampire.webp
+    name: Dhampir
     range:
       - 12
       - 13
-    text: Dhampir
-    type: pack
+    type: document
     weight: 1
   - _id: eUG2EqUcWWU9Gmth
     _key: '!tables.results!2Owc2EPYCdet4iOv.eUG2EqUcWWU9Gmth'
-    documentCollection: pf1.races
-    documentId: yLaDS5HGbwtgpkbP
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.yLaDS5HGbwtgpkbP
     img: icons/magic/control/mouth-smile-deception-purple.webp
+    name: Drow
     range:
       - 14
       - 14
-    text: Drow
-    type: pack
+    type: document
     weight: 1
   - _id: yLXgfOzM5XSBlIPP
     _key: '!tables.results!2Owc2EPYCdet4iOv.yLXgfOzM5XSBlIPP'
-    documentCollection: pf1.races
-    documentId: eV9USBGHA1rYd5P7
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.eV9USBGHA1rYd5P7
     img: icons/commodities/treasure/statue-bust-stone-grey.webp
+    name: Duergar
     range:
       - 15
       - 16
-    text: Duergar
-    type: pack
+    type: document
     weight: 1
   - _id: TAJtYMNxTqo0FuHD
     _key: '!tables.results!2Owc2EPYCdet4iOv.TAJtYMNxTqo0FuHD'
-    documentCollection: pf1.races
-    documentId: 6BKIB9hjKwSJorAZ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.6BKIB9hjKwSJorAZ
     img: icons/creatures/eyes/humanoid-single-yellow.webp
+    name: Fetchling
     range:
       - 17
       - 18
-    text: Fetchling
-    type: pack
+    type: document
     weight: 1
   - _id: aoMGIhFIpeAC6aKJ
     _key: '!tables.results!2Owc2EPYCdet4iOv.aoMGIhFIpeAC6aKJ'
-    documentCollection: pf1.races
-    documentId: 2mWMyKiPWk6Y8cNx
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.2mWMyKiPWk6Y8cNx
     img: icons/equipment/head/mask-wooden-feathered-blue.webp
+    name: Ghoran
     range:
       - 19
       - 20
-    text: Ghoran
-    type: pack
+    type: document
     weight: 1
   - _id: uozTWDgyNagCoNPy
     _key: '!tables.results!2Owc2EPYCdet4iOv.uozTWDgyNagCoNPy'
-    documentCollection: pf1.races
-    documentId: Gy4jOckBEwMjByga
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.Gy4jOckBEwMjByga
     img: icons/creatures/eyes/human-single-blue.webp
+    name: Gillman
     range:
       - 21
       - 22
-    text: Gillman
-    type: pack
+    type: document
     weight: 1
   - _id: H2eH4mAAqZYLMb1R
     _key: '!tables.results!2Owc2EPYCdet4iOv.H2eH4mAAqZYLMb1R'
-    documentCollection: pf1.races
-    documentId: bOv30pyHB1gFbSTj
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
     img: systems/pf1/icons/races/goblin.png
+    name: Goblin
     range:
       - 23
       - 27
-    text: Goblin
-    type: pack
+    type: document
     weight: 1
   - _id: edhVXHLVXJWXIEEg
     _key: '!tables.results!2Owc2EPYCdet4iOv.edhVXHLVXJWXIEEg'
-    documentCollection: pf1.races
-    documentId: MSLlV9YnompTd6xp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.MSLlV9YnompTd6xp
     img: icons/commodities/biological/foot-amphibian-green.webp
+    name: Grippli
     range:
       - 28
       - 29
-    text: Grippli
-    type: pack
+    type: document
     weight: 1
   - _id: sPd6Qoi9AXJWLh2T
     _key: '!tables.results!2Owc2EPYCdet4iOv.sPd6Qoi9AXJWLh2T'
-    documentCollection: pf1.races
-    documentId: 19JcztRuEWbrOqQW
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.19JcztRuEWbrOqQW
     img: systems/pf1/icons/races/hobgoblin.png
+    name: Hobgoblin
     range:
       - 30
       - 33
-    text: Hobgoblin
-    type: pack
+    type: document
     weight: 1
   - _id: Mm8C8lPsI88WMH1r
     _key: '!tables.results!2Owc2EPYCdet4iOv.Mm8C8lPsI88WMH1r'
-    documentCollection: pf1.races
-    documentId: TPHe88Yhy4SsDpKo
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.TPHe88Yhy4SsDpKo
     img: systems/pf1/icons/races/ifrit.png
+    name: Ifrit
     range:
       - 34
       - 37
-    text: Ifrit
-    type: pack
+    type: document
     weight: 1
   - _id: yNEF6ekiuADsDg6x
     _key: '!tables.results!2Owc2EPYCdet4iOv.yNEF6ekiuADsDg6x'
-    documentCollection: pf1.races
-    documentId: GAoJIy6ycj3OovQT
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.GAoJIy6ycj3OovQT
     img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
+    name: Kitsune
     range:
       - 38
       - 39
-    text: Kitsune
-    type: pack
+    type: document
     weight: 1
   - _id: zOZTvkPGzM1ZoMdy
     _key: '!tables.results!2Owc2EPYCdet4iOv.zOZTvkPGzM1ZoMdy'
-    documentCollection: pf1.races
-    documentId: LMNzbqGSRAFQFE2Y
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.LMNzbqGSRAFQFE2Y
     img: icons/creatures/abilities/dragon-breath-purple.webp
+    name: Kobold
     range:
       - 40
       - 44
-    text: Kobold
-    type: pack
+    type: document
     weight: 1
   - _id: bkquPXYXv813scLc
     _key: '!tables.results!2Owc2EPYCdet4iOv.bkquPXYXv813scLc'
-    documentCollection: pf1.races
-    documentId: 3lV30qfiQaWKB0sp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.3lV30qfiQaWKB0sp
     img: icons/skills/trades/music-singing-voice-blue.webp
+    name: Merfolk
     range:
       - 45
       - 46
-    text: Merfolk
-    type: pack
+    type: document
     weight: 1
   - _id: Vli09KvctDEBGShs
     _key: '!tables.results!2Owc2EPYCdet4iOv.Vli09KvctDEBGShs'
-    documentCollection: pf1.races
-    documentId: ZVzH0qb1Tqety6fU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.ZVzH0qb1Tqety6fU
     img: icons/creatures/reptiles/serpent-horned-green.webp
+    name: Nagaji
     range:
       - 47
       - 48
-    text: Nagaji
-    type: pack
+    type: document
     weight: 1
   - _id: oyVujIrlq6WcItzk
     _key: '!tables.results!2Owc2EPYCdet4iOv.oyVujIrlq6WcItzk'
-    documentCollection: pf1.races
-    documentId: JOuAdPAOTat7d5v6
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
     img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
+    name: Orc
     range:
       - 49
       - 53
-    text: Orc
-    type: pack
+    type: document
     weight: 1
   - _id: EL73E5gkonQf5wjf
     _key: '!tables.results!2Owc2EPYCdet4iOv.EL73E5gkonQf5wjf'
-    documentCollection: pf1.races
-    documentId: 4qEXPDlfIj1cIvCe
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.4qEXPDlfIj1cIvCe
     img: systems/pf1/icons/races/oread.png
+    name: Oread
     range:
       - 54
       - 57
-    text: Oread
-    type: pack
+    type: document
     weight: 1
   - _id: ASOid4Lsbe8HMKH4
     _key: '!tables.results!2Owc2EPYCdet4iOv.ASOid4Lsbe8HMKH4'
-    documentCollection: pf1.races
-    documentId: rAKaCt6BW3rVv2kN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.rAKaCt6BW3rVv2kN
     img: systems/pf1/icons/races/ratfolk.png
+    name: Ratfolk
     range:
       - 58
       - 59
-    text: Ratfolk
-    type: pack
+    type: document
     weight: 1
   - _id: KUDtZBFpMBTwEj8A
     _key: '!tables.results!2Owc2EPYCdet4iOv.KUDtZBFpMBTwEj8A'
-    documentCollection: pf1.races
-    documentId: aQ8RQYKVd2hqI4jh
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.aQ8RQYKVd2hqI4jh
     img: icons/creatures/eyes/humanoid-single-blind.webp
+    name: Samsaran
     range:
       - 60
       - 67
-    text: Samsaran
-    type: pack
+    type: document
     weight: 1
   - _id: sNGTuGFwrYtBbYdI
     _key: '!tables.results!2Owc2EPYCdet4iOv.sNGTuGFwrYtBbYdI'
-    documentCollection: pf1.races
-    documentId: apWl6JIJ8U8p0azq
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.apWl6JIJ8U8p0azq
     img: systems/pf1/icons/skills/blue_35.jpg
+    name: Skinwalker
     range:
       - 68
       - 69
-    text: Skinwalker
-    type: pack
+    type: document
     weight: 1
   - _id: RNDCnqLEvfLsDz1I
     _key: '!tables.results!2Owc2EPYCdet4iOv.RNDCnqLEvfLsDz1I'
-    documentCollection: pf1.races
-    documentId: MF8vCjLIGTmJl3Mo
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.MF8vCjLIGTmJl3Mo
     img: systems/pf1/icons/races/creature-types/outsider.png
+    name: Strix
     range:
       - 70
       - 71
-    text: Strix
-    type: pack
+    type: document
     weight: 1
   - _id: 5I5GGyRKlpTCahDe
     _key: '!tables.results!2Owc2EPYCdet4iOv.5I5GGyRKlpTCahDe'
-    documentCollection: pf1.races
-    documentId: Gtz5E4r6tg6spifD
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.Gtz5E4r6tg6spifD
     img: systems/pf1/icons/races/creature-types/elemental.png
+    name: Suli
     range:
       - 72
       - 74
-    text: Suli
-    type: pack
+    type: document
     weight: 1
   - _id: zV3rdlvY3rBHziQh
     _key: '!tables.results!2Owc2EPYCdet4iOv.zV3rdlvY3rBHziQh'
-    documentCollection: pf1.races
-    documentId: fX9F2amW2BcYoHwb
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.fX9F2amW2BcYoHwb
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
+    name: Svirfneblin
     range:
       - 75
       - 75
-    text: Svirfneblin
-    type: pack
+    type: document
     weight: 1
   - _id: kg9Km6PcOazcGuNN
     _key: '!tables.results!2Owc2EPYCdet4iOv.kg9Km6PcOazcGuNN'
-    documentCollection: pf1.races
-    documentId: pbX1xj9Z0ZhUfKvZ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.pbX1xj9Z0ZhUfKvZ
     img: systems/pf1/icons/races/sylph.png
+    name: Sylph
     range:
       - 76
       - 79
-    text: Sylph
-    type: pack
+    type: document
     weight: 1
   - _id: orgeCeBES2nGQVqT
     _key: '!tables.results!2Owc2EPYCdet4iOv.orgeCeBES2nGQVqT'
-    documentCollection: pf1.races
-    documentId: yAS41rHv0WzDmuRm
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.yAS41rHv0WzDmuRm
     img: systems/pf1/icons/races/tengu.png
+    name: Tengu
     range:
       - 80
       - 82
-    text: Tengu
-    type: pack
+    type: document
     weight: 1
   - _id: EEdXag9CLT0LuLFX
     _key: '!tables.results!2Owc2EPYCdet4iOv.EEdXag9CLT0LuLFX'
-    documentCollection: pf1.races
-    documentId: nVjKDLZSRONzYm8f
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.nVjKDLZSRONzYm8f
     img: systems/pf1/icons/races/tiefling.png
+    name: Tiefling
     range:
       - 83
       - 87
-    text: Tiefling
-    type: pack
+    type: document
     weight: 1
   - _id: l2adCOEW4m0omVqV
     _key: '!tables.results!2Owc2EPYCdet4iOv.l2adCOEW4m0omVqV'
-    documentCollection: pf1.races
-    documentId: iqJvhd7NbmybUl0y
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.iqJvhd7NbmybUl0y
     img: icons/creatures/eyes/humanoid-single-blue.webp
+    name: Undine
     range:
       - 88
       - 91
-    text: Undine
-    type: pack
+    type: document
     weight: 1
   - _id: 6AxkdbtvH10D4Zeb
     _key: '!tables.results!2Owc2EPYCdet4iOv.6AxkdbtvH10D4Zeb'
-    documentCollection: pf1.races
-    documentId: VkQBqlEG8GPmNnzI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.VkQBqlEG8GPmNnzI
     img: systems/pf1/icons/races/vanara.png
+    name: Vanara
     range:
       - 92
       - 93
-    text: Vanara
-    type: pack
+    type: document
     weight: 1
   - _id: uo6mePDcpUYv3V8V
     _key: '!tables.results!2Owc2EPYCdet4iOv.uo6mePDcpUYv3V8V'
-    documentCollection: pf1.races
-    documentId: Yder5QR51sDl5X0n
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.Yder5QR51sDl5X0n
     img: icons/magic/death/skull-poison-green.webp
+    name: Vishkanya
     range:
       - 94
       - 95
-    text: Vishkanya
-    type: pack
+    type: document
     weight: 1
   - _id: 588LIQn5s3bz32uT
     _key: '!tables.results!2Owc2EPYCdet4iOv.588LIQn5s3bz32uT'
-    documentCollection: pf1.races
-    documentId: Vaf5bV3wpk24pVt2
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.Vaf5bV3wpk24pVt2
     img: icons/creatures/magical/spirit-poison-smoke-green.webp
+    name: Wayang
     range:
       - 96
       - 97
-    text: Wayang
-    type: pack
+    type: document
     weight: 1
   - _id: 6uhhW9CSUo4izdmK
     _key: '!tables.results!2Owc2EPYCdet4iOv.6uhhW9CSUo4izdmK'
-    documentCollection: pf1.races
-    documentId: 4i8qiF2QnGnPOyKC
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.4i8qiF2QnGnPOyKC
     img: systems/pf1/icons/races/creature-types/dragon.png
+    name: Wyvaran
     range:
       - 98
       - 99
-    text: Wyvaran
-    type: pack
+    type: document
     weight: 1
   - _id: VrS6aLTb7EUUFxeV
     _key: '!tables.results!2Owc2EPYCdet4iOv.VrS6aLTb7EUUFxeV'
-    documentCollection: pf1.races
+    _stats:
+      coreVersion: '13.346'
+    description: GM’s choice
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 100
       - 100
-    text: GM’s choice
     type: text
     weight: 1
 sort: 200000

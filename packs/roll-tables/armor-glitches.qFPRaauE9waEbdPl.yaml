@@ -1,7 +1,7 @@
 _id: qFPRaauE9waEbdPl
 _key: '!tables!qFPRaauE9waEbdPl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: >-
   <p>Glitching armor that loses its ability to function still provides the
   normal armor bonus to AC, but any charged abilities are suppressed.</p><p>*
@@ -15,102 +15,132 @@ replacement: true
 results:
   - _id: fEdGLRVkoAiNDiBX
     _key: '!tables.results!qFPRaauE9waEbdPl.fEdGLRVkoAiNDiBX'
+    _stats:
+      coreVersion: '13.346'
+    description: Armor abilities don’t function. All remaining charges are drained.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 2
-    text: Armor abilities don’t function. All remaining charges are drained.
     type: text
     weight: 2
   - _id: brDjLCCVFiU576fa
     _key: '!tables.results!qFPRaauE9waEbdPl.brDjLCCVFiU576fa'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Armor* seizes up and abilities don’t function. The wearer is paralyzed for
+      1 round.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 3
       - 5
-    text: >-
-      Armor* seizes up and abilities don’t function. The wearer is paralyzed for
-      1 round.
     type: text
     weight: 3
   - _id: o9OOED1e6EwUhRzi
     _key: '!tables.results!qFPRaauE9waEbdPl.o9OOED1e6EwUhRzi'
+    _stats:
+      coreVersion: '13.346'
+    description: Armor doesn’t function, but still consumes the normal number of charges.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 6
       - 10
-    text: Armor doesn’t function, but still consumes the normal number of charges.
     type: text
     weight: 5
   - _id: RGeDPyiNavJ1l679
     _key: '!tables.results!qFPRaauE9waEbdPl.RGeDPyiNavJ1l679'
+    _stats:
+      coreVersion: '13.346'
+    description: Armor doesn’t function, but no charges are lost.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 11
       - 18
-    text: Armor doesn’t function, but no charges are lost.
     type: text
     weight: 8
   - _id: Vk1WX4wyazewM9Ke
     _key: '!tables.results!qFPRaauE9waEbdPl.Vk1WX4wyazewM9Ke'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Armor uses twice as many charges as normal (or expends an extra
+      activation’s worth of charges if already active).
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 50
-    text: >-
-      Armor uses twice as many charges as normal (or expends an extra
-      activation’s worth of charges if already active).
     type: text
     weight: 32
   - _id: x6ySEQa5XzaKmHe9
     _key: '!tables.results!qFPRaauE9waEbdPl.x6ySEQa5XzaKmHe9'
+    _stats:
+      coreVersion: '13.346'
+    description: Armor functions normally.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 75
-    text: Armor functions normally.
     type: text
     weight: 25
   - _id: 1VIrxdybsQYWBDzc
     _key: '!tables.results!qFPRaauE9waEbdPl.1VIrxdybsQYWBDzc'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Armor functions better than anticipated. Its armor bonus improves by 1 for
+      the duration of this charge.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 80
-    text: >-
-      Armor functions better than anticipated. Its armor bonus improves by 1 for
-      the duration of this charge.
     type: text
     weight: 5
   - _id: muLpyy1tQo8aErzb
     _key: '!tables.results!qFPRaauE9waEbdPl.muLpyy1tQo8aErzb'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Armor functions much better than anticipated. Its armor bonus improves by
+      2 and it provides moderate fortification for the duration of this charge.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 90
-    text: >-
-      Armor functions much better than anticipated. Its armor bonus improves by
-      2 and it provides moderate fortification for the duration of this charge.
     type: text
     weight: 10
   - _id: zIsdsxAzPXRQmeoo
     _key: '!tables.results!qFPRaauE9waEbdPl.zIsdsxAzPXRQmeoo'
+    _stats:
+      coreVersion: '13.346'
+    description: Armor functions normally; no charges are consumed by this use.
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 98
-    text: Armor functions normally; no charges are consumed by this use.
     type: text
     weight: 8
   - _id: 7R0uujgmHjae8Y6e
     _key: '!tables.results!qFPRaauE9waEbdPl.7R0uujgmHjae8Y6e'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Armor functions normally and a power surge restores 1d6 charges to the
+      item (up to but not exceeding its capacity).
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: >-
-      Armor functions normally and a power surge restores 1d6 charges to the
-      item (up to but not exceeding its capacity).
     type: text
     weight: 2
 sort: 100000

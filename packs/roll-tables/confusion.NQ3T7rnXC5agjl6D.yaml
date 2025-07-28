@@ -1,7 +1,7 @@
 _id: NQ3T7rnXC5agjl6D
 _key: '!tables!NQ3T7rnXC5agjl6D'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: >-
   <p>Behaviour as per
   @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{Confusion} spell.</p>
@@ -13,42 +13,54 @@ replacement: true
 results:
   - _id: wa3sVVOuhap2PRB1
     _key: '!tables.results!NQ3T7rnXC5agjl6D.wa3sVVOuhap2PRB1'
+    _stats:
+      coreVersion: '13.346'
+    description: Act normally
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 25
-    text: Act normally
     type: text
     weight: 25
   - _id: r6UXTy6np1T8x3iZ
     _key: '!tables.results!NQ3T7rnXC5agjl6D.r6UXTy6np1T8x3iZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Do nothing but babble incoherently
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 26
       - 50
-    text: Do nothing but babble incoherently
     type: text
     weight: 25
   - _id: MDoptd6G1ri8yWGb
     _key: '!tables.results!NQ3T7rnXC5agjl6D.MDoptd6G1ri8yWGb'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Deal 1d8 points of damage + Str modifier
+      (@Damage[1d8+@abilities.str.mod]{1d8+Str}) to self with item in hand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 75
-    text: >-
-      Deal 1d8 points of damage + Str modifier (@Damage[1d8+@abilities.str.mod]{1d8+Str})
-      to self with item in hand
     type: text
     weight: 25
   - _id: KFY6SoTppVxraL34
     _key: '!tables.results!NQ3T7rnXC5agjl6D.KFY6SoTppVxraL34'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      Attack nearest creature (for this purpose, a familiar counts as part of
+      the subject's self)
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 100
-    text: >-
-      Attack nearest creature (for this purpose, a familiar counts as part of
-      the subject's self)
     type: text
     weight: 25
 sort: 0

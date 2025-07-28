@@ -1,7 +1,7 @@
 _id: 22MUNz9Ll4VJVuMt
 _key: '!tables!22MUNz9Ll4VJVuMt'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: <p>50% miss chance</p>
 displayRoll: true
 formula: 1d100
@@ -11,20 +11,26 @@ replacement: true
 results:
   - _id: dSKs0n7of4dFp1Hz
     _key: '!tables.results!22MUNz9Ll4VJVuMt.dSKs0n7of4dFp1Hz'
+    _stats:
+      coreVersion: '13.346'
+    description: Hit
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 50
-    text: Hit
     type: text
     weight: 50
   - _id: 9AvxnLWbGrzO71KT
     _key: '!tables.results!22MUNz9Ll4VJVuMt.9AvxnLWbGrzO71KT'
+    _stats:
+      coreVersion: '13.346'
+    description: Miss
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 100
-    text: Miss
     type: text
     weight: 50
 sort: 0

@@ -1,7 +1,7 @@
 _id: R58RSCpPHbpmtQhU
 _key: '!tables!R58RSCpPHbpmtQhU'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: >-
   <p>As per the @UUID[Compendium.pf1.spells.Item.3w1ozzzf8hk0gdzm]{reincarnate}
   spell.</p>
@@ -14,161 +14,194 @@ replacement: true
 results:
   - _id: UEvoLBz9gxib3GQD
     _key: '!tables.results!R58RSCpPHbpmtQhU.UEvoLBz9gxib3GQD'
+    _stats:
+      coreVersion: '13.346'
+    description: Bugbear
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 1
-    text: Bugbear
     type: text
     weight: 1
   - _id: I2nfbgjHKYFFiDDg
     _key: '!tables.results!R58RSCpPHbpmtQhU.I2nfbgjHKYFFiDDg'
-    documentCollection: pf1.races
-    documentId: nEltI9y37rKJTeWo
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.nEltI9y37rKJTeWo
     img: systems/pf1/icons/races/dwarf.png
+    name: Dwarf
     range:
       - 2
       - 13
-    text: Dwarf
-    type: pack
+    type: document
     weight: 1
   - _id: vwnUE0AhVLDvizah
     _key: '!tables.results!R58RSCpPHbpmtQhU.vwnUE0AhVLDvizah'
-    documentCollection: pf1.races
-    documentId: NgIhxRI0axrf3fcO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
     img: systems/pf1/icons/races/elf.png
+    name: Elf
     range:
       - 14
       - 25
-    text: Elf
-    type: pack
+    type: document
     weight: 1
   - _id: oEqL1iGgAoXxuRQg
     _key: '!tables.results!R58RSCpPHbpmtQhU.oEqL1iGgAoXxuRQg'
-    documentCollection: pf1.races
-    documentId: ITHs6VCRdSQUsoen
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.ITHs6VCRdSQUsoen
     img: systems/pf1/icons/races/gnoll.png
+    name: Gnoll
     range:
       - 26
       - 26
-    text: Gnoll
-    type: pack
+    type: document
     weight: 1
   - _id: NksS9k7ywYtlzMTU
     _key: '!tables.results!R58RSCpPHbpmtQhU.NksS9k7ywYtlzMTU'
-    documentCollection: pf1.races
-    documentId: efwHEwjvL9Z94MJI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
     img: systems/pf1/icons/races/gnome.png
+    name: Gnome
     range:
       - 27
       - 38
-    text: Gnome
-    type: pack
+    type: document
     weight: 1
   - _id: 1AXZghQFoaeK64EG
     _key: '!tables.results!R58RSCpPHbpmtQhU.1AXZghQFoaeK64EG'
-    documentCollection: pf1.races
-    documentId: bOv30pyHB1gFbSTj
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
     img: systems/pf1/icons/races/goblin.png
+    name: Goblin
     range:
       - 39
       - 42
-    text: Goblin
-    type: pack
+    type: document
     weight: 1
   - _id: dvucUBfNfWeotzsm
     _key: '!tables.results!R58RSCpPHbpmtQhU.dvucUBfNfWeotzsm'
-    documentCollection: pf1.races
-    documentId: cCepRrfH5SalFfT4
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.cCepRrfH5SalFfT4
     img: systems/pf1/icons/races/half-elf.png
+    name: Half-Elf
     range:
       - 43
       - 52
-    text: Half-Elf
-    type: pack
+    type: document
     weight: 1
   - _id: nE1cpWtiYY4fuzN5
     _key: '!tables.results!R58RSCpPHbpmtQhU.nE1cpWtiYY4fuzN5'
-    documentCollection: pf1.races
-    documentId: dCAXgdA6Db1Z3ccz
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.dCAXgdA6Db1Z3ccz
     img: systems/pf1/icons/races/half-orc.png
+    name: Half-Orc
     range:
       - 53
       - 62
-    text: Half-Orc
-    type: pack
+    type: document
     weight: 1
   - _id: rhL25JZNYBs5V6cA
     _key: '!tables.results!R58RSCpPHbpmtQhU.rhL25JZNYBs5V6cA'
-    documentCollection: pf1.races
-    documentId: Hf31mrYb3uucNyLO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.Hf31mrYb3uucNyLO
     img: systems/pf1/icons/races/halfling.png
+    name: Halfling
     range:
       - 63
       - 74
-    text: Halfling
-    type: pack
+    type: document
     weight: 1
   - _id: S89LgRIxwDlTPuNT
     _key: '!tables.results!R58RSCpPHbpmtQhU.S89LgRIxwDlTPuNT'
-    documentCollection: pf1.races
-    documentId: e6IaBxKgMxy1yKlr
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
     img: systems/pf1/icons/races/human.jpg
+    name: Human
     range:
       - 75
       - 89
-    text: Human
-    type: pack
+    type: document
     weight: 1
   - _id: t3TadBWvUTFv5ROH
     _key: '!tables.results!R58RSCpPHbpmtQhU.t3TadBWvUTFv5ROH'
-    documentCollection: pf1.races
-    documentId: LMNzbqGSRAFQFE2Y
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.LMNzbqGSRAFQFE2Y
     img: icons/creatures/abilities/dragon-breath-purple.webp
+    name: Kobold
     range:
       - 90
       - 93
-    text: Kobold
-    type: pack
+    type: document
     weight: 1
   - _id: 0IhpvBL5r0z6B6Xz
     _key: '!tables.results!R58RSCpPHbpmtQhU.0IhpvBL5r0z6B6Xz'
-    documentCollection: pf1.races
-    documentId: LU6Rgor1wTS5cCRN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.LU6Rgor1wTS5cCRN
     img: icons/creatures/eyes/lizard-single-slit-green.webp
+    name: Lizardfolk
     range:
       - 94
       - 94
-    text: Lizardfolk
-    type: pack
+    type: document
     weight: 1
   - _id: 7AHoO2xsqLoP7Spw
     _key: '!tables.results!R58RSCpPHbpmtQhU.7AHoO2xsqLoP7Spw'
-    documentCollection: pf1.races
-    documentId: JOuAdPAOTat7d5v6
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
     img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
+    name: Orc
     range:
       - 95
       - 98
-    text: Orc
-    type: pack
+    type: document
     weight: 1
   - _id: u9tIPtIMJ9WsTnyS
     _key: '!tables.results!R58RSCpPHbpmtQhU.u9tIPtIMJ9WsTnyS'
+    _stats:
+      coreVersion: '13.346'
+    description: Troglodyte
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 99
-    text: Troglodyte
     type: text
     weight: 1
   - _id: Ty72CDy9Ma2dXWia
     _key: '!tables.results!R58RSCpPHbpmtQhU.Ty72CDy9Ma2dXWia'
+    _stats:
+      coreVersion: '13.346'
+    description: Other (GM's choice)
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 100
       - 100
-    text: Other (GM's choice)
     type: text
     weight: 1
 sort: 100000
