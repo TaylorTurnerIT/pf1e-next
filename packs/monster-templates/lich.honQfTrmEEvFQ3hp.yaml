@@ -1,7 +1,7 @@
 _id: honQfTrmEEvFQ3hp
 _key: '!items!honQfTrmEEvFQ3hp'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich
 system:
@@ -37,16 +37,16 @@ system:
       target: skill.ste
       type: racial
   classSkills:
-    clm: true
-    dis: true
-    fly: true
-    int: true
-    kar: true
-    kre: true
-    per: true
-    sen: true
-    spl: true
-    ste: true
+    - clm
+    - dis
+    - fly
+    - int
+    - kar
+    - kre
+    - per
+    - sen
+    - spl
+    - ste
   crOffset: '2'
   creatureTypes:
     - undead

@@ -1,7 +1,7 @@
 _id: IpQhYuRgQJDACRr9
 _key: '!items!IpQhYuRgQJDACRr9'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Lycanthrope
 system:
@@ -83,8 +83,8 @@ system:
       higher.</p>
   links:
     supplements:
-      - uuid: Compendium.pf1.commonbuffs.Item.a2JDNATmywaruaZg
-      - uuid: Compendium.pf1.commonbuffs.Item.iz2vevBMvKwfQiwa
+      - uuid: Compendium.pf1.buffs.Item.a2JDNATmywaruaZg
+      - uuid: Compendium.pf1.buffs.Item.iz2vevBMvKwfQiwa
   sources:
     - id: PZO1112
       pages: '196'

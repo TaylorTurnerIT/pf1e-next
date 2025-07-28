@@ -1,7 +1,7 @@
 _id: 4BOuZZKzHQ8FdVEG
 _key: '!items!4BOuZZKzHQ8FdVEG'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Skeletal Champion
 system:
@@ -26,16 +26,16 @@ system:
       target: bonusFeats
       type: untypedPerm
   classSkills:
-    clm: true
-    dis: true
-    fly: true
-    int: true
-    kar: true
-    kre: true
-    per: true
-    sen: true
-    spl: true
-    ste: true
+    - clm
+    - dis
+    - fly
+    - int
+    - kar
+    - kre
+    - per
+    - sen
+    - spl
+    - ste
   crOffset: >-
     ifelse(and(gte(@attributes.hd.total, 2), lte(@attributes.hd.total, 13)),
     floor(@attributes.hd.total / 2), ifelse(lte(@attributes.hd.total, 1),
