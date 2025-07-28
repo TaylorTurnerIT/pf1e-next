@@ -1,7 +1,7 @@
 _id: Us0EQXxBecScscQQ
 _key: '!tables!Us0EQXxBecScscQQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,186 +11,255 @@ replacement: true
 results:
   - _id: l3hvHExBaajruJPi
     _key: '!tables.results!Us0EQXxBecScscQQ.l3hvHExBaajruJPi'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Natural Armor +2
+    name: ''
     range:
       - 1
       - 8
-    text: Amulet of Natural Armor +2
     type: text
     weight: 8
   - _id: UdgspPlgReJdxvpT
     _key: '!tables.results!Us0EQXxBecScscQQ.UdgspPlgReJdxvpT'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Proof Against Petrification
+    name: ''
     range:
       - 9
       - 12
-    text: Amulet of Proof Against Petrification
     type: text
     weight: 4
   - _id: tjSdvyvZEfOhgCka
     _key: '!tables.results!Us0EQXxBecScscQQ.tjSdvyvZEfOhgCka'
+    _stats:
+      coreVersion: '13.346'
+    description: Everwake Amulet
+    name: ''
     range:
       - 13
       - 15
-    text: Everwake Amulet
     type: text
     weight: 3
   - _id: GMcF0SBol6a0MIn5
     _key: '!tables.results!Us0EQXxBecScscQQ.GMcF0SBol6a0MIn5'
+    _stats:
+      coreVersion: '13.346'
+    description: Gravewatch Pendant
+    name: ''
     range:
       - 16
       - 18
-    text: Gravewatch Pendant
     type: text
     weight: 3
   - _id: ovU2KbltyHduuqoA
     _key: '!tables.results!Us0EQXxBecScscQQ.ovU2KbltyHduuqoA'
+    _stats:
+      coreVersion: '13.346'
+    description: Hand of Glory
+    name: ''
     range:
       - 19
       - 23
-    text: Hand of Glory
     type: text
     weight: 5
   - _id: jFcH97ujanljUcaY
     _key: '!tables.results!Us0EQXxBecScscQQ.jFcH97ujanljUcaY'
+    _stats:
+      coreVersion: '13.346'
+    description: Torc of Lionheart Fury
+    name: ''
     range:
       - 24
       - 26
-    text: Torc of Lionheart Fury
     type: text
     weight: 3
   - _id: S3FmZPJSscRY6ihe
     _key: '!tables.results!Us0EQXxBecScscQQ.S3FmZPJSscRY6ihe'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Fireballs (Type VI)
+    name: ''
     range:
       - 27
       - 33
-    text: Necklace of Fireballs (Type VI)
     type: text
     weight: 7
   - _id: DUXRsRO5lb5ghYAQ
     _key: '!tables.results!Us0EQXxBecScscQQ.DUXRsRO5lb5ghYAQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Fireballs (Type VII)
+    name: ''
     range:
       - 34
       - 40
-    text: Necklace of Fireballs (Type VII)
     type: text
     weight: 7
   - _id: pxWFq6RzBDfmetBY
     _key: '!tables.results!Us0EQXxBecScscQQ.pxWFq6RzBDfmetBY'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Hidden Strength
+    name: ''
     range:
       - 41
       - 43
-    text: Amulet of Hidden Strength
     type: text
     weight: 3
   - _id: FZiJWmGNb7sE4tIt
     _key: '!tables.results!Us0EQXxBecScscQQ.FZiJWmGNb7sE4tIt'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Adaptation
+    name: ''
     range:
       - 44
       - 47
-    text: Necklace of Adaptation
     type: text
     weight: 4
   - _id: WD92Vz5nipxsA8KW
     _key: '!tables.results!Us0EQXxBecScscQQ.WD92Vz5nipxsA8KW'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Spell Cunning
+    name: ''
     range:
       - 48
       - 51
-    text: Amulet of Spell Cunning
     type: text
     weight: 4
   - _id: BT7gRPXiL5rvzKkU
     _key: '!tables.results!Us0EQXxBecScscQQ.BT7gRPXiL5rvzKkU'
+    _stats:
+      coreVersion: '13.346'
+    description: Collar of the True Companion
+    name: ''
     range:
       - 52
       - 54
-    text: Collar of the True Companion
     type: text
     weight: 3
   - _id: c9zRD4twv7EKkYQT
     _key: '!tables.results!Us0EQXxBecScscQQ.c9zRD4twv7EKkYQT'
+    _stats:
+      coreVersion: '13.346'
+    description: Frost Fist Amulet
+    name: ''
     range:
       - 55
       - 58
-    text: Frost Fist Amulet
     type: text
     weight: 4
   - _id: AvM1hnVqyo5pn1Ba
     _key: '!tables.results!Us0EQXxBecScscQQ.AvM1hnVqyo5pn1Ba'
+    _stats:
+      coreVersion: '13.346'
+    description: Crystal of Healing Hands
+    name: ''
     range:
       - 59
       - 63
-    text: Crystal of Healing Hands
     type: text
     weight: 5
   - _id: eVyPGNQILhz4zTF2
     _key: '!tables.results!Us0EQXxBecScscQQ.eVyPGNQILhz4zTF2'
+    _stats:
+      coreVersion: '13.346'
+    description: Guardian Gorget
+    name: ''
     range:
       - 64
       - 66
-    text: Guardian Gorget
     type: text
     weight: 3
   - _id: c9ZzoGDUuumosVJ9
     _key: '!tables.results!Us0EQXxBecScscQQ.c9ZzoGDUuumosVJ9'
+    _stats:
+      coreVersion: '13.346'
+    description: Medallion of Thoughts
+    name: ''
     range:
       - 67
       - 73
-    text: Medallion of Thoughts
     type: text
     weight: 7
   - _id: d2cnpdXsyE5EmT3h
     _key: '!tables.results!Us0EQXxBecScscQQ.d2cnpdXsyE5EmT3h'
+    _stats:
+      coreVersion: '13.346'
+    description: Periapt of Protection From Curses
+    name: ''
     range:
       - 74
       - 77
-    text: Periapt of Protection From Curses
     type: text
     weight: 4
   - _id: C4L6D6s0Ecl7MRXt
     _key: '!tables.results!Us0EQXxBecScscQQ.C4L6D6s0Ecl7MRXt'
+    _stats:
+      coreVersion: '13.346'
+    description: Forge Fist Amulet
+    name: ''
     range:
       - 78
       - 81
-    text: Forge Fist Amulet
     type: text
     weight: 4
   - _id: 3wIKCUxmkEXToKTZ
     _key: '!tables.results!Us0EQXxBecScscQQ.3wIKCUxmkEXToKTZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Bullet Protection +3
+    name: ''
     range:
       - 82
       - 85
-    text: Amulet of Bullet Protection +3
     type: text
     weight: 4
   - _id: Yf2tCV6deW69pM77
     _key: '!tables.results!Us0EQXxBecScscQQ.Yf2tCV6deW69pM77'
+    _stats:
+      coreVersion: '13.346'
+    description: Periapt of Wound Closure
+    name: ''
     range:
       - 86
       - 92
-    text: Periapt of Wound Closure
     type: text
     weight: 7
   - _id: kqMXORrp0T7sEZ8M
     _key: '!tables.results!Us0EQXxBecScscQQ.kqMXORrp0T7sEZ8M'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Ki Serenity
+    name: ''
     range:
       - 93
       - 95
-    text: Necklace of Ki Serenity
     type: text
     weight: 3
   - _id: 9LZJTEjKMbqUMEAp
     _key: '!tables.results!Us0EQXxBecScscQQ.9LZJTEjKMbqUMEAp'
+    _stats:
+      coreVersion: '13.346'
+    description: Brooch of Amber Sparks
+    name: ''
     range:
       - 96
       - 98
-    text: Brooch of Amber Sparks
     type: text
     weight: 3
   - _id: jjQjRvFD6Xep1CzK
     _key: '!tables.results!Us0EQXxBecScscQQ.jjQjRvFD6Xep1CzK'
+    _stats:
+      coreVersion: '13.346'
+    description: Symbol of Sanguine Protection
+    name: ''
     range:
       - 99
       - 100
-    text: Symbol of Sanguine Protection
     type: text
     weight: 2
 sort: 0

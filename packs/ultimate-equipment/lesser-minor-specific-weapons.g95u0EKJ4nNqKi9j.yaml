@@ -1,7 +1,7 @@
 _id: g95u0EKJ4nNqKi9j
 _key: '!tables!g95u0EKJ4nNqKi9j'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,130 +11,178 @@ replacement: true
 results:
   - _id: EmyuNTXR5QOlw6Ke
     _key: '!tables.results!g95u0EKJ4nNqKi9j.EmyuNTXR5QOlw6Ke'
+    _stats:
+      coreVersion: '13.346'
+    description: Tracer Bullet
+    name: ''
     range:
       - 1
       - 2
-    text: Tracer Bullet
     type: text
     weight: 2
   - _id: ak8GoD7RvkIyOaMI
     _key: '!tables.results!g95u0EKJ4nNqKi9j.ak8GoD7RvkIyOaMI'
+    _stats:
+      coreVersion: '13.346'
+    description: Sleep Arrow
+    name: ''
     range:
       - 3
       - 8
-    text: Sleep Arrow
     type: text
     weight: 6
   - _id: AHcTwalNTGvYHnc6
     _key: '!tables.results!g95u0EKJ4nNqKi9j.AHcTwalNTGvYHnc6'
+    _stats:
+      coreVersion: '13.346'
+    description: Dustburst Bullet
+    name: ''
     range:
       - 9
       - 10
-    text: Dustburst Bullet
     type: text
     weight: 2
   - _id: 03SivOaHCHVDnvS0
     _key: '!tables.results!g95u0EKJ4nNqKi9j.03SivOaHCHVDnvS0'
+    _stats:
+      coreVersion: '13.346'
+    description: Tangle Bolt
+    name: ''
     range:
       - 11
       - 16
-    text: Tangle Bolt
     type: text
     weight: 6
   - _id: gsoDGr0qjD1jRXZh
     _key: '!tables.results!g95u0EKJ4nNqKi9j.gsoDGr0qjD1jRXZh'
+    _stats:
+      coreVersion: '13.346'
+    description: Screaming Bolt
+    name: ''
     range:
       - 17
       - 22
-    text: Screaming Bolt
     type: text
     weight: 6
   - _id: rlaGL9YCR99hZLDP
     _key: '!tables.results!g95u0EKJ4nNqKi9j.rlaGL9YCR99hZLDP'
+    _stats:
+      coreVersion: '13.346'
+    description: Masterwork Silver Dagger
+    name: ''
     range:
       - 23
       - 32
-    text: Masterwork Silver Dagger
     type: text
     weight: 10
   - _id: foLiCAFSaodOorwi
     _key: '!tables.results!g95u0EKJ4nNqKi9j.foLiCAFSaodOorwi'
+    _stats:
+      coreVersion: '13.346'
+    description: Alchemist's Bullet
+    name: ''
     range:
       - 33
       - 34
-    text: Alchemist's Bullet
     type: text
     weight: 2
   - _id: nDa0r1HATyrq1mDz
     _key: '!tables.results!g95u0EKJ4nNqKi9j.nDa0r1HATyrq1mDz'
+    _stats:
+      coreVersion: '13.346'
+    description: Cold Iron Masterwork Longsword
+    name: ''
     range:
       - 35
       - 44
-    text: Cold Iron Masterwork Longsword
     type: text
     weight: 10
   - _id: A6ol72pNZmjFhQiq
     _key: '!tables.results!g95u0EKJ4nNqKi9j.A6ol72pNZmjFhQiq'
+    _stats:
+      coreVersion: '13.346'
+    description: Hushing Arrow
+    name: ''
     range:
       - 45
       - 50
-    text: Hushing Arrow
     type: text
     weight: 6
   - _id: V8MNTY8icRDSiCwl
     _key: '!tables.results!g95u0EKJ4nNqKi9j.V8MNTY8icRDSiCwl'
+    _stats:
+      coreVersion: '13.346'
+    description: Hushing Arrow, Greater
+    name: ''
     range:
       - 51
       - 56
-    text: Hushing Arrow, Greater
     type: text
     weight: 6
   - _id: ZTcpY39WwQoQRIbu
     _key: '!tables.results!g95u0EKJ4nNqKi9j.ZTcpY39WwQoQRIbu'
+    _stats:
+      coreVersion: '13.346'
+    description: Javelin of Lightning
+    name: ''
     range:
       - 57
       - 66
-    text: Javelin of Lightning
     type: text
     weight: 10
   - _id: 0DIfpmgw0fWVbK83
     _key: '!tables.results!g95u0EKJ4nNqKi9j.0DIfpmgw0fWVbK83'
+    _stats:
+      coreVersion: '13.346'
+    description: Searing Arrow
+    name: ''
     range:
       - 67
       - 74
-    text: Searing Arrow
     type: text
     weight: 8
   - _id: 7HOTSvO3Y6fYlnSd
     _key: '!tables.results!g95u0EKJ4nNqKi9j.7HOTSvO3Y6fYlnSd'
+    _stats:
+      coreVersion: '13.346'
+    description: Sizzling Arrow
+    name: ''
     range:
       - 75
       - 82
-    text: Sizzling Arrow
     type: text
     weight: 8
   - _id: gHlzyRLq4K1uggI3
     _key: '!tables.results!g95u0EKJ4nNqKi9j.gHlzyRLq4K1uggI3'
+    _stats:
+      coreVersion: '13.346'
+    description: Burrowing Bullet, Lesser
+    name: ''
     range:
       - 83
       - 84
-    text: Burrowing Bullet, Lesser
     type: text
     weight: 2
   - _id: 2jRLacOT49cwn7Ia
     _key: '!tables.results!g95u0EKJ4nNqKi9j.2jRLacOT49cwn7Ia'
+    _stats:
+      coreVersion: '13.346'
+    description: Dust Bolt
+    name: ''
     range:
       - 85
       - 92
-    text: Dust Bolt
     type: text
     weight: 8
   - _id: mj0PKFsACu7sZj0d
     _key: '!tables.results!g95u0EKJ4nNqKi9j.mj0PKFsACu7sZj0d'
+    _stats:
+      coreVersion: '13.346'
+    description: Halfling Slaying Arrow
+    name: ''
     range:
       - 93
       - 100
-    text: Halfling Slaying Arrow
     type: text
     weight: 8
 sort: 0

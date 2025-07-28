@@ -1,7 +1,7 @@
 _id: ei8SMUzDblJDh5qO
 _key: '!tables!ei8SMUzDblJDh5qO'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,58 +11,79 @@ replacement: true
 results:
   - _id: g3GekFOZFUPZuJc4
     _key: '!tables.results!ei8SMUzDblJDh5qO.g3GekFOZFUPZuJc4'
+    _stats:
+      coreVersion: '13.346'
+    description: Sleeves of Many Garments
+    name: ''
     range:
       - 1
       - 10
-    text: Sleeves of Many Garments
     type: text
     weight: 10
   - _id: WqGClBNmuxMWD9O0
     _key: '!tables.results!ei8SMUzDblJDh5qO.WqGClBNmuxMWD9O0'
+    _stats:
+      coreVersion: '13.346'
+    description: Armbands of the Brawler
+    name: ''
     range:
       - 11
       - 20
-    text: Armbands of the Brawler
     type: text
     weight: 10
   - _id: A5pc6tVdJRPdmhfg
     _key: '!tables.results!ei8SMUzDblJDh5qO.A5pc6tVdJRPdmhfg'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +1
+    name: ''
     range:
       - 21
       - 48
-    text: Bracers of Armor +1
     type: text
     weight: 28
   - _id: bQo0Jb5FLCSBZ8at
     _key: '!tables.results!ei8SMUzDblJDh5qO.bQo0Jb5FLCSBZ8at'
+    _stats:
+      coreVersion: '13.346'
+    description: Burglar's Bracers
+    name: ''
     range:
       - 49
       - 63
-    text: Burglar's Bracers
     type: text
     weight: 15
   - _id: xA3ofHWcRy9Jywph
     _key: '!tables.results!ei8SMUzDblJDh5qO.xA3ofHWcRy9Jywph'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Steadiness
+    name: ''
     range:
       - 64
       - 91
-    text: Bracers of Steadiness
     type: text
     weight: 28
   - _id: CVpXT4eD7e3U6uyk
     _key: '!tables.results!ei8SMUzDblJDh5qO.CVpXT4eD7e3U6uyk'
+    _stats:
+      coreVersion: '13.346'
+    description: Manacles of Cooperation
+    name: ''
     range:
       - 92
       - 96
-    text: Manacles of Cooperation
     type: text
     weight: 5
   - _id: 7lrqNdcIj0MAcJlT
     _key: '!tables.results!ei8SMUzDblJDh5qO.7lrqNdcIj0MAcJlT'
+    _stats:
+      coreVersion: '13.346'
+    description: Shackles of Compliance
+    name: ''
     range:
       - 97
       - 100
-    text: Shackles of Compliance
     type: text
     weight: 4
 sort: 0

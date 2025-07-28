@@ -1,7 +1,7 @@
 _id: Cy27XqT2f0MclQ0P
 _key: '!tables!Cy27XqT2f0MclQ0P'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: vKJa9WRdMUEz04CI
     _key: '!tables.results!Cy27XqT2f0MclQ0P.vKJa9WRdMUEz04CI'
+    _stats:
+      coreVersion: '13.346'
+    description: Phylactery of Faithfulness
+    name: ''
     range:
       - 1
       - 60
-    text: Phylactery of Faithfulness
     type: text
     weight: 60
   - _id: wzzU9goL1X3vRx6t
     _key: '!tables.results!Cy27XqT2f0MclQ0P.wzzU9goL1X3vRx6t'
+    _stats:
+      coreVersion: '13.346'
+    description: Dead Man's Headband
+    name: ''
     range:
       - 61
       - 100
-    text: Dead Man's Headband
     type: text
     weight: 40
 sort: 0

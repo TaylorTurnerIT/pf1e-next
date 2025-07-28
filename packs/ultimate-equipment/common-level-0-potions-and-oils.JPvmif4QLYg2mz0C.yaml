@@ -1,7 +1,7 @@
 _id: JPvmif4QLYg2mz0C
 _key: '!tables!JPvmif4QLYg2mz0C'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,65 +11,86 @@ replacement: true
 results:
   - _id: zaeBCN4BElMaPPtn
     _key: '!tables.results!JPvmif4QLYg2mz0C.zaeBCN4BElMaPPtn'
+    _stats:
+      coreVersion: '13.346'
+    description: Oil of Arcane Mark
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 14
-    text: Oil of Arcane Mark
     type: text
     weight: 14
   - _id: WFjCdqQ2C66oYxAp
     _key: '!tables.results!JPvmif4QLYg2mz0C.WFjCdqQ2C66oYxAp'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Guidance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 15
       - 28
-    text: Potion of Guidance
     type: text
     weight: 14
   - _id: PLoLWXQ7urRHiF4a
     _key: '!tables.results!JPvmif4QLYg2mz0C.PLoLWXQ7urRHiF4a'
+    _stats:
+      coreVersion: '13.346'
+    description: Oil of Light
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 44
-    text: Oil of Light
     type: text
     weight: 14
   - _id: uzRsZq7rWyfKQon4
     _key: '!tables.results!JPvmif4QLYg2mz0C.uzRsZq7rWyfKQon4'
+    _stats:
+      coreVersion: '13.346'
+    description: Oil of Purify Food and Drink
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 58
-    text: Oil of Purify Food and Drink
     type: text
     weight: 14
   - _id: 6SCAHwEb3UVJv6PE
     _key: '!tables.results!JPvmif4QLYg2mz0C.6SCAHwEb3UVJv6PE'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Resistance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 59
       - 72
-    text: Potion of Resistance
     type: text
     weight: 14
   - _id: LvstfhJOP85OANsX
     _key: '!tables.results!JPvmif4QLYg2mz0C.LvstfhJOP85OANsX'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Stabilize
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 86
-    text: Potion of Stabilize
     type: text
     weight: 14
   - _id: jrP4CXrr1JPOeZun
     _key: '!tables.results!JPvmif4QLYg2mz0C.jrP4CXrr1JPOeZun'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Virtue
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 100
-    text: Potion of Virtue
     type: text
     weight: 14
 sort: 0

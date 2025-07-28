@@ -1,7 +1,7 @@
 _id: SMa8b1IuhvqsGPmw
 _key: '!tables!SMa8b1IuhvqsGPmw'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: IxPgKZ7LsrtnUL8B
     _key: '!tables.results!SMa8b1IuhvqsGPmw.IxPgKZ7LsrtnUL8B'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Mental Resilience
+    name: ''
     range:
       - 1
       - 20
-    text: Headband of Mental Resilience
     type: text
     weight: 20
   - _id: 0d0jjP3OLQADiTDf
     _key: '!tables.results!SMa8b1IuhvqsGPmw.0d0jjP3OLQADiTDf'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Mental Superiority +4
+    name: ''
     range:
       - 21
       - 50
-    text: Headband of Mental Superiority +4
     type: text
     weight: 30
   - _id: V0ljo5b7SPHrBlAr
     _key: '!tables.results!SMa8b1IuhvqsGPmw.V0ljo5b7SPHrBlAr'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Aerial Agility +6
+    name: ''
     range:
       - 51
       - 65
-    text: Headband of Aerial Agility +6
     type: text
     weight: 15
   - _id: wuKz7gYihVzJlohR
     _key: '!tables.results!SMa8b1IuhvqsGPmw.wuKz7gYihVzJlohR'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Metal Prowess +6
+    name: ''
     range:
       - 66
       - 85
-    text: Headband of Metal Prowess +6
     type: text
     weight: 20
   - _id: 1PzjwWFffAGcFYam
     _key: '!tables.results!SMa8b1IuhvqsGPmw.1PzjwWFffAGcFYam'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Mental Superiority +6
+    name: ''
     range:
       - 86
       - 100
-    text: Headband of Mental Superiority +6
     type: text
     weight: 15
 sort: 0

@@ -1,7 +1,7 @@
 _id: ssyKTRimRMVHtM0H
 _key: '!tables!ssyKTRimRMVHtM0H'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d11
@@ -11,123 +11,145 @@ replacement: true
 results:
   - _id: GnC00PxSdOPULWgs
     _key: '!tables.results!ssyKTRimRMVHtM0H.GnC00PxSdOPULWgs'
-    documentCollection: pf1.armors-and-shields
-    documentId: gsE0PAOmCwivue5A
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.gsE0PAOmCwivue5A
     img: systems/pf1/icons/items/armor/buckler.PNG
+    name: Buckler
     range:
       - 1
       - 1
-    text: Buckler
-    type: pack
+    type: document
     weight: 1
   - _id: iotbrA5TbnYEG3qa
     _key: '!tables.results!ssyKTRimRMVHtM0H.iotbrA5TbnYEG3qa'
-    documentCollection: pf1.armors-and-shields
-    documentId: mDqCTp8wMKbSOo1x
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.mDqCTp8wMKbSOo1x
     img: systems/pf1/icons/items/armor/klar.png
+    name: Klar
     range:
       - 2
       - 2
-    text: Klar
-    type: pack
+    type: document
     weight: 1
   - _id: wOvCV6irRTWJ2Ksu
     _key: '!tables.results!ssyKTRimRMVHtM0H.wOvCV6irRTWJ2Ksu'
-    documentCollection: pf1.armors-and-shields
-    documentId: z5iAeUTo3r6qlEfd
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.z5iAeUTo3r6qlEfd
     img: systems/pf1/icons/items/armor/shield-light-metal.png
+    name: Light Steel Quickdraw Shield
     range:
       - 3
       - 3
-    text: Light Steel Quickdraw Shield
-    type: pack
+    type: document
     weight: 1
   - _id: aMiXxOY8R2tzu86o
     _key: '!tables.results!ssyKTRimRMVHtM0H.aMiXxOY8R2tzu86o'
-    documentCollection: pf1.armors-and-shields
-    documentId: iRB7ACzHf14VIk4M
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.iRB7ACzHf14VIk4M
     img: systems/pf1/icons/items/armor/shield-light-metal.png
+    name: Light Steel Shield
     range:
       - 4
       - 4
-    text: Light Steel Shield
-    type: pack
+    type: document
     weight: 1
   - _id: s5NcrsF80ijB0zxz
     _key: '!tables.results!ssyKTRimRMVHtM0H.s5NcrsF80ijB0zxz'
-    documentCollection: pf1.armors-and-shields
-    documentId: mcDNhbR4RQ5Z1ckQ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.mcDNhbR4RQ5Z1ckQ
     img: systems/pf1/icons/items/armor/shield-light-wood.png
+    name: Light Wooden Quickdraw Shield
     range:
       - 5
       - 5
-    text: Light Wooden Quickdraw Shield
-    type: pack
+    type: document
     weight: 1
   - _id: 2SbaQYGeVzi0lSEQ
     _key: '!tables.results!ssyKTRimRMVHtM0H.2SbaQYGeVzi0lSEQ'
-    documentCollection: pf1.armors-and-shields
-    documentId: l1qNkx4xGXelq6yY
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
     img: systems/pf1/icons/items/armor/shield-light-wood.png
+    name: Light Wooden Shield
     range:
       - 6
       - 6
-    text: Light Wooden Shield
-    type: pack
+    type: document
     weight: 1
   - _id: ksL205MjTLUiwl6G
     _key: '!tables.results!ssyKTRimRMVHtM0H.ksL205MjTLUiwl6G'
-    documentCollection: pf1.armors-and-shields
-    documentId: kc4ZuOEIEx1ZlXgJ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.kc4ZuOEIEx1ZlXgJ
     img: systems/pf1/icons/items/armor/madu.png
+    name: Madu (Leather)
     range:
       - 7
       - 7
-    text: Madu (Leather)
-    type: pack
+    type: document
     weight: 1
   - _id: G9HTg0xgiZJ9N3Ju
     _key: '!tables.results!ssyKTRimRMVHtM0H.G9HTg0xgiZJ9N3Ju'
-    documentCollection: pf1.armors-and-shields
-    documentId: h8Jq6rEHJ8xc4SIn
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.h8Jq6rEHJ8xc4SIn
     img: systems/pf1/icons/items/armor/madu.png
+    name: Madu (Steel)
     range:
       - 8
       - 8
-    text: Madu (Steel)
-    type: pack
+    type: document
     weight: 1
   - _id: 9IAXom6R9936kAcc
     _key: '!tables.results!ssyKTRimRMVHtM0H.9IAXom6R9936kAcc'
-    documentCollection: pf1.armors-and-shields
-    documentId: 2fK608aSYU9QDmzw
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.2fK608aSYU9QDmzw
     img: systems/pf1/icons/items/armor/shield-heavy-metal.png
+    name: Heavy Steel Shield
     range:
       - 9
       - 9
-    text: Heavy Steel Shield
-    type: pack
+    type: document
     weight: 1
   - _id: ZSRAVv00Nph2mpz0
     _key: '!tables.results!ssyKTRimRMVHtM0H.ZSRAVv00Nph2mpz0'
-    documentCollection: pf1.armors-and-shields
-    documentId: 6zjwZeZmhqmAFC82
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.6zjwZeZmhqmAFC82
     img: systems/pf1/icons/items/armor/shield-heavy-wood.png
+    name: Heavy Wooden Shield
     range:
       - 10
       - 10
-    text: Heavy Wooden Shield
-    type: pack
+    type: document
     weight: 1
   - _id: Dn6cvIqFt2XXeRRu
     _key: '!tables.results!ssyKTRimRMVHtM0H.Dn6cvIqFt2XXeRRu'
-    documentCollection: pf1.armors-and-shields
-    documentId: 3mQTIhwAaZgvJq12
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.3mQTIhwAaZgvJq12
     img: systems/pf1/icons/items/armor/shield-tower.PNG
+    name: Tower Shield
     range:
       - 11
       - 11
-    text: Tower Shield
-    type: pack
+    type: document
     weight: 1
 sort: 0

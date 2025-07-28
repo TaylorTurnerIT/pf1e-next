@@ -1,7 +1,7 @@
 _id: BwN5gvs2HY3xnM9O
 _key: '!tables!BwN5gvs2HY3xnM9O'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: gsqMmEPc28DzUkCR
     _key: '!tables.results!BwN5gvs2HY3xnM9O.gsqMmEPc28DzUkCR'
+    _stats:
+      coreVersion: '13.346'
+    description: Iron Circlet of Guarded Souls
+    name: ''
     range:
       - 1
       - 14
-    text: Iron Circlet of Guarded Souls
     type: text
     weight: 14
   - _id: mEMQGjTgGbxTIvU9
     _key: '!tables.results!BwN5gvs2HY3xnM9O.mEMQGjTgGbxTIvU9'
+    _stats:
+      coreVersion: '13.346'
+    description: Laurel of Command
+    name: ''
     range:
       - 15
       - 29
-    text: Laurel of Command
     type: text
     weight: 15
   - _id: J400iYkMZGy832nW
     _key: '!tables.results!BwN5gvs2HY3xnM9O.J400iYkMZGy832nW'
+    _stats:
+      coreVersion: '13.346'
+    description: Mask of Giants, Lesser
+    name: ''
     range:
       - 30
       - 45
-    text: Mask of Giants, Lesser
     type: text
     weight: 16
   - _id: U6wGIwDJKtw2ZcXj
     _key: '!tables.results!BwN5gvs2HY3xnM9O.U6wGIwDJKtw2ZcXj'
+    _stats:
+      coreVersion: '13.346'
+    description: Steel-Mind Cap
+    name: ''
     range:
       - 46
       - 61
-    text: Steel-Mind Cap
     type: text
     weight: 16
   - _id: lPP8EpMbwpwFg5MF
     _key: '!tables.results!BwN5gvs2HY3xnM9O.lPP8EpMbwpwFg5MF'
+    _stats:
+      coreVersion: '13.346'
+    description: Stormlord's Helm
+    name: ''
     range:
       - 62
       - 78
-    text: Stormlord's Helm
     type: text
     weight: 17
   - _id: 5prpQWEF4jEmxGnl
     _key: '!tables.results!BwN5gvs2HY3xnM9O.5prpQWEF4jEmxGnl'
+    _stats:
+      coreVersion: '13.346'
+    description: Helm of Brilliance, Lesser
+    name: ''
     range:
       - 79
       - 100
-    text: Helm of Brilliance, Lesser
     type: text
     weight: 22
 sort: 0

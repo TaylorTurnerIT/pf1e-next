@@ -1,7 +1,7 @@
 _id: E4bXrk4chpUqf7Xe
 _key: '!tables!E4bXrk4chpUqf7Xe'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,90 +11,123 @@ replacement: true
 results:
   - _id: 6QdtUKld1wVcTBL5
     _key: '!tables.results!E4bXrk4chpUqf7Xe.6QdtUKld1wVcTBL5'
+    _stats:
+      coreVersion: '13.346'
+    description: Poison-resistant
+    name: ''
     range:
       - 1
       - 10
-    text: Poison-resistant
     type: text
     weight: 10
   - _id: 85vYIYg6Fn7k2cBP
     _key: '!tables.results!E4bXrk4chpUqf7Xe.85vYIYg6Fn7k2cBP'
+    _stats:
+      coreVersion: '13.346'
+    description: Arrow Catching
+    name: ''
     range:
       - 11
       - 19
-    text: Arrow Catching
     type: text
     weight: 9
   - _id: AilDRUhdSoDpnPwN
     _key: '!tables.results!E4bXrk4chpUqf7Xe.AilDRUhdSoDpnPwN'
+    _stats:
+      coreVersion: '13.346'
+    description: Bashing
+    name: ''
     range:
       - 20
       - 28
-    text: Bashing
     type: text
     weight: 9
   - _id: 0kw64gk9eKbMOOSZ
     _key: '!tables.results!E4bXrk4chpUqf7Xe.0kw64gk9eKbMOOSZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Blinding
+    name: ''
     range:
       - 29
       - 37
-    text: Blinding
     type: text
     weight: 9
   - _id: OztKY6nRyPXbMOrL
     _key: '!tables.results!E4bXrk4chpUqf7Xe.OztKY6nRyPXbMOrL'
+    _stats:
+      coreVersion: '13.346'
+    description: Clangorous
+    name: ''
     range:
       - 38
       - 46
-    text: Clangorous
     type: text
     weight: 9
   - _id: 7rIWEXV4C3dprMPK
     _key: '!tables.results!E4bXrk4chpUqf7Xe.7rIWEXV4C3dprMPK'
+    _stats:
+      coreVersion: '13.346'
+    description: Defiant
+    name: ''
     range:
       - 47
       - 55
-    text: Defiant
     type: text
     weight: 9
   - _id: 8oC4L9boRUUvkbdE
     _key: '!tables.results!E4bXrk4chpUqf7Xe.8oC4L9boRUUvkbdE'
+    _stats:
+      coreVersion: '13.346'
+    description: Light Fortification
+    name: ''
     range:
       - 56
       - 64
-    text: Light Fortification
     type: text
     weight: 9
   - _id: sHMCuRbKuX0i9TLR
     _key: '!tables.results!E4bXrk4chpUqf7Xe.sHMCuRbKuX0i9TLR'
+    _stats:
+      coreVersion: '13.346'
+    description: Grinding
+    name: ''
     range:
       - 65
       - 73
-    text: Grinding
     type: text
     weight: 9
   - _id: MnXVmbvh4t6xWMJJ
     _key: '!tables.results!E4bXrk4chpUqf7Xe.MnXVmbvh4t6xWMJJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Impervious
+    name: ''
     range:
       - 74
       - 82
-    text: Impervious
     type: text
     weight: 9
   - _id: ygG1bA4uyWraehel
     _key: '!tables.results!E4bXrk4chpUqf7Xe.ygG1bA4uyWraehel'
+    _stats:
+      coreVersion: '13.346'
+    description: Mirrored
+    name: ''
     range:
       - 83
       - 91
-    text: Mirrored
     type: text
     weight: 9
   - _id: nbB44bXvUctiEn7p
     _key: '!tables.results!E4bXrk4chpUqf7Xe.nbB44bXvUctiEn7p'
+    _stats:
+      coreVersion: '13.346'
+    description: Ramming
+    name: ''
     range:
       - 92
       - 100
-    text: Ramming
     type: text
     weight: 9
 sort: 0

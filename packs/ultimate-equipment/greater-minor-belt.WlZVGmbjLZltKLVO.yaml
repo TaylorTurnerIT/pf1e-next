@@ -1,7 +1,7 @@
 _id: WlZVGmbjLZltKLVO
 _key: '!tables!WlZVGmbjLZltKLVO'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,58 +11,79 @@ replacement: true
 results:
   - _id: vvGQnSl3l6iMCAxl
     _key: '!tables.results!WlZVGmbjLZltKLVO.vvGQnSl3l6iMCAxl'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Giant Strength +2
+    name: ''
     range:
       - 1
       - 18
-    text: Belt of Giant Strength +2
     type: text
     weight: 18
   - _id: XCkKmzl8R59m95ol
     _key: '!tables.results!WlZVGmbjLZltKLVO.XCkKmzl8R59m95ol'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Incredible Dexterity +2
+    name: ''
     range:
       - 19
       - 36
-    text: Belt of Incredible Dexterity +2
     type: text
     weight: 18
   - _id: hZnZ7rFDbEgJKV7t
     _key: '!tables.results!WlZVGmbjLZltKLVO.hZnZ7rFDbEgJKV7t'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Mighty Constitution +2
+    name: ''
     range:
       - 37
       - 54
-    text: Belt of Mighty Constitution +2
     type: text
     weight: 18
   - _id: BQglMvnXWqU9J2AC
     _key: '!tables.results!WlZVGmbjLZltKLVO.BQglMvnXWqU9J2AC'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Teeth
+    name: ''
     range:
       - 55
       - 62
-    text: Belt of Teeth
     type: text
     weight: 8
   - _id: Q3zpM8ZQXvdDp8Fm
     _key: '!tables.results!WlZVGmbjLZltKLVO.Q3zpM8ZQXvdDp8Fm'
+    _stats:
+      coreVersion: '13.346'
+    description: Blinkback Belt
+    name: ''
     range:
       - 63
       - 74
-    text: Blinkback Belt
     type: text
     weight: 12
   - _id: nZAQ2Kn5bVgrsNmF
     _key: '!tables.results!WlZVGmbjLZltKLVO.nZAQ2Kn5bVgrsNmF'
+    _stats:
+      coreVersion: '13.346'
+    description: Plague Rat Belt
+    name: ''
     range:
       - 75
       - 84
-    text: Plague Rat Belt
     type: text
     weight: 10
   - _id: jakhCORKWDezOw3S
     _key: '!tables.results!WlZVGmbjLZltKLVO.jakhCORKWDezOw3S'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Foraging
+    name: ''
     range:
       - 85
       - 100
-    text: Belt of Foraging
     type: text
     weight: 16
 sort: 0

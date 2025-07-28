@@ -1,7 +1,7 @@
 _id: y4QypsUdTk0Htxrm
 _key: '!tables!y4QypsUdTk0Htxrm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: whCuGnWltF4BQOoi
     _key: '!tables.results!y4QypsUdTk0Htxrm.whCuGnWltF4BQOoi'
+    _stats:
+      coreVersion: '13.346'
+    description: Bandages of Rapid Recovery
+    name: ''
     range:
       - 1
       - 15
-    text: Bandages of Rapid Recovery
     type: text
     weight: 15
   - _id: v67jpqAjSQGFc4hK
     _key: '!tables.results!y4QypsUdTk0Htxrm.v67jpqAjSQGFc4hK'
+    _stats:
+      coreVersion: '13.346'
+    description: Quick Runner's Shirt
+    name: ''
     range:
       - 16
       - 30
-    text: Quick Runner's Shirt
     type: text
     weight: 15
   - _id: EHXkNaZDPsfp1EhG
     _key: '!tables.results!y4QypsUdTk0Htxrm.EHXkNaZDPsfp1EhG'
+    _stats:
+      coreVersion: '13.346'
+    description: Endless Bandolier
+    name: ''
     range:
       - 31
       - 50
-    text: Endless Bandolier
     type: text
     weight: 20
   - _id: 7Ia5663WjMcBLjzE
     _key: '!tables.results!y4QypsUdTk0Htxrm.7Ia5663WjMcBLjzE'
+    _stats:
+      coreVersion: '13.346'
+    description: All Tools Vest
+    name: ''
     range:
       - 51
       - 75
-    text: All Tools Vest
     type: text
     weight: 25
   - _id: PCdlzznqpiSOOqBm
     _key: '!tables.results!y4QypsUdTk0Htxrm.PCdlzznqpiSOOqBm'
+    _stats:
+      coreVersion: '13.346'
+    description: Vest of Surgery
+    name: ''
     range:
       - 76
       - 100
-    text: Vest of Surgery
     type: text
     weight: 25
 sort: 0

@@ -1,7 +1,7 @@
 _id: ipxIniLVjR6V3baD
 _key: '!tables!ipxIniLVjR6V3baD'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: jQkarL8JyArSXEqo
     _key: '!tables.results!ipxIniLVjR6V3baD.jQkarL8JyArSXEqo'
+    _stats:
+      coreVersion: '13.346'
+    description: Helm of the Mammoth Lord
+    name: ''
     range:
       - 1
       - 16
-    text: Helm of the Mammoth Lord
     type: text
     weight: 16
   - _id: NIwKQroyWHcIZUf4
     _key: '!tables.results!ipxIniLVjR6V3baD.NIwKQroyWHcIZUf4'
+    _stats:
+      coreVersion: '13.346'
+    description: Veil of Fleeting Glances
+    name: ''
     range:
       - 17
       - 30
-    text: Veil of Fleeting Glances
     type: text
     weight: 14
   - _id: UfuQxAqo9EorRYWu
     _key: '!tables.results!ipxIniLVjR6V3baD.UfuQxAqo9EorRYWu'
+    _stats:
+      coreVersion: '13.346'
+    description: Mask of a Thousand Tomes
+    name: ''
     range:
       - 31
       - 46
-    text: Mask of a Thousand Tomes
     type: text
     weight: 16
   - _id: StuY5Ni2IsiwRtTC
     _key: '!tables.results!ipxIniLVjR6V3baD.StuY5Ni2IsiwRtTC'
+    _stats:
+      coreVersion: '13.346'
+    description: Medusa Mask
+    name: ''
     range:
       - 47
       - 63
-    text: Medusa Mask
     type: text
     weight: 17
   - _id: TorDueo6qSLt0AaN
     _key: '!tables.results!ipxIniLVjR6V3baD.TorDueo6qSLt0AaN'
+    _stats:
+      coreVersion: '13.346'
+    description: Cap of the Free Thinker
+    name: ''
     range:
       - 64
       - 80
-    text: Cap of the Free Thinker
     type: text
     weight: 17
   - _id: V2GFElCfct6vGqgW
     _key: '!tables.results!ipxIniLVjR6V3baD.V2GFElCfct6vGqgW'
+    _stats:
+      coreVersion: '13.346'
+    description: Halo of Inner Calm
+    name: ''
     range:
       - 81
       - 100
-    text: Halo of Inner Calm
     type: text
     weight: 20
 sort: 0

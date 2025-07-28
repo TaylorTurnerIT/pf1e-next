@@ -1,7 +1,7 @@
 _id: mYYGzlk8xSc4dYfZ
 _key: '!tables!mYYGzlk8xSc4dYfZ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: jQJDkjhOFodsCSFj
     _key: '!tables.results!mYYGzlk8xSc4dYfZ.jQJDkjhOFodsCSFj'
+    _stats:
+      coreVersion: '13.346'
+    description: Mantle of Immortality
+    name: ''
     range:
       - 1
       - 60
-    text: Mantle of Immortality
     type: text
     weight: 60
   - _id: MvDF8e1bSGf5JvuS
     _key: '!tables.results!mYYGzlk8xSc4dYfZ.MvDF8e1bSGf5JvuS'
+    _stats:
+      coreVersion: '13.346'
+    description: Poisoner's Jacket, Greater
+    name: ''
     range:
       - 61
       - 100
-    text: Poisoner's Jacket, Greater
     type: text
     weight: 40
 sort: 0

@@ -1,7 +1,7 @@
 _id: y7aKImUJ8DQV1UaB
 _key: '!tables!y7aKImUJ8DQV1UaB'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,138 +11,182 @@ replacement: true
 results:
   - _id: E0DyBspzzqMYjBUx
     _key: '!tables.results!y7aKImUJ8DQV1UaB.E0DyBspzzqMYjBUx'
+    _stats:
+      coreVersion: '13.346'
+    description: Dry Load
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 5
-    text: Dry Load
     type: text
     weight: 5
   - _id: P5OHzMPbp5bbu6Fn
     _key: '!tables.results!y7aKImUJ8DQV1UaB.P5OHzMPbp5bbu6Fn'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 9KbFFApRPfwhlQjF
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9KbFFApRPfwhlQjF
+    name: Bane Subtypes
     range:
       - 6
       - 16
-    text: Bane Subtypes
-    type: pack
+    type: document
     weight: 11
   - _id: 7f1Y6ytBCDXfOoTq
     _key: '!tables.results!y7aKImUJ8DQV1UaB.7f1Y6ytBCDXfOoTq'
+    _stats:
+      coreVersion: '13.346'
+    description: Conductive
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 17
       - 17
-    text: Conductive
     type: text
     weight: 1
   - _id: vLOG4PF8XO1RihHs
     _key: '!tables.results!y7aKImUJ8DQV1UaB.vLOG4PF8XO1RihHs'
+    _stats:
+      coreVersion: '13.346'
+    description: Corrosive
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 18
       - 28
-    text: Corrosive
     type: text
     weight: 11
   - _id: SpcKFZ0zZXkszscn
     _key: '!tables.results!y7aKImUJ8DQV1UaB.SpcKFZ0zZXkszscn'
+    _stats:
+      coreVersion: '13.346'
+    description: Cruel
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 29
-    text: Cruel
     type: text
     weight: 1
   - _id: 8RajJa04aYC7INVl
     _key: '!tables.results!y7aKImUJ8DQV1UaB.8RajJa04aYC7INVl'
+    _stats:
+      coreVersion: '13.346'
+    description: Cunning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 30
       - 30
-    text: Cunning
     type: text
     weight: 1
   - _id: 9nPhP7OiN0HBpNXr
     _key: '!tables.results!y7aKImUJ8DQV1UaB.9nPhP7OiN0HBpNXr'
+    _stats:
+      coreVersion: '13.346'
+    description: Flaming
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 43
-    text: Flaming
     type: text
     weight: 13
   - _id: jAAuqDnjsXhgTK7Q
     _key: '!tables.results!y7aKImUJ8DQV1UaB.jAAuqDnjsXhgTK7Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Frost
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 56
-    text: Frost
     type: text
     weight: 13
   - _id: p3GvImW8d3fpl0K7
     _key: '!tables.results!y7aKImUJ8DQV1UaB.p3GvImW8d3fpl0K7'
+    _stats:
+      coreVersion: '13.346'
+    description: Ghost Touch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 64
-    text: Ghost Touch
     type: text
     weight: 8
   - _id: IrAyiphmcTnfMNgX
     _key: '!tables.results!y7aKImUJ8DQV1UaB.IrAyiphmcTnfMNgX'
+    _stats:
+      coreVersion: '13.346'
+    description: Limning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 65
       - 65
-    text: Limning
     type: text
     weight: 1
   - _id: SsFsOv7DwHv8hwBf
     _key: '!tables.results!y7aKImUJ8DQV1UaB.SsFsOv7DwHv8hwBf'
+    _stats:
+      coreVersion: '13.346'
+    description: Merciful
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 67
-    text: Merciful
     type: text
     weight: 2
   - _id: TNf1r11yTpjL0IRU
     _key: '!tables.results!y7aKImUJ8DQV1UaB.TNf1r11yTpjL0IRU'
+    _stats:
+      coreVersion: '13.346'
+    description: Planar
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 68
-    text: Planar
     type: text
     weight: 1
   - _id: dDJ1fuS7MytJywd5
     _key: '!tables.results!y7aKImUJ8DQV1UaB.dDJ1fuS7MytJywd5'
+    _stats:
+      coreVersion: '13.346'
+    description: Seeking
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 73
-    text: Seeking
     type: text
     weight: 5
   - _id: FgQw8Znck0G0zqcO
     _key: '!tables.results!y7aKImUJ8DQV1UaB.FgQw8Znck0G0zqcO'
+    _stats:
+      coreVersion: '13.346'
+    description: Shock
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 86
-    text: Shock
     type: text
     weight: 13
   - _id: eUGyKsw3H0WMPChe
     _key: '!tables.results!y7aKImUJ8DQV1UaB.eUGyKsw3H0WMPChe'
+    _stats:
+      coreVersion: '13.346'
+    description: Thundering
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 100
-    text: Thundering
     type: text
     weight: 14
 sort: 0

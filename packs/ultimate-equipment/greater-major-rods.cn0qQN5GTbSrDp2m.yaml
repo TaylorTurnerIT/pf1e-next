@@ -1,7 +1,7 @@
 _id: cn0qQN5GTbSrDp2m
 _key: '!tables!cn0qQN5GTbSrDp2m'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,122 +11,167 @@ replacement: true
 results:
   - _id: NNudXNppQvdpz7oV
     _key: '!tables.results!cn0qQN5GTbSrDp2m.NNudXNppQvdpz7oV'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Absorption
+    name: ''
     range:
       - 1
       - 8
-    text: Rod of Absorption
     type: text
     weight: 8
   - _id: 4Id8Xe5c5wMSTLQH
     _key: '!tables.results!cn0qQN5GTbSrDp2m.4Id8Xe5c5wMSTLQH'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Flailing
+    name: ''
     range:
       - 9
       - 11
-    text: Rod of Flailing
     type: text
     weight: 3
   - _id: OrmsTgknIDS3O9WZ
     _key: '!tables.results!cn0qQN5GTbSrDp2m.OrmsTgknIDS3O9WZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Dazing Metamagic
+    name: ''
     range:
       - 12
       - 26
-    text: Rod of Dazing Metamagic
     type: text
     weight: 15
   - _id: 93rQ1Dl38xKzuP1g
     _key: '!tables.results!cn0qQN5GTbSrDp2m.93rQ1Dl38xKzuP1g'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Rulership
+    name: ''
     range:
       - 27
       - 28
-    text: Rod of Rulership
     type: text
     weight: 2
   - _id: KBFcRmcDSymULbFo
     _key: '!tables.results!cn0qQN5GTbSrDp2m.KBFcRmcDSymULbFo'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Security
+    name: ''
     range:
       - 29
       - 30
-    text: Rod of Security
     type: text
     weight: 2
   - _id: nH9ce6qMRp3A0cGG
     _key: '!tables.results!cn0qQN5GTbSrDp2m.nH9ce6qMRp3A0cGG'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Shadows
+    name: ''
     range:
       - 31
       - 32
-    text: Rod of Shadows
     type: text
     weight: 2
   - _id: AtognnQNQJ0rrOO4
     _key: '!tables.results!cn0qQN5GTbSrDp2m.AtognnQNQJ0rrOO4'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Mind Mastery
+    name: ''
     range:
       - 33
       - 34
-    text: Rod of Mind Mastery
     type: text
     weight: 2
   - _id: HbFwvnDwDHuTY2j0
     _key: '!tables.results!cn0qQN5GTbSrDp2m.HbFwvnDwDHuTY2j0'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Lordly Might
+    name: ''
     range:
       - 35
       - 37
-    text: Rod of Lordly Might
     type: text
     weight: 3
   - _id: jnAgJ5GleFDITsPb
     _key: '!tables.results!cn0qQN5GTbSrDp2m.jnAgJ5GleFDITsPb'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Greater Thanatopic Metamagic
+    name: ''
     range:
       - 38
       - 57
-    text: Rod of Greater Thanatopic Metamagic
     type: text
     weight: 20
   - _id: 3kPwOT1FxdRJUE2d
     _key: '!tables.results!cn0qQN5GTbSrDp2m.3kPwOT1FxdRJUE2d'
+    _stats:
+      coreVersion: '13.346'
+    description: Scepter of Heaven
+    name: ''
     range:
       - 58
       - 58
-    text: Scepter of Heaven
     type: text
     weight: 1
   - _id: v0oW25r3uylYD8NX
     _key: '!tables.results!cn0qQN5GTbSrDp2m.v0oW25r3uylYD8NX'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Quicken Metamagic
+    name: ''
     range:
       - 59
       - 68
-    text: Rod of Quicken Metamagic
     type: text
     weight: 10
   - _id: 9fkgJbGyIA7MVliC
     _key: '!tables.results!cn0qQN5GTbSrDp2m.9fkgJbGyIA7MVliC'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Dwarven Might
+    name: ''
     range:
       - 69
       - 70
-    text: Rod of Dwarven Might
     type: text
     weight: 2
   - _id: 9LEPdIaEtFziQ3Qu
     _key: '!tables.results!cn0qQN5GTbSrDp2m.9LEPdIaEtFziQ3Qu'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Alertness
+    name: ''
     range:
       - 71
       - 75
-    text: Rod of Alertness
     type: text
     weight: 5
   - _id: dAv39xoBEWlyepMq
     _key: '!tables.results!cn0qQN5GTbSrDp2m.dAv39xoBEWlyepMq'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Greater Dazing Metamagic
+    name: ''
     range:
       - 76
       - 95
-    text: Rod of Greater Dazing Metamagic
     type: text
     weight: 20
   - _id: FzquZcBHU1l2tLEH
     _key: '!tables.results!cn0qQN5GTbSrDp2m.FzquZcBHU1l2tLEH'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Greater Quicken Metamagic
+    name: ''
     range:
       - 96
       - 100
-    text: Rod of Greater Quicken Metamagic
     type: text
     weight: 5
 sort: 0

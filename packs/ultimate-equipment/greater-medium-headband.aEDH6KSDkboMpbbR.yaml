@@ -1,7 +1,7 @@
 _id: aEDH6KSDkboMpbbR
 _key: '!tables!aEDH6KSDkboMpbbR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: 1wX9jok9OZRgn3j8
     _key: '!tables.results!aEDH6KSDkboMpbbR.1wX9jok9OZRgn3j8'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Arcane Energy
+    name: ''
     range:
       - 1
       - 30
-    text: Headband of Arcane Energy
     type: text
     weight: 30
   - _id: UNLkdMmjUkpY4w1W
     _key: '!tables.results!aEDH6KSDkboMpbbR.UNLkdMmjUkpY4w1W'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Counterspelling
+    name: ''
     range:
       - 31
       - 70
-    text: Headband of Counterspelling
     type: text
     weight: 40
   - _id: XqQa3LMQUZVGuOXd
     _key: '!tables.results!aEDH6KSDkboMpbbR.XqQa3LMQUZVGuOXd'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Knucklebones
+    name: ''
     range:
       - 71
       - 100
-    text: Headband of Knucklebones
     type: text
     weight: 30
 sort: 0

@@ -1,7 +1,7 @@
 _id: VuR6gkyqVdWknPOX
 _key: '!tables!VuR6gkyqVdWknPOX'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: W40SDkGtwjmjYeYM
     _key: '!tables.results!VuR6gkyqVdWknPOX.W40SDkGtwjmjYeYM'
+    _stats:
+      coreVersion: '13.346'
+    description: Elven Chain
+    name: ''
     range:
       - 1
       - 33
-    text: Elven Chain
     type: text
     weight: 33
   - _id: 6LsPprgnGupxKt3M
     _key: '!tables.results!VuR6gkyqVdWknPOX.6LsPprgnGupxKt3M'
+    _stats:
+      coreVersion: '13.346'
+    description: Rhino Hide
+    name: ''
     range:
       - 34
       - 66
-    text: Rhino Hide
     type: text
     weight: 33
   - _id: 49zVEqs9fQcNVF3u
     _key: '!tables.results!VuR6gkyqVdWknPOX.49zVEqs9fQcNVF3u'
+    _stats:
+      coreVersion: '13.346'
+    description: Morlock Hide
+    name: ''
     range:
       - 67
       - 100
-    text: Morlock Hide
     type: text
     weight: 34
 sort: 0

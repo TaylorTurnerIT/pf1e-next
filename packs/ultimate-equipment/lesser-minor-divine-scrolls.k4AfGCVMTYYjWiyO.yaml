@@ -1,7 +1,7 @@
 _id: k4AfGCVMTYYjWiyO
 _key: '!tables!k4AfGCVMTYYjWiyO'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,34 +11,40 @@ replacement: true
 results:
   - _id: RG931TAH19SLupzr
     _key: '!tables.results!k4AfGCVMTYYjWiyO.RG931TAH19SLupzr'
-    documentCollection: pf1.ultimate-equipment
-    documentId: oQJAp9ehquwTQoEG
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.oQJAp9ehquwTQoEG
     img: icons/svg/d20-black.svg
+    name: Common Level 0 Divine Scrolls
     range:
       - 1
       - 15
-    text: Common Level 0 Divine Scrolls
-    type: pack
+    type: document
     weight: 15
   - _id: j20j4RFweJTSDkdE
     _key: '!tables.results!k4AfGCVMTYYjWiyO.j20j4RFweJTSDkdE'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ChuzetMXj6gRKCaI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ChuzetMXj6gRKCaI
     img: icons/svg/d20-black.svg
+    name: Common Level 1 Divine Scrolls
     range:
       - 16
       - 95
-    text: Common Level 1 Divine Scrolls
-    type: pack
+    type: document
     weight: 80
   - _id: ocTL2gYiNYbCwdl7
     _key: '!tables.results!k4AfGCVMTYYjWiyO.ocTL2gYiNYbCwdl7'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 4K2GxrliYpHJs3tT
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.4K2GxrliYpHJs3tT
+    name: Common Level 2 Divine Scrolls
     range:
       - 96
       - 100
-    text: Common Level 2 Divine Scrolls
-    type: pack
+    type: document
     weight: 5
 sort: 0

@@ -1,7 +1,7 @@
 _id: fgCE9DTIHLAmoHaP
 _key: '!tables!fgCE9DTIHLAmoHaP'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: uUbiNLPlcnxObVFy
     _key: '!tables.results!fgCE9DTIHLAmoHaP.uUbiNLPlcnxObVFy'
+    _stats:
+      coreVersion: '13.346'
+    description: Energy Resistance
+    name: ''
     range:
       - 1
       - 50
-    text: Energy Resistance
     type: text
     weight: 50
   - _id: 6zWGrT6Gx46ssGwe
     _key: '!tables.results!fgCE9DTIHLAmoHaP.6zWGrT6Gx46ssGwe'
+    _stats:
+      coreVersion: '13.346'
+    description: Spell Resistance (17)
+    name: ''
     range:
       - 51
       - 100
-    text: Spell Resistance (17)
     type: text
     weight: 50
 sort: 0

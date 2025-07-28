@@ -1,7 +1,7 @@
 _id: T4z08jHo5bXw69iQ
 _key: '!tables!T4z08jHo5bXw69iQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,82 +11,112 @@ replacement: true
 results:
   - _id: mHu7GOq8asFMrt9s
     _key: '!tables.results!T4z08jHo5bXw69iQ.mHu7GOq8asFMrt9s'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Lesser Merciful Metamagic
+    name: ''
     range:
       - 1
       - 1
-    text: Rod of Lesser Merciful Metamagic
     type: text
     weight: 1
   - _id: yqffuZ9KMlCH9PdM
     _key: '!tables.results!T4z08jHo5bXw69iQ.yqffuZ9KMlCH9PdM'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Lesser Extend Metamagic
+    name: ''
     range:
       - 2
       - 34
-    text: Rod of Lesser Extend Metamagic
     type: text
     weight: 33
   - _id: rJilRWErjJYOqwXa
     _key: '!tables.results!T4z08jHo5bXw69iQ.rJilRWErjJYOqwXa'
+    _stats:
+      coreVersion: '13.346'
+    description: Immovable Rod
+    name: ''
     range:
       - 35
       - 49
-    text: Immovable Rod
     type: text
     weight: 15
   - _id: Bk7ddWqINEtVwLk1
     _key: '!tables.results!T4z08jHo5bXw69iQ.Bk7ddWqINEtVwLk1'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Thunderous Force
+    name: ''
     range:
       - 50
       - 59
-    text: Rod of Thunderous Force
     type: text
     weight: 10
   - _id: XtoDrr6CAn2Q5jEc
     _key: '!tables.results!T4z08jHo5bXw69iQ.XtoDrr6CAn2Q5jEc'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Merciful Metamagic
+    name: ''
     range:
       - 60
       - 60
-    text: Rod of Merciful Metamagic
     type: text
     weight: 1
   - _id: DrBH4EZ6MT2ox7aV
     _key: '!tables.results!T4z08jHo5bXw69iQ.DrBH4EZ6MT2ox7aV'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Ice
+    name: ''
     range:
       - 61
       - 61
-    text: Rod of Ice
     type: text
     weight: 1
   - _id: UkRRC6Wl3XQTSTJz
     _key: '!tables.results!T4z08jHo5bXw69iQ.UkRRC6Wl3XQTSTJz'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Lesser Thanatopic Metamagic
+    name: ''
     range:
       - 62
       - 71
-    text: Rod of Lesser Thanatopic Metamagic
     type: text
     weight: 10
   - _id: rnN6u9gOO0q2OnLG
     _key: '!tables.results!T4z08jHo5bXw69iQ.rnN6u9gOO0q2OnLG'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Metal and Mineral Detection
+    name: ''
     range:
       - 72
       - 81
-    text: Rod of Metal and Mineral Detection
     type: text
     weight: 10
   - _id: ZWqeCzAwbXmDR8du
     _key: '!tables.results!T4z08jHo5bXw69iQ.ZWqeCzAwbXmDR8du'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Extend Metamagic
+    name: ''
     range:
       - 82
       - 86
-    text: Rod of Extend Metamagic
     type: text
     weight: 5
   - _id: gOY7Pwbs2ZO7QYfM
     _key: '!tables.results!T4z08jHo5bXw69iQ.gOY7Pwbs2ZO7QYfM'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Cancellation
+    name: ''
     range:
       - 87
       - 100
-    text: Rod of Cancellation
     type: text
     weight: 14
 sort: 0

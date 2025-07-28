@@ -1,7 +1,7 @@
 _id: Djgwm2PCstVZEJup
 _key: '!tables!Djgwm2PCstVZEJup'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: Q1i1FtqmCmT4UScU
     _key: '!tables.results!Djgwm2PCstVZEJup.Q1i1FtqmCmT4UScU'
+    _stats:
+      coreVersion: '13.346'
+    description: Adamantine Dagger
+    name: ''
     range:
       - 1
       - 20
-    text: Adamantine Dagger
     type: text
     weight: 20
   - _id: RhJZwPJBbhnfa1ej
     _key: '!tables.results!Djgwm2PCstVZEJup.RhJZwPJBbhnfa1ej'
+    _stats:
+      coreVersion: '13.346'
+    description: Adamantine Battleaxe
+    name: ''
     range:
       - 21
       - 40
-    text: Adamantine Battleaxe
     type: text
     weight: 20
   - _id: dISPOGpSxbSL7Sgt
     _key: '!tables.results!Djgwm2PCstVZEJup.dISPOGpSxbSL7Sgt'
+    _stats:
+      coreVersion: '13.346'
+    description: Burrowing Bullet, Greater
+    name: ''
     range:
       - 41
       - 50
-    text: Burrowing Bullet, Greater
     type: text
     weight: 10
   - _id: h2AKsFkalzyu03u4
     _key: '!tables.results!Djgwm2PCstVZEJup.h2AKsFkalzyu03u4'
+    _stats:
+      coreVersion: '13.346'
+    description: Halfling Slaying Arrow, Greater
+    name: ''
     range:
       - 51
       - 70
-    text: Halfling Slaying Arrow, Greater
     type: text
     weight: 20
   - _id: xU1L4TDSdHznCest
     _key: '!tables.results!Djgwm2PCstVZEJup.xU1L4TDSdHznCest'
+    _stats:
+      coreVersion: '13.346'
+    description: Lance of Jousting
+    name: ''
     range:
       - 71
       - 80
-    text: Lance of Jousting
     type: text
     weight: 10
   - _id: 0j8x6vugV2Nlu4S6
     _key: '!tables.results!Djgwm2PCstVZEJup.0j8x6vugV2Nlu4S6'
+    _stats:
+      coreVersion: '13.346'
+    description: Shatterspike
+    name: ''
     range:
       - 81
       - 100
-    text: Shatterspike
     type: text
     weight: 20
 sort: 0

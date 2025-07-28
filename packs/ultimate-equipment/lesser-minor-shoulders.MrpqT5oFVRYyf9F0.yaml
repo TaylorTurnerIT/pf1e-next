@@ -1,7 +1,7 @@
 _id: MrpqT5oFVRYyf9F0
 _key: '!tables!MrpqT5oFVRYyf9F0'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,128 +11,170 @@ replacement: true
 results:
   - _id: Vxu6yoaHdFCkuCU7
     _key: '!tables.results!MrpqT5oFVRYyf9F0.Vxu6yoaHdFCkuCU7'
+    _stats:
+      coreVersion: '13.346'
+    description: Catching Cape
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 6
-    text: Catching Cape
     type: text
     weight: 6
   - _id: ZORRWRLt3brOQm2b
     _key: '!tables.results!MrpqT5oFVRYyf9F0.ZORRWRLt3brOQm2b'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Human Guise
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 10
-    text: Cloak of Human Guise
     type: text
     weight: 4
   - _id: AKgUXkUsikpyYjV5
     _key: '!tables.results!MrpqT5oFVRYyf9F0.AKgUXkUsikpyYjV5'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Resistance +1
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 11
       - 30
-    text: Cloak of Resistance +1
     type: text
     weight: 20
   - _id: PT5necSLlfRHehp0
     _key: '!tables.results!MrpqT5oFVRYyf9F0.PT5necSLlfRHehp0'
+    _stats:
+      coreVersion: '13.346'
+    description: Muleback Cords
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 36
-    text: Muleback Cords
     type: text
     weight: 6
   - _id: ABFwKF11yy18mmxH
     _key: '!tables.results!MrpqT5oFVRYyf9F0.ABFwKF11yy18mmxH'
+    _stats:
+      coreVersion: '13.346'
+    description: Shawl of Life-Keeping
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 37
       - 38
-    text: Shawl of Life-Keeping
     type: text
     weight: 2
   - _id: 1LvTurDbM1xKVMas
     _key: '!tables.results!MrpqT5oFVRYyf9F0.1LvTurDbM1xKVMas'
+    _stats:
+      coreVersion: '13.346'
+    description: Shield Cloak
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 39
       - 44
-    text: Shield Cloak
     type: text
     weight: 6
   - _id: 2HVFjNYfRzkBMJQl
     _key: '!tables.results!MrpqT5oFVRYyf9F0.2HVFjNYfRzkBMJQl'
+    _stats:
+      coreVersion: '13.346'
+    description: Quickchange Cloak
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 50
-    text: Quickchange Cloak
     type: text
     weight: 6
   - _id: 2V0oGmhAvzxHOspW
     _key: '!tables.results!MrpqT5oFVRYyf9F0.2V0oGmhAvzxHOspW'
+    _stats:
+      coreVersion: '13.346'
+    description: Cowardly Crouching Cloak
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 56
-    text: Cowardly Crouching Cloak
     type: text
     weight: 6
   - _id: LdOecEHQmJYTb4gH
     _key: '!tables.results!MrpqT5oFVRYyf9F0.LdOecEHQmJYTb4gH'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Elvenkind
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 74
-    text: Cloak of Elvenkind
     type: text
     weight: 18
   - _id: f6aO90tdvRgfR5I4
     _key: '!tables.results!MrpqT5oFVRYyf9F0.f6aO90tdvRgfR5I4'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of the Hedge Wizard
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 80
-    text: Cloak of the Hedge Wizard
     type: text
     weight: 6
   - _id: 27n2PxvVlTtbcJ4C
     _key: '!tables.results!MrpqT5oFVRYyf9F0.27n2PxvVlTtbcJ4C'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Fiery Vanishing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 85
-    text: Cloak of Fiery Vanishing
     type: text
     weight: 5
   - _id: 31iOMGoZ2QkBCZbD
     _key: '!tables.results!MrpqT5oFVRYyf9F0.31iOMGoZ2QkBCZbD'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Fangs
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 86
       - 94
-    text: Cloak of Fangs
     type: text
     weight: 9
   - _id: Z3Ekp227WMGmZERv
     _key: '!tables.results!MrpqT5oFVRYyf9F0.Z3Ekp227WMGmZERv'
+    _stats:
+      coreVersion: '13.346'
+    description: Pauldrons of the Serpent
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 97
-    text: Pauldrons of the Serpent
     type: text
     weight: 3
   - _id: NKHHyCXnmcoCEmum
     _key: '!tables.results!MrpqT5oFVRYyf9F0.NKHHyCXnmcoCEmum'
+    _stats:
+      coreVersion: '13.346'
+    description: Stonemist Cloak
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 98
       - 100
-    text: Stonemist Cloak
     type: text
     weight: 3
 sort: 0

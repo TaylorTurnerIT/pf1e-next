@@ -1,7 +1,7 @@
 _id: IFLfKfodblA7qcb5
 _key: '!tables!IFLfKfodblA7qcb5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,106 +11,145 @@ replacement: true
 results:
   - _id: eXTNPAThAlZDzNJA
     _key: '!tables.results!IFLfKfodblA7qcb5.eXTNPAThAlZDzNJA'
+    _stats:
+      coreVersion: '13.346'
+    description: Cat's Eye Crown
+    name: ''
     range:
       - 1
       - 6
-    text: Cat's Eye Crown
     type: text
     weight: 6
   - _id: zoubtUWpFQL5g72z
     _key: '!tables.results!IFLfKfodblA7qcb5.zoubtUWpFQL5g72z'
+    _stats:
+      coreVersion: '13.346'
+    description: Maw of the Wyrm
+    name: ''
     range:
       - 7
       - 12
-    text: Maw of the Wyrm
     type: text
     weight: 6
   - _id: buDrCJ8VKCqpBSfP
     _key: '!tables.results!IFLfKfodblA7qcb5.buDrCJ8VKCqpBSfP'
+    _stats:
+      coreVersion: '13.346'
+    description: Mitre of the Hierophant
+    name: ''
     range:
       - 13
       - 19
-    text: Mitre of the Hierophant
     type: text
     weight: 7
   - _id: Sna4KC7D1jMNmNhS
     _key: '!tables.results!IFLfKfodblA7qcb5.Sna4KC7D1jMNmNhS'
+    _stats:
+      coreVersion: '13.346'
+    description: Magician's Hat
+    name: ''
     range:
       - 20
       - 27
-    text: Magician's Hat
     type: text
     weight: 8
   - _id: at0dzEbtXSP6cwii
     _key: '!tables.results!IFLfKfodblA7qcb5.at0dzEbtXSP6cwii'
+    _stats:
+      coreVersion: '13.346'
+    description: Circlet of Mindsight
+    name: ''
     range:
       - 28
       - 34
-    text: Circlet of Mindsight
     type: text
     weight: 7
   - _id: 3Vvluz1CUWxktdOY
     _key: '!tables.results!IFLfKfodblA7qcb5.3Vvluz1CUWxktdOY'
+    _stats:
+      coreVersion: '13.346'
+    description: Mask of the Skull
+    name: ''
     range:
       - 35
       - 42
-    text: Mask of the Skull
     type: text
     weight: 8
   - _id: A0zdhvNg1TJ9UHcQ
     _key: '!tables.results!IFLfKfodblA7qcb5.A0zdhvNg1TJ9UHcQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Howling Helm
+    name: ''
     range:
       - 43
       - 50
-    text: Howling Helm
     type: text
     weight: 8
   - _id: SAM5TmsBu6ZezgCy
     _key: '!tables.results!IFLfKfodblA7qcb5.SAM5TmsBu6ZezgCy'
+    _stats:
+      coreVersion: '13.346'
+    description: Crown of Blasting, Major
+    name: ''
     range:
       - 51
       - 62
-    text: Crown of Blasting, Major
     type: text
     weight: 12
   - _id: Kc9puDWQn23nwQA8
     _key: '!tables.results!IFLfKfodblA7qcb5.Kc9puDWQn23nwQA8'
+    _stats:
+      coreVersion: '13.346'
+    description: Helm of Underwater Action
+    name: ''
     range:
       - 63
       - 72
-    text: Helm of Underwater Action
     type: text
     weight: 10
   - _id: 15vas8LsFxVo6Rxl
     _key: '!tables.results!IFLfKfodblA7qcb5.15vas8LsFxVo6Rxl'
+    _stats:
+      coreVersion: '13.346'
+    description: Crown of Conquest
+    name: ''
     range:
       - 73
       - 79
-    text: Crown of Conquest
     type: text
     weight: 7
   - _id: Rul5NAPhDF1qgPJo
     _key: '!tables.results!IFLfKfodblA7qcb5.Rul5NAPhDF1qgPJo'
+    _stats:
+      coreVersion: '13.346'
+    description: Batrachian Helm
+    name: ''
     range:
       - 80
       - 85
-    text: Batrachian Helm
     type: text
     weight: 6
   - _id: 4LFZTVYCXzk3d6oP
     _key: '!tables.results!IFLfKfodblA7qcb5.4LFZTVYCXzk3d6oP'
+    _stats:
+      coreVersion: '13.346'
+    description: Helm of Telepathy
+    name: ''
     range:
       - 86
       - 94
-    text: Helm of Telepathy
     type: text
     weight: 9
   - _id: HllJSgHGuUjbNlOz
     _key: '!tables.results!IFLfKfodblA7qcb5.HllJSgHGuUjbNlOz'
+    _stats:
+      coreVersion: '13.346'
+    description: Plague Mask
+    name: ''
     range:
       - 95
       - 100
-    text: Plague Mask
     type: text
     weight: 6
 sort: 0

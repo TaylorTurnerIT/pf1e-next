@@ -1,7 +1,7 @@
 _id: WSkon3mAFXTnBHHN
 _key: '!tables!WSkon3mAFXTnBHHN'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,299 +11,398 @@ replacement: true
 results:
   - _id: wW6PueMRYmGvqmN4
     _key: '!tables.results!WSkon3mAFXTnBHHN.wW6PueMRYmGvqmN4'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Air Bubble
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 2
-    text: Scroll of Air Bubble
     type: text
     weight: 2
   - _id: RaPWd8IbjCDj2Vlp
     _key: '!tables.results!WSkon3mAFXTnBHHN.RaPWd8IbjCDj2Vlp'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Alarm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 3
       - 6
-    text: Scroll of Alarm
     type: text
     weight: 4
   - _id: 3CrpuEYPfSisMoen
     _key: '!tables.results!WSkon3mAFXTnBHHN.3CrpuEYPfSisMoen'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Animate Rope
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 8
-    text: Scroll of Animate Rope
     type: text
     weight: 2
   - _id: VFo4iiMsV1kdnqwm
     _key: '!tables.results!WSkon3mAFXTnBHHN.VFo4iiMsV1kdnqwm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ant Haul
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 12
-    text: Scroll of Ant Haul
     type: text
     weight: 4
   - _id: 1y4codEzDX8g2sEG
     _key: '!tables.results!WSkon3mAFXTnBHHN.1y4codEzDX8g2sEG'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blend
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 13
       - 15
-    text: Scroll of Blend
     type: text
     weight: 3
   - _id: ZQAjqY5HT67lNQoi
     _key: '!tables.results!WSkon3mAFXTnBHHN.ZQAjqY5HT67lNQoi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Break
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 18
-    text: Scroll of Break
     type: text
     weight: 3
   - _id: kLiqHcn3rPQKPLCp
     _key: '!tables.results!WSkon3mAFXTnBHHN.kLiqHcn3rPQKPLCp'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Color Spray
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 23
-    text: Scroll of Color Spray
     type: text
     weight: 5
   - _id: iAWumTQDV1Ev4kTh
     _key: '!tables.results!WSkon3mAFXTnBHHN.iAWumTQDV1Ev4kTh'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Comprehend Languages
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 26
-    text: Scroll of Comprehend Languages
     type: text
     weight: 3
   - _id: 1msXGDzJ8IkU7Qpy
     _key: '!tables.results!WSkon3mAFXTnBHHN.1msXGDzJ8IkU7Qpy'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Corrosive Touch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 27
       - 30
-    text: Scroll of Corrosive Touch
     type: text
     weight: 4
   - _id: VUd9vOVfGK5ysgX0
     _key: '!tables.results!WSkon3mAFXTnBHHN.VUd9vOVfGK5ysgX0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Secret Doors
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 33
-    text: Scroll of Detect Secret Doors
     type: text
     weight: 3
   - _id: VGuHawymYdu46JtO
     _key: '!tables.results!WSkon3mAFXTnBHHN.VGuHawymYdu46JtO'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 36
-    text: Scroll of Detect Undead
     type: text
     weight: 3
   - _id: C4QysVyPdWrEijYp
     _key: '!tables.results!WSkon3mAFXTnBHHN.C4QysVyPdWrEijYp'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Erase
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 37
       - 38
-    text: Scroll of Erase
     type: text
     weight: 2
   - _id: 24ykJYzzOxQh3z8w
     _key: '!tables.results!WSkon3mAFXTnBHHN.24ykJYzzOxQh3z8w'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Flare Burst
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 39
       - 40
-    text: Scroll of Flare Burst
     type: text
     weight: 2
   - _id: DnOP19jUCmEUQXkw
     _key: '!tables.results!WSkon3mAFXTnBHHN.DnOP19jUCmEUQXkw'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Floating Disk
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 43
-    text: Scroll of Floating Disk
     type: text
     weight: 3
   - _id: b0oMOy4F0fkbhtc6
     _key: '!tables.results!WSkon3mAFXTnBHHN.b0oMOy4F0fkbhtc6'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hold Portal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 46
-    text: Scroll of Hold Portal
     type: text
     weight: 3
   - _id: RqjHobKxD4KYbfbR
     _key: '!tables.results!WSkon3mAFXTnBHHN.RqjHobKxD4KYbfbR'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hydraulic Push
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 48
-    text: Scroll of Hydraulic Push
     type: text
     weight: 2
   - _id: QGUFe51EIsjZsQMm
     _key: '!tables.results!WSkon3mAFXTnBHHN.QGUFe51EIsjZsQMm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Icicle Dagger
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 49
       - 51
-    text: Scroll of Icicle Dagger
     type: text
     weight: 3
   - _id: P9PjUFWybE1V3qbQ
     _key: '!tables.results!WSkon3mAFXTnBHHN.P9PjUFWybE1V3qbQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Illusion of Calm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 52
       - 54
-    text: Scroll of Illusion of Calm
     type: text
     weight: 3
   - _id: L6UWoOKV5bx364LD
     _key: '!tables.results!WSkon3mAFXTnBHHN.L6UWoOKV5bx364LD'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Jump
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 55
       - 58
-    text: Scroll of Jump
     type: text
     weight: 4
   - _id: htdMObKSnZ2fHimj
     _key: '!tables.results!WSkon3mAFXTnBHHN.htdMObKSnZ2fHimj'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 59
       - 60
-    text: Scroll of Magic Aura
     type: text
     weight: 2
   - _id: AecIBQCn64MRApVL
     _key: '!tables.results!WSkon3mAFXTnBHHN.AecIBQCn64MRApVL'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Mirror Strike
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 61
       - 63
-    text: Scroll of Mirror Strike
     type: text
     weight: 3
   - _id: S8PyconJy2FIz16L
     _key: '!tables.results!WSkon3mAFXTnBHHN.S8PyconJy2FIz16L'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Mount
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 66
-    text: Scroll of Mount
     type: text
     weight: 3
   - _id: cwENrfeCsNPew8H9
     _key: '!tables.results!WSkon3mAFXTnBHHN.cwENrfeCsNPew8H9'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ray of Sickening
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 67
       - 69
-    text: Scroll of Ray of Sickening
     type: text
     weight: 3
   - _id: M2Ci9hr9M3R5T2k4
     _key: '!tables.results!WSkon3mAFXTnBHHN.M2Ci9hr9M3R5T2k4'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Reduce Person
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 70
       - 71
-    text: Scroll of Reduce Person
     type: text
     weight: 2
   - _id: KWn7bEBMzLEVN06Z
     _key: '!tables.results!WSkon3mAFXTnBHHN.KWn7bEBMzLEVN06Z'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shadow Weapon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 72
       - 74
-    text: Scroll of Shadow Weapon
     type: text
     weight: 3
   - _id: hSPeLLvZKM2uLZlz
     _key: '!tables.results!WSkon3mAFXTnBHHN.hSPeLLvZKM2uLZlz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shock Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 77
-    text: Scroll of Shock Shield
     type: text
     weight: 3
   - _id: O3WoHniNNQxX2KbG
     _key: '!tables.results!WSkon3mAFXTnBHHN.O3WoHniNNQxX2KbG'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stone Fist
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 78
       - 80
-    text: Scroll of Stone Fist
     type: text
     weight: 3
   - _id: GhYfROnndIdwvPmQ
     _key: '!tables.results!WSkon3mAFXTnBHHN.GhYfROnndIdwvPmQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Touch of the Sea
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 84
-    text: Scroll of Touch of the Sea
     type: text
     weight: 4
   - _id: 5VovABJshkWBVnwK
     _key: '!tables.results!WSkon3mAFXTnBHHN.5VovABJshkWBVnwK'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Unseen Servant
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 88
-    text: Scroll of Unseen Servant
     type: text
     weight: 4
   - _id: V06w1YXNoPWWKztc
     _key: '!tables.results!WSkon3mAFXTnBHHN.V06w1YXNoPWWKztc'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Urban Grace
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 91
-    text: Scroll of Urban Grace
     type: text
     weight: 3
   - _id: fsW9cpfGT3PKtyqt
     _key: '!tables.results!WSkon3mAFXTnBHHN.fsW9cpfGT3PKtyqt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Vanish
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 96
-    text: Scroll of Vanish
     type: text
     weight: 5
   - _id: 9TqrRPa7CwjSUE55
     _key: '!tables.results!WSkon3mAFXTnBHHN.9TqrRPa7CwjSUE55'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ventriloquism
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 97
       - 98
-    text: Scroll of Ventriloquism
     type: text
     weight: 2
   - _id: CtvB0aYesny10xQT
     _key: '!tables.results!WSkon3mAFXTnBHHN.CtvB0aYesny10xQT'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Voice Alteration
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Voice Alteration
     type: text
     weight: 2
 sort: 0

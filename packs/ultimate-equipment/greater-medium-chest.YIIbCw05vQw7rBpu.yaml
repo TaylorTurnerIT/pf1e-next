@@ -1,7 +1,7 @@
 _id: YIIbCw05vQw7rBpu
 _key: '!tables!YIIbCw05vQw7rBpu'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: DOMatAx7puFh1sV0
     _key: '!tables.results!YIIbCw05vQw7rBpu.DOMatAx7puFh1sV0'
+    _stats:
+      coreVersion: '13.346'
+    description: Vest of Stable Mutation
+    name: ''
     range:
       - 1
       - 50
-    text: Vest of Stable Mutation
     type: text
     weight: 50
   - _id: JfIxoSuGIDTOJkgn
     _key: '!tables.results!YIIbCw05vQw7rBpu.JfIxoSuGIDTOJkgn'
+    _stats:
+      coreVersion: '13.346'
+    description: Spectral Shroud
+    name: ''
     range:
       - 51
       - 100
-    text: Spectral Shroud
     type: text
     weight: 50
 sort: 0

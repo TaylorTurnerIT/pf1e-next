@@ -1,7 +1,7 @@
 _id: iOt6ezDGtVM8JaeP
 _key: '!tables!iOt6ezDGtVM8JaeP'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,34 +11,40 @@ replacement: true
 results:
   - _id: xPIzM3z0W4PnmeoU
     _key: '!tables.results!iOt6ezDGtVM8JaeP.xPIzM3z0W4PnmeoU'
-    documentCollection: pf1.ultimate-equipment
-    documentId: KQia4DeVhI6cRVx6
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.KQia4DeVhI6cRVx6
     img: icons/svg/d20-black.svg
+    name: Common Level 2 Arcane Scrolls
     range:
       - 1
       - 10
-    text: Common Level 2 Arcane Scrolls
-    type: pack
+    type: document
     weight: 10
   - _id: ZzGYaMoRfvfY8rwp
     _key: '!tables.results!iOt6ezDGtVM8JaeP.ZzGYaMoRfvfY8rwp'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Fz77klJJdyTBTXbB
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Fz77klJJdyTBTXbB
     img: icons/svg/d20-black.svg
+    name: Common Level 3 Arcane Scrolls
     range:
       - 11
       - 55
-    text: Common Level 3 Arcane Scrolls
-    type: pack
+    type: document
     weight: 45
   - _id: lDq9kjRk8AIm6ZHr
     _key: '!tables.results!iOt6ezDGtVM8JaeP.lDq9kjRk8AIm6ZHr'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Y7s37fkkSu5iUBcw
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Y7s37fkkSu5iUBcw
+    name: Common Level 4 Arcane Scrolls
     range:
       - 56
       - 100
-    text: Common Level 4 Arcane Scrolls
-    type: pack
+    type: document
     weight: 45
 sort: 0

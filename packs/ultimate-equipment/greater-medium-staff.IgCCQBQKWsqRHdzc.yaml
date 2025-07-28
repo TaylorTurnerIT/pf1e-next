@@ -1,7 +1,7 @@
 _id: IgCCQBQKWsqRHdzc
 _key: '!tables!IgCCQBQKWsqRHdzc'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,82 +11,112 @@ replacement: true
 results:
   - _id: DOZjCLwzcJOQq3KC
     _key: '!tables.results!IgCCQBQKWsqRHdzc.DOZjCLwzcJOQq3KC'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Fire
+    name: ''
     range:
       - 1
       - 11
-    text: Staff of Fire
     type: text
     weight: 11
   - _id: v8uGix966YrW2Iuo
     _key: '!tables.results!IgCCQBQKWsqRHdzc.v8uGix966YrW2Iuo'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Courage
+    name: ''
     range:
       - 12
       - 21
-    text: Staff of Courage
     type: text
     weight: 10
   - _id: 7Zz68sZUugDtLXmK
     _key: '!tables.results!IgCCQBQKWsqRHdzc.7Zz68sZUugDtLXmK'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Belittling
+    name: ''
     range:
       - 22
       - 29
-    text: Staff of Belittling
     type: text
     weight: 8
   - _id: 0YmhAXLmYl5lGvOL
     _key: '!tables.results!IgCCQBQKWsqRHdzc.0YmhAXLmYl5lGvOL'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Feast and Famine
+    name: ''
     range:
       - 30
       - 38
-    text: Staff of Feast and Famine
     type: text
     weight: 9
   - _id: RVDe0o2PkGiMrAyq
     _key: '!tables.results!IgCCQBQKWsqRHdzc.RVDe0o2PkGiMrAyq'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Rigor
+    name: ''
     range:
       - 39
       - 49
-    text: Staff of Rigor
     type: text
     weight: 11
   - _id: 7Rq85nwBy0dmdh5a
     _key: '!tables.results!IgCCQBQKWsqRHdzc.7Rq85nwBy0dmdh5a'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Swarming Insects
+    name: ''
     range:
       - 50
       - 60
-    text: Staff of Swarming Insects
     type: text
     weight: 11
   - _id: B1RUl1sxKer5yIFu
     _key: '!tables.results!IgCCQBQKWsqRHdzc.B1RUl1sxKer5yIFu'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Authority
+    name: ''
     range:
       - 61
       - 68
-    text: Staff of Authority
     type: text
     weight: 8
   - _id: VJfvrW6zsUMEkJwY
     _key: '!tables.results!IgCCQBQKWsqRHdzc.VJfvrW6zsUMEkJwY'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Radiance
+    name: ''
     range:
       - 69
       - 81
-    text: Staff of Radiance
     type: text
     weight: 13
   - _id: iVkhO2kCzh3fLSXW
     _key: '!tables.results!IgCCQBQKWsqRHdzc.iVkhO2kCzh3fLSXW'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Size Alteration
+    name: ''
     range:
       - 82
       - 92
-    text: Staff of Size Alteration
     type: text
     weight: 11
   - _id: rlaiOdlFe7komC4u
     _key: '!tables.results!IgCCQBQKWsqRHdzc.rlaiOdlFe7komC4u'
+    _stats:
+      coreVersion: '13.346'
+    description: Staff of Journeys
+    name: ''
     range:
       - 93
       - 100
-    text: Staff of Journeys
     type: text
     weight: 8
 sort: 0

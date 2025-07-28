@@ -1,7 +1,7 @@
 _id: fVtebKXOC6OlBcKl
 _key: '!tables!fVtebKXOC6OlBcKl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,74 +11,98 @@ replacement: true
 results:
   - _id: q1iRIuHX09W0IbQz
     _key: '!tables.results!fVtebKXOC6OlBcKl.q1iRIuHX09W0IbQz'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Burning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 11
-    text: Metamagic Rod of Burning
     type: text
     weight: 11
   - _id: VuumQ51a111G19uV
     _key: '!tables.results!fVtebKXOC6OlBcKl.VuumQ51a111G19uV'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Concussive
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 22
-    text: Metamagic Rod of Concussive
     type: text
     weight: 11
   - _id: jTameqCtmzGhg3Fh
     _key: '!tables.results!fVtebKXOC6OlBcKl.jTameqCtmzGhg3Fh'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Empower
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 40
-    text: Metamagic Rod of Empower
     type: text
     weight: 18
   - _id: 8MkGE5UUprLqeyT6
     _key: '!tables.results!fVtebKXOC6OlBcKl.8MkGE5UUprLqeyT6'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Persistent
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 51
-    text: Metamagic Rod of Persistent
     type: text
     weight: 11
   - _id: 01iA8HAH32fjcfm5
     _key: '!tables.results!fVtebKXOC6OlBcKl.01iA8HAH32fjcfm5'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Sickening
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 52
       - 62
-    text: Metamagic Rod of Sickening
     type: text
     weight: 11
   - _id: kqcVkE8Y5Qz5XY8f
     _key: '!tables.results!fVtebKXOC6OlBcKl.kqcVkE8Y5Qz5XY8f'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Thanatopic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 63
       - 75
-    text: Metamagic Rod of Thanatopic
     type: text
     weight: 13
   - _id: 4BU6ZAgHyTzJvJq6
     _key: '!tables.results!fVtebKXOC6OlBcKl.4BU6ZAgHyTzJvJq6'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Threnodic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 88
-    text: Metamagic Rod of Threnodic
     type: text
     weight: 13
   - _id: wJY69PmTS5Tg8A71
     _key: '!tables.results!fVtebKXOC6OlBcKl.wJY69PmTS5Tg8A71'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Thundering
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 100
-    text: Metamagic Rod of Thundering
     type: text
     weight: 12
 sort: 0

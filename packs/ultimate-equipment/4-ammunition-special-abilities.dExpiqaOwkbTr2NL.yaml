@@ -1,7 +1,7 @@
 _id: dExpiqaOwkbTr2NL
 _key: '!tables!dExpiqaOwkbTr2NL'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: 9pklbCgDdfQ0xa7z
     _key: '!tables.results!dExpiqaOwkbTr2NL.9pklbCgDdfQ0xa7z'
+    _stats:
+      coreVersion: '13.346'
+    description: Brilliant Energy
+    name: ''
     range:
       - 1
       - 66
-    text: Brilliant Energy
     type: text
     weight: 66
   - _id: EIOKzeWR1kyUI5Gl
     _key: '!tables.results!dExpiqaOwkbTr2NL.EIOKzeWR1kyUI5Gl'
+    _stats:
+      coreVersion: '13.346'
+    description: Designating, Greater
+    name: ''
     range:
       - 67
       - 100
-    text: Designating, Greater
     type: text
     weight: 34
 sort: 0

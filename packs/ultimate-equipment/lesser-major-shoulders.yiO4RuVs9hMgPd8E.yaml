@@ -1,7 +1,7 @@
 _id: yiO4RuVs9hMgPd8E
 _key: '!tables!yiO4RuVs9hMgPd8E'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: xfF2SmKgZwZgaIQL
     _key: '!tables.results!yiO4RuVs9hMgPd8E.xfF2SmKgZwZgaIQL'
+    _stats:
+      coreVersion: '13.346'
+    description: Highwayman's Cape
+    name: ''
     range:
       - 1
       - 40
-    text: Highwayman's Cape
     type: text
     weight: 40
   - _id: AveYiGpfvpDv8KgO
     _key: '!tables.results!yiO4RuVs9hMgPd8E.AveYiGpfvpDv8KgO'
+    _stats:
+      coreVersion: '13.346'
+    description: Juggernaut's Pauldrons
+    name: ''
     range:
       - 41
       - 60
-    text: Juggernaut's Pauldrons
     type: text
     weight: 20
   - _id: jamfodulciNOYOIb
     _key: '!tables.results!yiO4RuVs9hMgPd8E.jamfodulciNOYOIb'
+    _stats:
+      coreVersion: '13.346'
+    description: Charlatan's Cape
+    name: ''
     range:
       - 61
       - 100
-    text: Charlatan's Cape
     type: text
     weight: 40
 sort: 0

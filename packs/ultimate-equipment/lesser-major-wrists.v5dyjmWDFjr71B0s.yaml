@@ -1,7 +1,7 @@
 _id: v5dyjmWDFjr71B0s
 _key: '!tables!v5dyjmWDFjr71B0s'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: elUneSHxGZDqleGt
     _key: '!tables.results!v5dyjmWDFjr71B0s.elUneSHxGZDqleGt'
+    _stats:
+      coreVersion: '13.346'
+    description: Dimensional Shackles
+    name: ''
     range:
       - 1
       - 30
-    text: Dimensional Shackles
     type: text
     weight: 30
   - _id: NCM5xKN2xYeN6Fqf
     _key: '!tables.results!v5dyjmWDFjr71B0s.NCM5xKN2xYeN6Fqf'
+    _stats:
+      coreVersion: '13.346'
+    description: Gauntlets of Skill At Arms
+    name: ''
     range:
       - 31
       - 45
-    text: Gauntlets of Skill At Arms
     type: text
     weight: 15
   - _id: kffaWZND5GhDZ5IA
     _key: '!tables.results!v5dyjmWDFjr71B0s.kffaWZND5GhDZ5IA'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +6
+    name: ''
     range:
       - 46
       - 100
-    text: Bracers of Armor +6
     type: text
     weight: 55
 sort: 0

@@ -1,7 +1,7 @@
 _id: RJmlEE2UIfxmUcGQ
 _key: '!tables!RJmlEE2UIfxmUcGQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: YRaqqiqLyrBLoEEk
     _key: '!tables.results!RJmlEE2UIfxmUcGQ.YRaqqiqLyrBLoEEk'
+    _stats:
+      coreVersion: '13.346'
+    description: Slippers of the Triton
+    name: ''
     range:
       - 1
       - 40
-    text: Slippers of the Triton
     type: text
     weight: 40
   - _id: WEklJ25ENT599vZg
     _key: '!tables.results!RJmlEE2UIfxmUcGQ.WEklJ25ENT599vZg'
+    _stats:
+      coreVersion: '13.346'
+    description: Horseshoes of Crushing Blows +4
+    name: ''
     range:
       - 41
       - 70
-    text: Horseshoes of Crushing Blows +4
     type: text
     weight: 30
   - _id: 1nLVoe4BFfCjfXyu
     _key: '!tables.results!RJmlEE2UIfxmUcGQ.1nLVoe4BFfCjfXyu'
+    _stats:
+      coreVersion: '13.346'
+    description: Horseshoes of Crushing Blows +5
+    name: ''
     range:
       - 71
       - 100
-    text: Horseshoes of Crushing Blows +5
     type: text
     weight: 30
 sort: 0

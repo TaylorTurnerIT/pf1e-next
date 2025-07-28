@@ -1,7 +1,7 @@
 _id: 6toJg54Uh7LP6KAH
 _key: '!tables!6toJg54Uh7LP6KAH'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,38 +11,50 @@ replacement: true
 results:
   - _id: nMmT4Tlgy10acJHa
     _key: '!tables.results!6toJg54Uh7LP6KAH.nMmT4Tlgy10acJHa'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Dazing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 20
-    text: Metamagic Rod of Dazing
     type: text
     weight: 20
   - _id: TrLTBtiTtZOjZaFZ
     _key: '!tables.results!6toJg54Uh7LP6KAH.TrLTBtiTtZOjZaFZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Echoing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 21
       - 40
-    text: Metamagic Rod of Echoing
     type: text
     weight: 20
   - _id: cfJZuiDHK9Kj2UV4
     _key: '!tables.results!6toJg54Uh7LP6KAH.cfJZuiDHK9Kj2UV4'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Maximize
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 70
-    text: Metamagic Rod of Maximize
     type: text
     weight: 30
   - _id: VbF6GUN6xiMUEVnT
     _key: '!tables.results!6toJg54Uh7LP6KAH.VbF6GUN6xiMUEVnT'
+    _stats:
+      coreVersion: '13.346'
+    description: Metamagic Rod of Widen
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 71
       - 100
-    text: Metamagic Rod of Widen
     type: text
     weight: 30
 sort: 0

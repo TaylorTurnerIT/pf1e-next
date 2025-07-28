@@ -1,7 +1,7 @@
 _id: VmceqU0a8dnBWEBl
 _key: '!tables!VmceqU0a8dnBWEBl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: PtbKDz5m4AclNZ3p
     _key: '!tables.results!VmceqU0a8dnBWEBl.PtbKDz5m4AclNZ3p'
+    _stats:
+      coreVersion: '13.346'
+    description: Getaway Boots
+    name: ''
     range:
       - 1
       - 20
-    text: Getaway Boots
     type: text
     weight: 20
   - _id: 8QWy4qXVsTRCVVtS
     _key: '!tables.results!VmceqU0a8dnBWEBl.8QWy4qXVsTRCVVtS'
+    _stats:
+      coreVersion: '13.346'
+    description: Horseshoes of Crushing Blows +3
+    name: ''
     range:
       - 21
       - 35
-    text: Horseshoes of Crushing Blows +3
     type: text
     weight: 15
   - _id: imtS6YWOZQIMipZS
     _key: '!tables.results!VmceqU0a8dnBWEBl.imtS6YWOZQIMipZS'
+    _stats:
+      coreVersion: '13.346'
+    description: Horseshoes of Glory
+    name: ''
     range:
       - 36
       - 55
-    text: Horseshoes of Glory
     type: text
     weight: 20
   - _id: z46L9ElwHwwjmueT
     _key: '!tables.results!VmceqU0a8dnBWEBl.z46L9ElwHwwjmueT'
+    _stats:
+      coreVersion: '13.346'
+    description: Burglar Boots, Major
+    name: ''
     range:
       - 56
       - 75
-    text: Burglar Boots, Major
     type: text
     weight: 20
   - _id: nrSYBrmXo0X42ubt
     _key: '!tables.results!VmceqU0a8dnBWEBl.nrSYBrmXo0X42ubt'
+    _stats:
+      coreVersion: '13.346'
+    description: Boots of Teleportation
+    name: ''
     range:
       - 76
       - 100
-    text: Boots of Teleportation
     type: text
     weight: 25
 sort: 0

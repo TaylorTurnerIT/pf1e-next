@@ -1,7 +1,7 @@
 _id: wG0peNoYIUCoRic5
 _key: '!tables!wG0peNoYIUCoRic5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: JAWagT9Z0Rs8AjCu
     _key: '!tables.results!wG0peNoYIUCoRic5.JAWagT9Z0Rs8AjCu'
+    _stats:
+      coreVersion: '13.346'
+    description: Mistmail
+    name: ''
     range:
       - 1
       - 33
-    text: Mistmail
     type: text
     weight: 33
   - _id: AYceJMuZLwE6WYDC
     _key: '!tables.results!wG0peNoYIUCoRic5.AYceJMuZLwE6WYDC'
+    _stats:
+      coreVersion: '13.346'
+    description: Otyugh Hide
+    name: ''
     range:
       - 34
       - 66
-    text: Otyugh Hide
     type: text
     weight: 33
   - _id: vI6rVFx3jxvyMfqF
     _key: '!tables.results!wG0peNoYIUCoRic5.vI6rVFx3jxvyMfqF'
+    _stats:
+      coreVersion: '13.346'
+    description: Dragonhide Plate
+    name: ''
     range:
       - 67
       - 100
-    text: Dragonhide Plate
     type: text
     weight: 34
 sort: 0

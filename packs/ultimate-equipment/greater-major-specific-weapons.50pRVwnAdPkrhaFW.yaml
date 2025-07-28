@@ -1,7 +1,7 @@
 _id: 50pRVwnAdPkrhaFW
 _key: '!tables!50pRVwnAdPkrhaFW'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,242 +11,332 @@ replacement: true
 results:
   - _id: 9X693Bv3XkiO8FJl
     _key: '!tables.results!50pRVwnAdPkrhaFW.9X693Bv3XkiO8FJl'
+    _stats:
+      coreVersion: '13.346'
+    description: Ghoul's Lament
+    name: ''
     range:
       - 1
       - 2
-    text: Ghoul's Lament
     type: text
     weight: 2
   - _id: wLqeKTIZw18diHBk
     _key: '!tables.results!50pRVwnAdPkrhaFW.wLqeKTIZw18diHBk'
+    _stats:
+      coreVersion: '13.346'
+    description: Mace of Terror
+    name: ''
     range:
       - 3
       - 5
-    text: Mace of Terror
     type: text
     weight: 3
   - _id: HBbnibFFcsCVTzm0
     _key: '!tables.results!50pRVwnAdPkrhaFW.HBbnibFFcsCVTzm0'
+    _stats:
+      coreVersion: '13.346'
+    description: Hellscourge
+    name: ''
     range:
       - 6
       - 7
-    text: Hellscourge
     type: text
     weight: 2
   - _id: 4JbLhwkyAVHe5izY
     _key: '!tables.results!50pRVwnAdPkrhaFW.4JbLhwkyAVHe5izY'
+    _stats:
+      coreVersion: '13.346'
+    description: Dragon's Doom
+    name: ''
     range:
       - 8
       - 9
-    text: Dragon's Doom
     type: text
     weight: 2
   - _id: HC1I13H3d7eAErdN
     _key: '!tables.results!50pRVwnAdPkrhaFW.HC1I13H3d7eAErdN'
+    _stats:
+      coreVersion: '13.346'
+    description: Life-Drinker
+    name: ''
     range:
       - 10
       - 13
-    text: Life-Drinker
     type: text
     weight: 4
   - _id: JNRm78LEr1XHX8HO
     _key: '!tables.results!50pRVwnAdPkrhaFW.JNRm78LEr1XHX8HO'
+    _stats:
+      coreVersion: '13.346'
+    description: Valor's Minion
+    name: ''
     range:
       - 14
       - 16
-    text: Valor's Minion
     type: text
     weight: 3
   - _id: o55hWhxVUxBLWsn0
     _key: '!tables.results!50pRVwnAdPkrhaFW.o55hWhxVUxBLWsn0'
+    _stats:
+      coreVersion: '13.346'
+    description: Summoner's Sorrow
+    name: ''
     range:
       - 17
       - 18
-    text: Summoner's Sorrow
     type: text
     weight: 2
   - _id: KYGJ4YtYA5nqanqI
     _key: '!tables.results!50pRVwnAdPkrhaFW.KYGJ4YtYA5nqanqI'
+    _stats:
+      coreVersion: '13.346'
+    description: Sylvan Scimitar
+    name: ''
     range:
       - 19
       - 21
-    text: Sylvan Scimitar
     type: text
     weight: 3
   - _id: Hg39YOvcUio9EPqo
     _key: '!tables.results!50pRVwnAdPkrhaFW.Hg39YOvcUio9EPqo'
+    _stats:
+      coreVersion: '13.346'
+    description: Spirit Blade
+    name: ''
     range:
       - 22
       - 23
-    text: Spirit Blade
     type: text
     weight: 2
   - _id: 58wSyIc9vW3PmEZO
     _key: '!tables.results!50pRVwnAdPkrhaFW.58wSyIc9vW3PmEZO'
+    _stats:
+      coreVersion: '13.346'
+    description: Heartswood Spear
+    name: ''
     range:
       - 24
       - 26
-    text: Heartswood Spear
     type: text
     weight: 3
   - _id: tMiHkC2qiHLFCQAW
     _key: '!tables.results!50pRVwnAdPkrhaFW.tMiHkC2qiHLFCQAW'
+    _stats:
+      coreVersion: '13.346'
+    description: Rapier of Puncturing
+    name: ''
     range:
       - 27
       - 29
-    text: Rapier of Puncturing
     type: text
     weight: 3
   - _id: FMOqXmpduYmLShYc
     _key: '!tables.results!50pRVwnAdPkrhaFW.FMOqXmpduYmLShYc'
+    _stats:
+      coreVersion: '13.346'
+    description: Sun Blade
+    name: ''
     range:
       - 30
       - 32
-    text: Sun Blade
     type: text
     weight: 3
   - _id: 97Z2uRHwgF6IrMHm
     _key: '!tables.results!50pRVwnAdPkrhaFW.97Z2uRHwgF6IrMHm'
+    _stats:
+      coreVersion: '13.346'
+    description: Blade of the Rising Sun
+    name: ''
     range:
       - 33
       - 37
-    text: Blade of the Rising Sun
     type: text
     weight: 5
   - _id: d314LpuebwRjPl5e
     _key: '!tables.results!50pRVwnAdPkrhaFW.d314LpuebwRjPl5e'
+    _stats:
+      coreVersion: '13.346'
+    description: Frost Brand
+    name: ''
     range:
       - 38
       - 40
-    text: Frost Brand
     type: text
     weight: 3
   - _id: 4u6yondZfroYRSHq
     _key: '!tables.results!50pRVwnAdPkrhaFW.4u6yondZfroYRSHq'
+    _stats:
+      coreVersion: '13.346'
+    description: Dwarven Thrower
+    name: ''
     range:
       - 41
       - 45
-    text: Dwarven Thrower
     type: text
     weight: 5
   - _id: nQ2GV4w7SYW5KtnB
     _key: '!tables.results!50pRVwnAdPkrhaFW.nQ2GV4w7SYW5KtnB'
+    _stats:
+      coreVersion: '13.346'
+    description: Bloodthirst Dagger
+    name: ''
     range:
       - 46
       - 50
-    text: Bloodthirst Dagger
     type: text
     weight: 5
   - _id: oX3R8VTASTeSevsy
     _key: '!tables.results!50pRVwnAdPkrhaFW.oX3R8VTASTeSevsy'
+    _stats:
+      coreVersion: '13.346'
+    description: Warbringer
+    name: ''
     range:
       - 51
       - 53
-    text: Warbringer
     type: text
     weight: 3
   - _id: MR3XA2GiD14VCTdP
     _key: '!tables.results!50pRVwnAdPkrhaFW.MR3XA2GiD14VCTdP'
+    _stats:
+      coreVersion: '13.346'
+    description: Luck Blade (1 Wish)
+    name: ''
     range:
       - 54
       - 57
-    text: Luck Blade (1 Wish)
     type: text
     weight: 4
   - _id: lsEbuKO7gjofyVJa
     _key: '!tables.results!50pRVwnAdPkrhaFW.lsEbuKO7gjofyVJa'
+    _stats:
+      coreVersion: '13.346'
+    description: Guarding Blade
+    name: ''
     range:
       - 58
       - 61
-    text: Guarding Blade
     type: text
     weight: 4
   - _id: w16sp259MtzwT50X
     _key: '!tables.results!50pRVwnAdPkrhaFW.w16sp259MtzwT50X'
+    _stats:
+      coreVersion: '13.346'
+    description: Pistol of the Infinite Sky
+    name: ''
     range:
       - 62
       - 64
-    text: Pistol of the Infinite Sky
     type: text
     weight: 3
   - _id: vhiWJ6H8NF0ybiJK
     _key: '!tables.results!50pRVwnAdPkrhaFW.vhiWJ6H8NF0ybiJK'
+    _stats:
+      coreVersion: '13.346'
+    description: Mace of Smiting
+    name: ''
     range:
       - 65
       - 69
-    text: Mace of Smiting
     type: text
     weight: 5
   - _id: VWAPtPkSb8h30R3L
     _key: '!tables.results!50pRVwnAdPkrhaFW.VWAPtPkSb8h30R3L'
+    _stats:
+      coreVersion: '13.346'
+    description: Blade of the Sword-Saint
+    name: ''
     range:
       - 70
       - 73
-    text: Blade of the Sword-Saint
     type: text
     weight: 4
   - _id: 3yxh1xLAgNBrYE8j
     _key: '!tables.results!50pRVwnAdPkrhaFW.3yxh1xLAgNBrYE8j'
+    _stats:
+      coreVersion: '13.346'
+    description: Scimitar of the Spellthief
+    name: ''
     range:
       - 74
       - 76
-    text: Scimitar of the Spellthief
     type: text
     weight: 3
   - _id: JiK9Emol4g0fMIVV
     _key: '!tables.results!50pRVwnAdPkrhaFW.JiK9Emol4g0fMIVV'
+    _stats:
+      coreVersion: '13.346'
+    description: Spider's Fang
+    name: ''
     range:
       - 77
       - 79
-    text: Spider's Fang
     type: text
     weight: 3
   - _id: cy1ab6nfbtcJZlv1
     _key: '!tables.results!50pRVwnAdPkrhaFW.cy1ab6nfbtcJZlv1'
+    _stats:
+      coreVersion: '13.346'
+    description: Demonsorrow Curve Blade
+    name: ''
     range:
       - 80
       - 82
-    text: Demonsorrow Curve Blade
     type: text
     weight: 3
   - _id: TFCrhYC3oJcttkxf
     _key: '!tables.results!50pRVwnAdPkrhaFW.TFCrhYC3oJcttkxf'
+    _stats:
+      coreVersion: '13.346'
+    description: Void Scythe
+    name: ''
     range:
       - 83
       - 85
-    text: Void Scythe
     type: text
     weight: 3
   - _id: mWj2HT49ToDBwxFh
     _key: '!tables.results!50pRVwnAdPkrhaFW.mWj2HT49ToDBwxFh'
+    _stats:
+      coreVersion: '13.346'
+    description: Luck Blade (2 Wishes)
+    name: ''
     range:
       - 86
       - 89
-    text: Luck Blade (2 Wishes)
     type: text
     weight: 4
   - _id: xVCDxaSuzuf7gJbF
     _key: '!tables.results!50pRVwnAdPkrhaFW.xVCDxaSuzuf7gJbF'
+    _stats:
+      coreVersion: '13.346'
+    description: Holy Avenger
+    name: ''
     range:
       - 90
       - 92
-    text: Holy Avenger
     type: text
     weight: 3
   - _id: OioGFtUE9u98jqU7
     _key: '!tables.results!50pRVwnAdPkrhaFW.OioGFtUE9u98jqU7'
+    _stats:
+      coreVersion: '13.346'
+    description: Bastard's Sting
+    name: ''
     range:
       - 93
       - 96
-    text: Bastard's Sting
     type: text
     weight: 4
   - _id: P6Hkp6v7y1WfrKJa
     _key: '!tables.results!50pRVwnAdPkrhaFW.P6Hkp6v7y1WfrKJa'
+    _stats:
+      coreVersion: '13.346'
+    description: Luck Blade (3 Wishes)
+    name: ''
     range:
       - 97
       - 100
-    text: Luck Blade (3 Wishes)
     type: text
     weight: 4
 sort: 0

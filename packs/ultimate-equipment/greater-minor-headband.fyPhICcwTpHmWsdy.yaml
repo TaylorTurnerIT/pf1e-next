@@ -1,7 +1,7 @@
 _id: fyPhICcwTpHmWsdy
 _key: '!tables!fyPhICcwTpHmWsdy'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,106 +11,145 @@ replacement: true
 results:
   - _id: nwWpy0aY1MO56AOK
     _key: '!tables.results!fyPhICcwTpHmWsdy.nwWpy0aY1MO56AOK'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Alluring Charisma +2
+    name: ''
     range:
       - 1
       - 9
-    text: Headband of Alluring Charisma +2
     type: text
     weight: 9
   - _id: zxgVE7yNmm3zO0iy
     _key: '!tables.results!fyPhICcwTpHmWsdy.zxgVE7yNmm3zO0iy'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Inspired Wisdom +2
+    name: ''
     range:
       - 10
       - 18
-    text: Headband of Inspired Wisdom +2
     type: text
     weight: 9
   - _id: kTrzQ7aN2LzBWqhF
     _key: '!tables.results!fyPhICcwTpHmWsdy.kTrzQ7aN2LzBWqhF'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Vast Intelligence +2
+    name: ''
     range:
       - 19
       - 27
-    text: Headband of Vast Intelligence +2
     type: text
     weight: 9
   - _id: iO1qaHd1Dfa5vPz7
     _key: '!tables.results!fyPhICcwTpHmWsdy.iO1qaHd1Dfa5vPz7'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Aerial Agility +2
+    name: ''
     range:
       - 28
       - 33
-    text: Headband of Aerial Agility +2
     type: text
     weight: 6
   - _id: GlQBUSlcCmVu0taX
     _key: '!tables.results!fyPhICcwTpHmWsdy.GlQBUSlcCmVu0taX'
+    _stats:
+      coreVersion: '13.346'
+    description: Shifter's Headband +2
+    name: ''
     range:
       - 34
       - 39
-    text: Shifter's Headband +2
     type: text
     weight: 6
   - _id: JInN1d0xkK9sVUy4
     _key: '!tables.results!fyPhICcwTpHmWsdy.JInN1d0xkK9sVUy4'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Ponderous Recollection
+    name: ''
     range:
       - 40
       - 45
-    text: Headband of Ponderous Recollection
     type: text
     weight: 6
   - _id: teYp52tJSmyp0vzF
     _key: '!tables.results!fyPhICcwTpHmWsdy.teYp52tJSmyp0vzF'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Ki Focus
+    name: ''
     range:
       - 46
       - 51
-    text: Headband of Ki Focus
     type: text
     weight: 6
   - _id: FXXhUodgMwbPJfd2
     _key: '!tables.results!fyPhICcwTpHmWsdy.FXXhUodgMwbPJfd2'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Unshakeable Resolve
+    name: ''
     range:
       - 52
       - 58
-    text: Headband of Unshakeable Resolve
     type: text
     weight: 7
   - _id: nazgCYwrNABIWqny
     _key: '!tables.results!fyPhICcwTpHmWsdy.nazgCYwrNABIWqny'
+    _stats:
+      coreVersion: '13.346'
+    description: Hollywreath Band
+    name: ''
     range:
       - 59
       - 66
-    text: Hollywreath Band
     type: text
     weight: 8
   - _id: oiZeMRurhVz3LqDl
     _key: '!tables.results!fyPhICcwTpHmWsdy.oiZeMRurhVz3LqDl'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Deathless Devotion
+    name: ''
     range:
       - 67
       - 74
-    text: Headband of Deathless Devotion
     type: text
     weight: 8
   - _id: Rq1eBSXKOU1hZmqs
     _key: '!tables.results!fyPhICcwTpHmWsdy.Rq1eBSXKOU1hZmqs'
+    _stats:
+      coreVersion: '13.346'
+    description: Phylactery of the Shepherd
+    name: ''
     range:
       - 75
       - 82
-    text: Phylactery of the Shepherd
     type: text
     weight: 8
   - _id: nEbV1tXkyxlR7Bo5
     _key: '!tables.results!fyPhICcwTpHmWsdy.nEbV1tXkyxlR7Bo5'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Intuition
+    name: ''
     range:
       - 83
       - 91
-    text: Headband of Intuition
     type: text
     weight: 9
   - _id: SP7RVDKwt9Hj98dx
     _key: '!tables.results!fyPhICcwTpHmWsdy.SP7RVDKwt9Hj98dx'
+    _stats:
+      coreVersion: '13.346'
+    description: Headband of Fortune's Favor
+    name: ''
     range:
       - 92
       - 100
-    text: Headband of Fortune's Favor
     type: text
     weight: 9
 sort: 0

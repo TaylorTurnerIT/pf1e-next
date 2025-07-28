@@ -1,7 +1,7 @@
 _id: hkvuo80YGMS2KhdN
 _key: '!tables!hkvuo80YGMS2KhdN'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,610 +11,838 @@ replacement: true
 results:
   - _id: nEniELHnV1VKAZhh
     _key: '!tables.results!hkvuo80YGMS2KhdN.nEniELHnV1VKAZhh'
+    _stats:
+      coreVersion: '13.346'
+    description: Chalice of Poison Weeping
+    name: ''
     range:
       - 1
       - 1
-    text: Chalice of Poison Weeping
     type: text
     weight: 1
   - _id: XesYmxfqVX9Fyozg
     _key: '!tables.results!hkvuo80YGMS2KhdN.XesYmxfqVX9Fyozg'
+    _stats:
+      coreVersion: '13.346'
+    description: Exorcist's Aspergillum
+    name: ''
     range:
       - 2
       - 2
-    text: Exorcist's Aspergillum
     type: text
     weight: 1
   - _id: Z3wn5iTYnUQGNTT6
     _key: '!tables.results!hkvuo80YGMS2KhdN.Z3wn5iTYnUQGNTT6'
+    _stats:
+      coreVersion: '13.346'
+    description: Golem Manual (Flesh)
+    name: ''
     range:
       - 3
       - 3
-    text: Golem Manual (Flesh)
     type: text
     weight: 1
   - _id: GAFETGbNT6YDx9RU
     _key: '!tables.results!hkvuo80YGMS2KhdN.GAFETGbNT6YDx9RU'
+    _stats:
+      coreVersion: '13.346'
+    description: Harp of Shattering
+    name: ''
     range:
       - 4
       - 4
-    text: Harp of Shattering
     type: text
     weight: 1
   - _id: kcT2vXnegtzJ0CfW
     _key: '!tables.results!hkvuo80YGMS2KhdN.kcT2vXnegtzJ0CfW'
+    _stats:
+      coreVersion: '13.346'
+    description: Insignia of Valor
+    name: ''
     range:
       - 5
       - 5
-    text: Insignia of Valor
     type: text
     weight: 1
   - _id: n9OYScS0tRWSM7iX
     _key: '!tables.results!hkvuo80YGMS2KhdN.n9OYScS0tRWSM7iX'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Deep Red Sphere)
+    name: ''
     range:
       - 6
       - 6
-    text: Ioun Stone (Deep Red Sphere)
     type: text
     weight: 1
   - _id: X2qzk7R2McsW7sh8
     _key: '!tables.results!hkvuo80YGMS2KhdN.X2qzk7R2McsW7sh8'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Incandescent Blue Sphere)
+    name: ''
     range:
       - 7
       - 7
-    text: Ioun Stone (Incandescent Blue Sphere)
     type: text
     weight: 1
   - _id: YhqjSssyXC9ScyzY
     _key: '!tables.results!hkvuo80YGMS2KhdN.YhqjSssyXC9ScyzY'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Pale Blue Rhomboid)
+    name: ''
     range:
       - 8
       - 8
-    text: Ioun Stone (Pale Blue Rhomboid)
     type: text
     weight: 1
   - _id: FEEZ1qh2f0NaVrZH
     _key: '!tables.results!hkvuo80YGMS2KhdN.FEEZ1qh2f0NaVrZH'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Pink and Green Sphere)
+    name: ''
     range:
       - 9
       - 9
-    text: Ioun Stone (Pink and Green Sphere)
     type: text
     weight: 1
   - _id: HNPAojmypqb7Y8La
     _key: '!tables.results!hkvuo80YGMS2KhdN.HNPAojmypqb7Y8La'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Pink Rhomboid)
+    name: ''
     range:
       - 10
       - 10
-    text: Ioun Stone (Pink Rhomboid)
     type: text
     weight: 1
   - _id: 5a71PoXWgnt8zrrB
     _key: '!tables.results!hkvuo80YGMS2KhdN.5a71PoXWgnt8zrrB'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Scarlet and Blue Sphere)
+    name: ''
     range:
       - 11
       - 11
-    text: Ioun Stone (Scarlet and Blue Sphere)
     type: text
     weight: 1
   - _id: IBnBKzcmsAhvZN14
     _key: '!tables.results!hkvuo80YGMS2KhdN.IBnBKzcmsAhvZN14'
+    _stats:
+      coreVersion: '13.346'
+    description: Needles of Fleshgraving
+    name: ''
     range:
       - 12
       - 12
-    text: Needles of Fleshgraving
     type: text
     weight: 1
   - _id: Vw87VuQ5bu2J89lg
     _key: '!tables.results!hkvuo80YGMS2KhdN.Vw87VuQ5bu2J89lg'
+    _stats:
+      coreVersion: '13.346'
+    description: Restless Lockpicks
+    name: ''
     range:
       - 13
       - 13
-    text: Restless Lockpicks
     type: text
     weight: 1
   - _id: QECajAtD2hO3cAZf
     _key: '!tables.results!hkvuo80YGMS2KhdN.QECajAtD2hO3cAZf'
+    _stats:
+      coreVersion: '13.346'
+    description: Werewhistle
+    name: ''
     range:
       - 14
       - 14
-    text: Werewhistle
     type: text
     weight: 1
   - _id: NgVuaEJhOSUgsb1H
     _key: '!tables.results!hkvuo80YGMS2KhdN.NgVuaEJhOSUgsb1H'
+    _stats:
+      coreVersion: '13.346'
+    description: Deck of Illusions
+    name: ''
     range:
       - 15
       - 16
-    text: Deck of Illusions
     type: text
     weight: 2
   - _id: 7F6aIJzbQdj7UiH5
     _key: '!tables.results!hkvuo80YGMS2KhdN.7F6aIJzbQdj7UiH5'
+    _stats:
+      coreVersion: '13.346'
+    description: Candle of Invocation
+    name: ''
     range:
       - 17
       - 17
-    text: Candle of Invocation
     type: text
     weight: 1
   - _id: LQsrNZkExMQORjwx
     _key: '!tables.results!hkvuo80YGMS2KhdN.LQsrNZkExMQORjwx'
+    _stats:
+      coreVersion: '13.346'
+    description: Bag of Tricks (Rust)
+    name: ''
     range:
       - 18
       - 19
-    text: Bag of Tricks (Rust)
     type: text
     weight: 2
   - _id: 1j43rJDpdnnkGEmC
     _key: '!tables.results!hkvuo80YGMS2KhdN.1j43rJDpdnnkGEmC'
+    _stats:
+      coreVersion: '13.346'
+    description: Boro Bead (3rd)
+    name: ''
     range:
       - 20
       - 20
-    text: Boro Bead (3rd)
     type: text
     weight: 1
   - _id: eCtqeyExWVNr2o73
     _key: '!tables.results!hkvuo80YGMS2KhdN.eCtqeyExWVNr2o73'
+    _stats:
+      coreVersion: '13.346'
+    description: Decanter of Endless Water
+    name: ''
     range:
       - 21
       - 21
-    text: Decanter of Endless Water
     type: text
     weight: 1
   - _id: 8LvHgx1jKSZoSR9Q
     _key: '!tables.results!hkvuo80YGMS2KhdN.8LvHgx1jKSZoSR9Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Loathsome Mirror
+    name: ''
     range:
       - 22
       - 22
-    text: Loathsome Mirror
     type: text
     weight: 1
   - _id: NDkiRn6oJyGCWJDy
     _key: '!tables.results!hkvuo80YGMS2KhdN.NDkiRn6oJyGCWJDy'
+    _stats:
+      coreVersion: '13.346'
+    description: Page of Spell Knowledge (3rd)
+    name: ''
     range:
       - 23
       - 25
-    text: Page of Spell Knowledge (3rd)
     type: text
     weight: 3
   - _id: kDNylgygWZGcHU9q
     _key: '!tables.results!hkvuo80YGMS2KhdN.kDNylgygWZGcHU9q'
+    _stats:
+      coreVersion: '13.346'
+    description: Pearl of Power (3rd)
+    name: ''
     range:
       - 26
       - 31
-    text: Pearl of Power (3rd)
     type: text
     weight: 6
   - _id: uNTccYlpaQKMnIuM
     _key: '!tables.results!hkvuo80YGMS2KhdN.uNTccYlpaQKMnIuM'
+    _stats:
+      coreVersion: '13.346'
+    description: Preserving Flask (3rd)
+    name: ''
     range:
       - 32
       - 32
-    text: Preserving Flask (3rd)
     type: text
     weight: 1
   - _id: i90bO99QnovwSEJH
     _key: '!tables.results!hkvuo80YGMS2KhdN.i90bO99QnovwSEJH'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Serpentine Owl)
+    name: ''
     range:
       - 33
       - 33
-    text: Figurine of Wondrous Power (Serpentine Owl)
     type: text
     weight: 1
   - _id: z1es04bJtwaxjUZh
     _key: '!tables.results!hkvuo80YGMS2KhdN.z1es04bJtwaxjUZh'
+    _stats:
+      coreVersion: '13.346'
+    description: Strand of Prayer Beads (Lesser)
+    name: ''
     range:
       - 34
       - 34
-    text: Strand of Prayer Beads (Lesser)
     type: text
     weight: 1
   - _id: tBp83HiZXdS6innc
     _key: '!tables.results!hkvuo80YGMS2KhdN.tBp83HiZXdS6innc'
+    _stats:
+      coreVersion: '13.346'
+    description: Bag of Holding (Type IV)
+    name: ''
     range:
       - 35
       - 38
-    text: Bag of Holding (Type IV)
     type: text
     weight: 4
   - _id: HzJkwwEKLXKxHIP6
     _key: '!tables.results!hkvuo80YGMS2KhdN.HzJkwwEKLXKxHIP6'
+    _stats:
+      coreVersion: '13.346'
+    description: Boundary Chalk
+    name: ''
     range:
       - 39
       - 39
-    text: Boundary Chalk
     type: text
     weight: 1
   - _id: mADg5nmjZ0txC74X
     _key: '!tables.results!hkvuo80YGMS2KhdN.mADg5nmjZ0txC74X'
+    _stats:
+      coreVersion: '13.346'
+    description: Chime of Resounding Silence
+    name: ''
     range:
       - 40
       - 40
-    text: Chime of Resounding Silence
     type: text
     weight: 1
   - _id: y91yg2E5Q7qF8EHQ
     _key: '!tables.results!hkvuo80YGMS2KhdN.y91yg2E5Q7qF8EHQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Construct Channel Brick
+    name: ''
     range:
       - 41
       - 41
-    text: Construct Channel Brick
     type: text
     weight: 1
   - _id: 0IRlTfS3r9zpspMQ
     _key: '!tables.results!hkvuo80YGMS2KhdN.0IRlTfS3r9zpspMQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Doomharp
+    name: ''
     range:
       - 42
       - 42
-    text: Doomharp
     type: text
     weight: 1
   - _id: prolYT3BhABeWJZ0
     _key: '!tables.results!hkvuo80YGMS2KhdN.prolYT3BhABeWJZ0'
+    _stats:
+      coreVersion: '13.346'
+    description: Drum of Advance and Retreat
+    name: ''
     range:
       - 43
       - 43
-    text: Drum of Advance and Retreat
     type: text
     weight: 1
   - _id: CzYlPaNtOE18lGJe
     _key: '!tables.results!hkvuo80YGMS2KhdN.CzYlPaNtOE18lGJe'
+    _stats:
+      coreVersion: '13.346'
+    description: Embalming Thread
+    name: ''
     range:
       - 44
       - 44
-    text: Embalming Thread
     type: text
     weight: 1
   - _id: nlTVAlqj43UkdmLO
     _key: '!tables.results!hkvuo80YGMS2KhdN.nlTVAlqj43UkdmLO'
+    _stats:
+      coreVersion: '13.346'
+    description: Eye of the Void
+    name: ''
     range:
       - 45
       - 45
-    text: Eye of the Void
     type: text
     weight: 1
   - _id: tq37zam1x5Md1smp
     _key: '!tables.results!hkvuo80YGMS2KhdN.tq37zam1x5Md1smp'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Bronze Griffon)
+    name: ''
     range:
       - 46
       - 46
-    text: Figurine of Wondrous Power (Bronze Griffon)
     type: text
     weight: 1
   - _id: qVmBQAEDBy7DJwZp
     _key: '!tables.results!hkvuo80YGMS2KhdN.qVmBQAEDBy7DJwZp'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Ebony Fly)
+    name: ''
     range:
       - 47
       - 47
-    text: Figurine of Wondrous Power (Ebony Fly)
     type: text
     weight: 1
   - _id: yrmy1sWOE3DIgRtj
     _key: '!tables.results!hkvuo80YGMS2KhdN.yrmy1sWOE3DIgRtj'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Slate Spider)
+    name: ''
     range:
       - 48
       - 48
-    text: Figurine of Wondrous Power (Slate Spider)
     type: text
     weight: 1
   - _id: 2nUnRwMicTaRngGC
     _key: '!tables.results!hkvuo80YGMS2KhdN.2nUnRwMicTaRngGC'
+    _stats:
+      coreVersion: '13.346'
+    description: Hourglass of Last Chances
+    name: ''
     range:
       - 49
       - 49
-    text: Hourglass of Last Chances
     type: text
     weight: 1
   - _id: Y7cqMYrjxsI2NpdN
     _key: '!tables.results!hkvuo80YGMS2KhdN.Y7cqMYrjxsI2NpdN'
+    _stats:
+      coreVersion: '13.346'
+    description: Ioun Stone (Dark Blue Rhomboid)
+    name: ''
     range:
       - 50
       - 51
-    text: Ioun Stone (Dark Blue Rhomboid)
     type: text
     weight: 2
   - _id: dn9LOaH0P2mcSwwN
     _key: '!tables.results!hkvuo80YGMS2KhdN.dn9LOaH0P2mcSwwN'
+    _stats:
+      coreVersion: '13.346'
+    description: Ki Mat
+    name: ''
     range:
       - 52
       - 52
-    text: Ki Mat
     type: text
     weight: 1
   - _id: gowfCJIPa8G0B9ZM
     _key: '!tables.results!hkvuo80YGMS2KhdN.gowfCJIPa8G0B9ZM'
+    _stats:
+      coreVersion: '13.346'
+    description: Lord's Banner (Swift.ess)
+    name: ''
     range:
       - 53
       - 53
-    text: Lord's Banner (Swift.ess)
     type: text
     weight: 1
   - _id: 81vHt9ff551ZYesF
     _key: '!tables.results!hkvuo80YGMS2KhdN.81vHt9ff551ZYesF'
+    _stats:
+      coreVersion: '13.346'
+    description: Malleable Symbol
+    name: ''
     range:
       - 54
       - 54
-    text: Malleable Symbol
     type: text
     weight: 1
   - _id: WaTGhVkTCArJXS6p
     _key: '!tables.results!hkvuo80YGMS2KhdN.WaTGhVkTCArJXS6p'
+    _stats:
+      coreVersion: '13.346'
+    description: Migrus Locker
+    name: ''
     range:
       - 55
       - 55
-    text: Migrus Locker
     type: text
     weight: 1
   - _id: QnZ21bNbobYODV5P
     _key: '!tables.results!hkvuo80YGMS2KhdN.QnZ21bNbobYODV5P'
+    _stats:
+      coreVersion: '13.346'
+    description: Ornament of Healing Light
+    name: ''
     range:
       - 56
       - 56
-    text: Ornament of Healing Light
     type: text
     weight: 1
   - _id: wyLHoAgu9usjZaD5
     _key: '!tables.results!hkvuo80YGMS2KhdN.wyLHoAgu9usjZaD5'
+    _stats:
+      coreVersion: '13.346'
+    description: Prayer Wheel of Ethical Strength
+    name: ''
     range:
       - 57
       - 57
-    text: Prayer Wheel of Ethical Strength
     type: text
     weight: 1
   - _id: Q3n9uFwfKtYNd8D2
     _key: '!tables.results!hkvuo80YGMS2KhdN.Q3n9uFwfKtYNd8D2'
+    _stats:
+      coreVersion: '13.346'
+    description: Stone Horse (Courser)
+    name: ''
     range:
       - 58
       - 58
-    text: Stone Horse (Courser)
     type: text
     weight: 1
   - _id: NF7tk1qSUJrW0YLC
     _key: '!tables.results!hkvuo80YGMS2KhdN.NF7tk1qSUJrW0YLC'
+    _stats:
+      coreVersion: '13.346'
+    description: Summon-Slave Crystal
+    name: ''
     range:
       - 59
       - 59
-    text: Summon-Slave Crystal
     type: text
     weight: 1
   - _id: XEMA47WzVA5Kee0i
     _key: '!tables.results!hkvuo80YGMS2KhdN.XEMA47WzVA5Kee0i'
+    _stats:
+      coreVersion: '13.346'
+    description: Treasurer's Seal
+    name: ''
     range:
       - 60
       - 60
-    text: Treasurer's Seal
     type: text
     weight: 1
   - _id: j3HKvVpIWklREyg1
     _key: '!tables.results!hkvuo80YGMS2KhdN.j3HKvVpIWklREyg1'
+    _stats:
+      coreVersion: '13.346'
+    description: Black Soul Shard
+    name: ''
     range:
       - 61
       - 61
-    text: Black Soul Shard
     type: text
     weight: 1
   - _id: cm6DGW1tioOszGKN
     _key: '!tables.results!hkvuo80YGMS2KhdN.cm6DGW1tioOszGKN'
+    _stats:
+      coreVersion: '13.346'
+    description: Golem Manual (Clay)
+    name: ''
     range:
       - 62
       - 62
-    text: Golem Manual (Clay)
     type: text
     weight: 1
   - _id: L29uWRaLccq3yP1a
     _key: '!tables.results!hkvuo80YGMS2KhdN.L29uWRaLccq3yP1a'
+    _stats:
+      coreVersion: '13.346'
+    description: Horsemaster's Saddle
+    name: ''
     range:
       - 63
       - 63
-    text: Horsemaster's Saddle
     type: text
     weight: 1
   - _id: rcCMSZ9S05rrN4nB
     _key: '!tables.results!hkvuo80YGMS2KhdN.rcCMSZ9S05rrN4nB'
+    _stats:
+      coreVersion: '13.346'
+    description: Pipes of Dissolution
+    name: ''
     range:
       - 64
       - 64
-    text: Pipes of Dissolution
     type: text
     weight: 1
   - _id: nWZG0YMAaMmZJgiT
     _key: '!tables.results!hkvuo80YGMS2KhdN.nWZG0YMAaMmZJgiT'
+    _stats:
+      coreVersion: '13.346'
+    description: Pipes of Pain
+    name: ''
     range:
       - 65
       - 65
-    text: Pipes of Pain
     type: text
     weight: 1
   - _id: keYctJRa1UTAjXwQ
     _key: '!tables.results!hkvuo80YGMS2KhdN.keYctJRa1UTAjXwQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Seeker's Sight
+    name: ''
     range:
       - 66
       - 66
-    text: Seeker's Sight
     type: text
     weight: 1
   - _id: ukliQ0EVZy1sfCmB
     _key: '!tables.results!hkvuo80YGMS2KhdN.ukliQ0EVZy1sfCmB'
+    _stats:
+      coreVersion: '13.346'
+    description: Blessed Book
+    name: ''
     range:
       - 67
       - 67
-    text: Blessed Book
     type: text
     weight: 1
   - _id: 66z36WLF8w40pfDl
     _key: '!tables.results!hkvuo80YGMS2KhdN.66z36WLF8w40pfDl'
+    _stats:
+      coreVersion: '13.346'
+    description: Waters of Transfiguration
+    name: ''
     range:
       - 68
       - 68
-    text: Waters of Transfiguration
     type: text
     weight: 1
   - _id: G05cVjPHkGuzAVKi
     _key: '!tables.results!hkvuo80YGMS2KhdN.G05cVjPHkGuzAVKi'
+    _stats:
+      coreVersion: '13.346'
+    description: Gem of Brightness
+    name: ''
     range:
       - 69
       - 69
-    text: Gem of Brightness
     type: text
     weight: 1
   - _id: h1MLW1aQpvDQHN9y
     _key: '!tables.results!hkvuo80YGMS2KhdN.h1MLW1aQpvDQHN9y'
+    _stats:
+      coreVersion: '13.346'
+    description: Harp of Contagion
+    name: ''
     range:
       - 70
       - 70
-    text: Harp of Contagion
     type: text
     weight: 1
   - _id: vn2EQBVpQI4TeLVt
     _key: '!tables.results!hkvuo80YGMS2KhdN.vn2EQBVpQI4TeLVt'
+    _stats:
+      coreVersion: '13.346'
+    description: Lyre of Building
+    name: ''
     range:
       - 71
       - 71
-    text: Lyre of Building
     type: text
     weight: 1
   - _id: LbVi7EI6Grl0J0eZ
     _key: '!tables.results!hkvuo80YGMS2KhdN.LbVi7EI6Grl0J0eZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Void Pennant
+    name: ''
     range:
       - 72
       - 72
-    text: Void Pennant
     type: text
     weight: 1
   - _id: sPR53k6UYoFQbXhm
     _key: '!tables.results!hkvuo80YGMS2KhdN.sPR53k6UYoFQbXhm'
+    _stats:
+      coreVersion: '13.346'
+    description: Stone Horse (Destrier)
+    name: ''
     range:
       - 73
       - 73
-    text: Stone Horse (Destrier)
     type: text
     weight: 1
   - _id: G165L2CMUU7Afw49
     _key: '!tables.results!hkvuo80YGMS2KhdN.G165L2CMUU7Afw49'
+    _stats:
+      coreVersion: '13.346'
+    description: Book of the Loremaster
+    name: ''
     range:
       - 74
       - 74
-    text: Book of the Loremaster
     type: text
     weight: 1
   - _id: OOSKOW6UD0UMpiWZ
     _key: '!tables.results!hkvuo80YGMS2KhdN.OOSKOW6UD0UMpiWZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Cauldron of Plenty
+    name: ''
     range:
       - 75
       - 75
-    text: Cauldron of Plenty
     type: text
     weight: 1
   - _id: YzQNW2JtTlzUJQwi
     _key: '!tables.results!hkvuo80YGMS2KhdN.YzQNW2JtTlzUJQwi'
+    _stats:
+      coreVersion: '13.346'
+    description: Horn of Judgment
+    name: ''
     range:
       - 76
       - 76
-    text: Horn of Judgment
     type: text
     weight: 1
   - _id: WiFDlefBXzW7797s
     _key: '!tables.results!hkvuo80YGMS2KhdN.WiFDlefBXzW7797s'
+    _stats:
+      coreVersion: '13.346'
+    description: Horn of the Tritons
+    name: ''
     range:
       - 77
       - 77
-    text: Horn of the Tritons
     type: text
     weight: 1
   - _id: fiKXF2ct4f7wysc8
     _key: '!tables.results!hkvuo80YGMS2KhdN.fiKXF2ct4f7wysc8'
+    _stats:
+      coreVersion: '13.346'
+    description: Pearl of the Sirines
+    name: ''
     range:
       - 78
       - 78
-    text: Pearl of the Sirines
     type: text
     weight: 1
   - _id: FYgNXB3R9FaJVy6L
     _key: '!tables.results!hkvuo80YGMS2KhdN.FYgNXB3R9FaJVy6L'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Onyx Dog)
+    name: ''
     range:
       - 79
       - 79
-    text: Figurine of Wondrous Power (Onyx Dog)
     type: text
     weight: 1
   - _id: QutaMhgdT2bQIByi
     _key: '!tables.results!hkvuo80YGMS2KhdN.QutaMhgdT2bQIByi'
+    _stats:
+      coreVersion: '13.346'
+    description: Bag of Tricks (Tan)
+    name: ''
     range:
       - 80
       - 81
-    text: Bag of Tricks (Tan)
     type: text
     weight: 2
   - _id: 2O5XtBnxFUd66Hr3
     _key: '!tables.results!hkvuo80YGMS2KhdN.2O5XtBnxFUd66Hr3'
+    _stats:
+      coreVersion: '13.346'
+    description: Boro Bead (4th)
+    name: ''
     range:
       - 82
       - 82
-    text: Boro Bead (4th)
     type: text
     weight: 1
   - _id: gtaXScqygKKCoprK
     _key: '!tables.results!hkvuo80YGMS2KhdN.gtaXScqygKKCoprK'
+    _stats:
+      coreVersion: '13.346'
+    description: Page of Spell Knowledge (4th)
+    name: ''
     range:
       - 83
       - 83
-    text: Page of Spell Knowledge (4th)
     type: text
     weight: 1
   - _id: olQtYpshQeAyPvDL
     _key: '!tables.results!hkvuo80YGMS2KhdN.olQtYpshQeAyPvDL'
+    _stats:
+      coreVersion: '13.346'
+    description: Pearl of Power (4th)
+    name: ''
     range:
       - 84
       - 87
-    text: Pearl of Power (4th)
     type: text
     weight: 4
   - _id: u6SFnV66ehCc93FE
     _key: '!tables.results!hkvuo80YGMS2KhdN.u6SFnV66ehCc93FE'
+    _stats:
+      coreVersion: '13.346'
+    description: Preserving Flask (4th)
+    name: ''
     range:
       - 88
       - 88
-    text: Preserving Flask (4th)
     type: text
     weight: 1
   - _id: FICQooH5zkFEADHB
     _key: '!tables.results!hkvuo80YGMS2KhdN.FICQooH5zkFEADHB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scabbard of Keen Edges
+    name: ''
     range:
       - 89
       - 91
-    text: Scabbard of Keen Edges
     type: text
     weight: 3
   - _id: wOXhk6DLjbCMGQoR
     _key: '!tables.results!hkvuo80YGMS2KhdN.wOXhk6DLjbCMGQoR'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Golden Lions)
+    name: ''
     range:
       - 92
       - 93
-    text: Figurine of Wondrous Power (Golden Lions)
     type: text
     weight: 2
   - _id: lDAwjXltXZNam9dU
     _key: '!tables.results!hkvuo80YGMS2KhdN.lDAwjXltXZNam9dU'
+    _stats:
+      coreVersion: '13.346'
+    description: Chime of Interruption
+    name: ''
     range:
       - 94
       - 95
-    text: Chime of Interruption
     type: text
     weight: 2
   - _id: cSsA1kmdBiBFK7qw
     _key: '!tables.results!hkvuo80YGMS2KhdN.cSsA1kmdBiBFK7qw'
+    _stats:
+      coreVersion: '13.346'
+    description: Broom of Flying
+    name: ''
     range:
       - 96
       - 99
-    text: Broom of Flying
     type: text
     weight: 4
   - _id: s8vxD3aBYRRN1nNl
     _key: '!tables.results!hkvuo80YGMS2KhdN.s8vxD3aBYRRN1nNl'
+    _stats:
+      coreVersion: '13.346'
+    description: Figurine of Wondrous Power (Marble Elephant)
+    name: ''
     range:
       - 100
       - 100
-    text: Figurine of Wondrous Power (Marble Elephant)
     type: text
     weight: 1
 sort: 0

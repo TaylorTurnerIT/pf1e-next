@@ -1,7 +1,7 @@
 _id: DcS9DCq2sDXm5Qwl
 _key: '!tables!DcS9DCq2sDXm5Qwl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: aBdF7VWUlcZ88ata
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.aBdF7VWUlcZ88ata'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Displacement, Major
+    name: ''
     range:
       - 1
       - 15
-    text: Cloak of Displacement, Major
     type: text
     weight: 15
   - _id: PVZ59SyDN771Y87v
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.PVZ59SyDN771Y87v'
+    _stats:
+      coreVersion: '13.346'
+    description: Wings of Flying
+    name: ''
     range:
       - 16
       - 35
-    text: Wings of Flying
     type: text
     weight: 20
   - _id: NKFd1AN3vktR62fr
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.NKFd1AN3vktR62fr'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Etherealness
+    name: ''
     range:
       - 36
       - 55
-    text: Cloak of Etherealness
     type: text
     weight: 20
   - _id: vLnMbKrrIpdlbe0d
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.vLnMbKrrIpdlbe0d'
+    _stats:
+      coreVersion: '13.346'
+    description: Wings of the Gargoyle
+    name: ''
     range:
       - 56
       - 80
-    text: Wings of the Gargoyle
     type: text
     weight: 25
   - _id: 8LGoiUqOlt61u1ZB
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.8LGoiUqOlt61u1ZB'
+    _stats:
+      coreVersion: '13.346'
+    description: Wyvern Cloak
+    name: ''
     range:
       - 81
       - 100
-    text: Wyvern Cloak
     type: text
     weight: 20
 sort: 0

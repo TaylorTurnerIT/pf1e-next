@@ -1,7 +1,7 @@
 _id: jmi3gPkX113TTGb3
 _key: '!tables!jmi3gPkX113TTGb3'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: 2EawJ9zWTMyJtKp6
     _key: '!tables.results!jmi3gPkX113TTGb3.2EawJ9zWTMyJtKp6'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +7
+    name: ''
     range:
       - 1
       - 60
-    text: Bracers of Armor +7
     type: text
     weight: 60
   - _id: qHOh897WHU27rBhv
     _key: '!tables.results!jmi3gPkX113TTGb3.qHOh897WHU27rBhv'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +8
+    name: ''
     range:
       - 61
       - 100
-    text: Bracers of Armor +8
     type: text
     weight: 40
 sort: 0

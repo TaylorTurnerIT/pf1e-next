@@ -1,7 +1,7 @@
 _id: u2OvICXFX6hEC9IR
 _key: '!tables!u2OvICXFX6hEC9IR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: Fu7k5QlbOHl2544n
     _key: '!tables.results!u2OvICXFX6hEC9IR.Fu7k5QlbOHl2544n'
+    _stats:
+      coreVersion: '13.346'
+    description: Eyes of Eyebite
+    name: ''
     range:
       - 1
       - 60
-    text: Eyes of Eyebite
     type: text
     weight: 60
   - _id: dBCAM2mUBfCiA9UD
     _key: '!tables.results!u2OvICXFX6hEC9IR.dBCAM2mUBfCiA9UD'
+    _stats:
+      coreVersion: '13.346'
+    description: Sniper Goggles, Greater
+    name: ''
     range:
       - 61
       - 100
-    text: Sniper Goggles, Greater
     type: text
     weight: 40
 sort: 0

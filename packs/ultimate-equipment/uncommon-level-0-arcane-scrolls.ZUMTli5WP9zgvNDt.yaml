@@ -1,7 +1,7 @@
 _id: ZUMTli5WP9zgvNDt
 _key: '!tables!ZUMTli5WP9zgvNDt'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,110 +11,146 @@ replacement: true
 results:
   - _id: uUZMCjwk0wcUjG8u
     _key: '!tables.results!ZUMTli5WP9zgvNDt.uUZMCjwk0wcUjG8u'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Arcane Mark
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 102
       - 108
-    text: Scroll of Arcane Mark
     type: text
     weight: 7
   - _id: nnZXucFBPkI7GGKC
     _key: '!tables.results!ZUMTli5WP9zgvNDt.nnZXucFBPkI7GGKC'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bleed
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 109
       - 118
-    text: Scroll of Bleed
     type: text
     weight: 10
   - _id: Pe5tXxxikYE2IozE
     _key: '!tables.results!ZUMTli5WP9zgvNDt.Pe5tXxxikYE2IozE'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dancing Lights
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 119
       - 126
-    text: Scroll of Dancing Lights
     type: text
     weight: 8
   - _id: YN7hNXliYsW7Rhuy
     _key: '!tables.results!ZUMTli5WP9zgvNDt.YN7hNXliYsW7Rhuy'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 127
       - 136
-    text: Scroll of Detect Poison
     type: text
     weight: 10
   - _id: RiEyA7lbdrDNpLug
     _key: '!tables.results!ZUMTli5WP9zgvNDt.RiEyA7lbdrDNpLug'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Disrupt Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 137
       - 143
-    text: Scroll of Disrupt Undead
     type: text
     weight: 7
   - _id: CQQZelLmSp4tegkf
     _key: '!tables.results!ZUMTli5WP9zgvNDt.CQQZelLmSp4tegkf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ghost Sound
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 144
       - 152
-    text: Scroll of Ghost Sound
     type: text
     weight: 9
   - _id: CF0X89CUnronFiOg
     _key: '!tables.results!ZUMTli5WP9zgvNDt.CF0X89CUnronFiOg'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Message
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 153
       - 162
-    text: Scroll of Message
     type: text
     weight: 10
   - _id: 6WlYWyq6um79iZok
     _key: '!tables.results!ZUMTli5WP9zgvNDt.6WlYWyq6um79iZok'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Open/Close
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 163
       - 169
-    text: Scroll of Open/Close
     type: text
     weight: 7
   - _id: bd3CQv4ipATjOv7s
     _key: '!tables.results!ZUMTli5WP9zgvNDt.bd3CQv4ipATjOv7s'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Resistance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 170
       - 176
-    text: Scroll of Resistance
     type: text
     weight: 7
   - _id: eW6WpAz45pKEhbIu
     _key: '!tables.results!ZUMTli5WP9zgvNDt.eW6WpAz45pKEhbIu'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sift
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 177
       - 184
-    text: Scroll of Sift
     type: text
     weight: 8
   - _id: kY2gm4pefrfuWRD0
     _key: '!tables.results!ZUMTli5WP9zgvNDt.kY2gm4pefrfuWRD0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spark
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 185
       - 193
-    text: Scroll of Spark
     type: text
     weight: 9
   - _id: wdA4bLscJwbNSRwh
     _key: '!tables.results!ZUMTli5WP9zgvNDt.wdA4bLscJwbNSRwh'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Unwitting Ally
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 194
       - 201
-    text: Scroll of Unwitting Ally
     type: text
     weight: 8
 sort: 0

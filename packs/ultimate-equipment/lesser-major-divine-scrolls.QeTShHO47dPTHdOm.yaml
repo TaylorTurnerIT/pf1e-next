@@ -1,7 +1,7 @@
 _id: QeTShHO47dPTHdOm
 _key: '!tables!QeTShHO47dPTHdOm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,45 +11,53 @@ replacement: true
 results:
   - _id: oh5j2UFsBDWykLAR
     _key: '!tables.results!QeTShHO47dPTHdOm.oh5j2UFsBDWykLAR'
-    documentCollection: pf1.ultimate-equipment
-    documentId: RNrVll5rxHRbCQR3
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RNrVll5rxHRbCQR3
     img: icons/svg/d20-black.svg
+    name: Common Level 4 Divine Scrolls
     range:
       - 1
       - 30
-    text: Common Level 4 Divine Scrolls
-    type: pack
+    type: document
     weight: 30
   - _id: uQbIyD1aF39jLkLi
     _key: '!tables.results!QeTShHO47dPTHdOm.uQbIyD1aF39jLkLi'
-    documentCollection: pf1.ultimate-equipment
-    documentId: BG4XznAfOTCnSRPR
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.BG4XznAfOTCnSRPR
     img: icons/svg/d20-black.svg
+    name: Common Level 5 Divine Scrolls
     range:
       - 31
       - 65
-    text: Common Level 5 Divine Scrolls
-    type: pack
+    type: document
     weight: 35
   - _id: JtJVGuhSLnLP6aYg
     _key: '!tables.results!QeTShHO47dPTHdOm.JtJVGuhSLnLP6aYg'
-    documentCollection: pf1.ultimate-equipment
-    documentId: zsWLHWfWBY4Shqpg
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zsWLHWfWBY4Shqpg
     img: icons/svg/d20-black.svg
+    name: Common Level 6 Divine Scrolls
     range:
       - 66
       - 90
-    text: Common Level 6 Divine Scrolls
-    type: pack
+    type: document
     weight: 25
   - _id: vH2lgnkXlpD1LiQe
     _key: '!tables.results!QeTShHO47dPTHdOm.vH2lgnkXlpD1LiQe'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 8E3ZJ2ipJI34hFyS
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.8E3ZJ2ipJI34hFyS
+    name: Common Level 7 Divine Scrolls
     range:
       - 91
       - 100
-    text: Common Level 7 Divine Scrolls
-    type: pack
+    type: document
     weight: 10
 sort: 0

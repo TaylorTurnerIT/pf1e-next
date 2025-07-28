@@ -1,7 +1,7 @@
 _id: zfNWMwks0c1hUmmE
 _key: '!tables!zfNWMwks0c1hUmmE'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,263 +11,350 @@ replacement: true
 results:
   - _id: yLWszNBcY6V93Ivx
     _key: '!tables.results!zfNWMwks0c1hUmmE.yLWszNBcY6V93Ivx'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Aqueous Orb
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Scroll of Aqueous Orb
     type: text
     weight: 4
   - _id: LYSFOVNg2Uwnm2CS
     _key: '!tables.results!zfNWMwks0c1hUmmE.LYSFOVNg2Uwnm2CS'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Archon's Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 8
-    text: Scroll of Archon's Aura
     type: text
     weight: 4
   - _id: uJT1spJEn0ECvhrF
     _key: '!tables.results!zfNWMwks0c1hUmmE.uJT1spJEn0ECvhrF'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bestow Insight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 12
-    text: Scroll of Bestow Insight
     type: text
     weight: 4
   - _id: IHexbKQ4CSlLMg52
     _key: '!tables.results!zfNWMwks0c1hUmmE.IHexbKQ4CSlLMg52'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blindness/Deafness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 13
       - 16
-    text: Scroll of Blindness/Deafness
     type: text
     weight: 4
   - _id: QWg0hnQEUnXwq3Bu
     _key: '!tables.results!zfNWMwks0c1hUmmE.QWg0hnQEUnXwq3Bu'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Burst of Nettles
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 17
       - 19
-    text: Scroll of Burst of Nettles
     type: text
     weight: 3
   - _id: 8jw27e8NqUMUzewK
     _key: '!tables.results!zfNWMwks0c1hUmmE.8jw27e8NqUMUzewK'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Chain of Perdition
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 22
-    text: Scroll of Chain of Perdition
     type: text
     weight: 3
   - _id: DzwnznP4ADtvUmtj
     _key: '!tables.results!zfNWMwks0c1hUmmE.DzwnznP4ADtvUmtj'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Contagion
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 26
-    text: Scroll of Contagion
     type: text
     weight: 4
   - _id: f6oNQ6g2rBJNIFVo
     _key: '!tables.results!zfNWMwks0c1hUmmE.f6oNQ6g2rBJNIFVo'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Food and Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 27
       - 30
-    text: Scroll of Create Food and Water
     type: text
     weight: 4
   - _id: AMGgszibE5GBX4bQ
     _key: '!tables.results!zfNWMwks0c1hUmmE.AMGgszibE5GBX4bQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Daybreak Arrow
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 34
-    text: Scroll of Daybreak Arrow
     type: text
     weight: 4
   - _id: F0TwiO5FcyKe3yKt
     _key: '!tables.results!zfNWMwks0c1hUmmE.F0TwiO5FcyKe3yKt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Diminish Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 36
-    text: Scroll of Diminish Plants
     type: text
     weight: 2
   - _id: PIkA2t5MQ5DHAKYW
     _key: '!tables.results!zfNWMwks0c1hUmmE.PIkA2t5MQ5DHAKYW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Discovery Torch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 37
       - 40
-    text: Scroll of Discovery Torch
     type: text
     weight: 4
   - _id: PnOgbj3soJe4DqV9
     _key: '!tables.results!zfNWMwks0c1hUmmE.PnOgbj3soJe4DqV9'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dominate Animal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 45
-    text: Scroll of Dominate Animal
     type: text
     weight: 5
   - _id: c96q5Vucq8ILwneo
     _key: '!tables.results!zfNWMwks0c1hUmmE.c96q5Vucq8ILwneo'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Guiding Star
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 48
-    text: Scroll of Guiding Star
     type: text
     weight: 3
   - _id: KcZL7XQWJbFLICVM
     _key: '!tables.results!zfNWMwks0c1hUmmE.KcZL7XQWJbFLICVM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Helping Hand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 49
       - 51
-    text: Scroll of Helping Hand
     type: text
     weight: 3
   - _id: a9IW5dfI1DAJ9nCI
     _key: '!tables.results!zfNWMwks0c1hUmmE.a9IW5dfI1DAJ9nCI'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Meld Into Stone
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 52
       - 56
-    text: Scroll of Meld Into Stone
     type: text
     weight: 5
   - _id: louAXQGrI7dL1irs
     _key: '!tables.results!zfNWMwks0c1hUmmE.louAXQGrI7dL1irs'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Obscure Object
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 58
-    text: Scroll of Obscure Object
     type: text
     weight: 2
   - _id: DYYTda1hwZmhH1cu
     _key: '!tables.results!zfNWMwks0c1hUmmE.DYYTda1hwZmhH1cu'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Plant Growth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 59
       - 61
-    text: Scroll of Plant Growth
     type: text
     weight: 3
   - _id: fx6bOSnkXX2uNQVU
     _key: '!tables.results!zfNWMwks0c1hUmmE.fx6bOSnkXX2uNQVU'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Quench
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 62
       - 64
-    text: Scroll of Quench
     type: text
     weight: 3
   - _id: 0ddsUA9w93SEWNzr
     _key: '!tables.results!zfNWMwks0c1hUmmE.0ddsUA9w93SEWNzr'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shifting Sands
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 65
       - 67
-    text: Scroll of Shifting Sands
     type: text
     weight: 3
   - _id: apjq6q8u0ETcYfUc
     _key: '!tables.results!zfNWMwks0c1hUmmE.apjq6q8u0ETcYfUc'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Snare
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 72
-    text: Scroll of Snare
     type: text
     weight: 5
   - _id: DwubPpRuEFPqv6RN
     _key: '!tables.results!zfNWMwks0c1hUmmE.DwubPpRuEFPqv6RN'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Speak With Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 75
-    text: Scroll of Speak With Plants
     type: text
     weight: 3
   - _id: eTDvFii3AAV2P37C
     _key: '!tables.results!zfNWMwks0c1hUmmE.eTDvFii3AAV2P37C'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spike Growth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 80
-    text: Scroll of Spike Growth
     type: text
     weight: 5
   - _id: AmzyWCHLtIr59h5M
     _key: '!tables.results!zfNWMwks0c1hUmmE.AmzyWCHLtIr59h5M'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Vision of Hell
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 83
-    text: Scroll of Vision of Hell
     type: text
     weight: 3
   - _id: bG3BQjX3ye4MkqDt
     _key: '!tables.results!zfNWMwks0c1hUmmE.bG3BQjX3ye4MkqDt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Wind Wall
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 87
-    text: Scroll of Wind Wall
     type: text
     weight: 4
   - _id: 46hzlZ70YP2YpLai
     _key: '!tables.results!zfNWMwks0c1hUmmE.46hzlZ70YP2YpLai'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Wrathful Mantle
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 90
-    text: Scroll of Wrathful Mantle
     type: text
     weight: 3
   - _id: kmPJeQ0zSjCxnMLW
     _key: '!tables.results!zfNWMwks0c1hUmmE.kmPJeQ0zSjCxnMLW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Continual Flame
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 93
-    text: Scroll of Continual Flame
     type: text
     weight: 3
   - _id: nBjADquPRaXYFBgm
     _key: '!tables.results!zfNWMwks0c1hUmmE.nBjADquPRaXYFBgm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Nap Stack
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 94
       - 96
-    text: Scroll of Nap Stack
     type: text
     weight: 3
   - _id: CSGN2KoqzxzVLZIX
     _key: '!tables.results!zfNWMwks0c1hUmmE.CSGN2KoqzxzVLZIX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Glyph of Warding
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 97
       - 98
-    text: Scroll of Glyph of Warding
     type: text
     weight: 2
   - _id: Znxu4knbhceX5TAz
     _key: '!tables.results!zfNWMwks0c1hUmmE.Znxu4knbhceX5TAz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Healing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Symbol of Healing
     type: text
     weight: 2
 sort: 0

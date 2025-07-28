@@ -1,7 +1,7 @@
 _id: PReegfFEql7nPB5A
 _key: '!tables!PReegfFEql7nPB5A'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,266 +11,314 @@ replacement: true
 results:
   - _id: G7cr9fnI7FvccaUF
     _key: '!tables.results!PReegfFEql7nPB5A.G7cr9fnI7FvccaUF'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 0PVubenbyMwawXb4
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.0PVubenbyMwawXb4
     img: icons/svg/d20-black.svg
+    name: Greater Major Armour and Shields
     range:
       - 1
       - 10
-    text: Greater Major Armour and Shields
-    type: pack
+    type: document
     weight: 10
   - _id: UUzBILwaECO0WYoz
     _key: '!tables.results!PReegfFEql7nPB5A.UUzBILwaECO0WYoz'
-    documentCollection: pf1.ultimate-equipment
-    documentId: sUHYg8ip6QKq1uqm
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.sUHYg8ip6QKq1uqm
     img: icons/svg/d20-black.svg
+    name: Greater Major Weapon
     range:
       - 11
       - 20
-    text: Greater Major Weapon
-    type: pack
+    type: document
     weight: 10
   - _id: cb0uza8gqhQwLgPT
     _key: '!tables.results!PReegfFEql7nPB5A.cb0uza8gqhQwLgPT'
-    documentCollection: pf1.ultimate-equipment
-    documentId: PsQiiIpx8B3PHcOf
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.PsQiiIpx8B3PHcOf
     img: icons/svg/d20-black.svg
+    name: Common Level 3 Potions and Oils
     range:
       - 21
       - 23
-    text: Common Level 3 Potions and Oils
-    type: pack
+    type: document
     weight: 3
   - _id: 69D3YZ9lIeRQZLFC
     _key: '!tables.results!PReegfFEql7nPB5A.69D3YZ9lIeRQZLFC'
-    documentCollection: pf1.ultimate-equipment
-    documentId: syOK3i5SVcAKvYuC
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.syOK3i5SVcAKvYuC
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Potions and Oils
     range:
       - 24
       - 25
-    text: Uncommon Level 3 Potions and Oils
-    type: pack
+    type: document
     weight: 2
   - _id: VbuER5eJYQnIYjzw
     _key: '!tables.results!PReegfFEql7nPB5A.VbuER5eJYQnIYjzw'
-    documentCollection: pf1.ultimate-equipment
-    documentId: O6XO8AWN9qww0v0M
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.O6XO8AWN9qww0v0M
     img: icons/svg/d20-black.svg
+    name: Greater Major Ring
     range:
       - 26
       - 35
-    text: Greater Major Ring
-    type: pack
+    type: document
     weight: 10
   - _id: n41cUmqky7dgYupe
     _key: '!tables.results!PReegfFEql7nPB5A.n41cUmqky7dgYupe'
-    documentCollection: pf1.ultimate-equipment
-    documentId: cn0qQN5GTbSrDp2m
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.cn0qQN5GTbSrDp2m
     img: icons/svg/d20-black.svg
+    name: Greater Major Rods
     range:
       - 36
       - 42
-    text: Greater Major Rods
-    type: pack
+    type: document
     weight: 7
   - _id: RUFrxj0dYWmbcj2e
     _key: '!tables.results!PReegfFEql7nPB5A.RUFrxj0dYWmbcj2e'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 6toJg54Uh7LP6KAH
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.6toJg54Uh7LP6KAH
     img: icons/svg/d20-black.svg
+    name: Metamagic Rods +3 Level
     range:
       - 43
       - 45
-    text: Metamagic Rods +3 Level
-    type: pack
+    type: document
     weight: 3
   - _id: J0z3FI3ErQffSF6Y
     _key: '!tables.results!PReegfFEql7nPB5A.J0z3FI3ErQffSF6Y'
-    documentCollection: pf1.ultimate-equipment
-    documentId: rlSzmAn0ilkzUXOE
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.rlSzmAn0ilkzUXOE
     img: icons/svg/d20-black.svg
+    name: Greater Major Arcane Scrolls
     range:
       - 46
       - 50
-    text: Greater Major Arcane Scrolls
-    type: pack
+    type: document
     weight: 5
   - _id: E2wpNArB1KmgFiUH
     _key: '!tables.results!PReegfFEql7nPB5A.E2wpNArB1KmgFiUH'
-    documentCollection: pf1.ultimate-equipment
-    documentId: IPlbSriBPqZS34pE
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.IPlbSriBPqZS34pE
     img: icons/svg/d20-black.svg
+    name: Greater Major Divine Scrolls
     range:
       - 51
       - 55
-    text: Greater Major Divine Scrolls
-    type: pack
+    type: document
     weight: 5
   - _id: CN8xN260LbBf2SgK
     _key: '!tables.results!PReegfFEql7nPB5A.CN8xN260LbBf2SgK'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ggNuv9LiozHksL9s
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ggNuv9LiozHksL9s
     img: icons/svg/d20-black.svg
+    name: Greater Major Staff
     range:
       - 56
       - 68
-    text: Greater Major Staff
-    type: pack
+    type: document
     weight: 13
   - _id: FFhJEQshRkhkQfpt
     _key: '!tables.results!PReegfFEql7nPB5A.FFhJEQshRkhkQfpt'
-    documentCollection: pf1.ultimate-equipment
-    documentId: tZRMfjJerg5a9O5N
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tZRMfjJerg5a9O5N
     img: icons/svg/d20-black.svg
+    name: Common Level 4 Wands
     range:
       - 69
       - 72
-    text: Common Level 4 Wands
-    type: pack
+    type: document
     weight: 4
   - _id: hRg4sZvGQHn7ZnDG
     _key: '!tables.results!PReegfFEql7nPB5A.hRg4sZvGQHn7ZnDG'
-    documentCollection: pf1.ultimate-equipment
-    documentId: AoVoLFKJpX4bPUqh
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.AoVoLFKJpX4bPUqh
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 4 Wands
     range:
       - 73
       - 76
-    text: Uncommon Level 4 Wands
-    type: pack
+    type: document
     weight: 4
   - _id: NoIwrQeEYhOjduqF
     _key: '!tables.results!PReegfFEql7nPB5A.NoIwrQeEYhOjduqF'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 4QbAuNnheK3S8yhF
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.4QbAuNnheK3S8yhF
     img: icons/svg/d20-black.svg
+    name: Greater Major Belt
     range:
       - 77
       - 78
-    text: Greater Major Belt
-    type: pack
+    type: document
     weight: 2
   - _id: 37eBbYbPmJmjLaM3
     _key: '!tables.results!PReegfFEql7nPB5A.37eBbYbPmJmjLaM3'
-    documentCollection: pf1.ultimate-equipment
-    documentId: yrFfcKGukwSEz08k
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.yrFfcKGukwSEz08k
     img: icons/svg/d20-black.svg
+    name: Greater Major Body
     range:
       - 79
       - 80
-    text: Greater Major Body
-    type: pack
+    type: document
     weight: 2
   - _id: fpN58CPUf9vwJJpr
     _key: '!tables.results!PReegfFEql7nPB5A.fpN58CPUf9vwJJpr'
-    documentCollection: pf1.ultimate-equipment
-    documentId: TcnIsPGLMyQvtoBp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.TcnIsPGLMyQvtoBp
     img: icons/svg/d20-black.svg
+    name: Greater Major Chest
     range:
       - 81
       - 82
-    text: Greater Major Chest
-    type: pack
+    type: document
     weight: 2
   - _id: wXHL86HudaDHGd2d
     _key: '!tables.results!PReegfFEql7nPB5A.wXHL86HudaDHGd2d'
-    documentCollection: pf1.ultimate-equipment
-    documentId: MXcM0LRMBPbUSR6I
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.MXcM0LRMBPbUSR6I
     img: icons/svg/d20-black.svg
+    name: Greater Major Eye
     range:
       - 83
       - 84
-    text: Greater Major Eye
-    type: pack
+    type: document
     weight: 2
   - _id: mf58cffKyazbLwOR
     _key: '!tables.results!PReegfFEql7nPB5A.mf58cffKyazbLwOR'
-    documentCollection: pf1.ultimate-equipment
-    documentId: RJmlEE2UIfxmUcGQ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RJmlEE2UIfxmUcGQ
     img: icons/svg/d20-black.svg
+    name: Greater Major Feet
     range:
       - 85
       - 86
-    text: Greater Major Feet
-    type: pack
+    type: document
     weight: 2
   - _id: oalQ9rPqxo55lrBL
     _key: '!tables.results!PReegfFEql7nPB5A.oalQ9rPqxo55lrBL'
-    documentCollection: pf1.ultimate-equipment
-    documentId: l7sgI97nrwqkrhVH
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.l7sgI97nrwqkrhVH
     img: icons/svg/d20-black.svg
+    name: Greater Major Hand
     range:
       - 87
       - 88
-    text: Greater Major Hand
-    type: pack
+    type: document
     weight: 2
   - _id: cZNQntf1Xovgxi7n
     _key: '!tables.results!PReegfFEql7nPB5A.cZNQntf1Xovgxi7n'
-    documentCollection: pf1.ultimate-equipment
-    documentId: zD0zVduye6VFx39b
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zD0zVduye6VFx39b
     img: icons/svg/d20-black.svg
+    name: Greater Major Head
     range:
       - 89
       - 90
-    text: Greater Major Head
-    type: pack
+    type: document
     weight: 2
   - _id: gaSUmqqn9ctTnibB
     _key: '!tables.results!PReegfFEql7nPB5A.gaSUmqqn9ctTnibB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: SMa8b1IuhvqsGPmw
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SMa8b1IuhvqsGPmw
     img: icons/svg/d20-black.svg
+    name: Greater Major Headband
     range:
       - 91
       - 92
-    text: Greater Major Headband
-    type: pack
+    type: document
     weight: 2
   - _id: crkcNdqVMi8LLTXX
     _key: '!tables.results!PReegfFEql7nPB5A.crkcNdqVMi8LLTXX'
-    documentCollection: pf1.ultimate-equipment
-    documentId: QyBbQw2NCn4qfaf9
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.QyBbQw2NCn4qfaf9
     img: icons/svg/d20-black.svg
+    name: Greater Major Neck
     range:
       - 93
       - 94
-    text: Greater Major Neck
-    type: pack
+    type: document
     weight: 2
   - _id: NsVpOBM4PZQVzNAm
     _key: '!tables.results!PReegfFEql7nPB5A.NsVpOBM4PZQVzNAm'
-    documentCollection: pf1.ultimate-equipment
-    documentId: DcS9DCq2sDXm5Qwl
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.DcS9DCq2sDXm5Qwl
     img: icons/svg/d20-black.svg
+    name: Greater Major Shoulders
     range:
       - 95
       - 96
-    text: Greater Major Shoulders
-    type: pack
+    type: document
     weight: 2
   - _id: 0v3DXuke0Hisa1ei
     _key: '!tables.results!PReegfFEql7nPB5A.0v3DXuke0Hisa1ei'
-    documentCollection: pf1.ultimate-equipment
-    documentId: jmi3gPkX113TTGb3
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.jmi3gPkX113TTGb3
     img: icons/svg/d20-black.svg
+    name: Greater Major Wrists
     range:
       - 97
       - 98
-    text: Greater Major Wrists
-    type: pack
+    type: document
     weight: 2
   - _id: G6jMDKX0pr5OLXhE
     _key: '!tables.results!PReegfFEql7nPB5A.G6jMDKX0pr5OLXhE'
-    documentCollection: pf1.ultimate-equipment
-    documentId: mFfZKiXHPwiDA31X
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.mFfZKiXHPwiDA31X
     img: icons/svg/d20-black.svg
+    name: Greater Major Slotless
     range:
       - 99
       - 100
-    text: Greater Major Slotless
-    type: pack
+    type: document
     weight: 2
 sort: 0

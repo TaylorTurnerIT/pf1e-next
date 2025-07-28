@@ -1,7 +1,7 @@
 _id: VKYvNo9t1wQ3pCEk
 _key: '!tables!VKYvNo9t1wQ3pCEk'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,119 +11,158 @@ replacement: true
 results:
   - _id: AvYoR7vQ8EHs8pO0
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.AvYoR7vQ8EHs8pO0'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Arcane Mark
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 102
       - 107
-    text: Wand of Arcane Mark
     type: text
     weight: 6
   - _id: 43rKxdmDDz8gYqPt
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.43rKxdmDDz8gYqPt'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Bleed
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 108
       - 116
-    text: Wand of Bleed
     type: text
     weight: 9
   - _id: YTdiObwMOGRe3pUU
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.YTdiObwMOGRe3pUU'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Dancing Lights
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 117
       - 123
-    text: Wand of Dancing Lights
     type: text
     weight: 7
   - _id: DDoKMgTD2WezrE5U
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.DDoKMgTD2WezrE5U'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 124
       - 132
-    text: Wand of Detect Poison
     type: text
     weight: 9
   - _id: 0z2eLHiblBZxdUyT
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.0z2eLHiblBZxdUyT'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Disrupt Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 133
       - 141
-    text: Wand of Disrupt Undead
     type: text
     weight: 9
   - _id: G6RIwpkiVBFv6cM0
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.G6RIwpkiVBFv6cM0'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Flare
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 142
       - 149
-    text: Wand of Flare
     type: text
     weight: 8
   - _id: B6LgetmmV5AetP4z
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.B6LgetmmV5AetP4z'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Guidance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 150
       - 157
-    text: Wand of Guidance
     type: text
     weight: 8
   - _id: jDk2BbJf1fnAFH1j
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.jDk2BbJf1fnAFH1j'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Know Direction
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 158
       - 166
-    text: Wand of Know Direction
     type: text
     weight: 9
   - _id: 1sF9iSqy0qTiHRRe
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.1sF9iSqy0qTiHRRe'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Lullaby
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 167
       - 174
-    text: Wand of Lullaby
     type: text
     weight: 8
   - _id: jsGRYsw4PgfHKm6u
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.jsGRYsw4PgfHKm6u'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Open/Close
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 175
       - 180
-    text: Wand of Open/Close
     type: text
     weight: 6
   - _id: FTmgJTLMaV5jmgXC
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.FTmgJTLMaV5jmgXC'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Resistance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 181
       - 187
-    text: Wand of Resistance
     type: text
     weight: 7
   - _id: nVKSd19dZLXSqbQ2
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.nVKSd19dZLXSqbQ2'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Spark
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 188
       - 195
-    text: Wand of Spark
     type: text
     weight: 8
   - _id: 1XrHnokbJuwkvw5H
     _key: '!tables.results!VKYvNo9t1wQ3pCEk.1XrHnokbJuwkvw5H'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Virtue
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 196
       - 201
-    text: Wand of Virtue
     type: text
     weight: 6
 sort: 0

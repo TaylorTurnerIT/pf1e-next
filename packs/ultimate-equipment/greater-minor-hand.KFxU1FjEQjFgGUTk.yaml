@@ -1,7 +1,7 @@
 _id: KFxU1FjEQjFgGUTk
 _key: '!tables!KFxU1FjEQjFgGUTk'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,66 +11,90 @@ replacement: true
 results:
   - _id: hfDten0z1V1UgqiQ
     _key: '!tables.results!KFxU1FjEQjFgGUTk.hfDten0z1V1UgqiQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Gauntlets of the Skilled Maneuver
+    name: ''
     range:
       - 1
       - 12
-    text: Gauntlets of the Skilled Maneuver
     type: text
     weight: 12
   - _id: IrbMtPAFcca4pW30
     _key: '!tables.results!KFxU1FjEQjFgGUTk.IrbMtPAFcca4pW30'
+    _stats:
+      coreVersion: '13.346'
+    description: Ghostvision Gloves
+    name: ''
     range:
       - 13
       - 21
-    text: Ghostvision Gloves
     type: text
     weight: 9
   - _id: vO9zLJfl6uMl4vjY
     _key: '!tables.results!KFxU1FjEQjFgGUTk.vO9zLJfl6uMl4vjY'
+    _stats:
+      coreVersion: '13.346'
+    description: Gloves of Arrow Snaring
+    name: ''
     range:
       - 22
       - 33
-    text: Gloves of Arrow Snaring
     type: text
     weight: 12
   - _id: bDE2deoa0MUf6uLS
     _key: '!tables.results!KFxU1FjEQjFgGUTk.bDE2deoa0MUf6uLS'
+    _stats:
+      coreVersion: '13.346'
+    description: Trapspringer's Gloves
+    name: ''
     range:
       - 34
       - 43
-    text: Trapspringer's Gloves
     type: text
     weight: 10
   - _id: W0SrVMqI2TI3qZuA
     _key: '!tables.results!KFxU1FjEQjFgGUTk.W0SrVMqI2TI3qZuA'
+    _stats:
+      coreVersion: '13.346'
+    description: Gloves of Arcane Striking
+    name: ''
     range:
       - 44
       - 55
-    text: Gloves of Arcane Striking
     type: text
     weight: 12
   - _id: hyaBnmZlTMkRTVYb
     _key: '!tables.results!KFxU1FjEQjFgGUTk.hyaBnmZlTMkRTVYb'
+    _stats:
+      coreVersion: '13.346'
+    description: Poisoner's Gloves
+    name: ''
     range:
       - 56
       - 65
-    text: Poisoner's Gloves
     type: text
     weight: 10
   - _id: btyKmVXZsEEDkGEg
     _key: '!tables.results!KFxU1FjEQjFgGUTk.btyKmVXZsEEDkGEg'
+    _stats:
+      coreVersion: '13.346'
+    description: Magnetist's Gloves
+    name: ''
     range:
       - 66
       - 75
-    text: Magnetist's Gloves
     type: text
     weight: 10
   - _id: d1dR14VPlKfi2hNY
     _key: '!tables.results!KFxU1FjEQjFgGUTk.d1dR14VPlKfi2hNY'
+    _stats:
+      coreVersion: '13.346'
+    description: Gloves of Swimming and Climbing
+    name: ''
     range:
       - 76
       - 100
-    text: Gloves of Swimming and Climbing
     type: text
     weight: 25
 sort: 0

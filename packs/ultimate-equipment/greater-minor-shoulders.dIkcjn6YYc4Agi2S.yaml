@@ -1,7 +1,7 @@
 _id: dIkcjn6YYc4Agi2S
 _key: '!tables!dIkcjn6YYc4Agi2S'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,58 +11,79 @@ replacement: true
 results:
   - _id: eFB3e10WlNOw65PG
     _key: '!tables.results!dIkcjn6YYc4Agi2S.eFB3e10WlNOw65PG'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Resistance +2
+    name: ''
     range:
       - 1
       - 26
-    text: Cloak of Resistance +2
     type: text
     weight: 26
   - _id: qimlFfiX5MkKg3Rc
     _key: '!tables.results!dIkcjn6YYc4Agi2S.qimlFfiX5MkKg3Rc'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of the Scuttling Rat
+    name: ''
     range:
       - 27
       - 38
-    text: Cloak of the Scuttling Rat
     type: text
     weight: 12
   - _id: tzbU7oj80ZYKOpe3
     _key: '!tables.results!dIkcjn6YYc4Agi2S.tzbU7oj80ZYKOpe3'
+    _stats:
+      coreVersion: '13.346'
+    description: Seafoam Shawl
+    name: ''
     range:
       - 39
       - 39
-    text: Seafoam Shawl
     type: text
     weight: 1
   - _id: C776gY8sEsmWwIfK
     _key: '!tables.results!dIkcjn6YYc4Agi2S.C776gY8sEsmWwIfK'
+    _stats:
+      coreVersion: '13.346'
+    description: Treeform Cloak
+    name: ''
     range:
       - 40
       - 52
-    text: Treeform Cloak
     type: text
     weight: 13
   - _id: nrsAnl9KuPStr7gy
     _key: '!tables.results!dIkcjn6YYc4Agi2S.nrsAnl9KuPStr7gy'
+    _stats:
+      coreVersion: '13.346'
+    description: Eagle Cape
+    name: ''
     range:
       - 53
       - 74
-    text: Eagle Cape
     type: text
     weight: 22
   - _id: ndWYnpIvl8vgrWko
     _key: '!tables.results!dIkcjn6YYc4Agi2S.ndWYnpIvl8vgrWko'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of the Manta Ray
+    name: ''
     range:
       - 75
       - 94
-    text: Cloak of the Manta Ray
     type: text
     weight: 20
   - _id: ALYdSRvCSzIZKxTy
     _key: '!tables.results!dIkcjn6YYc4Agi2S.ALYdSRvCSzIZKxTy'
+    _stats:
+      coreVersion: '13.346'
+    description: Hunter's Cloak
+    name: ''
     range:
       - 95
       - 100
-    text: Hunter's Cloak
     type: text
     weight: 6
 sort: 0

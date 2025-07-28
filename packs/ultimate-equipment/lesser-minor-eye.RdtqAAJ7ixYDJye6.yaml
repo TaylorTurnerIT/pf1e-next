@@ -1,7 +1,7 @@
 _id: RdtqAAJ7ixYDJye6
 _key: '!tables!RdtqAAJ7ixYDJye6'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: QdxyLSUBMkExtsgm
     _key: '!tables.results!RdtqAAJ7ixYDJye6.QdxyLSUBMkExtsgm'
+    _stats:
+      coreVersion: '13.346'
+    description: Deathwatch Eyes
+    name: ''
     range:
       - 1
       - 18
-    text: Deathwatch Eyes
     type: text
     weight: 18
   - _id: ejN7yui1J2PziLQ6
     _key: '!tables.results!RdtqAAJ7ixYDJye6.ejN7yui1J2PziLQ6'
+    _stats:
+      coreVersion: '13.346'
+    description: Eyes of the Eagle
+    name: ''
     range:
       - 19
       - 38
-    text: Eyes of the Eagle
     type: text
     weight: 20
   - _id: SOGcW9bpUJxHguIL
     _key: '!tables.results!RdtqAAJ7ixYDJye6.SOGcW9bpUJxHguIL'
+    _stats:
+      coreVersion: '13.346'
+    description: Goggles of Minute Seeing
+    name: ''
     range:
       - 39
       - 58
-    text: Goggles of Minute Seeing
     type: text
     weight: 20
   - _id: viIteOYBsZyKX83o
     _key: '!tables.results!RdtqAAJ7ixYDJye6.viIteOYBsZyKX83o'
+    _stats:
+      coreVersion: '13.346'
+    description: Pirate's Eye Patch
+    name: ''
     range:
       - 59
       - 72
-    text: Pirate's Eye Patch
     type: text
     weight: 14
   - _id: X8FcWLyRwM2eA7rd
     _key: '!tables.results!RdtqAAJ7ixYDJye6.X8FcWLyRwM2eA7rd'
+    _stats:
+      coreVersion: '13.346'
+    description: Spectacles of Understanding
+    name: ''
     range:
       - 73
       - 87
-    text: Spectacles of Understanding
     type: text
     weight: 15
   - _id: 4iifZTh5kgh5vzYx
     _key: '!tables.results!RdtqAAJ7ixYDJye6.4iifZTh5kgh5vzYx'
+    _stats:
+      coreVersion: '13.346'
+    description: Lenses of Detection
+    name: ''
     range:
       - 88
       - 100
-    text: Lenses of Detection
     type: text
     weight: 13
 sort: 0

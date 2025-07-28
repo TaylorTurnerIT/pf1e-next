@@ -1,7 +1,7 @@
 _id: TWkTjRWOufaP2xf4
 _key: '!tables!TWkTjRWOufaP2xf4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,255 +11,301 @@ replacement: true
 results:
   - _id: pQNaC3ft9tI17p9E
     _key: '!tables.results!TWkTjRWOufaP2xf4.pQNaC3ft9tI17p9E'
-    documentCollection: pf1.ultimate-equipment
-    documentId: CsgQEiUQS94Krt9E
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.CsgQEiUQS94Krt9E
     img: icons/svg/d20-black.svg
+    name: Greater Minor Armour and Shields
     range:
       - 1
       - 4
-    text: Greater Minor Armour and Shields
-    type: pack
+    type: document
     weight: 4
   - _id: uZHHBJcoX0Txe24Z
     _key: '!tables.results!TWkTjRWOufaP2xf4.uZHHBJcoX0Txe24Z'
-    documentCollection: pf1.ultimate-equipment
-    documentId: EHEhc1qrCCgwQEGi
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.EHEhc1qrCCgwQEGi
     img: icons/svg/d20-black.svg
+    name: Greater Minor Weapon
     range:
       - 5
       - 9
-    text: Greater Minor Weapon
-    type: pack
+    type: document
     weight: 5
   - _id: 2MlJDaIAB2ra8SLa
     _key: '!tables.results!TWkTjRWOufaP2xf4.2MlJDaIAB2ra8SLa'
-    documentCollection: pf1.ultimate-equipment
-    documentId: zoLdpdkFQbmOIAkO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zoLdpdkFQbmOIAkO
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 1 Potions and Oils
     range:
       - 10
       - 32
-    text: Uncommon Level 1 Potions and Oils
-    type: pack
+    type: document
     weight: 23
   - _id: 0zuYjLT72xx0mnm6
     _key: '!tables.results!TWkTjRWOufaP2xf4.0zuYjLT72xx0mnm6'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Ko7Qy2TzaofOunkI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Ko7Qy2TzaofOunkI
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Potions and Oils
     range:
       - 33
       - 44
-    text: Uncommon Level 2 Potions and Oils
-    type: pack
+    type: document
     weight: 12
   - _id: FWm8Ioyi2h4pQD3h
     _key: '!tables.results!TWkTjRWOufaP2xf4.FWm8Ioyi2h4pQD3h'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 6CFyqL4mL8vkuNNg
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.6CFyqL4mL8vkuNNg
     img: icons/svg/d20-black.svg
+    name: Greater Minor Ring
     range:
       - 45
       - 46
-    text: Greater Minor Ring
-    type: pack
+    type: document
     weight: 2
   - _id: ZeTyeL1dfoqbG55i
     _key: '!tables.results!TWkTjRWOufaP2xf4.ZeTyeL1dfoqbG55i'
-    documentCollection: pf1.ultimate-equipment
-    documentId: u4J7bpV3lQU4HooU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.u4J7bpV3lQU4HooU
     img: icons/svg/d20-black.svg
+    name: Greater Minor Divine Scrolls
     range:
       - 47
       - 63
-    text: Greater Minor Divine Scrolls
-    type: pack
+    type: document
     weight: 17
   - _id: STXKafukDpvIr59v
     _key: '!tables.results!TWkTjRWOufaP2xf4.STXKafukDpvIr59v'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 36E5T8bIK0N4XjpJ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.36E5T8bIK0N4XjpJ
     img: icons/svg/d20-black.svg
+    name: Greater Minor Arcane Scrolls
     range:
       - 64
       - 79
-    text: Greater Minor Arcane Scrolls
-    type: pack
+    type: document
     weight: 16
   - _id: Kx24VZMvO9Ut0oak
     _key: '!tables.results!TWkTjRWOufaP2xf4.Kx24VZMvO9Ut0oak'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Kxtzw02nxm5GWPb9
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Kxtzw02nxm5GWPb9
     img: icons/svg/d20-black.svg
+    name: Common Level 1 Wands
     range:
       - 80
       - 82
-    text: Common Level 1 Wands
-    type: pack
+    type: document
     weight: 3
   - _id: r0BilyJJFlv3ZObs
     _key: '!tables.results!TWkTjRWOufaP2xf4.r0BilyJJFlv3ZObs'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 2UQtiEKX67vy7gUT
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2UQtiEKX67vy7gUT
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 1 Wands
     range:
       - 83
       - 83
-    text: Uncommon Level 1 Wands
-    type: pack
+    type: document
     weight: 1
   - _id: eCBvczwecfSs1E6l
     _key: '!tables.results!TWkTjRWOufaP2xf4.eCBvczwecfSs1E6l'
-    documentCollection: pf1.ultimate-equipment
-    documentId: qeC9fgOka2MItT2A
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qeC9fgOka2MItT2A
     img: icons/svg/d20-black.svg
+    name: Common Level 2 Wands
     range:
       - 84
       - 87
-    text: Common Level 2 Wands
-    type: pack
+    type: document
     weight: 4
   - _id: OjAjgwNhkAmtNOLu
     _key: '!tables.results!TWkTjRWOufaP2xf4.OjAjgwNhkAmtNOLu'
-    documentCollection: pf1.ultimate-equipment
-    documentId: visy19CsXY2jpABp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.visy19CsXY2jpABp
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Wands
     range:
       - 88
       - 88
-    text: Uncommon Level 2 Wands
-    type: pack
+    type: document
     weight: 1
   - _id: wRma0PI57MIfvz8c
     _key: '!tables.results!TWkTjRWOufaP2xf4.wRma0PI57MIfvz8c'
-    documentCollection: pf1.ultimate-equipment
-    documentId: WlZVGmbjLZltKLVO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.WlZVGmbjLZltKLVO
     img: icons/svg/d20-black.svg
+    name: Greater Minor Belt
     range:
       - 89
       - 89
-    text: Greater Minor Belt
-    type: pack
+    type: document
     weight: 1
   - _id: hGRBMVD8cOgHiaIJ
     _key: '!tables.results!TWkTjRWOufaP2xf4.hGRBMVD8cOgHiaIJ'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 9pe1bMXjQQRuxBp4
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9pe1bMXjQQRuxBp4
     img: icons/svg/d20-black.svg
+    name: Greater Minor Body
     range:
       - 90
       - 90
-    text: Greater Minor Body
-    type: pack
+    type: document
     weight: 1
   - _id: QcLieMNB4lF4FiSj
     _key: '!tables.results!TWkTjRWOufaP2xf4.QcLieMNB4lF4FiSj'
-    documentCollection: pf1.ultimate-equipment
-    documentId: iQ2kbu9xznuXkbBk
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.iQ2kbu9xznuXkbBk
     img: icons/svg/d20-black.svg
+    name: Greater Minor Chest
     range:
       - 91
       - 91
-    text: Greater Minor Chest
-    type: pack
+    type: document
     weight: 1
   - _id: oe2xzw2oNHkucFCs
     _key: '!tables.results!TWkTjRWOufaP2xf4.oe2xzw2oNHkucFCs'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ZV3fUhKDmAd0jnLt
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ZV3fUhKDmAd0jnLt
     img: icons/svg/d20-black.svg
+    name: Greater Minor Eye
     range:
       - 92
       - 92
-    text: Greater Minor Eye
-    type: pack
+    type: document
     weight: 1
   - _id: kw3TBH2PHH32Oloe
     _key: '!tables.results!TWkTjRWOufaP2xf4.kw3TBH2PHH32Oloe'
-    documentCollection: pf1.ultimate-equipment
-    documentId: AxbS1s7S4L2yk8we
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.AxbS1s7S4L2yk8we
     img: icons/svg/d20-black.svg
+    name: Greater Minor Feet
     range:
       - 93
       - 93
-    text: Greater Minor Feet
-    type: pack
+    type: document
     weight: 1
   - _id: MPUGQfgGzP7guatu
     _key: '!tables.results!TWkTjRWOufaP2xf4.MPUGQfgGzP7guatu'
-    documentCollection: pf1.ultimate-equipment
-    documentId: KFxU1FjEQjFgGUTk
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.KFxU1FjEQjFgGUTk
     img: icons/svg/d20-black.svg
+    name: Greater Minor Hand
     range:
       - 94
       - 94
-    text: Greater Minor Hand
-    type: pack
+    type: document
     weight: 1
   - _id: 9LtIaEAOb7MByiBm
     _key: '!tables.results!TWkTjRWOufaP2xf4.9LtIaEAOb7MByiBm'
-    documentCollection: pf1.ultimate-equipment
-    documentId: qZjNxM6hpunJYUAi
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qZjNxM6hpunJYUAi
     img: icons/svg/d20-black.svg
+    name: Greater Minor Head
     range:
       - 95
       - 95
-    text: Greater Minor Head
-    type: pack
+    type: document
     weight: 1
   - _id: ldLIYYmqZmUo5EyO
     _key: '!tables.results!TWkTjRWOufaP2xf4.ldLIYYmqZmUo5EyO'
-    documentCollection: pf1.ultimate-equipment
-    documentId: fyPhICcwTpHmWsdy
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.fyPhICcwTpHmWsdy
     img: icons/svg/d20-black.svg
+    name: Greater Minor Headband
     range:
       - 96
       - 96
-    text: Greater Minor Headband
-    type: pack
+    type: document
     weight: 1
   - _id: ox9xVPEoBI6FGPWY
     _key: '!tables.results!TWkTjRWOufaP2xf4.ox9xVPEoBI6FGPWY'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 77LDcpaHBugRAt0r
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.77LDcpaHBugRAt0r
     img: icons/svg/d20-black.svg
+    name: Greater Minor Neck
     range:
       - 97
       - 97
-    text: Greater Minor Neck
-    type: pack
+    type: document
     weight: 1
   - _id: 5RkCepz0KeSlggrN
     _key: '!tables.results!TWkTjRWOufaP2xf4.5RkCepz0KeSlggrN'
-    documentCollection: pf1.ultimate-equipment
-    documentId: dIkcjn6YYc4Agi2S
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dIkcjn6YYc4Agi2S
     img: icons/svg/d20-black.svg
+    name: Greater Minor Shoulders
     range:
       - 98
       - 98
-    text: Greater Minor Shoulders
-    type: pack
+    type: document
     weight: 1
   - _id: T99IeS2E0u0H6Q2j
     _key: '!tables.results!TWkTjRWOufaP2xf4.T99IeS2E0u0H6Q2j'
-    documentCollection: pf1.ultimate-equipment
-    documentId: pWas4Fgsqgm01OIK
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.pWas4Fgsqgm01OIK
     img: icons/svg/d20-black.svg
+    name: Greater Minor Wrists
     range:
       - 99
       - 99
-    text: Greater Minor Wrists
-    type: pack
+    type: document
     weight: 1
   - _id: WKXxxPrEwjcC2f9e
     _key: '!tables.results!TWkTjRWOufaP2xf4.WKXxxPrEwjcC2f9e'
-    documentCollection: pf1.ultimate-equipment
-    documentId: SJzf716hfqEKmFgF
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SJzf716hfqEKmFgF
     img: icons/svg/d20-black.svg
+    name: Greater Minor Slotless
     range:
       - 100
       - 100
-    text: Greater Minor Slotless
-    type: pack
+    type: document
     weight: 1
 sort: 0

@@ -1,7 +1,7 @@
 _id: d7skvTUpsb9tpEg5
 _key: '!tables!d7skvTUpsb9tpEg5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: MDYIHySptisAzjvH
     _key: '!tables.results!d7skvTUpsb9tpEg5.MDYIHySptisAzjvH'
+    _stats:
+      coreVersion: '13.346'
+    description: Uncommon Level 3 Divine Scrolls
+    name: ''
     range:
       - 1
       - 20
-    text: Uncommon Level 3 Divine Scrolls
     type: text
     weight: 20
   - _id: 7Nbqm0BHSqfcKxpE
     _key: '!tables.results!d7skvTUpsb9tpEg5.7Nbqm0BHSqfcKxpE'
+    _stats:
+      coreVersion: '13.346'
+    description: Uncommon Level 4 Divine Scrolls
+    name: ''
     range:
       - 21
       - 60
-    text: Uncommon Level 4 Divine Scrolls
     type: text
     weight: 40
   - _id: VfvSxcRYu66CiEcf
     _key: '!tables.results!d7skvTUpsb9tpEg5.VfvSxcRYu66CiEcf'
+    _stats:
+      coreVersion: '13.346'
+    description: Uncommon Level 5 Divine Scrolls
+    name: ''
     range:
       - 61
       - 100
-    text: Uncommon Level 5 Divine Scrolls
     type: text
     weight: 40
 sort: 0

@@ -1,7 +1,7 @@
 _id: 96VCxXugdDntfujz
 _key: '!tables!96VCxXugdDntfujz'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,288 +11,340 @@ replacement: true
 results:
   - _id: G7cr9fnI7FvccaUF
     _key: '!tables.results!96VCxXugdDntfujz.G7cr9fnI7FvccaUF'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 33moztV07eYH49Kj
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.33moztV07eYH49Kj
     img: icons/svg/d20-black.svg
+    name: Greater Medium Armour and Shields
     range:
       - 1
       - 10
-    text: Greater Medium Armour and Shields
-    type: pack
+    type: document
     weight: 10
   - _id: UUzBILwaECO0WYoz
     _key: '!tables.results!96VCxXugdDntfujz.UUzBILwaECO0WYoz'
-    documentCollection: pf1.ultimate-equipment
-    documentId: qrNomo1XETstmGXN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qrNomo1XETstmGXN
     img: icons/svg/d20-black.svg
+    name: Greater Medium Weapon
     range:
       - 11
       - 20
-    text: Greater Medium Weapon
-    type: pack
+    type: document
     weight: 10
   - _id: cb0uza8gqhQwLgPT
     _key: '!tables.results!96VCxXugdDntfujz.cb0uza8gqhQwLgPT'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Ko7Qy2TzaofOunkI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Ko7Qy2TzaofOunkI
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Potions and Oils
     range:
       - 21
       - 25
-    text: Uncommon Level 2 Potions and Oils
-    type: pack
+    type: document
     weight: 5
   - _id: YHirITua4tSdV3RH
     _key: '!tables.results!96VCxXugdDntfujz.YHirITua4tSdV3RH'
-    documentCollection: pf1.ultimate-equipment
-    documentId: syOK3i5SVcAKvYuC
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.syOK3i5SVcAKvYuC
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Potions and Oils
     range:
       - 26
       - 30
-    text: Uncommon Level 3 Potions and Oils
-    type: pack
+    type: document
     weight: 5
   - _id: VbuER5eJYQnIYjzw
     _key: '!tables.results!96VCxXugdDntfujz.VbuER5eJYQnIYjzw'
-    documentCollection: pf1.ultimate-equipment
-    documentId: oi89OBTO8p4JGduA
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.oi89OBTO8p4JGduA
     img: icons/svg/d20-black.svg
+    name: Greater Medium Ring
     range:
       - 31
       - 40
-    text: Greater Medium Ring
-    type: pack
+    type: document
     weight: 10
   - _id: n41cUmqky7dgYupe
     _key: '!tables.results!96VCxXugdDntfujz.n41cUmqky7dgYupe'
-    documentCollection: pf1.ultimate-equipment
-    documentId: zJ3iW30IzIVL55TJ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zJ3iW30IzIVL55TJ
     img: icons/svg/d20-black.svg
+    name: Greater Medium Rods
     range:
       - 41
       - 46
-    text: Greater Medium Rods
-    type: pack
+    type: document
     weight: 6
   - _id: LN178m6dr7Cu79Iq
     _key: '!tables.results!96VCxXugdDntfujz.LN178m6dr7Cu79Iq'
-    documentCollection: pf1.ultimate-equipment
-    documentId: h9UWUgzqrUn5XTMO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.h9UWUgzqrUn5XTMO
     img: icons/svg/d20-black.svg
+    name: Metamagic Rods +1 Level
     range:
       - 47
       - 49
-    text: Metamagic Rods +1 Level
-    type: pack
+    type: document
     weight: 3
   - _id: J0z3FI3ErQffSF6Y
     _key: '!tables.results!96VCxXugdDntfujz.J0z3FI3ErQffSF6Y'
-    documentCollection: pf1.ultimate-equipment
-    documentId: oAwUOm0PTpnVEBo2
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.oAwUOm0PTpnVEBo2
     img: icons/svg/d20-black.svg
+    name: Greater Medium Arcane Scrolls
     range:
       - 50
       - 54
-    text: Greater Medium Arcane Scrolls
-    type: pack
+    type: document
     weight: 5
   - _id: deKK89YWEMjyPIm0
     _key: '!tables.results!96VCxXugdDntfujz.deKK89YWEMjyPIm0'
-    documentCollection: pf1.ultimate-equipment
-    documentId: d7skvTUpsb9tpEg5
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.d7skvTUpsb9tpEg5
     img: icons/svg/d20-black.svg
+    name: Greater Medium Divine Scrolls
     range:
       - 55
       - 59
-    text: Greater Medium Divine Scrolls
-    type: pack
+    type: document
     weight: 5
   - _id: CN8xN260LbBf2SgK
     _key: '!tables.results!96VCxXugdDntfujz.CN8xN260LbBf2SgK'
-    documentCollection: pf1.ultimate-equipment
-    documentId: IgCCQBQKWsqRHdzc
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.IgCCQBQKWsqRHdzc
     img: icons/svg/d20-black.svg
+    name: Greater Medium Staff
     range:
       - 60
       - 62
-    text: Greater Medium Staff
-    type: pack
+    type: document
     weight: 3
   - _id: s4HSTiRHzAorn0EB
     _key: '!tables.results!96VCxXugdDntfujz.s4HSTiRHzAorn0EB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: qeC9fgOka2MItT2A
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qeC9fgOka2MItT2A
     img: icons/svg/d20-black.svg
+    name: Common Level 2 Wands
     range:
       - 63
       - 66
-    text: Common Level 2 Wands
-    type: pack
+    type: document
     weight: 4
   - _id: bpVGp4AXwLre07tg
     _key: '!tables.results!96VCxXugdDntfujz.bpVGp4AXwLre07tg'
-    documentCollection: pf1.ultimate-equipment
-    documentId: visy19CsXY2jpABp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.visy19CsXY2jpABp
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Wands
     range:
       - 67
       - 69
-    text: Uncommon Level 2 Wands
-    type: pack
+    type: document
     weight: 3
   - _id: Iw1EkkYwPe2S29ym
     _key: '!tables.results!96VCxXugdDntfujz.Iw1EkkYwPe2S29ym'
-    documentCollection: pf1.ultimate-equipment
-    documentId: dB3WvGIjmNmuI0kP
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dB3WvGIjmNmuI0kP
     img: icons/svg/d20-black.svg
+    name: Common Level 3 Wands
     range:
       - 70
       - 73
-    text: Common Level 3 Wands
-    type: pack
+    type: document
     weight: 4
   - _id: zDknTMDw5NtIQxzs
     _key: '!tables.results!96VCxXugdDntfujz.zDknTMDw5NtIQxzs'
-    documentCollection: pf1.ultimate-equipment
-    documentId: tQ3dzkGqsrzhzHKl
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tQ3dzkGqsrzhzHKl
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Wands
     range:
       - 74
       - 76
-    text: Uncommon Level 3 Wands
-    type: pack
+    type: document
     weight: 3
   - _id: NoIwrQeEYhOjduqF
     _key: '!tables.results!96VCxXugdDntfujz.NoIwrQeEYhOjduqF'
-    documentCollection: pf1.ultimate-equipment
-    documentId: L8ljyr7e3776Cndn
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.L8ljyr7e3776Cndn
     img: icons/svg/d20-black.svg
+    name: Greater Medium Belt
     range:
       - 77
       - 78
-    text: Greater Medium Belt
-    type: pack
+    type: document
     weight: 2
   - _id: RPUQbdm9pLpzJ585
     _key: '!tables.results!96VCxXugdDntfujz.RPUQbdm9pLpzJ585'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 2CgrvHFVDX416H3Z
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2CgrvHFVDX416H3Z
     img: icons/svg/d20-black.svg
+    name: Greater Medium Body
     range:
       - 79
       - 80
-    text: Greater Medium Body
-    type: pack
+    type: document
     weight: 2
   - _id: YxBNOoYVVYwreBdT
     _key: '!tables.results!96VCxXugdDntfujz.YxBNOoYVVYwreBdT'
-    documentCollection: pf1.ultimate-equipment
-    documentId: YIIbCw05vQw7rBpu
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.YIIbCw05vQw7rBpu
     img: icons/svg/d20-black.svg
+    name: Greater Medium Chest
     range:
       - 81
       - 82
-    text: Greater Medium Chest
-    type: pack
+    type: document
     weight: 2
   - _id: 1xblpZwJ40xiycwg
     _key: '!tables.results!96VCxXugdDntfujz.1xblpZwJ40xiycwg'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Tr7BaN1xMliEd7I3
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Tr7BaN1xMliEd7I3
     img: icons/svg/d20-black.svg
+    name: Greater Medium Eye
     range:
       - 83
       - 84
-    text: Greater Medium Eye
-    type: pack
+    type: document
     weight: 2
   - _id: 57DJhpgyWKd0Os3t
     _key: '!tables.results!96VCxXugdDntfujz.57DJhpgyWKd0Os3t'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ugUepReDkcqrlpI8
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ugUepReDkcqrlpI8
     img: icons/svg/d20-black.svg
+    name: Greater Medium Feet
     range:
       - 85
       - 86
-    text: Greater Medium Feet
-    type: pack
+    type: document
     weight: 2
   - _id: pHCdY5FxJVKaS7Xd
     _key: '!tables.results!96VCxXugdDntfujz.pHCdY5FxJVKaS7Xd'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ARrMW8q5hUBEeovQ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ARrMW8q5hUBEeovQ
     img: icons/svg/d20-black.svg
+    name: Greater Medium Hand
     range:
       - 87
       - 88
-    text: Greater Medium Hand
-    type: pack
+    type: document
     weight: 2
   - _id: Z6DOYWFu48bd7wyN
     _key: '!tables.results!96VCxXugdDntfujz.Z6DOYWFu48bd7wyN'
-    documentCollection: pf1.ultimate-equipment
-    documentId: IFLfKfodblA7qcb5
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.IFLfKfodblA7qcb5
     img: icons/svg/d20-black.svg
+    name: Greater Medium Head
     range:
       - 89
       - 90
-    text: Greater Medium Head
-    type: pack
+    type: document
     weight: 2
   - _id: 9wT6T3138MArqDpB
     _key: '!tables.results!96VCxXugdDntfujz.9wT6T3138MArqDpB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: aEDH6KSDkboMpbbR
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.aEDH6KSDkboMpbbR
     img: icons/svg/d20-black.svg
+    name: Greater Medium Headband
     range:
       - 91
       - 92
-    text: Greater Medium Headband
-    type: pack
+    type: document
     weight: 2
   - _id: tEgOuVnF9TIvUZxP
     _key: '!tables.results!96VCxXugdDntfujz.tEgOuVnF9TIvUZxP'
-    documentCollection: pf1.ultimate-equipment
-    documentId: X91BN1ZSwPsyddNs
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.X91BN1ZSwPsyddNs
     img: icons/svg/d20-black.svg
+    name: Greater Medium Neck
     range:
       - 93
       - 94
-    text: Greater Medium Neck
-    type: pack
+    type: document
     weight: 2
   - _id: HuCPUZG0vXR43qPA
     _key: '!tables.results!96VCxXugdDntfujz.HuCPUZG0vXR43qPA'
-    documentCollection: pf1.ultimate-equipment
-    documentId: SR7qzLBqsXrygABO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SR7qzLBqsXrygABO
     img: icons/svg/d20-black.svg
+    name: Greater Medium Shoulders
     range:
       - 95
       - 96
-    text: Greater Medium Shoulders
-    type: pack
+    type: document
     weight: 2
   - _id: Dk3iXclr7ZpgtYAJ
     _key: '!tables.results!96VCxXugdDntfujz.Dk3iXclr7ZpgtYAJ'
-    documentCollection: pf1.ultimate-equipment
-    documentId: vcrKX0t1wTTVqNpd
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.vcrKX0t1wTTVqNpd
     img: icons/svg/d20-black.svg
+    name: Greater Medium Wrists
     range:
       - 97
       - 98
-    text: Greater Medium Wrists
-    type: pack
+    type: document
     weight: 2
   - _id: PdbVyEHFoU2Hg4A5
     _key: '!tables.results!96VCxXugdDntfujz.PdbVyEHFoU2Hg4A5'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Q5GC7sPGTSV48YVq
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Q5GC7sPGTSV48YVq
     img: icons/svg/d20-black.svg
+    name: Greater Medium Slotless
     range:
       - 99
       - 100
-    text: Greater Medium Slotless
-    type: pack
+    type: document
     weight: 2
 sort: 0

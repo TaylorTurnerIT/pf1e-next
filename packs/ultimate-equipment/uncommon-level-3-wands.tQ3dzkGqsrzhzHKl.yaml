@@ -1,7 +1,7 @@
 _id: tQ3dzkGqsrzhzHKl
 _key: '!tables!tQ3dzkGqsrzhzHKl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,416 +11,554 @@ replacement: true
 results:
   - _id: sV7jRv28GEmCznbJ
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.sV7jRv28GEmCznbJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Animal Aspect, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Wand of Animal Aspect, Greater
     type: text
     weight: 4
   - _id: t2ZmNxwVWSGUFx4f
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.t2ZmNxwVWSGUFx4f'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Aqueous Orb
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 6
-    text: Wand of Aqueous Orb
     type: text
     weight: 2
   - _id: UfX1rzdwxgSaSa7M
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.UfX1rzdwxgSaSa7M'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Arcane Sight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 8
-    text: Wand of Arcane Sight
     type: text
     weight: 2
   - _id: 0l0TmV15nhiIsC68
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.0l0TmV15nhiIsC68'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Archon's Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 11
-    text: Wand of Archon's Aura
     type: text
     weight: 3
   - _id: 8W8MmzJ16i5cqmth
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.8W8MmzJ16i5cqmth'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ash Storm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 14
-    text: Wand of Ash Storm
     type: text
     weight: 3
   - _id: GGbq8n7Nky36XfcF
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.GGbq8n7Nky36XfcF'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Bestow Curse
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 15
       - 17
-    text: Wand of Bestow Curse
     type: text
     weight: 3
   - _id: Y0kzjnMDAViiGwiT
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.Y0kzjnMDAViiGwiT'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Clairaudience/Clairvoyance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 18
       - 20
-    text: Wand of Clairaudience/Clairvoyance
     type: text
     weight: 3
   - _id: EPvBXs98Wj97xirO
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.EPvBXs98Wj97xirO'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Contagion
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 21
       - 22
-    text: Wand of Contagion
     type: text
     weight: 2
   - _id: lCLS96oUGi8xd9QH
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.lCLS96oUGi8xd9QH'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Diminish Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 23
-    text: Wand of Diminish Plants
     type: text
     weight: 1
   - _id: ns9UUUykYtUbMRFI
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.ns9UUUykYtUbMRFI'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Dominate Animal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 25
-    text: Wand of Dominate Animal
     type: text
     weight: 2
   - _id: HmJEgxDFXwkX94m3
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.HmJEgxDFXwkX94m3'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Elemental Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 26
       - 29
-    text: Wand of Elemental Aura
     type: text
     weight: 4
   - _id: QEY9hWCbwe0oIuqw
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.QEY9hWCbwe0oIuqw'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Explosive Runes
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 30
       - 30
-    text: Wand of Explosive Runes
     type: text
     weight: 1
   - _id: zzhjqdQA90TCZ39y
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.zzhjqdQA90TCZ39y'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Force Punch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 34
-    text: Wand of Force Punch
     type: text
     weight: 4
   - _id: 4vXgqBid0QD5DeGF
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.4vXgqBid0QD5DeGF'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Halt Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 35
-    text: Wand of Halt Undead
     type: text
     weight: 1
   - _id: hPVDNhcgCl1FrhLj
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.hPVDNhcgCl1FrhLj'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Helping Hand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 36
       - 37
-    text: Wand of Helping Hand
     type: text
     weight: 2
   - _id: JIskc3VBWsKmfkRS
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.JIskc3VBWsKmfkRS'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hostile Levitation
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 40
-    text: Wand of Hostile Levitation
     type: text
     weight: 3
   - _id: WXo6rGqREDc6fRdz
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.WXo6rGqREDc6fRdz'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Howling Agony
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 43
-    text: Wand of Howling Agony
     type: text
     weight: 3
   - _id: mMXGBPI79tqAFuAv
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.mMXGBPI79tqAFuAv'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hydraulic Torrent
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 45
-    text: Wand of Hydraulic Torrent
     type: text
     weight: 2
   - _id: XnMTI5WfexOtVPgG
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.XnMTI5WfexOtVPgG'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Mad Monkeys
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 46
-    text: Wand of Mad Monkeys
     type: text
     weight: 1
   - _id: npTJwYdOQtPHwECB
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.npTJwYdOQtPHwECB'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Meld Into Stone
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 49
-    text: Wand of Meld Into Stone
     type: text
     weight: 3
   - _id: dMy1WEggvAEcpPAL
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.dMy1WEggvAEcpPAL'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Neutralize Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 52
-    text: Wand of Neutralize Poison
     type: text
     weight: 3
   - _id: w2CdzjAmmuTcFTP7
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.w2CdzjAmmuTcFTP7'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Pain Strike
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 54
-    text: Wand of Pain Strike
     type: text
     weight: 2
   - _id: AQmIYccdiTXjK3bd
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.AQmIYccdiTXjK3bd'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Phantom Steed
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 55
       - 55
-    text: Wand of Phantom Steed
     type: text
     weight: 1
   - _id: BAhxxjJa9Ov7QjN4
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.BAhxxjJa9Ov7QjN4'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Plant Growth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 57
-    text: Wand of Plant Growth
     type: text
     weight: 2
   - _id: VzE9IeKkXcy3gopZ
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.VzE9IeKkXcy3gopZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 58
       - 60
-    text: Wand of Poison
     type: text
     weight: 3
   - _id: Y0x206FqdaIiXXcz
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.Y0x206FqdaIiXXcz'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Quench
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 61
       - 61
-    text: Wand of Quench
     type: text
     weight: 1
   - _id: ZusSkqC20ufVsfVc
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.ZusSkqC20ufVsfVc'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Rage
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 62
       - 65
-    text: Wand of Rage
     type: text
     weight: 4
   - _id: w9iX2TRNwyiR0p6P
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.w9iX2TRNwyiR0p6P'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ray of Exhaustion
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 67
-    text: Wand of Ray of Exhaustion
     type: text
     weight: 2
   - _id: JsPHHB8naOCi0r4B
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.JsPHHB8naOCi0r4B'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Resinous Skin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 69
-    text: Wand of Resinous Skin
     type: text
     weight: 2
   - _id: jDGaa0borexMoLi8
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.jDGaa0borexMoLi8'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Secret Page
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 70
       - 70
-    text: Wand of Secret Page
     type: text
     weight: 1
   - _id: ok7NLAaKkhhv9YwR
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.ok7NLAaKkhhv9YwR'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Shrink Item
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 71
       - 71
-    text: Wand of Shrink Item
     type: text
     weight: 1
   - _id: EPgMpaJkhSEQrr7i
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.EPgMpaJkhSEQrr7i'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Snare
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 72
       - 73
-    text: Wand of Snare
     type: text
     weight: 2
   - _id: ndyvAJkJYPLChPwH
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.ndyvAJkJYPLChPwH'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Speak With Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 74
-    text: Wand of Speak With Plants
     type: text
     weight: 1
   - _id: hl6cOM4BT1ww6Q1T
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.hl6cOM4BT1ww6Q1T'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Spike Growth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 76
-    text: Wand of Spike Growth
     type: text
     weight: 2
   - _id: VGwnBbyATYz4hAfK
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.VGwnBbyATYz4hAfK'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Tiny Hut
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 77
-    text: Wand of Tiny Hut
     type: text
     weight: 1
   - _id: KqlrYK9qsHeiml7a
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.KqlrYK9qsHeiml7a'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Water Walk
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 78
       - 81
-    text: Wand of Water Walk
     type: text
     weight: 4
   - _id: IMaBCYxgcqjYNWuQ
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.IMaBCYxgcqjYNWuQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Wind Wall
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 84
-    text: Wand of Wind Wall
     type: text
     weight: 3
   - _id: ol988lLAO53lJAN5
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.ol988lLAO53lJAN5'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Wrathful Mantle
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 86
-    text: Wand of Wrathful Mantle
     type: text
     weight: 2
   - _id: QIUi06gngJMcbv4S
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.QIUi06gngJMcbv4S'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Illusory Script
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 87
-    text: Wand of Illusory Script
     type: text
     weight: 1
   - _id: oRmBbRgidYkRu02F
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.oRmBbRgidYkRu02F'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Nondetection
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 89
-    text: Wand of Nondetection
     type: text
     weight: 2
   - _id: DeRrcDTf9rG0d50b
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.DeRrcDTf9rG0d50b'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Glibness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 90
       - 91
-    text: Wand of Glibness
     type: text
     weight: 2
   - _id: TWu48sxRn7YBQQAt
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.TWu48sxRn7YBQQAt'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Good Hope
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 95
-    text: Wand of Good Hope
     type: text
     weight: 4
   - _id: 9I5VIbFytbJAldEE
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.9I5VIbFytbJAldEE'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Heal Mount
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 97
-    text: Wand of Heal Mount
     type: text
     weight: 2
   - _id: 4sjJil5WL75dGMx7
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.4sjJil5WL75dGMx7'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Sculpt Sound
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 98
       - 98
-    text: Wand of Sculpt Sound
     type: text
     weight: 1
   - _id: KJOLwAMUYTBZkbTG
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.KJOLwAMUYTBZkbTG'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Glyph of Warding
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 99
-    text: Wand of Glyph of Warding
     type: text
     weight: 1
   - _id: fm3JMkRu33tipdmM
     _key: '!tables.results!tQ3dzkGqsrzhzHKl.fm3JMkRu33tipdmM'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Sepia Snake Sigil
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 100
       - 100
-    text: Wand of Sepia Snake Sigil
     type: text
     weight: 1
 sort: 0

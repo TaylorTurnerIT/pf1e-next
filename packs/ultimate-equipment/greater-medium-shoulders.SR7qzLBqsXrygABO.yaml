@@ -1,7 +1,7 @@
 _id: SR7qzLBqsXrygABO
 _key: '!tables!SR7qzLBqsXrygABO'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,66 +11,90 @@ replacement: true
 results:
   - _id: vTT4YE0ilv9ok73r
     _key: '!tables.results!SR7qzLBqsXrygABO.vTT4YE0ilv9ok73r'
+    _stats:
+      coreVersion: '13.346'
+    description: Stole of Justice
+    name: ''
     range:
       - 1
       - 12
-    text: Stole of Justice
     type: text
     weight: 12
   - _id: pXX26eyUWOC7BfiI
     _key: '!tables.results!SR7qzLBqsXrygABO.pXX26eyUWOC7BfiI'
+    _stats:
+      coreVersion: '13.346'
+    description: Jellyfish Cape
+    name: ''
     range:
       - 13
       - 24
-    text: Jellyfish Cape
     type: text
     weight: 12
   - _id: QsBG64AojkfTe1Yp
     _key: '!tables.results!SR7qzLBqsXrygABO.QsBG64AojkfTe1Yp'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of the Diplomat
+    name: ''
     range:
       - 25
       - 32
-    text: Cloak of the Diplomat
     type: text
     weight: 8
   - _id: vnkrcovrsPQ4XIBl
     _key: '!tables.results!SR7qzLBqsXrygABO.vnkrcovrsPQ4XIBl'
+    _stats:
+      coreVersion: '13.346'
+    description: Slashing Cloak
+    name: ''
     range:
       - 33
       - 44
-    text: Slashing Cloak
     type: text
     weight: 12
   - _id: XAmuDrryIDoPUpTJ
     _key: '!tables.results!SR7qzLBqsXrygABO.XAmuDrryIDoPUpTJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Stone Cloak, Major
+    name: ''
     range:
       - 45
       - 56
-    text: Stone Cloak, Major
     type: text
     weight: 12
   - _id: VNqHate9YKvSvhQu
     _key: '!tables.results!SR7qzLBqsXrygABO.VNqHate9YKvSvhQu'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Displacement, Minor
+    name: ''
     range:
       - 57
       - 68
-    text: Cloak of Displacement, Minor
     type: text
     weight: 12
   - _id: EHvJ6HYR4Fu8bS9y
     _key: '!tables.results!SR7qzLBqsXrygABO.EHvJ6HYR4Fu8bS9y'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of Resistance +5
+    name: ''
     range:
       - 69
       - 88
-    text: Cloak of Resistance +5
     type: text
     weight: 20
   - _id: 4CDQlc81MvhDPmWc
     _key: '!tables.results!SR7qzLBqsXrygABO.4CDQlc81MvhDPmWc'
+    _stats:
+      coreVersion: '13.346'
+    description: Cloak of the Bat
+    name: ''
     range:
       - 89
       - 100
-    text: Cloak of the Bat
     type: text
     weight: 12
 sort: 0

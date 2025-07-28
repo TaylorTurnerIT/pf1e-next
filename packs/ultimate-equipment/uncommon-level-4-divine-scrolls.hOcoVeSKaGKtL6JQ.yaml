@@ -1,7 +1,7 @@
 _id: hOcoVeSKaGKtL6JQ
 _key: '!tables!hOcoVeSKaGKtL6JQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,227 +11,302 @@ replacement: true
 results:
   - _id: z1vPIUitafKa9fqj
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.z1vPIUitafKa9fqj'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Absorb Toxicity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Scroll of Absorb Toxicity
     type: text
     weight: 4
   - _id: bteBw5wt9dug80MX
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.bteBw5wt9dug80MX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Antiplant Shell
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 6
-    text: Scroll of Antiplant Shell
     type: text
     weight: 2
   - _id: BSBumS0z0YYOYMrA
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.BSBumS0z0YYOYMrA'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Aspect of the Stag
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 11
-    text: Scroll of Aspect of the Stag
     type: text
     weight: 5
   - _id: 3gO9NL4Z4BzpkEkF
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.3gO9NL4Z4BzpkEkF'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Aura of Doom
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 15
-    text: Scroll of Aura of Doom
     type: text
     weight: 4
   - _id: IzwHPAj0Yg2CQOxX
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.IzwHPAj0Yg2CQOxX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ball Lightning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 21
-    text: Scroll of Ball Lightning
     type: text
     weight: 6
   - _id: ntUyCxR3oYeM6cAD
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.ntUyCxR3oYeM6cAD'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blessing of Fervor
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 22
       - 25
-    text: Scroll of Blessing of Fervor
     type: text
     weight: 4
   - _id: tVO7SBZFiO9ZLm5X
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.tVO7SBZFiO9ZLm5X'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 26
       - 28
-    text: Scroll of Blight
     type: text
     weight: 3
   - _id: 9osz25cfYr5oBtEi
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.9osz25cfYr5oBtEi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Command Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 31
-    text: Scroll of Command Plants
     type: text
     weight: 3
   - _id: RgyuB4GhV2x9fbMU
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.RgyuB4GhV2x9fbMU'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Control Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 32
       - 35
-    text: Scroll of Control Water
     type: text
     weight: 4
   - _id: x0mymFARZxCtstNZ
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.x0mymFARZxCtstNZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Debilitating Portent
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 36
       - 39
-    text: Scroll of Debilitating Portent
     type: text
     weight: 4
   - _id: d2U1vYPfi9LXnusP
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.d2U1vYPfi9LXnusP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Giant Vermin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 40
       - 43
-    text: Scroll of Giant Vermin
     type: text
     weight: 4
   - _id: FaXg87mb8Whi2KZo
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.FaXg87mb8Whi2KZo'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ice Storm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 49
-    text: Scroll of Ice Storm
     type: text
     weight: 6
   - _id: 1RazSEA9JV2wYGDw
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.1RazSEA9JV2wYGDw'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Imbue With Spell Ability
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 55
-    text: Scroll of Imbue With Spell Ability
     type: text
     weight: 6
   - _id: zg4xb4W8NjCMG6Mw
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.zg4xb4W8NjCMG6Mw'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Plague Carrier
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 59
-    text: Scroll of Plague Carrier
     type: text
     weight: 4
   - _id: 3jdKxaHkg5fOZmwG
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.3jdKxaHkg5fOZmwG'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Planar Adaptation
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 63
-    text: Scroll of Planar Adaptation
     type: text
     weight: 4
   - _id: xPyG7TvECt9xGkKP
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.xPyG7TvECt9xGkKP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Energy, Communal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 67
-    text: Scroll of Protection From Energy, Communal
     type: text
     weight: 4
   - _id: GSbDFyDZzsgcWDan
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.GSbDFyDZzsgcWDan'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Reincarnate
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 72
-    text: Scroll of Reincarnate
     type: text
     weight: 5
   - _id: C7m4SIdqkpnAobEQ
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.C7m4SIdqkpnAobEQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Repel Vermin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 75
-    text: Scroll of Repel Vermin
     type: text
     weight: 3
   - _id: D4ABwRUpJJs77xfm
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.D4ABwRUpJJs77xfm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Rusting Grasp
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 78
-    text: Scroll of Rusting Grasp
     type: text
     weight: 3
   - _id: Z8MBSRUpGwDXB9yM
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.Z8MBSRUpGwDXB9yM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Scrying
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 83
-    text: Scroll of Scrying
     type: text
     weight: 5
   - _id: ewXrKAFVK0RUjs15
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.ewXrKAFVK0RUjs15'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sending
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 87
-    text: Scroll of Sending
     type: text
     weight: 4
   - _id: aUEn1d4RFwgj1CqD
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.aUEn1d4RFwgj1CqD'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spiritual Ally
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 90
-    text: Scroll of Spiritual Ally
     type: text
     weight: 3
   - _id: wjTP7IsptgfLljTQ
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.wjTP7IsptgfLljTQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Thorn Body
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 93
-    text: Scroll of Thorn Body
     type: text
     weight: 3
   - _id: VCXnjmzz4JcbWZIF
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.VCXnjmzz4JcbWZIF'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Volcanic Storm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 94
       - 98
-    text: Scroll of Volcanic Storm
     type: text
     weight: 5
   - _id: vhrT0XXHqR5PET3M
     _key: '!tables.results!hOcoVeSKaGKtL6JQ.vhrT0XXHqR5PET3M'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Slowing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Symbol of Slowing
     type: text
     weight: 2
 sort: 0

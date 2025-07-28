@@ -1,7 +1,7 @@
 _id: iQ2kbu9xznuXkbBk
 _key: '!tables!iQ2kbu9xznuXkbBk'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,82 +11,112 @@ replacement: true
 results:
   - _id: pitKj7MMPZRAGaMS
     _key: '!tables.results!iQ2kbu9xznuXkbBk.pitKj7MMPZRAGaMS'
+    _stats:
+      coreVersion: '13.346'
+    description: Sash of the War Champion
+    name: ''
     range:
       - 1
       - 10
-    text: Sash of the War Champion
     type: text
     weight: 10
   - _id: IdFnO2uO6xIw91D7
     _key: '!tables.results!iQ2kbu9xznuXkbBk.IdFnO2uO6xIw91D7'
+    _stats:
+      coreVersion: '13.346'
+    description: Sipping Jacket
+    name: ''
     range:
       - 11
       - 20
-    text: Sipping Jacket
     type: text
     weight: 10
   - _id: 4aCpFn73X1JwPCNH
     _key: '!tables.results!iQ2kbu9xznuXkbBk.4aCpFn73X1JwPCNH'
+    _stats:
+      coreVersion: '13.346'
+    description: Tunic of Careful Casting
+    name: ''
     range:
       - 21
       - 31
-    text: Tunic of Careful Casting
     type: text
     weight: 11
   - _id: voLJbqE9D2980SpD
     _key: '!tables.results!iQ2kbu9xznuXkbBk.voLJbqE9D2980SpD'
+    _stats:
+      coreVersion: '13.346'
+    description: Vest of Escape
+    name: ''
     range:
       - 32
       - 42
-    text: Vest of Escape
     type: text
     weight: 11
   - _id: hbGnauM278ci7DU9
     _key: '!tables.results!iQ2kbu9xznuXkbBk.hbGnauM278ci7DU9'
+    _stats:
+      coreVersion: '13.346'
+    description: Cackling Hag's Blouse
+    name: ''
     range:
       - 43
       - 52
-    text: Cackling Hag's Blouse
     type: text
     weight: 10
   - _id: Ao7Jg7Og7fNdXNdj
     _key: '!tables.results!iQ2kbu9xznuXkbBk.Ao7Jg7Og7fNdXNdj'
+    _stats:
+      coreVersion: '13.346'
+    description: Deadshot Vest
+    name: ''
     range:
       - 53
       - 62
-    text: Deadshot Vest
     type: text
     weight: 10
   - _id: ua4Xpn4quJb5xiAP
     _key: '!tables.results!iQ2kbu9xznuXkbBk.ua4Xpn4quJb5xiAP'
+    _stats:
+      coreVersion: '13.346'
+    description: Prophet's Pectoral
+    name: ''
     range:
       - 63
       - 70
-    text: Prophet's Pectoral
     type: text
     weight: 8
   - _id: qUoVtMaupH3ciAkZ
     _key: '!tables.results!iQ2kbu9xznuXkbBk.qUoVtMaupH3ciAkZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Tunic of Deadly Might
+    name: ''
     range:
       - 71
       - 79
-    text: Tunic of Deadly Might
     type: text
     weight: 9
   - _id: 78SiRotKMjredzq5
     _key: '!tables.results!iQ2kbu9xznuXkbBk.78SiRotKMjredzq5'
+    _stats:
+      coreVersion: '13.346'
+    description: Vest of the Vengeful Tracker
+    name: ''
     range:
       - 80
       - 90
-    text: Vest of the Vengeful Tracker
     type: text
     weight: 11
   - _id: QhEyTzjfAuloAX4S
     _key: '!tables.results!iQ2kbu9xznuXkbBk.QhEyTzjfAuloAX4S'
+    _stats:
+      coreVersion: '13.346'
+    description: Resplendent Uniform Coat
+    name: ''
     range:
       - 91
       - 100
-    text: Resplendent Uniform Coat
     type: text
     weight: 10
 sort: 0

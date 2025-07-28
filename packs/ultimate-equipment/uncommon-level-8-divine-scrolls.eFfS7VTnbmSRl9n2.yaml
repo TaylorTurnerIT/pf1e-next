@@ -1,7 +1,7 @@
 _id: eFfS7VTnbmSRl9n2
 _key: '!tables!eFfS7VTnbmSRl9n2'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,146 +11,194 @@ replacement: true
 results:
   - _id: m7Lh8O6TjaAbEGOT
     _key: '!tables.results!eFfS7VTnbmSRl9n2.m7Lh8O6TjaAbEGOT'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Animal Shapes
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 7
-    text: Scroll of Animal Shapes
     type: text
     weight: 7
   - _id: 501nKL2UarpnDRB8
     _key: '!tables.results!eFfS7VTnbmSRl9n2.501nKL2UarpnDRB8'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blood Mist
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 8
       - 13
-    text: Scroll of Blood Mist
     type: text
     weight: 6
   - _id: 6ABrPAYaOOknCF37
     _key: '!tables.results!eFfS7VTnbmSRl9n2.6ABrPAYaOOknCF37'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Control Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 14
       - 18
-    text: Scroll of Control Plants
     type: text
     weight: 5
   - _id: wht8OCoropA3aU1d
     _key: '!tables.results!eFfS7VTnbmSRl9n2.wht8OCoropA3aU1d'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Demiplane
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 24
-    text: Scroll of Create Demiplane
     type: text
     weight: 6
   - _id: Fi1eO0yTlrYrGb4O
     _key: '!tables.results!eFfS7VTnbmSRl9n2.Fi1eO0yTlrYrGb4O'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dimensional Lock
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 25
       - 31
-    text: Scroll of Dimensional Lock
     type: text
     weight: 7
   - _id: hUI9YKEhtngkHb9k
     _key: '!tables.results!eFfS7VTnbmSRl9n2.hUI9YKEhtngkHb9k'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Discern Location
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 32
       - 37
-    text: Scroll of Discern Location
     type: text
     weight: 6
   - _id: 3lxMF4LeS8UgnS7o
     _key: '!tables.results!eFfS7VTnbmSRl9n2.3lxMF4LeS8UgnS7o'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Euphoric Tranquility
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 42
-    text: Scroll of Euphoric Tranquility
     type: text
     weight: 5
   - _id: l2wF4btQ8SAjOklo
     _key: '!tables.results!eFfS7VTnbmSRl9n2.l2wF4btQ8SAjOklo'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Frightful Aspect
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 43
       - 49
-    text: Scroll of Frightful Aspect
     type: text
     weight: 7
   - _id: xPSXK7gEfL2BDrj2
     _key: '!tables.results!eFfS7VTnbmSRl9n2.xPSXK7gEfL2BDrj2'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Orb of the Void
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 56
-    text: Scroll of Orb of the Void
     type: text
     weight: 7
   - _id: TvHadlF1pUMwLeH2
     _key: '!tables.results!eFfS7VTnbmSRl9n2.TvHadlF1pUMwLeH2'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Repel Metal Or Stone
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 61
-    text: Scroll of Repel Metal Or Stone
     type: text
     weight: 5
   - _id: uwKlBAXWGQZ4BRsM
     _key: '!tables.results!eFfS7VTnbmSRl9n2.uwKlBAXWGQZ4BRsM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Seamantle
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 62
       - 68
-    text: Scroll of Seamantle
     type: text
     weight: 7
   - _id: 0urFDmrf6OGdhQRR
     _key: '!tables.results!eFfS7VTnbmSRl9n2.0urFDmrf6OGdhQRR'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Storm Bolts
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 75
-    text: Scroll of Storm Bolts
     type: text
     weight: 7
   - _id: O40r129YOG37n2zr
     _key: '!tables.results!eFfS7VTnbmSRl9n2.O40r129YOG37n2zr'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Whirlwind
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 83
-    text: Scroll of Whirlwind
     type: text
     weight: 8
   - _id: 0bO8D2ul38c5BhMB
     _key: '!tables.results!eFfS7VTnbmSRl9n2.0bO8D2ul38c5BhMB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Greater Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 88
-    text: Scroll of Create Greater Undead
     type: text
     weight: 5
   - _id: SzFLhSXBTEDWEKZE
     _key: '!tables.results!eFfS7VTnbmSRl9n2.SzFLhSXBTEDWEKZE'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Death
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 95
-    text: Scroll of Symbol of Death
     type: text
     weight: 7
   - _id: nlZiKmJDd7HSqxvM
     _key: '!tables.results!eFfS7VTnbmSRl9n2.nlZiKmJDd7HSqxvM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Insanity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 100
-    text: Scroll of Symbol of Insanity
     type: text
     weight: 5
 sort: 0

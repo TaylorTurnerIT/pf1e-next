@@ -1,7 +1,7 @@
 _id: d0uZrVr8nAkYn0Ph
 _key: '!tables!d0uZrVr8nAkYn0Ph'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,119 +11,158 @@ replacement: true
 results:
   - _id: xdvz83K7mz54LP8m
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.xdvz83K7mz54LP8m'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Antipathy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 8
-    text: Scroll of Antipathy
     type: text
     weight: 8
   - _id: khz9bYHEdYHkyqxQ
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.khz9bYHEdYHkyqxQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Clashing Rocks
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 15
-    text: Scroll of Clashing Rocks
     type: text
     weight: 7
   - _id: dHFXNg6QYwdWmOXH
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.dHFXNg6QYwdWmOXH'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Demiplane, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 22
-    text: Scroll of Create Demiplane, Greater
     type: text
     weight: 7
   - _id: fejuQOroaRHtlYZY
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.fejuQOroaRHtlYZY'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Foresight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 31
-    text: Scroll of Foresight
     type: text
     weight: 9
   - _id: oTlcPxW9hoEofPys
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.oTlcPxW9hoEofPys'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Overwhelming Presence
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 32
       - 39
-    text: Scroll of Overwhelming Presence
     type: text
     weight: 8
   - _id: pYQOv3olFYwwewG2
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.pYQOv3olFYwwewG2'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Polar Midnight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 40
       - 47
-    text: Scroll of Polar Midnight
     type: text
     weight: 8
   - _id: MYZuNhH9ufitYV3C
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.MYZuNhH9ufitYV3C'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Soul Bind
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 48
       - 56
-    text: Scroll of Soul Bind
     type: text
     weight: 9
   - _id: APxgZ2tM5x7AYp1F
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.APxgZ2tM5x7AYp1F'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spell Immunity, Greater Communal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 64
-    text: Scroll of Spell Immunity, Greater Communal
     type: text
     weight: 8
   - _id: hSudNrtfw2qC9j99
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.hSudNrtfw2qC9j99'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Froghemoth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 65
       - 71
-    text: Scroll of Summon Froghemoth
     type: text
     weight: 7
   - _id: cFMNwiwigMT1AqqX
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.cFMNwiwigMT1AqqX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Winds of Vengeance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 72
       - 80
-    text: Scroll of Winds of Vengeance
     type: text
     weight: 9
   - _id: yhz62CRXYnOzqDzd
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.yhz62CRXYnOzqDzd'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of World Wave
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 87
-    text: Scroll of World Wave
     type: text
     weight: 7
   - _id: FkVePxXLDWJBTEbx
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.FkVePxXLDWJBTEbx'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Astral Projection
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 94
-    text: Scroll of Astral Projection
     type: text
     weight: 7
   - _id: z7KtgD7I3MH6UD15
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.z7KtgD7I3MH6UD15'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sympathy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 100
-    text: Scroll of Sympathy
     type: text
     weight: 6
 sort: 0

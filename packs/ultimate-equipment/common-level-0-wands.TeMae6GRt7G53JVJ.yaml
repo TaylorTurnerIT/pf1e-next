@@ -1,7 +1,7 @@
 _id: TeMae6GRt7G53JVJ
 _key: '!tables!TeMae6GRt7G53JVJ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,137 +11,182 @@ replacement: true
 results:
   - _id: pIXczgkk5yTuzKUn
     _key: '!tables.results!TeMae6GRt7G53JVJ.pIXczgkk5yTuzKUn'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Acid Splash
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 7
-    text: Wand of Acid Splash
     type: text
     weight: 7
   - _id: 0drZlx8984gDNpGd
     _key: '!tables.results!TeMae6GRt7G53JVJ.0drZlx8984gDNpGd'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Create Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 8
       - 14
-    text: Wand of Create Water
     type: text
     weight: 7
   - _id: HEdQZkMb29PR7YZS
     _key: '!tables.results!TeMae6GRt7G53JVJ.HEdQZkMb29PR7YZS'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Daze
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 15
       - 20
-    text: Wand of Daze
     type: text
     weight: 6
   - _id: rq9CRaBKhsOAPu3U
     _key: '!tables.results!TeMae6GRt7G53JVJ.rq9CRaBKhsOAPu3U'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Magic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 21
       - 28
-    text: Wand of Detect Magic
     type: text
     weight: 8
   - _id: jxDbkyC09JOijpBT
     _key: '!tables.results!TeMae6GRt7G53JVJ.jxDbkyC09JOijpBT'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ghost Sound
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 34
-    text: Wand of Ghost Sound
     type: text
     weight: 6
   - _id: pHZvEpJ7pE1DOKz5
     _key: '!tables.results!TeMae6GRt7G53JVJ.pHZvEpJ7pE1DOKz5'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Light
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 42
-    text: Wand of Light
     type: text
     weight: 8
   - _id: V7MkwNXfj22U3Tmw
     _key: '!tables.results!TeMae6GRt7G53JVJ.V7MkwNXfj22U3Tmw'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Mage Hand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 43
       - 49
-    text: Wand of Mage Hand
     type: text
     weight: 7
   - _id: uKwgBSoFQwOALiL2
     _key: '!tables.results!TeMae6GRt7G53JVJ.uKwgBSoFQwOALiL2'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Mending
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 55
-    text: Wand of Mending
     type: text
     weight: 6
   - _id: 8MLHbINZIWxhKaWW
     _key: '!tables.results!TeMae6GRt7G53JVJ.8MLHbINZIWxhKaWW'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Message
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 60
-    text: Wand of Message
     type: text
     weight: 5
   - _id: COb4rGhO0PFAVThc
     _key: '!tables.results!TeMae6GRt7G53JVJ.COb4rGhO0PFAVThc'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Prestidigitation
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 61
       - 66
-    text: Wand of Prestidigitation
     type: text
     weight: 6
   - _id: 1AuLhksDbQ0Dg8lw
     _key: '!tables.results!TeMae6GRt7G53JVJ.1AuLhksDbQ0Dg8lw'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Purify Food and Drink
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 67
       - 73
-    text: Wand of Purify Food and Drink
     type: text
     weight: 7
   - _id: WSVMIxnJVolFh7xd
     _key: '!tables.results!TeMae6GRt7G53JVJ.WSVMIxnJVolFh7xd'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ray of Frost
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 81
-    text: Wand of Ray of Frost
     type: text
     weight: 8
   - _id: xy4ESOFn1Q4xgG1W
     _key: '!tables.results!TeMae6GRt7G53JVJ.xy4ESOFn1Q4xgG1W'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Read Magic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 88
-    text: Wand of Read Magic
     type: text
     weight: 7
   - _id: BLbokT6q0h11cFgF
     _key: '!tables.results!TeMae6GRt7G53JVJ.BLbokT6q0h11cFgF'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Stabilize
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 95
-    text: Wand of Stabilize
     type: text
     weight: 7
   - _id: JQoORODIK0G09J6o
     _key: '!tables.results!TeMae6GRt7G53JVJ.JQoORODIK0G09J6o'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Touch of Fatigue
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 100
-    text: Wand of Touch of Fatigue
     type: text
     weight: 5
 sort: 0

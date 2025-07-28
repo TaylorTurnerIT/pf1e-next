@@ -1,7 +1,7 @@
 _id: mEokGwFWW4lqg8MG
 _key: '!tables!mEokGwFWW4lqg8MG'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d11
@@ -11,123 +11,145 @@ replacement: true
 results:
   - _id: xnSy7QVd9YRiMZiJ
     _key: '!tables.results!mEokGwFWW4lqg8MG.xnSy7QVd9YRiMZiJ'
-    documentCollection: pf1.armors-and-shields
-    documentId: YIHLiAF3zd2fJkXp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.YIHLiAF3zd2fJkXp
     img: systems/pf1/icons/items/armor/haramaki.png
+    name: Haramaki
     range:
       - 1
       - 1
-    text: Haramaki
-    type: pack
+    type: document
     weight: 1
   - _id: f2QRmAQVkfSLKWjH
     _key: '!tables.results!mEokGwFWW4lqg8MG.f2QRmAQVkfSLKWjH'
-    documentCollection: pf1.armors-and-shields
-    documentId: ziXQ1DlDMGTAUOe9
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.ziXQ1DlDMGTAUOe9
     img: systems/pf1/icons/items/armor/padded.png
+    name: Padded
     range:
       - 2
       - 2
-    text: Padded
-    type: pack
+    type: document
     weight: 1
   - _id: BTw9snd81jbCQNvl
     _key: '!tables.results!mEokGwFWW4lqg8MG.BTw9snd81jbCQNvl'
-    documentCollection: pf1.armors-and-shields
-    documentId: 6gpjknDwY1HNvQcU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.6gpjknDwY1HNvQcU
     img: systems/pf1/icons/items/armor/quilted-cloth.PNG
+    name: Quilted Cloth
     range:
       - 3
       - 3
-    text: Quilted Cloth
-    type: pack
+    type: document
     weight: 1
   - _id: UIV8MpUoUjlFQO8x
     _key: '!tables.results!mEokGwFWW4lqg8MG.UIV8MpUoUjlFQO8x'
-    documentCollection: pf1.armors-and-shields
-    documentId: 9d4JuiQocfhoMewg
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.9d4JuiQocfhoMewg
     img: systems/pf1/icons/items/armor/silken-ceremonial.png
+    name: Silken Ceremonial
     range:
       - 4
       - 4
-    text: Silken Ceremonial
-    type: pack
+    type: document
     weight: 1
   - _id: gI1jUGIGCndbBXl3
     _key: '!tables.results!mEokGwFWW4lqg8MG.gI1jUGIGCndbBXl3'
-    documentCollection: pf1.armors-and-shields
-    documentId: zJLsDErTaV81BkJM
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.zJLsDErTaV81BkJM
     img: systems/pf1/icons/items/armor/lamellar-cuirass.png
+    name: Lamellar Cuirass
     range:
       - 5
       - 5
-    text: Lamellar Cuirass
-    type: pack
+    type: document
     weight: 1
   - _id: nrXAu0QiHz2MLaOK
     _key: '!tables.results!mEokGwFWW4lqg8MG.nrXAu0QiHz2MLaOK'
-    documentCollection: pf1.armors-and-shields
-    documentId: 6YCQkebsf4vR508H
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
     img: systems/pf1/icons/items/armor/leather.PNG
+    name: Leather
     range:
       - 6
       - 6
-    text: Leather
-    type: pack
+    type: document
     weight: 1
   - _id: tRaatu147wUtoB0T
     _key: '!tables.results!mEokGwFWW4lqg8MG.tRaatu147wUtoB0T'
-    documentCollection: pf1.armors-and-shields
-    documentId: 9UAJTH51u59M1tau
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.9UAJTH51u59M1tau
     img: systems/pf1/icons/items/armor/parade-armor.png
+    name: Parade
     range:
       - 7
       - 7
-    text: Parade
-    type: pack
+    type: document
     weight: 1
   - _id: hOYe0MLi2GEcSWQc
     _key: '!tables.results!mEokGwFWW4lqg8MG.hOYe0MLi2GEcSWQc'
-    documentCollection: pf1.armors-and-shields
-    documentId: xeuREriTfdZR1yCD
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
     img: systems/pf1/icons/items/armor/studded-leather.PNG
+    name: Studded Leather
     range:
       - 8
       - 8
-    text: Studded Leather
-    type: pack
+    type: document
     weight: 1
   - _id: hiPvpVzXJihWAv6B
     _key: '!tables.results!mEokGwFWW4lqg8MG.hiPvpVzXJihWAv6B'
-    documentCollection: pf1.armors-and-shields
-    documentId: yLlOfnD759pfPms8
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.yLlOfnD759pfPms8
     img: systems/pf1/icons/items/armor/wooden.png
+    name: Wooden
     range:
       - 9
       - 9
-    text: Wooden
-    type: pack
+    type: document
     weight: 1
   - _id: jzFFwhOtn8gQipc7
     _key: '!tables.results!mEokGwFWW4lqg8MG.jzFFwhOtn8gQipc7'
-    documentCollection: pf1.armors-and-shields
-    documentId: iGu21zy6QtroUZ4O
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
     img: systems/pf1/icons/items/armor/chain-shirt.png
+    name: Chain Shirt
     range:
       - 10
       - 10
-    text: Chain Shirt
-    type: pack
+    type: document
     weight: 1
   - _id: D7EBqmyX0IuMnS3S
     _key: '!tables.results!mEokGwFWW4lqg8MG.D7EBqmyX0IuMnS3S'
-    documentCollection: pf1.armors-and-shields
-    documentId: NhfubfsOa0OqXFMu
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.NhfubfsOa0OqXFMu
     img: systems/pf1/icons/items/armor/lamellar-leather.PNG
+    name: Lamellar (Leather)
     range:
       - 11
       - 11
-    text: Lamellar (Leather)
-    type: pack
+    type: document
     weight: 1
 sort: 0

@@ -1,7 +1,7 @@
 _id: TpPETWczOodgPRXE
 _key: '!tables!TpPETWczOodgPRXE'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d12
@@ -11,134 +11,158 @@ replacement: true
 results:
   - _id: LzuyvcmQHY9M9n6G
     _key: '!tables.results!TpPETWczOodgPRXE.LzuyvcmQHY9M9n6G'
-    documentCollection: pf1.armors-and-shields
-    documentId: mJYWI4VZBo0c0CCC
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.mJYWI4VZBo0c0CCC
     img: systems/pf1/icons/items/armor/armored-coat.PNG
+    name: Armored Coat
     range:
       - 1
       - 1
-    text: Armored Coat
-    type: pack
+    type: document
     weight: 1
   - _id: NUkjlGMpfUHjy5KZ
     _key: '!tables.results!TpPETWczOodgPRXE.NUkjlGMpfUHjy5KZ'
-    documentCollection: pf1.armors-and-shields
-    documentId: aI6gSI7gnCLCucw0
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.aI6gSI7gnCLCucw0
     img: systems/pf1/icons/items/armor/hide-armor.PNG
+    name: Hide
     range:
       - 2
       - 2
-    text: Hide
-    type: pack
+    type: document
     weight: 1
   - _id: 4YKRSpbVVfentccG
     _key: '!tables.results!TpPETWczOodgPRXE.4YKRSpbVVfentccG'
-    documentCollection: pf1.armors-and-shields
-    documentId: B8H87SCG0E8n0iqw
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.B8H87SCG0E8n0iqw
     img: systems/pf1/icons/items/armor/do-maru.PNG
+    name: Do-Maru
     range:
       - 3
       - 3
-    text: Do-Maru
-    type: pack
+    type: document
     weight: 1
   - _id: My5v5pvHV2cTROun
     _key: '!tables.results!TpPETWczOodgPRXE.My5v5pvHV2cTROun'
-    documentCollection: pf1.armors-and-shields
-    documentId: q73l4hJuDIREmqDJ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.q73l4hJuDIREmqDJ
     img: systems/pf1/icons/items/armor/kikko.PNG
+    name: Kikko
     range:
       - 4
       - 4
-    text: Kikko
-    type: pack
+    type: document
     weight: 1
   - _id: dOUJ7CqwAKUZtwOu
     _key: '!tables.results!TpPETWczOodgPRXE.dOUJ7CqwAKUZtwOu'
-    documentCollection: pf1.armors-and-shields
-    documentId: 8e7QxmuuvJLpoGQO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.8e7QxmuuvJLpoGQO
     img: systems/pf1/icons/items/armor/lamellar-horn.png
+    name: Lamellar (Horn)
     range:
       - 5
       - 5
-    text: Lamellar (Horn)
-    type: pack
+    type: document
     weight: 1
   - _id: SKkpoaeApynXsmYe
     _key: '!tables.results!TpPETWczOodgPRXE.SKkpoaeApynXsmYe'
-    documentCollection: pf1.armors-and-shields
-    documentId: nnDSj5NxUb9Q8z8S
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S
     img: systems/pf1/icons/items/armor/scale-mail.png
+    name: Scale Mail
     range:
       - 6
       - 6
-    text: Scale Mail
-    type: pack
+    type: document
     weight: 1
   - _id: GfWIPvIYKgQPzbZe
     _key: '!tables.results!TpPETWczOodgPRXE.GfWIPvIYKgQPzbZe'
-    documentCollection: pf1.armors-and-shields
-    documentId: q2HbIx7a7YpGJ3Kn
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.q2HbIx7a7YpGJ3Kn
     img: systems/pf1/icons/items/armor/breastplate-agile.PNG
+    name: Agile Breastplate
     range:
       - 7
       - 7
-    text: Agile Breastplate
-    type: pack
+    type: document
     weight: 1
   - _id: ZiwVDYkCl8L1KpJs
     _key: '!tables.results!TpPETWczOodgPRXE.ZiwVDYkCl8L1KpJs'
-    documentCollection: pf1.armors-and-shields
-    documentId: q2HbIx7a7YpGJ3Kn
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.q2HbIx7a7YpGJ3Kn
     img: systems/pf1/icons/items/armor/breastplate-agile.PNG
+    name: Breastplate
     range:
       - 8
       - 8
-    text: Breastplate
-    type: pack
+    type: document
     weight: 1
   - _id: 5wSG5NxrXIMcAtku
     _key: '!tables.results!TpPETWczOodgPRXE.5wSG5NxrXIMcAtku'
-    documentCollection: pf1.armors-and-shields
-    documentId: unY9jt1B8a5bbnzO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.unY9jt1B8a5bbnzO
     img: systems/pf1/icons/items/armor/chain-mail.png
+    name: Chainmail
     range:
       - 9
       - 9
-    text: Chainmail
-    type: pack
+    type: document
     weight: 1
   - _id: 3roIQtnPU8sA7bDO
     _key: '!tables.results!TpPETWczOodgPRXE.3roIQtnPU8sA7bDO'
-    documentCollection: pf1.armors-and-shields
-    documentId: bP0vKIfcGKDgtiUc
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.bP0vKIfcGKDgtiUc
     img: systems/pf1/icons/items/armor/four-mirror.PNG
+    name: Four-Mirror
     range:
       - 10
       - 10
-    text: Four-Mirror
-    type: pack
+    type: document
     weight: 1
   - _id: aBz2XtIkLgo8BnTC
     _key: '!tables.results!TpPETWczOodgPRXE.aBz2XtIkLgo8BnTC'
-    documentCollection: pf1.armors-and-shields
-    documentId: Nt2xduBMY9qmPOMg
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.Nt2xduBMY9qmPOMg
     img: systems/pf1/icons/items/armor/lamellar-steel.PNG
+    name: Lamellar (Steel)
     range:
       - 11
       - 11
-    text: Lamellar (Steel)
-    type: pack
+    type: document
     weight: 1
   - _id: fda1szQIVwBSTKj1
     _key: '!tables.results!TpPETWczOodgPRXE.fda1szQIVwBSTKj1'
-    documentCollection: pf1.armors-and-shields
-    documentId: wVKTG7gN2I8jalGg
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.armors-and-shields.Item.wVKTG7gN2I8jalGg
     img: systems/pf1/icons/items/armor/mountain-pattern.PNG
+    name: Mountain Pattern
     range:
       - 12
       - 12
-    text: Mountain Pattern
-    type: pack
+    type: document
     weight: 1
 sort: 0

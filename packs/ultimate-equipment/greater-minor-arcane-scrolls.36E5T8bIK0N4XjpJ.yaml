@@ -1,7 +1,7 @@
 _id: 36E5T8bIK0N4XjpJ
 _key: '!tables!36E5T8bIK0N4XjpJ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,45 +11,53 @@ replacement: true
 results:
   - _id: jIMQf9mXo06Zgs68
     _key: '!tables.results!36E5T8bIK0N4XjpJ.jIMQf9mXo06Zgs68'
-    documentCollection: pf1.ultimate-equipment
-    documentId: yWjYqpNCc3ERlHOU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.yWjYqpNCc3ERlHOU
     img: icons/svg/d20-black.svg
+    name: Common Level 0 Arcane Scrolls
     range:
       - 1
       - 5
-    text: Common Level 0 Arcane Scrolls
-    type: pack
+    type: document
     weight: 5
   - _id: SdsldY76E8FAFO1e
     _key: '!tables.results!36E5T8bIK0N4XjpJ.SdsldY76E8FAFO1e'
-    documentCollection: pf1.ultimate-equipment
-    documentId: BeXyappIVJF0Elj1
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.BeXyappIVJF0Elj1
     img: icons/svg/d20-black.svg
+    name: Common Level 1 Arcane Scrolls
     range:
       - 6
       - 35
-    text: Common Level 1 Arcane Scrolls
-    type: pack
+    type: document
     weight: 30
   - _id: fY00urliZ3jpM0NB
     _key: '!tables.results!36E5T8bIK0N4XjpJ.fY00urliZ3jpM0NB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: KQia4DeVhI6cRVx6
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.KQia4DeVhI6cRVx6
     img: icons/svg/d20-black.svg
+    name: Common Level 2 Arcane Scrolls
     range:
       - 36
       - 90
-    text: Common Level 2 Arcane Scrolls
-    type: pack
+    type: document
     weight: 55
   - _id: QPjroHkvirc3KE66
     _key: '!tables.results!36E5T8bIK0N4XjpJ.QPjroHkvirc3KE66'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Fz77klJJdyTBTXbB
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Fz77klJJdyTBTXbB
+    name: Common Level 3 Arcane Scrolls
     range:
       - 91
       - 100
-    text: Common Level 3 Arcane Scrolls
-    type: pack
+    type: document
     weight: 10
 sort: 0

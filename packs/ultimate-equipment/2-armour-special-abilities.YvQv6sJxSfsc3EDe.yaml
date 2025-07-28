@@ -1,7 +1,7 @@
 _id: YvQv6sJxSfsc3EDe
 _key: '!tables!YvQv6sJxSfsc3EDe'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,66 +11,90 @@ replacement: true
 results:
   - _id: AJnxbSBVWS1dvibY
     _key: '!tables.results!YvQv6sJxSfsc3EDe.AJnxbSBVWS1dvibY'
+    _stats:
+      coreVersion: '13.346'
+    description: Glamered
+    name: ''
     range:
       - 1
       - 12
-    text: Glamered
     type: text
     weight: 12
   - _id: EcMvL4bWqq3VIpkG
     _key: '!tables.results!YvQv6sJxSfsc3EDe.EcMvL4bWqq3VIpkG'
+    _stats:
+      coreVersion: '13.346'
+    description: Jousting
+    name: ''
     range:
       - 13
       - 24
-    text: Jousting
     type: text
     weight: 12
   - _id: GiebWvsOjJCswek8
     _key: '!tables.results!YvQv6sJxSfsc3EDe.GiebWvsOjJCswek8'
+    _stats:
+      coreVersion: '13.346'
+    description: Shadow
+    name: ''
     range:
       - 25
       - 38
-    text: Shadow
     type: text
     weight: 14
   - _id: 8UWLEb7zICnKub0d
     _key: '!tables.results!YvQv6sJxSfsc3EDe.8UWLEb7zICnKub0d'
+    _stats:
+      coreVersion: '13.346'
+    description: Slick
+    name: ''
     range:
       - 39
       - 52
-    text: Slick
     type: text
     weight: 14
   - _id: FcFW8ao0SHzrfz0c
     _key: '!tables.results!YvQv6sJxSfsc3EDe.FcFW8ao0SHzrfz0c'
+    _stats:
+      coreVersion: '13.346'
+    description: Expeditious
+    name: ''
     range:
       - 53
       - 64
-    text: Expeditious
     type: text
     weight: 12
   - _id: KXcSh0mn3zzbyMsQ
     _key: '!tables.results!YvQv6sJxSfsc3EDe.KXcSh0mn3zzbyMsQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Creeping
+    name: ''
     range:
       - 65
       - 76
-    text: Creeping
     type: text
     weight: 12
   - _id: zQTOsJuIyz0S3TNl
     _key: '!tables.results!YvQv6sJxSfsc3EDe.zQTOsJuIyz0S3TNl'
+    _stats:
+      coreVersion: '13.346'
+    description: Rallying
+    name: ''
     range:
       - 77
       - 88
-    text: Rallying
     type: text
     weight: 12
   - _id: pKyBS6yxiUBwMJ8e
     _key: '!tables.results!YvQv6sJxSfsc3EDe.pKyBS6yxiUBwMJ8e'
+    _stats:
+      coreVersion: '13.346'
+    description: Spell Resistance (13)
+    name: ''
     range:
       - 89
       - 100
-    text: Spell Resistance (13)
     type: text
     weight: 12
 sort: 0

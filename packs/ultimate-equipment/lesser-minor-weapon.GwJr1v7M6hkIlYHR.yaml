@@ -1,7 +1,7 @@
 _id: GwJr1v7M6hkIlYHR
 _key: '!tables!GwJr1v7M6hkIlYHR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,55 +11,66 @@ replacement: true
 results:
   - _id: mZ7qanSLLYKocL98
     _key: '!tables.results!GwJr1v7M6hkIlYHR.mZ7qanSLLYKocL98'
+    _stats:
+      coreVersion: '13.346'
+    description: '+1'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 80
-    text: '+1'
     type: text
     weight: 80
   - _id: TrSK9OvuUDI1RteB
     _key: '!tables.results!GwJr1v7M6hkIlYHR.TrSK9OvuUDI1RteB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: RwcA3WdbaYSp3xze
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RwcA3WdbaYSp3xze
     img: icons/svg/d20-black.svg
+    name: Weapon Type
     range:
       - 1
       - 50
-    text: Weapon Type
-    type: pack
+    type: document
     weight: 20
   - _id: spOW7JJDZKMTI80u
     _key: '!tables.results!GwJr1v7M6hkIlYHR.spOW7JJDZKMTI80u'
-    documentCollection: pf1.ultimate-equipment
-    documentId: QMDELLppsdz5zS7S
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.QMDELLppsdz5zS7S
     img: icons/svg/d20-black.svg
+    name: Ranged
     range:
       - 51
       - 70
-    text: Ranged
-    type: pack
+    type: document
     weight: 20
   - _id: Zo648ASO3t4t0MCW
     _key: '!tables.results!GwJr1v7M6hkIlYHR.Zo648ASO3t4t0MCW'
-    documentCollection: pf1.ultimate-equipment
-    documentId: HIi7oxxt0rIhvNA6
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.HIi7oxxt0rIhvNA6
     img: icons/svg/d20-black.svg
+    name: Ammunition
     range:
       - 71
       - 80
-    text: Ammunition
-    type: pack
+    type: document
     weight: 20
   - _id: qFTo5NaeU6NQ5u0o
     _key: '!tables.results!GwJr1v7M6hkIlYHR.qFTo5NaeU6NQ5u0o'
-    documentCollection: pf1.ultimate-equipment
-    documentId: g95u0EKJ4nNqKi9j
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.g95u0EKJ4nNqKi9j
     img: icons/svg/d20-black.svg
+    name: Lesser Minor Specific Weapons
     range:
       - 81
       - 100
-    text: Lesser Minor Specific Weapons
-    type: pack
+    type: document
     weight: 20
 sort: 0

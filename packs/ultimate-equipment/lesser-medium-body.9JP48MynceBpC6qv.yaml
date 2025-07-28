@@ -1,7 +1,7 @@
 _id: 9JP48MynceBpC6qv
 _key: '!tables!9JP48MynceBpC6qv'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,58 +11,79 @@ replacement: true
 results:
   - _id: n6ISxkGGU8VjQy3v
     _key: '!tables.results!9JP48MynceBpC6qv.n6ISxkGGU8VjQy3v'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Blending
+    name: ''
     range:
       - 1
       - 15
-    text: Robe of Blending
     type: text
     weight: 15
   - _id: TQoaXmz7buJLGjwa
     _key: '!tables.results!9JP48MynceBpC6qv.TQoaXmz7buJLGjwa'
+    _stats:
+      coreVersion: '13.346'
+    description: Blazing Robes
+    name: ''
     range:
       - 16
       - 26
-    text: Blazing Robes
     type: text
     weight: 11
   - _id: bWXXInghSzbn9fbq
     _key: '!tables.results!9JP48MynceBpC6qv.bWXXInghSzbn9fbq'
+    _stats:
+      coreVersion: '13.346'
+    description: Shocking Robe
+    name: ''
     range:
       - 27
       - 37
-    text: Shocking Robe
     type: text
     weight: 11
   - _id: GSUXP9e9pP0Pv4Cb
     _key: '!tables.results!9JP48MynceBpC6qv.GSUXP9e9pP0Pv4Cb'
+    _stats:
+      coreVersion: '13.346'
+    description: Voidfrost Robes
+    name: ''
     range:
       - 38
       - 48
-    text: Voidfrost Robes
     type: text
     weight: 11
   - _id: kI3DJE9BigpOEZ8i
     _key: '!tables.results!9JP48MynceBpC6qv.kI3DJE9BigpOEZ8i'
+    _stats:
+      coreVersion: '13.346'
+    description: Bodywrap of Mighty Strikes +2
+    name: ''
     range:
       - 49
       - 59
-    text: Bodywrap of Mighty Strikes +2
     type: text
     weight: 11
   - _id: 1UVs6N7SWaTBAcwr
     _key: '!tables.results!9JP48MynceBpC6qv.1UVs6N7SWaTBAcwr'
+    _stats:
+      coreVersion: '13.346'
+    description: Monk's Robe
+    name: ''
     range:
       - 60
       - 75
-    text: Monk's Robe
     type: text
     weight: 16
   - _id: 6Fq3BjUhTU2TraGb
     _key: '!tables.results!9JP48MynceBpC6qv.6Fq3BjUhTU2TraGb'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Arcane Heritage
+    name: ''
     range:
       - 76
       - 100
-    text: Robe of Arcane Heritage
     type: text
     weight: 25
 sort: 0

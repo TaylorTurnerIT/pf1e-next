@@ -1,7 +1,7 @@
 _id: zJ3iW30IzIVL55TJ
 _key: '!tables!zJ3iW30IzIVL55TJ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,146 +11,194 @@ replacement: true
 results:
   - _id: Xy5HO0rb8Jt4wfep
     _key: '!tables.results!zJ3iW30IzIVL55TJ.Xy5HO0rb8Jt4wfep'
+    _stats:
+      coreVersion: '13.346'
+    description: Conduit Rod
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 3
-    text: Conduit Rod
     type: text
     weight: 3
   - _id: qoWcNKBLax2116BH
     _key: '!tables.results!zJ3iW30IzIVL55TJ.qoWcNKBLax2116BH'
+    _stats:
+      coreVersion: '13.346'
+    description: Grounding Rod
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 4
       - 6
-    text: Grounding Rod
     type: text
     weight: 3
   - _id: 7xgLLzoSKz5WlMFV
     _key: '!tables.results!zJ3iW30IzIVL55TJ.7xgLLzoSKz5WlMFV'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of the Wayang
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 10
-    text: Rod of the Wayang
     type: text
     weight: 4
   - _id: MS10wcc3h5Xth5k5
     _key: '!tables.results!zJ3iW30IzIVL55TJ.MS10wcc3h5Xth5k5'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Wonder
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 11
       - 18
-    text: Rod of Wonder
     type: text
     weight: 8
   - _id: NvmeJAG3stnbP7Q2
     _key: '!tables.results!zJ3iW30IzIVL55TJ.NvmeJAG3stnbP7Q2'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Greater Merciful Metamagic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 19
-    text: Rod of Greater Merciful Metamagic
     type: text
     weight: 1
   - _id: 1i7nFiM9vTzU3gHk
     _key: '!tables.results!zJ3iW30IzIVL55TJ.1i7nFiM9vTzU3gHk'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of the Python
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 29
-    text: Rod of the Python
     type: text
     weight: 10
   - _id: FSOPETflaailhejh
     _key: '!tables.results!zJ3iW30IzIVL55TJ.FSOPETflaailhejh'
+    _stats:
+      coreVersion: '13.346'
+    description: Trap-Stealer’S Rod
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 30
       - 33
-    text: Trap-Stealer’S Rod
     type: text
     weight: 4
   - _id: IqkgbcZLRs4wS1g5
     _key: '!tables.results!zJ3iW30IzIVL55TJ.IqkgbcZLRs4wS1g5'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Lesser Dazing Metamagic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 55
-    text: Rod of Lesser Dazing Metamagic
     type: text
     weight: 22
   - _id: A77u8nJZD63JqWJ6
     _key: '!tables.results!zJ3iW30IzIVL55TJ.A77u8nJZD63JqWJ6'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Balance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 59
-    text: Rod of Balance
     type: text
     weight: 4
   - _id: xBTZsRxOQVn6uHm8
     _key: '!tables.results!zJ3iW30IzIVL55TJ.xBTZsRxOQVn6uHm8'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Escape
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 63
-    text: Rod of Escape
     type: text
     weight: 4
   - _id: rUK0fWE93z6yfQ6T
     _key: '!tables.results!zJ3iW30IzIVL55TJ.rUK0fWE93z6yfQ6T'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Flame Extinguishing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 72
-    text: Rod of Flame Extinguishing
     type: text
     weight: 9
   - _id: 4FSigOTBtRyAzaXj
     _key: '!tables.results!zJ3iW30IzIVL55TJ.4FSigOTBtRyAzaXj'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Ruin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 76
-    text: Rod of Ruin
     type: text
     weight: 4
   - _id: irv2dOg21jJl7Q1k
     _key: '!tables.results!zJ3iW30IzIVL55TJ.irv2dOg21jJl7Q1k'
+    _stats:
+      coreVersion: '13.346'
+    description: Sapling Rod
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 80
-    text: Sapling Rod
     type: text
     weight: 4
   - _id: acYSldDCu6V00VXT
     _key: '!tables.results!zJ3iW30IzIVL55TJ.acYSldDCu6V00VXT'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Beguiling
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 86
-    text: Rod of Beguiling
     type: text
     weight: 6
   - _id: ekzKzwUmu4mSoaeG
     _key: '!tables.results!zJ3iW30IzIVL55TJ.ekzKzwUmu4mSoaeG'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of Nettles
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 90
-    text: Rod of Nettles
     type: text
     weight: 4
   - _id: RmEodLIv25HEDdiF
     _key: '!tables.results!zJ3iW30IzIVL55TJ.RmEodLIv25HEDdiF'
+    _stats:
+      coreVersion: '13.346'
+    description: Rod of the Viper
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 100
-    text: Rod of the Viper
     type: text
     weight: 10
 sort: 0

@@ -1,7 +1,7 @@
 _id: 77LDcpaHBugRAt0r
 _key: '!tables!77LDcpaHBugRAt0r'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,90 +11,123 @@ replacement: true
 results:
   - _id: aVACnvZOB5hnF94y
     _key: '!tables.results!77LDcpaHBugRAt0r.aVACnvZOB5hnF94y'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Elemental Strife
+    name: ''
     range:
       - 1
       - 8
-    text: Amulet of Elemental Strife
     type: text
     weight: 8
   - _id: orx8Ys9w91yfxpe8
     _key: '!tables.results!77LDcpaHBugRAt0r.orx8Ys9w91yfxpe8'
+    _stats:
+      coreVersion: '13.346'
+    description: Righteous Fist Amulet
+    name: ''
     range:
       - 9
       - 15
-    text: Righteous Fist Amulet
     type: text
     weight: 7
   - _id: TKo3hzqMVcorYlB1
     _key: '!tables.results!77LDcpaHBugRAt0r.TKo3hzqMVcorYlB1'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Fireballs (Type III)
+    name: ''
     range:
       - 16
       - 26
-    text: Necklace of Fireballs (Type III)
     type: text
     weight: 11
   - _id: IFwbxn5Gxuxud7cY
     _key: '!tables.results!77LDcpaHBugRAt0r.IFwbxn5Gxuxud7cY'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Mighty Fists +1
+    name: ''
     range:
       - 27
       - 36
-    text: Amulet of Mighty Fists +1
     type: text
     weight: 10
   - _id: eTwgmVxWqmGIX766
     _key: '!tables.results!77LDcpaHBugRAt0r.eTwgmVxWqmGIX766'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Fireballs (Type IV)
+    name: ''
     range:
       - 37
       - 47
-    text: Necklace of Fireballs (Type IV)
     type: text
     weight: 11
   - _id: ghAGgms0z6EV0X3w
     _key: '!tables.results!77LDcpaHBugRAt0r.ghAGgms0z6EV0X3w'
+    _stats:
+      coreVersion: '13.346'
+    description: Stormlure
+    name: ''
     range:
       - 48
       - 55
-    text: Stormlure
     type: text
     weight: 8
   - _id: lVu3lVWab4UClYaD
     _key: '!tables.results!77LDcpaHBugRAt0r.lVu3lVWab4UClYaD'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Fireballs (Type V)
+    name: ''
     range:
       - 56
       - 66
-    text: Necklace of Fireballs (Type V)
     type: text
     weight: 11
   - _id: Ok7RbTXbLitbqYrA
     _key: '!tables.results!77LDcpaHBugRAt0r.Ok7RbTXbLitbqYrA'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Bullet Protection +2
+    name: ''
     range:
       - 67
       - 73
-    text: Amulet of Bullet Protection +2
     type: text
     weight: 7
   - _id: bezp8WRbG1j2awCA
     _key: '!tables.results!77LDcpaHBugRAt0r.bezp8WRbG1j2awCA'
+    _stats:
+      coreVersion: '13.346'
+    description: Feychild Necklace
+    name: ''
     range:
       - 74
       - 81
-    text: Feychild Necklace
     type: text
     weight: 8
   - _id: OhsMrEqqeaLTFu0M
     _key: '!tables.results!77LDcpaHBugRAt0r.OhsMrEqqeaLTFu0M'
+    _stats:
+      coreVersion: '13.346'
+    description: Carcanet of Detention
+    name: ''
     range:
       - 82
       - 89
-    text: Carcanet of Detention
     type: text
     weight: 8
   - _id: NTF1UTg6RszwdSK7
     _key: '!tables.results!77LDcpaHBugRAt0r.NTF1UTg6RszwdSK7'
+    _stats:
+      coreVersion: '13.346'
+    description: Periapt of Health
+    name: ''
     range:
       - 90
       - 100
-    text: Periapt of Health
     type: text
     weight: 11
 sort: 0

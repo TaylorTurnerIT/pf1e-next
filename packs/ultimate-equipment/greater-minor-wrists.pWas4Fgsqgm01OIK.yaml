@@ -1,7 +1,7 @@
 _id: pWas4Fgsqgm01OIK
 _key: '!tables!pWas4Fgsqgm01OIK'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,82 +11,112 @@ replacement: true
 results:
   - _id: sNV4Pvb3ZdmLlPUk
     _key: '!tables.results!pWas4Fgsqgm01OIK.sNV4Pvb3ZdmLlPUk'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +2
+    name: ''
     range:
       - 1
       - 27
-    text: Bracers of Armor +2
     type: text
     weight: 27
   - _id: C134FqFfXNFi5Nel
     _key: '!tables.results!pWas4Fgsqgm01OIK.C134FqFfXNFi5Nel'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Falcon's Aim
+    name: ''
     range:
       - 28
       - 28
-    text: Bracers of Falcon's Aim
     type: text
     weight: 1
   - _id: zkdafCTGBexPACh0
     _key: '!tables.results!pWas4Fgsqgm01OIK.zkdafCTGBexPACh0'
+    _stats:
+      coreVersion: '13.346'
+    description: Inquisitor's Bastion Vambraces
+    name: ''
     range:
       - 29
       - 38
-    text: Inquisitor's Bastion Vambraces
     type: text
     weight: 10
   - _id: 2aO4djwFRXumP8Z7
     _key: '!tables.results!pWas4Fgsqgm01OIK.2aO4djwFRXumP8Z7'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Archery, Lesser
+    name: ''
     range:
       - 39
       - 65
-    text: Bracers of Archery, Lesser
     type: text
     weight: 27
   - _id: RCIckO1r63IqKvNc
     _key: '!tables.results!pWas4Fgsqgm01OIK.RCIckO1r63IqKvNc'
+    _stats:
+      coreVersion: '13.346'
+    description: Spellguard Bracers
+    name: ''
     range:
       - 66
       - 68
-    text: Spellguard Bracers
     type: text
     weight: 3
   - _id: 0MYbrkULLToUNMXB
     _key: '!tables.results!pWas4Fgsqgm01OIK.0MYbrkULLToUNMXB'
+    _stats:
+      coreVersion: '13.346'
+    description: Bonebreaker Gauntlets
+    name: ''
     range:
       - 69
       - 71
-    text: Bonebreaker Gauntlets
     type: text
     weight: 3
   - _id: F0yQ5elRAmV0gbeX
     _key: '!tables.results!pWas4Fgsqgm01OIK.F0yQ5elRAmV0gbeX'
+    _stats:
+      coreVersion: '13.346'
+    description: Vambraces of Defense
+    name: ''
     range:
       - 72
       - 81
-    text: Vambraces of Defense
     type: text
     weight: 10
   - _id: EABKsWsqCyqtqiX3
     _key: '!tables.results!pWas4Fgsqgm01OIK.EABKsWsqCyqtqiX3'
+    _stats:
+      coreVersion: '13.346'
+    description: Verdant Vine
+    name: ''
     range:
       - 82
       - 98
-    text: Verdant Vine
     type: text
     weight: 17
   - _id: Gwus3yyTF0AYxOAL
     _key: '!tables.results!pWas4Fgsqgm01OIK.Gwus3yyTF0AYxOAL'
+    _stats:
+      coreVersion: '13.346'
+    description: Longarm Bracers
+    name: ''
     range:
       - 99
       - 99
-    text: Longarm Bracers
     type: text
     weight: 1
   - _id: IMqtvsJcoTNZJwPu
     _key: '!tables.results!pWas4Fgsqgm01OIK.IMqtvsJcoTNZJwPu'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of the Glib Entertainer
+    name: ''
     range:
       - 100
       - 100
-    text: Bracers of the Glib Entertainer
     type: text
     weight: 1
 sort: 0

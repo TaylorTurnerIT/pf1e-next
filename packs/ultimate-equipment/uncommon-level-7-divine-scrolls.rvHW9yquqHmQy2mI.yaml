@@ -1,7 +1,7 @@
 _id: rvHW9yquqHmQy2mI
 _key: '!tables!rvHW9yquqHmQy2mI'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,128 +11,170 @@ replacement: true
 results:
   - _id: BS5QCiiUMmzBuuUl
     _key: '!tables.results!rvHW9yquqHmQy2mI.BS5QCiiUMmzBuuUl'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Animate Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 8
-    text: Scroll of Animate Plants
     type: text
     weight: 8
   - _id: vEBC001jc9YzhhpZ
     _key: '!tables.results!rvHW9yquqHmQy2mI.vEBC001jc9YzhhpZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Changestaff
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 17
-    text: Scroll of Changestaff
     type: text
     weight: 9
   - _id: xb9sLbKSQ2XOEu1R
     _key: '!tables.results!rvHW9yquqHmQy2mI.xb9sLbKSQ2XOEu1R'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Circle of Clarity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 18
       - 24
-    text: Scroll of Circle of Clarity
     type: text
     weight: 7
   - _id: 7BoOjKittOLKv7P7
     _key: '!tables.results!rvHW9yquqHmQy2mI.7BoOjKittOLKv7P7'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Demiplane, Lesser
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 25
       - 30
-    text: Scroll of Create Demiplane, Lesser
     type: text
     weight: 6
   - _id: yfOxMEzd8GLExtVl
     _key: '!tables.results!rvHW9yquqHmQy2mI.yfOxMEzd8GLExtVl'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Jolting Portent
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 38
-    text: Scroll of Jolting Portent
     type: text
     weight: 8
   - _id: Yn49YkN17wXstNzk
     _key: '!tables.results!rvHW9yquqHmQy2mI.Yn49YkN17wXstNzk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Rampart
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 39
       - 45
-    text: Scroll of Rampart
     type: text
     weight: 7
   - _id: eoMzxa0mLlNLcDut
     _key: '!tables.results!rvHW9yquqHmQy2mI.eoMzxa0mLlNLcDut'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Scouring Winds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 53
-    text: Scroll of Scouring Winds
     type: text
     weight: 8
   - _id: qtCs1eZvoUDpGqnJ
     _key: '!tables.results!rvHW9yquqHmQy2mI.qtCs1eZvoUDpGqnJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Siege of Trees
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 54
       - 60
-    text: Scroll of Siege of Trees
     type: text
     weight: 7
   - _id: v5PEUZyAknSYrMds
     _key: '!tables.results!rvHW9yquqHmQy2mI.v5PEUZyAknSYrMds'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Transmute Metal To Wood
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 61
       - 67
-    text: Scroll of Transmute Metal To Wood
     type: text
     weight: 7
   - _id: RBflwLlIzAekiQFs
     _key: '!tables.results!rvHW9yquqHmQy2mI.RBflwLlIzAekiQFs'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Vortex
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 76
-    text: Scroll of Vortex
     type: text
     weight: 9
   - _id: XCg8puym3KFJzkEP
     _key: '!tables.results!rvHW9yquqHmQy2mI.XCg8puym3KFJzkEP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Waves of Ecstasy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 83
-    text: Scroll of Waves of Ecstasy
     type: text
     weight: 7
   - _id: 9va65ATYS5zHY62P
     _key: '!tables.results!rvHW9yquqHmQy2mI.9va65ATYS5zHY62P'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Refuge
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 89
-    text: Scroll of Refuge
     type: text
     weight: 6
   - _id: Y9Hx1vHUVMsaXA9f
     _key: '!tables.results!rvHW9yquqHmQy2mI.Y9Hx1vHUVMsaXA9f'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Stunning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 90
       - 95
-    text: Scroll of Symbol of Stunning
     type: text
     weight: 6
   - _id: 66b4V0x2eDPsEPCV
     _key: '!tables.results!rvHW9yquqHmQy2mI.66b4V0x2eDPsEPCV'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Weakness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 100
-    text: Scroll of Symbol of Weakness
     type: text
     weight: 5
 sort: 0

@@ -1,7 +1,7 @@
 _id: UZPaNBBXrNuar3MU
 _key: '!tables!UZPaNBBXrNuar3MU'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: NT6I2s3i3obhOioG
     _key: '!tables.results!UZPaNBBXrNuar3MU.NT6I2s3i3obhOioG'
+    _stats:
+      coreVersion: '13.346'
+    description: Gunman's Duster
+    name: ''
     range:
       - 1
       - 40
-    text: Gunman's Duster
     type: text
     weight: 40
   - _id: 6D4vhsEDNBfEreIE
     _key: '!tables.results!UZPaNBBXrNuar3MU.6D4vhsEDNBfEreIE'
+    _stats:
+      coreVersion: '13.346'
+    description: Bodywrap of Mighty Strikes +4
+    name: ''
     range:
       - 41
       - 80
-    text: Bodywrap of Mighty Strikes +4
     type: text
     weight: 40
   - _id: pFGgDeZ02uhT2pyZ
     _key: '!tables.results!UZPaNBBXrNuar3MU.pFGgDeZ02uhT2pyZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Smuggler's Collapsible Robe
+    name: ''
     range:
       - 81
       - 100
-    text: Smuggler's Collapsible Robe
     type: text
     weight: 20
 sort: 0

@@ -1,7 +1,7 @@
 _id: 11CwwdZAoFkKZBub
 _key: '!tables!11CwwdZAoFkKZBub'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,236 +11,314 @@ replacement: true
 results:
   - _id: u8z2jAauPeg55Lqq
     _key: '!tables.results!11CwwdZAoFkKZBub.u8z2jAauPeg55Lqq'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Control Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 3
-    text: Scroll of Control Undead
     type: text
     weight: 3
   - _id: zEqMy4xfdJGGcMCm
     _key: '!tables.results!11CwwdZAoFkKZBub.zEqMy4xfdJGGcMCm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Control Weather
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 4
       - 7
-    text: Scroll of Control Weather
     type: text
     weight: 4
   - _id: tRCEQswvVkET5aZv
     _key: '!tables.results!11CwwdZAoFkKZBub.tRCEQswvVkET5aZv'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Demiplane, Lesser
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 8
       - 10
-    text: Scroll of Create Demiplane, Lesser
     type: text
     weight: 3
   - _id: 3GcVHqZnwCWiF2eE
     _key: '!tables.results!11CwwdZAoFkKZBub.3GcVHqZnwCWiF2eE'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Deflection
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 11
       - 14
-    text: Scroll of Deflection
     type: text
     weight: 4
   - _id: ED2ahQrk6DseTSqG
     _key: '!tables.results!11CwwdZAoFkKZBub.ED2ahQrk6DseTSqG'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Elemental Body IV
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 15
       - 19
-    text: Scroll of Elemental Body IV
     type: text
     weight: 5
   - _id: OCg2dD2fBZiqtX14
     _key: '!tables.results!11CwwdZAoFkKZBub.OCg2dD2fBZiqtX14'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Firebrand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 23
-    text: Scroll of Firebrand
     type: text
     weight: 4
   - _id: 4L7h8wE7i535Q1ra
     _key: '!tables.results!11CwwdZAoFkKZBub.4L7h8wE7i535Q1ra'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Fly, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 29
-    text: Scroll of Fly, Mass
     type: text
     weight: 6
   - _id: mmidKFPX3eYrAI2D
     _key: '!tables.results!11CwwdZAoFkKZBub.mmidKFPX3eYrAI2D'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Giant Form I
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 30
       - 34
-    text: Scroll of Giant Form I
     type: text
     weight: 5
   - _id: dmoo38CcjPaUxfW0
     _key: '!tables.results!11CwwdZAoFkKZBub.dmoo38CcjPaUxfW0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Grasping Hand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 40
-    text: Scroll of Grasping Hand
     type: text
     weight: 6
   - _id: qxT7c70g1dwzPQAq
     _key: '!tables.results!11CwwdZAoFkKZBub.qxT7c70g1dwzPQAq'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hostile Juxtaposition, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 44
-    text: Scroll of Hostile Juxtaposition, Greater
     type: text
     weight: 4
   - _id: oT64eNjflyqpRlgi
     _key: '!tables.results!11CwwdZAoFkKZBub.oT64eNjflyqpRlgi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ice Body
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 49
-    text: Scroll of Ice Body
     type: text
     weight: 5
   - _id: DtPIFkxntlHjVCDA
     _key: '!tables.results!11CwwdZAoFkKZBub.DtPIFkxntlHjVCDA'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Insanity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 53
-    text: Scroll of Insanity
     type: text
     weight: 4
   - _id: 908AQJ4KtVptPLwA
     _key: '!tables.results!11CwwdZAoFkKZBub.908AQJ4KtVptPLwA'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Mage's Magnificent Mansion
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 54
       - 56
-    text: Scroll of Mage's Magnificent Mansion
     type: text
     weight: 3
   - _id: PRbBcaLdrOzeFUlY
     _key: '!tables.results!11CwwdZAoFkKZBub.PRbBcaLdrOzeFUlY'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Phantasmal Revenge
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 61
-    text: Scroll of Phantasmal Revenge
     type: text
     weight: 5
   - _id: 5QZ7s7WFRM40UJoS
     _key: '!tables.results!11CwwdZAoFkKZBub.5QZ7s7WFRM40UJoS'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Plague Storm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 62
       - 65
-    text: Scroll of Plague Storm
     type: text
     weight: 4
   - _id: 8uAY4tUr9USWCVk9
     _key: '!tables.results!11CwwdZAoFkKZBub.8uAY4tUr9USWCVk9'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Plant Shape III
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 70
-    text: Scroll of Plant Shape III
     type: text
     weight: 5
   - _id: ktI2y9chXJJTfq5H
     _key: '!tables.results!11CwwdZAoFkKZBub.ktI2y9chXJJTfq5H'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Resonating Word
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 71
       - 74
-    text: Scroll of Resonating Word
     type: text
     weight: 4
   - _id: uT5PdWYKDLsEylZk
     _key: '!tables.results!11CwwdZAoFkKZBub.uT5PdWYKDLsEylZk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sequester
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 78
-    text: Scroll of Sequester
     type: text
     weight: 4
   - _id: Cj3ZL8bDRy8af8Kl
     _key: '!tables.results!11CwwdZAoFkKZBub.Cj3ZL8bDRy8af8Kl'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Statue
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 81
-    text: Scroll of Statue
     type: text
     weight: 3
   - _id: uwSiNjxBJd4frW9R
     _key: '!tables.results!11CwwdZAoFkKZBub.uwSiNjxBJd4frW9R'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Teleport Object
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 84
-    text: Scroll of Teleport Object
     type: text
     weight: 3
   - _id: hx4xgTQJqhDzNe2v
     _key: '!tables.results!11CwwdZAoFkKZBub.hx4xgTQJqhDzNe2v'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Walk Through Space
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 88
-    text: Scroll of Walk Through Space
     type: text
     weight: 4
   - _id: 8iFyZEFIfoxZv6tt
     _key: '!tables.results!11CwwdZAoFkKZBub.8iFyZEFIfoxZv6tt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Vision
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 91
-    text: Scroll of Vision
     type: text
     weight: 3
   - _id: dTZTDcn8gSPrIvJm
     _key: '!tables.results!11CwwdZAoFkKZBub.dTZTDcn8gSPrIvJm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Instant Summons
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 93
-    text: Scroll of Instant Summons
     type: text
     weight: 2
   - _id: 2PuZCTq3ECdlseqI
     _key: '!tables.results!11CwwdZAoFkKZBub.2PuZCTq3ECdlseqI'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Stunning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 94
       - 96
-    text: Scroll of Symbol of Stunning
     type: text
     weight: 3
   - _id: ZjEsm13Oas0rfYH3
     _key: '!tables.results!11CwwdZAoFkKZBub.ZjEsm13Oas0rfYH3'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Weakness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 97
       - 98
-    text: Scroll of Symbol of Weakness
     type: text
     weight: 2
   - _id: o2MPb1JqNnX67MdG
     _key: '!tables.results!11CwwdZAoFkKZBub.o2MPb1JqNnX67MdG'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Simulacrum
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Simulacrum
     type: text
     weight: 2
 sort: 0

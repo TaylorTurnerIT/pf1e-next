@@ -1,7 +1,7 @@
 _id: ChuzetMXj6gRKCaI
 _key: '!tables!ChuzetMXj6gRKCaI'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,245 +11,326 @@ replacement: true
 results:
   - _id: JQhSywiMrzdHtJyC
     _key: '!tables.results!ChuzetMXj6gRKCaI.JQhSywiMrzdHtJyC'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bane
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Scroll of Bane
     type: text
     weight: 4
   - _id: lVfdA4T8nI7SCkwX
     _key: '!tables.results!ChuzetMXj6gRKCaI.lVfdA4T8nI7SCkwX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bless
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 10
-    text: Scroll of Bless
     type: text
     weight: 6
   - _id: soD93Oj8h0a7XCBu
     _key: '!tables.results!ChuzetMXj6gRKCaI.soD93Oj8h0a7XCBu'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cause Fear
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 11
       - 15
-    text: Scroll of Cause Fear
     type: text
     weight: 5
   - _id: vy5ZXe4dZujcJJBS
     _key: '!tables.results!ChuzetMXj6gRKCaI.vy5ZXe4dZujcJJBS'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Command
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 19
-    text: Scroll of Command
     type: text
     weight: 4
   - _id: Bn6udSLBoGtiOLt2
     _key: '!tables.results!ChuzetMXj6gRKCaI.Bn6udSLBoGtiOLt2'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Comprehend Languages
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 22
-    text: Scroll of Comprehend Languages
     type: text
     weight: 3
   - _id: dDMiTeT22Z9bGCUZ
     _key: '!tables.results!ChuzetMXj6gRKCaI.dDMiTeT22Z9bGCUZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cure Light Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 28
-    text: Scroll of Cure Light Wounds
     type: text
     weight: 6
   - _id: vx6rWHMhdWdmC9bL
     _key: '!tables.results!ChuzetMXj6gRKCaI.vx6rWHMhdWdmC9bL'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Chaos
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 30
-    text: Scroll of Detect Chaos
     type: text
     weight: 2
   - _id: ZbndzjvnymFSTBtW
     _key: '!tables.results!ChuzetMXj6gRKCaI.ZbndzjvnymFSTBtW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Evil
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 32
-    text: Scroll of Detect Evil
     type: text
     weight: 2
   - _id: JBeOI8aDzVKKuY9U
     _key: '!tables.results!ChuzetMXj6gRKCaI.JBeOI8aDzVKKuY9U'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Good
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 33
       - 34
-    text: Scroll of Detect Good
     type: text
     weight: 2
   - _id: ShGtwX6RLcZ1ky7J
     _key: '!tables.results!ChuzetMXj6gRKCaI.ShGtwX6RLcZ1ky7J'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Law
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 36
-    text: Scroll of Detect Law
     type: text
     weight: 2
   - _id: A5DhM4yJBbkx8xif
     _key: '!tables.results!ChuzetMXj6gRKCaI.A5DhM4yJBbkx8xif'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 37
       - 39
-    text: Scroll of Detect Undead
     type: text
     weight: 3
   - _id: miDc1iSovZK0IeSX
     _key: '!tables.results!ChuzetMXj6gRKCaI.miDc1iSovZK0IeSX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Divine Favor
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 40
       - 45
-    text: Scroll of Divine Favor
     type: text
     weight: 6
   - _id: qrXZbOqaZLklnKPb
     _key: '!tables.results!ChuzetMXj6gRKCaI.qrXZbOqaZLklnKPb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Doom
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 48
-    text: Scroll of Doom
     type: text
     weight: 3
   - _id: Z5n88cDErNrEMGa6
     _key: '!tables.results!ChuzetMXj6gRKCaI.Z5n88cDErNrEMGa6'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Entangle
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 49
       - 52
-    text: Scroll of Entangle
     type: text
     weight: 4
   - _id: eOuRTYGgZOX6hNJS
     _key: '!tables.results!ChuzetMXj6gRKCaI.eOuRTYGgZOX6hNJS'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Inflict Light Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 57
-    text: Scroll of Inflict Light Wounds
     type: text
     weight: 5
   - _id: vJpeaKfcwLdyx7Aj
     _key: '!tables.results!ChuzetMXj6gRKCaI.vJpeaKfcwLdyx7Aj'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Fang
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 58
       - 61
-    text: Scroll of Magic Fang
     type: text
     weight: 4
   - _id: AVVcZGJa795bz1In
     _key: '!tables.results!ChuzetMXj6gRKCaI.AVVcZGJa795bz1In'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Obscuring Mist
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 62
       - 65
-    text: Scroll of Obscuring Mist
     type: text
     weight: 4
   - _id: 41DQ1Ju4jAKAwjzi
     _key: '!tables.results!ChuzetMXj6gRKCaI.41DQ1Ju4jAKAwjzi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Produce Flame
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 68
-    text: Scroll of Produce Flame
     type: text
     weight: 3
   - _id: smFyz7hwSYF8QTIB
     _key: '!tables.results!ChuzetMXj6gRKCaI.smFyz7hwSYF8QTIB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Chaos
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 71
-    text: Scroll of Protection From Chaos
     type: text
     weight: 3
   - _id: s9oBsusXEgc5Xn6C
     _key: '!tables.results!ChuzetMXj6gRKCaI.s9oBsusXEgc5Xn6C'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Evil
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 72
       - 74
-    text: Scroll of Protection From Evil
     type: text
     weight: 3
   - _id: XYSAZPIwTq9cs0yb
     _key: '!tables.results!ChuzetMXj6gRKCaI.XYSAZPIwTq9cs0yb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Good
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 77
-    text: Scroll of Protection From Good
     type: text
     weight: 3
   - _id: dLHHG32iTksvc9rt
     _key: '!tables.results!ChuzetMXj6gRKCaI.dLHHG32iTksvc9rt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Law
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 78
       - 80
-    text: Scroll of Protection From Law
     type: text
     weight: 3
   - _id: EwtKvCrSiq9FSN2Q
     _key: '!tables.results!ChuzetMXj6gRKCaI.EwtKvCrSiq9FSN2Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Remove Fear
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 84
-    text: Scroll of Remove Fear
     type: text
     weight: 4
   - _id: qYyDFldTe52XaR7N
     _key: '!tables.results!ChuzetMXj6gRKCaI.qYyDFldTe52XaR7N'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sanctuary
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 88
-    text: Scroll of Sanctuary
     type: text
     weight: 4
   - _id: WYZHtBd5bZHKLPKf
     _key: '!tables.results!ChuzetMXj6gRKCaI.WYZHtBd5bZHKLPKf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shield of Faith
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 94
-    text: Scroll of Shield of Faith
     type: text
     weight: 6
   - _id: CovmDvhvc65vzuDw
     _key: '!tables.results!ChuzetMXj6gRKCaI.CovmDvhvc65vzuDw'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster I
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 97
-    text: Scroll of Summon Monster I
     type: text
     weight: 3
   - _id: 32bxQTzbZ3YVFv1A
     _key: '!tables.results!ChuzetMXj6gRKCaI.32bxQTzbZ3YVFv1A'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Nature's Ally I
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 98
       - 100
-    text: Scroll of Summon Nature's Ally I
     type: text
     weight: 3
 sort: 0

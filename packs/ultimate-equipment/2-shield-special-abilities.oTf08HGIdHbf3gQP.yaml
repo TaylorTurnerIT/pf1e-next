@@ -1,7 +1,7 @@
 _id: oTf08HGIdHbf3gQP
 _key: '!tables!oTf08HGIdHbf3gQP'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,56 +11,74 @@ replacement: true
 results:
   - _id: PsCQ76gWCxQSWkJV
     _key: '!tables.results!oTf08HGIdHbf3gQP.PsCQ76gWCxQSWkJV'
+    _stats:
+      coreVersion: '13.346'
+    description: Rallying
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 15
-    text: Rallying
     type: text
     weight: 15
   - _id: 0tYR3xQFIv1ZWkyD
     _key: '!tables.results!oTf08HGIdHbf3gQP.0tYR3xQFIv1ZWkyD'
+    _stats:
+      coreVersion: '13.346'
+    description: Wyrmsbreath
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 30
-    text: Wyrmsbreath
     type: text
     weight: 15
   - _id: uoZtkvneTH3U9CaX
     _key: '!tables.results!oTf08HGIdHbf3gQP.uoZtkvneTH3U9CaX'
+    _stats:
+      coreVersion: '13.346'
+    description: Animated
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 50
-    text: Animated
     type: text
     weight: 20
   - _id: yJanXVVKMKj5evsL
     _key: '!tables.results!oTf08HGIdHbf3gQP.yJanXVVKMKj5evsL'
+    _stats:
+      coreVersion: '13.346'
+    description: Arrow Deflection
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 67
-    text: Arrow Deflection
     type: text
     weight: 17
   - _id: ivPdI02SWjpyMKL3
     _key: '!tables.results!oTf08HGIdHbf3gQP.ivPdI02SWjpyMKL3'
+    _stats:
+      coreVersion: '13.346'
+    description: Merging
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 82
-    text: Merging
     type: text
     weight: 15
   - _id: yXbJbUwns5YGgx1B
     _key: '!tables.results!oTf08HGIdHbf3gQP.yXbJbUwns5YGgx1B'
+    _stats:
+      coreVersion: '13.346'
+    description: Spell Resistance (13)
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 83
       - 100
-    text: Spell Resistance (13)
     type: text
     weight: 18
 sort: 0

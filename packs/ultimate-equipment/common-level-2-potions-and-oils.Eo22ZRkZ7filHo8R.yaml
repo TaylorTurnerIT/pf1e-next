@@ -1,7 +1,7 @@
 _id: Eo22ZRkZ7filHo8R
 _key: '!tables!Eo22ZRkZ7filHo8R'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,218 +11,290 @@ replacement: true
 results:
   - _id: P3l7fbaRfqDFahDO
     _key: '!tables.results!Eo22ZRkZ7filHo8R.P3l7fbaRfqDFahDO'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Aid
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Potion of Aid
     type: text
     weight: 4
   - _id: tRNOzPhXGHekBEp8
     _key: '!tables.results!Eo22ZRkZ7filHo8R.tRNOzPhXGHekBEp8'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Align Weapon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 7
-    text: Potion of Align Weapon
     type: text
     weight: 3
   - _id: NWtxKkhJyAZ3LDAm
     _key: '!tables.results!Eo22ZRkZ7filHo8R.NWtxKkhJyAZ3LDAm'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Barkskin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 8
       - 11
-    text: Potion of Barkskin
     type: text
     weight: 4
   - _id: xlg0KpFaKtjKFBgq
     _key: '!tables.results!Eo22ZRkZ7filHo8R.xlg0KpFaKtjKFBgq'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Bear's Endurance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 16
-    text: Potion of Bear's Endurance
     type: text
     weight: 5
   - _id: N2atctm3kyN0GgaS
     _key: '!tables.results!Eo22ZRkZ7filHo8R.N2atctm3kyN0GgaS'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Blur
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 17
       - 20
-    text: Potion of Blur
     type: text
     weight: 4
   - _id: yplzzt4gpMB0TgpZ
     _key: '!tables.results!Eo22ZRkZ7filHo8R.yplzzt4gpMB0TgpZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Bull's Strength
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 21
       - 25
-    text: Potion of Bull's Strength
     type: text
     weight: 5
   - _id: RQDhjGEYCmp1pCuQ
     _key: '!tables.results!Eo22ZRkZ7filHo8R.RQDhjGEYCmp1pCuQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Cat's Grace
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 26
       - 30
-    text: Potion of Cat's Grace
     type: text
     weight: 5
   - _id: xKUv8QohxoXHIVr6
     _key: '!tables.results!Eo22ZRkZ7filHo8R.xKUv8QohxoXHIVr6'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Cure Moderate Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 37
-    text: Potion of Cure Moderate Wounds
     type: text
     weight: 7
   - _id: h50dBvGTqTV6cDCS
     _key: '!tables.results!Eo22ZRkZ7filHo8R.h50dBvGTqTV6cDCS'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Darkvision
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 41
-    text: Potion of Darkvision
     type: text
     weight: 4
   - _id: nuoTzaTFklriq60F
     _key: '!tables.results!Eo22ZRkZ7filHo8R.nuoTzaTFklriq60F'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Delay Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 42
       - 44
-    text: Potion of Delay Poison
     type: text
     weight: 3
   - _id: FZpV7SEWQdiN6sFT
     _key: '!tables.results!Eo22ZRkZ7filHo8R.FZpV7SEWQdiN6sFT'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Eagle's Splendor
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 49
-    text: Potion of Eagle's Splendor
     type: text
     weight: 5
   - _id: 1IFZ5dqyZqylzTPo
     _key: '!tables.results!Eo22ZRkZ7filHo8R.1IFZ5dqyZqylzTPo'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Fox's Cunning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 54
-    text: Potion of Fox's Cunning
     type: text
     weight: 5
   - _id: wTVesvtXpshI4Mdt
     _key: '!tables.results!Eo22ZRkZ7filHo8R.wTVesvtXpshI4Mdt'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Invisibility
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 55
       - 61
-    text: Potion of Invisibility
     type: text
     weight: 7
   - _id: YHCWPabbQpPkTXxu
     _key: '!tables.results!Eo22ZRkZ7filHo8R.YHCWPabbQpPkTXxu'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Levitate
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 62
       - 66
-    text: Potion of Levitate
     type: text
     weight: 5
   - _id: 3c5M2HNAVuhadqej
     _key: '!tables.results!Eo22ZRkZ7filHo8R.3c5M2HNAVuhadqej'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Owl's Wisdom
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 67
       - 71
-    text: Potion of Owl's Wisdom
     type: text
     weight: 5
   - _id: wxvEEhz5HDtFVIsw
     _key: '!tables.results!Eo22ZRkZ7filHo8R.wxvEEhz5HDtFVIsw'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Protection From Arrows
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 72
       - 73
-    text: Potion of Protection From Arrows
     type: text
     weight: 2
   - _id: k3laxHFNCpnUhYYS
     _key: '!tables.results!Eo22ZRkZ7filHo8R.k3laxHFNCpnUhYYS'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Remove Paralysis
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 76
-    text: Potion of Remove Paralysis
     type: text
     weight: 3
   - _id: en6DcEQCnO8I5smu
     _key: '!tables.results!Eo22ZRkZ7filHo8R.en6DcEQCnO8I5smu'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Resist Energy, Acid
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 80
-    text: Potion of Resist Energy, Acid
     type: text
     weight: 4
   - _id: TWOUCwdYdnsublIx
     _key: '!tables.results!Eo22ZRkZ7filHo8R.TWOUCwdYdnsublIx'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Resist Energy, Cold
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 84
-    text: Potion of Resist Energy, Cold
     type: text
     weight: 4
   - _id: 0XlbyEtu2D4U8t3W
     _key: '!tables.results!Eo22ZRkZ7filHo8R.0XlbyEtu2D4U8t3W'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Resist Energy, Electricity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 88
-    text: Potion of Resist Energy, Electricity
     type: text
     weight: 4
   - _id: EgQmDcnz3regDH1d
     _key: '!tables.results!Eo22ZRkZ7filHo8R.EgQmDcnz3regDH1d'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Resist Energy, Fire
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 92
-    text: Potion of Resist Energy, Fire
     type: text
     weight: 4
   - _id: QeQbre4xUyIUXJqx
     _key: '!tables.results!Eo22ZRkZ7filHo8R.QeQbre4xUyIUXJqx'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Resist Energy, Sonic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 93
       - 94
-    text: Potion of Resist Energy, Sonic
     type: text
     weight: 2
   - _id: 7VKmyIuqwSiD6b4D
     _key: '!tables.results!Eo22ZRkZ7filHo8R.7VKmyIuqwSiD6b4D'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Spider Climb
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 98
-    text: Potion of Spider Climb
     type: text
     weight: 4
   - _id: nWhGdHTofk73CFjD
     _key: '!tables.results!Eo22ZRkZ7filHo8R.nWhGdHTofk73CFjD'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Undetectable Alignment
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Potion of Undetectable Alignment
     type: text
     weight: 2
 sort: 0

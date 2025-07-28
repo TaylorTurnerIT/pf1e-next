@@ -1,7 +1,7 @@
 _id: epzojqBeYIGA9ZkT
 _key: '!tables!epzojqBeYIGA9ZkT'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,46 +11,54 @@ replacement: true
 results:
   - _id: e9pVp9pDW2m70Tko
     _key: '!tables.results!epzojqBeYIGA9ZkT.e9pVp9pDW2m70Tko'
-    documentCollection: pf1.ultimate-equipment
-    documentId: mEokGwFWW4lqg8MG
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.mEokGwFWW4lqg8MG
     img: icons/svg/d20-black.svg
+    name: Light Armours
     range:
       - 1
       - 25
-    text: Light Armours
-    type: pack
+    type: document
     weight: 1
   - _id: kDvWAatUntbxcgOS
     _key: '!tables.results!epzojqBeYIGA9ZkT.kDvWAatUntbxcgOS'
-    documentCollection: pf1.ultimate-equipment
-    documentId: TpPETWczOodgPRXE
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.TpPETWczOodgPRXE
     img: icons/svg/d20-black.svg
+    name: Medium Armours
     range:
       - 26
       - 50
-    text: Medium Armours
-    type: pack
+    type: document
     weight: 1
   - _id: nOiToXw9KSMgLKcU
     _key: '!tables.results!epzojqBeYIGA9ZkT.nOiToXw9KSMgLKcU'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 9n9o2113Ew6lCHiI
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9n9o2113Ew6lCHiI
     img: icons/svg/d20-black.svg
+    name: Heavy Armours
     range:
       - 51
       - 75
-    text: Heavy Armours
-    type: pack
+    type: document
     weight: 1
   - _id: qKL8nLICdIqtkQP8
     _key: '!tables.results!epzojqBeYIGA9ZkT.qKL8nLICdIqtkQP8'
-    documentCollection: pf1.ultimate-equipment
-    documentId: BXxZdNZVUmDAAU2D
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.BXxZdNZVUmDAAU2D
     img: icons/svg/d20-black.svg
+    name: Armour and Shield Addons
     range:
       - 96
       - 100
-    text: Armour and Shield Addons
-    type: pack
+    type: document
     weight: 1
 sort: 0

@@ -1,7 +1,7 @@
 _id: 4K2GxrliYpHJs3tT
 _key: '!tables!4K2GxrliYpHJs3tT'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,290 +11,386 @@ replacement: true
 results:
   - _id: 0RhL0MsRhkIAEl6r
     _key: '!tables.results!4K2GxrliYpHJs3tT.0RhL0MsRhkIAEl6r'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Aid
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Scroll of Aid
     type: text
     weight: 4
   - _id: R9yNR7YtqC0P3l0l
     _key: '!tables.results!4K2GxrliYpHJs3tT.R9yNR7YtqC0P3l0l'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Align Weapon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 6
-    text: Scroll of Align Weapon
     type: text
     weight: 2
   - _id: xRnltIPkH7JIvCQw
     _key: '!tables.results!4K2GxrliYpHJs3tT.xRnltIPkH7JIvCQw'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Animal Messenger
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 8
-    text: Scroll of Animal Messenger
     type: text
     weight: 2
   - _id: iXX7e6QWQbKNSVOr
     _key: '!tables.results!4K2GxrliYpHJs3tT.iXX7e6QWQbKNSVOr'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Barkskin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 13
-    text: Scroll of Barkskin
     type: text
     weight: 5
   - _id: uIaM4x03ojX0Br3Q
     _key: '!tables.results!4K2GxrliYpHJs3tT.uIaM4x03ojX0Br3Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bear's Endurance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 14
       - 16
-    text: Scroll of Bear's Endurance
     type: text
     weight: 3
   - _id: ussGlJPBKpOXUS3z
     _key: '!tables.results!4K2GxrliYpHJs3tT.ussGlJPBKpOXUS3z'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bull's Strength
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 17
       - 19
-    text: Scroll of Bull's Strength
     type: text
     weight: 3
   - _id: MuiaGPQ3umBgTybe
     _key: '!tables.results!4K2GxrliYpHJs3tT.MuiaGPQ3umBgTybe'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cat's Grace
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 22
-    text: Scroll of Cat's Grace
     type: text
     weight: 3
   - _id: RcqIrWsWbkdFrxf2
     _key: '!tables.results!4K2GxrliYpHJs3tT.RcqIrWsWbkdFrxf2'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Chill Metal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 24
-    text: Scroll of Chill Metal
     type: text
     weight: 2
   - _id: kXySzGJoFdnGkg6Q
     _key: '!tables.results!4K2GxrliYpHJs3tT.kXySzGJoFdnGkg6Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cure Moderate Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 25
       - 30
-    text: Scroll of Cure Moderate Wounds
     type: text
     weight: 6
   - _id: e7DzjjNxVSEOSUij
     _key: '!tables.results!4K2GxrliYpHJs3tT.e7DzjjNxVSEOSUij'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Darkness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 33
-    text: Scroll of Darkness
     type: text
     weight: 3
   - _id: zvdA9XTKr35USYYL
     _key: '!tables.results!4K2GxrliYpHJs3tT.zvdA9XTKr35USYYL'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Delay Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 36
-    text: Scroll of Delay Poison
     type: text
     weight: 3
   - _id: rGJeZ1awNdZBalD0
     _key: '!tables.results!4K2GxrliYpHJs3tT.rGJeZ1awNdZBalD0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Eagle's Splendor
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 37
       - 39
-    text: Scroll of Eagle's Splendor
     type: text
     weight: 3
   - _id: tKueoTD3IuAQEYtP
     _key: '!tables.results!4K2GxrliYpHJs3tT.tKueoTD3IuAQEYtP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Find Traps
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 40
       - 41
-    text: Scroll of Find Traps
     type: text
     weight: 2
   - _id: 1ORmibSriFFNUTUw
     _key: '!tables.results!4K2GxrliYpHJs3tT.1ORmibSriFFNUTUw'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Flame Blade
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 42
       - 44
-    text: Scroll of Flame Blade
     type: text
     weight: 3
   - _id: 3luZyuuk5rGVDd0m
     _key: '!tables.results!4K2GxrliYpHJs3tT.3luZyuuk5rGVDd0m'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Fog Cloud
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 46
-    text: Scroll of Fog Cloud
     type: text
     weight: 2
   - _id: Sp0dWXabbMjKu8Pe
     _key: '!tables.results!4K2GxrliYpHJs3tT.Sp0dWXabbMjKu8Pe'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Heat Metal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 50
-    text: Scroll of Heat Metal
     type: text
     weight: 4
   - _id: Q1pesrxzxWFFD2MP
     _key: '!tables.results!4K2GxrliYpHJs3tT.Q1pesrxzxWFFD2MP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hold Animal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 52
-    text: Scroll of Hold Animal
     type: text
     weight: 2
   - _id: ajGiBbz6noiLFn5E
     _key: '!tables.results!4K2GxrliYpHJs3tT.ajGiBbz6noiLFn5E'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hold Person
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 56
-    text: Scroll of Hold Person
     type: text
     weight: 4
   - _id: nWhDe3OlyHuS7Fge
     _key: '!tables.results!4K2GxrliYpHJs3tT.nWhDe3OlyHuS7Fge'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Inflict Moderate Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 60
-    text: Scroll of Inflict Moderate Wounds
     type: text
     weight: 4
   - _id: bVPBGdg5LZ5Il0O5
     _key: '!tables.results!4K2GxrliYpHJs3tT.bVPBGdg5LZ5Il0O5'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Owl's Wisdom
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 61
       - 63
-    text: Scroll of Owl's Wisdom
     type: text
     weight: 3
   - _id: zQVRg0IJs9iOX9Ev
     _key: '!tables.results!4K2GxrliYpHJs3tT.zQVRg0IJs9iOX9Ev'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Remove Paralysis
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 65
-    text: Scroll of Remove Paralysis
     type: text
     weight: 2
   - _id: Wcm0GcShn0bxrNUO
     _key: '!tables.results!4K2GxrliYpHJs3tT.Wcm0GcShn0bxrNUO'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Resist Energy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 68
-    text: Scroll of Resist Energy
     type: text
     weight: 3
   - _id: 6IRicZRDc374aIal
     _key: '!tables.results!4K2GxrliYpHJs3tT.6IRicZRDc374aIal'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Restoration, Lesser
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 73
-    text: Scroll of Restoration, Lesser
     type: text
     weight: 5
   - _id: ecWgHeGAmzhT97ZK
     _key: '!tables.results!4K2GxrliYpHJs3tT.ecWgHeGAmzhT97ZK'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shield Other
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 77
-    text: Scroll of Shield Other
     type: text
     weight: 4
   - _id: 2vVi20iGNsD5FaD5
     _key: '!tables.results!4K2GxrliYpHJs3tT.2vVi20iGNsD5FaD5'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Silence
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 78
       - 81
-    text: Scroll of Silence
     type: text
     weight: 4
   - _id: z0kkSM5jDeo0Bq7C
     _key: '!tables.results!4K2GxrliYpHJs3tT.z0kkSM5jDeo0Bq7C'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sound Burst
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 85
-    text: Scroll of Sound Burst
     type: text
     weight: 4
   - _id: MDPMwb7oQmRDjfmi
     _key: '!tables.results!4K2GxrliYpHJs3tT.MDPMwb7oQmRDjfmi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spiritual Weapon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 86
       - 89
-    text: Scroll of Spiritual Weapon
     type: text
     weight: 4
   - _id: QSsjDO9BdnMR0zm0
     _key: '!tables.results!4K2GxrliYpHJs3tT.QSsjDO9BdnMR0zm0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster II
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 90
       - 91
-    text: Scroll of Summon Monster II
     type: text
     weight: 2
   - _id: eXpjurJV95TeAjbD
     _key: '!tables.results!4K2GxrliYpHJs3tT.eXpjurJV95TeAjbD'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Nature's Ally II
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 93
-    text: Scroll of Summon Nature's Ally II
     type: text
     weight: 2
   - _id: JG6Wz1OuVVWtN1CA
     _key: '!tables.results!4K2GxrliYpHJs3tT.JG6Wz1OuVVWtN1CA'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Swarm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 94
       - 95
-    text: Scroll of Summon Swarm
     type: text
     weight: 2
   - _id: w1JV4dJJ17iZkxZJ
     _key: '!tables.results!4K2GxrliYpHJs3tT.w1JV4dJJ17iZkxZJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Zone of Truth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 97
-    text: Scroll of Zone of Truth
     type: text
     weight: 2
   - _id: g3cn1wluF86glJuK
     _key: '!tables.results!4K2GxrliYpHJs3tT.g3cn1wluF86glJuK'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Augury
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 98
       - 100
-    text: Scroll of Augury
     type: text
     weight: 3
 sort: 0

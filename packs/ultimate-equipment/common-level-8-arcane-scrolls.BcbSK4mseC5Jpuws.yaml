@@ -1,7 +1,7 @@
 _id: BcbSK4mseC5Jpuws
 _key: '!tables!BcbSK4mseC5Jpuws'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,191 +11,254 @@ replacement: true
 results:
   - _id: ZoIGdA478ZcjtOEy
     _key: '!tables.results!BcbSK4mseC5Jpuws.ZoIGdA478ZcjtOEy'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Charm Monster, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 5
-    text: Scroll of Charm Monster, Mass
     type: text
     weight: 5
   - _id: QBNerxagIsfi0VmI
     _key: '!tables.results!BcbSK4mseC5Jpuws.QBNerxagIsfi0VmI'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Demand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 6
       - 9
-    text: Scroll of Demand
     type: text
     weight: 4
   - _id: W06GDc46ff2wILmf
     _key: '!tables.results!BcbSK4mseC5Jpuws.W06GDc46ff2wILmf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dimensional Lock
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 10
       - 13
-    text: Scroll of Dimensional Lock
     type: text
     weight: 4
   - _id: OUbfIfqYJ0Q9qLVb
     _key: '!tables.results!BcbSK4mseC5Jpuws.OUbfIfqYJ0Q9qLVb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Form of the Dragon III
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 14
       - 18
-    text: Scroll of Form of the Dragon III
     type: text
     weight: 5
   - _id: 4aBpVh9e27UFHAYC
     _key: '!tables.results!BcbSK4mseC5Jpuws.4aBpVh9e27UFHAYC'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Horrid Wilting
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 23
-    text: Scroll of Horrid Wilting
     type: text
     weight: 5
   - _id: jLxLHVH7s3b68MwT
     _key: '!tables.results!BcbSK4mseC5Jpuws.jLxLHVH7s3b68MwT'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Incendiary Cloud
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 28
-    text: Scroll of Incendiary Cloud
     type: text
     weight: 5
   - _id: vyEw2C87BuwMtPpq
     _key: '!tables.results!BcbSK4mseC5Jpuws.vyEw2C87BuwMtPpq'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Irresistible Dance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 33
-    text: Scroll of Irresistible Dance
     type: text
     weight: 5
   - _id: Sf8Ieniy1qbn15N0
     _key: '!tables.results!BcbSK4mseC5Jpuws.Sf8Ieniy1qbn15N0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Maze
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 40
-    text: Scroll of Maze
     type: text
     weight: 7
   - _id: 2J9woTdcC3bMBgYD
     _key: '!tables.results!BcbSK4mseC5Jpuws.2J9woTdcC3bMBgYD'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Mind Blank
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 45
-    text: Scroll of Mind Blank
     type: text
     weight: 5
   - _id: BB1d39QIKXOlLKll
     _key: '!tables.results!BcbSK4mseC5Jpuws.BB1d39QIKXOlLKll'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Planar Binding, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 49
-    text: Scroll of Planar Binding, Greater
     type: text
     weight: 4
   - _id: dL5cInO3Ewh3tQvd
     _key: '!tables.results!BcbSK4mseC5Jpuws.dL5cInO3Ewh3tQvd'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Polar Ray
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 55
-    text: Scroll of Polar Ray
     type: text
     weight: 6
   - _id: iQu72tfYqoSJ50k5
     _key: '!tables.results!BcbSK4mseC5Jpuws.iQu72tfYqoSJ50k5'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Polymorph Any Object
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 59
-    text: Scroll of Polymorph Any Object
     type: text
     weight: 4
   - _id: kp8f5YijzbTHVgzB
     _key: '!tables.results!BcbSK4mseC5Jpuws.kp8f5YijzbTHVgzB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Power Word Stun
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 66
-    text: Scroll of Power Word Stun
     type: text
     weight: 7
   - _id: J9BUgxKs18oDyLcg
     _key: '!tables.results!BcbSK4mseC5Jpuws.J9BUgxKs18oDyLcg'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Prismatic Wall
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 67
       - 72
-    text: Scroll of Prismatic Wall
     type: text
     weight: 6
   - _id: NNsiBp2TQu7CWUuc
     _key: '!tables.results!BcbSK4mseC5Jpuws.NNsiBp2TQu7CWUuc'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Scintillating Pattern
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 76
-    text: Scroll of Scintillating Pattern
     type: text
     weight: 4
   - _id: VRNHhphJtWs3v6dk
     _key: '!tables.results!BcbSK4mseC5Jpuws.VRNHhphJtWs3v6dk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster VIII
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 80
-    text: Scroll of Summon Monster VIII
     type: text
     weight: 4
   - _id: i6H9meqQWdDDlnkW
     _key: '!tables.results!BcbSK4mseC5Jpuws.i6H9meqQWdDDlnkW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Telekinetic Sphere
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 85
-    text: Scroll of Telekinetic Sphere
     type: text
     weight: 5
   - _id: wDCpAEyEiQYqqNfx
     _key: '!tables.results!BcbSK4mseC5Jpuws.wDCpAEyEiQYqqNfx'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Spells
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 86
       - 90
-    text: Scroll of Protection From Spells
     type: text
     weight: 5
   - _id: f4rx1kbOzjJOdQgN
     _key: '!tables.results!BcbSK4mseC5Jpuws.f4rx1kbOzjJOdQgN'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Death
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 94
-    text: Scroll of Symbol of Death
     type: text
     weight: 4
   - _id: GojcUNM0OpCDlFHJ
     _key: '!tables.results!BcbSK4mseC5Jpuws.GojcUNM0OpCDlFHJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Temporal Stasis
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 97
-    text: Scroll of Temporal Stasis
     type: text
     weight: 3
   - _id: DHxKncr71EU0rx05
     _key: '!tables.results!BcbSK4mseC5Jpuws.DHxKncr71EU0rx05'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Trap the Soul
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 98
       - 100
-    text: Scroll of Trap the Soul
     type: text
     weight: 3
 sort: 0

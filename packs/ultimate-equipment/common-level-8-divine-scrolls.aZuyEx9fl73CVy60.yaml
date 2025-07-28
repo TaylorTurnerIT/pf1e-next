@@ -1,7 +1,7 @@
 _id: aZuyEx9fl73CVy60
 _key: '!tables!aZuyEx9fl73CVy60'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,137 +11,182 @@ replacement: true
 results:
   - _id: RBPaF2q6XTdZrKOm
     _key: '!tables.results!aZuyEx9fl73CVy60.RBPaF2q6XTdZrKOm'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Antimagic Field
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 8
-    text: Scroll of Antimagic Field
     type: text
     weight: 8
   - _id: erawzVuFAS2Jw0Mr
     _key: '!tables.results!aZuyEx9fl73CVy60.erawzVuFAS2Jw0Mr'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cloak of Chaos
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 14
-    text: Scroll of Cloak of Chaos
     type: text
     weight: 6
   - _id: 07QwTRsVlAHtl6tf
     _key: '!tables.results!aZuyEx9fl73CVy60.07QwTRsVlAHtl6tf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cure Critical Wounds, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 15
       - 23
-    text: Scroll of Cure Critical Wounds, Mass
     type: text
     weight: 9
   - _id: 2vgLex4BDxF0loh8
     _key: '!tables.results!aZuyEx9fl73CVy60.2vgLex4BDxF0loh8'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Earthquake
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 31
-    text: Scroll of Earthquake
     type: text
     weight: 8
   - _id: KCemlTZreAIReC1g
     _key: '!tables.results!aZuyEx9fl73CVy60.KCemlTZreAIReC1g'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Finger of Death
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 32
       - 38
-    text: Scroll of Finger of Death
     type: text
     weight: 7
   - _id: 9ovPMOuD7eODK1Sp
     _key: '!tables.results!aZuyEx9fl73CVy60.9ovPMOuD7eODK1Sp'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Holy Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 39
       - 44
-    text: Scroll of Holy Aura
     type: text
     weight: 6
   - _id: KpoiZkeVVkbjCTD9
     _key: '!tables.results!aZuyEx9fl73CVy60.KpoiZkeVVkbjCTD9'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Inflict Critical Wounds, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 51
-    text: Scroll of Inflict Critical Wounds, Mass
     type: text
     weight: 7
   - _id: RXkcWWRsUrdzLn5m
     _key: '!tables.results!aZuyEx9fl73CVy60.RXkcWWRsUrdzLn5m'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Reverse Gravity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 52
       - 59
-    text: Scroll of Reverse Gravity
     type: text
     weight: 8
   - _id: DsgyDNSGX3KCVgOc
     _key: '!tables.results!aZuyEx9fl73CVy60.DsgyDNSGX3KCVgOc'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shield of Law
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 65
-    text: Scroll of Shield of Law
     type: text
     weight: 6
   - _id: zTPgULGF7yGj5R2U
     _key: '!tables.results!aZuyEx9fl73CVy60.zTPgULGF7yGj5R2U'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spell Immunity, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 73
-    text: Scroll of Spell Immunity, Greater
     type: text
     weight: 8
   - _id: kZh2Pt1LZ6pI3bwU
     _key: '!tables.results!aZuyEx9fl73CVy60.kZh2Pt1LZ6pI3bwU'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster VIII
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 78
-    text: Scroll of Summon Monster VIII
     type: text
     weight: 5
   - _id: EGYyIWVduzr3rsUn
     _key: '!tables.results!aZuyEx9fl73CVy60.EGYyIWVduzr3rsUn'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Nature's Ally VIII
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 83
-    text: Scroll of Summon Nature's Ally VIII
     type: text
     weight: 5
   - _id: 3swrHlYKyZt9daqO
     _key: '!tables.results!aZuyEx9fl73CVy60.3swrHlYKyZt9daqO'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sunburst
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 89
-    text: Scroll of Sunburst
     type: text
     weight: 6
   - _id: QKtIPM4WOAfZqnSQ
     _key: '!tables.results!aZuyEx9fl73CVy60.QKtIPM4WOAfZqnSQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Unholy Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 90
       - 95
-    text: Scroll of Unholy Aura
     type: text
     weight: 6
   - _id: 3Mj6QeiMkLf6G8Ii
     _key: '!tables.results!aZuyEx9fl73CVy60.3Mj6QeiMkLf6G8Ii'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Planar Ally, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 100
-    text: Scroll of Planar Ally, Greater
     type: text
     weight: 5
 sort: 0

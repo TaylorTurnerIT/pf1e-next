@@ -1,7 +1,7 @@
 _id: RdxNHFjg9vhXma5p
 _key: '!tables!RdxNHFjg9vhXma5p'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: pCk4HihSRkYtmx3R
     _key: '!tables.results!RdxNHFjg9vhXma5p.pCk4HihSRkYtmx3R'
+    _stats:
+      coreVersion: '13.346'
+    description: Merform Belt
+    name: ''
     range:
       - 1
       - 12
-    text: Merform Belt
     type: text
     weight: 12
   - _id: RMwaBkyIAqTOCHVF
     _key: '!tables.results!RdxNHFjg9vhXma5p.RMwaBkyIAqTOCHVF'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Giant Strength +6
+    name: ''
     range:
       - 13
       - 30
-    text: Belt of Giant Strength +6
     type: text
     weight: 18
   - _id: lPbsHJI3wx5yuv0g
     _key: '!tables.results!RdxNHFjg9vhXma5p.lPbsHJI3wx5yuv0g'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Incredible Dexterity +6
+    name: ''
     range:
       - 31
       - 48
-    text: Belt of Incredible Dexterity +6
     type: text
     weight: 18
   - _id: gyDEEmBfnzNdXRiE
     _key: '!tables.results!RdxNHFjg9vhXma5p.gyDEEmBfnzNdXRiE'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Mighty Constitution +6
+    name: ''
     range:
       - 49
       - 66
-    text: Belt of Mighty Constitution +6
     type: text
     weight: 18
   - _id: 4K1uEA2HjMIczZMY
     _key: '!tables.results!RdxNHFjg9vhXma5p.4K1uEA2HjMIczZMY'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Physical Might +4
+    name: ''
     range:
       - 67
       - 88
-    text: Belt of Physical Might +4
     type: text
     weight: 22
   - _id: NmDOJxpmGYVl4DNW
     _key: '!tables.results!RdxNHFjg9vhXma5p.NmDOJxpmGYVl4DNW'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Mighty Hurling, Greater
+    name: ''
     range:
       - 89
       - 100
-    text: Belt of Mighty Hurling, Greater
     type: text
     weight: 12
 sort: 0

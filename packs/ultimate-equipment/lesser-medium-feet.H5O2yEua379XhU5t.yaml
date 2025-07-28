@@ -1,7 +1,7 @@
 _id: H5O2yEua379XhU5t
 _key: '!tables!H5O2yEua379XhU5t'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,98 +11,134 @@ replacement: true
 results:
   - _id: aQxEpiHSPGEdKzo5
     _key: '!tables.results!H5O2yEua379XhU5t.aQxEpiHSPGEdKzo5'
+    _stats:
+      coreVersion: '13.346'
+    description: Boots of Escape
+    name: ''
     range:
       - 1
       - 8
-    text: Boots of Escape
     type: text
     weight: 8
   - _id: Dv1nm9dA8s7OFwVE
     _key: '!tables.results!H5O2yEua379XhU5t.Dv1nm9dA8s7OFwVE'
+    _stats:
+      coreVersion: '13.346'
+    description: Earth Root Boots
+    name: ''
     range:
       - 9
       - 14
-    text: Earth Root Boots
     type: text
     weight: 6
   - _id: dgUXjjkH7Dpgcrly
     _key: '!tables.results!H5O2yEua379XhU5t.dgUXjjkH7Dpgcrly'
+    _stats:
+      coreVersion: '13.346'
+    description: Nightmare Boots
+    name: ''
     range:
       - 15
       - 21
-    text: Nightmare Boots
     type: text
     weight: 7
   - _id: JTxLTgvAMWJ9L67H
     _key: '!tables.results!H5O2yEua379XhU5t.JTxLTgvAMWJ9L67H'
+    _stats:
+      coreVersion: '13.346'
+    description: Nightmare Horseshoes
+    name: ''
     range:
       - 22
       - 26
-    text: Nightmare Horseshoes
     type: text
     weight: 5
   - _id: M7SZi8v5KSu0FO6k
     _key: '!tables.results!H5O2yEua379XhU5t.M7SZi8v5KSu0FO6k'
+    _stats:
+      coreVersion: '13.346'
+    description: Caltrop Boots
+    name: ''
     range:
       - 27
       - 32
-    text: Caltrop Boots
     type: text
     weight: 6
   - _id: eocjOPCbh3n5uR6A
     _key: '!tables.results!H5O2yEua379XhU5t.eocjOPCbh3n5uR6A'
+    _stats:
+      coreVersion: '13.346'
+    description: Tremor Boots
+    name: ''
     range:
       - 33
       - 39
-    text: Tremor Boots
     type: text
     weight: 7
   - _id: e7xeyvqqOuZ3iAvZ
     _key: '!tables.results!H5O2yEua379XhU5t.e7xeyvqqOuZ3iAvZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Boots of the Mastodon
+    name: ''
     range:
       - 40
       - 47
-    text: Boots of the Mastodon
     type: text
     weight: 8
   - _id: pM4ZpeZS2sx3vt9d
     _key: '!tables.results!H5O2yEua379XhU5t.pM4ZpeZS2sx3vt9d'
+    _stats:
+      coreVersion: '13.346'
+    description: Shoes of the Lightning Leaper
+    name: ''
     range:
       - 48
       - 54
-    text: Shoes of the Lightning Leaper
     type: text
     weight: 7
   - _id: GSIJrZjSvjDyrTpc
     _key: '!tables.results!H5O2yEua379XhU5t.GSIJrZjSvjDyrTpc'
+    _stats:
+      coreVersion: '13.346'
+    description: Boots of Speed
+    name: ''
     range:
       - 55
       - 70
-    text: Boots of Speed
     type: text
     weight: 16
   - _id: Ehv4q9cBnBXC7kgx
     _key: '!tables.results!H5O2yEua379XhU5t.Ehv4q9cBnBXC7kgx'
+    _stats:
+      coreVersion: '13.346'
+    description: Verdant Boots
+    name: ''
     range:
       - 71
       - 77
-    text: Verdant Boots
     type: text
     weight: 7
   - _id: cvv8ONLtNFHh7yXj
     _key: '!tables.results!H5O2yEua379XhU5t.cvv8ONLtNFHh7yXj'
+    _stats:
+      coreVersion: '13.346'
+    description: Horseshoes of Crushing Blows +2
+    name: ''
     range:
       - 78
       - 84
-    text: Horseshoes of Crushing Blows +2
     type: text
     weight: 7
   - _id: OB8SvkQF6ZhA3Y1h
     _key: '!tables.results!H5O2yEua379XhU5t.OB8SvkQF6ZhA3Y1h'
+    _stats:
+      coreVersion: '13.346'
+    description: Winged Boots
+    name: ''
     range:
       - 85
       - 100
-    text: Winged Boots
     type: text
     weight: 16
 sort: 0

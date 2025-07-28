@@ -1,7 +1,7 @@
 _id: D8W4UZx3cuuZGhqB
 _key: '!tables!D8W4UZx3cuuZGhqB'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,119 +11,158 @@ replacement: true
 results:
   - _id: YgYqAOWnklLfVy5x
     _key: '!tables.results!D8W4UZx3cuuZGhqB.YgYqAOWnklLfVy5x'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Elemental Swarm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 7
-    text: Scroll of Elemental Swarm
     type: text
     weight: 7
   - _id: Kq8vTkxKFSjz2mdB
     _key: '!tables.results!D8W4UZx3cuuZGhqB.Kq8vTkxKFSjz2mdB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Energy Drain
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 8
       - 15
-    text: Scroll of Energy Drain
     type: text
     weight: 8
   - _id: YazJXUBkagGwW40N
     _key: '!tables.results!D8W4UZx3cuuZGhqB.YazJXUBkagGwW40N'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Etherealness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 22
-    text: Scroll of Etherealness
     type: text
     weight: 7
   - _id: T5ELOmjSSUx2Wrcq
     _key: '!tables.results!D8W4UZx3cuuZGhqB.T5ELOmjSSUx2Wrcq'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Gate
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 23
       - 30
-    text: Scroll of Gate
     type: text
     weight: 8
   - _id: YIXfSKCAGNsywWm8
     _key: '!tables.results!D8W4UZx3cuuZGhqB.YIXfSKCAGNsywWm8'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Heal, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 40
-    text: Scroll of Heal, Mass
     type: text
     weight: 10
   - _id: 4licamsQe6vbk5uM
     _key: '!tables.results!D8W4UZx3cuuZGhqB.4licamsQe6vbk5uM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Implosion
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 48
-    text: Scroll of Implosion
     type: text
     weight: 8
   - _id: TEEpn8rRNsUB6U0h
     _key: '!tables.results!D8W4UZx3cuuZGhqB.TEEpn8rRNsUB6U0h'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Miracle
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 49
       - 58
-    text: Scroll of Miracle
     type: text
     weight: 10
   - _id: psCAEuBi5fE3quJz
     _key: '!tables.results!D8W4UZx3cuuZGhqB.psCAEuBi5fE3quJz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shambler
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 59
       - 65
-    text: Scroll of Shambler
     type: text
     weight: 7
   - _id: KxQ0PIAqSKxcJqJ7
     _key: '!tables.results!D8W4UZx3cuuZGhqB.KxQ0PIAqSKxcJqJ7'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shapechange
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 73
-    text: Scroll of Shapechange
     type: text
     weight: 8
   - _id: 6naiUSffbKp8nG9v
     _key: '!tables.results!D8W4UZx3cuuZGhqB.6naiUSffbKp8nG9v'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Storm of Vengeance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 81
-    text: Scroll of Storm of Vengeance
     type: text
     weight: 8
   - _id: ac7qyBJsbSSZHiEJ
     _key: '!tables.results!D8W4UZx3cuuZGhqB.ac7qyBJsbSSZHiEJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster IX
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 87
-    text: Scroll of Summon Monster IX
     type: text
     weight: 6
   - _id: 0CjHfLOLo8NZBx8w
     _key: '!tables.results!D8W4UZx3cuuZGhqB.0CjHfLOLo8NZBx8w'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Nature's Ally IX
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 93
-    text: Scroll of Summon Nature's Ally IX
     type: text
     weight: 6
   - _id: JIIjxZJ0sgZwzUxb
     _key: '!tables.results!D8W4UZx3cuuZGhqB.JIIjxZJ0sgZwzUxb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of True Resurrection
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 94
       - 100
-    text: Scroll of True Resurrection
     type: text
     weight: 7
 sort: 0

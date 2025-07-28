@@ -1,7 +1,7 @@
 _id: haj5Z1NTEPbRQWtH
 _key: '!tables!haj5Z1NTEPbRQWtH'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,272 +11,362 @@ replacement: true
 results:
   - _id: 3xa46Hb73zWLvtLf
     _key: '!tables.results!haj5Z1NTEPbRQWtH.3xa46Hb73zWLvtLf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bestow Curse
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 3
-    text: Scroll of Bestow Curse
     type: text
     weight: 3
   - _id: Ae5u4mrtiLi8eQet
     _key: '!tables.results!haj5Z1NTEPbRQWtH.Ae5u4mrtiLi8eQet'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Call Lightning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 4
       - 8
-    text: Scroll of Call Lightning
     type: text
     weight: 5
   - _id: k5Ikv2qZi39gPobj
     _key: '!tables.results!haj5Z1NTEPbRQWtH.k5Ikv2qZi39gPobj'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cure Serious Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 15
-    text: Scroll of Cure Serious Wounds
     type: text
     weight: 7
   - _id: Sr5FTE9eX6codIme
     _key: '!tables.results!haj5Z1NTEPbRQWtH.Sr5FTE9eX6codIme'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Daylight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 19
-    text: Scroll of Daylight
     type: text
     weight: 4
   - _id: Lw3sP0ILTjnEqOQn
     _key: '!tables.results!haj5Z1NTEPbRQWtH.Lw3sP0ILTjnEqOQn'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Deeper Darkness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 23
-    text: Scroll of Deeper Darkness
     type: text
     weight: 4
   - _id: VkVc8NIO8usQ9KSy
     _key: '!tables.results!haj5Z1NTEPbRQWtH.VkVc8NIO8usQ9KSy'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dispel Magic
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 28
-    text: Scroll of Dispel Magic
     type: text
     weight: 5
   - _id: rivuWx5zpLFKqV4l
     _key: '!tables.results!haj5Z1NTEPbRQWtH.rivuWx5zpLFKqV4l'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Inflict Serious Wounds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 33
-    text: Scroll of Inflict Serious Wounds
     type: text
     weight: 5
   - _id: miZCAjNIzLQS9qrk
     _key: '!tables.results!haj5Z1NTEPbRQWtH.miZCAjNIzLQS9qrk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Invisibility Purge
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 37
-    text: Scroll of Invisibility Purge
     type: text
     weight: 4
   - _id: 0TjD1YqsA10asCVS
     _key: '!tables.results!haj5Z1NTEPbRQWtH.0TjD1YqsA10asCVS'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Locate Object
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 40
-    text: Scroll of Locate Object
     type: text
     weight: 3
   - _id: 6UzExdASRk53XNzA
     _key: '!tables.results!haj5Z1NTEPbRQWtH.6UzExdASRk53XNzA'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Circle Against Chaos
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 42
-    text: Scroll of Magic Circle Against Chaos
     type: text
     weight: 2
   - _id: Ui6HPk15s81J6L1U
     _key: '!tables.results!haj5Z1NTEPbRQWtH.Ui6HPk15s81J6L1U'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Circle Against Evil
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 43
       - 44
-    text: Scroll of Magic Circle Against Evil
     type: text
     weight: 2
   - _id: sXZoMjWwTx5Nr8yq
     _key: '!tables.results!haj5Z1NTEPbRQWtH.sXZoMjWwTx5Nr8yq'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Circle Against Good
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 46
-    text: Scroll of Magic Circle Against Good
     type: text
     weight: 2
   - _id: cONVmmUh2UMS4Yhu
     _key: '!tables.results!haj5Z1NTEPbRQWtH.cONVmmUh2UMS4Yhu'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Circle Against Law
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 48
-    text: Scroll of Magic Circle Against Law
     type: text
     weight: 2
   - _id: lTmsMpWCPtYM1NrV
     _key: '!tables.results!haj5Z1NTEPbRQWtH.lTmsMpWCPtYM1NrV'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Fang, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 49
       - 52
-    text: Scroll of Magic Fang, Greater
     type: text
     weight: 4
   - _id: 52UxApRpiaS1plQP
     _key: '!tables.results!haj5Z1NTEPbRQWtH.52UxApRpiaS1plQP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Vestment
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 57
-    text: Scroll of Magic Vestment
     type: text
     weight: 5
   - _id: FUIROMe27mXOwYTH
     _key: '!tables.results!haj5Z1NTEPbRQWtH.FUIROMe27mXOwYTH'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Poison
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 58
       - 59
-    text: Scroll of Poison
     type: text
     weight: 2
   - _id: H6F8sMQepKc2tTnO
     _key: '!tables.results!haj5Z1NTEPbRQWtH.H6F8sMQepKc2tTnO'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Prayer
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 65
-    text: Scroll of Prayer
     type: text
     weight: 6
   - _id: O8Q9dfwcvRMeya8x
     _key: '!tables.results!haj5Z1NTEPbRQWtH.O8Q9dfwcvRMeya8x'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Protection From Energy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 68
-    text: Scroll of Protection From Energy
     type: text
     weight: 3
   - _id: otAQ9eJ3lzOOzIoM
     _key: '!tables.results!haj5Z1NTEPbRQWtH.otAQ9eJ3lzOOzIoM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Remove Blindness/Deafness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 70
-    text: Scroll of Remove Blindness/Deafness
     type: text
     weight: 2
   - _id: QDEbG3ybysucN2xV
     _key: '!tables.results!haj5Z1NTEPbRQWtH.QDEbG3ybysucN2xV'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Remove Curse
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 71
       - 73
-    text: Scroll of Remove Curse
     type: text
     weight: 3
   - _id: 1lF54RGLpmfknLrc
     _key: '!tables.results!haj5Z1NTEPbRQWtH.1lF54RGLpmfknLrc'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Remove Disease
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 76
-    text: Scroll of Remove Disease
     type: text
     weight: 3
   - _id: pSvs3BzODwsimEjF
     _key: '!tables.results!haj5Z1NTEPbRQWtH.pSvs3BzODwsimEjF'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Searing Light
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 79
-    text: Scroll of Searing Light
     type: text
     weight: 3
   - _id: U3hVJABXNZVn3fIM
     _key: '!tables.results!haj5Z1NTEPbRQWtH.U3hVJABXNZVn3fIM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sleet Storm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 80
       - 81
-    text: Scroll of Sleet Storm
     type: text
     weight: 2
   - _id: vxuceXysDQkEwExg
     _key: '!tables.results!haj5Z1NTEPbRQWtH.vxuceXysDQkEwExg'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Speak With Dead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 85
-    text: Scroll of Speak With Dead
     type: text
     weight: 4
   - _id: muResy7wfjK1nrka
     _key: '!tables.results!haj5Z1NTEPbRQWtH.muResy7wfjK1nrka'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stone Shape
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 86
       - 87
-    text: Scroll of Stone Shape
     type: text
     weight: 2
   - _id: uLnbislyvRKYd5UW
     _key: '!tables.results!haj5Z1NTEPbRQWtH.uLnbislyvRKYd5UW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster III
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 89
-    text: Scroll of Summon Monster III
     type: text
     weight: 2
   - _id: Tb6KlkHFzjrjXXtM
     _key: '!tables.results!haj5Z1NTEPbRQWtH.Tb6KlkHFzjrjXXtM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Nature's Ally III
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 90
       - 91
-    text: Scroll of Summon Nature's Ally III
     type: text
     weight: 2
   - _id: TUKkg5UVoPTxtFsL
     _key: '!tables.results!haj5Z1NTEPbRQWtH.TUKkg5UVoPTxtFsL'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Water Breathing
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 95
-    text: Scroll of Water Breathing
     type: text
     weight: 4
   - _id: 7IkZqHVs0pWZV9Dz
     _key: '!tables.results!haj5Z1NTEPbRQWtH.7IkZqHVs0pWZV9Dz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Water Walk
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 97
-    text: Scroll of Water Walk
     type: text
     weight: 2
   - _id: 7bNUIlSkG7hsH9vh
     _key: '!tables.results!haj5Z1NTEPbRQWtH.7bNUIlSkG7hsH9vh'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Animate Dead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 98
       - 100
-    text: Scroll of Animate Dead
     type: text
     weight: 3
 sort: 0

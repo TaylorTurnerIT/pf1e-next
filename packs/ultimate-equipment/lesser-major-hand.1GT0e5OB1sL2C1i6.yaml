@@ -1,7 +1,7 @@
 _id: 1GT0e5OB1sL2C1i6
 _key: '!tables!1GT0e5OB1sL2C1i6'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: ENjzSHOTpCHMSDP1
     _key: '!tables.results!1GT0e5OB1sL2C1i6.ENjzSHOTpCHMSDP1'
+    _stats:
+      coreVersion: '13.346'
+    description: Gloves of the Commanding Conjurer
+    name: ''
     range:
       - 1
       - 40
-    text: Gloves of the Commanding Conjurer
     type: text
     weight: 40
   - _id: FDKBPv9WXoSpdvRQ
     _key: '!tables.results!1GT0e5OB1sL2C1i6.FDKBPv9WXoSpdvRQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Gauntlet of Rust, Greater
+    name: ''
     range:
       - 41
       - 100
-    text: Gauntlet of Rust, Greater
     type: text
     weight: 60
 sort: 0

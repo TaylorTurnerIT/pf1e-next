@@ -1,7 +1,7 @@
 _id: 2CgrvHFVDX416H3Z
 _key: '!tables!2CgrvHFVDX416H3Z'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,34 +11,46 @@ replacement: true
 results:
   - _id: KdCgzB8N2XRKht3F
     _key: '!tables.results!2CgrvHFVDX416H3Z.KdCgzB8N2XRKht3F'
+    _stats:
+      coreVersion: '13.346'
+    description: Xorn Robe
+    name: ''
     range:
       - 1
       - 25
-    text: Xorn Robe
     type: text
     weight: 25
   - _id: yzVK73c2M4G9ICbh
     _key: '!tables.results!2CgrvHFVDX416H3Z.yzVK73c2M4G9ICbh'
+    _stats:
+      coreVersion: '13.346'
+    description: Corset of Dire Witchcraft
+    name: ''
     range:
       - 26
       - 52
-    text: Corset of Dire Witchcraft
     type: text
     weight: 27
   - _id: FLo1ED9B8kxez2xe
     _key: '!tables.results!2CgrvHFVDX416H3Z.FLo1ED9B8kxez2xe'
+    _stats:
+      coreVersion: '13.346'
+    description: Bodywrap of Mighty Strikes +3
+    name: ''
     range:
       - 53
       - 76
-    text: Bodywrap of Mighty Strikes +3
     type: text
     weight: 24
   - _id: 1KRqLgef38XYSuDP
     _key: '!tables.results!2CgrvHFVDX416H3Z.1KRqLgef38XYSuDP'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Scintillating Colors
+    name: ''
     range:
       - 77
       - 100
-    text: Robe of Scintillating Colors
     type: text
     weight: 24
 sort: 0

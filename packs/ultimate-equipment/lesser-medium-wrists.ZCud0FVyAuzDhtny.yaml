@@ -1,7 +1,7 @@
 _id: ZCud0FVyAuzDhtny
 _key: '!tables!ZCud0FVyAuzDhtny'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,137 +11,182 @@ replacement: true
 results:
   - _id: Ae8Io2CMJ0Pc6ikv
     _key: '!tables.results!ZCud0FVyAuzDhtny.Ae8Io2CMJ0Pc6ikv'
+    _stats:
+      coreVersion: '13.346'
+    description: Charm Bracelet
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Charm Bracelet
     type: text
     weight: 4
   - _id: MRiWbBPBTakJvpTp
     _key: '!tables.results!ZCud0FVyAuzDhtny.MRiWbBPBTakJvpTp'
+    _stats:
+      coreVersion: '13.346'
+    description: Duelist's Vambraces
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 8
-    text: Duelist's Vambraces
     type: text
     weight: 4
   - _id: tnIyg8W6XHiBDurS
     _key: '!tables.results!ZCud0FVyAuzDhtny.tnIyg8W6XHiBDurS'
+    _stats:
+      coreVersion: '13.346'
+    description: Merciful Vambraces
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 13
-    text: Merciful Vambraces
     type: text
     weight: 5
   - _id: BPl0ekW0i57E5iCR
     _key: '!tables.results!ZCud0FVyAuzDhtny.BPl0ekW0i57E5iCR'
+    _stats:
+      coreVersion: '13.346'
+    description: Vambraces of the Tactician
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 14
       - 18
-    text: Vambraces of the Tactician
     type: text
     weight: 5
   - _id: mhnGFIvYyOHn9J5v
     _key: '!tables.results!ZCud0FVyAuzDhtny.mhnGFIvYyOHn9J5v'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +3
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 43
-    text: Bracers of Armor +3
     type: text
     weight: 25
   - _id: hDMDT04QcK4VKjxe
     _key: '!tables.results!ZCud0FVyAuzDhtny.hDMDT04QcK4VKjxe'
+    _stats:
+      coreVersion: '13.346'
+    description: Seducer's Bane
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 53
-    text: Seducer's Bane
     type: text
     weight: 10
   - _id: gWr1vqk5dctry3nw
     _key: '!tables.results!ZCud0FVyAuzDhtny.gWr1vqk5dctry3nw'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of the Avenging Knight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 54
       - 58
-    text: Bracers of the Avenging Knight
     type: text
     weight: 5
   - _id: sNrEH3H3f8ofe3qP
     _key: '!tables.results!ZCud0FVyAuzDhtny.sNrEH3H3f8ofe3qP'
+    _stats:
+      coreVersion: '13.346'
+    description: Arrowmaster's Bracers
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 59
       - 63
-    text: Arrowmaster's Bracers
     type: text
     weight: 5
   - _id: Y1iQTjTCW5ZkQYkZ
     _key: '!tables.results!ZCud0FVyAuzDhtny.Y1iQTjTCW5ZkQYkZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Vambraces of the Genie (Efreeti)
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 73
-    text: Vambraces of the Genie (Efreeti)
     type: text
     weight: 10
   - _id: Ck5bydNGvGzukdqM
     _key: '!tables.results!ZCud0FVyAuzDhtny.Ck5bydNGvGzukdqM'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracelet of Bargaining
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 78
-    text: Bracelet of Bargaining
     type: text
     weight: 5
   - _id: Fgd0JcrkLsaGPano
     _key: '!tables.results!ZCud0FVyAuzDhtny.Fgd0JcrkLsaGPano'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracelet of Mercy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 82
-    text: Bracelet of Mercy
     type: text
     weight: 4
   - _id: lCtbisJaY3T0dqk4
     _key: '!tables.results!ZCud0FVyAuzDhtny.lCtbisJaY3T0dqk4'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of the Merciful Knight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 83
       - 86
-    text: Bracers of the Merciful Knight
     type: text
     weight: 4
   - _id: Nylp4vb8FpYfDXNd
     _key: '!tables.results!ZCud0FVyAuzDhtny.Nylp4vb8FpYfDXNd'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracelet of Second Chances
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 90
-    text: Bracelet of Second Chances
     type: text
     weight: 4
   - _id: MDo2X5AbGTJ5kDgh
     _key: '!tables.results!ZCud0FVyAuzDhtny.MDo2X5AbGTJ5kDgh'
+    _stats:
+      coreVersion: '13.346'
+    description: Bracers of Armor +4
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 99
-    text: Bracers of Armor +4
     type: text
     weight: 9
   - _id: gyKxzRBhysNlnu1h
     _key: '!tables.results!ZCud0FVyAuzDhtny.gyKxzRBhysNlnu1h'
+    _stats:
+      coreVersion: '13.346'
+    description: Shackles of Durance Vile
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 100
       - 100
-    text: Shackles of Durance Vile
     type: text
     weight: 1
 sort: 0

@@ -1,7 +1,7 @@
 _id: OBmfrGVVbqvDfGwu
 _key: '!tables!OBmfrGVVbqvDfGwu'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,288 +11,340 @@ replacement: true
 results:
   - _id: G7cr9fnI7FvccaUF
     _key: '!tables.results!OBmfrGVVbqvDfGwu.G7cr9fnI7FvccaUF'
-    documentCollection: pf1.ultimate-equipment
-    documentId: MeojVL0zujA6LKnp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.MeojVL0zujA6LKnp
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Armour and Shields
     range:
       - 1
       - 10
-    text: Lesser Medium Armour and Shields
-    type: pack
+    type: document
     weight: 10
   - _id: UUzBILwaECO0WYoz
     _key: '!tables.results!OBmfrGVVbqvDfGwu.UUzBILwaECO0WYoz'
-    documentCollection: pf1.ultimate-equipment
-    documentId: dsO9UXhmgjJZQ4cw
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dsO9UXhmgjJZQ4cw
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Weapon
     range:
       - 11
       - 20
-    text: Lesser Medium Weapon
-    type: pack
+    type: document
     weight: 10
   - _id: cb0uza8gqhQwLgPT
     _key: '!tables.results!OBmfrGVVbqvDfGwu.cb0uza8gqhQwLgPT'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Eo22ZRkZ7filHo8R
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Eo22ZRkZ7filHo8R
     img: icons/svg/d20-black.svg
+    name: Common Level 2 Potions and Oils
     range:
       - 21
       - 25
-    text: Common Level 2 Potions and Oils
-    type: pack
+    type: document
     weight: 5
   - _id: YHirITua4tSdV3RH
     _key: '!tables.results!OBmfrGVVbqvDfGwu.YHirITua4tSdV3RH'
-    documentCollection: pf1.ultimate-equipment
-    documentId: PsQiiIpx8B3PHcOf
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.PsQiiIpx8B3PHcOf
     img: icons/svg/d20-black.svg
+    name: Common Level 3 Potions and Oils
     range:
       - 26
       - 30
-    text: Common Level 3 Potions and Oils
-    type: pack
+    type: document
     weight: 5
   - _id: VbuER5eJYQnIYjzw
     _key: '!tables.results!OBmfrGVVbqvDfGwu.VbuER5eJYQnIYjzw'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 2TIxHeib5p4VgaZf
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2TIxHeib5p4VgaZf
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Ring
     range:
       - 31
       - 38
-    text: Lesser Medium Ring
-    type: pack
+    type: document
     weight: 8
   - _id: n41cUmqky7dgYupe
     _key: '!tables.results!OBmfrGVVbqvDfGwu.n41cUmqky7dgYupe'
-    documentCollection: pf1.ultimate-equipment
-    documentId: T4z08jHo5bXw69iQ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.T4z08jHo5bXw69iQ
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Rods
     range:
       - 39
       - 45
-    text: Lesser Medium Rods
-    type: pack
+    type: document
     weight: 7
   - _id: dEKsaSkAXahQhgYT
     _key: '!tables.results!OBmfrGVVbqvDfGwu.dEKsaSkAXahQhgYT'
-    documentCollection: pf1.ultimate-equipment
-    documentId: h9UWUgzqrUn5XTMO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.h9UWUgzqrUn5XTMO
     img: icons/svg/d20-black.svg
+    name: Metamagic Rods +1 Level
     range:
       - 46
       - 46
-    text: Metamagic Rods +1 Level
-    type: pack
+    type: document
     weight: 1
   - _id: J0z3FI3ErQffSF6Y
     _key: '!tables.results!OBmfrGVVbqvDfGwu.J0z3FI3ErQffSF6Y'
-    documentCollection: pf1.ultimate-equipment
-    documentId: iOt6ezDGtVM8JaeP
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.iOt6ezDGtVM8JaeP
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Arcane Scrolls
     range:
       - 47
       - 53
-    text: Lesser Medium Arcane Scrolls
-    type: pack
+    type: document
     weight: 7
   - _id: deKK89YWEMjyPIm0
     _key: '!tables.results!OBmfrGVVbqvDfGwu.deKK89YWEMjyPIm0'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 6n8ZEZaiwRPzQ0p4
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.6n8ZEZaiwRPzQ0p4
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Divine Scrolls
     range:
       - 54
       - 60
-    text: Lesser Medium Divine Scrolls
-    type: pack
+    type: document
     weight: 7
   - _id: CN8xN260LbBf2SgK
     _key: '!tables.results!OBmfrGVVbqvDfGwu.CN8xN260LbBf2SgK'
-    documentCollection: pf1.ultimate-equipment
-    documentId: xeIR3IRHlQ7O5ABU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.xeIR3IRHlQ7O5ABU
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Staff
     range:
       - 61
       - 63
-    text: Lesser Medium Staff
-    type: pack
+    type: document
     weight: 3
   - _id: s4HSTiRHzAorn0EB
     _key: '!tables.results!OBmfrGVVbqvDfGwu.s4HSTiRHzAorn0EB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: qeC9fgOka2MItT2A
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qeC9fgOka2MItT2A
     img: icons/svg/d20-black.svg
+    name: Common Level 2 Wands
     range:
       - 64
       - 68
-    text: Common Level 2 Wands
-    type: pack
+    type: document
     weight: 5
   - _id: bpVGp4AXwLre07tg
     _key: '!tables.results!OBmfrGVVbqvDfGwu.bpVGp4AXwLre07tg'
-    documentCollection: pf1.ultimate-equipment
-    documentId: visy19CsXY2jpABp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.visy19CsXY2jpABp
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Wands
     range:
       - 69
       - 70
-    text: Uncommon Level 2 Wands
-    type: pack
+    type: document
     weight: 2
   - _id: Iw1EkkYwPe2S29ym
     _key: '!tables.results!OBmfrGVVbqvDfGwu.Iw1EkkYwPe2S29ym'
-    documentCollection: pf1.ultimate-equipment
-    documentId: dB3WvGIjmNmuI0kP
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dB3WvGIjmNmuI0kP
     img: icons/svg/d20-black.svg
+    name: Common Level 3 Wands
     range:
       - 71
       - 74
-    text: Common Level 3 Wands
-    type: pack
+    type: document
     weight: 4
   - _id: zDknTMDw5NtIQxzs
     _key: '!tables.results!OBmfrGVVbqvDfGwu.zDknTMDw5NtIQxzs'
-    documentCollection: pf1.ultimate-equipment
-    documentId: tQ3dzkGqsrzhzHKl
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tQ3dzkGqsrzhzHKl
     img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Wands
     range:
       - 75
       - 76
-    text: Uncommon Level 3 Wands
-    type: pack
+    type: document
     weight: 2
   - _id: NoIwrQeEYhOjduqF
     _key: '!tables.results!OBmfrGVVbqvDfGwu.NoIwrQeEYhOjduqF'
-    documentCollection: pf1.ultimate-equipment
-    documentId: kFORBvFtu79fYVvA
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.kFORBvFtu79fYVvA
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Belt
     range:
       - 77
       - 78
-    text: Lesser Medium Belt
-    type: pack
+    type: document
     weight: 2
   - _id: RPUQbdm9pLpzJ585
     _key: '!tables.results!OBmfrGVVbqvDfGwu.RPUQbdm9pLpzJ585'
-    documentCollection: pf1.ultimate-equipment
-    documentId: 9JP48MynceBpC6qv
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9JP48MynceBpC6qv
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Body
     range:
       - 79
       - 80
-    text: Lesser Medium Body
-    type: pack
+    type: document
     weight: 2
   - _id: YxBNOoYVVYwreBdT
     _key: '!tables.results!OBmfrGVVbqvDfGwu.YxBNOoYVVYwreBdT'
-    documentCollection: pf1.ultimate-equipment
-    documentId: kLZhycx2j6ObUuYG
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.kLZhycx2j6ObUuYG
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Chest
     range:
       - 81
       - 82
-    text: Lesser Medium Chest
-    type: pack
+    type: document
     weight: 2
   - _id: 1xblpZwJ40xiycwg
     _key: '!tables.results!OBmfrGVVbqvDfGwu.1xblpZwJ40xiycwg'
-    documentCollection: pf1.ultimate-equipment
-    documentId: nhnZInqU3SoiKGOp
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.nhnZInqU3SoiKGOp
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Eye
     range:
       - 83
       - 84
-    text: Lesser Medium Eye
-    type: pack
+    type: document
     weight: 2
   - _id: 57DJhpgyWKd0Os3t
     _key: '!tables.results!OBmfrGVVbqvDfGwu.57DJhpgyWKd0Os3t'
-    documentCollection: pf1.ultimate-equipment
-    documentId: H5O2yEua379XhU5t
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.H5O2yEua379XhU5t
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Feet
     range:
       - 85
       - 86
-    text: Lesser Medium Feet
-    type: pack
+    type: document
     weight: 2
   - _id: pHCdY5FxJVKaS7Xd
     _key: '!tables.results!OBmfrGVVbqvDfGwu.pHCdY5FxJVKaS7Xd'
-    documentCollection: pf1.ultimate-equipment
-    documentId: xTJbKOirGKWjnx5q
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.xTJbKOirGKWjnx5q
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Hand
     range:
       - 87
       - 88
-    text: Lesser Medium Hand
-    type: pack
+    type: document
     weight: 2
   - _id: Z6DOYWFu48bd7wyN
     _key: '!tables.results!OBmfrGVVbqvDfGwu.Z6DOYWFu48bd7wyN'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ipxIniLVjR6V3baD
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ipxIniLVjR6V3baD
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Head
     range:
       - 89
       - 90
-    text: Lesser Medium Head
-    type: pack
+    type: document
     weight: 2
   - _id: 9wT6T3138MArqDpB
     _key: '!tables.results!OBmfrGVVbqvDfGwu.9wT6T3138MArqDpB'
-    documentCollection: pf1.ultimate-equipment
-    documentId: MtzZGwkaGWbraLdL
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.MtzZGwkaGWbraLdL
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Headband
     range:
       - 91
       - 92
-    text: Lesser Medium Headband
-    type: pack
+    type: document
     weight: 2
   - _id: tEgOuVnF9TIvUZxP
     _key: '!tables.results!OBmfrGVVbqvDfGwu.tEgOuVnF9TIvUZxP'
-    documentCollection: pf1.ultimate-equipment
-    documentId: Us0EQXxBecScscQQ
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Us0EQXxBecScscQQ
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Neck
     range:
       - 93
       - 94
-    text: Lesser Medium Neck
-    type: pack
+    type: document
     weight: 2
   - _id: HuCPUZG0vXR43qPA
     _key: '!tables.results!OBmfrGVVbqvDfGwu.HuCPUZG0vXR43qPA'
-    documentCollection: pf1.ultimate-equipment
-    documentId: SDIoSwYsGY1hR8eT
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SDIoSwYsGY1hR8eT
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Shoulders
     range:
       - 95
       - 96
-    text: Lesser Medium Shoulders
-    type: pack
+    type: document
     weight: 2
   - _id: Dk3iXclr7ZpgtYAJ
     _key: '!tables.results!OBmfrGVVbqvDfGwu.Dk3iXclr7ZpgtYAJ'
-    documentCollection: pf1.ultimate-equipment
-    documentId: ZCud0FVyAuzDhtny
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ZCud0FVyAuzDhtny
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Wrists
     range:
       - 97
       - 98
-    text: Lesser Medium Wrists
-    type: pack
+    type: document
     weight: 2
   - _id: PdbVyEHFoU2Hg4A5
     _key: '!tables.results!OBmfrGVVbqvDfGwu.PdbVyEHFoU2Hg4A5'
-    documentCollection: pf1.ultimate-equipment
-    documentId: hkvuo80YGMS2KhdN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.hkvuo80YGMS2KhdN
     img: icons/svg/d20-black.svg
+    name: Lesser Medium Slotless
     range:
       - 99
       - 100
-    text: Lesser Medium Slotless
-    type: pack
+    type: document
     weight: 2
 sort: 0

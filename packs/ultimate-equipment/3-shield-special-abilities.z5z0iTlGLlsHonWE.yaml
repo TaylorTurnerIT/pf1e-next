@@ -1,7 +1,7 @@
 _id: z5z0iTlGLlsHonWE
 _key: '!tables!z5z0iTlGLlsHonWE'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d98
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: 7GrKn1WPRLTsgVd1
     _key: '!tables.results!z5z0iTlGLlsHonWE.7GrKn1WPRLTsgVd1'
+    _stats:
+      coreVersion: '13.346'
+    description: Hosteling
+    name: ''
     range:
       - 1
       - 15
-    text: Hosteling
     type: text
     weight: 15
   - _id: kyp0S12UUsuNGi5q
     _key: '!tables.results!z5z0iTlGLlsHonWE.kyp0S12UUsuNGi5q'
+    _stats:
+      coreVersion: '13.346'
+    description: Radiant
+    name: ''
     range:
       - 16
       - 32
-    text: Radiant
     type: text
     weight: 17
   - _id: Th6VeAlU2Ehd58VN
     _key: '!tables.results!z5z0iTlGLlsHonWE.Th6VeAlU2Ehd58VN'
+    _stats:
+      coreVersion: '13.346'
+    description: Moderate Fortification
+    name: ''
     range:
       - 33
       - 49
-    text: Moderate Fortification
     type: text
     weight: 17
   - _id: RSgcVOlnL2OxTsn8
     _key: '!tables.results!z5z0iTlGLlsHonWE.RSgcVOlnL2OxTsn8'
+    _stats:
+      coreVersion: '13.346'
+    description: Ghost Touch
+    name: ''
     range:
       - 50
       - 66
-    text: Ghost Touch
     type: text
     weight: 17
   - _id: q1JDtnjo0XoPT1o7
     _key: '!tables.results!z5z0iTlGLlsHonWE.q1JDtnjo0XoPT1o7'
+    _stats:
+      coreVersion: '13.346'
+    description: Spell Resistance (15)
+    name: ''
     range:
       - 67
       - 83
-    text: Spell Resistance (15)
     type: text
     weight: 17
   - _id: D3tyi9AaOyAeWw3Q
     _key: '!tables.results!z5z0iTlGLlsHonWE.D3tyi9AaOyAeWw3Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Wild
+    name: ''
     range:
       - 84
       - 98
-    text: Wild
     type: text
     weight: 15
 sort: 0

@@ -1,7 +1,7 @@
 _id: mFfZKiXHPwiDA31X
 _key: '!tables!mFfZKiXHPwiDA31X'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,466 +11,640 @@ replacement: true
 results:
   - _id: 4ODMsYwgpny8kSVF
     _key: '!tables.results!mFfZKiXHPwiDA31X.4ODMsYwgpny8kSVF'
+    _stats:
+      coreVersion: '13.346'
+    description: Crystal Ball With See Invisibility
+    name: ''
     range:
       - 1
       - 3
-    text: Crystal Ball With See Invisibility
     type: text
     weight: 3
   - _id: jIM4izcEm4lDvrU0
     _key: '!tables.results!mFfZKiXHPwiDA31X.jIM4izcEm4lDvrU0'
+    _stats:
+      coreVersion: '13.346'
+    description: Horn of Valhalla
+    name: ''
     range:
       - 4
       - 5
-    text: Horn of Valhalla
     type: text
     weight: 2
   - _id: vAeppQ2og9gRDL8R
     _key: '!tables.results!mFfZKiXHPwiDA31X.vAeppQ2og9gRDL8R'
+    _stats:
+      coreVersion: '13.346'
+    description: Crystal Ball With Detect Thoughts
+    name: ''
     range:
       - 6
       - 8
-    text: Crystal Ball With Detect Thoughts
     type: text
     weight: 3
   - _id: mYKvvVrKUHCthb07
     _key: '!tables.results!mFfZKiXHPwiDA31X.mYKvvVrKUHCthb07'
+    _stats:
+      coreVersion: '13.346'
+    description: Last Leaves of the Autumn Dryad
+    name: ''
     range:
       - 9
       - 9
-    text: Last Leaves of the Autumn Dryad
     type: text
     weight: 1
   - _id: 9FdnID7AKb2KL4TH
     _key: '!tables.results!mFfZKiXHPwiDA31X.9FdnID7AKb2KL4TH'
+    _stats:
+      coreVersion: '13.346'
+    description: Instant Fortress
+    name: ''
     range:
       - 10
       - 11
-    text: Instant Fortress
     type: text
     weight: 2
   - _id: PsLWwEDMFGKPObgM
     _key: '!tables.results!mFfZKiXHPwiDA31X.PsLWwEDMFGKPObgM'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Bodily Health +2
+    name: ''
     range:
       - 12
       - 15
-    text: Manual of Bodily Health +2
     type: text
     weight: 4
   - _id: ze61hkzTmvSkngXQ
     _key: '!tables.results!mFfZKiXHPwiDA31X.ze61hkzTmvSkngXQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Gainful Exercise +2
+    name: ''
     range:
       - 16
       - 19
-    text: Manual of Gainful Exercise +2
     type: text
     weight: 4
   - _id: 0Deqkd8qGJWh4ZmM
     _key: '!tables.results!mFfZKiXHPwiDA31X.0Deqkd8qGJWh4ZmM'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Quickness of Action +2
+    name: ''
     range:
       - 20
       - 23
-    text: Manual of Quickness of Action +2
     type: text
     weight: 4
   - _id: 3tqqNbyoIIyw4vmw
     _key: '!tables.results!mFfZKiXHPwiDA31X.3tqqNbyoIIyw4vmw'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Clear Thought +2
+    name: ''
     range:
       - 24
       - 27
-    text: Tome of Clear Thought +2
     type: text
     weight: 4
   - _id: DZiClaJrLkiee7vn
     _key: '!tables.results!mFfZKiXHPwiDA31X.DZiClaJrLkiee7vn'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Leadership and Influence +2
+    name: ''
     range:
       - 28
       - 31
-    text: Tome of Leadership and Influence +2
     type: text
     weight: 4
   - _id: 4ErXawAPLvMrxc6n
     _key: '!tables.results!mFfZKiXHPwiDA31X.4ErXawAPLvMrxc6n'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Understanding +2
+    name: ''
     range:
       - 32
       - 35
-    text: Tome of Understanding +2
     type: text
     weight: 4
   - _id: ULfdh51Uvmj51WP7
     _key: '!tables.results!mFfZKiXHPwiDA31X.ULfdh51Uvmj51WP7'
+    _stats:
+      coreVersion: '13.346'
+    description: Lord's Banner (Terror)
+    name: ''
     range:
       - 36
       - 36
-    text: Lord's Banner (Terror)
     type: text
     weight: 1
   - _id: fMrdAJcmAHIDWWQu
     _key: '!tables.results!mFfZKiXHPwiDA31X.fMrdAJcmAHIDWWQu'
+    _stats:
+      coreVersion: '13.346'
+    description: Carpet of Flying (10 ft. By 10 ft.)
+    name: ''
     range:
       - 37
       - 37
-    text: Carpet of Flying (10 ft. By 10 ft.)
     type: text
     weight: 1
   - _id: 0nSqafvmmdfbpnE3
     _key: '!tables.results!mFfZKiXHPwiDA31X.0nSqafvmmdfbpnE3'
+    _stats:
+      coreVersion: '13.346'
+    description: Darkskull
+    name: ''
     range:
       - 38
       - 39
-    text: Darkskull
     type: text
     weight: 2
   - _id: RA5k6yXOH65wvLZi
     _key: '!tables.results!mFfZKiXHPwiDA31X.RA5k6yXOH65wvLZi'
+    _stats:
+      coreVersion: '13.346'
+    description: Orb of Pure Law
+    name: ''
     range:
       - 40
       - 40
-    text: Orb of Pure Law
     type: text
     weight: 1
   - _id: kmLecdh9YoPrOtgt
     _key: '!tables.results!mFfZKiXHPwiDA31X.kmLecdh9YoPrOtgt'
+    _stats:
+      coreVersion: '13.346'
+    description: Cube of Force
+    name: ''
     range:
       - 41
       - 41
-    text: Cube of Force
     type: text
     weight: 1
   - _id: j7uX7k6l21zii15s
     _key: '!tables.results!mFfZKiXHPwiDA31X.j7uX7k6l21zii15s'
+    _stats:
+      coreVersion: '13.346'
+    description: Page of Spell Knowledge (8th)
+    name: ''
     range:
       - 42
       - 43
-    text: Page of Spell Knowledge (8th)
     type: text
     weight: 2
   - _id: ict0GGfNOX5wgEKM
     _key: '!tables.results!mFfZKiXHPwiDA31X.ict0GGfNOX5wgEKM'
+    _stats:
+      coreVersion: '13.346'
+    description: Pearl of Power (8th)
+    name: ''
     range:
       - 44
       - 49
-    text: Pearl of Power (8th)
     type: text
     weight: 6
   - _id: hlhxXnmQ3cRMU4Mn
     _key: '!tables.results!mFfZKiXHPwiDA31X.hlhxXnmQ3cRMU4Mn'
+    _stats:
+      coreVersion: '13.346'
+    description: Crystal Ball With Telepathy
+    name: ''
     range:
       - 50
       - 50
-    text: Crystal Ball With Telepathy
     type: text
     weight: 1
   - _id: Nc2IJYSbo2EcQoVs
     _key: '!tables.results!mFfZKiXHPwiDA31X.Nc2IJYSbo2EcQoVs'
+    _stats:
+      coreVersion: '13.346'
+    description: Horn of Blasting (Greater)
+    name: ''
     range:
       - 51
       - 51
-    text: Horn of Blasting (Greater)
     type: text
     weight: 1
   - _id: TU3zn9MOcb0cRusM
     _key: '!tables.results!mFfZKiXHPwiDA31X.TU3zn9MOcb0cRusM'
+    _stats:
+      coreVersion: '13.346'
+    description: Pearl of Power (Two Spells)
+    name: ''
     range:
       - 52
       - 54
-    text: Pearl of Power (Two Spells)
     type: text
     weight: 3
   - _id: KyFZLuzPgY3kW4Pr
     _key: '!tables.results!mFfZKiXHPwiDA31X.KyFZLuzPgY3kW4Pr'
+    _stats:
+      coreVersion: '13.346'
+    description: Gem of Seeing
+    name: ''
     range:
       - 55
       - 55
-    text: Gem of Seeing
     type: text
     weight: 1
   - _id: jxzumFM8xqrAreBx
     _key: '!tables.results!mFfZKiXHPwiDA31X.jxzumFM8xqrAreBx'
+    _stats:
+      coreVersion: '13.346'
+    description: Lord's Banner (Victory)
+    name: ''
     range:
       - 56
       - 56
-    text: Lord's Banner (Victory)
     type: text
     weight: 1
   - _id: hKLOoBCEYyNsCG0D
     _key: '!tables.results!mFfZKiXHPwiDA31X.hKLOoBCEYyNsCG0D'
+    _stats:
+      coreVersion: '13.346'
+    description: Crystal Ball With True Seeing
+    name: ''
     range:
       - 57
       - 57
-    text: Crystal Ball With True Seeing
     type: text
     weight: 1
   - _id: M7V7bbdYwwHdZer5
     _key: '!tables.results!mFfZKiXHPwiDA31X.M7V7bbdYwwHdZer5'
+    _stats:
+      coreVersion: '13.346'
+    description: Page of Spell Knowledge (9th)
+    name: ''
     range:
       - 58
       - 59
-    text: Page of Spell Knowledge (9th)
     type: text
     weight: 2
   - _id: Urt6Q7XTwLk2O70y
     _key: '!tables.results!mFfZKiXHPwiDA31X.Urt6Q7XTwLk2O70y'
+    _stats:
+      coreVersion: '13.346'
+    description: Pearl of Power (9th)
+    name: ''
     range:
       - 60
       - 62
-    text: Pearl of Power (9th)
     type: text
     weight: 3
   - _id: 4c2vTiLu7ATFgn3x
     _key: '!tables.results!mFfZKiXHPwiDA31X.4c2vTiLu7ATFgn3x'
+    _stats:
+      coreVersion: '13.346'
+    description: Well of Many Worlds
+    name: ''
     range:
       - 63
       - 63
-    text: Well of Many Worlds
     type: text
     weight: 1
   - _id: 1qb0SRGzl3XjAycD
     _key: '!tables.results!mFfZKiXHPwiDA31X.1qb0SRGzl3XjAycD'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Bodily Health +3
+    name: ''
     range:
       - 64
       - 65
-    text: Manual of Bodily Health +3
     type: text
     weight: 2
   - _id: PS9FTtF6r4Lw1cWD
     _key: '!tables.results!mFfZKiXHPwiDA31X.PS9FTtF6r4Lw1cWD'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Gainful Exercise +3
+    name: ''
     range:
       - 66
       - 67
-    text: Manual of Gainful Exercise +3
     type: text
     weight: 2
   - _id: sjLIMUipbWLuhoVv
     _key: '!tables.results!mFfZKiXHPwiDA31X.sjLIMUipbWLuhoVv'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Quickness of Action +3
+    name: ''
     range:
       - 68
       - 69
-    text: Manual of Quickness of Action +3
     type: text
     weight: 2
   - _id: OrINsQe68bBOiEgz
     _key: '!tables.results!mFfZKiXHPwiDA31X.OrINsQe68bBOiEgz'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Clear Thought +3
+    name: ''
     range:
       - 70
       - 71
-    text: Tome of Clear Thought +3
     type: text
     weight: 2
   - _id: sLBIAxpdq1TnVPTb
     _key: '!tables.results!mFfZKiXHPwiDA31X.sLBIAxpdq1TnVPTb'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Leadership and Influence +3
+    name: ''
     range:
       - 72
       - 73
-    text: Tome of Leadership and Influence +3
     type: text
     weight: 2
   - _id: wvOd9SuUnMseo2DU
     _key: '!tables.results!mFfZKiXHPwiDA31X.wvOd9SuUnMseo2DU'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Understanding +3
+    name: ''
     range:
       - 74
       - 75
-    text: Tome of Understanding +3
     type: text
     weight: 2
   - _id: F3nXk28kfF23Bfbo
     _key: '!tables.results!mFfZKiXHPwiDA31X.F3nXk28kfF23Bfbo'
+    _stats:
+      coreVersion: '13.346'
+    description: Apparatus of the Crab
+    name: ''
     range:
       - 76
       - 76
-    text: Apparatus of the Crab
     type: text
     weight: 1
   - _id: 7rGY6RWiUPmdxe91
     _key: '!tables.results!mFfZKiXHPwiDA31X.7rGY6RWiUPmdxe91'
+    _stats:
+      coreVersion: '13.346'
+    description: Bowl of Conjuring Water Elementals
+    name: ''
     range:
       - 77
       - 77
-    text: Bowl of Conjuring Water Elementals
     type: text
     weight: 1
   - _id: BS9lRVnL1pUceMWK
     _key: '!tables.results!mFfZKiXHPwiDA31X.BS9lRVnL1pUceMWK'
+    _stats:
+      coreVersion: '13.346'
+    description: Brazier of Conjuring Fire Elementals
+    name: ''
     range:
       - 78
       - 78
-    text: Brazier of Conjuring Fire Elementals
     type: text
     weight: 1
   - _id: xExR7EK9zXmV1TXZ
     _key: '!tables.results!mFfZKiXHPwiDA31X.xExR7EK9zXmV1TXZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Censer of Conjuring Air Elementals
+    name: ''
     range:
       - 79
       - 79
-    text: Censer of Conjuring Air Elementals
     type: text
     weight: 1
   - _id: CLmbRCjC6CCJClqW
     _key: '!tables.results!mFfZKiXHPwiDA31X.CLmbRCjC6CCJClqW'
+    _stats:
+      coreVersion: '13.346'
+    description: Stone of Conjuring Earth Elementals
+    name: ''
     range:
       - 80
       - 80
-    text: Stone of Conjuring Earth Elementals
     type: text
     weight: 1
   - _id: WDbfWG6w1DZswx6i
     _key: '!tables.results!mFfZKiXHPwiDA31X.WDbfWG6w1DZswx6i'
+    _stats:
+      coreVersion: '13.346'
+    description: Mirror of Opposition
+    name: ''
     range:
       - 81
       - 81
-    text: Mirror of Opposition
     type: text
     weight: 1
   - _id: 1IwzB3K65BJc2UYg
     _key: '!tables.results!mFfZKiXHPwiDA31X.1IwzB3K65BJc2UYg'
+    _stats:
+      coreVersion: '13.346'
+    description: Strand of Prayer Beads (Greater)
+    name: ''
     range:
       - 82
       - 82
-    text: Strand of Prayer Beads (Greater)
     type: text
     weight: 1
   - _id: 522YAmIWydo0Owz3
     _key: '!tables.results!mFfZKiXHPwiDA31X.522YAmIWydo0Owz3'
+    _stats:
+      coreVersion: '13.346'
+    description: Lord's Banner (Crusades)
+    name: ''
     range:
       - 83
       - 83
-    text: Lord's Banner (Crusades)
     type: text
     weight: 1
   - _id: smlvFf5mUrf9Fyzh
     _key: '!tables.results!mFfZKiXHPwiDA31X.smlvFf5mUrf9Fyzh'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Bodily Health +4
+    name: ''
     range:
       - 84
       - 84
-    text: Manual of Bodily Health +4
     type: text
     weight: 1
   - _id: nGagHIJ84r2OPzpo
     _key: '!tables.results!mFfZKiXHPwiDA31X.nGagHIJ84r2OPzpo'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Gainful Exercise +4
+    name: ''
     range:
       - 85
       - 85
-    text: Manual of Gainful Exercise +4
     type: text
     weight: 1
   - _id: m64hPPGX2SzUJk7Q
     _key: '!tables.results!mFfZKiXHPwiDA31X.m64hPPGX2SzUJk7Q'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Quickness of Action +4
+    name: ''
     range:
       - 86
       - 86
-    text: Manual of Quickness of Action +4
     type: text
     weight: 1
   - _id: a5HC947Uz7kQoqpM
     _key: '!tables.results!mFfZKiXHPwiDA31X.a5HC947Uz7kQoqpM'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Clear Thought +4
+    name: ''
     range:
       - 87
       - 87
-    text: Tome of Clear Thought +4
     type: text
     weight: 1
   - _id: Ai6N4I4xyQ5IGRKY
     _key: '!tables.results!mFfZKiXHPwiDA31X.Ai6N4I4xyQ5IGRKY'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Leadership and Influence +4
+    name: ''
     range:
       - 88
       - 88
-    text: Tome of Leadership and Influence +4
     type: text
     weight: 1
   - _id: YIE7KB663e9gHi6M
     _key: '!tables.results!mFfZKiXHPwiDA31X.YIE7KB663e9gHi6M'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Understanding +4
+    name: ''
     range:
       - 89
       - 89
-    text: Tome of Understanding +4
     type: text
     weight: 1
   - _id: duorf7ACbhDhwaz6
     _key: '!tables.results!mFfZKiXHPwiDA31X.duorf7ACbhDhwaz6'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Bodily Health +5
+    name: ''
     range:
       - 90
       - 90
-    text: Manual of Bodily Health +5
     type: text
     weight: 1
   - _id: X6lD5sVu2Z6ATsGq
     _key: '!tables.results!mFfZKiXHPwiDA31X.X6lD5sVu2Z6ATsGq'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Gainful Exercise +5
+    name: ''
     range:
       - 91
       - 91
-    text: Manual of Gainful Exercise +5
     type: text
     weight: 1
   - _id: AjAg18Pe3Wq04ZoC
     _key: '!tables.results!mFfZKiXHPwiDA31X.AjAg18Pe3Wq04ZoC'
+    _stats:
+      coreVersion: '13.346'
+    description: Manual of Quickness of Action +5
+    name: ''
     range:
       - 92
       - 92
-    text: Manual of Quickness of Action +5
     type: text
     weight: 1
   - _id: pUKdnexPuMqezftA
     _key: '!tables.results!mFfZKiXHPwiDA31X.pUKdnexPuMqezftA'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Clear Thought +5
+    name: ''
     range:
       - 93
       - 93
-    text: Tome of Clear Thought +5
     type: text
     weight: 1
   - _id: hfGODKyLijh8CrWW
     _key: '!tables.results!mFfZKiXHPwiDA31X.hfGODKyLijh8CrWW'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Leadership and Influence +5
+    name: ''
     range:
       - 94
       - 94
-    text: Tome of Leadership and Influence +5
     type: text
     weight: 1
   - _id: b7Gwd8D8i7AYn94L
     _key: '!tables.results!mFfZKiXHPwiDA31X.b7Gwd8D8i7AYn94L'
+    _stats:
+      coreVersion: '13.346'
+    description: Tome of Understanding +5
+    name: ''
     range:
       - 95
       - 95
-    text: Tome of Understanding +5
     type: text
     weight: 1
   - _id: 5FWrnpYbTHFJYake
     _key: '!tables.results!mFfZKiXHPwiDA31X.5FWrnpYbTHFJYake'
+    _stats:
+      coreVersion: '13.346'
+    description: Efreeti Bottle
+    name: ''
     range:
       - 96
       - 96
-    text: Efreeti Bottle
     type: text
     weight: 1
   - _id: JxoR68B6VIt9Dvcw
     _key: '!tables.results!mFfZKiXHPwiDA31X.JxoR68B6VIt9Dvcw'
+    _stats:
+      coreVersion: '13.346'
+    description: Cubic Gate
+    name: ''
     range:
       - 97
       - 97
-    text: Cubic Gate
     type: text
     weight: 1
   - _id: 8q0x0w6chK85Js0u
     _key: '!tables.results!mFfZKiXHPwiDA31X.8q0x0w6chK85Js0u'
+    _stats:
+      coreVersion: '13.346'
+    description: Iron Flask
+    name: ''
     range:
       - 98
       - 98
-    text: Iron Flask
     type: text
     weight: 1
   - _id: ZD4yi5QVO6VrdDzu
     _key: '!tables.results!mFfZKiXHPwiDA31X.ZD4yi5QVO6VrdDzu'
+    _stats:
+      coreVersion: '13.346'
+    description: Mirror of Mental Prowess
+    name: ''
     range:
       - 99
       - 99
-    text: Mirror of Mental Prowess
     type: text
     weight: 1
   - _id: ZnExunZJ2hkLJ6ZM
     _key: '!tables.results!mFfZKiXHPwiDA31X.ZnExunZJ2hkLJ6ZM'
+    _stats:
+      coreVersion: '13.346'
+    description: Mirror of Life Trapping
+    name: ''
     range:
       - 100
       - 100
-    text: Mirror of Life Trapping
     type: text
     weight: 1
 sort: 0

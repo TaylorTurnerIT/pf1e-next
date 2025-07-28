@@ -1,7 +1,7 @@
 _id: IqxfKrOM2LT3gtby
 _key: '!tables!IqxfKrOM2LT3gtby'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: TQp5OecQHGOf7k9q
     _key: '!tables.results!IqxfKrOM2LT3gtby.TQp5OecQHGOf7k9q'
+    _stats:
+      coreVersion: '13.346'
+    description: Mithral Shirt
+    name: ''
     range:
       - 1
       - 50
-    text: Mithral Shirt
     type: text
     weight: 50
   - _id: K5YarZ6HZV8Pt9jS
     _key: '!tables.results!IqxfKrOM2LT3gtby.K5YarZ6HZV8Pt9jS'
+    _stats:
+      coreVersion: '13.346'
+    description: Masterwork Splint Mail
+    name: ''
     range:
       - 51
       - 100
-    text: Masterwork Splint Mail
     type: text
     weight: 50
 sort: 0

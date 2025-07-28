@@ -1,7 +1,7 @@
 _id: P79FCi5Obad1ZVFw
 _key: '!tables!P79FCi5Obad1ZVFw'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: gkMUYINOPDbtBSei
     _key: '!tables.results!P79FCi5Obad1ZVFw.gkMUYINOPDbtBSei'
+    _stats:
+      coreVersion: '13.346'
+    description: Battlement Shield
+    name: ''
     range:
       - 1
       - 20
-    text: Battlement Shield
     type: text
     weight: 20
   - _id: KL1VHXfMhh2plywk
     _key: '!tables.results!P79FCi5Obad1ZVFw.KL1VHXfMhh2plywk'
+    _stats:
+      coreVersion: '13.346'
+    description: Winged Shield
+    name: ''
     range:
       - 21
       - 40
-    text: Winged Shield
     type: text
     weight: 20
   - _id: xOUv5CQ17lk8GSJx
     _key: '!tables.results!P79FCi5Obad1ZVFw.xOUv5CQ17lk8GSJx'
+    _stats:
+      coreVersion: '13.346'
+    description: Avalanche Shield
+    name: ''
     range:
       - 41
       - 60
-    text: Avalanche Shield
     type: text
     weight: 20
   - _id: nHsD4CD8jh0McLH2
     _key: '!tables.results!P79FCi5Obad1ZVFw.nHsD4CD8jh0McLH2'
+    _stats:
+      coreVersion: '13.346'
+    description: Fortress Shield
+    name: ''
     range:
       - 61
       - 80
-    text: Fortress Shield
     type: text
     weight: 20
   - _id: yd4LSd1o8UqB4wdd
     _key: '!tables.results!P79FCi5Obad1ZVFw.yd4LSd1o8UqB4wdd'
+    _stats:
+      coreVersion: '13.346'
+    description: Wyrmslayer's Shield
+    name: ''
     range:
       - 81
       - 100
-    text: Wyrmslayer's Shield
     type: text
     weight: 20
 sort: 0

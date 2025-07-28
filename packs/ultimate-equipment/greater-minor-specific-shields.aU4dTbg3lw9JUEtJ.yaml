@@ -1,7 +1,7 @@
 _id: aU4dTbg3lw9JUEtJ
 _key: '!tables!aU4dTbg3lw9JUEtJ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: NDXG59GKucFM7XET
     _key: '!tables.results!aU4dTbg3lw9JUEtJ.NDXG59GKucFM7XET'
+    _stats:
+      coreVersion: '13.346'
+    description: Zombie Skin Shield
+    name: ''
     range:
       - 1
       - 30
-    text: Zombie Skin Shield
     type: text
     weight: 30
   - _id: GKoLMi7nFMzktxeH
     _key: '!tables.results!aU4dTbg3lw9JUEtJ.GKoLMi7nFMzktxeH'
+    _stats:
+      coreVersion: '13.346'
+    description: Caster's Shield
+    name: ''
     range:
       - 31
       - 75
-    text: Caster's Shield
     type: text
     weight: 45
   - _id: eAfFxRM1sWQSS1su
     _key: '!tables.results!aU4dTbg3lw9JUEtJ.eAfFxRM1sWQSS1su'
+    _stats:
+      coreVersion: '13.346'
+    description: Burglar's Buckler
+    name: ''
     range:
       - 76
       - 100
-    text: Burglar's Buckler
     type: text
     weight: 25
 sort: 0

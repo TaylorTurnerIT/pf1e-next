@@ -1,7 +1,7 @@
 _id: TcnIsPGLMyQvtoBp
 _key: '!tables!TcnIsPGLMyQvtoBp'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: gVIObwxCm6XxG9AL
     _key: '!tables.results!TcnIsPGLMyQvtoBp.gVIObwxCm6XxG9AL'
+    _stats:
+      coreVersion: '13.346'
+    description: Merciful Baldric
+    name: ''
     range:
       - 1
       - 35
-    text: Merciful Baldric
     type: text
     weight: 35
   - _id: WsRHBLxfgbMZz0uz
     _key: '!tables.results!TcnIsPGLMyQvtoBp.WsRHBLxfgbMZz0uz'
+    _stats:
+      coreVersion: '13.346'
+    description: Mantle of Faith
+    name: ''
     range:
       - 36
       - 70
-    text: Mantle of Faith
     type: text
     weight: 35
   - _id: CwWPDD35LSB4lLsS
     _key: '!tables.results!TcnIsPGLMyQvtoBp.CwWPDD35LSB4lLsS'
+    _stats:
+      coreVersion: '13.346'
+    description: Mantle of Spell Resistance
+    name: ''
     range:
       - 71
       - 100
-    text: Mantle of Spell Resistance
     type: text
     weight: 30
 sort: 0

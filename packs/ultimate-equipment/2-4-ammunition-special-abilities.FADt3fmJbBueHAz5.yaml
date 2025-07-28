@@ -1,7 +1,7 @@
 _id: FADt3fmJbBueHAz5
 _key: '!tables!FADt3fmJbBueHAz5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,18 +11,24 @@ replacement: true
 results:
   - _id: Jf5YK1LJJ0zQt7V4
     _key: '!tables.results!FADt3fmJbBueHAz5.Jf5YK1LJJ0zQt7V4'
+    _stats:
+      coreVersion: '13.346'
+    description: Anarchic
+    name: ''
     range:
       - 1
       - 75
-    text: Anarchic
     type: text
     weight: 75
   - _id: noVcHJCTHZMswP6j
     _key: '!tables.results!FADt3fmJbBueHAz5.noVcHJCTHZMswP6j'
+    _stats:
+      coreVersion: '13.346'
+    description: Speed
+    name: ''
     range:
       - 76
       - 100
-    text: Speed
     type: text
     weight: 25
 sort: 0

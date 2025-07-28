@@ -1,7 +1,7 @@
 _id: jqzvXvKFZd5NxAH0
 _key: '!tables!jqzvXvKFZd5NxAH0'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d98
@@ -11,254 +11,338 @@ replacement: true
 results:
   - _id: EAVHo7kHUWuDRQAt
     _key: '!tables.results!jqzvXvKFZd5NxAH0.EAVHo7kHUWuDRQAt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Air Walk, Communal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 3
-    text: Scroll of Air Walk, Communal
     type: text
     weight: 3
   - _id: 7gMP0qBAMWsLTrPH
     _key: '!tables.results!jqzvXvKFZd5NxAH0.7gMP0qBAMWsLTrPH'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Aspect of the Wolf
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 4
       - 8
-    text: Scroll of Aspect of the Wolf
     type: text
     weight: 5
   - _id: 4i4YqT0GVCWCTrp9
     _key: '!tables.results!jqzvXvKFZd5NxAH0.4i4YqT0GVCWCTrp9'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blessing of the Salamander
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 9
       - 11
-    text: Scroll of Blessing of the Salamander
     type: text
     weight: 3
   - _id: yat6T40TcUWnbtwU
     _key: '!tables.results!jqzvXvKFZd5NxAH0.yat6T40TcUWnbtwU'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cleanse
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 15
-    text: Scroll of Cleanse
     type: text
     weight: 4
   - _id: GUHtPmyBVgngkvSM
     _key: '!tables.results!jqzvXvKFZd5NxAH0.GUHtPmyBVgngkvSM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Commune With Nature
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 21
-    text: Scroll of Commune With Nature
     type: text
     weight: 6
   - _id: u2Gf0HSxmXBlkZp6
     _key: '!tables.results!jqzvXvKFZd5NxAH0.u2Gf0HSxmXBlkZp6'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Contagion, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 22
       - 24
-    text: Scroll of Contagion, Greater
     type: text
     weight: 3
   - _id: ixCwKQboW2Hkshlx
     _key: '!tables.results!jqzvXvKFZd5NxAH0.ixCwKQboW2Hkshlx'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Control Winds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 25
       - 28
-    text: Scroll of Control Winds
     type: text
     weight: 4
   - _id: e1VLm0ifJhsKI17s
     _key: '!tables.results!jqzvXvKFZd5NxAH0.e1VLm0ifJhsKI17s'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dispel Chaos
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 29
       - 31
-    text: Scroll of Dispel Chaos
     type: text
     weight: 3
   - _id: 4874yVBp4LOmX6cE
     _key: '!tables.results!jqzvXvKFZd5NxAH0.4874yVBp4LOmX6cE'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dispel Evil
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 32
       - 34
-    text: Scroll of Dispel Evil
     type: text
     weight: 3
   - _id: 44OIApYp9VablCBf
     _key: '!tables.results!jqzvXvKFZd5NxAH0.44OIApYp9VablCBf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dispel Good
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 37
-    text: Scroll of Dispel Good
     type: text
     weight: 3
   - _id: I4OdN3aI7OfYfSuD
     _key: '!tables.results!jqzvXvKFZd5NxAH0.I4OdN3aI7OfYfSuD'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dispel Law
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 40
-    text: Scroll of Dispel Law
     type: text
     weight: 3
   - _id: BYkSVGhWqFq2NtV5
     _key: '!tables.results!jqzvXvKFZd5NxAH0.BYkSVGhWqFq2NtV5'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Fickle Winds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 41
       - 43
-    text: Scroll of Fickle Winds
     type: text
     weight: 3
   - _id: uw0bqGqELDSl37KQ
     _key: '!tables.results!jqzvXvKFZd5NxAH0.uw0bqGqELDSl37KQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Forbid Action, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 46
-    text: Scroll of Forbid Action, Greater
     type: text
     weight: 3
   - _id: e5OyCcKyzErActK5
     _key: '!tables.results!jqzvXvKFZd5NxAH0.e5OyCcKyzErActK5'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Insect Plague
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 52
-    text: Scroll of Insect Plague
     type: text
     weight: 6
   - _id: pkD42Ro2Nx0wcrxz
     _key: '!tables.results!jqzvXvKFZd5NxAH0.pkD42Ro2Nx0wcrxz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Life Bubble
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 55
-    text: Scroll of Life Bubble
     type: text
     weight: 3
   - _id: c9emxyXbJsRL2ISZ
     _key: '!tables.results!jqzvXvKFZd5NxAH0.c9emxyXbJsRL2ISZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Mark of Justice
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 58
-    text: Scroll of Mark of Justice
     type: text
     weight: 3
   - _id: xiTXbbGHYO209yJk
     _key: '!tables.results!jqzvXvKFZd5NxAH0.xiTXbbGHYO209yJk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Pillar of Life
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 59
       - 63
-    text: Scroll of Pillar of Life
     type: text
     weight: 5
   - _id: U81XwQa0XefMd9N1
     _key: '!tables.results!jqzvXvKFZd5NxAH0.U81XwQa0XefMd9N1'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Serenity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 66
-    text: Scroll of Serenity
     type: text
     weight: 3
   - _id: e1Lb8XKPsl6KuKUM
     _key: '!tables.results!jqzvXvKFZd5NxAH0.e1Lb8XKPsl6KuKUM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Snake Staff
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 67
       - 72
-    text: Scroll of Snake Staff
     type: text
     weight: 6
   - _id: rNRc24Z8zgL7NhdQ
     _key: '!tables.results!jqzvXvKFZd5NxAH0.rNRc24Z8zgL7NhdQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spell Immunity, Communal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 76
-    text: Scroll of Spell Immunity, Communal
     type: text
     weight: 4
   - _id: 59iWwXZkThCuCqwJ
     _key: '!tables.results!jqzvXvKFZd5NxAH0.59iWwXZkThCuCqwJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Transmute Mud To Rock
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 79
-    text: Scroll of Transmute Mud To Rock
     type: text
     weight: 3
   - _id: xL8sInEgbfFlplt1
     _key: '!tables.results!jqzvXvKFZd5NxAH0.xL8sInEgbfFlplt1'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Transmute Rock To Mud
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 80
       - 82
-    text: Scroll of Transmute Rock To Mud
     type: text
     weight: 3
   - _id: ZE3BpuMZBAqLloFv
     _key: '!tables.results!jqzvXvKFZd5NxAH0.ZE3BpuMZBAqLloFv'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Wind Blades
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 83
       - 86
-    text: Scroll of Wind Blades
     type: text
     weight: 4
   - _id: uaHzPANQb58zUj7X
     _key: '!tables.results!jqzvXvKFZd5NxAH0.uaHzPANQb58zUj7X'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stoneskin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 90
-    text: Scroll of Stoneskin
     type: text
     weight: 4
   - _id: csKfSqpl05dAYbXT
     _key: '!tables.results!jqzvXvKFZd5NxAH0.csKfSqpl05dAYbXT'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hallow
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 92
-    text: Scroll of Hallow
     type: text
     weight: 2
   - _id: 8lbIWqCzJsaCss86
     _key: '!tables.results!jqzvXvKFZd5NxAH0.8lbIWqCzJsaCss86'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Pain
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 93
       - 94
-    text: Scroll of Symbol of Pain
     type: text
     weight: 2
   - _id: LrAA1jB60RL2fKGg
     _key: '!tables.results!jqzvXvKFZd5NxAH0.LrAA1jB60RL2fKGg'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Sleep
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 96
-    text: Scroll of Symbol of Sleep
     type: text
     weight: 2
   - _id: 1kL1K4rkYiyJ6HnJ
     _key: '!tables.results!jqzvXvKFZd5NxAH0.1kL1K4rkYiyJ6HnJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Unhallow
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 97
       - 98
-    text: Scroll of Unhallow
     type: text
     weight: 2
 sort: 0

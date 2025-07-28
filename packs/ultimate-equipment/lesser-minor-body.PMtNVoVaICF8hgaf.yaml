@@ -1,7 +1,7 @@
 _id: PMtNVoVaICF8hgaf
 _key: '!tables!PMtNVoVaICF8hgaf'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d90
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: E0b9piOrJxYD1jtD
     _key: '!tables.results!PMtNVoVaICF8hgaf.E0b9piOrJxYD1jtD'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Infinite Twine
+    name: ''
     range:
       - 1
       - 20
-    text: Robe of Infinite Twine
     type: text
     weight: 20
   - _id: IDJEIU7impMzofPC
     _key: '!tables.results!PMtNVoVaICF8hgaf.IDJEIU7impMzofPC'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Needles
+    name: ''
     range:
       - 21
       - 25
-    text: Robe of Needles
     type: text
     weight: 5
   - _id: Wq9NC7S0KJZLavD6
     _key: '!tables.results!PMtNVoVaICF8hgaf.Wq9NC7S0KJZLavD6'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Bones
+    name: ''
     range:
       - 26
       - 50
-    text: Robe of Bones
     type: text
     weight: 25
   - _id: nH7Wt2SORepuyqcd
     _key: '!tables.results!PMtNVoVaICF8hgaf.nH7Wt2SORepuyqcd'
+    _stats:
+      coreVersion: '13.346'
+    description: Bodywrap of Mighty Strikes +1
+    name: ''
     range:
       - 51
       - 60
-    text: Bodywrap of Mighty Strikes +1
     type: text
     weight: 10
   - _id: usdMXbeCF6y7QeRc
     _key: '!tables.results!PMtNVoVaICF8hgaf.usdMXbeCF6y7QeRc'
+    _stats:
+      coreVersion: '13.346'
+    description: Corset of the Vishkanya
+    name: ''
     range:
       - 61
       - 70
-    text: Corset of the Vishkanya
     type: text
     weight: 10
   - _id: m9ZB1OdRCDiviInU
     _key: '!tables.results!PMtNVoVaICF8hgaf.m9ZB1OdRCDiviInU'
+    _stats:
+      coreVersion: '13.346'
+    description: Druid's Vestment
+    name: ''
     range:
       - 71
       - 90
-    text: Druid's Vestment
     type: text
     weight: 20
 sort: 0

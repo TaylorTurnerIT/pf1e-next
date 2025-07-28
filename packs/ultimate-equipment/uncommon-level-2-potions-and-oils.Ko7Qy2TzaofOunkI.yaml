@@ -1,7 +1,7 @@
 _id: Ko7Qy2TzaofOunkI
 _key: '!tables!Ko7Qy2TzaofOunkI'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,155 +11,206 @@ replacement: true
 results:
   - _id: zY6s2lryS3hltES3
     _key: '!tables.results!Ko7Qy2TzaofOunkI.zY6s2lryS3hltES3'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Ablative Barrier
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 102
       - 107
-    text: Potion of Ablative Barrier
     type: text
     weight: 6
   - _id: L5KTVU078eDwUMHR
     _key: '!tables.results!Ko7Qy2TzaofOunkI.L5KTVU078eDwUMHR'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Acute Senses
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 108
       - 115
-    text: Potion of Acute Senses
     type: text
     weight: 8
   - _id: 1ibW1f1WKr7z02bW
     _key: '!tables.results!Ko7Qy2TzaofOunkI.1ibW1f1WKr7z02bW'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Arcane Lock
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 116
       - 120
-    text: Potion of Arcane Lock
     type: text
     weight: 5
   - _id: rOHcPDbuRdsgPJ69
     _key: '!tables.results!Ko7Qy2TzaofOunkI.rOHcPDbuRdsgPJ69'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Bullet Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 121
       - 125
-    text: Potion of Bullet Shield
     type: text
     weight: 5
   - _id: 8knDYfxJlzpFzHya
     _key: '!tables.results!Ko7Qy2TzaofOunkI.8knDYfxJlzpFzHya'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Certain Grip
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 126
       - 131
-    text: Potion of Certain Grip
     type: text
     weight: 6
   - _id: wDUZXG7V3UA3fdvV
     _key: '!tables.results!Ko7Qy2TzaofOunkI.wDUZXG7V3UA3fdvV'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Continual Flame
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 132
       - 136
-    text: Potion of Continual Flame
     type: text
     weight: 5
   - _id: 6HZVPFquzpmC7DON
     _key: '!tables.results!Ko7Qy2TzaofOunkI.6HZVPFquzpmC7DON'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Corruption Resistance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 137
       - 141
-    text: Potion of Corruption Resistance
     type: text
     weight: 5
   - _id: dFboKghqpuofXTcm
     _key: '!tables.results!Ko7Qy2TzaofOunkI.dFboKghqpuofXTcm'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Disguise Other
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 142
       - 149
-    text: Potion of Disguise Other
     type: text
     weight: 8
   - _id: BKfsZN3ZyzjiHHMX
     _key: '!tables.results!Ko7Qy2TzaofOunkI.BKfsZN3ZyzjiHHMX'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Gentle Repose
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 150
       - 157
-    text: Potion of Gentle Repose
     type: text
     weight: 8
   - _id: GOK5xVF0pJ35Ub13
     _key: '!tables.results!Ko7Qy2TzaofOunkI.GOK5xVF0pJ35Ub13'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Make Whole
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 158
       - 162
-    text: Potion of Make Whole
     type: text
     weight: 5
   - _id: jVEd9ToNFwsUr61z
     _key: '!tables.results!Ko7Qy2TzaofOunkI.jVEd9ToNFwsUr61z'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Obscure Object
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 163
       - 168
-    text: Potion of Obscure Object
     type: text
     weight: 6
   - _id: RZXEDx3J3QSlpOLf
     _key: '!tables.results!Ko7Qy2TzaofOunkI.RZXEDx3J3QSlpOLf'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Reduce Animal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 169
       - 173
-    text: Potion of Reduce Animal
     type: text
     weight: 5
   - _id: 8XchESsoD6v2Lp7c
     _key: '!tables.results!Ko7Qy2TzaofOunkI.8XchESsoD6v2Lp7c'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Rope Trick
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 174
       - 177
-    text: Potion of Rope Trick
     type: text
     weight: 4
   - _id: 8hqHuSyxehsJmCM7
     _key: '!tables.results!Ko7Qy2TzaofOunkI.8hqHuSyxehsJmCM7'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Slipstream
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 178
       - 183
-    text: Potion of Slipstream
     type: text
     weight: 6
   - _id: plc1ZsDSEJJ5adjc
     _key: '!tables.results!Ko7Qy2TzaofOunkI.plc1ZsDSEJJ5adjc'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Status
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 184
       - 191
-    text: Potion of Status
     type: text
     weight: 8
   - _id: bKHWPvcrosZWKz45
     _key: '!tables.results!Ko7Qy2TzaofOunkI.bKHWPvcrosZWKz45'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Warp Wood
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 192
       - 196
-    text: Potion of Warp Wood
     type: text
     weight: 5
   - _id: XZYN1a9aS3yzP4dv
     _key: '!tables.results!Ko7Qy2TzaofOunkI.XZYN1a9aS3yzP4dv'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Wood Shape
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 197
       - 201
-    text: Potion of Wood Shape
     type: text
     weight: 5
 sort: 0

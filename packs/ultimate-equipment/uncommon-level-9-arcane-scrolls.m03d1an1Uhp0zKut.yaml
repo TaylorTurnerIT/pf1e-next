@@ -1,7 +1,7 @@
 _id: m03d1an1Uhp0zKut
 _key: '!tables!m03d1an1Uhp0zKut'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,128 +11,170 @@ replacement: true
 results:
   - _id: WWurvGwVvR4aIMnN
     _key: '!tables.results!m03d1an1Uhp0zKut.WWurvGwVvR4aIMnN'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Demiplane, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 6
-    text: Scroll of Create Demiplane, Greater
     type: text
     weight: 6
   - _id: k3wVbJkuaywiK8xQ
     _key: '!tables.results!m03d1an1Uhp0zKut.k3wVbJkuaywiK8xQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Crushing Hand
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 7
       - 15
-    text: Scroll of Crushing Hand
     type: text
     weight: 9
   - _id: h9cMeMFDo7npJL43
     _key: '!tables.results!m03d1an1Uhp0zKut.h9cMeMFDo7npJL43'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Etherealness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 23
-    text: Scroll of Etherealness
     type: text
     weight: 8
   - _id: sk87O8IMJzXmpvvQ
     _key: '!tables.results!m03d1an1Uhp0zKut.sk87O8IMJzXmpvvQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Fiery Body
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 31
-    text: Scroll of Fiery Body
     type: text
     weight: 8
   - _id: le46kcb5KSlwLnai
     _key: '!tables.results!m03d1an1Uhp0zKut.le46kcb5KSlwLnai'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Foresight
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 32
       - 38
-    text: Scroll of Foresight
     type: text
     weight: 7
   - _id: fxE3XGYEqQLV2Hme
     _key: '!tables.results!m03d1an1Uhp0zKut.fxE3XGYEqQLV2Hme'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Heroic Invocation
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 39
       - 44
-    text: Scroll of Heroic Invocation
     type: text
     weight: 6
   - _id: eCkX9tF6V4Y1iF27
     _key: '!tables.results!m03d1an1Uhp0zKut.eCkX9tF6V4Y1iF27'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Icy Prison, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 50
-    text: Scroll of Icy Prison, Mass
     type: text
     weight: 6
   - _id: QrfNNeQC4K7hkpEg
     _key: '!tables.results!m03d1an1Uhp0zKut.QrfNNeQC4K7hkpEg'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ride the Lightning
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 57
-    text: Scroll of Ride the Lightning
     type: text
     weight: 7
   - _id: DE8AjmBvo8Vo1zoO
     _key: '!tables.results!m03d1an1Uhp0zKut.DE8AjmBvo8Vo1zoO'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shades
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 58
       - 65
-    text: Scroll of Shades
     type: text
     weight: 8
   - _id: 8Pm7Kzxqn4xIXEK9
     _key: '!tables.results!m03d1an1Uhp0zKut.8Pm7Kzxqn4xIXEK9'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Soul Bind
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 72
-    text: Scroll of Soul Bind
     type: text
     weight: 7
   - _id: Pz3xfZ1SXkOFgtvg
     _key: '!tables.results!m03d1an1Uhp0zKut.Pz3xfZ1SXkOFgtvg'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Tsunami
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 79
-    text: Scroll of Tsunami
     type: text
     weight: 7
   - _id: K1WUFrhPY9zWzQlb
     _key: '!tables.results!m03d1an1Uhp0zKut.K1WUFrhPY9zWzQlb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Wail of the Banshee
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 80
       - 88
-    text: Scroll of Wail of the Banshee
     type: text
     weight: 9
   - _id: wZv1VzJNkHwcSdSx
     _key: '!tables.results!m03d1an1Uhp0zKut.wZv1VzJNkHwcSdSx'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Winds of Vengeance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 95
-    text: Scroll of Winds of Vengeance
     type: text
     weight: 7
   - _id: gk1SxgmbAfn1a0NN
     _key: '!tables.results!m03d1an1Uhp0zKut.gk1SxgmbAfn1a0NN'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Refuge
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 100
-    text: Scroll of Refuge
     type: text
     weight: 5
 sort: 0

@@ -1,7 +1,7 @@
 _id: xs6wLxdwimYTBKJN
 _key: '!tables!xs6wLxdwimYTBKJN'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,227 +11,302 @@ replacement: true
 results:
   - _id: v8U8Whg9QvZhBEg0
     _key: '!tables.results!xs6wLxdwimYTBKJN.v8U8Whg9QvZhBEg0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Animate Objects
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 5
-    text: Scroll of Animate Objects
     type: text
     weight: 5
   - _id: DijIIhfosLHm2yh0
     _key: '!tables.results!xs6wLxdwimYTBKJN.DijIIhfosLHm2yh0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Antilife Shell
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 6
       - 9
-    text: Scroll of Antilife Shell
     type: text
     weight: 4
   - _id: KNYS3vBjuusaMvb8
     _key: '!tables.results!xs6wLxdwimYTBKJN.KNYS3vBjuusaMvb8'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Banishment
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 10
       - 15
-    text: Scroll of Banishment
     type: text
     weight: 6
   - _id: oBLmwEmUg8OvgzTz
     _key: '!tables.results!xs6wLxdwimYTBKJN.oBLmwEmUg8OvgzTz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cold Ice Strike
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 19
-    text: Scroll of Cold Ice Strike
     type: text
     weight: 4
   - _id: n5dIIFWr9CirRHHM
     _key: '!tables.results!xs6wLxdwimYTBKJN.n5dIIFWr9CirRHHM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dust Form
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 23
-    text: Scroll of Dust Form
     type: text
     weight: 4
   - _id: s5gajyX8Jr8GcoeQ
     _key: '!tables.results!xs6wLxdwimYTBKJN.s5gajyX8Jr8GcoeQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Geas/Quest
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 29
-    text: Scroll of Geas/Quest
     type: text
     weight: 6
   - _id: q5ROkJwViCrrFQtr
     _key: '!tables.results!xs6wLxdwimYTBKJN.q5ROkJwViCrrFQtr'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ironwood
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 30
       - 33
-    text: Scroll of Ironwood
     type: text
     weight: 4
   - _id: mSxHeW9sXZxH1dgY
     _key: '!tables.results!xs6wLxdwimYTBKJN.mSxHeW9sXZxH1dgY'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Joyful Rapture
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 37
-    text: Scroll of Joyful Rapture
     type: text
     weight: 4
   - _id: uwiGnmuqOpjmCdr0
     _key: '!tables.results!xs6wLxdwimYTBKJN.uwiGnmuqOpjmCdr0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Move Earth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 42
-    text: Scroll of Move Earth
     type: text
     weight: 5
   - _id: 2304EU2sFWyDircn
     _key: '!tables.results!xs6wLxdwimYTBKJN.2304EU2sFWyDircn'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Plague Storm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 43
       - 46
-    text: Scroll of Plague Storm
     type: text
     weight: 4
   - _id: va8fOsQ3L1YUAbQs
     _key: '!tables.results!xs6wLxdwimYTBKJN.va8fOsQ3L1YUAbQs'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Planar Adaptation, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 51
-    text: Scroll of Planar Adaptation, Mass
     type: text
     weight: 5
   - _id: ZAwxtDV3EDuLxK05
     _key: '!tables.results!xs6wLxdwimYTBKJN.ZAwxtDV3EDuLxK05'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Repel Wood
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 52
       - 54
-    text: Scroll of Repel Wood
     type: text
     weight: 3
   - _id: 3ukemTgCkwHSPXyt
     _key: '!tables.results!xs6wLxdwimYTBKJN.3ukemTgCkwHSPXyt'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sirocco
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 55
       - 59
-    text: Scroll of Sirocco
     type: text
     weight: 5
   - _id: 16w0LOttQThcHvdK
     _key: '!tables.results!xs6wLxdwimYTBKJN.16w0LOttQThcHvdK'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Spellstaff
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 63
-    text: Scroll of Spellstaff
     type: text
     weight: 4
   - _id: h70OoDvrtnqrCb8E
     _key: '!tables.results!xs6wLxdwimYTBKJN.h70OoDvrtnqrCb8E'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stone Tell
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 67
-    text: Scroll of Stone Tell
     type: text
     weight: 4
   - _id: kQe6aYwslx6qW1mH
     _key: '!tables.results!xs6wLxdwimYTBKJN.kQe6aYwslx6qW1mH'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Swarm Skin
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 68
       - 70
-    text: Scroll of Swarm Skin
     type: text
     weight: 3
   - _id: KF25GUMWCjygwg2T
     _key: '!tables.results!xs6wLxdwimYTBKJN.KF25GUMWCjygwg2T'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Tar Pool
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 71
       - 74
-    text: Scroll of Tar Pool
     type: text
     weight: 4
   - _id: LpwNigGMA1Bbeyvn
     _key: '!tables.results!xs6wLxdwimYTBKJN.LpwNigGMA1Bbeyvn'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Transport Via Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 77
-    text: Scroll of Transport Via Plants
     type: text
     weight: 3
   - _id: ZIEbycAJeqUZXsCM
     _key: '!tables.results!xs6wLxdwimYTBKJN.ZIEbycAJeqUZXsCM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Wind Walk
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 78
       - 83
-    text: Scroll of Wind Walk
     type: text
     weight: 6
   - _id: O7X1uLJtMIjmJOZ8
     _key: '!tables.results!xs6wLxdwimYTBKJN.O7X1uLJtMIjmJOZ8'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 86
-    text: Scroll of Create Undead
     type: text
     weight: 3
   - _id: g8OZHDg3FCaLG0Jf
     _key: '!tables.results!xs6wLxdwimYTBKJN.g8OZHDg3FCaLG0Jf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Glyph of Warding, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 87
       - 90
-    text: Scroll of Glyph of Warding, Greater
     type: text
     weight: 4
   - _id: lJw5D1tqPIsjngSY
     _key: '!tables.results!xs6wLxdwimYTBKJN.lJw5D1tqPIsjngSY'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Undeath To Death
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 92
-    text: Scroll of Undeath To Death
     type: text
     weight: 2
   - _id: eENJsxn2UnI29lJX
     _key: '!tables.results!xs6wLxdwimYTBKJN.eENJsxn2UnI29lJX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Fear
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 93
       - 95
-    text: Scroll of Symbol of Fear
     type: text
     weight: 3
   - _id: YXlTOhix6MVT3hsR
     _key: '!tables.results!xs6wLxdwimYTBKJN.YXlTOhix6MVT3hsR'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Forbiddance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 98
-    text: Scroll of Forbiddance
     type: text
     weight: 3
   - _id: GN8tuUJz1tiqM6mh
     _key: '!tables.results!xs6wLxdwimYTBKJN.GN8tuUJz1tiqM6mh'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Persuasion
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Symbol of Persuasion
     type: text
     weight: 2
 sort: 0

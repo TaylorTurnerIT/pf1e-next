@@ -1,7 +1,7 @@
 _id: 9pe1bMXjQQRuxBp4
 _key: '!tables!9pe1bMXjQQRuxBp4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: CNY2xf2K79Y1eoob
     _key: '!tables.results!9pe1bMXjQQRuxBp4.CNY2xf2K79Y1eoob'
+    _stats:
+      coreVersion: '13.346'
+    description: Cassock of the Clergy
+    name: ''
     range:
       - 1
       - 15
-    text: Cassock of the Clergy
     type: text
     weight: 15
   - _id: XvdQu6WwxAyzHeMF
     _key: '!tables.results!9pe1bMXjQQRuxBp4.XvdQu6WwxAyzHeMF'
+    _stats:
+      coreVersion: '13.346'
+    description: Mnemonic Vestments
+    name: ''
     range:
       - 16
       - 30
-    text: Mnemonic Vestments
     type: text
     weight: 15
   - _id: XPvQOhBM2g8BKyfm
     _key: '!tables.results!9pe1bMXjQQRuxBp4.XPvQOhBM2g8BKyfm'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Components
+    name: ''
     range:
       - 31
       - 45
-    text: Robe of Components
     type: text
     weight: 15
   - _id: 9Dyg5pagNCzyhvg5
     _key: '!tables.results!9pe1bMXjQQRuxBp4.9Dyg5pagNCzyhvg5'
+    _stats:
+      coreVersion: '13.346'
+    description: Sorcerer's Robe
+    name: ''
     range:
       - 46
       - 60
-    text: Sorcerer's Robe
     type: text
     weight: 15
   - _id: GxBvhpcdISYaAWH4
     _key: '!tables.results!9pe1bMXjQQRuxBp4.GxBvhpcdISYaAWH4'
+    _stats:
+      coreVersion: '13.346'
+    description: Eidolon Anchoring Harness
+    name: ''
     range:
       - 61
       - 75
-    text: Eidolon Anchoring Harness
     type: text
     weight: 15
   - _id: BvHZUD2N9lytYHMe
     _key: '!tables.results!9pe1bMXjQQRuxBp4.BvHZUD2N9lytYHMe'
+    _stats:
+      coreVersion: '13.346'
+    description: Robe of Useful Items
+    name: ''
     range:
       - 76
       - 100
-    text: Robe of Useful Items
     type: text
     weight: 25
 sort: 0

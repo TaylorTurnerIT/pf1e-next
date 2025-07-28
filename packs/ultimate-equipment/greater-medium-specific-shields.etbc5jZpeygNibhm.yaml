@@ -1,7 +1,7 @@
 _id: etbc5jZpeygNibhm
 _key: '!tables!etbc5jZpeygNibhm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: PPWAQlGJxcHl33zZ
     _key: '!tables.results!etbc5jZpeygNibhm.PPWAQlGJxcHl33zZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Greater Caster Shield
+    name: ''
     range:
       - 1
       - 20
-    text: Greater Caster Shield
     type: text
     weight: 20
   - _id: 2tsFFPae8ecYDvU3
     _key: '!tables.results!etbc5jZpeygNibhm.2tsFFPae8ecYDvU3'
+    _stats:
+      coreVersion: '13.346'
+    description: Celestial Shield
+    name: ''
     range:
       - 21
       - 40
-    text: Celestial Shield
     type: text
     weight: 20
   - _id: HgIpNczxYADQQcCl
     _key: '!tables.results!etbc5jZpeygNibhm.HgIpNczxYADQQcCl'
+    _stats:
+      coreVersion: '13.346'
+    description: Maelstrom Shield
+    name: ''
     range:
       - 41
       - 60
-    text: Maelstrom Shield
     type: text
     weight: 20
   - _id: DXQu4E2QOVwa3lZD
     _key: '!tables.results!etbc5jZpeygNibhm.DXQu4E2QOVwa3lZD'
+    _stats:
+      coreVersion: '13.346'
+    description: Volcanic Shield
+    name: ''
     range:
       - 61
       - 80
-    text: Volcanic Shield
     type: text
     weight: 20
   - _id: hLFjJewk0Hqrntm6
     _key: '!tables.results!etbc5jZpeygNibhm.hLFjJewk0Hqrntm6'
+    _stats:
+      coreVersion: '13.346'
+    description: Tempest Shield
+    name: ''
     range:
       - 81
       - 100
-    text: Tempest Shield
     type: text
     weight: 20
 sort: 0

@@ -1,7 +1,7 @@
 _id: 7tvttdUlIEWLH73K
 _key: '!tables!7tvttdUlIEWLH73K'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,209 +11,278 @@ replacement: true
 results:
   - _id: pgENArVRl0cHV21F
     _key: '!tables.results!7tvttdUlIEWLH73K.pgENArVRl0cHV21F'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Antipathy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Scroll of Antipathy
     type: text
     weight: 4
   - _id: Aq868m4mkGx7CktX
     _key: '!tables.results!7tvttdUlIEWLH73K.Aq868m4mkGx7CktX'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Clenched Fist
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 10
-    text: Scroll of Clenched Fist
     type: text
     weight: 6
   - _id: tZhCUkWrkY03PWAo
     _key: '!tables.results!7tvttdUlIEWLH73K.tZhCUkWrkY03PWAo'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Clone
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 11
       - 12
-    text: Scroll of Clone
     type: text
     weight: 2
   - _id: M2aPNQXBudxj10Gu
     _key: '!tables.results!7tvttdUlIEWLH73K.M2aPNQXBudxj10Gu'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Demiplane
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 13
       - 15
-    text: Scroll of Create Demiplane
     type: text
     weight: 3
   - _id: mhq6exF84FDc1qcU
     _key: '!tables.results!7tvttdUlIEWLH73K.mhq6exF84FDc1qcU'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Discern Location
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 19
-    text: Scroll of Discern Location
     type: text
     weight: 4
   - _id: Qmo0xagJzpPx3EHx
     _key: '!tables.results!7tvttdUlIEWLH73K.Qmo0xagJzpPx3EHx'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Euphoric Tranquility
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 20
       - 24
-    text: Scroll of Euphoric Tranquility
     type: text
     weight: 5
   - _id: XNtAwBc8onqWFrEi
     _key: '!tables.results!7tvttdUlIEWLH73K.XNtAwBc8onqWFrEi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Frightful Aspect
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 25
       - 29
-    text: Scroll of Frightful Aspect
     type: text
     weight: 5
   - _id: RAk1Wqba1eFkkBKY
     _key: '!tables.results!7tvttdUlIEWLH73K.RAk1Wqba1eFkkBKY'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Giant Form II
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 30
       - 34
-    text: Scroll of Giant Form II
     type: text
     weight: 5
   - _id: 88SDhf6zjAn7eRDn
     _key: '!tables.results!7tvttdUlIEWLH73K.88SDhf6zjAn7eRDn'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Iron Body
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 35
       - 38
-    text: Scroll of Iron Body
     type: text
     weight: 4
   - _id: 2gqCTEsufHxqQvaM
     _key: '!tables.results!7tvttdUlIEWLH73K.2gqCTEsufHxqQvaM'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Moment of Prescience
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 39
       - 43
-    text: Scroll of Moment of Prescience
     type: text
     weight: 5
   - _id: Z6EwExL0KZ3U6Ogf
     _key: '!tables.results!7tvttdUlIEWLH73K.Z6EwExL0KZ3U6Ogf'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Orb of the Void
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 47
-    text: Scroll of Orb of the Void
     type: text
     weight: 4
   - _id: J1eX5AvKZZzdPuTi
     _key: '!tables.results!7tvttdUlIEWLH73K.J1eX5AvKZZzdPuTi'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Pyrying Eyes, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 48
       - 52
-    text: Scroll of Pyrying Eyes, Greater
     type: text
     weight: 5
   - _id: PeZwFFcQMJ0eTDsZ
     _key: '!tables.results!7tvttdUlIEWLH73K.PeZwFFcQMJ0eTDsZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Screen
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 56
-    text: Scroll of Screen
     type: text
     weight: 4
   - _id: jiCJ4Aom7CGVtznN
     _key: '!tables.results!7tvttdUlIEWLH73K.jiCJ4Aom7CGVtznN'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shadow Evocation, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 57
       - 62
-    text: Scroll of Shadow Evocation, Greater
     type: text
     weight: 6
   - _id: tBiBIef8Lj1YLraS
     _key: '!tables.results!7tvttdUlIEWLH73K.tBiBIef8Lj1YLraS'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shout, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 63
       - 66
-    text: Scroll of Shout, Greater
     type: text
     weight: 4
   - _id: uK0MNxdh6CnbmiUC
     _key: '!tables.results!7tvttdUlIEWLH73K.uK0MNxdh6CnbmiUC'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stormbolts
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 67
       - 72
-    text: Scroll of Stormbolts
     type: text
     weight: 6
   - _id: ptlYpVrWxt3TNykT
     _key: '!tables.results!7tvttdUlIEWLH73K.ptlYpVrWxt3TNykT'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sunburst
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 76
-    text: Scroll of Sunburst
     type: text
     weight: 4
   - _id: p2BM44bZIpJzlx6r
     _key: '!tables.results!7tvttdUlIEWLH73K.p2BM44bZIpJzlx6r'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Undead Anatomy IV
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 81
-    text: Scroll of Undead Anatomy IV
     type: text
     weight: 5
   - _id: kHjLRvkayHeqzXRJ
     _key: '!tables.results!7tvttdUlIEWLH73K.kHjLRvkayHeqzXRJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Wall of Lava
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 87
-    text: Scroll of Wall of Lava
     type: text
     weight: 6
   - _id: cTFe3KjFUsgbO5DP
     _key: '!tables.results!7tvttdUlIEWLH73K.cTFe3KjFUsgbO5DP'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Create Greater Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 91
-    text: Scroll of Create Greater Undead
     type: text
     weight: 4
   - _id: 7GE8ktKdZy6Rm10T
     _key: '!tables.results!7tvttdUlIEWLH73K.7GE8ktKdZy6Rm10T'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sympathy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 95
-    text: Scroll of Sympathy
     type: text
     weight: 4
   - _id: cTk8hUDmJKd0xI67
     _key: '!tables.results!7tvttdUlIEWLH73K.cTk8hUDmJKd0xI67'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Symbol of Insanity
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 98
-    text: Scroll of Symbol of Insanity
     type: text
     weight: 3
   - _id: uy7WbAXuRZi7oEVb
     _key: '!tables.results!7tvttdUlIEWLH73K.uy7WbAXuRZi7oEVb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Binding (Chaining)
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Binding (Chaining)
     type: text
     weight: 2
 sort: 0

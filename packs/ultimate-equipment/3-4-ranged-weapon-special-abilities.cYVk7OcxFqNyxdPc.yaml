@@ -1,7 +1,7 @@
 _id: cYVk7OcxFqNyxdPc
 _key: '!tables!cYVk7OcxFqNyxdPc'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,65 +11,86 @@ replacement: true
 results:
   - _id: 0XFgrF4biQEW5lUh
     _key: '!tables.results!cYVk7OcxFqNyxdPc.0XFgrF4biQEW5lUh'
+    _stats:
+      coreVersion: '13.346'
+    description: Lucky, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 25
-    text: Lucky, Greater
     type: text
     weight: 25
   - _id: wtIHc80fQPZnHpkb
     _key: '!tables.results!cYVk7OcxFqNyxdPc.wtIHc80fQPZnHpkb'
+    _stats:
+      coreVersion: '13.346'
+    description: Reliable, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 26
       - 45
-    text: Reliable, Greater
     type: text
     weight: 20
   - _id: vGNZpzgOo9RMekt7
     _key: '!tables.results!cYVk7OcxFqNyxdPc.vGNZpzgOo9RMekt7'
+    _stats:
+      coreVersion: '13.346'
+    description: Speed
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 85
-    text: Speed
     type: text
     weight: 40
   - _id: eUakzwLE976detk6
     _key: '!tables.results!cYVk7OcxFqNyxdPc.eUakzwLE976detk6'
+    _stats:
+      coreVersion: '13.346'
+    description: Brilliant Energy
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 86
       - 94
-    text: Brilliant Energy
     type: text
     weight: 9
   - _id: uGc4IuK0Cv9JcvYJ
     _key: '!tables.results!cYVk7OcxFqNyxdPc.uGc4IuK0Cv9JcvYJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Designating, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 95
       - 96
-    text: Designating, Greater
     type: text
     weight: 2
   - _id: MsGDkT2diwaRsgcu
     _key: '!tables.results!cYVk7OcxFqNyxdPc.MsGDkT2diwaRsgcu'
+    _stats:
+      coreVersion: '13.346'
+    description: Nimble Shot
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 97
       - 98
-    text: Nimble Shot
     type: text
     weight: 2
   - _id: cRbmExvAvH5yQuKW
     _key: '!tables.results!cYVk7OcxFqNyxdPc.cRbmExvAvH5yQuKW'
+    _stats:
+      coreVersion: '13.346'
+    description: Second Chance
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Second Chance
     type: text
     weight: 2
 sort: 0

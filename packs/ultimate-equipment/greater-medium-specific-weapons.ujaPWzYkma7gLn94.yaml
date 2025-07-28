@@ -1,7 +1,7 @@
 _id: ujaPWzYkma7gLn94
 _key: '!tables!ujaPWzYkma7gLn94'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,130 +11,178 @@ replacement: true
 results:
   - _id: fyk68GxBjj3i34ct
     _key: '!tables.results!ujaPWzYkma7gLn94.fyk68GxBjj3i34ct'
+    _stats:
+      coreVersion: '13.346'
+    description: Dragoncatch Guisarme
+    name: ''
     range:
       - 1
       - 7
-    text: Dragoncatch Guisarme
     type: text
     weight: 7
   - _id: 3AhLEARHKvvspiWI
     _key: '!tables.results!ujaPWzYkma7gLn94.3AhLEARHKvvspiWI'
+    _stats:
+      coreVersion: '13.346'
+    description: Ten-Ring Sword
+    name: ''
     range:
       - 8
       - 15
-    text: Ten-Ring Sword
     type: text
     weight: 8
   - _id: fHZC43G9R7WhoKuU
     _key: '!tables.results!ujaPWzYkma7gLn94.fHZC43G9R7WhoKuU'
+    _stats:
+      coreVersion: '13.346'
+    description: Triton's Trident
+    name: ''
     range:
       - 16
       - 21
-    text: Triton's Trident
     type: text
     weight: 6
   - _id: aRBkQhdFmjNAYyU6
     _key: '!tables.results!ujaPWzYkma7gLn94.aRBkQhdFmjNAYyU6'
+    _stats:
+      coreVersion: '13.346'
+    description: Mace of Smiting, Lesser
+    name: ''
     range:
       - 22
       - 29
-    text: Mace of Smiting, Lesser
     type: text
     weight: 8
   - _id: 40FzleOcqfJTCQQn
     _key: '!tables.results!ujaPWzYkma7gLn94.40FzleOcqfJTCQQn'
+    _stats:
+      coreVersion: '13.346'
+    description: Disarming Blade
+    name: ''
     range:
       - 30
       - 37
-    text: Disarming Blade
     type: text
     weight: 8
   - _id: 7kfxAfUIGx0UldVe
     _key: '!tables.results!ujaPWzYkma7gLn94.7kfxAfUIGx0UldVe'
+    _stats:
+      coreVersion: '13.346'
+    description: Lash of the Howler
+    name: ''
     range:
       - 38
       - 42
-    text: Lash of the Howler
     type: text
     weight: 5
   - _id: l61I2FMJhssrOhzu
     _key: '!tables.results!ujaPWzYkma7gLn94.l61I2FMJhssrOhzu'
+    _stats:
+      coreVersion: '13.346'
+    description: Shieldsplitter Lance
+    name: ''
     range:
       - 43
       - 47
-    text: Shieldsplitter Lance
     type: text
     weight: 5
   - _id: tXdjpZ73qgnQpQUd
     _key: '!tables.results!ujaPWzYkma7gLn94.tXdjpZ73qgnQpQUd'
+    _stats:
+      coreVersion: '13.346'
+    description: Trident of Fish Command
+    name: ''
     range:
       - 48
       - 53
-    text: Trident of Fish Command
     type: text
     weight: 6
   - _id: SPz2sbYJ4tQWnNoz
     _key: '!tables.results!ujaPWzYkma7gLn94.SPz2sbYJ4tQWnNoz'
+    _stats:
+      coreVersion: '13.346'
+    description: Quarterstaff of Vaulting
+    name: ''
     range:
       - 54
       - 59
-    text: Quarterstaff of Vaulting
     type: text
     weight: 6
   - _id: aXusnuEhiPh8WYe8
     _key: '!tables.results!ujaPWzYkma7gLn94.aXusnuEhiPh8WYe8'
+    _stats:
+      coreVersion: '13.346'
+    description: Firedrake Pistol
+    name: ''
     range:
       - 60
       - 65
-    text: Firedrake Pistol
     type: text
     weight: 6
   - _id: rPoR4SOPXZxPiSAQ
     _key: '!tables.results!ujaPWzYkma7gLn94.rPoR4SOPXZxPiSAQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Ricochet Hammer
+    name: ''
     range:
       - 66
       - 71
-    text: Ricochet Hammer
     type: text
     weight: 6
   - _id: u4hfaaIpr5PkcMJ7
     _key: '!tables.results!ujaPWzYkma7gLn94.u4hfaaIpr5PkcMJ7'
+    _stats:
+      coreVersion: '13.346'
+    description: Flame Tongue
+    name: ''
     range:
       - 72
       - 77
-    text: Flame Tongue
     type: text
     weight: 6
   - _id: 2s5iAYDnT0E8PKRr
     _key: '!tables.results!ujaPWzYkma7gLn94.2s5iAYDnT0E8PKRr'
+    _stats:
+      coreVersion: '13.346'
+    description: Sparkwake Starknife
+    name: ''
     range:
       - 78
       - 85
-    text: Sparkwake Starknife
     type: text
     weight: 8
   - _id: GymLeMtfwYmHd9k2
     _key: '!tables.results!ujaPWzYkma7gLn94.GymLeMtfwYmHd9k2'
+    _stats:
+      coreVersion: '13.346'
+    description: Luck Blade (0 Wishes)
+    name: ''
     range:
       - 86
       - 90
-    text: Luck Blade (0 Wishes)
     type: text
     weight: 5
   - _id: 6H0bjBKjTRpaqj4L
     _key: '!tables.results!ujaPWzYkma7gLn94.6H0bjBKjTRpaqj4L'
+    _stats:
+      coreVersion: '13.346'
+    description: Sword of Subtlety
+    name: ''
     range:
       - 91
       - 95
-    text: Sword of Subtlety
     type: text
     weight: 5
   - _id: zPRQoh3AAREAAP30
     _key: '!tables.results!ujaPWzYkma7gLn94.zPRQoh3AAREAAP30'
+    _stats:
+      coreVersion: '13.346'
+    description: Sword of the Planes
+    name: ''
     range:
       - 96
       - 100
-    text: Sword of the Planes
     type: text
     weight: 5
 sort: 0

@@ -1,7 +1,7 @@
 _id: gNu1huVcHqEfaOsj
 _key: '!tables!gNu1huVcHqEfaOsj'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,50 +11,68 @@ replacement: true
 results:
   - _id: 7JLPnWOMq3v7kZhm
     _key: '!tables.results!gNu1huVcHqEfaOsj.7JLPnWOMq3v7kZhm'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Natural Armor +4
+    name: ''
     range:
       - 1
       - 18
-    text: Amulet of Natural Armor +4
     type: text
     weight: 18
   - _id: BTeLvD7V8Ax4Na9u
     _key: '!tables.results!gNu1huVcHqEfaOsj.BTeLvD7V8Ax4Na9u'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Proof Against Detection and Location
+    name: ''
     range:
       - 19
       - 35
-    text: Amulet of Proof Against Detection and Location
     type: text
     weight: 17
   - _id: WEHTVVN85DK8ZQ9V
     _key: '!tables.results!gNu1huVcHqEfaOsj.WEHTVVN85DK8ZQ9V'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Bullet Protection +5
+    name: ''
     range:
       - 36
       - 49
-    text: Amulet of Bullet Protection +5
     type: text
     weight: 14
   - _id: c8Ks0SeGBQpnNynb
     _key: '!tables.results!gNu1huVcHqEfaOsj.c8Ks0SeGBQpnNynb'
+    _stats:
+      coreVersion: '13.346'
+    description: Scarab of Protection
+    name: ''
     range:
       - 50
       - 67
-    text: Scarab of Protection
     type: text
     weight: 18
   - _id: KxoZ8IcGQZqKPOrH
     _key: '!tables.results!gNu1huVcHqEfaOsj.KxoZ8IcGQZqKPOrH'
+    _stats:
+      coreVersion: '13.346'
+    description: Necklace of Netted Stars
+    name: ''
     range:
       - 68
       - 82
-    text: Necklace of Netted Stars
     type: text
     weight: 15
   - _id: FPMsfoFeWNncWlgE
     _key: '!tables.results!gNu1huVcHqEfaOsj.FPMsfoFeWNncWlgE'
+    _stats:
+      coreVersion: '13.346'
+    description: Amulet of Mighty Fists +3
+    name: ''
     range:
       - 83
       - 100
-    text: Amulet of Mighty Fists +3
     type: text
     weight: 18
 sort: 0

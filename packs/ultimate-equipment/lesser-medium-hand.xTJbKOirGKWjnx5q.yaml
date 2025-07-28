@@ -1,7 +1,7 @@
 _id: xTJbKOirGKWjnx5q
 _key: '!tables!xTJbKOirGKWjnx5q'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,90 +11,123 @@ replacement: true
 results:
   - _id: suT8B7JLxbuf5eXr
     _key: '!tables.results!xTJbKOirGKWjnx5q.suT8B7JLxbuf5eXr'
+    _stats:
+      coreVersion: '13.346'
+    description: Deliquescent Gloves
+    name: ''
     range:
       - 1
       - 2
-    text: Deliquescent Gloves
     type: text
     weight: 2
   - _id: 54qbfN3fn5q0G8yA
     _key: '!tables.results!xTJbKOirGKWjnx5q.54qbfN3fn5q0G8yA'
+    _stats:
+      coreVersion: '13.346'
+    description: Form-Fixing Gauntlets
+    name: ''
     range:
       - 3
       - 5
-    text: Form-Fixing Gauntlets
     type: text
     weight: 3
   - _id: 8B5que9IwrccMZ8c
     _key: '!tables.results!xTJbKOirGKWjnx5q.8B5que9IwrccMZ8c'
+    _stats:
+      coreVersion: '13.346'
+    description: Iron Cobra Gauntlet
+    name: ''
     range:
       - 6
       - 8
-    text: Iron Cobra Gauntlet
     type: text
     weight: 3
   - _id: h6DTcxv9JCdwnEmP
     _key: '!tables.results!xTJbKOirGKWjnx5q.h6DTcxv9JCdwnEmP'
+    _stats:
+      coreVersion: '13.346'
+    description: Shadow Falconer's Glove
+    name: ''
     range:
       - 9
       - 16
-    text: Shadow Falconer's Glove
     type: text
     weight: 8
   - _id: fUrVYT99WDdHATQu
     _key: '!tables.results!xTJbKOirGKWjnx5q.fUrVYT99WDdHATQu'
+    _stats:
+      coreVersion: '13.346'
+    description: Spellstrike Gloves
+    name: ''
     range:
       - 17
       - 20
-    text: Spellstrike Gloves
     type: text
     weight: 4
   - _id: a3Z7NhK4j5o9wut5
     _key: '!tables.results!xTJbKOirGKWjnx5q.a3Z7NhK4j5o9wut5'
+    _stats:
+      coreVersion: '13.346'
+    description: Glyphbane Gloves
+    name: ''
     range:
       - 21
       - 28
-    text: Glyphbane Gloves
     type: text
     weight: 8
   - _id: tQ9cBpc0kJdpsk9A
     _key: '!tables.results!xTJbKOirGKWjnx5q.tQ9cBpc0kJdpsk9A'
+    _stats:
+      coreVersion: '13.346'
+    description: Glove of Storing
+    name: ''
     range:
       - 29
       - 40
-    text: Glove of Storing
     type: text
     weight: 12
   - _id: JiBnL5TFgNxbTSYT
     _key: '!tables.results!xTJbKOirGKWjnx5q.JiBnL5TFgNxbTSYT'
+    _stats:
+      coreVersion: '13.346'
+    description: Gloves of Shaping
+    name: ''
     range:
       - 41
       - 46
-    text: Gloves of Shaping
     type: text
     weight: 6
   - _id: IDntNeabn0ox1OnC
     _key: '!tables.results!xTJbKOirGKWjnx5q.IDntNeabn0ox1OnC'
+    _stats:
+      coreVersion: '13.346'
+    description: Pliant Gloves
+    name: ''
     range:
       - 47
       - 54
-    text: Pliant Gloves
     type: text
     weight: 8
   - _id: NneRpCGrwq4f1znB
     _key: '!tables.results!xTJbKOirGKWjnx5q.NneRpCGrwq4f1znB'
+    _stats:
+      coreVersion: '13.346'
+    description: Gauntlet of Rust
+    name: ''
     range:
       - 55
       - 76
-    text: Gauntlet of Rust
     type: text
     weight: 22
   - _id: vxgzzcjiXxPH66X7
     _key: '!tables.results!xTJbKOirGKWjnx5q.vxgzzcjiXxPH66X7'
+    _stats:
+      coreVersion: '13.346'
+    description: Gloves of Dueling
+    name: ''
     range:
       - 77
       - 100
-    text: Gloves of Dueling
     type: text
     weight: 24
 sort: 0

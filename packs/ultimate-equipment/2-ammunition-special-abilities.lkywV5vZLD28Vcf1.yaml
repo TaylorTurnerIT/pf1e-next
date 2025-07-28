@@ -1,7 +1,7 @@
 _id: lkywV5vZLD28Vcf1
 _key: '!tables!lkywV5vZLD28Vcf1'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,90 +11,123 @@ replacement: true
 results:
   - _id: 4nWmpmciQE2z4YKN
     _key: '!tables.results!lkywV5vZLD28Vcf1.4nWmpmciQE2z4YKN'
+    _stats:
+      coreVersion: '13.346'
+    description: Anarchic
+    name: ''
     range:
       - 1
       - 10
-    text: Anarchic
     type: text
     weight: 10
   - _id: Rpoyo2yDQ1b45Szi
     _key: '!tables.results!lkywV5vZLD28Vcf1.Rpoyo2yDQ1b45Szi'
+    _stats:
+      coreVersion: '13.346'
+    description: Axiomatic
+    name: ''
     range:
       - 11
       - 20
-    text: Axiomatic
     type: text
     weight: 10
   - _id: 2WVf383ixzTl5CgK
     _key: '!tables.results!lkywV5vZLD28Vcf1.2WVf383ixzTl5CgK'
+    _stats:
+      coreVersion: '13.346'
+    description: Corrosive Burst
+    name: ''
     range:
       - 21
       - 30
-    text: Corrosive Burst
     type: text
     weight: 10
   - _id: Nh7ExQw4OxeTjpCD
     _key: '!tables.results!lkywV5vZLD28Vcf1.Nh7ExQw4OxeTjpCD'
+    _stats:
+      coreVersion: '13.346'
+    description: Designating, Lesser
+    name: ''
     range:
       - 31
       - 33
-    text: Designating, Lesser
     type: text
     weight: 3
   - _id: 7TmQ4CrH1v68rt9g
     _key: '!tables.results!lkywV5vZLD28Vcf1.7TmQ4CrH1v68rt9g'
+    _stats:
+      coreVersion: '13.346'
+    description: Flaming Burst
+    name: ''
     range:
       - 34
       - 45
-    text: Flaming Burst
     type: text
     weight: 12
   - _id: fphMO0TUv6inaHu8
     _key: '!tables.results!lkywV5vZLD28Vcf1.fphMO0TUv6inaHu8'
+    _stats:
+      coreVersion: '13.346'
+    description: Holy
+    name: ''
     range:
       - 46
       - 55
-    text: Holy
     type: text
     weight: 10
   - _id: 6jcrfbQiYflVMJ0i
     _key: '!tables.results!lkywV5vZLD28Vcf1.6jcrfbQiYflVMJ0i'
+    _stats:
+      coreVersion: '13.346'
+    description: Icy Burst
+    name: ''
     range:
       - 56
       - 67
-    text: Icy Burst
     type: text
     weight: 12
   - _id: ymqCttGN8sxV9UtX
     _key: '!tables.results!lkywV5vZLD28Vcf1.ymqCttGN8sxV9UtX'
+    _stats:
+      coreVersion: '13.346'
+    description: Igniting
+    name: ''
     range:
       - 68
       - 70
-    text: Igniting
     type: text
     weight: 3
   - _id: T5vjXDodAARVx4Ta
     _key: '!tables.results!lkywV5vZLD28Vcf1.T5vjXDodAARVx4Ta'
+    _stats:
+      coreVersion: '13.346'
+    description: Phase locking
+    name: ''
     range:
       - 71
       - 80
-    text: Phase locking
     type: text
     weight: 10
   - _id: 2Dp9sndC0ygeLiwU
     _key: '!tables.results!lkywV5vZLD28Vcf1.2Dp9sndC0ygeLiwU'
+    _stats:
+      coreVersion: '13.346'
+    description: Shocking Burst
+    name: ''
     range:
       - 81
       - 90
-    text: Shocking Burst
     type: text
     weight: 10
   - _id: bf7DP97c9cYoVg8r
     _key: '!tables.results!lkywV5vZLD28Vcf1.bf7DP97c9cYoVg8r'
+    _stats:
+      coreVersion: '13.346'
+    description: Unholy
+    name: ''
     range:
       - 91
       - 100
-    text: Unholy
     type: text
     weight: 10
 sort: 0

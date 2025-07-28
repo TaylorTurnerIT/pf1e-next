@@ -1,7 +1,7 @@
 _id: zsWLHWfWBY4Shqpg
 _key: '!tables!zsWLHWfWBY4Shqpg'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,173 +11,230 @@ replacement: true
 results:
   - _id: 0vhzlryz2GWFTmQB
     _key: '!tables.results!zsWLHWfWBY4Shqpg.0vhzlryz2GWFTmQB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bear's Endurance, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 5
-    text: Scroll of Bear's Endurance, Mass
     type: text
     weight: 5
   - _id: 0Gqp56ecauRRS9L2
     _key: '!tables.results!zsWLHWfWBY4Shqpg.0Gqp56ecauRRS9L2'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Blade Barrier
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 6
       - 11
-    text: Scroll of Blade Barrier
     type: text
     weight: 6
   - _id: 0OzUrCdZpGACkzCk
     _key: '!tables.results!zsWLHWfWBY4Shqpg.0OzUrCdZpGACkzCk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bull's Strength, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 12
       - 16
-    text: Scroll of Bull's Strength, Mass
     type: text
     weight: 5
   - _id: Lo8NzaLxY2eszv3m
     _key: '!tables.results!zsWLHWfWBY4Shqpg.Lo8NzaLxY2eszv3m'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cat's Grace, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 17
       - 21
-    text: Scroll of Cat's Grace, Mass
     type: text
     weight: 5
   - _id: rLoKLgelVakcE4bl
     _key: '!tables.results!zsWLHWfWBY4Shqpg.rLoKLgelVakcE4bl'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Cure Moderate Wounds, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 22
       - 27
-    text: Scroll of Cure Moderate Wounds, Mass
     type: text
     weight: 6
   - _id: GNWUNeZzCg86zv3r
     _key: '!tables.results!zsWLHWfWBY4Shqpg.GNWUNeZzCg86zv3r'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Dispel Magic, Greater
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 28
       - 32
-    text: Scroll of Dispel Magic, Greater
     type: text
     weight: 5
   - _id: beVmrvkRw8AHURtj
     _key: '!tables.results!zsWLHWfWBY4Shqpg.beVmrvkRw8AHURtj'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Eagle's Splendor, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 33
       - 37
-    text: Scroll of Eagle's Splendor, Mass
     type: text
     weight: 5
   - _id: gwc55LOWXb2BexzN
     _key: '!tables.results!zsWLHWfWBY4Shqpg.gwc55LOWXb2BexzN'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Find the Path
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 43
-    text: Scroll of Find the Path
     type: text
     weight: 6
   - _id: YtJo9k6V3EfP2ooY
     _key: '!tables.results!zsWLHWfWBY4Shqpg.YtJo9k6V3EfP2ooY'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Fire Seeds
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 44
       - 47
-    text: Scroll of Fire Seeds
     type: text
     weight: 4
   - _id: sj8XujhmwAPPAP9k
     _key: '!tables.results!zsWLHWfWBY4Shqpg.sj8XujhmwAPPAP9k'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Harm
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 48
       - 55
-    text: Scroll of Harm
     type: text
     weight: 8
   - _id: tjVL2CXXoxucC6oW
     _key: '!tables.results!zsWLHWfWBY4Shqpg.tjVL2CXXoxucC6oW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Heal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 63
-    text: Scroll of Heal
     type: text
     weight: 8
   - _id: p2H0lQBC6pYzXoDI
     _key: '!tables.results!zsWLHWfWBY4Shqpg.p2H0lQBC6pYzXoDI'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Heroes’ Feast
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 64
       - 69
-    text: Scroll of Heroes’ Feast
     type: text
     weight: 6
   - _id: H60KbQn7rQAT5ply
     _key: '!tables.results!zsWLHWfWBY4Shqpg.H60KbQn7rQAT5ply'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Inflict Moderate Wounds, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 70
       - 74
-    text: Scroll of Inflict Moderate Wounds, Mass
     type: text
     weight: 5
   - _id: xFtatvlDSUfRrBND
     _key: '!tables.results!zsWLHWfWBY4Shqpg.xFtatvlDSUfRrBND'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Liveoak
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 78
-    text: Scroll of Liveoak
     type: text
     weight: 4
   - _id: rkN7lNghL7Kk1gqo
     _key: '!tables.results!zsWLHWfWBY4Shqpg.rkN7lNghL7Kk1gqo'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Owl's Wisdom, Mass
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 83
-    text: Scroll of Owl's Wisdom, Mass
     type: text
     weight: 5
   - _id: qAuTiDTJT43kyRTc
     _key: '!tables.results!zsWLHWfWBY4Shqpg.qAuTiDTJT43kyRTc'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Monster VI
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 84
       - 87
-    text: Scroll of Summon Monster VI
     type: text
     weight: 4
   - _id: 7ZzrZf7b1d0p3li8
     _key: '!tables.results!zsWLHWfWBY4Shqpg.7ZzrZf7b1d0p3li8'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Summon Nature's Ally VI
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 91
-    text: Scroll of Summon Nature's Ally VI
     type: text
     weight: 4
   - _id: ySzRtWZqglgI9Hba
     _key: '!tables.results!zsWLHWfWBY4Shqpg.ySzRtWZqglgI9Hba'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Word of Recall
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 96
-    text: Scroll of Word of Recall
     type: text
     weight: 5
   - _id: EaVEisREfWdyLcJZ
     _key: '!tables.results!zsWLHWfWBY4Shqpg.EaVEisREfWdyLcJZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Planar Ally
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 97
       - 100
-    text: Scroll of Planar Ally
     type: text
     weight: 4
 sort: 0

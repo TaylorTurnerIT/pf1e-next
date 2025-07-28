@@ -1,7 +1,7 @@
 _id: 9KbFFApRPfwhlQjF
 _key: '!tables!9KbFFApRPfwhlQjF'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,272 +11,362 @@ replacement: true
 results:
   - _id: nUnLk1v2mozKde9O
     _key: '!tables.results!9KbFFApRPfwhlQjF.nUnLk1v2mozKde9O'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Aberration'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 5
-    text: 'Bane: Aberration'
     type: text
     weight: 5
   - _id: FskR3TnftTJPeT4g
     _key: '!tables.results!9KbFFApRPfwhlQjF.FskR3TnftTJPeT4g'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Animal'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 6
       - 9
-    text: 'Bane: Animal'
     type: text
     weight: 4
   - _id: siJDwG6YICm0F58q
     _key: '!tables.results!9KbFFApRPfwhlQjF.siJDwG6YICm0F58q'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Construct'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 10
       - 16
-    text: 'Bane: Construct'
     type: text
     weight: 7
   - _id: LTaXh371ajPa2BhV
     _key: '!tables.results!9KbFFApRPfwhlQjF.LTaXh371ajPa2BhV'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Dragon'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 17
       - 27
-    text: 'Bane: Dragon'
     type: text
     weight: 11
   - _id: 2WBWokDsFATPpBRR
     _key: '!tables.results!9KbFFApRPfwhlQjF.2WBWokDsFATPpBRR'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Fey'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 28
       - 32
-    text: 'Bane: Fey'
     type: text
     weight: 5
   - _id: onZKlO7Z28iosIPV
     _key: '!tables.results!9KbFFApRPfwhlQjF.onZKlO7Z28iosIPV'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Aquatic Humanoid'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 33
       - 33
-    text: 'Bane: Aquatic Humanoid'
     type: text
     weight: 1
   - _id: SuiNqFjS9S4xM57z
     _key: '!tables.results!9KbFFApRPfwhlQjF.SuiNqFjS9S4xM57z'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Dwarf'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 35
-    text: 'Bane: Dwarf'
     type: text
     weight: 2
   - _id: uOYHFJC9X35pc9OV
     _key: '!tables.results!9KbFFApRPfwhlQjF.uOYHFJC9X35pc9OV'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Elf'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 36
       - 37
-    text: 'Bane: Elf'
     type: text
     weight: 2
   - _id: fAselvAYEf6uhDrL
     _key: '!tables.results!9KbFFApRPfwhlQjF.fAselvAYEf6uhDrL'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Giant'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 38
       - 44
-    text: 'Bane: Giant'
     type: text
     weight: 7
   - _id: LxhCOk3oeCRugOA8
     _key: '!tables.results!9KbFFApRPfwhlQjF.LxhCOk3oeCRugOA8'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Gnoll'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 45
       - 45
-    text: 'Bane: Gnoll'
     type: text
     weight: 1
   - _id: DSKUAqmVo3xJftqx
     _key: '!tables.results!9KbFFApRPfwhlQjF.DSKUAqmVo3xJftqx'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Gnome'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 46
       - 46
-    text: 'Bane: Gnome'
     type: text
     weight: 1
   - _id: hnQ4Cmgahc7J27xp
     _key: '!tables.results!9KbFFApRPfwhlQjF.hnQ4Cmgahc7J27xp'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Goblinoid'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 49
-    text: 'Bane: Goblinoid'
     type: text
     weight: 3
   - _id: VXcKCJSUwsB3VtFI
     _key: '!tables.results!9KbFFApRPfwhlQjF.VXcKCJSUwsB3VtFI'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Halfling'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 50
-    text: 'Bane: Halfling'
     type: text
     weight: 1
   - _id: HzlZ3tkKDITpxiar
     _key: '!tables.results!9KbFFApRPfwhlQjF.HzlZ3tkKDITpxiar'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Human'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 51
       - 54
-    text: 'Bane: Human'
     type: text
     weight: 4
   - _id: 8iVYbPk31SNs7dRg
     _key: '!tables.results!9KbFFApRPfwhlQjF.8iVYbPk31SNs7dRg'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Reptilian'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 55
       - 57
-    text: 'Bane: Reptilian'
     type: text
     weight: 3
   - _id: nOwKRU9S7FxTSnIM
     _key: '!tables.results!9KbFFApRPfwhlQjF.nOwKRU9S7FxTSnIM'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Orc'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 58
       - 60
-    text: 'Bane: Orc'
     type: text
     weight: 3
   - _id: 0wJJBFYjnTIzDTLQ
     _key: '!tables.results!9KbFFApRPfwhlQjF.0wJJBFYjnTIzDTLQ'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Magical Beast'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 61
       - 65
-    text: 'Bane: Magical Beast'
     type: text
     weight: 5
   - _id: NgSXntZaOiWnjYmh
     _key: '!tables.results!9KbFFApRPfwhlQjF.NgSXntZaOiWnjYmh'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Monstrous Humanoid'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 70
-    text: 'Bane: Monstrous Humanoid'
     type: text
     weight: 5
   - _id: oDrqrNSjG54O1EYL
     _key: '!tables.results!9KbFFApRPfwhlQjF.oDrqrNSjG54O1EYL'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Ooze'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 71
       - 72
-    text: 'Bane: Ooze'
     type: text
     weight: 2
   - _id: mltIgLNuWfVCWxxl
     _key: '!tables.results!9KbFFApRPfwhlQjF.mltIgLNuWfVCWxxl'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Air)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 73
-    text: 'Bane: Outsider (Air)'
     type: text
     weight: 1
   - _id: QQ48IUjRAixRno0K
     _key: '!tables.results!9KbFFApRPfwhlQjF.QQ48IUjRAixRno0K'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Chaotic)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 74
       - 76
-    text: 'Bane: Outsider (Chaotic)'
     type: text
     weight: 3
   - _id: ADZFK8kTFtTdzDF3
     _key: '!tables.results!9KbFFApRPfwhlQjF.ADZFK8kTFtTdzDF3'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Earth)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 77
       - 77
-    text: 'Bane: Outsider (Earth)'
     type: text
     weight: 1
   - _id: HJveb5RagMe9J3Fo
     _key: '!tables.results!9KbFFApRPfwhlQjF.HJveb5RagMe9J3Fo'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Evil)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 78
       - 80
-    text: 'Bane: Outsider (Evil)'
     type: text
     weight: 3
   - _id: wozIE1MpJJjLQsKX
     _key: '!tables.results!9KbFFApRPfwhlQjF.wozIE1MpJJjLQsKX'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Fire)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 81
       - 81
-    text: 'Bane: Outsider (Fire)'
     type: text
     weight: 1
   - _id: PMFfGJHW0B8CWRfH
     _key: '!tables.results!9KbFFApRPfwhlQjF.PMFfGJHW0B8CWRfH'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Good)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 84
-    text: 'Bane: Outsider (Good)'
     type: text
     weight: 3
   - _id: MoP1F31refpYt87C
     _key: '!tables.results!9KbFFApRPfwhlQjF.MoP1F31refpYt87C'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Lawful)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 85
       - 87
-    text: 'Bane: Outsider (Lawful)'
     type: text
     weight: 3
   - _id: JO7T59ETToFprK57
     _key: '!tables.results!9KbFFApRPfwhlQjF.JO7T59ETToFprK57'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Outsider (Water)'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 88
       - 88
-    text: 'Bane: Outsider (Water)'
     type: text
     weight: 1
   - _id: EHebN8roMoh114nw
     _key: '!tables.results!9KbFFApRPfwhlQjF.EHebN8roMoh114nw'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Plant'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 90
-    text: 'Bane: Plant'
     type: text
     weight: 2
   - _id: iMh6KHovSPcY10Wh
     _key: '!tables.results!9KbFFApRPfwhlQjF.iMh6KHovSPcY10Wh'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Undead'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 91
       - 98
-    text: 'Bane: Undead'
     type: text
     weight: 8
   - _id: Y7yenb2j9bwb9y1e
     _key: '!tables.results!9KbFFApRPfwhlQjF.Y7yenb2j9bwb9y1e'
+    _stats:
+      coreVersion: '13.346'
+    description: 'Bane: Vermin'
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: 'Bane: Vermin'
     type: text
     weight: 2
 sort: 0

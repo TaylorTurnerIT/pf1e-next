@@ -1,7 +1,7 @@
 _id: 2UQtiEKX67vy7gUT
 _key: '!tables!2UQtiEKX67vy7gUT'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,479 +11,638 @@ replacement: true
 results:
   - _id: hBaLyKAUuR5JFoZj
     _key: '!tables.results!2UQtiEKX67vy7gUT.hBaLyKAUuR5JFoZj'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ant Haul
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 102
       - 103
-    text: Wand of Ant Haul
     type: text
     weight: 2
   - _id: ORJPkNL026k7S6yG
     _key: '!tables.results!2UQtiEKX67vy7gUT.ORJPkNL026k7S6yG'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Aspect of The Falcon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 104
       - 106
-    text: Wand of Aspect of The Falcon
     type: text
     weight: 3
   - _id: iFbNvyAuEZhBQONZ
     _key: '!tables.results!2UQtiEKX67vy7gUT.iFbNvyAuEZhBQONZ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Bless Weapon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 107
       - 108
-    text: Wand of Bless Weapon
     type: text
     weight: 2
   - _id: hRfzewMthY0X53y4
     _key: '!tables.results!2UQtiEKX67vy7gUT.hRfzewMthY0X53y4'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Calm Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 109
       - 109
-    text: Wand of Calm Animals
     type: text
     weight: 1
   - _id: naVNe2x6GKIYm1wF
     _key: '!tables.results!2UQtiEKX67vy7gUT.naVNe2x6GKIYm1wF'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Charm Animal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 110
       - 111
-    text: Wand of Charm Animal
     type: text
     weight: 2
   - _id: SWtBlTOC8xnFPDtG
     _key: '!tables.results!2UQtiEKX67vy7gUT.SWtBlTOC8xnFPDtG'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Chill Touch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 112
       - 113
-    text: Wand of Chill Touch
     type: text
     weight: 2
   - _id: ygnOG38LPmjIHjjh
     _key: '!tables.results!2UQtiEKX67vy7gUT.ygnOG38LPmjIHjjh'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Compel Hostility
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 114
       - 115
-    text: Wand of Compel Hostility
     type: text
     weight: 2
   - _id: PCtBxxwG4dEyb6lJ
     _key: '!tables.results!2UQtiEKX67vy7gUT.PCtBxxwG4dEyb6lJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Confusion, Lesser
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 116
       - 118
-    text: Wand of Confusion, Lesser
     type: text
     weight: 3
   - _id: vGEpMUx3NtfF4iW4
     _key: '!tables.results!2UQtiEKX67vy7gUT.vGEpMUx3NtfF4iW4'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Corrosive Touch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 119
       - 120
-    text: Wand of Corrosive Touch
     type: text
     weight: 2
   - _id: RRjrJTrKjUAWPB3W
     _key: '!tables.results!2UQtiEKX67vy7gUT.RRjrJTrKjUAWPB3W'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Deathwatch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 121
       - 122
-    text: Wand of Deathwatch
     type: text
     weight: 2
   - _id: 3QQw1uLLRYPrrzpG
     _key: '!tables.results!2UQtiEKX67vy7gUT.3QQw1uLLRYPrrzpG'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Animals Or Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 123
       - 123
-    text: Wand of Detect Animals Or Plants
     type: text
     weight: 1
   - _id: OLEjDHZXCIE2wCjY
     _key: '!tables.results!2UQtiEKX67vy7gUT.OLEjDHZXCIE2wCjY'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Chaos
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 124
       - 124
-    text: Wand of Detect Chaos
     type: text
     weight: 1
   - _id: WBl2A62ejPaqfpPm
     _key: '!tables.results!2UQtiEKX67vy7gUT.WBl2A62ejPaqfpPm'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Evil
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 125
       - 125
-    text: Wand of Detect Evil
     type: text
     weight: 1
   - _id: hPM0q4CnmU71I1e9
     _key: '!tables.results!2UQtiEKX67vy7gUT.hPM0q4CnmU71I1e9'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Good
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 126
       - 126
-    text: Wand of Detect Good
     type: text
     weight: 1
   - _id: oUPYSI7i2Z97yfHA
     _key: '!tables.results!2UQtiEKX67vy7gUT.oUPYSI7i2Z97yfHA'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Law
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 127
       - 127
-    text: Wand of Detect Law
     type: text
     weight: 1
   - _id: ZjyPBC9fLo9eQBTO
     _key: '!tables.results!2UQtiEKX67vy7gUT.ZjyPBC9fLo9eQBTO'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Secret Doors
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 128
       - 129
-    text: Wand of Detect Secret Doors
     type: text
     weight: 2
   - _id: f0tvt1fDak8ug44H
     _key: '!tables.results!2UQtiEKX67vy7gUT.f0tvt1fDak8ug44H'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Snares and Pits
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 130
       - 130
-    text: Wand of Detect Snares and Pits
     type: text
     weight: 1
   - _id: UGq7eAjWfk4MEOn6
     _key: '!tables.results!2UQtiEKX67vy7gUT.UGq7eAjWfk4MEOn6'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Detect Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 131
       - 132
-    text: Wand of Detect Undead
     type: text
     weight: 2
   - _id: jpCMnl7my1vsgJRx
     _key: '!tables.results!2UQtiEKX67vy7gUT.jpCMnl7my1vsgJRx'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Doom
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 133
       - 136
-    text: Wand of Doom
     type: text
     weight: 4
   - _id: uVn8ugLw3twLSSbf
     _key: '!tables.results!2UQtiEKX67vy7gUT.uVn8ugLw3twLSSbf'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Entropic Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 137
       - 138
-    text: Wand of Entropic Shield
     type: text
     weight: 2
   - _id: wmFW3PVoyEXRsYxC
     _key: '!tables.results!2UQtiEKX67vy7gUT.wmFW3PVoyEXRsYxC'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Erase
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 139
       - 139
-    text: Wand of Erase
     type: text
     weight: 1
   - _id: xqEhPXox6lJ10quv
     _key: '!tables.results!2UQtiEKX67vy7gUT.xqEhPXox6lJ10quv'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Faerie Fire
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 140
       - 140
-    text: Wand of Faerie Fire
     type: text
     weight: 1
   - _id: GDsL5obpMNWh785J
     _key: '!tables.results!2UQtiEKX67vy7gUT.GDsL5obpMNWh785J'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Feather Step
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 141
       - 142
-    text: Wand of Feather Step
     type: text
     weight: 2
   - _id: ihz6X66mKj75fn9O
     _key: '!tables.results!2UQtiEKX67vy7gUT.ihz6X66mKj75fn9O'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Floating Disk
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 143
       - 145
-    text: Wand of Floating Disk
     type: text
     weight: 3
   - _id: K44WK7eJ2XpP3jcX
     _key: '!tables.results!2UQtiEKX67vy7gUT.K44WK7eJ2XpP3jcX'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Goodberry
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 146
       - 148
-    text: Wand of Goodberry
     type: text
     weight: 3
   - _id: lK4sYqfKP5MVMDcS
     _key: '!tables.results!2UQtiEKX67vy7gUT.lK4sYqfKP5MVMDcS'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hide From Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 149
       - 150
-    text: Wand of Hide From Animals
     type: text
     weight: 2
   - _id: 0SAlcTD7q9NcEgZX
     _key: '!tables.results!2UQtiEKX67vy7gUT.0SAlcTD7q9NcEgZX'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hide From Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 151
       - 152
-    text: Wand of Hide From Undead
     type: text
     weight: 2
   - _id: 0PLeY3JIpBJRBG2O
     _key: '!tables.results!2UQtiEKX67vy7gUT.0PLeY3JIpBJRBG2O'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hideous Laughter
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 153
       - 153
-    text: Wand of Hideous Laughter
     type: text
     weight: 1
   - _id: ytZGDuWVc5aDTX9I
     _key: '!tables.results!2UQtiEKX67vy7gUT.ytZGDuWVc5aDTX9I'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hold Portal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 154
       - 155
-    text: Wand of Hold Portal
     type: text
     weight: 2
   - _id: CHdns06CvHhxE575
     _key: '!tables.results!2UQtiEKX67vy7gUT.CHdns06CvHhxE575'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Hypnotism
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 156
       - 157
-    text: Wand of Hypnotism
     type: text
     weight: 2
   - _id: 3ov5mi16RxyxSC57
     _key: '!tables.results!2UQtiEKX67vy7gUT.3ov5mi16RxyxSC57'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Icicle Dagger
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 158
       - 159
-    text: Wand of Icicle Dagger
     type: text
     weight: 2
   - _id: 1b0OR6RroNrFNFKm
     _key: '!tables.results!2UQtiEKX67vy7gUT.1b0OR6RroNrFNFKm'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ill Omen
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 160
       - 161
-    text: Wand of Ill Omen
     type: text
     weight: 2
   - _id: mOgMMJhiAmKkKwR1
     _key: '!tables.results!2UQtiEKX67vy7gUT.mOgMMJhiAmKkKwR1'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Jump
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 162
       - 164
-    text: Wand of Jump
     type: text
     weight: 3
   - _id: IJqKqi3lVtpPYPGJ
     _key: '!tables.results!2UQtiEKX67vy7gUT.IJqKqi3lVtpPYPGJ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Longstrider
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 165
       - 166
-    text: Wand of Longstrider
     type: text
     weight: 2
   - _id: QuCWLmu5FwBPxFtR
     _key: '!tables.results!2UQtiEKX67vy7gUT.QuCWLmu5FwBPxFtR'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Magic Aura
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 167
       - 167
-    text: Wand of Magic Aura
     type: text
     weight: 1
   - _id: VDmpaC01LnoYGFpK
     _key: '!tables.results!2UQtiEKX67vy7gUT.VDmpaC01LnoYGFpK'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Mount
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 168
       - 169
-    text: Wand of Mount
     type: text
     weight: 2
   - _id: hzLj0QurjO6GIDjd
     _key: '!tables.results!2UQtiEKX67vy7gUT.hzLj0QurjO6GIDjd'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Obscure Object
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 170
       - 170
-    text: Wand of Obscure Object
     type: text
     weight: 1
   - _id: oEgM8iICAXA3p7zd
     _key: '!tables.results!2UQtiEKX67vy7gUT.oEgM8iICAXA3p7zd'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Pass Without Trace
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 171
       - 172
-    text: Wand of Pass Without Trace
     type: text
     weight: 2
   - _id: mOI67fS7qpfZhN2K
     _key: '!tables.results!2UQtiEKX67vy7gUT.mOI67fS7qpfZhN2K'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ray of Sickening
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 173
       - 173
-    text: Wand of Ray of Sickening
     type: text
     weight: 1
   - _id: N4gCFID3tzMPsdlY
     _key: '!tables.results!2UQtiEKX67vy7gUT.N4gCFID3tzMPsdlY'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Reduce Person
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 174
       - 176
-    text: Wand of Reduce Person
     type: text
     weight: 3
   - _id: eZdBGNMY1ygOZITQ
     _key: '!tables.results!2UQtiEKX67vy7gUT.eZdBGNMY1ygOZITQ'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Sanctuary
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 177
       - 179
-    text: Wand of Sanctuary
     type: text
     weight: 3
   - _id: ubUlXeRresPrejMO
     _key: '!tables.results!2UQtiEKX67vy7gUT.ubUlXeRresPrejMO'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Shock Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 180
       - 181
-    text: Wand of Shock Shield
     type: text
     weight: 2
   - _id: skNllsyWk6dbAqNW
     _key: '!tables.results!2UQtiEKX67vy7gUT.skNllsyWk6dbAqNW'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Speak With Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 182
       - 184
-    text: Wand of Speak With Animals
     type: text
     weight: 3
   - _id: 3PvkJhcFe7L7rDhY
     _key: '!tables.results!2UQtiEKX67vy7gUT.3PvkJhcFe7L7rDhY'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Stone Fist
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 185
       - 186
-    text: Wand of Stone Fist
     type: text
     weight: 2
   - _id: TIM2QQx8EDa7tvnr
     _key: '!tables.results!2UQtiEKX67vy7gUT.TIM2QQx8EDa7tvnr'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Stone Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 187
       - 188
-    text: Wand of Stone Shield
     type: text
     weight: 2
   - _id: GJb9EVLWPHGsbzC8
     _key: '!tables.results!2UQtiEKX67vy7gUT.GJb9EVLWPHGsbzC8'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Summon Minor Monster
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 189
       - 189
-    text: Wand of Summon Minor Monster
     type: text
     weight: 1
   - _id: xSdjM5smW8SnJk1m
     _key: '!tables.results!2UQtiEKX67vy7gUT.xSdjM5smW8SnJk1m'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Undetectable Alignment
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 190
       - 190
-    text: Wand of Undetectable Alignment
     type: text
     weight: 1
   - _id: y19gWksgRDpITOOR
     _key: '!tables.results!2UQtiEKX67vy7gUT.y19gWksgRDpITOOR'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Urban Grace
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 191
       - 193
-    text: Wand of Urban Grace
     type: text
     weight: 3
   - _id: zjlbOMeCHReGJB8j
     _key: '!tables.results!2UQtiEKX67vy7gUT.zjlbOMeCHReGJB8j'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Vanish
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 194
       - 197
-    text: Wand of Vanish
     type: text
     weight: 4
   - _id: cPCPjYRL1XLsdq8H
     _key: '!tables.results!2UQtiEKX67vy7gUT.cPCPjYRL1XLsdq8H'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Ventriloquism
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 198
       - 198
-    text: Wand of Ventriloquism
     type: text
     weight: 1
   - _id: vYxEOvzY8caNZJwc
     _key: '!tables.results!2UQtiEKX67vy7gUT.vYxEOvzY8caNZJwc'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Magic Mouth
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 199
       - 199
-    text: Wand of Magic Mouth
     type: text
     weight: 1
   - _id: xNS42YDqixnx08qz
     _key: '!tables.results!2UQtiEKX67vy7gUT.xNS42YDqixnx08qz'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Bless Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 200
       - 200
-    text: Wand of Bless Water
     type: text
     weight: 1
   - _id: 0F2RlaNp3J0v02Ah
     _key: '!tables.results!2UQtiEKX67vy7gUT.0F2RlaNp3J0v02Ah'
+    _stats:
+      coreVersion: '13.346'
+    description: Wand of Curse Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 201
       - 201
-    text: Wand of Curse Water
     type: text
     weight: 1
 sort: 0

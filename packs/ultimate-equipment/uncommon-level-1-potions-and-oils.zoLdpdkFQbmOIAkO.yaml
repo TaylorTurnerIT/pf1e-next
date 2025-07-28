@@ -1,7 +1,7 @@
 _id: zoLdpdkFQbmOIAkO
 _key: '!tables!zoLdpdkFQbmOIAkO'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d201
@@ -11,164 +11,218 @@ replacement: true
 results:
   - _id: TrkmPxSHfbtu7ln6
     _key: '!tables.results!zoLdpdkFQbmOIAkO.TrkmPxSHfbtu7ln6'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Animate Rope
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 102
       - 105
-    text: Potion of Animate Rope
     type: text
     weight: 4
   - _id: EhEavw81ZOQFSEUF
     _key: '!tables.results!zoLdpdkFQbmOIAkO.EhEavw81ZOQFSEUF'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Ant Haul
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 106
       - 112
-    text: Potion of Ant Haul
     type: text
     weight: 7
   - _id: axqExlqYm8wJ4Ly8
     _key: '!tables.results!zoLdpdkFQbmOIAkO.axqExlqYm8wJ4Ly8'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Cloak of The Shade
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 113
       - 117
-    text: Potion of Cloak of The Shade
     type: text
     weight: 5
   - _id: CiZwvMZQQdharVHr
     _key: '!tables.results!zoLdpdkFQbmOIAkO.CiZwvMZQQdharVHr'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Erase
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 118
       - 121
-    text: Potion of Erase
     type: text
     weight: 4
   - _id: G6baXzD7SZ58SBXk
     _key: '!tables.results!zoLdpdkFQbmOIAkO.G6baXzD7SZ58SBXk'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Feather Step
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 122
       - 127
-    text: Potion of Feather Step
     type: text
     weight: 6
   - _id: z0w10ZWhnekBbkl1
     _key: '!tables.results!zoLdpdkFQbmOIAkO.z0w10ZWhnekBbkl1'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Goodberry
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 128
       - 131
-    text: Potion of Goodberry
     type: text
     weight: 4
   - _id: HLqAdprrsEmjuioO
     _key: '!tables.results!zoLdpdkFQbmOIAkO.HLqAdprrsEmjuioO'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Grease
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 132
       - 135
-    text: Potion of Grease
     type: text
     weight: 4
   - _id: Kz1HKLyzkGjwLIop
     _key: '!tables.results!zoLdpdkFQbmOIAkO.Kz1HKLyzkGjwLIop'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Hide From Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 136
       - 142
-    text: Potion of Hide From Animals
     type: text
     weight: 7
   - _id: uzXs3pxWYA5nFKPp
     _key: '!tables.results!zoLdpdkFQbmOIAkO.uzXs3pxWYA5nFKPp'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Hide From Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 143
       - 150
-    text: Potion of Hide From Undead
     type: text
     weight: 8
   - _id: CH1F4d9xKGn9hjnu
     _key: '!tables.results!zoLdpdkFQbmOIAkO.CH1F4d9xKGn9hjnu'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Hold Portal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 151
       - 154
-    text: Potion of Hold Portal
     type: text
     weight: 4
   - _id: rhPeiIzOIZguhXdT
     _key: '!tables.results!zoLdpdkFQbmOIAkO.rhPeiIzOIZguhXdT'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Invigorate
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 155
       - 159
-    text: Potion of Invigorate
     type: text
     weight: 5
   - _id: YlAbqwGzUb2W0A1d
     _key: '!tables.results!zoLdpdkFQbmOIAkO.YlAbqwGzUb2W0A1d'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Keen Senses
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 160
       - 165
-    text: Potion of Keen Senses
     type: text
     weight: 6
   - _id: Geb61Edg9niXXW5n
     _key: '!tables.results!zoLdpdkFQbmOIAkO.Geb61Edg9niXXW5n'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Magic Stone
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 166
       - 169
-    text: Potion of Magic Stone
     type: text
     weight: 4
   - _id: yW6351YH3YZNSKaF
     _key: '!tables.results!zoLdpdkFQbmOIAkO.yW6351YH3YZNSKaF'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Remove Sickness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 170
       - 176
-    text: Potion of Remove Sickness
     type: text
     weight: 7
   - _id: Nfb3bixw27tABuDk
     _key: '!tables.results!zoLdpdkFQbmOIAkO.Nfb3bixw27tABuDk'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Sanctify Corpse
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 177
       - 181
-    text: Potion of Sanctify Corpse
     type: text
     weight: 5
   - _id: nx2CbapxBwDdFxEa
     _key: '!tables.results!zoLdpdkFQbmOIAkO.nx2CbapxBwDdFxEa'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Shillelagh
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 182
       - 185
-    text: Potion of Shillelagh
     type: text
     weight: 4
   - _id: s4gV1cfBkaOEBy7i
     _key: '!tables.results!zoLdpdkFQbmOIAkO.s4gV1cfBkaOEBy7i'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Touch of The Sea
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 186
       - 193
-    text: Potion of Touch of The Sea
     type: text
     weight: 8
   - _id: xSmkOkVNYE1LPZa9
     _key: '!tables.results!zoLdpdkFQbmOIAkO.xSmkOkVNYE1LPZa9'
+    _stats:
+      coreVersion: '13.346'
+    description: Potion of Vanish
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 194
       - 201
-    text: Potion of Vanish
     type: text
     weight: 8
 sort: 0

@@ -1,7 +1,7 @@
 _id: zIJtxIrGRyvg0sap
 _key: '!tables!zIJtxIrGRyvg0sap'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,317 +11,422 @@ replacement: true
 results:
   - _id: sP19GX92Lf7GyYrW
     _key: '!tables.results!zIJtxIrGRyvg0sap.sP19GX92Lf7GyYrW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Ant Haul
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 1
       - 4
-    text: Scroll of Ant Haul
     type: text
     weight: 4
   - _id: tNbTxuAlwszUpgEI
     _key: '!tables.results!zIJtxIrGRyvg0sap.tNbTxuAlwszUpgEI'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Aspect of the Falcon
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 5
       - 7
-    text: Scroll of Aspect of the Falcon
     type: text
     weight: 3
   - _id: pgE1pPZiZGig758c
     _key: '!tables.results!zIJtxIrGRyvg0sap.pgE1pPZiZGig758c'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Calm Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 8
       - 9
-    text: Scroll of Calm Animals
     type: text
     weight: 2
   - _id: dfq3wwYQA9J4VENk
     _key: '!tables.results!zIJtxIrGRyvg0sap.dfq3wwYQA9J4VENk'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Charm Animal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 10
       - 12
-    text: Scroll of Charm Animal
     type: text
     weight: 3
   - _id: wNfKa0sMCfRC3SJ7
     _key: '!tables.results!zIJtxIrGRyvg0sap.wNfKa0sMCfRC3SJ7'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Compel Hostility
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 13
       - 15
-    text: Scroll of Compel Hostility
     type: text
     weight: 3
   - _id: Bq6YZpor2WHmjGim
     _key: '!tables.results!zIJtxIrGRyvg0sap.Bq6YZpor2WHmjGim'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Deathwatch
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 16
       - 17
-    text: Scroll of Deathwatch
     type: text
     weight: 2
   - _id: 3GFJwgnaBPA6jXXz
     _key: '!tables.results!zIJtxIrGRyvg0sap.3GFJwgnaBPA6jXXz'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Animals Or Plants
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 18
       - 18
-    text: Scroll of Detect Animals Or Plants
     type: text
     weight: 1
   - _id: ZREKzUQ8R9MtO4hA
     _key: '!tables.results!zIJtxIrGRyvg0sap.ZREKzUQ8R9MtO4hA'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Detect Snares and Pits
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 19
       - 20
-    text: Scroll of Detect Snares and Pits
     type: text
     weight: 2
   - _id: GmDAysq9d379EU10
     _key: '!tables.results!zIJtxIrGRyvg0sap.GmDAysq9d379EU10'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Diagnose Disease
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 21
       - 23
-    text: Scroll of Diagnose Disease
     type: text
     weight: 3
   - _id: SEAnClM0YGxR0C9i
     _key: '!tables.results!zIJtxIrGRyvg0sap.SEAnClM0YGxR0C9i'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Endure Elements
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 24
       - 27
-    text: Scroll of Endure Elements
     type: text
     weight: 4
   - _id: SdhW89mJXgtmFB7W
     _key: '!tables.results!zIJtxIrGRyvg0sap.SdhW89mJXgtmFB7W'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Entropic Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 28
       - 30
-    text: Scroll of Entropic Shield
     type: text
     weight: 3
   - _id: 9sF8q1QNYsrWHzt3
     _key: '!tables.results!zIJtxIrGRyvg0sap.9sF8q1QNYsrWHzt3'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Faerie Fire
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 31
       - 33
-    text: Scroll of Faerie Fire
     type: text
     weight: 3
   - _id: WtPPWQt8X1yKcpi0
     _key: '!tables.results!zIJtxIrGRyvg0sap.WtPPWQt8X1yKcpi0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Feather Step
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 34
       - 36
-    text: Scroll of Feather Step
     type: text
     weight: 3
   - _id: HiYeJM7GNgC11crL
     _key: '!tables.results!zIJtxIrGRyvg0sap.HiYeJM7GNgC11crL'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Forbid Action
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 37
       - 39
-    text: Scroll of Forbid Action
     type: text
     weight: 3
   - _id: ViWV3Gq5Lvk93S0C
     _key: '!tables.results!zIJtxIrGRyvg0sap.ViWV3Gq5Lvk93S0C'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Frostbite
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 40
       - 42
-    text: Scroll of Frostbite
     type: text
     weight: 3
   - _id: jEMUn7HuxIxfP6Ze
     _key: '!tables.results!zIJtxIrGRyvg0sap.jEMUn7HuxIxfP6Ze'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Goodberry
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 43
       - 46
-    text: Scroll of Goodberry
     type: text
     weight: 4
   - _id: akyrYCfySZtvZI0Z
     _key: '!tables.results!zIJtxIrGRyvg0sap.akyrYCfySZtvZI0Z'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hide From Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 47
       - 47
-    text: Scroll of Hide From Animals
     type: text
     weight: 1
   - _id: VxmYzBBHMwDRJ4W4
     _key: '!tables.results!zIJtxIrGRyvg0sap.VxmYzBBHMwDRJ4W4'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hide From Undead
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 48
       - 49
-    text: Scroll of Hide From Undead
     type: text
     weight: 2
   - _id: a3kzgT90oe0HSAWW
     _key: '!tables.results!zIJtxIrGRyvg0sap.a3kzgT90oe0HSAWW'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Hydraulic Push
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 50
       - 52
-    text: Scroll of Hydraulic Push
     type: text
     weight: 3
   - _id: 6f3ZkzFzeN8vZfnI
     _key: '!tables.results!zIJtxIrGRyvg0sap.6f3ZkzFzeN8vZfnI'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Jump
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 53
       - 55
-    text: Scroll of Jump
     type: text
     weight: 3
   - _id: RblDDpaSf99dOJa4
     _key: '!tables.results!zIJtxIrGRyvg0sap.RblDDpaSf99dOJa4'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Keen Senses
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 56
       - 59
-    text: Scroll of Keen Senses
     type: text
     weight: 4
   - _id: fUVk5lsVqi351XCB
     _key: '!tables.results!zIJtxIrGRyvg0sap.fUVk5lsVqi351XCB'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Liberating Command
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 60
       - 62
-    text: Scroll of Liberating Command
     type: text
     weight: 3
   - _id: MAHW4NLZspPQ3vs1
     _key: '!tables.results!zIJtxIrGRyvg0sap.MAHW4NLZspPQ3vs1'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Longstrider
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 63
       - 65
-    text: Scroll of Longstrider
     type: text
     weight: 3
   - _id: iQSFwuhKbB1vDvX0
     _key: '!tables.results!zIJtxIrGRyvg0sap.iQSFwuhKbB1vDvX0'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Magic Stone
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 66
       - 68
-    text: Scroll of Magic Stone
     type: text
     weight: 3
   - _id: htKG1ThTJMLgTxjp
     _key: '!tables.results!zIJtxIrGRyvg0sap.htKG1ThTJMLgTxjp'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Pass Without Trace
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 69
       - 72
-    text: Scroll of Pass Without Trace
     type: text
     weight: 4
   - _id: ytGWs7VuYZHR4K87
     _key: '!tables.results!zIJtxIrGRyvg0sap.ytGWs7VuYZHR4K87'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Remove Sickness
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 73
       - 74
-    text: Scroll of Remove Sickness
     type: text
     weight: 2
   - _id: TxetC8oawBixOSds
     _key: '!tables.results!zIJtxIrGRyvg0sap.TxetC8oawBixOSds'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sanctify Corpse
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 75
       - 75
-    text: Scroll of Sanctify Corpse
     type: text
     weight: 1
   - _id: wBgscFJLYd3d8T0a
     _key: '!tables.results!zIJtxIrGRyvg0sap.wBgscFJLYd3d8T0a'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Shillelagh
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 76
       - 78
-    text: Scroll of Shillelagh
     type: text
     weight: 3
   - _id: 4uyvb1qpftWeC8Ld
     _key: '!tables.results!zIJtxIrGRyvg0sap.4uyvb1qpftWeC8Ld'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Speak With Animals
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 79
       - 81
-    text: Scroll of Speak With Animals
     type: text
     weight: 3
   - _id: 4AjgYB6U9EZyn15n
     _key: '!tables.results!zIJtxIrGRyvg0sap.4AjgYB6U9EZyn15n'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stone Fist
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 82
       - 85
-    text: Scroll of Stone Fist
     type: text
     weight: 4
   - _id: SxxcJ9NeNcE1Ji4j
     _key: '!tables.results!zIJtxIrGRyvg0sap.SxxcJ9NeNcE1Ji4j'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Stone Shield
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 86
       - 88
-    text: Scroll of Stone Shield
     type: text
     weight: 3
   - _id: B8lGfrYNP74er3jp
     _key: '!tables.results!zIJtxIrGRyvg0sap.B8lGfrYNP74er3jp'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Sun Metal
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 89
       - 91
-    text: Scroll of Sun Metal
     type: text
     weight: 3
   - _id: w2p6ZLW73HUremOe
     _key: '!tables.results!zIJtxIrGRyvg0sap.w2p6ZLW73HUremOe'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Touch of the Sea
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 92
       - 95
-    text: Scroll of Touch of the Sea
     type: text
     weight: 4
   - _id: usGXsczfNNFBY9og
     _key: '!tables.results!zIJtxIrGRyvg0sap.usGXsczfNNFBY9og'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Bless Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 96
       - 98
-    text: Scroll of Bless Water
     type: text
     weight: 3
   - _id: plkEUaZ76ZuSOWtT
     _key: '!tables.results!zIJtxIrGRyvg0sap.plkEUaZ76ZuSOWtT'
+    _stats:
+      coreVersion: '13.346'
+    description: Scroll of Curse Water
     img: icons/svg/d20-black.svg
+    name: ''
     range:
       - 99
       - 100
-    text: Scroll of Curse Water
     type: text
     weight: 2
 sort: 0

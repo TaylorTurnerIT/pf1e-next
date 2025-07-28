@@ -1,7 +1,7 @@
 _id: w3GqfgBGS0ccUFiR
 _key: '!tables!w3GqfgBGS0ccUFiR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d49
@@ -11,538 +11,637 @@ replacement: true
 results:
   - _id: tR58GIK2GL7bDLs9
     _key: '!tables.results!w3GqfgBGS0ccUFiR.tR58GIK2GL7bDLs9'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: EIBbk25EwcmJqoKC
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.EIBbk25EwcmJqoKC
     img: systems/pf1/icons/items/weapons/battle-aspergillum.png
+    name: Battle Aspergillum
     range:
       - 1
       - 1
-    text: Battle Aspergillum
-    type: pack
+    type: document
     weight: 1
   - _id: ofYLFSW0JZr2zjEs
     _key: '!tables.results!w3GqfgBGS0ccUFiR.ofYLFSW0JZr2zjEs'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: b5FfLdVhbcxQrNdU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.b5FfLdVhbcxQrNdU
     img: systems/pf1/icons/items/weapons/brass-knuckles.PNG
+    name: Brass Knuckles
     range:
       - 2
       - 2
-    text: Brass Knuckles
-    type: pack
+    type: document
     weight: 1
   - _id: 4avBCQiNMbj1ZCBh
     _key: '!tables.results!w3GqfgBGS0ccUFiR.4avBCQiNMbj1ZCBh'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: sSvnAbXKDOSrMvGc
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.sSvnAbXKDOSrMvGc
     img: systems/pf1/icons/items/weapons/cestus.png
+    name: Cestus
     range:
       - 3
       - 3
-    text: Cestus
-    type: pack
+    type: document
     weight: 1
   - _id: 8YryUCbLPL8BgumL
     _key: '!tables.results!w3GqfgBGS0ccUFiR.8YryUCbLPL8BgumL'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: fOSuWwRSZLTrROch
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
     img: systems/pf1/icons/items/weapons/dagger.PNG
+    name: Dagger
     range:
       - 4
       - 4
-    text: Dagger
-    type: pack
+    type: document
     weight: 1
   - _id: Ulj2r6IDtR6wYezB
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Ulj2r6IDtR6wYezB'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: IdkQOHJcRMq1Rm1r
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.IdkQOHJcRMq1Rm1r
     img: systems/pf1/icons/items/weapons/gauntlet.png
+    name: Gauntlet
     range:
       - 5
       - 5
-    text: Gauntlet
-    type: pack
+    type: document
     weight: 1
   - _id: oPZRNzRPxRVhWXub
     _key: '!tables.results!w3GqfgBGS0ccUFiR.oPZRNzRPxRVhWXub'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Yeli1JRCgnmVyhWT
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Yeli1JRCgnmVyhWT
     img: systems/pf1/icons/items/weapons/mace-light.png
+    name: Light Mace
     range:
       - 6
       - 6
-    text: Light Mace
-    type: pack
+    type: document
     weight: 1
   - _id: 7BHCWSCYowoUO36p
     _key: '!tables.results!w3GqfgBGS0ccUFiR.7BHCWSCYowoUO36p'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 05NnBuNnkMsaNoXf
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.05NnBuNnkMsaNoXf
     img: systems/pf1/icons/items/weapons/dagger-punching.PNG
+    name: Punching Dagger
     range:
       - 7
       - 7
-    text: Punching Dagger
-    type: pack
+    type: document
     weight: 1
   - _id: cpuSIX90svf3tF6p
     _key: '!tables.results!w3GqfgBGS0ccUFiR.cpuSIX90svf3tF6p'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: oAb9EXEzaLRGfYxL
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.oAb9EXEzaLRGfYxL
     img: systems/pf1/icons/items/weapons/sickle.png
+    name: Sickle
     range:
       - 8
       - 8
-    text: Sickle
-    type: pack
+    type: document
     weight: 1
   - _id: 4DyUaE3nlcQ9IAJi
     _key: '!tables.results!w3GqfgBGS0ccUFiR.4DyUaE3nlcQ9IAJi'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: RSvRoQyG8GpS8vhH
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.RSvRoQyG8GpS8vhH
     img: systems/pf1/icons/items/weapons/spiked-gauntlet.png
+    name: Spiked Gauntlet
     range:
       - 9
       - 9
-    text: Spiked Gauntlet
-    type: pack
+    type: document
     weight: 1
   - _id: oWLzqFlzGqPI0CyR
     _key: '!tables.results!w3GqfgBGS0ccUFiR.oWLzqFlzGqPI0CyR'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 7zvBqNNlc5i5EtFd
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.7zvBqNNlc5i5EtFd
     img: systems/pf1/icons/items/weapons/wooden-stake.png
+    name: Wooden Stake
     range:
       - 10
       - 10
-    text: Wooden Stake
-    type: pack
+    type: document
     weight: 1
   - _id: KYTRNhNEFjrWHwMV
     _key: '!tables.results!w3GqfgBGS0ccUFiR.KYTRNhNEFjrWHwMV'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: GbstglnVnDh9wzuA
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.GbstglnVnDh9wzuA
     img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
+    name: Butterfly Sword (2)
     range:
       - 11
       - 11
-    text: Butterfly Sword (2)
-    type: pack
+    type: document
     weight: 1
   - _id: re3Q0HoQFO1o5VCk
     _key: '!tables.results!w3GqfgBGS0ccUFiR.re3Q0HoQFO1o5VCk'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: igwRYyXsVoDgIPSi
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.igwRYyXsVoDgIPSi
     img: systems/pf1/icons/items/weapons/dogslicer.png
+    name: Dogslicer
     range:
       - 12
       - 12
-    text: Dogslicer
-    type: pack
+    type: document
     weight: 1
   - _id: Gao7iYo7LMkTTMdM
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Gao7iYo7LMkTTMdM'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: EC7p0d1z4wtFhThr
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.EC7p0d1z4wtFhThr
     img: systems/pf1/icons/items/weapons/sword-short.PNG
+    name: Gladius
     range:
       - 13
       - 13
-    text: Gladius
-    type: pack
+    type: document
     weight: 1
   - _id: bhadzA3dx0tDitPV
     _key: '!tables.results!w3GqfgBGS0ccUFiR.bhadzA3dx0tDitPV'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: F9GR4mUpehjkNdMj
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
     img: systems/pf1/icons/items/weapons/handaxe.png
+    name: Handaxe
     range:
       - 14
       - 14
-    text: Handaxe
-    type: pack
+    type: document
     weight: 1
   - _id: REqkI1mtbCQfln5t
     _key: '!tables.results!w3GqfgBGS0ccUFiR.REqkI1mtbCQfln5t'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 2fmoFtdX5zsAyAwo
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.2fmoFtdX5zsAyAwo
     img: systems/pf1/icons/items/weapons/boar-spear.png
+    name: Iron Brush
     range:
       - 15
       - 15
-    text: Iron Brush
-    type: pack
+    type: document
     weight: 1
   - _id: BcSSD0y2wI9q5jzl
     _key: '!tables.results!w3GqfgBGS0ccUFiR.BcSSD0y2wI9q5jzl'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: LHIAhoMnq1tv9axA
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.LHIAhoMnq1tv9axA
     img: icons/weapons/staves/staff-simple-gold.webp
+    name: Jutte
     range:
       - 16
       - 16
-    text: Jutte
-    type: pack
+    type: document
     weight: 1
   - _id: TTT8xSY5WGOkUWTa
     _key: '!tables.results!w3GqfgBGS0ccUFiR.TTT8xSY5WGOkUWTa'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: saoOrjayCdgPmTqk
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.saoOrjayCdgPmTqk
     img: icons/weapons/thrown/dagger-ringed-guard.webp
+    name: Kerambit
     range:
       - 17
       - 17
-    text: Kerambit
-    type: pack
+    type: document
     weight: 1
   - _id: 31pNpdf03BLHqmlq
     _key: '!tables.results!w3GqfgBGS0ccUFiR.31pNpdf03BLHqmlq'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Uw42p33QKEUhlSMi
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Uw42p33QKEUhlSMi
     img: systems/pf1/icons/items/weapons/kukri.PNG
+    name: Kukri
     range:
       - 18
       - 18
-    text: Kukri
-    type: pack
+    type: document
     weight: 1
   - _id: oI7LEdYb67u3N7tF
     _key: '!tables.results!w3GqfgBGS0ccUFiR.oI7LEdYb67u3N7tF'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Dwk80eD0rB93lPnN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Dwk80eD0rB93lPnN
     img: systems/pf1/icons/items/weapons/hammer-light.PNG
+    name: Light Hammer
     range:
       - 19
       - 19
-    text: Light Hammer
-    type: pack
+    type: document
     weight: 1
   - _id: 2RpKYTaaVoY007z2
     _key: '!tables.results!w3GqfgBGS0ccUFiR.2RpKYTaaVoY007z2'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: dSvOrS64ClyN9isO
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.dSvOrS64ClyN9isO
     img: systems/pf1/icons/items/weapons/pick-light.PNG
+    name: Light Pick
     range:
       - 20
       - 20
-    text: Light Pick
-    type: pack
+    type: document
     weight: 1
   - _id: 8agAgMmBXWjXQ03X
     _key: '!tables.results!w3GqfgBGS0ccUFiR.8agAgMmBXWjXQ03X'
+    _stats:
+      coreVersion: '13.346'
+    description: Light Shield
+    name: ''
     range:
       - 21
       - 21
-    text: Light Shield
     type: text
     weight: 1
   - _id: YTKnlooIjnDFCfz4
     _key: '!tables.results!w3GqfgBGS0ccUFiR.YTKnlooIjnDFCfz4'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: chRnSkihSh4stCRq
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.chRnSkihSh4stCRq
     img: icons/weapons/thrown/dagger-simple.webp
+    name: Lungchuan Tamo
     range:
       - 22
       - 22
-    text: Lungchuan Tamo
-    type: pack
+    type: document
     weight: 1
   - _id: kBBvLrC99KAwqMh2
     _key: '!tables.results!w3GqfgBGS0ccUFiR.kBBvLrC99KAwqMh2'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: mkwz0g7RwRwWkFkN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.mkwz0g7RwRwWkFkN
     img: systems/pf1/icons/items/weapons/sap.png
+    name: Sap
     range:
       - 23
       - 23
-    text: Sap
-    type: pack
+    type: document
     weight: 1
   - _id: Xl0yMTVNVUZZmz57
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Xl0yMTVNVUZZmz57'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: YLHECG6xMoqBUpmN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.YLHECG6xMoqBUpmN
     img: systems/pf1/icons/items/weapons/gandasa.png
+    name: Shang Gou
     range:
       - 24
       - 24
-    text: Shang Gou
-    type: pack
+    type: document
     weight: 1
   - _id: nhSDYmFUIXmuQucG
     _key: '!tables.results!w3GqfgBGS0ccUFiR.nhSDYmFUIXmuQucG'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 05rD6YP5sVSrKY28
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.05rD6YP5sVSrKY28
     img: systems/pf1/icons/items/weapons/sword-short.PNG
+    name: Shortsword
     range:
       - 25
       - 25
-    text: Shortsword
-    type: pack
+    type: document
     weight: 1
   - _id: SAT9cd7FCoNpjFuf
     _key: '!tables.results!w3GqfgBGS0ccUFiR.SAT9cd7FCoNpjFuf'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: aZ4tLZL0LIZAHnQ1
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.aZ4tLZL0LIZAHnQ1
     img: systems/pf1/icons/items/weapons/spiked-armor.png
+    name: Spiked Armor
     range:
       - 26
       - 26
-    text: Spiked Armor
-    type: pack
+    type: document
     weight: 1
   - _id: CVfHzM1MdMlOqT42
     _key: '!tables.results!w3GqfgBGS0ccUFiR.CVfHzM1MdMlOqT42'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: hIKoJ07Ykvh9IWQU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.hIKoJ07Ykvh9IWQU
     img: systems/pf1/icons/items/weapons/shield-spikes.PNG
+    name: Spiked Light Shield
     range:
       - 27
       - 27
-    text: Spiked Light Shield
-    type: pack
+    type: document
     weight: 1
   - _id: rrmoYLPMKl7oSans
     _key: '!tables.results!w3GqfgBGS0ccUFiR.rrmoYLPMKl7oSans'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: tjuTlbdI85ClQhf6
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.tjuTlbdI85ClQhf6
     img: systems/pf1/icons/items/weapons/starknife.png
+    name: Starknife
     range:
       - 28
       - 28
-    text: Starknife
-    type: pack
+    type: document
     weight: 1
   - _id: CNHMQlUmPvR8wOFL
     _key: '!tables.results!w3GqfgBGS0ccUFiR.CNHMQlUmPvR8wOFL'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: gAs85NM90mIR4O4Z
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.gAs85NM90mIR4O4Z
     img: systems/pf1/icons/items/weapons/axe-throwing.png
+    name: Throwing Axe
     range:
       - 29
       - 29
-    text: Throwing Axe
-    type: pack
+    type: document
     weight: 1
   - _id: ZQWUBMcv7fBp0n6P
     _key: '!tables.results!w3GqfgBGS0ccUFiR.ZQWUBMcv7fBp0n6P'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: bfIz1vVKGX9p8MHT
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.bfIz1vVKGX9p8MHT
     img: icons/weapons/staves/staff-simple.webp
+    name: Tonfa
     range:
       - 30
       - 30
-    text: Tonfa
-    type: pack
+    type: document
     weight: 1
   - _id: 2pvL91kQbcmsO7Cs
     _key: '!tables.results!w3GqfgBGS0ccUFiR.2pvL91kQbcmsO7Cs'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Y4zuC6CQxCFXcojX
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Y4zuC6CQxCFXcojX
     img: icons/weapons/thrown/dart-feathered.webp
+    name: Wushu Dart
     range:
       - 31
       - 31
-    text: Wushu Dart
-    type: pack
+    type: document
     weight: 1
   - _id: wWifhXMzS33lqNA9
     _key: '!tables.results!w3GqfgBGS0ccUFiR.wWifhXMzS33lqNA9'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: CU9dMfuV00LkB3Zo
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.CU9dMfuV00LkB3Zo
     img: systems/pf1/icons/items/weapons/aklys.png
+    name: Aklys
     range:
       - 32
       - 32
-    text: Aklys
-    type: pack
+    type: document
     weight: 1
   - _id: BwplroGbiVSv2Fm9
     _key: '!tables.results!w3GqfgBGS0ccUFiR.BwplroGbiVSv2Fm9'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: DGp5B70pcMEfcnqx
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.DGp5B70pcMEfcnqx
     img: systems/pf1/icons/items/weapons/blowgun.PNG
+    name: Dan Bong
     range:
       - 33
       - 33
-    text: Dan Bong
-    type: pack
+    type: document
     weight: 1
   - _id: HPLf7N7OPELsZxnR
     _key: '!tables.results!w3GqfgBGS0ccUFiR.HPLf7N7OPELsZxnR'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: aBSCa5u1Xa3GIRCU
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.aBSCa5u1Xa3GIRCU
     img: icons/weapons/fist/fist-knuckles-spiked-blue.webp
+    name: Emei Piercer
     range:
       - 34
       - 34
-    text: Emei Piercer
-    type: pack
+    type: document
     weight: 1
   - _id: rEEDZPMJAla8Zoob
     _key: '!tables.results!w3GqfgBGS0ccUFiR.rEEDZPMJAla8Zoob'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: WKeBSFyzkZeAl3B9
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.WKeBSFyzkZeAl3B9
     img: icons/weapons/fist/glove-spiked.webp
+    name: Fighting Fan
     range:
       - 35
       - 35
-    text: Fighting Fan
-    type: pack
+    type: document
     weight: 1
   - _id: cpBV2ZkkuLaxHqen
     _key: '!tables.results!w3GqfgBGS0ccUFiR.cpBV2ZkkuLaxHqen'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: ik99jFlELGHbSryg
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.ik99jFlELGHbSryg
     img: systems/pf1/icons/items/weapons/kama.png
+    name: Kama
     range:
       - 36
       - 36
-    text: Kama
-    type: pack
+    type: document
     weight: 1
   - _id: dApORZIduUiZawdt
     _key: '!tables.results!w3GqfgBGS0ccUFiR.dApORZIduUiZawdt'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: abv8SSqPMJW1jrIM
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.abv8SSqPMJW1jrIM
     img: systems/pf1/icons/items/weapons/axe-knuckle.PNG
+    name: Knuckle Axe
     range:
       - 37
       - 37
-    text: Knuckle Axe
-    type: pack
+    type: document
     weight: 1
   - _id: FAHA7VVFeCuquo54
     _key: '!tables.results!w3GqfgBGS0ccUFiR.FAHA7VVFeCuquo54'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: OykQBPCefkZToR7s
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.OykQBPCefkZToR7s
     img: systems/pf1/icons/items/armor/madu.png
+    name: Madu (Leather)
     range:
       - 38
       - 38
-    text: Madu (Leather)
-    type: pack
+    type: document
     weight: 1
   - _id: fmCLOiapDYTiBtnk
     _key: '!tables.results!w3GqfgBGS0ccUFiR.fmCLOiapDYTiBtnk'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Uo2NObe1FcoXsm3h
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Uo2NObe1FcoXsm3h
     img: systems/pf1/icons/items/armor/madu.png
+    name: Madu (Steel)
     range:
       - 39
       - 39
-    text: Madu (Steel)
-    type: pack
+    type: document
     weight: 1
   - _id: qHlXgwKEekC4jqnh
     _key: '!tables.results!w3GqfgBGS0ccUFiR.qHlXgwKEekC4jqnh'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Kn9rGMb1KReqJhc1
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Kn9rGMb1KReqJhc1
     img: systems/pf1/icons/items/weapons/nunchaku.png
+    name: Nunchaku
     range:
       - 40
       - 40
-    text: Nunchaku
-    type: pack
+    type: document
     weight: 1
   - _id: 81ziAFPrt3Q6E0sG
     _key: '!tables.results!w3GqfgBGS0ccUFiR.81ziAFPrt3Q6E0sG'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: hBB8NF2FxK4WRIAS
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.hBB8NF2FxK4WRIAS
     img: icons/weapons/fist/punch-dagger-flared-brown.webp
+    name: Pata
     range:
       - 41
       - 41
-    text: Pata
-    type: pack
+    type: document
     weight: 1
   - _id: sr56wcWWg7XBFx02
     _key: '!tables.results!w3GqfgBGS0ccUFiR.sr56wcWWg7XBFx02'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: JIB2GKFRf0FLPUCN
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.JIB2GKFRf0FLPUCN
     img: systems/pf1/icons/items/weapons/quadrens.png
+    name: Quadrens
     range:
       - 42
       - 42
-    text: Quadrens
-    type: pack
+    type: document
     weight: 1
   - _id: Kws5peXQvCC3V1As
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Kws5peXQvCC3V1As'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 2aof2pUTrlWL3F5d
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.2aof2pUTrlWL3F5d
     img: systems/pf1/icons/items/weapons/sai.png
+    name: Sai
     range:
       - 43
       - 43
-    text: Sai
-    type: pack
+    type: document
     weight: 1
   - _id: uR8azBCBcG5OcJes
     _key: '!tables.results!w3GqfgBGS0ccUFiR.uR8azBCBcG5OcJes'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 7mqv5v3G0yN4tsi4
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.7mqv5v3G0yN4tsi4
     img: systems/pf1/icons/items/weapons/scorpion-whip.png
+    name: Scorpion Whip
     range:
       - 44
       - 44
-    text: Scorpion Whip
-    type: pack
+    type: document
     weight: 1
   - _id: 7MXs95WnyR9ltuns
     _key: '!tables.results!w3GqfgBGS0ccUFiR.7MXs95WnyR9ltuns'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: L4KYkvLrUYAQJcdl
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.L4KYkvLrUYAQJcdl
     img: systems/pf1/icons/items/weapons/siangham.PNG
+    name: Siangham
     range:
       - 45
       - 45
-    text: Siangham
-    type: pack
+    type: document
     weight: 1
   - _id: LXLLKewL0yj2Z1UL
     _key: '!tables.results!w3GqfgBGS0ccUFiR.LXLLKewL0yj2Z1UL'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: P3gUxPKX72ZnojXx
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.P3gUxPKX72ZnojXx
     img: systems/pf1/icons/items/weapons/sica.png
+    name: Sica
     range:
       - 46
       - 46
-    text: Sica
-    type: pack
+    type: document
     weight: 1
   - _id: Y1As1T2IkobAXg1S
     _key: '!tables.results!w3GqfgBGS0ccUFiR.Y1As1T2IkobAXg1S'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: 3CB7btXEdhNgCWGn
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.3CB7btXEdhNgCWGn
     img: systems/pf1/icons/items/weapons/dagger-swordbreaker.PNG
+    name: Swordbreaker Dagger
     range:
       - 47
       - 47
-    text: Swordbreaker Dagger
-    type: pack
+    type: document
     weight: 1
   - _id: rePhmIlD8FovonfV
     _key: '!tables.results!w3GqfgBGS0ccUFiR.rePhmIlD8FovonfV'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: kRFQLnjgl2cTlTrc
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.kRFQLnjgl2cTlTrc
     img: icons/weapons/fist/fist-katar-triple-engraved.webp
+    name: Tekko-Kagi
     range:
       - 48
       - 48
-    text: Tekko-Kagi
-    type: pack
+    type: document
     weight: 1
   - _id: TzCepjfUTxeB8Pi6
     _key: '!tables.results!w3GqfgBGS0ccUFiR.TzCepjfUTxeB8Pi6'
-    documentCollection: pf1.weapons-and-ammo
-    documentId: Kzhe4nUgCkHTFuyf
+    _stats:
+      coreVersion: '13.346'
+    description: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Kzhe4nUgCkHTFuyf
     img: icons/weapons/swords/sword-katana.webp
+    name: Wakizashi
     range:
       - 49
       - 49
-    text: Wakizashi
-    type: pack
+    type: document
     weight: 1
 sort: 0

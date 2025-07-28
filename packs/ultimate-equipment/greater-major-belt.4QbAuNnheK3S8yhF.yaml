@@ -1,7 +1,7 @@
 _id: 4QbAuNnheK3S8yhF
 _key: '!tables!4QbAuNnheK3S8yhF'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,42 +11,57 @@ replacement: true
 results:
   - _id: Tef1qrD2RNxrDc0o
     _key: '!tables.results!4QbAuNnheK3S8yhF.Tef1qrD2RNxrDc0o'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Stoneskin
+    name: ''
     range:
       - 1
       - 25
-    text: Belt of Stoneskin
     type: text
     weight: 25
   - _id: hp9dsxkZoqQ2WoyC
     _key: '!tables.results!4QbAuNnheK3S8yhF.hp9dsxkZoqQ2WoyC'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Physical Perfection +4
+    name: ''
     range:
       - 26
       - 55
-    text: Belt of Physical Perfection +4
     type: text
     weight: 30
   - _id: Bo2rGL3bTFCZKck3
     _key: '!tables.results!4QbAuNnheK3S8yhF.Bo2rGL3bTFCZKck3'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Physical Might +6
+    name: ''
     range:
       - 56
       - 75
-    text: Belt of Physical Might +6
     type: text
     weight: 20
   - _id: c8DuQpEZAU7Bf7Fb
     _key: '!tables.results!4QbAuNnheK3S8yhF.c8DuQpEZAU7Bf7Fb'
+    _stats:
+      coreVersion: '13.346'
+    description: Shadowform Belt
+    name: ''
     range:
       - 76
       - 90
-    text: Shadowform Belt
     type: text
     weight: 15
   - _id: SfmML2CkrBHcNAjc
     _key: '!tables.results!4QbAuNnheK3S8yhF.SfmML2CkrBHcNAjc'
+    _stats:
+      coreVersion: '13.346'
+    description: Belt of Physical Perfection +6
+    name: ''
     range:
       - 91
       - 100
-    text: Belt of Physical Perfection +6
     type: text
     weight: 10
 sort: 0

@@ -1,7 +1,7 @@
 _id: ugUepReDkcqrlpI8
 _key: '!tables!ugUepReDkcqrlpI8'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 description: ''
 displayRoll: true
 formula: 1d100
@@ -11,26 +11,35 @@ replacement: true
 results:
   - _id: 0YTKDoExCTF7TuQO
     _key: '!tables.results!ugUepReDkcqrlpI8.0YTKDoExCTF7TuQO'
+    _stats:
+      coreVersion: '13.346'
+    description: Shoes of the Firewalker
+    name: ''
     range:
       - 1
       - 38
-    text: Shoes of the Firewalker
     type: text
     weight: 38
   - _id: kV9u9Zf6SEUq3AUN
     _key: '!tables.results!ugUepReDkcqrlpI8.kV9u9Zf6SEUq3AUN'
+    _stats:
+      coreVersion: '13.346'
+    description: Dryad Sandals
+    name: ''
     range:
       - 39
       - 72
-    text: Dryad Sandals
     type: text
     weight: 34
   - _id: iMaljBZPEfotraRV
     _key: '!tables.results!ugUepReDkcqrlpI8.iMaljBZPEfotraRV'
+    _stats:
+      coreVersion: '13.346'
+    description: Horseshoes of the Mist
+    name: ''
     range:
       - 73
       - 100
-    text: Horseshoes of the Mist
     type: text
     weight: 28
 sort: 0
