@@ -1,14 +1,14 @@
 _id: c70OjHyAAlq4eUGI
 _key: '!actors!c70OjHyAAlq4eUGI'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/skills/melee/shield-block-bash-yellow.webp
 items:
   - _id: rfa7VBu7rvMxoBbp
     _key: '!actors.items!c70OjHyAAlq4eUGI.rfa7VBu7rvMxoBbp'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -76,7 +76,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.WtrJ9GzvaIipQIbo'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.w3wjj6s3N69BsMc3
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         links:
@@ -105,23 +105,23 @@ items:
         spells: divine
         type: prepared
       classSkills:
-        art: true
-        clm: true
-        crf: true
-        han: true
-        hea: true
-        int: true
-        kdu: true
-        kge: true
-        kna: true
-        lor: true
-        per: true
-        pro: true
-        rid: true
-        spl: true
-        ste: true
-        sur: true
-        swm: true
+        - art
+        - clm
+        - crf
+        - han
+        - hea
+        - int
+        - kdu
+        - kge
+        - kna
+        - lor
+        - per
+        - pro
+        - rid
+        - spl
+        - ste
+        - sur
+        - swm
       description:
         value: >-
           <p>For those who relish the thrill of the hunt, there are only
@@ -189,10 +189,13 @@ items:
           value: high
         ref:
           value: high
+        will:
+          value: low
       skillsPerLevel: 6
       sources:
         - id: PZO1110
           pages: 64-67
+      subType: base
       tag: ranger
       wealth: 5d6 * 10
       weaponProf:
@@ -203,7 +206,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.Cb29tfY0Ac29loI0'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/blood_13.jpg
     name: Favored Enemy (Animals +2)
     system:
@@ -272,7 +275,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.FXKTIOFxhplU4YQZ'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/beast_01.jpg
     name: Track
     system:
@@ -307,7 +310,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.8f8nFAmTlHDOQ9fh'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/green_13.jpg
     name: Wild Empathy
     system:
@@ -348,7 +351,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.4lqUqpQs3hzepv28'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/double-slice.jpg
     name: Combat Style Feat
     system:
@@ -406,7 +409,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.P50oTd8UH66AvuHD'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.U2YBSx1s8cT8iDq1
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/green_18.jpg
     name: Favored Terrain (Forest)
     system:
@@ -540,7 +543,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.GnOpm40SWT0CULqU'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/athletic.jpg
     name: Endurance
     system:
@@ -572,7 +575,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.pArjESwJZPnsG80o'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.ehqx8txNRGMaNOPt
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
@@ -604,7 +607,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.CuOazwfXj8nSMSal'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/skills/melee/weapons-crossed-swords-yellow.webp
     name: Two-Weapon Combat
     system:
@@ -643,7 +646,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.mpaldKBQamjvjs5b'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/two-weapon-fighting.jpg
     name: Two-Weapon Fighting
     system:
@@ -675,7 +678,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.TbXud31s1Aj3X51C'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.qYv70Ch9RQfi1LQQ
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/improved-shield-bash.jpg
     name: Improved Shield Bash
     system:
@@ -700,7 +703,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.RV9DxrPhxC9c9Zfg'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/quick-draw.jpg
     name: Quick Draw
     system:
@@ -729,7 +732,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.nCW8bq4d5wiZyGTJ'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/weapon-focus.jpg
     name: Weapon Focus (Handaxe)
     system:
@@ -755,7 +758,7 @@ items:
   - _id: npX0vIJf6QDAMmKg
     _key: '!actors.items!c70OjHyAAlq4eUGI.npX0vIJf6QDAMmKg'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Bull's Strength
     system:
@@ -818,7 +821,7 @@ items:
   - _id: ulNAIdfxOD0OTRF0
     _key: '!actors.items!c70OjHyAAlq4eUGI.ulNAIdfxOD0OTRF0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -889,7 +892,7 @@ items:
   - _id: 9U5Pzifs2lRldzBg
     _key: '!actors.items!c70OjHyAAlq4eUGI.9U5Pzifs2lRldzBg'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Hide from Animals
     system:
@@ -957,7 +960,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.K5KpXkzZnZ8I9sNT'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Masterwork Studded Leather Armor
     system:
@@ -996,7 +999,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.9UXIV703QJ7fwA9C'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.vqF4kshibBDN624D
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     name: Masterwork Heavy Crossbow
     system:
@@ -1068,7 +1071,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.YbzEaDiXWTCHs6EK'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Crossbow Bolt
     system:
@@ -1102,7 +1105,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.JcCUyz3AiXTlRCv7'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/handaxe.png
     name: Masterwork Handaxe
     system:
@@ -1168,7 +1171,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.oB7kiRyssSQlFlmk'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Masterwork Light Wooden Shield
     system:
@@ -1224,7 +1227,7 @@ items:
   - _id: TqE51y3eOTHy1HGF
     _key: '!actors.items!c70OjHyAAlq4eUGI.TqE51y3eOTHy1HGF'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     name: Heavy Crossbow
     system:
@@ -1271,7 +1274,7 @@ items:
   - _id: gKzHOuvCdu2s1jb8
     _key: '!actors.items!c70OjHyAAlq4eUGI.gKzHOuvCdu2s1jb8'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/handaxe.png
     name: Handaxe
     system:
@@ -1324,7 +1327,7 @@ items:
   - _id: GUt4Fm4TeoiTSLAi
     _key: '!actors.items!c70OjHyAAlq4eUGI.GUt4Fm4TeoiTSLAi'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/human.jpg
     name: Skilled
     system:
@@ -1347,7 +1350,7 @@ items:
   - _id: 7MU08fodOVmjW1uQ
     _key: '!actors.items!c70OjHyAAlq4eUGI.7MU08fodOVmjW1uQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/human.jpg
     name: Bonus Feat
     system:
@@ -1367,7 +1370,7 @@ items:
   - _id: OT7Wr1w1T8Zkux2M
     _key: '!actors.items!c70OjHyAAlq4eUGI.OT7Wr1w1T8Zkux2M'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/skills/melee/shield-block-bash-yellow.webp
     name: Shield Bash
     system:

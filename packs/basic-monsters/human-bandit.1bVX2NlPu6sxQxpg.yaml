@@ -1,14 +1,14 @@
 _id: 1bVX2NlPu6sxQxpg
 _key: '!actors!1bVX2NlPu6sxQxpg'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/club.PNG
 items:
   - _id: 5tYN4ah1BBghlXJs
     _key: '!actors.items!1bVX2NlPu6sxQxpg.5tYN4ah1BBghlXJs'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -84,7 +84,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.FqNrXqpzNsMghiqZ'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -96,15 +96,15 @@ items:
         - twr
       bab: high
       classSkills:
-        art: true
-        clm: true
-        crf: true
-        han: true
-        int: true
-        lor: true
-        pro: true
-        rid: true
-        swm: true
+        - art
+        - clm
+        - crf
+        - han
+        - int
+        - lor
+        - pro
+        - rid
+        - swm
       description:
         value: >-
           <h2>Class Skills</h2><p>The warrior’s class skills (and the key
@@ -120,6 +120,10 @@ items:
       savingThrows:
         fort:
           value: high
+        ref:
+          value: low
+        will:
+          value: low
       skillsPerLevel: 2
       sources:
         - id: PZO1110
@@ -134,7 +138,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.dTfZms34p8323Ys6'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/dodge.jpg
     name: Dodge
     system:
@@ -161,7 +165,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.tgtlRgVV2bkVr6Pq'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8rsFtye3PwM6CKli
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/point-blank-shot.jpg
     name: Point-Blank Shot
     system:
@@ -188,7 +192,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.0HgWxq0YtliMuJ8M'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Studded Leather Armor
     system:
@@ -226,7 +230,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.WqLcMDB5mZmROBpc'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.gsE0PAOmCwivue5A
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/buckler.PNG
     name: Buckler
     system:
@@ -267,7 +271,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.336nhRjQZSskjZWJ'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/arrow.PNG
     name: Arrow
     system:
@@ -299,7 +303,7 @@ items:
   - _id: XzIywZCzmIa2p2Mk
     _key: '!actors.items!1bVX2NlPu6sxQxpg.XzIywZCzmIa2p2Mk'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/light_07.jpg
     name: Boon
     system:
@@ -319,7 +323,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.lZIs74ZipXZQeEJT'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.LA6TC5679iOXDNwq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Rapier
     system:
@@ -385,7 +389,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.TFaG9YC4Vi260iWX'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.mkwz0g7RwRwWkFkN
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/sap.png
     name: Sap
     system:
@@ -449,7 +453,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.u0Fc1HrtfWVLxGxH'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.msTiRxZVnecbPCA8
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Composite Longbow (+1 Str)
     system:
@@ -534,7 +538,7 @@ items:
   - _id: dTXjvGjF8Z7jSbQd
     _key: '!actors.items!1bVX2NlPu6sxQxpg.dTXjvGjF8Z7jSbQd'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Rapier
     system:
@@ -572,7 +576,7 @@ items:
   - _id: 0GX0zPSk3BC97U8z
     _key: '!actors.items!1bVX2NlPu6sxQxpg.0GX0zPSk3BC97U8z'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/sap.png
     name: Sap
     system:
@@ -611,7 +615,7 @@ items:
   - _id: RB2Fd6DGkB9J4jb1
     _key: '!actors.items!1bVX2NlPu6sxQxpg.RB2Fd6DGkB9J4jb1'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Composite Longbow
     system:
@@ -661,7 +665,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.6a6IgswLzVIOCaAJ'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.4W6kOYg7pgIHhnrg
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/environment/creatures/horse-brown.webp
     name: Horse, light (combat trained)
     system:

@@ -1,14 +1,14 @@
 _id: AQQnEgudQaoQsLF6
 _key: '!actors!AQQnEgudQaoQsLF6'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
 items:
   - _id: xWp4XwrxIygzAicz
     _key: '!actors.items!AQQnEgudQaoQsLF6.xWp4XwrxIygzAicz'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/gnome.png
     name: Gnome
     system:
@@ -128,7 +128,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.frfPW5cJdWdHHhXF'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         links:
@@ -143,6 +143,7 @@ items:
     img: systems/pf1/icons/spells/beam-magenta-3.jpg
     name: Wizard
     system:
+      bab: low
       casting:
         ability: int
         cantrips: true
@@ -151,24 +152,24 @@ items:
         spells: arcane
         type: prepared
       classSkills:
-        apr: true
-        art: true
-        crf: true
-        fly: true
-        kar: true
-        kdu: true
-        ken: true
-        kge: true
-        khi: true
-        klo: true
-        kna: true
-        kno: true
-        kpl: true
-        kre: true
-        lin: true
-        lor: true
-        pro: true
-        spl: true
+        - apr
+        - art
+        - crf
+        - fly
+        - kar
+        - kdu
+        - ken
+        - kge
+        - khi
+        - klo
+        - kna
+        - kno
+        - kpl
+        - kre
+        - lin
+        - lor
+        - pro
+        - spl
       description:
         value: >-
           <p>Beyond the veil of the mundane hide the secrets of absolute power.
@@ -213,14 +214,18 @@ items:
             uuid: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
           - level: 5
             uuid: Compendium.pf1.class-abilities.Item.2h3lI574tmVjOalQ
-        supplements: []
       savingThrows:
+        fort:
+          value: low
+        ref:
+          value: low
         will:
           value: high
       skillsPerLevel: 2
       sources:
         - id: PZO1110
           pages: 77-83
+      subType: base
       tag: wizard
       wealth: 2d6 * 10
       weaponProf:
@@ -234,7 +239,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.lo6jrqwYWA1Dd0he'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/ore-green.jpg
     name: Arcane Bond (Amulet)
     system:
@@ -307,7 +312,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.JezeC2NnrhasIH0v'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/book-folder.jpg
     name: Arcane School
     system:
@@ -353,7 +358,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.TfUKEI8SVQFqKPYu'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/note-scroll.jpg
     name: Scribe Scroll
     system:
@@ -386,7 +391,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.V4M96Hx82E0I6olp'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
     name: Cantrips
     system:
@@ -425,7 +430,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.pfB0ooUyR6hDYRTu'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/sundries/books/book-stack.webp
     name: Spellbooks (WIZ)
     system:
@@ -464,7 +469,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.vx2GaC8TgVOmPCwF'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
@@ -491,7 +496,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.joEbesPWsADOG2wV'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.onurpjwtdogsedsg
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
@@ -519,7 +524,7 @@ items:
   - _id: KEdfzBfGn4jOjJgj
     _key: '!actors.items!AQQnEgudQaoQsLF6.KEdfzBfGn4jOjJgj'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -590,7 +595,7 @@ items:
   - _id: QDld5OMO1r7IsbYh
     _key: '!actors.items!AQQnEgudQaoQsLF6.QDld5OMO1r7IsbYh'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Disguise Self
     system:
@@ -656,7 +661,7 @@ items:
   - _id: f9HTVJ9bJrVOQflb
     _key: '!actors.items!AQQnEgudQaoQsLF6.f9HTVJ9bJrVOQflb'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Expeditious Retreat
     system:
@@ -717,7 +722,7 @@ items:
   - _id: IQeNeiUkGVGl0ikw
     _key: '!actors.items!AQQnEgudQaoQsLF6.IQeNeiUkGVGl0ikw'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Invisibility
     system:
@@ -807,7 +812,7 @@ items:
   - _id: 3zJrB8O1zF4ldACN
     _key: '!actors.items!AQQnEgudQaoQsLF6.3zJrB8O1zF4ldACN'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Obscuring Mist
     system:
@@ -877,7 +882,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.iPQTcs8SVr80IHKR'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -990,7 +995,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.VcurhT0ChuJAIMDq'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.akgicrcsuznrhvkk
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/commodities/stone/stone-chunk-teal.webp
     name: Thunderstone
     system:
@@ -1081,7 +1086,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.yqnmKEYj3zjFVAKO'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1175,7 +1180,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.UHTUcn8zcyLvfzKq'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -1248,7 +1253,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.ubUUwGCkAmuoyjOH'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Masterwork Crossbow Bolt
     system:
@@ -1283,7 +1288,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.rApnpZzjsAv83wj5'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
     name: Smokestick
     system:
@@ -1349,7 +1354,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.J8aLiEIrvj9MJS8N'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/dodge.jpg
     name: Dodge
     system:
@@ -1376,7 +1381,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.W0AJP3cQ1NXV0WD6'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.DtpcqOC89tTG3QkO
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/spells/light-blue-1.jpg
     name: Enchantment School
     system:
@@ -1417,7 +1422,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.Br13CCr3US2vUB9K'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/light_07.jpg
     name: Enchanting Smile
     system:
@@ -1461,7 +1466,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.XfTVGJX7y5YfmYFx'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/ice_16.jpg
     name: Dazing Touch (WIZ)
     system:
@@ -1509,7 +1514,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.s08FVYEyNAxNoFiV'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.tjog6bufg5b08lvq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/skills/social/diplomacy-handshake.webp
     name: Charm Person
     system:
@@ -1587,7 +1592,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.GDwx8anm6R7uZUFv'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.qcjskol4ac3eemhy
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Color Spray
     system:
@@ -1658,7 +1663,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.mvTH8dfKt1v7nlQt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/control/silhouette-fall-slip-prone.webp
     name: Grease
     system:
@@ -1740,7 +1745,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.u6Jin6LoLCKUo2Ne'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.3plb67e51webutdz
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/control/sleep-bubble-purple.webp
     name: Sleep
     system:
@@ -1817,7 +1822,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.eqrvxWhHw2szaoLm'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -1885,7 +1890,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.olKGN6UwKscAYBbt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Ghost Sound
     system:
@@ -1961,7 +1966,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.p8lm7khq3ynyif21
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/unholy/strike-hand-glow-pink.webp
     name: Mage Hand
     system:
@@ -2020,7 +2025,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.pkIQxJG5UvQXnTvZ'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ct9fhh8uawn8e4md
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/creatures/birds/corvid-call-sound-blue.webp
     name: Speak with Animals
     system:
@@ -2071,7 +2076,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.wrs2T5woLqRrFqeq'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -2139,7 +2144,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.1ounRIkcVkRe54w4'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Ghost Sound
     system:
@@ -2215,7 +2220,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.g2gWfBXAb0VLDkIZ'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.a6isom7wx0nmhwfp
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Prestidigitation
     system:
@@ -2283,7 +2288,7 @@ items:
   - _id: rRt3SxkzaVCVepWJ
     _key: '!actors.items!AQQnEgudQaoQsLF6.rRt3SxkzaVCVepWJ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/equipment/neck/amulet-geometric-gold-green.webp
     name: Brooch of Shielding
     system:
@@ -2350,7 +2355,7 @@ items:
   - _id: FEorOf1vJlPNjpZs
     _key: '!actors.items!AQQnEgudQaoQsLF6.FEorOf1vJlPNjpZs'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -2414,7 +2419,7 @@ items:
   - _id: uJzs8AYyFGT5jja0
     _key: '!actors.items!AQQnEgudQaoQsLF6.uJzs8AYyFGT5jja0'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:

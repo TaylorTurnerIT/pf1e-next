@@ -1,14 +1,14 @@
 _id: VTkTFJcOG7KjXxIH
 _key: '!actors!VTkTFJcOG7KjXxIH'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 items:
   - _id: B9x5DowlQy8ZoBEN
     _key: '!actors.items!VTkTFJcOG7KjXxIH.B9x5DowlQy8ZoBEN'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/goblin.png
     name: Goblin
     system:
@@ -99,7 +99,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.w0tDBiKYoUHpN5CT'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.JcaqlAawhf14q1lq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         links:
@@ -128,24 +128,25 @@ items:
       changes:
         - _id: GMNN1tvb
           formula: '@classes.alchemist.level'
+          operator: add
           target: skill.crf.crf1
           type: untyped
       classSkills:
-        apr: true
-        art: true
-        crf: true
-        dev: true
-        fly: true
-        hea: true
-        kar: true
-        kna: true
-        lor: true
-        per: true
-        pro: true
-        slt: true
-        spl: true
-        sur: true
-        umd: true
+        - apr
+        - art
+        - crf
+        - dev
+        - fly
+        - hea
+        - kar
+        - kna
+        - lor
+        - per
+        - pro
+        - slt
+        - spl
+        - sur
+        - umd
       description:
         value: >-
           <p>Whether secreted away in a smoky basement laboratory or gleefully
@@ -176,6 +177,8 @@ items:
       fc:
         skill:
           value: 1
+      hd: 8
+      level: 1
       links:
         classAssociations:
           - level: 1
@@ -206,16 +209,18 @@ items:
             uuid: Compendium.pf1.class-abilities.Item.G7xqb0Ka8Bm9XAZz
           - level: 20
             uuid: Compendium.pf1.class-abilities.Item.1s0MIxdtmMD2403h
-        supplements: []
       savingThrows:
         fort:
           value: high
         ref:
           value: high
+        will:
+          value: low
       skillsPerLevel: 4
       sources:
         - id: PZO1115
           pages: 26-32
+      subType: base
       tag: alchemist
       wealth: 3d6 * 10
       weaponProf:
@@ -226,7 +231,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.c08rIriOtpcBOWqN'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.7GNdI4zKfTcxNCk4
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/magic-yellow.jpg
     name: Alchemy
     system:
@@ -324,7 +329,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.Oh68x3o9hNMkck2r'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.7gHiZBNHjwefbBLI
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/inventory/bomb.jpg
     name: Bomb
     system:
@@ -431,7 +436,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.47nELQjXdArfntMv'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.afQ1oDc64797Cyq8
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/minor-red.jpg
     name: Brew Potion
     system:
@@ -467,7 +472,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.jw8cRNQMe4TmqMyw'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.zrTVb83VhkFnEv6G
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/unique-7.jpg
     name: Mutagen
     system:
@@ -543,7 +548,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UgpXrAY5exwKjmKa'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.jlvZK3xsfsDC358a
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
     name: Throw Anything
     system:
@@ -579,7 +584,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.buNzSazZg1U6chVD'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.3cF2AyPBjbB8ckon
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.7GNdI4zKfTcxNCk4
@@ -610,7 +615,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.uDtRTU2Rg321Gpu9'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.nNVFVFRBCT4O2ab9
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.afQ1oDc64797Cyq8
@@ -643,7 +648,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.l3TQx9hTBfs36aRJ'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.gGfXQq0IZrxdcZDx
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.jlvZK3xsfsDC358a
@@ -670,7 +675,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UW88HMw3Vp2byndU'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/toughness.jpg
     name: Toughness
     system:
@@ -697,7 +702,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.uUW4botYEYibG50e'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -770,7 +775,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.LAbTx5lWIMrCu0WU'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Crossbow Bolt
     system:
@@ -805,7 +810,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.kbwAV1MYHSS5cmv4'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -900,7 +905,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.GKzjxDkFohsLvJbP'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/spells/heal-sky-1.jpg
     name: Cure Light Wounds
     system:
@@ -1000,7 +1005,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.kT585sSkNswkXM3D'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.jnlr9cuepka1l26e
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/control/silhouette-grow-shrink-tan.webp
     name: Enlarge Person
     system:
@@ -1088,7 +1093,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.W0CBAITIAw2FX3hO'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/leather.PNG
     name: Leather Armor
     system:
@@ -1123,7 +1128,7 @@ items:
   - _id: v4YPyQh4aQBoWvfj
     _key: '!actors.items!VTkTFJcOG7KjXxIH.v4YPyQh4aQBoWvfj'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -1194,7 +1199,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.RtzGQsa7RgX5g216'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.qozwdcnkxulxsepe
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/major-green.jpg
     name: Acid
     system:
@@ -1296,7 +1301,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.MBYfM21S8IyfXHbg'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -1410,7 +1415,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.wEw0O78Xsz9Kdsjo'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
     name: Smokestick
     system:
@@ -1476,7 +1481,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.TaiDTdOPgarLGgaR'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xco22162bwgxn7pj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/skills/targeting/target-strike-gray.webp
     name: True Strike
     system:
@@ -1539,7 +1544,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.rbNIeXj0yoOOyvVd'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.21afuykelojyguty
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Firebelly
     system:
@@ -1600,7 +1605,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.zjfPSQ8Gc7TbJwiG'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -1631,7 +1636,7 @@ items:
   - _id: qhpEkipKw5ktio2n
     _key: '!actors.items!VTkTFJcOG7KjXxIH.qhpEkipKw5ktio2n'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1696,7 +1701,7 @@ items:
   - _id: UtbDIEnXCHkZjdYb
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UtbDIEnXCHkZjdYb'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:

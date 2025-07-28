@@ -1,14 +1,14 @@
 _id: ULCbksaP9uXP7e5M
 _key: '!actors!ULCbksaP9uXP7e5M'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/fire_01.jpg
 items:
   - _id: NDsOpKu3vouOU59k
     _key: '!actors.items!ULCbksaP9uXP7e5M.NDsOpKu3vouOU59k'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.g3gX00gTvJU478ju
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/green_05.jpg
     name: Vermin
     system:
@@ -59,10 +59,16 @@ items:
           <li>Vermin breathe, eat, and sleep.</li>
 
           </ul>
+      hd: 8
       hp: 4
+      level: 1
       savingThrows:
         fort:
           value: high
+        ref:
+          value: low
+        will:
+          value: low
       skillsPerLevel: 2
       subType: racial
       tag: vermin
@@ -71,7 +77,7 @@ items:
     _key: '!actors.items!ULCbksaP9uXP7e5M.ch1Ye5qIAv8KvW0M'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
     system:
@@ -116,7 +122,7 @@ items:
   - _id: qahEsoY1PKsoWPPX
     _key: '!actors.items!ULCbksaP9uXP7e5M.qahEsoY1PKsoWPPX'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/spells/light-sky-3.jpg
     name: Luminescence
     system:
@@ -138,7 +144,7 @@ items:
     _key: '!actors.items!ULCbksaP9uXP7e5M.p6CcTmUYKQ9l0ozO'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/creatures/eyes/humanoid-single-yellow.webp
     name: Low-Light Vision
     system:

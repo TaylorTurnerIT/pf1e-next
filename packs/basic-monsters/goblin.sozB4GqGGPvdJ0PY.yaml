@@ -1,14 +1,14 @@
 _id: sozB4GqGGPvdJ0PY
 _key: '!actors!sozB4GqGGPvdJ0PY'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/races/goblin.png
 items:
   - _id: g9Dlg66yJNbzeJ0C
     _key: '!actors.items!sozB4GqGGPvdJ0PY.g9Dlg66yJNbzeJ0C'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/goblin.png
     name: Goblin
     system:
@@ -99,7 +99,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.g2Iie7MnYakof1Ve'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -111,15 +111,15 @@ items:
         - twr
       bab: high
       classSkills:
-        art: true
-        clm: true
-        crf: true
-        han: true
-        int: true
-        lor: true
-        pro: true
-        rid: true
-        swm: true
+        - art
+        - clm
+        - crf
+        - han
+        - int
+        - lor
+        - pro
+        - rid
+        - swm
       description:
         value: >-
           <h2>Class Skills</h2><p>The warrior’s class skills (and the key
@@ -128,9 +128,14 @@ items:
           Swim (Str).</p>
       hd: 10
       hp: 5
+      level: 1
       savingThrows:
         fort:
           value: high
+        ref:
+          value: low
+        will:
+          value: low
       skillsPerLevel: 2
       sources:
         - id: PZO1110
@@ -145,7 +150,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.0jogyxRE2kncrzzT'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/improved-initiative.jpg
     name: Improved Initiative
     system:
@@ -169,7 +174,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.iBcabjRUwJDTurDL'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/leather.PNG
     name: Leather Armor
     system:
@@ -205,7 +210,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.3qntOPa41iNl7h0w'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Light Wooden Shield
     system:
@@ -262,7 +267,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.QRPzeIV6DlJq2xb8'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.05rD6YP5sVSrKY28
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/sword-short.PNG
     name: Shortsword
     system:
@@ -331,7 +336,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.nDUV33o5xwVEncg2'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.Ata6ajiY9wuAnBLB
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/shortbow.PNG
     name: Shortbow
     system:
@@ -404,7 +409,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.JVyVrbzcgixIso9N'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/arrow.PNG
     name: Arrow
     system:
@@ -438,7 +443,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.IJdOZ2HNcUf3uOE2'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -469,7 +474,7 @@ items:
   - _id: sSAycXieP9c2Anz4
     _key: '!actors.items!sozB4GqGGPvdJ0PY.sSAycXieP9c2Anz4'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/sword-short.PNG
     name: Shortsword
     system:
@@ -510,7 +515,7 @@ items:
   - _id: qkgFSbIdpzUUr0cl
     _key: '!actors.items!sozB4GqGGPvdJ0PY.qkgFSbIdpzUUr0cl'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/shortbow.PNG
     name: Shortbow
     system:

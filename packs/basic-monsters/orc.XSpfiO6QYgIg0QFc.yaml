@@ -1,14 +1,14 @@
 _id: XSpfiO6QYgIg0QFc
 _key: '!actors!XSpfiO6QYgIg0QFc'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/stand-still.jpg
 items:
   - _id: VxOPHIdEHJ8CsmAa
     _key: '!actors.items!XSpfiO6QYgIg0QFc.VxOPHIdEHJ8CsmAa'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -20,15 +20,15 @@ items:
         - twr
       bab: high
       classSkills:
-        art: true
-        clm: true
-        crf: true
-        han: true
-        int: true
-        lor: true
-        pro: true
-        rid: true
-        swm: true
+        - art
+        - clm
+        - crf
+        - han
+        - int
+        - lor
+        - pro
+        - rid
+        - swm
       description:
         value: >-
           <h2>Class Skills</h2><p>The warrior’s class skills (and the key
@@ -37,9 +37,14 @@ items:
           Swim (Str).</p>
       hd: 10
       hp: 5
+      level: 1
       savingThrows:
         fort:
           value: high
+        ref:
+          value: low
+        will:
+          value: low
       skillsPerLevel: 2
       sources:
         - id: PZO1110
@@ -54,7 +59,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.172BYnX9A4vfTs4q'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
     name: Orc
     system:
@@ -150,7 +155,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.dzFArUek0ZJPJFUl'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/weapon-focus.jpg
     name: Weapon Focus (Falchion)
     system:
@@ -177,7 +182,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.AIcK5B5iyl4WpkPN'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v8Ee5Iagp62xsUQZ
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/falchion.PNG
     name: Falchion
     system:
@@ -242,7 +247,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.ezP3AJHOnQZZVOnw'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.KmbhZ4Z674Yk9yIh
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:
@@ -333,7 +338,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.M9edxmKh52YhU8Zr'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Studded Leather Armor
     system:
@@ -370,7 +375,7 @@ items:
   - _id: nfl1cXxArAcYZmeQ
     _key: '!actors.items!XSpfiO6QYgIg0QFc.nfl1cXxArAcYZmeQ'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/creatures/abilities/mouth-teeth-human.webp
     name: Ferocity
     system:
@@ -390,7 +395,7 @@ items:
   - _id: ZcF4PLxyHrvw55EU
     _key: '!actors.items!XSpfiO6QYgIg0QFc.ZcF4PLxyHrvw55EU'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/fire/orb-lightning-sun.webp
     name: Light Sensitivity
     system:
@@ -409,7 +414,7 @@ items:
   - _id: KPMHeBkRUKJvTzii
     _key: '!actors.items!XSpfiO6QYgIg0QFc.KPMHeBkRUKJvTzii'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/races/orc.png
     name: Weapon Familiarity
     system:
@@ -427,7 +432,7 @@ items:
   - _id: 7ajsA8lQ44Djx5H9
     _key: '!actors.items!XSpfiO6QYgIg0QFc.7ajsA8lQ44Djx5H9'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/falchion.PNG
     name: Falchion
     system:
@@ -465,7 +470,7 @@ items:
   - _id: 5OKigWb4jEE3tpol
     _key: '!actors.items!XSpfiO6QYgIg0QFc.5OKigWb4jEE3tpol'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:

@@ -1,29 +1,29 @@
 _id: qFh0gRGK3cjczkiR
 _key: '!actors!qFh0gRGK3cjczkiR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/red_28.jpg
 items:
   - _id: wPinYpTszEQlBdwQ
     _key: '!actors.items!qFh0gRGK3cjczkiR.wPinYpTszEQlBdwQ'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.mp1Zmbx0OAzSW4oW
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
     system:
       bab: med
       classSkills:
-        clm: true
-        dis: true
-        fly: true
-        int: true
-        kar: true
-        kre: true
-        per: true
-        sen: true
-        spl: true
-        ste: true
+        - clm
+        - dis
+        - fly
+        - int
+        - kar
+        - kre
+        - per
+        - sen
+        - spl
+        - ste
       description:
         value: >-
           <p>Undead are once-living creatures animated by spiritual or
@@ -105,8 +105,14 @@ items:
           <li>Undead do not breathe, eat, or sleep.</li>
 
           </ul>
+      hd: 8
       hp: 4
+      level: 1
       savingThrows:
+        fort:
+          value: low
+        ref:
+          value: low
         will:
           value: high
       skillsPerLevel: 4
@@ -117,7 +123,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.vHS3gH5Ipq5h8Lcj'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
     system:
@@ -180,7 +186,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.q12QC6j8YhHQKkSV'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/commodities/claws/claw-bear-brown-grey.webp
     name: Claw
     system:
@@ -249,7 +255,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.aUtIMBgznvl8uwKw'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/feats/improved-initiative.jpg
     name: Improved Initiative
     system:
@@ -273,7 +279,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.NYpLpWjRjYghVENZ'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/armor/chain-shirt.png
     name: Chain Shirt
     system:
@@ -307,7 +313,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.8LTAFnADocXMBigg'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -339,7 +345,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.RRqu0IdXbSr8Vp7t'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
     system:
@@ -374,7 +380,7 @@ items:
   - _id: 9HY0xVDApcd9aIAt
     _key: '!actors.items!qFh0gRGK3cjczkiR.9HY0xVDApcd9aIAt'
     _stats:
-      coreVersion: '12.331'
+      coreVersion: '13.346'
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
     system:
