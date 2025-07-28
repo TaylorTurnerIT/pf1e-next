@@ -1,7 +1,7 @@
 _id: 4SAknlOAdOM0ZtIe
 _key: '!items!4SAknlOAdOM0ZtIe'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/shadow_11.jpg
 name: Destined Bloodline
 system:
@@ -9,7 +9,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    khi: true
+    - khi
   description:
     value: >-
       <p><em>Your family is destined for greatness in some way. Your birth could

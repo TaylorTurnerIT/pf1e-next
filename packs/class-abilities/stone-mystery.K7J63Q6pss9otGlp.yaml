@@ -1,7 +1,7 @@
 _id: K7J63Q6pss9otGlp
 _key: '!items!K7J63Q6pss9otGlp'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Stone Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    apr: true
-    clm: true
-    int: true
-    sur: true
+    - apr
+    - clm
+    - int
+    - sur
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the stone mystery adds Appraise,

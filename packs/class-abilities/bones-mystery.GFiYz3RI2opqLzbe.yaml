@@ -1,7 +1,7 @@
 _id: GFiYz3RI2opqLzbe
 _key: '!items!GFiYz3RI2opqLzbe'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Bones Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    blf: true
-    dis: true
-    int: true
-    ste: true
+    - blf
+    - dis
+    - int
+    - ste
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with a bones mystery adds Bluff,

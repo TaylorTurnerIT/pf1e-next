@@ -1,7 +1,7 @@
 _id: xVwq3OJfoV7yMxJV
 _key: '!items!xVwq3OJfoV7yMxJV'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Juju Mystery
 system:
@@ -9,11 +9,11 @@ system:
     classes:
       - Oracle
   classSkills:
-    blf: true
-    int: true
-    kna: true
-    prf: true
-    sur: true
+    - blf
+    - int
+    - kna
+    - prf
+    - sur
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the juju mystery adds Bluff,

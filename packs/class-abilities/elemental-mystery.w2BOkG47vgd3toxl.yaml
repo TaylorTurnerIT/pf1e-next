@@ -1,7 +1,7 @@
 _id: w2BOkG47vgd3toxl
 _key: '!items!w2BOkG47vgd3toxl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Elemental Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    acr: true
-    clm: true
-    ste: true
-    swm: true
+    - acr
+    - clm
+    - ste
+    - swm
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the elemental mystery adds

@@ -1,7 +1,7 @@
 _id: yQ69VNhPYXSInkaA
 _key: '!items!yQ69VNhPYXSInkaA'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/affliction_17.jpg
 name: Undead Bloodline
 system:
@@ -9,7 +9,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    kre: true
+    - kre
   description:
     value: >-
       <p><em>The taint of the grave runs through your family. Perhaps one of

@@ -1,7 +1,7 @@
 _id: TZPWrQ8XAgyZUzdb
 _key: '!items!TZPWrQ8XAgyZUzdb'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Time Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    fly: true
-    kar: true
-    per: true
-    umd: true
+    - fly
+    - kar
+    - per
+    - umd
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the time mystery adds Fly,

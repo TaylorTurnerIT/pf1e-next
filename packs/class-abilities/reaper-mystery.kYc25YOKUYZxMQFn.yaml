@@ -1,7 +1,7 @@
 _id: kYc25YOKUYZxMQFn
 _key: '!items!kYc25YOKUYZxMQFn'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Reaper Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    int: true
-    per: true
-    ste: true
-    sur: true
+    - int
+    - per
+    - ste
+    - sur
   description:
     value: >-
       <p><strong>Class Skills:</strong> An oracle with this mystery adds

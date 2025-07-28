@@ -1,7 +1,7 @@
 _id: ia0D4h2Ywerw5Ohh
 _key: '!items!ia0D4h2Ywerw5Ohh'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Ancestor Mystery
 system:
@@ -9,17 +9,17 @@ system:
     classes:
       - Oracle
   classSkills:
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
-    lin: true
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
+    - lin
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the ancestor mystery adds

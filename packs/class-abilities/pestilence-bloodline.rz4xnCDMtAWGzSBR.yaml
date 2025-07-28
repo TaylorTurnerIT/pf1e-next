@@ -1,7 +1,7 @@
 _id: rz4xnCDMtAWGzSBR
 _key: '!items!rz4xnCDMtAWGzSBR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/green_12.jpg
 name: Pestilence Bloodline
 system:
@@ -9,7 +9,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    hea: true
+    - hea
   description:
     value: >-
       <p><em>You were born during the height of a great magical plague, to a

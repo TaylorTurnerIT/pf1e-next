@@ -1,7 +1,7 @@
 _id: xatI0SbvlU8Faled
 _key: '!items!xatI0SbvlU8Faled'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Dragon Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    fly: true
-    int: true
-    kar: true
-    per: true
+    - fly
+    - int
+    - kar
+    - per
   description:
     value: >-
       <p>Upon selecting this mystery, the oracle must select an energy type

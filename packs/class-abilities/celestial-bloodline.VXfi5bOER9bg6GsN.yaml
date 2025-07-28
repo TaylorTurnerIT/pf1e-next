@@ -1,7 +1,7 @@
 _id: VXfi5bOER9bg6GsN
 _key: '!items!VXfi5bOER9bg6GsN'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/haste-royal-3.jpg
 name: Celestial Bloodline
 system:
@@ -9,7 +9,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    hea: true
+    - hea
   description:
     value: >-
       <p><em>Your bloodline is blessed by a celestial power, either from a

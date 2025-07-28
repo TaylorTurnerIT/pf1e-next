@@ -1,7 +1,7 @@
 _id: HW0ddoaMHSRjyewo
 _key: '!items!HW0ddoaMHSRjyewo'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/races/creature-types/dragon.png
 name: Draconic Bloodline
 system:
@@ -9,7 +9,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    per: true
+    - per
   description:
     value: >-
       <p><em>At some point in your family’s history, a dragon interbred with

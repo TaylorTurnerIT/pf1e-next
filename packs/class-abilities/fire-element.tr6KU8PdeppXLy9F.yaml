@@ -1,7 +1,7 @@
 _id: tr6KU8PdeppXLy9F
 _key: '!items!tr6KU8PdeppXLy9F'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Fire Element
@@ -10,8 +10,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    esc: true
-    kna: true
+    - esc
+    - kna
   description:
     value: >-
       <p><em>Kineticists who focus on the element of fire are called

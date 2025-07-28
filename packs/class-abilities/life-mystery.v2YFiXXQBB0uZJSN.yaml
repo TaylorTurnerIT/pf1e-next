@@ -1,7 +1,7 @@
 _id: v2YFiXXQBB0uZJSN
 _key: '!items!v2YFiXXQBB0uZJSN'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Life Mystery
 system:
@@ -9,9 +9,9 @@ system:
     classes:
       - Oracle
   classSkills:
-    han: true
-    kna: true
-    sur: true
+    - han
+    - kna
+    - sur
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the life mystery adds Handle

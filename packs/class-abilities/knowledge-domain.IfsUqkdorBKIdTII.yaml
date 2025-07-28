@@ -1,7 +1,7 @@
 _id: IfsUqkdorBKIdTII
 _key: '!items!IfsUqkdorBKIdTII'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Knowledge Domain
 system:
@@ -10,16 +10,16 @@ system:
       - Cleric
       - Inquisitor
   classSkills:
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
   description:
     value: >-
       <p><strong>Granted Powers:</strong> You are a scholar and a sage of

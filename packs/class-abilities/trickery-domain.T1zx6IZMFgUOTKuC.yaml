@@ -1,7 +1,7 @@
 _id: T1zx6IZMFgUOTKuC
 _key: '!items!T1zx6IZMFgUOTKuC'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/light_07.jpg
 name: Trickery Domain
 system:
@@ -10,9 +10,9 @@ system:
       - Cleric
       - Inquisitor
   classSkills:
-    blf: true
-    dis: true
-    ste: true
+    - blf
+    - dis
+    - ste
   description:
     value: >-
       <p><strong>Granted Powers:</strong> You are a master of illusions and

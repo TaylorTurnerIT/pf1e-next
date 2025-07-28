@@ -1,7 +1,7 @@
 _id: WgnN4RsZOddfufJ4
 _key: '!items!WgnN4RsZOddfufJ4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Volcano Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    clm: true
-    int: true
-    kge: true
-    sur: true
+    - clm
+    - int
+    - kge
+    - sur
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the volcano mystery adds Climb,

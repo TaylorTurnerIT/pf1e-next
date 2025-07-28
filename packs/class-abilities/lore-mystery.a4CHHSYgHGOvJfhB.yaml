@@ -1,7 +1,7 @@
 _id: a4CHHSYgHGOvJfhB
 _key: '!items!a4CHHSYgHGOvJfhB'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Lore Mystery
 system:
@@ -9,17 +9,17 @@ system:
     classes:
       - Oracle
   classSkills:
-    apr: true
-    kar: true
-    kdu: true
-    ken: true
-    kge: true
-    khi: true
-    klo: true
-    kna: true
-    kno: true
-    kpl: true
-    kre: true
+    - apr
+    - kar
+    - kdu
+    - ken
+    - kge
+    - khi
+    - klo
+    - kna
+    - kno
+    - kpl
+    - kre
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the lore mystery adds Appraise and

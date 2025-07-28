@@ -1,7 +1,7 @@
 _id: VZ2jTGlF8JwmvJfz
 _key: '!items!VZ2jTGlF8JwmvJfz'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/races/creature-types/fey.png
 name: Fey Bloodline
 system:
@@ -9,7 +9,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    kna: true
+    - kna
   description:
     value: >-
       <p><em>The capricious nature of the fey runs in your family due to some

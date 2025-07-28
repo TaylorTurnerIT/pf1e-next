@@ -1,7 +1,7 @@
 _id: 0QoqG9dIc900yrWY
 _key: '!items!0QoqG9dIc900yrWY'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Intrigue Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    blf: true
-    dis: true
-    slt: true
-    ste: true
+    - blf
+    - dis
+    - slt
+    - ste
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the intrigue mystery adds Bluff,

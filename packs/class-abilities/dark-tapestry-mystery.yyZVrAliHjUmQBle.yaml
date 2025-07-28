@@ -1,7 +1,7 @@
 _id: yyZVrAliHjUmQBle
 _key: '!items!yyZVrAliHjUmQBle'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Dark Tapestry Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    dis: true
-    int: true
-    kar: true
-    ste: true
+    - dis
+    - int
+    - kar
+    - ste
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the dark tapestry mystery adds

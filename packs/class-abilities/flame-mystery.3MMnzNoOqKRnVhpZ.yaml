@@ -1,7 +1,7 @@
 _id: 3MMnzNoOqKRnVhpZ
 _key: '!items!3MMnzNoOqKRnVhpZ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Flame Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    acr: true
-    clm: true
-    int: true
-    prf: true
+    - acr
+    - clm
+    - int
+    - prf
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the flame mystery adds Acrobatics,

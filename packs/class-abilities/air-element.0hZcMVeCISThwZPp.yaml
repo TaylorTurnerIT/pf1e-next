@@ -1,7 +1,7 @@
 _id: 0hZcMVeCISThwZPp
 _key: '!items!0hZcMVeCISThwZPp'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Air Element
@@ -10,8 +10,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    fly: true
-    kna: true
+    - fly
+    - kna
   description:
     value: >-
       <p><em>Kineticists who focus on the element of air are called

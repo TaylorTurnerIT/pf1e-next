@@ -1,7 +1,7 @@
 _id: WQrX7i9acM9EHMTR
 _key: '!items!WQrX7i9acM9EHMTR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Winter Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    int: true
-    kna: true
-    ste: true
-    sur: true
+    - int
+    - kna
+    - ste
+    - sur
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the winter mystery adds Intimidate,

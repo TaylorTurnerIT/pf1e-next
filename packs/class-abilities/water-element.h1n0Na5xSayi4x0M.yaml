@@ -1,7 +1,7 @@
 _id: h1n0Na5xSayi4x0M
 _key: '!items!h1n0Na5xSayi4x0M'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Water Element
@@ -10,8 +10,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    kna: true
-    swm: true
+    - kna
+    - swm
   description:
     value: >-
       <p>Kineticists who focus on the element of water are called

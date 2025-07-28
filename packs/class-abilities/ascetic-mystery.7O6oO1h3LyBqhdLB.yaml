@@ -1,7 +1,7 @@
 _id: 7O6oO1h3LyBqhdLB
 _key: '!items!7O6oO1h3LyBqhdLB'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Ascetic Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    acr: true
-    clm: true
-    esc: true
-    swm: true
+    - acr
+    - clm
+    - esc
+    - swm
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the ascetic mystery adds Acrobatics

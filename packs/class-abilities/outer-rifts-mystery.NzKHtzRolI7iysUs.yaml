@@ -1,7 +1,7 @@
 _id: NzKHtzRolI7iysUs
 _key: '!items!NzKHtzRolI7iysUs'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Outer Rifts Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    fly: true
-    int: true
-    kar: true
-    sur: true
+    - fly
+    - int
+    - kar
+    - sur
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the Outer Rifts mystery adds Fly,

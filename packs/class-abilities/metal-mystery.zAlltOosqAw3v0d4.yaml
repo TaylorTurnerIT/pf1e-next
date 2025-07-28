@@ -1,7 +1,7 @@
 _id: zAlltOosqAw3v0d4
 _key: '!items!zAlltOosqAw3v0d4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Metal Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    apr: true
-    blf: true
-    dev: true
-    int: true
+    - apr
+    - blf
+    - dev
+    - int
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the metal mystery adds Appraise,

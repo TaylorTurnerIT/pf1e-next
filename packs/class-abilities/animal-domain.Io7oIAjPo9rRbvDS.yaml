@@ -1,7 +1,7 @@
 _id: Io7oIAjPo9rRbvDS
 _key: '!items!Io7oIAjPo9rRbvDS'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Animal Domain
 system:
@@ -11,7 +11,7 @@ system:
       - Druid
       - Inquisitor
   classSkills:
-    kna: true
+    - kna
   description:
     value: >-
       <p><strong>Granted Powers:</strong> You can speak with and befriend

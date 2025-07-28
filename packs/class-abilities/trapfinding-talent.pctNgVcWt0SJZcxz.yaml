@@ -1,7 +1,7 @@
 _id: pctNgVcWt0SJZcxz
 _key: '!items!pctNgVcWt0SJZcxz'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Trapfinding Talent
 system:
@@ -10,7 +10,7 @@ system:
     classes:
       - Slayer
   classSkills:
-    dev: true
+    - dev
   description:
     value: >-
       <p>The slayer gains Disable Device as a class skill. The slayer also gains

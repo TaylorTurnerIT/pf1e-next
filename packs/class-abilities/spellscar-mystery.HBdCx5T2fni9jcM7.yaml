@@ -1,7 +1,7 @@
 _id: HBdCx5T2fni9jcM7
 _key: '!items!HBdCx5T2fni9jcM7'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Spellscar Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    kar: true
-    kna: true
-    sur: true
-    umd: true
+    - kar
+    - kna
+    - sur
+    - umd
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the spellscar mystery adds

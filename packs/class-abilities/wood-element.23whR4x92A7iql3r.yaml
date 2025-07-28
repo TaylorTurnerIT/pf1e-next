@@ -1,7 +1,7 @@
 _id: 23whR4x92A7iql3r
 _key: '!items!23whR4x92A7iql3r'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: MgyP0cOlYHXQtXgS
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Wood Element
@@ -10,8 +10,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    han: true
-    kna: true
+    - han
+    - kna
   description:
     value: >-
       <p><em>Kineticists who focus on the concept of wood as an element are

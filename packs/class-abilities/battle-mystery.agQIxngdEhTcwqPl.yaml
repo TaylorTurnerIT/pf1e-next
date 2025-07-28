@@ -1,7 +1,7 @@
 _id: agQIxngdEhTcwqPl
 _key: '!items!agQIxngdEhTcwqPl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Battle Mystery
 system:
@@ -9,10 +9,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    int: true
-    ken: true
-    per: true
-    rid: true
+    - int
+    - ken
+    - per
+    - rid
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the battle mystery adds Intimidate,
