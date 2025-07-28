@@ -1,10 +1,11 @@
 _id: EbgtpUXqVup5iXeD
 _key: '!items!EbgtpUXqVup5iXeD'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/creatures/birds/corvid-watchful-glowing-green.webp
 name: Familiar
 system:
+  bab: low
   changes:
     - _id: ZIhKRP5T
       formula: 5 + ceil(@classes.familiar.level / 2)
@@ -13,15 +14,16 @@ system:
       type: untyped
     - _id: nw0v2aFf
       formula: ceil(@classes.familiar.level / 2)
+      operator: add
       target: nac
       type: untyped
   classSkills:
-    acr: true
-    clm: true
-    fly: true
-    per: true
-    ste: true
-    swm: true
+    - acr
+    - clm
+    - fly
+    - per
+    - ste
+    - swm
   description:
     value: >-
       <p>A familiar is an animal chosen by a spellcaster to aid him in his study
@@ -87,7 +89,8 @@ system:
       Armor Adj</strong>.: The number noted here is in addition to the
       familiar's existing natural armor bonus.</p><p><strong>Int</strong>: The
       familiar's Intelligence score.</p>
-  hp: null
+  hd: 8
+  level: 1
   links:
     classAssociations:
       - level: 1
@@ -108,8 +111,17 @@ system:
         uuid: Compendium.pf1.companion-features.Item.OrbV3Q6U2BdnL8tR
       - level: 13
         uuid: Compendium.pf1.companion-features.Item.mUPO7LpDVJtOoP4W
+  savingThrows:
+    fort:
+      value: low
+    ref:
+      value: low
+    will:
+      value: low
+  skillsPerLevel: 0
   sources:
     - id: PZO1110
       pages: '83'
+  subType: base
   tag: familiar
 type: class
