@@ -1,7 +1,7 @@
 _id: KQYCRLEdD4bGA5ak
 _key: '!items!KQYCRLEdD4bGA5ak'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/blue_06.jpg
 name: Evasion
 system:
@@ -12,10 +12,9 @@ system:
       - Monk (Unchained)
       - Rogue
       - Rogue (Unchained)
-      - Ranger
   contextNotes:
     - target: ref
-      text: 'Evasion: Reflex halves becomes Reflex negates'
+      text: Reflex halves becomes Reflex negates
   description:
     value: >-
       <p>This character can avoid damage from many area-effect attacks. If she
@@ -27,7 +26,7 @@ system:
       character does not gain the benefit of evasion.</p>
   sources:
     - id: PZO1110
-      pages: 59, 67, 68
+      pages: 59, 68
     - id: PZO1131
       pages: '15'
   subType: classFeat

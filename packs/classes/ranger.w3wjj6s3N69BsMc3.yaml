@@ -1,10 +1,11 @@
 _id: w3wjj6s3N69BsMc3
 _key: '!items!w3wjj6s3N69BsMc3'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/longbow.PNG
 name: Ranger
 system:
+  alignment: ''
   armorProf:
     - lgt
     - med
@@ -19,23 +20,44 @@ system:
     spells: divine
     type: prepared
   classSkills:
+    acr: false
+    apr: false
     art: true
+    blf: false
     clm: true
     crf: true
+    dev: false
+    dip: false
+    dis: false
+    esc: false
+    fly: false
     han: true
     hea: true
     int: true
+    kar: false
     kdu: true
+    ken: false
     kge: true
+    khi: false
+    klo: false
     kna: true
+    kno: false
+    kpl: false
+    kre: false
+    lin: false
     lor: true
     per: true
+    prf: false
     pro: true
     rid: true
+    sen: false
+    slt: false
     spl: true
     ste: true
     sur: true
     swm: true
+    umd: false
+  customHD: ''
   description:
     value: >-
       <p>For those who relish the thrill of the hunt, there are only predators
@@ -56,6 +78,14 @@ system:
       Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge
       (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft
       (Int), Stealth (Dex), Survival (Wis), and Swim (Str).</p>
+  fc:
+    alt:
+      notes: ''
+      value: null
+    hp:
+      value: null
+    skill:
+      value: null
   hd: 10
   hp: 10
   links:
@@ -81,7 +111,7 @@ system:
       - level: 8
         uuid: Compendium.pf1.class-abilities.Item.sk0HNTe9lKBpHQpN
       - level: 9
-        uuid: Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak
+        uuid: Compendium.pf1.class-abilities.Item.Fm1FXt1gZX5PxBrT
       - level: 11
         uuid: Compendium.pf1.class-abilities.Item.5NS7Ec3WhKIkhygg
       - level: 12

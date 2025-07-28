@@ -1,0 +1,28 @@
+_id: Fm1FXt1gZX5PxBrT
+_key: '!items!Fm1FXt1gZX5PxBrT'
+_stats:
+  coreVersion: '13.346'
+img: systems/pf1/icons/skills/blue_06.jpg
+name: Evasion (Medium Armor)
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Ranger
+  contextNotes:
+    - target: ref
+      text: Reflex halves becomes Reflex negates
+  description:
+    value: >-
+      <p>This character can avoid damage from many area-effect attacks. If she
+      makes a successful Reflex saving throw against an attack that normally
+      deals half damage on a successful save, she instead takes no damage.
+      <em>Evasion</em> can be used only if the character is wearing light armor,
+      medium armor, or no armor. A
+      @UUID[Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.6dtCytJsNkO8Hwq4]{helpless}
+      character does not gain the benefit of evasion.</p>
+  sources:
+    - id: PZO1110
+      pages: '67'
+  subType: classFeat
+type: feat
