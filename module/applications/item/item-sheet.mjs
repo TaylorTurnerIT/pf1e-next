@@ -1718,11 +1718,25 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   async _onScriptCallCreate(event) {
-    const category = pf1.registry.scriptCalls.contents.find((category) => category.itemTypes.includes(this.item.type));
     await this._onSubmit(event, { preventRender: true });
-    const newScripts = await pf1.components.ItemScriptCall.create([{ category: category.id, type: "script" }], {
+
+    // Find valid category
+    const category = pf1.registry.scriptCalls.contents.find((category) => category.itemTypes.includes(this.item.type));
+    if (!category) throw new Error("No valid script call categories found!");
+
+    // Find semi-unique name
+    let i = 1;
+    const baseName = game.i18n.localize("PF1.ScriptCalls.NewName");
+    let name = baseName;
+    const names = new Set(this.item.scriptCalls?.map((s) => s.name) ?? []);
+    while (names.has(name)) {
+      name = `${baseName} (${i++})`;
+    }
+
+    const newScripts = await pf1.components.ItemScriptCall.create([{ name, category: category.id, type: "script" }], {
       parent: this.item,
     });
+
     newScripts?.forEach((script) => script.edit());
   }
 
