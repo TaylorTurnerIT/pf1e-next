@@ -1,23 +1,18 @@
 <div class="category-select form-content">
-  <div class="flexrow category-priority">
-    <div class="category">
-      <label for="script-{{id}}-category">
-        {{localize "PF1.ScriptCalls.Category"}}
-      </label>
+  <div class="category">
+    <label for="script-{{id}}-category">
+      {{localize "PF1.ScriptCalls.Category"}}
+    </label>
 
-      <select class="category" name="category" id="script-{{id}}-category">
-        {{#each categories}}
-          <option value="{{id}}">{{name}}</option>
-        {{/each}}
-      </select>
-    </div>
+    <select class="category" name="category" id="script-{{id}}-category">
+      {{selectOptions categories selected=category}}
+    </select>
+  </div>
 
-    <div class="priority">
-      <label for="script-{{id}}-priority">
-        {{localize "PF1.Priority"}}
-      </label>
-      <input name="priority" type="number" value="0" id="script-{{id}}-priority"
-             data-tooltip="PF1.Priority" class="priority">
-    </div>
+  <div class="priority">
+    <label for="script-{{id}}-priority">
+      {{localize "PF1.Priority"}}
+    </label>
+    <input name="priority" type="number" value="0" step="1" id="script-{{id}}-priority" class="priority">
   </div>
 </div>

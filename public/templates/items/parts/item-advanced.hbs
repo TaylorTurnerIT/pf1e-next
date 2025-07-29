@@ -58,7 +58,7 @@
     <h3 class="form-header">
       <span class="script-calls-header"
         <a class="help-browser" data-url="Help/Items/Script-Calls"><i class="fa-solid fa-info-circle" inert></i></a>
-        {{localize "PF1.ScriptCalls.Name"}}
+        {{localize "PF1.ScriptCalls.Title"}}
       </span>
 
       <a class="action item-create" data-tooltip="PF1.ScriptCalls.Create">
@@ -93,7 +93,7 @@
         {{#each items}}
         <li class="item flexrow" data-item-id="{{id}}">
           <div class="item-name">
-            <div class="item-image no-hover" style='background-image: url("{{img}}")'></div>
+            <div class="item-image no-hover" {{#if img}}style='background-image: url("{{img}}")'{{/if}}></div>
             <h4>{{name}}</h4>
           </div>
 

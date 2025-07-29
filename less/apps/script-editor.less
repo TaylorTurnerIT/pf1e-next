@@ -1,4 +1,4 @@
-.pf1-v2.application:is(.script-editor, .script-category-select) {
+.pf1-v2.application.script-editor {
   .form-content {
     height: 100%;
     display: flex;
@@ -28,7 +28,15 @@
     }
 
     .category-priority {
-      gap: 0.25rem;
+      .hint {
+        margin-top: 0.3rem; // HACK to add some spacing
+      }
+    }
+
+    .macro {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.3rem;
     }
 
     .command {
@@ -40,7 +48,26 @@
       textarea {
         flex: 1;
         resize: none;
+
+        &:invalid {
+          border: 2px red solid;
+        }
       }
+    }
+  }
+}
+
+.pf1-v2.application.script-category-select {
+  .category-select {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 0.25rem;
+
+    .category {
+      flex: 2;
+    }
+    .priority {
+      flex: 1;
     }
   }
 }

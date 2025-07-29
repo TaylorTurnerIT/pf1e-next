@@ -1790,11 +1790,23 @@
     "CombatInfo_Round": "Round {round}",
 
     "ScriptCalls": {
-      "Name": "Script Calls",
+      "Title": "Script Calls",
+      "Label": "Script Call",
       "NewName": "New Script Call",
       "Create": "Create embedded script call",
       "Category": "Category",
       "SelectCategory": "Select Category",
+      "MacroOrigin": "Origin macro",
+      "MacroHint": "You're editing linked macro. Only above values alter the item specific info. Editing code below edits the original macro.",
+      "Errors": {
+        "NoMacroEdit": "You lack the permissions to edit the linked macro code, or it is in locked compendium.",
+        "InvalidCategory": "Invalid Category",
+        "InvalidJS": "Invalid javascript"
+      },
+      "Delete": {
+        "Title": "Delete Script Call: {script}",
+        "Confirm": "Are you sure you want to delete this script call from {item}?"
+      },
 
       "Use": {
         "Name": "Use",

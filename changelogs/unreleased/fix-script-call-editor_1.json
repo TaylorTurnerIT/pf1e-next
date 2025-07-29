@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ScriptEditor#awaitResult()` and related functionality has been deprecated with no replacement. `ScriptEditor#promise` can be awaited for conclusion of the editor usage.",
+  "type": "API",
+  "issue": ""
+}

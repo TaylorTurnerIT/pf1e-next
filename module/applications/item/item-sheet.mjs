@@ -1065,6 +1065,16 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         },
       };
     }
+
+    // Add invalid category for cases where the category does not match anything else
+    const catIds = new Set(categories.map((c) => c.id));
+    const invalidSCs = scriptCalls.filter((sc) => !catIds.has(sc.category));
+    if (invalidSCs.length) {
+      context.scriptCalls._invalid = {
+        name: game.i18n.localize("PF1.ScriptCalls.Errors.InvalidCategory"),
+        items: invalidSCs,
+      };
+    }
   }
 
   /* -------------------------------------------- */
@@ -1522,7 +1532,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     /* -------------------------------------------- */
 
     html.querySelector(".script-calls .item-create").addEventListener("click", this._onScriptCallCreate.bind(this));
-    jq.find(".script-calls .item-list[data-category]").on("drop", this._onScriptCallDrop.bind(this));
   }
 
   _onMaterialSelector(event) {
@@ -1720,13 +1729,21 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   async _onScriptCallControl(event) {
     event.preventDefault();
     const a = event.currentTarget;
+    /** @type {pf1.components.ItemScriptCall} */
     const script = this.item.scriptCalls ? this.item.scriptCalls.get(a.closest(".item")?.dataset.itemId) : null;
 
     // Delete item
     if (script && a.classList.contains("item-delete")) {
-      const list = (this.item.system.scriptCalls || []).filter((o) => o._id !== script.id);
-      const updateData = { "system.scriptCalls": list };
-      return this._updateObject(event, this._getSubmitData(updateData));
+      const confirmed = event.shiftKey
+        ? true
+        : await foundry.applications.api.DialogV2.confirm({
+            window: { title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }) },
+            classes: ["pf1-v2", "delete-script-call"],
+            content: `<p>${game.i18n.format("PF1.ScriptCalls.Delete.Confirm", { item: this.item.name })}</p>`,
+            modal: true, // Require dialog to be resolved
+          });
+
+      if (confirmed) script.delete();
     }
     // Edit item
     else if (script && a.classList.contains("item-edit")) {
@@ -1772,28 +1789,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     elem.value = !elem.value ? link : elem.value + "\n" + link;
 
     return this._onSubmit(event); // Save
-  }
-
-  async _onScriptCallDrop(event) {
-    event.preventDefault();
-
-    const eventData = CONFIG.ux.TextEditor.getDragEventData(event.originalEvent);
-    if (!eventData) return;
-
-    const { uuid, type } = eventData;
-    if (type !== "Macro") return;
-
-    // Submit data
-    if (uuid) {
-      await this._onSubmit(event, { preventRender: true });
-
-      const elem = event.currentTarget;
-      const category = elem.dataset.category;
-
-      return pf1.components.ItemScriptCall.create([{ type: "macro", value: uuid, category, name: "", img: "" }], {
-        parent: this.item,
-      });
-    }
   }
 
   _openHelpBrowser(event) {
@@ -1982,38 +1977,51 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           return;
         }
 
-        const { category, priority } = await foundry.applications.api.DialogV2.wait({
+        const categoryChoices = categories.reduce((choices, c) => {
+          choices[c.id] = c.name;
+          return choices;
+        }, {});
+
+        const preSelectCategory = event.target.closest(".script-calls [data-category]")?.dataset.category;
+
+        const result = await foundry.applications.api.DialogV2.wait({
           window: { title: game.i18n.format("PF1.ScriptCalls.SelectCategory") },
           classes: ["pf1-v2", "script-category-select", "standard-form"],
           content: await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/apps/script-category-select.hbs",
             {
               id: "add-macro-" + this.id,
-              categories,
+              categories: categoryChoices,
+              category: preSelectCategory,
             }
           ),
           buttons: [
             {
               label: "PF1.Confirm",
-              callback: (event, button, dialog) => {
-                return new foundry.applications.ux.FormDataExtended(button.form).object;
-              },
+              callback: (event, button, dialog) => new foundry.applications.ux.FormDataExtended(button.form).object,
             },
           ],
           modal: true,
         });
+
+        if (!result) return;
+
+        const { category, priority } = result;
+
         await pf1.components.ItemScriptCall.create(
           [
             {
               type: "macro",
               value: uuid,
               priority,
+              category,
             },
           ],
           {
             parent: this.item,
           }
         );
+
         this.activateTab("advanced", "primary");
         break;
       }
@@ -2329,7 +2337,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       const li = a.closest(".item[data-action-id]");
       const action = this.item.actions.get(li.dataset.actionId);
 
-      const confirmed = getSkipActionPrompt()
+      const confirmed = event.shiftKey
         ? true
         : await foundry.applications.api.DialogV2.confirm({
             window: { title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }) },

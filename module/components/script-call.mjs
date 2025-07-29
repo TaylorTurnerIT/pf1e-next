@@ -50,6 +50,10 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     return super.migrateData(source);
   }
 
+  get isMacro() {
+    return this.type === "macro";
+  }
+
   /** @deprecated */
   get data() {
     foundry.utils.logCompatibilityWarning(
@@ -150,30 +154,10 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
 
   // Opens up the editor for this script call
   async edit({ editable = true } = {}) {
-    // For Macros
-    if (this.type === "macro") {
-      const macro = await fromUuid(this.value);
-      if (!macro) return void ui.notifications.error("PF1.Error.NoMacroID", { format: { id: this.value } });
-
-      macro.sheet.render(true, { focus: true, editable });
-    }
-    // For regular script calls
-    else {
-      const scriptEditor = new pf1.applications.ScriptEditor({
-        scriptCall: this,
-      });
-      scriptEditor.render(true);
-
-      const result = await scriptEditor.awaitResult();
-      if (result) {
-        return this.update({
-          value: result.command,
-          name: result.name,
-          category: result.category,
-          priority: result.priority,
-        });
-      }
-    }
+    return pf1.applications.ScriptEditor.wait({
+      scriptCall: this,
+      editable,
+    });
   }
 
   /**

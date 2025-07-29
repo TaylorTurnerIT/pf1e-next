@@ -89,3 +89,7 @@ Called when the level of a item has been changed.
 You can control item use workflow by altering the `shared` object.
 
 The shared object contains additional data based on use that you can investigate via normal JS debugging methods, such as `console.log(shared)` or `debugger`. It is too expansive and variable to describe here.
+
+## Priority
+
+Script call priority declares order of execution, with higher priority meaning it is executed earlier.

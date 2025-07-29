@@ -4,12 +4,12 @@
       <label for="script-{{id}}-name">
         {{localize "PF1.Name"}}
       </label>
-      <input name="name" type="text" value="{{scriptCall.name}}" id="script-{{id}}-name"
-             placeholder="{{localize "PF1.Name"}}" data-tooltip="Name">
+      <input name="name" type="text" value="{{script.name}}" id="script-{{id}}-name"
+             placeholder="{{placeholderName}}">
     </div>
     {{#if isGM}}
       <div class="hidden-toggle">
-        <input id="script-{{id}}-hidden" value="1" name="hidden" type="checkbox" {{checked scriptCall.hidden}}>
+        <input id="script-{{id}}-hidden" name="hidden" type="checkbox" {{checked script.hidden}}>
         <label for="script-{{id}}-hidden">
           {{localize "PF1.Hidden"}}
         </label>
@@ -27,7 +27,7 @@
         <select name="category" id="script-{{id}}-category" class="category">
           {{#each categories}}
             <option value="{{id}}"
-              {{#if (eq id ../selectedCategory.id)}}selected{{/if}}>{{category.name}}</option>
+              {{#if (eq id ../selectedCategory.id)}}selected{{/if}}>{{name}}</option>
           {{/each}}
         </select>
       </div>
@@ -36,18 +36,39 @@
         <label for="script-{{id}}-priority">
           {{localize "PF1.Priority"}}
         </label>
-        <input name="priority" type="number" value="{{scriptCall.priority}}" id="script-{{id}}-priority"
-               data-tooltip="PF1.Priority" class="priority">
+        <input name="priority" type="number" value="{{script.priority}}" id="script-{{id}}-priority"
+               data-tooltip="PF1.Priority" class="priority" placeholder="0">
       </div>
     </div>
 
     <p class="hint">
-      <i class="fa fa-regular fa-info-circle"></i>
+      <i class="fa fa-solid fa-info-circle"></i>
       <span class="hint-text">
         {{{localize selectedCategory.info}}}
       </span>
     </p>
   </div>
+
+  {{#if macro}}
+  <div class="macro">
+    <p class="hint">
+      <i class="fa-solid fa-circle-info" inert></i>
+      {{localize "PF1.ScriptCalls.MacroHint"}}
+    </p>
+
+    <div class="original">
+      <label>{{localize "PF1.ScriptCalls.MacroOrigin"}}:</label>
+      <a data-action="openMacro">{{macro.name}}</a>
+    </div>
+
+    {{#if macroNotEditable}}
+    <p class="error">
+      <i class="fa-solid fa-triangle-exclamation" inert></i>
+      {{localize "PF1.ScriptCalls.Errors.NoMacroEdit"}}
+    </p>
+    {{/if}}
+  </div>
+  {{/if}}
 
   <div class="command">
     <div class="command-label">
@@ -58,6 +79,6 @@
         <i class="fa-regular fa-question-circle fa-fw" inert></i>
       </a>
     </div>
-    <textarea id="script-{{id}}-command" name="command" spellcheck="false">{{scriptCall.value}}</textarea>
+    <textarea id="script-{{id}}-command" name="command" spellcheck="false" {{disabled macroNotEditable}}>{{command}}</textarea>
   </div>
 </section>

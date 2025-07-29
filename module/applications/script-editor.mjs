@@ -3,23 +3,32 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  #promise;
+  #resolve;
+
+  get promise() {
+    return this.#promise;
+  }
+
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: this._updateObject,
+      handler: this._onSubmit,
       closeOnSubmit: true,
     },
     actions: {
       helpBrowser: this._openHelpBrowser,
+      openMacro: this._onOpenMacro,
     },
     classes: ["pf1-v2", "script-editor", "standard-form"],
     window: {
+      icon: "fa-solid fa-code",
       minimizable: false,
       resizable: true,
     },
     position: {
       width: 640,
-      height: 560,
+      height: 760,
     },
     sheetConfig: false,
   };
@@ -38,9 +47,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     this.scriptCall = scriptCall;
 
-    this._promises = {
-      submit: [],
-    };
+    const { promise, resolve } = Promise.withResolvers();
+
+    this.#promise = promise;
+    this.#resolve = resolve;
   }
 
   /* -------------------------------------------- */
@@ -48,7 +58,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @returns {ItemPF} - The item the scriptCall belongs to
    */
-  get parent() {
+  get item() {
     return this.scriptCall.parent;
   }
 
@@ -58,7 +68,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @returns {ScriptCallCategory[]} - A list of valid categories for this script
    */
   get validCategories() {
-    return pf1.registry.scriptCalls.filter((cat) => cat.itemTypes.includes(this.parent.type));
+    return pf1.registry.scriptCalls.filter((cat) => cat.itemTypes.includes(this.item.type));
   }
 
   /* -------------------------------------------- */
@@ -76,11 +86,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @inheritDoc
    */
   get title() {
-    return this.scriptCall.name
-      ? this.parent
-        ? `${this.parent.name}: ${this.scriptCall.name}`
-        : this.scriptCall.name
-      : (this.parent?.name ?? game.i18n.localize("PF1.Unknown"));
+    const parts = [this.scriptCall.name];
+    if (this.item) parts.push(this.item.name);
+    parts.push(game.i18n.localize("PF1.ScriptCalls.Label"));
+    return parts.join(" – ");
   }
 
   /* -------------------------------------------- */
@@ -89,7 +98,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @inheritDoc
    */
   get id() {
-    return `script-call-${this.parent.uuid.replaceAll(".", "-")}-id-${this.scriptCall.id}`;
+    return `script-call-${this.item.uuid.replaceAll(".", "-")}-id-${this.scriptCall.id}`;
   }
 
   /* -------------------------------------------- */
@@ -101,9 +110,9 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @type {boolean} - Whether this script is editable or not
    */
   get isEditable() {
-    let editable = this.parent.isOwner;
-    if (this.parent.pack) {
-      const pack = game.packs.get(this.parent.pack);
+    let editable = this.item.isOwner;
+    if (this.item.pack) {
+      const pack = game.packs.get(this.item.pack);
       if (pack.locked) editable = false;
     }
     return editable;
@@ -152,30 +161,78 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @param {FormDataExtended} formData           Processed data for the submitted form
    * @private
    */
-  static _updateObject(event, form, formData) {
-    formData = formData.object;
+  static async _onSubmit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
 
-    this.scriptCall.value = formData["command"];
-    this.scriptCall.name = formData["name"] || null;
-    this.scriptCall.priority = formData["priority"] || 0;
+    const categories = this.validCategories;
 
-    // If element doesn't exist in template, this is a public script anyway, so default to false
-    this.scriptCall.hidden = formData["hidden"] || false;
-
-    const category = formData["category"];
-    if (this.validCategories.some((cat) => cat.id === category)) {
-      this.scriptCall.category = category;
-    } else this.scriptCall.category = this.validCategories[0].id;
+    let category = formData.category;
+    if (!categories.some((cat) => cat.id === category)) {
+      category = categories[0].id;
+    }
 
     const result = {
-      command: this.scriptCall.value,
-      name: this.scriptCall.name,
-      category: this.scriptCall.category,
-      priority: this.scriptCall.priority,
-      hidden: this.scriptCall.hidden,
+      command: formData.command,
+      name: formData.name || null,
+      category: formData.category,
+      priority: formData.priority || 0,
+      hidden: formData.hidden ?? false,
     };
 
-    this.resolvePromises("submit", result);
+    const jsfield = new foundry.data.fields.JavaScriptField();
+    const invalid = jsfield.validate(result.command);
+    if (invalid) {
+      console.error("Invalid javascript\nScript call:", this.scriptCall, "\nValidation errors:", invalid);
+      /** @type {HTMLElement} */
+      const jsEl = this.element.querySelector("[name='command']");
+      const msg = game.i18n.localize("PF1.ScriptCalls.Errors.InvalidJS");
+      jsEl?.setCustomValidity(msg);
+      jsEl?.reportValidity();
+      throw new Error(msg); // Prevent app close; Foundry causes this to be a notification
+      // This will prevent the save close even if user has no permission to update the linked macro.
+      // This is however FINE, as the error must be solved by someone and this dialog doesn't need to be that smart.
+    }
+
+    // Script call is linked to a macro
+    // Need to update both
+    if (this.scriptCall.isMacro) {
+      /** @type {Macro} */
+      const macro = await fromUuidSync(this.scriptCall.value);
+      const macroUpdate = {
+        command: result.command,
+      };
+      macro.update(macroUpdate);
+
+      const scriptUpdate = {
+        name: result.name,
+        hidden: result.hidden,
+        category: result.category,
+        priority: result.priority,
+      };
+
+      // Delete name if it's the same as linked macro's
+      // No need to cache it in the script call
+      if (result.name === macro.name) {
+        delete scriptUpdate.name;
+        scriptUpdate["-=name"] = null;
+      }
+
+      this.scriptCall.update(scriptUpdate);
+    }
+    // Pure script call
+    else {
+      const updateData = {
+        value: result.command,
+        name: result.name,
+        hidden: result.hidden,
+        category: result.category,
+        priority: result.priority,
+      };
+      if (!updateData.name) delete updateData.name; // Prevent blank name
+      this.scriptCall.update(updateData);
+    }
+
+    this.#resolve(result);
   }
 
   /* -------------------------------------------- */
@@ -189,36 +246,66 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       id: this.id,
       isGM: game.user.isGM,
       editable: this.isEditable,
-      scriptCall: this.scriptCall,
-      selectedCategory: this.category,
-      categories: this.validCategories,
-      buttons: [
-        {
-          category: "submit",
-          label: "PF1.Save",
-          icon: "fa-regular fa-floppy-disk",
-          disabled: !this.isEditable,
-        },
-      ],
     };
+  }
+
+  async _preparePartContext(partId, context, options) {
+    switch (partId) {
+      case "form":
+        await this._prepareMainContext(context);
+        break;
+      case "footer":
+        context.buttons = [
+          {
+            category: "submit",
+            label: "PF1.Save",
+            icon: "fa-regular fa-floppy-disk",
+            disabled: !this.isEditable,
+          },
+        ];
+        break;
+    }
+
+    return context;
+  }
+
+  async _prepareMainContext(context) {
+    context.script = this.scriptCall;
+    if (this.scriptCall.isMacro) {
+      const macro = await this.scriptCall.getDelegate();
+      context.macro = macro;
+      context.command = macro.command;
+      context.macroNotEditable = !macro.testUserPermission(game.user, "OWNER");
+      if (!context.macroNotEditable && macro.pack) {
+        const pack = game.packs.get(macro.pack);
+        if (pack.locked) context.macroNotEditable = true;
+      }
+      context.macroLink = macro.toAnchor().outerHTML;
+      context.placeholderName = macro.name;
+    } else {
+      context.command = context.script.value;
+      context.placeholderName = this.scriptCall.name;
+    }
+
+    context.selectedCategory = this.category;
+    context.categories = this.validCategories;
+    context.source = this.scriptCall.toObject();
   }
 
   /* -------------------------------------------- */
 
   /**
-   *
+   * @deprecated
    * @returns {Promise<unknown>}
    */
   awaitResult() {
-    let callback;
-    const promise = new Promise((resolve) => {
-      callback = resolve;
+    foundry.utils.logCompatibilityWarning("ScriptEditor#awaitResult() is deprecated in favor of ScriptEditor#promise", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
     });
-    this._promises.submit.push({ callback, promise, resolved: false });
-    return promise;
-  }
 
-  /* -------------------------------------------- */
+    return this.promise;
+  }
 
   /**
    * The event handler for changes to form input elements
@@ -232,56 +319,41 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     /** @type {HTMLElement} */
     const target = event.target;
 
-    if (target.matches('select[name="category"]')) {
-      const { value } = target;
-      const category = this.validCategories.find((o) => o.id === value);
+    if (target.name === "category") {
+      const category = this.validCategories.find((o) => o.id === target.value);
       this.element.querySelector(".hint > .hint-text").innerHTML = game.i18n.localize(category.info);
     }
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Open the help browser to the specified URL.
    *
-   * @param {Event} event - The triggering event
    * @private
+   * @param {Event} event - The triggering event
+   * @param {HTMLElement} button
    */
-  static _openHelpBrowser(event) {
+  static _openHelpBrowser(event, button) {
     event.preventDefault();
-    /** @type {HTMLElement} */
-    const a = event.target;
-    pf1.applications.helpBrowser.openUrl(a.dataset.url);
+    pf1.applications.helpBrowser.openUrl(button.dataset.url);
   }
 
-  /* -------------------------------------------- */
+  static async _onOpenMacro(event, button) {
+    event.preventDefault();
 
-  /**
-   * Resolve all promises of the given category with the given result.
-   *
-   * @param category
-   * @param result
-   */
-  resolvePromises(category, result) {
-    for (const p of this._promises[category]) {
-      if (!p.resolved) {
-        p.callback(result);
-        p.resolved = true;
-      }
-    }
+    const macro = await this.scriptCall.getDelegate();
+    macro.sheet.render(true);
   }
 
-  /* -------------------------------------------- */
+  /** @override */
+  _onClose(...args) {
+    super._onClose(...args);
 
-  /**
-   * Close the application and resolve any pending submit promises.
-   *
-   * @param args
-   * @returns {Promise<void>}
-   */
-  async close(...args) {
-    super.close(...args);
+    this.#resolve(null);
+  }
 
-    this.resolvePromises("submit", null);
+  static wait(options) {
+    const app = new this(options);
+    app.render(true);
+    return app.promise;
   }
 }
