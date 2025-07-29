@@ -79,6 +79,7 @@
         <i class="fa-regular fa-question-circle fa-fw" inert></i>
       </a>
     </div>
-    <textarea id="script-{{id}}-command" name="command" spellcheck="false" {{disabled macroNotEditable}}>{{command}}</textarea>
+
+    {{formInput fields.command value=command name="command" language="js" elementType="code-mirror" disabled=macroNotEditable}}
   </div>
 </section>

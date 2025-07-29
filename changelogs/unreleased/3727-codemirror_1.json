@@ -1,0 +1,5 @@
+{
+  "message": "Script call editor now uses _CodeMirror_ like Foundry's macro editor.",
+  "type": "Changelog",
+  "issue": "3727"
+}
