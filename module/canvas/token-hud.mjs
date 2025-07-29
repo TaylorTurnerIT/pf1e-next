@@ -66,7 +66,7 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
    * Add quick action buttons to token HUD.
    *
    * @param {TokenHUD} app - HUD app
-   * @param {Element} html - HUD element
+   * @param {HTMLElement} html - HUD element
    */
   async addQuickActions(app, html) {
     const token = app.object;

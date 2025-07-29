@@ -67,13 +67,13 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @param {Event} event - Triggering event
-   * @param {Element} button - Source button
+   * @param {HTMLElement} button - Source button
    */
   static async _runMigration(event, button) {
     const unlock = this.unlock ?? false;
     const fast = !this.reprocess;
 
-    /** @type {Element} */
+    /** @type {HTMLElement} */
     if (button.disabled) return;
 
     button.classList.remove("finished");

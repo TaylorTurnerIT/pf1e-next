@@ -150,7 +150,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * Toggle rest category for all participants.
    *
    * @param {Event} event - Click event
-   * @param {Element} el - Clicked element
+   * @param {HTMLElement} el - Clicked element
    */
   static _onToggleCategory(event, el) {
     const config = this.restConfig;
@@ -172,7 +172,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * Rest button handler
    *
    * @param {Event} event - Click event
-   * @param {Element} _el - Clicked element
+   * @param {HTMLElement} _el - Clicked element
    */
   static async _onRest(event, _el) {
     event.pf1NoRender = true;
@@ -234,7 +234,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
 
   /**
    * @param {Event} event - Triggering event
-   * @param {Element} form - Form element
+   * @param {HTMLElement} form - Form element
    * @param {FormDataExtended} formData - Form data
    */
   static _onSubmit(event, form, formData) {
@@ -260,7 +260,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /**
    * @internal
    * @param {Event} event - Click event
-   * @param {Element} target - Target element
+   * @param {HTMLElement} target - Target element
    */
   static _onOpenSheet(event, target) {
     fromUuidSync(target.dataset.actorUuid).sheet.render(true);

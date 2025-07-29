@@ -2,7 +2,7 @@
  * Add a checkbox to enable/disable low-light vision effects to a light's configuration
  *
  * @param {AmbientLightConfig} app - The LightConfig app
- * @param {Element} html - The application HTML element
+ * @param {HTMLElement} html - The application HTML element
  */
 export function addLowLightVisionToLightConfig(app, html) {
   /** @type {AmbientLightDocument} */
@@ -11,7 +11,7 @@ export function addLowLightVisionToLightConfig(app, html) {
   // Create checkbox HTML element
   const bf = new foundry.data.fields.BooleanField();
 
-  /** @type {Element} */
+  /** @type {HTMLElement} */
   const el = bf.toFormGroup(
     {
       label: game.i18n.localize("PF1.SETTINGS.DisableLLV.Label"),

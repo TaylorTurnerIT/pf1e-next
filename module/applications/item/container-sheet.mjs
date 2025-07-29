@@ -369,7 +369,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
   /**
    * @internal
-   * @param {Element} elem
+   * @param {HTMLElement} elem
    * @param {object} [options] - Additional options
    * @param {boolean} [options.animation=true]
    * @param {object} [options.rollData]

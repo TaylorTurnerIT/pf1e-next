@@ -129,7 +129,7 @@ export class PF1TextEnricher {
 }
 
 /**
- * @param {Element} el
+ * @param {HTMLElement} el
  * @param {string} icon
  */
 function setIcon(el, icon) {
@@ -242,7 +242,7 @@ function getMessage(target) {
 /**
  * Get sheet actor
  *
- * @param {Element} target
+ * @param {HTMLElement} target
  * @returns {Actor|undefined}
  */
 function getSheetActor(target) {
@@ -314,7 +314,7 @@ export function getRelevantActors(button, required = true) {
 /**
  * Add tooltip to enriched element.
  *
- * @param {Element} el Target element
+ * @param {HTMLElement} el Target element
  * @param {object} options -
  * @param {object} options.prefix
  */
@@ -348,7 +348,7 @@ export function generateTooltip(el, { prefix, ...allowed } = {}) {
  * Break down options string into dataset properties.
  *
  * @internal
- * @param {Element} el Target element
+ * @param {HTMLElement} el Target element
  * @param {Record<string,string>} aliases
  * @param {string} options Options string
  */

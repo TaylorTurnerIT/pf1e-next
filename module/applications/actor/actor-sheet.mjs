@@ -2651,7 +2651,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    *
    * @private
    * @param _i
-   * @param {Element} ul
+   * @param {HTMLElement} ul
    */
   _initializeFilterItemList(_i, ul) {
     const filters = ul.querySelectorAll(".filter-rule");
