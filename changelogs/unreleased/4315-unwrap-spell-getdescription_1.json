@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ItemSpellPF#getDescription()` no longer returns body content wrapped in `<div>` if header is not requested.",
+  "type": "API",
+  "issue": "4315"
+}
