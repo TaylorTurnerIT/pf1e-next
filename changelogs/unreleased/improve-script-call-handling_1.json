@@ -1,0 +1,5 @@
+{
+  "message": "Script calls now have `delete()` to complement `create()` and `update()`",
+  "type": "API",
+  "issue": ""
+}
