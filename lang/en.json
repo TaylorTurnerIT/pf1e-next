@@ -446,6 +446,14 @@
       "cmShort": "cm"
     },
 
+    "Speed": {
+      "mph": "Miles per hour",
+      "mphShort": "mph",
+
+      "kmh": "Kilometers per hour",
+      "kmhShort": "km/h"
+    },
+
     "Containers": {
       "Contents": {
         "Label": "Contents",

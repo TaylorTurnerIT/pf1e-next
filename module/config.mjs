@@ -1528,6 +1528,16 @@ export const measureUnitsShort = /** @type {const} */ ({
   cm: "PF1.Distance.cmShort",
 });
 
+export const speedUnits = /** @type {const} */ ({
+  mph: "PF1.Speed.mph",
+  kmh: "PF1.Speed.kmh",
+});
+
+export const speedUnitsShort = /** @type {const} */ ({
+  mph: "PF1.Speed.mphShort",
+  kmh: "PF1.Speed.kmhShort",
+});
+
 /**
  * Weight units
  */

@@ -1468,7 +1468,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         );
         // Add overland speed
         const [oD] = pf1.utils.convertDistance(speed.overland);
-        const oU = isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi;
+        const oU = isMetricDist ? pf1.config.speedUnitsShort.kmh : pf1.config.speedUnitsShort.mph;
         paths.push({ path: `@attributes.speed.${mode}.overland`, value: oD, unit: oU });
 
         notes = [...(await getNotes(`${mode}Speed`)), ...(await getNotes("allSpeeds"))];

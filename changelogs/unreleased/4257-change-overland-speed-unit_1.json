@@ -1,0 +1,5 @@
+{
+  "message": "Overland speed now shows as `mph` or `km/h` instead of `mi` and `km` to clarify daily speed.",
+  "type": "Changelog",
+  "issue": "4257"
+}

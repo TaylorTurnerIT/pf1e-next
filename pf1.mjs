@@ -459,6 +459,8 @@ Hooks.once("i18nInit", function () {
     "creatureSubtypes",
     "measureUnits",
     "measureUnitsShort",
+    "speedUnits",
+    "speedUnitsShort",
     "weightUnitsShort",
     "languages",
     "weaponHoldTypes",
