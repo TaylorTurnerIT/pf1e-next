@@ -174,8 +174,8 @@ export class EntrySelector extends AbstractListSelector {
     if (a.dataset.dtype === "Number") {
       let v = parseFloat(value);
       if (isNaN(v)) v = 0;
-      if (this.isFlat) this.entries[index] = Math.floor(v * 100) / 100;
-      else this.entries[index][index2] = Math.floor(v * 100) / 100;
+      if (this.isFlat) this.entries[index] = pf1.utils.limitPrecision(v, 2, "floor");
+      else this.entries[index][index2] = pf1.utils.limitPrecision(v, 2, "floor");
     } else {
       if (this.isFlat) this.entries[index] = value;
       else this.entries[index][index2] = value;

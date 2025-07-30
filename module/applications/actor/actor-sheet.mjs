@@ -1193,7 +1193,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             contents.push(game.i18n.format("PF1.StackDetails.Base", { value: weight.value }));
             if (quantity > 1)
               contents.push(
-                game.i18n.format("PF1.StackDetails.Stack", { value: Math.floor(weight.value * 100 * quantity) / 100 })
+                game.i18n.format("PF1.StackDetails.Stack", {
+                  value: pf1.utils.limitPrecision(weight.value * quantity, 2, "floor"),
+                })
               );
             if (weight.contents > 0) {
               contents.push(game.i18n.format("PF1.StackDetails.Contents", { value: weight.contents }));

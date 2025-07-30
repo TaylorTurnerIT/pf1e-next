@@ -6,7 +6,7 @@
 export class DetectionModeInvisibilityPF extends foundry.canvas.perception.DetectionModeInvisibility {
   static ID = "seeInvisibility";
   static LABEL = "PF1.Sense.seeInvis";
-  static PRIORITY = 100000;
+  static PRIORITY = 100_000;
 
   /**
    * Copy of DetectionModeBasicSight._testPoint instead of the one inherited from DetectionMode.
@@ -43,7 +43,7 @@ export class DetectionModeBlindSensePF extends foundry.canvas.perception.Detecti
   static ID = "blindSense";
   static LABEL = "PF1.Sense.blindsense";
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
-  static PRIORITY = 200100;
+  static PRIORITY = 200_100;
 
   constructor(data = {}, ...args) {
     data.walls = true;
@@ -74,7 +74,7 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
   static ID = "blindSight";
   static LABEL = "PF1.Sense.blindsight";
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
-  static PRIORITY = 200000;
+  static PRIORITY = 200_000;
 
   /** @override */
   static getDetectionFilter() {
@@ -95,7 +95,7 @@ export class DetectionModeLifesensePF extends foundry.canvas.perception.Detectio
   static ID = "lifesense";
   static LABEL = "PF1.Sense.lifesense";
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
-  static PRIORITY = 200200;
+  static PRIORITY = 200_200;
 
   /** @override */
   static getDetectionFilter() {
@@ -132,7 +132,7 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
   static ID = "feelTremor";
   static LABEL = "PF1.Sense.tremorsense";
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.MOVE;
-  static PRIORITY = 201000;
+  static PRIORITY = 201_000;
 
   constructor(data = {}, ...args) {
     data.walls = false;

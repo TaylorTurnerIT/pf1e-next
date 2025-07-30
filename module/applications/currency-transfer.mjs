@@ -142,7 +142,7 @@ export class CurrencyTransfer extends FormApplication {
     );
     const value = this.constructor.order.reduce((acc, c, idx) => acc + amounts[c] * 10 ** (1 - idx), 0);
 
-    form.querySelector(".currency-total .form-fields label").textContent = Math.round(value * 100) / 100 + " gp";
+    form.querySelector(".currency-total .form-fields label").textContent = pf1.utils.limitPrecision(value, 2) + " gp";
   }
 
   static _failed(i18nKey) {
@@ -274,7 +274,7 @@ export class CurrencyTransfer extends FormApplication {
     const amount = {};
     totalAmount =
       this.order.reduce((acc, cur, idx) => {
-        const minRequired = Math.min(limit[cur], Math.floor((acc % 10000) / 10 ** (3 - idx))), //Start from left to allow clumping
+        const minRequired = Math.min(limit[cur], Math.floor((acc % 10_000) / 10 ** (3 - idx))), //Start from left to allow clumping
           inCopper = minRequired * 10 ** (3 - idx);
         amount[cur] = minRequired;
         limit[cur] -= minRequired;

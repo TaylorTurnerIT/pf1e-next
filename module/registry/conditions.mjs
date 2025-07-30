@@ -122,7 +122,7 @@ export class Conditions extends Registry {
     formula: 0,
     type: "untypedPerm",
     operator: "set",
-    priority: 1001,
+    priority: 1_001,
     continuous: true,
   });
 
@@ -612,7 +612,7 @@ export class Conditions extends Registry {
             target: "dexMod",
             type: "untyped",
             operator: "set",
-            priority: 1001,
+            priority: 1_001,
             continuous: true,
           },
           {

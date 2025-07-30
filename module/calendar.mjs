@@ -5,7 +5,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
   /**
    * Earth year offset
    */
-  static YEAR_OFFSET = 2700;
+  static YEAR_OFFSET = 2_700;
 
   /**
    * Set world time based on Earth time

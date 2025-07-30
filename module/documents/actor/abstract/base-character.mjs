@@ -215,7 +215,7 @@ export class BaseCharacterPF extends ActorPF {
         const textData = {
           anchor: CONST.TEXT_ANCHOR_POINTS.CENTER,
           direction: positive ? CONST.TEXT_ANCHOR_POINTS.TOP : CONST.TEXT_ANCHOR_POINTS.BOTTOM,
-          // duration: 2000,
+          // duration: 2_000,
           fontSize,
           fill: color,
           stroke: 0x000000,
@@ -499,7 +499,7 @@ export class BaseCharacterPF extends ActorPF {
           target: `${mode}Speed`,
           type: "base",
           operator: "set",
-          priority: 1001,
+          priority: 1_001,
           flavor: game.i18n.localize("PF1.Base"),
         })
       );
@@ -658,7 +658,7 @@ export class BaseCharacterPF extends ActorPF {
         formula: system.attributes.sr.formula || 0,
         target: "spellResist",
         type: "untyped",
-        priority: 1000,
+        priority: 1_000,
         flavor: game.i18n.localize("PF1.CustomBonus"),
       })
     );
@@ -669,7 +669,7 @@ export class BaseCharacterPF extends ActorPF {
         formula: system.details.carryCapacity.bonus.user || 0,
         target: "carryStr",
         type: "untyped",
-        priority: 1000,
+        priority: 1_000,
         flavor: game.i18n.localize("PF1.Custom"),
       })
     );
@@ -679,7 +679,7 @@ export class BaseCharacterPF extends ActorPF {
         formula: system.details.carryCapacity.multiplier.base ?? 1,
         target: "carryMult",
         type: "base",
-        priority: 1000,
+        priority: 1_000,
         flavor: game.i18n.localize("PF1.Base"),
       })
     );
@@ -688,7 +688,7 @@ export class BaseCharacterPF extends ActorPF {
         formula: system.details.carryCapacity.multiplier.user || 0,
         target: "carryMult",
         type: "untyped",
-        priority: 1000,
+        priority: 1_000,
         flavor: game.i18n.localize("PF1.Custom"),
       })
     );

@@ -23,7 +23,7 @@ const config = defineConfig(({ command, mode }) => {
     base: resolveUrl("systems/pf1/"),
     publicDir: "public",
     server: {
-      port: 30001,
+      port: 30_001,
       open: FOUNDRY_CONFIG.openBrowser,
       proxy: {
         [`^(?!${resolveUrl("systems/pf1")})`]: `http://localhost:${port}/`,

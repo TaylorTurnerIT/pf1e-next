@@ -249,7 +249,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     if (target.dataset.dtype === "Number") {
       let val = parseFloat(value);
       if (isNaN(val)) val = 0;
-      updateValue = Math.floor(val * 100) / 100;
+      updateValue = pf1.utils.limitPrecision(val, 2, "floor");
     } else if (target.dataset.dtype === "Boolean") updateValue = value === "true";
     else updateValue = value;
 

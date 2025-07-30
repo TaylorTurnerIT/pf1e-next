@@ -121,7 +121,7 @@ export class CR {
    * @returns {number|null} - The amount of experience granted per kill. Or null if the CR was invalid.
    */
   static getXP(cr) {
-    if (cr < 1.0) return Math.floor(Math.max(400 * cr, 0));
+    if (cr < 1) return Math.floor(Math.max(400 * cr, 0));
     return pf1.config.CR_EXP_LEVELS[cr] || null;
   }
 }
@@ -177,8 +177,8 @@ export function simplifyRange(range, type = "ft") {
       break;
     case "m":
       if (range > 0) {
-        if (range % 1_000 === 0) return [Math.floor(range / 1000), "km"];
-        if (range > 800) return [limitPrecision(range / 1000, 2), "km"];
+        if (range % 1_000 === 0) return [Math.floor(range / 1_000), "km"];
+        if (range > 800) return [limitPrecision(range / 1_000, 2), "km"];
       }
       break;
     case "mi":

@@ -20,7 +20,7 @@ const conversions = [
 
 // Base distance conversions, and swapped to the other unit system
 const bases = [
-  [1, "mi", 5280, 1584],
+  [1, "mi", 5_280, 1_584],
   [60, "in", 5, 1.5],
   [15, "ft", 15, 4.5],
   [30, "m", 30, 100],
