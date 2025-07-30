@@ -33,6 +33,6 @@ system:
   subType: classFeat
   tag: invokeTheHarrow
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

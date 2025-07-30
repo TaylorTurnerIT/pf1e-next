@@ -42,6 +42,6 @@ system:
   subType: classFeat
   tag: dragonbreath
   uses:
-    maxFormula: 2 + if(gte(@class.level, 14), 1)
+    maxFormula: 2 + if(gte(@class.unlevel, 14), 1)
     per: day
 type: feat

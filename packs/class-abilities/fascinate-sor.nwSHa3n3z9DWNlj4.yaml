@@ -26,6 +26,6 @@ system:
   subType: classFeat
   tag: fascinateSor
   uses:
-    maxFormula: 1 + floor((@class.level - 3) / 5)
+    maxFormula: 1 + floor((@class.unlevel - 3) / 5)
     per: day
 type: feat

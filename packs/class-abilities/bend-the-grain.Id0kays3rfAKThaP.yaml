@@ -38,6 +38,6 @@ system:
     - Revelation
     - Wood Mystery
   uses:
-    maxFormula: 1 + floor(@class.level / 7)
+    maxFormula: 1 + floor(@class.unlevel / 7)
     per: day
 type: feat

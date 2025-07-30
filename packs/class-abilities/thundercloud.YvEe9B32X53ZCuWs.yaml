@@ -53,6 +53,6 @@ system:
     - Domain Power
     - Cloud Subdomain
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

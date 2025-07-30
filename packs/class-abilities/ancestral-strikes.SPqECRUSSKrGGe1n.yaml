@@ -36,6 +36,6 @@ system:
   subType: classFeat
   tag: ancestralStrikes
   uses:
-    maxFormula: 3 + if(gte(@class.level, 8), 2)
+    maxFormula: 3 + if(gte(@class.unlevel, 8), 2)
     per: day
 type: feat

@@ -41,6 +41,6 @@ system:
       increments. The summoner can end this effect as a free action.</p>
   subType: classFeat
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

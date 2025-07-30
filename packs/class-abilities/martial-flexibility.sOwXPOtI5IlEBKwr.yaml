@@ -49,6 +49,6 @@ system:
   subType: classFeat
   tag: martialFlexibility
   uses:
-    maxFormula: 3 + floor(@class.level / 2)
+    maxFormula: 3 + floor(@class.unlevel / 2)
     per: day
 type: feat

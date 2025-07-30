@@ -35,6 +35,6 @@ system:
   subType: classFeat
   tag: crystalShard
   uses:
-    maxFormula: floor((@class.level - 1) / 8)  + floor(@class.level / 20)
+    maxFormula: floor((@class.unlevel - 1) / 8)  + floor(@class.unlevel / 20)
     per: day
 type: feat

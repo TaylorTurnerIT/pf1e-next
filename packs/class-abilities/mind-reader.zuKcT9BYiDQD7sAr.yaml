@@ -30,6 +30,6 @@ system:
   subType: classFeat
   tag: mindReader
   uses:
-    maxFormula: floor((@class.level - 3) / 3) + 1
+    maxFormula: floor((@class.unlevel - 3) / 3) + 1
     per: day
 type: feat

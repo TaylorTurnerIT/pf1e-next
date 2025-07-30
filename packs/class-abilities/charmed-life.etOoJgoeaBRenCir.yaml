@@ -29,6 +29,6 @@ system:
   subType: classFeat
   tag: charmedLife
   uses:
-    maxFormula: 2 + floor((@class.level + 2) / 4)
+    maxFormula: 2 + floor((@class.unlevel + 2) / 4)
     per: day
 type: feat

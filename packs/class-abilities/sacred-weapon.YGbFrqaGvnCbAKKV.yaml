@@ -141,6 +141,6 @@ system:
   subType: classFeat
   tag: sacredWeapon
   uses:
-    maxFormula: if(gte(@class.level, 4), @class.level)
+    maxFormula: if(gte(@class.unlevel, 4), @class.unlevel)
     per: day
 type: feat

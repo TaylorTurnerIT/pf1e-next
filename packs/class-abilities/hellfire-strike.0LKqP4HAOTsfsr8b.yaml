@@ -29,6 +29,6 @@ system:
   subType: classFeat
   tag: hellfireStrike
   uses:
-    maxFormula: 3 + if(gte(@class.level, 12), 2)
+    maxFormula: 3 + if(gte(@class.unlevel, 12), 2)
     per: day
 type: feat

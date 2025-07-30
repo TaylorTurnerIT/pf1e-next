@@ -37,6 +37,6 @@ system:
     - Revelation
     - Godclaw Mystery
   uses:
-    maxFormula: 1 + if(gte(@class.level, 15), 2)
+    maxFormula: 1 + if(gte(@class.unlevel, 15), 2)
     per: day
 type: feat

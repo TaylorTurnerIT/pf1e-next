@@ -33,6 +33,6 @@ system:
   subType: classFeat
   tag: discernLies
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

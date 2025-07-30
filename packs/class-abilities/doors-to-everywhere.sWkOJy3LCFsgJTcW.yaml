@@ -38,6 +38,6 @@ system:
   subType: classFeat
   tag: doorsToEverywhere
   uses:
-    maxFormula: 3 + floor((@class.level - 4) / 8)
+    maxFormula: 3 + floor((@class.unlevel - 4) / 8)
     per: day
 type: feat

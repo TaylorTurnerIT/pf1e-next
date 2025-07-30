@@ -34,6 +34,6 @@ system:
   subType: classFeat
   tag: heroicEcho
   uses:
-    maxFormula: 1 + (floor((@class.level - 3) / 3))
+    maxFormula: 1 + (floor((@class.unlevel - 3) / 3))
     per: day
 type: feat

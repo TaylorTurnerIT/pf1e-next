@@ -52,6 +52,6 @@ system:
   subType: classFeat
   tag: arcanePool
   uses:
-    maxFormula: max(1, floor(@class.level / 2)) + @abilities.int.mod
+    maxFormula: max(1, floor(@class.unlevel / 2)) + @abilities.int.mod
     per: day
 type: feat

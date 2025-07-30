@@ -45,6 +45,6 @@ system:
       pages: '54'
   subType: classFeat
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

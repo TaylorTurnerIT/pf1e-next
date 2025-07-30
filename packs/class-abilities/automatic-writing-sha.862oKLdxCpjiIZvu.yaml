@@ -41,6 +41,6 @@ system:
     - Lore Spirit
     - Greater Spirit Ability
   uses:
-    maxFormula: 1 + max(0, floor((@class.level - 8) / 4))
+    maxFormula: 1 + max(0, floor((@class.unlevel - 8) / 4))
     per: day
 type: feat

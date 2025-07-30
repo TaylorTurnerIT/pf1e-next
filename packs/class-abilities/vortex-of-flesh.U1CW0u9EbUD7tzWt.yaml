@@ -49,6 +49,6 @@ system:
   subType: classFeat
   tag: vortexOfFlesh
   uses:
-    maxFormula: 1 + if(gt(@class.level, 16), 1) + if(gte(@class.level, 20), 1)
+    maxFormula: 1 + if(gt(@class.unlevel, 16), 1) + if(gte(@class.unlevel, 20), 1)
     per: day
 type: feat

@@ -51,6 +51,6 @@ system:
     - Revelation
     - Intrigue Mystery
   uses:
-    maxFormula: 1 + if(gt(@class.level, 9), 1) + if(gte(@class.level, 20), 1)
+    maxFormula: 1 + if(gt(@class.unlevel, 9), 1) + if(gte(@class.unlevel, 20), 1)
     per: day
 type: feat

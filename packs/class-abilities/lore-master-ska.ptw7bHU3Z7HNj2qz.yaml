@@ -34,6 +34,6 @@ system:
       pages: '52'
   subType: classFeat
   uses:
-    maxFormula: floor((@class.level - 1) / 6)
+    maxFormula: floor((@class.unlevel - 1) / 6)
     per: day
 type: feat

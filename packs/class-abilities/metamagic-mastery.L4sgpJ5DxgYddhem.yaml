@@ -35,6 +35,6 @@ system:
   subType: classFeat
   tag: metamagicMastery
   uses:
-    maxFormula: 1 + floor((@class.level - 8) / 2)
+    maxFormula: 1 + floor((@class.unlevel - 8) / 2)
     per: day
 type: feat

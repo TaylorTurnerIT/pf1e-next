@@ -53,6 +53,6 @@ system:
     - Revelation
     - Succor Mystery
   uses:
-    maxFormula: 1 + if(gt(@class.level, 6), 1) + if(gte(@class.level, 15), 1)
+    maxFormula: 1 + if(gt(@class.unlevel, 6), 1) + if(gte(@class.unlevel, 15), 1)
     per: day
 type: feat

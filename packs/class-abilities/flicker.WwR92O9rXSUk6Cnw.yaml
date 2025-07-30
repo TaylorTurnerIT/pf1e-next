@@ -37,6 +37,6 @@ system:
     - Revelation
     - Whimsy Mystery
   uses:
-    maxFormula: max(1, floor(@class.level / 2))
+    maxFormula: max(1, floor(@class.unlevel / 2))
     per: day
 type: feat

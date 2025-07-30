@@ -28,7 +28,7 @@ system:
   tags:
     - Vigilante Talents
   uses:
-    maxFormula: floor(@class.level / 4)
+    maxFormula: floor(@class.unlevel / 4)
     per: day
     value: 0
 type: feat

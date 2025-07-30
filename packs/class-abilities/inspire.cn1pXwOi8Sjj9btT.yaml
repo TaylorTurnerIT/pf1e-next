@@ -28,6 +28,6 @@ system:
   subType: classFeat
   tag: inspire
   uses:
-    maxFormula: 1 + floor((@class.level - 15) / 2)
+    maxFormula: 1 + floor((@class.unlevel - 15) / 2)
     per: day
 type: feat

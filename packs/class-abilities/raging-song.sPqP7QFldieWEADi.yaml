@@ -50,6 +50,6 @@ system:
   subType: classFeat
   tag: ragingSong
   uses:
-    maxFormula: 3 + @abilities.cha.mod + (floor(@class.level - 1) * 2)
+    maxFormula: 3 + @abilities.cha.mod + (floor(@class.unlevel - 1) * 2)
     per: day
 type: feat

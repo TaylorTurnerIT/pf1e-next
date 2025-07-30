@@ -95,6 +95,6 @@ system:
   subType: classFeat
   tag: bomb
   uses:
-    maxFormula: '@class.level + @abilities.int.mod'
+    maxFormula: '@class.unlevel + @abilities.int.mod'
     per: day
 type: feat

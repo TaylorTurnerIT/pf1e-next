@@ -33,6 +33,6 @@ system:
     - Bloodline Power
     - Destined Bloodline
   uses:
-    maxFormula: 1 + if(gte(@class.level, 17), 1)
+    maxFormula: 1 + if(gte(@class.unlevel, 17), 1)
     per: day
 type: feat

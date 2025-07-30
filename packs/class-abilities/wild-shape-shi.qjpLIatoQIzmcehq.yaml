@@ -53,6 +53,6 @@ system:
   subType: classFeat
   tag: wildShapeShi
   uses:
-    maxFormula: '@class.level + @abilities.wis.mod'
+    maxFormula: '@class.unlevel + @abilities.wis.mod'
     per: day
 type: feat

@@ -68,6 +68,6 @@ system:
     - Apocalypse Mystery
     - Nature Mystery
   uses:
-    maxFormula: 1 + floor(@class.level / 3)
+    maxFormula: 1 + floor(@class.unlevel / 3)
     per: day
 type: feat

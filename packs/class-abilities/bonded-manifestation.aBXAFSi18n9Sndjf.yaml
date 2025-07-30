@@ -44,6 +44,6 @@ system:
   subType: classFeat
   tag: bondedManifestation
   uses:
-    maxFormula: 3 + @class.level
+    maxFormula: 3 + @class.unlevel
     per: day
 type: feat

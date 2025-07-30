@@ -60,6 +60,6 @@ system:
     - Bloodline Power
     - Draconic Bloodline
   uses:
-    maxFormula: clamp(floor((@class.level - 11) / 3), 1, 3)
+    maxFormula: clamp(floor((@class.unlevel - 11) / 3), 1, 3)
     per: day
 type: feat

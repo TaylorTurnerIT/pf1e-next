@@ -34,6 +34,6 @@ system:
     - Bloodline Power
     - Arcane Bloodline
   uses:
-    maxFormula: min(5, floor((@class.level + 1) / 4))
+    maxFormula: min(5, floor((@class.unlevel + 1) / 4))
     per: day
 type: feat

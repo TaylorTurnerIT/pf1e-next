@@ -44,6 +44,6 @@ system:
   subType: classFeat
   tag: kiPool
   uses:
-    maxFormula: floor(@class.level / 2) + @abilities.cha.mod
+    maxFormula: floor(@class.unlevel / 2) + @abilities.cha.mod
     per: day
 type: feat

@@ -46,6 +46,6 @@ system:
     - Domain Power
     - Weather Domain
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

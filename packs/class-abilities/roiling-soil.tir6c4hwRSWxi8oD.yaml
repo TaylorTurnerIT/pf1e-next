@@ -48,6 +48,6 @@ system:
     - Revelation
     - Elemental Mystery
   uses:
-    maxFormula: 3 + @class.level
+    maxFormula: 3 + @class.unlevel
     per: day
 type: feat

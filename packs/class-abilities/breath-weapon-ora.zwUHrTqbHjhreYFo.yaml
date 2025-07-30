@@ -66,6 +66,6 @@ system:
     - Revelation
     - Dragon Mystery
   uses:
-    maxFormula: ceil(@class.level/5)
+    maxFormula: ceil(@class.unlevel/5)
     per: day
 type: feat

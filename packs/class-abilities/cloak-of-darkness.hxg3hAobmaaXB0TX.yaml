@@ -41,6 +41,6 @@ system:
     - Dark Tapestry Mystery
     - Shadow Mystery
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

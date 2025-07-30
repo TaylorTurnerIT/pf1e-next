@@ -50,6 +50,6 @@ system:
   tags:
     - Metal School
   uses:
-    maxFormula: max(0,floor((@class.level - 3) / 5))
+    maxFormula: max(0,floor((@class.unlevel - 3) / 5))
     per: day
 type: feat

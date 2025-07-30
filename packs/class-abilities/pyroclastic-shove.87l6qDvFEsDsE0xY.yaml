@@ -42,6 +42,6 @@ system:
     - Revelation
     - Volcano Mystery
   uses:
-    maxFormula: floor((@class.level - 2) / 5)
+    maxFormula: floor((@class.unlevel - 2) / 5)
     per: day
 type: feat

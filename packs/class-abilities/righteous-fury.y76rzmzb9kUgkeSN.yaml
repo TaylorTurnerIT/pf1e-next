@@ -48,6 +48,6 @@ system:
   subType: classFeat
   tag: righteousFury
   uses:
-    maxFormula: floor((@class.level - 1) / 4) -1
+    maxFormula: floor((@class.unlevel - 1) / 4) -1
     per: day
 type: feat

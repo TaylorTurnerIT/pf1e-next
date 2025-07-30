@@ -43,6 +43,6 @@ system:
   subType: classFeat
   tag: readMinds
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

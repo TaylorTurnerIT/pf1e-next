@@ -44,6 +44,6 @@ system:
   subType: classFeat
   tag: divineDemand
   uses:
-    maxFormula: floor((@class.level - 2) / 4)
+    maxFormula: floor((@class.unlevel - 2) / 4)
     per: day
 type: feat

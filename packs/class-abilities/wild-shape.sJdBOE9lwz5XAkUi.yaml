@@ -79,6 +79,6 @@ system:
   subType: classFeat
   tag: wildShape
   uses:
-    maxFormula: min(floor((@class.level - 2) / 2), 8)
+    maxFormula: min(floor((@class.unlevel - 2) / 2), 8)
     per: day
 type: feat

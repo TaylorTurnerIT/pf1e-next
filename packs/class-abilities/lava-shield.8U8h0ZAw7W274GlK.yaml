@@ -39,6 +39,6 @@ system:
   tags:
     - Magma School
   uses:
-    maxFormula: floor(@class.level / 2)
+    maxFormula: floor(@class.unlevel / 2)
     per: day
 type: feat

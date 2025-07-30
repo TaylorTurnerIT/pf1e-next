@@ -42,6 +42,6 @@ system:
       4d6 points of damage, and is stunned for 1 round.</p>
   subType: classFeat
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

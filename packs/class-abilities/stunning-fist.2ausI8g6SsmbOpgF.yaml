@@ -58,6 +58,6 @@ system:
   subType: classFeat
   tag: stunningFist
   uses:
-    maxFormula: '@class.level + floor((@attributes.hd.total - @class.level ) / 4)'
+    maxFormula: '@class.unlevel + floor((@attributes.hd.total - @class.unlevel ) / 4)'
     per: day
 type: feat

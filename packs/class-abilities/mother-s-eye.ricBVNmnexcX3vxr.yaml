@@ -38,6 +38,6 @@ system:
   tags:
     - Hex
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

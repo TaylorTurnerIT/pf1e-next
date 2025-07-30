@@ -37,6 +37,6 @@ system:
   subType: classFeat
   tag: invisibilityField
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

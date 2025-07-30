@@ -32,6 +32,6 @@ system:
   tags:
     - Wood School
   uses:
-    maxFormula: max(0, floor(@class.level / 4) - 1)
+    maxFormula: max(0, floor(@class.unlevel / 4) - 1)
     per: day
 type: feat

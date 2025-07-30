@@ -41,6 +41,6 @@ system:
     - Revelation
     - Dragon Mystery
   uses:
-    maxFormula: 1 + if(gte(@class.level, 13), 1)
+    maxFormula: 1 + if(gte(@class.unlevel, 13), 1)
     per: day
 type: feat

@@ -41,6 +41,6 @@ system:
     - Liberation Domain
     - Revolution Subdomain
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

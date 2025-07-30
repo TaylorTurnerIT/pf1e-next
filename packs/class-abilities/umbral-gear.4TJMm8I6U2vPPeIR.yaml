@@ -58,6 +58,6 @@ system:
     - Slayer Talent
     - Ninja Trick
   uses:
-    maxFormula: 10 + @class.level
+    maxFormula: 10 + @class.unlevel
     per: day
 type: feat

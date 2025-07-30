@@ -34,6 +34,6 @@ system:
   subType: classFeat
   tag: cutTheCorruption
   uses:
-    maxFormula: floor(@class.level / 8)
+    maxFormula: floor(@class.unlevel / 8)
     per: day
 type: feat

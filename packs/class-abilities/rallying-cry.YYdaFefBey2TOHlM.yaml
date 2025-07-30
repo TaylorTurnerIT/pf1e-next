@@ -37,6 +37,6 @@ system:
   subType: classFeat
   tag: rallyingCry
   uses:
-    maxFormula: floor((@class.level + 1) / 4)
+    maxFormula: floor((@class.unlevel + 1) / 4)
     per: day
 type: feat

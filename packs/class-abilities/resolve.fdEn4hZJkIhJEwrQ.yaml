@@ -71,6 +71,6 @@ system:
   subType: classFeat
   tag: resolve
   uses:
-    maxFormula: ceil(@class.level / 2)
+    maxFormula: ceil(@class.unlevel / 2)
     per: day
 type: feat

@@ -34,6 +34,6 @@ system:
   subType: classFeat
   tag: thiefOfTheGods
   uses:
-    maxFormula: floor((@class.level - 6) / 2)
+    maxFormula: floor((@class.unlevel - 6) / 2)
     per: day
 type: feat

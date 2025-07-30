@@ -40,6 +40,6 @@ system:
   subType: classFeat
   tag: liveOn
   uses:
-    maxFormula: floor((@class.level - 3) / 2) + @abilities.cha.mod
+    maxFormula: floor((@class.unlevel - 3) / 2) + @abilities.cha.mod
     per: day
 type: feat

@@ -67,6 +67,6 @@ system:
   subType: classFeat
   tag: bardicPerformance
   uses:
-    maxFormula: 4 + @abilities.cha.mod + ((@class.level * 2) - 2)
+    maxFormula: 4 + @abilities.cha.mod + ((@class.unlevel * 2) - 2)
     per: day
 type: feat

@@ -39,6 +39,6 @@ system:
     - Domain Power
     - Luck Domain
   uses:
-    maxFormula: floor(@class.level / 6)
+    maxFormula: floor(@class.unlevel / 6)
     per: day
 type: feat

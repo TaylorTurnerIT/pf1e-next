@@ -49,6 +49,6 @@ system:
   subType: classFeat
   tag: wildMountShape
   uses:
-    maxFormula: 1 + floor((@class.level - 6) / 4)
+    maxFormula: 1 + floor((@class.unlevel - 6) / 4)
     per: day
 type: feat

@@ -38,6 +38,6 @@ system:
     - Revelation
     - Nature Mystery
   uses:
-    maxFormula: 1 + floor(@class.level / 4)
+    maxFormula: 1 + floor(@class.unlevel / 4)
     per: day
 type: feat

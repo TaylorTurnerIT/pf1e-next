@@ -38,6 +38,6 @@ system:
     - Inquisition
     - Anger Inquisition
   uses:
-    maxFormula: '@abilities.wis.mod + (@class.level - 4)'
+    maxFormula: '@abilities.wis.mod + (@class.unlevel - 4)'
     per: day
 type: feat

@@ -43,6 +43,6 @@ system:
   subType: classFeat
   tag: cleansingFlame
   uses:
-    maxFormula: 2 + if(gte(@class.level, 20), 1)
+    maxFormula: 2 + if(gte(@class.unlevel, 20), 1)
     per: day
 type: feat

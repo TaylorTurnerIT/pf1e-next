@@ -36,7 +36,7 @@ system:
   subType: classFeat
   tag: arcaneReservoir
   uses:
-    maxFormula: 3 + @class.level
+    maxFormula: 3 + @class.unlevel
     per: day
     rechargeFormula: 3 + floor(@class.level / 2)
 type: feat

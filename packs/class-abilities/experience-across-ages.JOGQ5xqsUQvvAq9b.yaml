@@ -30,6 +30,6 @@ system:
   tags:
     - Slayer Talent
   uses:
-    maxFormula: 1 + floor(@class.level / 5)
+    maxFormula: 1 + floor(@class.unlevel / 5)
     per: day
 type: feat

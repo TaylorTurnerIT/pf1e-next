@@ -29,6 +29,6 @@ system:
       for every four levels beyond 6th.</p>
   subType: classFeat
   uses:
-    maxFormula: floor((@class.level - 2) / 4)
+    maxFormula: floor((@class.unlevel - 2) / 4)
     per: day
 type: feat

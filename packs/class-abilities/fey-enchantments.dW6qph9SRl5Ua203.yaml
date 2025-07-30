@@ -39,6 +39,6 @@ system:
   subType: classFeat
   tag: feyEnchantments
   uses:
-    maxFormula: 3 + if(gte(@class.level, 16), 4)
+    maxFormula: 3 + if(gte(@class.unlevel, 16), 4)
     per: day
 type: feat

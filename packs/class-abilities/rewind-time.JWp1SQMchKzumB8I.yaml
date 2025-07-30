@@ -39,6 +39,6 @@ system:
     - Revelation
     - Time Mystery
   uses:
-    maxFormula: floor((@class.level - 3) / 4)
+    maxFormula: floor((@class.unlevel - 3) / 4)
     per: day
 type: feat

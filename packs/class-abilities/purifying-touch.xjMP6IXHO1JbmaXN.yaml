@@ -37,6 +37,6 @@ system:
   subType: classFeat
   tag: purifyingTouch
   uses:
-    maxFormula: floor((@class.level - 2) / 6)
+    maxFormula: floor((@class.unlevel - 2) / 6)
     per: day
 type: feat

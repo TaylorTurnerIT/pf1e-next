@@ -34,6 +34,6 @@ system:
   subType: classFeat
   tag: windborne
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat

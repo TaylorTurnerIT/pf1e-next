@@ -39,6 +39,6 @@ system:
   subType: classFeat
   tag: galeAura
   uses:
-    maxFormula: '@class.level'
+    maxFormula: '@class.unlevel'
     per: day
 type: feat
