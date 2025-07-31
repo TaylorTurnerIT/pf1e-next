@@ -2753,11 +2753,11 @@
         "AsType": "As"
       },
       "Settings": {
+        "ResetConfirm": "Reset {title} to default values, save to confirm.",
         "Integration": {
           "Title": "Module Integration",
           "Label": "Configure Integration",
           "Hint": "Alter which modules the system adds special functionality for.",
-          "Reset": "Reset Integration configuration to default values.",
           "Modules": {
             "dice-so-nice": {
               "Label": "Dice So Nice",
@@ -2773,7 +2773,6 @@
           "Title": "Performance Configuration",
           "Button": "Performance Settings",
           "Hint": "Adjust performance impacting settings.",
-          "Reset": "Reset Performance configuration to default values.",
           "Options": {
             "reachLimit": {
               "Label": "Reach highlight limit",
@@ -2785,7 +2784,6 @@
           "Title": "Health Configuration",
           "Label": "Configure Health",
           "Hint": "Configure health computations for actors.",
-          "Reset": "Health configuration reset to default values. Save to confirm.",
 
           "Instructions": "Health computation for the various types of classes. For reference, Pathfinder Society uses the following configuration for player characters: automatic computation, 0.5 rate, one HD maximized, round up, discrete continuity.",
 
@@ -2833,7 +2831,6 @@
           "Name": "Experience Configuration",
           "Label": "Configure Experience",
           "Hint": "Configure aspects about leveling up.",
-          "Reset": "Reset Experience configuration to default values.",
 
           "Track": {
             "Label": "Experience Track",

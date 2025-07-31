@@ -150,7 +150,11 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   static async _onFormReset(event) {
     this.settings = new this.options.model();
 
-    ui.notifications.info(game.i18n.localize(this.options.phraseKey + ".Reset"));
+    ui.notifications.info("PF1.Application.Settings.ResetConfirm", {
+      format: {
+        title: game.i18n.localize(this.options.phraseKey + ".Title"),
+      },
+    });
 
     this.render({ parts: ["form"] });
   }
