@@ -1,7 +1,7 @@
 _id: AqTrfwmoBJUsVnNq
 _key: '!items!AqTrfwmoBJUsVnNq'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Juju Zombie
 system:
@@ -37,14 +37,14 @@ system:
       and subtypes that indicate kind.</p><p>Change all <strong>racial
       HD</strong> to <strong>D8s</strong>.</p><p>In <strong>Settings
       tab</strong> change <strong>Ability Score Links</strong> on <strong>Hit
-      Points</strong> to <strong>Charisma</strong>.</p><p>Add
-      <strong>immunities</strong>, <strong>energy resistances</strong> and
-      <strong>damage resistance</strong> in the sheet <strong>Details
-      tab</strong>.</p><p>Change <strong>Fly Maneuverability</strong> to
-      <strong>Clumy</strong> if the creature is winged.</p><p>Add +1 to the
-      <code>@size</code> variable in the <code>sizeRoll</code> formula on the
-      Slam attack.</p><p>Change <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
+      Points</strong> to <strong>Charisma</strong>.</p><p>Add extra
+      <strong>DR</strong> as needed and Magic Missile immunity in the
+      <strong>Details tab</strong>.</p><p>Change <strong>Fly
+      Maneuverability</strong> to <strong>Clumy</strong> if the creature is
+      winged.</p><p>Add +1 to the <code>@size</code> variable in the
+      <code>sizeRoll</code> formula on the Slam attack.</p><p>Change
+      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
+      set it to <strong>-</strong>.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Acquired<br
       /><strong>Simple Template</strong> No<br /><strong>Usable with
@@ -76,9 +76,27 @@ system:
       creature as follows: Str +4, Dex +2. A juju zombie has no Con score; as an
       undead, it uses its Charisma in place of Constitution when calculating hit
       points, Fortitude saves, or any special ability that relies on
-      Constitution.</p><p><strong>Feats:</strong> A juju zombie gains Improved
-      Initiative and Toughness as bonus feats.</p><p><strong>Skills:</strong> A
-      juju zombie gains a +8 racial bonus on all Climb checks.</p>
+      Constitution.</p><p><strong>Feats:</strong> A juju zombie gains
+      @UUID[Compendium.pf1.feats.Item.Uuiu3p982omhMEPj] and
+      @UUID[Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq] as bonus
+      feats.</p><p><strong>Skills:</strong> A juju zombie gains a +8 racial
+      bonus on all Climb checks.</p>
+  di:
+    - cold
+    - electric
+  dr:
+    value:
+      - amount: 5
+        operator: false
+        types:
+          - magic
+          - slashing
+  eres:
+    value:
+      - amount: 10
+        operator: true
+        types:
+          - fire
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij

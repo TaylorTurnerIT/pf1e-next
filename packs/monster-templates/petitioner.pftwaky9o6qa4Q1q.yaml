@@ -1,7 +1,7 @@
 _id: pftwaky9o6qa4Q1q
 _key: '!items!pftwaky9o6qa4Q1q'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Petitioner
 system:
@@ -12,6 +12,8 @@ system:
       operator: set
       target: bab
       type: untyped
+  ci:
+    - mindAffecting
   crOffset: >-
     ifelse(lt(@details.cr.base, 1), (1 - @details.cr.base), -(@details.cr.base -
     1))
@@ -29,13 +31,13 @@ system:
       <strong>racial</strong> and <strong>class-based</strong> <strong>Hit
       Dice</strong> and set 2d10 as outsider.</p><p>Set good
       <strong>Fortitude</strong> and <strong>Reflex</strong> saves.</p><p>Remove
-      <strong>all</strong> <strong>Defensive Abilities</strong> and set immunity
-      to <strong>mind-affecting effects</strong>.</p><p>Remove <strong>all
-      Natural Attacks</strong>.</p><p>Remove <strong>all Feats</strong> from the
-      creature.</p><p>Remove <strong>all Skill Ranks</strong> and redistribute
-      them as a 2HD outsider (without the extra 4 class skills).</p><p>Remove
-      <strong>all Special Qualities</strong> from the creature.</p><p>Adjust the
-      <strong>traits</strong> based on the home plane.</p>
+      <strong>all</strong> <strong>Defensive Abilities</strong>.</p><p>Remove
+      <strong>all Natural Attacks</strong>.</p><p>Remove <strong>all
+      Feats</strong> from the creature.</p><p>Remove <strong>all Skill
+      Ranks</strong> and redistribute them as a 2HD outsider (without the extra
+      4 class skills).</p><p>Remove <strong>all Special Qualities</strong> from
+      the creature.</p><p>Adjust the <strong>traits</strong> based on the home
+      plane.</p>
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
       No<br><b>Usable with Summons</b> No<p>Petitioners are the souls of mortals

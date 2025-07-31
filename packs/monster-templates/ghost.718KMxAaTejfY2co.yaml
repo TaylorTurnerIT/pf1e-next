@@ -98,10 +98,16 @@ system:
       is equal to 10 + 1/2 ghost's HD + ghost's Charisma modifier unless
       otherwise noted. Additional ghost abilities beyond these can be designed
       at the GM's
-      discretion.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.pOEFIy4STD3Rcokx]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.FsbKN8sAOmcUvF1f]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.6Ixo1uICjdRLDFaY]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.qL3lKcBF2jJjcf55]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.ra4nVjZDEAZgu5JW]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.pNbKBq0ewMnYlXhu]</p></li></ul><p><strong>Abilities:</strong>
-      Cha +4; as an incorporeal undead creature, a ghost has no Strength or
-      Constitution score.</p><p><strong>Skills:</strong> Ghosts have a +8 racial
-      bonus on Perception and Stealth skill checks. A ghost always treats Climb,
+      discretion.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.pOEFIy4STD3Rcokx
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FsbKN8sAOmcUvF1f
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.6Ixo1uICjdRLDFaY
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.qL3lKcBF2jJjcf55
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ra4nVjZDEAZgu5JW
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.pNbKBq0ewMnYlXhu
+      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Cha +4;
+      as an incorporeal undead creature, a ghost has no Strength or Constitution
+      score.</p><p><strong>Skills:</strong> Ghosts have a +8 racial bonus on
+      Perception and Stealth skill checks. A ghost always treats Climb,
       Disguise, Fly, Intimidate, Knowledge (arcana), Knowledge (religion),
       Perception, Sense Motive, Spellcraft, and Stealth as class skills.
       Otherwise, skills are the same as the base creature.</p>

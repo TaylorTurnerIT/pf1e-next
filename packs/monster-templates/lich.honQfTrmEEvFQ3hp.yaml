@@ -56,12 +56,10 @@ system:
       evil.</p><p>Change all <strong>racial HD</strong> to
       <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
       <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Add <strong>immunities</strong>,
-      <strong>energy resistances</strong> and <strong>damage resistance</strong>
-      in the sheet <strong>Details tab</strong>.</p><p>Add the extra
-      <strong>Special Attacks</strong> depending on the creature's
-      HD.</p><p>Change <strong>Constitution</strong> in the <strong>Attributes
-      tab</strong> and set it to <strong>-</strong>.</p>
+      <strong>Charisma</strong>.</p><p>Add the extra <strong>Special
+      Attacks</strong> depending on the creature's HD.</p><p>Change
+      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
+      set it to <strong>-</strong>.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Acquired<br
       /><strong>Simple Template</strong> No<br /><strong>Usable with
@@ -83,8 +81,9 @@ system:
       Abilities:</strong> A lich gains channel resistance +4, DR 15/bludgeoning
       and magic, and immunity to cold and electricity (in addition to those
       granted by its undead traits). The lich also gains the following defensive
-      ability.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.G4kaLOlyrNrKK0AS]</p></li></ul><p><strong>Melee
-      Attack:</strong> A lich has a
+      ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.G4kaLOlyrNrKK0AS
+      captionPosition=start]</p></li></ul><p><strong>Melee Attack:</strong> A
+      lich has a
       @UUID[Compendium.pf1.template-abilities.Item.slXiyBQVdqaQPajr]{touch
       attack} that it can use once per round as a natural weapon. A lich
       fighting without weapons uses its natural weapons (if it has any) in
@@ -100,13 +99,25 @@ system:
       itself.</p><p><strong>Special Attacks:</strong> A lich gains the two
       special attacks described below. Save DCs are equal to 10 + 1/2 lich's HD
       + lich's Cha modifier unless otherwise
-      noted.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.7oahBi33JdZ1DjAn]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.FFUzHo7zlM6B0Xsw]</p></li></ul><p><strong>Abilities:</strong>
-      Int +2, Wis +2, Cha +2. Being undead, a lich has no Constitution
+      noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.7oahBi33JdZ1DjAn
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FFUzHo7zlM6B0Xsw
+      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Int +2,
+      Wis +2, Cha +2. Being undead, a lich has no Constitution
       score.</p><p><strong>Skills:</strong> Liches have a +8 racial bonus on
       Perception, Sense Motive, and Stealth checks. A lich always treats Climb,
       Disguise, Fly, Intimidate, Knowledge (arcana), Knowledge (religion),
       Perception, Sense Motive, Spellcraft, and Stealth as class skills.
       Otherwise, skills are the same as the base creature.</p>
+  di:
+    - cold
+    - electric
+  dr:
+    value:
+      - amount: 15
+        operator: false
+        types:
+          - bludgeoning
+          - magic
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

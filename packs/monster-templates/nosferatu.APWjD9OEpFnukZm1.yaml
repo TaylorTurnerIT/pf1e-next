@@ -165,11 +165,6 @@ system:
         types:
           - piercing
   eres:
-    custom:
-      - amount: 0
-        operator: true
-        types:
-          - ''
     value:
       - amount: 10
         operator: true

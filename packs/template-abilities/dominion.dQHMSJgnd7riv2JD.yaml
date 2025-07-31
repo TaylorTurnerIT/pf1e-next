@@ -1,7 +1,7 @@
 _id: dQHMSJgnd7riv2JD
 _key: '!items!dQHMSJgnd7riv2JD'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: Rjqw17wdGx8mKhUw
 img: icons/creatures/magical/humanoid-giant-forest-blue.webp
 name: Dominion
@@ -14,11 +14,11 @@ system:
     value: >-
       <p>In both forms, an animal lord is treated as if constantly under the
       effects of a @UUID[Compendium.pf1.spells.Item.ct9fhh8uawn8e4md] spell, but
-      this only applies to creatures of the animal lord’s species affinity (see
+      this only applies to creatures of the animal lord's species affinity (see
       @UUID[Compendium.pf1.monster-templates.Item.0EQrL4heBcvh7TUk]). In
       addition, an animal lord can cast
       @UUID[Compendium.pf1.spells.Item.pg7dbmuuaksxhp3v] on any animal of its
-      affinity as a spell-like ability at will (CL equals the animal lord’s
+      affinity as a spell-like ability at will (CL equals the animal lord's
       HD).</p>
   sources:
     - id: PZO1120

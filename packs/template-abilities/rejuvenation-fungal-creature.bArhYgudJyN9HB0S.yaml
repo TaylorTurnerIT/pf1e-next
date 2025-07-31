@@ -17,7 +17,7 @@ system:
       Die for each day of rest). The fungal creature can engage in light
       activity during rejuvenation, but any strenuous activity (like fighting,
       running, or casting a spell) prevents it from regaining hit points for
-      that day. Complete bed rest doesn’t increase the amount of healing a
+      that day. Complete bed rest doesn't increase the amount of healing a
       fungal creature gains from rejuvenation.</p>
   sources:
     - id: PZO1127

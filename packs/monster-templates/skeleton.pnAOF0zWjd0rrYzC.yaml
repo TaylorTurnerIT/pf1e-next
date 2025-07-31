@@ -1,7 +1,7 @@
 _id: pnAOF0zWjd0rrYzC
 _key: '!items!pnAOF0zWjd0rrYzC'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Skeleton
 system:
@@ -115,6 +115,14 @@ system:
       feat.</p><p><strong>Special Qualities:</strong> A skeleton loses most
       special qualities of the base creature. It retains any extraordinary
       special qualities that improve its melee or ranged attacks.</p>
+  di:
+    - cold
+  dr:
+    value:
+      - amount: 5
+        operator: true
+        types:
+          - bludgeoning
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT

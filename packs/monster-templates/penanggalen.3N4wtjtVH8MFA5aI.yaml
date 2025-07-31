@@ -1,7 +1,7 @@
 _id: 3N4wtjtVH8MFA5aI
 _key: '!items!3N4wtjtVH8MFA5aI'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Penanggalen
 system:
@@ -65,9 +65,7 @@ system:
       evil.</p><p>Change all <strong>racial HD</strong> to
       <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
       <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Add <strong>energy resistances</strong>
-      and <strong>damage resistance</strong> in the sheet <strong>Details
-      tab</strong>.</p><p>Set <strong>Fast Healing</strong> to
+      <strong>Charisma</strong>.</p><p>Set <strong>Fast Healing</strong> to
       <strong>5</strong> in the <strong>Attributes tab</strong>.</p><p>Change
       the gained <strong>Light Sensitivity</strong> to also include being
       <strong>staggered</strong> when outside of its human body.</p><p>Check
@@ -132,14 +130,34 @@ system:
       all of the base creature’s special attacks. She also gains the following
       additional special attacks. Save DCs are equal to 10 + 1/2 the
       penanggalen’s HD + the penanggalen’s Charisma modifier unless otherwise
-      noted.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.XSiJrGbdLmSS58Rf]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.Rk7DNDyGZLvBvEUe]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.k5psPXh04L1bk9iG]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.teLPTDiCre1N1iYM]</p></li></ul><p><strong>Ability
-      Scores:</strong> Str +6, Dex +4, Int +2, Wis +2, Cha +4. As an undead
-      creature, a penanggalen has no Constitution
-      score.</p><p><strong>Skills:</strong> A penanggalen gains a +8 racial
-      bonus on Bluff, Fly, Knowledge (arcana), Perception, Sense Motive, and
-      Stealth checks.</p><p><strong>Special Qualities:</strong> A penanggalen
-      gains the following special
-      quality.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.ZMuovlXYwwZkXpzt]</p></li></ul>
+      noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.XSiJrGbdLmSS58Rf
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Rk7DNDyGZLvBvEUe
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.k5psPXh04L1bk9iG
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.teLPTDiCre1N1iYM
+      captionPosition=start]</p></li></ul><p><strong>Ability Scores:</strong>
+      Str +6, Dex +4, Int +2, Wis +2, Cha +4. As an undead creature, a
+      penanggalen has no Constitution score.</p><p><strong>Skills:</strong> A
+      penanggalen gains a +8 racial bonus on Bluff, Fly, Knowledge (arcana),
+      Perception, Sense Motive, and Stealth checks.</p><p><strong>Special
+      Qualities:</strong> A penanggalen gains the following special
+      quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ZMuovlXYwwZkXpzt
+      captionPosition=start]</p></li></ul>
+  dr:
+    value:
+      - amount: 5
+        operator: false
+        types:
+          - slashing
+  eres:
+    value:
+      - amount: 10
+        operator: true
+        types:
+          - cold
+      - amount: 10
+        operator: true
+        types:
+          - fire
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

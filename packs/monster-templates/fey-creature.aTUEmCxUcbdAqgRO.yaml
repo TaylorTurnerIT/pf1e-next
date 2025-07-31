@@ -54,15 +54,14 @@ system:
   description:
     instructions: >-
       <p>Change your alignment in the <strong>Summary tab</strong> to any
-      non-lawful.</p><p>Set <strong>DR</strong> and <strong>Energy
-      Resistance</strong> in the <strong>Attributes tab</strong>.</p><p>Set
-      <strong>Fly Maneuverability</strong> to <strong>Good</strong> or
-      <strong>Perfect</strong> depending on the base creature's <strong>Fly
-      Maneuverability</strong>.</p><p>Add the extra <strong>Special
-      Abilities</strong> depending on the creature's HD.</p><p>Add
-      <strong>Spell-Like Abilities</strong> depending on the creature's
-      HD.</p><p>Adjust the <strong>Skill Points</strong> to be 6 + Int if the
-      creature has <strong>Racial HD</strong>.</p>
+      non-lawful.</p><p>Adjust <strong>DR</strong> in the <strong>Details
+      tab</strong>.</p><p>Set <strong>Fly Maneuverability</strong> to
+      <strong>Good</strong> or <strong>Perfect</strong> depending on the base
+      creature's <strong>Fly Maneuverability</strong>.</p><p>Add the extra
+      <strong>Special Abilities</strong> depending on the creature's
+      HD.</p><p>Add <strong>Spell-Like Abilities</strong> depending on the
+      creature's HD.</p><p>Adjust the <strong>Skill Points</strong> to be 6 +
+      Int if the creature has <strong>Racial HD</strong>.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
       Template</strong> No<br /><strong>Usable with Summons</strong>
@@ -114,7 +113,16 @@ system:
       feet. If the creature already has flight with a maneuverability of good,
       it increases to perfect.</p><p><strong>Special Abilities:</strong> A fey
       creature gains one of the following abilities for every 4 HD or fraction
-      thereof.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.cTwDHFgLZzCfNZBt]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.FX7luSAlUPL0zDHs]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.Y59t64yKUD2y6z3f]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.5Pg6n2hbi6r3F80Z]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.FXVYkFXwY1nBM5a9]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.mVBeF0wnBk6xcORi]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.1bzfZmr8EfJ1iyPg]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.d3XNifdnQXOK3wul]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.hAlJoAofhar5Eps2]</p></li></ul><p><strong>Spell-Like
+      thereof.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.cTwDHFgLZzCfNZBt
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FX7luSAlUPL0zDHs
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Y59t64yKUD2y6z3f
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.5Pg6n2hbi6r3F80Z
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FXVYkFXwY1nBM5a9
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.mVBeF0wnBk6xcORi
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1bzfZmr8EfJ1iyPg
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.d3XNifdnQXOK3wul
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hAlJoAofhar5Eps2
+      captionPosition=start]</p></li></ul><p><strong>Spell-Like
       Abilities:</strong> A fey creature with an Intelligence or Wisdom score of
       8 or more has a cumulative number of spell-like abilities depending on its
       Hit Dice. Unless otherwise noted, an ability is usable once per day.
@@ -133,6 +141,19 @@ system:
       gains Acrobatics, Bluff, Fly, and Stealth as class
       skills.</p><p><strong>Languages:</strong> Fey creatures speak Sylvan as
       well as any languages spoken by the base creature.</p>
+  dr:
+    value:
+      - amount: 5
+        operator: true
+        types:
+          - coldIron
+  eres:
+    value:
+      - amount: 10
+        operator: false
+        types:
+          - cold
+          - electric
   inherited: true
   languages:
     - sylvan

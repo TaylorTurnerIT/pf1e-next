@@ -1,7 +1,7 @@
 _id: teLPTDiCre1N1iYM
 _key: '!items!teLPTDiCre1N1iYM'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: sLj1EePocr44Atj5
 img: icons/skills/wounds/illness-disease-glowing-green.webp
 name: Wither
@@ -21,8 +21,8 @@ system:
         type: fort
   description:
     value: >-
-      <p>A penanggalen’s entrails drip with a foul bile that blisters and
-      weakens living flesh. Any creature that is damaged by a penanggalen’s slam
+      <p>A penanggalen's entrails drip with a foul bile that blisters and
+      weakens living flesh. Any creature that is damaged by a penanggalen's slam
       attack must succeed at a Fortitude save or take [[/r 1d4]] Dexterity and
       [[/r 1d4]] Charisma damage.</p>
   showInCombat: true

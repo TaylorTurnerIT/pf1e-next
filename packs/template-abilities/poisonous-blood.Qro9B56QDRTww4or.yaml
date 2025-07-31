@@ -21,7 +21,7 @@ system:
         type: fort
   description:
     value: >-
-      <p>A fungal creature’s blood and flesh are ingested poisons. Any creature
+      <p>A fungal creature's blood and flesh are ingested poisons. Any creature
       that makes a bite attack against a fungal creature, swallows one whole, or
       otherwise ingests part of one must succeed at a Fortitude save or be aff
       licted by the poison.</p><p>A fungal creature can drain its own blood to
@@ -35,7 +35,7 @@ system:
       additional living fungal blood is mixed into it.</p><section
       id="secret-XGlPZsPP3Zdr5WjJ" class="secret"><p><em>Fungal Blood or
       Flesh</em>: Poison—ingested; <em>save</em> Fort DC 10 + 1/2 the fungal
-      creature’s racial Hit Dice + the fungal creature’s Con modifier;
+      creature's racial Hit Dice + the fungal creature's Con modifier;
       <em>frequency</em> 1/minute for 6 minutes; <em>effect</em> 1 Str damage, 1
       Dex damage, and @Condition[nauseated;info] for 1 minute; <em>cure</em> 2
       saves.</p></section>

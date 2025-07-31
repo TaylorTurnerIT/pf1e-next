@@ -1,7 +1,7 @@
 _id: gaTNMYfwYbFcqtEA
 _key: '!items!gaTNMYfwYbFcqtEA'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Dragon
 system:
@@ -32,13 +32,16 @@ system:
       operator: set
       target: flySpeed
       type: base
+  ci:
+    - paralyze
+    - sleep
   crOffset: max(@detail.cr.total + 2, 3)
   creatureTypes:
     - dragon
   description:
     instructions: >-
-      <p>Add the <strong>immunities</strong> in the <strong>Attributes
-      tab</strong> in the sheet.</p><p>Change the <strong>fly
+      <p>Add the <strong>ER</strong> in the <strong>Details tab</strong>
+      depending on the Breath Weapon.</p><p>Change the <strong>fly
       maneuverability</strong> in the <strong>Summary tab</strong> in the
       sheet.</p><p>Modify the <strong>Claw attack</strong> in order to get two
       of them. Modify the <strong>Bite attack</strong> in order to get the

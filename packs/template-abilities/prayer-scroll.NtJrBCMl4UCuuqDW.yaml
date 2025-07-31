@@ -1,7 +1,7 @@
 _id: NtJrBCMl4UCuuqDW
 _key: '!items!NtJrBCMl4UCuuqDW'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: klIf1vrSiomBcwop
 img: icons/sundries/scrolls/scroll-symbol-circle-white.webp
 name: Prayer Scroll
@@ -22,13 +22,13 @@ system:
       effects generated from spell-completion or spell-trigger magic items, such
       as scrolls and wands. Such magical effects treat the jiang-shi as if it
       had unbeatable spell resistance. A jiang-shi‘s prayer scroll can be
-      removed with a successful steal combat maneuver
-      (@Source[PZO1115;pages=332]), which immediately ends the jiang-shi’s
-      immunity to these effects. If a jiang-shi’s prayer scroll is destroyed (a
-      standard action), the vampire also loses its fast healing ability. A
-      jiang-shi may create a replacement prayer scroll by using any strip of
-      parchment and a writing instrument, but doing so requires 10 minutes of
-      uninterrupted work.</p>
+      removed with a successful
+      @UUID[Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.DsQz3kgcZeHojuhL]
+      combat maneuver, which immediately ends the jiang-shi's immunity to these
+      effects. If a jiang-shi's prayer scroll is destroyed (a standard action),
+      the vampire also loses its fast healing ability. A jiang-shi may create a
+      replacement prayer scroll by using any strip of parchment and a writing
+      instrument, but doing so requires 10 minutes of uninterrupted work.</p>
   showInCombat: true
   sources:
     - id: PZO1120

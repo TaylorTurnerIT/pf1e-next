@@ -1,7 +1,7 @@
 _id: tF4zvrr6K89kUR5A
 _key: '!items!tF4zvrr6K89kUR5A'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: Rjqw17wdGx8mKhUw
 img: icons/magic/nature/wolf-paw-glow-teal-blue.webp
 name: Change Shape
@@ -17,8 +17,8 @@ system:
   description:
     value: >-
       <p>An animal lord has two forms—a humanoid and an animal form. When an
-      animal lord in humanoid form uses the base animal’s defensive abilities,
-      movement types, attacks, and other features, the animal lord’s body
+      animal lord in humanoid form uses the base animal's defensive abilities,
+      movement types, attacks, and other features, the animal lord's body
       instantaneously changes as appropriate to allow the use of that ability,
       growing wings or claws or fangs as necessary. The animal lord can use this
       ability to take the shape of the base animal (as

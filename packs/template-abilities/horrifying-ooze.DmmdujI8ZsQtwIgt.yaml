@@ -21,9 +21,9 @@ system:
         type: will
   description:
     value: >-
-      <p>Any creature struck by an ectoplasmic creature’s slam attack must
-      succeed at a Will save (DC = 10 + 1/2 the ectoplasmic creature’s Hit Dice
-      + the ectoplasmic creature’s Charisma modifier) or be
+      <p>Any creature struck by an ectoplasmic creature's slam attack must
+      succeed at a Will save (DC = 10 + 1/2 the ectoplasmic creature's Hit Dice
+      + the ectoplasmic creature's Charisma modifier) or be
       @Condition[shaken;duration=1d4].</p>
   showInCombat: true
   showInQuickbar: true

@@ -1,7 +1,7 @@
 _id: 3gD2efmQPCsQhO0f
 _key: '!items!3gD2efmQPCsQhO0f'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: wAxBVgnm37a0TwG9
 img: icons/environment/creatures/insect-worm.webp
 name: Discorporate
@@ -39,7 +39,7 @@ system:
       its slam attacks and all special abilities and special attacks, but can
       make a @UUID[Compendium.pf1.monster-abilities.Item.qP52Vv8OelEql6Oq] that
       deals damage equal to its
-      @UUID[Compendium.pf1.monster-abilities.Item.gNHGaLnl0JYXINJR] attack. A
+      @UUID[Compendium.pf1.monster-abilities.Item.SHWfLwmWwTLsj7B1] attack. A
       worm that walks can reform into its true form (including equipping all
       gear in reach) as a full-round action as long as it has at least 1 hit
       point.</p><hr

@@ -1,7 +1,7 @@
 _id: JBPqanXaxNsVfPJ4
 _key: '!items!JBPqanXaxNsVfPJ4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Worm that Walks
 system:
@@ -90,20 +90,26 @@ system:
       unchanged.</p><p><strong>Defensive Abilities:</strong> A worm that walks
       retains all of the base creature’s defensive abilities and special
       qualities. It also gains the following additional defensive
-      abilities.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.79AXq4OmataZHDe8]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.7OTFbD9OXXSdFd3Y]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.mbbVZLwIlTfJ5cmR]</p></li></ul><p><strong>Melee
-      Attacks:</strong> A worm that walks loses any natural attacks the base
-      creature had, but gains a slam attack that deals damage based on its size
-      (see Table 3–1: Natural Attacks by Size, on page 299). This slam has the
-      grab ability and affects creatures up to one size larger than the worm
-      that walks. A worm that walks retains any weapon proficiencies the base
-      creature had.</p><p><strong>Special Attacks:</strong> A worm that walks
-      retains all of the base creature’s special attacks. It also gains the
-      following additional special
-      attacks.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.3gD2efmQPCsQhO0f]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.AXuoptq4z2QazV79]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.psj2v8c5MXmTNNEj]</p></li></ul><p><strong>Abilities:</strong>
-      Dex +4, Con +4.</p><p><strong>Skills:</strong> Worms that walk gain a +8
-      racial bonus on Perception, Sense Motive, and Stealth
-      checks.</p><p><strong>Feats:</strong> Worms that walk gain Diehard as a
-      bonus feat.</p>
+      abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.79AXq4OmataZHDe8
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.7OTFbD9OXXSdFd3Y
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.mbbVZLwIlTfJ5cmR
+      captionPosition=start]</p></li></ul><p><strong>Melee Attacks:</strong> A
+      worm that walks loses any natural attacks the base creature had, but gains
+      a slam attack that deals damage based on its size (see Table 3–1: Natural
+      Attacks by Size, on page 299). This slam has the grab ability and affects
+      creatures up to one size larger than the worm that walks. A worm that
+      walks retains any weapon proficiencies the base creature
+      had.</p><p><strong>Special Attacks:</strong> A worm that walks retains all
+      of the base creature’s special attacks. It also gains the following
+      additional special
+      attacks.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.3gD2efmQPCsQhO0f
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.AXuoptq4z2QazV79
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.psj2v8c5MXmTNNEj
+      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Dex +4,
+      Con +4.</p><p><strong>Skills:</strong> Worms that walk gain a +8 racial
+      bonus on Perception, Sense Motive, and Stealth
+      checks.</p><p><strong>Feats:</strong> Worms that walk gain
+      @UUID[Compendium.pf1.feats.Item.O0e0UCim27GPKFuW] as a bonus feat.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

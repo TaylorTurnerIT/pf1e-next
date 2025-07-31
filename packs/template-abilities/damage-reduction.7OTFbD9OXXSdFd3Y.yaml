@@ -1,18 +1,21 @@
 _id: 7OTFbD9OXXSdFd3Y
 _key: '!items!7OTFbD9OXXSdFd3Y'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: wAxBVgnm37a0TwG9
 img: icons/magic/lightning/barrier-shield-crackling-orb-pink.webp
 name: Damage Reduction
 system:
   description:
-    instructions: >-
-      <p>Remove <strong>all</strong> previous <strong>DR</strong> and set
-      <strong>DR</strong> 15/- in the <strong>Attributes tab</strong>.</p>
+    instructions: <p>Remove <strong>all</strong> previous <strong>DR</strong>.</p>
     value: >-
       <p>A worm that walks loses any damage reduction possessed by the base
       creature and gains damage reduction 15/—. </p>
+  dr:
+    value:
+      - amount: 15
+        operator: true
+        types: []
   sources:
     - id: PZO1116
       pages: '287'

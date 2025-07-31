@@ -9,9 +9,9 @@ system:
   abilityType: su
   description:
     value: >-
-      <p>A creature killed by a mummified creature’s natural attack or slam
+      <p>A creature killed by a mummified creature's natural attack or slam
       attack is disintegrated into a cloud of dust and ash, completely
-      destroying the victim’s body (as
+      destroying the victim's body (as
       @UUID[Compendium.pf1.spells.Item.sxyiwj0z95piv96i]).</p>
   sources:
     - id: PZO1127

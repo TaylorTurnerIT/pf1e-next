@@ -1,7 +1,7 @@
 _id: FFZV078TgqxA5GvX
 _key: '!items!FFZV078TgqxA5GvX'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampire
 system:
@@ -60,11 +60,10 @@ system:
       evil.</p><p>Change all <strong>racial HD</strong> to
       <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
       <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Add <strong>energy resistances</strong>
-      and <strong>damage resistance</strong> in the sheet <strong>Details
-      tab</strong>.</p><p>Remove the gained <strong>Slam</strong> attack if the
-      creature already had one. Edit the <strong>Slam</strong> attack in the
-      <strong>Details tab</strong> to be <strong>Magic</strong>.</p>
+      <strong>Charisma</strong>.</p><p>Remove the gained <strong>Slam</strong>
+      attack if the creature already had one. Edit the <strong>Slam</strong>
+      attack in the <strong>Details tab</strong> to be
+      <strong>Magic</strong>.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Acquired<br
       /><strong>Simple Template</strong> No<br /><strong>Usable with
@@ -121,13 +120,21 @@ system:
       purpose of overcoming damage reduction.</p><p><strong>Special
       Attacks:</strong> A vampire gains several special attacks. Save DCs are
       equal to 10 + 1/2 vampire’s HD + vampire’s Cha modifier unless otherwise
-      noted.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.JRzJ1KADTQyp5Pwt]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.zrZtiRzEMZjGFAOf]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.qSN6gwPwk1bzZ5kU]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.hhVHkuMmR9qs2sHe]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.L68llMM0tJPeSNlS]</p></li></ul><p><strong>Special
-      Qualities:</strong> A vampire gains the
-      following.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.pVrzlP0nPShbuPmR]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.8ORQD37xwCGLwxe0]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.ug9244fDjTiA30ot]</p></li><li><p>@UUID[Compendium.pf1.template-abilities.Item.WrNTjJtIVSNRgnTC]</p></li></ul><p><strong>Ability
-      Scores</strong> Str +6, Dex +4, Int +2, Wis +2, Cha +4. As an undead
-      creature, a vampire has no Constitution
-      score.</p><p><strong>Skills</strong> Vampires gain a +8 racial bonus on
-      Bluff, Perception, Sense Motive, and Stealth
+      noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.JRzJ1KADTQyp5Pwt
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.zrZtiRzEMZjGFAOf
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.qSN6gwPwk1bzZ5kU
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hhVHkuMmR9qs2sHe
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.L68llMM0tJPeSNlS
+      captionPosition=start]</p></li></ul><p><strong>Special Qualities:</strong>
+      A vampire gains the
+      following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.pVrzlP0nPShbuPmR
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.8ORQD37xwCGLwxe0
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ug9244fDjTiA30ot
+      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.WrNTjJtIVSNRgnTC
+      captionPosition=start]</p></li></ul><p><strong>Ability Scores</strong> Str
+      +6, Dex +4, Int +2, Wis +2, Cha +4. As an undead creature, a vampire has
+      no Constitution score.</p><p><strong>Skills</strong> Vampires gain a +8
+      racial bonus on Bluff, Perception, Sense Motive, and Stealth
       checks.</p><p><strong>Feats</strong> Vampires gain
       @UUID[Compendium.pf1.feats.Item.Q1cY8r0Pvb66pMG0],
       @UUID[Compendium.pf1.feats.Item.h9nHYLxXvIXBTmup],
@@ -135,6 +142,23 @@ system:
       @UUID[Compendium.pf1.feats.Item.Uuiu3p982omhMEPj],
       @UUID[Compendium.pf1.feats.Item.0bZf3SDkvVOe2ujH], and
       @UUID[Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq] as bonus feats.</p>
+  dr:
+    value:
+      - amount: 10
+        operator: false
+        types:
+          - magic
+          - alchemicalSilver
+  eres:
+    value:
+      - amount: 10
+        operator: true
+        types:
+          - cold
+      - amount: 10
+        operator: true
+        types:
+          - electric
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

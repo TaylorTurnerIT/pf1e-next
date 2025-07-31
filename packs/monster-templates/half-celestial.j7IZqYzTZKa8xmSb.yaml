@@ -1,7 +1,7 @@
 _id: j7IZqYzTZKa8xmSb
 _key: '!items!j7IZqYzTZKa8xmSb'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Celestial
 system:
@@ -44,6 +44,8 @@ system:
       operator: set
       target: flySpeed
       type: base
+  ci:
+    - disease
   crOffset: clamp(ceil(@attributes.hd.total / 5), 1, 3)
   creatureSubtypes:
     - native
@@ -51,9 +53,8 @@ system:
     - outsider
   description:
     instructions: >-
-      <p>Change <strong>alignment</strong> to any good.</p><p>Add
-      <strong>disease immunity</strong>, <strong>energy resistances</strong> and
-      <strong>damage resistance</strong> in the sheet <strong>Details
+      <p>Change <strong>alignment</strong> to any good.</p><p>Add extra
+      <strong>DR</strong> as needed in the <strong>Details
       tab</strong>.</p><p>Change <strong>Fly Maneuverability</strong> in
       <strong>Summary tab</strong> to <strong>Good</strong>.</p><p>Adds
       <strong>Spell-Like Abilities</strong> if the creature fullfils the
@@ -80,7 +81,8 @@ system:
       the half-celestial flies at twice the base creature's land speed (good
       maneuverability).</p><p><strong>Special Abilities:</strong> A
       half-celestial gains the
-      following.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.y1wyWYIpRmchAFO6]</p></li></ul><p><strong>Spell-Like
+      following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.y1wyWYIpRmchAFO6
+      captionPosition=start]</p></li></ul><p><strong>Spell-Like
       Abilities:</strong> A half-celestial with an Int or Wis score of 8 or
       higher has a cumulative number of spell-like abilities depending on its
       Hit Dice. Unless otherwise noted, an ability is usable once per day.
@@ -102,6 +104,26 @@ system:
       Dice has skill points per racial Hit Die equal to 6 + its Intelligence
       modifier. Racial class skills are unchanged from the base creature's.
       Skill ranks from class levels are unaffected.</p>
+  dr:
+    value:
+      - amount: 5
+        operator: true
+        types:
+          - magic
+  eres:
+    value:
+      - amount: 10
+        operator: true
+        types:
+          - acid
+      - amount: 10
+        operator: true
+        types:
+          - cold
+      - amount: 10
+        operator: true
+        types:
+          - electric
   inherited: true
   links:
     supplements:

@@ -162,11 +162,6 @@ system:
       attacks.</p><p><strong>Skills:</strong> A mummified creature gains a +4
       racial bonus on Stealth checks.</p>
   dr:
-    custom:
-      - amount: 0
-        operator: true
-        types:
-          - ''
     value:
       - amount: 5
         operator: true
