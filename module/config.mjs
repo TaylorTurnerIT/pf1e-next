@@ -2995,7 +2995,7 @@ export const buffTargets = /** @type {const} */ ({
   // Misc
   cmb: { label: "PF1.CMB", category: "combatManeuver", sort: 150_000, types: { ...baseTypeFilters() } },
   cmd: { label: "PF1.CMD", category: "combatManeuver", sort: 151_000, types: { exclude: ["haste"] } },
-  ffcmd: { label: "PF1.CMDFlatFooted", category: "defense", sort: 152_000, types: { exclude: ["haste"] } },
+  ffcmd: { label: "PF1.CMDFlatFooted", category: "combatManeuver", sort: 152_000, types: { exclude: ["haste"] } },
   init: { label: "PF1.Initiative", category: "misc", sort: 160_000, types: { ...baseTypeFilters() } }, // TODO: Should be deferred
   mhp: { label: "PF1.HitPoints", category: "health", sort: 170_000, untyped: true },
   wounds: { label: "PF1.Wounds", category: "health", sort: 180_000, filters: { ...baseActorFilters() }, untyped: true },
@@ -3070,7 +3070,7 @@ export const contextNoteTargets = /** @type {const} */ ({
   ranged: { label: "PF1.Ranged", category: "attacks" },
   rangedWeapon: { label: "PF1.RangedWeapon", category: "attacks" },
   rangedSpell: { label: "PF1.RangedSpell", category: "attacks" },
-  cmb: { label: "PF1.CMB", category: "attacks" },
+  cmb: { label: "PF1.CMB", category: "combatManeuver" },
   allSavingThrows: { label: "PF1.BuffTarAllSavingThrows", category: "savingThrows" },
   fort: { label: "PF1.SavingThrowFort", category: "savingThrows" },
   ref: { label: "PF1.SavingThrowRef", category: "savingThrows" },
@@ -3093,7 +3093,7 @@ export const contextNoteTargets = /** @type {const} */ ({
   concentration: { label: "PF1.Concentration", category: "spell" },
   cl: { label: "PF1.CasterLevel", category: "spell" },
   ac: { label: "PF1.ACNormal", category: "defense" },
-  cmd: { label: "PF1.CMD", category: "defense" },
+  cmd: { label: "PF1.CMD", category: "combatManeuver" },
   sr: { label: "PF1.SpellResistance", category: "defense" },
   init: { label: "PF1.Initiative", category: "misc" },
   // Speeds
@@ -3118,6 +3118,7 @@ export const contextNoteCategories = /** @type {const} */ ({
   defense: { label: "PF1.Defense" },
   speed: { label: "PF1.Movement.Speed" },
   misc: { label: "PF1.Misc" },
+  combatManeuver: { label: "PF1.CombatManeuver" },
 });
 
 /**
