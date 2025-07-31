@@ -1024,9 +1024,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     updateData.hp = (itemData.hp || 0) + hpValue;
 
     // Apply FCB
-    if (cfg.fcb.choice in itemData.fc) {
+    if (itemData.fc?.[cfg.fcb.choice]) {
       const key = cfg.fcb.choice;
-      const value = itemData.fc?.[key]?.value ?? 0;
+      const value = itemData.fc[key]?.value ?? 0;
       foundry.utils.setProperty(updateData, `fc.${key}.value`, value + 1);
 
       const fcKey = { hp: "HP", skill: "Skill", alt: "Alt" }[key];
