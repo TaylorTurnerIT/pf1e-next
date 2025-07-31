@@ -30,6 +30,33 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
   }
 
   /**
+   * Get current Earth time components
+   *
+   * @returns {object}
+   */
+  getEarthTime() {
+    // Construct time components structure from current
+    const d = new Date();
+    const year = d.getFullYear();
+    const gregorian = game.time.earthCalendar;
+    const isLeapYear = gregorian.isLeapYear(year);
+    const month = d.getMonth();
+    // Foundry tracks days from start of year, months are untracked in data form
+    let day = d.getDate();
+    const months = gregorian.months.values;
+    for (let i = 0; i < month; i++) {
+      if (isLeapYear) day += months[i].leapDays ?? months[i].days;
+      else day += months[i].days;
+    }
+
+    const hour = d.getHours();
+    const minute = d.getMinutes();
+    const second = d.getSeconds();
+
+    return { day, year, hour, minute, second };
+  }
+
+  /**
    * Synchronizes world time with canonical time in terms of Earth-Golarion equivalency.
    *
    * Hours, minutes and seconds are preserved from current world time unless explicitly given.
@@ -48,21 +75,22 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
     minute ??= oldtime.minute;
     second ??= oldtime.second;
 
-    // Determine new world time in format Foundry expects
-    const d = new Date();
-    const year = d.getFullYear();
-    const gregorian = game.time.earthCalendar;
-    const isLeapYear = gregorian.isLeapYear(year);
-    const month = d.getMonth();
-    // Foundry tracks days from start of year, months are untracked in data form
-    let day = d.getDate(); // Day of current month
-    const months = gregorian.months.values;
-    for (let i = 0; i < month; i++) {
-      if (isLeapYear) day += months[i].leapDays ?? months[i].days;
-      else day += months[i].days;
-    }
+    const components = this.getEarthTime();
+    components.hour = hour;
+    components.second = second;
+    components.minute = minute;
 
-    return this.setEarthTime({ day, year, hour, minute, second });
+    return this.setEarthTime(components);
+  }
+
+  /**
+   * Set world time to current actual time.
+   *
+   * @returns {Promise} - Result from `game.time.set(...)`
+   */
+  async setCurrentTime() {
+    const components = this.getEarthTime();
+    return game.time.set(components);
   }
 
   /**

@@ -1,0 +1,5 @@
+{
+  "message": "Added `getEarthTime()` and `setCurrentTime()` to calendar extension.",
+  "type": "API",
+  "issue": ""
+}
