@@ -365,6 +365,19 @@
       "other": "Other"
     },
 
+    "CombatManeuvers": {
+      "bullRush": "Bull Rush",
+      "dirtyTrick": "Dirty Trick",
+      "disarm": "Disarm",
+      "drag": "Drag",
+      "grapple": "Grapple",
+      "overrun": "Overrun",
+      "reposition": "Reposition",
+      "steal": "Steal",
+      "sunder": "Sunder",
+      "trip": "Trip"
+    },
+
     "Alignment": "Alignment",
     "Alignments": {
       "l": "Lawful",
@@ -1882,6 +1895,7 @@
     "Buffs": "Buffs",
     "Change": "Change",
     "Changes": "Changes",
+    "CombatManeuver": "Combat Maneuver",
     "Conditionals": "Conditional Modifiers",
     "ConImm": "Condition Immunities",
     "ConRes": "Condition Resistances",

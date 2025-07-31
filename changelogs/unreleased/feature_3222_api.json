@@ -1,0 +1,5 @@
+{
+  "message": "`ActorPF#rollAttack()` function's `maneuver` option now accepts a string for declaring maneuver type.",
+  "type": "API",
+  "issue": "3222"
+}

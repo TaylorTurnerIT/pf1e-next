@@ -448,6 +448,12 @@ export class Conditions extends Registry {
             target: "attack",
             type: "untyped",
           },
+          // Grapple penalty is not applied on grapple maneuver actions
+          {
+            formula: 2,
+            target: "grapple",
+            type: "untyped",
+          },
         ],
         // TODO: Display on spellcasting
         // TODO: Display on using two-handed actions

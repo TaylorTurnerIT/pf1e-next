@@ -47,3 +47,8 @@ type AbilityId = keyof typeof pf1.config.abilities;
  * Saving throw IDs
  */
 type SaveId = keyof typeof pf1.config.savingThrows;
+
+/**
+ * Combat Maneuvers available
+ */
+type CombatManeuver = keyof typeof pf1.config.combatManeuvers;

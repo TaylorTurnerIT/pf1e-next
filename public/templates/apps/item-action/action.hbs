@@ -45,6 +45,11 @@
   </div>
 </div>
 
+{{#if isCombatManeuver }}
+{{!-- Combat Maneuver Type --}}
+{{formGroup fields.maneuverType choices=maneuverTypes value=data.maneuverType localize=true}}
+{{/if}}
+
 {{!-- Held Override --}}
 {{#if canHold}}
 <div class="form-group select">

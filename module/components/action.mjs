@@ -128,6 +128,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       bab: new FormulaField(),
       attackName: new fields.StringField(),
       actionType: new fields.StringField({ initial: "other" }), // pf1.config.itemActionTypes
+      maneuverType: new fields.StringField({
+        label: "PF1.CombatManeuver",
+        initial: undefined,
+        blank: true,
+      }),
       attackBonus: new FormulaField(),
       critConfirmBonus: new FormulaField(),
       damage: new fields.SchemaField({
@@ -1377,7 +1382,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   get attackSources() {
     const contexts = ["~attackCore"];
-    if (this.isCombatManeuver) contexts.push("cmb");
+    if (this.isCombatManeuver) {
+      contexts.push("cmb");
+      if (this.maneuverType) contexts.push(`cmb.${this.maneuverType}`);
+    }
     if (this.isRanged) contexts.push("rattack");
     else contexts.push("mattack");
 

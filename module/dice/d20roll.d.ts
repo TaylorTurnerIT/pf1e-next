@@ -178,4 +178,6 @@ interface ActorRollOptions
   extends Omit<
     D20ActorRollOptions,
     "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
-  > {}
+  > {
+  maneuver?: CombatManeuver | boolean | null;
+}

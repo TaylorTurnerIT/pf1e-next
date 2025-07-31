@@ -666,6 +666,11 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     }
+    case "cmb": {
+      const maneuverId = parts[0];
+      if (maneuverId) result.push(`system.attributes.cmb.${maneuverId}`);
+      break;
+    }
   }
 
   // Call hooks to enable modules to add or adjust the result array

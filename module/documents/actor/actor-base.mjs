@@ -261,6 +261,14 @@ export class ActorBasePF extends Actor {
   getMovement(type) {
     return this.system.getMovement?.(type);
   }
+
+  /**
+   * Prepare combat maneuvers derived data.
+   *
+   * @abstract
+   * @returns {void}
+   */
+  _prepareCombatManeuvers() {}
 }
 
 /**

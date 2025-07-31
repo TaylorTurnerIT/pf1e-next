@@ -1123,6 +1123,22 @@ export const itemActionTypes = /** @type {const} */ ({
   other: "PF1.ActionTypes.other",
 });
 
+/**
+ * Types of combat maneuvers
+ */
+export const combatManeuvers = /** @type {const} */ ({
+  bullRush: "PF1.CombatManeuvers.bullRush",
+  dirtyTrick: "PF1.CombatManeuvers.dirtyTrick",
+  disarm: "PF1.CombatManeuvers.disarm",
+  drag: "PF1.CombatManeuvers.drag",
+  grapple: "PF1.CombatManeuvers.grapple",
+  overrun: "PF1.CombatManeuvers.overrun",
+  reposition: "PF1.CombatManeuvers.reposition",
+  steal: "PF1.CombatManeuvers.steal",
+  sunder: "PF1.CombatManeuvers.sunder",
+  trip: "PF1.CombatManeuvers.trip",
+});
+
 /* -------------------------------------------- */
 
 /**
@@ -2977,8 +2993,8 @@ export const buffTargets = /** @type {const} */ ({
     types: { exclude: ["dodge", "deflection", "haste"] },
   },
   // Misc
-  cmb: { label: "PF1.CMB", category: "attack", sort: 150_000, types: { ...baseTypeFilters() } },
-  cmd: { label: "PF1.CMD", category: "defense", sort: 151_000, types: { exclude: ["haste"] } },
+  cmb: { label: "PF1.CMB", category: "combatManeuver", sort: 150_000, types: { ...baseTypeFilters() } },
+  cmd: { label: "PF1.CMD", category: "combatManeuver", sort: 151_000, types: { exclude: ["haste"] } },
   ffcmd: { label: "PF1.CMDFlatFooted", category: "defense", sort: 152_000, types: { exclude: ["haste"] } },
   init: { label: "PF1.Initiative", category: "misc", sort: 160_000, types: { ...baseTypeFilters() } }, // TODO: Should be deferred
   mhp: { label: "PF1.HitPoints", category: "health", sort: 170_000, untyped: true },
@@ -3029,6 +3045,7 @@ export const buffTargetCategories = /** @type {const} */ ({
   savingThrows: { label: "PF1.SavingThrowPlural" },
   attack: { label: "PF1.Attack" },
   damage: { label: "PF1.Damage" },
+  combatManeuver: { label: "PF1.CombatManeuver" },
   ability: { label: "PF1.AbilityScore", filters: { ...baseActorFilters() } },
   abilityChecks: { label: "PF1.BuffTarAbilityChecks", filters: { ...baseActorFilters() } },
   health: { label: "PF1.Health", filters: { ...baseActorFilters() } },

@@ -252,6 +252,13 @@ export class ActorVehiclePF extends ActorPF {
     this.system.driver.bonus = driverBase;
   }
 
+  /** @inheritDoc */
+  _prepareCombatManeuvers() {
+    for (const maneuver in pf1.config.combatManeuvers) {
+      this.system.attributes.cmb[maneuver] = 0;
+    }
+  }
+
   /**
    * @override
    */

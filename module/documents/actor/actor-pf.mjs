@@ -1414,6 +1414,9 @@ export class ActorPF extends ActorBasePF {
       this.updateItemResources(item);
     }
 
+    // Prepare Combat Maneuvers derived data
+    this._prepareCombatManeuvers();
+
     applyChanges(this);
 
     const natReach = this.system.traits.reach.total;
@@ -3029,7 +3032,7 @@ export class ActorPF extends ActorBasePF {
    * ```
    *
    * @param {ActorRollOptions} [options={}] - Roll options
-   * @param {boolean} [options.maneuver=false] - Whether this is weapon or maneuver check.
+   * @param {boolean | string} [options.maneuver=false] - Whether this is weapon or maneuver check.
    * @param {boolean} [options.ranged=false] - Melee or ranged.
    * @param {boolean} [options.ability=null] - Attack ability. If not defined, appropriate one is chosen based on the ranged option.
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
@@ -3055,6 +3058,9 @@ export class ActorPF extends ActorBasePF {
     atkData.ability ??= {};
     if (maneuver) atkData.ability.attack = ability || this.system.attributes?.cmbAbility;
     atkData.ability.attack ||= ability || atkAbl || (ranged ? "dex" : "str");
+
+    // Add maneuver type if given
+    if (maneuver && typeof maneuver === "string") atkData.maneuverType ??= maneuver;
 
     // Alter activation type
     atkData.activation ??= {};
