@@ -1,0 +1,5 @@
+{
+  "message": "Actions can now be toggled to be usable even the item or action is out of charges or quantity",
+  "type": "Changelog",
+  "issue": "4104, 4105"
+}

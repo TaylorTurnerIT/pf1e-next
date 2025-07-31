@@ -24,6 +24,11 @@
     <input type="checkbox" name="touch" {{checked data.touch}}> {{localize "PF1.TouchAttackShort"}}
   </label>
 
+  {{!-- Always Usable --}}
+  <label class="checkbox">
+    <input type="checkbox" name="alwaysUsable" {{checked data.alwaysUsable}}> {{localize "PF1.AlwaysUsable"}}
+  </label>
+
 </div>
 
 {{#if (or (eq item.type "attack") (eq item.type "weapon"))}}

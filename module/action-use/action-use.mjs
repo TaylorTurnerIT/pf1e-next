@@ -127,6 +127,8 @@ export class ActionUse {
     // Cost override set to 0 or to increase charges/quantity
     if (this.shared.cost !== null && this.shared.cost <= 0) return 0;
 
+    if (this.action.alwaysUsable) return 0;
+
     if (this.item.isPhysical) {
       const itemQuantity = this.item.system.quantity || 0;
       if (itemQuantity <= 0) {
@@ -611,7 +613,7 @@ export class ActionUse {
 
     const isSpell = this.item.type === "spell";
 
-    if (cost > 0) {
+    if (cost > 0 && !this.action.alwaysUsable) {
       const uses = this.item.charges;
       if (isSpell) {
         if (this.item.spellbook?.spontaneous && !this.item.system.preparation?.value) {
@@ -1674,7 +1676,7 @@ export class ActionUse {
 
     // Filter out attacks without ammo usage (out of ammo)
     if (shared.action.ammo.type && shared.action.ammo?.cost > 0) {
-      shared.attacks = shared.attacks.filter((o) => o.hasAmmo);
+      shared.attacks = shared.attacks.filter((o) => o.hasAmmo || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
         ui.notifications.error(game.i18n.localize("PF1.AmmoDepleted"));
         return { err: pf1.actionUse.ERR_REQUIREMENT, code: pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_AMMO };
@@ -1699,7 +1701,7 @@ export class ActionUse {
         else atk.chargeCost = null;
       });
 
-      shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null);
+      shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
         ui.notifications.error(game.i18n.localize("PF1.ChargesDepleted"));
         return { err: pf1.actionUse.ERR_REQUIREMENT, code: pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_CHARGES };

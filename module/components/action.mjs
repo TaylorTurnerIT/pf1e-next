@@ -184,6 +184,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       nonlethal: new fields.BooleanField({ initial: false }),
       splash: new fields.BooleanField({ initial: false }),
       touch: new fields.BooleanField({ initial: false }),
+      alwaysUsable: new fields.BooleanField({ initial: false }),
       ammo: new fields.SchemaField({
         type: new fields.StringField({ initial: "" }), // pf1.config.ammoTypes
         cost: new fields.NumberField({ integer: true, min: 0, initial: undefined }),

@@ -100,6 +100,7 @@ declare module "./action.mjs" {
     nonlethal: boolean;
     splash: boolean;
     touch: boolean;
+    alwaysUsable: boolean;
     ammo: {
       type: string;
       cost: number;
