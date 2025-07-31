@@ -648,9 +648,6 @@ export function registerSystemSettings() {
  * Migrate system settings.
  */
 export function migrateSystemSettings() {
-  // Delete now unused compendium browser cache
-  game.settings.storage.get("client").removeItem("pf1.compendiumItems");
-
   if (!game.user.isGM) return;
 
   // Currently empty, since the last option was removed (2022-06-06)
