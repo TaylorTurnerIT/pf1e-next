@@ -1531,7 +1531,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     /*  Script Calls
     /* -------------------------------------------- */
 
-    html.querySelector(".script-calls .item-create").addEventListener("click", this._onScriptCallCreate.bind(this));
+    html.querySelector(".script-calls .item-create")?.addEventListener("click", this._onScriptCallCreate.bind(this));
   }
 
   _onMaterialSelector(event) {
