@@ -217,7 +217,7 @@
           <input type="checkbox" name="system.nonlethal" {{checked system.nonlethal}}> {{localize "PF1.Nonlethal"}}
         </label>
       </div>
-      
+
       {{!-- Equipment Materials --}}
       {{#if (or (eq item.subType "armor") (eq item.subType "shield"))}}
         {{!-- Material Info and Selector --}}
@@ -251,17 +251,21 @@
     <div class="tab changes" data-group="primary" data-tab="changes">
       {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
 
-      <h3 class="form-header">{{localize "PF1.GrantedTraits"}}</h3>
-      
-      <div class="traits flexcol">
-        {{!-- Protections and Weaknesses --}}
-        {{~> "systems/pf1/templates/items/parts/item-resistances.hbs"}}
+      <div class="item-groups-list traits-list">
+        <div class="item-list-header">
+          <h3>{{localize "PF1.GrantedTraits"}}</h3>
+        </div>
 
-        {{!-- Proficiencies --}}
-        {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
+        <div class="traits flexcol">
+          {{!-- Protections and Weaknesses --}}
+          {{~> "systems/pf1/templates/items/parts/item-resistances.hbs"}}
 
-        {{!-- Creature Type --}}
-        {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+          {{!-- Proficiencies --}}
+          {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
+
+          {{!-- Creature Type --}}
+          {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+        </div>
       </div>
     </div>
     {{/unless}}
