@@ -102,6 +102,7 @@ export function getActionDefaultData() {
     nonlethal: false,
     splash: false,
     touch: false,
+    alwaysUsable: false,
     usesAmmo: false,
     effect: "",
     area: "",
