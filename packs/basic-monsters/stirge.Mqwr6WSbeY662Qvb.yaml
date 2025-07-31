@@ -310,7 +310,7 @@ system:
         stirges that have not fed in some time are often pale pink, their color
         deepening as they gorge.</p>
     cr:
-      base: 0.5
+      user: 5
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 260</em></p>
   skills:

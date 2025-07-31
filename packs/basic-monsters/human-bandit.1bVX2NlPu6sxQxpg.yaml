@@ -740,7 +740,7 @@ system:
         in a gang of a dozen accompanying a highwayman (CR 8). They often make
         up the rank-and-file members of a bandit lord’s gang (CR 12).</p>
     cr:
-      base: 0.5
+      user: 5
     notes:
       value: >-
         <p><strong>Source</strong> <em>GameMastery Guide pg.

@@ -1776,7 +1776,7 @@ system:
         priests. A pair of acolytes may accompany a temple guard (CR 3), a
         pilgrim (CR 4), or a medium (CR 5).</p>
     cr:
-      base: 0.5
+      user: 5
     notes:
       value: >-
         <p><strong>Source</strong> <em>GameMastery Guide pg.

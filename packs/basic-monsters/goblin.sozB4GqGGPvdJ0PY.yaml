@@ -614,7 +614,7 @@ system:
         gnome flesh, a goblin won’t turn down any food—except, perhaps,
         vegetables.</p>
     cr:
-      base: 0.3375
+      user: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 156</em></p>
   skills:

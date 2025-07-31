@@ -449,7 +449,7 @@ system:
         force—a cunning that allows them to wield weapons and wear armor.</p>
     bonusFeatFormula: '1'
     cr:
-      base: 0.3375
+      user: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 250</em></p>
   traits:

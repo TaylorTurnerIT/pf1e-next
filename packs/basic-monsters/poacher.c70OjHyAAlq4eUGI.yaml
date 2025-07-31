@@ -1466,7 +1466,7 @@ system:
         <p>Poachers hunt animals for meat or trophies in areas where hunting is
         forbidden.</p>
     cr:
-      base: 2
+      user: 7
     notes:
       value: >-
         <p><strong>Source</strong> NPC Codex pg. 129 </p><p><strong>Editors

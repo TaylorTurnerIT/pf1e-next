@@ -203,7 +203,7 @@ system:
         own glowing glands for illumination. Caged fire beetles are a popular
         source of long-lasting illumination among eccentrics and miners.</p>
     cr:
-      base: 0.3375
+      user: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 33</em></p>
   traits:
