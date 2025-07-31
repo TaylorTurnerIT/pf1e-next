@@ -1272,3 +1272,26 @@ function _deepClone(original, strict = false, source = false, _depth = 0) {
 
   return clone;
 }
+
+/**
+ * Yield processing to allow rendering
+ *
+ * MUST be awaited or this has no effect.
+ *
+ * @returns {Promise<void>}
+ */
+export async function yieldRender() {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
+/**
+ * Sleep for a time.
+ *
+ * MUST be awaited or this has no effect.
+ *
+ * @param {number} ms - Milliseconds
+ * @returns {Promise<void>}
+ */
+export async function sleep(ms = 0) {
+  return new Promise((resolve) => setTimeout(() => resolve(), ms));
+}

@@ -2560,6 +2560,11 @@
       "Start": "Applying PF1 System Migration for version {version}. Please stand by.",
       "InProgress": "PF1 System Migration is in progress. Please wait for it to finish.",
       "End": "PF1 System Migration to version {version} completed!",
+      "Compendium": {
+        "Progress": "Migrating compendium: <b>{pack}</b> [{count} document(s)]",
+        "Server": "Calling server-side migration: <b>{pack}</b> [{count} document(s)]",
+        "Fetching": "Fetching compendium content: <b>{pack}</b> [{count} document(s)]"
+      },
       "Dialog": {
         "Title": "Migration",
         "Ongoing": "Migration In Progress!",

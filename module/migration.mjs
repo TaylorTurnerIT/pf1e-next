@@ -202,7 +202,7 @@ export async function migrateWorld({
     state.createCategory("scenes", "PF1.Migration.Category.Scenes", true);
 
     // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await pf1.utils.yieldRender();
   }
 
   // Migrate World Actors
@@ -285,7 +285,7 @@ export async function migrateActors({ fast, state, dialog = null, noHooks = fals
   tracker.setInvalid(game.actors.invalidDocumentIds.size);
 
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+  if (dialog) await pf1.utils.yieldRender();
 
   for (const actor of game.actors) {
     if (!actor.isOwner || (fast && isMigrated(actor))) {
@@ -343,7 +343,7 @@ export async function migrateItems({ fast = true, state, dialog = null, noHooks 
   tracker.setInvalid(game.items.invalidDocumentIds.size);
 
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+  if (dialog) await pf1.utils.yieldRender();
 
   for (const item of game.items) {
     if (!item.isOwner || (fast && isMigrated(item))) {
@@ -403,7 +403,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
   tracker.setInvalid(game.scenes.invalidDocumentIds.size);
 
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+  if (dialog) await pf1.utils.yieldRender();
 
   for (const scene of game.scenes) {
     tracker.startEntry(scene);
@@ -460,7 +460,7 @@ export async function migrateCompendiums(
   tracker?.setTotal(packs.length);
 
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+  if (dialog) await pf1.utils.yieldRender();
 
   for (const pack of packs) {
     if (!unlock && pack.locked) {
@@ -613,21 +613,70 @@ export async function migrateCompendium(
 
   const wasLocked = pack.locked;
 
+  // Migration progress message
+  let progress = 0;
+  let totalWork = pack.index.size;
+  const workPadding = Math.max(1, Math.floor(pack.index.size / 100)); // 1% of total
+  if (server) totalWork += workPadding;
+  totalWork += workPadding;
+
+  const progressBar = ui.notifications.info("PF1.Migration.Compendium.Progress", {
+    progress: true,
+    console: false,
+    format: {
+      pack: pack.collection,
+    },
+  });
+
+  const updateProgressBar = async (n) => {
+    progress += n;
+    progressBar.update({ pct: progress / totalWork });
+
+    await pf1.utils.yieldRender(); // Wait for progress bar to update; Small delay for UX
+  };
+
   // Server-side migration; only useful for development
   if (server) {
     if (wasLocked) await pack.configure({ locked: false });
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration starting...`);
-    await pack.migrate();
+
+    // HACK: Call pack.migrate() via socket to omit core Foundry noise
+    // Replace with plain pack.migrate() when https://github.com/foundryvtt/foundryvtt/issues/8004 is implemented
+    try {
+      progressBar.update({
+        message: "PF1.Migration.Compendium.Server",
+        format: { pack: pack.collection, count: pack.index.size },
+      });
+      await foundry.helpers.SocketInterface.dispatch("manageCompendium", {
+        type: pack.collection,
+        action: "migrate",
+        data: pack.collection,
+        options: { broadcast: false },
+      });
+    } catch (err) {
+      console.error(`Error migrating compendium ${pack.collection}\n`, err);
+    }
+
+    await updateProgressBar(workPadding);
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
-    ui.notifications.clear(); // Do aggressive clearing
   } else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Skipped server-side migration`);
   }
 
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Fetching ${pack.index.size} document(s)`);
+  progressBar.update({
+    message: "PF1.Migration.Compendium.Fetching",
+    format: { pack: pack.collection, count: pack.index.size },
+  });
 
   /** @type {Actor[]|JournalEntry[]|Item[]} */
   const documents = await pack.getDocuments();
+
+  progressBar.update({
+    message: "PF1.Migration.Compendium.Progress",
+    format: { pack: pack.collection, count: pack.index.size },
+  });
+  await updateProgressBar(workPadding);
 
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Building update data...`);
 
@@ -646,8 +695,13 @@ export async function migrateCompendium(
       console.error(`PF1 | Migration | Pack: ${pack.collection} | Error:`, err);
       tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
+
+    await updateProgressBar(updates.length);
+
+    updates.length = 0; // Clear update array
   }
 
+  let noUpdates = 0;
   while (documents.length) {
     const document = documents.shift();
     if (fast && isMigrated(document)) continue;
@@ -670,6 +724,8 @@ export async function migrateCompendium(
       if (updateData && !foundry.utils.isEmpty(updateData)) {
         updateData._id = document.id;
         updates.push(updateData);
+      } else {
+        noUpdates += 1;
       }
     } catch (err) {
       tracker?.recordError(document, err);
@@ -678,7 +734,12 @@ export async function migrateCompendium(
 
     if (updates.length >= pf1.migrations.UPDATE_CHUNK_SIZE) {
       await applyUpdates();
-      updates.length = 0; // Clear update array
+    }
+
+    // Force progress bar to update even if no updates occur
+    if (noUpdates > 10) {
+      await updateProgressBar(noUpdates);
+      noUpdates = 0;
     }
   }
 
@@ -689,6 +750,8 @@ export async function migrateCompendium(
   }
 
   if (wasLocked) await pack.configure({ locked: true });
+
+  progressBar.update({ pct: 1 }); // Close progress bar
 
   if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "pack", collection: pack });
 
@@ -3912,7 +3975,7 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
   tracker.setInvalid(game.messages.invalidDocumentIds.size);
 
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-  if (dialog) await new Promise((resolve) => setTimeout(resolve, 100));
+  if (dialog) await pf1.utils.yieldRender();
 
   const updates = [];
 
@@ -3927,7 +3990,7 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
 
     // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
     // This issue probably can happen with the other document types, but is especially prone to happening with messages
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await pf1.utils.yieldRender();
   };
 
   // Do actual migration
