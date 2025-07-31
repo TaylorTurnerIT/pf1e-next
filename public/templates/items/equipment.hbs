@@ -234,15 +234,6 @@
 
       {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
 
-      {{!-- Proficiencies --}}
-      {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
-
-      {{!-- Protections and Weaknesses --}}
-      {{~> "systems/pf1/templates/items/parts/item-resistances.hbs"}}
-
-      {{!-- Creature Type --}}
-      {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
-
       {{!-- Advanced --}}
       {{#unless showUnidentifiedData}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
@@ -259,6 +250,19 @@
     {{#unless showUnidentifiedData}}
     <div class="tab changes" data-group="primary" data-tab="changes">
       {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
+
+      <h3 class="form-header">{{localize "PF1.GrantedTraits"}}</h3>
+      
+      <div class="traits flexcol">
+        {{!-- Protections and Weaknesses --}}
+        {{~> "systems/pf1/templates/items/parts/item-resistances.hbs"}}
+
+        {{!-- Proficiencies --}}
+        {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
+
+        {{!-- Creature Type --}}
+        {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+      </div>
     </div>
     {{/unless}}
 

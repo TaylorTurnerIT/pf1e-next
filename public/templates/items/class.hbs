@@ -290,15 +290,6 @@
       </div>
       {{/if}}
 
-      {{!-- Proficiencies --}}
-      {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
-
-      {{!-- Creature Type --}}
-      {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
-
-      {{!-- Class Skills --}}
-      {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}
-
       {{!-- Advanced --}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
@@ -311,6 +302,19 @@
 
     <div class="tab changes" data-group="primary" data-tab="changes">
       {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
+
+      <h3 class="form-header">{{localize "PF1.GrantedTraits"}}</h3>
+
+      <div class="traits flexcol">
+        {{!-- Class Skills --}}
+        {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}
+
+        {{!-- Proficiencies --}}
+        {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
+
+        {{!-- Creature Type --}}
+        {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+      </div>
     </div>
 
     <div class="tab links" data-group="primary" data-tab="links">

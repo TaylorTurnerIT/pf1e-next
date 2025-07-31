@@ -1199,7 +1199,6 @@
         "siege": "Siege Weaponry",
         "heavy": "Heavy Weaponry"
       },
-      "Granted": "Granted Proficiencies",
       "Penalty": "Proficiency Penalty"
     },
 
@@ -1895,6 +1894,7 @@
     "Buffs": "Buffs",
     "Change": "Change",
     "Changes": "Changes",
+    "GrantedTraits": "Granted Traits",
     "CombatManeuver": "Combat Maneuver",
     "Conditionals": "Conditional Modifiers",
     "ConImm": "Condition Immunities",
@@ -1908,7 +1908,6 @@
     "DamImm": "Damage Immunities",
     "DamRed": "Damage Reduction",
     "DamVuln": "Damage Vulnerabilities",
-    "GrantedProtectionsWeaknesses": "Granted Protections and Weaknesses",
     "Drain": "Drain",
     "Penalty": "Penalty",
     "Defense": "Defense",
