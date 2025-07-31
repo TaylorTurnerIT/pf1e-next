@@ -2479,8 +2479,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @protected
    * @param {Event} event - Triggering event
    * @param {Function} callback - Submission handler
+   * @param {number} displayValue - An alternate value to fill in the input field
    */
-  _onSpanTextInput(event, callback) {
+  _onSpanTextInput(event, callback, displayValue = null) {
     const el = event.target;
     const parent = el.parentElement;
 
@@ -2504,7 +2505,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     if (name) {
       newEl.setAttribute("name", name);
-      prevValue = foundry.utils.getProperty(this.actor, name) || 0;
+      prevValue = displayValue || foundry.utils.getProperty(this.actor, name) || 0;
       if (name.endsWith(".value") && !noCap && isNumber) {
         const maxName = name.replace(/\.value$/, ".max");
         maxValue = foundry.utils.getProperty(this.actor, maxName);

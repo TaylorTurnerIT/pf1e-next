@@ -30,9 +30,6 @@ export class ActorNPCPF extends BaseCharacterPF {
     await super._preUpdate(changed, context, user);
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
-
-    const cr = changed.system?.details?.cr?.base;
-    if (typeof cr === "string") changed.system.details.cr.base = pf1.utils.CR.fromString(cr);
   }
 
   /**
@@ -90,18 +87,20 @@ export class ActorNPCPF extends BaseCharacterPF {
    * @returns {number} - CR
    */
   getCR() {
-    const base = this.system.details?.cr?.base ?? 0;
+    const base = this.system.details?.cr?.user ?? 0;
 
     // Gather CR from templates
     const templates = this.itemTypes.feat.filter((item) => item.subType === "template" && item.isActive);
 
-    return templates.reduce((cur, item) => {
+    const crChange = templates.reduce((acc, item) => {
       const crOffset = item.system.crOffset;
-      if (crOffset) {
-        cur += RollPF.safeRollSync(crOffset, item.getRollData()).total;
-      }
-      return cur;
-    }, base);
+      const cur = crOffset ? RollPF.safeRollSync(crOffset, item.getRollData()).total : 0;
+
+      return acc + cur;
+    }, 0);
+
+    // Get the final CR
+    return pf1.utils.CR.fromStep(base + crChange);
   }
 
   /**

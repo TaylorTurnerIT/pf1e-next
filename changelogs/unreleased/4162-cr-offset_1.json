@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ The plain number CR in `cr.base` is no longer used in favor of an offset recorded in `cr.user`.",
+  "type": "API",
+  "issue": "4162"
+}

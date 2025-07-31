@@ -11,10 +11,11 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
         choices: () => pf1.config.traps.bypass,
       }),
       cr: new fields.SchemaField({
-        base: new fields.NumberField({
+        user: new fields.NumberField({
           initial: 0,
           min: 0,
           nullable: false,
+          integer: true,
         }),
       }),
       disarm: new fields.NumberField({
@@ -77,6 +78,11 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
   }
 
   static migrateData(source) {
+    // Migrate CR info (only needed if base is higher than user, as base will no longer be used)
+    if (source.cr?.base && !source.cr?.user) {
+      source.cr.user = pf1.utils.CR.getStep(source.cr.base || 0);
+    }
+
     if (!source.details) return;
 
     // Migrate CR

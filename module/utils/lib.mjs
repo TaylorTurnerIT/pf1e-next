@@ -90,12 +90,13 @@ export class CR {
    * @returns {number} - Transformed number
    */
   static fromString(value) {
+    if (value === "0") return 0;
     if (value === "1/8") return 0.125;
     if (value === "1/6") return 0.1625;
     if (value === "1/4") return 0.25;
     if (value === "1/3") return 0.3375;
     if (value === "1/2") return 0.5;
-    return parseFloat(value);
+    return Math.max(0, parseFloat(value));
   }
 
   /**
@@ -123,6 +124,27 @@ export class CR {
   static getXP(cr) {
     if (cr < 1) return Math.floor(Math.max(400 * cr, 0));
     return pf1.config.CR_EXP_LEVELS[cr] || null;
+  }
+
+  /**
+   * Convert a CR step index to its corresponding CR value.
+   *
+   * @param {number} cr - The creature's challenge rating, an index into {@link pf1.config.crSteps}
+   * @returns {number} - The corresponding CR value
+   */
+  static fromStep(cr) {
+    return Math.max(0, pf1.config.crSteps[cr] ?? cr - 5);
+  }
+
+  /**
+   * Get the CR step for a given CR value.
+   *
+   * @param {number} cr - The creature's challenge rating
+   * @returns {number} - The corresponding CR step in {@link pf1.config.crSteps}
+   */
+  static getStep(cr) {
+    const step = pf1.config.crSteps.findIndex((s) => s === cr);
+    return step !== -1 ? step : cr + 5;
   }
 }
 

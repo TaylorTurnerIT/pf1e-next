@@ -1,0 +1,5 @@
+{
+  "message": "NPCs, Haunts, and Traps could have invalid CR values that do not follow the rules (such as 2.25)",
+  "type": "Bug Fixes",
+  "issue": "4162"
+}

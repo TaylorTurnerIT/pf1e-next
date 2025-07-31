@@ -67,9 +67,11 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
           nullable: false,
         }),
         cr: new fields.SchemaField({
-          base: new fields.NumberField({
+          user: new fields.NumberField({
             initial: 0,
+            min: 0,
             nullable: false,
+            integer: true,
           }),
         }),
         destruction: new fields.HTMLField(),
@@ -140,6 +142,11 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
     // Migrate Notes
     if (typeof source.details?.notes?.value === "string") {
       source.details.notes = source.details.notes.value;
+    }
+
+    // Migrate CR info (only needed if base is higher than user, as base will no longer be used)
+    if (source.details?.cr?.base && !source.details?.cr?.user) {
+      source.details.cr.user = pf1.utils.CR.getStep(source.details.cr.base || 0);
     }
   }
 }

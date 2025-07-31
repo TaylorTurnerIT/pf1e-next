@@ -2747,7 +2747,10 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
   }
 }
 
+// Migrate CR
 function _migrateActorCR(ent, updateData) {
+  if (ent.type !== "npc") return; // PCs don't have CR, and the others have data models
+
   // Migrate base CR
   const cr = foundry.utils.getProperty(ent.system, "details.cr");
   if (typeof cr === "number") {
@@ -2760,6 +2763,14 @@ function _migrateActorCR(ent, updateData) {
   if (foundry.utils.getProperty(ent.system, "details.cr.total") !== undefined) {
     updateData["system.details.cr.-=total"] = null;
   }
+
+  const crBase = foundry.utils.getProperty(ent.system, "details.cr.base") ?? 0;
+  if (!foundry.utils.hasProperty(ent.system, "details.cr.user")) {
+    const baseStep = pf1.config.crSteps.findIndex((step) => step === crBase % 1) || 0;
+
+    updateData["system.details.cr.user"] = baseStep + pf1.utils.CR.getStep(Math.floor(crBase));
+  }
+  updateData["system.details.cr.-=base"] = null; // Remove base CR
 }
 
 function _migrateAttackAbility(ent, updateData) {

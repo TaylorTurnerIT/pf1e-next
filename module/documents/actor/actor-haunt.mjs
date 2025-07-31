@@ -202,23 +202,31 @@ export class ActorHauntPF extends ActorPF {
 
   _prepareCR() {
     // Gather CR Offset
-    let crOffset = 0;
+    let crChange = 0;
+
     for (const key of this.system.templates.base) {
       const crDetail = pf1.config.hauntTemplates[key];
       if (!crDetail) continue;
-      crOffset += crDetail.cr;
+      let crValue = crDetail.cr;
 
       // Check for bonus CR - this is a special case for when a template's
       // CR bonus is increased by the existence of a template with a specific tag.
       // In 1PP, this is only used for the "Elusive" template when "Persistent" is also applied.
       const crBonusTag = crDetail.crBonusTag;
       if (crBonusTag && this.system.templates.base.includes(crBonusTag)) {
-        crOffset += crDetail.crBonus;
+        crValue += crDetail.crBonus;
       }
+
+      crChange += crValue;
     }
 
+    // Calculate CR offset
+    const cr = Math.max(this.system.details.cr.user + crChange, 0);
+
     // Reset CR
-    this.system.details.cr.total = this.system.details.cr.base + crOffset;
+    // If the CR is undefined, then any step above 6 is a whole number
+    // For example, a cr value of 9 would be a final CR of 4.
+    this.system.details.cr.total = pf1.utils.CR.fromStep(cr);
 
     // Reset experience value
     let newXP = 0;

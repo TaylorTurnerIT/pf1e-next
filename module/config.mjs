@@ -4064,6 +4064,11 @@ export const attackReach = /** @type {const} */ ({
   ],
 });
 
+/**
+ * An array of steps for the Challenge Rating progression below 1.
+ */
+export const crSteps = /** @type {const} */ ([0, 0.125, 0.1625, 0.25, 0.3375, 0.5]);
+
 // Prepare sheet sections with data available later
 // ... allowing module modification also.
 Hooks.once("setup", () => {

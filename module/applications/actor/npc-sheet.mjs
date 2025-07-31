@@ -65,7 +65,12 @@ export class ActorSheetPFNPC extends ActorSheetPF {
 
     // Adjust CR
     html.find("span.text-box.cr-input").on("click", (event) => {
-      this._onSpanTextInput(event, this._adjustCR.bind(this));
+      // Fetch the actual CR for the display instead of the CR offset
+      /** @type {HTMLElement} */
+      const el = event.currentTarget;
+      const cr = foundry.utils.getProperty(this.actor, el.getAttribute("name"));
+
+      this._onSpanTextInput(event, this._adjustCR.bind(this), pf1.utils.CR.fromStep(cr));
     });
   }
 
@@ -75,7 +80,8 @@ export class ActorSheetPFNPC extends ActorSheetPF {
     event.preventDefault();
     const el = event.currentTarget;
 
-    const value = pf1.utils.CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
+    const cr = pf1.utils.CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
+    const value = pf1.utils.CR.getStep(cr);
     const name = el.getAttribute("name");
     let updateData;
     if (name) {
