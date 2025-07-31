@@ -1194,6 +1194,7 @@ export class ActionUse {
         );
         if (spellbook && spellbook.arcaneSpellFailure) {
           const roll = await RollPF.safeRoll("1d100");
+          this.shared.templateData.spellFailureRate = actor.spellFailure;
           this.shared.templateData.spellFailure = roll.total;
           this.shared.templateData.spellFailureRoll = roll;
           this.shared.templateData.spellFailureSuccess = roll.total > actor.spellFailure;

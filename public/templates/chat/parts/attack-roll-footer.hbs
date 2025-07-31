@@ -5,10 +5,16 @@
 
   {{#if spellFailure}}
     <div class="spell-failure">
-      <h3>{{localize "PF1.ArcaneSpellFailure"}}</h3>
+      <h3>{{localize "PF1.ArcaneSpellFailure"}} ({{spellFailureRate}}%)</h3>
       <div class="dice-roll">
         <div class="dice-result">
-          <h4 class="dice-total spell-failure {{#unless spellFailureSuccess}}failure{{/unless}}">{{spellFailure}}</h4>
+          <h4 class="roll-total dice-total spell-failure {{#if spellFailureSuccess}}success{{else}}failure{{/if}}">
+            <i class="fa-solid fa-dice-d20"></i>
+            {{spellFailure}}
+          </h4>
+        </div>
+        <div class="difficulty-class">
+          <label>{{#if spellFailureSuccess}}{{localize "PF1.Success"}}{{else}}{{localize "PF1.Failure"}}{{/if}}</label>
         </div>
       </div>
     </div>
