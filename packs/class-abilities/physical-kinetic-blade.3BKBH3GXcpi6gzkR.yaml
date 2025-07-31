@@ -17,7 +17,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6 + ceil(@class.level / 2)
+          - formula: (ceil(@class.unlevel / 2))d6 + ceil(@class.unlevel / 2)
             types:
               - untyped
       duration:

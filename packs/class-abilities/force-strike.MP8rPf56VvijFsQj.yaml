@@ -15,7 +15,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: 1d6 + @class.level
+          - formula: 1d6 + @class.unlevel
             types:
               - force
       duration:

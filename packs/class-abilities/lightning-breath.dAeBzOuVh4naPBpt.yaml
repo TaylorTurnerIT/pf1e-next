@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (@class.level)d4
+          - formula: (@class.unlevel)d4
             types:
               - electric
       duration:

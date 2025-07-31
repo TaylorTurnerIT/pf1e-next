@@ -15,7 +15,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: '@class.level'
+          - formula: '@class.unlevel'
             types:
               - precision
       duration:
@@ -33,7 +33,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: '@class.level * 2'
+          - formula: '@class.unlevel * 2'
             types:
               - precision
       name: Double damage

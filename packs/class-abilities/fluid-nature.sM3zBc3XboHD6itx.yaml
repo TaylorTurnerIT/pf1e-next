@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: JCKNNNcm
-      formula: min(floor(@class.level/5),1)
+      formula: min(floor(@class.unlevel/5),1)
       target: bonusFeats
       type: untyped
   contextNotes:

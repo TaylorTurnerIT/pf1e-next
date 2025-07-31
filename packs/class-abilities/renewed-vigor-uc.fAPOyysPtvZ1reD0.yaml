@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (floor(@class.level / 4))d8 + @abilities.con.mod
+          - formula: (floor(@class.unlevel / 4))d8 + @abilities.con.mod
             types:
               - untyped
       duration:

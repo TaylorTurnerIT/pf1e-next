@@ -10,7 +10,7 @@ system:
       - Sorcerer
   changes:
     - _id: FFqXtrE5
-      formula: floor((@class.level - 1) / 6)
+      formula: floor((@class.unlevel - 1) / 6)
       target: bonusFeats
       type: untyped
   description:

@@ -10,7 +10,7 @@ system:
       - Inquisitor
   changes:
     - _id: upaei6g0
-      formula: floor(@class.level / 3)
+      formula: floor(@class.unlevel / 3)
       target: bonusFeats
       type: untyped
   description:

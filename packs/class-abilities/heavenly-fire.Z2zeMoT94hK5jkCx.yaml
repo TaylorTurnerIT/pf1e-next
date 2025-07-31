@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: 1d4 + floor(@class.level / 2)
+          - formula: 1d4 + floor(@class.unlevel / 2)
             types:
               - untyped
       duration:

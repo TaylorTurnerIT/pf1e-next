@@ -15,7 +15,7 @@ system:
       name: Use
   changes:
     - _id: 7ufw57l2
-      formula: 1 + floor(@class.level / 5)
+      formula: 1 + floor(@class.unlevel / 5)
       target: str
       type: enh
   description:

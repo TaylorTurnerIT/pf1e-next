@@ -11,7 +11,7 @@ system:
       - Shaman
   changes:
     - _id: atqeQOPL
-      formula: floor(@class.level / 8)
+      formula: floor(@class.unlevel / 8)
       target: bonusFeats
       type: untyped
   description:

@@ -17,7 +17,7 @@ system:
       area: 30-foot line
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6 + @abilities.cha.mod
+          - formula: (ceil(@class.unlevel / 2))d6 + @abilities.cha.mod
             types:
               - fire
       duration:

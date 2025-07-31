@@ -13,12 +13,12 @@ system:
       - Slayer
   changes:
     - _id: vhodw42z
-      formula: max(1, floor(@class.level / 2))
+      formula: max(1, floor(@class.unlevel / 2))
       target: skill.dev
       type: untyped
   contextNotes:
     - target: skill.per
-      text: +[[max(1, floor(@class.level / 2))]] vs Traps
+      text: +[[max(1, floor(@class.unlevel / 2))]] vs Traps
   description:
     value: >-
       <p>The character adds 1/2 her class level to

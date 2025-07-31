@@ -16,7 +16,7 @@ system:
       target: landSpeed
       type: untyped
     - _id: Cxo4zlbK
-      formula: min(floor(@class.level / 5), 2)
+      formula: min(floor(@class.unlevel / 5), 2)
       target: bonusFeats
       type: untyped
   description:

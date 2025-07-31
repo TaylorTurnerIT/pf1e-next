@@ -11,7 +11,7 @@ system:
       - Sorcerer
   changes:
     - _id: wvgstkuo
-      formula: 1 + if(gt(@class.level, 8), 1) + if(gt(@class.level, 14), 2)
+      formula: 1 + if(gt(@class.unlevel, 8), 1) + if(gt(@class.unlevel, 14), 2)
       target: nac
       type: untyped
   description:

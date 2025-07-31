@@ -14,7 +14,7 @@ system:
           type: free
       damage:
         parts:
-          - formula: floor((@class.level - 2) / 2)
+          - formula: floor((@class.unlevel - 2) / 2)
             types:
               - precision
       duration:
@@ -29,7 +29,7 @@ system:
           type: free
       damage:
         parts:
-          - formula: floor((@class.level - 2) / 2)
+          - formula: floor((@class.unlevel - 2) / 2)
             types:
               - nonlethal
               - precision

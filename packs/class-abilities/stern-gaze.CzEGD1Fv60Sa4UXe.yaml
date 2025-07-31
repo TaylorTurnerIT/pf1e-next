@@ -11,11 +11,11 @@ system:
       - Inquisitor
   changes:
     - _id: 9vo63x5i
-      formula: max(1, floor(@class.level / 2))
+      formula: max(1, floor(@class.unlevel / 2))
       target: skill.int
       type: morale
     - _id: cvwe4abv
-      formula: max(1, floor(@class.level / 2))
+      formula: max(1, floor(@class.unlevel / 2))
       target: skill.sen
       type: morale
   description:

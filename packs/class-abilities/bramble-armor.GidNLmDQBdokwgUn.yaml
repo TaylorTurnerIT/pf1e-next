@@ -27,7 +27,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: 1d6 + floor(@class.level / 2)
+          - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - piercing
       duration:

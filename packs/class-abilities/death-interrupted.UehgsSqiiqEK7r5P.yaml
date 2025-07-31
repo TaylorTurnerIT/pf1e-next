@@ -30,7 +30,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: 5d8 + @class.level
+          - formula: 5d8 + @class.unlevel
             types:
               - positive
       duration:

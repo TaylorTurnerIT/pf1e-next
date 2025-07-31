@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: bwydwlx6
-      formula: 10 + (floor((@class.level - 1) / 6) * 10)
+      formula: 10 + (floor((@class.unlevel - 1) / 6) * 10)
       target: landSpeed
       type: untyped
   description:

@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: qvjvr1jw
-      formula: 1 + floor(@class.level / 7)
+      formula: 1 + floor(@class.unlevel / 7)
       target: fort
       type: untyped
   description:

@@ -8,7 +8,7 @@ system:
   abilityType: su
   changes:
     - _id: NZFSXX4B
-      formula: 1 + floor(@class.level / 5)
+      formula: 1 + floor(@class.unlevel / 5)
       target: dex
       type: enh
   description:

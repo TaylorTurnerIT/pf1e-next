@@ -11,7 +11,7 @@ system:
       - Gunslinger
   changes:
     - _id: v70np67b
-      formula: floor(@class.level / 4)
+      formula: floor(@class.unlevel / 4)
       target: bonusFeats
       type: untyped
   description:

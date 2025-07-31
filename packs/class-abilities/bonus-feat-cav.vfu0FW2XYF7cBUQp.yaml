@@ -10,7 +10,7 @@ system:
       - Cavalier
   changes:
     - _id: 026yrsmu
-      formula: floor(@class.level / 6)
+      formula: floor(@class.unlevel / 6)
       target: bonusFeats
       type: untyped
   description:

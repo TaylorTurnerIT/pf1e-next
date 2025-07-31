@@ -10,7 +10,7 @@ system:
       - Oracle
   changes:
     - _id: qglb11lf
-      formula: if(gte(@class.level, 10), 1)
+      formula: if(gte(@class.unlevel, 10), 1)
       target: nac
       type: untyped
   description:

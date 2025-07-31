@@ -17,7 +17,7 @@ system:
       area: 20 ft. Line
       damage:
         parts:
-          - formula: 1d6 + floor(@class.level / 2)
+          - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - fire
       measureTemplate:

@@ -11,7 +11,7 @@ system:
       - Monk
   changes:
     - _id: 0iguyvon
-      formula: '@class.level - @attributes.bab.total'
+      formula: '@class.unlevel - @attributes.bab.total'
       target: cmb
       type: untyped
   description:

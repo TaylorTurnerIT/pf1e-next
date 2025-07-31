@@ -20,7 +20,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: ceil(@class.level / 2) + @abilities.int.mod
+          - formula: ceil(@class.unlevel / 2) + @abilities.int.mod
             types:
               - fire
       duration:

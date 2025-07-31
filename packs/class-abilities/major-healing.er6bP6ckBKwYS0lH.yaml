@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (3 + if(gte(@class.level, 15), 1))d8 + min(20, @class.level)
+          - formula: (3 + if(gte(@class.unlevel, 15), 1))d8 + min(20, @class.unlevel)
             types:
               - positive
       duration:

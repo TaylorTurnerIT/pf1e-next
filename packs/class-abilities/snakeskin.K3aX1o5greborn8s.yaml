@@ -11,7 +11,7 @@ system:
       - Sorcerer
   changes:
     - _id: 0jaxfo9p
-      formula: floor((@class.level - 9) / 4) + 1
+      formula: floor((@class.unlevel - 9) / 4) + 1
       target: nac
       type: racial
   description:

@@ -15,7 +15,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (min(1, (floor(@class.level / 2))))d6
+          - formula: (min(1, (floor(@class.unlevel / 2))))d6
             types:
               - piercing
       duration:

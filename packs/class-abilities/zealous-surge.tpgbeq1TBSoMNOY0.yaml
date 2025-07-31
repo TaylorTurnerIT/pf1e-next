@@ -15,7 +15,7 @@ system:
           type: free
       damage:
         parts:
-          - formula: '@class.level + @abilities.wis.mod'
+          - formula: '@class.unlevel + @abilities.wis.mod'
             types:
               - untyped
       duration:

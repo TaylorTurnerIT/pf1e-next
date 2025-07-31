@@ -11,11 +11,11 @@ system:
       - Bloodrager
   changes:
     - _id: 37s24fyj
-      formula: floor(@class.level / 4)
+      formula: floor(@class.unlevel / 4)
       target: ac
       type: luck
     - _id: 7bhdpdxp
-      formula: floor(@class.level / 4)
+      formula: floor(@class.unlevel / 4)
       target: allSavingThrows
       type: luck
   description:

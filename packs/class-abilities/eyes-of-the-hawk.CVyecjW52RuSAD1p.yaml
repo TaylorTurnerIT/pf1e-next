@@ -11,7 +11,7 @@ system:
       - Cleric
   changes:
     - _id: 3uyly9yt
-      formula: max(1, floor(@class.level / 2))
+      formula: max(1, floor(@class.unlevel / 2))
       target: skill.per
       type: racial
   description:

@@ -11,11 +11,11 @@ system:
       - Wizard
   changes:
     - _id: ij6c0rgl
-      formula: 2 + (floor(@class.level / 5))
+      formula: 2 + (floor(@class.unlevel / 5))
       target: skill.blf
       type: enh
     - _id: h39o8dbh
-      formula: 2 + (floor(@class.level / 5))
+      formula: 2 + (floor(@class.unlevel / 5))
       target: skill.dis
       type: enh
   description:

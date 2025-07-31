@@ -21,7 +21,7 @@ system:
       attackBonus: floor(@class.level / 6)[Enhancement]
       damage:
         parts:
-          - formula: sizeRoll(1, 6, @size) + floor(@class.level / 6)[Enhancement]
+          - formula: sizeRoll(1, 6, @size) + floor(@class.unlevel / 6)[Enhancement]
             types:
               - piercing
           - formula: 1 + floor(@class.level / 6)

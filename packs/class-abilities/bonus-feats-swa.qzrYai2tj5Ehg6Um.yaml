@@ -10,7 +10,7 @@ system:
       - Swashbuckler
   changes:
     - _id: ow4ai6bb
-      formula: floor(@class.level / 4)
+      formula: floor(@class.unlevel / 4)
       target: bonusFeats
       type: untyped
   description:

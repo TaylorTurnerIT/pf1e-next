@@ -40,7 +40,7 @@ system:
   contextNotes:
     - target: skill.acr
       text: >-
-        Always have a running start, +[[@class.level]] to Jump, and double the
+        Always have a running start, +[[@class.unlevel]] to Jump, and double the
         distance from high or long jumps.
   description:
     value: >-

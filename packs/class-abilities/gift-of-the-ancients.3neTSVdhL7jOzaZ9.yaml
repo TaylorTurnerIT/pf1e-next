@@ -11,7 +11,7 @@ system:
       - Bloodrager
   changes:
     - _id: 8uflro54
-      formula: 2 + if(gte(@class.level, 8), 2)
+      formula: 2 + if(gte(@class.unlevel, 8), 2)
       target: skill.per
       type: competence
   description:

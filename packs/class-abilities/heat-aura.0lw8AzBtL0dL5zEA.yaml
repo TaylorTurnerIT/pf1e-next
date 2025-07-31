@@ -15,7 +15,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (max((floor(@class.level / 2)), 1))d4
+          - formula: (max((floor(@class.unlevel / 2)), 1))d4
             types:
               - fire
       duration:

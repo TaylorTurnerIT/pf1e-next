@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: 6u666ieo
-      formula: 1 + if(gt(@class.level, 8), 1) + if(gte(@class.level, 15), 2)
+      formula: 1 + if(gt(@class.unlevel, 8), 1) + if(gte(@class.unlevel, 15), 2)
       target: nac
       type: untyped
   description:

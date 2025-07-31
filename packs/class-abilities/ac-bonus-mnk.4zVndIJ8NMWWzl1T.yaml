@@ -15,14 +15,14 @@ system:
       formula: >-
         if(and(and(lt(@shield.type, 1), lt(@armor.type, 1)),
         lt(@attributes.encumbrance.level, 1)), 1) * (@abilities.wis.mod +
-        floor(@class.level / 4))
+        floor(@class.unlevel / 4))
       target: ac
       type: untyped
     - _id: 3n8ckhwe
       formula: >-
         if(and(and(lt(@shield.type, 1), lt(@armor.type, 1)),
         lt(@attributes.encumbrance.level, 1)), 1) * (@abilities.wis.mod +
-        floor(@class.level / 4))
+        floor(@class.unlevel / 4))
       target: cmd
       type: untyped
   description:

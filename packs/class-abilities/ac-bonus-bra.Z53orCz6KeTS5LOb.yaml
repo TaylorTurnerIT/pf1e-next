@@ -13,13 +13,13 @@ system:
     - _id: ipjt76kz
       formula: >-
         (if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 1)) *
-        clamp(floor((@class.level - 1) / 4), 0, 4)
+        clamp(floor((@class.unlevel - 1) / 4), 0, 4)
       target: ac
       type: dodge
     - _id: tvl84rm2
       formula: >-
         (if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 1)) *
-        clamp(floor((@class.level - 1) / 4), 0, 4)
+        clamp(floor((@class.unlevel - 1) / 4), 0, 4)
       target: cmd
       type: dodge
   description:

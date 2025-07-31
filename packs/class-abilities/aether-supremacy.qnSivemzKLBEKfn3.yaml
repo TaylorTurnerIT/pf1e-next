@@ -11,7 +11,7 @@ system:
       - Wizard
   changes:
     - _id: OiVwIcqB
-      formula: 2 + floor(@class.level / 5)
+      formula: 2 + floor(@class.unlevel / 5)
       target: skill.slt
       type: untyped
   description:

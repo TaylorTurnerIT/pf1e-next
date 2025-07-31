@@ -17,7 +17,7 @@ system:
       area: 20-ft. radius burst
       damage:
         parts:
-          - formula: (@class.level)d6
+          - formula: (@class.unlevel)d6
             types:
               - bludgeoning
       duration:

@@ -11,11 +11,11 @@ system:
       - Sorcerer
   changes:
     - _id: vk3jemkk
-      formula: 30 + if(gte(@class.level, 15), 30)
+      formula: 30 + if(gte(@class.unlevel, 15), 30)
       target: swimSpeed
       type: base
     - _id: uq8lnaor
-      formula: if(gte(@class.level, 9), 1)
+      formula: if(gte(@class.unlevel, 9), 1)
       target: nac
       type: untyped
   description:

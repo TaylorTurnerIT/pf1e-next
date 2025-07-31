@@ -19,7 +19,7 @@ system:
       attackBonus: floor(@class.level / 4)
       damage:
         parts:
-          - formula: (floor(@class.level / 2))d6 + floor(@class.level / 4)
+          - formula: (floor(@class.unlevel / 2))d6 + floor(@class.unlevel / 4)
             types:
               - bludgeoning
       duration:

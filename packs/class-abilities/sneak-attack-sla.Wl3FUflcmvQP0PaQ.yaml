@@ -13,7 +13,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: (floor(@class.level / 3))d6
+          - formula: (floor(@class.unlevel / 3))d6
             types:
               - precision
       name: Use

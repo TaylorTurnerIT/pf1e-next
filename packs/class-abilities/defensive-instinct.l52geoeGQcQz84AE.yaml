@@ -11,11 +11,11 @@ system:
       - Shifter
   changes:
     - _id: 98mux6b3
-      formula: '@abilities.wis.mod + floor(@class.level / 4)'
+      formula: '@abilities.wis.mod + floor(@class.unlevel / 4)'
       target: ac
       type: untyped
     - _id: gt7tjv6l
-      formula: '@abilities.wis.mod + floor(@class.level / 4)'
+      formula: '@abilities.wis.mod + floor(@class.unlevel / 4)'
       target: cmd
       type: untyped
   description:

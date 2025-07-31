@@ -11,7 +11,7 @@ system:
       - Bloodrager
   changes:
     - _id: 8li97yz7
-      formula: 4 + if(gte(@class.level, 16), 4)
+      formula: 4 + if(gte(@class.unlevel, 16), 4)
       target: aac
       type: untyped
   description:

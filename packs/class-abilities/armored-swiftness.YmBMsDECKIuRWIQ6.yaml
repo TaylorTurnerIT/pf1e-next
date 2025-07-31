@@ -13,7 +13,7 @@ system:
     heavyArmorFullSpeed: true
   changes:
     - _id: f3teDhAD
-      formula: if(eq(@armor.type, 3), floor(@class.level / 6))
+      formula: if(eq(@armor.type, 3), floor(@class.unlevel / 6))
       target: mDexA
       type: untyped
   description:

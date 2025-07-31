@@ -15,7 +15,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: '@class.level'
+          - formula: '@class.unlevel'
             types:
               - untyped
       duration:

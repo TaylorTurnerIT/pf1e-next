@@ -11,7 +11,7 @@ system:
       - Psychic
   changes:
     - _id: fLn6bDto
-      formula: floor((@class.level + 3) / 8)
+      formula: floor((@class.unlevel + 3) / 8)
       target: bonusFeats
       type: untyped
   description:

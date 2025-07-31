@@ -19,7 +19,7 @@ system:
           type: action
       damage:
         nonCritParts:
-          - formula: (ceil(@class.level / 2) - 1)d6
+          - formula: (ceil(@class.unlevel / 2) - 1)d6
             types:
               - cold
         parts:

@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: 2grxhk2a
-      formula: '@class.level + 5'
+      formula: '@class.unlevel + 5'
       target: spellResist
       type: untyped
   description:

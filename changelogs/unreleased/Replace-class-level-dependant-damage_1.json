@@ -1,0 +1,5 @@
+{
+  "message": "Replaced class level dependant damage/heal scaling with unlevel.",
+  "type": "Compendium",
+  "issue": "4338"
+}

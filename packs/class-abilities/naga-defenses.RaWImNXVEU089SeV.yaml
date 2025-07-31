@@ -11,7 +11,7 @@ system:
       - Bloodrager
   changes:
     - _id: e6davhgp
-      formula: 2 + if(gte(@class.level, 16), 2) + if(gte(@class.level, 20), 2)
+      formula: 2 + if(gte(@class.unlevel, 16), 2) + if(gte(@class.unlevel, 20), 2)
       target: nac
       type: enh
   description:

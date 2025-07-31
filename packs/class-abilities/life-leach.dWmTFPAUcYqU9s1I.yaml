@@ -18,7 +18,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (min(floor(@class.level / 2),10))d6
+          - formula: (min(floor(@class.unlevel / 2),10))d6
             types:
               - untyped
       duration:

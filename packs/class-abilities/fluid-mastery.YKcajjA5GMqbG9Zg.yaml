@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (floor(@class.level / 2))d4
+          - formula: (floor(@class.unlevel / 2))d4
             types:
               - cold
       duration:

@@ -11,43 +11,43 @@ system:
       - Psychic
   changes:
     - _id: 0b58ng9o
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kar
       type: untyped
     - _id: i47fu2fe
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kdu
       type: untyped
     - _id: x4loqr7e
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.ken
       type: untyped
     - _id: 8nmhktnn
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kge
       type: untyped
     - _id: 1sttj5z0
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.khi
       type: untyped
     - _id: t38xlbaf
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.klo
       type: untyped
     - _id: 2d5nn322
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kna
       type: untyped
     - _id: eecx1kw3
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kno
       type: untyped
     - _id: 5o3q7uoh
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kpl
       type: untyped
     - _id: hme2y4cc
-      formula: floor(@class.level / 2)
+      formula: floor(@class.unlevel / 2)
       target: skill.kre
       type: untyped
   description:

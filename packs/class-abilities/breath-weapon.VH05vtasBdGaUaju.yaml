@@ -15,7 +15,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (@class.level)d6
+          - formula: (@class.unlevel)d6
       duration:
         units: inst
       name: Use

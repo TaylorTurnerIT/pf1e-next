@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (5 + floor((@class.level - 5) / 2))d6
+          - formula: (5 + floor((@class.unlevel - 5) / 2))d6
             types:
               - cold
       duration:
@@ -46,7 +46,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (5 + floor((@class.level - 5) / 2))d6
+          - formula: (5 + floor((@class.unlevel - 5) / 2))d6
             types:
               - acid
       duration:
@@ -77,7 +77,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (5 + floor((@class.level - 5) / 2))d6
+          - formula: (5 + floor((@class.unlevel - 5) / 2))d6
             types:
               - electric
       duration:
@@ -108,7 +108,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (5 + floor((@class.level - 5) / 2))d6
+          - formula: (5 + floor((@class.unlevel - 5) / 2))d6
             types:
               - fire
       duration:

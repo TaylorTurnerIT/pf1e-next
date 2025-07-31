@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (floor((@class.level + 1) / 3))d6
+          - formula: (floor((@class.unlevel + 1) / 3))d6
             types:
               - positive
       duration:
@@ -41,7 +41,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (floor((@class.level + 1) / 3))d6
+          - formula: (floor((@class.unlevel + 1) / 3))d6
             types:
               - positive
       duration:
@@ -71,7 +71,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (floor((@class.level + 1) / 3))d6
+          - formula: (floor((@class.unlevel + 1) / 3))d6
             types:
               - positive
       duration:
@@ -97,7 +97,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (floor((@class.level + 1) / 3))d6
+          - formula: (floor((@class.unlevel + 1) / 3))d6
             types:
               - negative
       duration:

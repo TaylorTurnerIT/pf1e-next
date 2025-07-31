@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: z5ttwk4b
-      formula: 1 + floor(@class.level / 5)
+      formula: 1 + floor(@class.unlevel / 5)
       target: mattack
       type: competence
   description:

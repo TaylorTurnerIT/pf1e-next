@@ -11,7 +11,7 @@ system:
       - Sorcerer
   changes:
     - _id: 3m341h0y
-      formula: 2 + floor((@class.level - 9) / 4)
+      formula: 2 + floor((@class.unlevel - 9) / 4)
       target: str
       type: inherent
   description:

@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: UAf3d1mE
-      formula: floor(@class.level / 11)
+      formula: floor(@class.unlevel / 11)
       target: bonusFeats
       type: untyped
   description:

@@ -11,11 +11,11 @@ system:
       - Wizard
   changes:
     - _id: RVa7BO1Z
-      formula: 2 + floor(@class.level / 5)
+      formula: 2 + floor(@class.unlevel / 5)
       target: skill.swm
       type: enh
     - _id: AkFyhVCy
-      formula: min(1, floor(@class.level / 10)) * @attributes.speed.land.total
+      formula: min(1, floor(@class.unlevel / 10)) * @attributes.speed.land.total
       target: swimSpeed
       type: untyped
   description:

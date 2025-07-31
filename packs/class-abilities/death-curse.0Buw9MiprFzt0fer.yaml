@@ -33,7 +33,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: 4d6 + @class.level
+          - formula: 4d6 + @class.unlevel
       name: Third Round
       save:
         dc: 10 + floor(@class.level / 2) + @abilities.int.mod

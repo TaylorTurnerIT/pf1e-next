@@ -14,7 +14,7 @@ system:
           type: passive
       damage:
         parts:
-          - formula: floor(@class.level / 2)
+          - formula: floor(@class.unlevel / 2)
             types:
               - untyped
       name: Bonus Damage

@@ -17,7 +17,7 @@ system:
       area: 5 ft. Radius
       damage:
         parts:
-          - formula: 1d6 + floor(@class.level / 2)
+          - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - electric
       measureTemplate:

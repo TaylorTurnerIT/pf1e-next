@@ -11,7 +11,7 @@ system:
       - Sorcerer
   changes:
     - _id: Et8jbV4U
-      formula: '@class.level + 10'
+      formula: '@class.unlevel + 10'
       target: spellResist
       type: untyped
   description:

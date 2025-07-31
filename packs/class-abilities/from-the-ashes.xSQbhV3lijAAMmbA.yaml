@@ -28,7 +28,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: 5 * @class.level
+          - formula: 5 * @class.unlevel
             types:
               - untyped
       name: Healing

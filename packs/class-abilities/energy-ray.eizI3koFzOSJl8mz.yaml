@@ -18,7 +18,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6
+          - formula: (ceil(@class.unlevel / 2))d6
             types:
               - acid
       duration:
@@ -42,7 +42,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6
+          - formula: (ceil(@class.unlevel / 2))d6
             types:
               - cold
       duration:
@@ -66,7 +66,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6
+          - formula: (ceil(@class.unlevel / 2))d6
             types:
               - electric
       duration:
@@ -90,7 +90,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6
+          - formula: (ceil(@class.unlevel / 2))d6
             types:
               - fire
       duration:

@@ -11,11 +11,11 @@ system:
       - Swashbuckler
   changes:
     - _id: 2hpQj04B
-      formula: floor((@class.level - 1) / 4)
+      formula: floor((@class.unlevel - 1) / 4)
       target: mattack
       type: untyped
     - _id: 6i701ysv
-      formula: floor((@class.level - 1) / 4)
+      formula: floor((@class.unlevel - 1) / 4)
       target: wdamage
       type: untyped
     - _id: OaaG31h4

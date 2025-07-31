@@ -16,7 +16,7 @@ system:
       area: 10-foot-radius burst
       damage:
         parts:
-          - formula: (max(1,floor(@class.level / 2)))d6
+          - formula: (max(1,floor(@class.unlevel / 2)))d6
             types:
               - piercing
       measureTemplate:

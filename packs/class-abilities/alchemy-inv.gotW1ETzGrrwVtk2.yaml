@@ -12,7 +12,7 @@ system:
   contextNotes:
     - target: skill.crf
       text: >-
-        +[[@class.level]] Competence bonus, when using Craft (alchemy) to create
+        +[[@class.unlevel]] Competence bonus, when using Craft (alchemy) to create
         an alchemical item.
     - target: skill.crf
       text: >-

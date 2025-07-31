@@ -16,7 +16,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (@class.level)d6
+          - formula: (@class.unlevel)d6
             types:
               - untyped
       name: Use

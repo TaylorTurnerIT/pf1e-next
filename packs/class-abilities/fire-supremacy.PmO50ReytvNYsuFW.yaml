@@ -14,7 +14,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: max(1, floor(@class.level / 2))
+          - formula: max(1, floor(@class.unlevel / 2))
             types:
               - fire
       name: Fire Damage

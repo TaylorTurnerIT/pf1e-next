@@ -28,7 +28,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: 1d6 + @class.level
+          - formula: 1d6 + @class.unlevel
             types:
               - positive
       name: Repel undead
@@ -44,7 +44,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: 1d6 + @class.level
+          - formula: 1d6 + @class.unlevel
             types:
               - positive
       name: Heal self
@@ -60,7 +60,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: 1d6 + @class.level
+          - formula: 1d6 + @class.unlevel
             types:
               - positive
       name: Heal creature passing through

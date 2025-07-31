@@ -12,11 +12,11 @@ system:
   contextNotes:
     - target: ac
       text: >-
-        +[[min(floor((@class.level + 1) / 4), 5)]] during surprise rounds or
+        +[[min(floor((@class.unlevel + 1) / 4), 5)]] during surprise rounds or
         unaware attacks.
     - target: allSavingThrows
       text: >-
-        +[[min(floor((@class.level + 1) / 4), 5)]] during surprise rounds or
+        +[[min(floor((@class.unlevel + 1) / 4), 5)]] during surprise rounds or
         unaware attacks.
   description:
     value: >-

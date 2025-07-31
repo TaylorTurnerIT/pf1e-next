@@ -11,7 +11,7 @@ system:
       - Wizard
   changes:
     - _id: xia1jsup
-      formula: max(1, floor(@class.level / 2))
+      formula: max(1, floor(@class.unlevel / 2))
       target: init
       type: untyped
   description:

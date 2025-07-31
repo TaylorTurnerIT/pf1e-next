@@ -10,7 +10,7 @@ system:
       - Fighter
   changes:
     - _id: yoxm5fp1
-      formula: 1 + floor(@class.level / 2)
+      formula: 1 + floor(@class.unlevel / 2)
       target: bonusFeats
       type: untyped
   description:

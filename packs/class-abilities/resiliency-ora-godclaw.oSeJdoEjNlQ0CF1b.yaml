@@ -11,7 +11,7 @@ system:
       - Oracle
   changes:
     - _id: OkKBUhzJ
-      formula: if(gte(@class.level, 7), 1)
+      formula: if(gte(@class.unlevel, 7), 1)
       target: bonusFeats
       type: untyped
   description:

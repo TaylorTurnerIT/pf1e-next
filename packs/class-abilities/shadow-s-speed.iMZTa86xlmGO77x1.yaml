@@ -11,7 +11,7 @@ system:
       - Vigilante
   changes:
     - _id: an4f9gvm
-      formula: 10 + if(gte(@class.level, 10), 10)
+      formula: 10 + if(gte(@class.unlevel, 10), 10)
       target: landSpeed
       type: base
   description:

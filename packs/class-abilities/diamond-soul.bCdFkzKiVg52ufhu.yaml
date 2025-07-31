@@ -11,7 +11,7 @@ system:
       - Monk
   changes:
     - _id: kLktwrwl
-      formula: 10 + @class.level
+      formula: 10 + @class.unlevel
       target: spellResist
       type: base
   description:
