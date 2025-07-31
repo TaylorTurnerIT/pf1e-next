@@ -30,7 +30,6 @@ system:
         cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
       area: adjacent
       damage:

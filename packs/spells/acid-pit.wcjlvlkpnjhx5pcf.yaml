@@ -37,8 +37,7 @@ system:
       activation:
         type: nonaction
         unchained:
-          cost: 2
-          type: action
+          type: nonaction
       damage:
         parts:
           - formula: 2d6
