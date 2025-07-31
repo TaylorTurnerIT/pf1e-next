@@ -36,9 +36,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   #item;
 
-  /**
-   * @type {pf1.documents.item.ItemClassPF}
-   */
   get item() {
     return this.#item;
   }
@@ -189,11 +186,14 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     this._initSimulacra();
     this._prepareAssociations();
 
-    this._initHealth();
+    this._generateLevelDeltas();
+
+    this._initHealth(); // Health initialization that doesn't need to be redone
+
+    this._setHealth();
+    this._setSkills();
 
     this._initChoices(); // Health choices depend on health init
-
-    this._initValues();
   }
 
   /**
@@ -213,15 +213,17 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * Initialize values
+   * Initialize and diff level values
    *
    * Calculates many effects of the different levels.
    * - Skills
    * - Ability score effects
    * - HD changes
    * etc.
+   *
+   * @internal
    */
-  _initValues() {
+  _generateLevelDeltas() {
     const cfg = this.levelUp;
 
     // Determine differences between current and new level
@@ -275,9 +277,16 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
       const hd = this.levelUp.level.hd.total;
       this.levelUp.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
     }
+  }
 
-    this._adjustHealthConfig();
-    this._adjustSkillConfig();
+  /**
+   * @internal
+   */
+  _regenerateDeltas() {
+    this._generateLevelDeltas();
+
+    this._setHealth();
+    this._setSkills();
   }
 
   /** @override */
@@ -336,6 +345,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /** @override */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -516,17 +526,22 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
   _adjustPartConfig(partId) {
     switch (partId) {
       case "health":
-        this._adjustHealthConfig();
+        this._setHealth();
         break;
       case "fcb":
         // FCB affects multiple parts
-        this._adjustHealthConfig();
-        this._adjustSkillConfig();
+        this._setHealth();
+        this._setSkills();
         break;
     }
   }
 
-  _adjustHealthConfig() {
+  /**
+   * Set current health value and any bonuses to it
+   *
+   * @internal
+   */
+  _setHealth() {
     const config = this.levelUp;
     const health = config.health;
 
@@ -560,7 +575,12 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     //result.health.value += result.health.ability.mod;
   }
 
-  _adjustSkillConfig() {
+  /**
+   * Set skills ranks.
+   *
+   * @internal
+   */
+  _setSkills() {
     const config = this.levelUp;
     const skills = config.skills;
 
@@ -815,7 +835,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     // Cross-pollinate new data
     foundry.utils.mergeObject(upgrades, this._simulacra.system.abilities[ablKey]);
 
-    this._initValues(); // Re-initialize values in case the ability scores alter things
+    this._regenerateDeltas(); // Re-initialize values in case the ability scores alter things
 
     this.render({ parts: ["abilities"] });
   }
