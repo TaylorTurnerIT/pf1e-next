@@ -1255,6 +1255,7 @@ export class Materials extends Registry {
       _id: "wood",
       hardness: 5,
       healthPerInch: 10,
+      dr: true,
     },
     {
       _id: "magic",
