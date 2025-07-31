@@ -30,7 +30,7 @@ const PACK_DIST = "dist/packs";
  * This should include paths to any objects that can contain arbitrary (i.e. not in template) properties.
  */
 const TEMPLATE_EXCEPTION_PATHS = {
-  Actor: ["attributes.spells.spellbooks", "skills"],
+  Actor: ["attributes.spells.spellbooks", "skills", "details.cr.user"],
   Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo"],
   Component: [],
   Token: [],
