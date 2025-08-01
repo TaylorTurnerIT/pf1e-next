@@ -21,24 +21,4 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
     if (!data.combat) delete data.combat;
     if (foundry.utils.isEmpty(data.config)) delete data.config;
   }
-
-  /**
-   * Additional shim for metadata shim
-   *
-   * @deprecated - Use `msg.system.config.rank` instead.
-   * @returns {{rank:number}} - Skill data
-   */
-  get skill() {
-    foundry.utils.logCompatibilityWarning(
-      "ChatMessagePF.flags.pf1.metadata.skill.rank has been deprecated in favor of ChatMessagePF.system.config.rank",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-
-    return {
-      rank: this.config.rank,
-    };
-  }
 }

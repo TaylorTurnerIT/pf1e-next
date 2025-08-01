@@ -35,25 +35,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     label: "PF1.Action",
   });
 
-  /**
-   * @param {object} data - Action data
-   * @param {*} options - Data model options
-   */
-  constructor(data, options) {
-    if (options instanceof Item) {
-      foundry.utils.logCompatibilityWarning(
-        "ItemAction constructor's second parameter as parent is deprecated. Please wrap it in options object like with datamodels.",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      options = { parent: options };
-    }
-
-    super(data, options);
-  }
-
   /** @override */
   _configure(options) {
     super._configure(options);
@@ -375,22 +356,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.img ||= this.item?.img || this.constructor.FALLBACK_IMAGE;
 
     this.tag ||= pf1.utils.createTag(this.name);
-
-    // DEPRECATIONS
-    if (this.naturalAttack) {
-      Object.defineProperty(this.naturalAttack, "primaryAttack", {
-        get() {
-          foundry.utils.logCompatibilityWarning(
-            "ItemAction.naturalAttack.primaryAttack is deprecated in favor of ItemAction.naturalAttack.primary",
-            {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            }
-          );
-          return this.primary;
-        },
-      });
-    }
 
     // Prepare ammo
     const ammoType = this.ammo?.type;
@@ -1424,17 +1389,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @returns {Promise<D20RollPF>}
    */
   async rollAttack({ data = null, extraParts = [], extraChanges = [], bonus = null, primary = true, ...options } = {}) {
-    if (typeof options.primaryAttack === "boolean") {
-      foundry.utils.logCompatibilityWarning(
-        "ItemAttack.rollAttack()'s `primaryAttack` option is deprecated in favor of `primary`",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      primary = options.primaryAttack;
-    }
     const rollData = data ?? this.getRollData();
     /** @type {object} - Item "data" */
     const itemData = rollData.item;
@@ -1862,14 +1816,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * Generates lists of conditional sub-targets this action can have.
    *
    * @param {object} entry - The target entry
-   * @param {*} _results - Unused. Deprecated option
    * @returns {object} - Same as the target entry parameter with added info.
    */
-  getConditionalSubTargets(entry, _results) {
-    // @deprecated - Remove after PF1 v12
-    if (typeof entry === "string" || _results)
-      throw new Error("ItemAction#getConditionalSubTargets() called with invalid arguments");
-
+  getConditionalSubTargets(entry) {
     entry.choices ??= {};
 
     /** @type {string} */
@@ -2350,133 +2299,5 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   render(force = false, context = {}) {
     // TODO: Support AppV2
     Object.values(this.apps).forEach((app) => app.render(force, context));
-  }
-
-  /* DEPRECATIONS */
-
-  /** @deprecated - No replacement */
-  static get defaultData() {
-    foundry.utils.logCompatibilityWarning("ItemAction.defaultData has been deprecated with no replacement.", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return this.schema.getInitialValue();
-  }
-
-  /**
-   * @deprecated - Use the action directly instead
-   * @returns {this}
-   */
-  get data() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemAction.data has been deprecated. Use the data directly on the action instead.",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-
-    return this;
-  }
-
-  /** @deprecated - No replacement */
-  static get defaultDamageType() {
-    foundry.utils.logCompatibilityWarning("ItemAction.defaultDamageType is deprecated with no replacement.", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return [];
-  }
-
-  /**
-   * Has sound effect?
-   *
-   * @deprecated - Test `!!action.soundEffect` instead.
-   * @type {boolean}
-   */
-  get hasSound() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemAction.hasSound is deprecated with no replacement. Test !!action.soundEffect instead.",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-    return !!this.soundEffect;
-  }
-
-  /**
-   * Effective ammo type.
-   *
-   * @deprecated - Use `action.ammo.type` instead.
-   * @type {string|null}
-   */
-  get ammoType() {
-    foundry.utils.logCompatibilityWarning("ItemAction.ammoType is deprecated in favor of ItemAction.ammo.type", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-    return this.ammo.type;
-  }
-
-  /**
-   * Area
-   *
-   * @deprecated - Use `action.area` instead.
-   * @type {string}
-   */
-  get spellArea() {
-    foundry.utils.logCompatibilityWarning("ItemAction.spellArea is deprecated in favor of ItemAction.area", {
-      since: "PF1 v10",
-      until: "PF1 v12",
-    });
-    return this.area;
-  }
-
-  /**
-   * Effective per-attack ammo cost.
-   *
-   * @deprecated - Use `action.ammo.cost` instead.
-   * @type {number}
-   */
-  get ammoCost() {
-    foundry.utils.logCompatibilityWarning("ItemAction.ammoCost is deprecated in favor of ItemAction.ammo.cost", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return this.ammo.cost;
-  }
-
-  /**
-   * @deprecated - Use `action.effect` instead
-   */
-  get spellEffect() {
-    foundry.utils.logCompatibilityWarning("ItemAction.spellEffect is deprecated in favor of ItemAction.effect", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return this.effect;
-  }
-
-  /** @deprecated - Use `action.notes.footer` instead */
-  get attackNotes() {
-    foundry.utils.logCompatibilityWarning("ItemAction.attackNotes is deprecated in favor of ItemAction.notes.footer", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-    return this.notes?.footer;
-  }
-
-  /** @deprecated - Use `action.notes.effect` instead */
-  get effectNotes() {
-    foundry.utils.logCompatibilityWarning("ItemAction.effectNotes is deprecated in favor of ItemAction.notes.effect", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-    return this.notes?.effect;
   }
 }

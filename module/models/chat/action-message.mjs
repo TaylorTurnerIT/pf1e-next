@@ -50,27 +50,6 @@ export class ActionMessageModel extends ItemMessageModel {
     return super.migrateData(source);
   }
 
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    if (this.action) {
-      // @deprecated
-      Object.defineProperty(this.action, "dc", {
-        get: () => {
-          foundry.utils.logCompatibilityWarning(
-            "ChatMessagePF.system.action.dc is deprecated in favor of ChatMessagePF.system.save.dc",
-            {
-              since: "PF1 v11.3",
-              until: "PF1 v12",
-            }
-          );
-
-          return this.save?.dc;
-        },
-      });
-    }
-  }
-
   static pruneData(data) {
     super.pruneData(data);
 

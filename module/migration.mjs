@@ -154,16 +154,6 @@ export async function migrateWorld({
 } = {}) {
   const isGM = game.user.isGM;
 
-  if (systemPacks) {
-    foundry.utils.logCompatibilityWarning(
-      "pf1.migrations.migrateWorld() systemPacks parameter is deprecated in favor of pf1.migrations.migrateSystem()",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-  }
-
   // Deny migration if migration is in progress and there's an active GM,
   // otherwise assume it's an error and allow migration to start anew.
   // Don't check for the setting to avoid migration state getting stuck, only trust the in-memory state

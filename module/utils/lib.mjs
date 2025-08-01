@@ -407,72 +407,6 @@ export const getWeightSystem = () => {
 };
 
 /**
- * @typedef Point
- * @property {number} x X coordinate
- * @param {number} y Y coordinate
- */
-
-/**
- * @typedef MeasureState
- * @param {number} diagonals Number of diagonals passed so far.
- * @param {number} cells Total cells in distance
- */
-
-/**
- * Measure distance between two points.
- *
- * @deprecated
- * @example
- * ```js
- * pf1.utils.measureDistance(token, game.user.targets.first());
- * ```
- * @param {Point} p0 - Start point on canvas
- * @param {Point} p1 - End point on canvas
- * @param {object} [options] - Measuring options.
- * @param {"5105"|"555"} [options.diagonalRule="5105"] - Used diagonal rule. Defaults to 5/10/5 PF measuring.
- * @param {Ray} [options.ray=null] - Pre-generated ray to use instead of the points.
- * @param {MeasureState} [options.state] - Optional state tracking across multiple measures.
- * @returns {number} - Grid distance between the two points.
- */
-export const measureDistance = (
-  p0,
-  p1,
-  { ray = null, diagonalRule = "5105", state = { diagonals: 0, cells: 0 } } = {}
-) => {
-  foundry.utils.logCompatibilityWarning(
-    "pf1.utils.measureDistance() is deprecated in favor of canvas.grid.measurePath()",
-    {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    }
-  );
-
-  // TODO: Optionally adjust start and end point to closest grid
-  ray ??= new foundry.canvas.geometry.Ray(p0, p1);
-  const gs = canvas.dimensions.size,
-    nx = Math.ceil(Math.abs(ray.dx / gs)),
-    ny = Math.ceil(Math.abs(ray.dy / gs));
-
-  // Get the number of straight and diagonal moves
-  const nDiagonal = Math.min(nx, ny),
-    nStraight = Math.abs(ny - nx);
-
-  state.diagonals += nDiagonal;
-
-  let cells = 0;
-  // Standard Pathfinder diagonals: double distance for every odd.
-  if (diagonalRule === "5105") {
-    const nd10 = Math.floor(state.diagonals / 2) - Math.floor((state.diagonals - nDiagonal) / 2);
-    cells = nd10 * 2 + (nDiagonal - nd10) + nStraight;
-  }
-  // Equal distance diagonals
-  else cells = nStraight + nDiagonal;
-
-  state.cells += cells;
-  return cells * canvas.dimensions.distance;
-};
-
-/**
  * Converts lbs to what the world is using as a measurement unit.
  *
  * @param {number} value - The value (in lbs) to convert.
@@ -891,18 +825,6 @@ export function refreshActors({ renderOnly = false, renderForEveryone = false } 
 
   // Render system sheets. Doesn't matter if this renders more than necessary
   pf1.utils.renderApplications({ systemOnly: true });
-
-  if (renderForEveryone) {
-    foundry.utils.logCompatibilityWarning(
-      "pf1.utils.refreshActors() renderForEveryone option is deprecated with no replacement.",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-
-    game.socket.emit("pf1", "refreshActorSheets");
-  }
 }
 
 /**
@@ -955,57 +877,6 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
     }
   });
 }
-
-/**
- * Deeply difference an object against some other, returning the update keys and values.
- * Unlike foundry.utils.diffObject, this function also deeply compares arrays.
- *
- * @internal
- * @deprecated - Will be removed with PF1 v12
- * @param {object} original       An object comparing data against which to compare
- * @param {object} other          An object containing potentially different data
- * @param {object} [options={}]   Additional options which configure the diff operation
- * @param {boolean} [options.inner=false]  Only recognize differences in other for keys which also exist in original
- * @param {boolean} [options.keepLength=false]  Keep array length intact, possibly having to insert empty objects
- * @returns {object}               An object of the data in other which differs from that in original
- */
-export const diffObjectAndArray = (original, other, { inner = false, keepLength = false } = {}) => {
-  foundry.utils.logCompatibilityWarning("pf1.utils.diffObjectAndArray() is deprecated with no replacement.", {
-    since: "PF1 v11",
-    until: "PF1 v12",
-  });
-
-  function _difference(v0, v1) {
-    const t0 = foundry.utils.getType(v0);
-    const t1 = foundry.utils.getType(v1);
-    if (t0 !== t1) return [true, v1];
-    if (t0 === "Array") {
-      if (v0.length !== v1.length) return [true, v1];
-      const d = [];
-      for (let a = 0; a < v0.length; a++) {
-        const d2 = diffObjectAndArray(v0[a], v1[a], { inner, keepLength });
-        if (!foundry.utils.isEmpty(d2)) d.push(d2);
-        else if (keepLength) d.push({});
-      }
-      if (d.length > 0) return [true, d];
-      return [false, d];
-    }
-    if (t0 === "Object") {
-      if (foundry.utils.isEmpty(v0) !== foundry.utils.isEmpty(v1)) return [true, v1];
-      const d = diffObjectAndArray(v0, v1, { inner, keepLength });
-      return [!foundry.utils.isEmpty(d), d];
-    }
-    return [v0 !== v1, v1];
-  }
-
-  // Recursively call the _difference function
-  return Object.keys(other).reduce((obj, key) => {
-    if (inner && !(key in original)) return obj;
-    const [isDifferent, difference] = _difference(original[key], other[key]);
-    if (isDifferent) obj[key] = difference;
-    return obj;
-  }, {});
-};
 
 /**
  * Determines what ability modifier is appropriate for a given score.

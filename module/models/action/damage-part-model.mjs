@@ -30,25 +30,6 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
     return super.migrateData(source);
   }
 
-  _initialize(options) {
-    super._initialize(options);
-
-    Object.defineProperty(this, "type", {
-      get() {
-        foundry.utils.logCompatibilityWarning("DamagePartModel.type is deprecated in favor of DamagePartModel.types", {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        });
-
-        const full = this.parsed;
-        return {
-          values: [...full.standard].map((d) => d.id),
-          custom: [...full.custom].join(";"),
-        };
-      },
-    });
-  }
-
   /**
    * Prune data
    *

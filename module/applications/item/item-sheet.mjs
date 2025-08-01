@@ -1895,27 +1895,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     switch (type) {
       // Handle actions
       case "pf1Action": {
-        let actionData;
+        const actionData = srcDoc.toObject();
 
-        /** @type {pf1.components.ItemAction} */
-        let parentItem;
-        // @deprecated
-        if (srcDoc instanceof Item) {
-          foundry.utils.logCompatibilityWarning(
-            "ItemSheetPF drop handler accepting Actions with UUID pointing to the Item is deprecated, please provide UUID to the Action itself",
-            {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            }
-          );
-          actionData = dropData.data;
-          parentItem = srcDoc;
-        }
-        // New functionality
-        else {
-          actionData = srcDoc.toObject();
-          parentItem = srcDoc.item;
-        }
+        /** @type {ItemPF} */
+        const parentItem = srcDoc.item;
 
         const actionId = actionData._id || dropData.actionId;
 
@@ -2081,27 +2064,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   async _onChangeDrop(event, data) {
     const item = this.item;
     const srcDoc = data.uuid ? await fromUuid(data.uuid) : null;
-    let chData;
+    const chData = srcDoc.toObject();
 
     /** @type {ItemPF} */
-    let parentItem;
-    // @deprecated
-    if (srcDoc instanceof Item) {
-      foundry.utils.logCompatibilityWarning(
-        "ItemSheetPF drop handler accepting Changes with UUID pointing to the Item is deprecated, please provide UUID to the Change itself",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      chData = data.data;
-      parentItem = srcDoc;
-    }
-    // New functionality
-    else {
-      chData = srcDoc.toObject();
-      parentItem = srcDoc.parent;
-    }
+    const parentItem = srcDoc.parent;
 
     const changeId = chData._id || data.changeId;
 

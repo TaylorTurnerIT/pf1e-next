@@ -1266,8 +1266,6 @@ export class ActorPF extends ActorBasePF {
       const formula = book.spellPoints.maxFormula || "0";
       rollData.ablMod = spellSlotAbilityMod;
 
-      rollData.classLevel = rollData.class?.level; // @deprecated - to be removed after v11
-
       const roll = RollPF.safeRollSync(formula, rollData);
       book.spellPoints.max = roll.total;
     } else {
@@ -1941,31 +1939,6 @@ export class ActorPF extends ActorBasePF {
         }
       }
     }
-  }
-
-  /**
-   * @deprecated - Use {@link getSourceDetails()} instead.
-   * @type {object}
-   */
-  get sourceDetails() {
-    foundry.utils.logCompatibilityWarning(
-      "ActorPF.sourceDetails is deprecated in favor of ActorPF.getSourceDetails()",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-
-    const actor = this;
-
-    // Redirect to getSourceDetails()
-    const sourceDetailsHandler = {
-      get(_, prop) {
-        return actor.getSourceDetails(prop);
-      },
-    };
-
-    return new Proxy({}, sourceDetailsHandler);
   }
 
   /**
@@ -4106,18 +4079,6 @@ export class ActorPF extends ActorBasePF {
     options.asWounds ??= false;
     options.forceDialog ??= false;
 
-    if (options.reductionDefault !== undefined) {
-      foundry.utils.logCompatibilityWarning(
-        "ActorPF.applyDamage() reductionDefault option is deprecated in favor of reduction.",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      options.reduction = options.reductionDefault;
-    }
-
     // Dialog skipped
     if (pf1.skipConfirmPrompt ? options.forceDialog : !options.forceDialog) {
       const promises = options.targets.map((t) => {
@@ -4351,17 +4312,6 @@ export class ActorPF extends ActorBasePF {
    * @returns {Array<ItemContextNotes>} - Context notes
    */
   getContextNotes(context, all = true) {
-    if (context.string) {
-      foundry.utils.logCompatibilityWarning(
-        "ActorPF.getcontextNotes() first parameter must be a string, support for anything else is deprecated.",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      context = context.string;
-    }
-
     const formatTextNotes = (notes) => notes?.split(/[\n\r]+/) ?? [];
 
     const result = this.allNotes;

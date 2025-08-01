@@ -123,21 +123,6 @@ export class ItemPF extends ItemBasePF {
     }
   }
 
-  /** @override */
-  getFlag(scope, key) {
-    if (scope === "pf1" && key === "defaultAmmo") {
-      foundry.utils.logCompatibilityWarning(
-        "item.getFlag('pf1', 'defaultAmmo') is deprecated, please use item.system.ammo?.default instead",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      return this.system.ammo?.default || this.flags?.pf1?.defaultAmmo;
-    }
-    return super.getFlag(scope, key);
-  }
-
   /**
    * @internal
    * @override
@@ -150,19 +135,6 @@ export class ItemPF extends ItemBasePF {
     context.adjustedVision = this.adjustsVision;
 
     await super._preUpdate(changed, context, user);
-
-    // Obsolete ammo location
-    if (changed.flags?.pf1?.defaultAmmo) {
-      foundry.utils.logCompatibilityWarning(
-        "item.flags.pf1.defaultAmmo is no longer used, please use item.system.ammo.default instead",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      foundry.utils.setProperty(changed.system, "ammo.default", changed.flags?.pf1?.defaultAmmo);
-      delete changed.flags.pf1.defaultAmmo;
-    }
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
@@ -347,18 +319,6 @@ export class ItemPF extends ItemBasePF {
    */
   get alignments() {
     return this.system.alignments ?? null;
-  }
-
-  /**
-   * @deprecated
-   * @type {pf1.components.ItemAction|undefined}
-   */
-  get firstAction() {
-    foundry.utils.logCompatibilityWarning("ItemPF.firstAction is deprecated in favor of ItemPF.defaultAction", {
-      since: "PF1 v10",
-      until: "PF1 v12",
-    });
-    return this.defaultAction;
   }
 
   /** @type {pf1.components.ItemAction|undefined} */
@@ -957,15 +917,6 @@ export class ItemPF extends ItemBasePF {
           return [...this.standard.map((t) => labels[t] || t), ...this.custom];
         },
       };
-      Object.defineProperty(trait, "value", {
-        get() {
-          foundry.utils.logCompatibilityWarning(`item.system.${key}.value is deprecated.`, {
-            since: "PF1 v11",
-            until: "PF1 v12",
-          });
-          return this.standard;
-        },
-      });
 
       // Array is used by raw data, Set by datamodel
       if (Array.isArray(trait.base) || trait.base instanceof Set) {
@@ -1856,22 +1807,6 @@ export class ItemPF extends ItemBasePF {
 
     // Old use method
     if (!this.hasAction) {
-      // Use
-      if (!("attackData" in shared)) {
-        Object.defineProperty(shared, "attackData", {
-          get: () => {
-            foundry.utils.logCompatibilityWarning(
-              "shared.attackData is deprecated in favor of directly accessing shared",
-              {
-                since: "PF1 v10",
-                until: "PF1 v12",
-              }
-            );
-            return shared;
-          },
-        });
-      }
-
       await this.executeScriptCalls("use", {}, shared);
       rollMode = shared.rollMode || rollMode;
       if (shared.reject) return shared;
@@ -1891,16 +1826,6 @@ export class ItemPF extends ItemBasePF {
 
       if (shared.hideChat !== true && chatMessage) {
         shared.descriptionOnly = true;
-        Object.defineProperty(shared, "chatCard", {
-          get() {
-            foundry.utils.logCompatibilityWarning("shared.chatCard is deprecated in favor of shared.message", {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            });
-
-            return this.message;
-          },
-        });
         shared.message = await this.displayCard({ rollMode });
       }
 
@@ -1949,33 +1874,18 @@ export class ItemPF extends ItemBasePF {
    * Item specific conditional targets.
    *
    * @abstract
-   * @param {object} results - Conditional targets
-   * @param _result
-   * @param {Record<string, string>} results - Result key to label mapping.
+   * @param {Record<string, object>} results - Key to target mapping.
    */
 
-  getConditionalTargets(results, _result) {
-    if (_result) {
-      foundry.utils.logCompatibilityWarning(
-        "ItemPF.getConditionalTargets() with two parameters is now ItemPF.getConditionalSubTargets()",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      return this.getConditionalSubTargets(results, _result);
-    }
-  }
+  getConditionalTargets(results) {}
 
   /**
    * Item specific conditional sub targets.
    *
    * @abstract
-   * @param {string} target - Conditional target
-   * @param {Record<string, string>} result - Result key to label mapping.
+   * @param {object} result - Result key to label mapping.
    */
-  getConditionalSubTargets(target, result) {}
+  getConditionalSubTargets(result) {}
 
   /**
    * Finds, filters and alters changes relevant to a context, and returns the result (as an array)

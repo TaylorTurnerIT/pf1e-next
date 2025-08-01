@@ -566,7 +566,6 @@ export class D20RollPF extends RollPF {
 
   /** @inheritDoc */
   async _evaluate(options) {
-    this._applyBonus(); // deprecated
     this._applyStaticRoll(true);
     await super._evaluate(options);
     return this;
@@ -574,34 +573,9 @@ export class D20RollPF extends RollPF {
 
   /** @inheritDoc */
   _evaluateSync(options) {
-    this._applyBonus(); // deprecated
     this._applyStaticRoll(true);
     super._evaluateSync(options);
     return this;
-  }
-
-  /**
-   * Apply the bonus the roll was created with or the user entered into the dialog.
-   *
-   * @deprecated
-   * @private
-   */
-  _applyBonus() {
-    if (this.options.bonus) {
-      foundry.utils.logCompatibilityWarning(
-        "D20RollPF bonus option is deprecated in favor of including it in the base formula itself",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      const bonusTerms = this.constructor.parse(`${this.options.bonus}`, this.data);
-      if (!(bonusTerms[0] instanceof foundry.dice.terms.OperatorTerm))
-        bonusTerms.unshift(new foundry.dice.terms.OperatorTerm({ operator: "+" }));
-      this.terms.push(...bonusTerms);
-      this._formula = this.constructor.getFormula(this.terms);
-    }
   }
 
   /**

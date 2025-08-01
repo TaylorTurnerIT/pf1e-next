@@ -102,20 +102,4 @@ export class ActorNPCPF extends BaseCharacterPF {
     // Get the final CR
     return pf1.utils.CR.fromStep(base + crChange);
   }
-
-  /**
-   * Return the amount of experience granted by killing a creature of a certain CR.
-   *
-   * @deprecated
-   * @param {number} cr - The creature's challenge rating
-   * @returns {number|null} - The amount of experience granted per kill. Or null if the CR was invalid.
-   */
-  getCRExp(cr) {
-    foundry.utils.logCompatibilityWarning("ActorPF.getCRExp() is deprecated in favor of pf1.utils.CR.getXP()", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return pf1.utils.CR.getXP(cr);
-  }
 }

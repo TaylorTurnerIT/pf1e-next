@@ -683,21 +683,6 @@ export function getChangeFlat(actor, target, modifierType, value) {
 }
 
 /**
- * @deprecated - Implementation moved to {@link pf1.documents.actor.abstract.BaseCharacterPF#_prepareTypeChanges}
- * @param {*} actor
- * @param {*} changes
- */
-export function addDefaultChanges(actor, changes) {
-  foundry.utils.logCompatibilityWarning(
-    "pf1.documents.actor.changes.addDefaultChanges() is deprecated in favor of pf1.documents.actor.abstract.BaseCharacterPF#_prepareTypeChanges()",
-    {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    }
-  );
-}
-
-/**
  * Initialize source info structure and retrieve it
  *
  * @param {object} obj  - Source info base structure

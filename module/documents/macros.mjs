@@ -44,31 +44,13 @@ export const createItemMacro = async (uuid, slot) => {
 /**
  * Create action use macro from dropped action.
  *
- * @param {string} actionId Action ID
  * @param {string} uuid UUID to parent item
  * @param {number} slot Hotbar slot to assign to
- * @param _slot
  * @returns {Promise<User>} The updated User
  */
-export const createActionMacro = async (uuid, slot, _slot) => {
+export async function createActionMacro(uuid, slot) {
   /** @type {pf1.components.ItemAction} */
-  let action;
-  // @deprecated
-  if (typeof _slot === "number") {
-    foundry.utils.logCompatibilityWarning(
-      "pf1.documents.macros.createActionMacro() parameters have changed to (uuid, slot).",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-    const item = fromUuidSync(slot);
-    action = item?.actions.get(uuid);
-    uuid = action.uuid;
-    slot = _slot;
-  } else {
-    action = fromUuidSync(uuid);
-  }
+  const action = fromUuidSync(uuid);
 
   if (!action) return void ui.notifications.error("PF1.Error.UUIDNotFound", { format: { uuid } });
 
@@ -94,7 +76,7 @@ export const createActionMacro = async (uuid, slot, _slot) => {
   }
 
   return game.user.assignHotbarMacro(macro, slot);
-};
+}
 
 /**
  * Create a Macro from skill data to roll an actor's skill, or get an existing one.

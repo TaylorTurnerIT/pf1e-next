@@ -409,17 +409,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
     return app.promise;
   }
 
-  static addClassWizard(...options) {
-    foundry.utils.logCompatibilityWarning(
-      "LevelUpForm.addClassWizard() is deprecated in favor of LevelUpForm.addClass()",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-    return this.addClass(...options);
-  }
-
   /**
    * Class association additions for the new level
    */

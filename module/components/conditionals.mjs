@@ -21,20 +21,6 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     label: "Conditional", // TODO: i18n
   });
 
-  constructor(data, options) {
-    if (options instanceof pf1.components.ItemAction) {
-      foundry.utils.logCompatibilityWarning(
-        "ItemConditional constructor's second parameter as parent is deprecated. Please wrap it in options object like with datamodels.",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      options = { parent: options };
-    }
-    super(data, options);
-  }
-
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -156,15 +142,6 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     return data.map((o) => parent.conditionals.get(o._id));
   }
 
-  static get defaultData() {
-    foundry.utils.logCompatibilityWarning("ItemConditional.defaultData has been deprecated with no replacement.", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return this.schema.getInitialValue();
-  }
-
   /** @type {string} */
   get id() {
     return this._id;
@@ -223,24 +200,6 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     name: "Modifier",
     label: "Modifier", // TODO: i18n
   });
-
-  /**
-   * @param {object} data
-   * @param {object} options
-   */
-  constructor(data, options) {
-    if (options instanceof pf1.components.ItemAction) {
-      foundry.utils.logCompatibilityWarning(
-        "ItemConditionalModifier constructor's second parameter as parent is deprecated. Please wrap it in options object like with datamodels.",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      options = { parent: options };
-    }
-    super(data, options);
-  }
 
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -306,18 +265,6 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     }
 
     return super.migrateData(source);
-  }
-
-  static get defaultData() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemConditionalModifier.defaultData has been deprecated with no replacement.",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-
-    return this.schema.getInitialValue();
   }
 
   /** @type {string} */

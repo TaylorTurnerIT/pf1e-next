@@ -86,20 +86,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
         return {
           rules: { useWoundThresholds: 0, useWoundsAndVigor: false },
           continuous: false,
-          get useWoundThresholds() {
-            foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            });
-            return 0;
-          },
-          get useWoundsAndVigor() {
-            foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            });
-            return false;
-          },
         };
     }
   }
@@ -154,45 +140,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
     }
   }
 
-  /**
-   * @deprecated
-   */
-  get hitdice() {
-    foundry.utils.logCompatibilityWarning("HealthConfigModel.hitdice is deprecated with no direct replacement.", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    // Hand over PC settings
-    return {
-      PC: this.pc.classes.base,
-      Racial: this.pc.classes.racial,
-      NPC: this.pc.classes.npc,
-    };
-  }
-
-  /**
-   * @deprecated
-   */
-  get variants() {
-    foundry.utils.logCompatibilityWarning("HealthConfigModel.variants is deprecated with no direct replacement.", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    // Collect variant rules
-    return {
-      pc: {
-        useWoundsAndVigor: this.pc.rules.useWoundsAndVigor,
-        useWoundThresholds: this.pc.rules.useWoundThresholds,
-      },
-      npc: {
-        useWoundsAndVigor: this.npc.rules.useWoundsAndVigor,
-        useWoundThresholds: this.npc.rules.useWoundThresholds,
-      },
-    };
-  }
-
   static get woundThresholdOptions() {
     return {
       0: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Disabled"),
@@ -214,31 +161,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       true: "PF1.Application.Settings.Health.Continuous",
       false: "PF1.Application.Settings.Health.Discrete",
     };
-  }
-
-  prepareDerivedData() {
-    for (const config of [this.pc, this.npc]) {
-      Object.defineProperties(config, {
-        useWoundsAndVigor: {
-          get() {
-            foundry.utils.logCompatibilityWarning("useWoundsAndVigor is in rules.useWoundsAndVigor", {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            });
-            return this.rules.useWoundsAndVigor;
-          },
-        },
-        useWoundThresholds: {
-          get() {
-            foundry.utils.logCompatibilityWarning("useWoundThresholds is in rules.useWoundThresholds", {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            });
-            return this.rules.useWoundThresholds;
-          },
-        },
-      });
-    }
   }
 
   get continuous() {

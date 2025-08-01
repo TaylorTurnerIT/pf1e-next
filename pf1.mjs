@@ -301,49 +301,6 @@ Hooks.once("init", function () {
     pf1.registry[registryName] = new registryClass();
   }
 
-  Object.defineProperty(pf1.documents, "customRolls", {
-    value: function (message, speaker, rollData) {
-      foundry.utils.logCompatibilityWarning(
-        "pf1.documents.customRolls() is deprecated in favor of pf1.chat.command()",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      const re = /^\/(?<command>h|heal|d|damage)\s+(?<formula>.*?)(\s*#\s*(?<comment>.*))?$/i.exec(message);
-      if (!re) throw new Error(`Failed to parse message: ${message}`);
-
-      const { command, formula, comment } = re.groups;
-      return pf1.chat.command(command, formula, comment, { speaker, rollData });
-    },
-  });
-
-  Object.defineProperty(pf1.registry, "materialTypes", {
-    get() {
-      foundry.utils.logCompatibilityWarning("pf1.registry.materialTypes has been moved to pf1.registry.materials.", {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      });
-      return pf1.registry.materials;
-    },
-  });
-
-  // @deprecated - pf1.config.measureTemplateTypes to CONFIG.MeasuredTemplate.types
-  Object.defineProperty(pf1.config, "measureTemplateTypes", {
-    get() {
-      foundry.utils.logCompatibilityWarning(
-        "pf1.config.measureTemplateTypes is deprecated in favor of CONFIG.MeasuredTemplate.types",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      return pf1.utils.internal.getTemplateTypes();
-    },
-  });
-
   //Calculate conditions for world
   CONFIG.statusEffects = pf1.utils.init.getConditions();
   // Add swim as special condition

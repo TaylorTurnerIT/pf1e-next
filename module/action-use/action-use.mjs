@@ -1495,21 +1495,6 @@ export class ActionUse {
   async executeScriptCalls(category = "use") {
     const shared = this.shared;
 
-    if (!("attackData" in shared)) {
-      Object.defineProperty(shared, "attackData", {
-        get: () => {
-          foundry.utils.logCompatibilityWarning(
-            "shared.attackData is deprecated in favor of directly accessing shared",
-            {
-              since: "PF1 v10",
-              until: "PF1 v12",
-            }
-          );
-          return shared;
-        },
-      });
-    }
-
     const rv = await this.item.executeScriptCalls(category, {}, shared);
 
     if (category === "use") this.shared.scriptData = rv;

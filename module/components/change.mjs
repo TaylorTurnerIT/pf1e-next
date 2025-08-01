@@ -112,28 +112,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   }
 
   /**
-   * @deprecated
-   */
-  get subTarget() {
-    foundry.utils.logCompatibilityWarning("ItemChange#subTarget is deprecated in favor of ItemChange#target", {
-      since: "PF1 v11.4",
-      until: "PF1 v12",
-    });
-    return this.target;
-  }
-
-  /**
-   * @deprecated
-   */
-  get modifier() {
-    foundry.utils.logCompatibilityWarning("ItemChange#modifier is deprecated in favor of ItemChange#type", {
-      since: "PF1 v11.4",
-      until: "PF1 v12",
-    });
-    return this.type;
-  }
-
-  /**
    * Retrieve UUID
    *
    * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.

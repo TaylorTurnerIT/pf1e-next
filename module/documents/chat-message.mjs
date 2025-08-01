@@ -2,52 +2,6 @@
  * Chat Message document extension
  */
 export class ChatMessagePF extends ChatMessage {
-  /** @override */
-  async _preCreate(data, context, user) {
-    await super._preCreate(data, context, user);
-
-    const flags = data.flags?.pf1;
-    if (!flags) return;
-
-    // Print warnings, leave changes to migration
-    if (flags.metadata) {
-      foundry.utils.logCompatibilityWarning(
-        "message.flags.pf1.metadata has been deprecated in favor of message.system",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      // Migration required
-    }
-
-    if (flags.identifiedInfo) {
-      foundry.utils.logCompatibilityWarning(
-        "message.flags.pf1.identifiedInfo has been deprecated in favor of message.system",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      // Migration required
-    }
-
-    if (flags.subject) {
-      foundry.utils.logCompatibilityWarning(
-        "message.flags.pf1.subject has been deprecated in favor of message.system.subject",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-      // Move data to new location
-      this.updateSource({
-        flags: { pf1: { "-=subject": null } },
-        system: { subject: flags.subject },
-      });
-    }
-  }
-
   /**
    * Replaces all roll data object in a given object with {@link Roll} instances
    *
@@ -107,23 +61,6 @@ export class ChatMessagePF extends ChatMessage {
       return actor?.items.get(itemId);
     }
     return null;
-  }
-
-  /**
-   * Has linked item.
-   *
-   * @deprecated
-   * @type {boolean}
-   */
-  get hasItemSource() {
-    foundry.utils.logCompatibilityWarning(
-      "ChatMessagePF.hasItemSource has been deprecated in favor of ChatMessagePF.itemSource",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-    return this.system.item !== undefined;
   }
 
   /**
@@ -203,67 +140,6 @@ export class ChatMessagePF extends ChatMessage {
      * @type {object}
      */
     this.systemRolls = this.constructor._initRollObject(this.system.rolls ?? {});
-
-    // Compatibility shims
-    this.flags.pf1 ??= {};
-
-    const msg = this;
-
-    if (!("subject" in this.flags.pf1)) {
-      Object.defineProperty(this.flags.pf1, "subject", {
-        get() {
-          foundry.utils.logCompatibilityWarning(
-            "ChatMessagePF.flags.pf1.subject has been deprecated in favor of ChatMessagePF.system.subject",
-            {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            }
-          );
-
-          return msg.system?.subject;
-        },
-      });
-    }
-
-    if (!("metadata" in this.flags.pf1)) {
-      Object.defineProperty(this.flags.pf1, "metadata", {
-        get() {
-          foundry.utils.logCompatibilityWarning(
-            "ChatMessagePF.flags.pf1.metadata has been deprecated in favor of ChatMessagePF.system",
-            {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            }
-          );
-
-          return msg.system;
-        },
-      });
-    }
-
-    if (!["item", "action"].includes(this.type)) return;
-
-    if (!("identifiedInfo" in this.flags.pf1)) {
-      Object.defineProperty(this.flags.pf1, "identifiedInfo", {
-        get() {
-          foundry.utils.logCompatibilityWarning(
-            "ChatMessagePF.flags.pf1.identifiedInfo has been deprecated in favor of ChatMessagePF.system",
-            {
-              since: "PF1 v11",
-              until: "PF1 v12",
-            }
-          );
-
-          return {
-            identified: msg.system.item?.identified ?? true,
-            name: msg.system.item?.name,
-            description: msg.system.item?.description,
-            actionName: msg.system.action?.name,
-            actionDescription: msg.system.action?.description,
-          };
-        },
-      });
-    }
   }
 
   /**

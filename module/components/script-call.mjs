@@ -5,17 +5,6 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
  * Script Call
  */
 export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
-  constructor(data, options) {
-    if (options instanceof foundry.abstract.DataModel) {
-      foundry.utils.logCompatibilityWarning("ItemScriptCall second constructor parameter is no longer plain parent.", {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      });
-      options = { parent: options };
-    }
-    super(data, options);
-  }
-
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -52,28 +41,6 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
 
   get isMacro() {
     return this.type === "macro";
-  }
-
-  /** @deprecated */
-  get data() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemScriptCall.data is deprecated in favor of directly accessing the data.",
-      {
-        since: "PF1 v11",
-        until: "PF1 v12",
-      }
-    );
-    return this;
-  }
-
-  /** @deprecated */
-  static get defaultData() {
-    foundry.utils.logCompatibilityWarning("ItemScriptCall.defaultData is deprecated with no replacement.", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-
-    return this.schema.getInitialValue();
   }
 
   prepareData() {

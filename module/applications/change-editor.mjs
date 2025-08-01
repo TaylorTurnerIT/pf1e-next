@@ -381,20 +381,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
    * @param {object} oldOptions - Deprecated application options
    * @returns {Promise<void|ChangeEditor>} - Promise that resolves when the app is closed. Returns application instance if no new instance was created.
    */
-  static async wait(options, oldOptions = {}) {
-    if (options instanceof pf1.components.ItemChange) {
-      foundry.utils.logCompatibilityWarning(
-        "ChangeEditor.wait() first parameter as change instance is deprecated. Please include it in app options instead.",
-        {
-          since: "PF1 v11",
-          until: "PF1 v12",
-        }
-      );
-
-      oldOptions.change = options;
-      options = oldOptions;
-    }
-
+  static async wait(options) {
     const old = Object.values(foundry.applications.instances).find(
       (app) => app instanceof this && app.change === options.change
     );

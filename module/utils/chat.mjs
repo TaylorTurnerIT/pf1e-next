@@ -84,13 +84,10 @@ export function hideGMSensitiveInfo(cm, html) {
     const uuid = elem.dataset.gmSensitiveUuid;
     if (!uuid) continue;
 
-    let obj = fromUuidSync(uuid);
-    // If token or token document, get actor for testing user permissions
-    // TODO: This should no longer be necessary with Foundry v11, unlinked actors give actor directly.
-    if (obj instanceof foundry.canvas.placeables.Token || obj instanceof TokenDocument) obj = obj.actor;
+    const actor = fromUuidSync(uuid);
 
     //  Show element again, since we have permission
-    if (obj?.testUserPermission && obj.testUserPermission(game.user, "OBSERVER")) {
+    if (actor?.testUserPermission?.(game.user, "OBSERVER")) {
       elem.classList.remove("hidden");
     }
     // Remove element completely, since we don't have permission

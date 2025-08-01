@@ -1,14 +1,6 @@
 export class RollPF extends Roll {
   static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll.hbs";
 
-  get totalHalved() {
-    foundry.utils.logCompatibilityWarning("RollPF.totalHalved is deprecated with no replacement", {
-      since: "PF1 v11",
-      until: "PF1 v12",
-    });
-    return Math.floor(this.total / 2);
-  }
-
   /**
    * Synchronous and thrown error consuming roll evaluation.
    *
