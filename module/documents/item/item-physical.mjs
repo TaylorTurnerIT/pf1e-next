@@ -503,13 +503,17 @@ export class ItemPhysicalPF extends ItemPF {
     // Equipped label
     const checkYes = '<i class="fa-solid fa-check"></i>';
     const checkNo = '<i class="fa-solid fa-times"></i>';
+    const checkDisabled = '<i class="fa-solid fa-dash"></i>';
+
     labels.equipped = "";
-    if (itemData.equipped === true) labels.equipped = checkYes;
+    if (!itemData.quantity) labels.equipped = checkDisabled;
+    else if (itemData.equipped === true) labels.equipped = checkYes;
     else labels.equipped = checkNo;
 
     // Carried label
     labels.carried = "";
-    if (itemData.carried === true) labels.carried = checkYes;
+    if (!itemData.quantity) labels.carried = checkDisabled;
+    else if (itemData.carried === true) labels.carried = checkYes;
     else labels.carried = checkNo;
 
     // Identified label

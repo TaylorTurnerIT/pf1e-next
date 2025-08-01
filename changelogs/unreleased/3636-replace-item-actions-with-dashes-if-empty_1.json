@@ -1,0 +1,5 @@
+{
+  "message": "Actor sheet item list no longer shows equip and carried toggles for items with quantity of 0.",
+  "type": "Changelog",
+  "issue": "3636"
+}

@@ -1141,12 +1141,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     });
 
     // Quick (un)equip item
-    html.find("a.item-control.item-equip").click((ev) => {
+    html.find(".item:not(.empty) a.item-control.item-equip").click((ev) => {
       this._quickEquipItem(ev);
     });
 
     // Quick carry item
-    html.find("a.item-control.item-carry").click((ev) => {
+    html.find(".item:not(.empty) a.item-control.item-carry").click((ev) => {
       this._quickCarryItem(ev);
     });
 
