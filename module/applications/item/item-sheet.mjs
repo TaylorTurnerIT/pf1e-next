@@ -257,15 +257,25 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.identify ??= {};
     context.identify.dc = 0;
     const auraStrength = rollData.item.auraStrength;
+
     if (auraStrength) {
+      const defaultSchool = item.defaultSchool;
+      const school = system.aura.school || defaultSchool;
+
       context.aura = {
+        cl: rollData.item.cl,
         strength: auraStrength,
         strengthLabel: pf1.config.auraStrengths[auraStrength],
-        school: pf1.config.spellSchools[system.aura.school] || system.aura.school || game.i18n.localize("PF1.Unknown"),
+        school: pf1.config.spellSchools[school] || school || game.i18n.localize("PF1.Unknown"),
+        default: defaultSchool
+          ? game.i18n.format("PF1.DefaultRef", { value: pf1.config.spellSchools[defaultSchool] })
+          : game.i18n.localize("PF1.None"),
       };
 
       context.identify.dc = 15 + rollData.item.cl;
       context.identify.curse = context.identify.dc + 10;
+    } else {
+      context.aura = { cl: 0 };
     }
 
     // Add spellcasting configuration

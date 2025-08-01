@@ -105,4 +105,18 @@ export class ItemWeaponPF extends ItemPhysicalPF {
     // Same deal as with weight, Paizo never gave rules for this
     return this._getArmorCostMultiplier();
   }
+
+  /**
+   * @inheritDoc
+   */
+  get effectiveCl() {
+    return this.system.cl ?? (this.system.enh || 0) * 3;
+  }
+
+  /**
+   * @inheritDoc
+   */
+  get defaultSchool() {
+    return "evo";
+  }
 }

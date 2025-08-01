@@ -557,6 +557,15 @@ export class ItemPhysicalPF extends ItemPF {
     return !game.user.isGM && this.system.identified === false;
   }
 
+  /**
+   * The default spell school of this items aura, if any
+   *
+   * @type {string|null}
+   */
+  get defaultSchool() {
+    return null;
+  }
+
   /** @inheritDoc */
   _addTypeRollData(result) {
     // Convert size string to number

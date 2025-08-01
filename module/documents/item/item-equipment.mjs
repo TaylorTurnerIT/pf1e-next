@@ -283,4 +283,21 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     if (this.system.proficient) return true;
     return this.actor?.hasWeaponProficiency?.(this) ?? true;
   }
+
+  /**
+   * @inheritDoc
+   */
+  get effectiveCl() {
+    if (!["armor", "shield"].includes(this.subType)) return super.effectiveCl;
+
+    return this.system.cl ?? (this.system.armor?.enh || 0) * 3;
+  }
+
+  /**
+   * @inheritDoc
+   */
+  get defaultSchool() {
+    if (["armor", "shield"].includes(this.subType)) return "abj";
+    return "trs";
+  }
 }

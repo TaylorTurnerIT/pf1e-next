@@ -5,7 +5,8 @@
 <div class="form-group" data-tooltip="@item.cl : {{system.cl}}">
   <label class="header">{{localize "PF1.CasterLevel"}}</label>
   <div class="form-fields">
-    <input type="number" class="select-on-click" name="system.cl" value="{{data.cl}}" placeholder="0" min="0" step="1">
+    <input type="number" class="select-on-click" name="system.cl" value="{{data.cl}}" placeholder="{{aura.cl}}" min="0" step="1">
+    {{aura.strengthLabel}}
   </div>
 </div>
 
@@ -13,14 +14,11 @@
 <div class="form-group" data-tooltip="@item.auraStrength : {{aura.strength}}">
   <label class="header">{{localize "PF1.School"}}</label>
   <div class="form-fields">
-    {{#if aura.strengthLabel}}
-    <label class="aura-strength">{{aura.strengthLabel}}</label>
-    {{/if}}
     {{#if system.aura.custom}}
     <input type="text" name="system.aura.school" value="{{data.aura.school}}" placeholder="{{localize "PF1.Aura.Single"}}">
     {{else}}
     <select name="system.aura.school">
-      {{selectOptions config.spellSchools selected=data.aura.school blank=(localize "PF1.None")}}
+      {{selectOptions config.spellSchools selected=data.aura.school blank=aura.default}}
     </select>
     {{/if}}
     <label class="checkbox">
@@ -38,18 +36,22 @@
 </div>
 
 {{!-- Identify DC --}}
-{{#if (and isGM identify.dc)}}
+{{#if (and isGM aura.strength)}}
 <div class="form-group identification">
+  <div class="aura">
+    <label>{{aura.school}} ({{aura.strengthLabel}})</label>
+  </div>
   <div class='base-dc'>
     <label>{{localize "PF1.IdentifyDC"}}</label>
     <span class='value'>{{identify.dc}}</span>
   </div>
-  {{#if system.cursed}}
   <div class='curse-dc'>
+    {{!- empty element retained for alignment -}}
+    {{#if system.cursed}}
     <label>{{localize "PF1.IdentifyCurseDC"}}</label>
     <span class='value'>{{identify.curse}}</span>
+    {{/if}}
   </div>
-  {{/if}}
 </div>
 {{/if}}
 {{/unless}}

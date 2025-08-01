@@ -606,6 +606,15 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
+   * Effective caster level of this item.
+   *
+   * @type {number}
+   */
+  get effectiveCl() {
+    return this.system.cl || 0;
+  }
+
+  /**
    * Aura strength as number from 0 to 4.
    *
    * @see {@link pf1.config.auraStrengths}
@@ -613,7 +622,7 @@ export class ItemPF extends ItemBasePF {
    * @type {number}
    */
   get auraStrength() {
-    const cl = this.system.cl || 0;
+    const cl = this.effectiveCl;
     if (cl < 1) {
       return 0;
     } else if (cl < 6) {
@@ -1969,6 +1978,7 @@ export class ItemPF extends ItemBasePF {
     // Set aura strength
     if (this.isPhysical) {
       result.item.auraStrength = this.auraStrength;
+      result.item.cl = this.effectiveCl;
 
       // Resize item
       if (this.system.resizing && result.size !== undefined) {
