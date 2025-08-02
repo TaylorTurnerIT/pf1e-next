@@ -1,55 +1,95 @@
 _id: cDnLAzXtpQ6QvtX5
 _key: '!items!cDnLAzXtpQ6QvtX5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (arc grenade)
 system:
   actions:
-    - _id: g7s3jy2fkhntvk2s
+    - _id: UCyVwr3y2jcj54bU
       activation:
-        type: standard
+        type: free
         unchained:
-          cost: 2
-          type: action
+          type: free
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Prime
+      uses:
+        autoDeductChargesCost: '0'
+        self:
+          per: single
+          value: 1
+    - _id: g7s3jy2fkhntvk2s
+      ability:
+        attack: _default
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: seeText
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+    - _id: O89pVgUJQDmV1GrY
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      alwaysUsable: true
+      area: 20-foot radius spread
       damage:
         parts:
           - formula: 5d6
             types:
               - electric
+              - areaOfEffect
+      duration:
+        units: inst
       measureTemplate:
+        color: '#ffea00'
         size: '20'
         type: circle
-      name: Use
+      name: Explosion
       save:
         dc: '15'
-        description: Save for half
+        description: Reflex half
         type: ref
+      splash: true
+      uses:
+        autoDeductChargesCost: '0'
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> -; <strong>Usage</strong>
       disposable</p><h3>Description</h3><p>A grenade is a small, cylindrical
       device that is designed to be thrown as a splash weapon or fired from a
-      grenade launcher (see page 24). Before being thrown by hand, the grenade
-      must be primed with a quick twist of a dial at one end and then armed with
-      a click of a button at the center of that dial. Priming and arming a
-      grenade is a free action; a grenade launcher primes and arms all grenades
-      it fires. The grenade detonates at the beginning of the wielder's next
-      turn, hopefully in the area targeted. When a grenade detonates, it damages
-      all targets within a 20-foot radius spread. A successful DC 15 Reflex save
-      halves any damage dealt by a grenade.</p><p>The type of damage dealt by
-      grenades varies widely and depends upon the nature of the specific
-      grenade. The different types of grenades and the damage types they deal
-      (along with any additional effects their damage deals) are listed
-      below.</p><ul><li><strong>Arc Grenade</strong>: Deals 5d6 points of
-      electricity damage.</li><li><strong>Atom Grenade</strong>: Creates a
-      20-foot-radius area of medium radiation that persists for 24
-      hours.</li><li><strong>Bang Grenade</strong>: Deals no damage but staggers
-      creatures for 1 round and deafens them for 1d4 rounds (DC 15 Fortitude
-      save negates).</li><li><strong>Bio Grenade</strong>: Infects creatures who
-      fail a DC 15 Fortitude save with bubonic plague (no
+      @UUID[Compendium.pf1.technology.Item.4dxQxCjdtYHzIAKQ]{grenade launcher}.
+      Before being thrown by hand, the grenade must be primed with a quick twist
+      of a dial at one end and then armed with a click of a button at the center
+      of that dial. Priming and arming a grenade is a free action; a grenade
+      launcher primes and arms all grenades it fires. The grenade detonates at
+      the beginning of the wielder's next turn, hopefully in the area targeted.
+      When a grenade detonates, it damages all targets within a 20-foot radius
+      spread. A successful DC 15 Reflex save halves any damage dealt by a
+      grenade.</p><p>The type of damage dealt by grenades varies widely and
+      depends upon the nature of the specific grenade. The different types of
+      grenades and the damage types they deal (along with any additional effects
+      their damage deals) are listed below.</p><ul><li><strong>Arc
+      Grenade</strong>: Deals 5d6 points of electricity
+      damage.</li><li><strong>Atom Grenade</strong>: Creates a 20-foot-radius
+      area of medium radiation that persists for 24 hours.</li><li><strong>Bang
+      Grenade</strong>: Deals no damage but staggers creatures for 1 round and
+      deafens them for 1d4 rounds (DC 15 Fortitude save
+      negates).</li><li><strong>Bio Grenade</strong>: Infects creatures who fail
+      a DC 15 Fortitude save with bubonic plague (no
       onset).</li><li><strong>Concussion Grenade</strong>: Deals 5d6 points of
       bludgeoning damage.</li><li><strong>EMP Grenade</strong>: Deals 5d6 points
       of electricity damage to robots and electronic-based gear, half damage to

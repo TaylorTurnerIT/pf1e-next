@@ -1,31 +1,66 @@
 _id: dsmVvt1k6tpvscPD
 _key: '!items!dsmVvt1k6tpvscPD'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (soft grenade)
 system:
   actions:
+    - _id: EvcXk9B1RtUXSlUC
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Prime
+      uses:
+        autoDeductChargesCost: '0'
+        self:
+          per: single
+          value: 1
+    - _id: HGg7lGWRn0X5DrD1
+      ability:
+        attack: _default
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: seeText
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
     - _id: hr4tldlnzxdn57u3
       activation:
-        type: standard
+        type: attack
         unchained:
-          cost: 2
-          type: action
+          type: attack
+      alwaysUsable: true
+      area: 20-foot radius spread
       damage:
         parts:
           - formula: 5d6
             types:
               - nonlethal
+              - areaOfEffect
+      duration:
+        units: inst
       measureTemplate:
         size: '20'
         type: circle
-      name: Use
+      name: Explosion
+      nonlethal: true
       save:
         dc: '15'
-        description: Half
+        description: Reflex half
         type: ref
+      uses:
+        autoDeductChargesCost: '0'
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -38,7 +73,7 @@ system:
       grenade is a free action; a grenade launcher primes and arms all grenades
       it fires. The grenade detonates at the beginning of the wielder's next
       turn, hopefully in the area targeted. When a grenade detonates, it damages
-      all targets within a 20-footradius spread. A successful DC 15 Reflex save
+      all targets within a 20-foot radius spread. A successful DC 15 Reflex save
       halves any damage dealt by a grenade.</p><p>The type of damage dealt by
       grenades varies widely and depends upon the nature of the specific
       grenade. The different types of grenades and the damage types they deal

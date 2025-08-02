@@ -1,34 +1,71 @@
 _id: u2dAeNDG2x6KDuqe
 _key: '!items!u2dAeNDG2x6KDuqe'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (gas grenade)
 system:
   actions:
+    - _id: nWlpjbgnHlL4zJkK
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Prime
+      uses:
+        autoDeductChargesCost: '0'
+        self:
+          per: single
+          value: 1
+    - _id: OzKBV68DJ0ddVhWb
+      ability:
+        attack: _default
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: seeText
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
     - _id: uvda3qqc1hfmgpsh
       activation:
-        type: standard
+        type: nonaction
         unchained:
-          cost: 2
-          type: action
+          type: nonaction
+      alwaysUsable: true
+      area: 20-foot radius spread
+      duration:
+        units: round
+        value: '5'
       measureTemplate:
+        color: '#adadad'
         size: '20'
         type: circle
-      name: Use
+      name: Explosion
       notes:
         effect:
           - >-
-            All creatures in this area of effect must succeed at a DC 14
-            Fortitude save or become nauseated. This condition lasts as long as
-            the creature is in the cloud and for 1d4+1 rounds after it leaves.
-            The gas created lingers in the area for 5 rounds, and any creature
-            that succeeds at its initial save but remains in the cloud must
-            continue to save each round on its turn.
+            Creatures that fail their save become @Condition[nauseated]. This
+            condition lasts as long as the creature is in the cloud and for
+            1d4+1 rounds after it leaves.
+          - >-
+            Any creature that succeeds at its initial save but remains in the
+            cloud must continue to save each round on its turn.
       save:
         dc: '14'
+        description: Fortitude negates
         type: fort
+      splash: true
+      uses:
+        autoDeductChargesCost: '0'
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
