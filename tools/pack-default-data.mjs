@@ -42,6 +42,7 @@ export function getActionDefaultData() {
         maxFormula: "",
         per: "",
       },
+      spellPointCost: "",
     },
     measureTemplate: {
       type: "",
