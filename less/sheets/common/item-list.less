@@ -153,22 +153,26 @@
         cursor: initial;
       }
 
-      .item-image {
-        height: 24px;
-        flex: 0 0 24px;
-        background-size: 24px;
-        background: no-repeat center;
-        background-size: contain;
-
-        &:hover:not(.no-hover) {
-          background-image: var(--icon-info) !important;
-          background-size: contain;
-        }
-      }
-
       h4 {
         margin: 0;
         border: unset;
+      }
+    }
+
+    .item-image {
+      height: 24px;
+      flex: 0 0 24px;
+      background-size: 24px;
+      background: no-repeat center;
+      background-size: contain;
+
+      &:hover:not(.no-hover) {
+        background-image: var(--icon-info) !important;
+        background-size: contain;
+      }
+
+      + .item-name {
+        margin-left: 0.3rem;
       }
     }
 

@@ -385,8 +385,8 @@
 
     {{#each items}}
     <li class="item flexrow{{#unless valid}} invalid{{/unless}} {{#if document.canUse}}prepared{{else}}unprepared{{/if}}{{#if domain}} domain{{/if}}" data-item-id="{{id}}">
-      <div class="item-name rollable">
-        <div class="item-image" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+      <div class="item-image rollable" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+      <div class="item-name">
         <h4>{{name}}</h4>
       </div>
 
