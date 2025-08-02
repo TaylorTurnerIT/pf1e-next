@@ -848,6 +848,7 @@ export class ActionUse {
     // Add CMB notes
     if (this.action.isCombatManeuver) {
       notes.push(...((await actor?.getContextNotesParsed("cmb", { rollData })) ?? []));
+      notes.push(...((await actor?.getContextNotesParsed(`cmb.${this.action.maneuverType}`, { rollData })) ?? []));
     }
 
     if (isAttack) {
