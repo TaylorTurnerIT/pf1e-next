@@ -298,7 +298,7 @@
       {{/if}}
 
       {{!-- Prepared Spells --}}
-      {{#unless usesSpellpoints}}
+      {{#if standardSlots}}
       {{#if isPreparedSpell}}
       <h3 class="form-header">{{localize "PF1.Preparation"}}</h3>
 
@@ -323,27 +323,22 @@
         </label>
       </div>
       {{/if}}
-      {{/unless}}
+      {{/if}}
 
       {{#unless isAtWill}}
+      {{#if standardSlots}}
+      <div class="form-group charge-cost" data-tooltip="PF1.ChargeCostActionFormulaHint">
+        <label>{{localize "PF1.CastsPerDayUsedFormula"}}</label>
+        <div class="form-fields">
+          <input type="text" class="formula roll" name="system.uses.autoDeductChargesCost" value="{{system.uses.autoDeductChargesCost}}" placeholder="{{defaultChargeFormula}}">
+        </div>
+      </div>
+      {{/if}}
       {{#if usesSpellpoints}}
       <div class="form-group spellpoint-cost" data-tooltip="PF1.ChargeCostItemFormulaHint">
         <label>{{localize "PF1.SpellPointsCost"}}</label>
         <div class="form-fields">
           <input type="text" class="formula roll" name="system.spellPoints.cost" value="{{system.spellPoints.cost}}" placeholder="{{defaultChargeFormula}}">
-        </div>
-      </div>
-      {{else}}
-      <div class="form-group charge-cost" data-tooltip="PF1.ChargeCostActionFormulaHint">
-        <label>
-          {{#if isSpell}}
-          {{localize "PF1.CastsPerDayUsedFormula"}}
-          {{else}}
-          {{localize "PF1.ChargeCostFormula"}}
-          {{/if}}
-        </label>
-        <div class="form-fields">
-          <input type="text" class="formula roll" name="system.uses.autoDeductChargesCost" value="{{system.uses.autoDeductChargesCost}}" placeholder="{{defaultChargeFormula}}">
         </div>
       </div>
       {{/if}}
@@ -368,14 +363,14 @@
       </div>
 
       {{!-- Spell Slot Cost --}}
-      {{#unless usesSpellpoints}}
+      {{#if standardSlots}}
       <div class="form-group">
         <label>{{localize "PF1.SpellSlotCost"}}</label>
         <div class="form-fields">
           <input type="text" name="system.slotCost" value="{{system.slotCost}}" placeholder="1" data-dtype="Number">
         </div>
       </div>
-      {{/unless}}
+      {{/if}}
 
       {{#if hasDamage}}
       {{!-- Alignment Types --}}

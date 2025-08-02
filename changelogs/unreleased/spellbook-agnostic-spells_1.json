@@ -1,0 +1,5 @@
+{
+  "message": "Spells edited outside of actors now display spell point cost formula, allowing spellbook agnostic configuration.",
+  "type": "Changelog",
+  "issue": ""
+}

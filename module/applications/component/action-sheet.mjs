@@ -134,7 +134,15 @@ export class ItemActionSheet extends FormApplication {
     context.itemName = item.name;
     context.itemEnh = item.system.enh || 0;
     context.isSpell = item.type === "spell";
-    context.usesSpellPoints = item.spellbook?.spellPoints.useSystem;
+    if (context.isSpell) {
+      context.usesSpellPoints = item.spellbook?.spellPoints.useSystem;
+      context.standardSlots = !context.usesSpellPoints;
+      if (!this.actor) {
+        // Pretend this uses everything when not on an actor
+        context.usesSpellPoints = true;
+        context.standardSlots = true;
+      }
+    }
     context.defaultChargeFormula = item.getDefaultChargeFormula();
     context.owned = actor != null;
     context.parentOwned = actor != null;

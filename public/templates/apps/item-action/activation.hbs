@@ -141,6 +141,7 @@
 {{!-- Uses and charges --}}
 <h3 class="form-header">{{localize "PF1.LimitedUses.Label"}}</h3>
 <h4 class="form-header">{{localize "PF1.Item"}}</h4>
+{{#if actor}}
 <div class="form-group">
   <label>
     {{#if usesSpellPoints}}
@@ -165,6 +166,37 @@
     {{/unless}}
   </div>
 </div>
+{{else if isSpell}}
+{{#if standardSlots}}
+<div class="form-group">
+  <label>{{localize "PF1.CastsPerDayUsedFormula"}}</label>
+  <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
+    <input class="formula roll" type="text" name="uses.autoDeductChargesCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.autoDeductChargesCost}}">
+  </div>
+</div>
+{{/if}}
+{{#if usesSpellPoints}}
+<div class="form-group">
+  <label>{{localize "PF1.SpellPointsCost"}}</label>
+  <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
+    <input class="formula roll" type="text" name="uses.spellPointCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.spellPointCost}}">
+  </div>
+</div>
+{{/if}}
+{{else}}
+<div class="form-group">
+  <label>{{localize "PF1.ChargeCost"}}</label>
+
+  <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
+    <input class="formula roll" type="text" name="uses.autoDeductChargesCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.autoDeductChargesCost}}">
+
+    <label class="checkbox per-attack">
+      <input type="checkbox" name="uses.perAttack" {{checked data.uses.perAttack}}>
+      {{localize "PF1.PerAttack"}}
+    </label>
+  </div>
+</div>
+{{/if}}
 
 <h4 class="form-header">{{localize "PF1.Action"}}</h4>
 <div class="uses-per">

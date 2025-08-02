@@ -651,6 +651,12 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
       context.isPreparedSpell = !context.isSpontaneousLike;
       context.usesSpellpoints = spellbook != null ? (spellbook.spellPoints?.useSystem ?? false) : false;
+      context.standardSlots = !context.usesSpellpoints;
+      if (!this.item.actor) {
+        // Pretend this uses everything when not on an actor
+        context.usesSpellpoints = true;
+        context.standardSlots = true;
+      }
       context.isAtWill = system.atWill;
       context.spellbooks = actorData?.attributes.spells.spellbooks ?? {};
       context.spellbookChoices = Object.fromEntries(
