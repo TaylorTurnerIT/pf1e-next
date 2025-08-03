@@ -256,8 +256,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Identification information
     context.identify ??= {};
     context.identify.dc = 0;
-    const auraStrength = rollData.item.auraStrength;
 
+    // Aura
+    const auraStrength = rollData.item.auraStrength;
     if (auraStrength) {
       const defaultSchool = item.defaultSchool;
       const school = system.aura.school || defaultSchool;
@@ -266,7 +267,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         cl: rollData.item.cl,
         strength: auraStrength,
         strengthLabel: pf1.config.auraStrengths[auraStrength],
-        school: pf1.config.spellSchools[school] || school || game.i18n.localize("PF1.Unknown"),
+        school,
+        schoolLabel: pf1.config.spellSchools[school] || school || game.i18n.localize("PF1.Unknown"),
         default: defaultSchool
           ? game.i18n.format("PF1.DefaultRef", { value: pf1.config.spellSchools[defaultSchool] })
           : game.i18n.localize("PF1.None"),
@@ -275,7 +277,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.identify.dc = 15 + rollData.item.cl;
       context.identify.curse = context.identify.dc + 10;
     } else {
-      context.aura = { cl: 0 };
+      context.aura = {
+        cl: 0,
+        default: game.i18n.localize("PF1.None"), // BUG: Might be not none with CL increased, but none is correct until then
+      };
     }
 
     // Add spellcasting configuration
