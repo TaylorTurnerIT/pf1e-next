@@ -1,13 +1,15 @@
 _id: lNyMFFQaOxxTOW7M
 _key: '!items!lNyMFFQaOxxTOW7M'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/greater-trip.jpg
 name: Greater Trip
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] on Trip
+  changes:
+    - _id: 0UCyFgJx
+      formula: '2'
+      target: cmb.trip
+      type: untyped
   description:
     value: >-
       <p><em>You can make free attacks on foes that you knock

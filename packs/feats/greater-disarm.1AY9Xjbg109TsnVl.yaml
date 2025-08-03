@@ -1,13 +1,15 @@
 _id: 1AY9Xjbg109TsnVl
 _key: '!items!1AY9Xjbg109TsnVl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/greater-disarm.jpg
 name: Greater Disarm
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] on Disarm
+  changes:
+    - _id: V37bxxo2
+      formula: '2'
+      target: cmb.disarm
+      type: untyped
   description:
     value: >-
       <p><em>You can knock weapons far from an enemy's

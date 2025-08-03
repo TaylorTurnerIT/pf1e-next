@@ -1,13 +1,15 @@
 _id: tkWfEP1fD7CZt8Kw
 _key: '!items!tkWfEP1fD7CZt8Kw'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/greater-overrun.jpg
 name: Greater Overrun
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] to overrun
+  changes:
+    - _id: bNrOJdms
+      formula: '2'
+      target: cmb.overrun
+      type: untyped
   description:
     value: >-
       <p><em>Enemies must dive to avoid your dangerous

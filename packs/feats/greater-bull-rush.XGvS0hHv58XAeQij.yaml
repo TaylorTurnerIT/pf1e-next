@@ -1,13 +1,15 @@
 _id: XGvS0hHv58XAeQij
 _key: '!items!XGvS0hHv58XAeQij'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/greater-bull-rush.jpg
 name: Greater Bull Rush
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] on Bull Rush
+  changes:
+    - _id: gCtN2mXh
+      formula: '2'
+      target: cmb.bullRush
+      type: untyped
   description:
     value: >-
       <p><em>Your bull rush attacks throw enemies off

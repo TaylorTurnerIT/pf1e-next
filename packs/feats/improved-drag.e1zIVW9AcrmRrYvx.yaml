@@ -1,15 +1,20 @@
 _id: e1zIVW9AcrmRrYvx
 _key: '!items!e1zIVW9AcrmRrYvx'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/equipment/hand/gauntlet-tooled-leather-brown.webp
 name: Improved Drag
 system:
+  changes:
+    - _id: f9kvnPVE
+      formula: '2'
+      target: cmb.drag
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO to drag someone
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. drag
+      text: +[[2]] vs Drag
   description:
     value: >-
       <p><em>You are skilled at dragging foes around the

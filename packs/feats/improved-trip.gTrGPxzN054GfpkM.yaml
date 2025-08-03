@@ -1,15 +1,20 @@
 _id: gTrGPxzN054GfpkM
 _key: '!items!gTrGPxzN054GfpkM'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/improved-trip.jpg
 name: Improved Trip
 system:
+  changes:
+    - _id: LAKqR1jn
+      formula: '2'
+      target: cmb.trip
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO on Trip.
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. Trip
+      text: +[[2]] vs Trip
   description:
     value: >-
       <p><em>You are skilled at sending your opponents to the

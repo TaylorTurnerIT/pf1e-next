@@ -1,13 +1,15 @@
 _id: wJNggbGTZBx7BW9W
 _key: '!items!wJNggbGTZBx7BW9W'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/greater-sunder.jpg
 name: Greater Sunder
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] to Sunder
+  changes:
+    - _id: zd4yfDI5
+      formula: '2'
+      target: cmb.sunder
+      type: untyped
   description:
     value: >-
       <p><em>Your devastating strikes cleave through weapons and armor and into

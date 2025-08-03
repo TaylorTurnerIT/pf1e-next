@@ -1,13 +1,18 @@
 _id: dn2KgHFQRbuoNRx0
 _key: '!items!dn2KgHFQRbuoNRx0'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/improved-bull-rush.jpg
 name: Improved Bull Rush
 system:
+  changes:
+    - _id: QdHxEZIw
+      formula: '2'
+      target: cmb.bullRush
+      type: untyped
   contextNotes:
-    - target: cmb
-      text: +[[2]] and no AoO on Bull Rush.
+    - target: cmb.bullRush
+      text: No AoO
     - target: cmd
       text: +[[2]] vs Bull Rush
   description:

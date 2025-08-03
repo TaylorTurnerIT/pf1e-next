@@ -1,15 +1,20 @@
 _id: ZmQkRk93nbHxsQSt
 _key: '!items!ZmQkRk93nbHxsQSt'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/improved-grapple.jpg
 name: Improved Grapple
 system:
+  changes:
+    - _id: y5I8wGUH
+      formula: '2'
+      target: cmb.grapple
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO to Grapple someone
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. Grapple
+      text: +[[2]] vs Grapple
   description:
     value: >-
       <p><em>You are skilled at grappling

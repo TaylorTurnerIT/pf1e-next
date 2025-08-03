@@ -1,15 +1,20 @@
 _id: LUOETW7Fm0oPKKWj
 _key: '!items!LUOETW7Fm0oPKKWj'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/skills/wounds/injury-eyes-blood-red-pink.webp
 name: Improved Dirty Trick
 system:
+  changes:
+    - _id: jUDoqKFm
+      formula: '2'
+      target: cmb.dirtyTrick
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO to attempt a dirty trick
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. dirty tricks on you
+      text: +[[2]] vs Dirty Trick
   description:
     value: >-
       <p><em>You are skilled at pulling dirty tricks on your

@@ -1,13 +1,15 @@
 _id: hc7CRKHvhmKRzNKb
 _key: '!items!hc7CRKHvhmKRzNKb'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/greater-grapple.jpg
 name: Greater Grapple
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] on Grapple
+  changes:
+    - _id: uDUzKzmn
+      formula: '2'
+      target: cmb.grapple
+      type: untyped
   description:
     value: >-
       <p><em>Maintaining a grapple is second nature to

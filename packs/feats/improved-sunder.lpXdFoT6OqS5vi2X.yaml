@@ -1,15 +1,20 @@
 _id: lpXdFoT6OqS5vi2X
 _key: '!items!lpXdFoT6OqS5vi2X'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/improved-sunder.jpg
 name: Improved Sunder
 system:
+  changes:
+    - _id: 0ThE05OI
+      formula: '2'
+      target: cmb.sunder
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO to Sunder
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. Sunder
+      text: +[[2]] vs Sunder
   description:
     value: >-
       <p><em>You are skilled at damaging your foes' weapons and

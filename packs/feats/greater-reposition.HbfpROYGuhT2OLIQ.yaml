@@ -1,13 +1,15 @@
 _id: HbfpROYGuhT2OLIQ
 _key: '!items!HbfpROYGuhT2OLIQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/magic/time/arrows-circling-green.webp
 name: Greater Reposition
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] to Reposition someone
+  changes:
+    - _id: VY5J2uFp
+      formula: '2'
+      target: cmb.reposition
+      type: untyped
   description:
     value: >-
       <p><em>When you reposition foes, they are left vulnerable to the attacks

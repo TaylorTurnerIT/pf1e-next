@@ -1,13 +1,15 @@
 _id: mY29nl8eCF5GjchB
 _key: '!items!mY29nl8eCF5GjchB'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/skills/wounds/injury-eyes-blood-red.webp
 name: Greater Dirty Trick
 system:
-  contextNotes:
-    - target: cmb
-      text: +[[2]] to attempt a dirty trick
+  changes:
+    - _id: 0xIvS3Ym
+      formula: '2'
+      target: cmb.dirtyTrick
+      type: untyped
   description:
     value: >-
       <p><em>When you pull a dirty trick, your foe is truly

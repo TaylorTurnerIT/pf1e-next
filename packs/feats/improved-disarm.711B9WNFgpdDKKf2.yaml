@@ -1,15 +1,20 @@
 _id: 711B9WNFgpdDKKf2
 _key: '!items!711B9WNFgpdDKKf2'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/improved-disarm.png
 name: Improved Disarm
 system:
+  changes:
+    - _id: YSvEXzxN
+      formula: '2'
+      target: cmb.disarm
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO to Disarm foe.
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. Disarm
+      text: +[[2]] vs Disarm
   description:
     value: >-
       <p><em>You are skilled at knocking weapons from a foe's

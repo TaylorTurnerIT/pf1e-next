@@ -1,15 +1,20 @@
 _id: go4xOiSUP8R1QJ5N
 _key: '!items!go4xOiSUP8R1QJ5N'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/improved-overrrun.jpg
 name: Improved Overrun
 system:
+  changes:
+    - _id: cUjBkAac
+      formula: '2'
+      target: cmb.overrun
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO to overrun
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. overrun
+      text: +[[2]] vs Overrun
   description:
     value: >-
       <p><em>You are skilled at running down your

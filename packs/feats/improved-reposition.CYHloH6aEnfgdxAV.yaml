@@ -1,15 +1,20 @@
 _id: CYHloH6aEnfgdxAV
 _key: '!items!CYHloH6aEnfgdxAV'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: icons/magic/time/arrows-circling-pink.webp
 name: Improved Reposition
 system:
+  changes:
+    - _id: IFRp74gT
+      formula: '2'
+      target: cmb.reposition
+      type: untyped
   contextNotes:
     - target: cmb
-      text: +[[2]] and no AoO when repositioning someone
+      text: No AoO
     - target: cmd
-      text: +[[2]] vs. reposition
+      text: +[[2]] vs Reposition
   description:
     value: >-
       <p><em>You have learned how to force your enemies to move around the
