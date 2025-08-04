@@ -16,7 +16,7 @@
   <tbody>
   {{#each items}}
     <tr class="item" data-item-id="{{id}}">
-      <td class="nocenter"{{#if unidentifiedName}} data-tooltip="{{unidentifiedName}}"{{/if}} data-tooltip-direction="UP">
+      <td class="nocenter"{{#if unidentifiedName}} data-tooltip aria-label="{{unidentifiedName}}"{{/if}} data-tooltip-direction="UP">
         <div class="item-name">
           <img src="{{img}}" class="image" width="24" height="24">
           <span class="name">{{name}}</span>

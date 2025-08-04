@@ -88,7 +88,7 @@
         </div>
 
         {{#if @root.changePriority}}
-        <div class="priority" data-tooltip="{{localize "PF1.Priority"}}: {{numberFormat priority sign=true}}">
+        <div class="priority" data-tooltip aria-label="{{localize "PF1.Priority"}}: {{numberFormat priority sign=true}}">
           <label>{{localize "PF1.Priority"}}</label>
           <span>
             {{#if (gt priority 0)}}

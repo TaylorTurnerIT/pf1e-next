@@ -2,7 +2,7 @@
 
   {{!-- Item Sheet Header --}}
   <header class="sheet-header flexrow">
-    <img class="profile" src="{{item.img}}" data-tooltip="{{item.name}}" data-edit="img">
+    <img class="profile" src="{{item.img}}" data-edit="img">
 
     <div class="header-details flexrow">
       <h1 class="item-name">
@@ -13,7 +13,7 @@
       {{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
 
       <ul class="summary">
-        <li data-tooltip="@item.level : {{#if system.level}}{{system.level}}{{else}}0{{/if}}">
+        <li data-tooltip-text="@item.level : {{#if system.level}}{{system.level}}{{else}}0{{/if}}">
           <label>
             {{localize "PF1.Level"}}:
             <input class="value level blended" type="text" name="system.level" data-dtype="Number" value="{{system.level}}" placeholder="0">

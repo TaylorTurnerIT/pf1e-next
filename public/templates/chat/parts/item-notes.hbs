@@ -3,7 +3,7 @@
 	<label>{{header}}</label>
 	<div class="flexrow tag-list">
 		{{#each notes}}
-    <span class="tag"{{#if source}} data-tooltip="{{localize "PF1.SourceNote" source=source}}"{{/if}}>{{{text}}}</span>
+    <span class="tag"{{#if source}} data-tooltip aria-label="{{localize "PF1.SourceNote" source=source}}"{{/if}}>{{{text}}}</span>
 		{{/each}}
 	</div>
 </div>

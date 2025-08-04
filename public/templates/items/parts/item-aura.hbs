@@ -2,7 +2,7 @@
 <h3 class="form-header">{{localize "PF1.Aura.Single"}}</h3>
 
 {{!-- Caster Level --}}
-<div class="form-group" data-tooltip="@item.cl : {{system.cl}}">
+<div class="form-group" data-tooltip-text="@item.cl : {{system.cl}}">
   <label class="header">{{localize "PF1.CasterLevel"}}</label>
   <div class="form-fields">
     <input type="number" class="select-on-click" name="system.cl" value="{{data.cl}}" placeholder="{{aura.cl}}" min="0" step="1">
@@ -11,7 +11,7 @@
 </div>
 
 {{!-- Aura --}}
-<div class="form-group" data-tooltip="@item.auraStrength : {{aura.strength}}">
+<div class="form-group" data-tooltip-text="@item.auraStrength : {{aura.strength}}">
   <label class="header">{{localize "PF1.School"}}</label>
   <div class="form-fields">
     {{#if system.aura.custom}}

@@ -41,7 +41,7 @@
         </thead>
         <tbody>
           {{#each flags.dictionary}}
-          <tr data-tooltip="@dFlags.{{@root.system.tag}}.{{@key}}">
+          <tr data-tooltip-text="@dFlags.{{@root.system.tag}}.{{@key}}">
             <td>{{@key}}</td>
             <td>{{this}}</td>
           </tr>
@@ -71,7 +71,7 @@
       <li class="item-list-header flexrow">
         <div class="item-name">
           {{#if tooltip}}
-          <i class="fa-solid fa-info fa-fw item-info" data-tooltip="{{tooltip}}"></i>
+          <i class="fa-solid fa-info fa-fw item-info" data-tooltip aria-label="{{tooltip}}"></i>
           {{/if}}
           <h3>{{name}}</h3>
         </div>

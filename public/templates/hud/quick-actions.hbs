@@ -3,7 +3,7 @@
     {{#each actions}}
     <div data-item-id="{{id}}" data-item-type="{{type}}"
       class="control-icon token-quick-action type-{{type}}"
-      data-tooltip="{{name}}">
+      data-tooltip aria-label="{{name}}">
       <img src="{{img}}" width="36" height="36" inert>
       {{#if isCharged}}
         <charges inert>

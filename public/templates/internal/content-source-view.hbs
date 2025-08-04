@@ -3,7 +3,7 @@
   {{#with @root.bookSources.main~}}
     {{#if title~}}
     data-tooltip-class="pf1 source"
-    data-tooltip="
+    data-tooltip-html="
     <p>{{~#if id}}{{localize "PF1.ContentSource.Info.ID"}}: {{id}}<br>{{/if~}}
     {{~#if edition}}{{localize "PF1.ContentSource.Info.Edition"}}: {{edition}}<br>{{/if~}}
     {{~#if errata}}{{localize "PF1.ContentSource.Info.Errata"}}: {{errata}}<br>{{else if date}}{{localize "PF1.ContentSource.Info.Release"}}: {{date}}<br>{{/if~}}

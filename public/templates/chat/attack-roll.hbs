@@ -53,7 +53,7 @@
 
             {{#if atk.attack.isStatic}}
               {{! Take X }}
-              <i class="fa-solid fa-dice-d20" data-tooltip="{{localize "PF1.TakeX" number=atk.attack.natural}}" aria-label="{{localize "PF1.TakeX" number=atk.natural}}"></i>
+              <i class="fa-solid fa-dice-d20" data-tooltip aria-label="{{localize "PF1.TakeX" number=atk.attack.natural}}"></i>
             {{else if atk.attack.isAbnormal}}
               {{! Something Weird }}
               <i class="fa-solid fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
@@ -61,7 +61,7 @@
               {{! Other Resolvers }}
               {{#with atk.rollMethod}}
                 {{#if (and icon interactive)}}
-                <span class="method" data-tooltip="{{label}}" aria-label="{{localize label}}">
+                <span class="method" data-tooltip aria-label="{{localize label}}">
                   {{{icon}}}
                 </span>
                 {{/if}}
@@ -156,7 +156,7 @@
 
   {{!-- Ammo --}}
   {{#if atk.ammo}}
-    <div class="ammo group-container" data-ammo-id="{{atk.ammo.id}}" data-ammo-quantity="{{atk.ammo.quantity}}" data-tooltip="{{localize "PF1.AmmoRemaining" quantity=atk.ammo.remaining}}">
+    <div class="ammo group-container" data-ammo-id="{{atk.ammo.id}}" data-ammo-quantity="{{atk.ammo.quantity}}" data-tooltip aria-label="{{localize "PF1.AmmoRemaining" quantity=atk.ammo.remaining}}">
       <label class="group-title">{{localize "PF1.Subtypes.Item.loot.ammo.Single"}}</label>
       <img src="{{atk.ammo.img}}">
       {{#if (gt atk.ammo.quantity 1)}}

@@ -249,7 +249,7 @@
 
     <ol class="quick-actions">
       {{#each quickActions}}
-      <li class="item" data-item-id="{{id}}" data-type="{{type}}" data-tooltip="{{name}}">
+      <li class="item" data-item-id="{{id}}" data-type="{{type}}" data-tooltip aria-label="{{name}}">
         <img src="{{img}}">
 
         {{#if isCharged}}

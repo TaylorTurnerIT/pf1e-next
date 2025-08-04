@@ -13,7 +13,7 @@
       {{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
 
       <ul class="summary">
-        <li data-tooltip="@classes.{{system.tag}}.level : {{system.level}}<br>@item.level : {{system.level}}{{#unless isMythicPath}}<br>@classes.{{system.tag}}.hitDice : {{system.hitDice}}{{/unless}}">
+        <li data-tooltip-html="@classes.{{system.tag}}.level : {{system.level}}<br>@item.level : {{system.level}}{{#unless isMythicPath}}<br>@classes.{{system.tag}}.hitDice : {{system.hitDice}}{{/unless}}">
           <label>
             {{#if isMythicPath}}{{localize "PF1.Tier"}}{{else}}{{localize "PF1.Level"}}{{/if}}:
             <input type="text" class="value blended level" name="system.level" value="{{system.level}}" placeholder="0" data-dtype="Number">
@@ -100,7 +100,7 @@
       </div>
 
       {{!-- HD --}}
-      <div class="form-group" data-tooltip="@classes.{{system.tag}}.hd : {{system.hd}}">
+      <div class="form-group" data-tooltip-text="@classes.{{system.tag}}.hd : {{system.hd}}">
         <label>{{#if isMythicPath}}{{localize "PF1.HealthPerTier"}}{{else}}{{localize "PF1.HitDie"}}{{/if}}</label>
         <div class="form-fields">
           {{#if isMythicPath}}
@@ -134,7 +134,7 @@
       {{/unless}}
 
       {{!-- BAB --}}
-      <div class="form-group" data-tooltip="@classes.{{system.tag}}.babBase : {{numberFormatAlt system.babBase fraction=true}}">
+      <div class="form-group" data-tooltip-text="@classes.{{system.tag}}.babBase : {{numberFormatAlt system.babBase fraction=true}}">
         <label>{{localize "PF1.BABAbbr"}}</label>
         <div class="form-fields">
           <select name="system.bab">
@@ -181,7 +181,7 @@
 
       {{!-- Saving Throws --}}
       {{#each system.savingThrows}}
-      <div class="form-group"  data-tooltip="@classes.{{@root.system.tag}}.savingThrows.{{@key}} : {{numberFormatAlt base fraction=true}}">
+      <div class="form-group"  data-tooltip-text="@classes.{{@root.system.tag}}.savingThrows.{{@key}} : {{numberFormatAlt base fraction=true}}">
         <label>{{label}}</label>
         <select name="system.savingThrows.{{@key}}.value">
           {{selectOptions @root.config.classSavingThrows selected=value blank=(localize "PF1.None")}}
@@ -279,7 +279,7 @@
 
       {{!-- Favoured Class Bonuses --}}
       {{#each system.fc}}
-      <div class="form-group" data-tooltip="@classes.{{@root.system.tag}}.fc.{{@key}} : {{value}}">
+      <div class="form-group" data-tooltip-text="@classes.{{@root.system.tag}}.fc.{{@key}} : {{value}}">
         <label>{{label}}</label>
         <input type="number" name="system.fc.{{@key}}.value" value="{{value}}" min="0" step="1" placeholder="0">
       </div>

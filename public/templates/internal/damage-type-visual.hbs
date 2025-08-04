@@ -2,7 +2,7 @@
 {{#if damage.types.size}}
   {{! Standard Damage }}
   {{#each damage.standard}}
-  <span class="damage-type" data-tooltip="{{name}}">
+  <span class="damage-type" data-tooltip-text="{{name}}">
     {{#if icon}}
     <i class="{{icon}} icon-pf" style="color: {{color}}"></i>
     {{else}}

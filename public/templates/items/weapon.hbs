@@ -1,7 +1,7 @@
-<form class="{{ cssClass }} flexcol" autocomplete="off" data-tooltip-class="pf1">
+<form class="{{cssClass}} flexcol" autocomplete="off" data-tooltip-class="pf1">
   {{!-- Item Sheet Header --}}
   <header class="sheet-header flexrow">
-    <img class="profile" src="{{ item.img }}" data-tooltip="{{ item.name }}" data-edit="img">
+    <img class="profile" src="{{item.img}}" data-edit="img">
 
     <div class="header-details flexrow">
       {{> "systems/pf1/templates/items/parts/item-name.hbs"}}
@@ -129,7 +129,7 @@
 
       {{#unless showUnidentifiedData}}
       {{!-- Enhancement Bonus --}}
-      <div class="form-group" data-tooltip="@item.enh : {{system.enh}}">
+      <div class="form-group" data-tooltip-text="@item.enh : {{system.enh}}">
         <label>{{localize "PF1.EnhancementBonus"}}</label>
         <div class="form-fields">
           <input type="number" name="system.enh" value="{{system.enh}}" placeholder="0" min="0" step="1">

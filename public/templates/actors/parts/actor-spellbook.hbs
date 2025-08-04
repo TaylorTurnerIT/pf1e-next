@@ -396,7 +396,7 @@
         {{!-- Domain Marker --}}
         <div class="domain-slots">
           {{#if domain}}
-          <i class="fa-solid fa-hand-sparkles spell-icon domain" data-tooltip="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
+          <i class="fa-solid fa-hand-sparkles spell-icon domain" data-tooltip aria-label="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
           {{/if}}
         </div>
 
@@ -424,7 +424,7 @@
         {{#if ../valid}}
         <div class="item-action">
           <a class="item-control item-action action roll"
-            data-tooltip="{{localize "PF1.UseSpell"}}
+            data-tooltip-html="{{localize "PF1.UseSpell"}}
               {{#if labels.range}}<br>{{labels.range}}{{/if}}
               {{#if labels.save}}<br>{{labels.save}}{{/if}}">
             <i class="fa-solid fa-dice-d20" inert></i>

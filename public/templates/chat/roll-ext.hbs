@@ -8,7 +8,7 @@
   {{flavor}}
 
   {{#if isAbnormal}}
-  <i class="fa-solid fa-dice-d20 abnormal {{#if isStatic}}take-x{{/if}}" data-tooltip="{{abnormalTooltip}}"></i>
+  <i class="fa-solid fa-dice-d20 abnormal {{#if isStatic}}take-x{{/if}}" data-tooltip-html="{{abnormalTooltip}}"></i>
   {{else if method.icon}}
   {{{method.icon}}}
   {{/if}}

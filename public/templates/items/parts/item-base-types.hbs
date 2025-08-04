@@ -1,11 +1,14 @@
 <div class="form-group base-types">
-	<label>{{localize "PF1.BaseTypes.Label"}} <a class="fa-solid fa-info-circle" data-tooltip="{{localize "PF1.BaseTypes.Description"}}"></a></label>
+	<label>
+    {{localize "PF1.BaseTypes.Label"}}
+    <i class="fa-solid fa-info-circle" data-tooltip-text="{{localize "PF1.BaseTypes.Description"}}"></i>
+  </label>
   <div class="form-fields">
 	  <ul class="tag-list">
 		  {{#each system.baseTypes}}
 		  <li class="tag">{{this}}</li>
 		  {{/each}}
 	  </ul>
-    <a class="entry-selector" data-for="system.baseTypes" data-fields="{{localize "PF1.BaseTypes.Label"}}" data-dtypes="String" data-flat="true"><i class="fa-solid fa-edit" inert></i></a>
+    <a class="entry-selector" data-for="system.baseTypes" data-fields="{{localize "PF1.BaseTypes.Label"}}" data-dtypes="String" data-flat="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </div>

@@ -13,24 +13,24 @@
       <div class="flexcol">
         <ul class="summary options">
           {{! Vehicle Type }}
-          <li data-tooltip="{{localize "PF1.Type"}}">
+          <li class="vehicle-type">
             <label for="vehicle-type-{{appId}}">{{localize "PF1.Type"}}</label>
             <select id="vehicle-type-{{appId}}" name="system.traits.type">
               {{selectOptions config.vehicles.type selected=system.traits.type}}
             </select>
           </li>
           {{! Vehicle Size }}
-          <li data-tooltip="{{localize "PF1.Size"}}">
+          <li class="vehicle-size">
             <label for="size-{{appId}}">{{localize "PF1.Size"}}</label>
             <select id="size-{{appId}}" name="system.traits.size">
               {{selectOptions @root.vehicleSizes selected=system.traits.size.base}}
             </select>
           </li>
           {{! Space }}
-          <li data-tooltip="{{localize "PF1.Vehicles.OccupiedSpace"}}: {{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}">
+          <li class="vehicle-space">
               <label for="squares-{{appId}}">{{localize "PF1.Vehicles.Squares"}}</label>
               <input id="squares-{{appId}}" name="system.squares" type="number" value="{{system.squares}}" placeholder="{{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}"
-              data-tooltip="{{localize "PF1.Vehicles.Squares"}}" min="1" step="1">
+              data-tooltip="PF1.Vehicles.Squares" min="1" step="1">
             </span>
           </li>
         </ul>
@@ -204,7 +204,7 @@
                 <a class="delete" data-delete="actor" data-actor-id="{{driver.uuid}}"><i class="fa-solid fa-trash" inert></i></a>
               </div>
             {{else}}
-              <button class="select-driver" type="button" data-tooltip="{{localize "PF1.Vehicles.SelectDriver"}}">{{localize "PF1.Vehicles.SelectDriver"}}</button>
+              <button class="select-driver" type="button">{{localize "PF1.Vehicles.SelectDriver"}}</button>
             {{/if}}
           </div>
           <div class="flexcol driver-skill">
