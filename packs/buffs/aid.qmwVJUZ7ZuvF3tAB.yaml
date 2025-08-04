@@ -20,7 +20,7 @@ system:
       effects as per @UUID[Compendium.pf1.spells.Item.ibk7jrc5rwubpia6]
       spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 1

@@ -35,7 +35,7 @@ system:
       size.</p><p>See @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e] for more
       details.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 1

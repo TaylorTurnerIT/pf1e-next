@@ -17,7 +17,7 @@ system:
       <p>Grants deflection bonus to AC as per
       @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 1

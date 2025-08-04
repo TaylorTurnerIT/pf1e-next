@@ -29,7 +29,7 @@ system:
       and skill checks as per @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj]
       spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: round
     value: '@item.level'
   level: 5

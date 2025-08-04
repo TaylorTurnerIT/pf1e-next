@@ -16,7 +16,7 @@ system:
       <p>Grants +4 armor bonus to AC which also apply against incorporeal as per
       @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: hour
     value: '@item.level'
   level: 1

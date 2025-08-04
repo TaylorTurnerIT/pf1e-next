@@ -16,7 +16,7 @@ system:
       <p>The subject has a +4 enhancement bonus to Charisma as per
       @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 3

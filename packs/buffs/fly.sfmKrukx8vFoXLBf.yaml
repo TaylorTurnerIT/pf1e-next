@@ -26,7 +26,7 @@ system:
       <p>Grants fly speed as per
       @UUID[Compendium.pf1.spells.Item.7d6sv5ecvi7kho3m] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 5

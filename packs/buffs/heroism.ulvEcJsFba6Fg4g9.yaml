@@ -25,7 +25,7 @@ system:
       checks as per @UUID[Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna]
       spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level * 10'
   level: 5

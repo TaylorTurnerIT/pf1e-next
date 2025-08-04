@@ -40,7 +40,7 @@ system:
       Will saves, and -2 penalty to Armor Class as per
       @UUID[Compendium.pf1.class-abilities.WSqWT9ZIshtC5vlV].</p>
   duration:
-    end: turnStart
+    end: initiative
     units: round
     value: 2 + @classes.barbarian.level * 2 + @abilities.con.mod
   level: null

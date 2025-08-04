@@ -47,7 +47,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.2Az38ZPYwjYBKZd2] for more
       details.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: round
     value: 2 + @classes.barbarianUnchained.level * 2 + @abilities.con.mod
   level: null

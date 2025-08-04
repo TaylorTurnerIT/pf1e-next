@@ -53,7 +53,7 @@ system:
       normal for increased speed.</p><p>See
       @UUID[Compendium.pf1.spells.Item.s9amdo5398alb5p0] for more details.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: round
     value: '@item.level'
   level: 5

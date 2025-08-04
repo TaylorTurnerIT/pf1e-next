@@ -21,7 +21,7 @@ system:
       <p>You have a luck bonus to attack rolls and weapon damage rolls as per
       @UUID[Compendium.pf1.spells.Item.21bxbzdaawjrnvyo] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '1'
   level: 1

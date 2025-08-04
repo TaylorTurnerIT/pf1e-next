@@ -19,7 +19,7 @@ system:
       <p>You take a -1 penalty on attack rolls and saving throws vs fear effects
       as per @UUID[Compendium.pf1.spells.Item.3etxlex8u32g0hrx] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 1

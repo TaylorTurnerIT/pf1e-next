@@ -16,7 +16,7 @@ system:
       <p>The subject has a +4 enhancement bonus to Dexterity as per
       @UUID[Compendium.pf1.spells.Item.ns8jbp0ilbvbvuif] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 3

@@ -18,7 +18,7 @@ system:
       natural armor as per the
       @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level * 10'
   level: 3

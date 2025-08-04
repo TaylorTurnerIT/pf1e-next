@@ -19,7 +19,7 @@ system:
       attacks.</p><p>See @UUID[Compendium.pf1.spells.Item.sz7j540uypmqqvti]
       spell for more details.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 1

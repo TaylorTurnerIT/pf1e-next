@@ -68,7 +68,7 @@ system:
       (round down to the next 5-foot increment).</p><p>See
       @UUID[Compendium.pf1.spells.Item.jcr72piqo6g549e1] for more details.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: round
     value: '@item.level'
   level: 5

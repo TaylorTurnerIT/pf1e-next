@@ -16,7 +16,7 @@ system:
       <p>Increases natural reach by 5 feet as per
       @UUID[Compendium.pf1.spells.Item.steozrynqopyxiua] spell.</p>
   duration:
-    end: turnStart
+    end: initiative
     units: minute
     value: '@item.level'
   level: 1
