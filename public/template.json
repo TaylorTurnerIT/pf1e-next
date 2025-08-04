@@ -704,14 +704,8 @@
             "custom": ""
           },
           "hardness": 0,
-          "dr": {
-            "value": [],
-            "custom": []
-          },
-          "eres": {
-            "value": [],
-            "custom": []
-          },
+          "dr": [],
+          "eres": [],
           "cres": "",
           "regen": "",
           "fastHealing": "",
@@ -913,14 +907,8 @@
         }
       },
       "resistances": {
-        "dr": {
-          "value": [],
-          "custom": []
-        },
-        "eres": {
-          "value": [],
-          "custom": []
-        },
+        "dr": [],
+        "eres": [],
         "di": [],
         "dv": [],
         "ci": []

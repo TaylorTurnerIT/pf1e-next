@@ -1324,78 +1324,60 @@ export class BaseCharacterPF extends ActorPF {
         console.error(this.name, "actor trait", traitKey, "is missing");
         continue;
       }
+      if (trait.value) continue;
 
       /** @type {Array<ParsedResistanceEntry>} */
-      const processedEntries = trait.value.map((e) => pf1.utils.internal.parseResistanceEntry(e, traitKey));
-      /** @type {Array<ParsedResistanceEntry>} */
-      const processedCustom = Array.isArray(trait.custom)
-        ? trait.custom
-            .map((e) => {
-              if (e.length === 0) return; // Skip empty names
-              return pf1.utils.internal.parseResistanceEntry(e, traitKey);
-            })
-            .filter((e) => !!e)
-        : [];
+      const entries = trait.map((e) => pf1.utils.internal.parseResistanceEntry(e, traitKey));
       const sourceInfo = [];
 
       /**
        * Checks for an existing resistance entry by matching types
        *
-       * @param {Array<ParsedResistanceEntry>} group  - Group of processed entries to check against
        * @param {ParsedResistanceEntry} entry         - Entry to check for
        * @returns {ParsedResistanceEntry | undefined} - Returns the existing entry if found, otherwise undefined
        */
-      const existsInGroup = (group, entry) => {
-        return group.find(
-          (e) =>
-            (e.type0.id === entry.type0.id || e.type0.id === entry.type1?.id) &&
-            (e.type1?.id === entry.type0.id || e.type1?.id === entry.type1?.id)
-        );
+      const existsInGroup = (entry) => {
+        return entries.find((e) => e.types.some((t) => entry.types.some((et) => et.id === t.id)));
       };
 
       /**
        * Handles an existing resistance entry by removing it from the sourceInfo and processed entries.
        *
        * @param {ParsedResistanceEntry} existingEntry           - Existing resistance entry to handle
-       * @param {ParsedResistanceEntry} parsedEntry             - Parsed resistance entry to add
-       * @param {Array<ParsedResistanceEntry>} processedValues  - Array of processed resistance entries
-       * @param {Array<string>} rawValues                       - Array of raw resistance entry strings
        */
-      const handleExistingEntry = (existingEntry, parsedEntry, processedValues, rawValues) => {
+      const handleExistingEntry = (existingEntry) => {
         // Find and remove from the sourceInfo, if it exists
         const existingSource = sourceInfo.find((o) => o.value.includes(existingEntry.label))?.value;
         existingSource?.splice(existingSource.indexOf(existingEntry.label), 1);
 
         // Remove from our processed and original entries, which should be in sync.
-        const existingIndex = processedValues.indexOf(existingEntry);
-        processedValues.splice(existingIndex, 1);
-        rawValues.splice(existingIndex, 1);
+        const existingIndex = entries.indexOf(existingEntry);
+        entries.splice(existingIndex, 1);
+        trait.splice(existingIndex, 1);
       };
 
       /**
        * Processes a resistance entry and updates the processed and raw arrays.
        *
        * @param {string} entry                            - Resistance entry to process
-       * @param {Array<ParsedResistanceEntry>} processed  - Array of processed resistance entries
-       * @param {Array} raw                               - Array of raw resistance entry strings
        * @param {object} sInfo                            - Source information object
        */
-      const processEntry = (entry, processed, raw, sInfo) => {
+      const processEntry = (entry, sInfo) => {
         /** @type {ParsedResistanceEntry} */
         const parsedEntry = pf1.utils.internal.parseResistanceEntry(entry, traitKey);
 
         /** @type {ParsedResistanceEntry} */
-        const existingEntry = existsInGroup(processed, parsedEntry);
+        const existingEntry = existsInGroup(parsedEntry);
 
         // If we have an existing entry and it's weaker, we need to remove it before we add our new one
         if (!existingEntry || parsedEntry.amount > existingEntry.amount) {
           if (existingEntry) {
-            handleExistingEntry(existingEntry, parsedEntry, processed, raw);
+            handleExistingEntry(existingEntry);
           }
 
           // Add our new entry
-          processed.push(parsedEntry);
-          raw.push(entry);
+          entries.push(parsedEntry);
+          trait.push(entry);
 
           // Add localized source info if item's info does not have this resistance/reduction already
           if (!sInfo.value.includes(parsedEntry.label)) sInfo.value.push(parsedEntry.label);
@@ -1419,18 +1401,8 @@ export class BaseCharacterPF extends ActorPF {
 
         // Now we need to process entry in the itemTrait objec to see if it's different from
         // or a stronger resistance than the actor already has.
-        for (const traitEntry of itemTrait.value) {
-          processEntry(traitEntry, processedEntries, trait.value, sInfo);
-        }
-
-        // Add readable custom entries to sources and overall collection
-        if (Array.isArray(itemTrait.custom)) {
-          itemTrait.custom?.forEach((e) => {
-            if (e.length === 0) return; // Skip empty names
-
-            // Parse the custom entry
-            processEntry(e, processedCustom, trait.custom, sInfo);
-          });
+        for (const traitEntry of itemTrait) {
+          processEntry(traitEntry, sInfo);
         }
 
         if (sInfo.value.length > 0) {
@@ -1444,8 +1416,7 @@ export class BaseCharacterPF extends ActorPF {
       }
 
       // Assign processed entries to the trait
-      this.system.traits[traitKey].value = trait.value;
-      this.system.traits[traitKey].custom = trait.custom;
+      this.system.traits[traitKey] = trait;
       getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive = sourceInfo.filter((o) => o.value.length);
     }
   }

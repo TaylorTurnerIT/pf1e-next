@@ -3156,13 +3156,8 @@ function _migrateActorDRandER(ent, updateData) {
   const oldDR = ent.system.traits?.dr;
   const oldER = ent.system.traits?.eres;
 
-  if (typeof oldDR === "string") {
-    updateData["system.traits.dr"] = {
-      value: [],
-      custom: oldDR,
-    };
-  } else if (typeof oldDR?.custom === "string") {
-    updateData["system.traits.dr.custom"] = oldDR.custom
+  const transformCustomTrait = (trait) => {
+    trait
       .split(pf1.config.re.traitSeparator)
       .map((entry) => {
         if (entry.length === 0) return; // Skip empty names
@@ -3174,34 +3169,51 @@ function _migrateActorDRandER(ent, updateData) {
         return {
           types: [type],
           amount,
-          operator: true,
         };
       })
       .filter((e) => !!e);
+  };
+
+  if (typeof oldDR === "string") {
+    updateData["system.traits.dr"] = transformCustomTrait(oldDR);
+  } else if (oldDR && !Array.isArray(oldDR)) {
+    const customDR = transformCustomTrait(oldDR.custom);
+
+    const valueDR =
+      oldDR.value
+        ?.reduce((arr, e) => {
+          if (!e.operator && e.types?.length > 1) {
+            arr.push({ amount: e.amount, types: [e.types[0]] }, { amount: e.amount, types: [e.types[1]] });
+          } else {
+            delete e.operator; // Remove operator, not used anymore
+            arr.push(e);
+          }
+          return arr;
+        }, [])
+        .filter((e) => e.types[0]) ?? [];
+
+    updateData["system.traits.dr"] = [...valueDR, ...customDR];
   }
 
   if (typeof oldER === "string") {
-    updateData["system.traits.eres"] = {
-      value: [],
-      custom: oldER,
-    };
-  } else if (typeof oldER?.custom === "string") {
-    updateData["system.traits.eres.custom"] = oldER.custom
-      .split(pf1.config.re.traitSeparator)
-      .map((entry) => {
-        if (entry.length === 0) return; // Skip empty names
+    updateData["system.traits.eres"] = transformCustomTrait(oldER);
+  } else if (oldER && !Array.isArray(oldER)) {
+    const customER = transformCustomTrait(oldER.custom);
 
-        const re = /(?<value>\d+)/.exec(entry);
-        const amount = parseInt(re?.groups.value || "0");
-        const type = entry.replace(/\d+\s*\/?/, "").trim();
+    const valueER =
+      oldER.value
+        ?.reduce((arr, e) => {
+          if (!e.operator || e.types?.length > 1) {
+            arr.push({ amount: e.amount, types: [e.types[0]] }, { amount: e.amount, types: [e.types[1]] });
+          } else {
+            delete e.operator; // Remove operator, not used anymore
+            arr.push(e);
+          }
+          return arr;
+        }, [])
+        .filter((e) => e.types[0]) ?? [];
 
-        return {
-          types: [type],
-          amount,
-          operator: true,
-        };
-      })
-      .filter((e) => !!e);
+    updateData["system.traits.eres"] = [...valueER, ...customER];
   }
 }
 

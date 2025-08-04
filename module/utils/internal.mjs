@@ -418,7 +418,7 @@ export function getTemplateTypes() {
  * @todo
  * - Provide more data with the return value
  * @protected
- * @param {{custom:string, value: {amount:number,operator:string,types:string[]}[]}} res - Resistance or reduction data from actor or item
+ * @param {{amount:number,types:string[]}[]} res - Resistance or reduction data from actor or item
  * @param {"dr"|"eres"} resistanceType Value to check resistances for.
  * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
  */
@@ -426,17 +426,11 @@ export function parseResistances(res, resistanceType) {
   if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
 
   const result = {};
-  if (Array.isArray(res.value)) {
-    res.value.forEach((entry, counter) => {
+  if (Array.isArray(res)) {
+    res.forEach((entry, counter) => {
       const res = parseResistanceEntry(entry, resistanceType);
-      result[`${counter + 1}`] = res.label;
-    });
-  }
-
-  if (Array.isArray(res.custom)) {
-    res.custom.forEach((entry, counter) => {
-      const res = parseResistanceEntry(entry, resistanceType);
-      result[`custom${counter + 1}`] = res.label;
+      if (res.custom) result[`custom${counter + 1}`] = res.label;
+      else result[`${counter + 1}`] = res.label;
     });
   }
 
@@ -457,23 +451,8 @@ export function parseResistances(res, resistanceType) {
 export function parseResistanceEntry(entry, resistanceType = "dr") {
   const dash = "–"; // en dash
 
-  const format = (amount, type1, operator = null, type2 = null) => {
-    let label = type1;
-    if (type2) {
-      switch (operator) {
-        case false: {
-          // Combine with AND
-          label = pf1.utils.i18n.join([type1, type2], "u", false);
-          break;
-        }
-        default:
-        case true: {
-          // Combine with OR
-          label = pf1.utils.i18n.join([type1, type2], "d", false);
-          break;
-        }
-      }
-    }
+  const format = (amount, types = null) => {
+    const label = types?.length ? pf1.utils.i18n.join(types, "d", false) : dash;
 
     return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;
   };
@@ -492,9 +471,9 @@ export function parseResistanceEntry(entry, resistanceType = "dr") {
     const type = entry.replace(/\d+\s*\/?/, "").trim();
 
     return {
-      type0: { name: type },
+      types: [{ name: type }],
       amount,
-      label: format(amount, type || dash),
+      label: format(amount, [type]),
       isDR,
       isER,
       custom: true,
@@ -502,22 +481,22 @@ export function parseResistanceEntry(entry, resistanceType = "dr") {
   }
   // Parse normal entry
   else {
-    const { amount, operator } = entry;
-    const [typeId0, typeId1] = entry.types;
+    const types = entry.types.map((t) => getType(t));
+    const typeNames = types.map((t) => t?.shortName || t?.name);
 
-    const type0 = getType(typeId0);
-    const type0name = type0?.shortName || type0?.name;
-    const type1 = getType(typeId1);
-    const type1name = type1?.shortName || type1?.name;
-
-    return {
-      type0: { id: typeId0, name: type0name, data: type0 },
-      type1: { id: typeId1, name: type1name, data: type1 },
-      operator,
-      amount,
-      label: format(amount, type0name || typeId0 || dash, operator, type1name),
+    const entryData = {
+      amount: entry.amount,
+      label: format(entry.amount, typeNames || [entry.types[0]]),
       isDR,
       isER,
+      custom: !types?.some((t) => t.id),
+      types: entry.types.map((t, ix) => ({
+        id: t,
+        name: typeNames[ix],
+        data: types[ix],
+      })),
     };
+
+    return entryData;
   }
 }

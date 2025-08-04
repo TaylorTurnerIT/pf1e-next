@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ DR and ER `value` and `custom` data has been combined into one array for each data point.",
+  "type": "API",
+  "issue": "4306"
+}

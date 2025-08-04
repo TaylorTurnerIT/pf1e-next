@@ -856,7 +856,7 @@ export class ItemPF extends ItemBasePF {
 
     this._prepareIdentifier();
     this._prepareTraits();
-    this._prepareProtectoinsAndWeaknesses();
+    this._prepareProtectionsAndWeaknesses();
 
     if (this.inContainer) this.adjustContained();
 
@@ -941,32 +941,17 @@ export class ItemPF extends ItemBasePF {
   /**
    * @internal
    */
-  _prepareProtectoinsAndWeaknesses() {
+  _prepareProtectionsAndWeaknesses() {
     const traits = this.toObject().system;
 
     const traitsList = ["dr", "eres"];
 
     for (const traitKey of traitsList) {
-      const trait = traits[traitKey];
-      if (!trait) continue;
+      if (!traits[traitKey]) continue;
 
-      trait.value = trait.value.map((e) => {
+      traits[traitKey] = traits[traitKey].map((e) => {
         return pf1.utils.internal.parseResistanceEntry(e, traitKey);
       });
-
-      trait.custom = Array.isArray(trait.custom)
-        ? trait.custom
-            .map((e) => {
-              if (e.length === 0) return; // Skip empty names
-              const entry = pf1.utils.internal.parseResistanceEntry(e, traitKey);
-              return {
-                amount: entry.amount,
-                operator: entry.operator ?? true,
-                types: [entry.type0.name, entry.type1?.name].filter((t) => t),
-              };
-            })
-            .filter((e) => !!e)
-        : [];
     }
   }
 

@@ -6,14 +6,21 @@
       <th class="drag-control"></th>
       {{/if}}
       {{#each fields}}
-        <th>{{this}}</th>
+        <th>{{this}}
+          {{#if (and @root.isDR (gt @index 0))}}
+          <i class="fa-solid fa-circle-info" data-tooltip="PF1.Application.DamageResistanceSelector.ResistanceHint"></i>
+          {{/if}}
+        </th>
       {{/each}}
-      {{#if @root.editable}}
       <th class="entry-control"></th>
-      {{/if}}
     </tr>
     </thead>
     <tbody>
+      <datalist id="resistance-options">
+        {{#each @root.damages}}
+          <option value="{{@key}}">{{this}}</option>
+        {{/each}}
+      </datalist>
     {{#each entries}}
       <tr class="resistance" data-drop="true" data-index="{{@index}}">
         {{#if @root.editable}}
@@ -26,31 +33,29 @@
             data-dtype={{@root.dtypes.[0]}} name="{{index}}-amount">
         </td>
         <td>
-          <select data-index="types0" data-dtype={{@root.dtypes.[1]}} name="{{index}}-types0">
-            {{#if @root.isDR}}
-              {{selectOptions @root.damages localize=true selected=types.[0] blank="PF1.None"}}
+        {{#if @root.isDR}}
+          <ul class="resistance-tag-list">
+            {{#each names}}
+              <li class="resistance-tag" data-index="{{@index}}">
+                <a data-action="deleteTag">
+                  <span>{{this}}</span>
+                  <i class="fa-solid fa-delete-left" inert></i>
+                </a>
+              </li>
             {{else}}
-              {{selectOptions @root.damages localize=true selected=types.[0]}}
-            {{/if}}
-          </select>
+              <li class="info" inert>{{localize "PF1.Application.DamageResistanceSelector.NoResistanceEntries"}}</li>
+            {{/each}}
+          </ul>
+          <input type="text" list="resistance-options" class="resistance-list" data-index="dr" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
+        {{else}}
+          <input type="text" list="resistance-options" class="resistance-list" value="{{types.[0]}}" data-index="er" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
+        {{/if}}
         </td>
-        <td>
-          <select data-index="operator" data-dtype={{@root.dtypes.[2]}} name="{{index}}-comboChoice">
-            {{selectOptions @root.operators localize=true selected=operator}}
-          </select>
-        </td>
-        <td>
-          <select data-index="types1" data-dtype={{@root.dtypes.[3]}} name="{{index}}-types1">
-            {{selectOptions @root.damages localize=true selected=types.[1] blank="PF1.None"}}
-          </select>
-        </td>
-        {{#if @root.editable}}
         <td class="entry-control">
           <button type="button" data-action="deleteEntry" class="entry-control icon-button delete-entry">
             <i class="fa-solid fa-trash" inert></i>
           </button>
         </td>
-        {{/if}}
       </tr>
     {{/each}}
     </tbody>
@@ -58,9 +63,4 @@
   {{#if editable}}
   <div class="add-entry"><a data-action="addEntry"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddEntry"}}</a></div>
   {{/if}}
-
-  <div class="form-group stacked">
-    <label for="resistance-custom-{{id}}-{{document.id}}">{{localize "PF1.Special"}}</label>
-    <input id="resistance-custom-{{id}}-{{document.id}}" type="text" name="custom" value="{{@root.custom}}">
-  </div>
 </section>

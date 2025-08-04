@@ -2728,9 +2728,9 @@
         "DamageAmount": "Amount",
         "Bypassed": "Bypassed by",
         "Resisted": "Against",
-        "CombinationType": "Operator",
-        "CombinationOr": "or",
-        "CombinationAnd": "and"
+        "NoResistanceEntries": "No resistance entries.",
+        "ResistancePlaceholder": "Enter resistance entry",
+        "ResistanceHint": "Individual damage types that bypass this reduction"
       },
       "ChangeEditor": {
         "Label": "Change Editor",

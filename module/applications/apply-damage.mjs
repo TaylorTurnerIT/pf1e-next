@@ -451,7 +451,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       const resistances = [];
       const drEntries = actor.system.traits?.dr?.value ?? [];
       for (const entry of drEntries) resistances.push(pf1.utils.internal.parseResistanceEntry(entry, "dr"));
-      hasDRMagic = resistances.some((r) => r.type0?.id === "magic" || r.type1?.id === "magic");
+      hasDRMagic = resistances.some((r) => !!r.types.find((t) => t.id === "magic"));
     }
 
     // Handle materials
@@ -616,14 +616,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const resistances = [];
 
-    if (res.custom?.length) {
-      for (const entry of res.custom) {
-        const re = pf1.utils.internal.parseResistanceEntry(entry, resistanceType);
-        resistances.push(re);
-      }
-    }
-    if (res.value?.length) {
-      for (const entry of res.value) {
+    if (res.length) {
+      for (const entry of res) {
         const re = pf1.utils.internal.parseResistanceEntry(entry, resistanceType);
         resistances.push(re);
       }
@@ -644,8 +638,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const enrichResistance = (res) => {
       res.value = res.amount;
       res.active = false; // Toggled
-      res.types = [res.type0?.id, res.type1?.id].filter((t) => t);
-      res.typeIds = new Set(res.types);
+      res.types = res.types.filter((t) => t?.id);
+      res.typeIds = new Set(res.types.map((t) => t.id));
       res.visible = true; // Shown
       //res.enabled = true; // UNUSED; Available for toggling
       res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
@@ -663,16 +657,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       // DR is exclusive
       // TODO: Make this mess cleaner and more clear in what it does
       else if (res.isDR) {
-        // Operator: true -> OR; false -> AND
-        if (res.operator) {
-          // OR; if any of the resistance types are in the damage types, the resistance is overcome
-          res.active = !res.typeIds.some((t) => allDamageTypes.has(t));
-          res.active ||= this.instances.some((i) => !res.typeIds.intersects(i.typeIds.union(commonTypes)));
-        } else {
-          // AND; if all of the resistance types are in the damage types, the resistance is overcome
-          res.active = !res.typeIds.every((t) => allDamageTypes.has(t));
-          res.active ||= !this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(commonTypes)));
-        }
+        // if any of the resistance types are in the damage types, the resistance is overcome
+        res.active = !res.typeIds.some((t) => allDamageTypes.has(t));
+        res.active ||= this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(commonTypes)));
 
         // Consider resistances that weren't activated for disabling entirely
         if (!res.active) {
@@ -702,8 +689,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {ApplyDamageTarget} target - Target
    * @param {object} instance - Damage instance
    * @param {object} reduction - Reduction info
+   * @param {Array}  reduction.typeIds - Types of the reduction
+   * @param {boolean} reduction.hasGeneric - Is this a generic reduction?
+   * @param {boolean} reduction.custom - Is this a custom reduction?
    * @param {boolean} dr - Is this DR or ER?
-   * @returns {boolean}
+   * @returns {boolean} - Does the reduction apply to this instance?
    */
   _isReducedBy(target, instance, reduction, dr) {
     let match = false;
@@ -721,15 +711,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Check actual types
-    // OR @deprecated
-    if (reduction.operator) {
-      match = reduction.typeIds.some((t) => types.has(t));
-    }
-    // AND
-    else {
-      // AND; if all of the resistance types are in the damage types, the resistance is overcome
-      match = reduction.typeIds.every((t) => types.has(t));
-    }
+    match = reduction.typeIds.some((t) => types.has(t));
 
     // DR if not matching reduces (declares penetration)
     // ER if matching reduces (declares negation)

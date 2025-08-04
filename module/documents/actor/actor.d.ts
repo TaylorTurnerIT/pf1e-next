@@ -155,14 +155,12 @@ interface SourceInfo {
 }
 
 interface ParsedResistanceEntry {
-  type0: { id: string; name: string; data?: object };
-  type1?: { id: string; name: string; data?: object };
-  operator?: boolean;
+  types: [{ id: string; name: string; data?: object }];
   amount: number;
   label: string;
   isDR: boolean;
   isER: boolean;
-  custom?: boolean;
+  custom: boolean;
 }
 
 interface TargetedApplyDamageOptions {

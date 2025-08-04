@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ DR and ER no longer support an `operator`. Instead, multiple types are considered as a group of OR cases.",
+  "type": "API",
+  "issue": "3621"
+}
