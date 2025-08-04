@@ -1,3 +1,4 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 import { BaseFilter } from "./filters/base.mjs";
 import fuzzysort from "fuzzysort";
 
@@ -11,7 +12,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  *
  * @abstract
  */
-export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
+export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /**
    * The document name of entries this browser displays.
    *

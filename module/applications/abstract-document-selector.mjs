@@ -1,3 +1,4 @@
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -5,7 +6,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  *
  * @abstract
  */
-export class AbstractDocumentSelector extends HandlebarsApplicationMixin(ApplicationV2) {
+export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /**
    * The currently selected document ID
    *

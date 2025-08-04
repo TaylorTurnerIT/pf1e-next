@@ -1,9 +1,10 @@
+import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * Level-up and class addition wizard.
  */
-export class LevelUpForm extends HandlebarsApplicationMixin(ApplicationV2) {
+export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /** @type {Promise<Item|null>} */
   #promise;
 
