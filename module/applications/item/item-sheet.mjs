@@ -1395,8 +1395,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             template.innerHTML = content;
 
             game.tooltip.activate(el, {
-              content: template.content,
-              direction: TooltipManager.TOOLTIP_DIRECTIONS.RIGHT,
+              html: template.content,
+              direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.RIGHT,
               cssClass: "pf1",
             });
           },
@@ -2410,9 +2410,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     if (!document.querySelector(`.locked-tooltip.pf1.change-${changeId}`)) {
       await game.tooltip.activate(el, {
-        content,
+        html: content,
         locked: true,
-        direction: TooltipManager.TOOLTIP_DIRECTIONS.LEFT,
+        direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
         cssClass: "pf1 change-menu change-" + changeId,
       });
     }

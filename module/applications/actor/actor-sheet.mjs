@@ -1206,8 +1206,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             template.innerHTML = contents.join("<br>");
 
             game.tooltip.activate(el0, {
-              content: template.content,
-              direction: TooltipManager.TOOLTIP_DIRECTIONS.LEFT,
+              html: template.content,
+              direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
               cssClass: "pf1",
             });
           }
@@ -1335,7 +1335,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     Hooks.callAll("renderPF1ExtendedTooltip", this, id, template);
 
     game.tooltip.activate(el, {
-      content: template.content,
+      html: template.content,
       cssClass: "pf1 extended",
       direction: el.dataset.tooltipDirection || undefined,
     });

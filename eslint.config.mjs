@@ -99,7 +99,6 @@ export default [
         pf1: "readonly",
         DocumentSheetConfig: "readonly",
         SearchFilter: "readonly",
-        TooltipManager: "readonly",
         showdown: "readonly",
         Tour: "readonly",
         ProseMirror: "readonly",
