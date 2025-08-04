@@ -3159,12 +3159,14 @@ export const languages = /** @type {const} */ ({
   druidic: "PF1.Language.druidic",
   dwarven: "PF1.Language.dwarven",
   dziriak: "PF1.Language.dziriak",
+  elderthing: "PF1.Language.elderthing",
   elven: "PF1.Language.elven",
   giant: "PF1.Language.giant",
   gnoll: "PF1.Language.gnoll",
   gnome: "PF1.Language.gnome",
   goblin: "PF1.Language.goblin",
   grippli: "PF1.Language.grippli",
+  grioth: "PF1.Language.grioth",
   halfling: "PF1.Language.halfling",
   hallit: "PF1.Language.hallit",
   ib: "PF1.Language.ib",
@@ -3175,6 +3177,7 @@ export const languages = /** @type {const} */ ({
   kelish: "PF1.Language.kelish",
   kuru: "PF1.Language.kuru",
   lashunta: "PF1.Language.lashunta",
+  migo: "PF1.Language.migo",
   munavri: "PF1.Language.munavri",
   necril: "PF1.Language.necril",
   orc: "PF1.Language.orc",
@@ -3187,6 +3190,7 @@ export const languages = /** @type {const} */ ({
   samsaran: "PF1.Language.samsaran",
   sasquatch: "PF1.Language.sasquatch",
   shadowtongue: "PF1.Language.shadowtongue",
+  shae: "PF1.Language.shae",
   shoanti: "PF1.Language.shoanti",
   skald: "PF1.Language.skald",
   sphinx: "PF1.Language.sphinx",
@@ -3208,6 +3212,7 @@ export const languages = /** @type {const} */ ({
   vishkanya: "PF1.Language.vishkanya",
   vudrani: "PF1.Language.vudrani",
   yaddithian: "PF1.Language.yaddithian",
+  yithian: "PF1.Language.yithian",
 });
 
 /**
