@@ -75,16 +75,16 @@ system:
       built from a red dragon wyrm.</p><p>"Ravener" is an acquired template that
       can be added to any evil true dragon of an age category of ancient or
       older (referred to hereafter as the base creature). A ravener retains all
-      the base creature’s statistics and special abilities except as noted
+      the base creature's statistics and special abilities except as noted
       here.</p><p><strong>CR:</strong> Same as the base creature
       +2.</p><p><strong>Alignment:</strong> Any
-      evil.</p><p><strong>Type:</strong> The creature’s type changes to undead.
+      evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
       Do not recalculate BAB, saves, or skill ranks. It keeps any subtypes
-      possessed by the base creature.</p><p><strong>Senses:</strong> A ravener’s
+      possessed by the base creature.</p><p><strong>Senses:</strong> A ravener's
       darkvision increases to 240 feet, and its blindsense increases to 120
       feet.</p><p><strong>Armor Class:</strong> A ravener gains a deflection
       bonus to its AC equal to half its Charisma bonus (minimum
-      +1).</p><p><strong>Hit Dice:</strong> Change all of the base creature’s
+      +1).</p><p><strong>Hit Dice:</strong> Change all of the base creature's
       racial Hit Dice to d8s. All Hit Dice derived from class levels remain
       unchanged. As an undead, a ravener uses its Charisma to determine bonus
       hit points instead of its Constitution.</p><p><strong>Saving
@@ -94,26 +94,26 @@ system:
       immunities derived from undead traits. Its damage reduction changes from
       DR/magic to DR/good. A ravener also gains the following
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ShmSmPqR8V2mcver
-      captionPosition=start]</p></li></ul><p><strong>Attacks:</strong> A ravener
+      inline=true]</p></li></ul><p><strong>Attacks:</strong> A ravener
       retains all of the natural attacks of the base creature, but each of these
       attacks threatens a critical hit on a 19 or 20. Feats like Improved
       Critical can increase this range further. If the ravener scores a critical
       hit with a natural weapon, the target gains 1 negative level. The DC to
-      remove this negative level is equal to 10 + 1/2 the ravener’s Hit Dice +
-      the ravener’s Charisma modifier. Whenever a creature gains a negative
+      remove this negative level is equal to 10 + 1/2 the ravener's Hit Dice +
+      the ravener's Charisma modifier. Whenever a creature gains a negative
       level in this way, the ravener adds 5 points to its soul
       ward.</p><p><strong>Special Attacks:</strong> A ravener retains all of the
       special attacks of the base creature and gains the following special
       attacks as described below. All save DCs are equal to 10 + 1/2 the
-      ravener’s HD + the ravener’s Charisma
+      ravener's HD + the ravener's Charisma
       modifier.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.AC4OJ8KUjWOmR9AB
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ambL7m669puVDCH1
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.UVNAs1atF6WGoy2P
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.wex4REzhPY9keumz
-      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Str +4,
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ambL7m669puVDCH1
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.UVNAs1atF6WGoy2P
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.wex4REzhPY9keumz
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Str +4,
       Int +4, Wis +4, Cha +6. Being undead, a ravener has no Constitution
       score.</p><p><strong>Skills:</strong> A ravener has a +8 racial bonus on
-      Intimidate, Perception, and Stealth checks. The ravener’s class skills are
+      Intimidate, Perception, and Stealth checks. The ravener's class skills are
       otherwise the same as those of the base creature.</p>
   links:
     supplements:

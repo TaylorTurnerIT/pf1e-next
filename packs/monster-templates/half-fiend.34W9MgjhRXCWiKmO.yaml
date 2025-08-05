@@ -80,7 +80,7 @@ system:
       gains two claw attacks and a bite attack. Damage depends on its
       size.</p><p><strong>Special Attacks:</strong> A half-fiend gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.3XEQ0B8GADTxGKKD
-      captionPosition=start]</p></li></ul><p><strong>Spell-Like
+      inline=true]</p></li></ul><p><strong>Spell-Like
       Abilities:</strong> A half-fiend with an Int or Wis score of 8 or higher
       has a cumulative number of spell-like abilities set by its HD. Unless
       otherwise noted, an ability is usable 1/day. CL equals the creature's HD

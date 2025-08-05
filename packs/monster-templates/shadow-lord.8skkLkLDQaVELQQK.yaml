@@ -39,8 +39,8 @@ system:
       creature (see also the incorporeal step ability).</p><p><strong>Defensive
       Abilities</strong>: A shadow lord gains the following defensive
       abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.N6phN54CSyfxWDGE
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.So7ITiyAEuINBETo
-      captionPosition=start]</p></li></ul><p><strong>Attacks</strong>: A shadow
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.So7ITiyAEuINBETo
+      inline=true]</p></li></ul><p><strong>Attacks</strong>: A shadow
       lord gains a melee touch attack that deals 1d6 points of damage (Fortitude
       negates). The save DC is equal to 10 + 1/2 the shadow lord's Hit Dice +
       the shadow lord's Charisma modifier. On a critical hit, the shadow lord's
@@ -50,7 +50,7 @@ system:
       attacks are equal to 10 + 1/2 the shadow lord's Hit Dice + the shadow
       lord's Charisma modifier, unless otherwise
       noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.izOLrpaR7daioVgm
-      captionPosition=start]</p></li></ul><p><strong>Spell-Like
+      inline=true]</p></li></ul><p><strong>Spell-Like
       Abilities</strong>: A shadow lord gains the following spell-like
       abilities, with a caster level equal to its Hit Dice: at
       will—@UUID[Compendium.pf1.spells.Item.c3iz720zjv922b6j];
@@ -68,7 +68,7 @@ system:
       creature} template.</p><p><strong>Special Qualities</strong>: A shadow
       lord gains the following special
       quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.QWeiwOLntur04Bbu
-      captionPosition=start]</p></li></ul><p><strong>Ability Scores</strong>:
+      inline=true]</p></li></ul><p><strong>Ability Scores</strong>:
       Dex +4, Cha +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8
       racial bonus on all Stealth checks.</p>
   dr:

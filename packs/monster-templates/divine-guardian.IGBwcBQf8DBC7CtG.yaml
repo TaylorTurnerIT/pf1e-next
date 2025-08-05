@@ -56,7 +56,7 @@ system:
       power and prestige of its endless responsibility against the freedom death
       might inevitably bring.</p><p>Most divine guardians are chosen servants
       who agree to willingly serve their gods for all eternity, but some have
-      been cursed with their duty in response for some harm to the god’s
+      been cursed with their duty in response for some harm to the god's
       faithful or as atonement for some great sin. Whatever the nature of its
       creation, a divine guardian is still beholden to the god that granted it
       its powers, and to the followers of that god as well.</p><p>A cleric or
@@ -64,28 +64,28 @@ system:
       commands. This does not give the cleric or paladin complete control over
       the creature, but the guardian does respond favorably to those requests.
       For example, a cleric could ask it to not attack her companions, or to
-      help her defend the guardian’s sacred site from attackers. A cleric or
+      help her defend the guardian's sacred site from attackers. A cleric or
       paladin of the same faith must win an opposed Charisma check to convince a
-      divine guardian to do anything it wouldn’t ordinarily do. A divine
+      divine guardian to do anything it wouldn't ordinarily do. A divine
       guardian can never be ordered to leave its sacred site or to go against
-      the tenets of its deity’s faith.</p><p>The divine guardian hydra presented
+      the tenets of its deity's faith.</p><p>The divine guardian hydra presented
       here is built using a hydra from the Pathfinder RPG Bestiary. See page 178
-      of the Bestiary for rules on this creature’s hydra traits and regenerate
+      of the Bestiary for rules on this creature's hydra traits and regenerate
       head abilities. This divine guardian hydra is a divine guardian of the god
       of nature and the weather, thus giving it the air and water
       subtypes.</p><p>"Divine guardian" is an acquired template that can be
       added to any creature (referred to hereafter as the base creature). A
-      divine guardian uses all the base creature’s statistics and special
+      divine guardian uses all the base creature's statistics and special
       abilities except as noted here.</p><p><strong>CR:</strong> Same as the
       base creature +1.</p><p><strong>Alignment:</strong> Usually, the alignment
       of a divine guardian matches that of the god who invested it with power.
       Sometimes, however, a god punishes a wayward worshiper or an enemy of the
       faith by making it a divine guardian.</p><p><strong>Type:</strong> The
-      creature’s type does not change, but the creature might gain one or more
+      creature's type does not change, but the creature might gain one or more
       alignment or elemental subtypes, depending on the alignment and portfolio
       of the deity that granted it the template. Possible subtypes include air,
       chaotic, cold, earth, evil, fire, good, lawful, and water. For instance, a
-      lawful good deity’s divine guardian would have the lawful and good
+      lawful good deity's divine guardian would have the lawful and good
       subtypes, even if it were actually of some other alignment. Similarly, a
       neutral god of water and ice would grant its divine guardian the water and
       cold subtypes.</p><p><strong>Senses:</strong> A divine guardian gains
@@ -94,12 +94,12 @@ system:
       all mind-affecting effects. It also gains fast healing 5. In addition, it
       gains the following defensive
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.aSFG2qpQsyjVG1T8
-      captionPosition=start]</p></li></ul><p><strong>Special Attacks:</strong> A
+      inline=true]</p></li></ul><p><strong>Special Attacks:</strong> A
       divine guardian gains the following.</p><p><strong>Spell-Like
       Abilities:</strong> A divine guardian has a cumulative number of
       spell-like abilities depending on its Hit Dice. Unless otherwise noted,
-      these abilities are usable 1/day. CL is equal to the divine guardian’s HD
-      or the CL of the base creature’s spell-like abilities, whichever is
+      these abilities are usable 1/day. CL is equal to the divine guardian's HD
+      or the CL of the base creature's spell-like abilities, whichever is
       higher.</p><hr
       /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.nee6cxpoekp3aklq]
       3/day, @UUID[Compendium.pf1.spells.Item.ojwg1ki98tq8xyh9]<em> </em>at will
@@ -110,9 +110,9 @@ system:
       @UUID[Compendium.pf1.spells.Item.6kmkxepwgsbta6ui]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.k3zn13pbr5tr9zac]</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.p2kosvizylhy8vfa]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.8z4tlk1fojr9t9yb]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.odel1qsctfkp8rdm]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.trl849bibbe760xo]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.5w1zrztwbvd6xkgj]</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.dsondqy4ngf1yzf3]</p></td></tr><tr><td><p>21+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.1mi4y3g4n8adtfl3]</p></td></tr></tbody></table><hr
       /><p><br /><strong>Special Qualities:</strong> A divine guardian gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.sl3K8MzsL9cJ7xH7
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1GhDRENe7E1UQFzP
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.nDEDfbhO6fIX0h3O
-      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Wis +4,
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1GhDRENe7E1UQFzP
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.nDEDfbhO6fIX0h3O
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Wis +4,
       Cha +4. If the base creature has an Intelligence score of 2 or lower, it
       also gains Int +4.</p><p><strong>Skills:</strong> A divine guardian gains
       a +5 racial bonus on Perception and Sense Motive

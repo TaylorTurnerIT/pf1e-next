@@ -63,9 +63,9 @@ system:
       sustenance; the only thing an ectoplasmic creature feeds upon is its own
       hatred of the living.</p><p>Once a spirit has passed to the afterlife, it
       seldom wishes to return at all, let alone in a disfigured ectoplasmic
-      body. Spirits that aren’t powerful enough to come back as ghosts or
+      body. Spirits that aren't powerful enough to come back as ghosts or
       spectres sometimes return as ectoplasmic monsters, particularly when there
-      are no remains of the creature’s original body for its soul to inhabit in
+      are no remains of the creature's original body for its soul to inhabit in
       the form of a skeleton or zombie. Sometimes, ghosts and other strong
       undead purposefully draw upon ectoplasm from the ethereal realm, yearning
       for even more power in their ectoplasmic hosts.</p><p>Those who suffer
@@ -75,13 +75,13 @@ system:
       ordeal, as is retaining the horrid form into which the creature is reborn.
       Often, this persistent agony drives these beings beyond mad, creating
       within an insatiable rage akin to that experienced by frustrated ghosts
-      and other haunted souls.</p><p>An ectoplasmic creature’s burning
+      and other haunted souls.</p><p>An ectoplasmic creature's burning
       desperation and embitterment often pushes it toward violence: most such
       beings fling themselves into battle willingly, killing to satiate their
       natural hunger for the suffering of others, while simultaneously hoping to
       be killed and thus freed of their own suffering own.</p><p>Whenever in
       contact with surfaces (including walls they pass through), ectoplasmic
-      creatures leave a trail of a silvery substance that resembles a slug’s
+      creatures leave a trail of a silvery substance that resembles a slug's
       mucus—a trait almost exclusive to these undead. This slippery secretion
       dries within moments, so if its encountered, there is surely such a
       creature lurking nearby.</p><p>Ectoplasmic beings can inhabit any
@@ -99,12 +99,12 @@ system:
       undead), referred to hereafter as the base
       creature.</p><p><strong>Challenge Rating:</strong> Same as the base
       creature +1.</p><p><strong>Alignment:</strong> Usually chaotic
-      evil.</p><p><strong>Type:</strong> The creature’s type changes to undead.
+      evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
       It retains any subtype except for alignment subtypes (such as evil) and
       subtypes that indicate kind (such as giant). It does not gain the
-      augmented subtype. It uses all the base creature’s statistics and special
+      augmented subtype. It uses all the base creature's statistics and special
       abilities except as noted in the following sections.</p><p><strong>Armor
-      Class:</strong> The creature’s natural armor bonus changes as
+      Class:</strong> The creature's natural armor bonus changes as
       follows:</p><hr /><table><tbody><tr><td><p><strong>Ectoplasm
       Size</strong></p></td><td><p><strong>Natural Armor
       Bonus</strong></p></td></tr><tr><td><p>Tiny or
@@ -115,7 +115,7 @@ system:
       (instead of Constitution).</p><p><strong>Saves:</strong> Base save bonuses
       for racial Hit Dice are Fort +1/3 HD, Ref +1/3 HD, and Will +1/2 HD +
       2.</p><p><strong>Defensive Abilities:</strong> An ectoplasmic creature
-      loses the base creature’s defensive abilities, and gains DR 5/ slashing as
+      loses the base creature's defensive abilities, and gains DR 5/ slashing as
       well as all of the standard immunities and traits possessed by undead
       creatures.</p><p><strong>Speed:</strong> Winged ectoplasmic creatures can
       still fly, but their maneuverability drops to poor if it was initially any
@@ -125,16 +125,16 @@ system:
       @UUID[Compendium.pf1.spells.Item.e4v1uv8hexeu9sxj] spell) as a constant
       effect.</p><p><strong>Attacks:</strong> An ectoplasmic creature retains
       all natural weapons of the base creature. It gains a slam attack that
-      deals damage based on the ectoplasmic creature’s
+      deals damage based on the ectoplasmic creature's
       size.</p><p><strong>Special Attacks:</strong> An ectoplasmic creature
       retains all of the special attacks of the base creature. In addition, an
       ectoplasmic creature gains the following special
       attack.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.DmmdujI8ZsQtwIgt
-      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> An
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> An
       ectoplasmic creature receives a +2 bonus to Strength and a +2 bonus to
       Charisma. An ectoplasmic creature has no Constitution or Intelligence
       score, and its Wisdom score becomes 10.</p><p><strong>BAB:</strong> An
-      ectoplasmic creature’s base attack bonus is equal to 3/4 its Hit
+      ectoplasmic creature's base attack bonus is equal to 3/4 its Hit
       Dice.</p><p><strong>Feats:</strong> An ectoplasmic creature loses all
       feats possessed by the base creature, and gains Toughness as a bonus
       feat.</p><p><strong>Special Abilities:</strong> An ectoplasmic creature
@@ -142,7 +142,7 @@ system:
       extraordinary special qualities that improve its melee or ranged attacks.
       An ectoplasmic creature gains the following special
       ability:</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.hHILPC00xJsM9jhm
-      captionPosition=start]</p></li></ul>
+      inline=true]</p></li></ul>
   dr:
     - amount: 5
       types:

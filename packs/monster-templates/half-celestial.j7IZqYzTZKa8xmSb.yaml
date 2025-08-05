@@ -82,7 +82,7 @@ system:
       maneuverability).</p><p><strong>Special Abilities:</strong> A
       half-celestial gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.y1wyWYIpRmchAFO6
-      captionPosition=start]</p></li></ul><p><strong>Spell-Like
+      inline=true]</p></li></ul><p><strong>Spell-Like
       Abilities:</strong> A half-celestial with an Int or Wis score of 8 or
       higher has a cumulative number of spell-like abilities depending on its
       Hit Dice. Unless otherwise noted, an ability is usable once per day.

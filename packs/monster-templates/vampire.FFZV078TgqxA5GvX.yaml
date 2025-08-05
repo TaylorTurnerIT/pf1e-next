@@ -70,10 +70,10 @@ system:
       Summons</strong> No</p><p>"Vampire" is an acquired template that can be
       added to any living creature with 5 or more Hit Dice (referred to
       hereafter as the base creature). Most vampires were once humanoids, fey,
-      or monstrous humanoids. A vampire uses the base creature’s stats and
+      or monstrous humanoids. A vampire uses the base creature's stats and
       abilities except as noted here.</p><p><strong>CR:</strong> Same as the
       base creature + 2.</p><p><strong>AL:</strong> Any
-      evil.</p><p><strong>Type:</strong> The creature’s type changes to undead
+      evil.</p><p><strong>Type:</strong> The creature's type changes to undead
       (augmented). Do not recalculate class Hit Dice, BAB, or
       saves.</p><p><strong>Senses:</strong> A vampire gains darkvision 60
       ft.</p><p><strong>Armor Class:</strong> Natural armor improves by
@@ -93,45 +93,45 @@ system:
       at the rate of 5 hit points per round.</p><p><strong>Weaknesses:</strong>
       Vampires cannot tolerate the strong odor of garlic and will not enter an
       area laced with it. Similarly, they recoil from mirrors or strongly
-      presented holy symbols. These things don’t harm the vampire—they merely
+      presented holy symbols. These things don't harm the vampire—they merely
       keep it at bay. A recoiling vampire must stay at least 5 feet away from
       the mirror or holy symbol and cannot touch or make melee attacks against
       that creature. Holding a vampire at bay takes a standard action. After 1
       round, a vampire can overcome its revulsion of the object and function
       normally each round it makes a DC 25 Will save.</p><p>Vampires cannot
       enter a private home or dwelling unless invited in by someone with the
-      authority to do so.</p><p>Reducing a vampire’s hit points to 0 or lower
-      incapacitates it but doesn’t always destroy it (see fast healing).
+      authority to do so.</p><p>Reducing a vampire's hit points to 0 or lower
+      incapacitates it but doesn't always destroy it (see fast healing).
       However, certain attacks can slay vampires. Exposing any vampire to direct
       sunlight staggers it on the first round of exposure and destroys it
       utterly on the second consecutive round of exposure if it does not escape.
       Each round of immersion in running water inflicts damage on a vampire
       equal to one-third of its maximum hit points—a vampire reduced to 0 hit
       points in this manner is destroyed. Driving a wooden stake through a
-      helpless vampire’s heart instantly slays it (this is a full-round action).
+      helpless vampire's heart instantly slays it (this is a full-round action).
       However, it returns to life if the stake is removed, unless the head is
       also severed and anointed with holy water.</p><p><strong>Speed:</strong>
       Same as the base creature. If the base creature has a swim speed, the
       vampire is not unduly harmed by running
       water.</p><p><strong>Melee:</strong> A vampire gains a slam attack if the
-      base creature didn’t have one. Damage for the slam depends on the
-      vampire’s size (see Natural Attacks). Its slam also causes energy drain
+      base creature didn't have one. Damage for the slam depends on the
+      vampire's size (see Natural Attacks). Its slam also causes energy drain
       (see below). Its natural weapons are treated as magic weapons for the
       purpose of overcoming damage reduction.</p><p><strong>Special
       Attacks:</strong> A vampire gains several special attacks. Save DCs are
-      equal to 10 + 1/2 vampire’s HD + vampire’s Cha modifier unless otherwise
+      equal to 10 + 1/2 vampire's HD + vampire's Cha modifier unless otherwise
       noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.JRzJ1KADTQyp5Pwt
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.zrZtiRzEMZjGFAOf
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.qSN6gwPwk1bzZ5kU
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hhVHkuMmR9qs2sHe
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.L68llMM0tJPeSNlS
-      captionPosition=start]</p></li></ul><p><strong>Special Qualities:</strong>
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.zrZtiRzEMZjGFAOf
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.qSN6gwPwk1bzZ5kU
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hhVHkuMmR9qs2sHe
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.L68llMM0tJPeSNlS
+      inline=true]</p></li></ul><p><strong>Special Qualities:</strong>
       A vampire gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.pVrzlP0nPShbuPmR
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.8ORQD37xwCGLwxe0
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ug9244fDjTiA30ot
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.WrNTjJtIVSNRgnTC
-      captionPosition=start]</p></li></ul><p><strong>Ability Scores</strong> Str
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.8ORQD37xwCGLwxe0
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ug9244fDjTiA30ot
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.WrNTjJtIVSNRgnTC
+      inline=true]</p></li></ul><p><strong>Ability Scores</strong> Str
       +6, Dex +4, Int +2, Wis +2, Cha +4. As an undead creature, a vampire has
       no Constitution score.</p><p><strong>Skills</strong> Vampires gain a +8
       racial bonus on Bluff, Perception, Sense Motive, and Stealth

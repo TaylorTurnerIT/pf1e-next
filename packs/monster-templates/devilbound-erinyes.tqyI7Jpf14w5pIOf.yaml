@@ -37,12 +37,12 @@ system:
       /><strong>Simple Template</strong> No<br /><strong>Usable with
       Summons</strong> No</p><p>A devilbound creature has made a bargain with a
       devil, promising a service and its soul in exchange for infernal power.
-      The specific service depends on the devil’s type and motivations, but
+      The specific service depends on the devil's type and motivations, but
       always furthers the interests of Hell.</p><p>"Devilbound creature" is an
       acquired template that can be added to any creature with 5 or more Hit
       Dice and Intelligence, Wisdom, and Charisma scores of 3 or higher
       (referred to hereafter as the base creature). The creature retains all the
-      base creature’s statistics and special abilities except as noted
+      base creature's statistics and special abilities except as noted
       here.</p><p><strong>CR:</strong> Same as the base creature
       +1.</p><p><strong>Alignment:</strong> Any evil. A devilbound creature
       radiates an evil aura as if it were an evil
@@ -54,10 +54,10 @@ system:
       good weapons).</p><p><strong>Weaknesses:</strong> The devil-bound creature
       gains the following
       weakness.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.nuAhCqqdWT8H45r5
-      captionPosition=start]</p></li></ul><p><strong>Special Attacks:</strong>
+      inline=true]</p></li></ul><p><strong>Special Attacks:</strong>
       The creature gains the summon universal monster ability and can summon a
       devil once per day with a 100% chance of success. The devil remains for 1
-      hour. The creature’s caster level or Hit Dice, whichever is higher,
+      hour. The creature's caster level or Hit Dice, whichever is higher,
       determines the most powerful kind of devil it can summon and the effective
       spell level of this ability, according to the following
       table.</p><table><tbody><tr><td><p><strong>Caster
@@ -70,11 +70,11 @@ system:
       Abilities:</strong> The creature gains the following spell-like abilities,
       depending on the kind of devil it is bound to. The creature uses its Hit
       Dice or caster level, whichever is higher, as the caster level for its
-      spell-like abilities. Save DCs are based on the creature’s Intelligence,
+      spell-like abilities. Save DCs are based on the creature's Intelligence,
       Wisdom, or Charisma, whichever is highest.</p><p><em>Erinyes</em>:
       3/day—@UUID[Compendium.pf1.spells.Item.be88e90guqbi1q1z] (single target),
       @UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]</p><p><strong>Abilities:</strong>
-      Adjust the base creature’s ability scores according to the kind of devil
+      Adjust the base creature's ability scores according to the kind of devil
       it is bound
       to.</p><table><tbody><tr><td><p><strong>Devil</strong></p></td><td><p><strong>Str</strong></p></td><td><p><strong>Dex</strong></p></td><td><p><strong>Con</strong></p></td><td><p><strong>Int</strong></p></td><td><p><strong>Wis</strong></p></td><td><p><strong>Cha</strong></p></td></tr><tr><td><p>Accuser</p></td><td><p>—</p></td><td><p>2</p></td><td><p>2</p></td><td><p>—</p></td><td><p>2</p></td><td><p>—</p></td></tr><tr><td><p>Barbed,
       bearded,

@@ -96,38 +96,38 @@ system:
       as mounts, though only to other fey or to allies of nature who acknowledge
       them as at least near-equals, if not full partners.</p><p>"Fey Creature"
       is an inherited or acquired template that can be added to any living,
-      corporeal creature. A fey creature retains the base creature’s statistics
+      corporeal creature. A fey creature retains the base creature's statistics
       and special abilities except as noted here.</p><p><strong>CR:</strong> 9
       HD or less, as base creature +1; 10 HD or more, as base creature
       +2.</p><p><strong>Alignment:</strong> Any
-      non-lawful.</p><p><strong>Type:</strong> The creature’s type changes to
+      non-lawful.</p><p><strong>Type:</strong> The creature's type changes to
       fey. Do not recalculate HD, BAB, or saves.</p><p><strong>Senses:</strong>
       A fey creature gains low-light vision.</p><p><strong>Armor Class:</strong>
-      Reduce the creature’s natural armor, if any, by 1 (minimum of
+      Reduce the creature's natural armor, if any, by 1 (minimum of
       0).</p><p><strong>Defensive Abilities:</strong> A fey creature gains a +4
       bonus on saves against mind-affecting effects, resist cold and electricity
       10, and DR 5/cold iron (if 11 HD or less) or DR 10/cold iron (if 12 HD or
       more).</p><p><strong>Speed:</strong> Unless the base creature flies
-      better, the fey creature flies at 1-1/2 times the base creature’s land
+      better, the fey creature flies at 1-1/2 times the base creature's land
       speed (good maneuverability), rounded down to the nearest multiple of 5
       feet. If the creature already has flight with a maneuverability of good,
       it increases to perfect.</p><p><strong>Special Abilities:</strong> A fey
       creature gains one of the following abilities for every 4 HD or fraction
       thereof.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.cTwDHFgLZzCfNZBt
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FX7luSAlUPL0zDHs
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Y59t64yKUD2y6z3f
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.5Pg6n2hbi6r3F80Z
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FXVYkFXwY1nBM5a9
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.mVBeF0wnBk6xcORi
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1bzfZmr8EfJ1iyPg
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.d3XNifdnQXOK3wul
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hAlJoAofhar5Eps2
-      captionPosition=start]</p></li></ul><p><strong>Spell-Like
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FX7luSAlUPL0zDHs
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Y59t64yKUD2y6z3f
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.5Pg6n2hbi6r3F80Z
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FXVYkFXwY1nBM5a9
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.mVBeF0wnBk6xcORi
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1bzfZmr8EfJ1iyPg
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.d3XNifdnQXOK3wul
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hAlJoAofhar5Eps2
+      inline=true]</p></li></ul><p><strong>Spell-Like
       Abilities:</strong> A fey creature with an Intelligence or Wisdom score of
       8 or more has a cumulative number of spell-like abilities depending on its
       Hit Dice. Unless otherwise noted, an ability is usable once per day.
-      Caster level equals the creature’s HD (or the caster level of the base
-      creature’s spell-like abilities, whichever is higher).</p><hr
+      Caster level equals the creature's HD (or the caster level of the base
+      creature's spell-like abilities, whichever is higher).</p><hr
       /><table><tbody><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]<em>
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.2nn2tshkn4p7k25l],

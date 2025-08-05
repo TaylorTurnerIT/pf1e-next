@@ -78,7 +78,7 @@ system:
       /><strong>Simple Template</strong> No<br /><strong>Usable with
       Summons</strong> No</p><p>The hideous penanggalen is one of the most
       horrific vampiric monstrosities. By day, a penanggalen appears to be a
-      normal humanoid, but at night or when provoked, the creature’s head rips
+      normal humanoid, but at night or when provoked, the creature's head rips
       free from the rest of her body, coils of viscera and entrails dangling
       from her throat as she launches into the air, seeking blood to sate her
       unholy thirst.</p><p>Unlike most undead, the penanggalen is more akin to
@@ -92,24 +92,24 @@ system:
       Many of these rituals call for the repeated consumption of blood, bile,
       tears, and other fluids drawn from captured and tortured
       innocents.</p><p>A penanggalen keeps a vat of vinegar in her lair. When
-      returning from a night of feeding, a penanggalen’s organs are swollen with
+      returning from a night of feeding, a penanggalen's organs are swollen with
       blood. In order to fit back into her body, the penanggalen must soak for 1
       hour in this vat of vinegar. Once reduced, a penanggalen slides back into
       her body. If a penanggalen is slain away from her body, the body rapidly
       deteriorates into foul-smelling grit.</p><p>The penanggalen presented
       above was a witch in life. The witch class is presented in full in the
-      Advanced Player’s Guide.</p><p>"Penanggalen" is an acquired template that
+      Advanced Player's Guide.</p><p>"Penanggalen" is an acquired template that
       can be added to any living creature with 5 or more Hit Dice (referred to
       hereafter as the base creature). Most penanggalens were once humanoids or
       monstrous humanoids and nearly every penanggalen is female. A penanggalen
-      uses the base creature’s stats and abilities except as noted
+      uses the base creature's stats and abilities except as noted
       here.</p><p><strong>CR:</strong> Same as base creature
       +1.</p><p><strong>Alignment:</strong> Any
-      evil.</p><p><strong>Type:</strong> The creature’s type changes to undead
+      evil.</p><p><strong>Type:</strong> The creature's type changes to undead
       (augmented). Do not recalculate class Hit Dice, BAB, or
       saves.</p><p><strong>Senses:</strong> A penanggalen gains darkvision 60
       ft.</p><p><strong>Armor Class:</strong> Natural armor improves by
-      +6.</p><p><strong>Hit Dice:</strong> Change the base creature’s racial HD
+      +6.</p><p><strong>Hit Dice:</strong> Change the base creature's racial HD
       to d8s. All HD derived from class levels remain unchanged. As undead, a
       penanggalen uses her Charisma modifier to determine bonus hit points
       (instead of Constitution).</p><p><strong>Defensive Abilities:</strong> A
@@ -124,24 +124,24 @@ system:
       she has only a fly speed of 60 feet with good
       maneuverability.</p><p><strong>Melee:</strong> A penanggalen gains a bite
       attack and a slam attack when she is detached from her body. Damage is
-      standard for attacks of these types for the penanggalen’s size. Both
+      standard for attacks of these types for the penanggalen's size. Both
       natural attacks are treated as magic for the purpose of overcoming damage
       reduction.</p><p><strong>Special Attacks:</strong> A penanggalen retains
-      all of the base creature’s special attacks. She also gains the following
+      all of the base creature's special attacks. She also gains the following
       additional special attacks. Save DCs are equal to 10 + 1/2 the
-      penanggalen’s HD + the penanggalen’s Charisma modifier unless otherwise
+      penanggalen's HD + the penanggalen's Charisma modifier unless otherwise
       noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.XSiJrGbdLmSS58Rf
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Rk7DNDyGZLvBvEUe
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.k5psPXh04L1bk9iG
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.teLPTDiCre1N1iYM
-      captionPosition=start]</p></li></ul><p><strong>Ability Scores:</strong>
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Rk7DNDyGZLvBvEUe
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.k5psPXh04L1bk9iG
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.teLPTDiCre1N1iYM
+      inline=true]</p></li></ul><p><strong>Ability Scores:</strong>
       Str +6, Dex +4, Int +2, Wis +2, Cha +4. As an undead creature, a
       penanggalen has no Constitution score.</p><p><strong>Skills:</strong> A
       penanggalen gains a +8 racial bonus on Bluff, Fly, Knowledge (arcana),
       Perception, Sense Motive, and Stealth checks.</p><p><strong>Special
       Qualities:</strong> A penanggalen gains the following special
       quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ZMuovlXYwwZkXpzt
-      captionPosition=start]</p></li></ul>
+      inline=true]</p></li></ul>
   dr:
     - amount: 5
       types:

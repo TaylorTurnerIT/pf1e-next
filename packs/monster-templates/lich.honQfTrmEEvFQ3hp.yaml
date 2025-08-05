@@ -82,7 +82,7 @@ system:
       and magic, and immunity to cold and electricity (in addition to those
       granted by its undead traits). The lich also gains the following defensive
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.G4kaLOlyrNrKK0AS
-      captionPosition=start]</p></li></ul><p><strong>Melee Attack:</strong> A
+      inline=true]</p></li></ul><p><strong>Melee Attack:</strong> A
       lich has a
       @UUID[Compendium.pf1.template-abilities.Item.slXiyBQVdqaQPajr]{touch
       attack} that it can use once per round as a natural weapon. A lich
@@ -100,8 +100,8 @@ system:
       special attacks described below. Save DCs are equal to 10 + 1/2 lich's HD
       + lich's Cha modifier unless otherwise
       noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.7oahBi33JdZ1DjAn
-      captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FFUzHo7zlM6B0Xsw
-      captionPosition=start]</p></li></ul><p><strong>Abilities:</strong> Int +2,
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.FFUzHo7zlM6B0Xsw
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Int +2,
       Wis +2, Cha +2. Being undead, a lich has no Constitution
       score.</p><p><strong>Skills:</strong> Liches have a +8 racial bonus on
       Perception, Sense Motive, and Stealth checks. A lich always treats Climb,
