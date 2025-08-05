@@ -2643,11 +2643,11 @@ export class ItemPF extends ItemBasePF {
 
   /** @inheritDoc */
   async _createInlineEmbed(content, config, options) {
-    const { cite, caption, label } = config;
+    const { cite, caption, inline, label } = config ?? {};
 
-    // Parse it to book-like representation
-    // If caption is not disabled
-    if (caption === false) {
+    // Turn into book-like reference representation
+    // If caption is not disabled or this is not explicitly inline (figure embed uses inline embed internally)
+    if (caption === false || inline !== true) {
       return super._createInlineEmbed(content, config, options);
     }
 
@@ -2662,7 +2662,7 @@ export class ItemPF extends ItemBasePF {
     /**
      * @type {HTMLLinkElement}
      */
-    const enrichedHeader = cite ? this.toAnchor({ name: displayName }) : displayName;
+    const enrichedHeader = cite !== false ? this.toAnchor({ name: displayName }) : displayName;
 
     /** @type {HTMLElement | undefined} */
     const firstElement = content.firstElementChild;
