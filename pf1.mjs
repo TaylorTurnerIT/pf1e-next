@@ -622,8 +622,8 @@ Hooks.once("ready", async function () {
     const curVersion = SemanticVersion.fromString(game.system.version);
 
     if (curVersion.isHigherThan(changelogVersion)) {
-      const app = new pf1.applications.ChangeLogWindow(true);
-      app.render(true, { focus: true });
+      const app = new pf1.applications.ChangeLog({ lastVersion: true });
+      app.render(true);
       game.settings.set("pf1", "changelogVersion", curVersion.toString());
     }
   }
@@ -839,10 +839,8 @@ Hooks.on("renderSettings", (app, html) => {
 
   Object.assign(app.options.actions, {
     "pf1-changelog": () => {
-      const chlog =
-        Object.values(ui.windows).find((app) => app instanceof applications.ChangeLogWindow) ??
-        new applications.ChangeLogWindow();
-      chlog.render(true, { focus: true });
+      const chlog = foundry.applications.instances.get("pf1-changelog") ?? new pf1.applications.ChangeLog();
+      chlog.render(true);
     },
     "pf1-documentation": () => pf1.applications.helpBrowser.openUrl("Help/Home"),
     "pf1-troubleshooter": () => pf1.applications.Troubleshooter.open(),

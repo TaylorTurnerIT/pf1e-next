@@ -11,5 +11,6 @@ export * as i18n from "./i18n.mjs";
 export * as packs from "./packs.mjs";
 export * as party from "./party.mjs";
 export * as internal from "./internal.mjs";
+export * as dom from "./dom.mjs";
 
 export * from "./lib.mjs";

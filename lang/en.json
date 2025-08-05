@@ -2658,9 +2658,8 @@
         "Title": "Changelog",
         "DontShowAgain": "Don't show changelog after system updates",
         "OpenInBrowser": "Open in Browser",
-        "Latest": "Latest",
-        "Major": "Major",
-        "Legacy": "Legacy"
+        "Legacy": "Legacy",
+        "Version": "Version {version}"
       },
       "PartyRest": {
         "Title": "Party Rest",

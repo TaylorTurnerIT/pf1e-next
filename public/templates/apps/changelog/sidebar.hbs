@@ -1,0 +1,23 @@
+<aside class="sidebar">
+    {{#each versions}}
+    <div class="version-group {{#if active}}expanded{{/if}}" data-version="{{major}}">
+        <div class="version-header" data-action="toggleGroup">
+            <div class="version-title">
+                {{#if major}}
+                    {{localize "PF1.Application.Changelog.Version" version=major}}
+                {{else}}
+                    {{localize "PF1.Application.Changelog.Legacy"}}
+                {{/if}}
+            </div>
+            <i class="fa-solid fa-chevron-down" inert></i>
+        </div>
+        <ul class="version-list tabs">
+            {{#each minors}}
+            <li class="version {{#if (eq @root.activeVersion this)}}active{{/if}}" data-action="tab" data-tab="{{this}}" data-group="versions">
+                {{this}}
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+    {{/each}}
+</aside>

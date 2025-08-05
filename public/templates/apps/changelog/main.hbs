@@ -1,0 +1,18 @@
+<section class="main" data-tooltip-class="pf1-v2">
+  {{#if error}}
+    <h2>
+      <i class="fa-solid fa-triangle-exclamation" inert></i>
+      <span class='status-code'>{{error.number}}</span>
+      <span class='message'>{{error.message}}</span>
+    </h2>
+    <div class='url'>{{error.url}}</div>
+  {{else}}
+    <h1 class="title">
+      <span class="version">{{activeVersion}}</span>
+      <span class="date">{{releaseDate}}</span>
+    </h1>
+    <div class="content">
+      {{{content}}}
+    </div>
+  {{/if}}
+</section>
