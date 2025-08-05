@@ -2030,8 +2030,9 @@ function _migrateItemChanges(itemData, updateData) {
   for (const c of changes) {
     const cd = foundry.utils.deepClone(c); // Avoid mutating source data so diff works properly
     const nc = pf1.components.ItemChange.migrateData(cd);
-    updated ||= Array.isArray(c) || !foundry.utils.isEmpty(c, cd);
-    newChanges.push(nc);
+    const newC = nc ?? cd;
+    updated ||= Array.isArray(c) || !foundry.utils.isEmpty(foundry.utils.diffObject(c, newC));
+    newChanges.push(newC);
   }
 
   // Alter the changes list, but only if changes actually occurred
