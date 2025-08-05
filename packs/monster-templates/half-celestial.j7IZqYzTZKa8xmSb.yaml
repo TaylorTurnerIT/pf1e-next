@@ -105,25 +105,19 @@ system:
       modifier. Racial class skills are unchanged from the base creature's.
       Skill ranks from class levels are unaffected.</p>
   dr:
-    value:
-      - amount: 5
-        operator: true
-        types:
-          - magic
+    - amount: 5
+      types:
+        - magic
   eres:
-    value:
-      - amount: 10
-        operator: true
-        types:
-          - acid
-      - amount: 10
-        operator: true
-        types:
-          - cold
-      - amount: 10
-        operator: true
-        types:
-          - electric
+    - amount: 10
+      types:
+        - acid
+    - amount: 10
+      types:
+        - cold
+    - amount: 10
+      types:
+        - electric
   inherited: true
   links:
     supplements:

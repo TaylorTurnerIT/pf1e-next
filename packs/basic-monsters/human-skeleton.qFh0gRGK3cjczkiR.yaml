@@ -467,12 +467,9 @@ system:
       - cold
       - nonlethal
     dr:
-      value:
-        - amount: 5
-          operator: true
-          types:
-            - bludgeoning
-            - ''
+      - amount: 5
+        types:
+          - bludgeoning
     senses:
       dv:
         value: 60

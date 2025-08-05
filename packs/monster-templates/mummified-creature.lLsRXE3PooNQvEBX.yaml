@@ -1,7 +1,7 @@
 _id: lLsRXE3PooNQvEBX
 _key: '!items!lLsRXE3PooNQvEBX'
 _stats:
-  coreVersion: '13.345'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Creature
 system:
@@ -162,10 +162,7 @@ system:
       attacks.</p><p><strong>Skills:</strong> A mummified creature gains a +4
       racial bonus on Stealth checks.</p>
   dr:
-    value:
-      - amount: 5
-        operator: true
-        types: []
+    - amount: 5
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij

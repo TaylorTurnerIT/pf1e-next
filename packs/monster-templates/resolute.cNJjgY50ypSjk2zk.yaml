@@ -31,19 +31,15 @@ system:
       Dice</strong></p></td><td><p><strong>Resist Acid, Cold, and
       Fire</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/chaotic</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/chaotic</p></td></tr></tbody></table>
   eres:
-    value:
-      - amount: 5
-        operator: true
-        types:
-          - acid
-      - amount: 5
-        operator: true
-        types:
-          - cold
-      - amount: 5
-        operator: true
-        types:
-          - fire
+    - amount: 5
+      types:
+        - acid
+    - amount: 5
+      types:
+        - cold
+    - amount: 5
+      types:
+        - fire
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

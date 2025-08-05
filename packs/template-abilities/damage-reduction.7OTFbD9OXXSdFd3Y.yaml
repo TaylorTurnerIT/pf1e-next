@@ -12,10 +12,7 @@ system:
       <p>A worm that walks loses any damage reduction possessed by the base
       creature and gains damage reduction 15/—. </p>
   dr:
-    value:
-      - amount: 15
-        operator: true
-        types: []
+    - amount: 15
   sources:
     - id: PZO1116
       pages: '287'

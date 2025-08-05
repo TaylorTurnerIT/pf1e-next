@@ -142,18 +142,16 @@ system:
       skills.</p><p><strong>Languages:</strong> Fey creatures speak Sylvan as
       well as any languages spoken by the base creature.</p>
   dr:
-    value:
-      - amount: 5
-        operator: true
-        types:
-          - coldIron
+    - amount: 5
+      types:
+        - coldIron
   eres:
-    value:
-      - amount: 10
-        operator: false
-        types:
-          - cold
-          - electric
+    - amount: 10
+      types:
+        - cold
+    - amount: 10
+      types:
+        - electric
   inherited: true
   languages:
     - sylvan

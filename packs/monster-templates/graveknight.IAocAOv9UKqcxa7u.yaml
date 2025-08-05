@@ -118,11 +118,9 @@ system:
     - cold
     - electric
   dr:
-    value:
-      - amount: 10
-        operator: true
-        types:
-          - magic
+    - amount: 10
+      types:
+        - magic
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij

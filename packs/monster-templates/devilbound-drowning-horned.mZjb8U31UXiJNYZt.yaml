@@ -1,7 +1,7 @@
 _id: mZjb8U31UXiJNYZt
 _key: '!items!mZjb8U31UXiJNYZt'
 _stats:
-  coreVersion: '13.345'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Devilbound (Drowning, Horned)
 system:
@@ -87,11 +87,9 @@ system:
       pit fiend</p></td><td colspan="6"><p>+2 to any three different ability
       scores</p></td></tr></tbody></table>
   eres:
-    value:
-      - amount: 30
-        operator: true
-        types:
-          - fire
+    - amount: 30
+      types:
+        - fire
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

@@ -96,17 +96,10 @@ system:
       nightmare creature gains a +4 racial bonus on Intimidate and Stealth
       checks.</p>
   dr:
-    custom:
-      - amount: 0
-        operator: true
-        types:
-          - –
-    value:
-      - amount: 5
-        operator: true
-        types:
-          - good
-          - alchemicalSilver
+    - amount: 5
+      types:
+        - good
+        - alchemicalSilver
   inherited: true
   links:
     supplements:

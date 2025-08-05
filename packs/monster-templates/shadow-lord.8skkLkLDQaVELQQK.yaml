@@ -72,18 +72,16 @@ system:
       Dex +4, Cha +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8
       racial bonus on all Stealth checks.</p>
   dr:
-    value:
-      - amount: 10
-        operator: true
-        types:
-          - magic
+    - amount: 10
+      types:
+        - magic
   eres:
-    value:
-      - amount: 15
-        operator: false
-        types:
-          - cold
-          - electric
+    - amount: 15
+      types:
+        - cold
+    - amount: 15
+      types:
+        - electric
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.wm6jxi6goMNElEg3

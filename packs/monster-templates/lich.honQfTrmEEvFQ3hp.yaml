@@ -112,12 +112,12 @@ system:
     - cold
     - electric
   dr:
-    value:
-      - amount: 15
-        operator: false
-        types:
-          - bludgeoning
-          - magic
+    - amount: 15
+      types:
+        - bludgeoning
+    - amount: 15
+      types:
+        - magic
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

@@ -35,12 +35,12 @@ system:
       captionPosition=start]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.RJiH37Y3Ckb2O9yx
       captionPosition=start]</p></li></ul>
   eres:
-    value:
-      - amount: 5
-        operator: false
-        types:
-          - cold
-          - electric
+    - amount: 5
+      types:
+        - cold
+    - amount: 5
+      types:
+        - electric
   inherited: true
   links:
     supplements:

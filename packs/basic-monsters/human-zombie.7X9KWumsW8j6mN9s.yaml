@@ -348,12 +348,9 @@ system:
     di:
       - nonlethal
     dr:
-      value:
-        - amount: 5
-          operator: true
-          types:
-            - slashing
-            - ''
+      - amount: 5
+        types:
+          - slashing
     senses:
       dv:
         value: 60

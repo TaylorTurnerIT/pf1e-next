@@ -153,11 +153,9 @@ system:
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.uh1AGvs2abnp9ANR
       captionPosition=start]</p></li></ul>
   dr:
-    value:
-      - amount: 10
-        operator: true
-        types:
-          - alchemicalSilver
+    - amount: 10
+      types:
+        - alchemicalSilver
   inherited: true
   links:
     supplements:
