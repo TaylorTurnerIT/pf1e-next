@@ -312,6 +312,19 @@ export class BaseCharacterPF extends ActorPF {
 
     const system = this.system;
 
+    // Apply ability drain
+    for (const a of Object.keys(system.abilities)) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `-@abilities.${a}.drain`,
+          target: `~${a}Drain`,
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.AbilityDrain"),
+          priority: -750,
+        })
+      );
+    }
+
     // Add class data to saving throws
     const useFractional = game.settings.get("pf1", "useFractionalBaseBonuses") === true;
     for (const a of Object.keys(system.attributes.savingThrows)) {
@@ -1140,12 +1153,6 @@ export class BaseCharacterPF extends ActorPF {
       switch (detail) {
         case "total":
           sources.push({ name: baseLabel, value: abl.value });
-          if (abl.drain > 0) {
-            sources.push({
-              name: game.i18n.localize("PF1.AbilityDrain"),
-              value: -Math.abs(abl.drain),
-            });
-          }
           break;
         case "mod":
           if (abl.damage > 0) {

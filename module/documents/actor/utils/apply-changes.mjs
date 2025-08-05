@@ -141,6 +141,17 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       result.push(`system.abilities.${target}.total`, `system.abilities.${target}.undrained`);
       break;
+    case "~strDrain":
+    case "~dexDrain":
+    case "~conDrain":
+    case "~intDrain":
+    case "~wisDrain":
+    case "~chaDrain": {
+      // Ability drain
+      const ablKey = target.slice(1, -5);
+      result.push(`system.abilities.${ablKey}.base`, `system.abilities.${ablKey}.total`);
+      break;
+    }
     case "strPen":
     case "dexPen":
     case "conPen":

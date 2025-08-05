@@ -1,0 +1,5 @@
+{
+  "message": "Age categories no longer limit drained ability scores to a minimum of 1.",
+  "type": "Bug Fixes",
+  "issue": "4234"
+}
